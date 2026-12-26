@@ -1,0 +1,121 @@
+package app.zwergentakt;
+
+import android.content.Context;
+import android.view.Gravity;
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+
+import java.util.HashMap;
+import java.util.Map;
+
+/** Kleine Bilder zu Einträgen: ein Emoji in einem weichen, farbigen Kreis. Sie schmücken nur und werden nicht vorgelesen. */
+final class Look {
+    private static final int CORAL = 0x40FF9B7A, MINT = 0x403DB5A0, SKY = 0x405AA9FF, SUN = 0x40FFD166, LILAC = 0x40B79CFF;
+    private static final Map<String, Object[]> ALL = new HashMap<>();
+
+    private static void put(int color, String... pairs) {
+        for (int i = 0; i < pairs.length; i += 2) ALL.put(pairs[i], new Object[] {pairs[i + 1], color});
+    }
+
+    static {
+        put(CORAL, "Flasche", "🍼", "Trinken", "🍼", "Stillen", "🤱", "Essen", "🥣", "Beikost-Liste", "🥕", "Baby weint", "🤗", "Weinen", "🤗", "Familie", "👨‍👩‍👧", "Album", "📷",
+                "Familie und Betreuung", "👨‍👩‍👧", "Hilfe und Tipps", "💡", "Stimmung", "😊", "Beikost", "🥣", "Krankheit", "🤒", "Temperatur", "🌡️");
+        put(SKY, "Windel", "🧷", "Windel nass", "💧", "Windel voll", "💩", "Sicherung speichern", "💾", "Sicherung einlesen", "📂", "Automatische Sicherung", "🔄", "Daten und Sicherung", "💾",
+                "Fotos und Sprachnotizen speichern", "🖼️", "Als Tabelle exportieren (CSV)", "📊", "Kachel in den Schnelleinstellungen", "📱", "Widget auf den Startbildschirm", "📱", "App-Symbol auf den Startbildschirm", "📱",
+                "Gemeinsames Profil", "🔗", "Scannen", "🔍");
+        put(MINT, "Termine und U-Untersuchungen", "🩺", "Impfkalender", "💉", "Zahnkalender", "🦷", "Wachstumskurven", "📏", "Bericht für die Kinderarztpraxis", "📋", "Vorrat und Inventar", "🧺", "Einstellungen", "⚙️",
+                "App und Einstellungen", "⚙️", "Quellen", "📚", "Tipps", "💡", "Tipp des Tages", "💡", "Mehr eintragen", "✏️", "Notiz", "🎙️", "Hinweise", "🔔", "Ablauf", "🕒");
+        put(LILAC, "Musik und Geräusche", "🎵", "Musik", "🎵", "Musik für die Toniebox", "🎶", "Abendritual", "🛁", "Nachtdienst", "🦉", "Nachtmodus", "🦉", "Nachtmodus anpassen", "🎛️", "Nacht und Sticker", "🦉", "NFC-Sticker", "🏷️",
+                "Schläfchen", "🧸", "Nachtschlaf", "💤", "Nacht", "💤");
+        put(CORAL, "Notfallkarte", "🆘", "Kita", "🧸", "Aufgaben und Sterne", "⭐", "Schule und Taschengeld", "🎒");
+        put(SKY, "Abpumpen", "🍼", "Töpfchen", "🚽", "Hausaufgaben und Arbeiten", "📝", "Medienzeit", "📺");
+        put(MINT, "Tägliche Häkchen", "✅", "Stundenplan", "🎒", "Taschengeld", "💰");
+        put(LILAC, "Wörter und Sprüche", "💬", "Bildkarten", "🖼️", "Sanduhr", "⏳");
+        put(SUN, "Nachtlicht", "💡", "Licht", "💡", "Aufwachen", "🌞", "Zeitumstellung und Reise", "✈️", "Übergabe", "🤝", "Babysitter-Ansicht", "🧑‍🍼", "Wochenrückblick", "🗓️", "Kinder", "🧒", "Rückmeldung zum Testen", "💌");
+    }
+
+    private Look() {}
+
+    /** Das Emoji mit Abstand vor einem Knopftext, leer ohne passendes Bild. */
+    static String mark(String name) {
+        Object[] o = ALL.get(name);
+        return o == null || !drawable((String) o[0]) ? "" : o[0] + "  ";
+    }
+
+    /** Ältere Handys kennen neuere Emojis nicht und zeigten nur ein leeres Kästchen. */
+    static boolean drawable(String emoji) {
+        return new android.graphics.Paint().hasGlyph(emoji);
+    }
+
+    /** null, wenn es kein passendes Bild gibt. Der deutsche Name ist der Schlüssel. */
+    static View badge(Context c, String name, int dp) {
+        Object[] o = ALL.get(name);
+        return o == null ? null : circle(c, (String) o[0], (Integer) o[1], dp);
+    }
+
+    /** Bild zu einem Eintrag im Tagebuch. */
+    static View badge(Context c, Event e) {
+        if (Calm.is(e)) return badge(c, "Weinen", 36);
+        switch (e.type) {
+            case Event.BOTTLE:
+                return badge(c, "Flasche", 36);
+            case Event.NURSING:
+                return badge(c, "Stillen", 36);
+            case Event.FOOD:
+                return badge(c, "Essen", 36);
+            case Event.DIAPER:
+                return badge(c, "Windel", 36);
+            case Event.TOOTH:
+                return badge(c, "Zahnkalender", 36);
+            case Event.WEIGHT:
+            case Event.HEIGHT:
+            case Event.HEAD:
+                return badge(c, "Wachstumskurven", 36);
+            case Event.TEMPERATURE:
+                return circle(c, "🌡️", CORAL, 36);
+            case Event.MEDICINE:
+                return circle(c, "💊", MINT, 36);
+            case Event.SICK:
+                return circle(c, "🤒", CORAL, 36);
+            case Event.MILESTONE:
+                return circle(c, "🎉", SUN, 36);
+            default:
+                return circle(c, "✏️", SKY, 36);
+        }
+    }
+
+    private static View circle(Context c, String emoji, int color, int dp) {
+        if (!drawable(emoji)) return null;
+        TextView v = new TextView(c);
+        v.setText(emoji);
+        // In dp statt sp: Der Kreis wächst nicht mit der Schriftgröße mit.
+        v.setTextSize(android.util.TypedValue.COMPLEX_UNIT_DIP, dp * 0.5f);
+        v.setTextColor(0xFFFFFFFF);
+        v.setGravity(Gravity.CENTER);
+        v.setIncludeFontPadding(false);
+        android.graphics.drawable.GradientDrawable d = new android.graphics.drawable.GradientDrawable();
+        d.setShape(android.graphics.drawable.GradientDrawable.OVAL);
+        d.setColor(color);
+        v.setBackground(d);
+        v.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(Ui.dp(c, dp), Ui.dp(c, dp));
+        p.setMarginEnd(Ui.dp(c, 12));
+        v.setLayoutParams(p);
+        return v;
+    }
+
+    /** Setzt das Bild vor den Inhalt einer Zeile. */
+    static void lead(LinearLayout row, View badge) {
+        if (badge != null) row.addView(badge, 0);
+    }
+
+    /** Das Babygesicht, mit offenen oder geschlossenen Augen. */
+    static ImageView baby(Context c, boolean asleep) {
+        ImageView i = new ImageView(c);
+        i.setImageResource(asleep ? R.drawable.baby_asleep : R.drawable.baby_awake);
+        i.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        return i;
+    }
+}

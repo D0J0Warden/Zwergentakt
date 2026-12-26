@@ -71,7 +71,7 @@ public class NightActivity extends Activity {
 
     private void big(String name, Runnable action) {
         TextView b = label(name, 30, RED);
-        b.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        b.setTypeface(Ui.STRONG);
         GradientDrawable d = new GradientDrawable();
         d.setColor(Color.BLACK);
         d.setCornerRadius(Ui.dp(this, 16));

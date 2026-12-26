@@ -1,0 +1,129 @@
+package app.zwergentakt;
+
+import android.content.*;
+import java.time.*;
+import java.util.*;
+
+/** Familienalltag: allgemeine Einträge, Abgleich, Erinnerungen, Alter und Kinder ohne Schläfchen. */
+public class Family {
+    static int f;
+
+    static void ok(boolean b, String s) {
+        System.out.println((b ? "ok   " : "FAIL ") + s);
+        if (!b) f++;
+    }
+
+    static Store n() {
+        return new Store(new Context(new SharedPreferences()));
+    }
+
+    static Thing t(String kind, String title, long at, int count, double value) {
+        Thing t = new Thing();
+        t.kind = kind;
+        t.title = title;
+        t.at = at;
+        t.count = count;
+        t.value = value;
+        return t;
+    }
+
+    public static void main(String[] x) throws Exception {
+        ZoneId z = ZoneId.systemDefault();
+        long today = LocalDate.now(z).toEpochDay();
+        Store a = n(), b = n();
+        a.hasBirthDay = true;
+        a.settings.birthDay = today - 2000;
+        String[] kinds = {Thing.HABIT, Thing.POTTY, Thing.ROUTINE, Thing.WORD, Thing.QUOTE, Thing.PACK, Thing.CLOSED, Thing.PICKUP, Thing.TASK, Thing.CHORE, Thing.REWARD, Thing.MONEY, Thing.ALLOWANCE, Thing.MEDIA, Thing.LIMIT, Thing.INFO, "neueArt"};
+        for (String k : kinds) a.things.add(t(k, "Titel " + k + " äöß\"", today, 1, 2));
+        a.things.get(2).text = "🌞 Aufstehen\n🪥 Zähne putzen";
+        a.save();
+        Store again = n();
+        again.restore(a.backup());
+        ok(again.things.size() == kinds.length && again.things.get(2).content().equals(a.things.get(2).content()), "Sicherung mit allen Arten");
+        b.merge(a.share());
+        Thread.sleep(3);
+        ok(b.things.size() == kinds.length && b.share().equals(a.share()), "Abgleich mit allen Arten, auch unbekannten");
+        Life.toggle(Life.of(b.things, Thing.HABIT).get(0), today);
+        b.things.removeIf(t -> t.kind.equals(Thing.POTTY));
+        b.save();
+        a.merge(b.share());
+        ok(a.things.size() == kinds.length - 1 && Life.done(Life.of(a.things, Thing.HABIT).get(0), today), "Haken und Loeschen kommen an");
+
+        // Beide legen denselben Montag an.
+        Thing m1 = Life.single(a, Thing.SCHOOL, "1"), m2 = Life.single(b, Thing.SCHOOL, "1");
+        m1.state = m2.state = 1;
+        m1.text = "Mathe";
+        m2.text = "Deutsch";
+        Life.put(a, m1);
+        a.save();
+        Thread.sleep(3);
+        Life.put(b, m2);
+        b.save();
+        a.merge(b.share());
+        b.merge(a.share());
+        ok(Life.of(a.things, Thing.SCHOOL).size() == 1 && Life.of(a.things, Thing.SCHOOL).get(0).text.equals("Deutsch") && a.share().equals(b.share()), "ein Montag auf zwei Handys");
+        // Der Abgleich ersetzt das Objekt, während ein Dialog offen ist.
+        Life.single(b, Thing.SCHOOL, "1").text = "Sport";
+        b.save();
+        a.merge(b.share());
+        m1.text = "Kunst";
+        Life.put(a, m1);
+        a.save();
+        b.merge(a.share());
+        ok(Life.of(b.things, Thing.SCHOOL).size() == 1 && Life.of(b.things, Thing.SCHOOL).get(0).text.equals("Kunst"), "offener Dialog legt nichts doppelt an");
+        String before = a.share();
+        for (String bad : new String[] {"\"state\":1", "\"kind\":\"habit\""}) {
+            try {
+                a.merge(a.share().replace(bad, bad.contains("state") ? "\"state\":9" : "\"state\":77,\"kind\":\"habit\""));
+                ok(false, "ungueltige Angabe angenommen: " + bad);
+            } catch (org.json.JSONException e) {
+                ok(a.share().equals(before), "ungueltige Angabe abgelehnt");
+            }
+        }
+
+        Thing h = t(Thing.HABIT, "Vitamin D", 0, 0, 0);
+        for (int i = 100; i >= 1; i--) Life.toggle(h, today - i);
+        ok(Life.streak(h, today) >= 58 && h.log.split(",").length <= 60, "Haken in Folge, Speicher begrenzt");
+        Life.toggle(h, today - 3);
+        ok(Life.streak(h, today) == 2, "Luecke beendet die Folge");
+        ok(Life.money("2") == 200 && Life.money("2,50") == 250 && Life.money("1.5 €") == 150 && Life.money("0,07") == 7 && Life.money("x") == -1 && Life.money("1,2,3") == -1 && Life.money("") == -1, "Betraege");
+        List<Thing> l = new ArrayList<>(Arrays.asList(t(Thing.CHORE, "a", 0, 5, 2), t(Thing.CHORE, "b", 0, 1, 3), t(Thing.REWARD, "c", 0, 1, 10)));
+        l.get(1).state = 1;
+        ok(Life.stars(l) == 3, "Sterne");
+        l = Arrays.asList(t(Thing.MEDIA, "", today, 30, 0), t(Thing.MEDIA, "", today, 15, 0), t(Thing.MEDIA, "", today - 6, 60, 0), t(Thing.MEDIA, "", today - 7, 60, 0));
+        ok(Life.media(l, today, today) == 45 && Life.media(l, today - 6, today) == 105, "Medienzeit");
+        Thing c = t(Thing.CLOSED, "Sommer", today + 3, 2, 0);
+        ok(Life.closed(Arrays.asList(c), today + 4) == c && Life.closed(Arrays.asList(c), today + 5) == null && Life.closed(Arrays.asList(c), today + 2) == null, "Schliesstage");
+
+        LocalDate friday = LocalDate.of(2027, 1, 8);
+        Thing monday = t(Thing.SCHOOL, "", 0, 0, 0);
+        monday.state = 1;
+        monday.text = "Mathe";
+        ok(Life.nextSchool(Arrays.asList(monday), friday.toEpochDay()) == friday.plusDays(3).toEpochDay() && Life.nextSchool(new ArrayList<>(), 5) == -1, "naechster Schultag nach dem Wochenende");
+
+        long now = friday.atTime(10, 0).atZone(z).toInstant().toEpochMilli();
+        Thing test = t(Thing.TASK, "Mathearbeit", friday.toEpochDay() + 5, 0, 0), work = t(Thing.TASK, "S. 12", friday.toEpochDay() + 1, 0, 0), done = t(Thing.TASK, "fertig", friday.toEpochDay() + 1, 1, 0), habit = t(Thing.HABIT, "Vitamin D", 0, 0, 0);
+        test.state = 1;
+        habit.state = 8;
+        List<Alarm> al = Life.alarms(Arrays.asList(test, work, done, habit), now, z);
+        al.sort((p, q) -> Long.compare(p.at, q.at));
+        ok(al.size() == 3 && al.get(0).at == friday.atTime(17, 0).atZone(z).toInstant().toEpochMilli() && al.get(1).at == friday.plusDays(1).atTime(8, 0).atZone(z).toInstant().toEpochMilli() && al.get(2).at == friday.plusDays(2).atTime(17, 0).atZone(z).toInstant().toEpochMilli(), "Erinnerungen");
+        ok(Life.alarms(Arrays.asList(test), friday.plusDays(3).atTime(9, 0).atZone(z).toInstant().toEpochMilli(), z).get(0).at == friday.plusDays(4).atTime(17, 0).atZone(z).toInstant().toEpochMilli(), "Arbeit: danach am Tag davor");
+        ok(Life.fits("Windel", 5) && !Life.fits("Windel", 60) && !Life.fits("Stundenplan", 5) && Life.fits("Stundenplan", 80) && Life.fits("Impfkalender", 200), "Anzeige nach Alter");
+
+        // Ein Kind mit vier Jahren, das nur nachts schläft: 20:15 bis 6:45.
+        SleepMath.Settings s = new SleepMath.Settings();
+        LocalDate d0 = LocalDate.of(2026, 9, 1);
+        s.birthDay = d0.minusMonths(52).toEpochDay();
+        s.wish = false;
+        List<SleepMath.Sleep> sl = new ArrayList<>();
+        for (int i = 14; i >= 1; i--) sl.add(new SleepMath.Sleep(SleepMath.at(d0.minusDays(i), 1215, z), SleepMath.at(d0.minusDays(i - 1), 405, z)));
+        SleepMath.Forecast p = SleepMath.forecast(sl, s, SleepMath.at(d0, 600, z), z);
+        ok(p.napless && p.plan.size() == 1 && p.plan.get(0).night && Math.abs(p.plan.get(0).at - SleepMath.at(d0, 1215, z)) < 10 * SleepMath.MIN && Math.abs(p.plan.get(0).wake - SleepMath.at(d0.plusDays(1), 405, z)) < 25 * SleepMath.MIN, "ohne Schlaefchen nur die Nacht");
+        SleepMath.Forecast q = SleepMath.day(sl, s, d0.plusDays(3), SleepMath.at(d0, 600, z), z);
+        ok(q.plan.size() == 1 && q.plan.get(0).night, "auch kommende Tage");
+        sl.add(new SleepMath.Sleep(SleepMath.at(d0, 780, z), SleepMath.at(d0, 840, z)));
+        ok(!SleepMath.forecast(sl, s, SleepMath.at(d0, 860, z), z).napless, "ein Schlaefchen zaehlt wieder mit");
+        System.out.println("Fehler: " + f);
+    }
+}

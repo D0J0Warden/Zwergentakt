@@ -36,6 +36,11 @@ Android-App für den Babyalltag ab Android 8, ohne Werbung der App selbst. Paket
 - **Leicht- und Tiefschlaf**: Schätzung nach Alter und Schlafdauer (`Phases`), keine Messung, in den Einstellungen abschaltbar. Zykluslänge und Anteile: Louis u. a. 1997 (https://pubmed.ncbi.nlm.nih.gov/9381053/), unter 3 Monaten Grigg-Damberger 2016 (https://pmc.ncbi.nlm.nih.gov/articles/PMC4773630), ab 2 Jahren Lopp u. a. 2017 (https://pmc.ncbi.nlm.nih.gov/articles/PMC5584621). Der Beginn des Tiefschlafs im Zyklus ist eine eigene Annahme.
 - **Schlaf über Mitternacht**: Ein Tag endet mit der Nacht, nicht um 0 Uhr (`Stats.today`). Zeiten über Mitternacht stehen mit Datum.
 - **Sprachen** (`T`, `App`, `assets/lang`): Deutsch, Englisch, Französisch, Spanisch, Polnisch und Tschechisch, umstellbar in den Einstellungen. Der deutsche Text im Quelltext ist der Schlüssel. Gespeichert wird immer Deutsch, damit sich Handys mit verschiedenen Sprachen ein Profil teilen können. Die Übersetzungen sind maschinell entstanden und nicht von Muttersprachlern geprüft.
+- **Familienalltag** (`Thing`, `Life`, `LifePage`): Notfallkarte, tägliche Häkchen, Abpumpen mit Stoppuhr, Töpfchen mit Stickern, Bildkarten, Sanduhr (`KidActivity`), Wörter und Sprüche, Kita, Stundenplan mit Packliste, Hausaufgaben und Arbeiten, Aufgaben und Sterne, Taschengeld, Medienzeit. Alles ist Teil von Sicherung und gemeinsamem Profil. Dafür steht die gemeinsame Datei auf Version 5, Handys mit einer App vor 3.0 müssen aktualisiert werden.
+- **Anzeige nach Alter**: Orga und Heute zeigen, was zum Alter passt (`Life.AGES`, eigene Einteilung). Ganz unten im Reiter Orga lässt sich alles einblenden, die Suche unter Mehr findet immer alles.
+- **Ohne Schläfchen**: Steht in 14 Tagen kein Schläfchen im Verlauf, rechnet die App nur noch die Nacht nach der üblichen Uhrzeit. Das gilt ab zweieinhalb Jahren mit mindestens fünf eingetragenen Nächten, ab fünf Jahren sofort.
+- **Karte für erste Male** (`MilestoneCard`): Meilenstein als Bild mit Foto, Alter und Datum teilen.
+- **Aussehen**: dunkles Navy, runde Schrift (Nunito) und Flächen. `Look` ordnet Einträgen Emojis zu, das Babygesicht zeigt, ob das Kind schläft.
 - **Schriftgröße**: normal, groß oder sehr groß.
 - **Abendritual**: eigene Schritte zum Abhaken, abends auf „Heute“ (mit Stern).
 - **Nachtschlaf**: freiwillige Dauer, bestimmt zur Hälfte das errechnete Aufwachen am Morgen.
@@ -53,7 +58,7 @@ Android-App für den Babyalltag ab Android 8, ohne Werbung der App selbst. Paket
 Schlafdaten bleiben auf dem Handy, außer man exportiert oder teilt sie selbst.
 
 Bauen: `ANDROID_HOME=… KEYSTORE=… KEYSTORE_PASS=… ./build.sh`. Mit `BUNDLETOOL=…/bundletool.jar` entsteht zusätzlich das Bundle für Google Play, siehe `playstore/ANLEITUNG.md`. Für ein Update `CODE` in `build.sh` erhöhen und denselben Schlüssel verwenden.
-Rechentests: `test/V.java`, `S.java`, `Y.java`, `D.java`, `M.java`, `N.java`, `G.java`, `W.java`, `K.java`, `A.java`, `I.java`, `H.java`, `Q.java`, `R.java` und `L.java` (Sprachen) (org.json nötig), zusammen mit SleepMath, Synth, Stats, YouTube und YouTubeApi übersetzen.
+Rechentests: `test/V.java`, `S.java`, `Y.java`, `D.java`, `M.java`, `N.java`, `G.java`, `W.java`, `K.java`, `A.java`, `I.java`, `H.java`, `Q.java`, `R.java`, `Family.java` und `L.java` (Sprachen) (org.json nötig), zusammen mit SleepMath, Synth, Stats, YouTube und YouTubeApi übersetzen.
 
 ## Fremde Software
 

@@ -48,6 +48,6 @@ public class K {
     Stock bag=st(0,120,real-H,Stock.FRIDGE); bag.code=code; s1.stock.add(bag); s1.events.add(ev(Event.BOTTLE,real-H,150,"")); s1.save(); ok(new Store(c1).stock.get(0).code.equals(code),"gespeichert");
     ok(s2.merge(s1.share()),"abgeglichen"); ok(s2.stock.size()==1&&s2.unseen.size()==1,"Beutel und Neuigkeit angekommen "+s2.unseen); s2.stock.get(0).used=real; s2.stock.add(st(Stock.USE,2,real,0)); s2.save(); ok(s1.merge(s2.share())&&s1.stock.get(0).used==real&&s1.stock.size()==2&&s1.unseen.isEmpty(),"verbraucht auf beiden"); ok(!s2.merge(s1.share()),"Ruhe danach");
     ok(new Store(c2).unseen.size()==1,"Neuigkeit bleibt bis gesehen"); Store.check(s1.backup()); ok(new Store(c1).removed().isEmpty(),"nichts gelöscht"); String id=s1.stock.get(0).id; s1.stock.remove(0); s1.save(); ok(s1.removed().contains(id),"gelöscht gemerkt");
-    try{s1.merge(s2.share().replace("\"version\":4","\"version\":5"));ok(false,"neuere Version");}catch(org.json.JSONException x){ok(true,"neuere Version abgelehnt");}
+    try{s1.merge(s2.share().replace("\"version\":5","\"version\":6"));ok(false,"neuere Version");}catch(org.json.JSONException x){ok(true,"neuere Version abgelehnt");}
     System.out.println("Fehler: "+fails);
   }}

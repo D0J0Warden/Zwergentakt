@@ -1,0 +1,210 @@
+package app.zwergentakt;
+
+import java.time.Instant;
+import java.time.LocalDate;
+import java.time.ZoneId;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+/** Rechnet mit den allgemeinen Einträgen und weiß, was zu welchem Alter passt. Ohne Android-Klassen, damit es sich auf dem PC testen lässt. */
+final class Life {
+    /** So viele Tage merkt sich ein Häkchen. */
+    private static final int KEEP = 60;
+    /** Um diese Stunde erinnert die App am Tag davor. */
+    static final int EVENING = 17;
+
+    private Life() {}
+
+    static List<Thing> of(List<Thing> all, String kind) {
+        List<Thing> l = new ArrayList<>();
+        for (Thing t : all) if (t.kind.equals(kind)) l.add(t);
+        return l;
+    }
+
+    /** Ein Eintrag, den es je Kind nur einmal gibt. Die feste Kennung verhindert, dass zwei Handys ihn doppelt anlegen. */
+    static Thing single(Store s, String kind, String key) {
+        String id = kind + "-" + key;
+        for (Thing t : s.things) if (t.id.equals(id)) return t;
+        Thing t = new Thing();
+        t.kind = kind;
+        t.id = id;
+        t.by = s.me;
+        return t;
+    }
+
+    /** Legt den Eintrag ab. War ein Dialog offen, kann der Abgleich ihn inzwischen durch ein neues Objekt ersetzt haben. */
+    static void put(Store s, Thing t) {
+        for (int i = 0; i < s.things.size(); i++) {
+            Thing x = s.things.get(i);
+            if (x != t && (t.id.isEmpty() || !x.id.equals(t.id))) continue;
+            t.mod = Math.max(t.mod, x.mod);
+            s.things.set(i, t);
+            return;
+        }
+        s.things.add(t);
+    }
+
+    static List<String> lines(String s) {
+        List<String> l = new ArrayList<>();
+        for (String x : s.split("\n")) if (!x.trim().isEmpty()) l.add(x.trim());
+        return l;
+    }
+
+    static boolean done(Thing t, long day) {
+        return Arrays.asList(t.log.split(",")).contains(day + "");
+    }
+
+    /** Hakt den Tag an oder wieder ab. Ältere Tage fallen irgendwann weg. */
+    static void toggle(Thing t, long day) {
+        List<String> l = new ArrayList<>();
+        for (String x : t.log.split(",")) if (!x.isEmpty() && Long.parseLong(x) > day - KEEP) l.add(x);
+        if (!l.remove(day + "")) {
+            l.add(day + "");
+            t.count++;
+        } else {
+            t.count = Math.max(0, t.count - 1);
+        }
+        t.log = String.join(",", l);
+    }
+
+    /** Wie viele Tage in Folge, heute muss noch nicht erledigt sein. */
+    static int streak(Thing t, long today) {
+        long d = done(t, today) ? today : today - 1;
+        int n = 0;
+        while (n < KEEP && done(t, d - n)) n++;
+        return n;
+    }
+
+    /** Verdiente minus eingelöste Sterne. Entfernte Aufgaben zählen weiter mit. */
+    static int stars(List<Thing> all) {
+        double n = 0;
+        for (Thing t : all) n += t.kind.equals(Thing.CHORE) ? t.count * t.value : t.kind.equals(Thing.REWARD) ? -t.count * t.value : 0;
+        return (int) Math.round(n);
+    }
+
+    static long cents(List<Thing> all) {
+        long n = 0;
+        for (Thing t : all) if (t.kind.equals(Thing.MONEY)) n += t.count;
+        return n;
+    }
+
+    /** Medienzeit in Minuten zwischen zwei Tagen, beide zählen mit. */
+    static int media(List<Thing> all, long from, long to) {
+        int n = 0;
+        for (Thing t : all) if (t.kind.equals(Thing.MEDIA) && t.at >= from && t.at <= to) n += t.count;
+        return Math.max(0, n);
+    }
+
+    /** Beträge wie „2“, „2,50“ oder „1.5“ in Cent, -1 = unverständlich. */
+    static int money(String s) {
+        String x = s.trim().replace(',', '.').replaceAll("[^0-9.]", "");
+        if (!x.matches("\\d{1,5}(\\.\\d{0,2})?")) return -1;
+        return (int) Math.round(Double.parseDouble(x) * 100);
+    }
+
+    /** Offene Aufgaben, nach Tag. */
+    static List<Thing> open(List<Thing> all) {
+        List<Thing> l = new ArrayList<>();
+        for (Thing t : all) if (t.kind.equals(Thing.TASK) && t.count == 0) l.add(t);
+        l.sort((a, b) -> Long.compare(a.at, b.at));
+        return l;
+    }
+
+    /** Der Schließtag, der an diesem Tag gilt, oder null. */
+    static Thing closed(List<Thing> all, long day) {
+        for (Thing t : all) if (t.kind.equals(Thing.CLOSED) && day >= t.at && day < t.at + Math.max(1, t.count)) return t;
+        return null;
+    }
+
+    /** Der nächste Schultag nach day mit eingetragenen Stunden oder Packliste, höchstens eine Woche weit; -1 = keiner. */
+    static long nextSchool(List<Thing> all, long day) {
+        for (long d = day + 1; d <= day + 7; d++) {
+            Thing t = school(all, d);
+            if (t != null && !(t.text + t.log).trim().isEmpty()) return d;
+        }
+        return -1;
+    }
+
+    static Thing school(List<Thing> all, long day) {
+        int week = LocalDate.ofEpochDay(day).getDayOfWeek().getValue();
+        for (Thing t : all) if (t.kind.equals(Thing.SCHOOL) && t.state == week) return t;
+        return null;
+    }
+
+    // ---------------------------------------------------------------- Erinnerungen
+
+    /** Je Eintrag nur die nächste Erinnerung nach t. */
+    static List<Alarm> alarms(List<Thing> all, long t, ZoneId z) {
+        List<Alarm> out = new ArrayList<>();
+        long today = Instant.ofEpochMilli(t).atZone(z).toLocalDate().toEpochDay();
+        for (Thing x : all) {
+            switch (x.kind) {
+                case Thing.HABIT:
+                    if (x.state == 0) break;
+                    for (long d = today; d <= today + 1; d++) {
+                        if (done(x, d) || at(d, x.state, z) <= t) continue;
+                        out.add(alarm(at(d, x.state, z), T.t(x.title), T.t("Heute noch abhaken"), 28));
+                        break;
+                    }
+                    break;
+                case Thing.TASK:
+                    if (x.count != 0) break;
+                    for (int before : x.state == 1 ? new int[] {3, 1} : new int[] {1}) {
+                        if (at(x.at - before, EVENING, z) <= t) continue;
+                        out.add(alarm(at(x.at - before, EVENING, z), x.title, x.state == 0 ? T.t("Hausaufgabe bis morgen") : before == 1 ? T.t("Die Arbeit ist morgen") : T.t("Die Arbeit ist in {0} Tagen", before), 35));
+                        break;
+                    }
+                    break;
+                case Thing.CLOSED:
+                    if (at(x.at - 1, EVENING, z) > t) out.add(alarm(at(x.at - 1, EVENING, z), T.t("Morgen ist die Kita zu"), x.title, 33));
+                    break;
+                default:
+            }
+        }
+        return out;
+    }
+
+    private static Alarm alarm(long at, String title, String text, int open) {
+        Alarm a = new Alarm(at, title, text, false, "");
+        a.open = open;
+        return a;
+    }
+
+    private static long at(long day, int hour, ZoneId z) {
+        return LocalDate.ofEpochDay(day).atTime(hour, 0).atZone(z).toInstant().toEpochMilli();
+    }
+
+    // ---------------------------------------------------------------- Alter
+
+    /** Ab und bis zu welchem Alter in Monaten ein Punkt von allein erscheint. Was fehlt, passt immer. */
+    private static final Map<String, int[]> AGES = new HashMap<>();
+
+    static {
+        put(0, 18, "Abpumpen");
+        put(0, 24, "Flasche", "Stillen", "Trinken");
+        put(0, 36, "Baby weint", "Weinen", "Essen", "Beikost-Liste");
+        put(0, 48, "Windel", "Windel nass", "Windel voll");
+        put(0, 60, "Wachstumskurven", "Ablauf", "Stimmung");
+        put(0, 156, "Zahnkalender", "Babysitter-Ansicht");
+        put(6, 84, "Kita");
+        put(9, 84, "Wörter und Sprüche");
+        put(15, 60, "Töpfchen");
+        put(18, 120, "Bildkarten", "Sanduhr");
+        put(24, 999, "Medienzeit");
+        put(36, 999, "Aufgaben und Sterne");
+        put(48, 999, "Taschengeld");
+        put(60, 999, "Stundenplan", "Hausaufgaben und Arbeiten");
+    }
+
+    private static void put(int from, int to, String... names) {
+        for (String n : names) AGES.put(n, new int[] {from, to});
+    }
+
+    static boolean fits(String name, double months) {
+        int[] a = AGES.get(name);
+        return a == null || months >= a[0] && months < a[1];
+    }
+}

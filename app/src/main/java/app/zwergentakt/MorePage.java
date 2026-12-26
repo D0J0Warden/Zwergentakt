@@ -51,25 +51,33 @@ final class MorePage {
     private final class Group {
         final String name;
         final int kind;
-        final LinearLayout head = Ui.column(a), body = Ui.column(a);
+        final LinearLayout head = Ui.row(a), body = Ui.column(a);
         final TextView text = Ui.text(a, "", 14, Ui.DIM);
         final List<String> names = new ArrayList<>();
+        /** Nur bei OPEN. */
+        View title;
 
         Group(LinearLayout page, String name, int kind) {
             this.name = name;
             this.kind = kind;
             groups.add(this);
             if (kind == OPEN) {
-                page.addView(Ui.title(a, name));
+                title = Ui.title(a, name);
+                page.addView(title);
                 page.addView(body);
                 return;
             }
             head.setPadding(Ui.dp(a, 16), Ui.dp(a, 14), Ui.dp(a, 16), Ui.dp(a, 14));
             head.setBackground(Ui.box(a, Ui.RAISED, Ui.ROUND));
-            head.addView(Ui.text(a, name, 18, Ui.TEXT));
+            Look.lead(head, Look.badge(a, name, 44));
+            LinearLayout words = Ui.column(a);
+            TextView title = Ui.text(a, name, 18, Ui.TEXT);
+            title.setTypeface(Ui.STRONG);
+            words.addView(title);
             text.setMaxLines(1);
             text.setEllipsize(android.text.TextUtils.TruncateAt.END);
-            head.addView(text);
+            words.addView(text);
+            head.addView(words, Ui.share(a, 0));
             head.setOnClickListener(v -> {
                 if (!open.remove(name)) open.add(name);
                 filter();
@@ -91,6 +99,8 @@ final class MorePage {
 
     private final List<Group> groups = new ArrayList<>();
     private final List<Line> lines = new ArrayList<>();
+    /** Passt nicht zum Alter und steht deshalb nicht im Reiter Orga. */
+    private final List<String> hidden = new ArrayList<>();
     private final java.util.Set<String> open = new java.util.HashSet<>();
     private EditText search;
     private TextView starred, howto, none;
@@ -133,6 +143,10 @@ final class MorePage {
     private void entry(String name, String text, Runnable action) {
         boolean on = a.store.favorites.contains(name);
         Group g = groups.get(groups.size() - 1);
+        if (g.kind == OPEN && !on && !a.fits(name)) {
+            hidden.add(name);
+            return;
+        }
         LinearLayout row = Ui.starred(a, name, text, on, () -> {
             if (!a.store.favorites.remove(name)) a.store.favorites.add(name);
             a.store.save();
@@ -167,6 +181,7 @@ final class MorePage {
     /** Alles zum Organisieren. Die Suche unter „Mehr“ findet es ebenfalls. */
     private void orga(LinearLayout page, int kind) {
         new Group(page, "Termine und Gesundheit", kind);
+        entry("Notfallkarte", "Allergien, Medikamente, Krankenkasse und Kontakte zum Vorzeigen", () -> a.open(MainActivity.EMERGENCY));
         entry("Termine und U-Untersuchungen", "Mit Erinnerung oder Wecker", () -> a.open(MainActivity.CHECKUPS));
         entry("Impfkalender", "Empfehlungen der STIKO zum Abhaken", () -> a.open(MainActivity.VACCINES));
         entry("Zahnkalender", "Welcher Zahn wann kam", () -> a.open(MainActivity.TEETH));
@@ -175,12 +190,28 @@ final class MorePage {
         entry("Bericht für die Kinderarztpraxis", "Schlaf, Trinken, Fieber, Medikamente und Gewicht als PDF", a::saveReport);
 
         new Group(page, "Haushalt und Alltag", kind);
+        entry("Tägliche Häkchen", "Vitamin D, Baden und was sonst jeden Tag dran ist", () -> a.open(MainActivity.HABITS));
+        entry("Abpumpen", "Stoppuhr, danach geht die Menge in den Vorrat", () -> a.open(MainActivity.PUMP));
         entry("Vorrat und Inventar", "Windeln, Muttermilch und mehr, mit Verbrauch und Einkaufsliste", a::openStock);
         entry("Musik und Geräusche", "YouTube, eigene Musik und Rauschen, mit Timer", () -> a.open(MainActivity.MUSIC_PAGE));
         entry("Abendritual", Ritual.state(a), () -> a.open(MainActivity.RITUAL));
         entry("Zeitumstellung und Reise", "Bettzeit in kleinen Schritten verschieben", () -> a.open(MainActivity.SHIFT));
 
+        new Group(page, "Spielen und Lernen", kind);
+        entry("Töpfchen", "Mit Stickern für jeden Erfolg", () -> a.open(MainActivity.POTTY));
+        entry("Bildkarten", "Der Ablauf am Morgen und Abend in Bildern", () -> a.open(MainActivity.CARDS));
+        entry("Sanduhr", "Zeit zum Sehen, für „noch fünf Minuten spielen“", () -> a.open(MainActivity.SAND));
+        entry("Wörter und Sprüche", "Erste Wörter und lustige Sätze mit Datum", () -> a.open(MainActivity.WORDS));
+
+        new Group(page, "Schule und Taschengeld", kind);
+        entry("Stundenplan", "Mit Packliste für den nächsten Tag", () -> a.open(MainActivity.SCHOOL));
+        entry("Hausaufgaben und Arbeiten", "Mit Erinnerung am Tag davor", () -> a.open(MainActivity.TASKS));
+        entry("Aufgaben und Sterne", "Mithelfen und Belohnungen sammeln", () -> a.open(MainActivity.CHORES));
+        entry("Taschengeld", "Bekommen, ausgegeben und was übrig ist", () -> a.open(MainActivity.MONEY));
+        entry("Medienzeit", "Fernsehen, Tablet und Spiele am Tag", () -> a.open(MainActivity.MEDIA));
+
         new Group(page, "Familie und Betreuung", kind);
+        entry("Kita", "Mitbringliste, Schließtage und wer abholen darf", () -> a.open(MainActivity.DAYCARE));
         entry("Nachtdienst", a.store.duty.on() ? DutyPage.tonight(a.store, a.zone) : "Planen, wer nachts aufsteht", () -> a.open(MainActivity.DUTY));
         entry("Übergabe", "Was in den letzten Stunden war, für den anderen Elternteil", () -> a.open(MainActivity.HANDOVER));
         entry("Babysitter-Ansicht", "Schlafplan, Nummern und Hinweise auf einer Seite", () -> a.open(MainActivity.SITTER));
@@ -192,12 +223,21 @@ final class MorePage {
         clear();
         page.addView(Ui.head(a, T.t("Organisatorisches"), 26));
         orga(page, OPEN);
+        for (Group g : groups) if (g.names.isEmpty()) g.title.setVisibility(View.GONE);
+        if (hidden.isEmpty() && !a.store.allAges) return;
+        page.addView(Ui.text(a, hidden.isEmpty() ? T.t("Du siehst alles, unabhängig vom Alter.") : T.t("Passt gerade nicht zum Alter: {0}", String.join(", ", T.all(hidden.toArray(new String[0])))), 14, Ui.DIM), Ui.full(a, 20));
+        page.addView(Ui.button(a, hidden.isEmpty() ? T.t("Nur Passendes anzeigen") : T.t("Alles anzeigen"), false, v -> {
+            a.store.allAges = !a.store.allAges;
+            a.store.save();
+            a.render();
+        }), Ui.full(a, 8));
     }
 
     private void clear() {
         favorites.clear();
         groups.clear();
         lines.clear();
+        hidden.clear();
     }
 
     void draw(LinearLayout page) {

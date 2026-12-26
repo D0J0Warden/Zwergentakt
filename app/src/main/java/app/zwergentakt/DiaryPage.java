@@ -32,10 +32,13 @@ final class DiaryPage {
             LinearLayout row = Ui.row(a);
             for (int j = i; j < i + 2; j++) {
                 int type = QUICK[j];
-                row.addView(a.quickButton(type == Event.SICK ? T.t("Krankheit, Fieber") : a.store.simple && type == Event.BOTTLE ? T.t("Trinken") : a.store.simple && type == Event.FOOD ? T.t("Essen") : Event.NAMES[type], type, () -> {
+                String words = T.t(type == Event.SICK ? T.t("Krankheit, Fieber") : a.store.simple && type == Event.BOTTLE ? T.t("Trinken") : a.store.simple && type == Event.FOOD ? T.t("Essen") : Event.NAMES[type]);
+                TextView b = a.quickButton(Look.mark(Event.NAMES[type]) + words, type, () -> {
                     if (a.store.simple && type != Event.SICK && type != Event.NOTE) a.logged(Quick.plain(a.store, type));
                     else edit(type, null);
-                }), Ui.share(a, j == i ? 0 : 8));
+                });
+                b.setContentDescription(words);
+                row.addView(b, Ui.share(a, j == i ? 0 : 8));
             }
             page.addView(row, Ui.full(a, i == 0 ? 14 : 8));
         }
@@ -97,6 +100,7 @@ final class DiaryPage {
         LinearLayout row = Ui.row(a);
         row.setPadding(Ui.dp(a, 16), Ui.dp(a, 14), Ui.dp(a, 16), Ui.dp(a, 14));
         row.setBackground(Ui.box(a, Ui.SURFACE, Ui.ROUND));
+        Look.lead(row, Look.badge(a, e));
         LinearLayout text = Ui.column(a);
         text.addView(Ui.text(a, (e.type == Event.SICK ? "" : Ui.clock(e.at) + "  ") + e.name() + (e.type == Event.SICK ? ", " + SickForm.span(e, a.zone) : ""), 16, e.type == Event.SICK ? Ui.ACCENT : Ui.TEXT));
         String detail = e.detail();

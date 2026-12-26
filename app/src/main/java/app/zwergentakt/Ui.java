@@ -25,8 +25,9 @@ final class Ui {
     static final int BG = 0xFF0D1932, SURFACE = 0xFF182647, RAISED = 0xFF273861, TEXT = 0xFFEEF2FA,
             DIM = 0xFFA7B4CF, ACCENT = 0xFFFF9B7A, ON_ACCENT = 0xFF2B120A, SLEEP = 0xFF1FA890, LIGHT_SLEEP = 0xFF9BDDD0, NAP = 0xFFD9713F;
     /** Eckenradius für alle Flächen. */
-    static final int ROUND = 10;
-    static final Typeface HEAD = Typeface.create(Typeface.SERIF, Typeface.NORMAL);
+    static final int ROUND = 18;
+    /** Rundliche Schrift Nunito für Text, Knöpfe und Überschriften. Bis zum Laden gilt die Schrift des Handys. */
+    static Typeface BODY = Typeface.DEFAULT, STRONG = Typeface.DEFAULT_BOLD, HEAD = Typeface.DEFAULT_BOLD;
     private static final DateTimeFormatter CLOCK = DateTimeFormatter.ofPattern("HH:mm");
 
     interface IntCallback {
@@ -34,6 +35,12 @@ final class Ui {
     }
 
     private Ui() {}
+
+    static void fonts(Context c) {
+        BODY = Typeface.createFromAsset(c.getAssets(), "fonts/nunito-body.ttf");
+        STRONG = Typeface.createFromAsset(c.getAssets(), "fonts/nunito-strong.ttf");
+        HEAD = Typeface.createFromAsset(c.getAssets(), "fonts/nunito-head.ttf");
+    }
 
     static int dp(Context c, float v) {
         return Math.round(v * c.getResources().getDisplayMetrics().density);
@@ -118,6 +125,7 @@ final class Ui {
         v.setText(T.t(s));
         v.setTextSize(size);
         v.setTextColor(color);
+        v.setTypeface(BODY);
         return v;
     }
 
@@ -138,11 +146,11 @@ final class Ui {
 
     static TextView button(Context c, String s, boolean primary, View.OnClickListener l) {
         TextView v = text(c, s, primary ? 18 : 15, primary ? ON_ACCENT : TEXT);
-        v.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        v.setTypeface(STRONG);
         v.setGravity(Gravity.CENTER);
         v.setMinHeight(dp(c, primary ? 64 : 48));
         v.setPadding(dp(c, 16), dp(c, 8), dp(c, 16), dp(c, 8));
-        v.setBackground(box(c, primary ? ACCENT : RAISED, ROUND));
+        v.setBackground(box(c, primary ? ACCENT : RAISED, primary ? 28 : ROUND));
         v.setOnClickListener(l);
         return v;
     }
@@ -151,8 +159,13 @@ final class Ui {
     static LinearLayout starred(Context c, String name, String text, boolean on, Runnable star, Runnable action) {
         LinearLayout row = row(c), box = column(c);
         row.setBackground(box(c, SURFACE, ROUND));
-        box.setPadding(dp(c, 16), dp(c, 13), 0, dp(c, 13));
-        box.addView(text(c, name, 16, TEXT));
+        View badge = Look.badge(c, name, 40);
+        row.setPadding(dp(c, badge == null ? 16 : 12), 0, 0, 0);
+        Look.lead(row, badge);
+        box.setPadding(0, dp(c, 13), 0, dp(c, 13));
+        TextView title = text(c, name, 16, TEXT);
+        title.setTypeface(STRONG);
+        box.addView(title);
         if (!text.isEmpty()) box.addView(text(c, text, 14, DIM));
         row.addView(box, share(c, 0));
         ImageView i = icon(c, on ? R.drawable.ic_star : R.drawable.ic_star_empty, on ? T.t("{0} aus den Favoriten nehmen", name) : T.t("{0} zu den Favoriten", name), star);

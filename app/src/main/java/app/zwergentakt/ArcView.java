@@ -108,9 +108,9 @@ public class ArcView extends View {
         }
         paint.setTextAlign(Paint.Align.CENTER);
         if (start != 0) times(c, cx, cy, r, d, sp);
-        label(c, small, cx, cy - r * 0.44f, 16 * sp, Ui.DIM, 2 * (float) Math.sqrt(Math.max(1, (r - 34 * d) * (r - 34 * d) - r * r * 0.25f)) - 8 * d, Typeface.DEFAULT);
+        label(c, small, cx, cy - r * 0.44f, 16 * sp, Ui.DIM, 2 * (float) Math.sqrt(Math.max(1, (r - 34 * d) * (r - 34 * d) - r * r * 0.25f)) - 8 * d, Ui.BODY);
         label(c, big, cx, cy - r * 0.09f, 46 * sp, Ui.TEXT, r * 1.4f, Ui.HEAD);
-        label(c, below, cx, cy + 44 * d, 17 * sp, Ui.ACCENT, getWidth(), Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        label(c, below, cx, cy + 44 * d, 17 * sp, Ui.ACCENT, getWidth(), Ui.STRONG);
     }
 
     /** Ein Strich je Viertelstunde, lang und farbig heißt Schlaf. */
@@ -131,7 +131,7 @@ public class ArcView extends View {
     private void times(Canvas c, float cx, float cy, float r, float d, float sp) {
         taken.clear();
         paint.setTextSize(13 * sp);
-        paint.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        paint.setTypeface(Ui.STRONG);
         // Der Beginn steht unter dem linken Fuß, dort stört er keine andere Zeit.
         paint.setColor(Ui.DIM);
         c.drawText(Ui.clock(start), cx - r + 9 * d, cy + 20 * d, paint);
@@ -140,7 +140,7 @@ public class ArcView extends View {
             time(c, start + (long) (windowTo * total), windowTo, Ui.ACCENT, cx, cy, r, d, sp);
         }
         if (spans == null) time(c, now, progress, Ui.TEXT, cx, cy, r, d, sp);
-        paint.setTypeface(Typeface.DEFAULT);
+        paint.setTypeface(Ui.BODY);
         int step = total <= 150 * SleepMath.MIN ? 30 : total <= 6 * 60 * SleepMath.MIN ? 60 : spans == null ? 120 : 180;
         ZonedDateTime t = Instant.ofEpochMilli(start).atZone(ZoneId.systemDefault()).truncatedTo(ChronoUnit.HOURS);
         while (true) {

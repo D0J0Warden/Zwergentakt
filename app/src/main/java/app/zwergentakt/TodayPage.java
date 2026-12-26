@@ -121,7 +121,7 @@ final class TodayPage {
         LinearLayout box = box();
         for (SleepMath.Sleep x : own) {
             boolean night = SleepMath.isNight(x.start, s, z);
-            LinearLayout row = line(box, night ? T.t("Nachtschlaf") : T.t("Schläfchen"), Ui.span((x.end == 0 ? now : x.end) - x.start), x.end == 0 ? T.t("{0} bis jetzt", Ui.since(x.start)) : Ui.range(x.start, x.end), night);
+            LinearLayout row = line(box, night ? "Nacht" : "Schläfchen", night ? T.t("Nachtschlaf") : T.t("Schläfchen"), Ui.span((x.end == 0 ? now : x.end) - x.start), x.end == 0 ? T.t("{0} bis jetzt", Ui.since(x.start)) : Ui.range(x.start, x.end), night);
             row.setOnClickListener(v -> a.editSleep(x));
         }
         if (!own.isEmpty()) {
@@ -147,7 +147,7 @@ final class TodayPage {
         long ten = 10 * SleepMath.MIN;
         arc(page, day, z, spans).show(T.t("Berechnet, etwa"), Ui.span(Math.round(sum / (double) ten) * ten), naps(count) + (bed == 0 ? "" : T.t(", Nacht ab etwa {0}", Ui.clock(bed))));
         LinearLayout box = box();
-        line(box, T.t("Aufwachen"), "", T.t("gegen {0}", Ui.clock(f.wakeAt)), false);
+        line(box, "Aufwachen", T.t("Aufwachen"), "", T.t("gegen {0}", Ui.clock(f.wakeAt)), false);
         plan(box, f);
         page.addView(box, Ui.full(a, 8));
         wish(page);
@@ -165,9 +165,10 @@ final class TodayPage {
         return box;
     }
 
-    private LinearLayout line(LinearLayout box, String name, String below, String time, boolean night) {
+    private LinearLayout line(LinearLayout box, String picture, String name, String below, String time, boolean night) {
         LinearLayout row = Ui.row(a), text = Ui.column(a);
         row.setPadding(0, Ui.dp(a, 8), 0, Ui.dp(a, 8));
+        Look.lead(row, Look.badge(a, picture, 36));
         text.addView(Ui.text(a, name, 16, night ? Ui.ACCENT : Ui.TEXT));
         if (!below.isEmpty()) text.addView(Ui.text(a, below, 14, Ui.DIM));
         row.addView(text, Ui.share(a, 0));
@@ -178,7 +179,7 @@ final class TodayPage {
 
     private void plan(LinearLayout box, SleepMath.Forecast f) {
         for (SleepMath.Step s : f.plan) {
-            line(box, s.night ? T.t("Nacht") : T.t("Schläfchen"), T.t("Nach {0} Wachzeit, schläft bis etwa {1}", Ui.span(s.awake), Ui.clock(s.wake)), T.t("{0} bis {1}", Ui.clock(s.from), Ui.clock(s.to)), s.night);
+            line(box, s.night ? "Nacht" : "Schläfchen", s.night ? T.t("Nacht") : T.t("Schläfchen"), T.t("Nach {0} Wachzeit, schläft bis etwa {1}", Ui.span(s.awake), Ui.clock(s.wake)), T.t("{0} bis {1}", Ui.clock(s.from), Ui.clock(s.to)), s.night);
         }
     }
 
@@ -201,6 +202,10 @@ final class TodayPage {
         if (!store.sleeps.isEmpty()) total(page, f, now);
 
         List<Entry> entries = entries(page, f, now);
+        int before = entries.size();
+        entries.removeIf(e -> !a.fits(e.name));
+        boolean fewer = entries.size() < before;
+        habits(page);
         LinearLayout row = null;
         for (Entry e : entries) {
             if (e.button == null || !store.home.contains(e.name) || e.name.equals("Stillen") && store.nurseStart != 0) continue;
@@ -209,7 +214,9 @@ final class TodayPage {
                 row = Ui.row(a);
                 page.addView(row, Ui.full(a, 8));
             }
-            TextView b = e.type >= 0 ? a.quickButton(e.button, e.type, e.action) : Ui.button(a, e.button, false, v -> e.action.run());
+            String words = T.t(e.button);
+            TextView b = e.type >= 0 ? a.quickButton(Look.mark(e.name) + words, e.type, e.action) : Ui.button(a, Look.mark(e.name) + words, false, v -> e.action.run());
+            b.setContentDescription(words);
             b.setMinHeight(Ui.dp(a, 56));
             row.addView(b, Ui.share(a, left ? 0 : 8));
         }
@@ -221,12 +228,33 @@ final class TodayPage {
             for (Entry e : entries) {
                 page.addView(Ui.starred(a, e.name, e.text, store.home.contains(e.name), () -> star(e.name), e.action), Ui.full(a, 6));
             }
+            if (fewer) page.addView(Ui.text(a, T.t("Was nicht zum Alter passt, ist ausgeblendet. Ganz unten im Reiter Orga lässt sich alles einblenden."), 14, Ui.DIM), Ui.full(a, 12));
             page.addView(Ui.text(a, T.t("Alle Zeiten sind Richtwerte und kein medizinischer Rat. Gähnen, Augenreiben oder ins Leere schauen zählen mehr als die Uhr."), 14, Ui.DIM), Ui.full(a, 12));
         }
         page.addView(Ui.button(a, all ? T.t("Weniger anzeigen") : T.t("Alle Punkte und Sterne"), false, v -> {
             all = !all;
             a.render();
         }), Ui.full(a, 16));
+    }
+
+    /** Was heute noch abzuhaken ist, ein Tipp genügt. */
+    private void habits(LinearLayout page) {
+        LinearLayout row = null;
+        for (Thing t : a.life.openHabits()) {
+            boolean left = row == null || row.getChildCount() == 2;
+            if (left) {
+                row = Ui.row(a);
+                page.addView(row, Ui.full(a, 8));
+            }
+            TextView b = Ui.button(a, "○  " + T.t(t.title), false, v -> a.life.toggle(t));
+            b.setContentDescription(T.t(t.title) + T.t(", offen"));
+            row.addView(b, Ui.share(a, left ? 0 : 8));
+        }
+    }
+
+    /** Öffnet eine Seite aus dem Reiter Orga. */
+    private Entry page(String name, String text, int tab) {
+        return new Entry(name, text, name, -1, () -> a.open(tab), null);
     }
 
     /** Gesamtschlaf der letzten 24 Stunden, ein Tipp zeigt die Empfehlung und die Grundlage der Rechnung. */
@@ -290,6 +318,14 @@ final class TodayPage {
         l.add(new Entry("Licht", "Nachtlicht und LED mit Timer", "Licht", -1, () -> a.startActivity(new Intent(a, LightActivity.class)), null));
         l.add(new Entry("Nachtmodus", "Fast schwarz, mit bis zu fünf großen Feldern", "Nachtmodus", -1, () -> a.startActivity(new Intent(a, NightActivity.class)), null));
 
+        l.add(page("Abpumpen", "Mit Stoppuhr", MainActivity.PUMP));
+        l.add(page("Töpfchen", "Mit Stickern für jeden Erfolg", MainActivity.POTTY));
+        l.add(page("Bildkarten", "Der Ablauf am Morgen und Abend in Bildern", MainActivity.CARDS));
+        l.add(page("Sanduhr", "Zeit zum Sehen, für „noch fünf Minuten spielen“", MainActivity.SAND));
+        l.add(page("Stundenplan", "Mit Packliste für den nächsten Tag", MainActivity.SCHOOL));
+        l.add(page("Aufgaben und Sterne", "Mithelfen und Belohnungen sammeln", MainActivity.CHORES));
+        l.add(page("Medienzeit", "Fernsehen, Tablet und Spiele am Tag", MainActivity.MEDIA));
+
         // Bis zum nächsten Schlaf lässt sich die Stimmung hier antippen; älter geht über das Tagebuch.
         l.add(new Entry("Stimmung", "Vier Gesichter zum Antippen nach dem Aufwachen", null, -1, () -> star("Stimmung"), () -> {
             if (last == null || last.end == 0 || now - last.end >= 4 * 60 * SleepMath.MIN) return;
@@ -335,6 +371,7 @@ final class TodayPage {
     private String basis(SleepMath.Forecast f, SleepMath.Sleep last, long now, ZoneId z) {
         Store store = a.store;
         int[] need = SleepMath.dailySleep(SleepMath.age(store.settings, now, z));
+        if (f.napless) return T.t("Empfohlen sind {0} bis {1} Stunden.", need[0], need[1]) + "\n\n" + T.t("Ohne Schläfchen am Tag rechnet die App nur noch die Nacht, nach der Uhrzeit, zu der dein Kind sonst einschläft.");
         String s = T.t("Empfohlen sind {0} bis {1} Stunden, Schläfchen eingerechnet.\n\nÜbliche Wachzeit in diesem Alter: {2} bis {3}. Gerechnet wird mit {4}{5}", need[0], need[1], Ui.span(f.min * SleepMath.MIN), Ui.span(f.max * SleepMath.MIN), Ui.span(f.typical * SleepMath.MIN), f.samples > 0 ? T.t(", angepasst an {0} eigene Wachzeiten.", f.samples) : T.t(". Nach einigen Einträgen passt sich der Wert an dein Baby an."))
                 + "\n\n" + T.t("Die Wachzeit ist nur ein Richtwert, auch nach der Nacht. Die App rechnet mit, wie lange dein Baby zuletzt geschlafen hat und um welche Uhrzeit es sonst einschläft. Achte immer auch auf Zeichen von Müdigkeit.");
         if (!store.asleep()) return s;
@@ -357,6 +394,10 @@ final class TodayPage {
         String other = Sync.versions(a);
         if (!other.isEmpty()) hint(texts, actions, T.t("Verschiedene App-Versionen"), other, a::family);
         hint(texts, actions, T.t("Neu vom anderen Elternteil"), a.keep.news(), () -> a.open(MainActivity.HANDOVER));
+        hint(texts, actions, T.t("Hausaufgaben und Arbeiten"), a.life.tasksDue(), () -> a.open(MainActivity.TASKS));
+        hint(texts, actions, T.t("Stundenplan"), a.life.schoolBag(), () -> a.open(MainActivity.SCHOOL));
+        hint(texts, actions, T.t("Kita"), a.life.daycareSoon(), () -> a.open(MainActivity.DAYCARE));
+        hint(texts, actions, T.t("Taschengeld"), a.life.allowanceDue(), () -> a.open(MainActivity.MONEY));
         hint(texts, actions, T.t("Nächster Termin"), a.more.nextAppointment(), () -> a.open(MainActivity.CHECKUPS));
         hint(texts, actions, T.t("U-Untersuchung"), a.more.checkupDue(), () -> a.open(MainActivity.CHECKUPS));
         hint(texts, actions, T.t("Impfungen"), a.care.vaccineDue(), () -> a.open(MainActivity.VACCINES));
