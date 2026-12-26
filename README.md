@@ -1,6 +1,6 @@
 # Zwergentakt
 
-Android-App für den Babyalltag ab Android 8, ohne Werbung der App selbst. Bis Version 1.18 hieß sie Schlummerzeit; Paketname, NFC-Adresse und Dateikennungen heißen weiter so, damit Updates, Sticker und Sicherungen funktionieren.
+Android-App für den Babyalltag ab Android 8, ohne Werbung der App selbst. Bis Version 1.18 hieß sie Schlummerzeit; Paketname und Dateikennungen heißen intern weiter so, damit Updates ohne Neuinstallation, Sicherungen und gemeinsame Profile funktionieren. Vor Version 1.20 beschriebene NFC-Sticker werden weiter erkannt.
 
 - **Schlaf**: Einschlafen und Aufwachen antippen, die App schätzt das nächste Schlaffenster und die Bettzeit. Grundlage sind Wachzeiten nach Alter ([Cleveland Clinic](https://health.clevelandclinic.org/wake-windows-by-age), ab 12 Monaten fortgeschrieben), angepasst an eigene Einträge. Erinnerung vor dem Fenster.
 - **Aufwachzeit**: geschätzt aus eigenen Schläfchen zur gleichen Tageszeit und den letzten Morgen (Median, 14 Tage), mit üblicher Abweichung. Ab vier Einträgen, vorher ein Richtwert.
@@ -11,7 +11,7 @@ Android-App für den Babyalltag ab Android 8, ohne Werbung der App selbst. Bis V
 - **YouTube-Konto** (optional): liest eigene Playlists über die YouTube Data API, mit eigener OAuth-Client-ID vom Typ „TV und Geräte mit begrenzter Eingabe“.
 - **Kreativ-Tonie**: speichert Geräusche als M4A zum Hochladen in der mytonies-App. Eine offizielle Tonie-Schnittstelle für fremde Apps wurde nicht gefunden.
 - **Eigene Musik**: Musikdateien vom Handy, laufen mit Timer auch bei dunklem Bildschirm.
-- **NFC-Sticker**: beschreibt leere Sticker mit `schlummerzeit://tag/<id>`. Auflegen startet Musik, Schlaf oder Licht auf dem Handy, nochmal auflegen beendet es. Die Toniebox selbst erkennt ein Handy nicht als Figur.
+- **NFC-Sticker**: beschreibt leere Sticker mit `zwergentakt://tag/<id>`. Auflegen startet Musik, Schlaf oder Licht auf dem Handy, nochmal auflegen beendet es. Die Toniebox selbst erkennt ein Handy nicht als Figur.
 - **Tagebuch**: Mahlzeiten, Windeln, Krankheit, Temperatur, Medikamente, Notizen. An Kranktagen werden Wachzeiten mit 0,85 gerechnet (eigene Schätzung) und nicht zum Lernen benutzt.
 - **Stimmung**: nach dem Aufwachen eines von vier Emojis antippen, ausgewertet in der Statistik.
 - **Gemeinsames Profil**: mehrere Handys gleichen Schlaf, Tagebuch, Termine und Angaben zum Kind über eine geteilte Datei ab (zum Beispiel in Google Drive). Die neuere Änderung gewinnt, überlappender Schlaf wird zusammengefasst. Kein eigener Server.

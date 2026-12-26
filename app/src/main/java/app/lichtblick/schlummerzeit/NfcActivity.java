@@ -19,7 +19,9 @@ import java.io.IOException;
  * zufällige Kennung; was sie auslöst, weiß allein dieses Handy.
  */
 public class NfcActivity extends Activity {
-    static final String PREFIX = "schlummerzeit://tag/";
+    private static final String PREFIX = "zwergentakt://tag/";
+    /** Steht auf Stickern, die bis Version 1.19 beschrieben wurden. Muss lesbar bleiben. */
+    private static final String OLD_PREFIX = "schlummerzeit://tag/";
 
     @Override
     protected void onCreate(Bundle state) {
@@ -32,7 +34,8 @@ public class NfcActivity extends Activity {
 
     private static String run(Activity a, String uri) {
         Store s = new Store(a);
-        String action = uri.startsWith(PREFIX) ? s.tags.get(uri.substring(PREFIX.length())) : null;
+        String prefix = uri.startsWith(OLD_PREFIX) ? OLD_PREFIX : PREFIX;
+        String action = uri.startsWith(prefix) ? s.tags.get(uri.substring(prefix.length())) : null;
         return action == null ? T.t("Dieser Sticker ist auf diesem Handy nicht eingerichtet.") : act(a, s, action);
     }
 
