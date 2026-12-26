@@ -20,10 +20,12 @@ final class Store {
         String ids = "";
         /** Adresse einer Musikdatei auf dem Handy; sonst leer. */
         String file = "";
+        /** Link zu Spotify oder Amazon Music; sonst leer. */
+        String link = "";
 
         /** Kennung, die über Neustarts gleich bleibt, etwa für NFC-Sticker. */
         String key() {
-            return file.isEmpty() ? video + "/" + list : file;
+            return !link.isEmpty() ? link : file.isEmpty() ? video + "/" + list : file;
         }
     }
 
@@ -206,6 +208,8 @@ final class Store {
             if (!(v.video + v.list + v.ids).matches("[A-Za-z0-9_,-]*")) throw new JSONException("Video");
             v.file = o.optString("file", "");
             if (!v.file.isEmpty() && !v.file.startsWith("content://")) throw new JSONException("Datei");
+            v.link = o.optString("link", "");
+            if (!v.link.isEmpty() && !v.link.equals(MusicLink.parse(v.link))) throw new JSONException("Link");
             newVideos.add(v);
         }
         name(newSleeps, "s");
@@ -488,7 +492,7 @@ final class Store {
     private JSONArray videosJson() throws JSONException {
         JSONArray v = new JSONArray();
         for (Video x : videos) {
-            v.put(new JSONObject().put("title", x.title).put("video", x.video).put("list", x.list).put("ids", x.ids).put("file", x.file));
+            v.put(new JSONObject().put("title", x.title).put("video", x.video).put("list", x.list).put("ids", x.ids).put("file", x.file).put("link", x.link));
         }
         return v;
     }

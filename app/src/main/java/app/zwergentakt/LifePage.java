@@ -248,29 +248,73 @@ final class LifePage {
         List<Thing> list = of(Thing.HABIT);
         for (Thing t : list) {
             int n = Life.streak(t, today());
-            tick(page, T.t(t.title), (n > 1 ? T.t("{0} Tage in Folge", n) : "") + (t.state > 0 ? (n > 1 ? ", " : "") + T.t("Erinnerung um {0} Uhr", t.state) : ""), Life.done(t, today()), () -> toggle(t), () -> habit(t));
+            tick(page, T.t(t.title), (n > 1 ? T.t("{0} Tage in Folge", n) : "") + (Life.times(t).isEmpty() ? "" : (n > 1 ? ", " : "") + T.t("Erinnerung um {0} Uhr", clocks(t))), Life.done(t, today()), () -> toggle(t), () -> habit(t));
         }
         suggest(page, HABITS, list, s -> add(make(Thing.HABIT, s)), () -> habit(null));
         hint(page, T.t("Ob und wie viel Vitamin D dein Kind braucht, sagt dir die Kinderarztpraxis."));
     }
 
+    private static String clocks(Thing t) {
+        List<String> l = new ArrayList<>();
+        for (int m : Life.times(t)) l.add(Ui.clockOf(m));
+        return String.join(", ", l);
+    }
+
     private void habit(Thing old) {
-        int[] hours = {0, 8, 12, 18}, hour = {old == null ? 0 : old.state};
-        LinearLayout box = form();
+        java.util.TreeSet<Integer> times = new java.util.TreeSet<>();
+        if (old != null) times.addAll(Life.times(old));
+        LinearLayout box = form(), list = Ui.column(a);
         EditText name = a.field(T.t("Was ist jeden Tag dran?"), old == null ? "" : T.t(old.title));
         box.addView(name);
         box.addView(Ui.text(a, T.t("Erinnern, wenn es noch offen ist"), 14, Ui.DIM), Ui.full(a, 12));
-        box.addView(Ui.choice(a, new String[] {T.t("Nie"), T.t("8 Uhr"), T.t("12 Uhr"), T.t("18 Uhr")}, DiaryPage.index(hours, hour[0]), i -> hour[0] = hours[i]), Ui.full(a, 6));
+        box.addView(list);
+        Runnable[] show = new Runnable[1];
+        show[0] = () -> {
+            list.removeAllViews();
+            for (int m : times) {
+                LinearLayout row = Ui.row(a);
+                row.addView(Ui.button(a, T.t("{0} Uhr", Ui.clockOf(m)), false, v -> clock(m, x -> {
+                    times.remove(m);
+                    times.add(x);
+                    show[0].run();
+                })), Ui.share(a, 0));
+                TextView off = Ui.button(a, T.t("Entfernen"), false, v -> {
+                    times.remove(m);
+                    show[0].run();
+                });
+                off.setTextColor(Ui.DIM);
+                off.setBackground(null);
+                row.addView(off);
+                list.addView(row, Ui.full(a, 6));
+            }
+            if (times.isEmpty()) {
+                int[] hours = {8, 12, 18};
+                list.addView(Ui.choice(a, new String[] {T.t("8 Uhr"), T.t("12 Uhr"), T.t("18 Uhr")}, -1, i -> {
+                    times.add(hours[i] * 60);
+                    show[0].run();
+                }), Ui.full(a, 6));
+            }
+            if (times.size() < 5) list.addView(Ui.button(a, times.isEmpty() ? T.t("Eigene Uhrzeit") : T.t("Weitere Uhrzeit"), false, v -> clock(times.isEmpty() ? 18 * 60 : times.last(), x -> {
+                times.add(x);
+                show[0].run();
+            })), Ui.full(a, 6));
+        };
+        show[0].run();
         show(T.t("Tägliche Häkchen"), box, () -> {
             if (get(name).isEmpty()) return;
             Thing t = old == null ? make(Thing.HABIT, "") : old;
             // Ein unveränderter Vorschlag bleibt übersetzbar.
             if (old == null || !get(name).equals(T.t(old.title))) t.title = get(name);
-            t.state = hour[0];
+            Life.times(t, times);
             Life.put(a.store, t);
             a.changed();
-            if (hour[0] > 0) a.askNotifications();
+            if (!times.isEmpty()) a.askNotifications();
         }, old == null ? null : () -> remove(old, T.t(old.title)));
+    }
+
+    /** Fragt eine Uhrzeit in Minuten seit Mitternacht ab. */
+    private void clock(int minutes, java.util.function.IntConsumer done) {
+        new android.app.TimePickerDialog(a, (v, h, m) -> done.accept(h * 60 + m), minutes / 60, minutes % 60, true).show();
     }
 
     // ---------------------------------------------------------------- Abpumpen

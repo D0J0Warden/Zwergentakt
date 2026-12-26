@@ -44,7 +44,7 @@ final class CatchUpPage {
         int start = settings().morning + wake;
         if (!list.isEmpty() && list.get(list.size() - 1).end != 0) {
             SleepMath.Sleep l = list.get(list.size() - 1);
-            if (!SleepMath.isNight(l.start, settings(), a.zone)) start = SleepMath.minuteOfDay(l.end, a.zone) + wake;
+            if (!SleepMath.isNight(l, settings(), a.zone)) start = SleepMath.minuteOfDay(l.end, a.zone) + wake;
         }
         start = start / 5 * 5;
         if (start >= settings().bed - 60) {

@@ -34,13 +34,26 @@ public class PlayerActivity extends Activity {
 
     /** Spielt hier mit Timer oder, wenn so eingestellt, in der YouTube-App. Unser Timer pausiert sie danach. */
     static void play(Activity a, Store.Video v, Store s) {
+        if (!v.link.isEmpty()) {
+            timer(a, s);
+            Intent open = new Intent(Intent.ACTION_VIEW, Uri.parse(v.link));
+            try {
+                a.startActivity(new Intent(open).setPackage(MusicLink.app(v.link)));
+            } catch (android.content.ActivityNotFoundException e) {
+                try {
+                    a.startActivity(open);
+                } catch (android.content.ActivityNotFoundException none) {
+                    android.widget.Toast.makeText(a, T.t("Diese App ist nicht installiert."), android.widget.Toast.LENGTH_LONG).show();
+                }
+            }
+            return;
+        }
         // Private Playlists aus dem eigenen Konto kennt nur der Link zur Playlist.
         if (!s.youTubeApp || v.video.isEmpty() && v.list.isEmpty()) {
             a.startActivity(intent(a, v));
             return;
         }
-        if (s.timerMinutes > 0) SoundService.start(a, SoundService.OTHER_APP, s.timerMinutes * SleepMath.MIN);
-        else SoundService.stop();
+        timer(a, s);
         try {
             Uri link = Uri.parse(YouTube.link(v.video, v.list, s.tubeMusic));
             try {
@@ -51,6 +64,12 @@ public class PlayerActivity extends Activity {
         } catch (android.content.ActivityNotFoundException e) {
             a.startActivity(intent(a, v));
         }
+    }
+
+    /** Pausiert die andere App nach der gewählten Zeit. */
+    private static void timer(Activity a, Store s) {
+        if (s.timerMinutes > 0) SoundService.start(a, SoundService.OTHER_APP, s.timerMinutes * SleepMath.MIN);
+        else SoundService.stop();
     }
 
     private static Intent intent(android.content.Context c, Store.Video v) {

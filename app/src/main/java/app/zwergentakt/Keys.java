@@ -12,6 +12,7 @@ import java.util.Set;
 /**
  * Die Schlüssel auf diesem Handy: Einladungscodes der gemeinsamen Profile und das freiwillige Passwort für Sicherungen.
  * Das Passwort selbst wird nie gespeichert, nur der daraus berechnete Schlüssel für die automatische Sicherung.
+ * Zum Passwort gehört ein Wiederherstellungscode, der dieselben Sicherungen öffnet, ähnlich der PUK einer SIM-Karte.
  */
 final class Keys {
     private Keys() {}
@@ -26,9 +27,31 @@ final class Keys {
 
     static void password(Context c, Vault.Lock l) {
         SharedPreferences.Editor e = prefs(c).edit().putBoolean("asked", true);
-        if (l == null) e.remove("key").remove("salt").remove("rounds");
+        if (l == null) e.remove("key").remove("salt").remove("rounds").remove("recovery").remove("kept");
         else e.putString("key", Vault.text(l.key)).putString("salt", Vault.text(l.salt)).putInt("rounds", l.rounds);
         e.apply();
+        if (l != null && recovery(c).isEmpty()) newRecovery(c);
+    }
+
+    /** Leer ohne Passwort und bei Passwörtern aus Version 3.2, bis der Code zum ersten Mal angezeigt wird. */
+    static String recovery(Context c) {
+        return prefs(c).getString("recovery", "");
+    }
+
+    /** Frühere Codes bleiben gemerkt, sie öffnen weiter die Sicherungen von damals. */
+    static void newRecovery(Context c) {
+        String code = Vault.newCode();
+        prefs(c).edit().putString("recovery", code).remove("kept").apply();
+        remember(c, code);
+    }
+
+    /** Ob der Wiederherstellungscode nach eigener Angabe außerhalb der App abgelegt ist. */
+    static boolean kept(Context c) {
+        return prefs(c).getBoolean("kept", false);
+    }
+
+    static void kept(Context c, boolean on) {
+        prefs(c).edit().putBoolean("kept", on).apply();
     }
 
     private static Vault.Lock lock(Context c) {
@@ -67,8 +90,11 @@ final class Keys {
     /** Ein Passwort geht vor. Ohne Passwort zählt der Einladungscode, ohne beides bleibt die Sicherung für jede App lesbar. */
     private static List<Vault.Lock> locks(Context c) {
         List<Vault.Lock> l = new ArrayList<>();
-        if (password(c)) l.add(lock(c));
-        else for (String code : codes(c)) l.add(Vault.code(code));
+        if (password(c)) {
+            // Dieselbe Art Schloss wie bei der Einladung, damit auch Version 3.2 den Code annimmt. Steht vorn, weil es schneller geprüft ist.
+            if (!recovery(c).isEmpty()) l.add(Vault.code(recovery(c)));
+            l.add(lock(c));
+        } else for (String code : codes(c)) l.add(Vault.code(code));
         if (l.isEmpty()) l.add(Vault.open());
         return l;
     }

@@ -50,7 +50,7 @@ final class Alarm {
             if (a.cancelled != 0 || a.remind < 0) continue;
             long lead = a.remind * SleepMath.MIN, start = next(a, after + lead, z);
             if (start - lead <= after) continue;
-            out.add(new Alarm(start - lead, a.title, (a.remind == 0 ? T.t("Jetzt") : a.remind == 1440 ? T.t("Morgen um {0} Uhr", clock(start, z)) : T.t("Um {0} Uhr", clock(start, z)))
+            out.add(new Alarm(start - lead, Visit.label(a.title), (a.remind == 0 ? T.t("Jetzt") : a.remind == 1440 ? T.t("Morgen um {0} Uhr", clock(start, z)) : T.t("Um {0} Uhr", clock(start, z)))
                     + (a.note.isEmpty() ? "" : ", " + a.note), a.loud, ""));
         }
         java.util.Set<String> seen = new java.util.HashSet<>();

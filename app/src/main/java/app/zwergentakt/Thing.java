@@ -9,7 +9,7 @@ import java.util.List;
 
 /** Ein allgemeiner Eintrag für alles außer Schlaf, Tagebuch, Terminen und Vorrat. Was die Felder bedeuten, steht bei der Art. */
 final class Thing extends Item {
-    /** Tägliches Häkchen: log = erledigte Tage, state = Stunde der Erinnerung, 0 = keine. */
+    /** Tägliches Häkchen: log = erledigte Tage, text = Uhrzeiten der Erinnerung wie „07:30,18:45“, state = Stunde der ersten für Apps vor 3.3, 0 = keine. */
     static final String HABIT = "habit";
     /** Töpfchen: at = Zeit, state = 0 Pipi, 1 groß, 2 daneben. */
     static final String POTTY = "potty";

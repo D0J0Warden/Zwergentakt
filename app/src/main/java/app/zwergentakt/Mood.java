@@ -19,7 +19,7 @@ final class Mood {
         for (SleepMath.Sleep x : sleeps) {
             if (x.mood != mood || x.end == 0 || x.start < from) continue;
             n++;
-            if (SleepMath.isNight(x.start, s, z)) continue;
+            if (SleepMath.isNight(x, s, z)) continue;
             naps++;
             sum += x.end - x.start;
         }

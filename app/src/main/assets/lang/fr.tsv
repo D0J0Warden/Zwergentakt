@@ -248,7 +248,6 @@ Haushalt und Alltag	Maison et quotidien
 Vorrat und Inventar	Réserves et inventaire
 Windeln, Muttermilch und mehr, mit Verbrauch und Einkaufsliste	Couches, lait maternel et plus, avec consommation et liste de courses
 Musik und Geräusche	Musique et sons
-YouTube, eigene Musik und Rauschen, mit Timer	YouTube, ta musique et bruit blanc, avec minuteur
 Abendritual	Rituel du soir
 Bettzeit in kleinen Schritten verschieben	Décaler le coucher par petites étapes
 Familie und Betreuung	Famille et garde
@@ -388,7 +387,6 @@ Abgesagt durch	Annulé par
 Praxis	Cabinet
 Andere	Autre
 Termin	Rendez-vous
-Bitte schreib, wofür der Termin ist.	Écris le motif du rendez-vous.
 Kein Browser gefunden	Aucun navigateur trouvé
 Eingeschlafen, Aufgewacht	Endormi, réveillé
 Stillen oder Flasche, wie zuletzt	Sein ou biberon, comme la dernière fois
@@ -686,7 +684,6 @@ Code scannen	Scanner le code
 Code: {0}	Code : {0}
 Dafür braucht es das gemeinsame Profil auf beiden Handys. Die Stunden daneben gehen auch ohne.	Cela nécessite le profil partagé sur les deux téléphones. Les heures à côté marchent sans.
 Dafür wäre Aufwachen bis {0} Uhr günstig. Das ist kein Muss: Schläft dein Baby länger, wird es abends einfach später müde.	Un réveil avant {0} aiderait. Ce n’est pas une obligation : si ton bébé dort plus longtemps, il sera simplement fatigué plus tard le soir.
-Darin steckt kein YouTube-Link, den ich abspielen kann.	Il n’y a pas de lien YouTube lisible là-dedans.
 Das Ende muss nach dem Beginn liegen.	La fin doit être après le début.
 Das Foto konnte nicht gelesen werden.	La photo n’a pas pu être lue.
 Das Foto konnte nicht gespeichert werden.	La photo n’a pas pu être enregistrée.
@@ -799,7 +796,6 @@ Foto entfernen	Retirer la photo
 Foto hinzufügen	Ajouter une photo
 Foto teilen	Partager la photo
 Fotos und Sprachnotizen sichern	Sauvegarder photos et notes vocales
-Füge Lieder aus YouTube oder Musikdateien von deinem Handy hinzu. Am schnellsten geht es in YouTube oder YouTube Music über Teilen und Zwergentakt.	Ajoute des chansons de YouTube ou des fichiers de ton téléphone. Le plus rapide : Partager dans YouTube ou YouTube Music, puis Zwergentakt.
 Für Durchschnitte braucht es mindestens einen Tag mit eingetragener Nacht. Du kannst vergangene Tage schnell nachtragen.	Il faut au moins un jour avec nuit notée pour les moyennes. Tu peux vite compléter les jours passés.
 Für diesen Tag ist noch nichts eingetragen.	Rien n’est encore noté pour ce jour.
 Für ein neues Handy: zuerst die normale Sicherung einlesen, danach diese ZIP-Datei.	Pour un nouveau téléphone : charge d’abord la sauvegarde normale, puis ce fichier ZIP.
@@ -857,7 +853,6 @@ Höchste Temperatur	Température maximale
 Im empfohlenen Bereich von 	Dans la plage recommandée de 
 In 10 Min	Dans 10 min
 In 10 Minuten noch einmal	Encore une fois dans 10 minutes
-In YouTube suchen	Chercher sur YouTube
 In das Gefrierfach im Kühlschrank	Dans le compartiment à glace du réfrigérateur
 In das Gefriergerät, -18 Grad	Au congélateur, -18 °C
 In deinem Google-Projekt ist die „YouTube Data API v3“ noch nicht aktiviert.	La « YouTube Data API v3 » n’est pas encore activée dans ton projet Google.
@@ -909,7 +904,6 @@ Letzte 3 Tage	3 derniers jours
 Letzte 7 Tage	7 derniers jours
 Letzte Windel	Dernière couche
 Liegt in der Toleranz, {0} als empfohlen.	Dans la tolérance, {0} que recommandé.
-Link aus YouTube oder YouTube Music einfügen	Coller un lien de YouTube ou YouTube Music
 Links {0}{1}	Gauche {0}{1}
 Los geht’s	C’est parti
 Längster Schlaf am Stück	Plus long sommeil d’affilée
@@ -1078,7 +1072,6 @@ Tage übertragen	Copier les jours
 Tagebuch	Journal
 Taut im Kühlschrank auf	Décongèle au réfrigérateur
 Teilen	Partager
-Termin für {0}	Rendez-vous pour {0}
 Termine und Medikamente	Rendez-vous et médicaments
 Testnutzer eintragen	Ajouter un utilisateur test
 Tiefschlaf	sommeil profond
@@ -1129,7 +1122,6 @@ Wach vor der Nacht	Éveil avant la nuit
 Wach zwischen Schläfchen	Éveil entre les siestes
 Wachstumskurve. Die eigenen Werte stehen darunter als Liste.	Courbe de croissance. Tes propres valeurs figurent en liste dessous.
 Wacht etwa 	Se réveille vers 
-Wacht wohl bald auf	Va sans doute bientôt se réveiller
 Wacht wohl gegen {0} Uhr auf.	Se réveillera sans doute vers {0}.
 Wachzeit vor der Nacht	Temps d’éveil avant la nuit
 War nicht erreichbar	Inaccessible
@@ -1177,7 +1169,6 @@ YouTube-Konto	Compte YouTube
 YouTube-Konto trennen?	Déconnecter le compte YouTube ?
 YouTube-Konto verbinden	Connecter le compte YouTube
 YouTube-Lieder abspielen	Lire des chansons YouTube
-YouTube-Link	Lien YouTube
 YouTube-Video {0}	Vidéo YouTube {0}
 Zeigt die Schlafdauer und eine Taste „Aufgewacht“, ohne das Handy zu entsperren.	Affiche la durée du sommeil et un bouton « Réveillé » sans déverrouiller le téléphone.
 Zeit: {0}	Heure : {0}
@@ -1186,7 +1177,6 @@ Zeitraum {0} bis {1}	Période du {0} au {1}
 Zuerst verbrauchen	À utiliser d’abord
 Zugriff freigeben	Autoriser l’accès
 Zuletzt abgeglichen um {0} Uhr	Dernière synchronisation à {0}
-Zuletzt am {0}, die letzten {1} bleiben erhalten	Dernière le {0}, les {1} dernières sont gardées
 Zuletzt geprüft am {0}	Dernière vérification le {0}
 Zuletzt getrunken	A bu en dernier
 Zuletzt um {0} Uhr, vor {1}.	En dernier à {0}, il y a {1}.
@@ -1319,7 +1309,6 @@ zur Zeit	à l’heure
 {0}Entscheidend bleibt die Wachzeit.	{0}Le temps d’éveil reste déterminant.
 {0}Tippe, um etwas zu ergänzen oder wenn es wieder gut ist.	{0}Touche pour compléter ou quand tout va mieux.
 {0}höchstens {1} °C	{0}jusqu’à {1} °C
-{0}„Nur Timer starten“ gilt auch für Spotify und andere Apps, die gerade spielen.	{0}« Démarrer seulement le minuteur » marche aussi pour Spotify et d’autres applis en cours de lecture.
 Ältere anzeigen	Afficher les plus anciens
 Ändern	Modifier
 Ärztlicher Bereitschaftsdienst 116 117	Médecin de garde (Allemagne) 116 117
@@ -1418,7 +1407,7 @@ Einlösen	Utiliser
 Einpacken für {0}	À préparer pour : {0}
 Empfohlen sind {0} bis {1} Stunden.	De {0} à {1} heures sont recommandées.
 Erinnern, wenn es noch offen ist	Rappeler si ce n’est pas encore fait
-Erinnerung um {0} Uhr	Rappel à {0} h
+Erinnerung um {0} Uhr	Rappel à {0}
 Erkrankungen	Maladies
 Erste Wörter und lustige Sätze mit Datum	Premiers mots et phrases drôles avec la date
 Es fehlen noch {0}	Encore {0}
@@ -1622,7 +1611,7 @@ Der Code stimmt nicht.	Le code est incorrect.
 Die Sicherung wird immer verschlüsselt. Mit einem Passwort kannst nur du sie öffnen. Ohne Passwort kann sie jeder öffnen, der die Datei und diese App hat.	La sauvegarde est toujours chiffrée. Avec un mot de passe, toi seul peux l’ouvrir. Sans mot de passe, toute personne ayant le fichier et cette application peut l’ouvrir.
 Die beiden Passwörter sind verschieden.	Les deux mots de passe sont différents.
 Diese Sicherung öffnet der Einladungscode eures gemeinsamen Profils. Er steht auf dem anderen Handy unter Mehr, Gemeinsames Profil, Einladen.	Cette sauvegarde s’ouvre avec le code d’invitation de votre profil partagé. Il se trouve sur l’autre téléphone sous Plus, Profil partagé, Inviter.
-Eingeschaltet. Neue Sicherungen öffnet nur dein Passwort.	Activé. Les nouvelles sauvegardes ne s’ouvrent qu’avec ton mot de passe.
+Eingeschaltet. Neue Sicherungen sind mit deinem Passwort geschützt.	Activé. Les nouvelles sauvegardes sont protégées par ton mot de passe.
 Einladungscode	Code d’invitation
 Einladungscode als QR-Code	Code d’invitation sous forme de code QR
 Einladungscode eingeben	Saisir le code d’invitation
@@ -1636,7 +1625,6 @@ Gib das Passwort ein, mit dem du diese Sicherung geschützt hast.	Saisis le mot 
 Gib den Code nur dem anderen Elternteil. Hast du kein eigenes Passwort festgelegt, öffnet er auch deine Sicherungen. Bewahre ihn deshalb außerhalb des Handys auf.	Ne donne ce code qu’à l’autre parent. Si tu n’as pas défini de mot de passe, il ouvre aussi tes sauvegardes. Conserve-le donc en dehors du téléphone.
 Keine Angaben	Aucune information
 Kontakte	Contacts
-Mindestens {0} Zeichen, zum Beispiel vier zufällige Wörter. Niemand kann das Passwort wiederherstellen. Bewahre es deshalb gut auf, am besten in deinem Passwortmanager.	Au moins {0} caractères, par exemple quatre mots au hasard. Personne ne peut récupérer le mot de passe. Garde-le donc bien, de préférence dans ton gestionnaire de mots de passe.
 Nicht nötig. Sicherungen öffnet der Einladungscode eures gemeinsamen Profils.	Pas nécessaire. Les sauvegardes s’ouvrent avec le code d’invitation de votre profil partagé.
 Notruf 112	Urgences 112
 Ohne Passwort	Sans mot de passe
@@ -1712,3 +1700,57 @@ Freie Software	Logiciel libre
 Die App steht unter der GNU GPL. Jeder darf sie nutzen, weitergeben und verbessern.	L’application est sous licence GNU GPL. Chacun peut l’utiliser, la transmettre et l’améliorer.
 Fehlt dir etwas?	Il te manque quelque chose ?
 Zwergentakt wächst mit den Ideen aus dem Familienalltag. Schreib mir gern, was dir helfen würde.	Zwergentakt grandit avec les idées du quotidien en famille. Écris-moi volontiers ce qui t’aiderait.
+Als Datei speichern	Enregistrer dans un fichier
+Kopieren	Copier
+Code gespeichert	Code enregistré
+Code kopiert	Code copié
+Ist gesichert	C’est fait
+Wiederherstellungscode	Code de récupération
+Dein Wiederherstellungscode	Ton code de récupération
+Kein Wiederherstellungscode	Pas de code de récupération
+Zwergentakt Wiederherstellungscode	Zwergentakt code de récupération
+Passwort vergessen	Mot de passe oublié
+Neues Passwort festlegen?	Définir un nouveau mot de passe ?
+Bewahre ihn außerhalb dieses Handys und nicht neben der Sicherung auf, zum Beispiel im Passwortmanager oder ausgedruckt. Wer Code und Sicherung hat, kann alles lesen.	Garde-le hors de ce téléphone et pas à côté de la sauvegarde, par exemple dans ton gestionnaire de mots de passe ou sur papier. Quiconque a le code et la sauvegarde peut tout lire.
+Deine Daten sind wieder da. Das neue Passwort gilt für alle Sicherungen ab jetzt. Ältere öffnet weiter dein bisheriger Code.	Tes données sont de retour. Le nouveau mot de passe s’applique à toutes les sauvegardes à partir de maintenant. Ton ancien code ouvre toujours les anciennes.
+Diese Sicherung stammt aus der Zeit vor dem Wiederherstellungscode. Sie lässt sich nur mit dem Passwort öffnen. Auf dem Handy, das sie gespeichert hat, kannst du eine neue Sicherung anlegen.	Cette sauvegarde date d’avant le code de récupération. Seul le mot de passe peut l’ouvrir. Tu peux créer une nouvelle sauvegarde sur le téléphone qui l’a enregistrée.
+Gesichert. Er öffnet deine Sicherungen, falls du das Passwort vergisst.	Conservé. Il ouvre tes sauvegardes si tu oublies le mot de passe.
+Noch nicht gesichert. Tippe hier und speichere ihn ab.	Pas encore conservé. Appuie ici et enregistre-le.
+Gib den Wiederherstellungscode ein, den du beim Festlegen des Passworts gespeichert hast. Danach kannst du ein neues Passwort wählen.	Saisis le code de récupération que tu as enregistré en définissant le mot de passe. Tu pourras ensuite choisir un nouveau mot de passe.
+Mindestens {0} Zeichen, zum Beispiel vier zufällige Wörter. Danach bekommst du einen Wiederherstellungscode, falls du das Passwort einmal vergisst.	Au moins {0} caractères, par exemple quatre mots au hasard. Tu recevras ensuite un code de récupération, au cas où tu oublierais le mot de passe.
+Passwort vergessen? Dann öffnet dieser Code deine Sicherungen, ähnlich wie die PUK beim Handy. Er gilt für alle Sicherungen ab jetzt.	Mot de passe oublié ? Ce code ouvre alors tes sauvegardes, un peu comme le code PUK d’un téléphone. Il vaut pour toutes les sauvegardes à partir de maintenant.
+Wiederherstellungscode für Zwergentakt: {0}\n\nEr öffnet deine Sicherungen, falls du das Passwort vergisst: Mehr, Daten und Sicherung, Sicherung einlesen, dann „Passwort vergessen“.	Code de récupération pour Zwergentakt : {0}\n\nIl ouvre tes sauvegardes si tu oublies le mot de passe : Plus, Données et sauvegarde, Charger une sauvegarde, puis « Mot de passe oublié ».
+Aus YouTube, YouTube Music, Spotify oder Amazon Music	Depuis YouTube, YouTube Music, Spotify ou Amazon Music
+Aus {0} hinzufügen	Ajouter depuis {0}
+Darin steckt kein Link zu YouTube, Spotify oder Amazon Music.	Aucun lien YouTube, Spotify ou Amazon Music là-dedans.
+Füge Lieder und Playlists aus YouTube, Spotify oder Amazon Music hinzu oder Musikdateien von deinem Handy. Am schnellsten geht es dort über Teilen und Zwergentakt.	Ajoute des chansons et des playlists de YouTube, Spotify ou Amazon Music, ou des fichiers de ton téléphone. Le plus rapide : y appuyer sur Partager, puis Zwergentakt.
+In {0} suchen	Chercher sur {0}
+Lieder aus Spotify und Amazon Music öffnen sich in der jeweiligen App. Tippe dort auf Abspielen, der Timer oben pausiert die Musik.	Les chansons de Spotify et Amazon Music s’ouvrent dans leur propre application. Appuie sur Lecture là-bas, le minuteur ci-dessus met la musique en pause.
+Link einfügen	Coller un lien
+Name in deiner Liste	Nom dans ta liste
+Tippe dort bei deiner Musik auf Teilen und wähle Zwergentakt.	Là-bas, appuie sur Partager pour ta musique et choisis Zwergentakt.
+YouTube, Spotify, Amazon Music und Rauschen, mit Timer	YouTube, Spotify, Amazon Music et bruit blanc, avec minuteur
+{0}„Nur Timer starten“ gilt auch für andere Apps, die gerade spielen.	{0}« Démarrer seulement le minuteur » vaut aussi pour les autres applications en cours de lecture.
+, falls schon Nacht {0} Uhr	, si c’est la nuit {0}
+Wacht wohl bald auf, gerechnet war {0}	Se réveille sans doute bientôt, prévu vers {0}
+Abgehakt	C’est coché
+Alles abhaken	Tout cocher
+Als Nachtschlaf: wach etwa {0} Uhr	Si c’est la nuit : réveil vers {0}
+Bitte wähle oder schreib, wofür der Termin ist.	Choisis ou écris l’objet du rendez-vous.
+Ein Termin für alle {0}	Un rendez-vous pour les {0}
+Frühere Impfungen nachholen ({0})	Rattraper des vaccins antérieurs ({0})
+Hat alles geklappt?	Tout s’est bien passé ?
+Nur einen Teil	Seulement une partie
+Termin war da	Rendez-vous passé
+U-Untersuchung {0}	Examen {0}
+War da: alles abhaken	C’est fait : tout cocher
+Was steht an? Tippe alles an, was zusammen gemacht wird.	Qu’est-ce qui est prévu ? Appuie sur tout ce qui se fait en même temps.
+Welche Impfungen zusammen gehen, entscheidet eure Praxis.	C’est votre médecin qui décide quels vaccins peuvent être faits ensemble.
+Zu diesem Tag steht laut Kalender nichts an.	Selon le calendrier, rien n’est prévu ce jour-là.
+{0} Impfungen	{0} vaccin¦{0} vaccins
+{0}. Tippe, um alles abzuhaken.	{0}. Appuie pour tout cocher.
+Eigene Uhrzeit	Autre heure
+Weitere Uhrzeit	Ajouter une heure
+Zuletzt am {0}. Sicherungen bleiben {1} Tage erhalten.	Dernière le {0}. Les sauvegardes sont gardées {1} jours.
+So viele Tage aufheben	Garder pendant (jours)
+Ältere löscht die App bei der nächsten Sicherung. Die letzten drei bleiben immer erhalten.	L’application supprime les plus anciennes à la prochaine sauvegarde. Les trois dernières sont toujours gardées.

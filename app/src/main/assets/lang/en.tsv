@@ -248,7 +248,6 @@ Haushalt und Alltag	Household and everyday life
 Vorrat und Inventar	Supplies and inventory
 Windeln, Muttermilch und mehr, mit Verbrauch und Einkaufsliste	Nappies, breast milk and more, with usage and shopping list
 Musik und Geräusche	Music and sounds
-YouTube, eigene Musik und Rauschen, mit Timer	YouTube, your own music and noise, with timer
 Abendritual	Bedtime ritual
 Bettzeit in kleinen Schritten verschieben	Shift bedtime in small steps
 Familie und Betreuung	Family and care
@@ -388,7 +387,6 @@ Abgesagt durch	Cancelled by
 Praxis	Doctor’s office
 Andere	Others
 Termin	Appointment
-Bitte schreib, wofür der Termin ist.	Please write what the appointment is for.
 Kein Browser gefunden	No browser found
 Eingeschlafen, Aufgewacht	Fell asleep, woke up
 Stillen oder Flasche, wie zuletzt	Breast or bottle, same as last time
@@ -686,7 +684,6 @@ Code scannen	Scan code
 Code: {0}	Code: {0}
 Dafür braucht es das gemeinsame Profil auf beiden Handys. Die Stunden daneben gehen auch ohne.	This needs the shared profile on both phones. The hours next to it work without it.
 Dafür wäre Aufwachen bis {0} Uhr günstig. Das ist kein Muss: Schläft dein Baby länger, wird es abends einfach später müde.	Waking by {0} would help with that. It is not a must: if your baby sleeps longer, they will simply get tired later in the evening.
-Darin steckt kein YouTube-Link, den ich abspielen kann.	This contains no YouTube link I can play.
 Das Ende muss nach dem Beginn liegen.	The end must be after the start.
 Das Foto konnte nicht gelesen werden.	The photo could not be read.
 Das Foto konnte nicht gespeichert werden.	The photo could not be saved.
@@ -799,7 +796,6 @@ Foto entfernen	Remove photo
 Foto hinzufügen	Add photo
 Foto teilen	Share photo
 Fotos und Sprachnotizen sichern	Back up photos and voice notes
-Füge Lieder aus YouTube oder Musikdateien von deinem Handy hinzu. Am schnellsten geht es in YouTube oder YouTube Music über Teilen und Zwergentakt.	Add songs from YouTube or music files from your phone. The fastest way is Share in YouTube or YouTube Music, then Zwergentakt.
 Für Durchschnitte braucht es mindestens einen Tag mit eingetragener Nacht. Du kannst vergangene Tage schnell nachtragen.	Averages need at least one day with a recorded night. You can quickly fill in past days.
 Für diesen Tag ist noch nichts eingetragen.	Nothing is recorded for this day yet.
 Für ein neues Handy: zuerst die normale Sicherung einlesen, danach diese ZIP-Datei.	For a new phone: first load the normal backup, then this ZIP file.
@@ -857,7 +853,6 @@ Höchste Temperatur	Highest temperature
 Im empfohlenen Bereich von 	Within the recommended range of 
 In 10 Min	In 10 min
 In 10 Minuten noch einmal	Again in 10 minutes
-In YouTube suchen	Search on YouTube
 In das Gefrierfach im Kühlschrank	Into the fridge’s freezer compartment
 In das Gefriergerät, -18 Grad	Into the freezer, -18 °C
 In deinem Google-Projekt ist die „YouTube Data API v3“ noch nicht aktiviert.	The “YouTube Data API v3” is not enabled yet in your Google project.
@@ -909,7 +904,6 @@ Letzte 3 Tage	Last 3 days
 Letzte 7 Tage	Last 7 days
 Letzte Windel	Last nappy
 Liegt in der Toleranz, {0} als empfohlen.	Within the tolerance, {0} than recommended.
-Link aus YouTube oder YouTube Music einfügen	Paste a link from YouTube or YouTube Music
 Links {0}{1}	Left {0}{1}
 Los geht’s	Let’s go
 Längster Schlaf am Stück	Longest stretch of sleep
@@ -1078,7 +1072,6 @@ Tage übertragen	Copy days
 Tagebuch	Diary
 Taut im Kühlschrank auf	Thawing in the fridge
 Teilen	Share
-Termin für {0}	Appointment for {0}
 Termine und Medikamente	Appointments and medicine
 Testnutzer eintragen	Add test user
 Tiefschlaf	deep sleep
@@ -1129,7 +1122,6 @@ Wach vor der Nacht	Awake before the night
 Wach zwischen Schläfchen	Awake between naps
 Wachstumskurve. Die eigenen Werte stehen darunter als Liste.	Growth chart. Your own values are listed below.
 Wacht etwa 	Wakes around 
-Wacht wohl bald auf	Will probably wake soon
 Wacht wohl gegen {0} Uhr auf.	Will probably wake around {0}.
 Wachzeit vor der Nacht	Wake window before the night
 War nicht erreichbar	Could not be reached
@@ -1177,7 +1169,6 @@ YouTube-Konto	YouTube account
 YouTube-Konto trennen?	Disconnect YouTube account?
 YouTube-Konto verbinden	Connect YouTube account
 YouTube-Lieder abspielen	Play YouTube songs
-YouTube-Link	YouTube link
 YouTube-Video {0}	YouTube video {0}
 Zeigt die Schlafdauer und eine Taste „Aufgewacht“, ohne das Handy zu entsperren.	Shows the sleep length and a “Woke up” button without unlocking the phone.
 Zeit: {0}	Time: {0}
@@ -1186,7 +1177,6 @@ Zeitraum {0} bis {1}	Period {0} to {1}
 Zuerst verbrauchen	Use first
 Zugriff freigeben	Allow access
 Zuletzt abgeglichen um {0} Uhr	Last synced at {0}
-Zuletzt am {0}, die letzten {1} bleiben erhalten	Last on {0}, the latest {1} are kept
 Zuletzt geprüft am {0}	Last checked on {0}
 Zuletzt getrunken	Last drink
 Zuletzt um {0} Uhr, vor {1}.	Last at {0}, {1} ago.
@@ -1319,7 +1309,6 @@ zur Zeit	at the time
 {0}Entscheidend bleibt die Wachzeit.	{0}The wake window remains decisive.
 {0}Tippe, um etwas zu ergänzen oder wenn es wieder gut ist.	{0}Tap to add something or when all is well again.
 {0}höchstens {1} °C	{0}up to {1} °C
-{0}„Nur Timer starten“ gilt auch für Spotify und andere Apps, die gerade spielen.	{0}“Start timer only” also works for Spotify and other apps that are playing.
 Ältere anzeigen	Show older
 Ändern	Change
 Ärztlicher Bereitschaftsdienst 116 117	Medical on-call service (Germany) 116 117
@@ -1418,7 +1407,7 @@ Einlösen	Redeem
 Einpacken für {0}	Pack for: {0}
 Empfohlen sind {0} bis {1} Stunden.	{0} to {1} hours are recommended.
 Erinnern, wenn es noch offen ist	Remind me if it is still open
-Erinnerung um {0} Uhr	Reminder at {0}:00
+Erinnerung um {0} Uhr	Reminder at {0}
 Erkrankungen	Medical conditions
 Erste Wörter und lustige Sätze mit Datum	First words and funny sayings with the date
 Es fehlen noch {0}	Still to go: {0}
@@ -1622,7 +1611,7 @@ Der Code stimmt nicht.	The code is not correct.
 Die Sicherung wird immer verschlüsselt. Mit einem Passwort kannst nur du sie öffnen. Ohne Passwort kann sie jeder öffnen, der die Datei und diese App hat.	The backup is always encrypted. With a password, only you can open it. Without a password, anyone who has the file and this app can open it.
 Die beiden Passwörter sind verschieden.	The two passwords are different.
 Diese Sicherung öffnet der Einladungscode eures gemeinsamen Profils. Er steht auf dem anderen Handy unter Mehr, Gemeinsames Profil, Einladen.	This backup opens with the invitation code of your shared profile. You find it on the other phone under More, Shared profile, Invite.
-Eingeschaltet. Neue Sicherungen öffnet nur dein Passwort.	On. New backups open only with your password.
+Eingeschaltet. Neue Sicherungen sind mit deinem Passwort geschützt.	On. New backups are protected with your password.
 Einladungscode	Invitation code
 Einladungscode als QR-Code	Invitation code as QR code
 Einladungscode eingeben	Enter invitation code
@@ -1636,7 +1625,6 @@ Gib das Passwort ein, mit dem du diese Sicherung geschützt hast.	Enter the pass
 Gib den Code nur dem anderen Elternteil. Hast du kein eigenes Passwort festgelegt, öffnet er auch deine Sicherungen. Bewahre ihn deshalb außerhalb des Handys auf.	Give the code only to the other parent. If you have not set your own password, it also opens your backups. So keep a copy of it outside your phone.
 Keine Angaben	No details
 Kontakte	Contacts
-Mindestens {0} Zeichen, zum Beispiel vier zufällige Wörter. Niemand kann das Passwort wiederherstellen. Bewahre es deshalb gut auf, am besten in deinem Passwortmanager.	At least {0} characters, for example four random words. Nobody can recover the password. So keep it safe, ideally in your password manager.
 Nicht nötig. Sicherungen öffnet der Einladungscode eures gemeinsamen Profils.	Not needed. Backups open with the invitation code of your shared profile.
 Notruf 112	Emergency 112
 Ohne Passwort	Without password
@@ -1712,3 +1700,57 @@ Freie Software	Free software
 Die App steht unter der GNU GPL. Jeder darf sie nutzen, weitergeben und verbessern.	The app is licensed under the GNU GPL. Anyone may use it, pass it on and improve it.
 Fehlt dir etwas?	Is something missing?
 Zwergentakt wächst mit den Ideen aus dem Familienalltag. Schreib mir gern, was dir helfen würde.	Zwergentakt grows with ideas from everyday family life. Feel free to write to me about what would help you.
+Als Datei speichern	Save as a file
+Kopieren	Copy
+Code gespeichert	Code saved
+Code kopiert	Code copied
+Ist gesichert	It’s saved
+Wiederherstellungscode	Recovery code
+Dein Wiederherstellungscode	Your recovery code
+Kein Wiederherstellungscode	No recovery code
+Zwergentakt Wiederherstellungscode	Zwergentakt recovery code
+Passwort vergessen	Forgot password
+Neues Passwort festlegen?	Set a new password?
+Bewahre ihn außerhalb dieses Handys und nicht neben der Sicherung auf, zum Beispiel im Passwortmanager oder ausgedruckt. Wer Code und Sicherung hat, kann alles lesen.	Keep it off this phone and not next to the backup, for example in your password manager or on paper. Anyone who has both the code and the backup can read everything.
+Deine Daten sind wieder da. Das neue Passwort gilt für alle Sicherungen ab jetzt. Ältere öffnet weiter dein bisheriger Code.	Your data is back. The new password applies to all backups from now on. Your previous code still opens older ones.
+Diese Sicherung stammt aus der Zeit vor dem Wiederherstellungscode. Sie lässt sich nur mit dem Passwort öffnen. Auf dem Handy, das sie gespeichert hat, kannst du eine neue Sicherung anlegen.	This backup was made before recovery codes existed. It can only be opened with the password. You can create a new backup on the phone that saved it.
+Gesichert. Er öffnet deine Sicherungen, falls du das Passwort vergisst.	Saved. It opens your backups if you forget the password.
+Noch nicht gesichert. Tippe hier und speichere ihn ab.	Not saved yet. Tap here and save it.
+Gib den Wiederherstellungscode ein, den du beim Festlegen des Passworts gespeichert hast. Danach kannst du ein neues Passwort wählen.	Enter the recovery code you saved when you set the password. After that you can choose a new password.
+Mindestens {0} Zeichen, zum Beispiel vier zufällige Wörter. Danach bekommst du einen Wiederherstellungscode, falls du das Passwort einmal vergisst.	At least {0} characters, for example four random words. You will then get a recovery code in case you ever forget the password.
+Passwort vergessen? Dann öffnet dieser Code deine Sicherungen, ähnlich wie die PUK beim Handy. Er gilt für alle Sicherungen ab jetzt.	Forgot your password? Then this code opens your backups, much like the PUK for a phone. It applies to all backups from now on.
+Wiederherstellungscode für Zwergentakt: {0}\n\nEr öffnet deine Sicherungen, falls du das Passwort vergisst: Mehr, Daten und Sicherung, Sicherung einlesen, dann „Passwort vergessen“.	Recovery code for Zwergentakt: {0}\n\nIt opens your backups if you forget the password: More, Data and backup, Load backup, then “Forgot password”.
+Aus YouTube, YouTube Music, Spotify oder Amazon Music	From YouTube, YouTube Music, Spotify or Amazon Music
+Aus {0} hinzufügen	Add from {0}
+Darin steckt kein Link zu YouTube, Spotify oder Amazon Music.	This contains no link to YouTube, Spotify or Amazon Music.
+Füge Lieder und Playlists aus YouTube, Spotify oder Amazon Music hinzu oder Musikdateien von deinem Handy. Am schnellsten geht es dort über Teilen und Zwergentakt.	Add songs and playlists from YouTube, Spotify or Amazon Music, or music files from your phone. The fastest way is to tap Share there, then Zwergentakt.
+In {0} suchen	Search on {0}
+Lieder aus Spotify und Amazon Music öffnen sich in der jeweiligen App. Tippe dort auf Abspielen, der Timer oben pausiert die Musik.	Songs from Spotify and Amazon Music open in their own app. Tap Play there, the timer above pauses the music.
+Link einfügen	Paste a link
+Name in deiner Liste	Name in your list
+Tippe dort bei deiner Musik auf Teilen und wähle Zwergentakt.	Tap Share on your music there and choose Zwergentakt.
+YouTube, Spotify, Amazon Music und Rauschen, mit Timer	YouTube, Spotify, Amazon Music and noise, with timer
+{0}„Nur Timer starten“ gilt auch für andere Apps, die gerade spielen.	{0}“Start timer only” also works for other apps that are playing.
+, falls schon Nacht {0} Uhr	, if it is the night {0}
+Wacht wohl bald auf, gerechnet war {0}	Will probably wake soon, calculated for {0}
+Abgehakt	Ticked off
+Alles abhaken	Tick everything off
+Als Nachtschlaf: wach etwa {0} Uhr	As night sleep: awake around {0}
+Bitte wähle oder schreib, wofür der Termin ist.	Please choose or write what the appointment is for.
+Ein Termin für alle {0}	One appointment for all {0}
+Frühere Impfungen nachholen ({0})	Catch up on earlier vaccinations ({0})
+Hat alles geklappt?	Did everything go well?
+Nur einen Teil	Only part of it
+Termin war da	Appointment has passed
+U-Untersuchung {0}	Check-up {0}
+War da: alles abhaken	Been there: tick everything off
+Was steht an? Tippe alles an, was zusammen gemacht wird.	What’s due? Tap everything that will be done together.
+Welche Impfungen zusammen gehen, entscheidet eure Praxis.	Your doctor’s practice decides which vaccinations can be given together.
+Zu diesem Tag steht laut Kalender nichts an.	According to the schedule, nothing is due on this day.
+{0} Impfungen	{0} vaccination¦{0} vaccinations
+{0}. Tippe, um alles abzuhaken.	{0}. Tap to tick everything off.
+Eigene Uhrzeit	Your own time
+Weitere Uhrzeit	Another time
+Zuletzt am {0}. Sicherungen bleiben {1} Tage erhalten.	Last on {0}. Backups are kept for {1} days.
+So viele Tage aufheben	Keep for this many days
+Ältere löscht die App bei der nächsten Sicherung. Die letzten drei bleiben immer erhalten.	The app deletes older ones with the next backup. The last three are always kept.

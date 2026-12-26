@@ -108,6 +108,21 @@ public class Family {
         List<Alarm> al = Life.alarms(Arrays.asList(test, work, done, habit), now, z);
         al.sort((p, q) -> Long.compare(p.at, q.at));
         ok(al.size() == 3 && al.get(0).at == friday.atTime(17, 0).atZone(z).toInstant().toEpochMilli() && al.get(1).at == friday.plusDays(1).atTime(8, 0).atZone(z).toInstant().toEpochMilli() && al.get(2).at == friday.plusDays(2).atTime(17, 0).atZone(z).toInstant().toEpochMilli(), "Erinnerungen");
+        Thing teeth = t(Thing.HABIT, "Zähne putzen", 0, 0, 0);
+        Life.times(teeth, Arrays.asList(18 * 60 + 45, 7 * 60 + 30));
+        ok(teeth.text.equals("07:30,18:45") && teeth.state == 7 && Life.times(teeth).equals(Arrays.asList(450, 1125)), "Eigene Uhrzeiten");
+        long[][] want = {{0, 6, 0, 0, 7, 30}, {0, 12, 0, 0, 18, 45}, {0, 20, 0, 1, 7, 30}};
+        for (long[] w : want) ok(Life.alarms(Arrays.asList(teeth), friday.plusDays(w[0]).atTime((int) w[1], (int) w[2]).atZone(z).toInstant().toEpochMilli(), z).get(0).at
+                == friday.plusDays(w[3]).atTime((int) w[4], (int) w[5]).atZone(z).toInstant().toEpochMilli(), "Nächste Erinnerung nach " + w[1] + " Uhr");
+        Life.toggle(teeth, friday.toEpochDay());
+        ok(Life.alarms(Arrays.asList(teeth), friday.atTime(12, 0).atZone(z).toInstant().toEpochMilli(), z).get(0).at == friday.plusDays(1).atTime(7, 30).atZone(z).toInstant().toEpochMilli(), "Abgehakt: erst morgen wieder");
+        teeth.state = 12;
+        ok(Life.times(teeth).equals(Arrays.asList(720)), "Ältere App hat die Stunde geändert");
+        teeth.text = "";
+        teeth.state = 8;
+        ok(Life.times(teeth).equals(Arrays.asList(480)), "Alte Erinnerung bleibt");
+        Life.times(teeth, new ArrayList<>());
+        ok(teeth.state == 0 && Life.times(teeth).isEmpty(), "Ohne Erinnerung");
         ok(Life.alarms(Arrays.asList(test), friday.plusDays(3).atTime(9, 0).atZone(z).toInstant().toEpochMilli(), z).get(0).at == friday.plusDays(4).atTime(17, 0).atZone(z).toInstant().toEpochMilli(), "Arbeit: danach am Tag davor");
         ok(Life.fits("Windel", 5) && !Life.fits("Windel", 60) && !Life.fits("Stundenplan", 5) && Life.fits("Stundenplan", 80) && Life.fits("Impfkalender", 200), "Anzeige nach Alter");
 

@@ -16,7 +16,7 @@ final class Csv {
     static String write(List<SleepMath.Sleep> sleeps, List<Event> events, List<Appointment> dates, SleepMath.Settings s, ZoneId z) {
         List<Object[]> rows = new ArrayList<>();
         for (SleepMath.Sleep x : sleeps) {
-            rows.add(new Object[] {x.start, (SleepMath.isNight(x.start, s, z) ? T.t("Nachtschlaf") : T.t("Schläfchen")) + ";" + time(x.start, z) + ";"
+            rows.add(new Object[] {x.start, (SleepMath.isNight(x, s, z) ? T.t("Nachtschlaf") : T.t("Schläfchen")) + ";" + time(x.start, z) + ";"
                     + time(x.end, z) + ";" + (x.end == 0 ? "" : (x.end - x.start) / SleepMath.MIN) + ";;;"
                     + (x.mood == 0 ? "" : quote(T.t("Stimmung: {0}", T.t(Mood.NAMES[x.mood]))))});
         }
@@ -26,7 +26,7 @@ final class Csv {
                     + Event.UNITS[e.type == Event.SICK && e.value > 0 ? Event.TEMPERATURE : e.type] + ";" + quote(e.type == Event.TOOTH ? Teeth.name(e.text) : e.note.isEmpty() ? T.list(e.text) : T.t("{0}. Maßnahmen: {1}", T.list(e.text), e.note))});
         }
         for (Appointment d : dates) {
-            String text = d.title + (d.cancelled == 0 ? "" : ". " + d.cancelText()) + (d.note.isEmpty() ? "" : ". " + d.note);
+            String text = d.title.replace(" + ", ", ") + (d.cancelled == 0 ? "" : ". " + d.cancelText()) + (d.note.isEmpty() ? "" : ". " + d.note);
             rows.add(new Object[] {d.at, "Termin;" + time(d.at, z) + ";;;;;" + quote(text)});
         }
         Collections.sort(rows, (a, b) -> Long.compare((Long) a[0], (Long) b[0]));

@@ -248,7 +248,6 @@ Haushalt und Alltag	Dom i codzienność
 Vorrat und Inventar	Zapasy i inwentarz
 Windeln, Muttermilch und mehr, mit Verbrauch und Einkaufsliste	Pieluszki, pokarm i więcej, ze zużyciem i listą zakupów
 Musik und Geräusche	Muzyka i dźwięki
-YouTube, eigene Musik und Rauschen, mit Timer	YouTube, własna muzyka i szum, z minutnikiem
 Abendritual	Wieczorny rytuał
 Bettzeit in kleinen Schritten verschieben	Przesuwanie pory snu małymi krokami
 Familie und Betreuung	Rodzina i opieka
@@ -388,7 +387,6 @@ Abgesagt durch	Odwołane przez
 Praxis	Przychodnia
 Andere	Inni
 Termin	Termin
-Bitte schreib, wofür der Termin ist.	Napisz, czego dotyczy termin.
 Kein Browser gefunden	Nie znaleziono przeglądarki
 Eingeschlafen, Aufgewacht	Zasypianie, pobudka
 Stillen oder Flasche, wie zuletzt	Pierś lub butelka, jak ostatnio
@@ -686,7 +684,6 @@ Code scannen	Skanuj kod
 Code: {0}	Kod: {0}
 Dafür braucht es das gemeinsame Profil auf beiden Handys. Die Stunden daneben gehen auch ohne.	Do tego potrzebny jest wspólny profil na obu telefonach. Godziny obok działają bez niego.
 Dafür wäre Aufwachen bis {0} Uhr günstig. Das ist kein Muss: Schläft dein Baby länger, wird es abends einfach später müde.	Dobrze byłoby wstać do {0}. To nie przymus: jeśli dziecko pośpi dłużej, wieczorem po prostu zmęczy się później.
-Darin steckt kein YouTube-Link, den ich abspielen kann.	Nie ma tu linku YouTube, który można odtworzyć.
 Das Ende muss nach dem Beginn liegen.	Koniec musi być po początku.
 Das Foto konnte nicht gelesen werden.	Nie udało się odczytać zdjęcia.
 Das Foto konnte nicht gespeichert werden.	Nie udało się zapisać zdjęcia.
@@ -799,7 +796,6 @@ Foto entfernen	Usuń zdjęcie
 Foto hinzufügen	Dodaj zdjęcie
 Foto teilen	Udostępnij zdjęcie
 Fotos und Sprachnotizen sichern	Zapisz zdjęcia i notatki głosowe
-Füge Lieder aus YouTube oder Musikdateien von deinem Handy hinzu. Am schnellsten geht es in YouTube oder YouTube Music über Teilen und Zwergentakt.	Dodaj piosenki z YouTube lub pliki muzyczne z telefonu. Najszybciej przez Udostępnij w YouTube lub YouTube Music i Zwergentakt.
 Für Durchschnitte braucht es mindestens einen Tag mit eingetragener Nacht. Du kannst vergangene Tage schnell nachtragen.	Do średnich potrzebny jest co najmniej jeden dzień z wpisaną nocą. Minione dni możesz szybko uzupełnić.
 Für diesen Tag ist noch nichts eingetragen.	Na ten dzień jeszcze nic nie wpisano.
 Für ein neues Handy: zuerst die normale Sicherung einlesen, danach diese ZIP-Datei.	Na nowym telefonie: najpierw wczytaj zwykłą kopię, potem ten plik ZIP.
@@ -857,7 +853,6 @@ Höchste Temperatur	Najwyższa temperatura
 Im empfohlenen Bereich von 	W zalecanym zakresie: 
 In 10 Min	Za 10 min
 In 10 Minuten noch einmal	Ponownie za 10 minut
-In YouTube suchen	Szukaj w YouTube
 In das Gefrierfach im Kühlschrank	Do zamrażalnika w lodówce
 In das Gefriergerät, -18 Grad	Do zamrażarki, -18 °C
 In deinem Google-Projekt ist die „YouTube Data API v3“ noch nicht aktiviert.	W twoim projekcie Google „YouTube Data API v3” nie jest jeszcze włączone.
@@ -909,7 +904,6 @@ Letzte 3 Tage	Ostatnie 3 dni
 Letzte 7 Tage	Ostatnie 7 dni
 Letzte Windel	Ostatnia pieluszka
 Liegt in der Toleranz, {0} als empfohlen.	W tolerancji, {0} niż zalecane.
-Link aus YouTube oder YouTube Music einfügen	Wklej link z YouTube lub YouTube Music
 Links {0}{1}	Lewa {0}{1}
 Los geht’s	Zaczynamy
 Längster Schlaf am Stück	Najdłuższy sen bez przerwy
@@ -1078,7 +1072,6 @@ Tage übertragen	Kopiuj dni
 Tagebuch	Dziennik
 Taut im Kühlschrank auf	Rozmraża się w lodówce
 Teilen	Udostępnij
-Termin für {0}	Termin: {0}
 Termine und Medikamente	Terminy i leki
 Testnutzer eintragen	Dodaj użytkownika testowego
 Tiefschlaf	sen głęboki
@@ -1129,7 +1122,6 @@ Wach vor der Nacht	Czuwanie przed nocą
 Wach zwischen Schläfchen	Czuwanie między drzemkami
 Wachstumskurve. Die eigenen Werte stehen darunter als Liste.	Siatka centylowa. Własne wartości są poniżej na liście.
 Wacht etwa 	Obudzi się około 
-Wacht wohl bald auf	Pewnie wkrótce się obudzi
 Wacht wohl gegen {0} Uhr auf.	Pewnie obudzi się około {0}.
 Wachzeit vor der Nacht	Czas czuwania przed nocą
 War nicht erreichbar	Było niedostępne
@@ -1177,7 +1169,6 @@ YouTube-Konto	Konto YouTube
 YouTube-Konto trennen?	Odłączyć konto YouTube?
 YouTube-Konto verbinden	Połącz konto YouTube
 YouTube-Lieder abspielen	Odtwarzaj piosenki z YouTube
-YouTube-Link	Link YouTube
 YouTube-Video {0}	Film YouTube {0}
 Zeigt die Schlafdauer und eine Taste „Aufgewacht“, ohne das Handy zu entsperren.	Pokazuje długość snu i przycisk „Obudziło się” bez odblokowania telefonu.
 Zeit: {0}	Czas: {0}
@@ -1186,7 +1177,6 @@ Zeitraum {0} bis {1}	Okres {0}–{1}
 Zuerst verbrauchen	Zużyj najpierw
 Zugriff freigeben	Zezwól na dostęp
 Zuletzt abgeglichen um {0} Uhr	Ostatnia synchronizacja o {0}
-Zuletzt am {0}, die letzten {1} bleiben erhalten	Ostatnio {0}, zachowywane są ostatnie {1}
 Zuletzt geprüft am {0}	Ostatnio sprawdzono {0}
 Zuletzt getrunken	Ostatnie picie
 Zuletzt um {0} Uhr, vor {1}.	Ostatnio o {0}, {1} temu.
@@ -1319,7 +1309,6 @@ zur Zeit	o czasie
 {0}Entscheidend bleibt die Wachzeit.	{0}Decyduje nadal czas czuwania.
 {0}Tippe, um etwas zu ergänzen oder wenn es wieder gut ist.	{0}Dotknij, aby coś dopisać lub gdy już jest dobrze.
 {0}höchstens {1} °C	{0}najwyżej {1} °C
-{0}„Nur Timer starten“ gilt auch für Spotify und andere Apps, die gerade spielen.	{0}„Uruchom tylko minutnik” działa też dla Spotify i innych aplikacji, które właśnie grają.
 Ältere anzeigen	Pokaż starsze
 Ändern	Zmień
 Ärztlicher Bereitschaftsdienst 116 117	Dyżur lekarski (Niemcy) 116 117
@@ -1418,7 +1407,7 @@ Einlösen	Odbierz
 Einpacken für {0}	Do spakowania na: {0}
 Empfohlen sind {0} bis {1} Stunden.	Zaleca się od {0} do {1} godzin.
 Erinnern, wenn es noch offen ist	Przypomnij, jeśli jeszcze nie zrobione
-Erinnerung um {0} Uhr	Przypomnienie o {0}:00
+Erinnerung um {0} Uhr	Przypomnienie o {0}
 Erkrankungen	Choroby
 Erste Wörter und lustige Sätze mit Datum	Pierwsze słowa i zabawne zdania z datą
 Es fehlen noch {0}	Brakuje jeszcze: {0}
@@ -1622,7 +1611,7 @@ Der Code stimmt nicht.	Kod jest nieprawidłowy.
 Die Sicherung wird immer verschlüsselt. Mit einem Passwort kannst nur du sie öffnen. Ohne Passwort kann sie jeder öffnen, der die Datei und diese App hat.	Kopia jest zawsze szyfrowana. Z hasłem otworzysz ją tylko ty. Bez hasła otworzy ją każdy, kto ma plik i tę aplikację.
 Die beiden Passwörter sind verschieden.	Podane hasła różnią się od siebie.
 Diese Sicherung öffnet der Einladungscode eures gemeinsamen Profils. Er steht auf dem anderen Handy unter Mehr, Gemeinsames Profil, Einladen.	Tę kopię otwiera kod zaproszenia waszego wspólnego profilu. Znajdziesz go na drugim telefonie w menu Więcej, Wspólny profil, Zaproś.
-Eingeschaltet. Neue Sicherungen öffnet nur dein Passwort.	Włączone. Nowe kopie otwiera tylko twoje hasło.
+Eingeschaltet. Neue Sicherungen sind mit deinem Passwort geschützt.	Włączone. Nowe kopie są chronione twoim hasłem.
 Einladungscode	Kod zaproszenia
 Einladungscode als QR-Code	Kod zaproszenia jako kod QR
 Einladungscode eingeben	Wpisz kod zaproszenia
@@ -1636,7 +1625,6 @@ Gib das Passwort ein, mit dem du diese Sicherung geschützt hast.	Wpisz hasło, 
 Gib den Code nur dem anderen Elternteil. Hast du kein eigenes Passwort festgelegt, öffnet er auch deine Sicherungen. Bewahre ihn deshalb außerhalb des Handys auf.	Przekaż kod tylko drugiemu rodzicowi. Jeśli nie ustawisz własnego hasła, otwiera on też twoje kopie. Dlatego przechowuj go poza telefonem.
 Keine Angaben	Brak danych
 Kontakte	Kontakty
-Mindestens {0} Zeichen, zum Beispiel vier zufällige Wörter. Niemand kann das Passwort wiederherstellen. Bewahre es deshalb gut auf, am besten in deinem Passwortmanager.	Co najmniej {0} znaków, na przykład cztery przypadkowe słowa. Nikt nie może odzyskać hasła. Dlatego dobrze je przechowuj, najlepiej w menedżerze haseł.
 Nicht nötig. Sicherungen öffnet der Einladungscode eures gemeinsamen Profils.	Niepotrzebne. Kopie otwiera kod zaproszenia waszego wspólnego profilu.
 Notruf 112	Alarmowy 112
 Ohne Passwort	Bez hasła
@@ -1712,3 +1700,57 @@ Freie Software	Wolne oprogramowanie
 Die App steht unter der GNU GPL. Jeder darf sie nutzen, weitergeben und verbessern.	Aplikacja jest na licencji GNU GPL. Każdy może jej używać, przekazywać ją dalej i ulepszać.
 Fehlt dir etwas?	Czegoś ci brakuje?
 Zwergentakt wächst mit den Ideen aus dem Familienalltag. Schreib mir gern, was dir helfen würde.	Zwergentakt rośnie dzięki pomysłom z życia rodzinnego. Napisz do mnie, co by ci pomogło.
+Als Datei speichern	Zapisz jako plik
+Kopieren	Kopiuj
+Code gespeichert	Kod zapisany
+Code kopiert	Kod skopiowany
+Ist gesichert	Zabezpieczony
+Wiederherstellungscode	Kod odzyskiwania
+Dein Wiederherstellungscode	Twój kod odzyskiwania
+Kein Wiederherstellungscode	Brak kodu odzyskiwania
+Zwergentakt Wiederherstellungscode	Zwergentakt kod odzyskiwania
+Passwort vergessen	Nie pamiętam hasła
+Neues Passwort festlegen?	Ustawić nowe hasło?
+Bewahre ihn außerhalb dieses Handys und nicht neben der Sicherung auf, zum Beispiel im Passwortmanager oder ausgedruckt. Wer Code und Sicherung hat, kann alles lesen.	Przechowuj go poza tym telefonem i nie obok kopii zapasowej, na przykład w menedżerze haseł lub na papierze. Kto ma kod i kopię, może przeczytać wszystko.
+Deine Daten sind wieder da. Das neue Passwort gilt für alle Sicherungen ab jetzt. Ältere öffnet weiter dein bisheriger Code.	Twoje dane wróciły. Nowe hasło obowiązuje dla wszystkich kopii od teraz. Starsze nadal otwiera dotychczasowy kod.
+Diese Sicherung stammt aus der Zeit vor dem Wiederherstellungscode. Sie lässt sich nur mit dem Passwort öffnen. Auf dem Handy, das sie gespeichert hat, kannst du eine neue Sicherung anlegen.	Ta kopia powstała, zanim wprowadzono kod odzyskiwania. Można ją otworzyć tylko hasłem. Na telefonie, który ją zapisał, możesz utworzyć nową kopię.
+Gesichert. Er öffnet deine Sicherungen, falls du das Passwort vergisst.	Zabezpieczony. Otwiera twoje kopie, jeśli zapomnisz hasła.
+Noch nicht gesichert. Tippe hier und speichere ihn ab.	Jeszcze niezabezpieczony. Dotknij tutaj i zapisz go.
+Gib den Wiederherstellungscode ein, den du beim Festlegen des Passworts gespeichert hast. Danach kannst du ein neues Passwort wählen.	Wpisz kod odzyskiwania zapisany przy ustawianiu hasła. Potem możesz wybrać nowe hasło.
+Mindestens {0} Zeichen, zum Beispiel vier zufällige Wörter. Danach bekommst du einen Wiederherstellungscode, falls du das Passwort einmal vergisst.	Co najmniej {0} znaków, na przykład cztery losowe słowa. Potem otrzymasz kod odzyskiwania na wypadek, gdybyś zapomniał/a hasła.
+Passwort vergessen? Dann öffnet dieser Code deine Sicherungen, ähnlich wie die PUK beim Handy. Er gilt für alle Sicherungen ab jetzt.	Nie pamiętasz hasła? Ten kod otworzy twoje kopie, podobnie jak PUK w telefonie. Obowiązuje dla wszystkich kopii od teraz.
+Wiederherstellungscode für Zwergentakt: {0}\n\nEr öffnet deine Sicherungen, falls du das Passwort vergisst: Mehr, Daten und Sicherung, Sicherung einlesen, dann „Passwort vergessen“.	Kod odzyskiwania Zwergentakt: {0}\n\nOtwiera twoje kopie, jeśli zapomnisz hasła: Więcej, Dane i kopia zapasowa, Wczytaj kopię zapasową, potem „Nie pamiętam hasła”.
+Aus YouTube, YouTube Music, Spotify oder Amazon Music	Z YouTube, YouTube Music, Spotify lub Amazon Music
+Aus {0} hinzufügen	Dodaj z {0}
+Darin steckt kein Link zu YouTube, Spotify oder Amazon Music.	Nie ma tu linku do YouTube, Spotify ani Amazon Music.
+Füge Lieder und Playlists aus YouTube, Spotify oder Amazon Music hinzu oder Musikdateien von deinem Handy. Am schnellsten geht es dort über Teilen und Zwergentakt.	Dodaj piosenki i playlisty z YouTube, Spotify lub Amazon Music albo pliki muzyczne z telefonu. Najszybciej: dotknij tam Udostępnij, potem Zwergentakt.
+In {0} suchen	Szukaj w {0}
+Lieder aus Spotify und Amazon Music öffnen sich in der jeweiligen App. Tippe dort auf Abspielen, der Timer oben pausiert die Musik.	Piosenki ze Spotify i Amazon Music otwierają się w swojej aplikacji. Dotknij tam Odtwórz, a minutnik u góry wstrzyma muzykę.
+Link einfügen	Wklej link
+Name in deiner Liste	Nazwa na twojej liście
+Tippe dort bei deiner Musik auf Teilen und wähle Zwergentakt.	Dotknij tam Udostępnij przy swojej muzyce i wybierz Zwergentakt.
+YouTube, Spotify, Amazon Music und Rauschen, mit Timer	YouTube, Spotify, Amazon Music i szum, z minutnikiem
+{0}„Nur Timer starten“ gilt auch für andere Apps, die gerade spielen.	{0}„Uruchom tylko minutnik” działa też dla innych aplikacji, które właśnie grają.
+, falls schon Nacht {0} Uhr	, jeśli to już noc {0}
+Wacht wohl bald auf, gerechnet war {0}	Pewnie niedługo się obudzi, wyliczono {0}
+Abgehakt	Odhaczone
+Alles abhaken	Odhacz wszystko
+Als Nachtschlaf: wach etwa {0} Uhr	Jako sen nocny: pobudka około {0}
+Bitte wähle oder schreib, wofür der Termin ist.	Wybierz lub wpisz, czego dotyczy termin.
+Ein Termin für alle {0}	Jeden termin na wszystkie {0}
+Frühere Impfungen nachholen ({0})	Nadrób wcześniejsze szczepienia ({0})
+Hat alles geklappt?	Wszystko się udało?
+Nur einen Teil	Tylko część
+Termin war da	Termin już był
+U-Untersuchung {0}	Badanie {0}
+War da: alles abhaken	Po wizycie: odhacz wszystko
+Was steht an? Tippe alles an, was zusammen gemacht wird.	Co jest do zrobienia? Dotknij wszystkiego, co będzie razem.
+Welche Impfungen zusammen gehen, entscheidet eure Praxis.	O tym, które szczepienia można połączyć, decyduje wasza przychodnia.
+Zu diesem Tag steht laut Kalender nichts an.	Według kalendarza tego dnia nic nie przypada.
+{0} Impfungen	{0} szczepienie¦{0} szczepienia¦{0} szczepień
+{0}. Tippe, um alles abzuhaken.	{0}. Dotknij, aby odhaczyć wszystko.
+Eigene Uhrzeit	Własna godzina
+Weitere Uhrzeit	Kolejna godzina
+Zuletzt am {0}. Sicherungen bleiben {1} Tage erhalten.	Ostatnia {0}. Kopie są przechowywane przez {1} dni.
+So viele Tage aufheben	Przechowuj przez (dni)
+Ältere löscht die App bei der nächsten Sicherung. Die letzten drei bleiben immer erhalten.	Starsze aplikacja usuwa przy następnej kopii. Trzy ostatnie zawsze zostają.

@@ -27,6 +27,7 @@ final class SleepNote {
         if (s.hasBirthDay) {
             SleepMath.Forecast f = s.forecast();
             text = T.t("Wach etwa {0} bis {1} Uhr", Ui.clock(f.wakeAt - f.wakeSpread), Ui.clock(f.wakeAt + f.wakeSpread));
+            if (f.through > 0) text += T.t(", falls schon Nacht {0} Uhr", Ui.clock(f.through));
         }
         PendingIntent open = PendingIntent.getActivity(c, 0, new Intent(c, MainActivity.class), PendingIntent.FLAG_IMMUTABLE),
                 wake = PendingIntent.getBroadcast(c, id, new Intent(c, SleepWidget.class).setAction(SleepWidget.WAKE).putExtra("child", s.id),
