@@ -1351,3 +1351,7 @@ Gesamtschlaf der letzten 24 Stunden	Łączny sen w ostatnich 24 godzinach
 Gesamtschlaf der letzten 24 Stunden: {0}	Łączny sen w ostatnich 24 godzinach: {0}
 Gesamtschlaf in 24 Stunden	Łączny sen w ciągu 24 godzin
 Die Einträge reichen noch keine 24 Stunden zurück. Empfohlen sind {0} bis {1} Stunden.	Wpisy nie obejmują jeszcze 24 godzin. Zaleca się od {0} do {1} godzin.
+Handys entfernen	Usuń telefony
+{0}: Version {1}, zuletzt am {2}	{0}: wersja {1}, ostatnio {2}
+Anderes Handy: Version 1.10 oder älter	Inny telefon: wersja 1.10 lub starsza
+Entfernt. Einträge bleiben erhalten. Benutzt jemand die App dort weiter, erscheint das Handy wieder.	Usunięto. Wpisy pozostają. Jeśli ktoś nadal używa tam aplikacji, telefon pojawi się ponownie.

@@ -1351,3 +1351,7 @@ Gesamtschlaf der letzten 24 Stunden	Sueño total de las últimas 24 horas
 Gesamtschlaf der letzten 24 Stunden: {0}	Sueño total de las últimas 24 horas: {0}
 Gesamtschlaf in 24 Stunden	Sueño total en 24 horas
 Die Einträge reichen noch keine 24 Stunden zurück. Empfohlen sind {0} bis {1} Stunden.	Los registros todavía no abarcan 24 horas. Se recomiendan de {0} a {1} horas.
+Handys entfernen	Quitar móviles
+{0}: Version {1}, zuletzt am {2}	{0}: versión {1}, última vez el {2}
+Anderes Handy: Version 1.10 oder älter	Otro móvil: versión 1.10 o anterior
+Entfernt. Einträge bleiben erhalten. Benutzt jemand die App dort weiter, erscheint das Handy wieder.	Quitado. Los registros se conservan. Si alguien sigue usando la app allí, el móvil volverá a aparecer.

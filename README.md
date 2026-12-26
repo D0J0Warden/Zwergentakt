@@ -25,7 +25,7 @@ Android-App für den Babyalltag ab Android 8, ohne Werbung der App selbst. Paket
 - **Gewünschte Schlafenszeit**: freiwillig. Gerechnet wird mit der Wachzeit, der Wunsch verschiebt das Ergebnis höchstens um 20 Minuten.
 - **Timer für YouTube und YouTube Music**: startet den Timer, öffnet die App und pausiert die Musik danach. Geht auch für andere Musik-Apps.
 - **Krankheit in einem Formular**: Tage, Symptome, höchste Temperatur und Maßnahmen zum Antippen.
-- **Abgleich im Hintergrund**: etwa alle 15 Minuten, dazu ein Hinweis, wenn ein anderes Handy eine andere Version hat.
+- **Abgleich im Hintergrund**: etwa alle 15 Minuten, dazu ein Hinweis, wenn ein anderes Handy eine andere Version hat. Alte Handys lassen sich aus der Liste entfernen (`Phones.remove`), sonst verschwinden sie nach drei bis vier Tagen.
 - **Quellen**: prüft wöchentlich, ob sich Impfkalender, Richtlinie und Tipps geändert haben, und weist darauf hin. Inhalte ändert die App nie ungeprüft. Nach jedem Vergleich `Sources.CHECKED` setzen.
 - **Rückmeldung**: freiwillige Statistik als Mail-Entwurf, ohne Namen, Notizen und Gesundheitsdaten.
 - **Reiter Orga**: Termine, Impfungen, Zähne, Inventar, Musik, Nachtdienst und mehr.

@@ -1351,3 +1351,7 @@ Gesamtschlaf der letzten 24 Stunden	Sommeil total des dernières 24 heures
 Gesamtschlaf der letzten 24 Stunden: {0}	Sommeil total des dernières 24 heures : {0}
 Gesamtschlaf in 24 Stunden	Sommeil total sur 24 heures
 Die Einträge reichen noch keine 24 Stunden zurück. Empfohlen sind {0} bis {1} Stunden.	Les entrées ne remontent pas encore à 24 heures. Il est recommandé de dormir {0} à {1} heures.
+Handys entfernen	Retirer des téléphones
+{0}: Version {1}, zuletzt am {2}	{0} : version {1}, vu le {2}
+Anderes Handy: Version 1.10 oder älter	Autre téléphone : version 1.10 ou plus ancienne
+Entfernt. Einträge bleiben erhalten. Benutzt jemand die App dort weiter, erscheint das Handy wieder.	Retiré. Les saisies sont conservées. Si quelqu’un continue d’utiliser l’application sur ce téléphone, il réapparaîtra.

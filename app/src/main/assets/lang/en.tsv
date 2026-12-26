@@ -1351,3 +1351,7 @@ Gesamtschlaf der letzten 24 Stunden	Total sleep in the last 24 hours
 Gesamtschlaf der letzten 24 Stunden: {0}	Total sleep in the last 24 hours: {0}
 Gesamtschlaf in 24 Stunden	Total sleep in 24 hours
 Die Einträge reichen noch keine 24 Stunden zurück. Empfohlen sind {0} bis {1} Stunden.	The entries do not go back 24 hours yet. {0} to {1} hours are recommended.
+Handys entfernen	Remove phones
+{0}: Version {1}, zuletzt am {2}	{0}: version {1}, last seen {2}
+Anderes Handy: Version 1.10 oder älter	Other phone: version 1.10 or older
+Entfernt. Einträge bleiben erhalten. Benutzt jemand die App dort weiter, erscheint das Handy wieder.	Removed. Entries are kept. If someone keeps using the app there, the phone will reappear.

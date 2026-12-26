@@ -114,6 +114,21 @@ final class Sync {
         return String.join("\n", phones(c, Children.active(c)).list(self(c)));
     }
 
+    /** Kennung und Text der anderen Handys beim gewählten Kind. */
+    static java.util.Map<String, String> others(Context c) {
+        return phones(c, Children.active(c)).others(self(c), System.currentTimeMillis());
+    }
+
+    /** Entfernt Handys bei allen Kindern. Der nächste Abgleich gibt das weiter. */
+    static void forget(Context c, java.util.List<String> ids) {
+        for (int id : Children.ids(c)) {
+            if (!active(c, id)) continue;
+            Phones p = phones(c, id);
+            p.remove(ids);
+            prefs(c, id).edit().putString("phones", p.save()).apply();
+        }
+    }
+
     static void start(Context c, Uri file) {
         c.getContentResolver().takePersistableUriPermission(file, FLAGS);
         prefs(c).edit().clear().putString("file", file.toString()).apply();
