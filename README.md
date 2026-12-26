@@ -1,6 +1,6 @@
 # Zwergentakt
 
-Android-App für den Babyalltag ab Android 8, ohne Werbung der App selbst. Bis Version 1.18 hieß sie Schlummerzeit; Paketname und Dateikennungen heißen intern weiter so, damit Updates ohne Neuinstallation, Sicherungen und gemeinsame Profile funktionieren. Vor Version 1.20 beschriebene NFC-Sticker werden weiter erkannt.
+Android-App für den Babyalltag ab Android 8, ohne Werbung der App selbst. Paketname `app.zwergentakt`. Bis Version 1.20 hieß sie Schlummerzeit und hatte einen anderen Paketnamen. Der Umzug geht über „Sicherung speichern“ in der alten und „Sicherung einlesen“ in der neuen App, Fotos und Sprachnotizen über ihre eigene Datei. NFC-Sticker müssen neu beschrieben werden.
 
 - **Schlaf**: Einschlafen und Aufwachen antippen, die App schätzt das nächste Schlaffenster und die Bettzeit. Grundlage sind Wachzeiten nach Alter ([Cleveland Clinic](https://health.clevelandclinic.org/wake-windows-by-age), ab 12 Monaten fortgeschrieben), angepasst an eigene Einträge. Erinnerung vor dem Fenster.
 - **Aufwachzeit**: geschätzt aus eigenen Schläfchen zur gleichen Tageszeit und den letzten Morgen (Median, 14 Tage), mit üblicher Abweichung. Ab vier Einträgen, vorher ein Richtwert.

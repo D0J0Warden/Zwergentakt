@@ -1,4 +1,4 @@
-package app.lichtblick.schlummerzeit;
+package app.zwergentakt;
 import com.sun.net.httpserver.*; import java.net.*; import java.time.*; import java.util.*;
 public class S {
   static int fails; static void ok(boolean b,String s){System.out.println((b?"ok   ":"FAIL ")+s); if(!b)fails++;}

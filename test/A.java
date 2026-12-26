@@ -1,4 +1,4 @@
-package app.lichtblick.schlummerzeit;
+package app.zwergentakt;
 
 import java.time.LocalDate;
 import java.time.ZoneId;

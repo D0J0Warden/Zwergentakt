@@ -1,4 +1,4 @@
-package app.lichtblick.schlummerzeit;
+package app.zwergentakt;
 import java.time.*; import java.util.*;
 public class V {
   static ZoneId z=ZoneId.of("Europe/Berlin"); static int fails;

@@ -1,0 +1,89 @@
+package app.zwergentakt;
+
+import android.content.ContentResolver;
+import android.content.Context;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.net.Uri;
+import android.provider.DocumentsContract;
+
+import java.io.OutputStream;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
+/** Schreibt beim Benutzen der App einmal am Tag eine Sicherung in einen gewählten Ordner und behält die letzten sieben. */
+final class AutoBackup {
+    private static final int KEEP = 7;
+    private static final int FLAGS = Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION;
+
+    private AutoBackup() {}
+
+    private static SharedPreferences prefs(Context c) {
+        return c.getSharedPreferences("backup", Context.MODE_PRIVATE);
+    }
+
+    static boolean active(Context c) {
+        return !prefs(c).getString("folder", "").isEmpty();
+    }
+
+    static String state(Context c) {
+        if (!active(c)) return T.t("Einmal am Tag in einen Ordner deiner Wahl, bleibt auch beim Löschen der App erhalten");
+        if (prefs(c).getBoolean("failed", false)) return T.t("Die letzte Sicherung ist fehlgeschlagen. Bitte wähle den Ordner neu.");
+        String last = prefs(c).getString("last", "");
+        return last.isEmpty() ? T.t("Eingeschaltet") : T.t("Zuletzt am {0}, die letzten {1} bleiben erhalten", LocalDate.parse(last).format(T.date("d.M.yyyy")), KEEP);
+    }
+
+    static void start(Context c, Uri folder, Store store) {
+        c.getContentResolver().takePersistableUriPermission(folder, FLAGS);
+        prefs(c).edit().putString("folder", folder.toString()).remove("last").remove("files").remove("failed").apply();
+        run(c, store);
+    }
+
+    static void stop(Context c) {
+        String folder = prefs(c).getString("folder", "");
+        prefs(c).edit().clear().apply();
+        try {
+            c.getContentResolver().releasePersistableUriPermission(Uri.parse(folder), FLAGS);
+        } catch (SecurityException ignored) {
+            // Das Recht war schon entzogen.
+        }
+    }
+
+    static void run(Context context, Store store) {
+        Context c = context.getApplicationContext();
+        SharedPreferences p = prefs(c);
+        String today = LocalDate.now().toString();
+        if (!active(c) || today.equals(p.getString("last", "")) || store.sleeps.isEmpty() && store.events.isEmpty() && !Children.several(c)) return;
+        String text = Children.backup(c);
+        // Sofort merken, damit nicht zwei Läufe zugleich schreiben.
+        p.edit().putString("last", today).apply();
+        new Thread(() -> {
+            try {
+                ContentResolver r = c.getContentResolver();
+                Uri tree = Uri.parse(p.getString("folder", ""));
+                Uri dir = DocumentsContract.buildDocumentUriUsingTree(tree, DocumentsContract.getTreeDocumentId(tree));
+                Uri file = DocumentsContract.createDocument(r, dir, "application/json", "Zwergentakt " + today + ".json");
+                try (OutputStream out = r.openOutputStream(file, "wt")) {
+                    out.write(text.getBytes("UTF-8"));
+                }
+                String old = p.getString("files", "");
+                List<String> files = new ArrayList<>(old.isEmpty() ? new ArrayList<>() : Arrays.asList(old.split("\n")));
+                files.add(file.toString());
+                while (files.size() > KEEP) {
+                    try {
+                        DocumentsContract.deleteDocument(r, Uri.parse(files.get(0)));
+                    } catch (java.io.IOException | RuntimeException ignored) {
+                        // Schon von Hand gelöscht.
+                    }
+                    files.remove(0);
+                }
+                p.edit().putString("files", String.join("\n", files)).remove("failed").apply();
+            } catch (java.io.IOException | RuntimeException e) {
+                p.edit().putBoolean("failed", true).remove("last").apply();
+            }
+        }).start();
+    }
+}

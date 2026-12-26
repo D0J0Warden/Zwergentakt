@@ -1,4 +1,4 @@
-package app.lichtblick.schlummerzeit;
+package app.zwergentakt;
 import java.time.*; import java.util.*;
 public class D{static int fails;static void ok(boolean b,String s){System.out.println((b?"ok   ":"FAIL ")+s);if(!b)fails++;}
  static ZoneId z=ZoneId.of("Europe/Berlin"); static long t(int d,int h,int m){return LocalDateTime.of(2026,12,d,h,m).atZone(z).toInstant().toEpochMilli();}

@@ -1,4 +1,4 @@
-package app.lichtblick.schlummerzeit; import java.time.*; import java.util.*;
+package app.zwergentakt; import java.time.*; import java.util.*;
 public class W{static int f;static void ok(boolean b,String s){System.out.println((b?"ok   ":"FAIL ")+s);if(!b)f++;}
 static ZoneId Z=ZoneId.of("Europe/Berlin");static LocalDate D=LocalDate.of(2026,12,25);static long t(int d,int h,int m){return SleepMath.at(D.minusDays(d),h*60+m,Z);}
 static String c(long t){return Instant.ofEpochMilli(t).atZone(Z).toLocalTime().toString();}
