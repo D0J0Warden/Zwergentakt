@@ -106,6 +106,8 @@
             <intent-filter>
                 <action android:name="android.nfc.action.NDEF_DISCOVERED" />
                 <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="zwergentakt" android:host="tag" />
+                <!-- Sticker, die bis Version 1.19 beschrieben wurden -->
                 <data android:scheme="schlummerzeit" android:host="tag" />
             </intent-filter>
         </activity>

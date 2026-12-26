@@ -127,7 +127,7 @@ public class TorchService extends Service {
         camera = getSystemService(CameraManager.class);
         cameraId = findCamera(this);
         wakeLock = getSystemService(PowerManager.class)
-                .newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "schlummerzeit:light");
+                .newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "zwergentakt:light");
         wakeLock.setReferenceCounted(false);
         NotificationChannel channel = new NotificationChannel(
                 CHANNEL, T.t("Licht an"), NotificationManager.IMPORTANCE_LOW);

@@ -147,7 +147,7 @@ public class SoundService extends Service {
                 }, handler)
                 .build();
         wakeLock = getSystemService(PowerManager.class)
-                .newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "schlummerzeit:sound");
+                .newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "zwergentakt:sound");
         wakeLock.setReferenceCounted(false);
         getSystemService(NotificationManager.class).createNotificationChannel(
                 new NotificationChannel(CHANNEL, T.t("Musik und Timer"), NotificationManager.IMPORTANCE_LOW));
