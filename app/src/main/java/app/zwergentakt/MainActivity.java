@@ -48,7 +48,7 @@ public class MainActivity extends Activity {
     /** Unterseiten von Tagebuch und Mehr, ab RITUAL von Heute. */
     static final int CATCH_UP = 10, TIPS = 11, CHECKUPS = 12, VACCINES = 13, GROWTH = 14, FOODS = 15, SITTER = 16, SHIFT = 17,
             STOCK = 18, TEETH = 19, ALBUM = 20, HANDOVER = 21, WEEK = 22, SOURCES = 23, SETTINGS = 24, RITUAL = 25, CALM = 26, DUTY = 27,
-            HABITS = 28, PUMP = 29, POTTY = 30, CARDS = 31, WORDS = 32, DAYCARE = 33, SCHOOL = 34, TASKS = 35, CHORES = 36, MONEY = 37, MEDIA = 38, EMERGENCY = 39, SAND = 40;
+            HABITS = 28, PUMP = 29, POTTY = 30, CARDS = 31, WORDS = 32, DAYCARE = 33, SCHOOL = 34, TASKS = 35, CHORES = 36, MONEY = 37, MEDIA = 38, EMERGENCY = 39, SAND = 40, START = 41;
     /** Angabe im Intent: Diese Seite öffnen. */
     static final String OPEN = "open", CHILD = "child";
     private static final int SAVE_BACKUP = 10, OPEN_BACKUP = 11, SAVE_CSV = 12, FOLDER = 13, MUSIC = 14;
@@ -71,6 +71,7 @@ public class MainActivity extends Activity {
     StockPage stock;
     KeepPage keep;
     LifePage life;
+    StartPage start;
     /** Der Hinweis zum Abgleich, wie er gerade auf der Seite steht. */
     private String stuck = "";
     final SourcesPage sources = new SourcesPage(this);
@@ -142,6 +143,8 @@ public class MainActivity extends Activity {
         stock = new StockPage(this);
         keep = new KeepPage(this);
         life = new LifePage(this);
+        start = new StartPage(this);
+        if (state == null && StartPage.wanted(this, store)) tab = START;
         if (state != null) {
             tab = state.getInt("tab");
             from = state.getInt("from");
@@ -274,9 +277,12 @@ public class MainActivity extends Activity {
         else if (tab == RITUAL) new Ritual(this).draw(page);
         else if (tab == CALM) new CalmPage(this).draw(page);
         else if (tab == DUTY) new DutyPage(this).draw(page);
+        else if (tab == START) start.draw(page);
         else if (tab >= HABITS) life.draw(page, tab);
         else catchUp.draw(page);
         tabs.removeAllViews();
+        // In der Einführung lenkt nichts ab.
+        tabs.setVisibility(tab == START ? android.view.View.GONE : android.view.View.VISIBLE);
         addTab(0, T.t("Heute"), R.drawable.ic_day);
         addTab(DIARY, T.t("Tagebuch"), R.drawable.ic_book);
         addTab(ORGA, T.t("Orga"), R.drawable.ic_plan);
@@ -1349,7 +1355,9 @@ public class MainActivity extends Activity {
     }
 
     void chooseBackupFolder() {
-        pickFile(new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE), FOLDER);
+        // Beginnt bei „Dokumente“, damit ein Tipp genügt. Den ganzen Speicher und „Downloads“ lässt Android nicht zu.
+        pickFile(new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE).putExtra(android.provider.DocumentsContract.EXTRA_INITIAL_URI,
+                android.provider.DocumentsContract.buildDocumentUri("com.android.externalstorage.documents", "primary:Documents")), FOLDER);
     }
 
     void pickFile(Intent i, int request) {
@@ -1416,7 +1424,9 @@ public class MainActivity extends Activity {
             } else if (request == NEW_FAMILY || request == OPEN_FAMILY) {
                 if (request == OPEN_FAMILY) store.yieldProfile();
                 Sync.start(this, uri);
-                tab = MORE;
+                // In der Einführung geht es nach dem Übernehmen mit dem nächsten Schritt weiter.
+                if (tab == START) start.go(StartPage.BACKUP);
+                else tab = MORE;
                 render();
                 handler.postDelayed(this::syncNow, 500);
                 if (request == NEW_FAMILY) more.familyCreated();
@@ -1435,6 +1445,7 @@ public class MainActivity extends Activity {
                                 Children.restore(this, text);
                                 store = new Store(this);
                                 changed();
+                                if (tab == START) start.go(StartPage.BACKUP);
                                 toast(T.t("{0} Schlafzeiten und {1} Einträge eingelesen", store.sleeps.size(), store.events.size()));
                                 App.refresh(this);
                             } catch (org.json.JSONException e) {
@@ -1491,7 +1502,8 @@ public class MainActivity extends Activity {
     }
 
     private void goBack() {
-        if (sub(tab)) back();
+        if (tab == START) start.back();
+        else if (sub(tab)) back();
         else open(0);
     }
 

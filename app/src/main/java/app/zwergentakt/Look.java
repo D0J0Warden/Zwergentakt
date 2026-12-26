@@ -29,7 +29,7 @@ final class Look {
                 "App und Einstellungen", "⚙️", "Quellen", "📚", "Tipps", "💡", "Tipp des Tages", "💡", "Mehr eintragen", "✏️", "Notiz", "🎙️", "Hinweise", "🔔", "Ablauf", "🕒");
         put(LILAC, "Musik und Geräusche", "🎵", "Musik", "🎵", "Musik für die Toniebox", "🎶", "Abendritual", "🛁", "Nachtdienst", "🦉", "Nachtmodus", "🦉", "Nachtmodus anpassen", "🎛️", "Nacht und Sticker", "🦉", "NFC-Sticker", "🏷️",
                 "Schläfchen", "🧸", "Nachtschlaf", "💤", "Nacht", "💤");
-        put(CORAL, "Notfallkarte", "🆘", "Kita", "🧸", "Aufgaben und Sterne", "⭐", "Schule und Taschengeld", "🎒");
+        put(CORAL, "Kurze Einführung", "👋", "Notfallkarte", "🆘", "Kita", "🧸", "Aufgaben und Sterne", "⭐", "Schule und Taschengeld", "🎒");
         put(SKY, "Abpumpen", "🍼", "Töpfchen", "🚽", "Hausaufgaben und Arbeiten", "📝", "Medienzeit", "📺");
         put(MINT, "Tägliche Häkchen", "✅", "Stundenplan", "🎒", "Taschengeld", "💰");
         put(LILAC, "Wörter und Sprüche", "💬", "Bildkarten", "🖼️", "Sanduhr", "⏳");

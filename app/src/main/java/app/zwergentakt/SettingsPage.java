@@ -122,7 +122,7 @@ final class SettingsPage {
         });
     }
 
-    private void language() {
+    void language() {
         String[] names = new String[T.NAMES.length + 1];
         names[0] = T.t("Wie das Handy");
         System.arraycopy(T.NAMES, 0, names, 1, T.NAMES.length);

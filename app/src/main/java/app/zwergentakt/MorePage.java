@@ -271,6 +271,7 @@ final class MorePage {
         LinearLayout top = Ui.column(a);
         page.addView(top);
         new Group(page, "Hilfe und Tipps", FOLD);
+        entry("Kurze Einführung", "Sicherung, Erinnerungen und wie die App funktioniert", a.start::again);
         entry("Baby weint", "Was es sein könnte und was bisher geholfen hat", () -> a.open(MainActivity.CALM));
         entry("Tipps", "Schlaf, Fieber und Sicherheit aus öffentlichen Quellen", () -> a.open(MainActivity.TIPS));
 

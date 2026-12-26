@@ -389,6 +389,7 @@ final class TodayPage {
         if (f.wakeBy > 0 && f.wakeAt + f.wakeSpread > f.wakeBy - 15 * SleepMath.MIN) {
             hint(texts, actions, T.t("Gewünschte Schlafenszeit {0}", Ui.clockOf(store.settings.bed)), T.t("Dafür wäre Aufwachen bis {0} Uhr günstig. Das ist kein Muss: Schläft dein Baby länger, wird es abends einfach später müde.", Ui.clock(f.wakeBy)), () -> a.open(MainActivity.SETTINGS));
         }
+        if (StartPage.backupOpen(a, store)) hint(texts, actions, T.t("Noch keine Sicherung"), T.t("Eure Einträge liegen nur auf diesem Handy. Tippe, um sie jeden Tag automatisch zu sichern."), a.start::askBackup);
         List<Sources.Source> fresh = Sources.news(a);
         if (!fresh.isEmpty()) hint(texts, actions, T.t("Quelle geändert"), T.t("{0}. Tippe für Einzelheiten.", fresh.get(0).name + (fresh.size() == 1 ? "" : T.t(" und {0} weitere", fresh.size() - 1))), () -> a.open(MainActivity.SOURCES));
         String other = Sync.versions(a);
