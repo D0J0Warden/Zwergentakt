@@ -14,9 +14,8 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-/** Schreibt beim Benutzen der App einmal am Tag eine Sicherung in einen gewählten Ordner und behält die letzten sieben. */
+/** Schreibt beim Benutzen der App einmal am Tag eine Sicherung in einen gewählten Ordner und löscht eigene ältere nach der gewählten Zeit. */
 final class AutoBackup {
-    private static final int KEEP = 7;
     private static final int FLAGS = Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION;
 
     private AutoBackup() {}
@@ -33,7 +32,16 @@ final class AutoBackup {
         if (!active(c)) return T.t("Einmal am Tag in einen Ordner deiner Wahl, bleibt auch beim Löschen der App erhalten");
         if (prefs(c).getBoolean("failed", false)) return T.t("Die letzte Sicherung ist fehlgeschlagen. Bitte wähle den Ordner neu.");
         String last = prefs(c).getString("last", "");
-        return last.isEmpty() ? T.t("Eingeschaltet") : T.t("Zuletzt am {0}, die letzten {1} bleiben erhalten", LocalDate.parse(last).format(T.date("d.M.yyyy")), KEEP);
+        return last.isEmpty() ? T.t("Eingeschaltet") : T.t("Zuletzt am {0}. Sicherungen bleiben {1} Tage erhalten.", LocalDate.parse(last).format(T.date("d.M.yyyy")), days(c));
+    }
+
+    /** So viele Tage bleiben Sicherungen erhalten. */
+    static int days(Context c) {
+        return prefs(c).getInt("days", BackupAge.DAYS[0]);
+    }
+
+    static void days(Context c, int days) {
+        prefs(c).edit().putInt("days", days).apply();
     }
 
     static void start(Context c, Uri folder, Store store) {
@@ -44,7 +52,7 @@ final class AutoBackup {
 
     static void stop(Context c) {
         String folder = prefs(c).getString("folder", "");
-        prefs(c).edit().clear().apply();
+        prefs(c).edit().clear().putInt("days", days(c)).apply();
         try {
             c.getContentResolver().releasePersistableUriPermission(Uri.parse(folder), FLAGS);
         } catch (SecurityException ignored) {
@@ -77,14 +85,15 @@ final class AutoBackup {
                 }
                 String old = p.getString("files", "");
                 List<String> files = new ArrayList<>(old.isEmpty() ? new ArrayList<>() : Arrays.asList(old.split("\n")));
-                files.add(file.toString());
-                while (files.size() > KEEP) {
+                files.add(BackupAge.entry(file.toString(), LocalDate.parse(today)));
+                files = BackupAge.dated(files, LocalDate.parse(today));
+                for (String x : BackupAge.old(files, LocalDate.parse(today), days(c))) {
                     try {
-                        DocumentsContract.deleteDocument(r, Uri.parse(files.get(0)));
+                        DocumentsContract.deleteDocument(r, Uri.parse(BackupAge.uri(x)));
                     } catch (java.io.IOException | RuntimeException ignored) {
                         // Schon von Hand gelöscht.
                     }
-                    files.remove(0);
+                    files.remove(x);
                 }
                 p.edit().putString("files", String.join("\n", files)).remove("failed").apply();
             } catch (java.io.IOException | RuntimeException e) {

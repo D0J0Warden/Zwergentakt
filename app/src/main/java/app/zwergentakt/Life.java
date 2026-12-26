@@ -152,6 +152,25 @@ final class Life {
 
     // ---------------------------------------------------------------- Erinnerungen
 
+    /** Uhrzeiten der Erinnerung an ein tägliches Häkchen in Minuten seit Mitternacht, aufsteigend. */
+    static List<Integer> times(Thing x) {
+        java.util.TreeSet<Integer> l = new java.util.TreeSet<>();
+        for (String s : x.text.split(",")) if (s.matches("([01][0-9]|2[0-3]):[0-5][0-9]")) l.add(Integer.parseInt(s.substring(0, 2)) * 60 + Integer.parseInt(s.substring(3)));
+        // Ein Handy mit älterer App ändert nur die Stunde, dann gilt diese.
+        if (l.isEmpty() || l.first() / 60 != x.state) {
+            l.clear();
+            if (x.state > 0) l.add(x.state * 60);
+        }
+        return new ArrayList<>(l);
+    }
+
+    static void times(Thing x, java.util.Collection<Integer> minutes) {
+        List<String> l = new ArrayList<>();
+        for (int m : new java.util.TreeSet<>(minutes)) l.add(String.format(java.util.Locale.ROOT, "%02d:%02d", m / 60, m % 60));
+        x.text = String.join(",", l);
+        x.state = l.isEmpty() ? 0 : Integer.parseInt(l.get(0).substring(0, 2));
+    }
+
     /** Je Eintrag nur die nächste Erinnerung nach t. */
     static List<Alarm> alarms(List<Thing> all, long t, ZoneId z) {
         List<Alarm> out = new ArrayList<>();
@@ -159,12 +178,12 @@ final class Life {
         for (Thing x : all) {
             switch (x.kind) {
                 case Thing.HABIT:
-                    if (x.state == 0) break;
-                    for (long d = today; d <= today + 1; d++) {
-                        if (done(x, d) || at(d, x.state, z) <= t) continue;
-                        out.add(alarm(at(d, x.state, z), T.t(x.title), T.t("Heute noch abhaken"), 28));
-                        break;
+                    long next = 0;
+                    for (long d = today; d <= today + 1 && next == 0; d++) {
+                        if (done(x, d)) continue;
+                        for (int m : times(x)) if (next == 0 && SleepMath.at(LocalDate.ofEpochDay(d), m, z) > t) next = SleepMath.at(LocalDate.ofEpochDay(d), m, z);
                     }
+                    if (next != 0) out.add(alarm(next, T.t(x.title), T.t("Heute noch abhaken"), 28));
                     break;
                 case Thing.TASK:
                     if (x.count != 0) break;

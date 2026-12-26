@@ -248,7 +248,6 @@ Haushalt und Alltag	Hogar y día a día
 Vorrat und Inventar	Provisiones e inventario
 Windeln, Muttermilch und mehr, mit Verbrauch und Einkaufsliste	Pañales, leche materna y más, con consumo y lista de la compra
 Musik und Geräusche	Música y sonidos
-YouTube, eigene Musik und Rauschen, mit Timer	YouTube, tu música y ruido, con temporizador
 Abendritual	Ritual de noche
 Bettzeit in kleinen Schritten verschieben	Cambiar la hora de dormir en pequeños pasos
 Familie und Betreuung	Familia y cuidado
@@ -388,7 +387,6 @@ Abgesagt durch	Cancelada por
 Praxis	Consulta
 Andere	Otros
 Termin	Cita
-Bitte schreib, wofür der Termin ist.	Escribe para qué es la cita.
 Kein Browser gefunden	No se encontró ningún navegador
 Eingeschlafen, Aufgewacht	Se durmió, se despertó
 Stillen oder Flasche, wie zuletzt	Pecho o biberón, como la última vez
@@ -686,7 +684,6 @@ Code scannen	Escanear código
 Code: {0}	Código: {0}
 Dafür braucht es das gemeinsame Profil auf beiden Handys. Die Stunden daneben gehen auch ohne.	Para esto hace falta el perfil compartido en ambos móviles. Las horas de al lado funcionan sin él.
 Dafür wäre Aufwachen bis {0} Uhr günstig. Das ist kein Muss: Schläft dein Baby länger, wird es abends einfach später müde.	Para eso convendría despertar antes de las {0}. No es obligatorio: si tu bebé duerme más, por la noche simplemente tendrá sueño más tarde.
-Darin steckt kein YouTube-Link, den ich abspielen kann.	No contiene ningún enlace de YouTube que pueda reproducir.
 Das Ende muss nach dem Beginn liegen.	El final debe ser posterior al inicio.
 Das Foto konnte nicht gelesen werden.	No se pudo leer la foto.
 Das Foto konnte nicht gespeichert werden.	No se pudo guardar la foto.
@@ -799,7 +796,6 @@ Foto entfernen	Quitar foto
 Foto hinzufügen	Añadir foto
 Foto teilen	Compartir foto
 Fotos und Sprachnotizen sichern	Guardar fotos y notas de voz
-Füge Lieder aus YouTube oder Musikdateien von deinem Handy hinzu. Am schnellsten geht es in YouTube oder YouTube Music über Teilen und Zwergentakt.	Añade canciones de YouTube o archivos de música de tu móvil. Lo más rápido es Compartir en YouTube o YouTube Music y luego Zwergentakt.
 Für Durchschnitte braucht es mindestens einen Tag mit eingetragener Nacht. Du kannst vergangene Tage schnell nachtragen.	Para los promedios hace falta al menos un día con noche anotada. Puedes completar días pasados rápidamente.
 Für diesen Tag ist noch nichts eingetragen.	Aún no hay nada anotado para este día.
 Für ein neues Handy: zuerst die normale Sicherung einlesen, danach diese ZIP-Datei.	Para un móvil nuevo: carga primero la copia normal y después este archivo ZIP.
@@ -857,7 +853,6 @@ Höchste Temperatur	Temperatura máxima
 Im empfohlenen Bereich von 	Dentro de lo recomendado: 
 In 10 Min	En 10 min
 In 10 Minuten noch einmal	Otra vez en 10 minutos
-In YouTube suchen	Buscar en YouTube
 In das Gefrierfach im Kühlschrank	Al compartimento congelador de la nevera
 In das Gefriergerät, -18 Grad	Al congelador, -18 °C
 In deinem Google-Projekt ist die „YouTube Data API v3“ noch nicht aktiviert.	En tu proyecto de Google aún no está activada «YouTube Data API v3».
@@ -909,7 +904,6 @@ Letzte 3 Tage	Últimos 3 días
 Letzte 7 Tage	Últimos 7 días
 Letzte Windel	Último pañal
 Liegt in der Toleranz, {0} als empfohlen.	Dentro de la tolerancia, {0} de lo recomendado.
-Link aus YouTube oder YouTube Music einfügen	Pegar enlace de YouTube o YouTube Music
 Links {0}{1}	Izquierda {0}{1}
 Los geht’s	Empezar
 Längster Schlaf am Stück	Sueño seguido más largo
@@ -1078,7 +1072,6 @@ Tage übertragen	Copiar días
 Tagebuch	Diario
 Taut im Kühlschrank auf	Se descongela en la nevera
 Teilen	Compartir
-Termin für {0}	Cita para {0}
 Termine und Medikamente	Citas y medicamentos
 Testnutzer eintragen	Añadir usuario de prueba
 Tiefschlaf	sueño profundo
@@ -1129,7 +1122,6 @@ Wach vor der Nacht	Despierto antes de la noche
 Wach zwischen Schläfchen	Despierto entre siestas
 Wachstumskurve. Die eigenen Werte stehen darunter als Liste.	Curva de crecimiento. Tus valores están abajo en una lista.
 Wacht etwa 	Despierta hacia 
-Wacht wohl bald auf	Probablemente despertará pronto
 Wacht wohl gegen {0} Uhr auf.	Probablemente despertará hacia las {0}.
 Wachzeit vor der Nacht	Tiempo despierto antes de la noche
 War nicht erreichbar	No se pudo acceder
@@ -1177,7 +1169,6 @@ YouTube-Konto	Cuenta de YouTube
 YouTube-Konto trennen?	¿Desconectar la cuenta de YouTube?
 YouTube-Konto verbinden	Conectar cuenta de YouTube
 YouTube-Lieder abspielen	Reproducir canciones de YouTube
-YouTube-Link	Enlace de YouTube
 YouTube-Video {0}	Vídeo de YouTube {0}
 Zeigt die Schlafdauer und eine Taste „Aufgewacht“, ohne das Handy zu entsperren.	Muestra la duración del sueño y un botón «Se despertó» sin desbloquear el móvil.
 Zeit: {0}	Hora: {0}
@@ -1186,7 +1177,6 @@ Zeitraum {0} bis {1}	Periodo del {0} al {1}
 Zuerst verbrauchen	Usar primero
 Zugriff freigeben	Permitir acceso
 Zuletzt abgeglichen um {0} Uhr	Última sincronización a las {0}
-Zuletzt am {0}, die letzten {1} bleiben erhalten	Última el {0}, se conservan las {1} últimas
 Zuletzt geprüft am {0}	Última comprobación el {0}
 Zuletzt getrunken	Última toma
 Zuletzt um {0} Uhr, vor {1}.	Última a las {0}, hace {1}.
@@ -1319,7 +1309,6 @@ zur Zeit	a la hora
 {0}Entscheidend bleibt die Wachzeit.	{0}Lo decisivo sigue siendo el tiempo despierto.
 {0}Tippe, um etwas zu ergänzen oder wenn es wieder gut ist.	{0}Toca para añadir algo o cuando ya esté bien.
 {0}höchstens {1} °C	{0}hasta {1} °C
-{0}„Nur Timer starten“ gilt auch für Spotify und andere Apps, die gerade spielen.	{0}«Solo iniciar temporizador» vale también para Spotify y otras apps que estén sonando.
 Ältere anzeigen	Mostrar anteriores
 Ändern	Cambiar
 Ärztlicher Bereitschaftsdienst 116 117	Médico de guardia (Alemania) 116 117
@@ -1418,7 +1407,7 @@ Einlösen	Canjear
 Einpacken für {0}	Preparar para: {0}
 Empfohlen sind {0} bis {1} Stunden.	Se recomiendan de {0} a {1} horas.
 Erinnern, wenn es noch offen ist	Avisar si sigue pendiente
-Erinnerung um {0} Uhr	Aviso a las {0}:00
+Erinnerung um {0} Uhr	Aviso a las {0}
 Erkrankungen	Enfermedades
 Erste Wörter und lustige Sätze mit Datum	Primeras palabras y frases divertidas con fecha
 Es fehlen noch {0}	Faltan {0}
@@ -1622,7 +1611,7 @@ Der Code stimmt nicht.	El código no es correcto.
 Die Sicherung wird immer verschlüsselt. Mit einem Passwort kannst nur du sie öffnen. Ohne Passwort kann sie jeder öffnen, der die Datei und diese App hat.	La copia siempre se cifra. Con una contraseña, solo tú puedes abrirla. Sin contraseña, puede abrirla cualquiera que tenga el archivo y esta aplicación.
 Die beiden Passwörter sind verschieden.	Las dos contraseñas son distintas.
 Diese Sicherung öffnet der Einladungscode eures gemeinsamen Profils. Er steht auf dem anderen Handy unter Mehr, Gemeinsames Profil, Einladen.	Esta copia se abre con el código de invitación de vuestro perfil compartido. Está en el otro móvil en Más, Perfil compartido, Invitar.
-Eingeschaltet. Neue Sicherungen öffnet nur dein Passwort.	Activada. Las copias nuevas solo se abren con tu contraseña.
+Eingeschaltet. Neue Sicherungen sind mit deinem Passwort geschützt.	Activado. Las copias nuevas están protegidas con tu contraseña.
 Einladungscode	Código de invitación
 Einladungscode als QR-Code	Código de invitación como código QR
 Einladungscode eingeben	Introducir código de invitación
@@ -1636,7 +1625,6 @@ Gib das Passwort ein, mit dem du diese Sicherung geschützt hast.	Introduce la c
 Gib den Code nur dem anderen Elternteil. Hast du kein eigenes Passwort festgelegt, öffnet er auch deine Sicherungen. Bewahre ihn deshalb außerhalb des Handys auf.	Da el código solo al otro progenitor. Si no has puesto una contraseña propia, también abre tus copias. Por eso, guárdalo fuera del móvil.
 Keine Angaben	Sin datos
 Kontakte	Contactos
-Mindestens {0} Zeichen, zum Beispiel vier zufällige Wörter. Niemand kann das Passwort wiederherstellen. Bewahre es deshalb gut auf, am besten in deinem Passwortmanager.	Al menos {0} caracteres, por ejemplo cuatro palabras al azar. Nadie puede recuperar la contraseña. Guárdala bien, a ser posible en tu gestor de contraseñas.
 Nicht nötig. Sicherungen öffnet der Einladungscode eures gemeinsamen Profils.	No hace falta. Las copias se abren con el código de invitación de vuestro perfil compartido.
 Notruf 112	Emergencias 112
 Ohne Passwort	Sin contraseña
@@ -1712,3 +1700,57 @@ Freie Software	Software libre
 Die App steht unter der GNU GPL. Jeder darf sie nutzen, weitergeben und verbessern.	La aplicación tiene licencia GNU GPL. Cualquiera puede usarla, compartirla y mejorarla.
 Fehlt dir etwas?	¿Echas algo en falta?
 Zwergentakt wächst mit den Ideen aus dem Familienalltag. Schreib mir gern, was dir helfen würde.	Zwergentakt crece con ideas del día a día en familia. Escríbeme si algo te ayudaría.
+Als Datei speichern	Guardar como archivo
+Kopieren	Copiar
+Code gespeichert	Código guardado
+Code kopiert	Código copiado
+Ist gesichert	Ya está guardado
+Wiederherstellungscode	Código de recuperación
+Dein Wiederherstellungscode	Tu código de recuperación
+Kein Wiederherstellungscode	Sin código de recuperación
+Zwergentakt Wiederherstellungscode	Zwergentakt código de recuperación
+Passwort vergessen	He olvidado la contraseña
+Neues Passwort festlegen?	¿Establecer una nueva contraseña?
+Bewahre ihn außerhalb dieses Handys und nicht neben der Sicherung auf, zum Beispiel im Passwortmanager oder ausgedruckt. Wer Code und Sicherung hat, kann alles lesen.	Guárdalo fuera de este móvil y no junto a la copia de seguridad, por ejemplo en tu gestor de contraseñas o en papel. Quien tenga el código y la copia puede leerlo todo.
+Deine Daten sind wieder da. Das neue Passwort gilt für alle Sicherungen ab jetzt. Ältere öffnet weiter dein bisheriger Code.	Tus datos han vuelto. La nueva contraseña vale para todas las copias a partir de ahora. Tu código anterior sigue abriendo las antiguas.
+Diese Sicherung stammt aus der Zeit vor dem Wiederherstellungscode. Sie lässt sich nur mit dem Passwort öffnen. Auf dem Handy, das sie gespeichert hat, kannst du eine neue Sicherung anlegen.	Esta copia es anterior al código de recuperación. Solo se puede abrir con la contraseña. En el móvil que la guardó puedes crear una copia nueva.
+Gesichert. Er öffnet deine Sicherungen, falls du das Passwort vergisst.	Guardado. Abre tus copias si olvidas la contraseña.
+Noch nicht gesichert. Tippe hier und speichere ihn ab.	Aún sin guardar. Toca aquí y guárdalo.
+Gib den Wiederherstellungscode ein, den du beim Festlegen des Passworts gespeichert hast. Danach kannst du ein neues Passwort wählen.	Introduce el código de recuperación que guardaste al establecer la contraseña. Después podrás elegir una nueva.
+Mindestens {0} Zeichen, zum Beispiel vier zufällige Wörter. Danach bekommst du einen Wiederherstellungscode, falls du das Passwort einmal vergisst.	Al menos {0} caracteres, por ejemplo cuatro palabras al azar. Después recibirás un código de recuperación por si olvidas la contraseña.
+Passwort vergessen? Dann öffnet dieser Code deine Sicherungen, ähnlich wie die PUK beim Handy. Er gilt für alle Sicherungen ab jetzt.	¿Has olvidado la contraseña? Este código abre tus copias, igual que el PUK del móvil. Vale para todas las copias a partir de ahora.
+Wiederherstellungscode für Zwergentakt: {0}\n\nEr öffnet deine Sicherungen, falls du das Passwort vergisst: Mehr, Daten und Sicherung, Sicherung einlesen, dann „Passwort vergessen“.	Código de recuperación de Zwergentakt: {0}\n\nAbre tus copias si olvidas la contraseña: Más, Datos y copia de seguridad, Cargar copia de seguridad y luego «He olvidado la contraseña».
+Aus YouTube, YouTube Music, Spotify oder Amazon Music	De YouTube, YouTube Music, Spotify o Amazon Music
+Aus {0} hinzufügen	Añadir desde {0}
+Darin steckt kein Link zu YouTube, Spotify oder Amazon Music.	No contiene ningún enlace de YouTube, Spotify ni Amazon Music.
+Füge Lieder und Playlists aus YouTube, Spotify oder Amazon Music hinzu oder Musikdateien von deinem Handy. Am schnellsten geht es dort über Teilen und Zwergentakt.	Añade canciones y listas de YouTube, Spotify o Amazon Music, o archivos de música de tu móvil. Lo más rápido es tocar allí Compartir y luego Zwergentakt.
+In {0} suchen	Buscar en {0}
+Lieder aus Spotify und Amazon Music öffnen sich in der jeweiligen App. Tippe dort auf Abspielen, der Timer oben pausiert die Musik.	Las canciones de Spotify y Amazon Music se abren en su propia aplicación. Toca allí Reproducir; el temporizador de arriba pausa la música.
+Link einfügen	Pegar un enlace
+Name in deiner Liste	Nombre en tu lista
+Tippe dort bei deiner Musik auf Teilen und wähle Zwergentakt.	Toca allí Compartir en tu música y elige Zwergentakt.
+YouTube, Spotify, Amazon Music und Rauschen, mit Timer	YouTube, Spotify, Amazon Music y ruido, con temporizador
+{0}„Nur Timer starten“ gilt auch für andere Apps, die gerade spielen.	{0}«Solo iniciar temporizador» vale también para otras aplicaciones que estén sonando.
+, falls schon Nacht {0} Uhr	, si es la noche {0}
+Wacht wohl bald auf, gerechnet war {0}	Seguramente despierte pronto, calculado a las {0}
+Abgehakt	Marcado
+Alles abhaken	Marcar todo
+Als Nachtschlaf: wach etwa {0} Uhr	Si es la noche: despierta sobre las {0}
+Bitte wähle oder schreib, wofür der Termin ist.	Elige o escribe para qué es la cita.
+Ein Termin für alle {0}	Una cita para las {0}
+Frühere Impfungen nachholen ({0})	Recuperar vacunas anteriores ({0})
+Hat alles geklappt?	¿Ha ido todo bien?
+Nur einen Teil	Solo una parte
+Termin war da	La cita ya fue
+U-Untersuchung {0}	Revisión {0}
+War da: alles abhaken	Hecho: marcar todo
+Was steht an? Tippe alles an, was zusammen gemacht wird.	¿Qué toca? Toca todo lo que se haga a la vez.
+Welche Impfungen zusammen gehen, entscheidet eure Praxis.	Vuestra consulta decide qué vacunas se pueden poner juntas.
+Zu diesem Tag steht laut Kalender nichts an.	Según el calendario, no toca nada este día.
+{0} Impfungen	{0} vacuna¦{0} vacunas
+{0}. Tippe, um alles abzuhaken.	{0}. Toca para marcarlo todo.
+Eigene Uhrzeit	Otra hora
+Weitere Uhrzeit	Añadir otra hora
+Zuletzt am {0}. Sicherungen bleiben {1} Tage erhalten.	Última el {0}. Las copias se guardan {1} días.
+So viele Tage aufheben	Guardar durante (días)
+Ältere löscht die App bei der nächsten Sicherung. Die letzten drei bleiben immer erhalten.	La aplicación borra las más antiguas con la próxima copia. Las tres últimas se conservan siempre.

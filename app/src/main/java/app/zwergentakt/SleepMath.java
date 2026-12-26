@@ -29,6 +29,8 @@ final class SleepMath {
         long start, end;
         /** Stimmung nach dem Aufwachen, 1 bis 4 nach Mood, 0 = nicht eingetragen. */
         int mood;
+        /** Läuft noch, begann vor der Nacht und wird wohl zur Nacht. Wird bei jeder Berechnung neu gesetzt und nicht gespeichert. */
+        boolean tonight;
         /** Was beim Einschlafen in der App spielte, sonst leer. */
         String sound = "";
 
@@ -108,6 +110,8 @@ final class SleepMath {
         boolean sick;
         /** Schläft gerade: voraussichtliches Aufwachen, morgens oder nach dem Schläfchen, sonst 0. */
         long wakeAt;
+        /** Schläfchen am Abend: voraussichtliches Aufwachen, falls es zur Nacht wird, sonst 0. */
+        long through;
         /** Übliche Abweichung davon in beide Richtungen. */
         long wakeSpread;
         /** Anzahl eigener Schlafzeiten hinter wakeAt, 0 = Richtwert. */
@@ -189,7 +193,7 @@ final class SleepMath {
         int nights = 0;
         for (Sleep x : sleeps) {
             if (x.start < today - DAYS_USED * DAY) continue;
-            if (!isNight(x.start, s, z)) return false;
+            if (!isNight(x, s, z)) return false;
             nights++;
         }
         return months >= 60 || nights >= 5;
@@ -212,6 +216,37 @@ final class SleepMath {
     static boolean isNight(long start, Settings s, ZoneId z) {
         int m = minuteOfDay(start, z);
         return m >= s.bed - 60 || m < nightEnd(s);
+    }
+
+    /** So viele Minuten vor der Bettzeit kann ein Schlaf beginnen und trotzdem zur Nacht werden. */
+    private static final int LATE = 240;
+
+    /** Beginnt so spät am Tag, dass daraus die Nacht werden kann. */
+    private static boolean late(long start, Settings s, ZoneId z) {
+        int m = minuteOfDay(start, z);
+        return m >= s.bed - LATE && m < s.bed - 60;
+    }
+
+    /** Ein Schlaf vom frühen Abend, der mindestens bis eine Stunde nach der Bettzeit dauert, ist schon die Nacht. */
+    private static boolean intoNight(long start, long end, Settings s, ZoneId z) {
+        return late(start, s, z) && end >= at(Instant.ofEpochMilli(start).atZone(z).toLocalDate(), s.bed, z) + 60 * MIN;
+    }
+
+    static boolean isNight(Sleep x, Settings s, ZoneId z) {
+        return isNight(x.start, s, z) || (x.end == 0 ? x.tonight : intoNight(x.start, x.end, s, z));
+    }
+
+    /**
+     * Prüft den laufenden Schlaf: Dauert ein Schläfchen am Abend deutlich länger als sonst um diese Zeit, gilt es ab einer Stunde
+     * vor der Bettzeit als Nacht. Wacht das Baby doch noch früh auf, zählt der Eintrag wieder als Schläfchen.
+     */
+    static void mark(List<Sleep> sleeps, Settings s, long now, ZoneId z) {
+        for (Sleep x : sleeps) {
+            x.tonight = false;
+            if (x.end != 0 || !late(x.start, s, z)) continue;
+            Guess nap = nap(sleeps, s, x.start, now, z, age(s, now, z));
+            x.tonight = intoNight(x.start, now, s, z) || isNight(now, s, z) && now - x.start > (nap.value + Math.max(15, nap.spread)) * MIN;
+        }
     }
 
     static long at(LocalDate day, int minutes, ZoneId z) {
@@ -240,7 +275,7 @@ final class SleepMath {
             Sleep a = sleeps.get(i), b = sleeps.get(i + 1);
             if (a.start < now - DAYS_USED * DAY || !usable(a, b, s, z, r)) continue;
             double gap = (b.start - a.end) / (double) MIN;
-            boolean fromNight = isNight(a.start, s, z), toNight = isNight(b.start, s, z);
+            boolean fromNight = isNight(a, s, z), toNight = isNight(b, s, z);
             if (fromNight && toNight) continue;
             w.all.add(gap);
             w.slot.get(fromNight ? 0 : toNight ? 2 : 1).add(gap);
@@ -299,7 +334,7 @@ final class SleepMath {
     /** Schlaf der ganzen Nacht, zu der x gehört, bis zu seinem Ende. */
     private static double before(List<Sleep> sleeps, Sleep x, Settings s, ZoneId z) {
         double own = (x.end - x.start) / (double) MIN;
-        return isNight(x.start, s, z) ? own + sleptTonight(sleeps, x, s, z) : own;
+        return isNight(x, s, z) ? own + sleptTonight(sleeps, x, s, z) : own;
     }
 
     /**
@@ -321,7 +356,7 @@ final class SleepMath {
             for (int i = 0; i + 1 < sleeps.size(); i++) {
                 Sleep a = sleeps.get(i), b = sleeps.get(i + 1);
                 if (a.start < today - DAYS_USED * DAY || a.end == 0) continue;
-                boolean fromNight = isNight(a.start, s, z), toNight = isNight(b.start, s, z);
+                boolean fromNight = isNight(a, s, z), toNight = isNight(b, s, z);
                 nth = fromNight ? 0 : nth + 1;
                 if (!usable(a, b, s, z, r) || fromNight && toNight) continue;
                 Sample x = new Sample();
@@ -426,7 +461,7 @@ final class SleepMath {
         int at = minuteOfDay(start, z);
         for (Sleep x : sleeps) {
             double len = (x.end - x.start) / (double) MIN;
-            if (x.end == 0 || x.start < now - DAYS_USED * DAY || isNight(x.start, s, z) || len < 15 || len > 240) continue;
+            if (x.end == 0 || x.start < now - DAYS_USED * DAY || isNight(x, s, z) || len < 15 || len > 240) continue;
             all.add(len);
             if (Math.abs(minuteOfDay(x.start, z) - at) <= 90) same.add(len);
         }
@@ -471,7 +506,7 @@ final class SleepMath {
     /** Beginn der Nacht, zu der x gehört. */
     private static long nightStart(List<Sleep> sleeps, Sleep x, Settings s, ZoneId z) {
         LocalDate day = Stats.dayOf(x.start, s, z);
-        for (Sleep y : sleeps) if (y.start < x.start && x.start - y.start < 16 * 60 * MIN && isNight(y.start, s, z) && Stats.dayOf(y.start, s, z).equals(day)) return y.start;
+        for (Sleep y : sleeps) if (y.start < x.start && x.start - y.start < 16 * 60 * MIN && isNight(y, s, z) && Stats.dayOf(y.start, s, z).equals(day)) return y.start;
         return x.start;
     }
 
@@ -506,21 +541,23 @@ final class SleepMath {
         LocalDate day = Stats.dayOf(last.start, s, z);
         double sum = 0;
         for (Sleep x : sleeps) {
-            if (x != last && x.end != 0 && x.end <= last.start && isNight(x.start, s, z) && Stats.dayOf(x.start, s, z).equals(day)) sum += (x.end - x.start) / (double) MIN;
+            if (x != last && x.end != 0 && x.end <= last.start && isNight(x, s, z) && Stats.dayOf(x.start, s, z).equals(day)) sum += (x.end - x.start) / (double) MIN;
         }
         return sum;
     }
 
     /** @param sleeps nach Beginn sortiert, ohne Überschneidungen */
     static Forecast forecast(List<Sleep> sleeps, Settings s, long now, ZoneId z) {
+        mark(sleeps, s, now, z);
         return forecast(sleeps, sleeps.isEmpty() ? null : sleeps.get(sleeps.size() - 1), s, now, now, z, false);
     }
 
     /** Ein ganzer kommender Tag ab dem üblichen Aufwachen, gerechnet für ein gesundes Kind. */
     static Forecast day(List<Sleep> sleeps, Settings s, LocalDate day, long today, ZoneId z) {
+        mark(sleeps, s, today, z);
         Guess length = usualNight(sleeps, s, today, z);
         long bed = at(day.minusDays(1), usualBed(sleeps, s, today, z), z), woke = nightWake(bed, bed, 0, morning(sleeps, s, today, z), length, s, z);
-        Forecast f = forecast(sleeps, new Sleep(isNight(bed, s, z) ? bed : at(day.minusDays(1), s.bed, z), woke), s, woke, today, z, true);
+        Forecast f = forecast(sleeps, new Sleep(isNight(new Sleep(bed, woke), s, z) ? bed : at(day.minusDays(1), s.bed, z), woke), s, woke, today, z, true);
         f.wakeAt = woke;
         return f;
     }
@@ -541,12 +578,13 @@ final class SleepMath {
         if (last == null) return f;
         long wokeAt;
         Guess morning = morning(sleeps, s, today, z), length = usualNight(sleeps, s, today, z);
-        boolean first = isNight(last.start, s, z);
+        boolean first = isNight(last, s, z);
         if (last.end == 0) {
             Guess g = first ? morning : nap(sleeps, s, last.start, now, z, months);
             f.wakeAt = first ? nightWake(nightStart(sleeps, last, s, z), last.start, sleptTonight(sleeps, last, s, z), g, length, s, z) : last.start + (long) (g.value * MIN);
             f.wakeSpread = Math.round(g.spread * MIN);
             f.wakeSamples = g.samples;
+            if (!first && late(last.start, s, z)) f.through = nightWake(last.start, last.start, 0, morning, length, s, z);
             // Neugeborene haben noch keinen Rhythmus, und Kranke brauchen ihren Schlaf.
             if (s.wish && !first && months >= 4 && !f.sick) {
                 long by = at(Instant.ofEpochMilli(last.start).atZone(z).toLocalDate(), s.bed + 15, z) - (long) (rhythm.next(2, 0, g.value, f.wakeAt).value * MIN);
@@ -558,7 +596,7 @@ final class SleepMath {
             wokeAt = last.end;
             // Zu alte Einträge sagen nichts mehr über jetzt aus.
             if (now - wokeAt > 16 * 60 * MIN) return f;
-            if (!ahead && isNight(last.start, s, z) && isNight(last.end, s, z) && isNight(now, s, z)
+            if (!ahead && isNight(last, s, z) && isNight(last.end, s, z) && isNight(now, s, z)
                     && now - last.end < 6 * 60 * MIN) {
                 f.nightWaking = true;
                 return f;
@@ -578,7 +616,7 @@ final class SleepMath {
         if (first) slept += sleptTonight(sleeps, last, s, z);
         int nth = 0;
         // Wie viele Schläfchen gab es heute schon?
-        if (!first) for (Sleep x : sleeps) if (x.start <= last.start && last.start - x.start < 16 * 60 * MIN && !isNight(x.start, s, z) && Stats.dayOf(x.start, s, z).equals(Stats.dayOf(last.start, s, z))) nth++;
+        if (!first) for (Sleep x : sleeps) if (x.start <= last.start && last.start - x.start < 16 * 60 * MIN && !isNight(x, s, z) && Stats.dayOf(x.start, s, z).equals(Stats.dayOf(last.start, s, z))) nth++;
         for (int i = 0; i < 12; i++) {
             Guess guess = rhythm.next(first ? 0 : 1, nth, slept, wokeAt);
             long t = wokeAt + (long) (guess.value * MIN);

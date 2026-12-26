@@ -33,6 +33,8 @@
     <queries>
         <package android:name="com.google.android.youtube" />
         <package android:name="com.google.android.apps.youtube.music" />
+        <package android:name="com.spotify.music" />
+        <package android:name="com.amazon.mp3" />
     </queries>
 
     <application
@@ -57,7 +59,7 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-            <!-- „Teilen“ aus YouTube und YouTube Music -->
+            <!-- „Teilen“ aus YouTube, YouTube Music, Spotify und Amazon Music -->
             <intent-filter>
                 <action android:name="android.intent.action.SEND" />
                 <category android:name="android.intent.category.DEFAULT" />

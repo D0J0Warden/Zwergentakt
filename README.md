@@ -17,13 +17,16 @@ Android-App für den Babyalltag ab Android 8, ohne Werbung der App selbst. Paket
 - **Gemeinsames Profil**: mehrere Handys gleichen Schlaf, Tagebuch, Termine und Angaben zum Kind über eine geteilte Datei ab (zum Beispiel in Google Drive). Die neuere Änderung gewinnt, überlappender Schlaf wird zusammengefasst. Kein eigener Server.
 - **Einträge mit einem Tipp**: Auf Wunsch ganz ohne Angaben (Trinken, Stillen, Windel, Essen). Sonst Flasche mit der letzten Menge, Stilluhr für links und rechts, Windeln, jeweils mit Rückgängig. Flasche und Windeln auch über Widget und NFC-Sticker.
 - **Trinken**: Menge am Tag, üblicher Abstand (Median der letzten sieben Tage, Tag und Nacht getrennt) und voraussichtlich nächste Mahlzeit.
-- **Termine**: für U-Untersuchungen und Eigenes, mit Notiz, Wiederholung, Absage, Benachrichtigung oder Wecker. Die U-Untersuchungen zeigen Zeitraum und Toleranz nach § 2 der [Kinder-Richtlinie](https://www.g-ba.de/downloads/62-492-4251/Kinder-RL_2026-06-18_iK-2026-08-20.pdf).
+- **Termine**: für U-Untersuchungen und Eigenes, mit Notiz, Wiederholung, Absage, Benachrichtigung oder Wecker. Ein Termin kann eine U-Untersuchung und mehrere Impfungen umfassen, danach hakt ein Tipp alles ab. Die U-Untersuchungen zeigen Zeitraum und Toleranz nach § 2 der [Kinder-Richtlinie](https://www.g-ba.de/downloads/62-492-4251/Kinder-RL_2026-06-18_iK-2026-08-20.pdf).
+- **Tägliche Häkchen**: bis zu fünf eigene Uhrzeiten für die Erinnerung.
 - **Medikamente**: Erinnerung im selbst eingetragenen Abstand, mit „Gegeben“ wieder eintragen. Dosen berechnet die App nicht.
 - **Bericht**: PDF für die Kinderarztpraxis über 7, 14 oder 30 Tage.
 - **Errechneter Termin**: bei mehr als drei Wochen zu früh geborenen Kindern zählt für Schlaf, Tipps und Fieber bis zum zweiten Geburtstag das korrigierte Alter ([AAP](https://www.healthychildren.org/English/ages-stages/baby/preemie/Pages/Corrected-Age-For-Preemies.aspx)).
 - **Heute nach Wunsch**: Unter Bogen und Schlafknopf steht nur, was einen Stern hat. Im Menü Mehr stehen Favoriten ebenso oben.
 - **Gewünschte Schlafenszeit**: freiwillig. Gerechnet wird mit der Wachzeit, der Wunsch verschiebt das Ergebnis höchstens um 20 Minuten.
-- **Timer für YouTube und YouTube Music**: startet den Timer, öffnet die App und pausiert die Musik danach. Geht auch für andere Musik-Apps.
+- **Timer für YouTube, YouTube Music, Spotify und Amazon Music**: startet den Timer, öffnet die App und pausiert die Musik danach. Geht auch für andere Musik-Apps.
+- **Spotify und Amazon Music** (`MusicLink`): Links lassen sich über „Teilen“ oder Einfügen merken und öffnen sich mit Timer in der jeweiligen App. Gespielt wird nur dort, ohne Konto in Zwergentakt.
+- **Abendschlaf**: Dauert ein Schläfchen ab vier Stunden vor der Bettzeit deutlich länger als sonst, rechnet die App ab einer Stunde vor der Bettzeit mit der Nacht. Endgültig als Nacht zählt es, wenn es bis eine Stunde nach der Bettzeit dauert (`SleepMath.mark`).
 - **Krankheit in einem Formular**: Tage, Symptome, höchste Temperatur und Maßnahmen zum Antippen.
 - **Abgleich im Hintergrund**: etwa alle 15 Minuten, dazu ein Hinweis, wenn ein anderes Handy eine andere Version hat. Alte Handys lassen sich aus der Liste entfernen (`Phones.remove`), sonst verschwinden sie nach drei bis vier Tagen.
 - **Quellen**: prüft wöchentlich, ob sich Impfkalender, Richtlinie und Tipps geändert haben, und weist darauf hin. Inhalte ändert die App nie ungeprüft. Nach jedem Vergleich `Sources.CHECKED` setzen.
@@ -36,7 +39,7 @@ Android-App für den Babyalltag ab Android 8, ohne Werbung der App selbst. Paket
 - **Leicht- und Tiefschlaf**: Schätzung nach Alter und Schlafdauer (`Phases`), keine Messung, in den Einstellungen abschaltbar. Zykluslänge und Anteile: Louis u. a. 1997 (https://pubmed.ncbi.nlm.nih.gov/9381053/), unter 3 Monaten Grigg-Damberger 2016 (https://pmc.ncbi.nlm.nih.gov/articles/PMC4773630), ab 2 Jahren Lopp u. a. 2017 (https://pmc.ncbi.nlm.nih.gov/articles/PMC5584621). Der Beginn des Tiefschlafs im Zyklus ist eine eigene Annahme.
 - **Schlaf über Mitternacht**: Ein Tag endet mit der Nacht, nicht um 0 Uhr (`Stats.today`). Zeiten über Mitternacht stehen mit Datum.
 - **Sprachen** (`T`, `App`, `assets/lang`): Deutsch, Englisch, Französisch, Spanisch, Polnisch und Tschechisch, umstellbar in den Einstellungen. Der deutsche Text im Quelltext ist der Schlüssel. Gespeichert wird immer Deutsch, damit sich Handys mit verschiedenen Sprachen ein Profil teilen können. Die Übersetzungen sind maschinell entstanden und nicht von Muttersprachlern geprüft.
-- **Verschlüsselung** (`Vault`, `Keys`, `VaultForm`): Sicherungen und gemeinsame Dateien sind verschlüsselt (AES-256-GCM, zufälliger Schlüssel je Datei). Ihn öffnen „Schlösser“ in der Datei: Passwort (PBKDF2, 600.000 Runden), Einladungscode oder, ohne beides, ein offenes Schloss, das jede Zwergentakt-App kennt. Lesbare Dateien von früher lassen sich weiter einlesen. Gemeinsame Dateien von früher werden erst nach einem Tipp auf „Verschlüsseln“ umgestellt, weil dann alle Handys Version 3.2 brauchen.
+- **Verschlüsselung** (`Vault`, `Keys`, `VaultForm`): Sicherungen und gemeinsame Dateien sind verschlüsselt (AES-256-GCM, zufälliger Schlüssel je Datei). Ihn öffnen „Schlösser“ in der Datei: Passwort (PBKDF2, 600.000 Runden) mit Wiederherstellungscode für den Fall, dass es vergessen wird, Einladungscode oder, ohne beides, ein offenes Schloss, das jede Zwergentakt-App kennt. Lesbare Dateien von früher lassen sich weiter einlesen. Gemeinsame Dateien von früher werden erst nach einem Tipp auf „Verschlüsseln“ umgestellt, weil dann alle Handys Version 3.2 brauchen.
 - **Notfallkarte teilen** (`EmergencyCard`): als PDF mit Karten zum Ausschneiden, als Bild im Scheckkartenformat oder als Nachricht.
 - **Wieso kostet die App nichts?** (`StartPage.why`): die Geschichte hinter der App, unter Mehr.
 - **Wunschliste** (`LifePage`, `Life.wishes`): bis zu drei Wünsche je Anlass, mit Lieblingswunsch und Teilen als Nachricht.
@@ -59,12 +62,12 @@ Android-App für den Babyalltag ab Android 8, ohne Werbung der App selbst. Paket
 - **Beikost-Liste** und **Babysitter-Ansicht** zum Teilen.
 - **YouTube im Hintergrund**: Der eingebettete Player darf laut [Richtlinie III.I.9](https://developers.google.com/youtube/terms/developer-policies) nicht im Hintergrund spielen. Lieder lassen sich deshalb wahlweise in der YouTube-App öffnen, die das mit Premium kann, mit Timer.
 - **Statistik**: 7, 14 oder 30 Tage mit Durchschnitten, Woche auf einen Blick, mehrere Tage nachtragen.
-- **Mehr**: Nachtlicht und LED mit Timer, Widget, Tipps mit Quellen, U-Untersuchungen, CSV-Export, Sicherung, tägliche automatische Sicherung in einen Ordner.
+- **Mehr**: Nachtlicht und LED mit Timer, Widget, Tipps mit Quellen, U-Untersuchungen, CSV-Export, Sicherung, tägliche automatische Sicherung in einen Ordner, 7 bis 30 Tage aufbewahrt.
 
 Schlafdaten bleiben auf dem Handy, außer man exportiert oder teilt sie selbst.
 
 Bauen: `ANDROID_HOME=… KEYSTORE=… KEYSTORE_PASS=… ./build.sh`. Mit `BUNDLETOOL=…/bundletool.jar` entsteht zusätzlich das Bundle für Google Play, siehe `playstore/ANLEITUNG.md`. Für ein Update `CODE` in `build.sh` erhöhen und denselben Schlüssel verwenden.
-Rechentests: `test/V.java`, `S.java`, `Y.java`, `D.java`, `M.java`, `N.java`, `G.java`, `W.java`, `K.java`, `A.java`, `I.java`, `H.java`, `Q.java`, `R.java`, `Family.java` und `L.java` (Sprachen) (org.json nötig), zusammen mit SleepMath, Synth, Stats, YouTube und YouTubeApi übersetzen.
+Rechentests: `test/V.java`, `S.java`, `Y.java`, `D.java`, `M.java`, `N.java`, `G.java`, `W.java`, `K.java`, `A.java`, `I.java`, `H.java`, `Q.java`, `R.java`, `Family.java`, `Safe.java`, `P.java`, `E.java`, `Visits.java` und `L.java` (Sprachen) (org.json nötig), zusammen mit SleepMath, Synth, Stats, YouTube und YouTubeApi übersetzen.
 
 ## Fremde Software
 

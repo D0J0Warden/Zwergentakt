@@ -23,7 +23,7 @@ import java.util.Map;
 final class CarePage {
     private static final DateTimeFormatter DATE = MorePage.DATE, DAY = T.date("EE d.M.");
     /** So beginnen gespeicherte Impftermine, in jeder Sprache. */
-    static final String VACCINE = "Impfung: ";
+    static final String VACCINE = Visit.VACCINE;
     private static final String[] SITTER = {"Telefon der Eltern", "Telefon der Kinderarztpraxis", "Giftnotruf eures Bundeslands", "Hinweise: Allergien, Einschlafritual, was tröstet"};
     private final MainActivity a;
     private final MorePage more;
@@ -73,6 +73,14 @@ final class CarePage {
         LocalDate today = LocalDate.now(a.zone), group = null;
         for (Vaccines.Dose d : Vaccines.of(a.store.settings)) {
             if (!d.from.equals(group)) page.addView(Ui.title(a, T.t("Ab {0}", d.from.format(DATE))));
+            if (!d.from.equals(group)) {
+                List<String> together = new ArrayList<>();
+                for (Vaccines.Dose x : Vaccines.of(a.store.settings)) {
+                    if (x.from.equals(d.from) && !a.store.checkups.contains(x.key) && (x.until == null || !today.isAfter(x.until)) && !more.planned(VACCINE + x.name)) together.add(VACCINE + x.name);
+                }
+                // Lange Vergangenes hakt man eher ab, als es zu planen.
+                if (together.size() > 1 && !d.from.plusMonths(2).isBefore(today)) page.addView(Ui.button(a, T.t("Ein Termin für alle {0}", together.size()), false, v -> more.editAppointment(Visit.title(together), null)), Ui.full(a, 4));
+            }
             group = d.from;
             boolean done = a.store.checkups.contains(d.key), late = d.until != null && today.isAfter(d.until), now = !done && !late && !today.isBefore(d.from);
             String title = VACCINE + d.name;
@@ -84,7 +92,7 @@ final class CarePage {
             state.setPadding(Ui.dp(a, 10), 0, 0, 0);
             row.addView(state);
             box.addView(row);
-            for (Appointment t : a.store.appointments) if (t.title.equals(title)) box.addView(more.appointmentRow(t, false), Ui.full(a, 10));
+            for (Appointment t : a.store.appointments) if (Visit.has(t.title, title)) box.addView(more.appointmentRow(t, false), Ui.full(a, 10));
             box.setOnClickListener(v -> new AlertDialog.Builder(a).setTitle(T.t(d.name))
                     .setItems(new String[] {done ? T.t("Doch nicht erledigt") : T.t("Als erledigt markieren"), T.t("Termin eintragen")}, (x, i) -> {
                         if (i == 1) {

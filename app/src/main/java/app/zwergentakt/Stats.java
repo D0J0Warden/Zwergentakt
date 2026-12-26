@@ -43,14 +43,16 @@ final class Stats {
 
     /** Der Tag, der gerade läuft: Er endet nicht um Mitternacht, sondern erst mit der Nacht. */
     static LocalDate today(List<SleepMath.Sleep> sleeps, SleepMath.Settings s, long now, ZoneId z) {
+        SleepMath.mark(sleeps, s, now, z);
         for (SleepMath.Sleep x : sleeps) {
-            if (x.end == 0 && now - x.start < SleepMath.DAY && SleepMath.isNight(x.start, s, z)) return dayOf(x.start, s, z);
+            if (x.end == 0 && now - x.start < SleepMath.DAY && SleepMath.isNight(x, s, z)) return dayOf(x.start, s, z);
         }
         return dayOf(now, s, z);
     }
 
     /** count Tage bis einschließlich last, auch leere. */
     static List<Day> days(List<SleepMath.Sleep> sleeps, SleepMath.Settings s, long now, ZoneId z, LocalDate last, int count) {
+        SleepMath.mark(sleeps, s, now, z);
         List<Day> days = new ArrayList<>();
         for (int i = count - 1; i >= 0; i--) days.add(new Day(last.minusDays(i)));
         LocalDate first = days.get(0).date, today = dayOf(now, s, z);
@@ -63,7 +65,7 @@ final class Stats {
             long i = dayOf(x.start, s, z).toEpochDay() - first.toEpochDay();
             if (i < 0 || i >= count || !fresh && len <= 0) continue;
             Day d = days.get((int) i);
-            boolean night = SleepMath.isNight(x.start, s, z);
+            boolean night = SleepMath.isNight(x, s, z);
             d.deep += new Phases(SleepMath.age(s, x.start, z), night).deepIn(len);
             if (night) {
                 if (d.nightParts == 0) d.bed = x.start;

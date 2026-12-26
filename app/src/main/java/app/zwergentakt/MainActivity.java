@@ -55,6 +55,7 @@ public class MainActivity extends Activity {
     static final int NEW_FAMILY = 15, OPEN_FAMILY = 16;
     private static final int REPORT = 17, CAMERA = 18, GALLERY = 19, SCAN = 20, SAVE_MEDIA = 21, OPEN_MEDIA = 22;
     static final int FORGOT = 23;
+    private static final int SAVE_RECOVERY = 24;
 
     interface TimeCallback {
         void set(long millis);
@@ -196,6 +197,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onStart() {
         super.onStart();
+        VaultForm.renew(this);
         visible = true;
         if (ParentLock.closed(this, ParentLock.area(tab))) tab = 0;
         SyncJob.plan(this);
@@ -263,6 +265,7 @@ public class MainActivity extends Activity {
 
     void render() {
         watchBack();
+        SleepMath.mark(store.sleeps, store.settings, System.currentTimeMillis(), zone);
         page.removeAllViews();
         soundStatus = null;
         nurseStatus = null;
@@ -460,11 +463,16 @@ public class MainActivity extends Activity {
         ArcView arc = new ArcView(this);
         page.addView(arc, Ui.full(this, 4));
         if (store.asleep()) {
-            boolean night = SleepMath.isNight(last.start, store.settings, zone);
+            boolean night = SleepMath.isNight(last, store.settings, zone);
             long from = f.wakeAt - f.wakeSpread, to = f.wakeAt + f.wakeSpread;
-            arc.show(T.t("Schläft seit {0}", Ui.since(last.start)), Ui.span(now - last.start), now > to ? T.t("Wacht wohl bald auf")
+            arc.show(T.t("Schläft seit {0}", Ui.since(last.start)), Ui.span(now - last.start), now > to ? T.t("Wacht wohl bald auf, gerechnet war {0}", Ui.clock(f.wakeAt))
                     : T.t("{0} bis {1}{2}", (night ? T.t("Morgens wach etwa ") : T.t("Wacht etwa ")) + Ui.clock(from), Ui.clock(to), night ? "" : T.t(" auf")));
             arc.range(last.start, Math.round((to - last.start) * 1.08), now, from, to, true);
+            if (f.through > 0) {
+                TextView t = Ui.text(this, T.t("Als Nachtschlaf: wach etwa {0} Uhr", Ui.clock(f.through)), 15, Ui.TEXT);
+                t.setGravity(Gravity.CENTER);
+                page.addView(t, Ui.full(this, 4));
+            }
             if (store.phases) phase(arc, new Phases(SleepMath.age(store.settings, now, zone), night), now - last.start, now);
         } else if (last == null || (f.plan.isEmpty() && !f.nightWaking)) {
             arc.show(T.t("Bereit"), T.t("Los geht’s"), T.t("Tippe, sobald dein Baby schläft oder aufwacht"));
@@ -720,13 +728,17 @@ public class MainActivity extends Activity {
         apps.addView(Ui.button(this, "YouTube", false, v -> withTimer(PlayerActivity.YOUTUBE)), Ui.share(this, 0));
         apps.addView(Ui.button(this, "YouTube Music", false, v -> withTimer(PlayerActivity.MUSIC)), Ui.share(this, 8));
         page.addView(apps);
+        LinearLayout apps2 = Ui.row(this);
+        apps2.addView(Ui.button(this, "Spotify", false, v -> withTimer(MusicLink.SPOTIFY)), Ui.share(this, 0));
+        apps2.addView(Ui.button(this, "Amazon Music", false, v -> withTimer(MusicLink.AMAZON)), Ui.share(this, 8));
+        page.addView(apps2, Ui.full(this, 8));
         page.addView(Ui.button(this, T.t("Nur Timer starten"), false, v -> withTimer(null)), Ui.full(this, 8));
-        page.addView(Ui.text(this, T.t("{0}„Nur Timer starten“ gilt auch für Spotify und andere Apps, die gerade spielen.", store.timerMinutes == 0 ? T.t("Gerade ist kein Timer gewählt. ") : store.timerMinutes == 1 ? T.t("Nach 1 Minute pausiert die Musik. ") : T.t("Nach {0} Minuten pausiert die Musik. ", store.timerMinutes)), 14, Ui.DIM), Ui.full(this, 6));
+        page.addView(Ui.text(this, T.t("{0}„Nur Timer starten“ gilt auch für andere Apps, die gerade spielen.", store.timerMinutes == 0 ? T.t("Gerade ist kein Timer gewählt. ") : store.timerMinutes == 1 ? T.t("Nach 1 Minute pausiert die Musik. ") : T.t("Nach {0} Minuten pausiert die Musik. ", store.timerMinutes)), 14, Ui.DIM), Ui.full(this, 6));
 
         page.addView(Ui.title(this, T.t("Meine Musik")));
         for (Store.Video v : store.videos) {
             LinearLayout row = Ui.row(this);
-            TextView b = Ui.button(this, v.title, false, x -> play(v));
+            TextView b = Ui.button(this, v.link.isEmpty() ? v.title : v.title + "  ·  " + MusicLink.name(v.link), false, x -> play(v));
             b.setGravity(Gravity.CENTER_VERTICAL);
             Ui.select(b, SoundService.playing == SoundService.FILE && v.file.equals(SoundService.file));
             b.setMaxLines(2);
@@ -743,12 +755,15 @@ public class MainActivity extends Activity {
             page.addView(row, Ui.full(this, 6));
         }
         if (store.videos.isEmpty()) {
-            page.addView(Ui.text(this, T.t("Füge Lieder aus YouTube oder Musikdateien von deinem Handy hinzu. Am schnellsten geht es in YouTube oder YouTube Music über Teilen und Zwergentakt."), 15, Ui.DIM));
+            page.addView(Ui.text(this, T.t("Füge Lieder und Playlists aus YouTube, Spotify oder Amazon Music hinzu oder Musikdateien von deinem Handy. Am schnellsten geht es dort über Teilen und Zwergentakt."), 15, Ui.DIM));
         }
         page.addView(Ui.button(this, T.t("Musik hinzufügen"), true, v -> addMusic()), Ui.full(this, 12));
 
-        boolean tube = false;
-        for (Store.Video v : store.videos) tube |= v.file.isEmpty();
+        boolean tube = false, linked = false;
+        for (Store.Video v : store.videos) {
+            tube |= v.file.isEmpty() && v.link.isEmpty();
+            linked |= !v.link.isEmpty();
+        }
         if (tube) {
             page.addView(Ui.text(this, T.t("YouTube-Lieder abspielen"), 15, Ui.TEXT), Ui.full(this, 16));
             page.addView(Ui.choice(this, new String[] {T.t("Hier"), "YouTube", "YouTube Music"}, !store.youTubeApp ? 0 : store.tubeMusic ? 2 : 1, i -> {
@@ -760,6 +775,8 @@ public class MainActivity extends Activity {
             page.addView(Ui.text(this, store.youTubeApp ? T.t("{0} die Musik auch im Hintergrund und bei gesperrtem Bildschirm. Der Timer oben pausiert sie.", store.tubeMusic ? T.t("Mit YouTube Music Premium spielt") : T.t("Mit YouTube Premium spielt"))
                     : T.t("Hier muss der Bildschirm an bleiben, so verlangt es YouTube. Geräusche und eigene Musikdateien laufen immer im Hintergrund."), 14, Ui.DIM), Ui.full(this, 6));
         }
+
+        if (linked) page.addView(Ui.text(this, T.t("Lieder aus Spotify und Amazon Music öffnen sich in der jeweiligen App. Tippe dort auf Abspielen, der Timer oben pausiert die Musik."), 14, Ui.DIM), Ui.full(this, 12));
 
         page.addView(Ui.title(this, T.t("Geräusche ohne Internet")));
         for (int i = 0; i < Synth.NAMES.length; i += 2) {
@@ -821,7 +838,8 @@ public class MainActivity extends Activity {
         }
         if (app == null) return;
         Intent open = getPackageManager().getLaunchIntentForPackage(app);
-        if (open == null) open = new Intent(Intent.ACTION_VIEW, Uri.parse(app.equals(PlayerActivity.MUSIC) ? "https://music.youtube.com" : "https://www.youtube.com"));
+        if (open == null) open = new Intent(Intent.ACTION_VIEW, Uri.parse(app.equals(MusicLink.SPOTIFY) ? "https://open.spotify.com" : app.equals(MusicLink.AMAZON) ? MusicLink.amazonHome(java.util.Locale.getDefault().getCountry())
+                : app.equals(PlayerActivity.MUSIC) ? "https://music.youtube.com" : "https://www.youtube.com"));
         try {
             startActivity(open);
         } catch (android.content.ActivityNotFoundException e) {
@@ -848,7 +866,7 @@ public class MainActivity extends Activity {
 
     private void play(Store.Video v) {
         if (v.file.isEmpty()) {
-            if (store.youTubeApp) askNotifications();
+            if (store.youTubeApp || !v.link.isEmpty()) askNotifications();
             PlayerActivity.play(this, v, store);
         } else if (SoundService.playing == SoundService.FILE && v.file.equals(SoundService.file)) {
             SoundService.stop();
@@ -859,11 +877,11 @@ public class MainActivity extends Activity {
     }
 
     private void addMusic() {
-        String[] ways = {T.t("In YouTube suchen"), T.t("Link aus YouTube oder YouTube Music einfügen"), T.t("Musikdatei vom Handy"), T.t("Playlists aus meinem YouTube-Konto")};
-        new AlertDialog.Builder(this).setTitle(T.t("Musik hinzufügen")).setItems(T.all(ways), (d, i) -> {
-            if (i == 0) searchYouTube();
-            else if (i == 1) pasteLink();
-            else if (i == 2) pickFile(new Intent(Intent.ACTION_OPEN_DOCUMENT).setType("audio/*").putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true), MUSIC);
+        String[] ways = {T.t("In {0} suchen", "YouTube"), T.t("In {0} suchen", "Spotify"), T.t("In {0} suchen", "Amazon Music"), T.t("Link einfügen"), T.t("Musikdatei vom Handy"), T.t("Playlists aus meinem YouTube-Konto")};
+        new AlertDialog.Builder(this).setTitle(T.t("Musik hinzufügen")).setItems(ways, (d, i) -> {
+            if (i < 3) search(i);
+            else if (i == 3) pasteLink();
+            else if (i == 4) pickFile(new Intent(Intent.ACTION_OPEN_DOCUMENT).setType("audio/*").putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true), MUSIC);
             else if (account.connected()) account.choose();
             else account.setUp();
         }).show();
@@ -919,12 +937,14 @@ public class MainActivity extends Activity {
                 }).show();
     }
 
-    private void searchYouTube() {
+    /** app: 0 YouTube, 1 Spotify, 2 Amazon Music. */
+    private void search(int app) {
         String[] terms = {T.t("Schlaflieder für Babys"), T.t("Spieluhr zum Einschlafen"), T.t("Weißes Rauschen Baby"), T.t("Klaviermusik für Babys")};
-        new AlertDialog.Builder(this).setTitle(T.t("In YouTube suchen")).setItems(T.all(terms), (d, i) -> {
+        new AlertDialog.Builder(this).setTitle(T.t("In {0} suchen", app == 0 ? "YouTube" : app == 1 ? "Spotify" : "Amazon Music")).setItems(T.all(terms), (d, i) -> {
+            String link = app == 0 ? "https://www.youtube.com/results?search_query=" : app == 1 ? "https://open.spotify.com/search/" : MusicLink.amazonHome(java.util.Locale.getDefault().getCountry()) + "/search/";
             try {
-                startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(
-                        "https://www.youtube.com/results?search_query=" + Uri.encode(terms[i]))));
+                startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(link + Uri.encode(terms[i]))));
+                toast(T.t("Tippe dort bei deiner Musik auf Teilen und wähle Zwergentakt."));
             } catch (ActivityNotFoundException e) {
                 toast(T.t("Keine App zum Öffnen gefunden"));
             }
@@ -933,13 +953,13 @@ public class MainActivity extends Activity {
 
     private void pasteLink() {
         EditText e = new EditText(this);
-        e.setHint("https://youtu.be/…");
+        e.setHint("https://…");
         e.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_URI);
         FrameLayout box = new FrameLayout(this);
         int pad = Ui.dp(this, 20);
         box.setPadding(pad, pad / 2, pad, 0);
         box.addView(e);
-        new AlertDialog.Builder(this).setTitle(T.t("YouTube-Link")).setView(box)
+        new AlertDialog.Builder(this).setTitle(T.t("Link einfügen")).setMessage(T.t("Aus YouTube, YouTube Music, Spotify oder Amazon Music")).setView(box)
                 .setNegativeButton(T.t("Abbrechen"), null)
                 .setPositiveButton(T.t("Hinzufügen"), (d, w) -> addVideo(e.getText().toString(), null)).show();
     }
@@ -964,11 +984,13 @@ public class MainActivity extends Activity {
     private void addVideo(String text, String subject) {
         String[] id = YouTube.parse(text);
         if (id == null) {
-            toast(T.t("Darin steckt kein YouTube-Link, den ich abspielen kann."));
+            String link = MusicLink.parse(text);
+            if (link == null) toast(T.t("Darin steckt kein Link zu YouTube, Spotify oder Amazon Music."));
+            else addLink(link, subject);
             return;
         }
         for (Store.Video v : store.videos) {
-            if (v.file.isEmpty() && v.video.equals(id[0]) && v.list.equals(id[1])) {
+            if (v.file.isEmpty() && v.link.isEmpty() && v.video.equals(id[0]) && v.list.equals(id[1])) {
                 toast(T.t("Ist schon in deiner Liste"));
                 return;
             }
@@ -983,7 +1005,7 @@ public class MainActivity extends Activity {
         render();
         toast(T.t("Hinzugefügt"));
         new Thread(() -> {
-            String title = fetchTitle(YouTube.link(v.video, v.list));
+            String title = fetchTitle("https://www.youtube.com/oembed?format=json&url=", YouTube.link(v.video, v.list));
             if (title != null) handler.post(() -> {
                 v.title = title;
                 store.save();
@@ -992,10 +1014,46 @@ public class MainActivity extends Activity {
         }).start();
     }
 
-    /** Titel über YouTubes offene oEmbed-Schnittstelle; ohne Netz bleibt der Ersatzname stehen. */
-    private static String fetchTitle(String link) {
+    /** Spotify verrät den Titel zum Link, bei Amazon Music gibt man ihn selbst ein. */
+    private void addLink(String link, String subject) {
+        for (Store.Video v : store.videos) {
+            if (v.link.equals(link)) {
+                toast(T.t("Ist schon in deiner Liste"));
+                return;
+            }
+        }
+        EditText e = more.field(T.t("Name in deiner Liste"), subject == null ? "" : subject.trim());
+        FrameLayout box = new FrameLayout(this);
+        int pad = Ui.dp(this, 20);
+        box.setPadding(pad, pad / 2, pad, 0);
+        box.addView(e);
+        AlertDialog d = new AlertDialog.Builder(this).setTitle(T.t("Aus {0} hinzufügen", MusicLink.name(link))).setView(box)
+                .setNegativeButton(T.t("Abbrechen"), null)
+                .setPositiveButton(T.t("Hinzufügen"), (x, w) -> {
+                    Store.Video v = new Store.Video();
+                    v.video = "";
+                    v.list = "";
+                    v.link = link;
+                    String name = e.getText().toString().trim();
+                    v.title = name.isEmpty() ? T.t("Meine Musik") : name;
+                    store.videos.add(0, v);
+                    store.save();
+                    render();
+                    toast(T.t("Hinzugefügt"));
+                }).show();
+        if (MusicLink.amazon(link)) return;
+        new Thread(() -> {
+            String title = fetchTitle("https://open.spotify.com/oembed?url=", link);
+            if (title != null) handler.post(() -> {
+                if (d.isShowing() && e.getText().length() == 0) e.setText(title);
+            });
+        }).start();
+    }
+
+    /** Titel über die offene oEmbed-Schnittstelle von YouTube und Spotify; ohne Netz bleibt der Ersatzname stehen. */
+    private static String fetchTitle(String service, String link) {
         try {
-            HttpURLConnection c = (HttpURLConnection) new URL("https://www.youtube.com/oembed?format=json&url="
+            HttpURLConnection c = (HttpURLConnection) new URL(service
                     + URLEncoder.encode(link, "UTF-8")).openConnection();
             c.setConnectTimeout(8000);
             c.setReadTimeout(8000);
@@ -1017,7 +1075,7 @@ public class MainActivity extends Activity {
         LinearLayout row = Ui.row(this);
         row.setPadding(Ui.dp(this, 16), Ui.dp(this, 14), Ui.dp(this, 16), Ui.dp(this, 14));
         row.setBackground(Ui.box(this, Ui.SURFACE, Ui.ROUND));
-        Look.lead(row, Look.badge(this, SleepMath.isNight(s.start, store.settings, zone) ? "Nacht" : "Schläfchen", 36));
+        Look.lead(row, Look.badge(this, SleepMath.isNight(s, store.settings, zone) ? "Nacht" : "Schläfchen", 36));
         row.addView(Ui.text(this, T.t("Schlaf {0}{1}", s.end == 0 ? T.t("{0} bis jetzt", Ui.since(s.start)) : Ui.range(s.start, s.end), s.mood == 0 ? "" : "  " + Mood.EMOJI[s.mood]), 16, Ui.TEXT), Ui.share(this, 0));
         row.addView(Ui.text(this, Ui.span((s.end == 0 ? System.currentTimeMillis() : s.end) - s.start) + (s.by.isEmpty() ? "" : T.t("\nvon {0}", s.by)), 16, Ui.DIM));
         row.setOnClickListener(v -> editSleep(s));
@@ -1362,6 +1420,10 @@ public class MainActivity extends Activity {
                 .putExtra(Intent.EXTRA_TITLE, "Zwergentakt " + LocalDate.now(zone) + ".json"), SAVE_BACKUP)));
     }
 
+    void saveRecovery() {
+        pickFile(new Intent(Intent.ACTION_CREATE_DOCUMENT).setType("text/plain").putExtra(Intent.EXTRA_TITLE, T.t("Zwergentakt Wiederherstellungscode") + ".txt"), SAVE_RECOVERY);
+    }
+
     void openBackup() {
         ParentLock.guard(this, ParentLock.DATA, () -> pickFile(new Intent(Intent.ACTION_OPEN_DOCUMENT).setType("*/*"), OPEN_BACKUP));
     }
@@ -1437,6 +1499,11 @@ public class MainActivity extends Activity {
                     out.write(Keys.seal(this, Children.backup(this)).getBytes("UTF-8"));
                 }
                 toast(T.t("Sicherung gespeichert"));
+            } else if (request == SAVE_RECOVERY) {
+                try (java.io.OutputStream out = getContentResolver().openOutputStream(uri, "wt")) {
+                    out.write(VaultForm.recoveryText(Keys.recovery(this)).getBytes("UTF-8"));
+                }
+                toast(T.t("Code gespeichert"));
             } else if (request == SAVE_CSV) {
                 try (java.io.OutputStream out = getContentResolver().openOutputStream(uri, "wt")) {
                     out.write(Csv.write(store.sleeps, store.events, store.appointments, store.settings, zone).getBytes("UTF-8"));
@@ -1479,6 +1546,7 @@ public class MainActivity extends Activity {
                                 changed();
                                 if (tab == START) start.go(StartPage.BACKUP);
                                 toast(T.t("{0} Schlafzeiten und {1} Einträge eingelesen", store.sleeps.size(), store.events.size()));
+                                VaultForm.restored();
                                 App.refresh(this);
                             } catch (org.json.JSONException e) {
                                 toast(T.t("Das ist keine gültige Sicherung. Es wurde nichts geändert."));

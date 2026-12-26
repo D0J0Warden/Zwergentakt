@@ -121,7 +121,7 @@ final class TodayPage {
         else arc.show(T.t("Geschlafen"), Ui.span(d.night + d.naps), naps(d.napCount) + (d.nightParts > 0 ? T.t(", Nacht ab {0}", Ui.clock(d.bed)) : T.t(", keine Nacht eingetragen")));
         LinearLayout box = box();
         for (SleepMath.Sleep x : own) {
-            boolean night = SleepMath.isNight(x.start, s, z);
+            boolean night = SleepMath.isNight(x, s, z);
             String span = Ui.span((x.end == 0 ? now : x.end) - x.start), when = x.end == 0 ? T.t("{0} bis jetzt", Ui.since(x.start)) : Ui.range(x.start, x.end);
             // Mit Datum ist die Zeit zu lang für den Platz rechts und steht deshalb unter dem Namen.
             boolean dates = !Instant.ofEpochMilli(x.start).atZone(z).toLocalDate().equals(Instant.ofEpochMilli(x.end == 0 ? now : x.end).atZone(z).toLocalDate());
@@ -379,7 +379,7 @@ final class TodayPage {
         String s = T.t("Empfohlen sind {0} bis {1} Stunden, Schläfchen eingerechnet.\n\nÜbliche Wachzeit in diesem Alter: {2} bis {3}. Gerechnet wird mit {4}{5}", need[0], need[1], Ui.span(f.min * SleepMath.MIN), Ui.span(f.max * SleepMath.MIN), Ui.span(f.typical * SleepMath.MIN), f.samples > 0 ? T.t(", angepasst an {0} eigene Wachzeiten.", f.samples) : T.t(". Nach einigen Einträgen passt sich der Wert an dein Baby an."))
                 + "\n\n" + T.t("Die Wachzeit ist nur ein Richtwert, auch nach der Nacht. Die App rechnet mit, wie lange dein Baby zuletzt geschlafen hat und um welche Uhrzeit es sonst einschläft. Achte immer auch auf Zeichen von Müdigkeit.");
         if (!store.asleep()) return s;
-        return s + "\n\n" + (f.wakeSamples > 0 ? SleepMath.isNight(last.start, store.settings, z) ? T.t("Die Aufwachzeit stammt aus {0} eigenen Morgen.", f.wakeSamples) : T.t("Die Aufwachzeit stammt aus {0} eigenen Schläfchen.", f.wakeSamples)
+        return s + "\n\n" + (f.wakeSamples > 0 ? SleepMath.isNight(last, store.settings, z) ? T.t("Die Aufwachzeit stammt aus {0} eigenen Morgen.", f.wakeSamples) : T.t("Die Aufwachzeit stammt aus {0} eigenen Schläfchen.", f.wakeSamples)
                 : T.t("Die Aufwachzeit ist noch ein Richtwert. Ab vier eigenen Einträgen rechnet die App mit euren Zeiten."));
     }
 
@@ -403,6 +403,8 @@ final class TodayPage {
         hint(texts, actions, T.t("Stundenplan"), a.life.schoolBag(), () -> a.open(MainActivity.SCHOOL));
         hint(texts, actions, T.t("Kita"), a.life.daycareSoon(), () -> a.open(MainActivity.DAYCARE));
         hint(texts, actions, T.t("Taschengeld"), a.life.allowanceDue(), () -> a.open(MainActivity.MONEY));
+        Appointment visit = store.hasBirthDay ? a.more.toTick() : null;
+        if (visit != null) hint(texts, actions, T.t("Termin war da"), T.t("{0}. Tippe, um alles abzuhaken.", Visit.label(visit.title)), () -> a.more.askTick(visit));
         hint(texts, actions, T.t("Nächster Termin"), a.more.nextAppointment(), () -> a.open(MainActivity.CHECKUPS));
         hint(texts, actions, T.t("U-Untersuchung"), a.more.checkupDue(), () -> a.open(MainActivity.CHECKUPS));
         hint(texts, actions, T.t("Impfungen"), a.care.vaccineDue(), () -> a.open(MainActivity.VACCINES));

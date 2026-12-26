@@ -248,7 +248,6 @@ Haushalt und Alltag	Domácnost a všední den
 Vorrat und Inventar	Zásoby a inventář
 Windeln, Muttermilch und mehr, mit Verbrauch und Einkaufsliste	Plenky, mateřské mléko a další, se spotřebou a nákupním seznamem
 Musik und Geräusche	Hudba a zvuky
-YouTube, eigene Musik und Rauschen, mit Timer	YouTube, vlastní hudba a šum, s časovačem
 Abendritual	Večerní rituál
 Bettzeit in kleinen Schritten verschieben	Posouvat čas spaní po malých krocích
 Familie und Betreuung	Rodina a péče
@@ -388,7 +387,6 @@ Abgesagt durch	Zrušil
 Praxis	Ordinace
 Andere	Jiní
 Termin	Termín
-Bitte schreib, wofür der Termin ist.	Napiš, k čemu termín je.
 Kein Browser gefunden	Nenalezen žádný prohlížeč
 Eingeschlafen, Aufgewacht	Usnutí, probuzení
 Stillen oder Flasche, wie zuletzt	Kojení nebo lahvička, jako naposledy
@@ -686,7 +684,6 @@ Code scannen	Skenovat kód
 Code: {0}	Kód: {0}
 Dafür braucht es das gemeinsame Profil auf beiden Handys. Die Stunden daneben gehen auch ohne.	K tomu je potřeba společný profil v obou telefonech. Hodiny vedle fungují i bez něj.
 Dafür wäre Aufwachen bis {0} Uhr günstig. Das ist kein Muss: Schläft dein Baby länger, wird es abends einfach später müde.	Hodilo by se probuzení do {0}. Není to nutné: když dítě spí déle, bude večer prostě unavené později.
-Darin steckt kein YouTube-Link, den ich abspielen kann.	Není tu odkaz na YouTube, který jde přehrát.
 Das Ende muss nach dem Beginn liegen.	Konec musí být po začátku.
 Das Foto konnte nicht gelesen werden.	Fotku nešlo přečíst.
 Das Foto konnte nicht gespeichert werden.	Fotku nešlo uložit.
@@ -799,7 +796,6 @@ Foto entfernen	Odebrat fotku
 Foto hinzufügen	Přidat fotku
 Foto teilen	Sdílet fotku
 Fotos und Sprachnotizen sichern	Zálohovat fotky a hlasové poznámky
-Füge Lieder aus YouTube oder Musikdateien von deinem Handy hinzu. Am schnellsten geht es in YouTube oder YouTube Music über Teilen und Zwergentakt.	Přidej písničky z YouTube nebo hudební soubory z telefonu. Nejrychleji přes Sdílet v YouTube nebo YouTube Music a Zwergentakt.
 Für Durchschnitte braucht es mindestens einen Tag mit eingetragener Nacht. Du kannst vergangene Tage schnell nachtragen.	Pro průměry je potřeba aspoň jeden den se zapsanou nocí. Minulé dny můžeš rychle doplnit.
 Für diesen Tag ist noch nichts eingetragen.	Pro tento den zatím nic není zapsáno.
 Für ein neues Handy: zuerst die normale Sicherung einlesen, danach diese ZIP-Datei.	Pro nový telefon: nejdřív načti běžnou zálohu, pak tento soubor ZIP.
@@ -857,7 +853,6 @@ Höchste Temperatur	Nejvyšší teplota
 Im empfohlenen Bereich von 	V doporučeném rozmezí: 
 In 10 Min	Za 10 min
 In 10 Minuten noch einmal	Znovu za 10 minut
-In YouTube suchen	Hledat na YouTube
 In das Gefrierfach im Kühlschrank	Do mrazicí přihrádky lednice
 In das Gefriergerät, -18 Grad	Do mrazničky, -18 °C
 In deinem Google-Projekt ist die „YouTube Data API v3“ noch nicht aktiviert.	V tvém projektu Google ještě není zapnuté „YouTube Data API v3“.
@@ -909,7 +904,6 @@ Letzte 3 Tage	Poslední 3 dny
 Letzte 7 Tage	Posledních 7 dnů
 Letzte Windel	Poslední plenka
 Liegt in der Toleranz, {0} als empfohlen.	V toleranci, {0} než doporučeno.
-Link aus YouTube oder YouTube Music einfügen	Vložit odkaz z YouTube nebo YouTube Music
 Links {0}{1}	Levá {0}{1}
 Los geht’s	Jdeme na to
 Längster Schlaf am Stück	Nejdelší spánek v kuse
@@ -1078,7 +1072,6 @@ Tage übertragen	Přenést dny
 Tagebuch	Deník
 Taut im Kühlschrank auf	Rozmrazuje se v lednici
 Teilen	Sdílet
-Termin für {0}	Termín: {0}
 Termine und Medikamente	Termíny a léky
 Testnutzer eintragen	Přidat testovacího uživatele
 Tiefschlaf	hluboký spánek
@@ -1129,7 +1122,6 @@ Wach vor der Nacht	Bdění před nocí
 Wach zwischen Schläfchen	Bdění mezi spánky
 Wachstumskurve. Die eigenen Werte stehen darunter als Liste.	Růstový graf. Vlastní hodnoty jsou níže v seznamu.
 Wacht etwa 	Vzbudí se asi 
-Wacht wohl bald auf	Asi se brzy vzbudí
 Wacht wohl gegen {0} Uhr auf.	Asi se vzbudí kolem {0}.
 Wachzeit vor der Nacht	Doba bdění před nocí
 War nicht erreichbar	Nebylo dostupné
@@ -1177,7 +1169,6 @@ YouTube-Konto	Účet YouTube
 YouTube-Konto trennen?	Odpojit účet YouTube?
 YouTube-Konto verbinden	Připojit účet YouTube
 YouTube-Lieder abspielen	Přehrávat písničky z YouTube
-YouTube-Link	Odkaz YouTube
 YouTube-Video {0}	Video YouTube {0}
 Zeigt die Schlafdauer und eine Taste „Aufgewacht“, ohne das Handy zu entsperren.	Ukazuje délku spánku a tlačítko „Vzbudilo se“ bez odemčení telefonu.
 Zeit: {0}	Čas: {0}
@@ -1186,7 +1177,6 @@ Zeitraum {0} bis {1}	Období {0} až {1}
 Zuerst verbrauchen	Spotřebovat první
 Zugriff freigeben	Povolit přístup
 Zuletzt abgeglichen um {0} Uhr	Naposledy synchronizováno v {0}
-Zuletzt am {0}, die letzten {1} bleiben erhalten	Naposledy {0}, uchovává se posledních {1}
 Zuletzt geprüft am {0}	Naposledy zkontrolováno {0}
 Zuletzt getrunken	Naposledy pilo
 Zuletzt um {0} Uhr, vor {1}.	Naposledy v {0}, před {1}.
@@ -1319,7 +1309,6 @@ zur Zeit	v daný čas
 {0}Entscheidend bleibt die Wachzeit.	{0}Rozhodující zůstává doba bdění.
 {0}Tippe, um etwas zu ergänzen oder wenn es wieder gut ist.	{0}Klepni, chceš-li něco doplnit nebo když už je zase dobře.
 {0}höchstens {1} °C	{0}nejvýš {1} °C
-{0}„Nur Timer starten“ gilt auch für Spotify und andere Apps, die gerade spielen.	{0}„Spustit jen časovač“ platí i pro Spotify a další aplikace, které právě hrají.
 Ältere anzeigen	Zobrazit starší
 Ändern	Změnit
 Ärztlicher Bereitschaftsdienst 116 117	Lékařská pohotovost (Německo) 116 117
@@ -1418,7 +1407,7 @@ Einlösen	Uplatnit
 Einpacken für {0}	Sbalit na: {0}
 Empfohlen sind {0} bis {1} Stunden.	Doporučuje se {0} až {1} hodin.
 Erinnern, wenn es noch offen ist	Připomenout, když to ještě zbývá
-Erinnerung um {0} Uhr	Připomenutí v {0}:00
+Erinnerung um {0} Uhr	Připomenutí v {0}
 Erkrankungen	Onemocnění
 Erste Wörter und lustige Sätze mit Datum	První slova a vtipné věty s datem
 Es fehlen noch {0}	Ještě chybí: {0}
@@ -1622,7 +1611,7 @@ Der Code stimmt nicht.	Kód není správný.
 Die Sicherung wird immer verschlüsselt. Mit einem Passwort kannst nur du sie öffnen. Ohne Passwort kann sie jeder öffnen, der die Datei und diese App hat.	Záloha se vždy šifruje. S heslem ji otevřeš jen ty. Bez hesla ji otevře každý, kdo má soubor a tuto aplikaci.
 Die beiden Passwörter sind verschieden.	Zadaná hesla se liší.
 Diese Sicherung öffnet der Einladungscode eures gemeinsamen Profils. Er steht auf dem anderen Handy unter Mehr, Gemeinsames Profil, Einladen.	Tuto zálohu otevře kód pozvánky vašeho společného profilu. Najdeš ho v druhém telefonu v nabídce Více, Společný profil, Pozvat.
-Eingeschaltet. Neue Sicherungen öffnet nur dein Passwort.	Zapnuto. Nové zálohy otevře jen tvoje heslo.
+Eingeschaltet. Neue Sicherungen sind mit deinem Passwort geschützt.	Zapnuto. Nové zálohy jsou chráněné tvým heslem.
 Einladungscode	Kód pozvánky
 Einladungscode als QR-Code	Kód pozvánky jako QR kód
 Einladungscode eingeben	Zadat kód pozvánky
@@ -1636,7 +1625,6 @@ Gib das Passwort ein, mit dem du diese Sicherung geschützt hast.	Zadej heslo, k
 Gib den Code nur dem anderen Elternteil. Hast du kein eigenes Passwort festgelegt, öffnet er auch deine Sicherungen. Bewahre ihn deshalb außerhalb des Handys auf.	Dej kód jen druhému rodiči. Pokud si nenastavíš vlastní heslo, otevře i tvoje zálohy. Proto si ho ulož i mimo telefon.
 Keine Angaben	Žádné údaje
 Kontakte	Kontakty
-Mindestens {0} Zeichen, zum Beispiel vier zufällige Wörter. Niemand kann das Passwort wiederherstellen. Bewahre es deshalb gut auf, am besten in deinem Passwortmanager.	Alespoň {0} znaků, například čtyři náhodná slova. Heslo nikdo nedokáže obnovit. Proto si ho dobře ulož, nejlépe do správce hesel.
 Nicht nötig. Sicherungen öffnet der Einladungscode eures gemeinsamen Profils.	Není potřeba. Zálohy otevře kód pozvánky vašeho společného profilu.
 Notruf 112	Tísňová linka 112
 Ohne Passwort	Bez hesla
@@ -1712,3 +1700,57 @@ Freie Software	Svobodný software
 Die App steht unter der GNU GPL. Jeder darf sie nutzen, weitergeben und verbessern.	Aplikace je pod licencí GNU GPL. Každý ji smí používat, předávat dál a vylepšovat.
 Fehlt dir etwas?	Chybí ti něco?
 Zwergentakt wächst mit den Ideen aus dem Familienalltag. Schreib mir gern, was dir helfen würde.	Zwergentakt roste s nápady z rodinného života. Klidně mi napiš, co by ti pomohlo.
+Als Datei speichern	Uložit jako soubor
+Kopieren	Kopírovat
+Code gespeichert	Kód uložen
+Code kopiert	Kód zkopírován
+Ist gesichert	Mám uloženo
+Wiederherstellungscode	Kód pro obnovení
+Dein Wiederherstellungscode	Tvůj kód pro obnovení
+Kein Wiederherstellungscode	Žádný kód pro obnovení
+Zwergentakt Wiederherstellungscode	Zwergentakt kód pro obnovení
+Passwort vergessen	Zapomenuté heslo
+Neues Passwort festlegen?	Nastavit nové heslo?
+Bewahre ihn außerhalb dieses Handys und nicht neben der Sicherung auf, zum Beispiel im Passwortmanager oder ausgedruckt. Wer Code und Sicherung hat, kann alles lesen.	Uchovávej ho mimo tento telefon a ne vedle zálohy, například ve správci hesel nebo na papíře. Kdo má kód i zálohu, může si přečíst vše.
+Deine Daten sind wieder da. Das neue Passwort gilt für alle Sicherungen ab jetzt. Ältere öffnet weiter dein bisheriger Code.	Tvoje data jsou zpět. Nové heslo platí pro všechny zálohy od této chvíle. Starší otevře dál tvůj dosavadní kód.
+Diese Sicherung stammt aus der Zeit vor dem Wiederherstellungscode. Sie lässt sich nur mit dem Passwort öffnen. Auf dem Handy, das sie gespeichert hat, kannst du eine neue Sicherung anlegen.	Tato záloha vznikla ještě před zavedením kódu pro obnovení. Lze ji otevřít jen heslem. Na telefonu, který ji uložil, můžeš vytvořit novou zálohu.
+Gesichert. Er öffnet deine Sicherungen, falls du das Passwort vergisst.	Uloženo. Otevře tvoje zálohy, když zapomeneš heslo.
+Noch nicht gesichert. Tippe hier und speichere ihn ab.	Zatím neuloženo. Klepni sem a ulož si ho.
+Gib den Wiederherstellungscode ein, den du beim Festlegen des Passworts gespeichert hast. Danach kannst du ein neues Passwort wählen.	Zadej kód pro obnovení, který sis při nastavení hesla uložil/a. Potom si můžeš zvolit nové heslo.
+Mindestens {0} Zeichen, zum Beispiel vier zufällige Wörter. Danach bekommst du einen Wiederherstellungscode, falls du das Passwort einmal vergisst.	Alespoň {0} znaků, například čtyři náhodná slova. Potom dostaneš kód pro obnovení pro případ, že heslo zapomeneš.
+Passwort vergessen? Dann öffnet dieser Code deine Sicherungen, ähnlich wie die PUK beim Handy. Er gilt für alle Sicherungen ab jetzt.	Zapomenuté heslo? Pak tento kód otevře tvoje zálohy, podobně jako PUK u telefonu. Platí pro všechny zálohy od této chvíle.
+Wiederherstellungscode für Zwergentakt: {0}\n\nEr öffnet deine Sicherungen, falls du das Passwort vergisst: Mehr, Daten und Sicherung, Sicherung einlesen, dann „Passwort vergessen“.	Kód pro obnovení Zwergentakt: {0}\n\nOtevře tvoje zálohy, když zapomeneš heslo: Více, Data a zálohování, Načíst zálohu, potom „Zapomenuté heslo“.
+Aus YouTube, YouTube Music, Spotify oder Amazon Music	Z YouTube, YouTube Music, Spotify nebo Amazon Music
+Aus {0} hinzufügen	Přidat z {0}
+Darin steckt kein Link zu YouTube, Spotify oder Amazon Music.	Není v tom žádný odkaz na YouTube, Spotify ani Amazon Music.
+Füge Lieder und Playlists aus YouTube, Spotify oder Amazon Music hinzu oder Musikdateien von deinem Handy. Am schnellsten geht es dort über Teilen und Zwergentakt.	Přidej písničky a playlisty z YouTube, Spotify nebo Amazon Music, nebo hudební soubory z telefonu. Nejrychlejší je tam klepnout na Sdílet a pak na Zwergentakt.
+In {0} suchen	Hledat na {0}
+Lieder aus Spotify und Amazon Music öffnen sich in der jeweiligen App. Tippe dort auf Abspielen, der Timer oben pausiert die Musik.	Písničky ze Spotify a Amazon Music se otevřou ve své aplikaci. Klepni tam na Přehrát, časovač nahoře hudbu pozastaví.
+Link einfügen	Vložit odkaz
+Name in deiner Liste	Název v tvém seznamu
+Tippe dort bei deiner Musik auf Teilen und wähle Zwergentakt.	Klepni tam u své hudby na Sdílet a vyber Zwergentakt.
+YouTube, Spotify, Amazon Music und Rauschen, mit Timer	YouTube, Spotify, Amazon Music a šum, s časovačem
+{0}„Nur Timer starten“ gilt auch für andere Apps, die gerade spielen.	{0}„Spustit jen časovač“ platí i pro jiné aplikace, které právě hrají.
+, falls schon Nacht {0} Uhr	, pokud je to už noc {0}
+Wacht wohl bald auf, gerechnet war {0}	Asi se brzy probudí, vypočteno na {0}
+Abgehakt	Odškrtnuto
+Alles abhaken	Odškrtnout vše
+Als Nachtschlaf: wach etwa {0} Uhr	Jako noční spánek: vzbudí se asi v {0}
+Bitte wähle oder schreib, wofür der Termin ist.	Vyber nebo napiš, k čemu termín je.
+Ein Termin für alle {0}	Jeden termín pro všechna {0}
+Frühere Impfungen nachholen ({0})	Dohnat dřívější očkování ({0})
+Hat alles geklappt?	Proběhlo všechno?
+Nur einen Teil	Jen část
+Termin war da	Termín proběhl
+U-Untersuchung {0}	Prohlídka {0}
+War da: alles abhaken	Bylo: odškrtnout vše
+Was steht an? Tippe alles an, was zusammen gemacht wird.	Co je na řadě? Klepni na vše, co se udělá najednou.
+Welche Impfungen zusammen gehen, entscheidet eure Praxis.	O tom, která očkování lze spojit, rozhoduje vaše ordinace.
+Zu diesem Tag steht laut Kalender nichts an.	Podle kalendáře není v tento den nic na řadě.
+{0} Impfungen	{0} očkování¦{0} očkování¦{0} očkování
+{0}. Tippe, um alles abzuhaken.	{0}. Klepni a odškrtni vše.
+Eigene Uhrzeit	Vlastní čas
+Weitere Uhrzeit	Další čas
+Zuletzt am {0}. Sicherungen bleiben {1} Tage erhalten.	Naposledy {0}. Zálohy se uchovávají {1} dní.
+So viele Tage aufheben	Uchovat po dobu (dní)
+Ältere löscht die App bei der nächsten Sicherung. Die letzten drei bleiben immer erhalten.	Starší aplikace smaže při další záloze. Poslední tři zůstanou vždy.

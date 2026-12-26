@@ -13,6 +13,7 @@ import android.net.Uri;
 import android.nfc.FormatException;
 import android.nfc.NfcAdapter;
 import android.text.InputType;
+import android.view.Gravity;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.LinearLayout;
@@ -26,9 +27,11 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 
 /** Alles, was man nicht täglich braucht, samt den Unterseiten Tipps und Vorsorge. */
 final class MorePage {
@@ -193,7 +196,7 @@ final class MorePage {
         entry("Tägliche Häkchen", "Vitamin D, Baden und was sonst jeden Tag dran ist", () -> a.open(MainActivity.HABITS));
         entry("Abpumpen", "Stoppuhr, danach geht die Menge in den Vorrat", () -> a.open(MainActivity.PUMP));
         entry("Vorrat und Inventar", "Windeln, Muttermilch und mehr, mit Verbrauch und Einkaufsliste", a::openStock);
-        entry("Musik und Geräusche", "YouTube, eigene Musik und Rauschen, mit Timer", () -> a.open(MainActivity.MUSIC_PAGE));
+        entry("Musik und Geräusche", "YouTube, Spotify, Amazon Music und Rauschen, mit Timer", () -> a.open(MainActivity.MUSIC_PAGE));
         entry("Abendritual", Ritual.state(a), () -> a.open(MainActivity.RITUAL));
         entry("Zeitumstellung und Reise", "Bettzeit in kleinen Schritten verschieben", () -> a.open(MainActivity.SHIFT));
 
@@ -303,12 +306,26 @@ final class MorePage {
         entry("Sicherung einlesen", "Ersetzt die Daten auf diesem Handy", a::openBackup);
         String auto = AutoBackup.state(a);
         entry("Passwort für Sicherungen", VaultForm.state(a), () -> ParentLock.guard(a, ParentLock.DATA, () -> VaultForm.password(a)));
+        if (Keys.password(a)) entry("Wiederherstellungscode", VaultForm.recoveryState(a), () -> ParentLock.guard(a, ParentLock.DATA, () -> VaultForm.recovery(a)));
         entry("Automatische Sicherung", auto, () -> ParentLock.guard(a, ParentLock.DATA, () -> {
             if (!AutoBackup.active(a)) {
                 a.chooseBackupFolder();
                 return;
             }
-            new AlertDialog.Builder(a).setTitle(T.t("Automatische Sicherung")).setMessage(auto)
+            LinearLayout box = Ui.column(a);
+            box.setPadding(Ui.dp(a, 20), Ui.dp(a, 10), Ui.dp(a, 20), 0);
+            TextView state = Ui.text(a, auto, 15, Ui.DIM);
+            box.addView(state);
+            box.addView(Ui.text(a, T.t("So viele Tage aufheben"), 15, Ui.TEXT), Ui.full(a, 14));
+            String[] names = new String[BackupAge.DAYS.length];
+            for (int i = 0; i < names.length; i++) names[i] = String.valueOf(BackupAge.DAYS[i]);
+            box.addView(Ui.choice(a, names, DiaryPage.index(BackupAge.DAYS, AutoBackup.days(a)), i -> {
+                AutoBackup.days(a, BackupAge.DAYS[i]);
+                state.setText(AutoBackup.state(a));
+                a.render();
+            }), Ui.full(a, 6));
+            box.addView(Ui.text(a, T.t("Ältere löscht die App bei der nächsten Sicherung. Die letzten drei bleiben immer erhalten."), 14, Ui.DIM), Ui.full(a, 8));
+            new AlertDialog.Builder(a).setTitle(T.t("Automatische Sicherung")).setView(box)
                     .setPositiveButton(T.t("Ordner ändern"), (d, w) -> a.chooseBackupFolder())
                     .setNegativeButton(T.t("Ausschalten"), (d, w) -> {
                         AutoBackup.stop(a);
@@ -616,7 +633,7 @@ final class MorePage {
 
     boolean planned(String name) {
         for (Appointment t : a.store.appointments) {
-            if (t.title.equals(name) && t.cancelled == 0 && t.at > System.currentTimeMillis()) return true;
+            if (Visit.has(t.title, name) && t.cancelled == 0 && t.at > System.currentTimeMillis()) return true;
         }
         return false;
     }
@@ -632,7 +649,7 @@ final class MorePage {
             best = t;
             at = next;
         }
-        return best == null ? null : T.t("{0} am {1}{2}", T.t(best.title), when(at), best.note.isEmpty() ? "" : "\n" + best.note);
+        return best == null ? null : T.t("{0} am {1}{2}", Visit.label(best.title), when(at), best.note.isEmpty() ? "" : "\n" + best.note);
     }
 
     private String when(long t) {
@@ -695,7 +712,7 @@ final class MorePage {
             row.addView(Ui.text(a, done ? T.t("Erledigt") : planned(name) ? T.t("Geplant") : new String[] {"", T.t("Schon möglich"), T.t("Jetzt"), T.t("Bald vorbei"), T.t("Vorbei")}[phase],
                     15, now && !done ? Ui.ACCENT : Ui.DIM));
             box.addView(row);
-            for (Appointment t : a.store.appointments) if (t.title.equals(name)) box.addView(appointmentRow(t, false), Ui.full(a, 10));
+            for (Appointment t : a.store.appointments) if (Visit.has(t.title, name)) box.addView(appointmentRow(t, false), Ui.full(a, 10));
             box.setOnClickListener(v -> new AlertDialog.Builder(a).setTitle(name)
                     .setItems(new String[] {T.t("Termin eintragen"), done ? T.t("Doch nicht erledigt") : T.t("Als erledigt markieren")}, (d, k) -> {
                         if (k == 0) {
@@ -718,7 +735,9 @@ final class MorePage {
         LinearLayout box = Ui.column(a);
         box.setPadding(Ui.dp(a, 14), Ui.dp(a, 12), Ui.dp(a, 14), Ui.dp(a, 12));
         box.setBackground(Ui.box(a, named ? Ui.SURFACE : Ui.BG, Ui.ROUND));
-        if (named) box.addView(Ui.text(a, t.title, 17, Ui.TEXT));
+        if (named || Visit.parts(t.title).size() > 1) box.addView(Ui.text(a, Visit.label(t.title), named ? 17 : 15, Ui.TEXT));
+        String detail = Visit.detail(t.title);
+        if (named && !detail.isEmpty()) box.addView(Ui.text(a, detail, 14, Ui.DIM));
         TextView date = Ui.text(a, when(Alarm.next(t, System.currentTimeMillis(), a.zone)), 15, t.cancelled == 0 ? Ui.TEXT : Ui.DIM);
         if (t.cancelled != 0) date.setPaintFlags(date.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
         box.addView(date);
@@ -729,58 +748,146 @@ final class MorePage {
             box.addView(Ui.text(a, s, 14, Ui.DIM));
         }
         if (!t.note.isEmpty()) box.addView(Ui.text(a, t.note, 14, Ui.DIM));
+        if (named && a.store.hasBirthDay && Visit.open(java.util.Collections.singletonList(t), a.store.checkups, a.store.settings, System.currentTimeMillis()).size() > 0)
+            box.addView(Ui.button(a, T.t("War da: alles abhaken"), false, v -> tick(t)), Ui.full(a, 8));
         box.setOnClickListener(v -> editAppointment(t.title, t));
         return box;
     }
 
-    /** old == null legt einen neuen Termin an; ein leerer Titel lässt sich frei eintragen. */
+    private void tick(Appointment t) {
+        a.store.checkups.addAll(Visit.keys(t.title, a.store.settings));
+        a.changed();
+        a.toast(T.t("Abgehakt"));
+    }
+
+    /** Der letzte vergangene Termin, bei dem noch etwas abzuhaken ist, sonst null. */
+    Appointment toTick() {
+        List<Appointment> l = Visit.open(a.store.appointments, a.store.checkups, a.store.settings, System.currentTimeMillis());
+        return l.isEmpty() ? null : l.get(l.size() - 1);
+    }
+
+    void askTick(Appointment t) {
+        String detail = Visit.detail(t.title);
+        new AlertDialog.Builder(a).setTitle(T.t("Hat alles geklappt?")).setMessage(Visit.label(t.title) + "\n" + when(t.at) + (detail.isEmpty() ? "" : "\n\n" + detail))
+                .setPositiveButton(T.t("Alles abhaken"), (d, w) -> tick(t))
+                .setNegativeButton(T.t("Nur einen Teil"), (d, w) -> editAppointment(t.title, t))
+                .setNeutralButton(T.t("Später"), null).show();
+    }
+
+    /** old == null legt einen neuen Termin an. name enthält, was schon ausgewählt ist, mehreres mit „ + “ getrennt. */
     void editAppointment(String name, Appointment old) {
-        int number = Arrays.asList(Guide.CHECKUPS).indexOf(name);
-        boolean vaccine = name.startsWith(CarePage.VACCINE), checkup = number >= 0 || vaccine, windows = number >= 0 && a.store.hasBirthDay;
-        LocalDate birth = LocalDate.ofEpochDay(a.store.settings.birthDay), first = LocalDate.now(a.zone).plusDays(1);
+        boolean birthDay = a.store.hasBirthDay;
+        Set<String> chosen = new LinkedHashSet<>();
+        List<String> free = new ArrayList<>();
+        int first = -1;
+        for (String p : Visit.parts(name)) {
+            if (birthDay && Visit.known(p)) chosen.add(p);
+            else free.add(p);
+            if (first < 0) first = Visit.checkup(p);
+        }
+        LocalDate birth = LocalDate.ofEpochDay(a.store.settings.birthDay), start = LocalDate.now(a.zone).plusDays(1);
         // Der Vorschlag liegt möglichst im empfohlenen Zeitraum.
-        if (windows && first.isBefore(Guide.checkup(number, birth)[0])) first = Guide.checkup(number, birth)[0];
-        long[] at = {old == null ? first.atTime(10, 0).atZone(a.zone).toInstant().toEpochMilli() : old.at};
+        if (birthDay && first >= 0 && start.isBefore(Guide.checkup(first, birth)[0])) start = Guide.checkup(first, birth)[0];
+        if (birthDay) for (Vaccines.Dose d : Vaccines.of(a.store.settings)) if (chosen.contains(Visit.VACCINE + d.name) && start.isBefore(d.from)) start = d.from;
+        long[] at = {old == null ? start.atTime(10, 0).atZone(a.zone).toInstant().toEpochMilli() : old.at};
+        boolean[] picked = {old != null};
         int[] cancelled = {old == null ? 0 : old.cancelled};
-        LinearLayout box = Ui.column(a);
+        LinearLayout box = Ui.column(a), offers = Ui.column(a), quick = Ui.column(a), often = Ui.column(a);
         int pad = Ui.dp(a, 20);
         box.setPadding(pad, pad / 2, pad, 0);
-        EditText title = field(T.t("Wofür? Zum Beispiel Impfung"), name), note = field(T.t("Praxis oder Notiz (optional)"), old == null ? "" : old.note),
+        EditText title = field(T.t(birthDay ? "Etwas anderes (optional)" : "Wofür? Zum Beispiel Impfung"), Visit.title(free)), note = field(T.t("Praxis oder Notiz (optional)"), old == null ? "" : old.note),
                 who = field(T.t("Name oder Grund (optional)"), old == null ? "" : old.who);
-        if (!checkup) {
-            box.addView(title);
-            String[] ideas = {T.t("Kinderarzt"), T.t("Impfung"), T.t("Hebamme"), T.t("Kita")};
-            if (old == null) box.addView(Ui.choice(a, ideas, -1, i -> title.setText(ideas[i])), Ui.full(a, 6));
-        }
         TextView time = Ui.button(a, "", false, null), fits = Ui.text(a, "", 14, Ui.DIM);
+        boolean[] all = {false};
+        Runnable[] show = new Runnable[1];
         Runnable showTime = () -> {
             time.setText(when(at[0]));
-            if (!windows) return;
-            int phase = Guide.phase(number, birth, Instant.ofEpochMilli(at[0]).atZone(a.zone).toLocalDate());
-            fits.setText(phase == 2 ? T.t("Liegt im empfohlenen Zeitraum.") : phase == 1 || phase == 3 ? T.t("Liegt in der Toleranz, {0} als empfohlen.", phase == 1 ? T.t("früher") : T.t("später")) : T.t("Liegt außerhalb der Toleranz. Kläre das vorher mit der Praxis."));
-            fits.setTextColor(phase == 0 || phase == 4 ? Ui.ACCENT : Ui.DIM);
+            fits.setVisibility(View.GONE);
+            LocalDate day = Instant.ofEpochMilli(at[0]).atZone(a.zone).toLocalDate();
+            if (!birthDay) return;
+            for (String p : chosen) {
+                int number = Visit.checkup(p);
+                if (number < 0) continue;
+                int phase = Guide.phase(number, birth, day);
+                fits.setText(p + ": " + (phase == 2 ? T.t("Liegt im empfohlenen Zeitraum.") : phase == 1 || phase == 3 ? T.t("Liegt in der Toleranz, {0} als empfohlen.", phase == 1 ? T.t("früher") : T.t("später")) : T.t("Liegt außerhalb der Toleranz. Kläre das vorher mit der Praxis.")));
+                fits.setTextColor(phase == 0 || phase == 4 ? Ui.ACCENT : Ui.DIM);
+                fits.setVisibility(View.VISIBLE);
+                break;
+            }
         };
-        showTime.run();
+        show[0] = () -> {
+            showTime.run();
+            offers.removeAllViews();
+            quick.removeAllViews();
+            if (old == null) {
+                int[] days = {0, 1, 7, 28};
+                long away = java.time.temporal.ChronoUnit.DAYS.between(LocalDate.now(a.zone), Instant.ofEpochMilli(at[0]).atZone(a.zone).toLocalDate());
+                quick.addView(Ui.choice(a, new String[] {T.t("Heute"), T.t("Morgen"), T.t("1 Woche"), T.t("4 Wochen")}, away == 0 ? 0 : away == 1 ? 1 : away == 7 ? 2 : away == 28 ? 3 : -1, i -> {
+                    java.time.LocalTime t = Instant.ofEpochMilli(at[0]).atZone(a.zone).toLocalTime();
+                    at[0] = LocalDate.now(a.zone).plusDays(days[i]).atTime(t).atZone(a.zone).toInstant().toEpochMilli();
+                    picked[0] = true;
+                    show[0].run();
+                }));
+            }
+            // Untersuchungen und Impfungen wiederholen sich nicht.
+            often.setVisibility(chosen.isEmpty() ? View.VISIBLE : View.GONE);
+            if (!birthDay) return;
+            long now = System.currentTimeMillis();
+            Set<String> main = new LinkedHashSet<>(), rest = new LinkedHashSet<>();
+            for (Visit.Option o : Visit.options(a.store.settings, a.store.checkups, a.store.appointments, old, Instant.ofEpochMilli(at[0]).atZone(a.zone).toLocalDate(), now, a.zone)) (o.due || chosen.contains(o.name) ? main : rest).add(o.name);
+            main.addAll(chosen);
+            offers.addView(Ui.text(a, main.isEmpty() ? T.t("Zu diesem Tag steht laut Kalender nichts an.") : T.t("Was steht an? Tippe alles an, was zusammen gemacht wird."), 14, Ui.DIM));
+            if (all[0]) main.addAll(rest);
+            for (String p : main) {
+                boolean on = chosen.contains(p);
+                TextView b = Ui.button(a, (on ? "✓  " : "") + (Visit.checkup(p) >= 0 ? T.t("U-Untersuchung {0}", p) : Visit.brief(p)), false, v -> {
+                    if (!chosen.remove(p)) {
+                        chosen.add(p);
+                        int number = Visit.checkup(p);
+                        // Solange noch kein Tag gewählt ist, rückt der Termin in den Zeitraum der Untersuchung.
+                        if (number >= 0 && !picked[0] && Instant.ofEpochMilli(at[0]).atZone(a.zone).toLocalDate().isBefore(Guide.checkup(number, birth)[0]))
+                            at[0] = Guide.checkup(number, birth)[0].atTime(10, 0).atZone(a.zone).toInstant().toEpochMilli();
+                    }
+                    show[0].run();
+                });
+                b.setGravity(Gravity.CENTER_VERTICAL);
+                Ui.select(b, on);
+                offers.addView(b, Ui.full(a, 6));
+            }
+            if (!all[0] && !rest.isEmpty()) {
+                TextView b = Ui.button(a, T.t("Frühere Impfungen nachholen ({0})", rest.size()), false, v -> {
+                    all[0] = true;
+                    show[0].run();
+                });
+                b.setTextColor(Ui.DIM);
+                b.setBackground(null);
+                offers.addView(b, Ui.full(a, 2));
+            }
+            for (String p : chosen) if (p.startsWith(Visit.VACCINE)) {
+                offers.addView(Ui.text(a, T.t("Welche Impfungen zusammen gehen, entscheidet eure Praxis."), 13, Ui.DIM), Ui.full(a, 6));
+                break;
+            }
+        };
         time.setOnClickListener(v -> a.pickTime(at[0], true, x -> {
             at[0] = x;
-            showTime.run();
+            picked[0] = true;
+            show[0].run();
         }));
-        box.addView(time, Ui.full(a, 8));
-        if (windows) box.addView(fits, Ui.full(a, 6));
-        if (old == null && !checkup) {
-            int[] days = {0, 1, 7, 28};
-            box.addView(Ui.choice(a, new String[] {T.t("Heute"), T.t("Morgen"), T.t("1 Woche"), T.t("4 Wochen")}, 1, i -> {
-                java.time.LocalTime t = Instant.ofEpochMilli(at[0]).atZone(a.zone).toLocalTime();
-                at[0] = LocalDate.now(a.zone).plusDays(days[i]).atTime(t).atZone(a.zone).toInstant().toEpochMilli();
-                showTime.run();
-            }), Ui.full(a, 6));
-        }
+        box.addView(time);
+        box.addView(quick, Ui.full(a, 6));
+        box.addView(offers, Ui.full(a, 12));
+        box.addView(fits, Ui.full(a, 6));
+        box.addView(title, Ui.full(a, 6));
+        String[] ideas = birthDay ? new String[] {T.t("Kinderarzt"), T.t("Hebamme"), T.t("Kita")} : new String[] {T.t("Kinderarzt"), T.t("Impfung"), T.t("Hebamme"), T.t("Kita")};
+        if (old == null) box.addView(Ui.choice(a, ideas, -1, i -> title.setText(ideas[i])), Ui.full(a, 6));
+        show[0].run();
         int[] remind = {old == null ? 120 : old.remind}, repeat = {old == null ? 0 : old.repeat};
         boolean[] loud = {old != null && old.loud};
         box.addView(Ui.text(a, T.t("Erinnern vorher"), 14, Ui.DIM), Ui.full(a, 12));
         box.addView(Ui.choice(a, Alarm.LEAD_NAMES, DiaryPage.index(Alarm.LEADS, remind[0]), i -> remind[0] = Alarm.LEADS[i]), Ui.full(a, 6));
         box.addView(Ui.choice(a, new String[] {T.t("Benachrichtigung"), T.t("Wecker")}, loud[0] ? 1 : 0, i -> loud[0] = i == 1), Ui.full(a, 6));
-        if (!checkup) box.addView(Ui.choice(a, Alarm.REPEATS, repeat[0], i -> repeat[0] = i), Ui.full(a, 12));
+        often.addView(Ui.choice(a, Alarm.REPEATS, repeat[0], i -> repeat[0] = i));
+        box.addView(often, Ui.full(a, 12));
         box.addView(note, Ui.full(a, 8));
 
         LinearLayout state = Ui.row(a), by = Ui.row(a), more = Ui.column(a);
@@ -792,7 +899,7 @@ final class MorePage {
         more.addView(Ui.text(a, T.t("Abgesagt durch"), 14, Ui.DIM));
         TextView[] choice = new TextView[Appointment.BY.length];
         String[] label = {"", T.t("Praxis"), T.t("Uns"), T.t("Andere")};
-        Runnable show = () -> {
+        Runnable showState = () -> {
             Ui.select(on, cancelled[0] == 0);
             Ui.select(off, cancelled[0] != 0);
             more.setVisibility(cancelled[0] == 0 ? View.GONE : View.VISIBLE);
@@ -802,7 +909,7 @@ final class MorePage {
             int k = i;
             choice[i] = Ui.button(a, label[i], false, v -> {
                 cancelled[0] = k;
-                show.run();
+                showState.run();
             });
             choice[i].setPadding(0, 0, 0, 0);
             by.addView(choice[i], Ui.share(a, i == 1 ? 0 : 6));
@@ -812,17 +919,17 @@ final class MorePage {
         box.addView(more, Ui.full(a, 12));
         on.setOnClickListener(v -> {
             cancelled[0] = 0;
-            show.run();
+            showState.run();
         });
         off.setOnClickListener(v -> {
             if (cancelled[0] == 0) cancelled[0] = 1;
-            show.run();
+            showState.run();
         });
-        show.run();
+        showState.run();
 
         ScrollView s = new ScrollView(a);
         s.addView(box);
-        AlertDialog.Builder b = new AlertDialog.Builder(a).setTitle(checkup ? T.t("Termin für {0}", T.t(name)) : T.t("Termin")).setView(s)
+        AlertDialog.Builder b = new AlertDialog.Builder(a).setTitle(T.t("Termin")).setView(s)
                 .setNegativeButton(T.t("Abbrechen"), null).setPositiveButton(T.t("Speichern"), null);
         if (old != null) b.setNeutralButton(T.t("Löschen"), (d, w) -> {
             a.store.appointments.remove(old);
@@ -830,9 +937,12 @@ final class MorePage {
         });
         AlertDialog dialog = b.show();
         dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
-            String text = title.getText().toString().trim();
+            List<String> parts = new ArrayList<>(chosen);
+            String other = title.getText().toString().trim();
+            if (!other.isEmpty()) parts.add(other);
+            String text = Visit.title(parts);
             if (text.isEmpty()) {
-                a.toast(T.t("Bitte schreib, wofür der Termin ist."));
+                a.toast(T.t("Bitte wähle oder schreib, wofür der Termin ist."));
                 return;
             }
             Appointment t = old == null ? new Appointment() : old;
@@ -842,7 +952,7 @@ final class MorePage {
             t.cancelled = cancelled[0];
             t.remind = remind[0];
             t.loud = loud[0];
-            t.repeat = repeat[0];
+            t.repeat = chosen.isEmpty() ? repeat[0] : 0;
             t.who = cancelled[0] == 0 ? "" : who.getText().toString().trim();
             if (old == null) a.store.appointments.add(t);
             dialog.dismiss();

@@ -227,7 +227,8 @@ final class Ui {
                 done.set(k);
             });
             all[i].setPadding(0, 0, 0, 0);
-            all[i].setTextSize(names.length > 4 ? 13 : 14);
+            // Vier lange Wörter nebeneinander passen sonst nicht, etwa „Wöchentlich“.
+            all[i].setTextSize(names.length > 4 ? 13 : names.length == 4 && names[i].length() > 9 ? 12.5f : 14);
             all[i].setMaxLines(1);
             select(all[i], i == current);
             row.addView(all[i], share(c, i == 0 ? 0 : 6));

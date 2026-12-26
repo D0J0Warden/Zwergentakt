@@ -21,6 +21,36 @@ public class Safe {
         }
     }
 
+    /** Was dieses Handy sich merkt und womit sich seine Sicherungen auf einem neuen Handy öffnen. */
+    static void keys(String plain, Vault.Lock pw, String before) throws Exception {
+        android.content.Context c = new android.content.Context(new android.content.SharedPreferences()), fresh = new android.content.Context(new android.content.SharedPreferences());
+        ok(!Keys.password(c) && Keys.recovery(c).isEmpty() && Keys.open(fresh, Keys.seal(c, plain)).equals(plain), "Anfangs kein Passwort");
+        Keys.password(c, pw);
+        String code = Keys.recovery(c), file = Keys.seal(c, plain);
+        ok(Keys.password(c) && code.equals(Vault.readCode(code)) && !Keys.kept(c), "Passwort gemerkt, Code erzeugt");
+        ok(tries(file, "Zwölf rote Äpfel").equals(plain) && tries(file, code).equals(plain) && Keys.open(c, file).equals(plain), "Sicherung mit Passwort, Code und auf demselben Handy");
+        String locked = "";
+        try {
+            Keys.open(fresh, file);
+        } catch (Vault.Locked e) {
+            locked = "" + e.password + e.code;
+        }
+        ok(locked.equals("truetrue"), "Neues Handy fragt");
+        Keys.kept(c, true);
+        Keys.password(c, Vault.password("ein anderes Passwort"));
+        String later = Keys.seal(c, plain);
+        ok(Keys.recovery(c).equals(code) && Keys.kept(c) && tries(later, code).equals(plain) && tries(later, "Zwölf rote Äpfel").startsWith("zu"), "Neues Passwort, derselbe Code");
+        Keys.password(c, null);
+        ok(!Keys.password(c) && Keys.recovery(c).isEmpty() && !Keys.kept(c) && Keys.open(c, file).equals(plain), "Ohne Passwort öffnet dieses Handy weiter ältere Sicherungen");
+        ok(Keys.open(fresh, Keys.seal(c, plain)).equals(plain), "Danach wieder ohne Schutz");
+        // Passwort aus Version 3.2: Den Code gibt es erst, wenn er zum ersten Mal angezeigt wird.
+        Keys.password(c, pw);
+        c.getSharedPreferences("vault", 0).edit().remove("recovery").apply();
+        ok(tries(Keys.seal(c, plain), "Zwölf rote Äpfel").equals(plain), "Passwort aus Version 3.2 gilt weiter");
+        Keys.newRecovery(c);
+        ok(tries(Keys.seal(c, plain), Keys.recovery(c)).equals(plain) && !Keys.recovery(c).equals(code), "Code nachträglich");
+    }
+
     public static void main(String[] x) throws Exception {
         List<String> none = Collections.emptyList();
         Store s = Family.n();
@@ -53,6 +83,10 @@ public class Safe {
         ok(Vault.readCode("") == null && Vault.readCode("ABCD-EFGH") == null && Vault.readCode(c1 + "2") == null, "Falsche Codes");
         String two = Vault.seal(Store.APP, plain, Arrays.asList(Vault.code(c1), Vault.code(c2)));
         ok(tries(two, c2).equals(plain) && Vault.open(two, Arrays.asList("x", c1), null).equals(plain) && tries(two, Vault.newCode()).equals("zu falsetrue"), "Mehrere Codes");
+        String puk = Vault.newCode(), both = Vault.seal(Store.APP, plain, Arrays.asList(pw, Vault.code(puk)));
+        ok(tries(both, "Zwölf rote Äpfel").equals(plain) && tries(both, puk.toLowerCase()).equals(plain) && tries(both, "Wiederherstellungscode: " + puk + "\n").equals(plain), "Wiederherstellungscode neben dem Passwort");
+        ok(tries(both, Vault.newCode()).equals("zu truetrue") && tries(a, puk).equals("zu truefalse"), "Falscher Wiederherstellungscode und Sicherung ohne Code");
+        keys(plain, pw, a);
         boolean asks = false;
         try {
             Vault.open(two, Collections.singleton(""), null);
@@ -78,6 +112,17 @@ public class Safe {
         ok(tries(j.toString(), "").startsWith("kaputt"), "Beschädigter Inhalt");
         ok(tries(a.substring(0, a.length() / 2), "x").startsWith("kaputt"), "Halbe Datei");
         ok(tries(new org.json.JSONObject(o).put("vault", 2).toString(), "").equals("kaputt Neuere Version"), "Spätere Form");
+        java.time.LocalDate day = java.time.LocalDate.of(2026, 12, 26);
+        List<String> files = new ArrayList<>();
+        for (int i = 40; i >= 0; i--) files.add(BackupAge.entry("content://x/" + i, day.minusDays(i)));
+        for (int n : BackupAge.DAYS) {
+            List<String> left = new ArrayList<>(files);
+            left.removeAll(BackupAge.old(files, day, n));
+            ok(left.size() == n && BackupAge.uri(left.get(n - 1)).equals("content://x/0"), n + " Tage aufheben");
+        }
+        ok(BackupAge.old(files.subList(0, 5), day, 7).size() == 2, "Nach langer Pause bleiben drei");
+        List<String> plainFiles = BackupAge.dated(Arrays.asList("content://a", "content://b", "content://c", "content://d " + day), day);
+        ok(plainFiles.get(0).equals("content://a 2026-12-23") && BackupAge.old(plainFiles, day, 7).isEmpty(), "Liste aus älterer Version");
         System.out.println("Fehler: " + f);
     }
 }
