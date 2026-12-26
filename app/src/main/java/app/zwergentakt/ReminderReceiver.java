@@ -57,7 +57,7 @@ public class ReminderReceiver extends BroadcastReceiver {
     }
 
     private static void sound(Context c, Store s) {
-        if (!s.soundAgain || !s.asleep() || SoundService.playing != SoundService.NONE) return;
+        if (!s.soundAgain || !s.asleep() || SoundService.playing != SoundService.NONE || WorkMode.quiet(c) > 0) return;
         SleepMath.Forecast f = s.forecast();
         SoundService.setVolume(s.volume);
         try {
@@ -86,6 +86,8 @@ public class ReminderReceiver extends BroadcastReceiver {
         }
         if (Reminders.FIRE.equals(action)) {
             Reminders.fire(c, store);
+            // Auch der Beginn und das Ende des Arbeitsmodus kommen hier an.
+            for (int id : Children.ids(c)) SleepNote.update(c, new Store(c, id));
             return;
         }
         if (Intent.ACTION_BOOT_COMPLETED.equals(action)) Reminders.fire(c, store);
@@ -94,7 +96,7 @@ public class ReminderReceiver extends BroadcastReceiver {
             return;
         }
         SleepMath.Forecast f = store.forecast();
-        if (store.asleep() || f.plan.isEmpty()) return;
+        if (store.asleep() || f.plan.isEmpty() || WorkMode.quiet(c) > 0) return;
         SleepMath.Step s = f.plan.get(0);
         NotificationManager nm = c.getSystemService(NotificationManager.class);
         nm.createNotificationChannel(new NotificationChannel(

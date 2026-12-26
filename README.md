@@ -44,6 +44,7 @@ Android-App für den Babyalltag ab Android 8, ohne Werbung der App selbst. Paket
 - **Wieso kostet die App nichts?** (`StartPage.why`): die Geschichte hinter der App, unter Mehr.
 - **Wunschliste** (`LifePage`, `Life.wishes`): bis zu drei Wünsche je Anlass, mit Lieblingswunsch und Teilen als Nachricht.
 - **Elternsperre** (`ParentLock`): freiwillig, PIN oder Fingerabdruck für ausgewählte Bereiche dieses Handys. Hält Kinder fern, verschlüsselt nichts. Eine vergessene PIN lässt sich mit der Bildschirmsperre des Handys ersetzen.
+- **Arbeitsmodus** (`Work`, `WorkMode`): ein Tipp oben auf „Heute“ hält dieses Handy still, auf Wunsch von selbst nach Arbeitstagen und Uhrzeit. Gilt nur lokal. Verpasstes kommt danach gesammelt.
 - **Einführung** (`StartPage`): beim ersten Start in fünf Schritten, mit Frage nach täglicher Sicherung und Erinnerung. Alles lässt sich überspringen. Wer die App schon nutzt, findet sie unter Mehr. Ohne Sicherung weist die Seite Heute ab zehn Einträgen darauf hin, bis man ablehnt.
 - **Familienalltag** (`Thing`, `Life`, `LifePage`): Notfallkarte, tägliche Häkchen, Abpumpen mit Stoppuhr, Töpfchen mit Stickern, Bildkarten, Sanduhr (`KidActivity`), Wörter und Sprüche, Kita, Stundenplan mit Packliste, Hausaufgaben und Arbeiten, Aufgaben und Sterne, Taschengeld, Medienzeit. Alles ist Teil von Sicherung und gemeinsamem Profil. Dafür steht die gemeinsame Datei auf Version 5, Handys mit einer App vor 3.0 müssen aktualisiert werden.
 - **Anzeige nach Alter**: Orga und Heute zeigen, was zum Alter passt (`Life.AGES`, eigene Einteilung). Ganz unten im Reiter Orga lässt sich alles einblenden, die Suche unter Mehr findet immer alles.
@@ -62,7 +63,7 @@ Android-App für den Babyalltag ab Android 8, ohne Werbung der App selbst. Paket
 - **Beikost-Liste** und **Babysitter-Ansicht** zum Teilen.
 - **YouTube im Hintergrund**: Der eingebettete Player darf laut [Richtlinie III.I.9](https://developers.google.com/youtube/terms/developer-policies) nicht im Hintergrund spielen. Lieder lassen sich deshalb wahlweise in der YouTube-App öffnen, die das mit Premium kann, mit Timer.
 - **Statistik**: 7, 14 oder 30 Tage mit Durchschnitten, Woche auf einen Blick, mehrere Tage nachtragen.
-- **Mehr**: Nachtlicht und LED mit Timer, Widget, Tipps mit Quellen, U-Untersuchungen, CSV-Export, Sicherung, tägliche automatische Sicherung in einen Ordner, 7 bis 30 Tage aufbewahrt.
+- **Mehr**: Nachtlicht und LED mit Timer, Widget, Tipps mit Quellen, Seite „Für Oma und Opa“ mit eigenen Texten, U-Untersuchungen, CSV-Export, Sicherung, tägliche automatische Sicherung in einen Ordner, 7 bis 30 Tage aufbewahrt.
 
 Schlafdaten bleiben auf dem Handy, außer man exportiert oder teilt sie selbst.
 

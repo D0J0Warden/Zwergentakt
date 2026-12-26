@@ -22,6 +22,8 @@ final class Alarm {
     int child;
     /** Seite, die sich beim Antippen öffnet, 0 = Heute. */
     int open;
+    /** Auf diesem Handy selbst gestellt, klingelt auch im Arbeitsmodus. */
+    boolean own;
 
     Alarm(long at, String title, String text, boolean loud, String medicine) {
         this.at = at;

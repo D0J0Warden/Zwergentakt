@@ -278,6 +278,7 @@ final class MorePage {
         entry("Kurze Einführung", "Sicherung, Erinnerungen und wie die App funktioniert", a.start::again);
         entry("Baby weint", "Was es sein könnte und was bisher geholfen hat", () -> a.open(MainActivity.CALM));
         entry("Tipps", "Schlaf, Fieber und Sicherheit aus öffentlichen Quellen", () -> a.open(MainActivity.TIPS));
+        entry("Für Oma und Opa", "Tricks fürs Enkelkind mit einem Augenzwinkern, auch zum Verschicken", () -> a.open(MainActivity.GRAND));
 
         new Group(page, "Familie", FOLD);
         entry("Gemeinsames Profil", Sync.state(a) + (Sync.versions(a).isEmpty() ? "" : "\n" + Sync.versions(a)), this::family);
@@ -292,6 +293,7 @@ final class MorePage {
 
         new Group(page, "App und Einstellungen", FOLD);
         entry("Einstellungen", "Geburtstag, Schlafzeiten, Sprache, Bedienung und Erinnerungen", () -> a.open(MainActivity.SETTINGS));
+        entry("Arbeitsmodus", WorkMode.state(a), () -> WorkMode.show(a));
         entry("Elternsperre", ParentLock.state(a), () -> ParentLock.show(a));
         entry("Kachel in den Schnelleinstellungen", "Schlaf eintragen, wenn du vom oberen Rand wischst", this::tile);
         entry("Widget auf den Startbildschirm", "Einschlafen und Aufwachen ohne die App zu öffnen", this::widget);

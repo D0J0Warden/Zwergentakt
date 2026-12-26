@@ -48,7 +48,7 @@ public class MainActivity extends Activity {
     /** Unterseiten von Tagebuch und Mehr, ab RITUAL von Heute. */
     static final int CATCH_UP = 10, TIPS = 11, CHECKUPS = 12, VACCINES = 13, GROWTH = 14, FOODS = 15, SITTER = 16, SHIFT = 17,
             STOCK = 18, TEETH = 19, ALBUM = 20, HANDOVER = 21, WEEK = 22, SOURCES = 23, SETTINGS = 24, RITUAL = 25, CALM = 26, DUTY = 27,
-            HABITS = 28, PUMP = 29, POTTY = 30, CARDS = 31, WORDS = 32, DAYCARE = 33, SCHOOL = 34, TASKS = 35, CHORES = 36, MONEY = 37, MEDIA = 38, EMERGENCY = 39, SAND = 40, START = 41, WISHES = 42, WHY = 43;
+            HABITS = 28, PUMP = 29, POTTY = 30, CARDS = 31, WORDS = 32, DAYCARE = 33, SCHOOL = 34, TASKS = 35, CHORES = 36, MONEY = 37, MEDIA = 38, EMERGENCY = 39, SAND = 40, START = 41, WISHES = 42, WHY = 43, GRAND = 44;
     /** Angabe im Intent: Diese Seite öffnen. */
     static final String OPEN = "open", CHILD = "child";
     private static final int SAVE_BACKUP = 10, OPEN_BACKUP = 11, SAVE_CSV = 12, FOLDER = 13, MUSIC = 14;
@@ -296,6 +296,7 @@ public class MainActivity extends Activity {
         else if (tab == DUTY) new DutyPage(this).draw(page);
         else if (tab == START) start.draw(page);
         else if (tab == WHY) start.why(page);
+        else if (tab == GRAND) new GrandPage(this).draw(page);
         else if (tab >= HABITS) life.draw(page, tab);
         else catchUp.draw(page);
         tabs.removeAllViews();
@@ -318,6 +319,7 @@ public class MainActivity extends Activity {
             case TIPS:
             case SOURCES:
             case WHY:
+            case GRAND:
             case SETTINGS:
                 return MORE;
             default:
@@ -434,15 +436,27 @@ public class MainActivity extends Activity {
         names.addView(Ui.head(this, who, 26));
         if (store.hasBirthDay) names.addView(Ui.text(this, age(), 14, Ui.DIM));
         head.addView(names, Ui.share(this, 0));
-        ImageView gear = new ImageView(this);
-        gear.setImageResource(R.drawable.ic_gear);
-        gear.setImageTintList(ColorStateList.valueOf(Ui.TEXT));
-        gear.setScaleType(ImageView.ScaleType.CENTER);
+        long quiet = WorkMode.quiet(this);
+        ImageView work = Ui.icon(this, R.drawable.ic_work, quiet > 0 ? "Arbeitsmodus ausschalten" : "Arbeitsmodus einschalten", () -> WorkMode.toggle(this));
+        work.setBackground(Ui.box(this, quiet > 0 ? Ui.ACCENT : Ui.SURFACE, Ui.ROUND));
+        if (quiet > 0) work.setImageTintList(ColorStateList.valueOf(Ui.BG));
+        work.setOnLongClickListener(v -> {
+            WorkMode.show(this);
+            return true;
+        });
+        if (store.hasBirthDay) head.addView(work, new LinearLayout.LayoutParams(Ui.dp(this, 48), Ui.dp(this, 48)));
+        ImageView gear = Ui.icon(this, R.drawable.ic_gear, "Einstellungen", () -> open(SETTINGS));
         gear.setBackground(Ui.box(this, Ui.SURFACE, Ui.ROUND));
-        gear.setContentDescription(T.t("Einstellungen"));
-        gear.setOnClickListener(v -> open(SETTINGS));
-        head.addView(gear, new LinearLayout.LayoutParams(Ui.dp(this, 48), Ui.dp(this, 48)));
+        LinearLayout.LayoutParams beside = new LinearLayout.LayoutParams(Ui.dp(this, 48), Ui.dp(this, 48));
+        beside.setMarginStart(Ui.dp(this, 8));
+        head.addView(gear, beside);
         page.addView(head);
+        if (quiet > 0) {
+            LinearLayout row = Ui.row(this);
+            row.addView(Ui.text(this, T.t("Arbeitsmodus bis {0} Uhr, dieses Handy bleibt still", Ui.clock(quiet)), 14, Ui.ACCENT), Ui.share(this, 4));
+            row.addView(Ui.button(this, T.t("Anpassen"), false, v -> WorkMode.show(this)));
+            page.addView(row, Ui.full(this, 10));
+        }
 
         if (!store.hasBirthDay) {
             LinearLayout.LayoutParams big = new LinearLayout.LayoutParams(Ui.dp(this, 160), Ui.dp(this, 160));

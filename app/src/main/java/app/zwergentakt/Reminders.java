@@ -25,6 +25,7 @@ final class Reminders {
     static final String FIRE = "app.zwergentakt.FIRE", DONE = "app.zwergentakt.DONE",
             LATER = "app.zwergentakt.LATER", GIVEN = "app.zwergentakt.GIVEN";
     private static final String QUIET = "dates", LOUD = "alarm";
+    private static final int MISSED = 900;
 
     private Reminders() {}
 
@@ -43,6 +44,7 @@ final class Reminders {
                 out.add(new Alarm(o.getLong("at"), o.getString("title"), o.getString("text"), o.getBoolean("loud"), o.getString("medicine")));
                 out.get(i).child = o.optInt("child", 0);
                 out.get(i).open = o.optInt("open", 0);
+                out.get(i).own = true;
             }
         } catch (JSONException e) {
             throw new IllegalStateException(e);
@@ -93,6 +95,9 @@ final class Reminders {
         }
         // Eigene Wecker werden beim Auslösen gelöscht, ein verpasster zählt deshalb noch.
         l.addAll(own(c));
+        // Ohne Titel: weckt nur, damit sich zum Beginn und Ende des Arbeitsmodus alles umstellt.
+        long change = WorkMode.load(c).next(t, ZoneId.systemDefault());
+        if (change > 0) l.add(new Alarm(change, "", "", false, ""));
         l.sort((x, y) -> Long.compare(x.at, y.at));
         return l;
     }
@@ -154,19 +159,88 @@ final class Reminders {
         long now = System.currentTimeMillis();
         List<Alarm> list = after(c, s, Math.max(last(c, now), now - 12 * 60 * SleepMath.MIN));
         List<Alarm> left = own(c);
+        List<Alarm> silent = new ArrayList<>();
+        Work work = WorkMode.load(c);
+        boolean quiet = work.quiet(now + 1000, ZoneId.systemDefault()) > 0;
         for (Alarm a : list) {
             if (a.at > now + 1000) break;
-            show(c, a);
+            if (a.title.isEmpty()) continue;
+            if (quiet && !a.own && (a.medicine.isEmpty() || !work.medicine)) silent.add(a);
+            else show(c, a);
             left.removeIf(x -> x.at == a.at && x.title.equals(a.title));
         }
         own(c, left);
         prefs(c).edit().putLong("last", now + 1000).apply();
+        keep(c, silent);
+        if (!quiet) missed(c);
         schedule(c, after(c, s, now + 1000));
+    }
+
+    /** Merkt sich, was im Arbeitsmodus still blieb. */
+    private static void keep(Context c, List<Alarm> list) {
+        if (list.isEmpty()) return;
+        try {
+            JSONArray a = new JSONArray(prefs(c).getString("missed", "[]"));
+            for (Alarm x : list) a.put(new JSONObject().put("at", x.at).put("title", x.title).put("medicine", x.medicine).put("child", x.child).put("open", x.open));
+            prefs(c).edit().putString("missed", a.toString()).apply();
+        } catch (JSONException e) {
+            throw new IllegalStateException(e);
+        }
+    }
+
+    /** Zeigt nach dem Arbeitsmodus gesammelt, was still blieb und noch offen ist. */
+    static void missed(Context c) {
+        String text = prefs(c).getString("missed", "");
+        if (text.isEmpty() || WorkMode.quiet(c) > 0) return;
+        prefs(c).edit().remove("missed").apply();
+        java.util.Map<String, String> lines = new java.util.LinkedHashMap<>();
+        try {
+            JSONArray a = new JSONArray(text);
+            for (int i = 0; i < a.length(); i++) {
+                JSONObject o = a.getJSONObject(i);
+                String title = T.t(o.getString("title"));
+                if (settled(c, o.getInt("child"), title, o.getString("medicine"), o.getInt("open"))) continue;
+                lines.put(title, T.t("{0} Uhr: {1}", Ui.clock(o.getLong("at")), title));
+            }
+        } catch (JSONException e) {
+            throw new IllegalStateException(e);
+        }
+        if (lines.isEmpty()) return;
+        String all = String.join("\n", lines.values());
+        NotificationManager nm = c.getSystemService(NotificationManager.class);
+        channel(nm);
+        nm.notify(MISSED, new Notification.Builder(c, QUIET).setSmallIcon(R.drawable.ic_day).setContentTitle(T.t("Während der Arbeit war dran"))
+                .setContentText(all.replace("\n", ", ")).setStyle(new Notification.BigTextStyle().bigText(all)).setAutoCancel(true)
+                .setContentIntent(PendingIntent.getActivity(c, 0, new Intent(c, MainActivity.class), PendingIntent.FLAG_IMMUTABLE)).build());
+    }
+
+    /** Schon abgehakt oder gegeben, etwa auf einem anderen Handy. */
+    private static boolean settled(Context c, int child, String title, String medicine, int open) {
+        boolean known = false;
+        for (int id : Children.ids(c)) known |= id == child;
+        if (!known) return true;
+        Store s = new Store(c, child);
+        if (open == MainActivity.HABITS) {
+            long today = java.time.LocalDate.now().toEpochDay();
+            // Bei mehreren Kindern steht der Name vor dem Titel.
+            for (Thing t : s.things) if (t.kind.equals(Thing.HABIT) && title.endsWith(T.t(t.title)) && Life.done(t, today)) return true;
+        }
+        if (medicine.isEmpty()) return false;
+        for (Event e : s.events) {
+            if (!e.id.equals(medicine)) continue;
+            for (Event x : s.events) if (x.type == Event.MEDICINE && x.text.equals(e.text) && x.at > e.at) return true;
+            return false;
+        }
+        return true;
+    }
+
+    private static void channel(NotificationManager nm) {
+        nm.createNotificationChannel(new NotificationChannel(QUIET, T.t("Termine und Medikamente"), NotificationManager.IMPORTANCE_HIGH));
     }
 
     private static void show(Context c, Alarm a) {
         NotificationManager nm = c.getSystemService(NotificationManager.class);
-        nm.createNotificationChannel(new NotificationChannel(QUIET, T.t("Termine und Medikamente"), NotificationManager.IMPORTANCE_HIGH));
+        channel(nm);
         NotificationChannel ring = new NotificationChannel(LOUD, T.t("Wecker"), NotificationManager.IMPORTANCE_HIGH);
         ring.setSound(RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM), new AudioAttributes.Builder()
                 .setUsage(AudioAttributes.USAGE_ALARM).setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build());

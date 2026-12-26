@@ -89,6 +89,7 @@ final class SettingsPage {
         });
 
         page.addView(Ui.title(a, T.t("Erinnerungen")));
+        line(page, T.t("Arbeitsmodus"), WorkMode.state(a), () -> WorkMode.show(a));
         String[] names = new String[REMIND.length];
         int now = 0;
         for (int i = 0; i < REMIND.length; i++) {
