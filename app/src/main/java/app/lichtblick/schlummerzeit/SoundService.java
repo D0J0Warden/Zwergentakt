@@ -251,7 +251,7 @@ public class SoundService extends Service {
         Notification.Builder b = new Notification.Builder(this, CHANNEL)
                 .setSmallIcon(R.drawable.ic_day)
                 .setContentTitle(T.t(name()))
-                .setContentText(playing != OTHER_APP ? T.t("Schlummerzeit spielt") : T.t("Pausiert danach die Wiedergabe"))
+                .setContentText(playing != OTHER_APP ? T.t("Zwergentakt spielt") : T.t("Pausiert danach die Wiedergabe"))
                 .setContentIntent(open)
                 .setOngoing(true)
                 .addAction(new Notification.Action.Builder(null, T.t("Stopp"), off).build());

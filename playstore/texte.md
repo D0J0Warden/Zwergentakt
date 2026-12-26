@@ -3,10 +3,10 @@
 Grenzen: Name 30 Zeichen, Kurzbeschreibung 80, Beschreibung 4000.
 
 ## Deutsch
-Name: Schlummerzeit: Babyschlaf
+Name: Zwergentakt: Babytagebuch
 Kurz: Babyschlaf berechnen, Tagebuch, Geräusche und Termine. Ohne Werbung und Konto.
 
-Wann wird dein Baby wieder müde? Schlummerzeit rechnet mit dem Alter und euren eigenen Einträgen und zeigt das nächste Schlaffenster und die ungefähre Aufwachzeit.
+Wann wird dein Baby wieder müde? Zwergentakt rechnet mit dem Alter und euren eigenen Einträgen und zeigt das nächste Schlaffenster und die ungefähre Aufwachzeit.
 
 - Schlaf mit einem Tipp eintragen, vergangene Tage nachtragen
 - Tagebuch für Mahlzeiten, Windeln, Krankheit, Medikamente und Stimmung
@@ -20,10 +20,10 @@ Keine Werbung, kein Konto, freie Software (GPL 3). Eure Daten bleiben auf dem Ha
 Alle Zeiten sind Schätzungen. Die App ist kein Medizinprodukt, stellt keine Diagnose und ersetzt keine ärztliche Beratung.
 
 ## English
-Name: Schlummerzeit: Baby Sleep
+Name: Zwergentakt: Baby Tracker
 Kurz: Predict baby sleep, keep a diary, play sounds. No ads, no account.
 
-When will your baby be tired again? Schlummerzeit uses the age and your own entries to show the next sleep window and the likely wake-up time.
+When will your baby be tired again? Zwergentakt uses the age and your own entries to show the next sleep window and the likely wake-up time.
 
 - Record sleep with one tap and fill in past days
 - Diary for meals, nappies, illness, medicine and mood
@@ -37,10 +37,10 @@ No ads, no account, free software (GPL 3). Your data stays on the phone unless y
 All times are estimates. The app is not a medical device, makes no diagnosis and does not replace medical advice.
 
 ## Français
-Name: Schlummerzeit : sommeil bébé
+Name: Zwergentakt : suivi de bébé
 Kurz: Prévoir le sommeil de bébé, journal et sons. Sans publicité ni compte.
 
-Quand ton bébé sera-t-il de nouveau fatigué ? Schlummerzeit utilise l’âge et tes propres entrées pour montrer le prochain moment de sommeil et l’heure de réveil probable.
+Quand ton bébé sera-t-il de nouveau fatigué ? Zwergentakt utilise l’âge et tes propres entrées pour montrer le prochain moment de sommeil et l’heure de réveil probable.
 
 - Noter le sommeil d’un toucher et compléter les jours passés
 - Journal des repas, couches, maladies, médicaments et humeurs
@@ -54,10 +54,10 @@ Sans publicité, sans compte, logiciel libre (GPL 3). Les données restent sur l
 Toutes les heures sont des estimations. L’appli n’est pas un dispositif médical, ne pose pas de diagnostic et ne remplace pas un avis médical.
 
 ## Español
-Name: Schlummerzeit: sueño del bebé
+Name: Zwergentakt: diario del bebé
 Kurz: Calcula el sueño del bebé, diario y sonidos. Sin anuncios ni cuenta.
 
-¿Cuándo volverá a tener sueño tu bebé? Schlummerzeit usa la edad y tus propias entradas para mostrar el próximo momento de sueño y la hora probable de despertar.
+¿Cuándo volverá a tener sueño tu bebé? Zwergentakt usa la edad y tus propias entradas para mostrar el próximo momento de sueño y la hora probable de despertar.
 
 - Anotar el sueño con un toque y completar días pasados
 - Diario de comidas, pañales, enfermedad, medicamentos y ánimo
@@ -71,10 +71,10 @@ Sin anuncios, sin cuenta, software libre (GPL 3). Los datos se quedan en el móv
 Todas las horas son estimaciones. La app no es un producto sanitario, no hace diagnósticos y no sustituye el consejo médico.
 
 ## Polski
-Name: Schlummerzeit: sen dziecka
+Name: Zwergentakt: dziennik dziecka
 Kurz: Przewiduj sen dziecka, prowadź dziennik, włączaj dźwięki. Bez reklam i konta.
 
-Kiedy dziecko znów będzie zmęczone? Schlummerzeit liczy z wieku i własnych wpisów i pokazuje następną porę snu oraz przybliżoną godzinę pobudki.
+Kiedy dziecko znów będzie zmęczone? Zwergentakt liczy z wieku i własnych wpisów i pokazuje następną porę snu oraz przybliżoną godzinę pobudki.
 
 - Zapis snu jednym dotknięciem i uzupełnianie minionych dni
 - Dziennik posiłków, pieluszek, chorób, leków i nastroju
@@ -88,10 +88,10 @@ Bez reklam, bez konta, wolne oprogramowanie (GPL 3). Dane zostają na telefonie,
 Wszystkie godziny są szacunkowe. Aplikacja nie jest wyrobem medycznym, nie stawia diagnoz i nie zastępuje porady lekarza.
 
 ## Čeština
-Name: Schlummerzeit: dětský spánek
+Name: Zwergentakt: deník miminka
 Kurz: Odhad spánku miminka, deník a zvuky. Bez reklam a bez účtu.
 
-Kdy bude miminko zase unavené? Schlummerzeit počítá s věkem a vlastními záznamy a ukáže další čas spánku a přibližný čas probuzení.
+Kdy bude miminko zase unavené? Zwergentakt počítá s věkem a vlastními záznamy a ukáže další čas spánku a přibližný čas probuzení.
 
 - Zápis spánku jedním klepnutím a doplnění minulých dnů
 - Deník jídel, plenek, nemocí, léků a nálady

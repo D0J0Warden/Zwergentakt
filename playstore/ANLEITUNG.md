@@ -1,4 +1,4 @@
-# Schlummerzeit bei Google Play
+# Zwergentakt bei Google Play
 
 Stand: 26. Dezember 2026. Google ändert die Formulare gelegentlich, im Zweifel gilt der Text in der Play Console.
 
@@ -8,7 +8,7 @@ Stand: 26. Dezember 2026. Google ändert die Formulare gelegentlich, im Zweifel 
 2. „App erstellen“: Name aus `texte.md`, Standardsprache Deutsch, App, kostenlos.
 3. Datenschutzerklärung veröffentlichen (`PRIVACY.md`, `PRIVACY.en.md`), zum Beispiel über GitHub Pages, und die Adresse eintragen. Eine PDF-Datei nimmt Google nicht an.
 4. „App-Inhalte“ mit den Angaben unten ausfüllen.
-5. Geschlossener Test: `Schlummerzeit.aab` hochladen. Neue private Konten brauchen mindestens 12 Tester, die 14 Tage am Stück angemeldet bleiben. Danach „Produktionszugriff“ beantragen.
+5. Geschlossener Test: `Zwergentakt.aab` hochladen. Neue private Konten brauchen mindestens 12 Tester, die 14 Tage am Stück angemeldet bleiben. Danach „Produktionszugriff“ beantragen.
 
 **Wichtig zum Schlüssel:** Google Play signiert die App selbst. Damit Handys mit der bisherigen APK ohne Neuinstallation wechseln können, beim ersten Hochladen unter „App-Signatur“ den vorhandenen Schlüssel hinterlegen („Eigenen Schlüssel verwenden“) und keinen neuen von Google erzeugen lassen.
 

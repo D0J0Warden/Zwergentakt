@@ -46,7 +46,7 @@ final class Report {
         page = doc.startPage(new PdfDocument.PageInfo.Builder(W, H, doc.getPages().size() + 1).create());
         c = page.getCanvas();
         y = M;
-        put(T.t("Schlummerzeit, eigene Aufzeichnungen der Eltern. Seite {0}", doc.getPages().size() + 1), M, H - 24, 8, GREY, false);
+        put(T.t("Zwergentakt, eigene Aufzeichnungen der Eltern. Seite {0}", doc.getPages().size() + 1), M, H - 24, 8, GREY, false);
     }
 
     private void need(float height) {

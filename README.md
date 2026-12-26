@@ -1,6 +1,6 @@
-# Schlummerzeit
+# Zwergentakt
 
-Android-App ab Android 8, ohne Werbung der App selbst.
+Android-App für den Babyalltag ab Android 8, ohne Werbung der App selbst. Bis Version 1.18 hieß sie Schlummerzeit; Paketname, NFC-Adresse und Dateikennungen heißen weiter so, damit Updates, Sticker und Sicherungen funktionieren.
 
 - **Schlaf**: Einschlafen und Aufwachen antippen, die App schätzt das nächste Schlaffenster und die Bettzeit. Grundlage sind Wachzeiten nach Alter ([Cleveland Clinic](https://health.clevelandclinic.org/wake-windows-by-age), ab 12 Monaten fortgeschrieben), angepasst an eigene Einträge. Erinnerung vor dem Fenster.
 - **Aufwachzeit**: geschätzt aus eigenen Schläfchen zur gleichen Tageszeit und den letzten Morgen (Median, 14 Tage), mit üblicher Abweichung. Ab vier Einträgen, vorher ein Richtwert.

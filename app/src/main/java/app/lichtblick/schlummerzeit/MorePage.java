@@ -1,5 +1,6 @@
 package app.lichtblick.schlummerzeit;
 
+import android.content.Context;
 import android.app.AlertDialog;
 import android.appwidget.AppWidgetManager;
 import android.content.ActivityNotFoundException;
@@ -364,12 +365,12 @@ final class MorePage {
     }
 
     private String familyFile() {
-        return "Schlummerzeit " + (Children.several(a) ? Children.name(a, a.store.id) : T.t("Familie")) + ".json";
+        return "Zwergentakt " + (Children.several(a) ? Children.name(a, a.store.id) : T.t("Familie")) + ".json";
     }
 
     void familyCreated() {
         new AlertDialog.Builder(a).setTitle(T.t("Anderen Elternteil einladen"))
-                .setMessage(T.t("1. Öffne Google Drive und suche „{0}“.\n2. Tippe auf Teilen, gib die Adresse des anderen Elternteils ein und wähle „Mitbearbeiter“.\n3. Auf dem anderen Handy Schlummerzeit installieren, dann Mehr, Gemeinsames Profil, Öffnen. Die Datei liegt in Drive unter „Für mich freigegeben“.\n\nTeile die Datei nur mit einzelnen Personen und nicht über einen offenen Link. Abgeglichen wird, wenn die App geöffnet ist und Internet hat.", familyFile()))
+                .setMessage(T.t("1. Öffne Google Drive und suche „{0}“.\n2. Tippe auf Teilen, gib die Adresse des anderen Elternteils ein und wähle „Mitbearbeiter“.\n3. Auf dem anderen Handy Zwergentakt installieren, dann Mehr, Gemeinsames Profil, Öffnen. Die Datei liegt in Drive unter „Für mich freigegeben“.\n\nTeile die Datei nur mit einzelnen Personen und nicht über einen offenen Link. Abgeglichen wird, wenn die App geöffnet ist und Internet hat.", familyFile()))
                 .setPositiveButton(T.t("Verstanden"), null).show();
     }
 
@@ -385,7 +386,7 @@ final class MorePage {
         AppWidgetManager m = a.getSystemService(AppWidgetManager.class);
         if (m == null || !m.isRequestPinAppWidgetSupported()
                 || !m.requestPinAppWidget(new ComponentName(a, SleepWidget.class), null, null)) {
-            a.toast(T.t("Halte den Startbildschirm gedrückt, wähle Widgets und dann Schlummerzeit."));
+            a.toast(T.t("Halte den Startbildschirm gedrückt, wähle Widgets und dann Zwergentakt."));
         }
     }
 
@@ -395,9 +396,22 @@ final class MorePage {
             a.toast(T.t("Dein Startbildschirm unterstützt das nicht."));
             return;
         }
-        m.requestPinShortcut(new ShortcutInfo.Builder(a, "home").setShortLabel("Schlummerzeit")
-                .setIcon(Icon.createWithResource(a, R.mipmap.ic_launcher))
-                .setIntent(new Intent(Intent.ACTION_MAIN, null, a, MainActivity.class)).build(), null);
+        m.requestPinShortcut(shortcut(a), null);
+    }
+
+    private static ShortcutInfo shortcut(Context c) {
+        return new ShortcutInfo.Builder(c, "home").setShortLabel("Zwergentakt")
+                .setIcon(Icon.createWithResource(c, R.mipmap.ic_launcher))
+                .setIntent(new Intent(Intent.ACTION_MAIN, null, c, MainActivity.class)).build();
+    }
+
+    /** Bis 1.18 hieß die App Schlummerzeit, ein schon angeheftetes Symbol bekommt den neuen Namen. */
+    static void renameIcon(Context c) {
+        ShortcutManager m = c.getSystemService(ShortcutManager.class);
+        if (m == null) return;
+        for (ShortcutInfo s : m.getPinnedShortcuts()) {
+            if (s.getId().equals("home") && !"Zwergentakt".contentEquals(s.getShortLabel())) m.updateShortcuts(java.util.Collections.singletonList(shortcut(c)));
+        }
     }
 
     // ---------------------------------------------------------------- NFC

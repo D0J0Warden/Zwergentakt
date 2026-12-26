@@ -337,9 +337,9 @@ Mehrere Handys gleichen sich über eine Datei ab, die ihr euch in Google Drive t
 Anlegen	Založit
 Anderen Elternteil einladen	Pozvat druhého rodiče
 Verstanden	Rozumím
-Halte den Startbildschirm gedrückt, wähle Widgets und dann Schlummerzeit.	Podrž prst na ploše, vyber Widgety a pak Schlummerzeit.
+Halte den Startbildschirm gedrückt, wähle Widgets und dann Zwergentakt.	Podrž prst na ploše, vyber Widgety a pak Zwergentakt.
 Dein Startbildschirm unterstützt das nicht.	Tvoje plocha to nepodporuje.
-Schlummerzeit	Schlummerzeit
+Zwergentakt	Zwergentakt
 Dieses Handy hat kein NFC.	Tento telefon nemá NFC.
 Bitte schalte NFC ein.	Zapni NFC.
 NFC-Sticker einrichten	Nastavit NFC samolepku
@@ -590,7 +590,7 @@ Etwa gleich wie in den {0} Tagen davor	Zhruba stejně jako {0} dnů předtím
 1 Tag krank	1 den nemoci
 1 Windel	1 plenka
 1 Woche	1 týden
-1. Öffne Google Drive und suche „{0}“.\n2. Tippe auf Teilen, gib die Adresse des anderen Elternteils ein und wähle „Mitbearbeiter“.\n3. Auf dem anderen Handy Schlummerzeit installieren, dann Mehr, Gemeinsames Profil, Öffnen. Die Datei liegt in Drive unter „Für mich freigegeben“.\n\nTeile die Datei nur mit einzelnen Personen und nicht über einen offenen Link. Abgeglichen wird, wenn die App geöffnet ist und Internet hat.	1. Otevři Disk Google a vyhledej „{0}“.\n2. Klepni na Sdílet, zadej adresu druhého rodiče a vyber „Editor“.\n3. Na druhém telefonu nainstaluj Schlummerzeit, pak Více, Společný profil, Otevřít. Na Disku je soubor v části „Sdíleno se mnou“.\n\nSdílej soubor jen s konkrétními lidmi, ne přes otevřený odkaz. Synchronizuje se, když je aplikace otevřená a online.
+1. Öffne Google Drive und suche „{0}“.\n2. Tippe auf Teilen, gib die Adresse des anderen Elternteils ein und wähle „Mitbearbeiter“.\n3. Auf dem anderen Handy Zwergentakt installieren, dann Mehr, Gemeinsames Profil, Öffnen. Die Datei liegt in Drive unter „Für mich freigegeben“.\n\nTeile die Datei nur mit einzelnen Personen und nicht über einen offenen Link. Abgeglichen wird, wenn die App geöffnet ist und Internet hat.	1. Otevři Disk Google a vyhledej „{0}“.\n2. Klepni na Sdílet, zadej adresu druhého rodiče a vyber „Editor“.\n3. Na druhém telefonu nainstaluj Zwergentakt, pak Více, Společný profil, Otevřít. Na Disku je soubor v části „Sdíleno se mnou“.\n\nSdílej soubor jen s konkrétními lidmi, ne přes otevřený odkaz. Synchronizuje se, když je aplikace otevřená a online.
 10 Minuten	10 minut
 12 Std	12 h
 14 Tage	14 dnů
@@ -666,7 +666,7 @@ Beutel und Packungen haben eigene Codes. Ein Scan zeigt den Beutel oder legt ein
 Beutel ändern	Změnit sáček
 Bevor dein Baby wohl müde wird	Než bude dítě pravděpodobně unavené
 Bisher etwa {0} {1}	Zatím asi {0}: {1}
-Bitte aktualisiere Schlummerzeit auf diesem Handy.	Aktualizuj Schlummerzeit v tomto telefonu.
+Bitte aktualisiere Zwergentakt auf diesem Handy.	Aktualizuj Zwergentakt v tomto telefonu.
 Bitte prüfe die Gramm je 100 ml. Üblich sind etwa 12 bis 16.	Zkontroluj gramy na 100 ml. Obvyklé je asi 12 až 16.
 Bitte prüfe die Temperatur, erwartet sind 34 bis 43 Grad.	Zkontroluj teplotu, očekává se 34 až 43 °C.
 Bitte prüfe die Zahl, erwartet sind {0} bis {1} {2}.	Zkontroluj číslo, očekává se {0} až {1} {2}.
@@ -755,7 +755,7 @@ Ein anderes Handy	Jiný telefon
 Ein anderes Handy hat noch Version 1.10 oder älter, hier läuft {0}. Bitte dort aktualisieren.	Jiný telefon má ještě verzi 1.10 nebo starší, tady běží {0}. Aktualizuj ji tam.
 Eine Schätzung nach Alter und Schlafdauer. Das Handy misst nichts.	Odhad podle věku a délky spánku. Telefon nic neměří.
 Eine neue Packung mit {0} {1} eintragen?	Zapsat nové balení: {0} {1}?
-Einfacher geht es ohne Konto: In YouTube auf Teilen tippen und Schlummerzeit wählen. Das klappt auch mit Playlists, die öffentlich oder nicht gelistet sind.\n\nFür private Playlists verlangt Google einmalig eine eigene, kostenlose Kennung:\n\n1. Öffne die Google Cloud Console und lege ein Projekt an. Wähle als Zielgruppe „Personal“, falls angeboten.\n2. Aktiviere dort die „YouTube Data API v3“.\n3. Erstelle eine OAuth-Client-ID vom Typ „Fernseher und Geräte mit begrenzter Eingabe“.\n4. Trage unter „Zielgruppe“ deine eigene Google-Adresse als Testnutzer ein. Sonst blockiert Google die Anmeldung. Bei „Personal“ entfällt das.\n5. Trage Client-ID und Clientschlüssel hier ein.\n\nBeides bleibt auf diesem Handy. Die App darf nur lesen, nichts ändern.	Jednodušší je to bez účtu: v YouTube klepni na Sdílet a vyber Schlummerzeit. Funguje to i s veřejnými nebo neveřejnými playlisty s odkazem.\n\nPro soukromé playlisty Google jednou vyžaduje vlastní bezplatný identifikátor:\n\n1. Otevři Google Cloud Console a založ projekt. Jako publikum zvol „Interní“, je-li nabízeno.\n2. Zapni tam „YouTube Data API v3“.\n3. Vytvoř ID klienta OAuth typu „Televize a zařízení s omezeným vstupem“.\n4. V části „Publikum“ přidej vlastní adresu Google jako testovacího uživatele. Jinak Google přihlášení zablokuje. U „Interní“ to není třeba.\n5. Zadej sem ID klienta a tajný klíč.\n\nObojí zůstává v tomto telefonu. Aplikace smí jen číst, nic nemění.
+Einfacher geht es ohne Konto: In YouTube auf Teilen tippen und Zwergentakt wählen. Das klappt auch mit Playlists, die öffentlich oder nicht gelistet sind.\n\nFür private Playlists verlangt Google einmalig eine eigene, kostenlose Kennung:\n\n1. Öffne die Google Cloud Console und lege ein Projekt an. Wähle als Zielgruppe „Personal“, falls angeboten.\n2. Aktiviere dort die „YouTube Data API v3“.\n3. Erstelle eine OAuth-Client-ID vom Typ „Fernseher und Geräte mit begrenzter Eingabe“.\n4. Trage unter „Zielgruppe“ deine eigene Google-Adresse als Testnutzer ein. Sonst blockiert Google die Anmeldung. Bei „Personal“ entfällt das.\n5. Trage Client-ID und Clientschlüssel hier ein.\n\nBeides bleibt auf diesem Handy. Die App darf nur lesen, nichts ändern.	Jednodušší je to bez účtu: v YouTube klepni na Sdílet a vyber Zwergentakt. Funguje to i s veřejnými nebo neveřejnými playlisty s odkazem.\n\nPro soukromé playlisty Google jednou vyžaduje vlastní bezplatný identifikátor:\n\n1. Otevři Google Cloud Console a založ projekt. Jako publikum zvol „Interní“, je-li nabízeno.\n2. Zapni tam „YouTube Data API v3“.\n3. Vytvoř ID klienta OAuth typu „Televize a zařízení s omezeným vstupem“.\n4. V části „Publikum“ přidej vlastní adresu Google jako testovacího uživatele. Jinak Google přihlášení zablokuje. U „Interní“ to není třeba.\n5. Zadej sem ID klienta a tajný klíč.\n\nObojí zůstává v tomto telefonu. Aplikace smí jen číst, nic nemění.
 Eingeschaltet	Zapnuto
 Eingeschaltet, noch nicht abgeglichen	Zapnuto, zatím nesynchronizováno
 Eingeschlafen	Usnulo
@@ -799,7 +799,7 @@ Foto entfernen	Odebrat fotku
 Foto hinzufügen	Přidat fotku
 Foto teilen	Sdílet fotku
 Fotos und Sprachnotizen sichern	Zálohovat fotky a hlasové poznámky
-Füge Lieder aus YouTube oder Musikdateien von deinem Handy hinzu. Am schnellsten geht es in YouTube oder YouTube Music über Teilen und Schlummerzeit.	Přidej písničky z YouTube nebo hudební soubory z telefonu. Nejrychleji přes Sdílet v YouTube nebo YouTube Music a Schlummerzeit.
+Füge Lieder aus YouTube oder Musikdateien von deinem Handy hinzu. Am schnellsten geht es in YouTube oder YouTube Music über Teilen und Zwergentakt.	Přidej písničky z YouTube nebo hudební soubory z telefonu. Nejrychleji přes Sdílet v YouTube nebo YouTube Music a Zwergentakt.
 Für Durchschnitte braucht es mindestens einen Tag mit eingetragener Nacht. Du kannst vergangene Tage schnell nachtragen.	Pro průměry je potřeba aspoň jeden den se zapsanou nocí. Minulé dny můžeš rychle doplnit.
 Für diesen Tag ist noch nichts eingetragen.	Pro tento den zatím nic není zapsáno.
 Für ein neues Handy: zuerst die normale Sicherung einlesen, danach diese ZIP-Datei.	Pro nový telefon: nejdřív načti běžnou zálohu, pak tento soubor ZIP.
@@ -1041,9 +1041,9 @@ Schlaf: {0} am Tag{1}.	Spánek: {0} denně{1}.
 Schlaflieder für Babys	Ukolébavky pro miminka
 Schlafzeiten der letzten 7 Tage	Časy spánku za posledních 7 dnů
 Schließen	Zavřít
-Schlummerzeit Etiketten	Štítky Schlummerzeit
-Schlummerzeit spielt	Schlummerzeit hraje
-Schlummerzeit, eigene Aufzeichnungen der Eltern. Seite {0}	Schlummerzeit, vlastní záznamy rodičů. Strana {0}
+Zwergentakt Etiketten	Štítky Zwergentakt
+Zwergentakt spielt	Zwergentakt hraje
+Zwergentakt, eigene Aufzeichnungen der Eltern. Seite {0}	Zwergentakt, vlastní záznamy rodičů. Strana {0}
 Schläft	Spí
 Schläft noch	Ještě spí
 Schläft seit {0}	Spí od {0}
@@ -1332,7 +1332,7 @@ zur Zeit	v daný čas
 Übliche Wachzeit erreicht	Dosažena obvyklá doba bdění
 Üblicher Abstand	Obvyklý odstup
 über der 99. Perzentile	nad 99. percentilem
-„{0}“ liegt jetzt im Ordner Musik/Schlummerzeit. Öffne die mytonies-App, wähle deinen Kreativ-Tonie und lade die Datei hoch.	„{0}“ je teď ve složce Hudba/Schlummerzeit. Otevři aplikaci mytonies, vyber svého kreativního Tonie a nahraj soubor.
+„{0}“ liegt jetzt im Ordner Musik/Zwergentakt. Öffne die mytonies-App, wähle deinen Kreativ-Tonie und lade die Datei hoch.	„{0}“ je teď ve složce Hudba/Zwergentakt. Otevři aplikaci mytonies, vyber svého kreativního Tonie a nahraj soubor.
 Art;Beginn;Ende;Dauer in Minuten;Wert;Einheit;Text	Druh;Začátek;Konec;Délka v minutách;Hodnota;Jednotka;Text
 uns	námi
 andere	jinými

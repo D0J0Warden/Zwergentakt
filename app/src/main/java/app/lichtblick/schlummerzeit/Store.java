@@ -414,6 +414,8 @@ final class Store {
     /** Sicherung als Text, ohne Anmeldedaten. */
     String backup() {
         try {
+            // Die Kennungen "Schlummerzeit" und "Schlummerzeit-Familie" sind der alte Name der App.
+            // Sie bleiben, damit alte Sicherungen und Handys mit älterer Version weiter funktionieren.
             return profileJson(new JSONObject()).put("app", "Schlummerzeit").put("version", 2).put("name", name)
                     .put("birthDay", settings.birthDay).put("dueDay", settings.dueDay).put("bed", settings.bed).put("morning", settings.morning)
                     .put("remind", remind).put("sleeps", sleepsJson()).put("videos", videosJson()).put("more", moreJson()).toString(1);

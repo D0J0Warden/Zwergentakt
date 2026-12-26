@@ -65,7 +65,7 @@ final class AutoBackup {
                 ContentResolver r = c.getContentResolver();
                 Uri tree = Uri.parse(p.getString("folder", ""));
                 Uri dir = DocumentsContract.buildDocumentUriUsingTree(tree, DocumentsContract.getTreeDocumentId(tree));
-                Uri file = DocumentsContract.createDocument(r, dir, "application/json", "Schlummerzeit " + today + ".json");
+                Uri file = DocumentsContract.createDocument(r, dir, "application/json", "Zwergentakt " + today + ".json");
                 try (OutputStream out = r.openOutputStream(file, "wt")) {
                     out.write(text.getBytes("UTF-8"));
                 }

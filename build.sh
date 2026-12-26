@@ -8,7 +8,7 @@ export KEYSTORE_PASS
 ANDROID_JAR=$ANDROID_HOME/platforms/android-36/android.jar
 PATH=$ANDROID_HOME/build-tools/36.0.0:$PATH
 M=app/src/main
-CODE=19 NAME=1.18
+CODE=20 NAME=1.19
 rm -rf build && mkdir -p build/{gen,classes,dex}
 aapt2 compile --dir $M/res -o build/res.zip
 aapt2 link -I "$ANDROID_JAR" --manifest $M/AndroidManifest.xml -A $M/assets --java build/gen \
@@ -18,8 +18,8 @@ javac --release 8 -Xlint:-options -cp "$ANDROID_JAR:$(ls libs/*.jar)" -d build/c
 d8 --release --min-api 26 --lib "$ANDROID_JAR" --output build/dex $(find build/classes -name '*.class') libs/*.jar
 (cd build/dex && zip -q ../base.apk classes.dex)
 zipalign -f -p 4 build/base.apk build/aligned.apk
-apksigner sign --ks "$KEYSTORE" --ks-pass env:KEYSTORE_PASS --min-sdk-version 26 --out build/Schlummerzeit.apk build/aligned.apk
-apksigner verify --min-sdk-version 26 build/Schlummerzeit.apk
+apksigner sign --ks "$KEYSTORE" --ks-pass env:KEYSTORE_PASS --min-sdk-version 26 --out build/Zwergentakt.apk build/aligned.apk
+apksigner verify --min-sdk-version 26 build/Zwergentakt.apk
 
 # Bundle für Google Play, nur wenn BUNDLETOOL auf bundletool.jar zeigt (https://github.com/google/bundletool).
 [ -n "${BUNDLETOOL:-}" ] || exit 0
@@ -29,6 +29,6 @@ aapt2 link --proto-format -I "$ANDROID_JAR" --manifest $M/AndroidManifest.xml -A
 mkdir -p build/module && (cd build/module && unzip -q ../proto.apk && mkdir -p manifest dex && mv AndroidManifest.xml manifest/ && cp ../dex/classes.dex dex/ && zip -qr ../module.zip .)
 # Alle Sprachen bleiben im Paket, damit die Sprache in der App umstellbar ist.
 echo '{"optimizations":{"splitsConfig":{"splitDimension":[{"value":"LANGUAGE","negate":true}]}}}' > build/bundle.json
-java -jar "$BUNDLETOOL" build-bundle --modules=build/module.zip --config=build/bundle.json --output=build/Schlummerzeit.aab
-jarsigner -keystore "$KEYSTORE" -storepass:env KEYSTORE_PASS -sigalg SHA256withRSA -digestalg SHA-256 build/Schlummerzeit.aab "$(keytool -list -keystore "$KEYSTORE" -storepass:env KEYSTORE_PASS 2>/dev/null | grep -m1 PrivateKeyEntry | cut -d, -f1)" > /dev/null
-java -jar "$BUNDLETOOL" validate --bundle=build/Schlummerzeit.aab > /dev/null
+java -jar "$BUNDLETOOL" build-bundle --modules=build/module.zip --config=build/bundle.json --output=build/Zwergentakt.aab
+jarsigner -keystore "$KEYSTORE" -storepass:env KEYSTORE_PASS -sigalg SHA256withRSA -digestalg SHA-256 build/Zwergentakt.aab "$(keytool -list -keystore "$KEYSTORE" -storepass:env KEYSTORE_PASS 2>/dev/null | grep -m1 PrivateKeyEntry | cut -d, -f1)" > /dev/null
+java -jar "$BUNDLETOOL" validate --bundle=build/Zwergentakt.aab > /dev/null

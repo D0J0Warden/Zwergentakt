@@ -337,9 +337,9 @@ Mehrere Handys gleichen sich über eine Datei ab, die ihr euch in Google Drive t
 Anlegen	Create
 Anderen Elternteil einladen	Invite the other parent
 Verstanden	Got it
-Halte den Startbildschirm gedrückt, wähle Widgets und dann Schlummerzeit.	Touch and hold the home screen, choose Widgets and then Schlummerzeit.
+Halte den Startbildschirm gedrückt, wähle Widgets und dann Zwergentakt.	Touch and hold the home screen, choose Widgets and then Zwergentakt.
 Dein Startbildschirm unterstützt das nicht.	Your home screen does not support this.
-Schlummerzeit	Schlummerzeit
+Zwergentakt	Zwergentakt
 Dieses Handy hat kein NFC.	This phone has no NFC.
 Bitte schalte NFC ein.	Please turn on NFC.
 NFC-Sticker einrichten	Set up NFC sticker
@@ -590,7 +590,7 @@ Etwa gleich wie in den {0} Tagen davor	About the same as in the {0} days before
 1 Tag krank	Ill for 1 day
 1 Windel	1 nappy
 1 Woche	1 week
-1. Öffne Google Drive und suche „{0}“.\n2. Tippe auf Teilen, gib die Adresse des anderen Elternteils ein und wähle „Mitbearbeiter“.\n3. Auf dem anderen Handy Schlummerzeit installieren, dann Mehr, Gemeinsames Profil, Öffnen. Die Datei liegt in Drive unter „Für mich freigegeben“.\n\nTeile die Datei nur mit einzelnen Personen und nicht über einen offenen Link. Abgeglichen wird, wenn die App geöffnet ist und Internet hat.	1. Open Google Drive and search for “{0}”.\n2. Tap Share, enter the other parent’s address and choose “Editor”.\n3. Install Schlummerzeit on the other phone, then More, Shared profile, Open. In Drive the file is under “Shared with me”.\n\nShare the file only with individual people and not through an open link. It syncs when the app is open and online.
+1. Öffne Google Drive und suche „{0}“.\n2. Tippe auf Teilen, gib die Adresse des anderen Elternteils ein und wähle „Mitbearbeiter“.\n3. Auf dem anderen Handy Zwergentakt installieren, dann Mehr, Gemeinsames Profil, Öffnen. Die Datei liegt in Drive unter „Für mich freigegeben“.\n\nTeile die Datei nur mit einzelnen Personen und nicht über einen offenen Link. Abgeglichen wird, wenn die App geöffnet ist und Internet hat.	1. Open Google Drive and search for “{0}”.\n2. Tap Share, enter the other parent’s address and choose “Editor”.\n3. Install Zwergentakt on the other phone, then More, Shared profile, Open. In Drive the file is under “Shared with me”.\n\nShare the file only with individual people and not through an open link. It syncs when the app is open and online.
 10 Minuten	10 minutes
 12 Std	12 h
 14 Tage	14 days
@@ -666,7 +666,7 @@ Beutel und Packungen haben eigene Codes. Ein Scan zeigt den Beutel oder legt ein
 Beutel ändern	Change bag
 Bevor dein Baby wohl müde wird	Before your baby probably gets tired
 Bisher etwa {0} {1}	So far about {0} of {1}
-Bitte aktualisiere Schlummerzeit auf diesem Handy.	Please update Schlummerzeit on this phone.
+Bitte aktualisiere Zwergentakt auf diesem Handy.	Please update Zwergentakt on this phone.
 Bitte prüfe die Gramm je 100 ml. Üblich sind etwa 12 bis 16.	Please check the grams per 100 ml. About 12 to 16 is usual.
 Bitte prüfe die Temperatur, erwartet sind 34 bis 43 Grad.	Please check the temperature, 34 to 43 °C is expected.
 Bitte prüfe die Zahl, erwartet sind {0} bis {1} {2}.	Please check the number, {0} to {1} {2} is expected.
@@ -755,7 +755,7 @@ Ein anderes Handy	Another phone
 Ein anderes Handy hat noch Version 1.10 oder älter, hier läuft {0}. Bitte dort aktualisieren.	Another phone still has version 1.10 or older, this one runs {0}. Please update it there.
 Eine Schätzung nach Alter und Schlafdauer. Das Handy misst nichts.	An estimate from age and sleep length. The phone measures nothing.
 Eine neue Packung mit {0} {1} eintragen?	Enter a new pack with {0} {1}?
-Einfacher geht es ohne Konto: In YouTube auf Teilen tippen und Schlummerzeit wählen. Das klappt auch mit Playlists, die öffentlich oder nicht gelistet sind.\n\nFür private Playlists verlangt Google einmalig eine eigene, kostenlose Kennung:\n\n1. Öffne die Google Cloud Console und lege ein Projekt an. Wähle als Zielgruppe „Personal“, falls angeboten.\n2. Aktiviere dort die „YouTube Data API v3“.\n3. Erstelle eine OAuth-Client-ID vom Typ „Fernseher und Geräte mit begrenzter Eingabe“.\n4. Trage unter „Zielgruppe“ deine eigene Google-Adresse als Testnutzer ein. Sonst blockiert Google die Anmeldung. Bei „Personal“ entfällt das.\n5. Trage Client-ID und Clientschlüssel hier ein.\n\nBeides bleibt auf diesem Handy. Die App darf nur lesen, nichts ändern.	It is easier without an account: tap Share in YouTube and choose Schlummerzeit. That also works with playlists that are public or unlisted.\n\nFor private playlists Google requires your own free ID once:\n\n1. Open the Google Cloud Console and create a project. Choose “Internal” as the audience if offered.\n2. Enable the “YouTube Data API v3” there.\n3. Create an OAuth client ID of type “TVs and Limited Input devices”.\n4. Under “Audience” add your own Google address as a test user. Otherwise Google blocks the sign-in. Not needed with “Internal”.\n5. Enter the client ID and client secret here.\n\nBoth stay on this phone. The app may only read, not change anything.
+Einfacher geht es ohne Konto: In YouTube auf Teilen tippen und Zwergentakt wählen. Das klappt auch mit Playlists, die öffentlich oder nicht gelistet sind.\n\nFür private Playlists verlangt Google einmalig eine eigene, kostenlose Kennung:\n\n1. Öffne die Google Cloud Console und lege ein Projekt an. Wähle als Zielgruppe „Personal“, falls angeboten.\n2. Aktiviere dort die „YouTube Data API v3“.\n3. Erstelle eine OAuth-Client-ID vom Typ „Fernseher und Geräte mit begrenzter Eingabe“.\n4. Trage unter „Zielgruppe“ deine eigene Google-Adresse als Testnutzer ein. Sonst blockiert Google die Anmeldung. Bei „Personal“ entfällt das.\n5. Trage Client-ID und Clientschlüssel hier ein.\n\nBeides bleibt auf diesem Handy. Die App darf nur lesen, nichts ändern.	It is easier without an account: tap Share in YouTube and choose Zwergentakt. That also works with playlists that are public or unlisted.\n\nFor private playlists Google requires your own free ID once:\n\n1. Open the Google Cloud Console and create a project. Choose “Internal” as the audience if offered.\n2. Enable the “YouTube Data API v3” there.\n3. Create an OAuth client ID of type “TVs and Limited Input devices”.\n4. Under “Audience” add your own Google address as a test user. Otherwise Google blocks the sign-in. Not needed with “Internal”.\n5. Enter the client ID and client secret here.\n\nBoth stay on this phone. The app may only read, not change anything.
 Eingeschaltet	Switched on
 Eingeschaltet, noch nicht abgeglichen	Switched on, not synced yet
 Eingeschlafen	Fell asleep
@@ -799,7 +799,7 @@ Foto entfernen	Remove photo
 Foto hinzufügen	Add photo
 Foto teilen	Share photo
 Fotos und Sprachnotizen sichern	Back up photos and voice notes
-Füge Lieder aus YouTube oder Musikdateien von deinem Handy hinzu. Am schnellsten geht es in YouTube oder YouTube Music über Teilen und Schlummerzeit.	Add songs from YouTube or music files from your phone. The fastest way is Share in YouTube or YouTube Music, then Schlummerzeit.
+Füge Lieder aus YouTube oder Musikdateien von deinem Handy hinzu. Am schnellsten geht es in YouTube oder YouTube Music über Teilen und Zwergentakt.	Add songs from YouTube or music files from your phone. The fastest way is Share in YouTube or YouTube Music, then Zwergentakt.
 Für Durchschnitte braucht es mindestens einen Tag mit eingetragener Nacht. Du kannst vergangene Tage schnell nachtragen.	Averages need at least one day with a recorded night. You can quickly fill in past days.
 Für diesen Tag ist noch nichts eingetragen.	Nothing is recorded for this day yet.
 Für ein neues Handy: zuerst die normale Sicherung einlesen, danach diese ZIP-Datei.	For a new phone: first load the normal backup, then this ZIP file.
@@ -1041,9 +1041,9 @@ Schlaf: {0} am Tag{1}.	Sleep: {0} a day{1}.
 Schlaflieder für Babys	Lullabies for babies
 Schlafzeiten der letzten 7 Tage	Sleep times of the last 7 days
 Schließen	Close
-Schlummerzeit Etiketten	Schlummerzeit labels
-Schlummerzeit spielt	Schlummerzeit is playing
-Schlummerzeit, eigene Aufzeichnungen der Eltern. Seite {0}	Schlummerzeit, parents’ own records. Page {0}
+Zwergentakt Etiketten	Zwergentakt labels
+Zwergentakt spielt	Zwergentakt is playing
+Zwergentakt, eigene Aufzeichnungen der Eltern. Seite {0}	Zwergentakt, parents’ own records. Page {0}
 Schläft	Asleep
 Schläft noch	Still asleep
 Schläft seit {0}	Asleep since {0}
@@ -1332,7 +1332,7 @@ zur Zeit	at the time
 Übliche Wachzeit erreicht	Usual wake window reached
 Üblicher Abstand	Usual gap
 über der 99. Perzentile	above the 99th percentile
-„{0}“ liegt jetzt im Ordner Musik/Schlummerzeit. Öffne die mytonies-App, wähle deinen Kreativ-Tonie und lade die Datei hoch.	“{0}” is now in the folder Music/Schlummerzeit. Open the mytonies app, choose your Creative Tonie and upload the file.
+„{0}“ liegt jetzt im Ordner Musik/Zwergentakt. Öffne die mytonies-App, wähle deinen Kreativ-Tonie und lade die Datei hoch.	“{0}” is now in the folder Music/Zwergentakt. Open the mytonies app, choose your Creative Tonie and upload the file.
 Art;Beginn;Ende;Dauer in Minuten;Wert;Einheit;Text	Type;Start;End;Duration in minutes;Value;Unit;Text
 uns	us
 andere	others

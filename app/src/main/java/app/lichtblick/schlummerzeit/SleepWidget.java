@@ -83,7 +83,7 @@ public class SleepWidget extends AppWidgetProvider {
         SleepMath.Sleep last = s.last();
         SleepMath.Forecast f = s.forecast();
         // Nur Uhrzeiten, keine Dauer: Die Anzeige bleibt so auch ohne Aktualisierung richtig.
-        v.setTextViewText(R.id.state, last == null ? "Schlummerzeit"
+        v.setTextViewText(R.id.state, last == null ? "Zwergentakt"
                 : last.end == 0 ? T.t("Schläft seit {0}", Ui.clock(last.start)) : T.t("Wach seit {0}", Ui.clock(last.end)));
         String next = "";
         if (s.hasBirthDay && !s.asleep() && !f.plan.isEmpty()) {

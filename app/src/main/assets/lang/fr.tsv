@@ -337,9 +337,9 @@ Mehrere Handys gleichen sich über eine Datei ab, die ihr euch in Google Drive t
 Anlegen	Créer
 Anderen Elternteil einladen	Inviter l’autre parent
 Verstanden	Compris
-Halte den Startbildschirm gedrückt, wähle Widgets und dann Schlummerzeit.	Appuie longuement sur l’écran d’accueil, choisis Widgets puis Schlummerzeit.
+Halte den Startbildschirm gedrückt, wähle Widgets und dann Zwergentakt.	Appuie longuement sur l’écran d’accueil, choisis Widgets puis Zwergentakt.
 Dein Startbildschirm unterstützt das nicht.	Ton écran d’accueil ne le permet pas.
-Schlummerzeit	Schlummerzeit
+Zwergentakt	Zwergentakt
 Dieses Handy hat kein NFC.	Ce téléphone n’a pas de NFC.
 Bitte schalte NFC ein.	Active le NFC.
 NFC-Sticker einrichten	Configurer un autocollant NFC
@@ -590,7 +590,7 @@ Etwa gleich wie in den {0} Tagen davor	À peu près comme les {0} jours d’avan
 1 Tag krank	1 jour de maladie
 1 Windel	1 couche
 1 Woche	1 semaine
-1. Öffne Google Drive und suche „{0}“.\n2. Tippe auf Teilen, gib die Adresse des anderen Elternteils ein und wähle „Mitbearbeiter“.\n3. Auf dem anderen Handy Schlummerzeit installieren, dann Mehr, Gemeinsames Profil, Öffnen. Die Datei liegt in Drive unter „Für mich freigegeben“.\n\nTeile die Datei nur mit einzelnen Personen und nicht über einen offenen Link. Abgeglichen wird, wenn die App geöffnet ist und Internet hat.	1. Ouvre Google Drive et cherche « {0} ».\n2. Touche Partager, saisis l’adresse de l’autre parent et choisis « Éditeur ».\n3. Installe Schlummerzeit sur l’autre téléphone, puis Plus, Profil partagé, Ouvrir. Dans Drive, le fichier est sous « Partagés avec moi ».\n\nPartage le fichier seulement avec des personnes précises, pas par un lien ouvert. La synchronisation a lieu quand l’appli est ouverte et en ligne.
+1. Öffne Google Drive und suche „{0}“.\n2. Tippe auf Teilen, gib die Adresse des anderen Elternteils ein und wähle „Mitbearbeiter“.\n3. Auf dem anderen Handy Zwergentakt installieren, dann Mehr, Gemeinsames Profil, Öffnen. Die Datei liegt in Drive unter „Für mich freigegeben“.\n\nTeile die Datei nur mit einzelnen Personen und nicht über einen offenen Link. Abgeglichen wird, wenn die App geöffnet ist und Internet hat.	1. Ouvre Google Drive et cherche « {0} ».\n2. Touche Partager, saisis l’adresse de l’autre parent et choisis « Éditeur ».\n3. Installe Zwergentakt sur l’autre téléphone, puis Plus, Profil partagé, Ouvrir. Dans Drive, le fichier est sous « Partagés avec moi ».\n\nPartage le fichier seulement avec des personnes précises, pas par un lien ouvert. La synchronisation a lieu quand l’appli est ouverte et en ligne.
 10 Minuten	10 minutes
 12 Std	12 h
 14 Tage	14 jours
@@ -666,7 +666,7 @@ Beutel und Packungen haben eigene Codes. Ein Scan zeigt den Beutel oder legt ein
 Beutel ändern	Modifier le sachet
 Bevor dein Baby wohl müde wird	Avant que ton bébé soit probablement fatigué
 Bisher etwa {0} {1}	Jusqu’ici environ {0} de {1}
-Bitte aktualisiere Schlummerzeit auf diesem Handy.	Mets à jour Schlummerzeit sur ce téléphone.
+Bitte aktualisiere Zwergentakt auf diesem Handy.	Mets à jour Zwergentakt sur ce téléphone.
 Bitte prüfe die Gramm je 100 ml. Üblich sind etwa 12 bis 16.	Vérifie les grammes pour 100 ml. L’habitude est d’environ 12 à 16.
 Bitte prüfe die Temperatur, erwartet sind 34 bis 43 Grad.	Vérifie la température, on attend 34 à 43 °C.
 Bitte prüfe die Zahl, erwartet sind {0} bis {1} {2}.	Vérifie le nombre, on attend {0} à {1} {2}.
@@ -755,7 +755,7 @@ Ein anderes Handy	Un autre téléphone
 Ein anderes Handy hat noch Version 1.10 oder älter, hier läuft {0}. Bitte dort aktualisieren.	Un autre téléphone a encore la version 1.10 ou plus ancienne, ici c’est {0}. Mets-la à jour là-bas.
 Eine Schätzung nach Alter und Schlafdauer. Das Handy misst nichts.	Une estimation d’après l’âge et la durée du sommeil. Le téléphone ne mesure rien.
 Eine neue Packung mit {0} {1} eintragen?	Noter un nouveau paquet de {0} {1} ?
-Einfacher geht es ohne Konto: In YouTube auf Teilen tippen und Schlummerzeit wählen. Das klappt auch mit Playlists, die öffentlich oder nicht gelistet sind.\n\nFür private Playlists verlangt Google einmalig eine eigene, kostenlose Kennung:\n\n1. Öffne die Google Cloud Console und lege ein Projekt an. Wähle als Zielgruppe „Personal“, falls angeboten.\n2. Aktiviere dort die „YouTube Data API v3“.\n3. Erstelle eine OAuth-Client-ID vom Typ „Fernseher und Geräte mit begrenzter Eingabe“.\n4. Trage unter „Zielgruppe“ deine eigene Google-Adresse als Testnutzer ein. Sonst blockiert Google die Anmeldung. Bei „Personal“ entfällt das.\n5. Trage Client-ID und Clientschlüssel hier ein.\n\nBeides bleibt auf diesem Handy. Die App darf nur lesen, nichts ändern.	C’est plus simple sans compte : dans YouTube, touche Partager et choisis Schlummerzeit. Cela marche aussi avec les playlists publiques ou non répertoriées.\n\nPour les playlists privées, Google exige une fois ton propre identifiant gratuit :\n\n1. Ouvre la Google Cloud Console et crée un projet. Choisis l’audience « Interne » si elle est proposée.\n2. Active-y la « YouTube Data API v3 ».\n3. Crée un ID client OAuth de type « Téléviseurs et appareils à saisie limitée ».\n4. Sous « Audience », ajoute ta propre adresse Google comme utilisateur test. Sinon Google bloque la connexion. Inutile avec « Interne ».\n5. Saisis ici l’ID client et le code secret.\n\nLes deux restent sur ce téléphone. L’appli peut seulement lire, rien modifier.
+Einfacher geht es ohne Konto: In YouTube auf Teilen tippen und Zwergentakt wählen. Das klappt auch mit Playlists, die öffentlich oder nicht gelistet sind.\n\nFür private Playlists verlangt Google einmalig eine eigene, kostenlose Kennung:\n\n1. Öffne die Google Cloud Console und lege ein Projekt an. Wähle als Zielgruppe „Personal“, falls angeboten.\n2. Aktiviere dort die „YouTube Data API v3“.\n3. Erstelle eine OAuth-Client-ID vom Typ „Fernseher und Geräte mit begrenzter Eingabe“.\n4. Trage unter „Zielgruppe“ deine eigene Google-Adresse als Testnutzer ein. Sonst blockiert Google die Anmeldung. Bei „Personal“ entfällt das.\n5. Trage Client-ID und Clientschlüssel hier ein.\n\nBeides bleibt auf diesem Handy. Die App darf nur lesen, nichts ändern.	C’est plus simple sans compte : dans YouTube, touche Partager et choisis Zwergentakt. Cela marche aussi avec les playlists publiques ou non répertoriées.\n\nPour les playlists privées, Google exige une fois ton propre identifiant gratuit :\n\n1. Ouvre la Google Cloud Console et crée un projet. Choisis l’audience « Interne » si elle est proposée.\n2. Active-y la « YouTube Data API v3 ».\n3. Crée un ID client OAuth de type « Téléviseurs et appareils à saisie limitée ».\n4. Sous « Audience », ajoute ta propre adresse Google comme utilisateur test. Sinon Google bloque la connexion. Inutile avec « Interne ».\n5. Saisis ici l’ID client et le code secret.\n\nLes deux restent sur ce téléphone. L’appli peut seulement lire, rien modifier.
 Eingeschaltet	Activé
 Eingeschaltet, noch nicht abgeglichen	Activé, pas encore synchronisé
 Eingeschlafen	Endormi
@@ -799,7 +799,7 @@ Foto entfernen	Retirer la photo
 Foto hinzufügen	Ajouter une photo
 Foto teilen	Partager la photo
 Fotos und Sprachnotizen sichern	Sauvegarder photos et notes vocales
-Füge Lieder aus YouTube oder Musikdateien von deinem Handy hinzu. Am schnellsten geht es in YouTube oder YouTube Music über Teilen und Schlummerzeit.	Ajoute des chansons de YouTube ou des fichiers de ton téléphone. Le plus rapide : Partager dans YouTube ou YouTube Music, puis Schlummerzeit.
+Füge Lieder aus YouTube oder Musikdateien von deinem Handy hinzu. Am schnellsten geht es in YouTube oder YouTube Music über Teilen und Zwergentakt.	Ajoute des chansons de YouTube ou des fichiers de ton téléphone. Le plus rapide : Partager dans YouTube ou YouTube Music, puis Zwergentakt.
 Für Durchschnitte braucht es mindestens einen Tag mit eingetragener Nacht. Du kannst vergangene Tage schnell nachtragen.	Il faut au moins un jour avec nuit notée pour les moyennes. Tu peux vite compléter les jours passés.
 Für diesen Tag ist noch nichts eingetragen.	Rien n’est encore noté pour ce jour.
 Für ein neues Handy: zuerst die normale Sicherung einlesen, danach diese ZIP-Datei.	Pour un nouveau téléphone : charge d’abord la sauvegarde normale, puis ce fichier ZIP.
@@ -1041,9 +1041,9 @@ Schlaf: {0} am Tag{1}.	Sommeil : {0} par jour{1}.
 Schlaflieder für Babys	Berceuses pour bébés
 Schlafzeiten der letzten 7 Tage	Heures de sommeil des 7 derniers jours
 Schließen	Fermer
-Schlummerzeit Etiketten	Étiquettes Schlummerzeit
-Schlummerzeit spielt	Schlummerzeit joue
-Schlummerzeit, eigene Aufzeichnungen der Eltern. Seite {0}	Schlummerzeit, notes personnelles des parents. Page {0}
+Zwergentakt Etiketten	Étiquettes Zwergentakt
+Zwergentakt spielt	Zwergentakt joue
+Zwergentakt, eigene Aufzeichnungen der Eltern. Seite {0}	Zwergentakt, notes personnelles des parents. Page {0}
 Schläft	Dort
 Schläft noch	Dort encore
 Schläft seit {0}	Dort depuis {0}
@@ -1332,7 +1332,7 @@ zur Zeit	à l’heure
 Übliche Wachzeit erreicht	Temps d’éveil habituel atteint
 Üblicher Abstand	Écart habituel
 über der 99. Perzentile	au-dessus du 99e percentile
-„{0}“ liegt jetzt im Ordner Musik/Schlummerzeit. Öffne die mytonies-App, wähle deinen Kreativ-Tonie und lade die Datei hoch.	« {0} » est maintenant dans le dossier Musique/Schlummerzeit. Ouvre l’appli mytonies, choisis ton Tonie créatif et envoie le fichier.
+„{0}“ liegt jetzt im Ordner Musik/Zwergentakt. Öffne die mytonies-App, wähle deinen Kreativ-Tonie und lade die Datei hoch.	« {0} » est maintenant dans le dossier Musique/Zwergentakt. Ouvre l’appli mytonies, choisis ton Tonie créatif et envoie le fichier.
 Art;Beginn;Ende;Dauer in Minuten;Wert;Einheit;Text	Type;Début;Fin;Durée en minutes;Valeur;Unité;Texte
 uns	nous
 andere	un autre

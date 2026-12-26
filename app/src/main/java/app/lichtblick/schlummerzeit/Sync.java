@@ -221,7 +221,7 @@ final class Sync {
             } catch (JSONException e) {
                 prefs(c, id).edit().putString("phones", phones.save()).apply();
                 // Nicht überschreiben: Es könnte eine fremde Datei oder der Stand einer neueren App sein.
-                done("Neuere Version".equals(e.getMessage()) ? T.t("Bitte aktualisiere Schlummerzeit auf diesem Handy.")
+                done("Neuere Version".equals(e.getMessage()) ? T.t("Bitte aktualisiere Zwergentakt auf diesem Handy.")
                         : T.t("Die gewählte Datei ist kein gemeinsames Profil."), false);
                 return;
             }

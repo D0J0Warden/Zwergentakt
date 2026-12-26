@@ -14,7 +14,7 @@ import android.provider.MediaStore;
 import java.io.IOException;
 import java.nio.ByteBuffer;
 
-/** Speichert ein Geräusch als M4A im Ordner Musik/Schlummerzeit, etwa für einen Kreativ-Tonie. */
+/** Speichert ein Geräusch als M4A im Ordner Musik/Zwergentakt, etwa für einen Kreativ-Tonie. */
 final class AudioExport {
     interface Progress {
         /** false bricht ab. */
@@ -30,7 +30,7 @@ final class AudioExport {
         ContentValues v = new ContentValues();
         v.put(MediaStore.Audio.Media.DISPLAY_NAME, name);
         v.put(MediaStore.Audio.Media.MIME_TYPE, "audio/mp4");
-        v.put(MediaStore.Audio.Media.RELATIVE_PATH, "Music/Schlummerzeit");
+        v.put(MediaStore.Audio.Media.RELATIVE_PATH, "Music/Zwergentakt");
         v.put(MediaStore.Audio.Media.IS_PENDING, 1);
         Uri uri = r.insert(MediaStore.Audio.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY), v);
         if (uri == null) throw new IOException("Kein Speicherplatz");

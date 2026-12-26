@@ -36,7 +36,7 @@ final class FeedbackForm {
                 .setPositiveButton(T.t("Mail öffnen"), (d, w) -> {
                     String t = words.getText().toString().trim();
                     Intent i = new Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:")).putExtra(Intent.EXTRA_EMAIL, new String[] {TO})
-                            .putExtra(Intent.EXTRA_SUBJECT, "Schlummerzeit " + a.version() + ": Rückmeldung")
+                            .putExtra(Intent.EXTRA_SUBJECT, "Zwergentakt " + a.version() + ": Rückmeldung")
                             .putExtra(Intent.EXTRA_TEXT, (t.isEmpty() ? "" : t + "\n\n") + numbers);
                     try {
                         a.startActivity(i);

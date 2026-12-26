@@ -136,6 +136,7 @@ public class MainActivity extends Activity {
         catchUp = new CatchUpPage(this);
         diary = new DiaryPage(this);
         more = new MorePage(this);
+        MorePage.renameIcon(this);
         care = new CarePage(this);
         stock = new StockPage(this);
         keep = new KeepPage(this);
@@ -693,7 +694,7 @@ public class MainActivity extends Activity {
             page.addView(row, Ui.full(this, 6));
         }
         if (store.videos.isEmpty()) {
-            page.addView(Ui.text(this, T.t("Füge Lieder aus YouTube oder Musikdateien von deinem Handy hinzu. Am schnellsten geht es in YouTube oder YouTube Music über Teilen und Schlummerzeit."), 15, Ui.DIM));
+            page.addView(Ui.text(this, T.t("Füge Lieder aus YouTube oder Musikdateien von deinem Handy hinzu. Am schnellsten geht es in YouTube oder YouTube Music über Teilen und Zwergentakt."), 15, Ui.DIM));
         }
         page.addView(Ui.button(this, T.t("Musik hinzufügen"), true, v -> addMusic()), Ui.full(this, 12));
 
@@ -1179,7 +1180,7 @@ public class MainActivity extends Activity {
 
     void saveMedia() {
         pickFile(new Intent(Intent.ACTION_CREATE_DOCUMENT).setType("application/zip")
-                .putExtra(Intent.EXTRA_TITLE, "Schlummerzeit Fotos " + LocalDate.now(zone) + ".zip"), SAVE_MEDIA);
+                .putExtra(Intent.EXTRA_TITLE, "Zwergentakt Fotos " + LocalDate.now(zone) + ".zip"), SAVE_MEDIA);
     }
 
     void openMedia() {
@@ -1297,7 +1298,7 @@ public class MainActivity extends Activity {
 
     void saveBackup() {
         pickFile(new Intent(Intent.ACTION_CREATE_DOCUMENT).setType("application/json")
-                .putExtra(Intent.EXTRA_TITLE, "Schlummerzeit " + LocalDate.now(zone) + ".json"), SAVE_BACKUP);
+                .putExtra(Intent.EXTRA_TITLE, "Zwergentakt " + LocalDate.now(zone) + ".json"), SAVE_BACKUP);
     }
 
     void openBackup() {
@@ -1309,13 +1310,13 @@ public class MainActivity extends Activity {
         new AlertDialog.Builder(this).setTitle(T.t("Zeitraum für den Bericht")).setItems(new String[] {T.t("7 Tage"), T.t("14 Tage"), T.t("30 Tage")}, (d, i) -> {
             reportDays = days[i];
             pickFile(new Intent(Intent.ACTION_CREATE_DOCUMENT).setType("application/pdf")
-                    .putExtra(Intent.EXTRA_TITLE, "Schlummerzeit Bericht " + LocalDate.now(zone) + ".pdf"), REPORT);
+                    .putExtra(Intent.EXTRA_TITLE, "Zwergentakt Bericht " + LocalDate.now(zone) + ".pdf"), REPORT);
         }).show();
     }
 
     void saveCsv() {
         pickFile(new Intent(Intent.ACTION_CREATE_DOCUMENT).setType("text/csv")
-                .putExtra(Intent.EXTRA_TITLE, "Schlummerzeit " + LocalDate.now(zone) + ".csv"), SAVE_CSV);
+                .putExtra(Intent.EXTRA_TITLE, "Zwergentakt " + LocalDate.now(zone) + ".csv"), SAVE_CSV);
     }
 
     void chooseBackupFolder() {
@@ -1439,7 +1440,7 @@ public class MainActivity extends Activity {
                     handler.post(() -> d.setMessage(p + " %"));
                     return !stop[0] && !isDestroyed();
                 });
-                message = name == null ? null : T.t("„{0}“ liegt jetzt im Ordner Musik/Schlummerzeit. Öffne die mytonies-App, wähle deinen Kreativ-Tonie und lade die Datei hoch.", name);
+                message = name == null ? null : T.t("„{0}“ liegt jetzt im Ordner Musik/Zwergentakt. Öffne die mytonies-App, wähle deinen Kreativ-Tonie und lade die Datei hoch.", name);
             } catch (java.io.IOException | RuntimeException e) {
                 message = T.t("Die Datei konnte nicht erstellt werden. Ist genug Speicher frei?");
             }

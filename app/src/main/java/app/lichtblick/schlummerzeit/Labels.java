@@ -61,10 +61,10 @@ final class Labels {
 
     /** Öffnet den Druckdialog, dort geht auch "Als PDF speichern". */
     static void print(Context c) {
-        c.getSystemService(PrintManager.class).print(T.t("Schlummerzeit Etiketten"), new PrintDocumentAdapter() {
+        c.getSystemService(PrintManager.class).print(T.t("Zwergentakt Etiketten"), new PrintDocumentAdapter() {
             @Override
             public void onLayout(PrintAttributes before, PrintAttributes now, CancellationSignal stop, LayoutResultCallback done, Bundle extras) {
-                done.onLayoutFinished(new PrintDocumentInfo.Builder("Schlummerzeit Etiketten.pdf").setContentType(PrintDocumentInfo.CONTENT_TYPE_DOCUMENT).setPageCount(1).build(), before == null);
+                done.onLayoutFinished(new PrintDocumentInfo.Builder("Zwergentakt Etiketten.pdf").setContentType(PrintDocumentInfo.CONTENT_TYPE_DOCUMENT).setPageCount(1).build(), before == null);
             }
 
             @Override
