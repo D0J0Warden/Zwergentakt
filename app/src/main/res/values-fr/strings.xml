@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_name">Noter le sommeil</string>
+    <string name="tile_name">Sommeil bébé</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Schlummerzeit</string>
+    <string name="widget_name">Schlaf antippen</string>
+    <string name="tile_name">Babyschlaf</string>
+</resources>

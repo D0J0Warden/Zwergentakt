@@ -1,0 +1,85 @@
+package app.lichtblick.schlummerzeit;
+
+import java.nio.file.*;
+import java.time.*;
+import java.util.*;
+import java.util.regex.*;
+import java.util.stream.*;
+
+/** Sprachen: jeder Text übersetzt, Platzhalter und Datumsmuster gültig, gespeicherte Daten bleiben deutsch. */
+public class L {
+    static int bad;
+
+    static void check(boolean ok, String what) {
+        if (ok) return;
+        bad++;
+        System.out.println("FEHLER " + what);
+    }
+
+    static List<String> marks(String s) {
+        List<String> l = new ArrayList<>();
+        Matcher m = Pattern.compile("\\{\\d\\}|%0?\\d?[ds]|%\\.1f").matcher(s);
+        while (m.find()) l.add(m.group());
+        Collections.sort(l);
+        return l;
+    }
+
+    public static void main(String[] a) throws Exception {
+        Path root = Paths.get(a.length > 0 ? a[0] : System.getProperty("user.home") + "/sz");
+        Set<String> used = new TreeSet<>();
+        Pattern call = Pattern.compile("T\\.(?:t|date)\\(\"((?:[^\"\\\\]|\\\\.)*)\"");
+        for (Path p : Files.walk(root.resolve("app/src/main/java")).filter(f -> f.toString().endsWith(".java")).collect(Collectors.toList())) {
+            Matcher m = call.matcher(new String(Files.readAllBytes(p), "UTF-8"));
+            while (m.find()) used.add(m.group(1).replace("\\\"", "\"").replace("\\n", "\n"));
+        }
+        for (String[] s : new String[][] {Event.NAMES, Event.SYMPTOMS, Event.MEASURES, Stock.KINDS, Stock.PLACES, Synth.NAMES, Alarm.LEAD_NAMES, Alarm.REPEATS, Mood.NAMES})
+            for (String x : s) if (!x.isEmpty()) used.add(x);
+        for (int early : new int[] {0, 60}) {
+            SleepMath.Settings s = new SleepMath.Settings();
+            for (int month : new int[] {1, 6}) {
+                s.birthDay = LocalDate.of(2026, month, 5).toEpochDay();
+                s.dueDay = s.birthDay + early;
+                for (Vaccines.Dose d : Vaccines.of(s)) {
+                    used.add(d.name);
+                    if (!d.note.isEmpty()) used.add(d.note);
+                }
+            }
+        }
+        check(T.t("{0} Tage", 3).equals("3 Tage") && T.t("Fieber").equals("Fieber") && T.list("links 5 Min").equals("links 5 Min"), "Deutsch bleibt unverändert");
+        List<String> dates = Arrays.asList("EE d.M.", "EEEE, d. MMMM", "d. MMMM yyyy", "d.M.yyyy", "d.M.", "EEEE, d.M.", "EE d.M.yyyy, HH:mm", "EE d.M., HH:mm", "d.M. HH:mm");
+        for (int i = 1; i < T.CODES.length; i++) {
+            String code = T.CODES[i], file = new String(Files.readAllBytes(root.resolve("app/src/main/assets/lang/" + code + ".tsv")), "UTF-8");
+            Map<String, String> words = new HashMap<>();
+            for (String line : file.split("\n")) {
+                String[] p = line.split("\t", -1);
+                check(p.length == 2, code + " Zeile " + line);
+                check(words.put(p[0].replace("\\n", "\n"), p[1].replace("\\n", "\n")) == null, code + " doppelt " + p[0]);
+            }
+            for (String k : used) check(words.containsKey(k), code + " fehlt: " + k);
+            for (Map.Entry<String, String> e : words.entrySet())
+                for (String form : e.getValue().split("¦", -1)) check(marks(form).equals(marks(e.getKey())), code + " Platzhalter: " + e.getKey() + " = " + form);
+            T.load(code, file);
+            for (String d : dates) System.out.println(code + "  " + LocalDateTime.of(2026, 3, 7, 14, 5).format(T.date(d)));
+            StringBuilder n = new StringBuilder();
+            for (int k : new int[] {1, 2, 5, 12, 22, 25}) n.append(T.t("{0} Windeln", k)).append(", ");
+            System.out.println(code + "  " + n + T.t("{0} Jahre{1}", "1,5", "") + "; " + T.t("{0} vorher", "30 Min") + "; " + T.list("links 5 Min, rechts 10 Min") + "; "
+                    + T.list("Fieber, Husten, Eigenes") + "; " + T.t("Impfung: Pneumokokken, 2. Dosis") + "; " + T.t("Geholfen hat: Tragen, Singen"));
+            check(!T.t("Impfung: Pneumokokken, 2. Dosis").contains("Dosis") || code.equals("x"), code + " Impfung");
+            check(T.t("Anna").equals("Anna"), code + " fremder Text bleibt");
+            for (String k : words.keySet()) if (k.contains("%")) {
+                List<Object> args = new ArrayList<>();
+                Matcher m = Pattern.compile("%[^ ]*?([dsf])").matcher(k);
+                while (m.find()) args.add(m.group(1).equals("d") ? (Object) 5 : m.group(1).equals("f") ? (Object) 1.5 : "x");
+                String.format(T.locale(), T.t(k), args.toArray());
+            }
+            // Schreiben und Lesen in dieser Sprache darf Gespeichertes nicht übersetzen.
+            Event e = new Event();
+            e.type = Event.SICK;
+            e.value = 38.5;
+            e.text = "Fieber, Husten";
+            check(e.text.equals("Fieber, Husten") && !e.detail().contains("Husten"), code + " Eintrag: " + e.detail());
+        }
+        T.load("de", "");
+        System.out.println("Texte im Quelltext: " + used.size() + "\nFehler: " + bad);
+    }
+}

@@ -1,0 +1,341 @@
+package app.lichtblick.schlummerzeit;
+
+import android.app.AlertDialog;
+import android.content.Intent;
+import android.text.InputType;
+import android.view.Gravity;
+import android.widget.EditText;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
+import android.widget.TextView;
+
+import java.time.Instant;
+import java.time.LocalDate;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+
+/** Unterseiten rund um Gesundheit und Betreuung: Impfungen, Wachstum, Beikost, Babysitter, Zeitumstellung und Reise. */
+final class CarePage {
+    private static final DateTimeFormatter DATE = MorePage.DATE, DAY = T.date("EE d.M.");
+    /** So beginnen gespeicherte Impftermine, in jeder Sprache. */
+    static final String VACCINE = "Impfung: ";
+    private static final String[] SITTER = {"Telefon der Eltern", "Telefon der Kinderarztpraxis", "Giftnotruf eures Bundeslands", "Hinweise: Allergien, Einschlafritual, was tröstet"};
+    private final MainActivity a;
+    private final MorePage more;
+    private int kind;
+
+    CarePage(MainActivity a) {
+        this.a = a;
+        more = new MorePage(a);
+    }
+
+    private void top(LinearLayout page, String name, String text) {
+        page.addView(Ui.button(a, T.t("Zurück"), false, v -> a.back()));
+        page.addView(Ui.head(a, name, 26), Ui.full(a, 16));
+        page.addView(Ui.text(a, text, 14, Ui.DIM), Ui.full(a, 4));
+    }
+
+    private LinearLayout box(int color) {
+        LinearLayout box = Ui.column(a);
+        box.setPadding(Ui.dp(a, 16), Ui.dp(a, 13), Ui.dp(a, 16), Ui.dp(a, 13));
+        box.setBackground(Ui.box(a, color, Ui.ROUND));
+        return box;
+    }
+
+    private boolean needsBirthDay(LinearLayout page) {
+        if (a.store.hasBirthDay) return false;
+        page.addView(Ui.button(a, T.t("Geburtstag eintragen"), true, v -> a.editProfile()), Ui.full(a, 16));
+        return true;
+    }
+
+    // ---------------------------------------------------------------- Impfungen
+
+    /** Impfungen, die seit höchstens zwei Monaten möglich und weder erledigt noch geplant sind. */
+    String vaccineDue() {
+        LocalDate today = LocalDate.now(a.zone);
+        List<String> due = new ArrayList<>();
+        for (Vaccines.Dose d : Vaccines.of(a.store.settings)) {
+            if (today.isBefore(d.from) || d.from.plusMonths(2).isBefore(today) || d.until != null && today.isAfter(d.until) || a.store.checkups.contains(d.key) || more.planned(VACCINE + d.name)) continue;
+            due.add(T.t(d.name).replaceAll(" \\(.*\\)", ""));
+        }
+        return due.isEmpty() ? null : T.t("Laut Impfkalender jetzt möglich: {0}", String.join("; ", due));
+    }
+
+    void vaccines(LinearLayout page) {
+        top(page, T.t("Impfkalender"), T.t("Empfehlungen der Ständigen Impfkommission (STIKO), Stand 2026. Gerechnet wird ab dem Geburtstag, auch bei Frühgeborenen. Den genauen Plan macht eure Praxis, besonders bei verspätetem Beginn oder Vorerkrankungen. Tippe eine Impfung an, um sie abzuhaken oder einen Termin einzutragen."));
+        a.sources.warn(page, MainActivity.VACCINES);
+        if (needsBirthDay(page)) return;
+        LocalDate today = LocalDate.now(a.zone), group = null;
+        for (Vaccines.Dose d : Vaccines.of(a.store.settings)) {
+            if (!d.from.equals(group)) page.addView(Ui.title(a, T.t("Ab {0}", d.from.format(DATE))));
+            group = d.from;
+            boolean done = a.store.checkups.contains(d.key), late = d.until != null && today.isAfter(d.until), now = !done && !late && !today.isBefore(d.from);
+            String title = VACCINE + d.name;
+            LinearLayout box = box(now ? Ui.RAISED : Ui.SURFACE), row = Ui.row(a), text = Ui.column(a);
+            text.addView(Ui.text(a, d.name, 16, Ui.TEXT));
+            if (!d.note.isEmpty()) text.addView(Ui.text(a, d.note, 14, Ui.DIM));
+            row.addView(text, Ui.share(a, 0));
+            TextView state = Ui.text(a, done ? T.t("Erledigt") : more.planned(title) ? T.t("Geplant") : late ? T.t("Praxis fragen") : now ? T.t("Möglich") : "", 15, now ? Ui.ACCENT : Ui.DIM);
+            state.setPadding(Ui.dp(a, 10), 0, 0, 0);
+            row.addView(state);
+            box.addView(row);
+            for (Appointment t : a.store.appointments) if (t.title.equals(title)) box.addView(more.appointmentRow(t, false), Ui.full(a, 10));
+            box.setOnClickListener(v -> new AlertDialog.Builder(a).setTitle(T.t(d.name))
+                    .setItems(new String[] {done ? T.t("Doch nicht erledigt") : T.t("Als erledigt markieren"), T.t("Termin eintragen")}, (x, i) -> {
+                        if (i == 1) {
+                            more.editAppointment(title, null);
+                            return;
+                        }
+                        if (!a.store.checkups.remove(d.key)) a.store.checkups.add(d.key);
+                        a.changed();
+                    }).show());
+            page.addView(box, Ui.full(a, 6));
+        }
+        page.addView(Ui.button(a, T.t("Quelle: Impfkalender 2026 auf infektionsschutz.de"), false, v -> more.browse(Vaccines.URL)), Ui.full(a, 14));
+    }
+
+    // ---------------------------------------------------------------- Wachstum
+
+    void growth(LinearLayout page) {
+        top(page, T.t("Wachstumskurven"), T.t("Vergleich mit den Kurven der WHO für gesunde Kinder von 0 bis 5 Jahren. Wichtig ist, dass dein Kind ungefähr seiner eigenen Linie folgt, nicht welche es ist. Kurven im gelben Heft können etwas abweichen. Beurteilen kann das nur eure Praxis."));
+        if (needsBirthDay(page)) return;
+        String[] names = new String[Growth.TYPES.length];
+        for (int i = 0; i < names.length; i++) names[i] = Event.NAMES[Growth.TYPES[i]];
+        page.addView(Ui.choice(a, names, kind, i -> {
+            kind = i;
+            a.render();
+        }), Ui.full(a, 16));
+        int type = Growth.TYPES[kind], sex = a.store.sex;
+        page.addView(Ui.button(a, T.t("{0} eintragen", names[kind]), true, v -> a.edit(type)), Ui.full(a, 12));
+        if (sex == 0) {
+            page.addView(Ui.text(a, T.t("Die WHO hat getrennte Kurven. Welche soll gelten?"), 15, Ui.TEXT), Ui.full(a, 20));
+            page.addView(Ui.choice(a, new String[] {T.t("Mädchen"), T.t("Junge")}, -1, i -> {
+                a.store.sex = i + 1;
+                a.changed();
+            }), Ui.full(a, 8));
+            return;
+        }
+        List<double[]> own = new ArrayList<>();
+        List<Event> events = new ArrayList<>();
+        for (Event e : a.store.events) {
+            if (e.type != type) continue;
+            events.add(e);
+            double age = Growth.age(a.store.settings, e.at, a.zone);
+            if (age >= 0 && age <= 60) own.add(new double[] {age, e.value});
+        }
+        page.addView(new GrowthView(a, kind, sex, own, Growth.age(a.store.settings, System.currentTimeMillis(), a.zone)), Ui.full(a, 20));
+        page.addView(Ui.text(a, T.t("{0} nach Alter in Monaten{1}. P50 ist die Mitte: Die Hälfte aller Kinder liegt darunter.", Event.UNITS[type], SleepMath.early(a.store.settings) ? T.t(", bis zwei Jahre korrigiert") : ""), 14, Ui.DIM), Ui.full(a, 6));
+        for (int i = events.size() - 1; i >= 0; i--) {
+            Event e = events.get(i);
+            double p = Growth.percentile(Growth.z(kind, sex, Growth.age(a.store.settings, e.at, a.zone), e.value));
+            LinearLayout row = Ui.row(a);
+            row.setPadding(Ui.dp(a, 16), Ui.dp(a, 13), Ui.dp(a, 16), Ui.dp(a, 13));
+            row.setBackground(Ui.box(a, Ui.SURFACE, Ui.ROUND));
+            row.addView(Ui.text(a, date(e.at).format(DATE) + "  " + Event.number(e.value) + " " + Event.UNITS[type], 16, Ui.TEXT), Ui.share(a, 0));
+            row.addView(Ui.text(a, Double.isNaN(p) ? "" : Growth.describe(p), 15, Ui.DIM));
+            row.setOnClickListener(v -> a.edit(e));
+            page.addView(row, Ui.full(a, i == events.size() - 1 ? 14 : 6));
+        }
+        page.addView(Ui.button(a, T.t("Quelle: WHO Child Growth Standards"), false, v -> more.browse(Growth.URL)), Ui.full(a, 14));
+    }
+
+    private LocalDate date(long t) {
+        return Instant.ofEpochMilli(t).atZone(a.zone).toLocalDate();
+    }
+
+    // ---------------------------------------------------------------- Beikost
+
+    void foods(LinearLayout page) {
+        top(page, T.t("Beikost-Liste"), T.t("Jedes Lebensmittel mit dem ersten Mal und dem letzten Ergebnis. Mehrere auf einmal trennst du beim Eintragen mit Komma."));
+        page.addView(Ui.button(a, T.t("Beikost eintragen"), true, v -> a.edit(Event.FOOD)), Ui.full(a, 14));
+        Map<String, Event> first = new LinkedHashMap<>(), last = new LinkedHashMap<>();
+        Map<String, Integer> count = new LinkedHashMap<>();
+        Map<String, String> names = new LinkedHashMap<>();
+        for (Event e : a.store.events) {
+            if (e.type != Event.FOOD) continue;
+            for (String part : e.text.split("[,\\n]")) {
+                String name = part.trim(), key = name.toLowerCase(Locale.GERMAN);
+                if (name.isEmpty()) continue;
+                names.putIfAbsent(key, name);
+                first.putIfAbsent(key, e);
+                count.merge(key, 1, Integer::sum);
+                Event before = last.get(key);
+                // Eine Reaktion bleibt sichtbar, bis es ausdrücklich gut vertragen wurde.
+                if (before == null || e.value != 0) last.put(key, e);
+            }
+        }
+        if (names.isEmpty()) {
+            page.addView(Ui.text(a, T.t("Hier erscheint, was dein Kind schon probiert hat."), 15, Ui.DIM), Ui.full(a, 16));
+            return;
+        }
+        List<String> keys = new ArrayList<>(names.keySet());
+        java.text.Collator order = java.text.Collator.getInstance(Locale.GERMAN);
+        // Reaktionen zuerst, dann nach dem Alphabet.
+        keys.sort((x, y) -> last.get(x).value == 3 != (last.get(y).value == 3) ? (last.get(x).value == 3 ? -1 : 1) : order.compare(x, y));
+        page.addView(Ui.title(a, names.size() == 1 ? T.t("1 Lebensmittel") : T.t("{0} verschiedene Lebensmittel", names.size())));
+        for (String k : keys) {
+            Event e = last.get(k);
+            int v = (int) e.value;
+            LinearLayout box = box(Ui.SURFACE);
+            box.addView(Ui.text(a, names.get(k), 16, v == 3 ? Ui.ACCENT : Ui.TEXT));
+            box.addView(Ui.text(a, T.t("Zuerst am {0}, {1} Mal{2}", date(first.get(k).at).format(DATE), count.get(k), v > 0 && v < Event.TOLERATED.length ? ", " + (v == 3 ? T.t("Reaktion am {0}", date(e.at).format(DATE)) : Event.TOLERATED[v]) : ""), 14, Ui.DIM));
+            box.setOnClickListener(x -> a.edit(e));
+            page.addView(box, Ui.full(a, 6));
+        }
+        page.addView(Ui.text(a, T.t("Bei Atemnot oder Schwellungen im Gesicht sofort die 112 rufen. Andere Reaktionen bitte in der Praxis ansprechen."), 14, Ui.DIM), Ui.full(a, 12));
+    }
+
+    // ---------------------------------------------------------------- Babysitter
+
+    private List<String> plan() {
+        List<String> out = new ArrayList<>();
+        SleepMath.Forecast f = a.store.forecast();
+        SleepMath.Sleep last = a.store.last();
+        if (last != null) out.add(last.end == 0 ? T.t("Schläft seit {0} Uhr, wach gegen {1} Uhr", Ui.clock(last.start), Ui.clock(f.wakeAt)) : T.t("Wach seit {0} Uhr", Ui.clock(last.end)));
+        for (SleepMath.Step s : f.plan) out.add(T.t("{0} bis {1} Uhr, wach gegen {2} Uhr", (s.night ? T.t("Müde für die Nacht etwa ") : T.t("Müde für ein Schläfchen etwa ")) + Ui.clock(s.from), Ui.clock(s.to), Ui.clock(s.wake)));
+        if (f.plan.isEmpty() && a.store.settings.wish) out.add(T.t("Gewünschte Schlafenszeit {0} Uhr", Ui.clockOf(a.store.settings.bed)));
+        Feeding m = Feeding.of(a.store.events, a.store.settings, System.currentTimeMillis(), a.zone);
+        if (m.last != 0) out.add(T.t("Zuletzt getrunken um {0} Uhr{1}", Ui.clock(m.last), m.next > System.currentTimeMillis() ? T.t(", wieder etwa um {0} Uhr", Ui.clock(m.next)) : ""));
+        Event bottle = Quick.lastBottle(a.store);
+        if (bottle != null) out.add(T.t("Übliche Flasche: {0} ml", Event.number(bottle.value)));
+        Event sick = a.store.sickNow();
+        if (sick != null) out.add(T.t("Gerade krank: {0}", sick.text));
+        for (Alarm x : Alarm.upcoming(a.store.appointments, a.store.events, System.currentTimeMillis(), a.zone)) {
+            if (!x.medicine.isEmpty() && x.at < System.currentTimeMillis() + SleepMath.DAY) out.add(T.t("Medikament {0} wieder um {1} Uhr", x.title, Ui.clock(x.at)));
+        }
+        return out;
+    }
+
+    void sitter(LinearLayout page) {
+        String name = a.store.name.isEmpty() ? T.t("euer Baby") : a.store.name;
+        top(page, T.t("Für den Babysitter"), T.t("Alles Wichtige zu {0}, Stand {1} Uhr.", name, Ui.clock(System.currentTimeMillis())));
+        if (needsBirthDay(page)) return;
+        page.addView(Ui.title(a, T.t("Heute")));
+        LinearLayout box = box(Ui.SURFACE);
+        for (String s : plan()) box.addView(Ui.text(a, s, 17, Ui.TEXT), Ui.full(a, 4));
+        page.addView(box);
+        page.addView(Ui.text(a, T.t("Die Zeiten sind geschätzt. Gähnen und Augenreiben zählen mehr."), 14, Ui.DIM), Ui.full(a, 6));
+        if (!a.store.sitter[3].isEmpty()) {
+            page.addView(Ui.title(a, T.t("Hinweise")));
+            page.addView(Ui.text(a, a.store.sitter[3], 17, Ui.TEXT));
+        }
+        page.addView(Ui.title(a, T.t("Nummern")));
+        number(page, T.t("Notruf"), "112");
+        String[] short_ = {T.t("Eltern"), T.t("Kinderarztpraxis"), T.t("Giftnotruf")};
+        for (int i = 0; i < short_.length; i++) if (!a.store.sitter[i].isEmpty()) number(page, short_[i], a.store.sitter[i]);
+        number(page, T.t("Ärztlicher Bereitschaftsdienst"), "116 117");
+        page.addView(Ui.button(a, T.t("Nummern und Hinweise ändern"), false, v -> editSitter()), Ui.full(a, 14));
+        page.addView(Ui.button(a, T.t("Als Nachricht teilen"), true, v -> {
+            List<String> t = new ArrayList<>();
+            t.add(T.t("Für heute mit {0}:", name));
+            t.addAll(plan());
+            if (!a.store.sitter[3].isEmpty()) t.add(T.t("Hinweise: {0}", a.store.sitter[3]));
+            for (int i = 0; i < short_.length; i++) if (!a.store.sitter[i].isEmpty()) t.add(short_[i] + ": " + a.store.sitter[i]);
+            t.add(T.t("Notruf: 112, ärztlicher Bereitschaftsdienst: 116 117"));
+            a.startActivity(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, String.join("\n", t)), T.t("Plan teilen")));
+        }), Ui.full(a, 8));
+    }
+
+    private void number(LinearLayout page, String name, String number) {
+        LinearLayout row = Ui.row(a);
+        row.setPadding(Ui.dp(a, 16), Ui.dp(a, 15), Ui.dp(a, 16), Ui.dp(a, 15));
+        row.setBackground(Ui.box(a, Ui.SURFACE, Ui.ROUND));
+        row.addView(Ui.text(a, name, 16, Ui.TEXT), Ui.share(a, 0));
+        TextView n = Ui.text(a, number, 17, Ui.ACCENT);
+        n.setGravity(Gravity.END);
+        row.addView(n);
+        row.setContentDescription(T.t("{0} anrufen, {1}", name, number));
+        row.setOnClickListener(v -> more.dial(number.replaceAll("[^0-9+]", "")));
+        page.addView(row, Ui.full(a, 6));
+    }
+
+    private void editSitter() {
+        LinearLayout box = Ui.column(a);
+        int pad = Ui.dp(a, 20);
+        box.setPadding(pad, pad / 2, pad, 0);
+        EditText[] fields = new EditText[SITTER.length];
+        for (int i = 0; i < fields.length; i++) {
+            box.addView(Ui.text(a, SITTER[i], 14, Ui.DIM), Ui.full(a, i == 0 ? 0 : 10));
+            fields[i] = more.field("", a.store.sitter[i]);
+            fields[i].setContentDescription(T.t(SITTER[i]));
+            fields[i].setInputType(i < 3 ? InputType.TYPE_CLASS_PHONE : InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES | InputType.TYPE_TEXT_FLAG_MULTI_LINE);
+            box.addView(fields[i]);
+        }
+        ScrollView s = new ScrollView(a);
+        s.addView(box);
+        new AlertDialog.Builder(a).setTitle(T.t("Für den Babysitter")).setView(s).setNegativeButton(T.t("Abbrechen"), null)
+                .setPositiveButton(T.t("Speichern"), (d, w) -> {
+                    for (int i = 0; i < fields.length; i++) a.store.sitter[i] = fields[i].getText().toString().trim();
+                    a.changed();
+                }).show();
+    }
+
+    // ---------------------------------------------------------------- Zeitumstellung und Reise
+
+    /** Hinweis für heute, solange ein Plan läuft oder die Zeitumstellung in einer Woche ist, sonst null. */
+    String shiftToday() {
+        long today = LocalDate.now(a.zone).toEpochDay();
+        Shift s = a.store.shift;
+        if (s.day != SleepMath.NO_DAY && today <= s.last()) {
+            int o = s.offset(today);
+            return o == 0 ? null : T.t("Heute gegen {0} Uhr ins Bett, statt {1}.", Ui.clockOf(a.store.settings.shifted(o).bed), Ui.clockOf(a.store.settings.bed));
+        }
+        Shift n = Shift.next(System.currentTimeMillis(), a.zone);
+        if (n == null || n.day - today > 6 || n.day <= today || n.day == s.day) return null;
+        return T.t("Am {0} wird die Uhr umgestellt. Tippe für einen Plan in kleinen Schritten.", LocalDate.ofEpochDay(n.day).format(DATE));
+    }
+
+    void shift(LinearLayout page) {
+        top(page, T.t("Zeitumstellung und Reise"), T.t("Die App verschiebt die Bettzeit jeden Tag ein wenig, damit der Wechsel leichter fällt. Aufstehen, Mahlzeiten und Schläfchen wandern am besten mit."));
+        if (needsBirthDay(page)) return;
+        Shift s = a.store.shift;
+        long today = LocalDate.now(a.zone).toEpochDay();
+        if (s.day != SleepMath.NO_DAY && today <= Math.max(s.day, s.last())) {
+            page.addView(Ui.title(a, T.t("Euer Plan")));
+            for (long d = Math.max(today, s.first()); d <= Math.max(s.day, s.last()); d++) {
+                LinearLayout row = Ui.row(a);
+                row.setPadding(Ui.dp(a, 16), Ui.dp(a, 13), Ui.dp(a, 16), Ui.dp(a, 13));
+                row.setBackground(Ui.box(a, d == today ? Ui.RAISED : Ui.SURFACE, Ui.ROUND));
+                row.addView(Ui.text(a, LocalDate.ofEpochDay(d).format(DAY) + (d == s.day ? T.t(", neue Uhrzeit") : ""), 16, Ui.TEXT), Ui.share(a, 0));
+                row.addView(Ui.text(a, T.t("Bettzeit {0}", Ui.clockOf(a.store.settings.shifted(s.offset(d)).bed)), 16, d == today ? Ui.ACCENT : Ui.TEXT));
+                page.addView(row, Ui.full(a, 6));
+            }
+            page.addView(Ui.text(a, T.t("Die Zeiten gelten nach der Uhr am jeweiligen Tag. Solange der Plan läuft, rechnet auch die App damit."), 14, Ui.DIM), Ui.full(a, 8));
+            page.addView(Ui.button(a, T.t("Plan beenden"), false, v -> {
+                s.day = SleepMath.NO_DAY;
+                a.changed();
+            }), Ui.full(a, 12));
+            return;
+        }
+        Shift n = Shift.next(System.currentTimeMillis(), ZoneId.systemDefault());
+        if (n != null) {
+            page.addView(Ui.title(a, T.t("Nächste Zeitumstellung")));
+            page.addView(Ui.text(a, T.t("Am {0}{1}. Der Plan beginnt am {2} mit {3} Minuten am Tag.", LocalDate.ofEpochDay(n.day).format(DATE), n.jump > 0 ? T.t(" wird die Uhr vorgestellt") : T.t(" wird die Uhr zurückgestellt"), LocalDate.ofEpochDay(n.first()).format(DATE), n.step), 15, Ui.TEXT));
+            page.addView(Ui.button(a, T.t("Plan starten"), true, v -> {
+                s.read(n.text());
+                a.changed();
+            }), Ui.full(a, 10));
+        }
+        page.addView(Ui.title(a, T.t("Reise in eine andere Zeitzone")));
+        int[] hours = {1};
+        boolean[] ahead = {true};
+        page.addView(Ui.text(a, T.t("Dort ist es"), 14, Ui.DIM));
+        page.addView(Ui.choice(a, new String[] {T.t("später als hier"), T.t("früher als hier")}, 0, i -> ahead[0] = i == 0), Ui.full(a, 6));
+        page.addView(Ui.text(a, T.t("Um so viele Stunden"), 14, Ui.DIM), Ui.full(a, 10));
+        String[] h = {"1", "2", "3", "5", "6", "8", "9"};
+        page.addView(Ui.choice(a, h, 0, i -> hours[0] = Integer.parseInt(h[i])), Ui.full(a, 6));
+        page.addView(Ui.button(a, T.t("Reisetag wählen"), true, v -> a.pickFuture(day -> {
+            s.day = day;
+            s.jump = hours[0] * (ahead[0] ? 60 : -60);
+            s.step = hours[0] > 3 ? 30 : 15;
+            s.plan(today);
+            a.changed();
+        })), Ui.full(a, 12));
+        page.addView(Ui.text(a, T.t("Bei Reisen von wenigen Tagen ist es oft einfacher, bei der Zeit von zu Hause zu bleiben."), 14, Ui.DIM), Ui.full(a, 8));
+    }
+}

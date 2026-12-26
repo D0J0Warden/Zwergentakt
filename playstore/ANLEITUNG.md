@@ -1,0 +1,51 @@
+# Schlummerzeit bei Google Play
+
+Stand: 26. Dezember 2026. Google ändert die Formulare gelegentlich, im Zweifel gilt der Text in der Play Console.
+
+## Reihenfolge
+
+1. Entwicklerkonto anlegen: https://play.google.com/console/signup (einmalig 25 US-Dollar, Ausweisprüfung). Bei einem privaten Konto zeigt Google auf der Store-Seite Namen, Land und Mailadresse.
+2. „App erstellen“: Name aus `texte.md`, Standardsprache Deutsch, App, kostenlos.
+3. Datenschutzerklärung veröffentlichen (`PRIVACY.md`, `PRIVACY.en.md`), zum Beispiel über GitHub Pages, und die Adresse eintragen. Eine PDF-Datei nimmt Google nicht an.
+4. „App-Inhalte“ mit den Angaben unten ausfüllen.
+5. Geschlossener Test: `Schlummerzeit.aab` hochladen. Neue private Konten brauchen mindestens 12 Tester, die 14 Tage am Stück angemeldet bleiben. Danach „Produktionszugriff“ beantragen.
+
+**Wichtig zum Schlüssel:** Google Play signiert die App selbst. Damit Handys mit der bisherigen APK ohne Neuinstallation wechseln können, beim ersten Hochladen unter „App-Signatur“ den vorhandenen Schlüssel hinterlegen („Eigenen Schlüssel verwenden“) und keinen neuen von Google erzeugen lassen.
+
+## Angaben unter „App-Inhalte“
+
+| Punkt | Angabe |
+|---|---|
+| Werbung | Nein |
+| App-Zugriff | Alle Funktionen ohne Anmeldung nutzbar. Das YouTube-Konto ist freiwillig. |
+| Zielgruppe | Ab 18 Jahren. Die App richtet sich an Eltern, nicht an Kinder. |
+| Einstufung | Fragebogen „Dienstprogramme“: keine Gewalt, keine Inhalte von Nutzern, kein Kauf |
+| Gesundheits-Apps | Schlafverwaltung; Tagebuch zu Krankheit und Medikamenten. Kein Medizinprodukt, keine Diagnose, keine Dosisberechnung. |
+| Finanzen, Nachrichten, Behörden | Nein. Die App gibt Empfehlungen von STIKO und G-BA mit Quellenlink wieder und steht in keiner Verbindung zu Behörden. |
+| Datensicherheit | Der Entwickler erhebt und teilt nichts. Einträge bleiben auf dem Handy. Dateien und Mails gehen nur auf Wunsch des Nutzers hinaus. |
+
+## Begründung der Berechtigungen (englisch, zum Einfügen)
+
+**USE_EXACT_ALARM**
+> Parents set alarms and appointment reminders in the app (doctor's appointments, medicine, waking from long naps). They must ring at the exact time the user chose, like in an alarm clock or calendar app.
+
+**USE_FULL_SCREEN_INTENT**
+> Used only for alarms set by the user. The alarm screen appears over the lock screen so it can be turned off or snoozed.
+
+**FOREGROUND_SERVICE_MEDIA_PLAYBACK**
+> Plays lullabies, noise and the user's own music files with a sleep timer while the screen is off.
+
+**FOREGROUND_SERVICE_SPECIAL_USE**
+> Keeps the camera LED on as a night light until the timer set by the user ends. A visible notification with an "off" button is shown the whole time. No other service type covers this.
+
+Für die Vordergrunddienste verlangt Google je ein kurzes Video: Geräusch mit Timer starten und Bildschirm sperren; LED mit Timer einschalten und über die Benachrichtigung ausschalten.
+
+## Offene Risiken
+
+- `USE_EXACT_ALARM` erlaubt Google nur Apps, bei denen Wecker oder Kalender zum Kern gehören. Lehnt Google das ab, muss die App auf `SCHEDULE_EXACT_ALARM` umgestellt werden. Dann erlaubt jeder Nutzer den genauen Wecker einmal selbst.
+- Impfkalender, Tipps und alle Übersetzungen sollte vor einer öffentlichen Freigabe eine Fachkraft und je Sprache eine Muttersprachlerin oder ein Muttersprachler lesen.
+- Ob in Deutschland ein Impressum nötig ist, hängt davon ab, ob die App geschäftsmäßig angeboten wird. Das bitte vorher klären.
+
+## Bilder
+
+`symbol-512.png`, `titelbild-1024x500.png` und die Bildschirmfotos in `bilder/`.

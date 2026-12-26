@@ -1,0 +1,1 @@
+package android.content; public class Context{public static final int MODE_PRIVATE=0; SharedPreferences p; public Context(SharedPreferences p){this.p=p;} public SharedPreferences getSharedPreferences(String n,int m){return n.equals("schlummerzeit")?p:p.others.computeIfAbsent(n,k->new SharedPreferences());}}

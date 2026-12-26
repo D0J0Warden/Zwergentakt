@@ -1,0 +1,376 @@
+package app.lichtblick.schlummerzeit;
+
+import android.app.AlertDialog;
+import android.content.Intent;
+import android.view.Gravity;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+
+import java.time.LocalDate;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+
+/** Alles unter dem Schlafknopf auf der Seite Heute, dazu das Blättern zu anderen Tagen. */
+final class TodayPage {
+    private static final int DAYS = 7;
+    private static final DateTimeFormatter DATE = T.date("EEEE, d. MMMM");
+
+    private final MainActivity a;
+    /** Tage vor oder nach heute. */
+    private int offset;
+    /** Alle Punkte mit Sternen, alle Hinweise aufgeklappt. */
+    private boolean all, hints;
+
+    /** Ein Punkt der Seite. Ohne button ist es eine Anzeige, die show zeichnet. */
+    private static final class Entry {
+        final String name, text, button;
+        final int type;
+        final Runnable action, show;
+
+        Entry(String name, String text, String button, int type, Runnable action, Runnable show) {
+            this.name = name;
+            this.text = text;
+            this.button = button;
+            this.type = type;
+            this.action = action;
+            this.show = show;
+        }
+    }
+
+    TodayPage(MainActivity a) {
+        this.a = a;
+    }
+
+    void showAll() {
+        all = true;
+    }
+
+    void reset() {
+        offset = 0;
+        all = hints = false;
+    }
+
+    // ---------------------------------------------------------------- Blättern
+
+    /** Die Pfeile über dem Bogen. false: ein anderer Tag ist gewählt und schon fertig gezeichnet. */
+    boolean arrows(LinearLayout page) {
+        ZoneId z = ZoneId.systemDefault();
+        LocalDate today = Stats.today(a.store.sleeps, a.store.settings, System.currentTimeMillis(), z), day = today.plusDays(offset);
+        LinearLayout row = Ui.row(a);
+        row.addView(arrow(-1), new LinearLayout.LayoutParams(Ui.dp(a, 48), Ui.dp(a, 48)));
+        TextView title = Ui.text(a, name(day, today, DATE), 17, Ui.TEXT);
+        title.setGravity(Gravity.CENTER);
+        row.addView(title, Ui.share(a, 0));
+        row.addView(arrow(1), new LinearLayout.LayoutParams(Ui.dp(a, 48), Ui.dp(a, 48)));
+        page.addView(row, Ui.full(a, 10));
+        if (offset == 0) return true;
+        if (offset < 0) past(page, day, z);
+        else ahead(page, day, z);
+        page.addView(Ui.button(a, T.t("Zurück zu jetzt"), true, v -> move(-offset)), Ui.full(a, 16));
+        return false;
+    }
+
+    /** Der laufende Tag today endet erst mit der Nacht. Nach Mitternacht heißt er deshalb nach ihr, sonst wären heute und gestern vertauscht. */
+    static String name(LocalDate day, LocalDate today, DateTimeFormatter format) {
+        LocalDate date = LocalDate.now();
+        if (day.equals(today) && !today.equals(date)) return T.t("Nacht auf {0}", today.plusDays(1).format(T.date("EEEE, d.M.")));
+        long d = day.toEpochDay() - date.toEpochDay();
+        return d == 0 ? T.t("Heute, {0}", Ui.day(day)) : d == -1 ? T.t("Gestern, {0}", Ui.day(day)) : d == 1 ? T.t("Morgen, {0}", Ui.day(day)) : day.format(format);
+    }
+
+    private ImageView arrow(int by) {
+        boolean on = Math.abs(offset + by) <= DAYS;
+        ImageView i = Ui.icon(a, by < 0 ? R.drawable.ic_back : R.drawable.ic_next, by < 0 ? T.t("Ein Tag zurück") : T.t("Ein Tag weiter"), () -> move(by));
+        i.setEnabled(on);
+        i.setAlpha(on ? 1 : 0.25f);
+        return i;
+    }
+
+    private void move(int by) {
+        offset += by;
+        a.render();
+    }
+
+    /** Der Bogen eines Tages beginnt zur vollen Stunde vor dem üblichen Aufstehen. */
+    private ArcView arc(LinearLayout page, LocalDate day, ZoneId z, List<long[]> spans) {
+        int from = a.store.settings.morning / 60 * 60;
+        long start = SleepMath.at(day, from, z);
+        ArcView arc = new ArcView(a);
+        arc.day(start, SleepMath.at(day.plusDays(1), from, z) - start, spans);
+        page.addView(arc, Ui.full(a, 4));
+        return arc;
+    }
+
+    private void past(LinearLayout page, LocalDate day, ZoneId z) {
+        long now = System.currentTimeMillis();
+        SleepMath.Settings s = a.store.settings;
+        List<long[]> spans = new ArrayList<>();
+        List<SleepMath.Sleep> own = new ArrayList<>();
+        for (SleepMath.Sleep x : a.store.sleeps) {
+            spans.add(new long[] {x.start, x.end == 0 ? now : x.end});
+            if (Stats.dayOf(x.start, s, z).equals(day)) own.add(x);
+        }
+        ArcView arc = arc(page, day, z, spans);
+        Stats.Day d = Stats.days(a.store.sleeps, s, now, z, day, 1).get(0);
+        if (own.isEmpty()) arc.show(T.t("Geschlafen"), T.t("Nichts"), T.t("Für diesen Tag ist nichts eingetragen"));
+        else arc.show(T.t("Geschlafen"), Ui.span(d.night + d.naps), naps(d.napCount) + (d.nightParts > 0 ? T.t(", Nacht ab {0}", Ui.clock(d.bed)) : T.t(", keine Nacht eingetragen")));
+        LinearLayout box = box();
+        for (SleepMath.Sleep x : own) {
+            boolean night = SleepMath.isNight(x.start, s, z);
+            LinearLayout row = line(box, night ? T.t("Nachtschlaf") : T.t("Schläfchen"), Ui.span((x.end == 0 ? now : x.end) - x.start), x.end == 0 ? T.t("{0} bis jetzt", Ui.since(x.start)) : Ui.range(x.start, x.end), night);
+            row.setOnClickListener(v -> a.editSleep(x));
+        }
+        if (!own.isEmpty()) {
+            page.addView(box, Ui.full(a, 8));
+            page.addView(Ui.text(a, T.t("Tippe auf eine Zeile, um sie zu ändern."), 14, Ui.DIM), Ui.full(a, 8));
+        }
+        page.addView(Ui.button(a, T.t("Schlaf nachtragen"), false, v -> a.open(MainActivity.CATCH_UP)), Ui.full(a, 12));
+    }
+
+    private void ahead(LinearLayout page, LocalDate day, ZoneId z) {
+        SleepMath.Forecast f = a.store.forecast(day);
+        List<long[]> spans = new ArrayList<>();
+        // Die Nacht davor ragt links in den Bogen hinein.
+        spans.add(new long[] {f.wakeAt - 6 * 60 * SleepMath.MIN, f.wakeAt});
+        long sum = 0, bed = 0;
+        int count = 0;
+        for (SleepMath.Step s : f.plan) {
+            spans.add(new long[] {s.at, s.wake});
+            sum += s.wake - s.at;
+            if (s.night) bed = s.at;
+            else count++;
+        }
+        long ten = 10 * SleepMath.MIN;
+        arc(page, day, z, spans).show(T.t("Berechnet, etwa"), Ui.span(Math.round(sum / (double) ten) * ten), naps(count) + (bed == 0 ? "" : T.t(", Nacht ab etwa {0}", Ui.clock(bed))));
+        LinearLayout box = box();
+        line(box, T.t("Aufwachen"), "", T.t("gegen {0}", Ui.clock(f.wakeAt)), false);
+        plan(box, f);
+        page.addView(box, Ui.full(a, 8));
+        wish(page);
+        page.addView(Ui.text(a, T.t("Gerechnet aus euren letzten zwei Wochen und dem Alter. Je weiter der Tag weg ist, desto ungenauer. Eine Krankheit ist nicht eingerechnet."), 14, Ui.DIM), Ui.full(a, 8));
+    }
+
+    private static String naps(int n) {
+        return n == 0 ? T.t("Kein Schläfchen") : n == 1 ? T.t("1 Schläfchen") : T.t("{0} Schläfchen", n);
+    }
+
+    private LinearLayout box() {
+        LinearLayout box = Ui.column(a);
+        box.setPadding(Ui.dp(a, 16), Ui.dp(a, 6), Ui.dp(a, 16), Ui.dp(a, 6));
+        box.setBackground(Ui.box(a, Ui.SURFACE, Ui.ROUND));
+        return box;
+    }
+
+    private LinearLayout line(LinearLayout box, String name, String below, String time, boolean night) {
+        LinearLayout row = Ui.row(a), text = Ui.column(a);
+        row.setPadding(0, Ui.dp(a, 8), 0, Ui.dp(a, 8));
+        text.addView(Ui.text(a, name, 16, night ? Ui.ACCENT : Ui.TEXT));
+        if (!below.isEmpty()) text.addView(Ui.text(a, below, 14, Ui.DIM));
+        row.addView(text, Ui.share(a, 0));
+        row.addView(Ui.text(a, time, 16, Ui.TEXT));
+        box.addView(row);
+        return row;
+    }
+
+    private void plan(LinearLayout box, SleepMath.Forecast f) {
+        for (SleepMath.Step s : f.plan) {
+            line(box, s.night ? T.t("Nacht") : T.t("Schläfchen"), T.t("Nach {0} Wachzeit, schläft bis etwa {1}", Ui.span(s.awake), Ui.clock(s.wake)), T.t("{0} bis {1}", Ui.clock(s.from), Ui.clock(s.to)), s.night);
+        }
+    }
+
+    /** Der Wunsch steht als Info unter dem Ablauf. */
+    private void wish(LinearLayout page) {
+        SleepMath.Settings s = a.store.settings;
+        String t = (s.wish ? T.t("Gewünschte Schlafenszeit: {0}. ", Ui.clockOf(s.bed)) : "") + (s.night > 0 ? T.t("Nachtschlaf etwa {0}. ", Ui.span(s.night * SleepMath.MIN)) : "");
+        if (!t.isEmpty()) page.addView(Ui.text(a, T.t("{0}Entscheidend bleibt die Wachzeit.", t), 14, Ui.DIM), Ui.full(a, 8));
+    }
+
+    // ---------------------------------------------------------------- Heute
+
+    void draw(LinearLayout page, SleepMath.Forecast f) {
+        Store store = a.store;
+        long now = System.currentTimeMillis();
+        // Was sofort zählt, steht unabhängig von den Sternen hier.
+        String stuck = Sync.blocked(a);
+        if (!stuck.isEmpty()) a.card(T.t("Gemeinsames Profil: Abgleich steht"), stuck, a::family);
+        a.running();
+
+        List<Entry> entries = entries(page, f, now);
+        LinearLayout row = null;
+        for (Entry e : entries) {
+            if (e.button == null || !store.home.contains(e.name) || e.name.equals("Stillen") && store.nurseStart != 0) continue;
+            boolean left = row == null || row.getChildCount() == 2;
+            if (left) {
+                row = Ui.row(a);
+                page.addView(row, Ui.full(a, 8));
+            }
+            TextView b = e.type >= 0 ? a.quickButton(e.button, e.type, e.action) : Ui.button(a, e.button, false, v -> e.action.run());
+            b.setMinHeight(Ui.dp(a, 56));
+            row.addView(b, Ui.share(a, left ? 0 : 8));
+        }
+        for (Entry e : entries) if (e.show != null && store.home.contains(e.name)) e.show.run();
+
+        if (all) {
+            page.addView(Ui.title(a, T.t("Alle Punkte")));
+            page.addView(Ui.text(a, T.t("Ein Stern holt den Punkt auf diese Seite, noch ein Tipp nimmt ihn wieder weg."), 14, Ui.DIM));
+            for (Entry e : entries) {
+                page.addView(Ui.starred(a, e.name, e.text, store.home.contains(e.name), () -> star(e.name), e.action), Ui.full(a, 6));
+            }
+            page.addView(Ui.text(a, T.t("Alle Zeiten sind Richtwerte und kein medizinischer Rat. Gähnen, Augenreiben oder ins Leere schauen zählen mehr als die Uhr."), 14, Ui.DIM), Ui.full(a, 12));
+        }
+        page.addView(Ui.button(a, all ? T.t("Weniger anzeigen") : T.t("Alle Punkte und Sterne"), false, v -> {
+            all = !all;
+            a.render();
+        }), Ui.full(a, 16));
+    }
+
+    private void star(String name) {
+        if (!a.store.home.remove(name)) a.store.home.add(name);
+        a.store.save();
+        a.render();
+    }
+
+    /** Trägt ohne weitere Angaben ein. */
+    private Entry plain(String name, String button, String text, int type) {
+        return new Entry(name, text, button, type, () -> a.logged(Quick.plain(a.store, type)), null);
+    }
+
+    private List<Entry> entries(LinearLayout page, SleepMath.Forecast f, long now) {
+        Store store = a.store;
+        ZoneId z = ZoneId.systemDefault();
+        SleepMath.Sleep last = store.last();
+        List<Entry> l = new ArrayList<>();
+        Event bottle = Quick.lastBottle(store);
+        if (store.simple) {
+            String how = T.t("Ein Tipp genügt, lange drücken für Angaben");
+            l.add(plain("Flasche", "Trinken", how, Event.BOTTLE));
+            l.add(plain("Stillen", "Stillen", how, Event.NURSING));
+            l.add(plain("Windel", "Windel", how, Event.DIAPER));
+            l.add(plain("Essen", "Essen", how, Event.FOOD));
+        } else {
+            l.add(new Entry("Flasche", "Mit einem Tipp so viel wie zuletzt", bottle == null ? "Flasche" : T.t("Flasche {0} ml", Event.number(bottle.value)), Event.BOTTLE, () -> {
+                if (bottle == null) a.diary.edit(Event.BOTTLE, null);
+                else a.logged(Quick.bottle(store));
+            }, null));
+            boolean right = Quick.nextIsRight(store);
+            l.add(new Entry("Stillen", "Stoppuhr für links und rechts", right ? "Stillen rechts" : "Stillen links", Event.NURSING, () -> {
+                if (store.nurseStart == 0) Quick.nurse(store, right, System.currentTimeMillis());
+                store.save();
+                a.render();
+                a.tick.run();
+            }, null));
+            l.add(new Entry("Windel nass", "", "Windel nass", Event.DIAPER, () -> a.logged(Quick.diaper(store, false)), null));
+            l.add(new Entry("Windel voll", "", "Windel voll", Event.DIAPER, () -> a.logged(Quick.diaper(store, true)), null));
+            l.add(new Entry("Essen", "Was es gab und wie es vertragen wurde", "Essen", Event.FOOD, () -> a.diary.edit(Event.FOOD, null), null));
+        }
+        l.add(new Entry("Mehr eintragen", "Krankheit, Brei, Medikament und alles andere", "Mehr eintragen", -1, () -> a.diary.menu(), null));
+        l.add(new Entry("Weinen", "Was bisher geholfen hat", "Baby weint", -1, () -> a.open(MainActivity.CALM), null));
+        l.add(new Entry("Notiz", "Sprachnotiz aufnehmen", "Sprachnotiz", -1, a::speak, null));
+        l.add(new Entry("Scannen", "Code auf Packung oder Milchbeutel", "Scannen", -1, () -> a.scan(a.stock::scanned), null));
+        boolean plays = SoundService.playing != SoundService.NONE;
+        l.add(new Entry("Musik", Synth.NAMES[store.lastSound], plays ? "Musik stoppen" : "Musik", -1, () -> {
+            if (SoundService.playing != SoundService.NONE) SoundService.stop();
+            else a.playSound(store.lastSound);
+        }, null));
+        l.add(new Entry("Licht", "Nachtlicht und LED mit Timer", "Licht", -1, () -> a.startActivity(new Intent(a, LightActivity.class)), null));
+        l.add(new Entry("Nachtmodus", "Fast schwarz, mit bis zu fünf großen Feldern", "Nachtmodus", -1, () -> a.startActivity(new Intent(a, NightActivity.class)), null));
+
+        // Bis zum nächsten Schlaf lässt sich die Stimmung hier antippen; älter geht über das Tagebuch.
+        l.add(new Entry("Stimmung", "Vier Gesichter zum Antippen nach dem Aufwachen", null, -1, () -> star("Stimmung"), () -> {
+            if (last == null || last.end == 0 || now - last.end >= 4 * 60 * SleepMath.MIN) return;
+            page.addView(Ui.title(a, T.t("Stimmung nach dem Aufwachen")));
+            page.addView(Ui.moodRow(a, last.mood, m -> {
+                last.mood = m;
+                store.save();
+                a.render();
+            }));
+        }));
+        l.add(new Entry("Hinweise", "Termine, Impfungen, Einkauf und Neues vom anderen Elternteil", null, -1, () -> star("Hinweise"), () -> hints(page, f, now, z)));
+        Feeding fed = Feeding.of(store.events, store.settings, now, z);
+        String drink = fed.last == 0 ? T.t("Noch nichts eingetragen") : a.feeding(fed, now);
+        String duty = DutyPage.tonight(store, z);
+        l.add(new Entry("Nachtdienst", duty.isEmpty() ? "Planen, wer nachts aufsteht" : duty, null, -1, () -> a.open(MainActivity.DUTY), () -> {
+            if (!duty.isEmpty()) a.card(T.t("Nachtdienst"), T.t("{0}, morgen {1}", duty, store.duty.who(Duty.night(now, z) + 1)), () -> a.open(MainActivity.DUTY));
+        }));
+        l.add(new Entry("Abendritual", Ritual.state(a), null, -1, () -> a.open(MainActivity.RITUAL), () -> {
+            // Nur am Abend, sonst wäre es im Weg.
+            if (!f.plan.isEmpty() && f.plan.get(0).night && f.plan.get(0).from - now < 2 * 60 * SleepMath.MIN) a.card(T.t("Abendritual"), Ritual.state(a), () -> a.open(MainActivity.RITUAL));
+        }));
+        l.add(new Entry("Trinken", drink, null, -1, () -> a.open(MainActivity.DIARY), () -> {
+            if (fed.last != 0) a.card(T.t("Trinken"), drink, () -> a.open(MainActivity.DIARY));
+        }));
+        l.add(new Entry("Ablauf", "Wachzeiten und die nächsten Schlafzeiten", null, -1, () -> star("Ablauf"), () -> {
+            if (f.plan.isEmpty()) return;
+            page.addView(Ui.title(a, store.asleep() ? T.t("Danach voraussichtlich") : T.t("So geht es voraussichtlich weiter")));
+            LinearLayout box = box();
+            plan(box, f);
+            page.addView(box);
+            wish(page);
+        }));
+        String slept = T.t("{0} Schlaf eingetragen", Ui.span(SleepMath.slept(store.sleeps, now - SleepMath.DAY, now, now)));
+        Runnable day = () -> new AlertDialog.Builder(a).setTitle(T.t("Letzte 24 Stunden")).setMessage(slept + ". " + basis(f, last, now, z)).setPositiveButton(T.t("Gut"), null).show();
+        l.add(new Entry("Letzte 24 Stunden", slept, null, -1, day, () -> a.card(T.t("Letzte 24 Stunden"), slept, day)));
+        List<Guide.Tip> fit = new ArrayList<>();
+        for (Guide.Tip t : Guide.TIPS) if (Guide.fits(t, store.settings, now, z)) fit.add(t);
+        if (!fit.isEmpty()) {
+            Guide.Tip t = fit.get((int) (LocalDate.now(z).toEpochDay() % fit.size()));
+            l.add(new Entry("Tipp des Tages", t.title, null, -1, () -> a.open(MainActivity.TIPS), () -> a.card(t.title, t.text, () -> a.open(MainActivity.TIPS))));
+        }
+        return l;
+    }
+
+    /** Womit gerade gerechnet wird. */
+    private String basis(SleepMath.Forecast f, SleepMath.Sleep last, long now, ZoneId z) {
+        Store store = a.store;
+        int[] need = SleepMath.dailySleep(SleepMath.age(store.settings, now, z));
+        String s = T.t("Empfohlen sind {0} bis {1} Stunden, Schläfchen eingerechnet.\n\nÜbliche Wachzeit in diesem Alter: {2} bis {3}. Gerechnet wird mit {4}{5}", need[0], need[1], Ui.span(f.min * SleepMath.MIN), Ui.span(f.max * SleepMath.MIN), Ui.span(f.typical * SleepMath.MIN), f.samples > 0 ? T.t(", angepasst an {0} eigene Wachzeiten.", f.samples) : T.t(". Nach einigen Einträgen passt sich der Wert an dein Baby an."));
+        if (!store.asleep()) return s;
+        return s + "\n\n" + (f.wakeSamples > 0 ? SleepMath.isNight(last.start, store.settings, z) ? T.t("Die Aufwachzeit stammt aus {0} eigenen Morgen.", f.wakeSamples) : T.t("Die Aufwachzeit stammt aus {0} eigenen Schläfchen.", f.wakeSamples)
+                : T.t("Die Aufwachzeit ist noch ein Richtwert. Ab vier eigenen Einträgen rechnet die App mit euren Zeiten."));
+    }
+
+    /** Ein Hinweis steht direkt da, mehrere sind zu einer Karte zusammengefasst. */
+    private void hints(LinearLayout page, SleepMath.Forecast f, long now, ZoneId z) {
+        Store store = a.store;
+        List<String[]> texts = new ArrayList<>();
+        List<Runnable> actions = new ArrayList<>();
+        Event sick = store.sickNow();
+        if (sick != null) hint(texts, actions, T.t("Krank, {0}. Tag", sick.days(now, z)), T.t("{0}Tippe, um etwas zu ergänzen oder wenn es wieder gut ist.", sick.detail().isEmpty() ? "" : sick.detail() + ". "), () -> a.diary.edit(Event.SICK, sick));
+        if (f.wakeBy > 0 && f.wakeAt + f.wakeSpread > f.wakeBy - 15 * SleepMath.MIN) {
+            hint(texts, actions, T.t("Gewünschte Schlafenszeit {0}", Ui.clockOf(store.settings.bed)), T.t("Dafür wäre Aufwachen bis {0} Uhr günstig. Das ist kein Muss: Schläft dein Baby länger, wird es abends einfach später müde.", Ui.clock(f.wakeBy)), () -> a.open(MainActivity.SETTINGS));
+        }
+        List<Sources.Source> fresh = Sources.news(a);
+        if (!fresh.isEmpty()) hint(texts, actions, T.t("Quelle geändert"), T.t("{0}. Tippe für Einzelheiten.", fresh.get(0).name + (fresh.size() == 1 ? "" : T.t(" und {0} weitere", fresh.size() - 1))), () -> a.open(MainActivity.SOURCES));
+        String other = Sync.versions(a);
+        if (!other.isEmpty()) hint(texts, actions, T.t("Verschiedene App-Versionen"), other, a::family);
+        hint(texts, actions, T.t("Neu vom anderen Elternteil"), a.keep.news(), () -> a.open(MainActivity.HANDOVER));
+        hint(texts, actions, T.t("Nächster Termin"), a.more.nextAppointment(), () -> a.open(MainActivity.CHECKUPS));
+        hint(texts, actions, T.t("U-Untersuchung"), a.more.checkupDue(), () -> a.open(MainActivity.CHECKUPS));
+        hint(texts, actions, T.t("Impfungen"), a.care.vaccineDue(), () -> a.open(MainActivity.VACCINES));
+        hint(texts, actions, T.t("Muttermilch"), a.stock.milkDue(), () -> a.stock.show(1));
+        hint(texts, actions, T.t("Einkaufen"), a.stock.shopping(), () -> a.stock.show(2));
+        hint(texts, actions, T.t("Bettzeit verschieben"), a.care.shiftToday(), () -> a.open(MainActivity.SHIFT));
+        int fewer = Insights.fewerNaps(store.sleeps, store.settings, now, z);
+        if (fewer >= 0) hint(texts, actions, T.t("Weniger Schläfchen?"), T.t("Dein Baby kommt an manchen Tagen schon mit {0} aus, an anderen noch nicht. Das passt zum Alter. Lass es wechseln, wie es kommt, und zieh an kurzen Tagen die Bettzeit etwas vor.", fewer == 0 ? T.t("keinem Schläfchen") : fewer == 1 ? T.t("einem Schläfchen") : T.t("{0} Schläfchen", fewer)), () -> a.open(3));
+        if (texts.size() < 2 || hints) {
+            for (int i = 0; i < texts.size(); i++) a.card(texts.get(i)[0], texts.get(i)[1], actions.get(i));
+            return;
+        }
+        List<String> names = new ArrayList<>();
+        for (String[] t : texts) names.add(t[0]);
+        a.card(T.t("{0} Hinweise", texts.size()), String.join(", ", names), () -> {
+            hints = true;
+            a.render();
+        });
+    }
+
+    private static void hint(List<String[]> texts, List<Runnable> actions, String name, String text, Runnable action) {
+        if (text == null) return;
+        texts.add(new String[] {name, text});
+        actions.add(action);
+    }
+}

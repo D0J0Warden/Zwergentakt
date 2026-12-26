@@ -1,0 +1,275 @@
+package app.lichtblick.schlummerzeit;
+
+import android.content.Context;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.net.Uri;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.SystemClock;
+
+import org.json.JSONException;
+
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
+
+/**
+ * Gleicht mit einer Datei ab, die sich mehrere Eltern teilen, etwa in Google Drive. Ohne eigenen Server.
+ * Jedes Kind hat seine eigene Datei. Jedes Handy behält alle Daten. Überschreiben sich zwei Handys, gleicht der nächste Lauf das aus.
+ */
+final class Sync {
+    private static final int FLAGS = Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION;
+    private static final long EVERY = 60_000;
+    private static final Handler MAIN = new Handler(Looper.getMainLooper());
+
+    /** Die sichtbare Oberfläche, damit sie mit demselben Stand weiterarbeitet. */
+    interface Host {
+        /** null, solange gerade ein Dialog offen ist. */
+        Store store();
+
+        void synced(boolean changed);
+    }
+
+    private static final String OFFLINE = "Die gemeinsame Datei ist gerade nicht erreichbar.";
+    private static boolean running;
+    private static long lastRun;
+    private static int lastRevision = -1;
+
+    private Sync() {}
+
+    private static SharedPreferences prefs(Context c, int id) {
+        return c.getSharedPreferences(Children.file("family", id), Context.MODE_PRIVATE);
+    }
+
+    /** Das gewählte Kind. */
+    private static SharedPreferences prefs(Context c) {
+        return prefs(c, Children.active(c));
+    }
+
+    static boolean active(Context c, int id) {
+        return !prefs(c, id).getString("file", "").isEmpty();
+    }
+
+    static boolean active(Context c) {
+        return active(c, Children.active(c));
+    }
+
+    static boolean any(Context c) {
+        for (int id : Children.ids(c)) if (active(c, id)) return true;
+        return false;
+    }
+
+    static String state(Context c) {
+        if (!active(c)) return T.t("Mehrere Eltern tragen in dasselbe Profil ein");
+        String problem = prefs(c).getString("problem", "");
+        if (!problem.isEmpty()) return problem;
+        long last = prefs(c).getLong("last", 0);
+        return last == 0 ? T.t("Eingeschaltet, noch nicht abgeglichen") : T.t("Zuletzt abgeglichen um {0} Uhr", Ui.clock(last));
+    }
+
+    /** Was den Abgleich gerade verhindert, sonst leer. */
+    static String problem(Context c) {
+        return active(c) ? prefs(c).getString("problem", "") : "";
+    }
+
+    /** Dasselbe für die Startseite: Kurz ohne Internet zu sein, ist dort noch keinen Hinweis wert. */
+    static String blocked(Context c) {
+        String p = problem(c);
+        return p.equals(OFFLINE) && System.currentTimeMillis() - prefs(c).getLong("last", 0) < SleepMath.DAY ? "" : p;
+    }
+
+    /** Kennung dieses Handys für die Liste der Versionen, zufällig und ohne Bezug zum Gerät. */
+    private static String self(Context c) {
+        SharedPreferences p = c.getSharedPreferences("phone", Context.MODE_PRIVATE);
+        String id = p.getString("id", "");
+        if (id.isEmpty()) {
+            id = Long.toHexString(new java.security.SecureRandom().nextLong());
+            p.edit().putString("id", id).apply();
+        }
+        return id;
+    }
+
+    private static Phones phones(Context c, int id) {
+        return Phones.load(prefs(c, id).getString("phones", ""));
+    }
+
+    private static android.content.pm.PackageInfo app(Context c) {
+        try {
+            return c.getPackageManager().getPackageInfo(c.getPackageName(), 0);
+        } catch (android.content.pm.PackageManager.NameNotFoundException e) {
+            throw new IllegalStateException(e);
+        }
+    }
+
+    /** Hinweise zu Handys mit anderer Version, leer = keine. */
+    static String versions(Context c) {
+        if (!active(c)) return "";
+        android.content.pm.PackageInfo me = app(c);
+        return String.join("\n", phones(c, Children.active(c)).different(self(c), me.versionCode, me.versionName, System.currentTimeMillis()));
+    }
+
+    static String list(Context c) {
+        return String.join("\n", phones(c, Children.active(c)).list(self(c)));
+    }
+
+    static void start(Context c, Uri file) {
+        c.getContentResolver().takePersistableUriPermission(file, FLAGS);
+        prefs(c).edit().clear().putString("file", file.toString()).apply();
+        SyncJob.plan(c);
+    }
+
+    static void stop(Context c, int id) {
+        String file = prefs(c, id).getString("file", "");
+        if (file.isEmpty()) return;
+        prefs(c, id).edit().clear().apply();
+        SyncJob.plan(c);
+        try {
+            c.getContentResolver().releasePersistableUriPermission(Uri.parse(file), FLAGS);
+        } catch (SecurityException ignored) {
+            // Das Recht war schon entzogen.
+        }
+    }
+
+    /** Nach eigenen Änderungen gleich, sonst einmal in der Minute. */
+    static boolean due(Context c) {
+        return any(c) && (lastRevision != Store.revision || SystemClock.elapsedRealtime() - lastRun > EVERY);
+    }
+
+    /** Auf dem Hauptthread aufrufen. host == null arbeitet mit dem gespeicherten Stand. */
+    static void run(Context context, Host host) {
+        run(context, host, () -> {});
+    }
+
+    /** false, wenn nichts zu tun ist; sonst läuft danach end. */
+    static boolean run(Context context, Host host, Runnable end) {
+        Context c = context.getApplicationContext();
+        if (running || !any(c)) return false;
+        lastRun = SystemClock.elapsedRealtime();
+        lastRevision = Store.revision;
+        java.util.List<Integer> ids = new java.util.ArrayList<>();
+        for (int id : Children.ids(c)) if (active(c, id)) ids.add(id);
+        next(c, ids, host, end);
+        return true;
+    }
+
+    /** Ein Kind nach dem anderen. */
+    private static void next(Context c, java.util.List<Integer> ids, Host host, Runnable end) {
+        running = !ids.isEmpty();
+        if (!running) {
+            end.run();
+            return;
+        }
+        int id = ids.remove(0);
+        // Die Oberfläche zeigt nur das gewählte Kind.
+        Run r = new Run(c, id, id == Children.active(c) ? host : null, () -> next(c, ids, host, end));
+        r.start();
+    }
+
+    /** Abgleich eines Kindes. */
+    private static final class Run {
+        final Context c;
+        final int id;
+        final Host host;
+        final Uri file;
+        final Runnable after;
+
+        Run(Context c, int id, Host host, Runnable after) {
+            this.c = c;
+            this.id = id;
+            this.host = host;
+            this.after = after;
+            file = Uri.parse(prefs(c, id).getString("file", ""));
+        }
+
+        void start() {
+            new Thread(() -> {
+                try {
+                    String text = read(c, file);
+                    MAIN.post(() -> merge(text));
+                } catch (IOException | RuntimeException e) {
+                    MAIN.post(() -> done(OFFLINE, false));
+                }
+            }).start();
+        }
+
+        private boolean current() {
+            return file.toString().equals(prefs(c, id).getString("file", ""));
+        }
+
+        private void merge(String text) {
+            // Inzwischen getrennt oder andere Datei gewählt.
+            if (!current()) {
+                after.run();
+                return;
+            }
+            Store store = host == null ? new Store(c, id) : host.store();
+            // Dialog offen oder inzwischen ein anderes Kind gewählt: beim nächsten Durchgang gleich noch einmal versuchen.
+            if (store == null || store.id != id) {
+                lastRevision = -1;
+                after.run();
+                return;
+            }
+            long now = System.currentTimeMillis();
+            Phones phones = phones(c, id);
+            phones.read(text, now);
+            boolean changed;
+            try {
+                // Eine leere Datei wurde gerade erst angelegt.
+                changed = !text.trim().isEmpty() && store.merge(text);
+            } catch (JSONException e) {
+                prefs(c, id).edit().putString("phones", phones.save()).apply();
+                // Nicht überschreiben: Es könnte eine fremde Datei oder der Stand einer neueren App sein.
+                done("Neuere Version".equals(e.getMessage()) ? T.t("Bitte aktualisiere Schlummerzeit auf diesem Handy.")
+                        : T.t("Die gewählte Datei ist kein gemeinsames Profil."), false);
+                return;
+            }
+            if (changed) {
+                ReminderReceiver.schedule(c, store);
+                SleepWidget.update(c);
+                // Diese Änderung kam aus der Datei und muss nicht gleich wieder hin.
+                lastRevision = Store.revision;
+            }
+            android.content.pm.PackageInfo me = app(c);
+            phones.me(self(c), store.me, me.versionCode, me.versionName, now / SleepMath.DAY * SleepMath.DAY);
+            String out = phones.attach(store.share());
+            if (!out.equals(text)) phones.wrote = now;
+            prefs(c, id).edit().putString("phones", phones.save()).apply();
+            if (out.equals(text)) {
+                done("", changed);
+                return;
+            }
+            new Thread(() -> {
+                String problem = "";
+                try (OutputStream o = c.getContentResolver().openOutputStream(file, "wt")) {
+                    o.write(out.getBytes("UTF-8"));
+                } catch (IOException | RuntimeException e) {
+                    problem = T.t("In die gemeinsame Datei lässt sich nicht schreiben. Braucht dein Konto das Recht zum Bearbeiten?");
+                }
+                String result = problem;
+                MAIN.post(() -> done(result, changed));
+            }).start();
+        }
+
+        private void done(String problem, boolean changed) {
+            if (current()) {
+                SharedPreferences.Editor e = prefs(c, id).edit().putString("problem", problem);
+                if (problem.isEmpty()) e.putLong("last", System.currentTimeMillis());
+                e.apply();
+            }
+            after.run();
+            if (host != null) host.synced(changed);
+        }
+    }
+
+    private static String read(Context c, Uri file) throws IOException {
+        try (InputStream in = c.getContentResolver().openInputStream(file)) {
+            if (in == null) throw new IOException("leer");
+            ByteArrayOutputStream out = new ByteArrayOutputStream();
+            byte[] b = new byte[16384];
+            for (int n; (n = in.read(b)) > 0; ) out.write(b, 0, n);
+            return out.toString("UTF-8");
+        }
+    }
+}

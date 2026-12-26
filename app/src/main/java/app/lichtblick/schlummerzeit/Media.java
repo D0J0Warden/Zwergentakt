@@ -1,0 +1,200 @@
+package app.lichtblick.schlummerzeit;
+
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.ColorSpace;
+import android.graphics.Matrix;
+import android.media.ExifInterface;
+import android.net.Uri;
+
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.util.HashSet;
+import java.util.Set;
+import java.util.zip.ZipEntry;
+import java.util.zip.ZipInputStream;
+import java.util.zip.ZipOutputStream;
+
+/** Fotos und Sprachnotizen. Sie liegen nur auf diesem Handy, je Kind in einem Ordner, benannt nach der Kennung des Eintrags. */
+final class Media {
+    private static final String[] KIND = {"photos", "voice"}, END = {".jpg", ".m4a"};
+    private static final int SIDE = 1600;
+
+    private Media() {}
+
+    private static File folder(Context c, int child, boolean voice) {
+        return new File(c.getFilesDir(), KIND[voice ? 1 : 0] + "/" + child);
+    }
+
+    /** Kennungen können aus einer fremden Datei stammen und dürfen den Ordner nicht verlassen. */
+    private static String clean(String id) {
+        return id.replaceAll("[^A-Za-z0-9-]", "_");
+    }
+
+    private static File file(Context c, int child, String id, boolean voice) {
+        return new File(folder(c, child, voice), clean(id) + END[voice ? 1 : 0]);
+    }
+
+    static File photo(Context c, int child, Item i) {
+        return file(c, child, i.id, false);
+    }
+
+    static File voice(Context c, int child, Item i) {
+        return file(c, child, i.id, true);
+    }
+
+    static boolean has(File f) {
+        return f.length() > 0;
+    }
+
+    /** Verschiebt eine fertige Aufnahme zum gespeicherten Eintrag. */
+    static boolean keep(File from, File to) {
+        to.getParentFile().mkdirs();
+        return from.renameTo(to);
+    }
+
+    /** Platz für Dateien, die andere Apps kurz lesen oder schreiben dürfen. */
+    static File shared(Context c, String name) {
+        File d = new File(c.getCacheDir(), "shared");
+        d.mkdirs();
+        return new File(d, name);
+    }
+
+    static File temp(Context c, String end) throws IOException {
+        return File.createTempFile("neu", end, c.getCacheDir());
+    }
+
+    /** Höchstens so groß wie nötig geladen. */
+    static Bitmap load(File f, int side) {
+        BitmapFactory.Options o = new BitmapFactory.Options();
+        o.inJustDecodeBounds = true;
+        BitmapFactory.decodeFile(f.getPath(), o);
+        o.inSampleSize = sample(o, side);
+        o.inJustDecodeBounds = false;
+        return BitmapFactory.decodeFile(f.getPath(), o);
+    }
+
+    private static int sample(BitmapFactory.Options o, int side) {
+        int n = 1;
+        while (Math.max(o.outWidth, o.outHeight) / (n * 2) >= side) n *= 2;
+        return n;
+    }
+
+    /** Liest ein Foto richtig gedreht und verkleinert, ohne Ort und andere Zusatzdaten. */
+    static Bitmap read(Context c, Uri u, int side) throws IOException {
+        BitmapFactory.Options o = new BitmapFactory.Options();
+        o.inJustDecodeBounds = true;
+        try (InputStream in = open(c, u)) {
+            BitmapFactory.decodeStream(in, null, o);
+        }
+        o.inSampleSize = sample(o, side);
+        o.inJustDecodeBounds = false;
+        o.inPreferredColorSpace = ColorSpace.get(ColorSpace.Named.SRGB);
+        Bitmap b;
+        try (InputStream in = open(c, u)) {
+            b = BitmapFactory.decodeStream(in, null, o);
+        }
+        if (b == null) throw new IOException("Kein Bild");
+        int turn = 0;
+        try (InputStream in = open(c, u)) {
+            int x = new ExifInterface(in).getAttributeInt(ExifInterface.TAG_ORIENTATION, 1);
+            turn = x == 6 ? 90 : x == 3 ? 180 : x == 8 ? 270 : 0;
+        } catch (IOException ignored) {
+            // Nicht jedes Format hat diese Angabe.
+        }
+        float scale = Math.min(1, side / (float) Math.max(b.getWidth(), b.getHeight()));
+        if (turn == 0 && scale == 1) return b;
+        Matrix m = new Matrix();
+        m.postScale(scale, scale);
+        m.postRotate(turn);
+        return Bitmap.createBitmap(b, 0, 0, b.getWidth(), b.getHeight(), m, true);
+    }
+
+    private static InputStream open(Context c, Uri u) throws IOException {
+        InputStream in = c.getContentResolver().openInputStream(u);
+        if (in == null) throw new IOException("Kein Bild");
+        return in;
+    }
+
+    /** Verkleinerte Kopie im eigenen Speicher. */
+    static File copy(Context c, Uri u) throws IOException {
+        Bitmap b = read(c, u, SIDE);
+        File f = temp(c, ".jpg");
+        try (OutputStream out = new FileOutputStream(f)) {
+            b.compress(Bitmap.CompressFormat.JPEG, 85, out);
+        }
+        return f;
+    }
+
+    /** Räumt auf, was zu gelöschten Einträgen gehörte. */
+    static void tidy(Context c, Store s) {
+        Set<String> gone = new HashSet<>();
+        for (String id : s.removed()) gone.add(clean(id));
+        for (int k = 0; k < 2; k++) {
+            File[] all = folder(c, s.id, k == 1).listFiles();
+            if (all != null) for (File f : all) if (gone.contains(f.getName().replaceAll("\\.[a-z0-9]+$", ""))) f.delete();
+        }
+        File[] old = c.getCacheDir().listFiles((d, name) -> name.startsWith("neu"));
+        if (old != null) for (File f : old) if (f.lastModified() < System.currentTimeMillis() - SleepMath.DAY) f.delete();
+    }
+
+    static void forget(Context c, int child) {
+        for (int k = 0; k < 2; k++) {
+            File d = folder(c, child, k == 1);
+            File[] all = d.listFiles();
+            if (all != null) for (File f : all) f.delete();
+            d.delete();
+        }
+    }
+
+    // ---------------------------------------------------------------- Sicherung als ZIP
+
+    static int export(Context c, OutputStream target) throws IOException {
+        int n = 0;
+        try (ZipOutputStream out = new ZipOutputStream(target)) {
+            for (int id : Children.ids(c)) {
+                for (int k = 0; k < 2; k++) {
+                    File[] all = folder(c, id, k == 1).listFiles();
+                    if (all == null) continue;
+                    for (File f : all) {
+                        out.putNextEntry(new ZipEntry(KIND[k] + "/" + id + "/" + f.getName()));
+                        try (InputStream in = new FileInputStream(f)) {
+                            pipe(in, out);
+                        }
+                        out.closeEntry();
+                        n++;
+                    }
+                }
+            }
+        }
+        return n;
+    }
+
+    static int restore(Context c, InputStream source) throws IOException {
+        int n = 0;
+        try (ZipInputStream in = new ZipInputStream(source)) {
+            for (ZipEntry e; (e = in.getNextEntry()) != null; ) {
+                // Nur Namen, die wir selbst vergeben, sonst könnte eine Datei woanders landen.
+                if (!e.getName().matches("(photos/\\d{1,4}/[A-Za-z0-9_-]+\\.jpg|voice/\\d{1,4}/[A-Za-z0-9_-]+\\.m4a)")) continue;
+                File f = new File(c.getFilesDir(), e.getName());
+                f.getParentFile().mkdirs();
+                File part = temp(c, ".zip");
+                try (OutputStream out = new FileOutputStream(part)) {
+                    pipe(in, out);
+                }
+                if (part.renameTo(f)) n++;
+            }
+        }
+        return n;
+    }
+
+    private static void pipe(InputStream in, OutputStream out) throws IOException {
+        byte[] b = new byte[16384];
+        for (int n; (n = in.read(b)) > 0; ) out.write(b, 0, n);
+    }
+}

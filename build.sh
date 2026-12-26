@@ -1,0 +1,34 @@
+#!/bin/bash
+# Baut die APK direkt mit dem Android SDK (platforms;android-36, build-tools;36.0.0) und JDK 17+.
+# ANDROID_HOME: Pfad zum SDK. KEYSTORE/KEYSTORE_PASS: Signaturschlüssel.
+set -euo pipefail
+cd "$(dirname "$0")"
+: "${ANDROID_HOME:?}" "${KEYSTORE:?}" "${KEYSTORE_PASS:?}"
+export KEYSTORE_PASS
+ANDROID_JAR=$ANDROID_HOME/platforms/android-36/android.jar
+PATH=$ANDROID_HOME/build-tools/36.0.0:$PATH
+M=app/src/main
+CODE=18 NAME=1.17
+rm -rf build && mkdir -p build/{gen,classes,dex}
+aapt2 compile --dir $M/res -o build/res.zip
+aapt2 link -I "$ANDROID_JAR" --manifest $M/AndroidManifest.xml -A $M/assets --java build/gen \
+  --min-sdk-version 26 --target-sdk-version 36 --version-code $CODE --version-name $NAME \
+  -o build/base.apk build/res.zip
+javac --release 8 -Xlint:-options -cp "$ANDROID_JAR:$(ls libs/*.jar)" -d build/classes $(find $M/java build/gen -name '*.java')
+d8 --release --min-api 26 --lib "$ANDROID_JAR" --output build/dex $(find build/classes -name '*.class') libs/*.jar
+(cd build/dex && zip -q ../base.apk classes.dex)
+zipalign -f -p 4 build/base.apk build/aligned.apk
+apksigner sign --ks "$KEYSTORE" --ks-pass env:KEYSTORE_PASS --min-sdk-version 26 --out build/Schlummerzeit.apk build/aligned.apk
+apksigner verify --min-sdk-version 26 build/Schlummerzeit.apk
+
+# Bundle für Google Play, nur wenn BUNDLETOOL auf bundletool.jar zeigt (https://github.com/google/bundletool).
+[ -n "${BUNDLETOOL:-}" ] || exit 0
+aapt2 link --proto-format -I "$ANDROID_JAR" --manifest $M/AndroidManifest.xml -A $M/assets \
+  --min-sdk-version 26 --target-sdk-version 36 --version-code $CODE --version-name $NAME \
+  -o build/proto.apk build/res.zip
+mkdir -p build/module && (cd build/module && unzip -q ../proto.apk && mkdir -p manifest dex && mv AndroidManifest.xml manifest/ && cp ../dex/classes.dex dex/ && zip -qr ../module.zip .)
+# Alle Sprachen bleiben im Paket, damit die Sprache in der App umstellbar ist.
+echo '{"optimizations":{"splitsConfig":{"splitDimension":[{"value":"LANGUAGE","negate":true}]}}}' > build/bundle.json
+java -jar "$BUNDLETOOL" build-bundle --modules=build/module.zip --config=build/bundle.json --output=build/Schlummerzeit.aab
+jarsigner -keystore "$KEYSTORE" -storepass:env KEYSTORE_PASS -sigalg SHA256withRSA -digestalg SHA-256 build/Schlummerzeit.aab "$(keytool -list -keystore "$KEYSTORE" -storepass:env KEYSTORE_PASS 2>/dev/null | grep -m1 PrivateKeyEntry | cut -d, -f1)" > /dev/null
+java -jar "$BUNDLETOOL" validate --bundle=build/Schlummerzeit.aab > /dev/null

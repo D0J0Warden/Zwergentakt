@@ -1,1 +1,66 @@
 # Schlummerzeit
+
+Android-App ab Android 8, ohne Werbung der App selbst.
+
+- **Schlaf**: Einschlafen und Aufwachen antippen, die App schätzt das nächste Schlaffenster und die Bettzeit. Grundlage sind Wachzeiten nach Alter ([Cleveland Clinic](https://health.clevelandclinic.org/wake-windows-by-age), ab 12 Monaten fortgeschrieben), angepasst an eigene Einträge. Erinnerung vor dem Fenster.
+- **Aufwachzeit**: geschätzt aus eigenen Schläfchen zur gleichen Tageszeit und den letzten Morgen (Median, 14 Tage), mit üblicher Abweichung. Ab vier Einträgen, vorher ein Richtwert.
+- **Vorrat** (`Stock`, `Pantry`, `StockPage`): Inventar mit Bestand, Tagesverbrauch und Reichweite, Muttermilch mit Haltbarkeit nach der Nationalen Stillkommission, Einkaufsliste, Bar- und QR-Codes, druckbare Etiketten.
+- **Festhalten** (`KeepPage`, `Media`, `Voice`): Übergabe, Wochenrückblick, Zahnkalender, Album, Sprachnotizen. Fotos und Aufnahmen bleiben auf dem Handy.
+- **Nachtmodus** mit bis zu fünf frei gewählten und angeordneten Feldern, Hinweis bei zu langen Schläfchen und auf Wunsch ein leises Geräusch kurz vor dem erwarteten Aufwachen.
+- **Musik**: YouTube-Videos und Playlists im offiziellen eingebetteten Player mit Timer, zehn selbst erzeugte Geräusche und Spieluhren ohne Internet, Timer für andere Apps.
+- **YouTube-Konto** (optional): liest eigene Playlists über die YouTube Data API, mit eigener OAuth-Client-ID vom Typ „TV und Geräte mit begrenzter Eingabe“.
+- **Kreativ-Tonie**: speichert Geräusche als M4A zum Hochladen in der mytonies-App. Eine offizielle Tonie-Schnittstelle für fremde Apps wurde nicht gefunden.
+- **Eigene Musik**: Musikdateien vom Handy, laufen mit Timer auch bei dunklem Bildschirm.
+- **NFC-Sticker**: beschreibt leere Sticker mit `schlummerzeit://tag/<id>`. Auflegen startet Musik, Schlaf oder Licht auf dem Handy, nochmal auflegen beendet es. Die Toniebox selbst erkennt ein Handy nicht als Figur.
+- **Tagebuch**: Mahlzeiten, Windeln, Krankheit, Temperatur, Medikamente, Notizen. An Kranktagen werden Wachzeiten mit 0,85 gerechnet (eigene Schätzung) und nicht zum Lernen benutzt.
+- **Stimmung**: nach dem Aufwachen eines von vier Emojis antippen, ausgewertet in der Statistik.
+- **Gemeinsames Profil**: mehrere Handys gleichen Schlaf, Tagebuch, Termine und Angaben zum Kind über eine geteilte Datei ab (zum Beispiel in Google Drive). Die neuere Änderung gewinnt, überlappender Schlaf wird zusammengefasst. Kein eigener Server.
+- **Einträge mit einem Tipp**: Auf Wunsch ganz ohne Angaben (Trinken, Stillen, Windel, Essen). Sonst Flasche mit der letzten Menge, Stilluhr für links und rechts, Windeln, jeweils mit Rückgängig. Flasche und Windeln auch über Widget und NFC-Sticker.
+- **Trinken**: Menge am Tag, üblicher Abstand (Median der letzten sieben Tage, Tag und Nacht getrennt) und voraussichtlich nächste Mahlzeit.
+- **Termine**: für U-Untersuchungen und Eigenes, mit Notiz, Wiederholung, Absage, Benachrichtigung oder Wecker. Die U-Untersuchungen zeigen Zeitraum und Toleranz nach § 2 der [Kinder-Richtlinie](https://www.g-ba.de/downloads/62-492-4251/Kinder-RL_2026-06-18_iK-2026-08-20.pdf).
+- **Medikamente**: Erinnerung im selbst eingetragenen Abstand, mit „Gegeben“ wieder eintragen. Dosen berechnet die App nicht.
+- **Bericht**: PDF für die Kinderarztpraxis über 7, 14 oder 30 Tage.
+- **Errechneter Termin**: bei mehr als drei Wochen zu früh geborenen Kindern zählt für Schlaf, Tipps und Fieber bis zum zweiten Geburtstag das korrigierte Alter ([AAP](https://www.healthychildren.org/English/ages-stages/baby/preemie/Pages/Corrected-Age-For-Preemies.aspx)).
+- **Heute nach Wunsch**: Unter Bogen und Schlafknopf steht nur, was einen Stern hat. Im Menü Mehr stehen Favoriten ebenso oben.
+- **Gewünschte Schlafenszeit**: freiwillig. Gerechnet wird mit der Wachzeit, der Wunsch verschiebt das Ergebnis höchstens um 20 Minuten.
+- **Timer für YouTube und YouTube Music**: startet den Timer, öffnet die App und pausiert die Musik danach. Geht auch für andere Musik-Apps.
+- **Krankheit in einem Formular**: Tage, Symptome, höchste Temperatur und Maßnahmen zum Antippen.
+- **Abgleich im Hintergrund**: etwa alle 15 Minuten, dazu ein Hinweis, wenn ein anderes Handy eine andere Version hat.
+- **Quellen**: prüft wöchentlich, ob sich Impfkalender, Richtlinie und Tipps geändert haben, und weist darauf hin. Inhalte ändert die App nie ungeprüft. Nach jedem Vergleich `Sources.CHECKED` setzen.
+- **Rückmeldung**: freiwillige Statistik als Mail-Entwurf, ohne Namen, Notizen und Gesundheitsdaten.
+- **Reiter Orga**: Termine, Impfungen, Zähne, Inventar, Musik, Nachtdienst und mehr.
+- **Menü Mehr**: Suche, Favoriten und zugeklappte Gruppen. **Einstellungen** stehen auf einer Seite und gelten sofort.
+- **Ohne die App zu öffnen**: Kachel in den Schnelleinstellungen, Kurzbefehle am App-Symbol, auf Wunsch der laufende Schlaf auf dem Sperrbildschirm.
+- **Baby weint**: zeigt Wachzeit, letzte Mahlzeit und Windel, merkt sich, was geholfen hat. Gespeichert als Notiz mit Kennung, damit ältere Versionen es lesen.
+- **Nachtdienst**: abwechselnd oder nach Wochentag, einzelne Nächte tauschbar, Teil des gemeinsamen Profils.
+- **Leicht- und Tiefschlaf**: Schätzung nach Alter und Schlafdauer (`Phases`), keine Messung, in den Einstellungen abschaltbar. Zykluslänge und Anteile: Louis u. a. 1997 (https://pubmed.ncbi.nlm.nih.gov/9381053/), unter 3 Monaten Grigg-Damberger 2016 (https://pmc.ncbi.nlm.nih.gov/articles/PMC4773630), ab 2 Jahren Lopp u. a. 2017 (https://pmc.ncbi.nlm.nih.gov/articles/PMC5584621). Der Beginn des Tiefschlafs im Zyklus ist eine eigene Annahme.
+- **Schlaf über Mitternacht**: Ein Tag endet mit der Nacht, nicht um 0 Uhr (`Stats.today`). Zeiten über Mitternacht stehen mit Datum.
+- **Sprachen** (`T`, `App`, `assets/lang`): Deutsch, Englisch, Französisch, Spanisch, Polnisch und Tschechisch, umstellbar in den Einstellungen. Der deutsche Text im Quelltext ist der Schlüssel. Gespeichert wird immer Deutsch, damit sich Handys mit verschiedenen Sprachen ein Profil teilen können. Die Übersetzungen sind maschinell entstanden und nicht von Muttersprachlern geprüft.
+- **Schriftgröße**: normal, groß oder sehr groß.
+- **Abendritual**: eigene Schritte zum Abhaken, abends auf „Heute“ (mit Stern).
+- **Nachtschlaf**: freiwillige Dauer, bestimmt zur Hälfte das errechnete Aufwachen am Morgen.
+- **Tage durchblättern**: Pfeile über dem Bogen zeigen sieben vergangene und sieben berechnete kommende Tage.
+- **Mehrere Kinder**: jedes mit eigenen Einträgen, Erinnerungen und eigener gemeinsamer Datei. Musik, Timer und Sticker gelten für das ganze Handy.
+- **Impfkalender**: STIKO 2026 ([Quelle](https://shop.bioeg.de/pdf/11128029.pdf)), zum Abhaken und mit Terminen.
+- **Wachstum**: Gewicht, Größe und Kopfumfang mit Perzentilen nach den WHO Child Growth Standards (LMS-Werte, 0 bis 60 Monate).
+- **Was beim Schlafen hilft**: vergleicht ab 14 Nächten Wachzeit, Bettzeit, Tagschlaf und Musik mit dem längsten Schlaf am Stück. Gezeigt werden nur deutliche Unterschiede.
+- **Zeitumstellung und Reise**: verschiebt die Bettzeit in Schritten von 15 oder 30 Minuten.
+- **Beikost-Liste** und **Babysitter-Ansicht** zum Teilen.
+- **YouTube im Hintergrund**: Der eingebettete Player darf laut [Richtlinie III.I.9](https://developers.google.com/youtube/terms/developer-policies) nicht im Hintergrund spielen. Lieder lassen sich deshalb wahlweise in der YouTube-App öffnen, die das mit Premium kann, mit Timer.
+- **Statistik**: 7, 14 oder 30 Tage mit Durchschnitten, Woche auf einen Blick, mehrere Tage nachtragen.
+- **Mehr**: Nachtlicht und LED mit Timer, Widget, Tipps mit Quellen, U-Untersuchungen, CSV-Export, Sicherung, tägliche automatische Sicherung in einen Ordner.
+
+Schlafdaten bleiben auf dem Handy, außer man exportiert oder teilt sie selbst.
+
+Bauen: `ANDROID_HOME=… KEYSTORE=… KEYSTORE_PASS=… ./build.sh`. Mit `BUNDLETOOL=…/bundletool.jar` entsteht zusätzlich das Bundle für Google Play, siehe `playstore/ANLEITUNG.md`. Für ein Update `CODE` in `build.sh` erhöhen und denselben Schlüssel verwenden.
+Rechentests: `test/V.java`, `S.java`, `Y.java`, `D.java`, `M.java`, `N.java`, `G.java`, `W.java`, `K.java`, `A.java`, `I.java`, `H.java`, `Q.java` und `L.java` (Sprachen) (org.json nötig), zusammen mit SleepMath, Synth, Stats, YouTube und YouTubeApi übersetzen.
+
+## Fremde Software
+
+`libs/core-3.6.0.jar` ist ZXing (https://github.com/zxing/zxing), Apache License 2.0. Es liest und erzeugt die Codes auf dem Handy.
+
+## Lizenz
+
+GNU General Public License, Version 3 oder neuer (`GPL-3.0-or-later`), siehe [LICENSE](LICENSE). Fremde Bestandteile stehen in [NOTICE.md](NOTICE.md), der Datenschutz in [PRIVACY.md](PRIVACY.md).
+
+Die App ist kein Medizinprodukt und ersetzt keine ärztliche Beratung.
