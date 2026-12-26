@@ -105,6 +105,7 @@ final class Reminders {
             a.open = MainActivity.STOCK;
             l.add(a);
         }
+        l.addAll(Life.alarms(s.things, t, z));
         if (!s.hasBirthDay) return l;
         if (s.wakeHint > 0 && s.asleep()) {
             long by = s.forecast().wakeBy;

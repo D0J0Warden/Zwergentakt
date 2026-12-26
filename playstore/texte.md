@@ -14,6 +14,7 @@ Wann wird dein Baby wieder müde? Zwergentakt rechnet mit dem Alter und euren ei
 - Termine mit Erinnerung oder Wecker, U-Untersuchungen und Impfkalender für Deutschland
 - Gemeinsames Profil für mehrere Handys über eine Datei, die ihr selbst teilt
 - Inventar für Windeln und Muttermilch, Wachstumskurven, Album und Nachtmodus
+- Für größere Kinder: Töpfchen, Bildkarten, Kita, Stundenplan, Aufgaben mit Sternen, Taschengeld und Medienzeit
 
 Keine Werbung, kein Konto, freie Software (GPL 3). Eure Daten bleiben auf dem Handy, außer ihr teilt sie selbst.
 
@@ -31,6 +32,7 @@ When will your baby be tired again? Zwergentakt uses the age and your own entrie
 - Appointments with reminder or alarm; German check-ups and vaccination schedule
 - Shared profile for several phones through a file you share yourselves
 - Inventory for nappies and breast milk, growth charts, album and night mode
+- For older children: potty, picture cards, nursery, timetable, chores with stars, pocket money and screen time
 
 No ads, no account, free software (GPL 3). Your data stays on the phone unless you share it.
 
@@ -48,6 +50,7 @@ Quand ton bébé sera-t-il de nouveau fatigué ? Zwergentakt utilise l’âge et
 - Rendez-vous avec rappel ou alarme ; examens et calendrier vaccinal allemands
 - Profil partagé entre plusieurs téléphones par un fichier que vous partagez
 - Inventaire, courbes de croissance, album et mode nuit
+- Pour les plus grands : pot, cartes en images, crèche, emploi du temps, tâches avec étoiles, argent de poche et temps d’écran
 
 Sans publicité, sans compte, logiciel libre (GPL 3). Les données restent sur le téléphone, sauf si tu les partages.
 
@@ -65,6 +68,7 @@ Kurz: Calcula el sueño del bebé, diario y sonidos. Sin anuncios ni cuenta.
 - Citas con recordatorio o alarma; revisiones y calendario de vacunas de Alemania
 - Perfil compartido entre varios móviles mediante un archivo que compartís
 - Inventario, curvas de crecimiento, álbum y modo noche
+- Para niños mayores: orinal, tarjetas con dibujos, guardería, horario, tareas con estrellas, paga y tiempo de pantalla
 
 Sin anuncios, sin cuenta, software libre (GPL 3). Los datos se quedan en el móvil salvo que los compartas.
 
@@ -82,6 +86,7 @@ Kiedy dziecko znów będzie zmęczone? Zwergentakt liczy z wieku i własnych wpi
 - Terminy z przypomnieniem lub budzikiem; niemieckie badania i kalendarz szczepień
 - Wspólny profil na kilku telefonach przez plik, który sami udostępniacie
 - Inwentarz, siatki centylowe, album i tryb nocny
+- Dla starszych dzieci: nocnik, karty obrazkowe, żłobek, plan lekcji, zadania z gwiazdkami, kieszonkowe i czas przed ekranem
 
 Bez reklam, bez konta, wolne oprogramowanie (GPL 3). Dane zostają na telefonie, chyba że je udostępnisz.
 
@@ -99,6 +104,7 @@ Kdy bude miminko zase unavené? Zwergentakt počítá s věkem a vlastními záz
 - Termíny s připomenutím nebo budíkem; německé prohlídky a očkovací kalendář
 - Společný profil pro více telefonů přes soubor, který si sami sdílíte
 - Inventář, růstové grafy, album a noční režim
+- Pro větší děti: nočník, obrázkové karty, jesle, rozvrh, úkoly s hvězdičkami, kapesné a čas u obrazovky
 
 Bez reklam, bez účtu, svobodný software (GPL 3). Data zůstávají v telefonu, pokud je sami nesdílíte.
 

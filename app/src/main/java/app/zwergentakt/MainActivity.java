@@ -47,7 +47,8 @@ public class MainActivity extends Activity {
     static final int MUSIC_PAGE = 1, DIARY = 2, MORE = 4, ORGA = 5;
     /** Unterseiten von Tagebuch und Mehr, ab RITUAL von Heute. */
     static final int CATCH_UP = 10, TIPS = 11, CHECKUPS = 12, VACCINES = 13, GROWTH = 14, FOODS = 15, SITTER = 16, SHIFT = 17,
-            STOCK = 18, TEETH = 19, ALBUM = 20, HANDOVER = 21, WEEK = 22, SOURCES = 23, SETTINGS = 24, RITUAL = 25, CALM = 26, DUTY = 27;
+            STOCK = 18, TEETH = 19, ALBUM = 20, HANDOVER = 21, WEEK = 22, SOURCES = 23, SETTINGS = 24, RITUAL = 25, CALM = 26, DUTY = 27,
+            HABITS = 28, PUMP = 29, POTTY = 30, CARDS = 31, WORDS = 32, DAYCARE = 33, SCHOOL = 34, TASKS = 35, CHORES = 36, MONEY = 37, MEDIA = 38, EMERGENCY = 39, SAND = 40, START = 41;
     /** Angabe im Intent: Diese Seite öffnen. */
     static final String OPEN = "open", CHILD = "child";
     private static final int SAVE_BACKUP = 10, OPEN_BACKUP = 11, SAVE_CSV = 12, FOLDER = 13, MUSIC = 14;
@@ -69,6 +70,8 @@ public class MainActivity extends Activity {
     CarePage care;
     StockPage stock;
     KeepPage keep;
+    LifePage life;
+    StartPage start;
     /** Der Hinweis zum Abgleich, wie er gerade auf der Seite steht. */
     private String stuck = "";
     final SourcesPage sources = new SourcesPage(this);
@@ -139,6 +142,9 @@ public class MainActivity extends Activity {
         care = new CarePage(this);
         stock = new StockPage(this);
         keep = new KeepPage(this);
+        life = new LifePage(this);
+        start = new StartPage(this);
+        if (state == null && StartPage.wanted(this, store)) tab = START;
         if (state != null) {
             tab = state.getInt("tab");
             from = state.getInt("from");
@@ -271,8 +277,12 @@ public class MainActivity extends Activity {
         else if (tab == RITUAL) new Ritual(this).draw(page);
         else if (tab == CALM) new CalmPage(this).draw(page);
         else if (tab == DUTY) new DutyPage(this).draw(page);
+        else if (tab == START) start.draw(page);
+        else if (tab >= HABITS) life.draw(page, tab);
         else catchUp.draw(page);
         tabs.removeAllViews();
+        // In der Einführung lenkt nichts ab.
+        tabs.setVisibility(tab == START ? android.view.View.GONE : android.view.View.VISIBLE);
         addTab(0, T.t("Heute"), R.drawable.ic_day);
         addTab(DIARY, T.t("Tagebuch"), R.drawable.ic_book);
         addTab(ORGA, T.t("Orga"), R.drawable.ic_plan);
@@ -310,12 +320,16 @@ public class MainActivity extends Activity {
         int color = on ? Ui.ACCENT : Ui.DIM;
         LinearLayout l = Ui.column(this);
         l.setGravity(Gravity.CENTER);
-        l.setPadding(0, Ui.dp(this, 10), 0, Ui.dp(this, 10));
+        l.setPadding(0, Ui.dp(this, 8), 0, Ui.dp(this, 8));
         l.setBackground(Ui.box(this, Ui.SURFACE, 0));
         ImageView i = new ImageView(this);
         i.setImageResource(icon);
         i.setImageTintList(ColorStateList.valueOf(color));
-        l.addView(i, new LinearLayout.LayoutParams(Ui.dp(this, 24), Ui.dp(this, 24)));
+        // Der gewählte Reiter liegt auf einer hellen Pille.
+        if (on) i.setBackground(Ui.box(this, Ui.RAISED, 16));
+        i.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        i.setPadding(0, Ui.dp(this, 4), 0, Ui.dp(this, 4));
+        l.addView(i, new LinearLayout.LayoutParams(Ui.dp(this, 56), Ui.dp(this, 32)));
         TextView label = Ui.text(this, name, 13, color);
         label.setGravity(Gravity.CENTER);
         label.setMaxLines(1);
@@ -390,6 +404,14 @@ public class MainActivity extends Activity {
         LinearLayout head = Ui.row(this);
         String who = store.name.isEmpty() ? T.t("Dein Baby") : store.name;
         LinearLayout names = Ui.column(this);
+        android.graphics.drawable.GradientDrawable round = new android.graphics.drawable.GradientDrawable();
+        round.setShape(android.graphics.drawable.GradientDrawable.OVAL);
+        round.setColor(Ui.RAISED);
+        ImageView face = Look.baby(this, store.asleep());
+        face.setBackground(round);
+        LinearLayout.LayoutParams small = new LinearLayout.LayoutParams(Ui.dp(this, 56), Ui.dp(this, 56));
+        small.setMarginEnd(Ui.dp(this, 12));
+        if (store.hasBirthDay) head.addView(face, small);
         names.addView(Ui.head(this, who, 26));
         if (store.hasBirthDay) names.addView(Ui.text(this, age(), 14, Ui.DIM));
         head.addView(names, Ui.share(this, 0));
@@ -404,6 +426,10 @@ public class MainActivity extends Activity {
         page.addView(head);
 
         if (!store.hasBirthDay) {
+            LinearLayout.LayoutParams big = new LinearLayout.LayoutParams(Ui.dp(this, 160), Ui.dp(this, 160));
+            big.gravity = Gravity.CENTER_HORIZONTAL;
+            big.topMargin = Ui.dp(this, 24);
+            page.addView(face, big);
             note(T.t("Mit dem Geburtstag berechnet die App, wann dein Baby wahrscheinlich wieder müde wird."));
             page.addView(Ui.button(this, T.t("Geburtstag eintragen"), true, v -> editProfile()), Ui.full(this, 20));
             // Wer umzieht oder ein zweites Handy einrichtet, muss nichts eintippen.
@@ -584,7 +610,9 @@ public class MainActivity extends Activity {
         LinearLayout box = Ui.column(this);
         box.setPadding(Ui.dp(this, 16), Ui.dp(this, 13), Ui.dp(this, 16), Ui.dp(this, 13));
         box.setBackground(Ui.box(this, Ui.SURFACE, Ui.ROUND));
-        box.addView(Ui.text(this, name, 16, Ui.ACCENT));
+        TextView title = Ui.text(this, name, 16, Ui.ACCENT);
+        title.setTypeface(Ui.STRONG);
+        box.addView(title);
         box.addView(Ui.text(this, text, 14, Ui.DIM));
         box.setOnClickListener(v -> action.run());
         page.addView(box, Ui.full(this, 10));
@@ -969,6 +997,7 @@ public class MainActivity extends Activity {
         LinearLayout row = Ui.row(this);
         row.setPadding(Ui.dp(this, 16), Ui.dp(this, 14), Ui.dp(this, 16), Ui.dp(this, 14));
         row.setBackground(Ui.box(this, Ui.SURFACE, Ui.ROUND));
+        Look.lead(row, Look.badge(this, SleepMath.isNight(s.start, store.settings, zone) ? "Nacht" : "Schläfchen", 36));
         row.addView(Ui.text(this, T.t("Schlaf {0}{1}", s.end == 0 ? T.t("{0} bis jetzt", Ui.since(s.start)) : Ui.range(s.start, s.end), s.mood == 0 ? "" : "  " + Mood.EMOJI[s.mood]), 16, Ui.TEXT), Ui.share(this, 0));
         row.addView(Ui.text(this, Ui.span((s.end == 0 ? System.currentTimeMillis() : s.end) - s.start) + (s.by.isEmpty() ? "" : T.t("\nvon {0}", s.by)), 16, Ui.DIM));
         row.setOnClickListener(v -> editSleep(s));
@@ -1090,6 +1119,11 @@ public class MainActivity extends Activity {
 
     void openStock() {
         stock.show(0);
+    }
+
+    /** Ob ein Punkt zum Alter passt. Ohne Geburtstag passt alles. */
+    boolean fits(String name) {
+        return store.allAges || !store.hasBirthDay || Life.fits(name, SleepMath.age(store.settings, System.currentTimeMillis(), zone));
     }
 
     String babyName() {
@@ -1321,7 +1355,9 @@ public class MainActivity extends Activity {
     }
 
     void chooseBackupFolder() {
-        pickFile(new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE), FOLDER);
+        // Beginnt bei „Dokumente“, damit ein Tipp genügt. Den ganzen Speicher und „Downloads“ lässt Android nicht zu.
+        pickFile(new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE).putExtra(android.provider.DocumentsContract.EXTRA_INITIAL_URI,
+                android.provider.DocumentsContract.buildDocumentUri("com.android.externalstorage.documents", "primary:Documents")), FOLDER);
     }
 
     void pickFile(Intent i, int request) {
@@ -1388,7 +1424,9 @@ public class MainActivity extends Activity {
             } else if (request == NEW_FAMILY || request == OPEN_FAMILY) {
                 if (request == OPEN_FAMILY) store.yieldProfile();
                 Sync.start(this, uri);
-                tab = MORE;
+                // In der Einführung geht es nach dem Übernehmen mit dem nächsten Schritt weiter.
+                if (tab == START) start.go(StartPage.BACKUP);
+                else tab = MORE;
                 render();
                 handler.postDelayed(this::syncNow, 500);
                 if (request == NEW_FAMILY) more.familyCreated();
@@ -1407,6 +1445,7 @@ public class MainActivity extends Activity {
                                 Children.restore(this, text);
                                 store = new Store(this);
                                 changed();
+                                if (tab == START) start.go(StartPage.BACKUP);
                                 toast(T.t("{0} Schlafzeiten und {1} Einträge eingelesen", store.sleeps.size(), store.events.size()));
                                 App.refresh(this);
                             } catch (org.json.JSONException e) {
@@ -1463,7 +1502,8 @@ public class MainActivity extends Activity {
     }
 
     private void goBack() {
-        if (sub(tab)) back();
+        if (tab == START) start.back();
+        else if (sub(tab)) back();
         else open(0);
     }
 

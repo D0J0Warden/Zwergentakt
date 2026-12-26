@@ -38,6 +38,8 @@ final class Store {
     final List<Appointment> appointments = new ArrayList<>();
     /** Muttermilch, Packungen und Einkaufsliste. */
     final List<Stock> stock = new ArrayList<>();
+    /** Alles für den Familienalltag, siehe Thing. */
+    final List<Thing> things = new ArrayList<>();
     /** Was andere Eltern eingetragen haben und hier noch niemand gesehen hat. */
     final java.util.Set<String> unseen = new java.util.TreeSet<>();
     final SleepMath.Settings settings = new SleepMath.Settings();
@@ -78,6 +80,8 @@ final class Store {
     final List<String> night = new ArrayList<>();
     /** Mahlzeiten und Windeln nur antippen, ohne Menge und Art. */
     boolean simple;
+    /** Zeigt auch, was nicht zum Alter passt. */
+    boolean allAges;
     /** Wer nachts dran ist. */
     final Duty duty = new Duty();
     /** Laufenden Schlaf auf dem Sperrbildschirm zeigen. */
@@ -98,7 +102,7 @@ final class Store {
     int seen = revision;
 
     /** Stand der gemeinsamen Datei. Ältere Apps lassen sie dann in Ruhe, statt neue Angaben zu verlieren. */
-    private static final int SHARED = 4;
+    private static final int SHARED = 5;
 
     /** Laufende Stilluhr: Beginn, Beginn der aktuellen Seite, 0 = pausiert, bisher links und rechts in ms, Seite. */
     long nurseStart, nurseSince, nurseLeft, nurseRight;
@@ -143,6 +147,7 @@ final class Store {
         for (String f : device.getString("home", HOME).split("\n")) if (!f.isEmpty()) home.add(f);
         for (String f : device.getString("nightFields", "sleep\nmilk\nwet").split("\n")) if (!f.isEmpty()) night.add(f);
         simple = device.getBoolean("simple", false);
+        allAges = device.getBoolean("allAges", false);
         sleepNote = device.getBoolean("sleepNote", false);
         phases = device.getBoolean("phases", true);
         unseen.addAll(prefs.getStringSet("unseen", java.util.Collections.emptySet()));
@@ -269,10 +274,14 @@ final class Store {
             mark(k, x);
             goods.add(k);
         }
+        List<Thing> newThings = Thing.read(o.optJSONArray("things"));
         java.util.Map<String, Long> newGone = longs(o.optJSONObject("gone")), newMods = longs(o.optJSONObject("checkupMods"));
         name(list, "e");
         name(dates, "a");
         name(goods, "k");
+        name(newThings, "t");
+        things.clear();
+        things.addAll(newThings);
         gone.clear();
         gone.putAll(newGone);
         checkupMods.clear();
@@ -343,7 +352,7 @@ final class Store {
         for (Item i : list) {
             if (!i.id.isEmpty()) continue;
             String base = kind + (i instanceof SleepMath.Sleep ? ((SleepMath.Sleep) i).start
-                    : i instanceof Event ? ((Event) i).type + "-" + ((Event) i).at : i instanceof Stock ? ((Stock) i).at : ((Appointment) i).at), id = base;
+                    : i instanceof Event ? ((Event) i).type + "-" + ((Event) i).at : i instanceof Stock ? ((Stock) i).at : i instanceof Thing ? ((Thing) i).kind + "-" + ((Thing) i).at : ((Appointment) i).at), id = base;
             for (int n = 2; !used.add(id); n++) id = base + "-" + n;
             i.id = id;
         }
@@ -390,7 +399,7 @@ final class Store {
         for (Appointment x : appointments) p.put(json(x));
         for (Event e : events) a.put(json(e));
         for (String s : checkups) c.put(s);
-        return new JSONObject().put("events", a).put("tags", tagsJson()).put("checkups", c).put("appointments", p).put("stock", json(stock))
+        return new JSONObject().put("events", a).put("tags", tagsJson()).put("checkups", c).put("appointments", p).put("stock", json(stock)).put("things", Thing.json(things))
                 .put("gone", json(gone)).put("checkupMods", json(checkupMods));
     }
 
@@ -491,6 +500,7 @@ final class Store {
         all.addAll(events);
         all.addAll(appointments);
         all.addAll(stock);
+        all.addAll(things);
         return all;
     }
 
@@ -508,6 +518,7 @@ final class Store {
             Stock k = (Stock) i;
             return k.kind + "|" + k.title + "|" + k.amount + "|" + k.at + "|" + k.place + "|" + k.moved + "|" + k.code + "|" + k.used + "|" + k.wasted + "|" + k.level + "|" + k.per + "|" + k.unit + "|" + k.of;
         }
+        if (i instanceof Thing) return ((Thing) i).content();
         Appointment a = (Appointment) i;
         return a.title + "|" + a.at + "|" + a.cancelled + "|" + a.who + "|" + a.note + "|" + a.remind + "|" + a.loud + "|" + a.repeat;
     }
@@ -564,7 +575,7 @@ final class Store {
             ticks.addAll(checkupMods.keySet());
             for (String c : ticks) u.put(new JSONArray().put(c).put(checkups.contains(c)).put((long) checkupMods.getOrDefault(c, 0L)));
             JSONObject o = new JSONObject().put("app", APP + FAMILY).put("version", SHARED)
-                    .put("sleeps", sleepsJson()).put("events", e).put("appointments", p).put("checkups", u).put("stock", json(sorted(stock))).put("gone", json(gone));
+                    .put("sleeps", sleepsJson()).put("events", e).put("appointments", p).put("checkups", u).put("stock", json(sorted(stock))).put("things", Thing.json(sorted(things))).put("gone", json(gone));
             if (hasBirthDay) {
                 o.put("profile", profileJson(new JSONObject()).put("name", name).put("birthDay", settings.birthDay).put("dueDay", settings.dueDay)
                         .put("bed", settings.bed).put("morning", settings.morning).put("mod", Math.max(0, profileMod)));
@@ -589,7 +600,7 @@ final class Store {
         // Eine zweite Ablage liest und prüft die Daten, bevor hier etwas geändert wird.
         Store other = new Store();
         JSONObject more = new JSONObject().put("events", o.getJSONArray("events")).put("appointments", o.getJSONArray("appointments"))
-                .put("stock", o.optJSONArray("stock")).put("gone", o.optJSONObject("gone"));
+                .put("stock", o.optJSONArray("stock")).put("things", o.optJSONArray("things")).put("gone", o.optJSONObject("gone"));
         other.read(o.getJSONArray("sleeps"), new JSONArray());
         other.readMore(more);
         java.util.Map<String, Object[]> u = new java.util.TreeMap<>();
@@ -619,6 +630,7 @@ final class Store {
         join(events, other.events);
         join(appointments, other.appointments);
         join(stock, other.stock);
+        join(things, other.things);
         joinOverlaps();
         // Beim ersten Abgleich kommen Monate auf einmal, deshalb nur, was gerade erst war.
         long recent = System.currentTimeMillis() - 2 * SleepMath.DAY;
@@ -725,7 +737,7 @@ final class Store {
             throw new IllegalStateException(e);
         }
         // Beim ersten Kind ist das dieselbe Datei; der gleiche Schlüssel kommt nie doppelt vor.
-        device.edit().putInt("timer", timerMinutes).putInt("volume", volume).putBoolean("loop", loop).putBoolean("youTubeApp", youTubeApp).putBoolean("tubeMusic", tubeMusic).putBoolean("soundAgain", soundAgain).putString("home", String.join("\n", home)).putString("nightFields", String.join("\n", night)).putBoolean("simple", simple).putBoolean("sleepNote", sleepNote).putBoolean("phases", phases).putString("favorites", String.join("\n", favorites)).putInt("lastSound", lastSound)
+        device.edit().putInt("timer", timerMinutes).putInt("volume", volume).putBoolean("loop", loop).putBoolean("youTubeApp", youTubeApp).putBoolean("tubeMusic", tubeMusic).putBoolean("soundAgain", soundAgain).putString("home", String.join("\n", home)).putString("nightFields", String.join("\n", night)).putBoolean("simple", simple).putBoolean("allAges", allAges).putBoolean("sleepNote", sleepNote).putBoolean("phases", phases).putString("favorites", String.join("\n", favorites)).putInt("lastSound", lastSound)
                 .putString("videos", v).putString("tags", t).putString("me", me).apply();
         SharedPreferences.Editor e = prefs.edit()
                 .putString("name", name).putInt("bed", settings.bed).putBoolean("wish", settings.wish).putInt("night", settings.night).putInt("morning", settings.morning)

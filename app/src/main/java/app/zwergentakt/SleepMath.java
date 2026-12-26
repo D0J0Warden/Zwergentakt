@@ -102,6 +102,8 @@ final class SleepMath {
         int samples;
         /** Nachts aufgewacht: kein Schlaffenster, einfach weiterschlafen. */
         boolean nightWaking;
+        /** Schläft nur noch nachts: Dann zählt die Uhrzeit statt der Wachzeit. */
+        boolean napless;
         /** Gerade krank: Wachzeiten sind verkürzt. */
         boolean sick;
         /** Schläft gerade: voraussichtliches Aufwachen, morgens oder nach dem Schläfchen, sonst 0. */
@@ -177,7 +179,20 @@ final class SleepMath {
         if (months < 4) return new int[] {11, 17};
         if (months < 12) return new int[] {12, 16};
         if (months < 36) return new int[] {11, 14};
-        return new int[] {10, 13};
+        if (months < 72) return new int[] {10, 13};
+        return months < 156 ? new int[] {9, 12} : new int[] {8, 10};
+    }
+
+    /** Schläft das Kind nur noch nachts? Ab zweieinhalb Jahren entscheiden die Einträge, ab fünf gilt es ohne Schläfchen immer. */
+    private static boolean napless(List<Sleep> sleeps, Settings s, long today, ZoneId z, double months) {
+        if (months < 30) return false;
+        int nights = 0;
+        for (Sleep x : sleeps) {
+            if (x.start < today - DAYS_USED * DAY) continue;
+            if (!isNight(x.start, s, z)) return false;
+            nights++;
+        }
+        return months >= 60 || nights >= 5;
     }
 
     private static double clamp(double v, double lo, double hi) {
@@ -522,6 +537,7 @@ final class SleepMath {
         Rhythm rhythm = new Rhythm(sleeps, s, today, z, r, typicalWake(months), f.sick);
         if (rhythm.samples.size() >= 4) f.samples = rhythm.samples.size();
         f.typical = (int) Math.round(Math.max(rhythm.lo, rhythm.base * (f.sick ? SICK_FACTOR : 1)));
+        f.napless = napless(sleeps, s, today, z, months);
         if (last == null) return f;
         long wokeAt;
         Guess morning = morning(sleeps, s, today, z), length = usualNight(sleeps, s, today, z);
@@ -550,6 +566,14 @@ final class SleepMath {
         }
 
         long bed = at(Instant.ofEpochMilli(wokeAt).atZone(z).toLocalDate(), s.wish ? s.bed : usualBed(sleeps, s, today, z), z);
+        if (f.napless && first) {
+            int usual = usualBed(sleeps, s, today, z);
+            // Ein Wunsch zieht wie sonst nur ein wenig.
+            int minute = s.wish ? usual + (int) clamp(s.bed - usual, -PULL, PULL) : usual;
+            long t = Math.max(wokeAt + 60 * MIN, at(Instant.ofEpochMilli(wokeAt).atZone(z).toLocalDate(), minute, z)), half = 20 * MIN;
+            f.plan.add(new Step(t - wokeAt, t, t - half, t + half, nightWake(t, t, 0, morning, length, s, z), true));
+            return f;
+        }
         double slept = last.end == 0 ? (wokeAt - last.start) / (double) MIN : (last.end - last.start) / (double) MIN;
         if (first) slept += sleptTonight(sleeps, last, s, z);
         int nth = 0;

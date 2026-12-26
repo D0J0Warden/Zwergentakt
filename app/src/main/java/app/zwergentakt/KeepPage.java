@@ -212,6 +212,9 @@ final class KeepPage {
             when += ", " + MainActivity.ageSince(LocalDate.ofEpochDay(a.store.settings.birthDay), Instant.ofEpochMilli(e.at).atZone(a.zone).toLocalDate());
         }
         text.addView(Ui.text(a, when, 14, Ui.DIM), Ui.full(a, 2));
+        if (e.type == Event.MILESTONE) {
+            text.addView(Ui.button(a, T.t("Als Karte teilen"), false, v -> MilestoneCard.share(a, t, e.at, f)), Ui.full(a, 10));
+        }
         box.addView(text);
         box.setOnClickListener(v -> a.edit(e));
         page.addView(box, Ui.full(a, 10));

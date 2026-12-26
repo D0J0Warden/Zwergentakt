@@ -1,0 +1,84 @@
+package app.zwergentakt;
+
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/** Ein allgemeiner Eintrag für alles außer Schlaf, Tagebuch, Terminen und Vorrat. Was die Felder bedeuten, steht bei der Art. */
+final class Thing extends Item {
+    /** Tägliches Häkchen: log = erledigte Tage, state = Stunde der Erinnerung, 0 = keine. */
+    static final String HABIT = "habit";
+    /** Töpfchen: at = Zeit, state = 0 Pipi, 1 groß, 2 daneben. */
+    static final String POTTY = "potty";
+    /** Bildkarten: text = Schritte, je Zeile ein Emoji und der Name. */
+    static final String ROUTINE = "routine";
+    /** Wort oder Spruch: title, at = Zeit, text = was dabei war. */
+    static final String WORD = "word", QUOTE = "quote";
+    /** Kita. Mitbringen: count = 1 fehlt noch. Schließtage: at = erster Tag, count = Anzahl. Abholen: text = Telefon. */
+    static final String PACK = "pack", CLOSED = "closed", PICKUP = "pickup";
+    /** Schultag, je Wochentag einer: state = 1 bis 7, text = Stunden, log = einpacken, beides zeilenweise. */
+    static final String SCHOOL = "school";
+    /** Hausaufgabe oder Arbeit: at = fällig am, state = 0 Hausaufgabe, 1 Arbeit, count = 1 erledigt. */
+    static final String TASK = "task";
+    /** Kleine Aufgabe: value = Sterne, count = wie oft insgesamt, log = Tage, state = 1 entfernt. Belohnung: value = Sterne, count = wie oft eingelöst. */
+    static final String CHORE = "chore", REWARD = "reward";
+    /** Geld in Cent: count, at = Zeit. Regelmäßiges Taschengeld: count je Woche, at = nächster Tag. */
+    static final String MONEY = "money", ALLOWANCE = "allowance";
+    /** Medienzeit: count = Minuten, at = Tag. Grenze am Tag: count = Minuten, 0 = keine. */
+    static final String MEDIA = "media", LIMIT = "limit";
+    /** Zeile der Notfallkarte: text. */
+    static final String INFO = "info";
+
+    String kind = "", title = "", text = "", log = "";
+    /** Zeitpunkt in Millisekunden oder Tag als epochDay, je nach Art. */
+    long at;
+    double value;
+    int count, state;
+
+    String content() {
+        return kind + "|" + title + "|" + text + "|" + log + "|" + at + "|" + value + "|" + count + "|" + state;
+    }
+
+    static JSONArray json(List<Thing> list) throws JSONException {
+        JSONArray a = new JSONArray();
+        for (Thing x : list) {
+            JSONObject o = new JSONObject().put("kind", x.kind).put("at", x.at).put("id", x.id).put("mod", x.mod).put("by", x.by);
+            if (!x.title.isEmpty()) o.put("title", x.title);
+            if (!x.text.isEmpty()) o.put("text", x.text);
+            if (!x.log.isEmpty()) o.put("log", x.log);
+            if (x.value != 0) o.put("value", x.value);
+            if (x.count != 0) o.put("count", x.count);
+            if (x.state != 0) o.put("state", x.state);
+            a.put(o);
+        }
+        return a;
+    }
+
+    /** Unbekannte Arten bleiben erhalten, damit ein Handy mit älterer App sie nicht löscht. */
+    static List<Thing> read(JSONArray a) throws JSONException {
+        List<Thing> l = new ArrayList<>();
+        for (int i = 0; a != null && i < a.length(); i++) {
+            JSONObject o = a.getJSONObject(i);
+            Thing x = new Thing();
+            x.kind = o.getString("kind");
+            x.title = o.optString("title", "");
+            x.text = o.optString("text", "");
+            x.log = o.optString("log", "");
+            x.at = o.getLong("at");
+            x.value = o.optDouble("value", 0);
+            x.count = o.optInt("count", 0);
+            x.state = o.optInt("state", 0);
+            if (Double.isNaN(x.value) || Double.isInfinite(x.value)) throw new JSONException("Wert");
+            // Feste Listen werden damit angesprochen.
+            if (x.kind.equals(SCHOOL) && (x.state < 1 || x.state > 7) || x.kind.equals(POTTY) && (x.state < 0 || x.state > 2) || x.kind.equals(HABIT) && (x.state < 0 || x.state > 23)) throw new JSONException("Angabe");
+            x.id = o.optString("id", "");
+            x.mod = o.optLong("mod", 0);
+            x.by = o.optString("by", "");
+            l.add(x);
+        }
+        return l;
+    }
+}

@@ -497,7 +497,7 @@ final class StockPage {
         a.toast(T.t("Als Flasche eingetragen. Hat dein Baby weniger getrunken, ändere die Menge auf Heute."));
     }
 
-    private void editMilk(Stock old, String scanned) {
+    void editMilk(Stock old, String scanned) {
         part = 1;
         Stock last = Pantry.latest(all(), Stock.MILK, null);
         long[] at = {old == null ? now() : old.at};

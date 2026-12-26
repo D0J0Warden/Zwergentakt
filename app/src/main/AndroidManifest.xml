@@ -75,6 +75,11 @@
             android:launchMode="singleTop" />
 
         <activity
+            android:name=".KidActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode"
+            android:exported="false" />
+
+        <activity
             android:name=".NightActivity"
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode"
             android:exported="false" />
