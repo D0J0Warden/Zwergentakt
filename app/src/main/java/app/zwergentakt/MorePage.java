@@ -1,0 +1,781 @@
+package app.zwergentakt;
+
+import android.app.AlertDialog;
+import android.appwidget.AppWidgetManager;
+import android.content.ActivityNotFoundException;
+import android.content.ComponentName;
+import android.content.Intent;
+import android.content.pm.ShortcutInfo;
+import android.content.pm.ShortcutManager;
+import android.graphics.Paint;
+import android.graphics.drawable.Icon;
+import android.net.Uri;
+import android.nfc.FormatException;
+import android.nfc.NfcAdapter;
+import android.text.InputType;
+import android.view.View;
+import android.widget.EditText;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
+import android.widget.TextView;
+
+import java.io.IOException;
+import java.time.Instant;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+
+/** Alles, was man nicht täglich braucht, samt den Unterseiten Tipps und Vorsorge. */
+final class MorePage {
+    static final DateTimeFormatter DATE = T.date("d.M.yyyy"),
+            WHEN = T.date("EE d.M.yyyy, HH:mm");
+    private final MainActivity a;
+    /** Beim Aufbau der Seite gesammelte Zeilen der Favoriten. */
+    private final Map<String, View> favorites = new HashMap<>();
+
+    MorePage(MainActivity a) {
+        this.a = a;
+    }
+
+    // ---------------------------------------------------------------- Menü
+
+    /** Gruppen zum Aufklappen, nur für die Suche oder immer offen. */
+    private static final int FOLD = 0, HIDDEN = 1, OPEN = 2;
+
+    /** Eine Gruppe von Zeilen. */
+    private final class Group {
+        final String name;
+        final int kind;
+        final LinearLayout head = Ui.column(a), body = Ui.column(a);
+        final TextView text = Ui.text(a, "", 14, Ui.DIM);
+        final List<String> names = new ArrayList<>();
+
+        Group(LinearLayout page, String name, int kind) {
+            this.name = name;
+            this.kind = kind;
+            groups.add(this);
+            if (kind == OPEN) {
+                page.addView(Ui.title(a, name));
+                page.addView(body);
+                return;
+            }
+            head.setPadding(Ui.dp(a, 16), Ui.dp(a, 14), Ui.dp(a, 16), Ui.dp(a, 14));
+            head.setBackground(Ui.box(a, Ui.RAISED, Ui.ROUND));
+            head.addView(Ui.text(a, name, 18, Ui.TEXT));
+            text.setMaxLines(1);
+            text.setEllipsize(android.text.TextUtils.TruncateAt.END);
+            head.addView(text);
+            head.setOnClickListener(v -> {
+                if (!open.remove(name)) open.add(name);
+                filter();
+            });
+            page.addView(head, Ui.full(a, 10));
+            page.addView(body);
+        }
+    }
+
+    private static final class Line {
+        final View row;
+        final String words;
+
+        Line(View row, String words) {
+            this.row = row;
+            this.words = words.toLowerCase(Locale.ROOT);
+        }
+    }
+
+    private final List<Group> groups = new ArrayList<>();
+    private final List<Line> lines = new ArrayList<>();
+    private final java.util.Set<String> open = new java.util.HashSet<>();
+    private EditText search;
+    private TextView starred, howto, none;
+    private String query = "";
+
+    /** Beim Tippen darf die Seite nicht neu aufgebaut werden. */
+    boolean typing() {
+        return search != null && search.isAttachedToWindow() && search.hasFocus();
+    }
+
+    /** Beim Verlassen des Menüs: Suche leeren und Tastatur schließen. */
+    void close() {
+        query = "";
+        if (typing()) a.getSystemService(android.view.inputmethod.InputMethodManager.class).hideSoftInputFromWindow(search.getWindowToken(), 0);
+        search = null;
+    }
+
+    private void filter() {
+        String[] words = query.trim().toLowerCase(Locale.ROOT).split("\\s+");
+        boolean all = query.trim().isEmpty();
+        int hits = 0;
+        for (Line l : lines) {
+            boolean fits = true;
+            for (String w : words) fits &= l.words.contains(w);
+            l.row.setVisibility(fits ? View.VISIBLE : View.GONE);
+            if (fits) hits++;
+        }
+        for (Group g : groups) {
+            boolean shown = g.kind == FOLD && open.contains(g.name);
+            g.head.setVisibility(all && g.kind == FOLD && !g.names.isEmpty() ? View.VISIBLE : View.GONE);
+            g.body.setVisibility(!all || shown ? View.VISIBLE : View.GONE);
+            g.text.setText(shown ? T.t("Tippen zum Zuklappen") : String.join(", ", T.all(g.names.toArray(new String[0]))));
+            g.head.setContentDescription(T.t(g.name) + (shown ? T.t(", aufgeklappt") : T.t(", zugeklappt")));
+        }
+        for (View v : new View[] {starred, howto}) v.setVisibility(all ? View.VISIBLE : View.GONE);
+        none.setVisibility(hits == 0 ? View.VISIBLE : View.GONE);
+    }
+
+    /** Eine Zeile mit Stern in der letzten Gruppe. Favoriten stehen oben und dafür nicht mehr in ihrer Gruppe. */
+    private void entry(String name, String text, Runnable action) {
+        boolean on = a.store.favorites.contains(name);
+        Group g = groups.get(groups.size() - 1);
+        LinearLayout row = Ui.starred(a, name, text, on, () -> {
+            if (!a.store.favorites.remove(name)) a.store.favorites.add(name);
+            a.store.save();
+            a.render();
+        }, action);
+        lines.add(new Line(row, T.t(name) + " " + T.t(text) + " " + T.t(g.name)));
+        // Auf „Orga“ bleibt alles an seinem Platz.
+        if (on && g.kind != OPEN) {
+            favorites.put(name, row);
+        } else {
+            g.names.add(name);
+            g.body.addView(row, Ui.full(a, 6));
+        }
+    }
+
+    /** Eine Rufnummer. Steht immer oben, auch beim Suchen; ein Tipp öffnet sie in der Telefon-App. */
+    private void call(LinearLayout page, String name, String number, String text) {
+        LinearLayout row = Ui.row(a), box = Ui.column(a);
+        row.setPadding(Ui.dp(a, 16), Ui.dp(a, 9), Ui.dp(a, 16), Ui.dp(a, 9));
+        row.setBackground(Ui.box(a, Ui.SURFACE, Ui.ROUND));
+        box.addView(Ui.text(a, name, 15, Ui.TEXT));
+        box.addView(Ui.text(a, text, 13, Ui.DIM));
+        row.addView(box, Ui.share(a, 0));
+        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        p.setMarginStart(Ui.dp(a, 12));
+        row.addView(Ui.text(a, number, 19, Ui.ACCENT), p);
+        row.setContentDescription(T.t("{0} {1} anrufen. {2}", name, number, text));
+        row.setOnClickListener(v -> dial(number.replace(" ", "")));
+        page.addView(row, Ui.full(a, 6));
+    }
+
+    /** Alles zum Organisieren. Die Suche unter „Mehr“ findet es ebenfalls. */
+    private void orga(LinearLayout page, int kind) {
+        new Group(page, "Termine und Gesundheit", kind);
+        entry("Termine und U-Untersuchungen", "Mit Erinnerung oder Wecker", () -> a.open(MainActivity.CHECKUPS));
+        entry("Impfkalender", "Empfehlungen der STIKO zum Abhaken", () -> a.open(MainActivity.VACCINES));
+        entry("Zahnkalender", "Welcher Zahn wann kam", () -> a.open(MainActivity.TEETH));
+        entry("Wachstumskurven", "Gewicht, Größe und Kopfumfang im Vergleich mit der WHO", () -> a.open(MainActivity.GROWTH));
+        entry("Beikost-Liste", "Was probiert wurde und wie es vertragen wurde", () -> a.open(MainActivity.FOODS));
+        entry("Bericht für die Kinderarztpraxis", "Schlaf, Trinken, Fieber, Medikamente und Gewicht als PDF", a::saveReport);
+
+        new Group(page, "Haushalt und Alltag", kind);
+        entry("Vorrat und Inventar", "Windeln, Muttermilch und mehr, mit Verbrauch und Einkaufsliste", a::openStock);
+        entry("Musik und Geräusche", "YouTube, eigene Musik und Rauschen, mit Timer", () -> a.open(MainActivity.MUSIC_PAGE));
+        entry("Abendritual", Ritual.state(a), () -> a.open(MainActivity.RITUAL));
+        entry("Zeitumstellung und Reise", "Bettzeit in kleinen Schritten verschieben", () -> a.open(MainActivity.SHIFT));
+
+        new Group(page, "Familie und Betreuung", kind);
+        entry("Nachtdienst", a.store.duty.on() ? DutyPage.tonight(a.store, a.zone) : "Planen, wer nachts aufsteht", () -> a.open(MainActivity.DUTY));
+        entry("Übergabe", "Was in den letzten Stunden war, für den anderen Elternteil", () -> a.open(MainActivity.HANDOVER));
+        entry("Babysitter-Ansicht", "Schlafplan, Nummern und Hinweise auf einer Seite", () -> a.open(MainActivity.SITTER));
+        entry("Album", "Meilensteine und Fotos", () -> a.open(MainActivity.ALBUM));
+        entry("Wochenrückblick", "Eure Woche in wenigen Sätzen, auch als Nachricht am Sonntag", () -> a.open(MainActivity.WEEK));
+    }
+
+    void drawOrga(LinearLayout page) {
+        clear();
+        page.addView(Ui.head(a, T.t("Organisatorisches"), 26));
+        orga(page, OPEN);
+    }
+
+    private void clear() {
+        favorites.clear();
+        groups.clear();
+        lines.clear();
+    }
+
+    void draw(LinearLayout page) {
+        clear();
+        page.addView(Ui.head(a, T.t("Mehr"), 26));
+        page.addView(Ui.title(a, T.t("Hilfe am Telefon")));
+        call(page, T.t("Notruf"), "112", T.t("Bei Lebensgefahr"));
+        call(page, T.t("Ärztlicher Bereitschaftsdienst"), "116 117", T.t("Wenn die Praxis geschlossen ist"));
+        call(page, T.t("Elterntelefon"), "0800 111 0 550", T.t("Kostenlos. Mo bis Fr 9 bis 17 Uhr, Di und Do bis 19 Uhr"));
+        search = new EditText(a);
+        search.setHint(T.t("Suchen, zum Beispiel Zahn"));
+        search.setSingleLine();
+        search.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_DONE);
+        search.setText(query);
+        search.addTextChangedListener(new android.text.TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {}
+
+            @Override
+            public void afterTextChanged(android.text.Editable s) {
+                query = s.toString();
+                filter();
+            }
+        });
+        page.addView(search, Ui.full(a, 8));
+        none = Ui.text(a, T.t("Nichts gefunden."), 15, Ui.DIM);
+        page.addView(none, Ui.full(a, 14));
+        LinearLayout top = Ui.column(a);
+        page.addView(top);
+        new Group(page, "Hilfe und Tipps", FOLD);
+        entry("Baby weint", "Was es sein könnte und was bisher geholfen hat", () -> a.open(MainActivity.CALM));
+        entry("Tipps", "Schlaf, Fieber und Sicherheit aus öffentlichen Quellen", () -> a.open(MainActivity.TIPS));
+
+        new Group(page, "Familie", FOLD);
+        entry("Gemeinsames Profil", Sync.state(a) + (Sync.versions(a).isEmpty() ? "" : "\n" + Sync.versions(a)), this::family);
+        entry("Kinder", Children.several(a) ? "Wechseln, hinzufügen oder entfernen" : "Geschwister oder Zwillinge hinzufügen", this::children);
+
+        new Group(page, "Nacht und Sticker", FOLD);
+        entry("Nachtmodus", "Fast schwarz, mit bis zu fünf großen Feldern", () -> a.startActivity(new Intent(a, NightActivity.class)));
+        entry("Nachtmodus anpassen", "Felder auswählen und anordnen", () -> NightForm.show(a, () -> a.store = new Store(a)));
+        entry("Nachtlicht", "Farbiges Displaylicht und LED mit Timer", () -> a.startActivity(new Intent(a, LightActivity.class)));
+        entry("NFC-Sticker", "Handy auflegen, Musik startet", this::sticker);
+        entry("Musik für die Toniebox", "Geräusche als Datei für einen Kreativ-Tonie speichern", a::exportSound);
+
+        new Group(page, "App und Einstellungen", FOLD);
+        entry("Einstellungen", "Geburtstag, Schlafzeiten, Sprache, Bedienung und Erinnerungen", () -> a.open(MainActivity.SETTINGS));
+        entry("Kachel in den Schnelleinstellungen", "Schlaf eintragen, wenn du vom oberen Rand wischst", this::tile);
+        entry("Widget auf den Startbildschirm", "Einschlafen und Aufwachen ohne die App zu öffnen", this::widget);
+        entry("App-Symbol auf den Startbildschirm", "Falls du die App nur über die Suche findest", this::icon);
+        List<Sources.Source> fresh = Sources.news(a);
+        entry("Quellen", fresh.isEmpty() ? "Woher Impfkalender und Tipps stammen und ob sie noch aktuell sind" : T.t("Geändert: {0}", fresh.get(0).name), () -> a.open(MainActivity.SOURCES));
+        entry("Rückmeldung zum Testen", "Freiwillig eine kurze Statistik per Mail senden", () -> FeedbackForm.show(a));
+        if (a.account.connected()) entry("YouTube-Konto trennen", "Übernommene Playlists bleiben erhalten", a.account::disconnect);
+
+        new Group(page, "Daten und Sicherung", FOLD);
+        entry("Sicherung speichern", "Alles in einer Datei, auch auf Google Drive möglich", a::saveBackup);
+        entry("Sicherung einlesen", "Ersetzt die Daten auf diesem Handy", a::openBackup);
+        String auto = AutoBackup.state(a);
+        entry("Automatische Sicherung", auto, () -> {
+            if (!AutoBackup.active(a)) {
+                a.chooseBackupFolder();
+                return;
+            }
+            new AlertDialog.Builder(a).setTitle(T.t("Automatische Sicherung")).setMessage(auto)
+                    .setPositiveButton(T.t("Ordner ändern"), (d, w) -> a.chooseBackupFolder())
+                    .setNegativeButton(T.t("Ausschalten"), (d, w) -> {
+                        AutoBackup.stop(a);
+                        a.render();
+                    }).show();
+        });
+        entry("Als Tabelle exportieren (CSV)", "Schlaf und Tagebuch für Excel oder die Kinderarztpraxis", a::saveCsv);
+
+        orga(page, HIDDEN);
+        starred = Ui.title(a, T.t("Favoriten"));
+        top.addView(starred);
+        for (String name : a.store.favorites) if (favorites.containsKey(name)) top.addView(favorites.get(name), Ui.full(a, 6));
+        howto = Ui.text(a, favorites.isEmpty() ? T.t("Tippe bei einem Eintrag auf den Stern, auch im Reiter Orga. Dann steht er hier oben.") : "", 14, Ui.DIM);
+        top.addView(howto);
+        page.addView(Ui.text(a, T.t("Version {0}. Alle Daten bleiben auf diesem Handy, außer du teilst oder exportierst sie selbst. Die App ist freie Software unter der GNU GPL ab Version 3. Codes liest die freie Bibliothek ZXing, Lizenz Apache 2.0. Die App ist kein Medizinprodukt und ersetzt keine ärztliche Beratung.", a.version()), 14, Ui.DIM), Ui.full(a, 14));
+        filter();
+    }
+
+    private void tile() {
+        if (android.os.Build.VERSION.SDK_INT < 33) {
+            new AlertDialog.Builder(a).setTitle(T.t("Kachel hinzufügen")).setMessage(T.t("Wische zweimal vom oberen Rand nach unten, tippe auf den Stift und ziehe „Babyschlaf“ nach oben.")).setPositiveButton(T.t("Gut"), null).show();
+            return;
+        }
+        a.getSystemService(android.app.StatusBarManager.class).requestAddTileService(new android.content.ComponentName(a, SleepTile.class), T.t("Babyschlaf"),
+                android.graphics.drawable.Icon.createWithResource(a, R.drawable.ic_day), a.getMainExecutor(), r -> {
+                    if (r == android.app.StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_ALREADY_ADDED) a.toast(T.t("Die Kachel ist schon da. Wische vom oberen Rand nach unten."));
+                });
+    }
+
+    // ---------------------------------------------------------------- Gemeinsames Profil
+
+    private void children() {
+        int[] ids = Children.ids(a);
+        List<String> names = new ArrayList<>();
+        for (int id : ids) names.add(Children.name(a, id) + (id == a.store.id ? T.t(" (gewählt)") : ""));
+        names.add(T.t("Weiteres Kind hinzufügen"));
+        if (ids.length > 1) names.add(T.t("{0} von diesem Handy entfernen", Children.name(a, a.store.id)));
+        new AlertDialog.Builder(a).setTitle(T.t("Kinder")).setItems(T.all(names.toArray(new String[0])), (d, i) -> {
+            if (i < ids.length) {
+                a.choose(ids[i]);
+                a.open(0);
+            } else if (i == ids.length) {
+                a.addChild();
+            } else {
+                new AlertDialog.Builder(a).setTitle(T.t("{0} entfernen?", Children.name(a, a.store.id)))
+                        .setMessage(T.t("Alle Einträge zu diesem Kind werden auf diesem Handy gelöscht. Speichere vorher eine Sicherung, falls du sie noch brauchst. Auf anderen Handys und in der gemeinsamen Datei bleiben sie."))
+                        .setNegativeButton(T.t("Abbrechen"), null).setPositiveButton(T.t("Entfernen"), (e, w) -> {
+                            Children.remove(a, a.store.id);
+                            a.choose(Children.active(a));
+                            ReminderReceiver.schedule(a, a.store);
+                        }).show();
+            }
+        }).show();
+    }
+
+    void family() {
+        LinearLayout box = Ui.column(a);
+        int pad = Ui.dp(a, 20);
+        box.setPadding(pad, pad / 2, pad, 0);
+        EditText me = field(T.t("Dein Name, zum Beispiel Mama"), a.store.me);
+        AlertDialog.Builder b = new AlertDialog.Builder(a).setTitle(T.t("Gemeinsames Profil")).setView(box);
+        if (Sync.active(a)) {
+            box.addView(Ui.text(a, Sync.state(a), 15, Ui.DIM));
+            String wrong = Sync.versions(a), list = Sync.list(a);
+            if (!list.isEmpty()) box.addView(Ui.text(a, list, 15, Ui.TEXT), Ui.full(a, 8));
+            if (!wrong.isEmpty()) box.addView(Ui.text(a, wrong, 15, Ui.ACCENT), Ui.full(a, 8));
+            box.addView(Ui.text(a, T.t("Bei geschlossener App wird etwa alle 15 Minuten abgeglichen, im Stromsparmodus seltener."), 14, Ui.DIM), Ui.full(a, 8));
+            box.addView(me, Ui.full(a, 8));
+            b.setPositiveButton(T.t("Jetzt abgleichen"), (d, w) -> {
+                rename(me);
+                a.handler.postDelayed(a::syncNow, 300);
+            }).setNegativeButton(T.t("Trennen"), (d, w) -> {
+                rename(me);
+                Sync.stop(a, a.store.id);
+                a.render();
+                a.toast(T.t("Getrennt. Deine Einträge bleiben auf diesem Handy."));
+            }).setNeutralButton(T.t("Einladen"), (d, w) -> familyCreated());
+        } else {
+            box.addView(Ui.text(a, T.t("Mehrere Handys gleichen sich über eine Datei ab, die ihr euch in Google Drive teilt. Der erste Elternteil legt sie an, die anderen öffnen sie. Geteilt werden Schlaf, Tagebuch, Termine und die Angaben zum Kind. Musik und Sticker bleiben auf jedem Handy eigene. Bei mehreren Kindern bekommt jedes seine eigene Datei.\n\nGibt es auf beiden Handys schon Einträge, werden sie zusammengeführt."), 15, Ui.DIM));
+            box.addView(me, Ui.full(a, 8));
+            b.setNegativeButton(T.t("Abbrechen"), null).setNeutralButton(T.t("Öffnen"), (d, w) -> {
+                rename(me);
+                a.pickFile(new Intent(Intent.ACTION_OPEN_DOCUMENT).setType("*/*"), MainActivity.OPEN_FAMILY);
+            });
+            if (a.store.hasBirthDay) b.setPositiveButton(T.t("Anlegen"), (d, w) -> {
+                rename(me);
+                a.pickFile(new Intent(Intent.ACTION_CREATE_DOCUMENT).setType("application/json")
+                        .putExtra(Intent.EXTRA_TITLE, familyFile()), MainActivity.NEW_FAMILY);
+            });
+        }
+        b.show();
+    }
+
+    private void rename(EditText me) {
+        a.store.me = me.getText().toString().trim();
+        a.store.save();
+    }
+
+    private String familyFile() {
+        return "Zwergentakt " + (Children.several(a) ? Children.name(a, a.store.id) : T.t("Familie")) + ".json";
+    }
+
+    void familyCreated() {
+        new AlertDialog.Builder(a).setTitle(T.t("Anderen Elternteil einladen"))
+                .setMessage(T.t("1. Öffne Google Drive und suche „{0}“.\n2. Tippe auf Teilen, gib die Adresse des anderen Elternteils ein und wähle „Mitbearbeiter“.\n3. Auf dem anderen Handy Zwergentakt installieren, dann Mehr, Gemeinsames Profil, Öffnen. Die Datei liegt in Drive unter „Für mich freigegeben“.\n\nTeile die Datei nur mit einzelnen Personen und nicht über einen offenen Link. Abgeglichen wird, wenn die App geöffnet ist und Internet hat.", familyFile()))
+                .setPositiveButton(T.t("Verstanden"), null).show();
+    }
+
+    void dial(String number) {
+        try {
+            a.startActivity(new Intent(Intent.ACTION_DIAL, Uri.parse("tel:" + number)));
+        } catch (ActivityNotFoundException e) {
+            a.toast(T.t("Bitte wähle {0}", number));
+        }
+    }
+
+    private void widget() {
+        AppWidgetManager m = a.getSystemService(AppWidgetManager.class);
+        if (m == null || !m.isRequestPinAppWidgetSupported()
+                || !m.requestPinAppWidget(new ComponentName(a, SleepWidget.class), null, null)) {
+            a.toast(T.t("Halte den Startbildschirm gedrückt, wähle Widgets und dann Zwergentakt."));
+        }
+    }
+
+    private void icon() {
+        ShortcutManager m = a.getSystemService(ShortcutManager.class);
+        if (m == null || !m.isRequestPinShortcutSupported()) {
+            a.toast(T.t("Dein Startbildschirm unterstützt das nicht."));
+            return;
+        }
+        m.requestPinShortcut(new ShortcutInfo.Builder(a, "home").setShortLabel("Zwergentakt")
+                .setIcon(Icon.createWithResource(a, R.mipmap.ic_launcher))
+                .setIntent(new Intent(Intent.ACTION_MAIN, null, a, MainActivity.class)).build(), null);
+    }
+
+    // ---------------------------------------------------------------- NFC
+
+    private void sticker() {
+        NfcAdapter nfc = NfcAdapter.getDefaultAdapter(a);
+        if (nfc == null) {
+            a.toast(T.t("Dieses Handy hat kein NFC."));
+            return;
+        }
+        if (!nfc.isEnabled()) {
+            a.toast(T.t("Bitte schalte NFC ein."));
+            try {
+                a.startActivity(new Intent(android.provider.Settings.ACTION_NFC_SETTINGS));
+            } catch (ActivityNotFoundException ignored) {
+                // Der Hinweis oben genügt.
+            }
+            return;
+        }
+        new AlertDialog.Builder(a).setTitle(T.t("NFC-Sticker einrichten"))
+                .setMessage(T.t("Du brauchst einen leeren NFC-Sticker, zum Beispiel vom Typ NTAG213. Klebe ihn ans Bett oder seitlich an die Toniebox. Legst du das entsperrte Handy auf, startet deine Musik mit Timer. Noch einmal auflegen stoppt sie.\n\nDer Ton kommt aus dem Handy oder einem verbundenen Lautsprecher. Die Toniebox selbst kann ein Handy nicht als Figur erkennen."))
+                .setNegativeButton(T.t("Abbrechen"), null)
+                .setPositiveButton(T.t("Weiter"), (d, w) -> chooseAction(nfc)).show();
+    }
+
+    private void chooseAction(NfcAdapter nfc) {
+        List<String> names = new ArrayList<>(), actions = new ArrayList<>();
+        for (Store.Video v : a.store.videos) {
+            names.add(v.title);
+            actions.add("item:" + v.key());
+        }
+        for (int i = 0; i < Synth.NAMES.length; i++) {
+            names.add(Synth.NAMES[i]);
+            actions.add("sound:" + i);
+        }
+        names.add(T.t("Eingeschlafen oder aufgewacht eintragen"));
+        actions.add("sleep");
+        names.add(T.t("Flasche eintragen"));
+        actions.add("bottle");
+        names.add(T.t("Windel nass eintragen"));
+        actions.add("wet");
+        names.add(T.t("Windel voll eintragen"));
+        actions.add("full");
+        names.add(T.t("Nachtlicht einschalten"));
+        actions.add("light");
+        new AlertDialog.Builder(a).setTitle(T.t("Was soll der Sticker tun?"))
+                .setItems(T.all(names.toArray(new String[0])), (d, i) -> write(nfc, actions.get(i), names.get(i))).show();
+    }
+
+    private void write(NfcAdapter nfc, String action, String name) {
+        AlertDialog d = new AlertDialog.Builder(a).setTitle(name).setMessage(T.t("Halte jetzt den Sticker an die Rückseite des Handys."))
+                .setNegativeButton(T.t("Abbrechen"), null).show();
+        d.setOnDismissListener(x -> {
+            if (!a.isDestroyed()) nfc.disableReaderMode(a);
+        });
+        String id = Long.toHexString(new java.security.SecureRandom().nextLong());
+        nfc.enableReaderMode(a, tag -> {
+            String problem = null;
+            try {
+                NfcActivity.write(tag, id, a.getPackageName());
+            } catch (FormatException e) {
+                problem = T.t("Dieser Sticker lässt sich nicht beschreiben. Tonie-Figuren gehen nicht, nimm einen leeren Sticker.");
+            } catch (IOException | RuntimeException e) {
+                problem = T.t("Das hat nicht geklappt. Halte den Sticker ruhig ans Handy.");
+            }
+            String text = problem;
+            a.handler.post(() -> {
+                if (!d.isShowing()) return;
+                if (text != null) {
+                    d.setMessage(text);
+                    return;
+                }
+                a.store.tags.put(id, action);
+                a.store.save();
+                d.dismiss();
+                a.toast(T.t("Sticker ist fertig: {0}", name));
+            });
+        }, NfcAdapter.FLAG_READER_NFC_A | NfcAdapter.FLAG_READER_NFC_B | NfcAdapter.FLAG_READER_NFC_F | NfcAdapter.FLAG_READER_NFC_V, null);
+    }
+
+    // ---------------------------------------------------------------- Unterseiten
+
+    void drawTips(LinearLayout page) {
+        page.addView(Ui.button(a, T.t("Zurück"), false, v -> a.back()));
+        page.addView(Ui.head(a, T.t("Tipps"), 26), Ui.full(a, 16));
+        page.addView(Ui.text(a, T.t("Passend zum Alter ausgewählt. Kurz zusammengefasst, im Zweifel gilt die verlinkte Quelle und der Rat eurer Kinderarztpraxis."), 14, Ui.DIM), Ui.full(a, 4));
+        a.sources.warn(page, MainActivity.TIPS);
+        for (Guide.Tip t : Guide.TIPS) {
+            if (a.store.hasBirthDay && !Guide.fits(t, a.store.settings, System.currentTimeMillis(), a.zone)) continue;
+            LinearLayout box = Ui.column(a);
+            box.setPadding(Ui.dp(a, 16), Ui.dp(a, 14), Ui.dp(a, 16), Ui.dp(a, 14));
+            box.setBackground(Ui.box(a, Ui.SURFACE, Ui.ROUND));
+            box.addView(Ui.text(a, t.title, 17, Ui.TEXT));
+            box.addView(Ui.text(a, t.text, 15, Ui.DIM), Ui.full(a, 4));
+            box.addView(Ui.text(a, T.t("Quelle: {0}", t.source), 13, Ui.ACCENT), Ui.full(a, 8));
+            box.setOnClickListener(v -> browse(t.url));
+            page.addView(box, Ui.full(a, 10));
+        }
+    }
+
+    /** Laufende, noch nicht erledigte Untersuchung als kurzer Hinweis, sonst null. Mit eingetragenem Termin entfällt er. */
+    String checkupDue() {
+        LocalDate today = LocalDate.now(a.zone), birth = LocalDate.ofEpochDay(a.store.settings.birthDay);
+        for (int i = 0; i < Guide.CHECKUPS.length; i++) {
+            int phase = Guide.phase(i, birth, today);
+            if ((phase == 2 || phase == 3) && !a.store.checkups.contains(Guide.CHECKUPS[i]) && !planned(Guide.CHECKUPS[i])) {
+                String end = Guide.tolerance(i, birth)[1].format(DATE);
+                return Guide.CHECKUPS[i] + (phase == 2 ? T.t(" steht an, Zeitraum bis {0}, mit Toleranz bis {1}", Guide.checkup(i, birth)[1].format(DATE), end)
+                        : T.t(" ist überfällig, geht mit Toleranz noch bis {0}", end));
+            }
+        }
+        return null;
+    }
+
+    boolean planned(String name) {
+        for (Appointment t : a.store.appointments) {
+            if (t.title.equals(name) && t.cancelled == 0 && t.at > System.currentTimeMillis()) return true;
+        }
+        return false;
+    }
+
+    /** Der nächste Termin, der stattfindet, höchstens 14 Tage im Voraus, sonst null. */
+    String nextAppointment() {
+        long now = System.currentTimeMillis();
+        Appointment best = null;
+        long at = now + 14 * SleepMath.DAY;
+        for (Appointment t : a.store.appointments) {
+            long next = Alarm.next(t, now, a.zone);
+            if (t.cancelled != 0 || next <= now || next >= at) continue;
+            best = t;
+            at = next;
+        }
+        return best == null ? null : T.t("{0} am {1}{2}", T.t(best.title), when(at), best.note.isEmpty() ? "" : "\n" + best.note);
+    }
+
+    private String when(long t) {
+        return T.t("{0} Uhr", Instant.ofEpochMilli(t).atZone(a.zone).format(WHEN));
+    }
+
+    void drawCheckups(LinearLayout page) {
+        page.addView(Ui.button(a, T.t("Zurück"), false, v -> a.back()));
+        page.addView(Ui.head(a, T.t("Termine"), 26), Ui.full(a, 16));
+        a.sources.warn(page, MainActivity.CHECKUPS);
+        page.addView(Ui.button(a, T.t("Termin eintragen"), true, v -> editAppointment("", null)), Ui.full(a, 12));
+        page.addView(Ui.button(a, T.t("Wecker stellen"), false, v -> setAlarm()), Ui.full(a, 8));
+        for (Alarm x : Reminders.own(a)) {
+            LinearLayout row = Ui.row(a);
+            row.setPadding(Ui.dp(a, 14), Ui.dp(a, 4), Ui.dp(a, 4), Ui.dp(a, 4));
+            row.setBackground(Ui.box(a, Ui.SURFACE, Ui.ROUND));
+            row.addView(Ui.text(a, T.t("{0} um {1} Uhr", x.title, Ui.clock(x.at)), 16, Ui.TEXT), Ui.share(a, 0));
+            TextView delete = Ui.button(a, T.t("Löschen"), false, v -> {
+                Reminders.remove(a, x.at);
+                a.changed();
+            });
+            delete.setTextColor(Ui.DIM);
+            delete.setBackground(null);
+            row.addView(delete);
+            page.addView(row, Ui.full(a, 8));
+        }
+        List<String> checkups = Arrays.asList(Guide.CHECKUPS);
+        long current = System.currentTimeMillis();
+        List<Appointment> coming = new ArrayList<>(), past = new ArrayList<>();
+        for (Appointment t : a.store.appointments) {
+            if (checkups.contains(t.title) && a.store.hasBirthDay) continue;
+            if (Alarm.next(t, current, a.zone) > current) coming.add(t);
+            else past.add(0, t);
+        }
+        coming.sort((x, y) -> Long.compare(Alarm.next(x, current, a.zone), Alarm.next(y, current, a.zone)));
+        for (Appointment t : coming) page.addView(appointmentRow(t, true), Ui.full(a, 8));
+
+        page.addView(Ui.title(a, T.t("U-Untersuchungen")));
+        if (!a.store.hasBirthDay) {
+            page.addView(Ui.text(a, T.t("Trage zuerst den Geburtstag ein."), 15, Ui.DIM));
+            for (Appointment t : past) page.addView(appointmentRow(t, true), Ui.full(a, 8));
+            return;
+        }
+        page.addView(Ui.text(a, T.t("Tippe auf eine Untersuchung, um einen Termin einzutragen oder sie als erledigt zu markieren. Die U1 findet direkt nach der Geburt statt. Die Zeiträume zählen ab dem Geburtstag, auch bei Frühgeborenen. Manche Praxis richtet sich bei ihnen nach dem errechneten Termin, fragt dort nach. Außerhalb der Toleranz besteht laut Richtlinie kein Anspruch mehr, die Praxis sagt euch dann, was noch geht."), 14, Ui.DIM));
+        LocalDate today = LocalDate.now(a.zone), birth = LocalDate.ofEpochDay(a.store.settings.birthDay);
+        for (int i = 0; i < Guide.CHECKUPS.length; i++) {
+            String name = Guide.CHECKUPS[i];
+            LocalDate[] w = Guide.checkup(i, birth), wide = Guide.tolerance(i, birth);
+            int phase = Guide.phase(i, birth, today);
+            boolean done = a.store.checkups.contains(name), now = phase == 2 || phase == 3;
+            LinearLayout box = Ui.column(a);
+            box.setPadding(Ui.dp(a, 16), Ui.dp(a, 14), Ui.dp(a, 16), Ui.dp(a, 14));
+            box.setBackground(Ui.box(a, now && !done ? Ui.RAISED : Ui.SURFACE, Ui.ROUND));
+            LinearLayout row = Ui.row(a);
+            LinearLayout text = Ui.column(a);
+            text.addView(Ui.text(a, name, 17, Ui.TEXT));
+            text.addView(Ui.text(a, T.t("{0} bis {1}", w[0].format(DATE), w[1].format(DATE)), 14, Ui.TEXT));
+            text.addView(Ui.text(a, T.t("Mit Toleranz {0} bis {1}", wide[0].format(DATE), wide[1].format(DATE)), 14, Ui.DIM));
+            row.addView(text, Ui.share(a, 0));
+            row.addView(Ui.text(a, done ? T.t("Erledigt") : planned(name) ? T.t("Geplant") : new String[] {"", T.t("Schon möglich"), T.t("Jetzt"), T.t("Bald vorbei"), T.t("Vorbei")}[phase],
+                    15, now && !done ? Ui.ACCENT : Ui.DIM));
+            box.addView(row);
+            for (Appointment t : a.store.appointments) if (t.title.equals(name)) box.addView(appointmentRow(t, false), Ui.full(a, 10));
+            box.setOnClickListener(v -> new AlertDialog.Builder(a).setTitle(name)
+                    .setItems(new String[] {T.t("Termin eintragen"), done ? T.t("Doch nicht erledigt") : T.t("Als erledigt markieren")}, (d, k) -> {
+                        if (k == 0) {
+                            editAppointment(name, null);
+                            return;
+                        }
+                        if (!a.store.checkups.remove(name)) a.store.checkups.add(name);
+                        a.store.save();
+                        a.render();
+                    }).show());
+            page.addView(box, Ui.full(a, 8));
+        }
+        if (!past.isEmpty()) page.addView(Ui.title(a, T.t("Vergangene Termine")));
+        for (Appointment t : past.subList(0, Math.min(20, past.size()))) page.addView(appointmentRow(t, true), Ui.full(a, 8));
+        page.addView(Ui.button(a, T.t("Quelle: Gemeinsamer Bundesausschuss"), false, v -> browse(Guide.CHECKUP_URL)), Ui.full(a, 14));
+        page.addView(Ui.button(a, T.t("Toleranzgrenzen: Kinder-Richtlinie, § 2"), false, v -> browse(Guide.TOLERANCE_URL)), Ui.full(a, 8));
+    }
+
+    LinearLayout appointmentRow(Appointment t, boolean named) {
+        LinearLayout box = Ui.column(a);
+        box.setPadding(Ui.dp(a, 14), Ui.dp(a, 12), Ui.dp(a, 14), Ui.dp(a, 12));
+        box.setBackground(Ui.box(a, named ? Ui.SURFACE : Ui.BG, Ui.ROUND));
+        if (named) box.addView(Ui.text(a, t.title, 17, Ui.TEXT));
+        TextView date = Ui.text(a, when(Alarm.next(t, System.currentTimeMillis(), a.zone)), 15, t.cancelled == 0 ? Ui.TEXT : Ui.DIM);
+        if (t.cancelled != 0) date.setPaintFlags(date.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
+        box.addView(date);
+        if (t.cancelled != 0) box.addView(Ui.text(a, t.cancelText(), 14, Ui.ACCENT));
+        else if (t.remind >= 0 || t.repeat > 0) {
+            String s = t.repeat > 0 ? T.t(Alarm.REPEATS[t.repeat]) : "";
+            if (t.remind >= 0) s += (s.isEmpty() ? "" : ", ") + (t.loud ? T.t("Wecker ") : T.t("Erinnerung ")) + (t.remind == 0 ? T.t("zur Zeit") : T.t("{0} vorher", Alarm.LEAD_NAMES[DiaryPage.index(Alarm.LEADS, t.remind)]));
+            box.addView(Ui.text(a, s, 14, Ui.DIM));
+        }
+        if (!t.note.isEmpty()) box.addView(Ui.text(a, t.note, 14, Ui.DIM));
+        box.setOnClickListener(v -> editAppointment(t.title, t));
+        return box;
+    }
+
+    /** old == null legt einen neuen Termin an; ein leerer Titel lässt sich frei eintragen. */
+    void editAppointment(String name, Appointment old) {
+        int number = Arrays.asList(Guide.CHECKUPS).indexOf(name);
+        boolean vaccine = name.startsWith(CarePage.VACCINE), checkup = number >= 0 || vaccine, windows = number >= 0 && a.store.hasBirthDay;
+        LocalDate birth = LocalDate.ofEpochDay(a.store.settings.birthDay), first = LocalDate.now(a.zone).plusDays(1);
+        // Der Vorschlag liegt möglichst im empfohlenen Zeitraum.
+        if (windows && first.isBefore(Guide.checkup(number, birth)[0])) first = Guide.checkup(number, birth)[0];
+        long[] at = {old == null ? first.atTime(10, 0).atZone(a.zone).toInstant().toEpochMilli() : old.at};
+        int[] cancelled = {old == null ? 0 : old.cancelled};
+        LinearLayout box = Ui.column(a);
+        int pad = Ui.dp(a, 20);
+        box.setPadding(pad, pad / 2, pad, 0);
+        EditText title = field(T.t("Wofür? Zum Beispiel Impfung"), name), note = field(T.t("Praxis oder Notiz (optional)"), old == null ? "" : old.note),
+                who = field(T.t("Name oder Grund (optional)"), old == null ? "" : old.who);
+        if (!checkup) {
+            box.addView(title);
+            String[] ideas = {T.t("Kinderarzt"), T.t("Impfung"), T.t("Hebamme"), T.t("Kita")};
+            if (old == null) box.addView(Ui.choice(a, ideas, -1, i -> title.setText(ideas[i])), Ui.full(a, 6));
+        }
+        TextView time = Ui.button(a, "", false, null), fits = Ui.text(a, "", 14, Ui.DIM);
+        Runnable showTime = () -> {
+            time.setText(when(at[0]));
+            if (!windows) return;
+            int phase = Guide.phase(number, birth, Instant.ofEpochMilli(at[0]).atZone(a.zone).toLocalDate());
+            fits.setText(phase == 2 ? T.t("Liegt im empfohlenen Zeitraum.") : phase == 1 || phase == 3 ? T.t("Liegt in der Toleranz, {0} als empfohlen.", phase == 1 ? T.t("früher") : T.t("später")) : T.t("Liegt außerhalb der Toleranz. Kläre das vorher mit der Praxis."));
+            fits.setTextColor(phase == 0 || phase == 4 ? Ui.ACCENT : Ui.DIM);
+        };
+        showTime.run();
+        time.setOnClickListener(v -> a.pickTime(at[0], true, x -> {
+            at[0] = x;
+            showTime.run();
+        }));
+        box.addView(time, Ui.full(a, 8));
+        if (windows) box.addView(fits, Ui.full(a, 6));
+        if (old == null && !checkup) {
+            int[] days = {0, 1, 7, 28};
+            box.addView(Ui.choice(a, new String[] {T.t("Heute"), T.t("Morgen"), T.t("1 Woche"), T.t("4 Wochen")}, 1, i -> {
+                java.time.LocalTime t = Instant.ofEpochMilli(at[0]).atZone(a.zone).toLocalTime();
+                at[0] = LocalDate.now(a.zone).plusDays(days[i]).atTime(t).atZone(a.zone).toInstant().toEpochMilli();
+                showTime.run();
+            }), Ui.full(a, 6));
+        }
+        int[] remind = {old == null ? 120 : old.remind}, repeat = {old == null ? 0 : old.repeat};
+        boolean[] loud = {old != null && old.loud};
+        box.addView(Ui.text(a, T.t("Erinnern vorher"), 14, Ui.DIM), Ui.full(a, 12));
+        box.addView(Ui.choice(a, Alarm.LEAD_NAMES, DiaryPage.index(Alarm.LEADS, remind[0]), i -> remind[0] = Alarm.LEADS[i]), Ui.full(a, 6));
+        box.addView(Ui.choice(a, new String[] {T.t("Benachrichtigung"), T.t("Wecker")}, loud[0] ? 1 : 0, i -> loud[0] = i == 1), Ui.full(a, 6));
+        if (!checkup) box.addView(Ui.choice(a, Alarm.REPEATS, repeat[0], i -> repeat[0] = i), Ui.full(a, 12));
+        box.addView(note, Ui.full(a, 8));
+
+        LinearLayout state = Ui.row(a), by = Ui.row(a), more = Ui.column(a);
+        TextView on = Ui.button(a, T.t("Findet statt"), false, null), off = Ui.button(a, T.t("Abgesagt"), false, null);
+        state.addView(on, Ui.share(a, 0));
+        state.addView(off, Ui.share(a, 8));
+        // Absagen kann man erst, was schon eingetragen ist.
+        if (old != null) box.addView(state, Ui.full(a, 12));
+        more.addView(Ui.text(a, T.t("Abgesagt durch"), 14, Ui.DIM));
+        TextView[] choice = new TextView[Appointment.BY.length];
+        String[] label = {"", T.t("Praxis"), T.t("Uns"), T.t("Andere")};
+        Runnable show = () -> {
+            Ui.select(on, cancelled[0] == 0);
+            Ui.select(off, cancelled[0] != 0);
+            more.setVisibility(cancelled[0] == 0 ? View.GONE : View.VISIBLE);
+            for (int i = 1; i < choice.length; i++) Ui.select(choice[i], cancelled[0] == i);
+        };
+        for (int i = 1; i < choice.length; i++) {
+            int k = i;
+            choice[i] = Ui.button(a, label[i], false, v -> {
+                cancelled[0] = k;
+                show.run();
+            });
+            choice[i].setPadding(0, 0, 0, 0);
+            by.addView(choice[i], Ui.share(a, i == 1 ? 0 : 6));
+        }
+        more.addView(by, Ui.full(a, 6));
+        more.addView(who, Ui.full(a, 6));
+        box.addView(more, Ui.full(a, 12));
+        on.setOnClickListener(v -> {
+            cancelled[0] = 0;
+            show.run();
+        });
+        off.setOnClickListener(v -> {
+            if (cancelled[0] == 0) cancelled[0] = 1;
+            show.run();
+        });
+        show.run();
+
+        ScrollView s = new ScrollView(a);
+        s.addView(box);
+        AlertDialog.Builder b = new AlertDialog.Builder(a).setTitle(checkup ? T.t("Termin für {0}", T.t(name)) : T.t("Termin")).setView(s)
+                .setNegativeButton(T.t("Abbrechen"), null).setPositiveButton(T.t("Speichern"), null);
+        if (old != null) b.setNeutralButton(T.t("Löschen"), (d, w) -> {
+            a.store.appointments.remove(old);
+            a.changed();
+        });
+        AlertDialog dialog = b.show();
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
+            String text = title.getText().toString().trim();
+            if (text.isEmpty()) {
+                a.toast(T.t("Bitte schreib, wofür der Termin ist."));
+                return;
+            }
+            Appointment t = old == null ? new Appointment() : old;
+            t.title = text;
+            t.at = at[0];
+            t.note = note.getText().toString().trim();
+            t.cancelled = cancelled[0];
+            t.remind = remind[0];
+            t.loud = loud[0];
+            t.repeat = repeat[0];
+            t.who = cancelled[0] == 0 ? "" : who.getText().toString().trim();
+            if (old == null) a.store.appointments.add(t);
+            dialog.dismiss();
+            a.changed();
+            if (t.remind >= 0 && t.loud) a.askAlarm();
+            else if (t.remind >= 0) a.askNotifications();
+        });
+    }
+
+    private void setAlarm() {
+        java.time.LocalTime t = java.time.LocalTime.now(a.zone).plusHours(1);
+        new android.app.TimePickerDialog(a, (w, h, m) -> {
+            java.time.ZonedDateTime d = LocalDate.now(a.zone).atTime(h, m).atZone(a.zone);
+            if (d.toInstant().toEpochMilli() <= System.currentTimeMillis()) d = d.plusDays(1);
+            long at = d.toInstant().toEpochMilli();
+            Reminders.add(a, new Alarm(at, T.t("Wecker"), T.t("Gestellt für {0} Uhr", Ui.clock(at)), true, ""));
+            a.changed();
+            a.askAlarm();
+            a.toast(T.t("Klingelt in {0}", Ui.span(at - System.currentTimeMillis())));
+        }, t.getHour(), t.getMinute(), true).show();
+    }
+
+    EditText field(String hint, String value) {
+        EditText e = new EditText(a);
+        e.setHint(T.t(hint));
+        e.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
+        e.setText(value);
+        return e;
+    }
+
+    void browse(String url) {
+        try {
+            a.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
+        } catch (ActivityNotFoundException e) {
+            a.toast(T.t("Kein Browser gefunden"));
+        }
+    }
+}

@@ -1,0 +1,1498 @@
+package app.zwergentakt;
+
+import android.Manifest;
+import android.app.Activity;
+import android.app.AlertDialog;
+import android.app.DatePickerDialog;
+import android.app.TimePickerDialog;
+import android.content.ActivityNotFoundException;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.content.res.ColorStateList;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.SystemClock;
+import android.text.InputType;
+import android.view.Gravity;
+import android.view.ViewGroup;
+import android.widget.EditText;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
+import android.widget.SeekBar;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import org.json.JSONObject;
+
+import java.io.InputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.net.URLEncoder;
+import java.time.Instant;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
+import java.util.Locale;
+
+public class MainActivity extends Activity {
+    static final DateTimeFormatter DAY = T.date("EEEE, d. MMMM");
+    private static final DateTimeFormatter DATE = T.date("d. MMMM yyyy");
+
+    static final int MUSIC_PAGE = 1, DIARY = 2, MORE = 4, ORGA = 5;
+    /** Unterseiten von Tagebuch und Mehr, ab RITUAL von Heute. */
+    static final int CATCH_UP = 10, TIPS = 11, CHECKUPS = 12, VACCINES = 13, GROWTH = 14, FOODS = 15, SITTER = 16, SHIFT = 17,
+            STOCK = 18, TEETH = 19, ALBUM = 20, HANDOVER = 21, WEEK = 22, SOURCES = 23, SETTINGS = 24, RITUAL = 25, CALM = 26, DUTY = 27;
+    /** Angabe im Intent: Diese Seite öffnen. */
+    static final String OPEN = "open", CHILD = "child";
+    private static final int SAVE_BACKUP = 10, OPEN_BACKUP = 11, SAVE_CSV = 12, FOLDER = 13, MUSIC = 14;
+    static final int NEW_FAMILY = 15, OPEN_FAMILY = 16;
+    private static final int REPORT = 17, CAMERA = 18, GALLERY = 19, SCAN = 20, SAVE_MEDIA = 21, OPEN_MEDIA = 22;
+
+    interface TimeCallback {
+        void set(long millis);
+    }
+
+    final Handler handler = new Handler(Looper.getMainLooper());
+    final ZoneId zone = ZoneId.systemDefault();
+    Store store;
+    Account account;
+    private StatsPage stats;
+    private CatchUpPage catchUp;
+    DiaryPage diary;
+    MorePage more;
+    CarePage care;
+    StockPage stock;
+    KeepPage keep;
+    /** Der Hinweis zum Abgleich, wie er gerade auf der Seite steht. */
+    private String stuck = "";
+    final SourcesPage sources = new SourcesPage(this);
+    private final TodayPage today = new TodayPage(this);
+    private java.util.function.Consumer<java.io.File> onPhoto;
+    private java.util.function.Consumer<String> onCode;
+    private ScrollView scroll;
+    private LinearLayout page, tabs;
+    private int tab, from;
+    /** Als Object, weil es die Klasse erst ab Android 13 gibt. */
+    private Object backCall;
+    private boolean backWatched;
+    private TextView soundStatus, nurseStatus;
+    /** Letzter Eintrag per Knopfdruck, lässt sich kurz zurücknehmen. */
+    private Event undo;
+    /** Was beim Zurücknehmen sonst noch zurückgeht, etwa ein Beutel aus dem Vorrat. */
+    private Runnable undoAlso;
+    private long undoUntil, drawn;
+    private int reportDays;
+
+    final Runnable tick = new Runnable() {
+        @Override
+        public void run() {
+            handler.removeCallbacks(this);
+            refresh();
+            if (Sync.due(MainActivity.this)) Sync.run(MainActivity.this, host);
+            boolean nursing = tab == 0 && store.nurseStart != 0;
+            if (tab == 0 && (!nursing || SystemClock.elapsedRealtime() - drawn > 20_000)) render();
+            else if (nursing) showNurse();
+            else if (tab == 1) showSoundStatus();
+            handler.postDelayed(this, tab == 1 || nursing ? 1000 : 20_000);
+        }
+    };
+
+    /** Die App ist gerade zu sehen und gleicht selbst ab. */
+    static boolean visible;
+
+    private final Sync.Host host = new Sync.Host() {
+        @Override
+        public Store store() {
+            if (!hasWindowFocus()) return null;
+            refresh();
+            return store;
+        }
+
+        @Override
+        public void synced(boolean changed) {
+            if (changed && hasWindowFocus() && !more.typing() || (tab == MORE || tab == ORGA) && !more.typing() || (tab == STOCK || tab == 0 && !Sync.blocked(MainActivity.this).equals(stuck)) && hasWindowFocus()) render();
+        }
+    };
+
+    @Override
+    protected void attachBaseContext(android.content.Context base) {
+        super.attachBaseContext(base);
+        Ui.enlarge(this, base);
+    }
+
+    @Override
+    protected void onCreate(Bundle state) {
+        super.onCreate(state);
+        store = new Store(this);
+        SoundService.setVolume(store.volume);
+        account = new Account(this);
+        stats = new StatsPage(this);
+        catchUp = new CatchUpPage(this);
+        diary = new DiaryPage(this);
+        more = new MorePage(this);
+        care = new CarePage(this);
+        stock = new StockPage(this);
+        keep = new KeepPage(this);
+        if (state != null) {
+            tab = state.getInt("tab");
+            from = state.getInt("from");
+        }
+
+        LinearLayout root = Ui.column(this);
+        root.setBackgroundColor(Ui.BG);
+        root.setOnApplyWindowInsetsListener((v, in) -> {
+            v.setPadding(in.getSystemWindowInsetLeft(), in.getSystemWindowInsetTop(),
+                    in.getSystemWindowInsetRight(), in.getSystemWindowInsetBottom());
+            return in;
+        });
+        scroll = new ScrollView(this);
+        page = Ui.column(this);
+        int pad = Ui.dp(this, 20);
+        page.setPadding(pad, Ui.dp(this, 12), pad, Ui.dp(this, 28));
+        scroll.addView(page);
+        root.addView(scroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
+        tabs = Ui.row(this);
+        tabs.setBackgroundColor(Ui.SURFACE);
+        root.addView(tabs);
+        setContentView(root);
+
+        render();
+        if (state == null) receive(getIntent());
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle out) {
+        super.onSaveInstanceState(out);
+        out.putInt("tab", tab);
+        out.putInt("from", from);
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        receive(intent);
+    }
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        visible = true;
+        SyncJob.plan(this);
+        Sources.plan(this);
+        ShortcutActivity.offer(this, store);
+        // Widget oder Sticker können inzwischen etwas eingetragen haben.
+        if (store.seen != Store.revision) store = new Store(this);
+        if (Sync.active(this)) Sync.run(this, host);
+        AutoBackup.run(this, store);
+        Media.tidy(this, store);
+        SleepWidget.update(this);
+        SoundService.listener = () -> {
+            if (tab <= 1 || tab == RITUAL) render();
+        };
+        render();
+        tick.run();
+    }
+
+    @Override
+    public void onWindowFocusChanged(boolean focus) {
+        super.onWindowFocusChanged(focus);
+        // Über Kachel oder Benachrichtigung kann etwas dazugekommen sein, ohne dass die App zu war.
+        if (focus && store != null && store.seen != Store.revision) {
+            refresh();
+            if (!more.typing()) render();
+        }
+        // Beim Start und nach jedem Dialog: vorher war der Abgleich zurückgestellt.
+        if (focus && store != null && Sync.due(this)) Sync.run(this, host);
+    }
+
+    @Override
+    protected void onStop() {
+        SoundService.listener = null;
+        Voice.leave();
+        handler.removeCallbacks(tick);
+        visible = false;
+        if (Sync.due(this)) Sync.run(this, null);
+        super.onStop();
+    }
+
+    // ---------------------------------------------------------------- Aufbau
+
+    /** Zeigt auf „Heute“ alle Punkte mit ihren Sternen. */
+    void arrange() {
+        open(0);
+        today.showAll();
+        render();
+    }
+
+    void open(int t) {
+        if (sub(t) && !sub(tab)) from = tab;
+        more.close();
+        refresh();
+        tab = t;
+        today.reset();
+        render();
+        scroll.scrollTo(0, 0);
+        tick.run();
+    }
+
+    void render() {
+        watchBack();
+        page.removeAllViews();
+        soundStatus = null;
+        nurseStatus = null;
+        drawn = SystemClock.elapsedRealtime();
+        stuck = Sync.blocked(this);
+        if (tab == 0) sleepPage();
+        else if (tab == 1) musicPage();
+        else if (tab == DIARY) diary.draw(page);
+        else if (tab == 3) stats.draw(page);
+        else if (tab == MORE) more.draw(page);
+        else if (tab == ORGA) more.drawOrga(page);
+        else if (tab == TIPS) more.drawTips(page);
+        else if (tab == CHECKUPS) more.drawCheckups(page);
+        else if (tab == VACCINES) care.vaccines(page);
+        else if (tab == GROWTH) care.growth(page);
+        else if (tab == FOODS) care.foods(page);
+        else if (tab == SITTER) care.sitter(page);
+        else if (tab == SHIFT) care.shift(page);
+        else if (tab == STOCK) stock.draw(page);
+        else if (tab == TEETH) keep.teeth(page);
+        else if (tab == ALBUM) keep.album(page);
+        else if (tab == HANDOVER) keep.handover(page);
+        else if (tab == WEEK) keep.week(page);
+        else if (tab == SOURCES) sources.draw(page);
+        else if (tab == SETTINGS) new SettingsPage(this).draw(page);
+        else if (tab == RITUAL) new Ritual(this).draw(page);
+        else if (tab == CALM) new CalmPage(this).draw(page);
+        else if (tab == DUTY) new DutyPage(this).draw(page);
+        else catchUp.draw(page);
+        tabs.removeAllViews();
+        addTab(0, T.t("Heute"), R.drawable.ic_day);
+        addTab(DIARY, T.t("Tagebuch"), R.drawable.ic_book);
+        addTab(ORGA, T.t("Orga"), R.drawable.ic_plan);
+        addTab(3, T.t("Statistik"), R.drawable.ic_chart);
+        addTab(MORE, T.t("Mehr"), R.drawable.ic_more);
+    }
+
+    /** Der Reiter unten, zu dem die Seite gehört. */
+    private int section() {
+        switch (tab) {
+            case CATCH_UP:
+                return DIARY;
+            case CALM:
+                return 0;
+            case TIPS:
+            case SOURCES:
+            case SETTINGS:
+                return MORE;
+            default:
+                return sub(tab) ? ORGA : tab;
+        }
+    }
+
+    private static boolean sub(int t) {
+        return t == MUSIC_PAGE || t >= CATCH_UP;
+    }
+
+    /** Zurück zu dem Reiter, von dem aus die Seite geöffnet wurde. */
+    void back() {
+        open(from);
+    }
+
+    private void addTab(int index, String name, int icon) {
+        boolean on = index == section();
+        int color = on ? Ui.ACCENT : Ui.DIM;
+        LinearLayout l = Ui.column(this);
+        l.setGravity(Gravity.CENTER);
+        l.setPadding(0, Ui.dp(this, 10), 0, Ui.dp(this, 10));
+        l.setBackground(Ui.box(this, Ui.SURFACE, 0));
+        ImageView i = new ImageView(this);
+        i.setImageResource(icon);
+        i.setImageTintList(ColorStateList.valueOf(color));
+        l.addView(i, new LinearLayout.LayoutParams(Ui.dp(this, 24), Ui.dp(this, 24)));
+        TextView label = Ui.text(this, name, 13, color);
+        label.setGravity(Gravity.CENTER);
+        label.setMaxLines(1);
+        l.addView(label);
+        l.setSelected(on);
+        l.setContentDescription(T.t(name));
+        l.setOnClickListener(v -> open(index));
+        tabs.addView(l, Ui.share(this, 0));
+    }
+
+    /** Übernimmt, was Widget, Sticker oder Abgleich inzwischen gespeichert haben, aber nicht unter einem offenen Dialog. */
+    private void refresh() {
+        if (store.seen != Store.revision && hasWindowFocus()) store = new Store(this);
+    }
+
+    void syncNow() {
+        Sync.run(this, host);
+    }
+
+    void toast(String s) {
+        Toast.makeText(this, T.t(s), Toast.LENGTH_LONG).show();
+    }
+
+    void note(String s) {
+        page.addView(Ui.text(this, s, 14, Ui.DIM), Ui.full(this, 12));
+    }
+
+    /** Nach jeder Änderung am Schlaf: speichern, Wecker neu stellen, anzeigen. */
+    void changed() {
+        store.save();
+        ReminderReceiver.schedule(this, store);
+        SleepWidget.update(this);
+        render();
+    }
+
+    // ---------------------------------------------------------------- Schlaf
+
+    /** Wechselt zu einem anderen Kind auf diesem Handy. */
+    void choose(int child) {
+        Children.select(this, child);
+        store = new Store(this);
+        undo = null;
+        SleepWidget.update(this);
+        open(tab);
+    }
+
+    void addChild() {
+        Children.add(this);
+        store = new Store(this);
+        undo = null;
+        open(0);
+        editProfile();
+    }
+
+    private void sleepPage() {
+        long now = System.currentTimeMillis();
+        int[] children = Children.ids(this);
+        if (children.length > 1) {
+            LinearLayout row = Ui.row(this);
+            for (int i = 0; i < children.length; i++) {
+                int id = children[i];
+                TextView b = Ui.button(this, Children.name(this, id), false, v -> choose(id));
+                b.setMaxLines(1);
+                b.setPadding(Ui.dp(this, 6), 0, Ui.dp(this, 6), 0);
+                b.setEllipsize(android.text.TextUtils.TruncateAt.END);
+                Ui.select(b, id == store.id);
+                row.addView(b, Ui.share(this, i == 0 ? 0 : 8));
+            }
+            page.addView(row);
+            page.addView(new android.view.View(this), new LinearLayout.LayoutParams(1, Ui.dp(this, 16)));
+        }
+        LinearLayout head = Ui.row(this);
+        String who = store.name.isEmpty() ? T.t("Dein Baby") : store.name;
+        LinearLayout names = Ui.column(this);
+        names.addView(Ui.head(this, who, 26));
+        if (store.hasBirthDay) names.addView(Ui.text(this, age(), 14, Ui.DIM));
+        head.addView(names, Ui.share(this, 0));
+        ImageView gear = new ImageView(this);
+        gear.setImageResource(R.drawable.ic_gear);
+        gear.setImageTintList(ColorStateList.valueOf(Ui.TEXT));
+        gear.setScaleType(ImageView.ScaleType.CENTER);
+        gear.setBackground(Ui.box(this, Ui.SURFACE, Ui.ROUND));
+        gear.setContentDescription(T.t("Einstellungen"));
+        gear.setOnClickListener(v -> open(SETTINGS));
+        head.addView(gear, new LinearLayout.LayoutParams(Ui.dp(this, 48), Ui.dp(this, 48)));
+        page.addView(head);
+
+        if (!store.hasBirthDay) {
+            note(T.t("Mit dem Geburtstag berechnet die App, wann dein Baby wahrscheinlich wieder müde wird."));
+            page.addView(Ui.button(this, T.t("Geburtstag eintragen"), true, v -> editProfile()), Ui.full(this, 20));
+            // Wer umzieht oder ein zweites Handy einrichtet, muss nichts eintippen.
+            if (!Children.several(this)) page.addView(Ui.button(this, T.t("Sicherung einlesen"), false, v -> openBackup()), Ui.full(this, 8));
+            page.addView(Ui.button(this, T.t("Profil übernehmen"), false, v -> more.family()), Ui.full(this, 8));
+            return;
+        }
+
+        SleepMath.Sleep last = store.last();
+        SleepMath.Forecast f = store.forecast();
+        if (!today.arrows(page)) return;
+        ArcView arc = new ArcView(this);
+        page.addView(arc, Ui.full(this, 4));
+        if (store.asleep()) {
+            boolean night = SleepMath.isNight(last.start, store.settings, zone);
+            long from = f.wakeAt - f.wakeSpread, to = f.wakeAt + f.wakeSpread;
+            arc.show(T.t("Schläft seit {0}", Ui.since(last.start)), Ui.span(now - last.start), now > to ? T.t("Wacht wohl bald auf")
+                    : T.t("{0} bis {1}{2}", (night ? T.t("Morgens wach etwa ") : T.t("Wacht etwa ")) + Ui.clock(from), Ui.clock(to), night ? "" : T.t(" auf")));
+            arc.range(last.start, Math.round((to - last.start) * 1.08), now, from, to, true);
+            if (store.phases) phase(arc, new Phases(SleepMath.age(store.settings, now, zone), night), now - last.start, now);
+        } else if (last == null || (f.plan.isEmpty() && !f.nightWaking)) {
+            arc.show(T.t("Bereit"), T.t("Los geht’s"), T.t("Tippe, sobald dein Baby schläft oder aufwacht"));
+        } else if (f.nightWaking) {
+            arc.show(T.t("Nachts wach seit"), Ui.span(now - last.end), T.t("Noch Nacht, am besten gleich weiterschlafen"));
+        } else {
+            SleepMath.Step s = f.plan.get(0);
+            String below = now < s.from ? T.t("{0} bis {1}", (s.night ? T.t("Müde für die Nacht etwa ") : T.t("Müde etwa ")) + Ui.clock(s.from), Ui.clock(s.to))
+                    : now <= s.to ? T.t("Übliche Wachzeit erreicht") : T.t("Schon länger wach als üblich");
+            arc.show(T.t("Wach seit"), Ui.span(now - last.end), below);
+            arc.range(last.end, Math.round((s.to - last.end) * 1.08), now, s.from, s.to, false);
+        }
+
+        if (store.asleep()) {
+            page.addView(Ui.button(this, T.t("Aufgewacht"), true, v -> wake(System.currentTimeMillis())), Ui.full(this, 8));
+        } else {
+            page.addView(Ui.button(this, T.t("Eingeschlafen"), true, v -> fallAsleep()), Ui.full(this, 8));
+            if (f.plan.isEmpty() && !f.nightWaking) {
+                page.addView(Ui.button(this, T.t("Gerade aufgewacht: Schlaf nachtragen"), false,
+                        v -> editSleep(null)), Ui.full(this, 8));
+            }
+        }
+        long event = last == null ? 0 : last.end == 0 ? last.start : last.end;
+        if (last != null && now - event < 90 * SleepMath.MIN) {
+            LinearLayout row = Ui.row(this);
+            row.addView(Ui.text(this, (last.end == 0 ? T.t("Eingeschlafen ") : T.t("Aufgewacht ")) + Ui.since(event), 15, Ui.DIM), Ui.share(this, 4));
+            for (int minutes : new int[] {5, 15}) {
+                TextView b = Ui.button(this, "−" + minutes, false, v -> shift(last, minutes));
+                b.setContentDescription(T.t("{0} Minuten früher", minutes));
+                row.addView(b, new LinearLayout.LayoutParams(Ui.dp(this, 58), ViewGroup.LayoutParams.WRAP_CONTENT));
+                ((LinearLayout.LayoutParams) b.getLayoutParams()).setMarginEnd(Ui.dp(this, 8));
+            }
+            row.addView(Ui.button(this, T.t("Uhrzeit"), false, v -> editSleep(last)));
+            page.addView(row, Ui.full(this, 10));
+        }
+
+        today.draw(page, f);
+    }
+
+    /** Geschätzter Leicht- und Tiefschlaf unter dem Bogen. */
+    private void phase(ArcView arc, Phases p, long slept, long now) {
+        // Neugeborene haben noch keinen Tiefschlaf im eigentlichen Sinn, dort heißt er ruhiger Schlaf.
+        boolean small = SleepMath.age(store.settings, now, zone) < 3;
+        String deep = small ? T.t("ruhiger Schlaf") : T.t("Tiefschlaf"), s;
+        if (p.known(slept)) {
+            arc.phases(p);
+            long five = 5 * SleepMath.MIN;
+            String at = Ui.clock(Math.round((now - slept + p.next(slept)) / (double) five) * five);
+            s = p.deep(slept) ? T.t("Wohl {0}, leichter etwa ab {1}", deep, at) : T.t("Wohl {0} Schlaf, {1} etwa ab {2}", small ? T.t("unruhiger") : T.t("leichter"), deep, at);
+        } else {
+            long ten = 10 * SleepMath.MIN;
+            s = T.t("Bisher etwa {0} {1}", Ui.span(Math.round(p.deepIn(slept) / (double) ten) * ten), deep);
+        }
+        TextView t = Ui.text(this, T.t("{0} (geschätzt)", s), 14, Ui.DIM);
+        t.setGravity(android.view.Gravity.CENTER);
+        t.setMinHeight(Ui.dp(this, 48));
+        t.setOnClickListener(v -> new AlertDialog.Builder(this).setTitle(T.t("Leicht- und Tiefschlaf"))
+                .setMessage(T.t("Das Handy misst nichts. Die App rechnet nur mit dem Alter und der Zeit seit dem Einschlafen.\n\nEin Schlafzyklus dauert in diesem Alter im Mittel etwa {0} Minuten. Davon sind etwa {1} Minuten {2}. Die langen Striche im Bogen zeigen ihn.\n\nJedes Baby schläft anders, und mit jedem Zyklus wird die Schätzung ungenauer. Nach drei Zyklen nennt die App deshalb keine Uhrzeiten mehr. Die Werte stammen aus einer Studie mit 15 Kindern von 3 bis 24 Monaten. Für jüngere und ältere Kinder gelten andere Studien, und wann der Tiefschlaf im Zyklus beginnt, ist eine eigene Annahme.", p.cycle / SleepMath.MIN, (p.to - p.from) / SleepMath.MIN, deep))
+                .setPositiveButton(T.t("Gut"), null).setNeutralButton(T.t("Studie"), (d, w) -> browse(Phases.URL)).show());
+        page.addView(t, Ui.full(this, 0));
+    }
+
+    /** Die laufende Stillzeit und der letzte Eintrag. */
+    void running() {
+        if (store.nurseStart != 0) nurseCard();
+        logged(page);
+    }
+
+    /** Der letzte Eintrag zum Zurücknehmen. */
+    void logged(LinearLayout page) {
+        if (undo != null && System.currentTimeMillis() < undoUntil && store.events.contains(undo)) {
+            Event e = undo;
+            LinearLayout row = Ui.row(this);
+            String detail = e.detail();
+            row.addView(Ui.text(this, T.t("{0} eingetragen", e.name() + (detail.isEmpty() ? "" : " " + detail)), 15, Ui.ACCENT), Ui.share(this, 4));
+            row.addView(Ui.button(this, T.t("Ändern"), false, v -> diary.edit(e.type, e)));
+            LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            p.setMarginStart(Ui.dp(this, 8));
+            row.addView(Ui.button(this, T.t("Rückgängig"), false, v -> {
+                store.events.remove(e);
+                if (undoAlso != null) undoAlso.run();
+                undo = null;
+                changed();
+            }), p);
+            page.addView(row, Ui.full(this, 8));
+        }
+    }
+
+    /** Langes Drücken öffnet den Dialog mit allen Angaben. */
+    TextView quickButton(String name, int type, Runnable action) {
+        TextView b = Ui.button(this, name, false, v -> action.run());
+        b.setMinHeight(Ui.dp(this, 56));
+        b.setPadding(Ui.dp(this, 6), 0, Ui.dp(this, 6), 0);
+        b.setOnLongClickListener(v -> {
+            diary.edit(type, null);
+            return true;
+        });
+        return b;
+    }
+
+    void logged(Event e) {
+        logged(e, null);
+    }
+
+    void logged(Event e, Runnable also) {
+        undo = e;
+        undoAlso = also;
+        undoUntil = System.currentTimeMillis() + 60_000;
+        changed();
+    }
+
+    private void nurseCard() {
+        LinearLayout box = Ui.column(this);
+        box.setPadding(Ui.dp(this, 16), Ui.dp(this, 14), Ui.dp(this, 16), Ui.dp(this, 14));
+        box.setBackground(Ui.box(this, Ui.SURFACE, Ui.ROUND));
+        nurseStatus = Ui.head(this, "", 22);
+        box.addView(nurseStatus);
+        showNurse();
+        LinearLayout row = Ui.row(this);
+        row.addView(Ui.button(this, store.nurseIsRight ? T.t("Nach links") : T.t("Nach rechts"), false, v -> nurse(() -> Quick.swap(store, System.currentTimeMillis()))), Ui.share(this, 0));
+        row.addView(Ui.button(this, store.nurseSince == 0 ? T.t("Weiter") : T.t("Pause"), false, v -> nurse(() -> Quick.pause(store, System.currentTimeMillis()))), Ui.share(this, 8));
+        box.addView(row, Ui.full(this, 10));
+        box.addView(Ui.button(this, T.t("Fertig gestillt"), true, v -> {
+            Event e = Quick.finish(store, System.currentTimeMillis());
+            if (e != null) logged(e);
+            else {
+                changed();
+                toast(T.t("Unter einer Minute, nicht eingetragen"));
+            }
+        }), Ui.full(this, 8));
+        page.addView(box, Ui.full(this, 8));
+    }
+
+    private void nurse(Runnable change) {
+        change.run();
+        store.save();
+        render();
+    }
+
+    private void showNurse() {
+        if (nurseStatus == null) return;
+        long now = System.currentTimeMillis(), left = Quick.left(store, now), right = Quick.right(store, now);
+        // Abgerundet, damit die Uhr vorwärts zählt.
+        nurseStatus.setText((store.nurseSince == 0 ? T.t("Pause  ") : "") + (store.nurseIsRight ? T.t("Rechts {0}{1}", Ui.countdown(right - 999), left > 0 ? T.t("  links {0}", Ui.countdown(left - 999)) : "")
+                : T.t("Links {0}{1}", Ui.countdown(left - 999), right > 0 ? T.t("  rechts {0}", Ui.countdown(right - 999)) : "")));
+    }
+
+    String feeding(Feeding f, long now) {
+        String s = T.t("Zuletzt um {0} Uhr, vor {1}.", Ui.clock(f.last), Ui.span(now - f.last));
+        if (f.next != 0) {
+            s += f.next + 15 * SleepMath.MIN < now ? T.t(" Üblich sind etwa {0} Abstand, dein Baby könnte jetzt Hunger haben.", Ui.span(f.gap))
+                    : T.t(" Nächster Hunger etwa {0} bis {1}.", Ui.clock(f.next - 15 * SleepMath.MIN), Ui.clock(f.next + 15 * SleepMath.MIN));
+        }
+        if (f.mlToday > 0) s += T.t(" Heute {0} ml{1}", Event.number(f.mlToday), f.mlUsual > 0 ? T.t(", üblich sind {0} ml am Tag.", Math.round(f.mlUsual)) : ".");
+        return s;
+    }
+
+    void card(String name, String text, Runnable action) {
+        LinearLayout box = Ui.column(this);
+        box.setPadding(Ui.dp(this, 16), Ui.dp(this, 13), Ui.dp(this, 16), Ui.dp(this, 13));
+        box.setBackground(Ui.box(this, Ui.SURFACE, Ui.ROUND));
+        box.addView(Ui.text(this, name, 16, Ui.ACCENT));
+        box.addView(Ui.text(this, text, 14, Ui.DIM));
+        box.setOnClickListener(v -> action.run());
+        page.addView(box, Ui.full(this, 10));
+    }
+
+    private String age() {
+        SleepMath.Settings s = store.settings;
+        LocalDate today = LocalDate.now(zone);
+        String age = ageSince(LocalDate.ofEpochDay(s.birthDay), today);
+        if (!SleepMath.early(s) || SleepMath.months(s.birthDay, System.currentTimeMillis(), zone) >= 24) return age;
+        return age + (s.dueDay > today.toEpochDay() ? T.t(", vor dem errechneten Termin") : T.t(", korrigiert {0}", ageSince(LocalDate.ofEpochDay(s.dueDay), today)));
+    }
+
+    static String ageSince(LocalDate birth, LocalDate today) {
+        java.time.Period p = java.time.Period.between(birth, today);
+        int m = (int) p.toTotalMonths();
+        if (m >= 24) return T.t("{0} Jahre{1}", m / 12, m % 12 == 0 ? "" : ", " + (m % 12 == 1 ? T.t("1 Monat") : T.t("{0} Monate", m % 12)));
+        if (m >= 1) return m == 1 ? T.t("1 Monat alt") : T.t("{0} Monate alt", m);
+        return p.getDays() == 1 ? T.t("1 Tag alt") : T.t("{0} Tage alt", p.getDays());
+    }
+
+    void fallAsleep() {
+        long now = System.currentTimeMillis();
+        String problem = store.check(null, now, 0);
+        if (problem != null) {
+            toast(problem);
+            return;
+        }
+        store.sleeps.add(Quick.sleep(now));
+        changed();
+    }
+
+    private void wake(long now) {
+        SleepMath.Sleep last = store.last();
+        if (now - last.start < SleepMath.MIN) {
+            // Versehentlich getippt.
+            store.sleeps.remove(last);
+            toast(T.t("Eintrag unter einer Minute verworfen"));
+        } else if (now - last.start > SleepMath.DAY) {
+            toast(T.t("Der Eintrag läuft seit über 24 Stunden. Bitte stelle das Ende selbst ein."));
+            editSleep(last);
+            return;
+        } else {
+            last.end = now;
+        }
+        SoundService.woke();
+        changed();
+    }
+
+    private void shift(SleepMath.Sleep s, int minutes) {
+        long d = minutes * SleepMath.MIN;
+        long start = s.end == 0 ? s.start - d : s.start, end = s.end == 0 ? 0 : s.end - d;
+        String problem = store.check(s, start, end);
+        if (problem != null) {
+            toast(problem);
+            return;
+        }
+        s.start = start;
+        s.end = end;
+        changed();
+    }
+
+    // ---------------------------------------------------------------- Musik
+
+    private void musicPage() {
+        page.addView(Ui.button(this, T.t("Zurück"), false, v -> back()));
+        page.addView(Ui.head(this, T.t("Musik"), 26), Ui.full(this, 16));
+        soundStatus = Ui.text(this, "", 16, Ui.ACCENT);
+        page.addView(soundStatus);
+        if (SoundService.playing != SoundService.NONE) {
+            page.addView(Ui.button(this, T.t("Stopp"), true, v -> SoundService.stop()), Ui.full(this, 10));
+        }
+        showSoundStatus();
+
+        page.addView(Ui.title(this, T.t("Timer in Minuten")));
+        page.addView(Ui.timerRow(this, store.timerMinutes, m -> {
+            store.timerMinutes = m;
+            store.save();
+            SoundService.setDuration(m * SleepMath.MIN);
+            render();
+        }));
+
+        page.addView(Ui.title(this, T.t("Mit Timer in einer anderen App")));
+        LinearLayout apps = Ui.row(this);
+        apps.addView(Ui.button(this, "YouTube", false, v -> withTimer(PlayerActivity.YOUTUBE)), Ui.share(this, 0));
+        apps.addView(Ui.button(this, "YouTube Music", false, v -> withTimer(PlayerActivity.MUSIC)), Ui.share(this, 8));
+        page.addView(apps);
+        page.addView(Ui.button(this, T.t("Nur Timer starten"), false, v -> withTimer(null)), Ui.full(this, 8));
+        page.addView(Ui.text(this, T.t("{0}„Nur Timer starten“ gilt auch für Spotify und andere Apps, die gerade spielen.", store.timerMinutes == 0 ? T.t("Gerade ist kein Timer gewählt. ") : store.timerMinutes == 1 ? T.t("Nach 1 Minute pausiert die Musik. ") : T.t("Nach {0} Minuten pausiert die Musik. ", store.timerMinutes)), 14, Ui.DIM), Ui.full(this, 6));
+
+        page.addView(Ui.title(this, T.t("Meine Musik")));
+        for (Store.Video v : store.videos) {
+            LinearLayout row = Ui.row(this);
+            TextView b = Ui.button(this, v.title, false, x -> play(v));
+            b.setGravity(Gravity.CENTER_VERTICAL);
+            Ui.select(b, SoundService.playing == SoundService.FILE && v.file.equals(SoundService.file));
+            b.setMaxLines(2);
+            b.setEllipsize(android.text.TextUtils.TruncateAt.END);
+            b.setOnLongClickListener(x -> {
+                removeVideo(v);
+                return true;
+            });
+            row.addView(b, Ui.share(this, 0));
+            TextView more = Ui.button(this, T.t("Löschen"), false, x -> removeVideo(v));
+            more.setTextColor(Ui.DIM);
+            more.setBackground(null);
+            row.addView(more);
+            page.addView(row, Ui.full(this, 6));
+        }
+        if (store.videos.isEmpty()) {
+            page.addView(Ui.text(this, T.t("Füge Lieder aus YouTube oder Musikdateien von deinem Handy hinzu. Am schnellsten geht es in YouTube oder YouTube Music über Teilen und Zwergentakt."), 15, Ui.DIM));
+        }
+        page.addView(Ui.button(this, T.t("Musik hinzufügen"), true, v -> addMusic()), Ui.full(this, 12));
+
+        boolean tube = false;
+        for (Store.Video v : store.videos) tube |= v.file.isEmpty();
+        if (tube) {
+            page.addView(Ui.text(this, T.t("YouTube-Lieder abspielen"), 15, Ui.TEXT), Ui.full(this, 16));
+            page.addView(Ui.choice(this, new String[] {T.t("Hier"), "YouTube", "YouTube Music"}, !store.youTubeApp ? 0 : store.tubeMusic ? 2 : 1, i -> {
+                store.youTubeApp = i > 0;
+                store.tubeMusic = i == 2;
+                store.save();
+                render();
+            }), Ui.full(this, 6));
+            page.addView(Ui.text(this, store.youTubeApp ? T.t("{0} die Musik auch im Hintergrund und bei gesperrtem Bildschirm. Der Timer oben pausiert sie.", store.tubeMusic ? T.t("Mit YouTube Music Premium spielt") : T.t("Mit YouTube Premium spielt"))
+                    : T.t("Hier muss der Bildschirm an bleiben, so verlangt es YouTube. Geräusche und eigene Musikdateien laufen immer im Hintergrund."), 14, Ui.DIM), Ui.full(this, 6));
+        }
+
+        page.addView(Ui.title(this, T.t("Geräusche ohne Internet")));
+        for (int i = 0; i < Synth.NAMES.length; i += 2) {
+            LinearLayout pair = Ui.row(this);
+            for (int j = i; j < i + 2; j++) {
+                int index = j;
+                TextView b = Ui.button(this, Synth.NAMES[j], false, v -> {
+                    if (SoundService.playing == index) SoundService.stop();
+                    else {
+                        playSound(index);
+                    }
+                });
+                b.setMinHeight(Ui.dp(this, 60));
+                Ui.select(b, SoundService.playing == index);
+                pair.addView(b, Ui.share(this, j == i ? 0 : 8));
+            }
+            page.addView(pair, Ui.full(this, i == 0 ? 0 : 8));
+        }
+        page.addView(Ui.text(this, T.t("Lautstärke der Geräusche"), 15, Ui.TEXT), Ui.full(this, 20));
+        SeekBar bar = new SeekBar(this);
+        bar.setMax(100);
+        bar.setProgress(store.volume);
+        bar.setMinimumHeight(Ui.dp(this, 48));
+        bar.setContentDescription(T.t("Lautstärke der Geräusche"));
+        bar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            @Override
+            public void onProgressChanged(SeekBar s, int p, boolean user) {
+                SoundService.setVolume(p);
+            }
+
+            @Override
+            public void onStartTrackingTouch(SeekBar s) {}
+
+            @Override
+            public void onStopTrackingTouch(SeekBar s) {
+                store.volume = s.getProgress();
+                store.save();
+            }
+        });
+        page.addView(bar, Ui.full(this, 0));
+        note(T.t("Kinderärzte raten zu höchstens 50 Dezibel, etwa so laut wie ein leises Gespräch. Lege das Handy mit Abstand zum Bett hin und lass den Ton nicht die ganze Nacht laufen."));
+
+        page.addView(Ui.title(this, T.t("Leise kurz vor dem Aufwachen")));
+        page.addView(Ui.text(this, T.t("Startet euer letztes Geräusch, zuletzt {0}, kurz vor der errechneten Aufwachzeit ganz sanft wieder. Vielleicht schläft dein Baby dann weiter. Es endet nach der erwarteten Zeit oder wenn du Aufgewacht tippst.", Synth.NAMES[store.lastSound]), 15, Ui.DIM));
+        page.addView(Ui.choice(this, new String[] {T.t("Aus"), T.t("An")}, store.soundAgain ? 1 : 0, i -> {
+            store.soundAgain = i == 1;
+            changed();
+        }), Ui.full(this, 8));
+    }
+
+    /** Startet den Timer und öffnet dann die App; app == null lässt alles, wie es ist. */
+    private void withTimer(String app) {
+        if (store.timerMinutes > 0) {
+            askNotifications();
+            SoundService.start(this, SoundService.OTHER_APP, store.timerMinutes * SleepMath.MIN);
+        } else if (app == null) {
+            toast(T.t("Wähle oben zuerst eine Zeit."));
+            return;
+        }
+        if (app == null) return;
+        Intent open = getPackageManager().getLaunchIntentForPackage(app);
+        if (open == null) open = new Intent(Intent.ACTION_VIEW, Uri.parse(app.equals(PlayerActivity.MUSIC) ? "https://music.youtube.com" : "https://www.youtube.com"));
+        try {
+            startActivity(open);
+        } catch (android.content.ActivityNotFoundException e) {
+            toast(T.t("Diese App ist nicht installiert."));
+        }
+    }
+
+    private void showSoundStatus() {
+        if (soundStatus == null) return;
+        int p = SoundService.playing;
+        String s = p == SoundService.NONE ? T.t("Gerade läuft nichts") : p == SoundService.OTHER_APP ? T.t("Timer für andere App") : T.t("{0} läuft", SoundService.name());
+        if (p != SoundService.NONE && SoundService.endsAt > 0) {
+            s += T.t(", noch {0}", Ui.countdown(SoundService.endsAt - SystemClock.elapsedRealtime()));
+        }
+        soundStatus.setText(s);
+    }
+
+    void playSound(int index) {
+        store.lastSound = index;
+        store.save();
+        askNotifications();
+        SoundService.start(this, index, store.timerMinutes * SleepMath.MIN);
+    }
+
+    private void play(Store.Video v) {
+        if (v.file.isEmpty()) {
+            if (store.youTubeApp) askNotifications();
+            PlayerActivity.play(this, v, store);
+        } else if (SoundService.playing == SoundService.FILE && v.file.equals(SoundService.file)) {
+            SoundService.stop();
+        } else {
+            askNotifications();
+            SoundService.startFile(this, v, store.timerMinutes * SleepMath.MIN);
+        }
+    }
+
+    private void addMusic() {
+        String[] ways = {T.t("In YouTube suchen"), T.t("Link aus YouTube oder YouTube Music einfügen"), T.t("Musikdatei vom Handy"), T.t("Playlists aus meinem YouTube-Konto")};
+        new AlertDialog.Builder(this).setTitle(T.t("Musik hinzufügen")).setItems(T.all(ways), (d, i) -> {
+            if (i == 0) searchYouTube();
+            else if (i == 1) pasteLink();
+            else if (i == 2) pickFile(new Intent(Intent.ACTION_OPEN_DOCUMENT).setType("audio/*").putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true), MUSIC);
+            else if (account.connected()) account.choose();
+            else account.setUp();
+        }).show();
+    }
+
+    private void addFiles(Intent data) {
+        java.util.List<Uri> uris = new java.util.ArrayList<>();
+        if (data.getClipData() != null) {
+            for (int i = 0; i < data.getClipData().getItemCount(); i++) uris.add(data.getClipData().getItemAt(i).getUri());
+        } else if (data.getData() != null) {
+            uris.add(data.getData());
+        }
+        int added = 0;
+        for (Uri u : uris) {
+            boolean known = false;
+            for (Store.Video v : store.videos) known |= v.file.equals(u.toString());
+            if (known) continue;
+            try {
+                // Ohne dieses Recht wäre die Datei nach einem Neustart nicht mehr lesbar.
+                getContentResolver().takePersistableUriPermission(u, Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            } catch (SecurityException e) {
+                continue;
+            }
+            Store.Video v = new Store.Video();
+            v.video = "";
+            v.list = "";
+            v.file = u.toString();
+            v.title = fileName(u);
+            store.videos.add(0, v);
+            added++;
+        }
+        store.save();
+        render();
+        toast(added == 0 ? T.t("Nichts Neues hinzugefügt") : added == 1 ? T.t("Hinzugefügt") : T.t("{0} Dateien hinzugefügt", added));
+    }
+
+    private String fileName(Uri u) {
+        try (android.database.Cursor c = getContentResolver().query(u, new String[] {android.provider.OpenableColumns.DISPLAY_NAME}, null, null, null)) {
+            if (c != null && c.moveToFirst() && c.getString(0) != null) return c.getString(0).replaceAll("\\.[A-Za-z0-9]{2,4}$", "");
+        } catch (RuntimeException ignored) {
+            // Manche Anbieter verraten keinen Namen.
+        }
+        return T.t("Musikdatei");
+    }
+
+    private void removeVideo(Store.Video v) {
+        new AlertDialog.Builder(this).setTitle(T.t("Aus der Liste löschen?")).setMessage(v.title)
+                .setNegativeButton(T.t("Abbrechen"), null)
+                .setPositiveButton(T.t("Löschen"), (d, w) -> {
+                    store.videos.remove(v);
+                    store.save();
+                    render();
+                }).show();
+    }
+
+    private void searchYouTube() {
+        String[] terms = {T.t("Schlaflieder für Babys"), T.t("Spieluhr zum Einschlafen"), T.t("Weißes Rauschen Baby"), T.t("Klaviermusik für Babys")};
+        new AlertDialog.Builder(this).setTitle(T.t("In YouTube suchen")).setItems(T.all(terms), (d, i) -> {
+            try {
+                startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(
+                        "https://www.youtube.com/results?search_query=" + Uri.encode(terms[i]))));
+            } catch (ActivityNotFoundException e) {
+                toast(T.t("Keine App zum Öffnen gefunden"));
+            }
+        }).show();
+    }
+
+    private void pasteLink() {
+        EditText e = new EditText(this);
+        e.setHint("https://youtu.be/…");
+        e.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_URI);
+        FrameLayout box = new FrameLayout(this);
+        int pad = Ui.dp(this, 20);
+        box.setPadding(pad, pad / 2, pad, 0);
+        box.addView(e);
+        new AlertDialog.Builder(this).setTitle(T.t("YouTube-Link")).setView(box)
+                .setNegativeButton(T.t("Abbrechen"), null)
+                .setPositiveButton(T.t("Hinzufügen"), (d, w) -> addVideo(e.getText().toString(), null)).show();
+    }
+
+    private void receive(Intent intent) {
+        int to = intent == null ? 0 : intent.getIntExtra(OPEN, 0);
+        if (to > 0) {
+            int child = intent.getIntExtra(CHILD, store.id);
+            for (int id : Children.ids(this)) if (id == child && id != store.id) choose(id);
+            setIntent(new Intent(this, MainActivity.class));
+            // Benachrichtigungen zum Vorrat betreffen immer die Milch.
+            if (to == STOCK) stock.show(1);
+            else open(to);
+            return;
+        }
+        if (intent == null || !Intent.ACTION_SEND.equals(intent.getAction())) return;
+        open(MUSIC_PAGE);
+        addVideo(intent.getStringExtra(Intent.EXTRA_TEXT), intent.getStringExtra(Intent.EXTRA_SUBJECT));
+        setIntent(new Intent(this, MainActivity.class));
+    }
+
+    private void addVideo(String text, String subject) {
+        String[] id = YouTube.parse(text);
+        if (id == null) {
+            toast(T.t("Darin steckt kein YouTube-Link, den ich abspielen kann."));
+            return;
+        }
+        for (Store.Video v : store.videos) {
+            if (v.file.isEmpty() && v.video.equals(id[0]) && v.list.equals(id[1])) {
+                toast(T.t("Ist schon in deiner Liste"));
+                return;
+            }
+        }
+        Store.Video v = new Store.Video();
+        v.video = id[0];
+        v.list = id[1];
+        v.title = subject != null && !subject.trim().isEmpty() ? subject.trim()
+                : id[0].isEmpty() ? "YouTube-Playlist" : T.t("YouTube-Video {0}", store.videos.size() + 1);
+        store.videos.add(0, v);
+        store.save();
+        render();
+        toast(T.t("Hinzugefügt"));
+        new Thread(() -> {
+            String title = fetchTitle(YouTube.link(v.video, v.list));
+            if (title != null) handler.post(() -> {
+                v.title = title;
+                store.save();
+                if (tab == 1) render();
+            });
+        }).start();
+    }
+
+    /** Titel über YouTubes offene oEmbed-Schnittstelle; ohne Netz bleibt der Ersatzname stehen. */
+    private static String fetchTitle(String link) {
+        try {
+            HttpURLConnection c = (HttpURLConnection) new URL("https://www.youtube.com/oembed?format=json&url="
+                    + URLEncoder.encode(link, "UTF-8")).openConnection();
+            c.setConnectTimeout(8000);
+            c.setReadTimeout(8000);
+            try (InputStream in = c.getInputStream()) {
+                java.util.Scanner s = new java.util.Scanner(in, "UTF-8").useDelimiter("\\A");
+                String title = s.hasNext() ? new JSONObject(s.next()).optString("title") : "";
+                return title.isEmpty() ? null : title;
+            } finally {
+                c.disconnect();
+            }
+        } catch (java.io.IOException | org.json.JSONException e) {
+            return null;
+        }
+    }
+
+    // ---------------------------------------------------------------- Verlauf
+
+    LinearLayout sleepRow(SleepMath.Sleep s) {
+        LinearLayout row = Ui.row(this);
+        row.setPadding(Ui.dp(this, 16), Ui.dp(this, 14), Ui.dp(this, 16), Ui.dp(this, 14));
+        row.setBackground(Ui.box(this, Ui.SURFACE, Ui.ROUND));
+        row.addView(Ui.text(this, T.t("Schlaf {0}{1}", s.end == 0 ? T.t("{0} bis jetzt", Ui.since(s.start)) : Ui.range(s.start, s.end), s.mood == 0 ? "" : "  " + Mood.EMOJI[s.mood]), 16, Ui.TEXT), Ui.share(this, 0));
+        row.addView(Ui.text(this, Ui.span((s.end == 0 ? System.currentTimeMillis() : s.end) - s.start) + (s.by.isEmpty() ? "" : T.t("\nvon {0}", s.by)), 16, Ui.DIM));
+        row.setOnClickListener(v -> editSleep(s));
+        return row;
+    }
+
+    private void showMoods(FrameLayout place, int[] mood) {
+        place.removeAllViews();
+        place.addView(Ui.moodRow(this, mood[0], m -> {
+            mood[0] = m;
+            showMoods(place, mood);
+        }));
+    }
+
+    /** old == null legt einen neuen Eintrag an. */
+    void editSleep(SleepMath.Sleep old) {
+        long now = System.currentTimeMillis();
+        long[] t = old == null ? new long[] {now - 60 * SleepMath.MIN, now} : new long[] {old.start, old.end};
+        LinearLayout box = Ui.column(this);
+        int pad = Ui.dp(this, 20);
+        box.setPadding(pad, pad / 2, pad, 0);
+        TextView from = Ui.button(this, "", false, null), to = Ui.button(this, "", false, null);
+        Runnable show = () -> {
+            from.setText(T.t("Eingeschlafen: {0}", stamp(t[0])));
+            to.setText(t[1] == 0 ? T.t("Schläft noch") : T.t("Aufgewacht: {0}", stamp(t[1])));
+        };
+        show.run();
+        from.setOnClickListener(v -> pickTime(t[0], x -> {
+            t[0] = x;
+            show.run();
+        }));
+        to.setOnClickListener(v -> pickTime(t[1] == 0 ? now : t[1], x -> {
+            t[1] = x;
+            show.run();
+        }));
+        box.addView(from, Ui.full(this, 0));
+        box.addView(to, Ui.full(this, 8));
+        int[] mood = {old == null ? 0 : old.mood};
+        box.addView(Ui.text(this, T.t("Stimmung nach dem Aufwachen"), 14, Ui.DIM), Ui.full(this, 16));
+        FrameLayout moods = new FrameLayout(this);
+        box.addView(moods, Ui.full(this, 6));
+        showMoods(moods, mood);
+        AlertDialog.Builder b = new AlertDialog.Builder(this)
+                .setTitle(old == null ? T.t("Schlaf nachtragen") : T.t("Eintrag ändern")).setView(box)
+                .setNegativeButton(T.t("Abbrechen"), null).setPositiveButton(T.t("Speichern"), null);
+        if (old != null) b.setNeutralButton(T.t("Löschen"), (d, w) -> {
+            store.sleeps.remove(old);
+            changed();
+        });
+        AlertDialog dialog = b.show();
+        // Eigener Klick, damit der Dialog bei einem Fehler offen bleibt.
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
+            String problem = store.check(old, t[0], t[1]);
+            if (problem != null) {
+                toast(problem);
+                return;
+            }
+            SleepMath.Sleep s = old == null ? new SleepMath.Sleep(t[0], t[1]) : old;
+            s.start = t[0];
+            s.end = t[1];
+            s.mood = t[1] == 0 ? 0 : mood[0];
+            if (old == null) store.sleeps.add(s);
+            dialog.dismiss();
+            changed();
+        });
+    }
+
+    String stamp(long t) {
+        LocalDate d = Instant.ofEpochMilli(t).atZone(zone).toLocalDate();
+        LocalDate today = LocalDate.now(zone);
+        String day = d.equals(today) ? T.t("heute") : d.equals(today.minusDays(1)) ? T.t("gestern") : d.format(T.date("d.M."));
+        return day + (d.isBefore(today.minusDays(1)) || d.isAfter(today) ? "" : ", " + Ui.day(d)) + ", " + Ui.clock(t);
+    }
+
+    void pickTime(long current, TimeCallback done) {
+        pickTime(current, false, done);
+    }
+
+    void pickTime(long current, boolean future, TimeCallback done) {
+        LocalDateTime c = Instant.ofEpochMilli(current).atZone(zone).toLocalDateTime();
+        DatePickerDialog d = new DatePickerDialog(this, (v, y, m, day) ->
+                new TimePickerDialog(this, (w, h, min) ->
+                        done.set(LocalDateTime.of(y, m + 1, day, h, min).atZone(zone).toInstant().toEpochMilli()),
+                        c.getHour(), c.getMinute(), true).show(),
+                c.getYear(), c.getMonthValue() - 1, c.getDayOfMonth());
+        if (!future) d.getDatePicker().setMaxDate(System.currentTimeMillis());
+        d.show();
+    }
+
+    // ---------------------------------------------------------------- Einstellungen
+
+    /** Ein Tag von heute bis in einem Jahr, als epochDay. */
+    void pickFuture(TimeCallback done) {
+        LocalDate c = LocalDate.now(zone);
+        DatePickerDialog d = new DatePickerDialog(this, (w, y, m, day) -> done.set(LocalDate.of(y, m + 1, day).toEpochDay()),
+                c.getYear(), c.getMonthValue() - 1, c.getDayOfMonth());
+        d.getDatePicker().setMinDate(System.currentTimeMillis() - 1000);
+        d.getDatePicker().setMaxDate(System.currentTimeMillis() + 365 * SleepMath.DAY);
+        d.show();
+    }
+
+    void edit(int type) {
+        diary.edit(type, null);
+    }
+
+    void edit(Event e) {
+        diary.edit(e.type, e);
+    }
+
+    // ---------------------------------------------------------------- Fotos, Codes und Aufnahmen
+
+    void openMilk() {
+        stock.show(1);
+    }
+
+    void family() {
+        more.family();
+    }
+
+    void openStock() {
+        stock.show(0);
+    }
+
+    String babyName() {
+        return store.name.isEmpty() ? T.t("eurem Baby") : store.name;
+    }
+
+    void browse(String url) {
+        more.browse(url);
+    }
+
+    EditText field(String hint, String value) {
+        return more.field(hint, value);
+    }
+
+    void share(String text, String title) {
+        startActivity(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text), title));
+    }
+
+    void speak() {
+        Voice.record(this, () -> {
+            store = new Store(this);
+            Sync.run(this, null);
+            render();
+        });
+    }
+
+    /** Liefert den Inhalt eines Codes. */
+    void scan(java.util.function.Consumer<String> done) {
+        onCode = done;
+        startActivityForResult(new Intent(this, ScanActivity.class), SCAN);
+    }
+
+    /** Liefert ein verkleinertes Foto als vorläufige Datei. */
+    void photo(java.util.function.Consumer<java.io.File> done) {
+        onPhoto = done;
+        new AlertDialog.Builder(this).setTitle(T.t("Foto")).setItems(new String[] {T.t("Jetzt aufnehmen"), T.t("Aus den Fotos wählen")}, (d, i) -> {
+            if (i == 0) camera();
+            else pickFile(new Intent(Intent.ACTION_GET_CONTENT).setType("image/*"), GALLERY);
+        }).show();
+    }
+
+    private void camera() {
+        // Wer die Kamera selbst nutzt, braucht das Recht auch für die Kamera-App.
+        if (checkSelfPermission(Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(new String[] {Manifest.permission.CAMERA}, CAMERA);
+            return;
+        }
+        java.io.File f = Media.shared(this, "Kamera.jpg");
+        f.delete();
+        Uri u = Files.uri(f);
+        Intent i = new Intent(android.provider.MediaStore.ACTION_IMAGE_CAPTURE).putExtra(android.provider.MediaStore.EXTRA_OUTPUT, u)
+                .addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION | Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        i.setClipData(android.content.ClipData.newRawUri("", u));
+        try {
+            startActivityForResult(i, CAMERA);
+        } catch (ActivityNotFoundException e) {
+            toast(T.t("Keine Kamera-App gefunden"));
+        }
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int code, String[] names, int[] results) {
+        super.onRequestPermissionsResult(code, names, results);
+        if (code != CAMERA) return;
+        if (results.length > 0 && results[0] == PackageManager.PERMISSION_GRANTED) camera();
+        else toast(T.t("Ohne Kamera kannst du ein Foto aus deiner Galerie wählen."));
+    }
+
+    private void photoReady(Uri u) {
+        java.util.function.Consumer<java.io.File> done = onPhoto;
+        onPhoto = null;
+        if (done == null) return;
+        new Thread(() -> {
+            java.io.File f = null;
+            try {
+                f = Media.copy(getApplicationContext(), u);
+            } catch (java.io.IOException | RuntimeException ignored) {
+                // Die Meldung folgt unten.
+            }
+            Media.shared(getApplicationContext(), "Kamera.jpg").delete();
+            java.io.File ready = f;
+            handler.post(() -> {
+                if (isDestroyed()) return;
+                if (ready == null) toast(T.t("Dieses Foto lässt sich nicht lesen."));
+                else done.accept(ready);
+            });
+        }).start();
+    }
+
+    void saveMedia() {
+        pickFile(new Intent(Intent.ACTION_CREATE_DOCUMENT).setType("application/zip")
+                .putExtra(Intent.EXTRA_TITLE, "Zwergentakt Fotos " + LocalDate.now(zone) + ".zip"), SAVE_MEDIA);
+    }
+
+    void openMedia() {
+        pickFile(new Intent(Intent.ACTION_OPEN_DOCUMENT).setType("*/*"), OPEN_MEDIA);
+    }
+
+    private void media(Uri u, boolean save) {
+        toast(save ? T.t("Wird gespeichert") : T.t("Wird eingelesen"));
+        new Thread(() -> {
+            String text;
+            try {
+                int n;
+                if (save) {
+                    try (java.io.OutputStream out = getContentResolver().openOutputStream(u, "wt")) {
+                        n = Media.export(getApplicationContext(), out);
+                    }
+                } else {
+                    try (InputStream in = getContentResolver().openInputStream(u)) {
+                        n = Media.restore(getApplicationContext(), in);
+                    }
+                }
+                text = save ? n == 1 ? T.t("1 Datei gespeichert") : T.t("{0} Dateien gespeichert", n) : n == 1 ? T.t("1 Datei eingelesen") : T.t("{0} Dateien eingelesen", n);
+            } catch (java.io.IOException | RuntimeException e) {
+                text = T.t("Die Datei konnte nicht gelesen oder geschrieben werden.");
+            }
+            String message = text;
+            handler.post(() -> {
+                if (isDestroyed()) return;
+                toast(message);
+                render();
+            });
+        }).start();
+    }
+
+    /** clear == null: Das Datum lässt sich nicht entfernen. */
+    void pickDay(long current, long latest, TimeCallback done, Runnable clear) {
+        LocalDate c = current == SleepMath.NO_DAY ? LocalDate.now(zone) : LocalDate.ofEpochDay(current);
+        DatePickerDialog d = new DatePickerDialog(this, (w, y, m, day) -> done.set(LocalDate.of(y, m + 1, day).toEpochDay()),
+                c.getYear(), c.getMonthValue() - 1, c.getDayOfMonth());
+        d.getDatePicker().setMaxDate(latest);
+        if (clear != null) d.setButton(android.content.DialogInterface.BUTTON_NEUTRAL, T.t("Entfernen"), (x, w) -> clear.run());
+        d.show();
+    }
+
+    void editProfile() {
+        long[] birth = {store.hasBirthDay ? store.settings.birthDay : SleepMath.NO_DAY}, due = {store.settings.dueDay};
+        int[] sex = {store.sex};
+        LinearLayout box = Ui.column(this);
+        int pad = Ui.dp(this, 20);
+        box.setPadding(pad, pad / 2, pad, 0);
+        EditText name = new EditText(this);
+        name.setHint(T.t("Name (optional)"));
+        name.setText(store.name);
+        name.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PERSON_NAME | InputType.TYPE_TEXT_FLAG_CAP_WORDS);
+        TextView day = Ui.button(this, "", false, null), term = Ui.button(this, "", false, null);
+        Runnable show = () -> {
+            day.setText(birth[0] == SleepMath.NO_DAY ? T.t("Geburtstag wählen") : T.t("Geboren am {0}", LocalDate.ofEpochDay(birth[0]).format(DATE)));
+            term.setText(due[0] == SleepMath.NO_DAY ? T.t("Errechneter Termin (optional)") : T.t("Errechnet am {0}", LocalDate.ofEpochDay(due[0]).format(DATE)));
+        };
+        show.run();
+        day.setOnClickListener(v -> pickDay(birth[0], System.currentTimeMillis(), x -> {
+            birth[0] = x;
+            show.run();
+        }, null));
+        // Der Termin liegt bei Frühgeborenen auch einmal in der Zukunft.
+        term.setOnClickListener(v -> pickDay(due[0] == SleepMath.NO_DAY ? birth[0] : due[0], System.currentTimeMillis() + 126 * SleepMath.DAY, x -> {
+            due[0] = x;
+            show.run();
+        }, () -> {
+            due[0] = SleepMath.NO_DAY;
+            show.run();
+        }));
+        box.addView(name);
+        box.addView(day, Ui.full(this, 8));
+        box.addView(term, Ui.full(this, 8));
+        box.addView(Ui.choice(this, new String[] {T.t("Mädchen"), T.t("Junge"), T.t("Offen")}, sex[0] == 0 ? 2 : sex[0] - 1, i -> sex[0] = i == 2 ? 0 : i + 1), Ui.full(this, 8));
+        box.addView(Ui.text(this, T.t("Trage beim Geburtstag das echte Datum ein. Kam dein Baby mehr als drei Wochen zu früh, rechnet die App Schlaf und Tipps bis zum zweiten Geburtstag ab dem errechneten Termin. U-Untersuchungen und Impfungen richten sich nach dem Geburtstag. Mädchen oder Junge braucht nur die Wachstumskurve. Die Daten bleiben auf diesem Handy, außer du teilst sie selbst."), 14, Ui.DIM), Ui.full(this, 12));
+        ScrollView s = new ScrollView(this);
+        s.addView(box);
+        AlertDialog.Builder b = new AlertDialog.Builder(this).setTitle(T.t("Dein Baby")).setView(s)
+                .setNegativeButton(T.t("Abbrechen"), null).setPositiveButton(T.t("Speichern"), null);
+        // Der zweite Elternteil braucht nichts einzutippen.
+        if (!store.hasBirthDay) b.setNeutralButton(T.t("Profil übernehmen"), (d, w) -> more.family());
+        AlertDialog dialog = b.show();
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
+            if (birth[0] == SleepMath.NO_DAY) {
+                toast(T.t("Bitte wähle den Geburtstag."));
+                return;
+            }
+            String wrong = SleepMath.checkDue(birth[0], due[0]);
+            if (wrong != null) {
+                toast(wrong);
+                return;
+            }
+            store.name = name.getText().toString().trim();
+            store.settings.birthDay = birth[0];
+            store.settings.dueDay = due[0];
+            store.hasBirthDay = true;
+            store.sex = sex[0];
+            dialog.dismiss();
+            changed();
+            if (store.remind > 0 || store.wakeHint > 0) askNotifications();
+        });
+    }
+
+    String version() {
+        try {
+            return getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
+        } catch (PackageManager.NameNotFoundException e) {
+            return "";
+        }
+    }
+
+    // ---------------------------------------------------------------- Dateien
+
+    void saveBackup() {
+        pickFile(new Intent(Intent.ACTION_CREATE_DOCUMENT).setType("application/json")
+                .putExtra(Intent.EXTRA_TITLE, "Zwergentakt " + LocalDate.now(zone) + ".json"), SAVE_BACKUP);
+    }
+
+    void openBackup() {
+        pickFile(new Intent(Intent.ACTION_OPEN_DOCUMENT).setType("*/*"), OPEN_BACKUP);
+    }
+
+    void saveReport() {
+        int[] days = {7, 14, 30};
+        new AlertDialog.Builder(this).setTitle(T.t("Zeitraum für den Bericht")).setItems(new String[] {T.t("7 Tage"), T.t("14 Tage"), T.t("30 Tage")}, (d, i) -> {
+            reportDays = days[i];
+            pickFile(new Intent(Intent.ACTION_CREATE_DOCUMENT).setType("application/pdf")
+                    .putExtra(Intent.EXTRA_TITLE, "Zwergentakt Bericht " + LocalDate.now(zone) + ".pdf"), REPORT);
+        }).show();
+    }
+
+    void saveCsv() {
+        pickFile(new Intent(Intent.ACTION_CREATE_DOCUMENT).setType("text/csv")
+                .putExtra(Intent.EXTRA_TITLE, "Zwergentakt " + LocalDate.now(zone) + ".csv"), SAVE_CSV);
+    }
+
+    void chooseBackupFolder() {
+        pickFile(new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE), FOLDER);
+    }
+
+    void pickFile(Intent i, int request) {
+        try {
+            if (request != FOLDER) i.addCategory(Intent.CATEGORY_OPENABLE);
+            startActivityForResult(i, request);
+        } catch (ActivityNotFoundException e) {
+            toast(T.t("Keine Dateien-App gefunden"));
+        }
+    }
+
+    @Override
+    protected void onActivityResult(int request, int result, Intent data) {
+        super.onActivityResult(request, result, data);
+        if (request == CAMERA) {
+            // Kamera-Apps antworten ohne Daten, das Foto liegt an der vereinbarten Stelle.
+            java.io.File f = Media.shared(this, "Kamera.jpg");
+            if (result == RESULT_OK && f.length() > 0) photoReady(Files.uri(f));
+            return;
+        }
+        if (result != RESULT_OK || data == null) return;
+        if (request == SCAN) {
+            java.util.function.Consumer<String> done = onCode;
+            String code = data.getStringExtra(ScanActivity.CODE);
+            onCode = null;
+            // Wurde die App inzwischen neu gestartet, geht der Code an den Vorrat.
+            if (code != null) (done == null ? (java.util.function.Consumer<String>) stock::scanned : done).accept(code);
+            return;
+        }
+        if (request == MUSIC) {
+            addFiles(data);
+            return;
+        }
+        if (data.getData() == null) return;
+        Uri uri = data.getData();
+        if (request == GALLERY) {
+            photoReady(uri);
+            return;
+        }
+        if (request == SAVE_MEDIA || request == OPEN_MEDIA) {
+            media(uri, request == SAVE_MEDIA);
+            return;
+        }
+        try {
+            if (request == SAVE_BACKUP) {
+                try (java.io.OutputStream out = getContentResolver().openOutputStream(uri, "wt")) {
+                    out.write(Children.backup(this).getBytes("UTF-8"));
+                }
+                toast(T.t("Sicherung gespeichert"));
+            } else if (request == SAVE_CSV) {
+                try (java.io.OutputStream out = getContentResolver().openOutputStream(uri, "wt")) {
+                    out.write(Csv.write(store.sleeps, store.events, store.appointments, store.settings, zone).getBytes("UTF-8"));
+                }
+                toast(T.t("Tabelle gespeichert"));
+            } else if (request == REPORT) {
+                try (java.io.OutputStream out = getContentResolver().openOutputStream(uri, "wt")) {
+                    Report.write(out, store, reportDays == 0 ? 14 : reportDays, System.currentTimeMillis(), zone);
+                }
+                toast(T.t("Bericht gespeichert"));
+            } else if (request == FOLDER) {
+                AutoBackup.start(this, uri, store);
+                render();
+                toast(T.t("Automatische Sicherung ist eingeschaltet"));
+            } else if (request == NEW_FAMILY || request == OPEN_FAMILY) {
+                if (request == OPEN_FAMILY) store.yieldProfile();
+                Sync.start(this, uri);
+                tab = MORE;
+                render();
+                handler.postDelayed(this::syncNow, 500);
+                if (request == NEW_FAMILY) more.familyCreated();
+                else toast(T.t("Das gemeinsame Profil wird geladen."));
+            } else if (request == OPEN_BACKUP) {
+                String text;
+                try (InputStream in = getContentResolver().openInputStream(uri)) {
+                    java.util.Scanner s = new java.util.Scanner(in, "UTF-8").useDelimiter("\\A");
+                    text = s.hasNext() ? s.next() : "";
+                }
+                new AlertDialog.Builder(this).setTitle(T.t("Sicherung einlesen?"))
+                        .setMessage(T.t("Die Einträge auf diesem Handy werden dadurch ersetzt.{0}", Sync.active(this) ? T.t(" Das gilt auch für alle Handys mit dem gemeinsamen Profil.") : ""))
+                        .setNegativeButton(T.t("Abbrechen"), null)
+                        .setPositiveButton(T.t("Ersetzen"), (d, w) -> {
+                            try {
+                                Children.restore(this, text);
+                                store = new Store(this);
+                                changed();
+                                toast(T.t("{0} Schlafzeiten und {1} Einträge eingelesen", store.sleeps.size(), store.events.size()));
+                                App.refresh(this);
+                            } catch (org.json.JSONException e) {
+                                toast(T.t("Das ist keine gültige Sicherung. Es wurde nichts geändert."));
+                            }
+                        }).show();
+            }
+        } catch (java.io.IOException | RuntimeException e) {
+            toast(T.t("Die Datei konnte nicht gelesen oder geschrieben werden."));
+        }
+    }
+
+    void exportSound() {
+        if (Build.VERSION.SDK_INT < 29) {
+            toast(T.t("Das geht erst ab Android 10."));
+            return;
+        }
+        new AlertDialog.Builder(this).setTitle(T.t("Was soll auf den Tonie?")).setItems(T.all(Synth.NAMES), (d, sound) -> {
+            int[] minutes = {10, 30, 60};
+            new AlertDialog.Builder(this).setTitle(T.t("Wie lang?")).setItems(new String[] {T.t("10 Minuten"), T.t("30 Minuten"), T.t("60 Minuten")},
+                    (e, i) -> export(sound, minutes[i])).show();
+        }).show();
+    }
+
+    private void export(int sound, int minutes) {
+        boolean[] stop = {false};
+        AlertDialog d = new AlertDialog.Builder(this).setTitle(T.t("Datei wird erstellt")).setMessage("0 %")
+                .setCancelable(false).setNegativeButton(T.t("Abbrechen"), (x, w) -> stop[0] = true).show();
+        new Thread(() -> {
+            String message;
+            try {
+                String name = AudioExport.save(getApplicationContext(), sound, minutes, p -> {
+                    handler.post(() -> d.setMessage(p + " %"));
+                    return !stop[0] && !isDestroyed();
+                });
+                message = name == null ? null : T.t("„{0}“ liegt jetzt im Ordner Musik/Zwergentakt. Öffne die mytonies-App, wähle deinen Kreativ-Tonie und lade die Datei hoch.", name);
+            } catch (java.io.IOException | RuntimeException e) {
+                message = T.t("Die Datei konnte nicht erstellt werden. Ist genug Speicher frei?");
+            }
+            String text = message;
+            handler.post(() -> {
+                if (isDestroyed()) return;
+                d.dismiss();
+                if (text != null) new AlertDialog.Builder(this).setMessage(text).setPositiveButton("OK", null).show();
+            });
+        }).start();
+    }
+
+    /** Bis Android 12. */
+    @Override
+    public void onBackPressed() {
+        if (tab == 0) super.onBackPressed();
+        else goBack();
+    }
+
+    private void goBack() {
+        if (sub(tab)) back();
+        else open(0);
+    }
+
+    /** Ab Android 13 meldet sich die App nur an, solange „Zurück“ in der App bleibt. Auf Heute führt es zum Startbildschirm. */
+    private void watchBack() {
+        if (Build.VERSION.SDK_INT < 33) return;
+        if (backCall == null) backCall = (android.window.OnBackInvokedCallback) this::goBack;
+        boolean wanted = tab != 0;
+        if (wanted == backWatched) return;
+        backWatched = wanted;
+        android.window.OnBackInvokedDispatcher d = getOnBackInvokedDispatcher();
+        if (wanted) d.registerOnBackInvokedCallback(android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT, (android.window.OnBackInvokedCallback) backCall);
+        else d.unregisterOnBackInvokedCallback((android.window.OnBackInvokedCallback) backCall);
+    }
+
+    void askNotifications() {
+        if (Build.VERSION.SDK_INT >= 33
+                && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(new String[] {Manifest.permission.POST_NOTIFICATIONS}, 1);
+        }
+    }
+
+    /** Ab Android 14 lässt sich der Weckerbildschirm über der Sperre einzeln abschalten. */
+    void askAlarm() {
+        askNotifications();
+        if (Build.VERSION.SDK_INT < 34 || getSystemService(android.app.NotificationManager.class).canUseFullScreenIntent()) return;
+        new AlertDialog.Builder(this).setTitle(T.t("Wecker über der Bildschirmsperre"))
+                .setMessage(T.t("Erlaube Benachrichtigungen im Vollbild, damit du den Wecker direkt auf dem gesperrten Handy ausschalten kannst."))
+                .setNegativeButton(T.t("Später"), null).setPositiveButton(T.t("Einstellungen"), (d, w) -> startActivity(
+                        new Intent(android.provider.Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT, Uri.parse("package:" + getPackageName())))).show();
+    }
+}

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="app.lichtblick.schlummerzeit">
+    package="app.zwergentakt">
 
     <!-- INTERNET wird nur für YouTube und die Prüfung der amtlichen Quellen gebraucht. Den Abgleich des gemeinsamen Profils übernimmt die gewählte Speicher-App. -->
     <uses-permission android:name="android.permission.INTERNET" />
@@ -86,7 +86,7 @@
 
         <provider
             android:name=".Files"
-            android:authorities="app.lichtblick.schlummerzeit.files"
+            android:authorities="app.zwergentakt.files"
             android:exported="false"
             android:grantUriPermissions="true" />
 
@@ -107,8 +107,6 @@
                 <action android:name="android.nfc.action.NDEF_DISCOVERED" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <data android:scheme="zwergentakt" android:host="tag" />
-                <!-- Sticker, die bis Version 1.19 beschrieben wurden -->
-                <data android:scheme="schlummerzeit" android:host="tag" />
             </intent-filter>
         </activity>
 
