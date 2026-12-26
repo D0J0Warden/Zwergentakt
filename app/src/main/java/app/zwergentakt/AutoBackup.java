@@ -52,12 +52,18 @@ final class AutoBackup {
         }
     }
 
+    /** Sichert gleich noch einmal, etwa mit einem neuen Passwort. */
+    static void again(Context c, Store store) {
+        prefs(c).edit().remove("last").apply();
+        run(c, store);
+    }
+
     static void run(Context context, Store store) {
         Context c = context.getApplicationContext();
         SharedPreferences p = prefs(c);
         String today = LocalDate.now().toString();
         if (!active(c) || today.equals(p.getString("last", "")) || store.sleeps.isEmpty() && store.events.isEmpty() && !Children.several(c)) return;
-        String text = Children.backup(c);
+        String text = Keys.seal(c, Children.backup(c));
         // Sofort merken, damit nicht zwei Läufe zugleich schreiben.
         p.edit().putString("last", today).apply();
         new Thread(() -> {

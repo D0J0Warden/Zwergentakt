@@ -1607,3 +1607,108 @@ Tippe bei einem Punkt auf den Stern, dann steht er ganz vorn.	Klepni u položky 
 Wer ist euer Kind?	Kdo je vaše dítě?
 Willkommen bei Zwergentakt	Vítej v aplikaci Zwergentakt
 Für ein anderes Jahr tippe im Kalender oben auf die Jahreszahl.	Jiný rok vybereš klepnutím na letopočet nahoře v kalendáři.
+4. Die App fragt dort nach dem Einladungscode. Am einfachsten scannt ihr ihn hier ab.	4. Aplikace se tam zeptá na kód pozvánky. Nejjednodušší je naskenovat ho zde.
+Als PDF teilen	Sdílet jako PDF
+Als Scheckkarte teilen	Sdílet jako kartičku do peněženky
+Code senden	Poslat kód
+Danach steht in der Datei nichts mehr lesbar.\n\n1. Bringe zuerst die App auf allen Handys mindestens auf Version 3.2.\n2. Verschlüssle hier.\n3. Gib auf jedem anderen Handy einmal den neuen Einladungscode ein.\n\nBis dahin tragen die anderen einfach weiter ein. Danach wird alles zusammengeführt.	Potom už v souboru nebude nic čitelné.\n\n1. Nejprve aktualizuj aplikaci na všech telefonech alespoň na verzi 3.2.\n2. Zašifruj zde.\n3. Na každém dalším telefonu jednou zadej nový kód pozvánky.\n\nDo té doby ostatní normálně zapisují dál. Potom se vše sloučí.
+Das PDF passt zum Ausdrucken, die Scheckkarte als Bild in einen Passwortmanager oder ein digitales Postfach. Beide enthalten Gesundheitsdaten, gib sie nur an Menschen, denen du vertraust.	PDF se hodí k tisku, kartička jako obrázek do správce hesel nebo digitální schránky. Obojí obsahuje zdravotní údaje, dávej je jen lidem, kterým důvěřuješ.
+Das Passwort braucht mindestens {0} Zeichen.	Heslo musí mít alespoň {0} znaků.
+Das Passwort stimmt nicht.	Heslo není správné.
+Das gemeinsame Profil ist verschlüsselt. Den Code zeigt das andere Handy unter Mehr, Gemeinsames Profil, Einladen.	Společný profil je zašifrovaný. Kód ukáže druhý telefon v nabídce Více, Společný profil, Pozvat.
+Das gemeinsame Profil ist verschlüsselt. Bitte gib den Einladungscode ein.	Společný profil je zašifrovaný. Zadej kód pozvánky.
+Der Code besteht aus fünf Gruppen mit je vier Zeichen.	Kód se skládá z pěti skupin po čtyřech znacích.
+Der Code stimmt nicht.	Kód není správný.
+Die Sicherung wird immer verschlüsselt. Mit einem Passwort kannst nur du sie öffnen. Ohne Passwort kann sie jeder öffnen, der die Datei und diese App hat.	Záloha se vždy šifruje. S heslem ji otevřeš jen ty. Bez hesla ji otevře každý, kdo má soubor a tuto aplikaci.
+Die beiden Passwörter sind verschieden.	Zadaná hesla se liší.
+Diese Sicherung öffnet der Einladungscode eures gemeinsamen Profils. Er steht auf dem anderen Handy unter Mehr, Gemeinsames Profil, Einladen.	Tuto zálohu otevře kód pozvánky vašeho společného profilu. Najdeš ho v druhém telefonu v nabídce Více, Společný profil, Pozvat.
+Eingeschaltet. Neue Sicherungen öffnet nur dein Passwort.	Zapnuto. Nové zálohy otevře jen tvoje heslo.
+Einladungscode	Kód pozvánky
+Einladungscode als QR-Code	Kód pozvánky jako QR kód
+Einladungscode eingeben	Zadat kód pozvánky
+Einladungscode für Zwergentakt: {0}	Kód pozvánky do Zwergentakt: {0}
+Entfernt. Ältere Sicherungen brauchen weiter das bisherige Passwort.	Odebráno. Starší zálohy dál potřebují dosavadní heslo.
+Eure gemeinsame Datei ist noch nicht verschlüsselt.	Váš společný soubor ještě není zašifrovaný.
+Freiwillig. Ohne Passwort kann jeder mit dieser App deine Sicherung öffnen.	Nepovinné. Bez hesla může tvoji zálohu otevřít každý s touto aplikací.
+Gekürzt! Alle Angaben stehen im PDF.	Zkráceno! Všechny údaje jsou v PDF.
+Gemeinsames Profil verschlüsseln?	Zašifrovat společný profil?
+Gib das Passwort ein, mit dem du diese Sicherung geschützt hast.	Zadej heslo, kterým je tato záloha chráněná.
+Gib den Code nur dem anderen Elternteil. Hast du kein eigenes Passwort festgelegt, öffnet er auch deine Sicherungen. Bewahre ihn deshalb außerhalb des Handys auf.	Dej kód jen druhému rodiči. Pokud si nenastavíš vlastní heslo, otevře i tvoje zálohy. Proto si ho ulož i mimo telefon.
+Keine Angaben	Žádné údaje
+Kontakte	Kontakty
+Mindestens {0} Zeichen, zum Beispiel vier zufällige Wörter. Niemand kann das Passwort wiederherstellen. Bewahre es deshalb gut auf, am besten in deinem Passwortmanager.	Alespoň {0} znaků, například čtyři náhodná slova. Heslo nikdo nedokáže obnovit. Proto si ho dobře ulož, nejlépe do správce hesel.
+Nicht nötig. Sicherungen öffnet der Einladungscode eures gemeinsamen Profils.	Není potřeba. Zálohy otevře kód pozvánky vašeho společného profilu.
+Notruf 112	Tísňová linka 112
+Ohne Passwort	Bez hesla
+Passwort	Heslo
+Passwort anzeigen	Zobrazit heslo
+Passwort festlegen	Nastavit heslo
+Passwort für Sicherungen	Heslo pro zálohy
+Passwort gespeichert	Heslo uloženo
+Passwort wiederholen	Heslo znovu
+Sicherung mit Passwort schützen?	Chránit zálohu heslem?
+Sicherung öffnen	Otevřít zálohu
+Stand {0}	Stav k {0}
+Verschlüsseln	Zašifrovat
+Zum Ausschneiden im Format einer Scheckkarte. Bitte in Originalgröße drucken, also mit 100 Prozent.	K vystřižení ve formátu platební karty. Tiskni ve skutečné velikosti, tedy na 100 procent.
+Zwergentakt, Stand {0}	Zwergentakt, stav k {0}
+nicht eingetragen	nevyplněno
+Anlass, zum Beispiel Taufe	Příležitost, například křtiny
+Auch mit Fingerabdruck	Také otiskem prstu
+Bestätige mit der Bildschirmsperre des Handys, dass du es bist.	Potvrď zámkem obrazovky telefonu, že jsi to ty.
+Bis zu drei Wünsche je Anlass, auch zum Teilen mit den Großeltern	Až tři přání na příležitost, i ke sdílení s prarodiči
+Bis zu {0} Wünsche je Anlass. Der Stern markiert, was sich dein Kind am meisten wünscht.	Nejvíc přání na příležitost: {0}. Hvězdička označuje, co si dítě přeje nejvíc.
+Das geht nur mit einer Bildschirmsperre. Richte sie in den Einstellungen des Handys ein.	To jde jen se zámkem obrazovky. Nastav ho v nastavení telefonu.
+Die Elternsperre ist aus.	Rodičovský zámek je vypnutý.
+Die PIN braucht mindestens 4 Ziffern.	PIN musí mít alespoň 4 číslice.
+Die PIN stimmt nicht.	PIN není správný.
+Die beiden PINs sind verschieden.	Zadané PINy se liší.
+Eigener Anlass	Vlastní příležitost
+Eingeschaltet für 1 Bereich	Zapnuto pro 1 oblast
+Eingeschaltet für {0} Bereiche	Zapnuto, počet oblastí: {0}
+Einschulung	Nástup do školy
+Einstellungen und Angaben zum Kind	Nastavení a údaje o dítěti
+Elternsperre	Rodičovský zámek
+Es gilt jeder Fingerabdruck, der auf diesem Handy gespeichert ist.	Platí každý otisk prstu uložený v tomto telefonu.
+Freiwillig. PIN oder Fingerabdruck für ausgewählte Bereiche	Nepovinné. PIN nebo otisk prstu pro vybrané oblasti
+Für diesen Anlass stehen schon {0} Wünsche auf der Liste.	Seznam pro tuto příležitost je plný, počet přání: {0}.
+Geburtstag	Narozeniny
+Gemeinsames Profil und Kinder	Společný profil a děti
+Größe, Farbe oder Link (optional)	Velikost, barva nebo odkaz (nepovinné)
+Mit einer PIN bleiben ausgewählte Bereiche den Eltern vorbehalten, zum Beispiel wenn dein Kind mit der App spielt. Welche das sind, wählst du im nächsten Schritt. Notfallkarte und Rufnummern bleiben immer frei.\n\nDie Sperre gilt nur auf diesem Handy und ersetzt nicht seine Bildschirmsperre.	S PINem zůstanou vybrané oblasti jen pro rodiče, například když si dítě s aplikací hraje. Vybereš je v dalším kroku. Karta pro nouzi a telefonní čísla jsou vždy přístupné.\n\nZámek platí jen v tomto telefonu a nenahrazuje zámek obrazovky.
+Nach dem Entsperren bleibt alles eine Minute offen.	Po odemčení zůstane vše minutu otevřené.
+Neue PIN festlegen	Nastavit nový PIN
+Nikolaus	Mikuláš
+Nur für Eltern	Jen pro rodiče
+Ostern	Velikonoce
+PIN	PIN
+PIN eingeben	Zadat PIN
+PIN festlegen	Nastavit PIN
+PIN mit 4 bis 8 Ziffern	PIN, 4 až 8 číslic
+PIN vergessen	Zapomenutý PIN
+PIN wiederholen	PIN znovu
+PIN ändern	Změnit PIN
+Sterne, Taschengeld und Medienzeit	Hvězdičky, kapesné a čas u obrazovky
+Was soll gesperrt sein?	Co má být zamčené?
+Was wünscht sich dein Kind?	Co si dítě přeje?
+Weihnachten	Vánoce
+Wie möchtest du entsperren?	Jak chceš odemykat?
+Wunsch hinzufügen	Přidat přání
+Wunschliste	Seznam přání
+Wunschliste von {0}	Seznam přání: {0}
+Wähle einen Anlass und trage den ersten Wunsch ein.	Vyber příležitost a zapiš první přání.
+Zu viele Versuche. Bitte warte {0} Sekunden.	Příliš mnoho pokusů. Počkej {0} s.
+Moment	Okamžik
+Wieso kostet die App nichts?	Proč je aplikace zdarma?
+Die Geschichte hinter Zwergentakt	Příběh aplikace Zwergentakt
+Ich bin selbst frischgebackener Papa und hatte die Nase voll davon, viele Apps zu installieren. Am Ende fehlte trotzdem vieles, und dafür sollte ich auch noch bezahlen.	Sám jsem čerstvý táta a měl jsem dost instalování spousty aplikací. Nakonec stejně hodně věcí chybělo a ještě jsem za to měl platit.
+Also brauchte ich eine Alternative zu all den Apps da draußen. Weil ich in der IT arbeite, konnte ich den Grundstein selbst legen. So ist Zwergentakt entstanden.	Potřeboval jsem tedy alternativu ke všem těm aplikacím. Protože pracuji v IT, mohl jsem základy položit sám. Tak vznikl Zwergentakt.
+Andere Eltern haben dieselben kurzen Nächte. Deshalb gebe ich die App kostenlos weiter.	Jiní rodiče mají stejně krátké noci. Proto aplikaci předávám dál zdarma.
+Keine Werbung und kein Abo	Žádné reklamy ani předplatné
+Alle Funktionen sind von Anfang an dabei.	Všechny funkce jsou k dispozici od začátku.
+Deine Daten gehören dir	Tvoje data patří tobě
+Du bezahlst auch nicht mit Daten. Alles bleibt auf deinem Handy, außer du teilst es selbst.	Neplatíš ani svými daty. Vše zůstává v tvém telefonu, pokud to sám nesdílíš.
+Freie Software	Svobodný software
+Die App steht unter der GNU GPL. Jeder darf sie nutzen, weitergeben und verbessern.	Aplikace je pod licencí GNU GPL. Každý ji smí používat, předávat dál a vylepšovat.
+Fehlt dir etwas?	Chybí ti něco?
+Zwergentakt wächst mit den Ideen aus dem Familienalltag. Schreib mir gern, was dir helfen würde.	Zwergentakt roste s nápady z rodinného života. Klidně mi napiš, co by ti pomohlo.

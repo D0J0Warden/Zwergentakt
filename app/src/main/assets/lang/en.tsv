@@ -1607,3 +1607,108 @@ Tippe bei einem Punkt auf den Stern, dann steht er ganz vorn.	Tap the star next 
 Wer ist euer Kind?	Who is your child?
 Willkommen bei Zwergentakt	Welcome to Zwergentakt
 Für ein anderes Jahr tippe im Kalender oben auf die Jahreszahl.	For another year, tap the year at the top of the calendar.
+4. Die App fragt dort nach dem Einladungscode. Am einfachsten scannt ihr ihn hier ab.	4. The app there asks for the invitation code. The easiest way is to scan it here.
+Als PDF teilen	Share as PDF
+Als Scheckkarte teilen	Share as wallet card
+Code senden	Send code
+Danach steht in der Datei nichts mehr lesbar.\n\n1. Bringe zuerst die App auf allen Handys mindestens auf Version 3.2.\n2. Verschlüssle hier.\n3. Gib auf jedem anderen Handy einmal den neuen Einladungscode ein.\n\nBis dahin tragen die anderen einfach weiter ein. Danach wird alles zusammengeführt.	After that, nothing in the file is readable any more.\n\n1. First update the app on all phones to version 3.2 or later.\n2. Encrypt here.\n3. Enter the new invitation code once on every other phone.\n\nUntil then the others simply keep adding entries. Afterwards everything is merged.
+Das PDF passt zum Ausdrucken, die Scheckkarte als Bild in einen Passwortmanager oder ein digitales Postfach. Beide enthalten Gesundheitsdaten, gib sie nur an Menschen, denen du vertraust.	The PDF is good for printing, the wallet card is an image for a password manager or digital mailbox. Both contain health data, so only give them to people you trust.
+Das Passwort braucht mindestens {0} Zeichen.	The password needs at least {0} characters.
+Das Passwort stimmt nicht.	The password is not correct.
+Das gemeinsame Profil ist verschlüsselt. Den Code zeigt das andere Handy unter Mehr, Gemeinsames Profil, Einladen.	The shared profile is encrypted. The other phone shows the code under More, Shared profile, Invite.
+Das gemeinsame Profil ist verschlüsselt. Bitte gib den Einladungscode ein.	The shared profile is encrypted. Please enter the invitation code.
+Der Code besteht aus fünf Gruppen mit je vier Zeichen.	The code has five groups of four characters each.
+Der Code stimmt nicht.	The code is not correct.
+Die Sicherung wird immer verschlüsselt. Mit einem Passwort kannst nur du sie öffnen. Ohne Passwort kann sie jeder öffnen, der die Datei und diese App hat.	The backup is always encrypted. With a password, only you can open it. Without a password, anyone who has the file and this app can open it.
+Die beiden Passwörter sind verschieden.	The two passwords are different.
+Diese Sicherung öffnet der Einladungscode eures gemeinsamen Profils. Er steht auf dem anderen Handy unter Mehr, Gemeinsames Profil, Einladen.	This backup opens with the invitation code of your shared profile. You find it on the other phone under More, Shared profile, Invite.
+Eingeschaltet. Neue Sicherungen öffnet nur dein Passwort.	On. New backups open only with your password.
+Einladungscode	Invitation code
+Einladungscode als QR-Code	Invitation code as QR code
+Einladungscode eingeben	Enter invitation code
+Einladungscode für Zwergentakt: {0}	Invitation code for Zwergentakt: {0}
+Entfernt. Ältere Sicherungen brauchen weiter das bisherige Passwort.	Removed. Older backups still need the previous password.
+Eure gemeinsame Datei ist noch nicht verschlüsselt.	Your shared file is not encrypted yet.
+Freiwillig. Ohne Passwort kann jeder mit dieser App deine Sicherung öffnen.	Optional. Without a password, anyone with this app can open your backup.
+Gekürzt! Alle Angaben stehen im PDF.	Shortened! The PDF has all details.
+Gemeinsames Profil verschlüsseln?	Encrypt shared profile?
+Gib das Passwort ein, mit dem du diese Sicherung geschützt hast.	Enter the password you used to protect this backup.
+Gib den Code nur dem anderen Elternteil. Hast du kein eigenes Passwort festgelegt, öffnet er auch deine Sicherungen. Bewahre ihn deshalb außerhalb des Handys auf.	Give the code only to the other parent. If you have not set your own password, it also opens your backups. So keep a copy of it outside your phone.
+Keine Angaben	No details
+Kontakte	Contacts
+Mindestens {0} Zeichen, zum Beispiel vier zufällige Wörter. Niemand kann das Passwort wiederherstellen. Bewahre es deshalb gut auf, am besten in deinem Passwortmanager.	At least {0} characters, for example four random words. Nobody can recover the password. So keep it safe, ideally in your password manager.
+Nicht nötig. Sicherungen öffnet der Einladungscode eures gemeinsamen Profils.	Not needed. Backups open with the invitation code of your shared profile.
+Notruf 112	Emergency 112
+Ohne Passwort	Without password
+Passwort	Password
+Passwort anzeigen	Show password
+Passwort festlegen	Set password
+Passwort für Sicherungen	Password for backups
+Passwort gespeichert	Password saved
+Passwort wiederholen	Repeat password
+Sicherung mit Passwort schützen?	Protect backup with a password?
+Sicherung öffnen	Open backup
+Stand {0}	As of {0}
+Verschlüsseln	Encrypt
+Zum Ausschneiden im Format einer Scheckkarte. Bitte in Originalgröße drucken, also mit 100 Prozent.	To cut out, in wallet card size. Please print at actual size, that is 100 percent.
+Zwergentakt, Stand {0}	Zwergentakt, as of {0}
+nicht eingetragen	not entered
+Anlass, zum Beispiel Taufe	Occasion, for example christening
+Auch mit Fingerabdruck	Also with fingerprint
+Bestätige mit der Bildschirmsperre des Handys, dass du es bist.	Confirm with the phone’s screen lock that it’s you.
+Bis zu drei Wünsche je Anlass, auch zum Teilen mit den Großeltern	Up to three wishes per occasion, also for sharing with grandparents
+Bis zu {0} Wünsche je Anlass. Der Stern markiert, was sich dein Kind am meisten wünscht.	Up to {0} wishes per occasion. The star marks what your child wants most.
+Das geht nur mit einer Bildschirmsperre. Richte sie in den Einstellungen des Handys ein.	This only works with a screen lock. Set one up in the phone’s settings.
+Die Elternsperre ist aus.	The parental lock is off.
+Die PIN braucht mindestens 4 Ziffern.	The PIN needs at least 4 digits.
+Die PIN stimmt nicht.	The PIN is not correct.
+Die beiden PINs sind verschieden.	The two PINs are different.
+Eigener Anlass	Your own occasion
+Eingeschaltet für 1 Bereich	On for 1 area
+Eingeschaltet für {0} Bereiche	On for {0} areas
+Einschulung	Starting school
+Einstellungen und Angaben zum Kind	Settings and child’s details
+Elternsperre	Parental lock
+Es gilt jeder Fingerabdruck, der auf diesem Handy gespeichert ist.	Any fingerprint saved on this phone works.
+Freiwillig. PIN oder Fingerabdruck für ausgewählte Bereiche	Optional. PIN or fingerprint for selected areas
+Für diesen Anlass stehen schon {0} Wünsche auf der Liste.	There are already {0} wishes on the list for this occasion.
+Geburtstag	Birthday
+Gemeinsames Profil und Kinder	Shared profile and children
+Größe, Farbe oder Link (optional)	Size, colour or link (optional)
+Mit einer PIN bleiben ausgewählte Bereiche den Eltern vorbehalten, zum Beispiel wenn dein Kind mit der App spielt. Welche das sind, wählst du im nächsten Schritt. Notfallkarte und Rufnummern bleiben immer frei.\n\nDie Sperre gilt nur auf diesem Handy und ersetzt nicht seine Bildschirmsperre.	With a PIN, selected areas are only for parents, for example while your child is playing with the app. You choose which ones in the next step. The emergency card and phone numbers always stay open.\n\nThe lock only applies to this phone and does not replace its screen lock.
+Nach dem Entsperren bleibt alles eine Minute offen.	After unlocking, everything stays open for one minute.
+Neue PIN festlegen	Set new PIN
+Nikolaus	St Nicholas Day
+Nur für Eltern	Parents only
+Ostern	Easter
+PIN	PIN
+PIN eingeben	Enter PIN
+PIN festlegen	Set PIN
+PIN mit 4 bis 8 Ziffern	PIN with 4 to 8 digits
+PIN vergessen	Forgot PIN
+PIN wiederholen	Repeat PIN
+PIN ändern	Change PIN
+Sterne, Taschengeld und Medienzeit	Stars, pocket money and screen time
+Was soll gesperrt sein?	What should be locked?
+Was wünscht sich dein Kind?	What does your child wish for?
+Weihnachten	Christmas
+Wie möchtest du entsperren?	How would you like to unlock?
+Wunsch hinzufügen	Add wish
+Wunschliste	Wish list
+Wunschliste von {0}	Wish list of {0}
+Wähle einen Anlass und trage den ersten Wunsch ein.	Choose an occasion and enter the first wish.
+Zu viele Versuche. Bitte warte {0} Sekunden.	Too many attempts. Please wait {0} seconds.
+Moment	One moment
+Wieso kostet die App nichts?	Why is the app free?
+Die Geschichte hinter Zwergentakt	The story behind Zwergentakt
+Ich bin selbst frischgebackener Papa und hatte die Nase voll davon, viele Apps zu installieren. Am Ende fehlte trotzdem vieles, und dafür sollte ich auch noch bezahlen.	I’m a new dad myself, and I was fed up with installing lots of apps. In the end a lot was still missing, and I was supposed to pay for it as well.
+Also brauchte ich eine Alternative zu all den Apps da draußen. Weil ich in der IT arbeite, konnte ich den Grundstein selbst legen. So ist Zwergentakt entstanden.	So I needed an alternative to all the apps out there. Because I work in IT, I could lay the foundation myself. That is how Zwergentakt came about.
+Andere Eltern haben dieselben kurzen Nächte. Deshalb gebe ich die App kostenlos weiter.	Other parents have the same short nights. That’s why I share the app for free.
+Keine Werbung und kein Abo	No ads and no subscription
+Alle Funktionen sind von Anfang an dabei.	All features are included from the start.
+Deine Daten gehören dir	Your data belongs to you
+Du bezahlst auch nicht mit Daten. Alles bleibt auf deinem Handy, außer du teilst es selbst.	You don’t pay with your data either. Everything stays on your phone unless you share it yourself.
+Freie Software	Free software
+Die App steht unter der GNU GPL. Jeder darf sie nutzen, weitergeben und verbessern.	The app is licensed under the GNU GPL. Anyone may use it, pass it on and improve it.
+Fehlt dir etwas?	Is something missing?
+Zwergentakt wächst mit den Ideen aus dem Familienalltag. Schreib mir gern, was dir helfen würde.	Zwergentakt grows with ideas from everyday family life. Feel free to write to me about what would help you.

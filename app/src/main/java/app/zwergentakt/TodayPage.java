@@ -7,6 +7,7 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
+import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
@@ -121,7 +122,10 @@ final class TodayPage {
         LinearLayout box = box();
         for (SleepMath.Sleep x : own) {
             boolean night = SleepMath.isNight(x.start, s, z);
-            LinearLayout row = line(box, night ? "Nacht" : "Schläfchen", night ? T.t("Nachtschlaf") : T.t("Schläfchen"), Ui.span((x.end == 0 ? now : x.end) - x.start), x.end == 0 ? T.t("{0} bis jetzt", Ui.since(x.start)) : Ui.range(x.start, x.end), night);
+            String span = Ui.span((x.end == 0 ? now : x.end) - x.start), when = x.end == 0 ? T.t("{0} bis jetzt", Ui.since(x.start)) : Ui.range(x.start, x.end);
+            // Mit Datum ist die Zeit zu lang für den Platz rechts und steht deshalb unter dem Namen.
+            boolean dates = !Instant.ofEpochMilli(x.start).atZone(z).toLocalDate().equals(Instant.ofEpochMilli(x.end == 0 ? now : x.end).atZone(z).toLocalDate());
+            LinearLayout row = line(box, night ? "Nacht" : "Schläfchen", night ? T.t("Nachtschlaf") : T.t("Schläfchen"), dates ? when : span, dates ? span : when, night);
             row.setOnClickListener(v -> a.editSleep(x));
         }
         if (!own.isEmpty()) {

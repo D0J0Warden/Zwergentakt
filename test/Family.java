@@ -124,6 +124,19 @@ public class Family {
         ok(q.plan.size() == 1 && q.plan.get(0).night, "auch kommende Tage");
         sl.add(new SleepMath.Sleep(SleepMath.at(d0, 780, z), SleepMath.at(d0, 840, z)));
         ok(!SleepMath.forecast(sl, s, SleepMath.at(d0, 860, z), z).napless, "ein Schlaefchen zaehlt wieder mit");
+        // Wunschliste: Reihenfolge der Anlässe, Lieblingswunsch zuerst, Abgleich.
+        Store w = n(), w2 = n();
+        String[] order = {"Geburtstag", "Weihnachten"};
+        for (String[] v : new String[][] {{"Buch", "Taufe"}, {"Ball", "Weihnachten"}, {"Puppe", "Weihnachten"}, {"Rad", "Geburtstag"}}) {
+            Thing t = t(Thing.WISH, v[0], 0, 0, 0);
+            t.text = v[1];
+            if (v[0].equals("Puppe")) t.state = 1;
+            w.things.add(t);
+        }
+        w.save();
+        w2.merge(w.share());
+        Map<String, List<Thing>> m = Life.wishes(w2.things, order);
+        ok(new ArrayList<>(m.keySet()).equals(Arrays.asList("Geburtstag", "Weihnachten", "Taufe")) && m.get("Weihnachten").get(0).title.equals("Puppe") && m.get("Weihnachten").size() == 2, "Wunschliste");
         System.out.println("Fehler: " + f);
     }
 }

@@ -29,6 +29,8 @@ final class Thing extends Item {
     static final String MONEY = "money", ALLOWANCE = "allowance";
     /** Medienzeit: count = Minuten, at = Tag. Grenze am Tag: count = Minuten, 0 = keine. */
     static final String MEDIA = "media", LIMIT = "limit";
+    /** Wunsch: title, text = Anlass, log = Größe, Farbe oder Link, state = 1 Lieblingswunsch. */
+    static final String WISH = "wish";
     /** Zeile der Notfallkarte: text. */
     static final String INFO = "info";
 

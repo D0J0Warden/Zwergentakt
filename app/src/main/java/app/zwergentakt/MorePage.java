@@ -45,7 +45,7 @@ final class MorePage {
     // ---------------------------------------------------------------- Menü
 
     /** Gruppen zum Aufklappen, nur für die Suche oder immer offen. */
-    private static final int FOLD = 0, HIDDEN = 1, OPEN = 2;
+    private static final int FOLD = 0, HIDDEN = 1, OPEN = 2, SHOWN = 3;
 
     /** Eine Gruppe von Zeilen. */
     private final class Group {
@@ -129,7 +129,7 @@ final class MorePage {
             if (fits) hits++;
         }
         for (Group g : groups) {
-            boolean shown = g.kind == FOLD && open.contains(g.name);
+            boolean shown = g.kind == SHOWN || g.kind == FOLD && open.contains(g.name);
             g.head.setVisibility(all && g.kind == FOLD && !g.names.isEmpty() ? View.VISIBLE : View.GONE);
             g.body.setVisibility(!all || shown ? View.VISIBLE : View.GONE);
             g.text.setText(shown ? T.t("Tippen zum Zuklappen") : String.join(", ", T.all(g.names.toArray(new String[0]))));
@@ -212,6 +212,7 @@ final class MorePage {
 
         new Group(page, "Familie und Betreuung", kind);
         entry("Kita", "Mitbringliste, Schließtage und wer abholen darf", () -> a.open(MainActivity.DAYCARE));
+        entry("Wunschliste", "Bis zu drei Wünsche je Anlass, auch zum Teilen mit den Großeltern", () -> a.open(MainActivity.WISHES));
         entry("Nachtdienst", a.store.duty.on() ? DutyPage.tonight(a.store, a.zone) : "Planen, wer nachts aufsteht", () -> a.open(MainActivity.DUTY));
         entry("Übergabe", "Was in den letzten Stunden war, für den anderen Elternteil", () -> a.open(MainActivity.HANDOVER));
         entry("Babysitter-Ansicht", "Schlafplan, Nummern und Hinweise auf einer Seite", () -> a.open(MainActivity.SITTER));
@@ -288,6 +289,7 @@ final class MorePage {
 
         new Group(page, "App und Einstellungen", FOLD);
         entry("Einstellungen", "Geburtstag, Schlafzeiten, Sprache, Bedienung und Erinnerungen", () -> a.open(MainActivity.SETTINGS));
+        entry("Elternsperre", ParentLock.state(a), () -> ParentLock.show(a));
         entry("Kachel in den Schnelleinstellungen", "Schlaf eintragen, wenn du vom oberen Rand wischst", this::tile);
         entry("Widget auf den Startbildschirm", "Einschlafen und Aufwachen ohne die App zu öffnen", this::widget);
         entry("App-Symbol auf den Startbildschirm", "Falls du die App nur über die Suche findest", this::icon);
@@ -300,7 +302,8 @@ final class MorePage {
         entry("Sicherung speichern", "Alles in einer Datei, auch auf Google Drive möglich", a::saveBackup);
         entry("Sicherung einlesen", "Ersetzt die Daten auf diesem Handy", a::openBackup);
         String auto = AutoBackup.state(a);
-        entry("Automatische Sicherung", auto, () -> {
+        entry("Passwort für Sicherungen", VaultForm.state(a), () -> ParentLock.guard(a, ParentLock.DATA, () -> VaultForm.password(a)));
+        entry("Automatische Sicherung", auto, () -> ParentLock.guard(a, ParentLock.DATA, () -> {
             if (!AutoBackup.active(a)) {
                 a.chooseBackupFolder();
                 return;
@@ -311,8 +314,12 @@ final class MorePage {
                         AutoBackup.stop(a);
                         a.render();
                     }).show();
-        });
+        }));
         entry("Als Tabelle exportieren (CSV)", "Schlaf und Tagebuch für Excel oder die Kinderarztpraxis", a::saveCsv);
+
+        // Steht ohne Überschrift immer sichtbar da.
+        new Group(page, "", SHOWN);
+        entry("Wieso kostet die App nichts?", "Die Geschichte hinter Zwergentakt", () -> a.open(MainActivity.WHY));
 
         orga(page, HIDDEN);
         starred = Ui.title(a, T.t("Favoriten"));
@@ -338,6 +345,10 @@ final class MorePage {
     // ---------------------------------------------------------------- Gemeinsames Profil
 
     private void children() {
+        ParentLock.guard(a, ParentLock.FAMILY, this::childrenForm);
+    }
+
+    private void childrenForm() {
         int[] ids = Children.ids(a);
         List<String> names = new ArrayList<>();
         for (int id : ids) names.add(Children.name(a, id) + (id == a.store.id ? T.t(" (gewählt)") : ""));
@@ -362,6 +373,10 @@ final class MorePage {
     }
 
     void family() {
+        ParentLock.guard(a, ParentLock.FAMILY, this::familyForm);
+    }
+
+    private void familyForm() {
         LinearLayout box = Ui.column(a);
         int pad = Ui.dp(a, 20);
         box.setPadding(pad, pad / 2, pad, 0);
@@ -378,6 +393,16 @@ final class MorePage {
                 shown[0].dismiss();
                 forget();
             }), Ui.full(a, 8));
+            boolean locked = Sync.locked(a, a.store.id), sealed = !Sync.code(a, a.store.id).isEmpty();
+            if (locked || !sealed) {
+                if (!locked) box.addView(Ui.text(a, T.t("Eure gemeinsame Datei ist noch nicht verschlüsselt."), 15, Ui.TEXT), Ui.full(a, 8));
+                box.addView(Ui.button(a, locked ? T.t("Einladungscode eingeben") : T.t("Verschlüsseln"), true, v -> {
+                    rename(me);
+                    shown[0].dismiss();
+                    if (locked) VaultForm.enterCode(a);
+                    else VaultForm.encrypt(a);
+                }), Ui.full(a, 8));
+            }
             box.addView(Ui.text(a, T.t("Bei geschlossener App wird etwa alle 15 Minuten abgeglichen, im Stromsparmodus seltener."), 14, Ui.DIM), Ui.full(a, 8));
             box.addView(me, Ui.full(a, 8));
             b.setPositiveButton(T.t("Jetzt abgleichen"), (d, w) -> {
@@ -388,7 +413,8 @@ final class MorePage {
                 Sync.stop(a, a.store.id);
                 a.render();
                 a.toast(T.t("Getrennt. Deine Einträge bleiben auf diesem Handy."));
-            }).setNeutralButton(T.t("Einladen"), (d, w) -> familyCreated());
+            });
+            if (!locked) b.setNeutralButton(T.t("Einladen"), (d, w) -> familyCreated());
         } else {
             box.addView(Ui.text(a, T.t("Mehrere Handys gleichen sich über eine Datei ab, die ihr euch in Google Drive teilt. Der erste Elternteil legt sie an, die anderen öffnen sie. Geteilt werden Schlaf, Tagebuch, Termine und die Angaben zum Kind. Musik und Sticker bleiben auf jedem Handy eigene. Bei mehreren Kindern bekommt jedes seine eigene Datei.\n\nGibt es auf beiden Handys schon Einträge, werden sie zusammengeführt."), 15, Ui.DIM));
             box.addView(me, Ui.full(a, 8));
@@ -434,8 +460,18 @@ final class MorePage {
     }
 
     void familyCreated() {
-        new AlertDialog.Builder(a).setTitle(T.t("Anderen Elternteil einladen"))
-                .setMessage(T.t("1. Öffne Google Drive und suche „{0}“.\n2. Tippe auf Teilen, gib die Adresse des anderen Elternteils ein und wähle „Mitbearbeiter“.\n3. Auf dem anderen Handy Zwergentakt installieren, dann Mehr, Gemeinsames Profil, Öffnen. Die Datei liegt in Drive unter „Für mich freigegeben“.\n\nTeile die Datei nur mit einzelnen Personen und nicht über einen offenen Link. Abgeglichen wird, wenn die App geöffnet ist und Internet hat.", familyFile()))
+        LinearLayout box = Ui.column(a);
+        int pad = Ui.dp(a, 20);
+        box.setPadding(pad, pad / 2, pad, 0);
+        box.addView(Ui.text(a, T.t("1. Öffne Google Drive und suche „{0}“.\n2. Tippe auf Teilen, gib die Adresse des anderen Elternteils ein und wähle „Mitbearbeiter“.\n3. Auf dem anderen Handy Zwergentakt installieren, dann Mehr, Gemeinsames Profil, Öffnen. Die Datei liegt in Drive unter „Für mich freigegeben“.\n\nTeile die Datei nur mit einzelnen Personen und nicht über einen offenen Link. Abgeglichen wird, wenn die App geöffnet ist und Internet hat.", familyFile()), 15, Ui.TEXT));
+        String code = Sync.code(a, a.store.id);
+        if (!code.isEmpty()) {
+            box.addView(Ui.text(a, T.t("4. Die App fragt dort nach dem Einladungscode. Am einfachsten scannt ihr ihn hier ab."), 15, Ui.TEXT), Ui.full(a, 8));
+            VaultForm.invitation(a, box, code);
+        }
+        android.widget.ScrollView scroll = new android.widget.ScrollView(a);
+        scroll.addView(box);
+        new AlertDialog.Builder(a).setTitle(T.t("Anderen Elternteil einladen")).setView(scroll)
                 .setPositiveButton(T.t("Verstanden"), null).show();
     }
 

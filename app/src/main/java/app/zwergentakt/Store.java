@@ -420,7 +420,7 @@ final class Store {
         if (e != null && at >= e.at && value > e.value) e.value = value;
     }
 
-    private static final String APP = "Zwergentakt", FAMILY = "-Familie";
+    static final String APP = "Zwergentakt", FAMILY = "-Familie";
 
     /** Bis Version 1.20 hieß die App Schlummerzeit. Sicherungen und gemeinsame Dateien von damals gelten weiter. */
     private static boolean ours(JSONObject o, String kind) {

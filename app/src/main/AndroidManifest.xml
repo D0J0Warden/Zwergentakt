@@ -17,6 +17,8 @@
     <uses-permission android:name="android.permission.NFC" />
     <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
     <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- Nur für die freiwillige Elternsperre. -->
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
     <!-- Codes scannen, Fotos und Sprachnotizen. Alles bleibt auf dem Handy. -->
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
