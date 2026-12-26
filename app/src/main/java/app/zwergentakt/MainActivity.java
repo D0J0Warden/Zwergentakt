@@ -431,7 +431,7 @@ public class MainActivity extends Activity {
         } else {
             SleepMath.Step s = f.plan.get(0);
             String below = now < s.from ? T.t("{0} bis {1}", (s.night ? T.t("Müde für die Nacht etwa ") : T.t("Müde etwa ")) + Ui.clock(s.from), Ui.clock(s.to))
-                    : now <= s.to ? T.t("Übliche Wachzeit erreicht") : T.t("Schon länger wach als üblich");
+                    : now <= s.to ? T.t("Könnte jetzt müde sein") : T.t("Schon länger wach als üblich");
             arc.show(T.t("Wach seit"), Ui.span(now - last.end), below);
             arc.range(last.end, Math.round((s.to - last.end) * 1.08), now, s.from, s.to, false);
         }

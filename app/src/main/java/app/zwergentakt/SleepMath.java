@@ -223,12 +223,8 @@ final class SleepMath {
         for (int i = 0; i < 3; i++) w.slot.add(new ArrayList<>());
         for (int i = 0; i + 1 < sleeps.size(); i++) {
             Sleep a = sleeps.get(i), b = sleeps.get(i + 1);
-            if (a.start < now - DAYS_USED * DAY || a.end == 0 || minuteOfDay(a.end, z) < nightEnd(s)) continue;
-            // Kranke Tage sind nicht typisch und sollen die gelernte Wachzeit nicht verschieben.
-            if (s.sickAt(a.end)) continue;
+            if (a.start < now - DAYS_USED * DAY || !usable(a, b, s, z, r)) continue;
             double gap = (b.start - a.end) / (double) MIN;
-            // Vergessene Einträge erzeugen Lücken, die kein echtes Wachfenster sind.
-            if (gap < r[0] * 0.5 || gap > r[1] * 1.4) continue;
             boolean fromNight = isNight(a.start, s, z), toNight = isNight(b.start, s, z);
             if (fromNight && toNight) continue;
             w.all.add(gap);
@@ -237,19 +233,165 @@ final class SleepMath {
         return w;
     }
 
-    /** Mischt den Ausgangswert mit den eigenen Werten; ab full Werten zählen diese zu 70 Prozent. */
-    private static double blend(double base, List<Double> own, int full) {
-        double weight = 0.7 * Math.min(1, own.size() / (double) full);
-        return base * (1 - weight) + median(new ArrayList<>(own)) * weight;
+    /** Nach so vielen Tagen zählt ein Eintrag nur noch halb, weil sich der Rhythmus mit dem Alter ändert. */
+    private static final double HALF_LIFE = 7;
+
+    private static double weight(long at, long now) {
+        return Math.pow(0.5, Math.max(0, now - at) / (double) DAY / HALF_LIFE);
+    }
+
+    /** Median, bei dem neuere Werte mehr zählen. own enthält Paare {Wert, Gewicht}. */
+    private static double middle(List<double[]> own) {
+        List<double[]> v = new ArrayList<>(own);
+        v.sort((a, b) -> Double.compare(a[0], b[0]));
+        double sum = 0, half = 0;
+        for (double[] x : v) half += x[1] / 2;
+        for (int i = 0; i < v.size(); i++) {
+            sum += v.get(i)[1];
+            if (Math.abs(sum - half) < 1e-9 && i + 1 < v.size()) return (v.get(i)[0] + v.get(i + 1)[0]) / 2;
+            if (sum > half) return v.get(i)[0];
+        }
+        return v.get(v.size() - 1)[0];
+    }
+
+    /** Mischt den Richtwert mit den eigenen Werten. Je mehr eigene es gibt, desto weniger zählt der Richtwert; ab weight Werten überwiegen sie. */
+    private static double blend(double base, List<double[]> own, double weight) {
+        double n = own.size();
+        return n == 0 ? base : (base * weight + middle(own) * n) / (n + weight);
+    }
+
+    /** Übliche Abweichung in Minuten. Wenige Werte gelten als unsicher, daher zählen drei gedachte mit 25 Minuten mit. */
+    private static double error(List<double[]> own, double middle) {
+        double sum = 0, w = 0;
+        for (double[] x : own) {
+            sum += Math.abs(x[0] - middle) * x[1];
+            w += x[1];
+        }
+        double n = own.size();
+        return n == 0 ? 25 : (sum / w * n + 3 * 25) / (n + 3);
+    }
+
+    /** Eine eigene Wachzeit mit dem, was sie beeinflusst. */
+    private static final class Sample {
+        /** Wach in Minuten, Schlaf davor in Minuten, Uhrzeit des Einschlafens in Minuten ab Mittag des Vortags. */
+        double awake, before, clock, weight;
+        /** 0 = nach der Nacht, 1 = tagsüber, 2 = vor der Nacht. */
+        int slot;
+        /** Das wievielte Schläfchen des Tages folgte. */
+        int nth;
+    }
+
+    /** Schlaf der ganzen Nacht, zu der x gehört, bis zu seinem Ende. */
+    private static double before(List<Sleep> sleeps, Sleep x, Settings s, ZoneId z) {
+        double own = (x.end - x.start) / (double) MIN;
+        return isNight(x.start, s, z) ? own + sleptTonight(sleeps, x, s, z) : own;
+    }
+
+    /**
+     * Schätzt, wann das Baby wieder einschläft. Die Wachzeit ist dabei nur ein Richtwert: Wie lang der Schlaf davor war, und
+     * die Uhrzeit, zu der es sonst einschläft, rechnen mit. Was sich bei diesem Kind als verlässlicher zeigt, zählt mehr.
+     */
+    private static final class Rhythm {
+        final List<Sample> samples = new ArrayList<>();
+        final Settings s;
+        final ZoneId z;
+        final double base, lo, hi;
+        final boolean sick;
+
+        Rhythm(List<Sleep> sleeps, Settings s, long today, ZoneId z, int[] r, double typical, boolean sick) {
+            this.s = s;
+            this.z = z;
+            this.sick = sick;
+            int nth = 0;
+            for (int i = 0; i + 1 < sleeps.size(); i++) {
+                Sleep a = sleeps.get(i), b = sleeps.get(i + 1);
+                if (a.start < today - DAYS_USED * DAY || a.end == 0) continue;
+                boolean fromNight = isNight(a.start, s, z), toNight = isNight(b.start, s, z);
+                nth = fromNight ? 0 : nth + 1;
+                if (!usable(a, b, s, z, r) || fromNight && toNight) continue;
+                Sample x = new Sample();
+                x.awake = (b.start - a.end) / (double) MIN;
+                x.before = before(sleeps, a, s, z);
+                x.clock = minuteOfDay(b.start, z) + (toNight && minuteOfDay(b.start, z) < 720 ? 1440 : 0);
+                x.weight = weight(b.start, today);
+                x.slot = fromNight ? 0 : toNight ? 2 : 1;
+                x.nth = nth;
+                samples.add(x);
+            }
+            List<double[]> all = new ArrayList<>();
+            for (Sample x : samples) all.add(new double[] {x.awake, x.weight});
+            boolean own = all.size() >= 4;
+            // Eigene Werte dürfen die Altersspanne etwas verlassen, denn auch die ist nur ein Richtwert.
+            lo = own ? r[0] * 0.75 : r[0];
+            hi = own ? r[1] * 1.25 : r[1];
+            base = clamp(own ? blend(typical, all, 4) : typical, lo, hi);
+        }
+
+        /**
+         * @param before so lange hat es zuletzt geschlafen, in Minuten
+         * @return Wachzeit in Minuten mit üblicher Abweichung
+         */
+        Guess next(int slot, int nth, double before, long woke) {
+            List<double[]> awake = new ArrayList<>(), slept = new ArrayList<>(), clock = new ArrayList<>();
+            List<Sample> own = new ArrayList<>();
+            for (Sample x : samples) {
+                if (x.slot != slot) continue;
+                own.add(x);
+                awake.add(new double[] {x.awake, x.weight});
+                slept.add(new double[] {x.before, x.weight});
+                if (slot != 1 || x.nth == nth) clock.add(new double[] {x.clock, x.weight});
+            }
+            double value = own.size() >= 3 ? blend(base, awake, 2) : base, wrong = error(awake, own.isEmpty() ? value : middle(awake));
+            if (own.size() >= 4) {
+                // Wie stark verkürzt weniger Schlaf die nächste Wachzeit? Ausgangspunkt nach Schläfchen: 9 Minuten je fehlender Stunde.
+                double usual = middle(slept), center = middle(awake), start = slot == 0 ? 0 : 0.15, trust = 3 * (slot == 0 ? 3600 : 900);
+                double up = start * trust, down = trust;
+                for (Sample x : own) {
+                    double d = clamp(x.before - usual, -120, 120);
+                    up += d * (x.awake - center) * x.weight;
+                    down += d * d * x.weight;
+                }
+                double slope = clamp(up / down, 0, 0.6);
+                List<double[]> rest = new ArrayList<>();
+                for (Sample x : own) rest.add(new double[] {x.awake - slope * clamp(x.before - usual, -120, 120), x.weight});
+                wrong = error(rest, center);
+                value += clamp(slope * clamp(before - usual, -120, 120), -value / 4, value / 4);
+            } else if (slot != 0 && before < 30) {
+                // Nach einem sehr kurzen Schläfchen ist das Baby früher wieder müde.
+                value *= 0.85;
+            }
+            if (sick) {
+                // Vorsichtige Annahme: Kranke Kinder werden früher müde. Ein belegter Wert dafür fehlt.
+                value *= SICK_FACTOR;
+            } else if (clock.size() >= 4) {
+                double usual = middle(clock) + s.moved, off = error(clock, middle(clock)), n = clock.size();
+                // Morgens darf die gewohnte Uhrzeit überwiegen, danach entscheidet die Wachzeit.
+                double most = slot == 0 ? 0.7 : 0.4, share = Math.min(most, wrong * wrong / (wrong * wrong + off * off) * n / (n + 2));
+                double at = minuteOfDay(woke, z) + value;
+                value += clamp((usual - at) * share, -45, 45);
+                wrong = wrong * (1 - share) + off * share;
+            }
+            return new Guess(clamp(value, lo, hi), wrong, own.size());
+        }
+    }
+
+    /** Taugt die Wachzeit zwischen zwei Einträgen zum Lernen? */
+    private static boolean usable(Sleep a, Sleep b, Settings s, ZoneId z, int[] r) {
+        // Kranke Tage sind nicht typisch und sollen die gelernte Wachzeit nicht verschieben.
+        if (a.end == 0 || minuteOfDay(a.end, z) < nightEnd(s) || s.sickAt(a.end)) return false;
+        double gap = (b.start - a.end) / (double) MIN;
+        // Vergessene Einträge erzeugen Lücken, die kein echtes Wachfenster sind.
+        return gap >= r[0] * 0.5 && gap <= r[1] * 1.4;
     }
 
     /** Ein geschätzter Wert mit üblicher Abweichung, beides in Minuten. */
     private static final class Guess {
-        final double value, spread;
+        final double value, spread, error;
         final int samples;
 
         Guess(double value, double spread, int samples) {
             this.value = value;
+            error = spread;
             this.spread = clamp(spread, 10, 30);
             this.samples = samples;
         }
@@ -280,24 +422,42 @@ final class SleepMath {
 
     /** Aufstehzeit in Minuten seit Mitternacht: die eingestellte, angepasst an die letzten Morgen. */
     private static Guess morning(List<Sleep> sleeps, Settings s, long now, ZoneId z) {
-        List<Double> own = new ArrayList<>();
+        List<double[]> own = new ArrayList<>();
         for (Stats.Day d : Stats.days(sleeps, s, now, z, Stats.dayOf(now, s, z), DAYS_USED)) {
             if (!d.complete || s.sickAt(d.bed)) continue;
             int m = minuteOfDay(d.morning, z);
             // Alles davor war ein nächtliches Aufwachen ohne eingetragenen weiteren Schlaf.
-            if (m >= nightEnd(s) - 60 && m <= s.morning + 180) own.add((double) m + s.moved);
+            if (m >= nightEnd(s) - 60 && m <= s.morning + 180) own.add(new double[] {m + s.moved, weight(d.morning, now)});
         }
         if (own.size() < 4) return new Guess(s.morning, 20, 0);
-        return new Guess(blend(s.morning, own, 7), spread(own), own.size());
+        return new Guess(blend(s.morning, own, 2), error(own, middle(own)), own.size());
     }
 
     /** Übliches Einschlafen am Abend aus den letzten Nächten, ohne genug Nächte die Orientierung aus dem Profil. */
     private static int usualBed(List<Sleep> sleeps, Settings s, long now, ZoneId z) {
-        List<Double> own = new ArrayList<>();
+        List<double[]> own = new ArrayList<>();
         for (Stats.Day d : Stats.days(sleeps, s, now, z, Stats.dayOf(now, s, z), DAYS_USED)) {
-            if (d.complete && !s.sickAt(d.bed)) own.add((minuteOfDay(d.bed, z) + 720.0) % 1440);
+            if (d.complete && !s.sickAt(d.bed)) own.add(new double[] {(minuteOfDay(d.bed, z) + 720.0) % 1440, weight(d.bed, now)});
         }
-        return own.size() < 4 ? s.bed : (int) Math.min(1439, 720 + median(own) + s.moved);
+        return own.size() < 4 ? s.bed : (int) Math.min(1439, 720 + middle(own) + s.moved);
+    }
+
+    /** Übliche Dauer der Nacht vom Einschlafen bis zum Morgen, samples == 0 heißt unbekannt. */
+    private static Guess usualNight(List<Sleep> sleeps, Settings s, long now, ZoneId z) {
+        List<double[]> own = new ArrayList<>();
+        for (Stats.Day d : Stats.days(sleeps, s, now, z, Stats.dayOf(now, s, z), DAYS_USED)) {
+            int m = minuteOfDay(d.morning, z);
+            if (d.complete && !s.sickAt(d.bed) && m >= nightEnd(s) - 60 && m <= s.morning + 180) own.add(new double[] {(d.morning - d.bed) / (double) MIN, weight(d.bed, now)});
+        }
+        if (own.size() < 4) return new Guess(0, 30, 0);
+        return new Guess(middle(own), error(own, middle(own)), own.size());
+    }
+
+    /** Beginn der Nacht, zu der x gehört. */
+    private static long nightStart(List<Sleep> sleeps, Sleep x, Settings s, ZoneId z) {
+        LocalDate day = Stats.dayOf(x.start, s, z);
+        for (Sleep y : sleeps) if (y.start < x.start && x.start - y.start < 16 * 60 * MIN && isNight(y.start, s, z) && Stats.dayOf(y.start, s, z).equals(day)) return y.start;
+        return x.start;
     }
 
     /** Der Morgen nach einem Nachtschlaf, der um start beginnt. */
@@ -310,11 +470,18 @@ final class SleepMath {
 
     /**
      * Aufwachen am Morgen. Ist der Nachtschlaf angegeben, zählt er zur Hälfte, die übliche Uhrzeit zur anderen.
+     * Sonst zählt neben der Uhrzeit, wie lange die Nächte üblicherweise dauern, je nachdem, was verlässlicher ist.
+     * @param began Beginn der Nacht, start Beginn des laufenden Schlafs
      * @param done in dieser Nacht schon geschlafene Minuten
      */
-    private static long nightWake(long start, double done, double minutes, Settings s, ZoneId z) {
-        long clock = morningAfter(start, minutes, s, z);
-        if (s.night == 0) return clock;
+    private static long nightWake(long began, long start, double done, Guess morning, Guess length, Settings s, ZoneId z) {
+        long clock = morningAfter(start, morning.value, s, z);
+        if (s.night == 0) {
+            if (length.samples == 0 || s.moved != 0) return clock;
+            double a = morning.error * morning.error, b = length.error * length.error, share = Math.min(0.5, a / (a + b));
+            long at = clock + (long) (clamp((began + length.value * MIN - clock) * share, -45 * MIN, 45 * MIN));
+            return Math.max(start + 30 * MIN, at);
+        }
         double own = start + Math.max(0, s.night - done) * MIN;
         return Math.max(start + 30 * MIN, (long) clamp((clock + own) / 2, clock - 120 * MIN, clock + 120 * MIN));
     }
@@ -336,8 +503,9 @@ final class SleepMath {
 
     /** Ein ganzer kommender Tag ab dem üblichen Aufwachen, gerechnet für ein gesundes Kind. */
     static Forecast day(List<Sleep> sleeps, Settings s, LocalDate day, long today, ZoneId z) {
-        long woke = nightWake(at(day.minusDays(1), usualBed(sleeps, s, today, z), z), 0, morning(sleeps, s, today, z).value, s, z);
-        Forecast f = forecast(sleeps, new Sleep(at(day.minusDays(1), s.bed, z), woke), s, woke, today, z, true);
+        Guess length = usualNight(sleeps, s, today, z);
+        long bed = at(day.minusDays(1), usualBed(sleeps, s, today, z), z), woke = nightWake(bed, bed, 0, morning(sleeps, s, today, z), length, s, z);
+        Forecast f = forecast(sleeps, new Sleep(isNight(bed, s, z) ? bed : at(day.minusDays(1), s.bed, z), woke), s, woke, today, z, true);
         f.wakeAt = woke;
         return f;
     }
@@ -350,38 +518,22 @@ final class SleepMath {
         f.min = r[0];
         f.max = r[1];
 
-        Wakes w = wakes(sleeps, s, today, z, r);
-        double base = typicalWake(months);
-        if (w.all.size() >= 4) {
-            f.samples = w.all.size();
-            base = blend(base, w.all, 12);
-        }
-        f.typical = (int) Math.round(clamp(base, r[0], r[1]));
-        // Morgens werden Babys oft schneller müde als vor der Bettzeit, daher je Tageszeit ein eigener Wert.
-        double[] slot = new double[3];
-        for (int i = 0; i < 3; i++) {
-            slot[i] = clamp(w.slot.get(i).size() >= 3 ? blend(base, w.slot.get(i), 7) : base, r[0], r[1]);
-        }
         f.sick = !ahead && s.sickAt(now);
-        if (f.sick) {
-            // Vorsichtige Annahme: Kranke Kinder werden früher müde. Ein belegter Wert dafür fehlt.
-            for (int i = 0; i < 3; i++) slot[i] = Math.max(r[0], slot[i] * SICK_FACTOR);
-            f.typical = (int) Math.round(Math.max(r[0], f.typical * SICK_FACTOR));
-        }
+        Rhythm rhythm = new Rhythm(sleeps, s, today, z, r, typicalWake(months), f.sick);
+        if (rhythm.samples.size() >= 4) f.samples = rhythm.samples.size();
+        f.typical = (int) Math.round(Math.max(rhythm.lo, rhythm.base * (f.sick ? SICK_FACTOR : 1)));
         if (last == null) return f;
         long wokeAt;
-        double tired = 1;
-        Guess morning = morning(sleeps, s, today, z);
+        Guess morning = morning(sleeps, s, today, z), length = usualNight(sleeps, s, today, z);
         boolean first = isNight(last.start, s, z);
-        double wake = slot[first ? 0 : 1];
         if (last.end == 0) {
             Guess g = first ? morning : nap(sleeps, s, last.start, now, z, months);
-            f.wakeAt = first ? nightWake(last.start, sleptTonight(sleeps, last, s, z), g.value, s, z) : last.start + (long) (g.value * MIN);
+            f.wakeAt = first ? nightWake(nightStart(sleeps, last, s, z), last.start, sleptTonight(sleeps, last, s, z), g, length, s, z) : last.start + (long) (g.value * MIN);
             f.wakeSpread = Math.round(g.spread * MIN);
             f.wakeSamples = g.samples;
             // Neugeborene haben noch keinen Rhythmus, und Kranke brauchen ihren Schlaf.
             if (s.wish && !first && months >= 4 && !f.sick) {
-                long by = at(Instant.ofEpochMilli(last.start).atZone(z).toLocalDate(), s.bed + 15, z) - (long) (slot[2] * MIN);
+                long by = at(Instant.ofEpochMilli(last.start).atZone(z).toLocalDate(), s.bed + 15, z) - (long) (rhythm.next(2, 0, g.value, f.wakeAt).value * MIN);
                 f.wakeBy = Math.max(by, last.start + 30 * MIN);
             }
             wokeAt = f.wakeAt;
@@ -395,31 +547,35 @@ final class SleepMath {
                 f.nightWaking = true;
                 return f;
             }
-            // Nach einem sehr kurzen Schläfchen ist das Baby früher wieder müde.
-            if (!isNight(last.start, s, z) && last.end - last.start < 30 * MIN) {
-                tired = 0.85;
-                wake = Math.max(f.min, wake * tired);
-            }
         }
 
         long bed = at(Instant.ofEpochMilli(wokeAt).atZone(z).toLocalDate(), s.wish ? s.bed : usualBed(sleeps, s, today, z), z);
-        long half = (f.max <= 60 ? 10 : 15) * MIN;
+        double slept = last.end == 0 ? (wokeAt - last.start) / (double) MIN : (last.end - last.start) / (double) MIN;
+        if (first) slept += sleptTonight(sleeps, last, s, z);
+        int nth = 0;
+        // Wie viele Schläfchen gab es heute schon?
+        if (!first) for (Sleep x : sleeps) if (x.start <= last.start && last.start - x.start < 16 * 60 * MIN && !isNight(x.start, s, z) && Stats.dayOf(x.start, s, z).equals(Stats.dayOf(last.start, s, z))) nth++;
         for (int i = 0; i < 12; i++) {
-            long t = wokeAt + (long) (wake * MIN);
+            Guess guess = rhythm.next(first ? 0 : 1, nth, slept, wokeAt);
+            long t = wokeAt + (long) (guess.value * MIN);
             double nap = nap(sleeps, s, t, today, z, months).value;
             boolean night = t + (long) ((nap + f.min) * MIN) > bed + 45 * MIN;
             // Auch abends entscheidet die Wachzeit. Ein Wunsch zieht nur ein wenig, ein Plan zur Zeitumstellung etwas mehr.
             if (night) {
-                double free = wokeAt + slot[2] * tired * MIN, pull = s.wish || s.moved != 0 ? (PULL + Math.abs(s.moved)) * MIN : 0;
-                t = (long) clamp(free + clamp(bed - free, -pull, pull), wokeAt + f.min * MIN, wokeAt + f.max * MIN);
+                guess = rhythm.next(2, nth, slept, wokeAt);
+                double free = wokeAt + guess.value * MIN, pull = s.wish || s.moved != 0 ? (PULL + Math.abs(s.moved)) * MIN : 0;
+                t = (long) clamp(free + clamp(bed - free, -pull, pull), wokeAt + rhythm.lo * MIN, wokeAt + rhythm.hi * MIN);
             }
-            tired = 1;
-            long from = Math.max(wokeAt + f.min * MIN, t - half);
+            // Je unregelmäßiger das Baby bisher war, desto breiter das Fenster.
+            long half = f.max <= 60 ? 10 * MIN : guess.samples < 3 ? 15 * MIN : (long) (clamp(guess.error, 15, 30) * MIN);
+            long from = Math.max(wokeAt + (long) (rhythm.lo * MIN), t - half);
             f.plan.add(new Step(t - wokeAt, t, from, Math.max(from + half, t + half),
-                    night ? nightWake(t, 0, morning.value, s, z) : t + (long) (nap * MIN), night));
+                    night ? nightWake(t, t, 0, morning, length, s, z) : t + (long) (nap * MIN), night));
             if (night) break;
             wokeAt = t + (long) (nap * MIN);
-            wake = slot[1];
+            slept = nap;
+            first = false;
+            nth++;
         }
         return f;
     }

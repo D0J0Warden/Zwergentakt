@@ -2,7 +2,7 @@
 
 Android-App für den Babyalltag ab Android 8, ohne Werbung der App selbst. Paketname `app.zwergentakt`. Bis Version 1.20 hieß sie Schlummerzeit und hatte einen anderen Paketnamen. Der Umzug geht über „Sicherung speichern“ in der alten und „Sicherung einlesen“ in der neuen App, Fotos und Sprachnotizen über ihre eigene Datei. NFC-Sticker müssen neu beschrieben werden.
 
-- **Schlaf**: Einschlafen und Aufwachen antippen, die App schätzt das nächste Schlaffenster und die Bettzeit. Grundlage sind Wachzeiten nach Alter ([Cleveland Clinic](https://health.clevelandclinic.org/wake-windows-by-age), ab 12 Monaten fortgeschrieben), angepasst an eigene Einträge. Erinnerung vor dem Fenster.
+- **Schlaf**: Einschlafen und Aufwachen antippen, die App schätzt das nächste Schlaffenster und die Bettzeit. Grundlage sind Wachzeiten nach Alter ([Cleveland Clinic](https://health.clevelandclinic.org/wake-windows-by-age), ab 12 Monaten fortgeschrieben), angepasst an eigene Einträge. Die Wachzeit ist nur ein Richtwert, auch nach der Nacht: Dauer des letzten Schlafs und übliche Uhrzeit rechnen mit, je nachdem, was bei diesem Kind verlässlicher ist (`SleepMath.Rhythm`). Neuere Tage zählen mehr. `test/R.java` vergleicht Vorhersage und Verlauf an erfundenen Kindern. Erinnerung vor dem Fenster.
 - **Aufwachzeit**: geschätzt aus eigenen Schläfchen zur gleichen Tageszeit und den letzten Morgen (Median, 14 Tage), mit üblicher Abweichung. Ab vier Einträgen, vorher ein Richtwert.
 - **Vorrat** (`Stock`, `Pantry`, `StockPage`): Inventar mit Bestand, Tagesverbrauch und Reichweite, Muttermilch mit Haltbarkeit nach der Nationalen Stillkommission, Einkaufsliste, Bar- und QR-Codes, druckbare Etiketten.
 - **Festhalten** (`KeepPage`, `Media`, `Voice`): Übergabe, Wochenrückblick, Zahnkalender, Album, Sprachnotizen. Fotos und Aufnahmen bleiben auf dem Handy.
@@ -53,7 +53,7 @@ Android-App für den Babyalltag ab Android 8, ohne Werbung der App selbst. Paket
 Schlafdaten bleiben auf dem Handy, außer man exportiert oder teilt sie selbst.
 
 Bauen: `ANDROID_HOME=… KEYSTORE=… KEYSTORE_PASS=… ./build.sh`. Mit `BUNDLETOOL=…/bundletool.jar` entsteht zusätzlich das Bundle für Google Play, siehe `playstore/ANLEITUNG.md`. Für ein Update `CODE` in `build.sh` erhöhen und denselben Schlüssel verwenden.
-Rechentests: `test/V.java`, `S.java`, `Y.java`, `D.java`, `M.java`, `N.java`, `G.java`, `W.java`, `K.java`, `A.java`, `I.java`, `H.java`, `Q.java` und `L.java` (Sprachen) (org.json nötig), zusammen mit SleepMath, Synth, Stats, YouTube und YouTubeApi übersetzen.
+Rechentests: `test/V.java`, `S.java`, `Y.java`, `D.java`, `M.java`, `N.java`, `G.java`, `W.java`, `K.java`, `A.java`, `I.java`, `H.java`, `Q.java`, `R.java` und `L.java` (Sprachen) (org.json nötig), zusammen mit SleepMath, Synth, Stats, YouTube und YouTubeApi übersetzen.
 
 ## Fremde Software
 
