@@ -326,11 +326,17 @@ final class MorePage {
         box.setPadding(pad, pad / 2, pad, 0);
         EditText me = field(T.t("Dein Name, zum Beispiel Mama"), a.store.me);
         AlertDialog.Builder b = new AlertDialog.Builder(a).setTitle(T.t("Gemeinsames Profil")).setView(box);
+        AlertDialog[] shown = new AlertDialog[1];
         if (Sync.active(a)) {
             box.addView(Ui.text(a, Sync.state(a), 15, Ui.DIM));
             String wrong = Sync.versions(a), list = Sync.list(a);
             if (!list.isEmpty()) box.addView(Ui.text(a, list, 15, Ui.TEXT), Ui.full(a, 8));
             if (!wrong.isEmpty()) box.addView(Ui.text(a, wrong, 15, Ui.ACCENT), Ui.full(a, 8));
+            if (!Sync.others(a).isEmpty()) box.addView(Ui.button(a, T.t("Handys entfernen"), false, v -> {
+                rename(me);
+                shown[0].dismiss();
+                forget();
+            }), Ui.full(a, 8));
             box.addView(Ui.text(a, T.t("Bei geschlossener App wird etwa alle 15 Minuten abgeglichen, im Stromsparmodus seltener."), 14, Ui.DIM), Ui.full(a, 8));
             box.addView(me, Ui.full(a, 8));
             b.setPositiveButton(T.t("Jetzt abgleichen"), (d, w) -> {
@@ -355,7 +361,26 @@ final class MorePage {
                         .putExtra(Intent.EXTRA_TITLE, familyFile()), MainActivity.NEW_FAMILY);
             });
         }
-        b.show();
+        shown[0] = b.show();
+    }
+
+    /** Alte Handys und deinstallierte Apps aus der Liste nehmen. */
+    private void forget() {
+        java.util.Map<String, String> others = Sync.others(a);
+        List<String> ids = new ArrayList<>(others.keySet()), gone = new ArrayList<>();
+        new AlertDialog.Builder(a).setTitle(T.t("Handys entfernen"))
+                .setMultiChoiceItems(others.values().toArray(new String[0]), null, (d, i, on) -> {
+                    if (on) gone.add(ids.get(i));
+                    else gone.remove(ids.get(i));
+                })
+                .setNegativeButton(T.t("Abbrechen"), (d, w) -> family())
+                .setPositiveButton(T.t("Entfernen"), (d, w) -> {
+                    if (gone.isEmpty()) return;
+                    Sync.forget(a, gone);
+                    a.syncNow();
+                    a.render();
+                    a.toast(T.t("Entfernt. Einträge bleiben erhalten. Benutzt jemand die App dort weiter, erscheint das Handy wieder."));
+                }).show();
     }
 
     private void rename(EditText me) {

@@ -1351,3 +1351,7 @@ Gesamtschlaf der letzten 24 Stunden	Celkový spánek za posledních 24 hodin
 Gesamtschlaf der letzten 24 Stunden: {0}	Celkový spánek za posledních 24 hodin: {0}
 Gesamtschlaf in 24 Stunden	Celkový spánek za 24 hodin
 Die Einträge reichen noch keine 24 Stunden zurück. Empfohlen sind {0} bis {1} Stunden.	Záznamy zatím nesahají 24 hodin zpět. Doporučuje se {0} až {1} hodin.
+Handys entfernen	Odebrat telefony
+{0}: Version {1}, zuletzt am {2}	{0}: verze {1}, naposledy {2}
+Anderes Handy: Version 1.10 oder älter	Jiný telefon: verze 1.10 nebo starší
+Entfernt. Einträge bleiben erhalten. Benutzt jemand die App dort weiter, erscheint das Handy wieder.	Odebráno. Záznamy zůstávají. Pokud tam někdo aplikaci dál používá, telefon se znovu objeví.

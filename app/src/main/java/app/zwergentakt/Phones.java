@@ -18,6 +18,7 @@ final class Phones {
 
     static final class Phone {
         String name = "", version = "";
+        /** Versionsnummer, 0 = von Hand entfernt. */
         int code;
         /** Beginn des Tages, an dem es zuletzt abgeglichen hat. Genauer würde die Datei ständig neu geschrieben. */
         long at;
@@ -60,7 +61,7 @@ final class Phones {
             p.code = x.optInt("code");
             p.at = x.optLong("at");
             if (known != null && (known.at > p.at || known.at == p.at && known.code >= p.code && known.name.equals(p.name))) continue;
-            news |= known == null || known.code != p.code;
+            news |= p.code != 0 && (known == null || known.code != p.code);
             all.put(id, p);
         }
         return news;
@@ -81,13 +82,49 @@ final class Phones {
 
     /** Trägt dieses Handy ein und vergisst lange nicht gesehene. */
     void me(String id, String name, int code, String version, long day) {
-        Phone p = new Phone();
+        Phone p = new Phone(), known = all.get(id);
         p.name = name;
         p.code = code;
         p.version = version;
         p.at = day;
+        // Von einem anderen Handy entfernt, aber noch da: Der neuere Stand gewinnt, sonst schrieben beide abwechselnd.
+        if (known != null && known.at > day && known.at < day + SleepMath.DAY) p.at = known.code == 0 ? known.at + 1 : known.at;
         all.put(id, p);
         all.values().removeIf(x -> x.at < day - KEEP);
+    }
+
+    /**
+     * Entfernt Handys von Hand. Der Eintrag bleibt als Vermerk stehen, sonst brächten ihn die anderen Handys zurück.
+     * Er ist eine Millisekunde neuer als der alte: Meldet sich das Handy an einem späteren Tag selbst, ist es wieder da.
+     */
+    void remove(List<String> ids) {
+        for (String id : ids) {
+            if (id.isEmpty()) {
+                old = 0;
+                continue;
+            }
+            Phone p = all.get(id);
+            if (p == null || p.code == 0) continue;
+            Phone gone = new Phone();
+            // Version 2.0 kennt den Vermerk nicht und zeigt diesen Text.
+            gone.version = "(entfernt)";
+            gone.at = p.at + 1;
+            all.put(id, gone);
+        }
+    }
+
+    /** Kennung und Text aller anderen Handys. Die leere Kennung steht für Handys, die diese Liste nicht kennen. */
+    Map<String, String> others(String id, long now) {
+        Map<String, String> out = new TreeMap<>();
+        for (Map.Entry<String, Phone> e : all.entrySet()) if (!e.getKey().equals(id) && e.getValue().code != 0) out.put(e.getKey(), text(e.getValue()));
+        if (old != 0 && now - old < KEEP) out.put("", T.t("Anderes Handy: Version 1.10 oder älter"));
+        return out;
+    }
+
+    private static String text(Phone p) {
+        // at ist der Beginn eines Tages nach Weltzeit.
+        String day = java.time.LocalDate.ofEpochDay(p.at / SleepMath.DAY).format(T.date("d.M."));
+        return T.t("{0}: Version {1}, zuletzt am {2}", p.name.isEmpty() ? T.t("Anderes Handy") : p.name, p.version, day);
     }
 
     /** Hängt die Liste an den Stand des Profils an. */
@@ -111,7 +148,7 @@ final class Phones {
         List<String> out = new ArrayList<>();
         for (Map.Entry<String, Phone> e : all.entrySet()) {
             Phone p = e.getValue();
-            if (e.getKey().equals(id) || p.code == code) continue;
+            if (e.getKey().equals(id) || p.code == code || p.code == 0) continue;
             String who = p.name.isEmpty() ? T.t("Ein anderes Handy") : p.name;
             out.add(p.code > code ? T.t("{0} hat schon Version {1}, hier läuft noch {2}. Bitte aktualisiere dieses Handy.", who, p.version, version)
                     : T.t("{0} hat noch Version {1}, hier läuft {2}. Bitte dort aktualisieren.", who, p.version, version));
@@ -125,7 +162,8 @@ final class Phones {
         List<String> out = new ArrayList<>();
         for (Map.Entry<String, Phone> e : all.entrySet()) {
             Phone p = e.getValue();
-            out.add(T.t("{0}: Version {1}", e.getKey().equals(id) ? T.t("Dieses Handy") : p.name.isEmpty() ? T.t("Anderes Handy") : p.name, p.version));
+            if (p.code == 0) continue;
+            out.add(e.getKey().equals(id) ? T.t("{0}: Version {1}", T.t("Dieses Handy"), p.version) : text(p));
         }
         return out;
     }
