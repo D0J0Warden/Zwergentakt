@@ -424,13 +424,25 @@ final class SleepMath {
         return f;
     }
 
-    /** Geschlafene Millisekunden zwischen from und to. */
+    /** Geschlafene Millisekunden zwischen from und to. Die Liste ist nach Beginn sortiert, Überschneidungen zählen einmal. */
     static long slept(List<Sleep> sleeps, long from, long to, long now) {
-        long sum = 0;
+        long sum = 0, done = from;
         for (Sleep a : sleeps) {
-            long end = a.end == 0 ? now : a.end;
-            sum += Math.max(0, Math.min(end, to) - Math.max(a.start, from));
+            long end = Math.min(a.end == 0 ? now : a.end, to), start = Math.max(a.start, done);
+            if (end <= start) continue;
+            sum += end - start;
+            done = end;
         }
         return sum;
+    }
+
+    /** Gesamtschlaf: immer die letzten 24 Stunden bis jetzt. */
+    static long lastDay(List<Sleep> sleeps, long now) {
+        return slept(sleeps, now - DAY, now, now);
+    }
+
+    /** Reichen die Einträge weiter als 24 Stunden zurück? Sonst wäre ein Vergleich mit der Empfehlung falsch. */
+    static boolean fullDay(List<Sleep> sleeps, long now) {
+        return !sleeps.isEmpty() && sleeps.get(0).start <= now - DAY;
     }
 }

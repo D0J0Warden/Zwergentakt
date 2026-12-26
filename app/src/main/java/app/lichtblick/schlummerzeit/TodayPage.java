@@ -198,6 +198,7 @@ final class TodayPage {
         String stuck = Sync.blocked(a);
         if (!stuck.isEmpty()) a.card(T.t("Gemeinsames Profil: Abgleich steht"), stuck, a::family);
         a.running();
+        if (!store.sleeps.isEmpty()) total(page, f, now);
 
         List<Entry> entries = entries(page, f, now);
         LinearLayout row = null;
@@ -226,6 +227,16 @@ final class TodayPage {
             all = !all;
             a.render();
         }), Ui.full(a, 16));
+    }
+
+    /** Gesamtschlaf der letzten 24 Stunden, ein Tipp zeigt die Empfehlung und die Grundlage der Rechnung. */
+    private void total(LinearLayout page, SleepMath.Forecast f, long now) {
+        String t = T.t("Gesamtschlaf der letzten 24 Stunden: {0}", Ui.span(SleepMath.lastDay(a.store.sleeps, now)));
+        TextView v = Ui.text(a, t, 15, Ui.DIM);
+        v.setGravity(Gravity.CENTER);
+        v.setMinHeight(Ui.dp(a, 48));
+        v.setOnClickListener(x -> new AlertDialog.Builder(a).setTitle(T.t("Letzte 24 Stunden")).setMessage(t + ". " + basis(f, a.store.last(), now, ZoneId.systemDefault())).setPositiveButton(T.t("Gut"), null).show());
+        page.addView(v, Ui.full(a, 4));
     }
 
     private void star(String name) {
@@ -311,9 +322,6 @@ final class TodayPage {
             page.addView(box);
             wish(page);
         }));
-        String slept = T.t("{0} Schlaf eingetragen", Ui.span(SleepMath.slept(store.sleeps, now - SleepMath.DAY, now, now)));
-        Runnable day = () -> new AlertDialog.Builder(a).setTitle(T.t("Letzte 24 Stunden")).setMessage(slept + ". " + basis(f, last, now, z)).setPositiveButton(T.t("Gut"), null).show();
-        l.add(new Entry("Letzte 24 Stunden", slept, null, -1, day, () -> a.card(T.t("Letzte 24 Stunden"), slept, day)));
         List<Guide.Tip> fit = new ArrayList<>();
         for (Guide.Tip t : Guide.TIPS) if (Guide.fits(t, store.settings, now, z)) fit.add(t);
         if (!fit.isEmpty()) {

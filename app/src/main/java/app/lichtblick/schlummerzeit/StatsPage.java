@@ -42,15 +42,18 @@ final class StatsPage {
         page.addView(row, Ui.full(a, 14));
 
         int[] need = SleepMath.dailySleep(SleepMath.age(s, now, a.zone));
+        if (!a.store.sleeps.isEmpty()) {
+            long total = SleepMath.lastDay(a.store.sleeps, now);
+            page.addView(Ui.text(a, T.t("Gesamtschlaf der letzten 24 Stunden"), 15, Ui.DIM), Ui.full(a, 20));
+            page.addView(Ui.head(a, Ui.span(total), 40));
+            String compare = total < need[0] * 60 * SleepMath.MIN ? T.t("Weniger als die empfohlenen ") : total > need[1] * 60 * SleepMath.MIN
+                    ? T.t("Mehr als die empfohlenen ") : T.t("Im empfohlenen Bereich von ");
+            page.addView(Ui.text(a, SleepMath.fullDay(a.store.sleeps, now) ? T.t("{0} bis {1} Stunden", compare + need[0], need[1])
+                    : T.t("Die Einträge reichen noch keine 24 Stunden zurück. Empfohlen sind {0} bis {1} Stunden.", need[0], need[1]), 14, Ui.DIM));
+        }
         if (avg == null) {
             page.addView(Ui.text(a, T.t("Für Durchschnitte braucht es mindestens einen Tag mit eingetragener Nacht. Du kannst vergangene Tage schnell nachtragen."), 15, Ui.DIM), Ui.full(a, 16));
             page.addView(Ui.button(a, T.t("Tage nachtragen"), true, v -> a.open(MainActivity.CATCH_UP)), Ui.full(a, 12));
-        } else {
-            page.addView(Ui.text(a, T.t("Schlaf pro Tag"), 15, Ui.DIM), Ui.full(a, 20));
-            page.addView(Ui.head(a, Ui.span(avg.total), 40));
-            String compare = avg.total < need[0] * 60 * SleepMath.MIN ? T.t("Weniger als die empfohlenen ") : avg.total > need[1] * 60 * SleepMath.MIN
-                    ? T.t("Mehr als die empfohlenen ") : T.t("Im empfohlenen Bereich von ");
-            page.addView(Ui.text(a, T.t("{0} bis {1} Stunden{2}", compare + need[0], need[1], trend(avg, before)), 14, Ui.DIM));
         }
 
         LinearLayout legend = Ui.row(a);
@@ -67,6 +70,9 @@ final class StatsPage {
 
         if (avg != null) {
             page.addView(Ui.title(a, T.t("Im Durchschnitt")));
+            value(page, T.t("Gesamtschlaf in 24 Stunden"), Ui.span(avg.total));
+            String trend = trend(avg, before);
+            if (!trend.isEmpty()) page.addView(Ui.text(a, trend, 14, Ui.DIM), Ui.full(a, 6));
             value(page, T.t("Nachtschlaf"), Ui.span(avg.night));
             value(page, T.t("Längster Schlaf am Stück"), Ui.span(avg.longest));
             value(page, T.t("Nachts wach"), T.t("{0} Mal", number(avg.wakings)));
@@ -156,9 +162,9 @@ final class StatsPage {
         // Unter drei Tagen wäre der Vergleich Zufall.
         if (before == null || before.days < 3 || now.days < 3) return "";
         long d = (now.total - before.total) / SleepMath.MIN;
-        if (Math.abs(d) < 10) return T.t(". Etwa gleich wie in den {0} Tagen davor", range);
+        if (Math.abs(d) < 10) return T.t("Etwa gleich wie in den {0} Tagen davor", range);
         String more = Ui.span(Math.abs(d) * SleepMath.MIN);
-        return d > 0 ? T.t(". {0} mehr als in den {1} Tagen davor", more, range) : T.t(". {0} weniger als in den {1} Tagen davor", more, range);
+        return d > 0 ? T.t("{0} mehr als in den {1} Tagen davor", more, range) : T.t("{0} weniger als in den {1} Tagen davor", more, range);
     }
 
     private boolean sick(LocalDate day) {

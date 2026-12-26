@@ -572,11 +572,11 @@ d.M. HH:mm	d/M HH:mm
 , {0} mehr als in der Woche davor	, {0} de plus que la semaine d’avant
 , {0} weniger als in der Woche davor	, {0} de moins que la semaine d’avant
 , üblich sind {0} ml am Tag.	, l’habitude est de {0} ml par jour.
-. Etwa gleich wie in den {0} Tagen davor	. À peu près comme les {0} jours d’avant
+Etwa gleich wie in den {0} Tagen davor	À peu près comme les {0} jours d’avant
 . Maßnahmen: {0}	. Mesures : {0}
 . Nach einigen Einträgen passt sich der Wert an dein Baby an.	. Après quelques entrées, la valeur s’adapte à ton bébé.
-. {0} mehr als in den {1} Tagen davor	. {0} de plus que les {1} jours d’avant
-. {0} weniger als in den {1} Tagen davor	. {0} de moins que les {1} jours d’avant
+{0} mehr als in den {1} Tagen davor	{0} de plus que les {1} jours d’avant
+{0} weniger als in den {1} Tagen davor	{0} de moins que les {1} jours d’avant
 1 Datei eingelesen	1 fichier chargé
 1 Datei gespeichert	1 fichier enregistré
 1 Eintrag übernommen	1 entrée reprise
@@ -1033,7 +1033,6 @@ Schlaf der letzten sieben Tage	Sommeil des sept derniers jours
 Schlaf ein oder aus	Début ou fin du sommeil
 Schlaf hinzufügen	Ajouter un sommeil
 Schlaf je Tag, Nacht und Schläfchen. Die Werte stehen darunter als Liste.	Sommeil par jour, nuit et siestes. Les valeurs figurent en liste dessous.
-Schlaf pro Tag	Sommeil par jour
 Schlaf {0} am Tag, davon nachts {1}. Längster Schlaf am Stück {2}.	Sommeil {0} par jour, dont {1} la nuit. Plus long d’affilée {2}.
 Schlaf {0}{1}	Sommeil {0}{1}
 Schlaf, Mahlzeiten und besondere Momente der letzten sieben Tage	Sommeil, repas et moments forts des sept derniers jours
@@ -1249,7 +1248,6 @@ zur Zeit	à l’heure
 {0} Minuten früher	{0} minutes plus tôt
 {0} Monate	{0} mois
 {0} Monate alt	{0} mois
-{0} Schlaf eingetragen	{0} de sommeil notés
 {0} Schlafzeiten und {1} Einträge eingelesen	Chargé : {0} sommeils et {1} entrées
 {0} Schläfchen	{0} siestes
 {0} Tage	{0} jours
@@ -1266,7 +1264,7 @@ zur Zeit	à l’heure
 {0} bis jetzt	{0} jusqu’à maintenant
 {0} bis {1}	{0} à {1}
 {0} bis {1} Monate	{0} à {1} mois
-{0} bis {1} Stunden{2}	{0} à {1} heures{2}
+{0} bis {1} Stunden	{0} à {1} heures
 {0} bis {1} Uhr, wach gegen {2} Uhr	{0} à {1}, réveil vers {2}
 {0} bis {1} Uhr.	{0} à {1}.
 {0} bis {1}, {2} Tage	{0} au {1}, {2} jours
@@ -1349,3 +1347,7 @@ zweiter Backenzahn	deuxième molaire
 oben	haut
 unten	bas
 Client-ID	ID client
+Gesamtschlaf der letzten 24 Stunden	Sommeil total des dernières 24 heures
+Gesamtschlaf der letzten 24 Stunden: {0}	Sommeil total des dernières 24 heures : {0}
+Gesamtschlaf in 24 Stunden	Sommeil total sur 24 heures
+Die Einträge reichen noch keine 24 Stunden zurück. Empfohlen sind {0} bis {1} Stunden.	Les entrées ne remontent pas encore à 24 heures. Il est recommandé de dormir {0} à {1} heures.

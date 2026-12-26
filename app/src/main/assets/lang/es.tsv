@@ -572,11 +572,11 @@ d.M. HH:mm	d/M HH:mm
 , {0} mehr als in der Woche davor	, {0} más que la semana anterior
 , {0} weniger als in der Woche davor	, {0} menos que la semana anterior
 , üblich sind {0} ml am Tag.	, lo habitual son {0} ml al día.
-. Etwa gleich wie in den {0} Tagen davor	. Más o menos como en los {0} días anteriores
+Etwa gleich wie in den {0} Tagen davor	Más o menos como en los {0} días anteriores
 . Maßnahmen: {0}	. Medidas: {0}
 . Nach einigen Einträgen passt sich der Wert an dein Baby an.	. Tras algunas entradas, el valor se adapta a tu bebé.
-. {0} mehr als in den {1} Tagen davor	. {0} más que en los {1} días anteriores
-. {0} weniger als in den {1} Tagen davor	. {0} menos que en los {1} días anteriores
+{0} mehr als in den {1} Tagen davor	{0} más que en los {1} días anteriores
+{0} weniger als in den {1} Tagen davor	{0} menos que en los {1} días anteriores
 1 Datei eingelesen	1 archivo cargado
 1 Datei gespeichert	1 archivo guardado
 1 Eintrag übernommen	1 entrada añadida
@@ -1033,7 +1033,6 @@ Schlaf der letzten sieben Tage	Sueño de los últimos siete días
 Schlaf ein oder aus	Empieza o termina el sueño
 Schlaf hinzufügen	Añadir sueño
 Schlaf je Tag, Nacht und Schläfchen. Die Werte stehen darunter als Liste.	Sueño por día, noche y siestas. Los valores están abajo en una lista.
-Schlaf pro Tag	Sueño por día
 Schlaf {0} am Tag, davon nachts {1}. Längster Schlaf am Stück {2}.	Sueño {0} al día, de ellas {1} de noche. Lo más largo seguido {2}.
 Schlaf {0}{1}	Sueño {0}{1}
 Schlaf, Mahlzeiten und besondere Momente der letzten sieben Tage	Sueño, comidas y momentos especiales de los últimos siete días
@@ -1249,7 +1248,6 @@ zur Zeit	a la hora
 {0} Minuten früher	{0} minutos antes
 {0} Monate	{0} meses
 {0} Monate alt	{0} meses de edad
-{0} Schlaf eingetragen	{0} de sueño anotadas
 {0} Schlafzeiten und {1} Einträge eingelesen	Cargado: {0} sueños y {1} entradas
 {0} Schläfchen	{0} siestas
 {0} Tage	{0} días
@@ -1266,7 +1264,7 @@ zur Zeit	a la hora
 {0} bis jetzt	{0} hasta ahora
 {0} bis {1}	{0} a {1}
 {0} bis {1} Monate	{0} a {1} meses
-{0} bis {1} Stunden{2}	{0} a {1} horas{2}
+{0} bis {1} Stunden	{0} a {1} horas
 {0} bis {1} Uhr, wach gegen {2} Uhr	{0} a {1}, despierta hacia las {2}
 {0} bis {1} Uhr.	{0} a {1}.
 {0} bis {1}, {2} Tage	{0} a {1}, {2} días
@@ -1349,3 +1347,7 @@ zweiter Backenzahn	segundo molar
 oben	arriba
 unten	abajo
 Client-ID	ID de cliente
+Gesamtschlaf der letzten 24 Stunden	Sueño total de las últimas 24 horas
+Gesamtschlaf der letzten 24 Stunden: {0}	Sueño total de las últimas 24 horas: {0}
+Gesamtschlaf in 24 Stunden	Sueño total en 24 horas
+Die Einträge reichen noch keine 24 Stunden zurück. Empfohlen sind {0} bis {1} Stunden.	Los registros todavía no abarcan 24 horas. Se recomiendan de {0} a {1} horas.

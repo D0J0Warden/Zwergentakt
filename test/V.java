@@ -27,6 +27,26 @@ public class V {
     ok(f.samples>=10&&f.typical<180,"lernt kürzere Wachzeit"); ok(f.plan.get(0).night,"abends Bettzeit");
     l.add(new SleepMath.Sleep(t(25,9,0),0)); f=SleepMath.forecast(l,s,t(25,9,20),z); System.out.println("schläft: "+show(f)); ok(f.plan.get(0).from>t(25,11,0),"nach Schläfchen");
     ok(SleepMath.slept(l,t(24,0,0),t(25,0,0),t(25,9,20))==170*60000L,"Tagessumme");
+    long jetzt=t(25,12,0), std=3600000L;
+    List<SleepMath.Sleep> d=new ArrayList<>();
+    ok(SleepMath.lastDay(d,jetzt)==0&&!SleepMath.fullDay(d,jetzt),"24 h: ohne Einträge");
+    d.add(new SleepMath.Sleep(t(24,10,0),t(24,14,0)));
+    ok(SleepMath.lastDay(d,jetzt)==2*std&&SleepMath.fullDay(d,jetzt),"24 h: Schlaf über die Grenze zählt anteilig");
+    d.add(new SleepMath.Sleep(t(24,20,0),t(25,6,0)));
+    d.add(new SleepMath.Sleep(t(25,5,0),t(25,7,0)));
+    ok(SleepMath.lastDay(d,jetzt)==13*std,"24 h: Überschneidung zählt einmal, Nacht über Mitternacht ganz");
+    d.add(new SleepMath.Sleep(t(25,11,0),0));
+    ok(SleepMath.lastDay(d,jetzt)==14*std,"24 h: laufender Schlaf zählt bis jetzt");
+    ok(SleepMath.lastDay(d,t(25,14,0))==14*std,"24 h: Fenster wandert mit");
+    SleepMath.Settings ein=new SleepMath.Settings();
+    List<SleepMath.Sleep> doppelt=new ArrayList<>();
+    doppelt.add(new SleepMath.Sleep(t(24,13,0),t(24,14,0)));
+    doppelt.add(new SleepMath.Sleep(t(24,13,5),t(24,14,10)));
+    doppelt.add(new SleepMath.Sleep(t(24,20,0),t(25,6,0)));
+    doppelt.add(new SleepMath.Sleep(t(24,20,10),t(25,6,20)));
+    doppelt.add(new SleepMath.Sleep(t(24,21,0),t(25,5,0)));
+    Stats.Day tag=Stats.days(doppelt,ein,jetzt,z,LocalDate.of(2026,12,24),1).get(0);
+    ok(tag.naps==70*60000L&&tag.napCount==1&&tag.night==620*60000L&&tag.nightParts==1&&tag.morning==t(25,6,20)&&tag.complete,"Doppelt eingetragener Schlaf zählt im Tag einmal");
     ok(SleepMath.forecast(new ArrayList<>(),s,t(25,9,0),z).plan.isEmpty(),"leer");
     l.clear(); l.add(new SleepMath.Sleep(t(25,20,0),0)); f=SleepMath.forecast(l,s,t(25,22,0),z); ok(f(f.plan.get(0).from).compareTo("08:00")>0,"Nachtschlaf -> morgen "+show(f));
     for(int i=0;i<Synth.NAMES.length;i++){Synth y=new Synth(i);double mx=0,sum=0;int N=Synth.RATE*30;for(int k=0;k<N;k++){double v=y.next();mx=Math.max(mx,Math.abs(v));sum+=v*v;} System.out.printf("%s peak %.2f rms %.3f%n",Synth.NAMES[i],mx,Math.sqrt(sum/N)); ok(mx<1.0&&sum>0,"Pegel");}

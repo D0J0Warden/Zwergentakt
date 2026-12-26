@@ -572,11 +572,11 @@ d.M. HH:mm	d.M. HH:mm
 , {0} mehr als in der Woche davor	, o {0} víc než týden předtím
 , {0} weniger als in der Woche davor	, o {0} méně než týden předtím
 , üblich sind {0} ml am Tag.	, obvykle {0} ml denně.
-. Etwa gleich wie in den {0} Tagen davor	. Zhruba stejně jako {0} dnů předtím
+Etwa gleich wie in den {0} Tagen davor	Zhruba stejně jako {0} dnů předtím
 . Maßnahmen: {0}	. Opatření: {0}
 . Nach einigen Einträgen passt sich der Wert an dein Baby an.	. Po několika záznamech se hodnota přizpůsobí dítěti.
-. {0} mehr als in den {1} Tagen davor	. O {0} víc než {1} dnů předtím
-. {0} weniger als in den {1} Tagen davor	. O {0} méně než {1} dnů předtím
+{0} mehr als in den {1} Tagen davor	O {0} víc než {1} dnů předtím
+{0} weniger als in den {1} Tagen davor	O {0} méně než {1} dnů předtím
 1 Datei eingelesen	Načten 1 soubor
 1 Datei gespeichert	Uložen 1 soubor
 1 Eintrag übernommen	Převzat 1 záznam
@@ -1033,7 +1033,6 @@ Schlaf der letzten sieben Tage	Spánek za posledních sedm dnů
 Schlaf ein oder aus	Začátek nebo konec spánku
 Schlaf hinzufügen	Přidat spánek
 Schlaf je Tag, Nacht und Schläfchen. Die Werte stehen darunter als Liste.	Spánek za den, noc a denní spánek. Hodnoty jsou níže v seznamu.
-Schlaf pro Tag	Spánek za den
 Schlaf {0} am Tag, davon nachts {1}. Längster Schlaf am Stück {2}.	Spánek {0} denně, z toho v noci {1}. Nejdéle v kuse {2}.
 Schlaf {0}{1}	Spánek {0}{1}
 Schlaf, Mahlzeiten und besondere Momente der letzten sieben Tage	Spánek, jídla a zvláštní chvíle posledních sedmi dnů
@@ -1249,7 +1248,6 @@ zur Zeit	v daný čas
 {0} Minuten früher	o {0} min dříve
 {0} Monate	{0} měsíc¦{0} měsíce¦{0} měsíců
 {0} Monate alt	{0} měsíc¦{0} měsíce¦{0} měsíců
-{0} Schlaf eingetragen	Zapsáno {0} spánku
 {0} Schlafzeiten und {1} Einträge eingelesen	Načteno: spánky {0}, záznamy {1}
 {0} Schläfchen	{0} denní spánek¦{0} denní spánky¦{0} denních spánků
 {0} Tage	{0} den¦{0} dny¦{0} dnů
@@ -1266,7 +1264,7 @@ zur Zeit	v daný čas
 {0} bis jetzt	{0} až teď
 {0} bis {1}	{0} až {1}
 {0} bis {1} Monate	{0} až {1} měs.
-{0} bis {1} Stunden{2}	{0} až {1} h{2}
+{0} bis {1} Stunden	{0} až {1} h
 {0} bis {1} Uhr, wach gegen {2} Uhr	{0} až {1}, vzhůru kolem {2}
 {0} bis {1} Uhr.	{0} až {1}.
 {0} bis {1}, {2} Tage	{0} až {1}, dnů: {2}
@@ -1349,3 +1347,7 @@ zweiter Backenzahn	druhá stolička
 oben	nahoře
 unten	dole
 Client-ID	ID klienta
+Gesamtschlaf der letzten 24 Stunden	Celkový spánek za posledních 24 hodin
+Gesamtschlaf der letzten 24 Stunden: {0}	Celkový spánek za posledních 24 hodin: {0}
+Gesamtschlaf in 24 Stunden	Celkový spánek za 24 hodin
+Die Einträge reichen noch keine 24 Stunden zurück. Empfohlen sind {0} bis {1} Stunden.	Záznamy zatím nesahají 24 hodin zpět. Doporučuje se {0} až {1} hodin.

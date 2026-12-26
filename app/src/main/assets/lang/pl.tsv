@@ -572,11 +572,11 @@ d.M. HH:mm	d.MM HH:mm
 , {0} mehr als in der Woche davor	, {0} więcej niż tydzień wcześniej
 , {0} weniger als in der Woche davor	, {0} mniej niż tydzień wcześniej
 , üblich sind {0} ml am Tag.	, zwykle {0} ml dziennie.
-. Etwa gleich wie in den {0} Tagen davor	. Mniej więcej tyle co przez {0} dni wcześniej
+Etwa gleich wie in den {0} Tagen davor	Mniej więcej tyle co przez {0} dni wcześniej
 . Maßnahmen: {0}	. Działania: {0}
 . Nach einigen Einträgen passt sich der Wert an dein Baby an.	. Po kilku wpisach wartość dopasuje się do dziecka.
-. {0} mehr als in den {1} Tagen davor	. {0} więcej niż przez {1} dni wcześniej
-. {0} weniger als in den {1} Tagen davor	. {0} mniej niż przez {1} dni wcześniej
+{0} mehr als in den {1} Tagen davor	{0} więcej niż przez {1} dni wcześniej
+{0} weniger als in den {1} Tagen davor	{0} mniej niż przez {1} dni wcześniej
 1 Datei eingelesen	Wczytano 1 plik
 1 Datei gespeichert	Zapisano 1 plik
 1 Eintrag übernommen	Przejęto 1 wpis
@@ -1033,7 +1033,6 @@ Schlaf der letzten sieben Tage	Sen z ostatnich siedmiu dni
 Schlaf ein oder aus	Początek lub koniec snu
 Schlaf hinzufügen	Dodaj sen
 Schlaf je Tag, Nacht und Schläfchen. Die Werte stehen darunter als Liste.	Sen na dobę, noc i drzemki. Wartości są poniżej na liście.
-Schlaf pro Tag	Sen na dobę
 Schlaf {0} am Tag, davon nachts {1}. Längster Schlaf am Stück {2}.	Sen {0} na dobę, z tego w nocy {1}. Najdłużej bez przerwy {2}.
 Schlaf {0}{1}	Sen {0}{1}
 Schlaf, Mahlzeiten und besondere Momente der letzten sieben Tage	Sen, posiłki i wyjątkowe chwile z ostatnich siedmiu dni
@@ -1249,7 +1248,6 @@ zur Zeit	o czasie
 {0} Minuten früher	{0} min wcześniej
 {0} Monate	{0} miesiąc¦{0} miesiące¦{0} miesięcy
 {0} Monate alt	{0} miesiąc¦{0} miesiące¦{0} miesięcy
-{0} Schlaf eingetragen	Zapisano {0} snu
 {0} Schlafzeiten und {1} Einträge eingelesen	Wczytano: sen {0}, wpisy {1}
 {0} Schläfchen	{0} drzemka¦{0} drzemki¦{0} drzemek
 {0} Tage	{0} dzień¦{0} dni¦{0} dni
@@ -1266,7 +1264,7 @@ zur Zeit	o czasie
 {0} bis jetzt	{0} do teraz
 {0} bis {1}	{0}–{1}
 {0} bis {1} Monate	{0}–{1} mies.
-{0} bis {1} Stunden{2}	{0}–{1} godz.{2}
+{0} bis {1} Stunden	{0}–{1} godz.
 {0} bis {1} Uhr, wach gegen {2} Uhr	{0}–{1}, pobudka około {2}
 {0} bis {1} Uhr.	{0}–{1}.
 {0} bis {1}, {2} Tage	{0}–{1}, dni: {2}
@@ -1349,3 +1347,7 @@ zweiter Backenzahn	drugi trzonowiec
 oben	góra
 unten	dół
 Client-ID	Identyfikator klienta
+Gesamtschlaf der letzten 24 Stunden	Łączny sen w ostatnich 24 godzinach
+Gesamtschlaf der letzten 24 Stunden: {0}	Łączny sen w ostatnich 24 godzinach: {0}
+Gesamtschlaf in 24 Stunden	Łączny sen w ciągu 24 godzin
+Die Einträge reichen noch keine 24 Stunden zurück. Empfohlen sind {0} bis {1} Stunden.	Wpisy nie obejmują jeszcze 24 godzin. Zaleca się od {0} do {1} godzin.

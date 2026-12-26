@@ -54,22 +54,27 @@ final class Stats {
         List<Day> days = new ArrayList<>();
         for (int i = count - 1; i >= 0; i--) days.add(new Day(last.minusDays(i)));
         LocalDate first = days.get(0).date, today = dayOf(now, s, z);
+        // Tragen zwei Handys denselben Schlaf ein, zählt die gemeinsame Zeit einmal.
+        long done = 0;
         for (SleepMath.Sleep x : sleeps) {
+            long end = x.end == 0 ? now : x.end, from = Math.max(x.start, done), len = end - from;
+            boolean fresh = x.start >= done;
+            done = Math.max(done, end);
             long i = dayOf(x.start, s, z).toEpochDay() - first.toEpochDay();
-            if (i < 0 || i >= count) continue;
+            if (i < 0 || i >= count || !fresh && len <= 0) continue;
             Day d = days.get((int) i);
-            long end = x.end == 0 ? now : x.end, len = end - x.start;
             boolean night = SleepMath.isNight(x.start, s, z);
             d.deep += new Phases(SleepMath.age(s, x.start, z), night).deepIn(len);
             if (night) {
-                if (d.nightParts++ == 0) d.bed = x.start;
+                if (d.nightParts == 0) d.bed = x.start;
+                if (fresh || d.nightParts == 0) d.nightParts++;
                 d.night += len;
-                d.longest = Math.max(d.longest, len);
+                d.longest = Math.max(d.longest, end - x.start);
                 d.morning = end;
                 d.complete = d.date.isBefore(today) && x.end != 0;
             } else {
                 d.naps += len;
-                d.napCount++;
+                if (fresh) d.napCount++;
             }
         }
         return days;

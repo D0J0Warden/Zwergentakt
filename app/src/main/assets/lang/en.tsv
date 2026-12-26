@@ -572,11 +572,11 @@ d.M. HH:mm	d/M HH:mm
 , {0} mehr als in der Woche davor	, {0} more than the week before
 , {0} weniger als in der Woche davor	, {0} less than the week before
 , üblich sind {0} ml am Tag.	, usual is {0} ml a day.
-. Etwa gleich wie in den {0} Tagen davor	. About the same as in the {0} days before
+Etwa gleich wie in den {0} Tagen davor	About the same as in the {0} days before
 . Maßnahmen: {0}	. Measures: {0}
 . Nach einigen Einträgen passt sich der Wert an dein Baby an.	. After a few entries the value adapts to your baby.
-. {0} mehr als in den {1} Tagen davor	. {0} more than in the {1} days before
-. {0} weniger als in den {1} Tagen davor	. {0} less than in the {1} days before
+{0} mehr als in den {1} Tagen davor	{0} more than in the {1} days before
+{0} weniger als in den {1} Tagen davor	{0} less than in the {1} days before
 1 Datei eingelesen	1 file loaded
 1 Datei gespeichert	1 file saved
 1 Eintrag übernommen	1 entry added
@@ -1033,7 +1033,6 @@ Schlaf der letzten sieben Tage	Sleep in the last seven days
 Schlaf ein oder aus	Sleep start or end
 Schlaf hinzufügen	Add sleep
 Schlaf je Tag, Nacht und Schläfchen. Die Werte stehen darunter als Liste.	Sleep per day, night and naps. The values are listed below.
-Schlaf pro Tag	Sleep per day
 Schlaf {0} am Tag, davon nachts {1}. Längster Schlaf am Stück {2}.	Sleep {0} a day, of which {1} at night. Longest stretch {2}.
 Schlaf {0}{1}	Sleep {0}{1}
 Schlaf, Mahlzeiten und besondere Momente der letzten sieben Tage	Sleep, meals and special moments of the last seven days
@@ -1249,7 +1248,6 @@ zur Zeit	at the time
 {0} Minuten früher	{0} minutes earlier
 {0} Monate	{0} months
 {0} Monate alt	{0} months old
-{0} Schlaf eingetragen	{0} sleep recorded
 {0} Schlafzeiten und {1} Einträge eingelesen	Loaded: {0} sleeps and {1} entries
 {0} Schläfchen	{0} naps
 {0} Tage	{0} days
@@ -1266,7 +1264,7 @@ zur Zeit	at the time
 {0} bis jetzt	{0} until now
 {0} bis {1}	{0} to {1}
 {0} bis {1} Monate	{0} to {1} months
-{0} bis {1} Stunden{2}	{0} to {1} hours{2}
+{0} bis {1} Stunden	{0} to {1} hours
 {0} bis {1} Uhr, wach gegen {2} Uhr	{0} to {1}, awake around {2}
 {0} bis {1} Uhr.	{0} to {1}.
 {0} bis {1}, {2} Tage	{0} to {1}, {2} days
@@ -1349,3 +1347,7 @@ zweiter Backenzahn	second molar
 oben	top
 unten	bottom
 Client-ID	Client ID
+Gesamtschlaf der letzten 24 Stunden	Total sleep in the last 24 hours
+Gesamtschlaf der letzten 24 Stunden: {0}	Total sleep in the last 24 hours: {0}
+Gesamtschlaf in 24 Stunden	Total sleep in 24 hours
+Die Einträge reichen noch keine 24 Stunden zurück. Empfohlen sind {0} bis {1} Stunden.	The entries do not go back 24 hours yet. {0} to {1} hours are recommended.

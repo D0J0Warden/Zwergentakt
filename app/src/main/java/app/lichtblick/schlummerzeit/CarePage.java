@@ -197,6 +197,7 @@ final class CarePage {
         SleepMath.Forecast f = a.store.forecast();
         SleepMath.Sleep last = a.store.last();
         if (last != null) out.add(last.end == 0 ? T.t("Schläft seit {0} Uhr, wach gegen {1} Uhr", Ui.clock(last.start), Ui.clock(f.wakeAt)) : T.t("Wach seit {0} Uhr", Ui.clock(last.end)));
+        if (last != null) out.add(T.t("Gesamtschlaf der letzten 24 Stunden: {0}", Ui.span(SleepMath.lastDay(a.store.sleeps, System.currentTimeMillis()))));
         for (SleepMath.Step s : f.plan) out.add(T.t("{0} bis {1} Uhr, wach gegen {2} Uhr", (s.night ? T.t("Müde für die Nacht etwa ") : T.t("Müde für ein Schläfchen etwa ")) + Ui.clock(s.from), Ui.clock(s.to), Ui.clock(s.wake)));
         if (f.plan.isEmpty() && a.store.settings.wish) out.add(T.t("Gewünschte Schlafenszeit {0} Uhr", Ui.clockOf(a.store.settings.bed)));
         Feeding m = Feeding.of(a.store.events, a.store.settings, System.currentTimeMillis(), a.zone);
