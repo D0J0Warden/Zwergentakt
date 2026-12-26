@@ -1,4 +1,4 @@
-package app.lichtblick.schlummerzeit;
+package app.zwergentakt;
 import java.time.*; import java.util.*;
 /** Vorrat, Zähne, Codes, Rückblick, Wecken nach Plan und Abgleich des Vorrats. */
 public class K {

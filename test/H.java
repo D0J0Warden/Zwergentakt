@@ -1,4 +1,4 @@
-package app.lichtblick.schlummerzeit;
+package app.zwergentakt;
 public class H { static int e; static void ok(boolean b,String s){ if(!b)e++; System.out.println((b?"ok   ":"FEHLER ")+s);} 
 public static void main(String[] x)throws Exception{ long d=1000*SleepMath.DAY; String share="{\"app\":\"x\"}";
  Phones a=Phones.load(""), b=Phones.load(""); a.read("{}",d); ok(a.old==0,"erste Datei ohne Liste ist kein Hinweis"); a.me("a","Mama",12,"1.11",d); String f=a.attach(share); a.wrote=d; new org.json.JSONObject(f);

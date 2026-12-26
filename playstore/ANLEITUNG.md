@@ -10,7 +10,9 @@ Stand: 26. Dezember 2026. Google ändert die Formulare gelegentlich, im Zweifel 
 4. „App-Inhalte“ mit den Angaben unten ausfüllen.
 5. Geschlossener Test: `Zwergentakt.aab` hochladen. Neue private Konten brauchen mindestens 12 Tester, die 14 Tage am Stück angemeldet bleiben. Danach „Produktionszugriff“ beantragen.
 
-**Wichtig zum Schlüssel:** Google Play signiert die App selbst. Damit Handys mit der bisherigen APK ohne Neuinstallation wechseln können, beim ersten Hochladen unter „App-Signatur“ den vorhandenen Schlüssel hinterlegen („Eigenen Schlüssel verwenden“) und keinen neuen von Google erzeugen lassen.
+**Paketname:** `app.zwergentakt`, lässt sich nach dem Anlegen nicht mehr ändern.
+
+**Zum Schlüssel:** Google Play signiert die App selbst. Lässt man Google den Schlüssel erzeugen (Voreinstellung), kann die Version aus dem Play Store eine direkt installierte APK nicht aktualisieren. Dann einmal: Sicherung speichern, APK deinstallieren, aus dem Play Store installieren, Sicherung einlesen. Unter „Test“, „Interner Test“ lässt sich die App schon vor dem geschlossenen Test für bis zu 100 eigene Adressen aus dem Play Store installieren.
 
 ## Angaben unter „App-Inhalte“
 

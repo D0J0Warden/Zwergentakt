@@ -1,4 +1,4 @@
-package app.lichtblick.schlummerzeit;
+package app.zwergentakt;
 
 import android.content.Context;
 import android.content.SharedPreferences;

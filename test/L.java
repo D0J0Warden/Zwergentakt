@@ -1,4 +1,4 @@
-package app.lichtblick.schlummerzeit;
+package app.zwergentakt;
 
 import java.nio.file.*;
 import java.time.*;

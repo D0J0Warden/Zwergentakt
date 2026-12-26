@@ -1,4 +1,4 @@
-package app.lichtblick.schlummerzeit; import android.content.*; import java.time.*; import java.util.*;
+package app.zwergentakt; import android.content.*; import java.time.*; import java.util.*;
 public class N{static int f;static void ok(boolean b,String s){System.out.println((b?"ok   ":"FAIL ")+s);if(!b)f++;}
 static ZoneId Z=ZoneId.of("Europe/Berlin");static long at(int y,int mo,int d,int h,int m){return ZonedDateTime.of(y,mo,d,h,m,0,0,Z).toInstant().toEpochMilli();}
 static Event e(int t,long at,double v,String x){Event e=new Event();e.type=t;e.at=at;e.value=v;e.text=x;return e;}

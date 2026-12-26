@@ -1,2 +1,2 @@
-package app.lichtblick.schlummerzeit;
+package app.zwergentakt;
 public class Y{public static void main(String[] a){for(String s:new String[]{"https://youtu.be/dQw4w9WgXcQ?si=abc","Schau: https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=PL1234567890abc","https://m.youtube.com/shorts/dQw4w9WgXcQ","https://www.youtube.com/playlist?list=PL1234567890abc","https://music.youtube.com/watch?v=dQw4w9WgXcQ&list=RDAMVMdQw4w9WgXcQ","https://example.com/watch?v=dQw4w9WgXcQ","https://youtu.be/x');alert(1)//","https://notyoutube.com/watch?v=dQw4w9WgXcQ",null})System.out.println(s+" -> "+java.util.Arrays.toString(YouTube.parse(s)));}}
