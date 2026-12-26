@@ -156,6 +156,28 @@ final class StartPage {
         page.addView(row, Ui.full(a, 8));
     }
 
+    /** Seite unter „Mehr“, vom Entwickler selbst erzählt. */
+    void why(LinearLayout page) {
+        page.addView(Ui.button(a, T.t("Zurück"), false, v -> a.back()));
+        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(Ui.dp(a, 110), Ui.dp(a, 110));
+        p.gravity = Gravity.CENTER_HORIZONTAL;
+        p.topMargin = Ui.dp(a, 16);
+        page.addView(Look.baby(a, false), p);
+        TextView t = Ui.head(a, T.t("Wieso kostet die App nichts?"), 26);
+        t.setGravity(Gravity.CENTER);
+        page.addView(t, Ui.full(a, 12));
+        for (String s : new String[] {
+                T.t("Ich bin selbst frischgebackener Papa und hatte die Nase voll davon, viele Apps zu installieren. Am Ende fehlte trotzdem vieles, und dafür sollte ich auch noch bezahlen."),
+                T.t("Also brauchte ich eine Alternative zu all den Apps da draußen. Weil ich in der IT arbeite, konnte ich den Grundstein selbst legen. So ist Zwergentakt entstanden."),
+                T.t("Andere Eltern haben dieselben kurzen Nächte. Deshalb gebe ich die App kostenlos weiter.")}) page.addView(Ui.text(a, s, 17, Ui.TEXT), Ui.full(a, 14));
+        page.addView(new View(a), new LinearLayout.LayoutParams(1, Ui.dp(a, 10)));
+        point(page, "🎁", T.t("Keine Werbung und kein Abo"), T.t("Alle Funktionen sind von Anfang an dabei."));
+        point(page, "🔒", T.t("Deine Daten gehören dir"), T.t("Du bezahlst auch nicht mit Daten. Alles bleibt auf deinem Handy, außer du teilst es selbst."));
+        point(page, "🌍", T.t("Freie Software"), T.t("Die App steht unter der GNU GPL. Jeder darf sie nutzen, weitergeben und verbessern."));
+        point(page, "💡", T.t("Fehlt dir etwas?"), T.t("Zwergentakt wächst mit den Ideen aus dem Familienalltag. Schreib mir gern, was dir helfen würde."));
+        button(page, T.t("Rückmeldung zum Testen"), false, () -> FeedbackForm.show(a));
+    }
+
     // ---------------------------------------------------------------- Schritte
 
     private void welcome(LinearLayout page) {

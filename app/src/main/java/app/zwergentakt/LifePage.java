@@ -22,6 +22,7 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
 import java.util.Locale;
 import java.util.function.Consumer;
 
@@ -33,6 +34,7 @@ final class LifePage {
             "🧸 Aufräumen", "🛁 Baden", "👚 Schlafanzug", "📖 Vorlesen", "😴 Schlafen"};
     private static final int[][] READY = {{0, 1, 2, 3, 4, 6}, {10, 11, 12, 4, 13, 14}};
     private static final String[] STICKERS = {"⭐", "🦄", "🐻", "🚀", "🌈", "🐱", "🌸", "🐸"};
+    static final String[] OCCASIONS = {"Geburtstag", "Weihnachten", "Nikolaus", "Ostern", "Einschulung"};
     static final String[] INFOS = {"Allergien und Unverträglichkeiten", "Erkrankungen", "Medikamente, die es regelmäßig nimmt", "Blutgruppe", "Krankenkasse und Versichertennummer", "Kinderarztpraxis mit Telefon", "Notfallkontakt 1 mit Telefon", "Notfallkontakt 2 mit Telefon"};
     private final MainActivity a;
 
@@ -78,6 +80,9 @@ final class LifePage {
                 break;
             case MainActivity.MEDIA:
                 media(page);
+                break;
+            case MainActivity.WISHES:
+                wishes(page);
                 break;
             default:
                 emergency(page);
@@ -976,6 +981,60 @@ final class LifePage {
         add(t);
     }
 
+    // ---------------------------------------------------------------- Wunschliste
+
+    private void wishes(LinearLayout page) {
+        head(page, "Wunschliste", T.t("Bis zu {0} Wünsche je Anlass. Der Stern markiert, was sich dein Kind am meisten wünscht.", Life.WISHES));
+        Map<String, List<Thing>> all = Life.wishes(a.store.things, OCCASIONS);
+        List<String> out = new ArrayList<>();
+        for (Map.Entry<String, List<Thing>> e : all.entrySet()) {
+            String occasion = e.getKey();
+            page.addView(Ui.title(a, T.t(occasion)));
+            out.add((out.isEmpty() ? "" : "\n") + T.t(occasion) + ":");
+            for (Thing t : e.getValue()) {
+                page.addView(Ui.starred(a, t.title, t.log, t.state == 1, () -> {
+                    t.state = 1 - t.state;
+                    Life.put(a.store, t);
+                    a.changed();
+                }, () -> wish(occasion, t)), Ui.full(a, 6));
+                out.add((t.state == 1 ? "★ " : "• ") + t.title + (t.log.isEmpty() ? "" : " (" + t.log.replace("\n", ", ") + ")"));
+            }
+            if (e.getValue().size() < Life.WISHES) page.addView(Ui.button(a, T.t("Wunsch hinzufügen"), false, v -> wish(occasion, null)), Ui.full(a, 8));
+        }
+        if (!all.isEmpty()) page.addView(Ui.button(a, T.t("Als Nachricht teilen"), true, v -> a.share(T.t("Wunschliste von {0}", a.babyName()) + "\n\n" + String.join("\n", out), T.t("Wunschliste"))), Ui.full(a, 18));
+        List<Thing> have = new ArrayList<>();
+        for (String o : all.keySet()) have.add(make("", o));
+        page.addView(Ui.text(a, T.t("Wähle einen Anlass und trage den ersten Wunsch ein."), 14, Ui.DIM), Ui.full(a, 18));
+        suggest(page, OCCASIONS, have, o -> wish(o, null), () -> {
+            EditText e = a.field(T.t("Anlass, zum Beispiel Taufe"), "");
+            LinearLayout box = form();
+            box.addView(e);
+            show(T.t("Eigener Anlass"), box, () -> {
+                String o = get(e);
+                if (o.isEmpty()) return;
+                List<Thing> old = Life.wishes(a.store.things, OCCASIONS).get(o);
+                if (old != null && old.size() >= Life.WISHES) a.toast(T.t("Für diesen Anlass stehen schon {0} Wünsche auf der Liste.", Life.WISHES));
+                else wish(o, null);
+            }, null);
+        });
+    }
+
+    private void wish(String occasion, Thing old) {
+        EditText name = a.field(T.t("Was wünscht sich dein Kind?"), old == null ? "" : old.title), more = a.field(T.t("Größe, Farbe oder Link (optional)"), old == null ? "" : old.log);
+        LinearLayout box = form();
+        box.addView(name);
+        box.addView(more, Ui.full(a, 8));
+        show(T.t(occasion), box, () -> {
+            if (get(name).isEmpty()) return;
+            Thing t = old == null ? make(Thing.WISH, "") : old;
+            t.title = get(name);
+            t.text = occasion;
+            t.log = get(more);
+            Life.put(a.store, t);
+            a.changed();
+        }, old == null ? null : () -> remove(old, old.title));
+    }
+
     // ---------------------------------------------------------------- Notfallkarte
 
     private void emergency(LinearLayout page) {
@@ -985,6 +1044,7 @@ final class LifePage {
         LocalDate birth = LocalDate.ofEpochDay(a.store.settings.birthDay);
         String who = a.babyName() + (a.store.hasBirthDay ? ", " + T.t("geboren am {0}", birth.format(T.date("d.M.yyyy"))) : "");
         out.add(who);
+        List<EmergencyCard.Line> card = new ArrayList<>();
         line(page, who, a.store.hasBirthDay ? MainActivity.ageSince(birth, LocalDate.now(a.zone)) : "", "", a::editProfile);
         Event weight = null;
         for (Event e : a.store.events) if (e.type == Event.WEIGHT) weight = e;
@@ -992,14 +1052,21 @@ final class LifePage {
             String w = T.t("{0} kg am {1}", Event.number(weight.value), Instant.ofEpochMilli(weight.at).atZone(a.zone).toLocalDate().format(T.date("d.M.yyyy")));
             out.add(T.t("Letztes Gewicht") + ": " + w);
             line(page, T.t("Letztes Gewicht"), w, "", null);
+            card.add(new EmergencyCard.Line(T.t("Letztes Gewicht"), w, true));
         }
         for (int i = 0; i < INFOS.length; i++) {
             Thing t = Life.single(a.store, Thing.INFO, i + "");
             String name = T.t(INFOS[i]);
             if (!t.text.isEmpty()) out.add(name + ": " + t.text);
+            // Fehlen Allergien, Erkrankungen oder Medikamente, darf das nicht wie „keine“ aussehen.
+            if (!t.text.isEmpty() || i < 3) card.add(new EmergencyCard.Line(name, t.text.isEmpty() ? T.t("nicht eingetragen") : t.text, i < 4));
             line(page, name, t.text.isEmpty() ? T.t("Antippen und eintragen") : t.text, "", () -> info(name, t));
         }
-        page.addView(Ui.button(a, T.t("Als Nachricht teilen"), false, v -> a.share(String.join("\n", out), T.t("Notfallkarte"))), Ui.full(a, 14));
+        EmergencyCard c = new EmergencyCard(a.babyName(), a.store.hasBirthDay ? T.t("geboren am {0}", birth.format(T.date("d.M.yyyy"))) : "", card);
+        page.addView(Ui.button(a, T.t("Als PDF teilen"), false, v -> c.share(a, true)), Ui.full(a, 14));
+        page.addView(Ui.button(a, T.t("Als Scheckkarte teilen"), false, v -> c.share(a, false)), Ui.full(a, 8));
+        page.addView(Ui.button(a, T.t("Als Nachricht teilen"), false, v -> a.share(String.join("\n", out), T.t("Notfallkarte"))), Ui.full(a, 8));
+        hint(page, T.t("Das PDF passt zum Ausdrucken, die Scheckkarte als Bild in einen Passwortmanager oder ein digitales Postfach. Beide enthalten Gesundheitsdaten, gib sie nur an Menschen, denen du vertraust."));
         hint(page, T.t("Die Angaben stehen in deiner Sicherung und, wenn eingeschaltet, im gemeinsamen Profil."));
     }
 

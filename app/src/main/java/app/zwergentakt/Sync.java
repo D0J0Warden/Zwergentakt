@@ -48,6 +48,22 @@ final class Sync {
         return prefs(c, Children.active(c));
     }
 
+    /** Einladungscode des gemeinsamen Profils, leer = Datei aus der Zeit vor der Verschlüsselung. */
+    static String code(Context c, int id) {
+        return prefs(c, id).getString("code", "");
+    }
+
+    static void code(Context c, int id, String code) {
+        Keys.remember(c, code);
+        prefs(c, id).edit().putString("code", code).remove("locked").putString("problem", "").apply();
+        lastRevision = -1;
+    }
+
+    /** Die Datei ist verschlüsselt und der passende Code fehlt. */
+    static boolean locked(Context c, int id) {
+        return prefs(c, id).getBoolean("locked", false);
+    }
+
     static boolean active(Context c, int id) {
         return !prefs(c, id).getString("file", "").isEmpty();
     }
@@ -228,11 +244,18 @@ final class Sync {
             }
             long now = System.currentTimeMillis();
             Phones phones = phones(c, id);
-            phones.read(text, now);
-            boolean changed;
+            String code = code(c, id);
+            boolean changed, sealed = Vault.sealed(text);
+            String plain;
             try {
+                plain = sealed ? Vault.open(text, java.util.Collections.singleton(code), null) : text;
+                phones.read(plain, now);
                 // Eine leere Datei wurde gerade erst angelegt.
-                changed = !text.trim().isEmpty() && store.merge(text);
+                changed = !plain.trim().isEmpty() && store.merge(plain);
+            } catch (Vault.Locked e) {
+                prefs(c, id).edit().putBoolean("locked", true).apply();
+                done(T.t("Das gemeinsame Profil ist verschlüsselt. Bitte gib den Einladungscode ein."), false);
+                return;
             } catch (JSONException e) {
                 prefs(c, id).edit().putString("phones", phones.save()).apply();
                 // Nicht überschreiben: Es könnte eine fremde Datei oder der Stand einer neueren App sein.
@@ -249,16 +272,17 @@ final class Sync {
             android.content.pm.PackageInfo me = app(c);
             phones.me(self(c), store.me, me.versionCode, me.versionName, now / SleepMath.DAY * SleepMath.DAY);
             String out = phones.attach(store.share());
-            if (!out.equals(text)) phones.wrote = now;
-            prefs(c, id).edit().putString("phones", phones.save()).apply();
-            if (out.equals(text)) {
+            boolean same = out.equals(plain) && sealed == !code.isEmpty();
+            if (!same) phones.wrote = now;
+            prefs(c, id).edit().putString("phones", phones.save()).remove("locked").apply();
+            if (same) {
                 done("", changed);
                 return;
             }
             new Thread(() -> {
-                String problem = "";
+                String problem = "", safe = code.isEmpty() ? out : Vault.seal(Store.APP + Store.FAMILY, out, java.util.Collections.singletonList(Vault.code(code)));
                 try (OutputStream o = c.getContentResolver().openOutputStream(file, "wt")) {
-                    o.write(out.getBytes("UTF-8"));
+                    o.write(safe.getBytes("UTF-8"));
                 } catch (IOException | RuntimeException e) {
                     problem = T.t("In die gemeinsame Datei lässt sich nicht schreiben. Braucht dein Konto das Recht zum Bearbeiten?");
                 }

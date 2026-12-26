@@ -8,7 +8,7 @@ export KEYSTORE_PASS
 ANDROID_JAR=$ANDROID_HOME/platforms/android-36/android.jar
 PATH=$ANDROID_HOME/build-tools/36.0.0:$PATH
 M=app/src/main
-CODE=28 NAME=3.1.1
+CODE=29 NAME=3.2
 rm -rf build && mkdir -p build/{gen,classes,dex}
 aapt2 compile --dir $M/res -o build/res.zip
 aapt2 link -I "$ANDROID_JAR" --manifest $M/AndroidManifest.xml -A $M/assets --java build/gen \

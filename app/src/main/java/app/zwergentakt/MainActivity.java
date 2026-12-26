@@ -48,12 +48,13 @@ public class MainActivity extends Activity {
     /** Unterseiten von Tagebuch und Mehr, ab RITUAL von Heute. */
     static final int CATCH_UP = 10, TIPS = 11, CHECKUPS = 12, VACCINES = 13, GROWTH = 14, FOODS = 15, SITTER = 16, SHIFT = 17,
             STOCK = 18, TEETH = 19, ALBUM = 20, HANDOVER = 21, WEEK = 22, SOURCES = 23, SETTINGS = 24, RITUAL = 25, CALM = 26, DUTY = 27,
-            HABITS = 28, PUMP = 29, POTTY = 30, CARDS = 31, WORDS = 32, DAYCARE = 33, SCHOOL = 34, TASKS = 35, CHORES = 36, MONEY = 37, MEDIA = 38, EMERGENCY = 39, SAND = 40, START = 41;
+            HABITS = 28, PUMP = 29, POTTY = 30, CARDS = 31, WORDS = 32, DAYCARE = 33, SCHOOL = 34, TASKS = 35, CHORES = 36, MONEY = 37, MEDIA = 38, EMERGENCY = 39, SAND = 40, START = 41, WISHES = 42, WHY = 43;
     /** Angabe im Intent: Diese Seite öffnen. */
     static final String OPEN = "open", CHILD = "child";
     private static final int SAVE_BACKUP = 10, OPEN_BACKUP = 11, SAVE_CSV = 12, FOLDER = 13, MUSIC = 14;
     static final int NEW_FAMILY = 15, OPEN_FAMILY = 16;
     private static final int REPORT = 17, CAMERA = 18, GALLERY = 19, SCAN = 20, SAVE_MEDIA = 21, OPEN_MEDIA = 22;
+    static final int FORGOT = 23;
 
     interface TimeCallback {
         void set(long millis);
@@ -67,6 +68,8 @@ public class MainActivity extends Activity {
     private CatchUpPage catchUp;
     DiaryPage diary;
     MorePage more;
+    /** Nach dem Öffnen eines gemeinsamen Profils: gleich nach dem Einladungscode fragen, falls er fehlt. */
+    boolean askCode;
     CarePage care;
     StockPage stock;
     KeepPage keep;
@@ -119,6 +122,11 @@ public class MainActivity extends Activity {
 
         @Override
         public void synced(boolean changed) {
+            if (askCode && Sync.locked(MainActivity.this, store.id) && hasWindowFocus()) {
+                askCode = false;
+                if (!Sync.code(MainActivity.this, store.id).isEmpty()) toast(T.t("Der Code stimmt nicht."));
+                VaultForm.enterCode(MainActivity.this);
+            }
             if (changed && hasWindowFocus() && !more.typing() || (tab == MORE || tab == ORGA) && !more.typing() || (tab == STOCK || tab == 0 && !Sync.blocked(MainActivity.this).equals(stuck)) && hasWindowFocus()) render();
         }
     };
@@ -189,6 +197,7 @@ public class MainActivity extends Activity {
     protected void onStart() {
         super.onStart();
         visible = true;
+        if (ParentLock.closed(this, ParentLock.area(tab))) tab = 0;
         SyncJob.plan(this);
         Sources.plan(this);
         ShortcutActivity.offer(this, store);
@@ -220,6 +229,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onStop() {
         SoundService.listener = null;
+        ParentLock.left(this, tab);
         Voice.leave();
         handler.removeCallbacks(tick);
         visible = false;
@@ -237,6 +247,10 @@ public class MainActivity extends Activity {
     }
 
     void open(int t) {
+        if (t != tab && ParentLock.closed(this, ParentLock.area(t))) {
+            ParentLock.guard(this, ParentLock.area(t), () -> open(t));
+            return;
+        }
         if (sub(t) && !sub(tab)) from = tab;
         more.close();
         refresh();
@@ -278,6 +292,7 @@ public class MainActivity extends Activity {
         else if (tab == CALM) new CalmPage(this).draw(page);
         else if (tab == DUTY) new DutyPage(this).draw(page);
         else if (tab == START) start.draw(page);
+        else if (tab == WHY) start.why(page);
         else if (tab >= HABITS) life.draw(page, tab);
         else catchUp.draw(page);
         tabs.removeAllViews();
@@ -299,6 +314,7 @@ public class MainActivity extends Activity {
                 return 0;
             case TIPS:
             case SOURCES:
+            case WHY:
             case SETTINGS:
                 return MORE;
             default:
@@ -1218,12 +1234,12 @@ public class MainActivity extends Activity {
     }
 
     void saveMedia() {
-        pickFile(new Intent(Intent.ACTION_CREATE_DOCUMENT).setType("application/zip")
-                .putExtra(Intent.EXTRA_TITLE, "Zwergentakt Fotos " + LocalDate.now(zone) + ".zip"), SAVE_MEDIA);
+        ParentLock.guard(this, ParentLock.DATA, () -> pickFile(new Intent(Intent.ACTION_CREATE_DOCUMENT).setType("application/zip")
+                .putExtra(Intent.EXTRA_TITLE, "Zwergentakt Fotos " + LocalDate.now(zone) + ".zip"), SAVE_MEDIA));
     }
 
     void openMedia() {
-        pickFile(new Intent(Intent.ACTION_OPEN_DOCUMENT).setType("*/*"), OPEN_MEDIA);
+        ParentLock.guard(this, ParentLock.DATA, () -> pickFile(new Intent(Intent.ACTION_OPEN_DOCUMENT).setType("*/*"), OPEN_MEDIA));
     }
 
     private void media(Uri u, boolean save) {
@@ -1265,6 +1281,12 @@ public class MainActivity extends Activity {
     }
 
     void editProfile() {
+        // Beim ersten Eintragen gibt es noch nichts zu schützen.
+        if (store.hasBirthDay) ParentLock.guard(this, ParentLock.SETTINGS, this::profileForm);
+        else profileForm();
+    }
+
+    private void profileForm() {
         long[] birth = {store.hasBirthDay ? store.settings.birthDay : SleepMath.NO_DAY}, due = {store.settings.dueDay};
         int[] sex = {store.sex};
         LinearLayout box = Ui.column(this);
@@ -1336,12 +1358,12 @@ public class MainActivity extends Activity {
     // ---------------------------------------------------------------- Dateien
 
     void saveBackup() {
-        pickFile(new Intent(Intent.ACTION_CREATE_DOCUMENT).setType("application/json")
-                .putExtra(Intent.EXTRA_TITLE, "Zwergentakt " + LocalDate.now(zone) + ".json"), SAVE_BACKUP);
+        ParentLock.guard(this, ParentLock.DATA, () -> VaultForm.before(this, () -> pickFile(new Intent(Intent.ACTION_CREATE_DOCUMENT).setType("application/json")
+                .putExtra(Intent.EXTRA_TITLE, "Zwergentakt " + LocalDate.now(zone) + ".json"), SAVE_BACKUP)));
     }
 
     void openBackup() {
-        pickFile(new Intent(Intent.ACTION_OPEN_DOCUMENT).setType("*/*"), OPEN_BACKUP);
+        ParentLock.guard(this, ParentLock.DATA, () -> pickFile(new Intent(Intent.ACTION_OPEN_DOCUMENT).setType("*/*"), OPEN_BACKUP));
     }
 
     void saveReport() {
@@ -1354,14 +1376,14 @@ public class MainActivity extends Activity {
     }
 
     void saveCsv() {
-        pickFile(new Intent(Intent.ACTION_CREATE_DOCUMENT).setType("text/csv")
-                .putExtra(Intent.EXTRA_TITLE, "Zwergentakt " + LocalDate.now(zone) + ".csv"), SAVE_CSV);
+        ParentLock.guard(this, ParentLock.DATA, () -> pickFile(new Intent(Intent.ACTION_CREATE_DOCUMENT).setType("text/csv")
+                .putExtra(Intent.EXTRA_TITLE, "Zwergentakt " + LocalDate.now(zone) + ".csv"), SAVE_CSV));
     }
 
     void chooseBackupFolder() {
         // Beginnt bei „Dokumente“, damit ein Tipp genügt. Den ganzen Speicher und „Downloads“ lässt Android nicht zu.
-        pickFile(new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE).putExtra(android.provider.DocumentsContract.EXTRA_INITIAL_URI,
-                android.provider.DocumentsContract.buildDocumentUri("com.android.externalstorage.documents", "primary:Documents")), FOLDER);
+        VaultForm.before(this, () -> pickFile(new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE).putExtra(android.provider.DocumentsContract.EXTRA_INITIAL_URI,
+                android.provider.DocumentsContract.buildDocumentUri("com.android.externalstorage.documents", "primary:Documents")), FOLDER));
     }
 
     void pickFile(Intent i, int request) {
@@ -1380,6 +1402,10 @@ public class MainActivity extends Activity {
             // Kamera-Apps antworten ohne Daten, das Foto liegt an der vereinbarten Stelle.
             java.io.File f = Media.shared(this, "Kamera.jpg");
             if (result == RESULT_OK && f.length() > 0) photoReady(Files.uri(f));
+            return;
+        }
+        if (request == FORGOT) {
+            if (result == RESULT_OK) ParentLock.confirmed(this);
             return;
         }
         if (result != RESULT_OK || data == null) return;
@@ -1408,7 +1434,7 @@ public class MainActivity extends Activity {
         try {
             if (request == SAVE_BACKUP) {
                 try (java.io.OutputStream out = getContentResolver().openOutputStream(uri, "wt")) {
-                    out.write(Children.backup(this).getBytes("UTF-8"));
+                    out.write(Keys.seal(this, Children.backup(this)).getBytes("UTF-8"));
                 }
                 toast(T.t("Sicherung gespeichert"));
             } else if (request == SAVE_CSV) {
@@ -1428,6 +1454,8 @@ public class MainActivity extends Activity {
             } else if (request == NEW_FAMILY || request == OPEN_FAMILY) {
                 if (request == OPEN_FAMILY) store.yieldProfile();
                 Sync.start(this, uri);
+                askCode = request == OPEN_FAMILY;
+                if (request == NEW_FAMILY) Sync.code(this, store.id, Vault.newCode());
                 // In der Einführung geht es nach dem Übernehmen mit dem nächsten Schritt weiter.
                 if (tab == START) start.go(StartPage.BACKUP);
                 else tab = MORE;
@@ -1436,12 +1464,12 @@ public class MainActivity extends Activity {
                 if (request == NEW_FAMILY) more.familyCreated();
                 else toast(T.t("Das gemeinsame Profil wird geladen."));
             } else if (request == OPEN_BACKUP) {
-                String text;
+                String file;
                 try (InputStream in = getContentResolver().openInputStream(uri)) {
                     java.util.Scanner s = new java.util.Scanner(in, "UTF-8").useDelimiter("\\A");
-                    text = s.hasNext() ? s.next() : "";
+                    file = s.hasNext() ? s.next() : "";
                 }
-                new AlertDialog.Builder(this).setTitle(T.t("Sicherung einlesen?"))
+                VaultForm.unlock(this, file, text -> new AlertDialog.Builder(this).setTitle(T.t("Sicherung einlesen?"))
                         .setMessage(T.t("Die Einträge auf diesem Handy werden dadurch ersetzt.{0}", Sync.active(this) ? T.t(" Das gilt auch für alle Handys mit dem gemeinsamen Profil.") : ""))
                         .setNegativeButton(T.t("Abbrechen"), null)
                         .setPositiveButton(T.t("Ersetzen"), (d, w) -> {
@@ -1455,7 +1483,7 @@ public class MainActivity extends Activity {
                             } catch (org.json.JSONException e) {
                                 toast(T.t("Das ist keine gültige Sicherung. Es wurde nichts geändert."));
                             }
-                        }).show();
+                        }).show());
             }
         } catch (java.io.IOException | RuntimeException e) {
             toast(T.t("Die Datei konnte nicht gelesen oder geschrieben werden."));

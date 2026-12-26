@@ -1607,3 +1607,108 @@ Tippe bei einem Punkt auf den Stern, dann steht er ganz vorn.	Touche l’étoile
 Wer ist euer Kind?	Qui est votre enfant ?
 Willkommen bei Zwergentakt	Bienvenue dans Zwergentakt
 Für ein anderes Jahr tippe im Kalender oben auf die Jahreszahl.	Pour une autre année, touche l’année en haut du calendrier.
+4. Die App fragt dort nach dem Einladungscode. Am einfachsten scannt ihr ihn hier ab.	4. L’application y demande le code d’invitation. Le plus simple est de le scanner ici.
+Als PDF teilen	Partager en PDF
+Als Scheckkarte teilen	Partager au format carte bancaire
+Code senden	Envoyer le code
+Danach steht in der Datei nichts mehr lesbar.\n\n1. Bringe zuerst die App auf allen Handys mindestens auf Version 3.2.\n2. Verschlüssle hier.\n3. Gib auf jedem anderen Handy einmal den neuen Einladungscode ein.\n\nBis dahin tragen die anderen einfach weiter ein. Danach wird alles zusammengeführt.	Ensuite, plus rien n’est lisible dans le fichier.\n\n1. Mets d’abord l’application à jour sur tous les téléphones, version 3.2 au minimum.\n2. Chiffre ici.\n3. Saisis une fois le nouveau code d’invitation sur chaque autre téléphone.\n\nD’ici là, les autres continuent simplement leurs saisies. Tout est ensuite réuni.
+Das PDF passt zum Ausdrucken, die Scheckkarte als Bild in einen Passwortmanager oder ein digitales Postfach. Beide enthalten Gesundheitsdaten, gib sie nur an Menschen, denen du vertraust.	Le PDF convient à l’impression, la carte est une image pour un gestionnaire de mots de passe ou une boîte numérique. Les deux contiennent des données de santé, ne les donne qu’à des personnes de confiance.
+Das Passwort braucht mindestens {0} Zeichen.	Le mot de passe doit avoir au moins {0} caractères.
+Das Passwort stimmt nicht.	Le mot de passe est incorrect.
+Das gemeinsame Profil ist verschlüsselt. Den Code zeigt das andere Handy unter Mehr, Gemeinsames Profil, Einladen.	Le profil partagé est chiffré. L’autre téléphone affiche le code sous Plus, Profil partagé, Inviter.
+Das gemeinsame Profil ist verschlüsselt. Bitte gib den Einladungscode ein.	Le profil partagé est chiffré. Saisis le code d’invitation.
+Der Code besteht aus fünf Gruppen mit je vier Zeichen.	Le code comporte cinq groupes de quatre caractères.
+Der Code stimmt nicht.	Le code est incorrect.
+Die Sicherung wird immer verschlüsselt. Mit einem Passwort kannst nur du sie öffnen. Ohne Passwort kann sie jeder öffnen, der die Datei und diese App hat.	La sauvegarde est toujours chiffrée. Avec un mot de passe, toi seul peux l’ouvrir. Sans mot de passe, toute personne ayant le fichier et cette application peut l’ouvrir.
+Die beiden Passwörter sind verschieden.	Les deux mots de passe sont différents.
+Diese Sicherung öffnet der Einladungscode eures gemeinsamen Profils. Er steht auf dem anderen Handy unter Mehr, Gemeinsames Profil, Einladen.	Cette sauvegarde s’ouvre avec le code d’invitation de votre profil partagé. Il se trouve sur l’autre téléphone sous Plus, Profil partagé, Inviter.
+Eingeschaltet. Neue Sicherungen öffnet nur dein Passwort.	Activé. Les nouvelles sauvegardes ne s’ouvrent qu’avec ton mot de passe.
+Einladungscode	Code d’invitation
+Einladungscode als QR-Code	Code d’invitation sous forme de code QR
+Einladungscode eingeben	Saisir le code d’invitation
+Einladungscode für Zwergentakt: {0}	Code d’invitation pour Zwergentakt : {0}
+Entfernt. Ältere Sicherungen brauchen weiter das bisherige Passwort.	Supprimé. Les anciennes sauvegardes demandent toujours l’ancien mot de passe.
+Eure gemeinsame Datei ist noch nicht verschlüsselt.	Votre fichier partagé n’est pas encore chiffré.
+Freiwillig. Ohne Passwort kann jeder mit dieser App deine Sicherung öffnen.	Facultatif. Sans mot de passe, toute personne ayant cette application peut ouvrir ta sauvegarde.
+Gekürzt! Alle Angaben stehen im PDF.	Abrégé ! Tout figure dans le PDF.
+Gemeinsames Profil verschlüsseln?	Chiffrer le profil partagé ?
+Gib das Passwort ein, mit dem du diese Sicherung geschützt hast.	Saisis le mot de passe avec lequel tu as protégé cette sauvegarde.
+Gib den Code nur dem anderen Elternteil. Hast du kein eigenes Passwort festgelegt, öffnet er auch deine Sicherungen. Bewahre ihn deshalb außerhalb des Handys auf.	Ne donne ce code qu’à l’autre parent. Si tu n’as pas défini de mot de passe, il ouvre aussi tes sauvegardes. Conserve-le donc en dehors du téléphone.
+Keine Angaben	Aucune information
+Kontakte	Contacts
+Mindestens {0} Zeichen, zum Beispiel vier zufällige Wörter. Niemand kann das Passwort wiederherstellen. Bewahre es deshalb gut auf, am besten in deinem Passwortmanager.	Au moins {0} caractères, par exemple quatre mots au hasard. Personne ne peut récupérer le mot de passe. Garde-le donc bien, de préférence dans ton gestionnaire de mots de passe.
+Nicht nötig. Sicherungen öffnet der Einladungscode eures gemeinsamen Profils.	Pas nécessaire. Les sauvegardes s’ouvrent avec le code d’invitation de votre profil partagé.
+Notruf 112	Urgences 112
+Ohne Passwort	Sans mot de passe
+Passwort	Mot de passe
+Passwort anzeigen	Afficher le mot de passe
+Passwort festlegen	Définir un mot de passe
+Passwort für Sicherungen	Mot de passe des sauvegardes
+Passwort gespeichert	Mot de passe enregistré
+Passwort wiederholen	Répéter le mot de passe
+Sicherung mit Passwort schützen?	Protéger la sauvegarde par un mot de passe ?
+Sicherung öffnen	Ouvrir la sauvegarde
+Stand {0}	Au {0}
+Verschlüsseln	Chiffrer
+Zum Ausschneiden im Format einer Scheckkarte. Bitte in Originalgröße drucken, also mit 100 Prozent.	À découper, au format carte bancaire. Imprime en taille réelle, donc à 100 pour cent.
+Zwergentakt, Stand {0}	Zwergentakt, au {0}
+nicht eingetragen	non renseigné
+Anlass, zum Beispiel Taufe	Occasion, par exemple baptême
+Auch mit Fingerabdruck	Aussi par empreinte digitale
+Bestätige mit der Bildschirmsperre des Handys, dass du es bist.	Confirme avec le verrouillage d’écran du téléphone que c’est bien toi.
+Bis zu drei Wünsche je Anlass, auch zum Teilen mit den Großeltern	Jusqu’à trois souhaits par occasion, à partager aussi avec les grands-parents
+Bis zu {0} Wünsche je Anlass. Der Stern markiert, was sich dein Kind am meisten wünscht.	Jusqu’à {0} souhaits par occasion. L’étoile indique ce que ton enfant souhaite le plus.
+Das geht nur mit einer Bildschirmsperre. Richte sie in den Einstellungen des Handys ein.	Cela nécessite un verrouillage d’écran. Configure-le dans les réglages du téléphone.
+Die Elternsperre ist aus.	Le verrou parental est désactivé.
+Die PIN braucht mindestens 4 Ziffern.	Le code PIN doit avoir au moins 4 chiffres.
+Die PIN stimmt nicht.	Le code PIN est incorrect.
+Die beiden PINs sind verschieden.	Les deux codes PIN sont différents.
+Eigener Anlass	Autre occasion
+Eingeschaltet für 1 Bereich	Activé pour 1 rubrique
+Eingeschaltet für {0} Bereiche	Activé pour {0} rubriques
+Einschulung	Rentrée au CP
+Einstellungen und Angaben zum Kind	Réglages et informations sur l’enfant
+Elternsperre	Verrou parental
+Es gilt jeder Fingerabdruck, der auf diesem Handy gespeichert ist.	Toute empreinte enregistrée sur ce téléphone est acceptée.
+Freiwillig. PIN oder Fingerabdruck für ausgewählte Bereiche	Facultatif. Code PIN ou empreinte pour certaines rubriques
+Für diesen Anlass stehen schon {0} Wünsche auf der Liste.	Il y a déjà {0} souhaits sur la liste pour cette occasion.
+Geburtstag	Anniversaire
+Gemeinsames Profil und Kinder	Profil partagé et enfants
+Größe, Farbe oder Link (optional)	Taille, couleur ou lien (facultatif)
+Mit einer PIN bleiben ausgewählte Bereiche den Eltern vorbehalten, zum Beispiel wenn dein Kind mit der App spielt. Welche das sind, wählst du im nächsten Schritt. Notfallkarte und Rufnummern bleiben immer frei.\n\nDie Sperre gilt nur auf diesem Handy und ersetzt nicht seine Bildschirmsperre.	Avec un code PIN, certaines rubriques sont réservées aux parents, par exemple quand ton enfant joue avec l’application. Tu les choisis à l’étape suivante. La fiche d’urgence et les numéros restent toujours accessibles.\n\nLe verrou ne vaut que sur ce téléphone et ne remplace pas son verrouillage d’écran.
+Nach dem Entsperren bleibt alles eine Minute offen.	Après le déverrouillage, tout reste ouvert pendant une minute.
+Neue PIN festlegen	Définir un nouveau code PIN
+Nikolaus	Saint-Nicolas
+Nur für Eltern	Réservé aux parents
+Ostern	Pâques
+PIN	Code PIN
+PIN eingeben	Saisir le code PIN
+PIN festlegen	Définir un code PIN
+PIN mit 4 bis 8 Ziffern	Code PIN de 4 à 8 chiffres
+PIN vergessen	Code PIN oublié
+PIN wiederholen	Répéter le code PIN
+PIN ändern	Modifier le code PIN
+Sterne, Taschengeld und Medienzeit	Étoiles, argent de poche et temps d’écran
+Was soll gesperrt sein?	Que faut-il verrouiller ?
+Was wünscht sich dein Kind?	Que souhaite ton enfant ?
+Weihnachten	Noël
+Wie möchtest du entsperren?	Comment veux-tu déverrouiller ?
+Wunsch hinzufügen	Ajouter un souhait
+Wunschliste	Liste de souhaits
+Wunschliste von {0}	Liste de souhaits de {0}
+Wähle einen Anlass und trage den ersten Wunsch ein.	Choisis une occasion et saisis le premier souhait.
+Zu viele Versuche. Bitte warte {0} Sekunden.	Trop de tentatives. Patiente {0} secondes.
+Moment	Un instant
+Wieso kostet die App nichts?	Pourquoi l’application est-elle gratuite ?
+Die Geschichte hinter Zwergentakt	L’histoire de Zwergentakt
+Ich bin selbst frischgebackener Papa und hatte die Nase voll davon, viele Apps zu installieren. Am Ende fehlte trotzdem vieles, und dafür sollte ich auch noch bezahlen.	Je suis moi-même un tout jeune papa et j’en avais assez d’installer plein d’applications. Au final, il manquait encore beaucoup de choses, et il fallait en plus payer.
+Also brauchte ich eine Alternative zu all den Apps da draußen. Weil ich in der IT arbeite, konnte ich den Grundstein selbst legen. So ist Zwergentakt entstanden.	Il me fallait donc une alternative à toutes ces applications. Comme je travaille dans l’informatique, j’ai pu en poser les bases moi-même. C’est ainsi qu’est née Zwergentakt.
+Andere Eltern haben dieselben kurzen Nächte. Deshalb gebe ich die App kostenlos weiter.	D’autres parents ont les mêmes nuits courtes. C’est pourquoi je partage l’application gratuitement.
+Keine Werbung und kein Abo	Ni publicité ni abonnement
+Alle Funktionen sind von Anfang an dabei.	Toutes les fonctions sont incluses dès le départ.
+Deine Daten gehören dir	Tes données t’appartiennent
+Du bezahlst auch nicht mit Daten. Alles bleibt auf deinem Handy, außer du teilst es selbst.	Tu ne paies pas non plus avec tes données. Tout reste sur ton téléphone, sauf si tu le partages toi-même.
+Freie Software	Logiciel libre
+Die App steht unter der GNU GPL. Jeder darf sie nutzen, weitergeben und verbessern.	L’application est sous licence GNU GPL. Chacun peut l’utiliser, la transmettre et l’améliorer.
+Fehlt dir etwas?	Il te manque quelque chose ?
+Zwergentakt wächst mit den Ideen aus dem Familienalltag. Schreib mir gern, was dir helfen würde.	Zwergentakt grandit avec les idées du quotidien en famille. Écris-moi volontiers ce qui t’aiderait.

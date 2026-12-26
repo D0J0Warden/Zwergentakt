@@ -1607,3 +1607,108 @@ Tippe bei einem Punkt auf den Stern, dann steht er ganz vorn.	Toca la estrella d
 Wer ist euer Kind?	¿Quién es vuestro hijo?
 Willkommen bei Zwergentakt	Te damos la bienvenida a Zwergentakt
 Für ein anderes Jahr tippe im Kalender oben auf die Jahreszahl.	Para otro año, toca el año en la parte superior del calendario.
+4. Die App fragt dort nach dem Einladungscode. Am einfachsten scannt ihr ihn hier ab.	4. La aplicación pide allí el código de invitación. Lo más fácil es escanearlo aquí.
+Als PDF teilen	Compartir como PDF
+Als Scheckkarte teilen	Compartir como tarjeta de cartera
+Code senden	Enviar código
+Danach steht in der Datei nichts mehr lesbar.\n\n1. Bringe zuerst die App auf allen Handys mindestens auf Version 3.2.\n2. Verschlüssle hier.\n3. Gib auf jedem anderen Handy einmal den neuen Einladungscode ein.\n\nBis dahin tragen die anderen einfach weiter ein. Danach wird alles zusammengeführt.	Después no se podrá leer nada en el archivo.\n\n1. Actualiza primero la aplicación en todos los móviles, como mínimo a la versión 3.2.\n2. Cifra aquí.\n3. Introduce una vez el nuevo código de invitación en cada uno de los otros móviles.\n\nHasta entonces, los demás siguen anotando con normalidad. Después se combina todo.
+Das PDF passt zum Ausdrucken, die Scheckkarte als Bild in einen Passwortmanager oder ein digitales Postfach. Beide enthalten Gesundheitsdaten, gib sie nur an Menschen, denen du vertraust.	El PDF sirve para imprimir y la tarjeta es una imagen para un gestor de contraseñas o un buzón digital. Ambos contienen datos de salud, dáselos solo a personas de confianza.
+Das Passwort braucht mindestens {0} Zeichen.	La contraseña necesita al menos {0} caracteres.
+Das Passwort stimmt nicht.	La contraseña no es correcta.
+Das gemeinsame Profil ist verschlüsselt. Den Code zeigt das andere Handy unter Mehr, Gemeinsames Profil, Einladen.	El perfil compartido está cifrado. El otro móvil muestra el código en Más, Perfil compartido, Invitar.
+Das gemeinsame Profil ist verschlüsselt. Bitte gib den Einladungscode ein.	El perfil compartido está cifrado. Introduce el código de invitación.
+Der Code besteht aus fünf Gruppen mit je vier Zeichen.	El código tiene cinco grupos de cuatro caracteres.
+Der Code stimmt nicht.	El código no es correcto.
+Die Sicherung wird immer verschlüsselt. Mit einem Passwort kannst nur du sie öffnen. Ohne Passwort kann sie jeder öffnen, der die Datei und diese App hat.	La copia siempre se cifra. Con una contraseña, solo tú puedes abrirla. Sin contraseña, puede abrirla cualquiera que tenga el archivo y esta aplicación.
+Die beiden Passwörter sind verschieden.	Las dos contraseñas son distintas.
+Diese Sicherung öffnet der Einladungscode eures gemeinsamen Profils. Er steht auf dem anderen Handy unter Mehr, Gemeinsames Profil, Einladen.	Esta copia se abre con el código de invitación de vuestro perfil compartido. Está en el otro móvil en Más, Perfil compartido, Invitar.
+Eingeschaltet. Neue Sicherungen öffnet nur dein Passwort.	Activada. Las copias nuevas solo se abren con tu contraseña.
+Einladungscode	Código de invitación
+Einladungscode als QR-Code	Código de invitación como código QR
+Einladungscode eingeben	Introducir código de invitación
+Einladungscode für Zwergentakt: {0}	Código de invitación para Zwergentakt: {0}
+Entfernt. Ältere Sicherungen brauchen weiter das bisherige Passwort.	Eliminada. Las copias anteriores siguen necesitando la contraseña de antes.
+Eure gemeinsame Datei ist noch nicht verschlüsselt.	Vuestro archivo compartido aún no está cifrado.
+Freiwillig. Ohne Passwort kann jeder mit dieser App deine Sicherung öffnen.	Opcional. Sin contraseña, cualquiera con esta aplicación puede abrir tu copia.
+Gekürzt! Alle Angaben stehen im PDF.	¡Abreviado! Todos los datos están en el PDF.
+Gemeinsames Profil verschlüsseln?	¿Cifrar el perfil compartido?
+Gib das Passwort ein, mit dem du diese Sicherung geschützt hast.	Introduce la contraseña con la que protegiste esta copia.
+Gib den Code nur dem anderen Elternteil. Hast du kein eigenes Passwort festgelegt, öffnet er auch deine Sicherungen. Bewahre ihn deshalb außerhalb des Handys auf.	Da el código solo al otro progenitor. Si no has puesto una contraseña propia, también abre tus copias. Por eso, guárdalo fuera del móvil.
+Keine Angaben	Sin datos
+Kontakte	Contactos
+Mindestens {0} Zeichen, zum Beispiel vier zufällige Wörter. Niemand kann das Passwort wiederherstellen. Bewahre es deshalb gut auf, am besten in deinem Passwortmanager.	Al menos {0} caracteres, por ejemplo cuatro palabras al azar. Nadie puede recuperar la contraseña. Guárdala bien, a ser posible en tu gestor de contraseñas.
+Nicht nötig. Sicherungen öffnet der Einladungscode eures gemeinsamen Profils.	No hace falta. Las copias se abren con el código de invitación de vuestro perfil compartido.
+Notruf 112	Emergencias 112
+Ohne Passwort	Sin contraseña
+Passwort	Contraseña
+Passwort anzeigen	Mostrar contraseña
+Passwort festlegen	Poner contraseña
+Passwort für Sicherungen	Contraseña para las copias
+Passwort gespeichert	Contraseña guardada
+Passwort wiederholen	Repetir contraseña
+Sicherung mit Passwort schützen?	¿Proteger la copia con contraseña?
+Sicherung öffnen	Abrir copia de seguridad
+Stand {0}	Actualizado el {0}
+Verschlüsseln	Cifrar
+Zum Ausschneiden im Format einer Scheckkarte. Bitte in Originalgröße drucken, also mit 100 Prozent.	Para recortar, en tamaño de tarjeta. Imprime a tamaño real, es decir, al 100 por ciento.
+Zwergentakt, Stand {0}	Zwergentakt, actualizado el {0}
+nicht eingetragen	sin anotar
+Anlass, zum Beispiel Taufe	Ocasión, por ejemplo bautizo
+Auch mit Fingerabdruck	También con huella dactilar
+Bestätige mit der Bildschirmsperre des Handys, dass du es bist.	Confirma con el bloqueo de pantalla del móvil que eres tú.
+Bis zu drei Wünsche je Anlass, auch zum Teilen mit den Großeltern	Hasta tres deseos por ocasión, también para compartir con los abuelos
+Bis zu {0} Wünsche je Anlass. Der Stern markiert, was sich dein Kind am meisten wünscht.	Hasta {0} deseos por ocasión. La estrella marca lo que más desea tu hijo o hija.
+Das geht nur mit einer Bildschirmsperre. Richte sie in den Einstellungen des Handys ein.	Esto solo funciona con un bloqueo de pantalla. Configúralo en los ajustes del móvil.
+Die Elternsperre ist aus.	El bloqueo parental está desactivado.
+Die PIN braucht mindestens 4 Ziffern.	El PIN necesita al menos 4 cifras.
+Die PIN stimmt nicht.	El PIN no es correcto.
+Die beiden PINs sind verschieden.	Los dos PIN son distintos.
+Eigener Anlass	Otra ocasión
+Eingeschaltet für 1 Bereich	Activado para 1 sección
+Eingeschaltet für {0} Bereiche	Activado para {0} secciones
+Einschulung	Comienzo del cole
+Einstellungen und Angaben zum Kind	Ajustes y datos del niño o la niña
+Elternsperre	Bloqueo parental
+Es gilt jeder Fingerabdruck, der auf diesem Handy gespeichert ist.	Sirve cualquier huella guardada en este móvil.
+Freiwillig. PIN oder Fingerabdruck für ausgewählte Bereiche	Opcional. PIN o huella para las secciones que elijas
+Für diesen Anlass stehen schon {0} Wünsche auf der Liste.	Ya hay {0} deseos en la lista para esta ocasión.
+Geburtstag	Cumpleaños
+Gemeinsames Profil und Kinder	Perfil compartido e hijos
+Größe, Farbe oder Link (optional)	Talla, color o enlace (opcional)
+Mit einer PIN bleiben ausgewählte Bereiche den Eltern vorbehalten, zum Beispiel wenn dein Kind mit der App spielt. Welche das sind, wählst du im nächsten Schritt. Notfallkarte und Rufnummern bleiben immer frei.\n\nDie Sperre gilt nur auf diesem Handy und ersetzt nicht seine Bildschirmsperre.	Con un PIN, las secciones que elijas quedan solo para los padres, por ejemplo mientras tu hijo o hija juega con la aplicación. Las eliges en el paso siguiente. La ficha de emergencia y los teléfonos siempre quedan abiertos.\n\nEl bloqueo solo vale en este móvil y no sustituye a su bloqueo de pantalla.
+Nach dem Entsperren bleibt alles eine Minute offen.	Después de desbloquear, todo queda abierto durante un minuto.
+Neue PIN festlegen	Poner un PIN nuevo
+Nikolaus	San Nicolás
+Nur für Eltern	Solo para padres
+Ostern	Pascua
+PIN	PIN
+PIN eingeben	Introducir PIN
+PIN festlegen	Poner PIN
+PIN mit 4 bis 8 Ziffern	PIN de 4 a 8 cifras
+PIN vergessen	He olvidado el PIN
+PIN wiederholen	Repetir PIN
+PIN ändern	Cambiar PIN
+Sterne, Taschengeld und Medienzeit	Estrellas, paga y tiempo de pantalla
+Was soll gesperrt sein?	¿Qué quieres bloquear?
+Was wünscht sich dein Kind?	¿Qué desea tu hijo o hija?
+Weihnachten	Navidad
+Wie möchtest du entsperren?	¿Cómo quieres desbloquear?
+Wunsch hinzufügen	Añadir deseo
+Wunschliste	Lista de deseos
+Wunschliste von {0}	Lista de deseos de {0}
+Wähle einen Anlass und trage den ersten Wunsch ein.	Elige una ocasión y anota el primer deseo.
+Zu viele Versuche. Bitte warte {0} Sekunden.	Demasiados intentos. Espera {0} segundos.
+Moment	Un momento
+Wieso kostet die App nichts?	¿Por qué la aplicación es gratis?
+Die Geschichte hinter Zwergentakt	La historia de Zwergentakt
+Ich bin selbst frischgebackener Papa und hatte die Nase voll davon, viele Apps zu installieren. Am Ende fehlte trotzdem vieles, und dafür sollte ich auch noch bezahlen.	Yo también acabo de ser papá y estaba harto de instalar muchas aplicaciones. Al final faltaban muchas cosas y encima tenía que pagar.
+Also brauchte ich eine Alternative zu all den Apps da draußen. Weil ich in der IT arbeite, konnte ich den Grundstein selbst legen. So ist Zwergentakt entstanden.	Así que necesitaba una alternativa a todas esas aplicaciones. Como trabajo en informática, pude poner yo mismo los cimientos. Así nació Zwergentakt.
+Andere Eltern haben dieselben kurzen Nächte. Deshalb gebe ich die App kostenlos weiter.	Otros padres tienen las mismas noches cortas. Por eso comparto la aplicación gratis.
+Keine Werbung und kein Abo	Sin publicidad ni suscripción
+Alle Funktionen sind von Anfang an dabei.	Todas las funciones están incluidas desde el principio.
+Deine Daten gehören dir	Tus datos son tuyos
+Du bezahlst auch nicht mit Daten. Alles bleibt auf deinem Handy, außer du teilst es selbst.	Tampoco pagas con tus datos. Todo se queda en tu móvil, salvo que lo compartas tú.
+Freie Software	Software libre
+Die App steht unter der GNU GPL. Jeder darf sie nutzen, weitergeben und verbessern.	La aplicación tiene licencia GNU GPL. Cualquiera puede usarla, compartirla y mejorarla.
+Fehlt dir etwas?	¿Echas algo en falta?
+Zwergentakt wächst mit den Ideen aus dem Familienalltag. Schreib mir gern, was dir helfen würde.	Zwergentakt crece con ideas del día a día en familia. Escríbeme si algo te ayudaría.

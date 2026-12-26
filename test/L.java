@@ -33,7 +33,7 @@ public class L {
             while (m.find()) used.add(m.group(1).replace("\\\"", "\"").replace("\\n", "\n"));
             // Namen und Beschreibungen von Zeilen übersetzt erst die Zeile selbst.
             String text = new String(Files.readAllBytes(p), "UTF-8");
-            if (p.endsWith("MorePage.java") || p.endsWith("TodayPage.java") || p.endsWith("LifePage.java")) {
+            if (p.endsWith("MorePage.java") || p.endsWith("TodayPage.java") || p.endsWith("LifePage.java") || p.endsWith("ParentLock.java")) {
                 m = Pattern.compile("(?:entry|Group|page|Entry|head|plain)\\((?:page, )?((?:\"[^\"]*\"(?:, )?)+)|String\\[\\](?: \\w+ =)? \\{([^}]*)\\}").matcher(text);
                 while (m.find()) {
                     Matcher q = Pattern.compile("\"([^\"]*)\"").matcher(m.group(1) != null ? m.group(1) : m.group(2));

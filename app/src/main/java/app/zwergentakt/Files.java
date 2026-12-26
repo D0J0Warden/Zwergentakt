@@ -1,7 +1,9 @@
 package app.zwergentakt;
 
+import android.content.ClipData;
 import android.content.ContentProvider;
 import android.content.ContentValues;
+import android.content.Intent;
 import android.database.Cursor;
 import android.database.MatrixCursor;
 import android.net.Uri;
@@ -15,6 +17,18 @@ import java.io.FileNotFoundException;
 public class Files extends ContentProvider {
     static Uri uri(File f) {
         return new Uri.Builder().scheme("content").authority("app.zwergentakt.files").appendPath(f.getName()).build();
+    }
+
+    private static String type(String name) {
+        return name.endsWith(".pdf") ? "application/pdf" : name.endsWith(".png") ? "image/png" : "image/jpeg";
+    }
+
+    /** Öffnet die Auswahl zum Teilen einer Datei aus dem Ordner "shared". */
+    static void share(android.app.Activity a, File f, String title) {
+        Uri u = uri(f);
+        Intent i = new Intent(Intent.ACTION_SEND).setType(type(f.getName())).putExtra(Intent.EXTRA_STREAM, u).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        i.setClipData(ClipData.newRawUri("", u));
+        a.startActivity(Intent.createChooser(i, title));
     }
 
     private File file(Uri u) throws FileNotFoundException {
@@ -45,7 +59,7 @@ public class Files extends ContentProvider {
 
     @Override
     public String getType(Uri u) {
-        return "image/jpeg";
+        return type(String.valueOf(u.getLastPathSegment()));
     }
 
     @Override

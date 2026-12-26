@@ -1,7 +1,5 @@
 package app.zwergentakt;
 
-import android.content.ClipData;
-import android.content.Intent;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Paint;
@@ -9,7 +7,6 @@ import android.graphics.Path;
 import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
-import android.net.Uri;
 import android.text.Layout;
 import android.text.StaticLayout;
 import android.text.TextPaint;
@@ -40,10 +37,7 @@ final class MilestoneCard {
             a.toast(T.t("Die Karte ließ sich nicht speichern. Vielleicht ist der Speicher voll."));
             return;
         }
-        Uri u = Files.uri(f);
-        Intent i = new Intent(Intent.ACTION_SEND).setType("image/jpeg").putExtra(Intent.EXTRA_STREAM, u).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-        i.setClipData(ClipData.newRawUri("", u));
-        a.startActivity(Intent.createChooser(i, T.t("Karte teilen")));
+        Files.share(a, f, T.t("Karte teilen"));
     }
 
     private static Bitmap draw(MainActivity a, String title, String below, Bitmap photo) {

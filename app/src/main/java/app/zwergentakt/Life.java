@@ -47,6 +47,22 @@ final class Life {
         s.things.add(t);
     }
 
+    /** So viele Wünsche passen zu einem Anlass. Tragen zwei Handys gleichzeitig ein, können es kurz mehr sein. */
+    static final int WISHES = 3;
+
+    /** Wünsche je Anlass in der Reihenfolge der Anlässe, Lieblingswünsche zuerst. */
+    static Map<String, List<Thing>> wishes(List<Thing> all, String[] order) {
+        Map<String, List<Thing>> m = new java.util.LinkedHashMap<>();
+        for (String o : order) m.put(o, new ArrayList<>());
+        for (Thing t : of(all, Thing.WISH)) {
+            if (!m.containsKey(t.text)) m.put(t.text, new ArrayList<>());
+            m.get(t.text).add(t);
+        }
+        m.values().removeIf(List::isEmpty);
+        for (List<Thing> l : m.values()) l.sort((x, y) -> y.state - x.state);
+        return m;
+    }
+
     static List<String> lines(String s) {
         List<String> l = new ArrayList<>();
         for (String x : s.split("\n")) if (!x.trim().isEmpty()) l.add(x.trim());
