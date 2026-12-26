@@ -478,7 +478,11 @@ public class MainActivity extends Activity {
             for (int minutes : new int[] {5, 15}) {
                 TextView b = Ui.button(this, "−" + minutes, false, v -> shift(last, minutes));
                 b.setContentDescription(T.t("{0} Minuten früher", minutes));
-                row.addView(b, new LinearLayout.LayoutParams(Ui.dp(this, 58), ViewGroup.LayoutParams.WRAP_CONTENT));
+                // Die Breite folgt dem Text, damit „−15“ auch bei großer Schrift in einer Zeile bleibt.
+                b.setMaxLines(1);
+                b.setMinWidth(Ui.dp(this, 58));
+                b.setPadding(Ui.dp(this, 12), b.getPaddingTop(), Ui.dp(this, 12), b.getPaddingBottom());
+                row.addView(b, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
                 ((LinearLayout.LayoutParams) b.getLayoutParams()).setMarginEnd(Ui.dp(this, 8));
             }
             row.addView(Ui.button(this, T.t("Uhrzeit"), false, v -> editSleep(last)));
