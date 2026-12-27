@@ -17,7 +17,7 @@ Diese Datenschutzerklärung gilt für die Android-App **Zwergentakt** (`app.zwer
 Nur das, was du selbst einträgst oder aufnimmst, und nur für die Funktion, die du gerade nutzt:
 
 - **Angaben zum Kind und zur Familie**, zum Beispiel Name, Geburtstag, Kontakte auf der Notfallkarte und Termine
-- **Gesundheitsangaben**, zum Beispiel Schlaf, Mahlzeiten, Windeln, Krankheit, Temperatur, Medikamente, Impfungen, Gewicht und Größe
+- **Gesundheitsangaben**, zum Beispiel Schlaf, Mahlzeiten, Windeln, Krankheit, Temperatur, Medikamente, Impfungen, Gewicht und Größe. In der Fassung für Google Play kannst du keine Krankheiten, Temperaturen, Medikamente und Impfungen eintragen. Stehen solche Einträge in einer Sicherung oder im gemeinsamen Profil, bleiben sie gespeichert, werden dort aber nicht angezeigt.
 - **Fotos und Sprachnotizen**, die du aufnimmst oder auswählst
 - **Einstellungen** der App
 
@@ -59,7 +59,7 @@ Die App richtet sich an Eltern und andere Erwachsene, nicht an Kinder.
 
 ## Hinweis zur Gesundheit
 
-Die App ist kein Medizinprodukt. Sie diagnostiziert, behandelt, heilt und verhindert keine Krankheiten und ersetzt keine ärztliche Beratung. Texte zu Krankheit und Unfall sind eine allgemeine Informationssammlung mit Quellen.
+Die App ist kein Medizinprodukt. Sie diagnostiziert, behandelt, heilt und verhindert keine Krankheiten und ersetzt keine ärztliche Beratung. Texte zu Krankheit und Unfall gibt es nur in der Fassung von GitHub, sie sind eine allgemeine Informationssammlung mit Quellen.
 
 ## Änderungen
 

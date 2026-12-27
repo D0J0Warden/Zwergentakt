@@ -130,7 +130,7 @@ final class Alarm {
         for (int i = events.size() - 1; i >= 0; i--) {
             Event e = events.get(i);
             // Nur die letzte Gabe jedes Medikaments zählt.
-            if (e.type != Event.MEDICINE || !seen.add(e.text) || e.again == 0) continue;
+            if (!Edition.shows(e.type) || e.type != Event.MEDICINE || !seen.add(e.text) || e.again == 0) continue;
             long at = e.at + e.again * 60 * SleepMath.MIN;
             if (at > after) out.add(new Alarm(at, e.text, T.t("Letzte Gabe um {0} Uhr", clock(e.at, z)), e.loud, e.id));
         }

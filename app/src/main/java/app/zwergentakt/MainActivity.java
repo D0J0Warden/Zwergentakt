@@ -261,9 +261,19 @@ public class MainActivity extends Activity {
 
     // ---------------------------------------------------------------- Aufbau
 
+    /** Seiten, die es nur in der vollständigen Fassung gibt. */
+    private static boolean gone(int t) {
+        return !Edition.medical && (t == VACCINES || t == PASS || t == WHERE || t == MIDWIFE);
+    }
+
     void open(int t) {
+        if (gone(t)) t = ORGA;
+        show(t);
+    }
+
+    private void show(int t) {
         if (t != tab && ParentLock.closed(this, ParentLock.area(t))) {
-            ParentLock.guard(this, ParentLock.area(t), () -> open(t));
+            ParentLock.guard(this, ParentLock.area(t), () -> show(t));
             return;
         }
         if (sub(t) && !sub(tab)) from = tab;

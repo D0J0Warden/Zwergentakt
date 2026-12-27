@@ -123,8 +123,10 @@ final class WorkMode {
             if (w.to <= w.from) times.addView(Ui.text(a, T.t("Endet am nächsten Tag."), 14, Ui.DIM), Ui.full(a, 6));
         };
         draw[0].run();
-        box.addView(Ui.text(a, T.t("An Medikamente trotzdem erinnern"), 15, Ui.TEXT), Ui.full(a, 14));
-        box.addView(Ui.choice(a, new String[] {T.t("Nein"), T.t("Ja")}, w.medicine ? 1 : 0, i -> w.medicine = i == 1), Ui.full(a, 6));
+        if (Edition.medical) {
+            box.addView(Ui.text(a, T.t("An Medikamente trotzdem erinnern"), 15, Ui.TEXT), Ui.full(a, 14));
+            box.addView(Ui.choice(a, new String[] {T.t("Nein"), T.t("Ja")}, w.medicine ? 1 : 0, i -> w.medicine = i == 1), Ui.full(a, 6));
+        }
         box.addView(Ui.text(a, T.t("Wecker, die du selbst auf diesem Handy stellst, klingeln immer."), 14, Ui.DIM), Ui.full(a, 10));
         android.widget.ScrollView scroll = new android.widget.ScrollView(a);
         scroll.addView(box);

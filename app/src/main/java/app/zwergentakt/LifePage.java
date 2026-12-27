@@ -256,7 +256,7 @@ final class LifePage {
         todos(page, T.t("Heute dran"), now);
         todos(page, T.t("Später dran"), later);
         todos(page, T.t("Erledigt"), done);
-        suggest(page, HABITS, list, s -> {
+        suggest(page, Edition.medical ? HABITS : java.util.Arrays.copyOfRange(HABITS, 1, HABITS.length), list, s -> {
             Thing t = make(Thing.HABIT, s);
             // Nicht alles muss jeden Tag sein, der Rhythmus lässt sich gleich ändern.
             if (s.equals("Baden")) Life.rhythm(t, Life.PER_WEEK, 2);
@@ -264,7 +264,7 @@ final class LifePage {
             add(t);
         }, () -> habit(null));
         hint(page, T.t("Tippe auf die drei Punkte, um Rhythmus und Erinnerung zu ändern."));
-        hint(page, T.t("Ob und wie viel Vitamin D dein Kind braucht, sagt dir die Kinderarztpraxis."));
+        if (Edition.medical) hint(page, T.t("Ob und wie viel Vitamin D dein Kind braucht, sagt dir die Kinderarztpraxis."));
     }
 
     private void todos(LinearLayout page, String title, List<Thing> list) {
@@ -1255,14 +1255,15 @@ final class LifePage {
         List<EmergencyCard.Line> card = new ArrayList<>();
         line(page, who, a.store.hasBirthDay ? MainActivity.ageSince(birth, LocalDate.now(a.zone)) : "", "", a::editProfile);
         Event weight = null;
-        for (Event e : a.store.events) if (e.type == Event.WEIGHT) weight = e;
+        if (Edition.medical) for (Event e : a.store.events) if (e.type == Event.WEIGHT) weight = e;
         if (weight != null) {
             String w = T.t("{0} kg am {1}", Event.number(weight.value), Instant.ofEpochMilli(weight.at).atZone(a.zone).toLocalDate().format(T.date("d.M.yyyy")));
             out.add(T.t("Letztes Gewicht") + ": " + w);
             line(page, T.t("Letztes Gewicht"), w, "", null);
             card.add(new EmergencyCard.Line(T.t("Letztes Gewicht"), w, true));
         }
-        for (int i = 0; i < INFOS.length; i++) {
+        // Ohne medizinische Teile bleiben die Kontakte.
+        for (int i = Edition.medical ? 0 : 5; i < INFOS.length; i++) {
             Thing t = Life.single(a.store, Thing.INFO, i + "");
             String name = T.t(INFOS[i]);
             if (!t.text.isEmpty()) out.add(name + ": " + t.text);

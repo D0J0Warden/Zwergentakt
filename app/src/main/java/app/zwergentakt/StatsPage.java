@@ -239,7 +239,7 @@ final class StatsPage {
 
     private boolean sick(LocalDate day) {
         long from = day.atStartOfDay(a.zone).toInstant().toEpochMilli(), to = day.plusDays(1).atStartOfDay(a.zone).toInstant().toEpochMilli();
-        for (long[] p : a.store.settings.sick) if (p[0] < to && (p[1] == 0 || p[1] > from)) return true;
+        if (Edition.medical) for (long[] p : a.store.settings.sick) if (p[0] < to && (p[1] == 0 || p[1] > from)) return true;
         return false;
     }
 

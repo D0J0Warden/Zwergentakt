@@ -87,7 +87,7 @@ final class AlbumPage {
     /** Neueste zuerst. */
     private List<Entry> entries() {
         List<Entry> l = new ArrayList<>();
-        for (Event e : a.store.events) if (e.type == Event.MILESTONE || Media.has(Media.photo(a, a.store.id, e))) l.add(new Entry(Album.day(e.at, a.zone), null, e));
+        for (Event e : Edition.visible(a.store.events)) if (e.type == Event.MILESTONE || Media.has(Media.photo(a, a.store.id, e))) l.add(new Entry(Album.day(e.at, a.zone), null, e));
         for (Thing t : Life.of(a.store.things, Thing.MEMORY)) l.add(new Entry(t.at, t, null));
         l.sort((x, y) -> Long.compare(y.day, x.day));
         return l;
@@ -331,7 +331,7 @@ final class AlbumPage {
             b.below = start == end ? date(start) : T.t("{0} bis {1}", date(start), date(end));
         }
         if (lists) {
-            for (Event e : a.store.events) {
+            for (Event e : Edition.visible(a.store.events)) {
                 long day = Album.day(e.at, a.zone);
                 if (day >= from && day <= to && (e.type == Event.WEIGHT || e.type == Event.HEIGHT)) size.add(new String[] {T.t(Event.NAMES[e.type]) + ": " + Event.number(e.value) + " " + Event.UNITS[e.type], when(day)});
             }

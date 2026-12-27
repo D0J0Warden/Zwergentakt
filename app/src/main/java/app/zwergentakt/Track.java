@@ -37,6 +37,7 @@ final class Track {
     static List<String> areas(double months) {
         List<String> out = new ArrayList<>();
         for (int i = 0; i < KEYS.length; i++) {
+            if (!Edition.medical && KEYS[i].equals(HEALTH)) continue;
             boolean any = months < 0;
             for (String name : ITEMS[i]) any |= Life.fits(name, months);
             // Einschlafen und Aufwachen gibt es in jedem Alter.
@@ -59,6 +60,7 @@ final class Track {
 
     /** Ob ein Punkt zur Auswahl gehört. */
     static boolean has(String name, Collection<String> all, double months) {
+        if (!Edition.has(name)) return false;
         for (int i = 0; i < KEYS.length; i++) if (Arrays.asList(ITEMS[i]).contains(name)) return on(KEYS[i], all, months);
         return true;
     }

@@ -85,7 +85,7 @@ final class Digest {
         double ml = 0;
         List<String> moments = new ArrayList<>(), teeth = new ArrayList<>(), foods = new ArrayList<>();
         java.util.Set<String> known = new java.util.HashSet<>();
-        for (Event e : events) {
+        for (Event e : Edition.visible(events)) {
             if (e.type == Event.FOOD && e.at < to) {
                 for (String p : e.text.split("[,\\n]")) {
                     String f = p.trim();

@@ -43,7 +43,7 @@ final class KeepPage {
         List<SleepMath.Sleep> sleeps = new ArrayList<>();
         List<Event> events = new ArrayList<>();
         for (SleepMath.Sleep s : a.store.sleeps) if (a.store.unseen.contains(s.id)) sleeps.add(s);
-        for (Event e : a.store.events) if (a.store.unseen.contains(e.id)) events.add(e);
+        for (Event e : Edition.visible(a.store.events)) if (a.store.unseen.contains(e.id)) events.add(e);
         return Digest.handover(sleeps, events, a.zone);
     }
 
@@ -52,7 +52,7 @@ final class KeepPage {
         List<SleepMath.Sleep> sleeps = new ArrayList<>();
         List<Event> events = new ArrayList<>();
         for (SleepMath.Sleep s : a.store.sleeps) if (s.end == 0 || s.end > from) sleeps.add(s);
-        for (Event e : a.store.events) if (e.at > from) events.add(e);
+        for (Event e : Edition.visible(a.store.events)) if (e.at > from) events.add(e);
         return Digest.handover(sleeps, events, a.zone);
     }
 
@@ -97,7 +97,7 @@ final class KeepPage {
         lines(page, lines, T.t("In dieser Woche wurde nichts eingetragen."));
         long from = last.minusDays(6).atStartOfDay(a.zone).toInstant().toEpochMilli(), to = last.plusDays(1).atStartOfDay(a.zone).toInstant().toEpochMilli();
         List<Event> shots = new ArrayList<>();
-        for (Event e : a.store.events) if (e.at >= from && e.at < to && Media.has(Media.photo(a, a.store.id, e))) shots.add(e);
+        for (Event e : Edition.visible(a.store.events)) if (e.at >= from && e.at < to && Media.has(Media.photo(a, a.store.id, e))) shots.add(e);
         for (Event e : shots) a.album.picture(page, e);
         LinearLayout row = Ui.row(a);
         row.addView(Ui.button(a, T.t("Woche davor"), false, v -> go(1)), Ui.share(a, 0));

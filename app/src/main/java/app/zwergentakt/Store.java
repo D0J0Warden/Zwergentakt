@@ -446,7 +446,7 @@ final class Store {
 
     /** Laufende Krankheit oder null. */
     Event sickNow() {
-        for (Event e : events) if (e.type == Event.SICK && e.end == 0) return e;
+        if (Edition.medical) for (Event e : events) if (e.type == Event.SICK && e.end == 0) return e;
         return null;
     }
 

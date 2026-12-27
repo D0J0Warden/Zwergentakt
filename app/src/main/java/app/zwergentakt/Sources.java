@@ -16,6 +16,7 @@ import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 /**
@@ -54,7 +55,7 @@ public class Sources extends JobService {
         }
     }
 
-    static final Source[] ALL = {
+    private static final Source[] EVERY = {
             new Source("law_birth", "Geburt melden (§ 18 PStG)", LAW + "pstg/__18.html", MainActivity.WEEKS, EXACT),
             new Source("law_parent", "Elterngeld (§ 7 BEEG)", LAW + "beeg/__7.html", MainActivity.WEEKS, EXACT),
             new Source("law_leave", "Elternzeit (§ 16 BEEG)", LAW + "beeg/__16.html", MainActivity.WEEKS, EXACT),
@@ -88,6 +89,14 @@ public class Sources extends JobService {
             new Source("shake", "Schütteltrauma (LGL Bayern)", "https://www.lgl.bayern.de/gesundheit/praevention/kindergesundheit/schuetteltrauma/index.htm", MainActivity.GRAND),
             new Source("blues", "Wochenbettdepression (gesund.bund.de)", "https://gesund.bund.de/wochenbettdepression", MainActivity.ME),
     };
+
+    /** Die Quellen dieser Fassung. */
+    static final List<Source> ALL = new ArrayList<>(Arrays.asList(EVERY));
+
+    static {
+        List<String> gone = Arrays.asList("fever", "weeks", "bed", "weight", "navel", "enough");
+        if (!Edition.medical) ALL.removeIf(s -> gone.contains(s.key) || s.page == MainActivity.VACCINES || s.page == MainActivity.CHECKUPS || s.page == MainActivity.WHERE);
+    }
 
     private static SharedPreferences prefs(Context c) {
         SharedPreferences p = c.getSharedPreferences("sources", Context.MODE_PRIVATE);
