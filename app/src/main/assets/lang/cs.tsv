@@ -257,7 +257,6 @@ Was in den letzten Stunden war, für den anderen Elternteil	Co se dělo v posled
 Babysitter-Ansicht	Pohled pro hlídání
 Schlafplan, Nummern und Hinweise auf einer Seite	Plán spánku, čísla a poznámky na jedné stránce
 Album	Album
-Meilensteine und Fotos	Milníky a fotky
 Wochenrückblick	Přehled týdne
 Eure Woche in wenigen Sätzen, auch als Nachricht am Sonntag	Váš týden v pár větách, i jako upozornění v neděli
 Organisatorisches	Organizace
@@ -378,7 +377,6 @@ Kita	Jesle
 Liegt im empfohlenen Zeitraum.	V doporučeném období.
 Liegt außerhalb der Toleranz. Kläre das vorher mit der Praxis.	Mimo toleranci. Domluv se předem s lékařem.
 Heute	Dnes
-Erinnern vorher	Připomenout předem
 Benachrichtigung	Upozornění
 Wecker	Budík
 Findet statt	Koná se
@@ -918,8 +916,6 @@ Marke oder Größe (optional)	Značka nebo velikost (nepovinné)
 Maßnahmen	Opatření
 Mehr als die empfohlenen 	Více než doporučených 
 Mehrere Eltern tragen in dasselbe Profil ein	Více rodičů zapisuje do stejného profilu
-Meilenstein mit Foto	Milník s fotkou
-Meilensteine und alle Einträge mit Foto. Die Bilder bleiben auf diesem Handy und sind nicht in der normalen Sicherung enthalten.	Milníky a všechny záznamy s fotkou. Obrázky zůstávají v tomto telefonu a nejsou v běžné záloze.
 Meilensteine: {0}.	Milníky: {0}.
 Meine Musik	Moje hudba
 Menge in ml	Množství v ml
@@ -1815,3 +1811,139 @@ Räume Medikamente hoch oder abschließbar weg, auch die aus der Handtasche und 
 Knopfzellen und Kleinteile	Knoflíkové baterie a drobné díly
 Was in den Mund passt, landet im Mund. Hat ein Kind eine Knopfzelle verschluckt, ruf sofort die 112.	Co se vejde do pusy, skončí v puse. Když dítě spolkne knoflíkovou baterii, hned volej 112.
 Schütteln ist für Babys lebensgefährlich. Wird das Schreien zu viel, lege das Baby sicher ins Bett, atme durch und ruf die Eltern an.	Třesení je pro miminka životu nebezpečné. Když je pláče moc, polož miminko bezpečně do postýlky, nadechni se a zavolej rodičům.
+In {0} Tagen um {1} Uhr	Za {0} dní v {1}
+{0}, {1} Uhr	{0}, {1}
+Erinnern vorher, auch mehrmals	Připomenout předem, i vícekrát
+Mehr als {0} Erinnerungen gehen nicht.	Víc než {0} připomenutí nelze nastavit.
+Eigene Zeit	Vlastní čas
+Keine Erinnerung gewählt.	Není vybráno žádné připomenutí.
+Wie lange vorher?	Jak dlouho předem?
+Bitte trage eine Zahl ein, höchstens 60 Tage.	Zadej číslo, nejvýše 60 dní.
+Tipp {0} von {1}	Tip {0} z {1}
+Minuten	Minuty
+Stunden	Hodiny
+Tage	Dny
+Anzahl	Počet
+{0} Std	{0} h
+Schon in der Kita	Už ve školce
+Termine und Sachen	Termíny a věci
+Enthält Namen und Telefonnummern. Gib es nur an Menschen, denen du vertraust.	Obsahuje jména a telefonní čísla. Dej to jen lidem, kterým důvěřuješ.
+Eine kleine Geschichte zum Vorlesen	Malá pohádka k předčítání
+Es war einmal ein kleiner Zwerg, der gerade erst auf die Welt gekommen war. Er hatte winzige Füße, eine Zipfelmütze und eine erstaunlich laute Stimme.	Byl jednou jeden malý skřítek, který se právě narodil. Měl maličké nožičky, špičatou čepičku a překvapivě silný hlas.
+Sein Papa war noch ganz neu im Papasein. Wann wird der Zwerg müde? Wann hat er Hunger? Und wo ist schon wieder die zweite Socke?	Jeho táta byl v tom být tátou ještě úplný nováček. Kdy bude skřítek unavený? Kdy bude mít hlad? A kde je zase druhá ponožka?
+Also holte sich der Papa Helfer auf sein Handy. Einer zählte den Schlaf, einer die Fläschchen, einer die Windeln. Bald war das Handy voller als jede Windel. Trotzdem fehlte immer etwas, und die Helfer hielten die Hand auf und riefen: „Erst bezahlen!“	A tak si táta pořídil do telefonu pomocníky. Jeden počítal spánek, druhý lahvičky, třetí plenky. Brzy byl telefon plnější než kterákoli plenka. Přesto pořád něco chybělo a pomocníci natahovali ruce a volali: „Nejdřív zaplatit!“
+Da hatte der Papa die Nase voll. Zum Glück kannte er sich mit Computern aus. Immer wenn der kleine Zwerg schlief, baute er an einem eigenen Helfer, an einem für alles.	Tu toho měl táta dost. Naštěstí se vyznal v počítačích. Vždycky když malý skřítek spal, stavěl vlastního pomocníka, jednoho na všechno.
+Er nannte ihn Zwergentakt, denn jeder kleine Zwerg hat seinen eigenen Takt.	Pojmenoval ho Zwergentakt, „skřítčí rytmus“, protože každý malý skřítek má svůj vlastní rytmus.
+„Und was kostet er?“, fragten die anderen Eltern und gähnten. „Nichts“, sagte der Papa. „Ihr bezahlt doch schon mit eurem Schlaf.“	„A co stojí?“ ptali se ostatní rodiče a zívali. „Nic,“ řekl táta. „Vždyť už platíte svým spánkem.“
+Und wenn sie nicht eingeschlafen sind, dann schaukeln sie noch heute. Gute Nacht, kleiner Zwerg!	A jestli neusnuli, houpají dodnes. Dobrou noc, malý skřítku!
+Und wie war es wirklich?	A jak to bylo doopravdy?
+Fotos und Dokumente	Fotky a dokumenty
+Das Bild liegt auf einem anderen Handy.	Obrázek je v jiném telefonu.
+Foto oder Dokument hinzufügen	Přidat fotku nebo dokument
+Zum Beispiel Elternbriefe, Speiseplan oder Vertrag. Die Bilder bleiben auf diesem Handy und fehlen in der normalen Sicherung. Im Album lassen sie sich als ZIP sichern.	Například dopisy rodičům, jídelníček nebo smlouva. Obrázky zůstávají v tomto telefonu a v běžné záloze chybí. V albu je lze uložit jako ZIP.
+Was ist das? Zum Beispiel Elternbrief	Co to je? Například dopis rodičům
+Dokument	Dokument
+1. Lebensjahr	1. rok života
+12 Monate	12 měsíců
+A4	A4
+Alle Ereignisse	Všechny události
+Alle Ereignisse zeigen ({0})	Všechny události ({0})
+Alltag	Všední dny
+An diesem Tag ist nichts geplant.	Na tento den není nic naplánováno.
+Aufgenommen: {0}	Pořízeno: {0}
+Aus dem Tagebuch	Z deníku
+Beim Vorlesen	Při čtení
+Bilder je Seite	Obrázků na stránku
+Bildunterschrift (optional)	Popisek (nepovinné)
+Bitte gib dem Hobby einen Namen.	Zadej název koníčku.
+Brei überall	Kaše úplně všude
+Das Buch entsteht: {0} Prozent	Kniha se vytváří: {0} procent
+Das Buch ließ sich nicht speichern. Vielleicht ist der Speicher voll.	Knihu se nepodařilo uložit. Možná je plné úložiště.
+Das Buch von {0}	Kniha: {0}
+Das Faltheft liegt auf A4-Bögen: beidseitig drucken, über die kurze Kante wenden, falten und in der Mitte heften.	Sešit je rozložený na listech A4: tiskni oboustranně, otáčej podle kratší strany, přelož a uprostřed sešij.
+Das Lieblingsspielzeug	Nejoblíbenější hračka
+Das erste selbst gemalte Bild	První vlastní obrázek
+Das hast du gesagt	Co jsi říkal(a)
+Der Kuchen und das Chaos danach	Dort a zmatek po něm
+Die Geschichte dazu (optional)	Příběh k obrázku (nepovinné)
+Die Hände der ganzen Familie	Ruce celé rodiny
+Die Termine dieses Hobbys werden mit gelöscht.	Smažou se i termíny tohoto koníčku.
+Dieselbe Pose wie Mama oder Papa früher	Stejná póza jako kdysi máma nebo táta
+Dieses Hobby gibt es schon.	Tento koníček už existuje.
+Drei Generationen auf einem Bild	Tři generace na jednom obrázku
+Einpacken: {0}	Zabalit: {0}
+Ereignis	Událost
+Ereignis auswählen	Vybrat událost
+Ereignis, zum Beispiel Geburtstag	Událost, například narozeniny
+Erste Male	Poprvé
+Erste Male, Größe und Gewicht, Sprüche	Poprvé, výška a váha, hlášky
+Erstellen	Vytvořit
+Euer Fotobuch ist fertig	Vaše fotokniha je hotová
+Eure Fotos mit Ereignis und Geschichte, dazu Meilensteine und Fotos aus dem Tagebuch. Die Bilder bleiben auf diesem Handy und sind nicht in der normalen Sicherung enthalten.	Vaše fotky s událostí a příběhem, k tomu milníky a fotky z deníku. Obrázky zůstávají v tomto telefonu a nejsou v běžné záloze.
+Faltheft	Sešit
+Familienfest	Rodinná oslava
+Format	Formát
+Foto-Ideen	Nápady na fotky
+Fotobuch als PDF	Fotokniha jako PDF
+Fotobuch gespeichert	Fotokniha uložena
+Fotos aus dem Tagebuch	Fotky z deníku
+Fotos hinzufügen	Přidat fotky
+Fotos mit Ereignissen, auch als Fotobuch zum Drucken	Fotky s událostmi, i jako fotokniha k tisku
+Fußabdruck im Sand	Otisk nohy v písku
+Fußball	Fotbal
+Ganze Seite	Celá stránka
+Geburt	Narození
+Heute um {0} Uhr: {1}	Dnes v {0}: {1}
+Hobby	Koníček
+Hobbys	Koníčky
+In diesem Zeitraum gibt es noch nichts für das Buch.	V tomto období zatím není nic do knihy.
+Jeden Monat neben demselben Kuscheltier	Každý měsíc vedle stejného plyšáka
+Kalender, Erinnerungen und was ihr dafür braucht	Kalendář, připomínky a co k tomu potřebujete
+Kapitel	Kapitoly
+Kein Termin geplant	Žádný termín
+Kleine Hand in großer Hand	Malá ruka ve velké
+LLLL yyyy	LLLL yyyy
+Liste ändern	Upravit seznam
+Mehr zeigen	Zobrazit další
+Mit Oma und Opa	S babičkou a dědou
+Mit hinein	Zahrnout
+Monatsbild	Měsíční fotka
+Morgen um {0} Uhr: {1}	Zítra v {0}: {1}
+Nach Ereignis	Podle událostí
+Nach Monat	Podle měsíců
+Name, zum Beispiel Turnen	Název, například cvičení
+Normal im Buch	V knize běžně
+Nächster Monat	Další měsíc
+Nächstes Mal: {0}	Příště: {0}
+Ohne Ereignis	Bez události
+Ort oder Notiz (optional)	Místo nebo poznámka (nepovinné)
+Ort, Telefon oder Notiz (optional)	Místo, telefon nebo poznámka (nepovinné)
+Platz für Grüße	Místo pro vzkazy
+Quadrat	Čtverec
+Schwimmen	Plavání
+Seite für Grüße von Hand	Stránka pro ručně psané vzkazy
+So bist du gewachsen	Tak jsi rostl(a)
+Sportschuhe\nTrinkflasche\nHandtuch	Sportovní boty\nLáhev na pití\nRučník
+Tanzen	Tanec
+Termin an diesem Tag	Termín v tento den
+Termine aller Hobbys im Kalender und je Hobby eine Liste, was gebraucht wird.	Termíny všech koníčků v kalendáři a ke každému seznam potřebných věcí.
+Tippe, um einen Termin einzutragen.	Klepnutím přidáš termín.
+Titel	Název
+Turnen	Cvičení
+Unser Fotobuch	Naše fotokniha
+Unser Zuhause von außen	Náš domov zvenku
+Urlaub	Dovolená
+Voriger Monat	Předchozí měsíc
+Was gebraucht wird, je Zeile eine Sache	Co je potřeba, jedna věc na řádek
+Was soll zu sehen sein?	Co se má zobrazit?
+Was wird gebraucht?	Co je potřeba?
+Weglassen	Vynechat
+Welches Hobby?	Který koníček?
+Widmung auf der ersten Seite (optional)	Věnování na první stránce (nepovinné)
+Zeitraum	Období
+Zum Ausfüllen mit der Hand, oder für einen Handabdruck.	K vyplnění rukou nebo na otisk dlaně.
+mit Termin	s termínem
+{0} Fotos ließen sich nicht lesen.	Nepodařilo se přečíst fotky: {0}.
+{0} Fotos werden eingelesen	Načítají se fotky: {0}
+{0} Seiten, {1} MB	Stránek: {0}, {1} MB
+{0} neue Fotos	Nové fotky: {0}

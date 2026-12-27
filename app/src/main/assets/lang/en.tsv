@@ -257,7 +257,6 @@ Was in den letzten Stunden war, für den anderen Elternteil	What happened in the
 Babysitter-Ansicht	Babysitter view
 Schlafplan, Nummern und Hinweise auf einer Seite	Sleep plan, numbers and notes on one page
 Album	Album
-Meilensteine und Fotos	Milestones and photos
 Wochenrückblick	Weekly review
 Eure Woche in wenigen Sätzen, auch als Nachricht am Sonntag	Your week in a few sentences, also as a message on Sunday
 Organisatorisches	Organising
@@ -378,7 +377,6 @@ Kita	Nursery
 Liegt im empfohlenen Zeitraum.	Within the recommended period.
 Liegt außerhalb der Toleranz. Kläre das vorher mit der Praxis.	Outside the tolerance. Check with your doctor first.
 Heute	Today
-Erinnern vorher	Remind before
 Benachrichtigung	Notification
 Wecker	Alarm
 Findet statt	Going ahead
@@ -918,8 +916,6 @@ Marke oder Größe (optional)	Brand or size (optional)
 Maßnahmen	Measures
 Mehr als die empfohlenen 	More than the recommended 
 Mehrere Eltern tragen in dasselbe Profil ein	Several parents record in the same profile
-Meilenstein mit Foto	Milestone with photo
-Meilensteine und alle Einträge mit Foto. Die Bilder bleiben auf diesem Handy und sind nicht in der normalen Sicherung enthalten.	Milestones and all entries with a photo. The pictures stay on this phone and are not included in the normal backup.
 Meilensteine: {0}.	Milestones: {0}.
 Meine Musik	My music
 Menge in ml	Amount in ml
@@ -1815,3 +1811,139 @@ Räume Medikamente hoch oder abschließbar weg, auch die aus der Handtasche und 
 Knopfzellen und Kleinteile	Button cells and small parts
 Was in den Mund passt, landet im Mund. Hat ein Kind eine Knopfzelle verschluckt, ruf sofort die 112.	Whatever fits in the mouth ends up in the mouth. If a child has swallowed a button cell, call 112 at once.
 Schütteln ist für Babys lebensgefährlich. Wird das Schreien zu viel, lege das Baby sicher ins Bett, atme durch und ruf die Eltern an.	Shaking is life-threatening for babies. If the crying gets too much, lay the baby safely in bed, take a breath and call the parents.
+In {0} Tagen um {1} Uhr	In {0} days at {1}
+{0}, {1} Uhr	{0}, {1}
+Erinnern vorher, auch mehrmals	Remind before, more than once if you like
+Mehr als {0} Erinnerungen gehen nicht.	No more than {0} reminders are possible.
+Eigene Zeit	Your own time
+Keine Erinnerung gewählt.	No reminder selected.
+Wie lange vorher?	How long before?
+Bitte trage eine Zahl ein, höchstens 60 Tage.	Please enter a number, 60 days at most.
+Tipp {0} von {1}	Tip {0} of {1}
+Minuten	Minutes
+Stunden	Hours
+Tage	Days
+Anzahl	Number
+{0} Std	{0} h
+Schon in der Kita	Already at daycare
+Termine und Sachen	Dates and things
+Enthält Namen und Telefonnummern. Gib es nur an Menschen, denen du vertraust.	Contains names and phone numbers. Only give it to people you trust.
+Eine kleine Geschichte zum Vorlesen	A little story to read aloud
+Es war einmal ein kleiner Zwerg, der gerade erst auf die Welt gekommen war. Er hatte winzige Füße, eine Zipfelmütze und eine erstaunlich laute Stimme.	Once upon a time there was a little gnome who had only just been born. He had tiny feet, a pointed hat and a surprisingly loud voice.
+Sein Papa war noch ganz neu im Papasein. Wann wird der Zwerg müde? Wann hat er Hunger? Und wo ist schon wieder die zweite Socke?	His dad was still quite new to being a dad. When will the gnome get tired? When will he be hungry? And where has the other sock gone again?
+Also holte sich der Papa Helfer auf sein Handy. Einer zählte den Schlaf, einer die Fläschchen, einer die Windeln. Bald war das Handy voller als jede Windel. Trotzdem fehlte immer etwas, und die Helfer hielten die Hand auf und riefen: „Erst bezahlen!“	So dad put helpers on his phone. One counted the sleep, one the bottles, one the nappies. Soon the phone was fuller than any nappy. Still something was always missing, and the helpers held out their hands and called: “Pay first!”
+Da hatte der Papa die Nase voll. Zum Glück kannte er sich mit Computern aus. Immer wenn der kleine Zwerg schlief, baute er an einem eigenen Helfer, an einem für alles.	Then dad had had enough. Luckily he knew a thing or two about computers. Whenever the little gnome slept, he worked on a helper of his own, one for everything.
+Er nannte ihn Zwergentakt, denn jeder kleine Zwerg hat seinen eigenen Takt.	He called it Zwergentakt, “gnome rhythm”, because every little gnome has a rhythm of his own.
+„Und was kostet er?“, fragten die anderen Eltern und gähnten. „Nichts“, sagte der Papa. „Ihr bezahlt doch schon mit eurem Schlaf.“	“And what does it cost?” asked the other parents, yawning. “Nothing,” said dad. “You are already paying with your sleep.”
+Und wenn sie nicht eingeschlafen sind, dann schaukeln sie noch heute. Gute Nacht, kleiner Zwerg!	And if they have not fallen asleep, they are still rocking today. Good night, little gnome!
+Und wie war es wirklich?	And what really happened?
+Fotos und Dokumente	Photos and documents
+Das Bild liegt auf einem anderen Handy.	The picture is on another phone.
+Foto oder Dokument hinzufügen	Add photo or document
+Zum Beispiel Elternbriefe, Speiseplan oder Vertrag. Die Bilder bleiben auf diesem Handy und fehlen in der normalen Sicherung. Im Album lassen sie sich als ZIP sichern.	For example letters to parents, the menu or the contract. The pictures stay on this phone and are not in the normal backup. You can save them as a ZIP in the album.
+Was ist das? Zum Beispiel Elternbrief	What is it? For example a letter to parents
+Dokument	Document
+1. Lebensjahr	First year
+12 Monate	12 months
+A4	A4
+Alle Ereignisse	All events
+Alle Ereignisse zeigen ({0})	Showing all events ({0})
+Alltag	Everyday life
+An diesem Tag ist nichts geplant.	Nothing planned on this day.
+Aufgenommen: {0}	Taken: {0}
+Aus dem Tagebuch	From the diary
+Beim Vorlesen	Story time
+Bilder je Seite	Pictures per page
+Bildunterschrift (optional)	Caption (optional)
+Bitte gib dem Hobby einen Namen.	Please give the hobby a name.
+Brei überall	Purée everywhere
+Das Buch entsteht: {0} Prozent	Making the book: {0} percent
+Das Buch ließ sich nicht speichern. Vielleicht ist der Speicher voll.	The book could not be saved. The storage may be full.
+Das Buch von {0}	The book of {0}
+Das Faltheft liegt auf A4-Bögen: beidseitig drucken, über die kurze Kante wenden, falten und in der Mitte heften.	The booklet is laid out on A4 sheets: print on both sides, flip on the short edge, fold and staple in the middle.
+Das Lieblingsspielzeug	The favourite toy
+Das erste selbst gemalte Bild	The first drawing
+Das hast du gesagt	Things you said
+Der Kuchen und das Chaos danach	The cake and the chaos after
+Die Geschichte dazu (optional)	The story behind it (optional)
+Die Hände der ganzen Familie	The whole family's hands
+Die Termine dieses Hobbys werden mit gelöscht.	The dates of this hobby will be deleted too.
+Dieselbe Pose wie Mama oder Papa früher	The same pose as mum or dad back then
+Dieses Hobby gibt es schon.	This hobby already exists.
+Drei Generationen auf einem Bild	Three generations in one picture
+Einpacken: {0}	Pack: {0}
+Ereignis	Event
+Ereignis auswählen	Choose an event
+Ereignis, zum Beispiel Geburtstag	Event, for example birthday
+Erste Male	First times
+Erste Male, Größe und Gewicht, Sprüche	First times, height and weight, sayings
+Erstellen	Create
+Euer Fotobuch ist fertig	Your photo book is ready
+Eure Fotos mit Ereignis und Geschichte, dazu Meilensteine und Fotos aus dem Tagebuch. Die Bilder bleiben auf diesem Handy und sind nicht in der normalen Sicherung enthalten.	Your photos with event and story, plus milestones and photos from the diary. The pictures stay on this phone and are not part of the normal backup.
+Faltheft	Booklet
+Familienfest	Family party
+Format	Format
+Foto-Ideen	Photo ideas
+Fotobuch als PDF	Photo book as PDF
+Fotobuch gespeichert	Photo book saved
+Fotos aus dem Tagebuch	Photos from the diary
+Fotos hinzufügen	Add photos
+Fotos mit Ereignissen, auch als Fotobuch zum Drucken	Photos with events, also as a photo book to print
+Fußabdruck im Sand	Footprint in the sand
+Fußball	Football
+Ganze Seite	Full page
+Geburt	Birth
+Heute um {0} Uhr: {1}	Today at {0}: {1}
+Hobby	Hobby
+Hobbys	Hobbies
+In diesem Zeitraum gibt es noch nichts für das Buch.	There is nothing for the book in this period yet.
+Jeden Monat neben demselben Kuscheltier	Next to the same soft toy every month
+Kalender, Erinnerungen und was ihr dafür braucht	Calendar, reminders and what you need
+Kapitel	Chapters
+Kein Termin geplant	No date planned
+Kleine Hand in großer Hand	Little hand in big hand
+LLLL yyyy	LLLL yyyy
+Liste ändern	Change list
+Mehr zeigen	Show more
+Mit Oma und Opa	With grandma and grandpa
+Mit hinein	Include
+Monatsbild	Monthly picture
+Morgen um {0} Uhr: {1}	Tomorrow at {0}: {1}
+Nach Ereignis	By event
+Nach Monat	By month
+Name, zum Beispiel Turnen	Name, for example gymnastics
+Normal im Buch	Normal in the book
+Nächster Monat	Next month
+Nächstes Mal: {0}	Next time: {0}
+Ohne Ereignis	No event
+Ort oder Notiz (optional)	Place or note (optional)
+Ort, Telefon oder Notiz (optional)	Place, phone or note (optional)
+Platz für Grüße	Room for greetings
+Quadrat	Square
+Schwimmen	Swimming
+Seite für Grüße von Hand	Page for handwritten greetings
+So bist du gewachsen	How you grew
+Sportschuhe\nTrinkflasche\nHandtuch	Trainers\nWater bottle\nTowel
+Tanzen	Dancing
+Termin an diesem Tag	Date on this day
+Termine aller Hobbys im Kalender und je Hobby eine Liste, was gebraucht wird.	Dates of all hobbies in a calendar, and a list for each hobby of what you need.
+Tippe, um einen Termin einzutragen.	Tap to add a date.
+Titel	Title
+Turnen	Gymnastics
+Unser Fotobuch	Our photo book
+Unser Zuhause von außen	Our home from outside
+Urlaub	Holiday
+Voriger Monat	Previous month
+Was gebraucht wird, je Zeile eine Sache	What is needed, one thing per line
+Was soll zu sehen sein?	What should be shown?
+Was wird gebraucht?	What is needed?
+Weglassen	Leave out
+Welches Hobby?	Which hobby?
+Widmung auf der ersten Seite (optional)	Dedication on the first page (optional)
+Zeitraum	Period
+Zum Ausfüllen mit der Hand, oder für einen Handabdruck.	To fill in by hand, or for a handprint.
+mit Termin	with a date
+{0} Fotos ließen sich nicht lesen.	{0} photos could not be read.
+{0} Fotos werden eingelesen	Reading {0} photos
+{0} Seiten, {1} MB	{0} pages, {1} MB
+{0} neue Fotos	{0} new photos

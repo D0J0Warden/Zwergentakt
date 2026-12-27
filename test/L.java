@@ -27,13 +27,13 @@ public class L {
     public static void main(String[] a) throws Exception {
         Path root = Paths.get(a.length > 0 ? a[0] : System.getProperty("user.home") + "/sz");
         Set<String> used = new TreeSet<>();
-        Pattern call = Pattern.compile("T\\.(?:t|date)\\(\"((?:[^\"\\\\]|\\\\.)*)\"");
+        Pattern call = Pattern.compile("(?:T\\.(?:t|date)\\(|Ui\\.icon\\(a, [\\w.]+, )\"((?:[^\"\\\\]|\\\\.)*)\"");
         for (Path p : Files.walk(root.resolve("app/src/main/java")).filter(f -> f.toString().endsWith(".java")).collect(Collectors.toList())) {
             Matcher m = call.matcher(new String(Files.readAllBytes(p), "UTF-8"));
             while (m.find()) used.add(m.group(1).replace("\\\"", "\"").replace("\\n", "\n"));
             // Namen und Beschreibungen von Zeilen übersetzt erst die Zeile selbst.
             String text = new String(Files.readAllBytes(p), "UTF-8");
-            if (p.endsWith("MorePage.java") || p.endsWith("TodayPage.java") || p.endsWith("LifePage.java") || p.endsWith("ParentLock.java")) {
+            if (p.endsWith("MorePage.java") || p.endsWith("TodayPage.java") || p.endsWith("LifePage.java") || p.endsWith("ParentLock.java") || p.endsWith("HobbyPage.java")) {
                 m = Pattern.compile("(?:entry|Group|page|Entry|head|plain)\\((?:page, )?((?:\"[^\"]*\"(?:, )?)+)|String\\[\\](?: \\w+ =)? \\{([^}]*)\\}").matcher(text);
                 while (m.find()) {
                     Matcher q = Pattern.compile("\"([^\"]*)\"").matcher(m.group(1) != null ? m.group(1) : m.group(2));
@@ -45,8 +45,10 @@ public class L {
                 }
             }
         }
-        for (String[] s : new String[][] {Event.NAMES, Event.SYMPTOMS, Event.MEASURES, Stock.KINDS, Stock.PLACES, Synth.NAMES, Alarm.LEAD_NAMES, Alarm.REPEATS, Mood.NAMES})
+        for (String[] s : new String[][] {Event.NAMES, Event.SYMPTOMS, Event.MEASURES, Stock.KINDS, Stock.PLACES, Synth.NAMES, Alarm.REPEATS, Mood.NAMES})
             for (String x : s) if (!x.isEmpty()) used.add(x);
+        Collections.addAll(used, Album.EVENTS);
+        for (String[] s : Album.IDEAS) used.add(s[0]);
         for (int early : new int[] {0, 60}) {
             SleepMath.Settings s = new SleepMath.Settings();
             for (int month : new int[] {1, 6}) {

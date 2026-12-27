@@ -257,7 +257,6 @@ Was in den letzten Stunden war, für den anderen Elternteil	Ce qui s’est pass�
 Babysitter-Ansicht	Vue baby-sitter
 Schlafplan, Nummern und Hinweise auf einer Seite	Plan de sommeil, numéros et remarques sur une page
 Album	Album
-Meilensteine und Fotos	Étapes et photos
 Wochenrückblick	Bilan de la semaine
 Eure Woche in wenigen Sätzen, auch als Nachricht am Sonntag	Votre semaine en quelques phrases, aussi en notification le dimanche
 Organisatorisches	Organisation
@@ -378,7 +377,6 @@ Kita	Crèche
 Liegt im empfohlenen Zeitraum.	Dans la période recommandée.
 Liegt außerhalb der Toleranz. Kläre das vorher mit der Praxis.	Hors tolérance. Vois cela d’abord avec le cabinet.
 Heute	Aujourd’hui
-Erinnern vorher	Rappeler avant
 Benachrichtigung	Notification
 Wecker	Alarme
 Findet statt	Maintenu
@@ -918,8 +916,6 @@ Marke oder Größe (optional)	Marque ou taille (facultatif)
 Maßnahmen	Mesures
 Mehr als die empfohlenen 	Plus que les 
 Mehrere Eltern tragen in dasselbe Profil ein	Plusieurs parents notent dans le même profil
-Meilenstein mit Foto	Étape avec photo
-Meilensteine und alle Einträge mit Foto. Die Bilder bleiben auf diesem Handy und sind nicht in der normalen Sicherung enthalten.	Étapes et toutes les entrées avec photo. Les images restent sur ce téléphone et ne sont pas dans la sauvegarde normale.
 Meilensteine: {0}.	Étapes : {0}.
 Meine Musik	Ma musique
 Menge in ml	Quantité en ml
@@ -1815,3 +1811,139 @@ Räume Medikamente hoch oder abschließbar weg, auch die aus der Handtasche und 
 Knopfzellen und Kleinteile	Piles bouton et petites pièces
 Was in den Mund passt, landet im Mund. Hat ein Kind eine Knopfzelle verschluckt, ruf sofort die 112.	Ce qui entre dans la bouche finit dans la bouche. Si un enfant a avalé une pile bouton, appelle tout de suite le 112.
 Schütteln ist für Babys lebensgefährlich. Wird das Schreien zu viel, lege das Baby sicher ins Bett, atme durch und ruf die Eltern an.	Secouer un bébé peut le tuer. Si les pleurs deviennent trop difficiles, couche-le en sécurité dans son lit, respire et appelle les parents.
+In {0} Tagen um {1} Uhr	Dans {0} jours à {1}
+{0}, {1} Uhr	{0}, {1}
+Erinnern vorher, auch mehrmals	Rappeler avant, même plusieurs fois
+Mehr als {0} Erinnerungen gehen nicht.	Pas plus de {0} rappels possibles.
+Eigene Zeit	Autre délai
+Keine Erinnerung gewählt.	Aucun rappel choisi.
+Wie lange vorher?	Combien de temps avant ?
+Bitte trage eine Zahl ein, höchstens 60 Tage.	Saisis un nombre, 60 jours au maximum.
+Tipp {0} von {1}	Conseil {0} sur {1}
+Minuten	Minutes
+Stunden	Heures
+Tage	Jours
+Anzahl	Nombre
+{0} Std	{0} h
+Schon in der Kita	Déjà à la crèche
+Termine und Sachen	Dates et affaires
+Enthält Namen und Telefonnummern. Gib es nur an Menschen, denen du vertraust.	Contient des noms et des numéros de téléphone. Ne le donne qu’à des personnes de confiance.
+Eine kleine Geschichte zum Vorlesen	Une petite histoire à lire à voix haute
+Es war einmal ein kleiner Zwerg, der gerade erst auf die Welt gekommen war. Er hatte winzige Füße, eine Zipfelmütze und eine erstaunlich laute Stimme.	Il était une fois un petit lutin qui venait tout juste de naître. Il avait des pieds minuscules, un bonnet pointu et une voix étonnamment forte.
+Sein Papa war noch ganz neu im Papasein. Wann wird der Zwerg müde? Wann hat er Hunger? Und wo ist schon wieder die zweite Socke?	Son papa débutait encore dans le métier de papa. Quand le lutin sera-t-il fatigué ? Quand aura-t-il faim ? Et où est encore passée la deuxième chaussette ?
+Also holte sich der Papa Helfer auf sein Handy. Einer zählte den Schlaf, einer die Fläschchen, einer die Windeln. Bald war das Handy voller als jede Windel. Trotzdem fehlte immer etwas, und die Helfer hielten die Hand auf und riefen: „Erst bezahlen!“	Alors le papa installa des assistants sur son téléphone. L’un comptait le sommeil, l’autre les biberons, un autre les couches. Bientôt, le téléphone fut plus plein que n’importe quelle couche. Pourtant, il manquait toujours quelque chose, et les assistants tendaient la main en criant : « Il faut d’abord payer ! »
+Da hatte der Papa die Nase voll. Zum Glück kannte er sich mit Computern aus. Immer wenn der kleine Zwerg schlief, baute er an einem eigenen Helfer, an einem für alles.	Alors le papa en eut assez. Heureusement, il s’y connaissait en ordinateurs. Chaque fois que le petit lutin dormait, il construisait son propre assistant, un seul pour tout.
+Er nannte ihn Zwergentakt, denn jeder kleine Zwerg hat seinen eigenen Takt.	Il l’appela Zwergentakt, « le rythme des lutins », car chaque petit lutin a son propre rythme.
+„Und was kostet er?“, fragten die anderen Eltern und gähnten. „Nichts“, sagte der Papa. „Ihr bezahlt doch schon mit eurem Schlaf.“	« Et combien coûte-t-il ? » demandèrent les autres parents en bâillant. « Rien », dit le papa. « Vous payez déjà avec votre sommeil. »
+Und wenn sie nicht eingeschlafen sind, dann schaukeln sie noch heute. Gute Nacht, kleiner Zwerg!	Et s’ils ne se sont pas endormis, ils bercent encore aujourd’hui. Bonne nuit, petit lutin !
+Und wie war es wirklich?	Et en vrai ?
+Fotos und Dokumente	Photos et documents
+Das Bild liegt auf einem anderen Handy.	L’image se trouve sur un autre téléphone.
+Foto oder Dokument hinzufügen	Ajouter une photo ou un document
+Zum Beispiel Elternbriefe, Speiseplan oder Vertrag. Die Bilder bleiben auf diesem Handy und fehlen in der normalen Sicherung. Im Album lassen sie sich als ZIP sichern.	Par exemple lettres aux parents, menu ou contrat. Les images restent sur ce téléphone et ne sont pas dans la sauvegarde normale. Dans l’album, tu peux les enregistrer en ZIP.
+Was ist das? Zum Beispiel Elternbrief	Qu’est-ce que c’est ? Par exemple une lettre aux parents
+Dokument	Document
+1. Lebensjahr	1re année
+12 Monate	12 mois
+A4	A4
+Alle Ereignisse	Tous les événements
+Alle Ereignisse zeigen ({0})	Tous les événements ({0})
+Alltag	Quotidien
+An diesem Tag ist nichts geplant.	Rien de prévu ce jour-là.
+Aufgenommen: {0}	Prise le : {0}
+Aus dem Tagebuch	Tiré du journal
+Beim Vorlesen	L'heure de l'histoire
+Bilder je Seite	Photos par page
+Bildunterschrift (optional)	Légende (facultatif)
+Bitte gib dem Hobby einen Namen.	Donne un nom à ce loisir.
+Brei überall	De la purée partout
+Das Buch entsteht: {0} Prozent	Création du livre : {0} pour cent
+Das Buch ließ sich nicht speichern. Vielleicht ist der Speicher voll.	Le livre n'a pas pu être enregistré. La mémoire est peut-être pleine.
+Das Buch von {0}	Le livre de {0}
+Das Faltheft liegt auf A4-Bögen: beidseitig drucken, über die kurze Kante wenden, falten und in der Mitte heften.	Le livret est disposé sur des feuilles A4 : imprime recto verso, retourne sur le petit côté, plie et agrafe au milieu.
+Das Lieblingsspielzeug	Le jouet préféré
+Das erste selbst gemalte Bild	Le premier dessin
+Das hast du gesagt	Ce que tu as dit
+Der Kuchen und das Chaos danach	Le gâteau et le chaos d'après
+Die Geschichte dazu (optional)	L'histoire qui va avec (facultatif)
+Die Hände der ganzen Familie	Les mains de toute la famille
+Die Termine dieses Hobbys werden mit gelöscht.	Les rendez-vous de ce loisir seront aussi supprimés.
+Dieselbe Pose wie Mama oder Papa früher	La même pose que maman ou papa autrefois
+Dieses Hobby gibt es schon.	Ce loisir existe déjà.
+Drei Generationen auf einem Bild	Trois générations sur une photo
+Einpacken: {0}	À emporter : {0}
+Ereignis	Événement
+Ereignis auswählen	Choisir un événement
+Ereignis, zum Beispiel Geburtstag	Événement, par exemple anniversaire
+Erste Male	Premières fois
+Erste Male, Größe und Gewicht, Sprüche	Premières fois, taille et poids, petites phrases
+Erstellen	Créer
+Euer Fotobuch ist fertig	Votre livre photo est prêt
+Eure Fotos mit Ereignis und Geschichte, dazu Meilensteine und Fotos aus dem Tagebuch. Die Bilder bleiben auf diesem Handy und sind nicht in der normalen Sicherung enthalten.	Vos photos avec événement et histoire, plus les étapes et les photos du journal. Les images restent sur ce téléphone et ne font pas partie de la sauvegarde normale.
+Faltheft	Livret
+Familienfest	Fête de famille
+Format	Format
+Foto-Ideen	Idées de photos
+Fotobuch als PDF	Livre photo en PDF
+Fotobuch gespeichert	Livre photo enregistré
+Fotos aus dem Tagebuch	Photos du journal
+Fotos hinzufügen	Ajouter des photos
+Fotos mit Ereignissen, auch als Fotobuch zum Drucken	Photos avec événements, aussi en livre photo à imprimer
+Fußabdruck im Sand	Une empreinte de pied dans le sable
+Fußball	Football
+Ganze Seite	Page entière
+Geburt	Naissance
+Heute um {0} Uhr: {1}	Aujourd'hui à {0} : {1}
+Hobby	Loisir
+Hobbys	Loisirs
+In diesem Zeitraum gibt es noch nichts für das Buch.	Il n'y a encore rien pour le livre sur cette période.
+Jeden Monat neben demselben Kuscheltier	Chaque mois à côté du même doudou
+Kalender, Erinnerungen und was ihr dafür braucht	Calendrier, rappels et ce qu'il vous faut
+Kapitel	Chapitres
+Kein Termin geplant	Aucun rendez-vous prévu
+Kleine Hand in großer Hand	Petite main dans une grande
+LLLL yyyy	LLLL yyyy
+Liste ändern	Modifier la liste
+Mehr zeigen	Afficher plus
+Mit Oma und Opa	Avec mamie et papi
+Mit hinein	Inclure
+Monatsbild	Photo du mois
+Morgen um {0} Uhr: {1}	Demain à {0} : {1}
+Nach Ereignis	Par événement
+Nach Monat	Par mois
+Name, zum Beispiel Turnen	Nom, par exemple gymnastique
+Normal im Buch	Normale dans le livre
+Nächster Monat	Mois suivant
+Nächstes Mal: {0}	Prochaine fois : {0}
+Ohne Ereignis	Sans événement
+Ort oder Notiz (optional)	Lieu ou note (facultatif)
+Ort, Telefon oder Notiz (optional)	Lieu, téléphone ou note (facultatif)
+Platz für Grüße	Place aux petits mots
+Quadrat	Carré
+Schwimmen	Natation
+Seite für Grüße von Hand	Page pour les mots à la main
+So bist du gewachsen	Comme tu as grandi
+Sportschuhe\nTrinkflasche\nHandtuch	Baskets\nGourde\nServiette
+Tanzen	Danse
+Termin an diesem Tag	Rendez-vous ce jour-là
+Termine aller Hobbys im Kalender und je Hobby eine Liste, was gebraucht wird.	Les rendez-vous de tous les loisirs dans un calendrier et, pour chacun, la liste de ce qu'il faut.
+Tippe, um einen Termin einzutragen.	Touche pour ajouter un rendez-vous.
+Titel	Titre
+Turnen	Gymnastique
+Unser Fotobuch	Notre livre photo
+Unser Zuhause von außen	Notre maison vue de l'extérieur
+Urlaub	Vacances
+Voriger Monat	Mois précédent
+Was gebraucht wird, je Zeile eine Sache	Ce qu'il faut, une chose par ligne
+Was soll zu sehen sein?	Que faut-il afficher ?
+Was wird gebraucht?	De quoi a-t-on besoin ?
+Weglassen	Laisser de côté
+Welches Hobby?	Quel loisir ?
+Widmung auf der ersten Seite (optional)	Dédicace en première page (facultatif)
+Zeitraum	Période
+Zum Ausfüllen mit der Hand, oder für einen Handabdruck.	À remplir à la main, ou pour une empreinte de main.
+mit Termin	avec rendez-vous
+{0} Fotos ließen sich nicht lesen.	{0} photos n'ont pas pu être lues.
+{0} Fotos werden eingelesen	Lecture de {0} photos
+{0} Seiten, {1} MB	{0} pages, {1} Mo
+{0} neue Fotos	{0} nouvelles photos

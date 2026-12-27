@@ -257,7 +257,6 @@ Was in den letzten Stunden war, für den anderen Elternteil	Co działo się w os
 Babysitter-Ansicht	Widok dla opiekunki
 Schlafplan, Nummern und Hinweise auf einer Seite	Plan snu, numery i wskazówki na jednej stronie
 Album	Album
-Meilensteine und Fotos	Kamienie milowe i zdjęcia
 Wochenrückblick	Podsumowanie tygodnia
 Eure Woche in wenigen Sätzen, auch als Nachricht am Sonntag	Wasz tydzień w kilku zdaniach, także jako powiadomienie w niedzielę
 Organisatorisches	Organizacja
@@ -378,7 +377,6 @@ Kita	Żłobek
 Liegt im empfohlenen Zeitraum.	W zalecanym okresie.
 Liegt außerhalb der Toleranz. Kläre das vorher mit der Praxis.	Poza tolerancją. Ustal to wcześniej z lekarzem.
 Heute	Dziś
-Erinnern vorher	Przypomnij wcześniej
 Benachrichtigung	Powiadomienie
 Wecker	Budzik
 Findet statt	Odbędzie się
@@ -918,8 +916,6 @@ Marke oder Größe (optional)	Marka lub rozmiar (opcjonalnie)
 Maßnahmen	Działania
 Mehr als die empfohlenen 	Więcej niż zalecane 
 Mehrere Eltern tragen in dasselbe Profil ein	Kilkoro rodziców wpisuje do tego samego profilu
-Meilenstein mit Foto	Kamień milowy ze zdjęciem
-Meilensteine und alle Einträge mit Foto. Die Bilder bleiben auf diesem Handy und sind nicht in der normalen Sicherung enthalten.	Kamienie milowe i wszystkie wpisy ze zdjęciem. Zdjęcia zostają na tym telefonie i nie ma ich w zwykłej kopii.
 Meilensteine: {0}.	Kamienie milowe: {0}.
 Meine Musik	Moja muzyka
 Menge in ml	Ilość w ml
@@ -1815,3 +1811,139 @@ Räume Medikamente hoch oder abschließbar weg, auch die aus der Handtasche und 
 Knopfzellen und Kleinteile	Baterie guzikowe i małe części
 Was in den Mund passt, landet im Mund. Hat ein Kind eine Knopfzelle verschluckt, ruf sofort die 112.	Co mieści się w buzi, trafi do buzi. Jeśli dziecko połknęło baterię guzikową, od razu dzwoń pod 112.
 Schütteln ist für Babys lebensgefährlich. Wird das Schreien zu viel, lege das Baby sicher ins Bett, atme durch und ruf die Eltern an.	Potrząsanie zagraża życiu niemowlęcia. Jeśli płacz cię przerasta, połóż dziecko bezpiecznie do łóżka, odetchnij i zadzwoń do rodziców.
+In {0} Tagen um {1} Uhr	Za {0} dni o {1}
+{0}, {1} Uhr	{0}, {1}
+Erinnern vorher, auch mehrmals	Przypomnij wcześniej, także kilka razy
+Mehr als {0} Erinnerungen gehen nicht.	Nie można ustawić więcej niż {0} przypomnień.
+Eigene Zeit	Własny czas
+Keine Erinnerung gewählt.	Nie wybrano przypomnienia.
+Wie lange vorher?	Ile wcześniej?
+Bitte trage eine Zahl ein, höchstens 60 Tage.	Wpisz liczbę, najwyżej 60 dni.
+Tipp {0} von {1}	Porada {0} z {1}
+Minuten	Minuty
+Stunden	Godziny
+Tage	Dni
+Anzahl	Liczba
+{0} Std	{0} godz.
+Schon in der Kita	Już w żłobku lub przedszkolu
+Termine und Sachen	Terminy i rzeczy
+Enthält Namen und Telefonnummern. Gib es nur an Menschen, denen du vertraust.	Zawiera nazwiska i numery telefonów. Przekaż to tylko osobom, którym ufasz.
+Eine kleine Geschichte zum Vorlesen	Mała bajka do czytania na głos
+Es war einmal ein kleiner Zwerg, der gerade erst auf die Welt gekommen war. Er hatte winzige Füße, eine Zipfelmütze und eine erstaunlich laute Stimme.	Był sobie raz mały krasnal, który dopiero co przyszedł na świat. Miał maleńkie stópki, spiczastą czapkę i zadziwiająco głośny głos.
+Sein Papa war noch ganz neu im Papasein. Wann wird der Zwerg müde? Wann hat er Hunger? Und wo ist schon wieder die zweite Socke?	Jego tata dopiero uczył się być tatą. Kiedy krasnal będzie śpiący? Kiedy będzie głodny? I gdzie znowu jest druga skarpetka?
+Also holte sich der Papa Helfer auf sein Handy. Einer zählte den Schlaf, einer die Fläschchen, einer die Windeln. Bald war das Handy voller als jede Windel. Trotzdem fehlte immer etwas, und die Helfer hielten die Hand auf und riefen: „Erst bezahlen!“	Tata sprowadził więc pomocników na swój telefon. Jeden liczył sen, drugi butelki, trzeci pieluchy. Wkrótce telefon był pełniejszy niż każda pielucha. Mimo to zawsze czegoś brakowało, a pomocnicy wyciągali ręce i wołali: „Najpierw zapłać!”
+Da hatte der Papa die Nase voll. Zum Glück kannte er sich mit Computern aus. Immer wenn der kleine Zwerg schlief, baute er an einem eigenen Helfer, an einem für alles.	Wtedy tata miał tego dość. Na szczęście znał się na komputerach. Zawsze gdy mały krasnal spał, budował własnego pomocnika, jednego do wszystkiego.
+Er nannte ihn Zwergentakt, denn jeder kleine Zwerg hat seinen eigenen Takt.	Nazwał go Zwergentakt, czyli „rytm krasnali”, bo każdy mały krasnal ma swój własny rytm.
+„Und was kostet er?“, fragten die anderen Eltern und gähnten. „Nichts“, sagte der Papa. „Ihr bezahlt doch schon mit eurem Schlaf.“	„A ile kosztuje?”, zapytali inni rodzice, ziewając. „Nic”, powiedział tata. „Przecież już płacicie swoim snem”.
+Und wenn sie nicht eingeschlafen sind, dann schaukeln sie noch heute. Gute Nacht, kleiner Zwerg!	A jeśli nie zasnęli, to kołyszą do dziś. Dobranoc, mały krasnalu!
+Und wie war es wirklich?	A jak było naprawdę?
+Fotos und Dokumente	Zdjęcia i dokumenty
+Das Bild liegt auf einem anderen Handy.	Zdjęcie jest na innym telefonie.
+Foto oder Dokument hinzufügen	Dodaj zdjęcie lub dokument
+Zum Beispiel Elternbriefe, Speiseplan oder Vertrag. Die Bilder bleiben auf diesem Handy und fehlen in der normalen Sicherung. Im Album lassen sie sich als ZIP sichern.	Na przykład listy do rodziców, jadłospis albo umowa. Zdjęcia zostają na tym telefonie i nie ma ich w zwykłej kopii. W albumie można je zapisać jako ZIP.
+Was ist das? Zum Beispiel Elternbrief	Co to jest? Na przykład list do rodziców
+Dokument	Dokument
+1. Lebensjahr	1. rok życia
+12 Monate	12 miesięcy
+A4	A4
+Alle Ereignisse	Wszystkie wydarzenia
+Alle Ereignisse zeigen ({0})	Wszystkie wydarzenia ({0})
+Alltag	Codzienność
+An diesem Tag ist nichts geplant.	Na ten dzień nic nie zaplanowano.
+Aufgenommen: {0}	Zrobiono: {0}
+Aus dem Tagebuch	Z dziennika
+Beim Vorlesen	Podczas czytania
+Bilder je Seite	Zdjęć na stronę
+Bildunterschrift (optional)	Podpis (opcjonalnie)
+Bitte gib dem Hobby einen Namen.	Podaj nazwę hobby.
+Brei überall	Kaszka wszędzie
+Das Buch entsteht: {0} Prozent	Tworzenie książki: {0} procent
+Das Buch ließ sich nicht speichern. Vielleicht ist der Speicher voll.	Nie udało się zapisać książki. Być może pamięć jest pełna.
+Das Buch von {0}	Książka: {0}
+Das Faltheft liegt auf A4-Bögen: beidseitig drucken, über die kurze Kante wenden, falten und in der Mitte heften.	Broszura jest ułożona na arkuszach A4: drukuj dwustronnie, odwracaj wzdłuż krótkiej krawędzi, złóż i zszyj pośrodku.
+Das Lieblingsspielzeug	Ulubiona zabawka
+Das erste selbst gemalte Bild	Pierwszy własny rysunek
+Das hast du gesagt	Twoje powiedzonka
+Der Kuchen und das Chaos danach	Tort i chaos po nim
+Die Geschichte dazu (optional)	Historia zdjęcia (opcjonalnie)
+Die Hände der ganzen Familie	Dłonie całej rodziny
+Die Termine dieses Hobbys werden mit gelöscht.	Terminy tego hobby też zostaną usunięte.
+Dieselbe Pose wie Mama oder Papa früher	Ta sama poza co kiedyś mama lub tata
+Dieses Hobby gibt es schon.	To hobby już istnieje.
+Drei Generationen auf einem Bild	Trzy pokolenia na jednym zdjęciu
+Einpacken: {0}	Spakować: {0}
+Ereignis	Wydarzenie
+Ereignis auswählen	Wybierz wydarzenie
+Ereignis, zum Beispiel Geburtstag	Wydarzenie, na przykład urodziny
+Erste Male	Pierwsze razy
+Erste Male, Größe und Gewicht, Sprüche	Pierwsze razy, wzrost i waga, powiedzonka
+Erstellen	Utwórz
+Euer Fotobuch ist fertig	Wasza fotoksiążka jest gotowa
+Eure Fotos mit Ereignis und Geschichte, dazu Meilensteine und Fotos aus dem Tagebuch. Die Bilder bleiben auf diesem Handy und sind nicht in der normalen Sicherung enthalten.	Wasze zdjęcia z wydarzeniem i historią, do tego kamienie milowe i zdjęcia z dziennika. Obrazy zostają na tym telefonie i nie wchodzą do zwykłej kopii.
+Faltheft	Broszura
+Familienfest	Święto rodzinne
+Format	Format
+Foto-Ideen	Pomysły na zdjęcia
+Fotobuch als PDF	Fotoksiążka jako PDF
+Fotobuch gespeichert	Fotoksiążka zapisana
+Fotos aus dem Tagebuch	Zdjęcia z dziennika
+Fotos hinzufügen	Dodaj zdjęcia
+Fotos mit Ereignissen, auch als Fotobuch zum Drucken	Zdjęcia z wydarzeniami, także jako fotoksiążka do druku
+Fußabdruck im Sand	Ślad stopy na piasku
+Fußball	Piłka nożna
+Ganze Seite	Cała strona
+Geburt	Narodziny
+Heute um {0} Uhr: {1}	Dziś o {0}: {1}
+Hobby	Hobby
+Hobbys	Hobby
+In diesem Zeitraum gibt es noch nichts für das Buch.	W tym okresie nie ma jeszcze nic do książki.
+Jeden Monat neben demselben Kuscheltier	Co miesiąc obok tej samej przytulanki
+Kalender, Erinnerungen und was ihr dafür braucht	Kalendarz, przypomnienia i co jest potrzebne
+Kapitel	Rozdziały
+Kein Termin geplant	Brak zaplanowanego terminu
+Kleine Hand in großer Hand	Mała dłoń w dużej
+LLLL yyyy	LLLL yyyy
+Liste ändern	Zmień listę
+Mehr zeigen	Pokaż więcej
+Mit Oma und Opa	Z babcią i dziadkiem
+Mit hinein	Dodaj
+Monatsbild	Zdjęcie miesiąca
+Morgen um {0} Uhr: {1}	Jutro o {0}: {1}
+Nach Ereignis	Według wydarzeń
+Nach Monat	Według miesięcy
+Name, zum Beispiel Turnen	Nazwa, na przykład gimnastyka
+Normal im Buch	Zwykłe w książce
+Nächster Monat	Następny miesiąc
+Nächstes Mal: {0}	Następnym razem: {0}
+Ohne Ereignis	Bez wydarzenia
+Ort oder Notiz (optional)	Miejsce lub notatka (opcjonalnie)
+Ort, Telefon oder Notiz (optional)	Miejsce, telefon lub notatka (opcjonalnie)
+Platz für Grüße	Miejsce na życzenia
+Quadrat	Kwadrat
+Schwimmen	Pływanie
+Seite für Grüße von Hand	Strona na życzenia pisane ręcznie
+So bist du gewachsen	Tak rosłeś(-aś)
+Sportschuhe\nTrinkflasche\nHandtuch	Buty sportowe\nBidon\nRęcznik
+Tanzen	Taniec
+Termin an diesem Tag	Termin w tym dniu
+Termine aller Hobbys im Kalender und je Hobby eine Liste, was gebraucht wird.	Terminy wszystkich hobby w kalendarzu i dla każdego lista potrzebnych rzeczy.
+Tippe, um einen Termin einzutragen.	Dotknij, aby dodać termin.
+Titel	Tytuł
+Turnen	Gimnastyka
+Unser Fotobuch	Nasza fotoksiążka
+Unser Zuhause von außen	Nasz dom z zewnątrz
+Urlaub	Wakacje
+Voriger Monat	Poprzedni miesiąc
+Was gebraucht wird, je Zeile eine Sache	Co jest potrzebne, jedna rzecz w wierszu
+Was soll zu sehen sein?	Co pokazać?
+Was wird gebraucht?	Co jest potrzebne?
+Weglassen	Pomiń
+Welches Hobby?	Które hobby?
+Widmung auf der ersten Seite (optional)	Dedykacja na pierwszej stronie (opcjonalnie)
+Zeitraum	Okres
+Zum Ausfüllen mit der Hand, oder für einen Handabdruck.	Do wypełnienia ręcznie albo na odcisk dłoni.
+mit Termin	z terminem
+{0} Fotos ließen sich nicht lesen.	Nie udało się odczytać zdjęć: {0}.
+{0} Fotos werden eingelesen	Wczytywanie zdjęć: {0}
+{0} Seiten, {1} MB	Strony: {0}, {1} MB
+{0} neue Fotos	Nowe zdjęcia: {0}

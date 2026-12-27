@@ -38,6 +38,8 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
 
 public class MainActivity extends Activity {
@@ -48,14 +50,14 @@ public class MainActivity extends Activity {
     /** Unterseiten von Tagebuch und Mehr, ab RITUAL von Heute. */
     static final int CATCH_UP = 10, TIPS = 11, CHECKUPS = 12, VACCINES = 13, GROWTH = 14, FOODS = 15, SITTER = 16, SHIFT = 17,
             STOCK = 18, TEETH = 19, ALBUM = 20, HANDOVER = 21, WEEK = 22, SOURCES = 23, SETTINGS = 24, RITUAL = 25, CALM = 26, DUTY = 27,
-            HABITS = 28, PUMP = 29, POTTY = 30, CARDS = 31, WORDS = 32, DAYCARE = 33, SCHOOL = 34, TASKS = 35, CHORES = 36, MONEY = 37, MEDIA = 38, EMERGENCY = 39, SAND = 40, START = 41, WISHES = 42, WHY = 43, GRAND = 44;
+            HABITS = 28, PUMP = 29, POTTY = 30, CARDS = 31, WORDS = 32, DAYCARE = 33, SCHOOL = 34, TASKS = 35, CHORES = 36, MONEY = 37, MEDIA = 38, EMERGENCY = 39, SAND = 40, START = 41, WISHES = 42, WHY = 43, GRAND = 44, HOBBIES = 45;
     /** Angabe im Intent: Diese Seite öffnen. */
     static final String OPEN = "open", CHILD = "child";
     private static final int SAVE_BACKUP = 10, OPEN_BACKUP = 11, SAVE_CSV = 12, FOLDER = 13, MUSIC = 14;
     static final int NEW_FAMILY = 15, OPEN_FAMILY = 16;
     private static final int REPORT = 17, CAMERA = 18, GALLERY = 19, SCAN = 20, SAVE_MEDIA = 21, OPEN_MEDIA = 22;
     static final int FORGOT = 23;
-    private static final int SAVE_RECOVERY = 24;
+    private static final int SAVE_RECOVERY = 24, PHOTOS = 25, SAVE_BOOK = 26;
 
     interface TimeCallback {
         void set(long millis);
@@ -75,12 +77,16 @@ public class MainActivity extends Activity {
     StockPage stock;
     KeepPage keep;
     LifePage life;
+    HobbyPage hobbies;
+    AlbumPage album;
     StartPage start;
     /** Der Hinweis zum Abgleich, wie er gerade auf der Seite steht. */
     private String stuck = "";
     final SourcesPage sources = new SourcesPage(this);
     private final TodayPage today = new TodayPage(this);
     private java.util.function.Consumer<java.io.File> onPhoto;
+    private java.util.function.Consumer<List<AlbumPage.Shot>> onPhotos;
+    private int photoSide = Media.SIDE;
     private java.util.function.Consumer<String> onCode;
     private ScrollView scroll;
     private LinearLayout page, tabs;
@@ -152,6 +158,8 @@ public class MainActivity extends Activity {
         stock = new StockPage(this);
         keep = new KeepPage(this);
         life = new LifePage(this);
+        hobbies = new HobbyPage(this);
+        album = new AlbumPage(this);
         start = new StartPage(this);
         if (state == null && StartPage.wanted(this, store)) tab = START;
         if (state != null) {
@@ -286,7 +294,10 @@ public class MainActivity extends Activity {
         else if (tab == SHIFT) care.shift(page);
         else if (tab == STOCK) stock.draw(page);
         else if (tab == TEETH) keep.teeth(page);
-        else if (tab == ALBUM) keep.album(page);
+        else if (tab == ALBUM) {
+            page.addView(Ui.button(this, T.t("Zurück"), false, v -> back()));
+            album.draw(page);
+        }
         else if (tab == HANDOVER) keep.handover(page);
         else if (tab == WEEK) keep.week(page);
         else if (tab == SOURCES) sources.draw(page);
@@ -297,7 +308,10 @@ public class MainActivity extends Activity {
         else if (tab == START) start.draw(page);
         else if (tab == WHY) start.why(page);
         else if (tab == GRAND) new GrandPage(this).draw(page);
-        else if (tab >= HABITS) life.draw(page, tab);
+        else if (tab == HOBBIES) {
+            page.addView(Ui.button(this, T.t("Zurück"), false, v -> back()));
+            hobbies.draw(page);
+        } else if (tab >= HABITS) life.draw(page, tab);
         else catchUp.draw(page);
         tabs.removeAllViews();
         // In der Einführung lenkt nichts ab.
@@ -1250,7 +1264,12 @@ public class MainActivity extends Activity {
 
     /** Liefert ein verkleinertes Foto als vorläufige Datei. */
     void photo(java.util.function.Consumer<java.io.File> done) {
+        photo(Media.SIDE, done);
+    }
+
+    void photo(int side, java.util.function.Consumer<java.io.File> done) {
         onPhoto = done;
+        photoSide = side;
         new AlertDialog.Builder(this).setTitle(T.t("Foto")).setItems(new String[] {T.t("Jetzt aufnehmen"), T.t("Aus den Fotos wählen")}, (d, i) -> {
             if (i == 0) camera();
             else pickFile(new Intent(Intent.ACTION_GET_CONTENT).setType("image/*"), GALLERY);
@@ -1291,7 +1310,7 @@ public class MainActivity extends Activity {
         new Thread(() -> {
             java.io.File f = null;
             try {
-                f = Media.copy(getApplicationContext(), u);
+                f = Media.copy(getApplicationContext(), u, photoSide);
             } catch (java.io.IOException | RuntimeException ignored) {
                 // Die Meldung folgt unten.
             }
@@ -1301,6 +1320,69 @@ public class MainActivity extends Activity {
                 if (isDestroyed()) return;
                 if (ready == null) toast(T.t("Dieses Foto lässt sich nicht lesen."));
                 else done.accept(ready);
+            });
+        }).start();
+    }
+
+    /** Eines aufnehmen oder viele auf einmal aus den Fotos wählen. */
+    void photos(java.util.function.Consumer<List<AlbumPage.Shot>> done) {
+        onPhotos = done;
+        long today = LocalDate.now(zone).toEpochDay();
+        new AlertDialog.Builder(this).setTitle(T.t("Fotos hinzufügen")).setItems(new String[] {T.t("Jetzt aufnehmen"), T.t("Aus den Fotos wählen")}, (d, i) -> {
+            if (i == 0) {
+                onPhoto = f -> done.accept(new ArrayList<>(java.util.Collections.singletonList(new AlbumPage.Shot(f, today))));
+                photoSide = Media.BOOK;
+                camera();
+            } else {
+                pickFile(new Intent(Intent.ACTION_GET_CONTENT).setType("image/*").putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true), PHOTOS);
+            }
+        }).show();
+    }
+
+    private void photosReady(Intent data) {
+        java.util.function.Consumer<List<AlbumPage.Shot>> done = onPhotos;
+        onPhotos = null;
+        if (done == null) return;
+        List<Uri> all = new ArrayList<>();
+        android.content.ClipData clip = data.getClipData();
+        for (int i = 0; clip != null && i < clip.getItemCount(); i++) if (clip.getItemAt(i).getUri() != null) all.add(clip.getItemAt(i).getUri());
+        if (all.isEmpty() && data.getData() != null) all.add(data.getData());
+        if (all.isEmpty()) return;
+        long today = LocalDate.now(zone).toEpochDay();
+        if (all.size() > 1) toast(T.t("{0} Fotos werden eingelesen", all.size()));
+        new Thread(() -> {
+            List<AlbumPage.Shot> shots = new ArrayList<>();
+            for (Uri u : all) {
+                try {
+                    shots.add(new AlbumPage.Shot(Media.copy(getApplicationContext(), u, Media.BOOK), Media.taken(getApplicationContext(), u, today)));
+                } catch (java.io.IOException | RuntimeException ignored) {
+                    // Die Meldung folgt unten.
+                }
+            }
+            handler.post(() -> {
+                if (isDestroyed()) return;
+                if (shots.size() < all.size()) toast(all.size() == 1 ? T.t("Dieses Foto lässt sich nicht lesen.") : T.t("{0} Fotos ließen sich nicht lesen.", all.size() - shots.size()));
+                if (!shots.isEmpty()) done.accept(shots);
+            });
+        }).start();
+    }
+
+    void saveBook() {
+        pickFile(new Intent(Intent.ACTION_CREATE_DOCUMENT).setType("application/pdf").putExtra(Intent.EXTRA_TITLE, "Zwergentakt Fotobuch " + LocalDate.now(zone) + ".pdf"), SAVE_BOOK);
+    }
+
+    private void copyBook(Uri u) {
+        new Thread(() -> {
+            boolean ok = false;
+            try (InputStream in = new java.io.FileInputStream(Media.shared(getApplicationContext(), "Fotobuch.pdf")); java.io.OutputStream out = getContentResolver().openOutputStream(u, "wt")) {
+                Media.pipe(in, out);
+                ok = true;
+            } catch (java.io.IOException | RuntimeException ignored) {
+                // Die Meldung folgt unten.
+            }
+            String text = ok ? T.t("Fotobuch gespeichert") : T.t("Die Datei konnte nicht gelesen oder geschrieben werden.");
+            handler.post(() -> {
+                if (!isDestroyed()) toast(text);
             });
         }).start();
     }
@@ -1480,6 +1562,10 @@ public class MainActivity extends Activity {
             if (result == RESULT_OK && f.length() > 0) photoReady(Files.uri(f));
             return;
         }
+        if (request == PHOTOS) {
+            if (result == RESULT_OK && data != null) photosReady(data);
+            return;
+        }
         if (request == FORGOT) {
             if (result == RESULT_OK) ParentLock.confirmed(this);
             return;
@@ -1501,6 +1587,10 @@ public class MainActivity extends Activity {
         Uri uri = data.getData();
         if (request == GALLERY) {
             photoReady(uri);
+            return;
+        }
+        if (request == SAVE_BOOK) {
+            copyBook(uri);
             return;
         }
         if (request == SAVE_MEDIA || request == OPEN_MEDIA) {

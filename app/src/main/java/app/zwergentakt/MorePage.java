@@ -204,6 +204,7 @@ final class MorePage {
         entry("Töpfchen", "Mit Stickern für jeden Erfolg", () -> a.open(MainActivity.POTTY));
         entry("Bildkarten", "Der Ablauf am Morgen und Abend in Bildern", () -> a.open(MainActivity.CARDS));
         entry("Sanduhr", "Zeit zum Sehen, für „noch fünf Minuten spielen“", () -> a.open(MainActivity.SAND));
+        entry("Hobbys", "Kalender, Erinnerungen und was ihr dafür braucht", () -> a.open(MainActivity.HOBBIES));
         entry("Wörter und Sprüche", "Erste Wörter und lustige Sätze mit Datum", () -> a.open(MainActivity.WORDS));
 
         new Group(page, "Schule und Taschengeld", kind);
@@ -219,7 +220,7 @@ final class MorePage {
         entry("Nachtdienst", a.store.duty.on() ? DutyPage.tonight(a.store, a.zone) : "Planen, wer nachts aufsteht", () -> a.open(MainActivity.DUTY));
         entry("Übergabe", "Was in den letzten Stunden war, für den anderen Elternteil", () -> a.open(MainActivity.HANDOVER));
         entry("Babysitter-Ansicht", "Schlafplan, Nummern und Hinweise auf einer Seite", () -> a.open(MainActivity.SITTER));
-        entry("Album", "Meilensteine und Fotos", () -> a.open(MainActivity.ALBUM));
+        entry("Album", "Fotos mit Ereignissen, auch als Fotobuch zum Drucken", () -> a.open(MainActivity.ALBUM));
         entry("Wochenrückblick", "Eure Woche in wenigen Sätzen, auch als Nachricht am Sonntag", () -> a.open(MainActivity.WEEK));
     }
 
@@ -647,14 +648,15 @@ final class MorePage {
         long at = now + 14 * SleepMath.DAY;
         for (Appointment t : a.store.appointments) {
             long next = Alarm.next(t, now, a.zone);
-            if (t.cancelled != 0 || next <= now || next >= at) continue;
+            // Hobbys heute und morgen haben einen eigenen Hinweis.
+            if (t.cancelled != 0 || next <= now || next >= at || Hobby.of(a.store.things, t.title) != null && Hobby.day(next, a.zone) <= LocalDate.now(a.zone).toEpochDay() + 1) continue;
             best = t;
             at = next;
         }
         return best == null ? null : T.t("{0} am {1}{2}", Visit.label(best.title), when(at), best.note.isEmpty() ? "" : "\n" + best.note);
     }
 
-    private String when(long t) {
+    String when(long t) {
         return T.t("{0} Uhr", Instant.ofEpochMilli(t).atZone(a.zone).format(WHEN));
     }
 
@@ -734,19 +736,26 @@ final class MorePage {
     }
 
     LinearLayout appointmentRow(Appointment t, boolean named) {
+        return appointmentRow(t, named, Alarm.next(t, System.currentTimeMillis(), a.zone));
+    }
+
+    /** at = welches Mal gezeigt wird, wenn sich der Termin wiederholt. */
+    LinearLayout appointmentRow(Appointment t, boolean named, long at) {
         LinearLayout box = Ui.column(a);
         box.setPadding(Ui.dp(a, 14), Ui.dp(a, 12), Ui.dp(a, 14), Ui.dp(a, 12));
         box.setBackground(Ui.box(a, named ? Ui.SURFACE : Ui.BG, Ui.ROUND));
         if (named || Visit.parts(t.title).size() > 1) box.addView(Ui.text(a, Visit.label(t.title), named ? 17 : 15, Ui.TEXT));
         String detail = Visit.detail(t.title);
         if (named && !detail.isEmpty()) box.addView(Ui.text(a, detail, 14, Ui.DIM));
-        TextView date = Ui.text(a, when(Alarm.next(t, System.currentTimeMillis(), a.zone)), 15, t.cancelled == 0 ? Ui.TEXT : Ui.DIM);
+        TextView date = Ui.text(a, when(at), 15, t.cancelled == 0 ? Ui.TEXT : Ui.DIM);
         if (t.cancelled != 0) date.setPaintFlags(date.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
         box.addView(date);
         if (t.cancelled != 0) box.addView(Ui.text(a, t.cancelText(), 14, Ui.ACCENT));
-        else if (t.remind >= 0 || t.repeat > 0) {
+        else if (!Alarm.leads(t).isEmpty() || t.repeat > 0) {
             String s = t.repeat > 0 ? T.t(Alarm.REPEATS[t.repeat]) : "";
-            if (t.remind >= 0) s += (s.isEmpty() ? "" : ", ") + (t.loud ? T.t("Wecker ") : T.t("Erinnerung ")) + (t.remind == 0 ? T.t("zur Zeit") : T.t("{0} vorher", Alarm.LEAD_NAMES[DiaryPage.index(Alarm.LEADS, t.remind)]));
+            List<String> before = new ArrayList<>();
+            for (int m : Alarm.leads(t)) before.add(m == 0 ? T.t("zur Zeit") : T.t("{0} vorher", Alarm.name(m, t.at, a.zone)));
+            if (!before.isEmpty()) s += (s.isEmpty() ? "" : ", ") + (t.loud ? T.t("Wecker ") : T.t("Erinnerung ")) + String.join(", ", before);
             box.addView(Ui.text(a, s, 14, Ui.DIM));
         }
         if (!t.note.isEmpty()) box.addView(Ui.text(a, t.note, 14, Ui.DIM));
@@ -778,7 +787,13 @@ final class MorePage {
 
     /** old == null legt einen neuen Termin an. name enthält, was schon ausgewählt ist, mehreres mit „ + “ getrennt. */
     void editAppointment(String name, Appointment old) {
-        boolean birthDay = a.store.hasBirthDay;
+        editAppointment(name, old, null);
+    }
+
+    /** day = Vorschlag für einen neuen Termin, null = morgen oder was zum Anlass passt. */
+    void editAppointment(String name, Appointment old, LocalDate day) {
+        // Der Name verbindet Termin und Hobby, deshalb steht er fest. Vorsorge gehört dort nicht hin.
+        boolean hobby = Hobby.of(a.store.things, name) != null, birthDay = a.store.hasBirthDay && !hobby;
         Set<String> chosen = new LinkedHashSet<>();
         List<String> free = new ArrayList<>();
         int first = -1;
@@ -791,26 +806,30 @@ final class MorePage {
         // Der Vorschlag liegt möglichst im empfohlenen Zeitraum.
         if (birthDay && first >= 0 && start.isBefore(Guide.checkup(first, birth)[0])) start = Guide.checkup(first, birth)[0];
         if (birthDay) for (Vaccines.Dose d : Vaccines.of(a.store.settings)) if (chosen.contains(Visit.VACCINE + d.name) && start.isBefore(d.from)) start = d.from;
-        long[] at = {old == null ? start.atTime(10, 0).atZone(a.zone).toInstant().toEpochMilli() : old.at};
+        if (day != null) start = day;
+        long[] at = {old == null ? start.atTime(hobby ? 16 : 10, 0).atZone(a.zone).toInstant().toEpochMilli() : old.at};
         boolean[] picked = {old != null};
         int[] cancelled = {old == null ? 0 : old.cancelled};
         LinearLayout box = Ui.column(a), offers = Ui.column(a), quick = Ui.column(a), often = Ui.column(a);
         int pad = Ui.dp(a, 20);
         box.setPadding(pad, pad / 2, pad, 0);
-        EditText title = field(T.t(birthDay ? "Etwas anderes (optional)" : "Wofür? Zum Beispiel Impfung"), Visit.title(free)), note = field(T.t("Praxis oder Notiz (optional)"), old == null ? "" : old.note),
+        EditText title = field(T.t(birthDay ? "Etwas anderes (optional)" : "Wofür? Zum Beispiel Impfung"), Visit.title(free)), note = field(hobby ? T.t("Ort oder Notiz (optional)") : T.t("Praxis oder Notiz (optional)"), old == null ? "" : old.note),
                 who = field(T.t("Name oder Grund (optional)"), old == null ? "" : old.who);
         TextView time = Ui.button(a, "", false, null), fits = Ui.text(a, "", 14, Ui.DIM);
         boolean[] all = {false};
+        java.util.TreeSet<Integer> remind = new java.util.TreeSet<>(old == null ? java.util.Collections.singleton(120) : Alarm.leads(old));
+        LinearLayout leads = Ui.column(a);
         Runnable[] show = new Runnable[1];
         Runnable showTime = () -> {
             time.setText(when(at[0]));
+            showLeads(leads, remind, at);
             fits.setVisibility(View.GONE);
-            LocalDate day = Instant.ofEpochMilli(at[0]).atZone(a.zone).toLocalDate();
+            LocalDate date = Instant.ofEpochMilli(at[0]).atZone(a.zone).toLocalDate();
             if (!birthDay) return;
             for (String p : chosen) {
                 int number = Visit.checkup(p);
                 if (number < 0) continue;
-                int phase = Guide.phase(number, birth, day);
+                int phase = Guide.phase(number, birth, date);
                 fits.setText(p + ": " + (phase == 2 ? T.t("Liegt im empfohlenen Zeitraum.") : phase == 1 || phase == 3 ? T.t("Liegt in der Toleranz, {0} als empfohlen.", phase == 1 ? T.t("früher") : T.t("später")) : T.t("Liegt außerhalb der Toleranz. Kläre das vorher mit der Praxis.")));
                 fits.setTextColor(phase == 0 || phase == 4 ? Ui.ACCENT : Ui.DIM);
                 fits.setVisibility(View.VISIBLE);
@@ -881,12 +900,13 @@ final class MorePage {
         box.addView(fits, Ui.full(a, 6));
         box.addView(title, Ui.full(a, 6));
         String[] ideas = birthDay ? new String[] {T.t("Kinderarzt"), T.t("Hebamme"), T.t("Kita")} : new String[] {T.t("Kinderarzt"), T.t("Impfung"), T.t("Hebamme"), T.t("Kita")};
-        if (old == null) box.addView(Ui.choice(a, ideas, -1, i -> title.setText(ideas[i])), Ui.full(a, 6));
+        if (hobby) title.setVisibility(View.GONE);
+        else if (old == null) box.addView(Ui.choice(a, ideas, -1, i -> title.setText(ideas[i])), Ui.full(a, 6));
         show[0].run();
-        int[] remind = {old == null ? 120 : old.remind}, repeat = {old == null ? 0 : old.repeat};
+        int[] repeat = {old != null ? old.repeat : hobby ? 2 : 0};
         boolean[] loud = {old != null && old.loud};
-        box.addView(Ui.text(a, T.t("Erinnern vorher"), 14, Ui.DIM), Ui.full(a, 12));
-        box.addView(Ui.choice(a, Alarm.LEAD_NAMES, DiaryPage.index(Alarm.LEADS, remind[0]), i -> remind[0] = Alarm.LEADS[i]), Ui.full(a, 6));
+        box.addView(Ui.text(a, T.t("Erinnern vorher, auch mehrmals"), 14, Ui.DIM), Ui.full(a, 12));
+        box.addView(leads);
         box.addView(Ui.choice(a, new String[] {T.t("Benachrichtigung"), T.t("Wecker")}, loud[0] ? 1 : 0, i -> loud[0] = i == 1), Ui.full(a, 6));
         often.addView(Ui.choice(a, Alarm.REPEATS, repeat[0], i -> repeat[0] = i));
         box.addView(often, Ui.full(a, 12));
@@ -931,7 +951,7 @@ final class MorePage {
 
         ScrollView s = new ScrollView(a);
         s.addView(box);
-        AlertDialog.Builder b = new AlertDialog.Builder(a).setTitle(T.t("Termin")).setView(s)
+        AlertDialog.Builder b = new AlertDialog.Builder(a).setTitle(hobby ? name : T.t("Termin")).setView(s)
                 .setNegativeButton(T.t("Abbrechen"), null).setPositiveButton(T.t("Speichern"), null);
         if (old != null) b.setNeutralButton(T.t("Löschen"), (d, w) -> {
             a.store.appointments.remove(old);
@@ -952,15 +972,83 @@ final class MorePage {
             t.at = at[0];
             t.note = note.getText().toString().trim();
             t.cancelled = cancelled[0];
-            t.remind = remind[0];
+            Alarm.leads(t, remind);
             t.loud = loud[0];
             t.repeat = chosen.isEmpty() ? repeat[0] : 0;
             t.who = cancelled[0] == 0 ? "" : who.getText().toString().trim();
             if (old == null) a.store.appointments.add(t);
             dialog.dismiss();
             a.changed();
-            if (t.remind >= 0 && t.loud) a.askAlarm();
-            else if (t.remind >= 0) a.askNotifications();
+            if (!remind.isEmpty() && t.loud) a.askAlarm();
+            else if (!remind.isEmpty()) a.askNotifications();
+        });
+    }
+
+    /** Übliche Zeiten zum An- und Abwählen, darunter eine eigene. Ohne Auswahl gibt es keine Erinnerung. */
+    private void showLeads(LinearLayout box, java.util.TreeSet<Integer> remind, long[] at) {
+        box.removeAllViews();
+        java.util.TreeSet<Integer> offer = new java.util.TreeSet<>(java.util.Arrays.asList(0, 30, 120, 1440, 3 * 1440, 7 * 1440));
+        offer.addAll(remind);
+        LinearLayout row = null;
+        for (int m : offer) {
+            if (row == null || row.getChildCount() == 3) {
+                row = Ui.row(a);
+                box.addView(row, Ui.full(a, 6));
+            }
+            TextView b = Ui.button(a, Alarm.name(m, at[0], a.zone), false, v -> {
+                if (!remind.remove(m)) {
+                    if (remind.size() == Alarm.MOST) {
+                        a.toast(T.t("Mehr als {0} Erinnerungen gehen nicht.", Alarm.MOST));
+                        return;
+                    }
+                    remind.add(m);
+                }
+                showLeads(box, remind, at);
+            });
+            b.setTextSize(13);
+            b.setPadding(Ui.dp(a, 4), 0, Ui.dp(a, 4), 0);
+            Ui.select(b, remind.contains(m));
+            row.addView(b, Ui.share(a, row.getChildCount() == 0 ? 0 : 6));
+        }
+        while (row.getChildCount() < 3) row.addView(new View(a), Ui.share(a, 6));
+        box.addView(Ui.button(a, T.t("Eigene Zeit"), false, v -> ownLead(at[0], m -> {
+            if (remind.size() < Alarm.MOST) remind.add(m);
+            showLeads(box, remind, at);
+        })), Ui.full(a, 6));
+        if (remind.isEmpty()) box.addView(Ui.text(a, T.t("Keine Erinnerung gewählt."), 13, Ui.DIM), Ui.full(a, 6));
+    }
+
+    /** Fragt, wie lange vor dem Termin um start erinnert wird, bei Tagen auch die Uhrzeit. */
+    private void ownLead(long start, java.util.function.IntConsumer done) {
+        LinearLayout box = Ui.column(a);
+        box.setPadding(Ui.dp(a, 20), Ui.dp(a, 10), Ui.dp(a, 20), 0);
+        EditText number = field("Anzahl", "2");
+        number.setInputType(InputType.TYPE_CLASS_NUMBER);
+        number.setSelectAllOnFocus(true);
+        java.time.LocalTime begin = Instant.ofEpochMilli(start).atZone(a.zone).toLocalTime();
+        int[] unit = {2}, clock = {begin.getHour() * 60 + begin.getMinute()};
+        TextView time = Ui.button(a, T.t("Um {0} Uhr", Ui.clockOf(clock[0])), false, null);
+        time.setOnClickListener(v -> new android.app.TimePickerDialog(a, (w, h, m) -> {
+            clock[0] = h * 60 + m;
+            time.setText(T.t("Um {0} Uhr", Ui.clockOf(clock[0])));
+        }, clock[0] / 60, clock[0] % 60, true).show());
+        box.addView(number);
+        box.addView(Ui.choice(a, new String[] {T.t("Minuten"), T.t("Stunden"), T.t("Tage")}, 2, i -> {
+            unit[0] = i;
+            time.setVisibility(i == 2 ? View.VISIBLE : View.GONE);
+        }), Ui.full(a, 8));
+        box.addView(time, Ui.full(a, 8));
+        AlertDialog d = new AlertDialog.Builder(a).setTitle(T.t("Wie lange vorher?")).setView(box).setNegativeButton(T.t("Abbrechen"), null).setPositiveButton(T.t("Übernehmen"), null).show();
+        d.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
+            String s = number.getText().toString().trim();
+            long n = s.matches("\\d{1,5}") ? Long.parseLong(s) : 0;
+            long m = unit[0] == 0 ? n : unit[0] == 1 ? n * 60 : n * 1440 + begin.getHour() * 60 + begin.getMinute() - clock[0];
+            if (n < 1 || m > Alarm.LONGEST) {
+                a.toast(T.t("Bitte trage eine Zahl ein, höchstens 60 Tage."));
+                return;
+            }
+            d.dismiss();
+            done.accept((int) m);
         });
     }
 

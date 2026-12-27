@@ -84,7 +84,7 @@ final class Reminders {
         boolean several = Children.several(c);
         for (int id : Children.ids(c)) {
             Store x = id == s.id ? s : new Store(c, id);
-            List<Alarm> mine = Alarm.upcoming(x.appointments, x.events, t, ZoneId.systemDefault());
+            List<Alarm> mine = Alarm.upcoming(x.appointments, x.events, x.things, t, ZoneId.systemDefault());
             mine.addAll(planned(x, t));
             for (Alarm a : mine) {
                 Alarm b = several ? new Alarm(a.at, Children.name(c, id) + ": " + T.t(a.title), a.text, a.loud, a.medicine) : a;

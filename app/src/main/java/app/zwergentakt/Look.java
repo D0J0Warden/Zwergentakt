@@ -31,7 +31,7 @@ final class Look {
                 "Schläfchen", "🧸", "Nachtschlaf", "💤", "Nacht", "💤");
         put(CORAL, "Kurze Einführung", "👋", "Wunschliste", "🎁", "Wieso kostet die App nichts?", "💛", "Notfallkarte", "🆘", "Kita", "🧸", "Aufgaben und Sterne", "⭐", "Schule und Taschengeld", "🎒");
         put(SKY, "Abpumpen", "🍼", "Töpfchen", "🚽", "Hausaufgaben und Arbeiten", "📝", "Medienzeit", "📺");
-        put(MINT, "Tägliche Häkchen", "✅", "Stundenplan", "🎒", "Taschengeld", "💰");
+        put(MINT, "Tägliche Häkchen", "✅", "Stundenplan", "🎒", "Hobbys", "⚽", "Taschengeld", "💰");
         put(LILAC, "Wörter und Sprüche", "💬", "Bildkarten", "🖼️", "Sanduhr", "⏳");
         put(SUN, "Nachtlicht", "💡", "Licht", "💡", "Aufwachen", "🌞", "Zeitumstellung und Reise", "✈️", "Übergabe", "🤝", "Babysitter-Ansicht", "🧑‍🍼", "Wochenrückblick", "🗓️", "Kinder", "🧒", "Rückmeldung zum Testen", "💌");
     }

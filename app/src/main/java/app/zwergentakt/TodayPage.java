@@ -23,6 +23,8 @@ final class TodayPage {
     private final MainActivity a;
     /** Tage vor oder nach heute. */
     private int offset;
+    /** Der gerade gezeigte Tipp, damit er beim Neuzeichnen stehen bleibt. */
+    private int tip;
     /** Alle Punkte mit Sternen, alle Hinweise aufgeklappt. */
     private boolean all, hints;
 
@@ -51,7 +53,7 @@ final class TodayPage {
     }
 
     void reset() {
-        offset = 0;
+        offset = tip = 0;
         all = hints = false;
     }
 
@@ -250,7 +252,11 @@ final class TodayPage {
                 row = Ui.row(a);
                 page.addView(row, Ui.full(a, 8));
             }
+            // Grün mit hellem Rand, damit Offenes zwischen den blauen Knöpfen auffällt.
             TextView b = Ui.button(a, "○  " + T.t(t.title), false, v -> a.life.toggle(t));
+            android.graphics.drawable.RippleDrawable box = Ui.box(a, Ui.TODO, Ui.ROUND);
+            ((android.graphics.drawable.GradientDrawable) box.getDrawable(0)).setStroke(Ui.dp(a, 1.5f), Ui.LIGHT_SLEEP);
+            b.setBackground(box);
             b.setContentDescription(T.t(t.title) + T.t(", offen"));
             row.addView(b, Ui.share(a, left ? 0 : 8));
         }
@@ -365,8 +371,10 @@ final class TodayPage {
         List<Guide.Tip> fit = new ArrayList<>();
         for (Guide.Tip t : Guide.TIPS) if (Guide.fits(t, store.settings, now, z)) fit.add(t);
         if (!fit.isEmpty()) {
-            Guide.Tip t = fit.get((int) (LocalDate.now(z).toEpochDay() % fit.size()));
-            l.add(new Entry("Tipp des Tages", t.title, null, -1, () -> a.open(MainActivity.TIPS), () -> a.card(t.title, t.text, () -> a.open(MainActivity.TIPS))));
+            // Jeden Tag beginnt die Reihe mit einem anderen Tipp.
+            java.util.Collections.rotate(fit, -(int) (LocalDate.now(z).toEpochDay() % fit.size()));
+            l.add(new Entry("Tipp des Tages", fit.get(0).title, null, -1, () -> a.open(MainActivity.TIPS),
+                    () -> page.addView(new TipStrip(a, fit, Math.min(tip, fit.size() - 1), i -> tip = i, () -> a.open(MainActivity.TIPS)), Ui.full(a, 10))));
         }
         return l;
     }
@@ -402,6 +410,7 @@ final class TodayPage {
         hint(texts, actions, T.t("Hausaufgaben und Arbeiten"), a.life.tasksDue(), () -> a.open(MainActivity.TASKS));
         hint(texts, actions, T.t("Stundenplan"), a.life.schoolBag(), () -> a.open(MainActivity.SCHOOL));
         hint(texts, actions, T.t("Kita"), a.life.daycareSoon(), () -> a.open(MainActivity.DAYCARE));
+        hint(texts, actions, T.t("Hobbys"), a.hobbies.soon(), () -> a.open(MainActivity.HOBBIES));
         hint(texts, actions, T.t("Taschengeld"), a.life.allowanceDue(), () -> a.open(MainActivity.MONEY));
         Appointment visit = store.hasBirthDay ? a.more.toTick() : null;
         if (visit != null) hint(texts, actions, T.t("Termin war da"), T.t("{0}. Tippe, um alles abzuhaken.", Visit.label(visit.title)), () -> a.more.askTick(visit));
