@@ -102,7 +102,8 @@ final class SettingsPage {
             a.store = new Store(a);
             a.render();
         }));
-        line(page, T.t("Punkte auf der Seite Heute"), T.t("Wählen"), a::arrange);
+        line(page, T.t("Menüs anpassen"), store.autoMenu && store.hasBirthDay ? T.t("Nach Alter") : T.t("Selbst gewählt"), () -> a.open(MainActivity.MENUS));
+        hint(page, T.t("Was auf Heute, im Tagebuch und im Reiter Orga steht, mit Empfehlungen vom Baby bis zum Schulkind."));
 
         line(page, T.t("Sprache"), App.chosen(a).isEmpty() ? T.t("Wie das Handy") : T.NAMES[java.util.Arrays.asList(T.CODES).indexOf(App.chosen(a))], this::language);
         choice(page, T.t("Schriftgröße"), new String[] {T.t("Normal"), T.t("Groß"), T.t("Sehr groß")}, Ui.letters(a), i -> {

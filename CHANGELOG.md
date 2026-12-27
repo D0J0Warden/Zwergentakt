@@ -2,6 +2,13 @@
 
 Alle Versionen von Zwergentakt, die neueste zuerst. Ab 2.0 installiert sich jede Version als Update über die alte, die Einträge bleiben erhalten.
 
+## 3.9 (27.12.2026)
+
+- **Menüs anpassen** (Einstellungen, auch unten im Reiter Orga): Was auf „Heute“, im Tagebuch und im Reiter Orga steht, folgt auf Wunsch dem Alter oder der eigenen Auswahl, mit eigener Reihenfolge.
+- **Empfehlungen** für Baby, Kleinkind, Kindergartenkind und Schulkind, mit einem Tipp übernommen. Bei neuen Installationen folgen die Menüs von selbst dem Alter.
+- **Tagebuch**: Die Knöpfe oben lassen sich wählen, zum Beispiel Töpfchen, Hausaufgaben, Medienzeit oder Meilensteine.
+- **Heute**: Hausaufgaben, Taschengeld, Hobbys, Kita, Termine, Notfallkarte, Album sowie Wörter und Sprüche lassen sich als Knopf ablegen.
+
 ## 3.8.1 (27.12.2026)
 
 - **Guide**: fragt beim ersten Start, ob er genutzt werden soll, und führt durch Einrichtung, Einstellungen, U-Untersuchungen, Impfkalender, Impfausweis, Notfallkarte, To-do-Liste und gemeinsames Profil. Jedes Thema lässt sich gleich auf der echten Seite ausprobieren. Jederzeit oben im Reiter „Mehr“.

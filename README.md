@@ -11,10 +11,26 @@ Android-App für den Babyalltag ab Android 8, ohne Werbung der App selbst. Paket
 
 Was sich je Version geändert hat, steht in [CHANGELOG.md](CHANGELOG.md).
 
+**Baby**
+
 <img src="playstore/bilder/de-1-heute.png" width="200" alt="Seite Heute mit Bogen">
 <img src="playstore/bilder/de-2-tagebuch.png" width="200" alt="Tagebuch">
 <img src="playstore/bilder/de-4-statistik.png" width="200" alt="Statistik">
+<img src="playstore/bilder/de-6-hebamme.png" width="200" alt="Hebamme">
+
+**Kleinkind**
+
+<img src="playstore/bilder/de-14-kleinkind-heute.png" width="200" alt="Seite Heute für ein Kleinkind">
+<img src="playstore/bilder/de-15-toepfchen.png" width="200" alt="Töpfchen mit Stickern">
+<img src="playstore/bilder/de-16-bildkarten.png" width="200" alt="Bildkarten für den Morgen">
 <img src="playstore/bilder/de-5-todo.png" width="200" alt="To-do-Liste">
+
+**Schulkind**
+
+<img src="playstore/bilder/de-8-schulkind-heute.png" width="200" alt="Seite Heute für ein Schulkind">
+<img src="playstore/bilder/de-9-aufgaben-sterne.png" width="200" alt="Aufgaben, Sterne und Belohnungen">
+<img src="playstore/bilder/de-10-hausaufgaben.png" width="200" alt="Hausaufgaben und Arbeiten">
+<img src="playstore/bilder/de-11-stundenplan.png" width="200" alt="Stundenplan mit Packliste">
 
 Die Bilder zeigen erfundene Einträge. Weitere liegen in [playstore/bilder](playstore/bilder), das Symbol in [playstore/symbol](playstore/symbol).
 
@@ -48,6 +64,7 @@ Die Bilder zeigen erfundene Einträge. Weitere liegen in [playstore/bilder](play
 - **Errechneter Termin**: bei mehr als drei Wochen zu früh geborenen Kindern zählt für Schlaf, Tipps und Fieber bis zum zweiten Geburtstag das korrigierte Alter ([AAP](https://www.healthychildren.org/English/ages-stages/baby/preemie/Pages/Corrected-Age-For-Preemies.aspx)).
 - **Nur ein Tipp**: Mahlzeiten und Windeln trägt ein Tipp ohne weitere Angaben ein, langes Drücken öffnet die Angaben. Das ist der Standard bei neuen Installationen und in den Einstellungen umstellbar.
 - **Heute nach Wunsch**: Unter Bogen und Schlafknopf steht nur, was einen Stern hat. In den Reitern Orga und Mehr stehen Favoriten ebenso oben.
+- **Menüs anpassen** (`Menus`, `MenuPage`): Heute, Tagebuch und Orga nach Alter empfohlen (Baby, Kleinkind, Kindergartenkind, Schulkind) oder selbst gewählt und geordnet. Die Altersgrenzen einzelner Punkte stehen in `Life.AGES`, beides sind eigene Annahmen.
 - **Gewünschte Schlafenszeit**: freiwillig. Gerechnet wird mit der Wachzeit, der Wunsch verschiebt das Ergebnis höchstens um 20 Minuten.
 - **Timer für YouTube, YouTube Music, Spotify und Amazon Music**: startet den Timer, öffnet die App und pausiert die Musik danach. Geht auch für andere Musik-Apps.
 - **Spotify und Amazon Music** (`MusicLink`): Links lassen sich über „Teilen“ oder Einfügen merken und öffnen sich mit Timer in der jeweiligen App. Gespielt wird nur dort, ohne Konto in Zwergentakt.

@@ -66,6 +66,7 @@ final class ParentLock {
     static String area(int tab) {
         switch (tab) {
             case MainActivity.SETTINGS:
+            case MainActivity.MENUS:
                 return SETTINGS;
             case MainActivity.DIARY:
             case MainActivity.CATCH_UP:
