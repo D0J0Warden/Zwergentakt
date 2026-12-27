@@ -107,6 +107,12 @@ public class PlayerActivity extends Activity {
 
     @SuppressLint({"SetJavaScriptEnabled", "AddJavascriptInterface"})
     @Override
+    protected void attachBaseContext(android.content.Context base) {
+        super.attachBaseContext(base);
+        Ui.enlarge(this, base);
+    }
+
+    @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
         store = new Store(this);

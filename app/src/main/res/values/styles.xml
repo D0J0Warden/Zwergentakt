@@ -4,7 +4,10 @@
     <color name="bg">#0D1932</color>
     <color name="surface">#182647</color>
     <color name="accent">#FF9B7A</color>
+    <!-- View.TEXT_DIRECTION_INHERIT. Für Arabisch steht in values-ldrtl die 4, sonst stünden Texte links, die mit einem lateinischen Namen beginnen. -->
+    <integer name="text_direction">0</integer>
     <style name="AppTheme" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:textDirection">@integer/text_direction</item>
         <item name="android:windowBackground">@color/bg</item>
         <item name="android:colorBackground">@color/bg</item>
         <item name="android:colorAccent">@color/accent</item>
@@ -15,6 +18,7 @@
         <item name="android:timePickerDialogTheme">@style/DialogTheme</item>
     </style>
     <style name="DialogTheme" parent="@android:style/Theme.Material.Dialog.Alert">
+        <item name="android:textDirection">@integer/text_direction</item>
         <item name="android:colorAccent">@color/accent</item>
         <item name="android:colorBackground">@color/surface</item>
     </style>

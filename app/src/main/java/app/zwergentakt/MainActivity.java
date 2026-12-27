@@ -50,7 +50,7 @@ public class MainActivity extends Activity {
     /** Unterseiten von Tagebuch und Mehr, ab RITUAL von Heute. */
     static final int CATCH_UP = 10, TIPS = 11, CHECKUPS = 12, VACCINES = 13, GROWTH = 14, FOODS = 15, SITTER = 16, SHIFT = 17,
             STOCK = 18, TEETH = 19, ALBUM = 20, HANDOVER = 21, WEEK = 22, SOURCES = 23, SETTINGS = 24, RITUAL = 25, CALM = 26, DUTY = 27,
-            HABITS = 28, PUMP = 29, POTTY = 30, CARDS = 31, WORDS = 32, DAYCARE = 33, SCHOOL = 34, TASKS = 35, CHORES = 36, MONEY = 37, MEDIA = 38, EMERGENCY = 39, SAND = 40, START = 41, WISHES = 42, WHY = 43, GRAND = 44, HOBBIES = 45, ME = 46, PASS = 47, WEEKS = 48, MIDWIFE = 49, WHERE = 50, MENUS = 51;
+            HABITS = 28, PUMP = 29, POTTY = 30, CARDS = 31, WORDS = 32, DAYCARE = 33, SCHOOL = 34, TASKS = 35, CHORES = 36, MONEY = 37, MEDIA = 38, EMERGENCY = 39, SAND = 40, START = 41, WISHES = 42, WHY = 43, GRAND = 44, HOBBIES = 45, ME = 46, PASS = 47, WEEKS = 48, MIDWIFE = 49, WHERE = 50, MENUS = 51, TRACK = 52;
     /** Angabe im Intent: Diese Seite öffnen. */
     static final String OPEN = "open", CHILD = "child";
     private static final int SAVE_BACKUP = 10, OPEN_BACKUP = 11, SAVE_CSV = 12, FOLDER = 13, MUSIC = 14;
@@ -308,6 +308,7 @@ public class MainActivity extends Activity {
         else if (tab == SOURCES) sources.draw(page);
         else if (tab == SETTINGS) new SettingsPage(this).draw(page);
         else if (tab == MENUS) menus.draw(page);
+        else if (tab == TRACK) new TrackPage(this).draw(page);
         else if (tab == RITUAL) new Ritual(this).draw(page);
         else if (tab == CALM) new CalmPage(this).draw(page);
         else if (tab == DUTY) new DutyPage(this).draw(page);
@@ -358,6 +359,7 @@ public class MainActivity extends Activity {
             case ME:
             case SETTINGS:
             case MENUS:
+            case TRACK:
                 return MORE;
             default:
                 return sub(tab) ? ORGA : tab;
@@ -510,6 +512,11 @@ public class MainActivity extends Activity {
 
         SleepMath.Sleep last = store.last();
         SleepMath.Forecast f = store.forecast();
+        if (!store.tracks(Track.SLEEP)) {
+            page.addView(Ui.title(this, T.t("Heute, {0}", Ui.day(java.time.LocalDate.now(zone)))));
+            today.draw(page, f);
+            return;
+        }
         if (!today.arrows(page)) return;
         ArcView arc = new ArcView(this);
         page.addView(arc, Ui.full(this, 4));
@@ -1251,14 +1258,19 @@ public class MainActivity extends Activity {
         stock.show(0);
     }
 
-    /** Ob ein Punkt zum Alter passt. Ohne Geburtstag passt alles. */
+    /** Ob ein Punkt zu dem gehört, was festgehalten wird. */
+    boolean tracked(String name) {
+        return Track.has(name, store.track, store.months());
+    }
+
+    /** Ob ein Punkt festgehalten wird und zum Alter passt. Ohne Geburtstag passt alles. */
     boolean fits(String name) {
-        return store.allAges || !store.hasBirthDay || Menus.fits(name, store.months(), store.shown);
+        return tracked(name) && (store.allAges || !store.hasBirthDay || Menus.fits(name, store.months(), store.shown));
     }
 
     /** Ob ein Punkt im Reiter Orga steht. */
     boolean inOrga(String name) {
-        return store.allAges || !store.hidden.contains(name) && fits(name);
+        return tracked(name) && (store.allAges || !store.hidden.contains(name) && fits(name));
     }
 
     /** Altersstufe für die Empfehlungen. */

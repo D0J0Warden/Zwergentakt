@@ -124,7 +124,7 @@ final class LifePage {
         if (!below.isEmpty()) text.addView(Ui.text(a, below, 14, Ui.DIM));
         row.addView(text, Ui.share(a, 0));
         TextView r = Ui.text(a, right, 16, Ui.ACCENT);
-        r.setPadding(Ui.dp(a, 10), 0, 0, 0);
+        r.setPaddingRelative(Ui.dp(a, 10), 0, 0, 0);
         row.addView(r);
         if (action != null) row.setOnClickListener(v -> action.run());
         page.addView(row, Ui.full(a, 6));
@@ -133,7 +133,7 @@ final class LifePage {
     /** Ein großer Knopf zum Abhaken. Lange drücken öffnet mehr. */
     void tick(LinearLayout page, String name, String below, boolean on, Runnable action, Runnable more) {
         LinearLayout row = Ui.row(a), text = Ui.column(a);
-        row.setPadding(Ui.dp(a, 16), Ui.dp(a, 13), Ui.dp(a, 6), Ui.dp(a, 13));
+        row.setPaddingRelative(Ui.dp(a, 16), Ui.dp(a, 13), Ui.dp(a, 6), Ui.dp(a, 13));
         row.setBackground(Ui.box(a, on ? Ui.SURFACE : Ui.RAISED, Ui.ROUND));
         TextView mark = Ui.text(a, on ? "✓" : "○", 22, on ? Ui.ACCENT : Ui.DIM);
         mark.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);

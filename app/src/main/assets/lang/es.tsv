@@ -1550,7 +1550,6 @@ geboren am {0}	fecha de nacimiento: {0}
 Übermorgen	Pasado mañana
 Alles andere	Todo lo demás
 Alles liegt nur auf diesem Handy. Eine Sicherung schützt eure Einträge, zum Beispiel wenn die App gelöscht wird.	Todo está solo en este móvil. Una copia de seguridad protege vuestras anotaciones, por ejemplo si se borra la app.
-Darunter trägst du mit einem Tipp Mahlzeiten, Windeln und mehr ein.	Debajo anotas con un toque comidas, pañales y más.
 Deine Daten werden gesichert	Tus datos se guardan en una copia
 Der andere Elternteil nutzt die App schon	El otro progenitor ya usa la app
 Diese Einführung findest du jederzeit unter Mehr, Hilfe und Tipps.	Encuentras esta introducción cuando quieras en Más, Ayuda y consejos.
@@ -2378,3 +2377,36 @@ Was auf Heute, im Tagebuch und im Reiter Orga steht, mit Empfehlungen vom Baby b
 Was auf Heute, im Tagebuch und im Reiter Orga steht. Gilt nur auf diesem Handy. Einträge gehen dabei nie verloren.	Lo que aparece en Hoy, en el diario y en la pestaña Orga. Solo vale en este móvil. Nunca se pierden entradas.
 {0} (eher für ein anderes Alter)	{0} (más bien para otra edad)
 Übernommen. Du kannst alles weiter anpassen.	Hecho. Puedes seguir cambiándolo todo.
+Was möchtet ihr festhalten?	¿Qué queréis registrar?
+Was ihr festhaltet	Lo que registráis
+Tippe an, was ihr eintragen möchtet. Alles andere verschwindet aus Heute, Tagebuch, Orga und Statistik. Das gilt nur auf diesem Handy, Einträge gehen nie verloren.	Toca lo que queréis anotar. Todo lo demás desaparece de Hoy, el diario, Orga y Estadísticas. Solo vale en este móvil y nunca se pierden entradas.
+Tippe an, was ihr eintragen möchtet. Den Rest blendet die App aus. In den Einstellungen könnt ihr das jederzeit ändern.	Toca lo que queréis anotar. La app oculta lo demás. Podéis cambiarlo cuando queráis en los ajustes.
+Tippe an, was ihr eintragen möchtet. Ohne Auswahl bleibt alles sichtbar.	Toca lo que queréis anotar. Sin selección, todo sigue visible.
+Nicht jede Familie möchte alles eintragen. Wählt nur, was euch wichtig ist, zum Beispiel Schlaf oder Medikamente. Das lässt sich jederzeit ändern.	No todas las familias quieren anotarlo todo. Elegid solo lo que os importa, por ejemplo el sueño o los medicamentos. Se puede cambiar en cualquier momento.
+Ohne Auswahl ist alles dabei.	Sin selección, está todo incluido.
+Festgehalten wird: {0}	Registráis: {0}
+Alles festhalten	Registrar todo
+Haltet ihr gerade nicht fest: {0}	Ahora no registráis: {0}
+Zum Beispiel nur Schlaf, oder nur Essen und Medikamente.	Por ejemplo solo el sueño, o solo comidas y medicamentos.
+Der laufende Schlaf läuft weiter. Beenden kannst du ihn im Tagebuch.	El sueño en curso continúa. Puedes terminarlo en el diario.
+Medikamente und Krankheit	Medicamentos y enfermedad
+Wachstum und Entwicklung	Crecimiento y desarrollo
+Schule und Aufgaben	Escuela y tareas
+Eingeschlafen, aufgewacht und wann es wieder müde wird	Dormido, despierto y cuándo volverá a tener sueño
+Flasche, Stillen und Abpumpen	Biberón, pecho y extracción
+Mahlzeiten und was vertragen wird	Comidas y lo que sienta bien
+Windeln und Töpfchen	Pañales y orinal
+Medikamente, Temperatur und Krankheiten	Medicamentos, temperatura y enfermedades
+Gewicht, Größe, Zähne und erste Male	Peso, talla, dientes y primeras veces
+Hausaufgaben, Stundenplan, Sterne, Taschengeld und Medienzeit	Deberes, horario, estrellas, paga y tiempo de pantalla
+Was, wie viel und wann	Qué, cuánto y cuándo
+Symptome, höchste Temperatur und was geholfen hat	Síntomas, temperatura más alta y lo que ayudó
+Mit Kurve im Vergleich zur WHO	Con curva comparada con la OMS
+Medikamente der letzten {0} Tage	Medicamentos de los últimos {0} días
+Hier erscheint eine Auswertung, sobald ihr Mahlzeiten, Windeln oder Medikamente eintragt.	Aquí aparece un resumen en cuanto anotéis comidas, pañales o medicamentos.
+Auf der Seite Heute trägst du mit einem Tipp ein, was ihr festhalten möchtet.	En la página Hoy anotas con un toque lo que queréis registrar.
+Nur eine Unterstützung	Solo una ayuda
+Alle Zeiten, Werte und Vergleiche in der App sind Schätzungen und Richtwerte. Nehmt sie nicht zu ernst: Jedes Kind ist anders, und kein Tag muss nach Plan laufen.\n\nIhr kennt euer Kind am besten. Die App ersetzt keinen Rat aus der Arztpraxis oder von der Hebamme. Macht euch etwas Sorgen, fragt dort nach, auch wenn die Werte gut aussehen.	Todas las horas, valores y comparaciones de la app son estimaciones y valores orientativos. No los toméis demasiado en serio: cada niño es diferente y ningún día tiene que ir según el plan.\n\nVosotros conocéis mejor que nadie a vuestro hijo. La app no sustituye el consejo del médico o de la matrona. Si algo os preocupa, preguntad allí, aunque los valores parezcan buenos.
+Alle Werte sind nur Richtwerte, nehmt sie nicht zu ernst. Tippe, um mehr zu lesen.	Todos los valores son solo orientativos, no los toméis demasiado en serio. Toca para leer más.
+Nur Richtwerte. Jedes Kind ist anders, nehmt die Zahlen nicht zu ernst.	Solo valores orientativos. Cada niño es diferente, no toméis los números demasiado en serio.
+Warum die Werte nur Richtwerte sind	Por qué los valores son solo orientativos

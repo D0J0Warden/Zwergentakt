@@ -120,6 +120,11 @@ final class Ui {
         a.applyOverrideConfiguration(c);
     }
 
+    /** Für gezeichnete Texte in Karten und Büchern. */
+    static android.text.TextDirectionHeuristic direction() {
+        return T.rtl() ? android.text.TextDirectionHeuristics.RTL : android.text.TextDirectionHeuristics.FIRSTSTRONG_LTR;
+    }
+
     static TextView text(Context c, String s, float size, int color) {
         TextView v = new TextView(c);
         v.setText(T.t(s));
@@ -160,7 +165,7 @@ final class Ui {
         LinearLayout row = row(c), box = column(c);
         row.setBackground(box(c, SURFACE, ROUND));
         View badge = Look.badge(c, name, 40);
-        row.setPadding(dp(c, badge == null ? 16 : 12), 0, 0, 0);
+        row.setPaddingRelative(dp(c, badge == null ? 16 : 12), 0, 0, 0);
         Look.lead(row, badge);
         box.setPadding(0, dp(c, 13), 0, dp(c, 13));
         TextView title = text(c, name, 16, TEXT);

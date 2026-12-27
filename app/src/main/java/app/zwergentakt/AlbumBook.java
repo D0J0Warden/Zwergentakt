@@ -298,7 +298,7 @@ final class AlbumBook {
         p.setTypeface(face);
         p.setTextSize(size);
         p.setColor(color);
-        return StaticLayout.Builder.obtain(s, 0, s.length(), p, Math.round(width)).setAlignment(middle ? Layout.Alignment.ALIGN_CENTER : Layout.Alignment.ALIGN_NORMAL).setIncludePad(false).setMaxLines(most).setEllipsize(TextUtils.TruncateAt.END).build();
+        return StaticLayout.Builder.obtain(s, 0, s.length(), p, Math.round(width)).setAlignment(middle ? Layout.Alignment.ALIGN_CENTER : Layout.Alignment.ALIGN_NORMAL).setTextDirection(Ui.direction()).setIncludePad(false).setMaxLines(most).setEllipsize(TextUtils.TruncateAt.END).build();
     }
 
     private static void put(Canvas c, StaticLayout l, float x, float y) {

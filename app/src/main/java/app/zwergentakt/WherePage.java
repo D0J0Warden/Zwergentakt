@@ -61,7 +61,7 @@ final class WherePage {
     private void level(LinearLayout page, int color, String title, String text) {
         LinearLayout row = Ui.row(a), words = Ui.column(a);
         row.setBackground(Ui.box(a, Ui.SURFACE, Ui.ROUND));
-        row.setPadding(Ui.dp(a, 12), Ui.dp(a, 12), Ui.dp(a, 16), Ui.dp(a, 12));
+        row.setPaddingRelative(Ui.dp(a, 12), Ui.dp(a, 12), Ui.dp(a, 16), Ui.dp(a, 12));
         View stripe = new View(a);
         stripe.setBackground(Ui.box(a, color, 3));
         row.addView(stripe, new LinearLayout.LayoutParams(Ui.dp(a, 6), LinearLayout.LayoutParams.MATCH_PARENT));

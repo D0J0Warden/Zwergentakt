@@ -12,8 +12,8 @@ import java.time.LocalDate;
 
 /** Guide beim ersten Start: ein Thema je Seite, alles lässt sich überspringen und später ändern. Erst das Einrichten, dann die Themen aus Tour. */
 final class StartPage {
-    static final int WELCOME = 0, CHILD = 1, BACKUP = 2, REMIND = 3, HOW = 4, TOUR = 5, TOPIC = 10;
-    private static final int STEPS = 5;
+    static final int WELCOME = 0, CHILD = 1, KEEP = 2, BACKUP = 3, REMIND = 4, HOW = 5, TOUR = 6, TOPIC = 10;
+    private static final int STEPS = 6;
     private final MainActivity a;
     final Tour tour;
     /** Angaben zum Kind, solange sie noch nicht gespeichert sind. */
@@ -43,6 +43,23 @@ final class StartPage {
         return !AutoBackup.active(c) && AutoBackup.saved(c) < LocalDate.now().toEpochDay() - 30 && !prefs(c).getBoolean("noBackup", false) && s.sleeps.size() + s.events.size() >= 10;
     }
 
+    /** Erinnert daran, dass alle Werte nur Richtwerte sind. */
+    static void support(MainActivity a) {
+        new android.app.AlertDialog.Builder(a).setTitle(T.t("Nur eine Unterstützung")).setMessage(supportText()).setPositiveButton(T.t("Gut"), (d, i) -> {
+            prefs(a).edit().putBoolean("support", true).apply();
+            a.render();
+        }).show();
+    }
+
+    /** Steht auf „Heute“, bis der Hinweis einmal gelesen ist, in der Einführung oder dort. */
+    static boolean supportOpen(Context c) {
+        return !prefs(c).getBoolean("support", false);
+    }
+
+    private static String supportText() {
+        return T.t("Alle Zeiten, Werte und Vergleiche in der App sind Schätzungen und Richtwerte. Nehmt sie nicht zu ernst: Jedes Kind ist anders, und kein Tag muss nach Plan laufen.\n\nIhr kennt euer Kind am besten. Die App ersetzt keinen Rat aus der Arztpraxis oder von der Hebamme. Macht euch etwas Sorgen, fragt dort nach, auch wenn die Werte gut aussehen.");
+    }
+
     void go(int step) {
         tour.trying(-1);
         prefs(a).edit().putInt("step", step).apply();
@@ -57,7 +74,7 @@ final class StartPage {
     }
 
     void basics() {
-        go(a.store.hasBirthDay ? BACKUP : CHILD);
+        go(a.store.hasBirthDay ? KEEP : CHILD);
     }
 
     /** Nach dem Einlesen einer Sicherung oder dem Öffnen eines gemeinsamen Profils. */
@@ -89,7 +106,8 @@ final class StartPage {
         else if (step == WELCOME) a.open(0);
         else if (step == TOUR && prefs(a).getBoolean("done", false)) a.open(MainActivity.MORE);
         else if (step == TOPIC) go(TOUR);
-        else go(step - 1);
+        // Ohne Schlaf gibt es die Frage nach der Erinnerung nicht.
+        else go(step == HOW && !a.store.tracks(Track.SLEEP) ? BACKUP : step - 1);
     }
 
     void draw(LinearLayout page) {
@@ -107,6 +125,11 @@ final class StartPage {
         switch (step) {
             case CHILD:
                 child(page);
+                break;
+            case KEEP:
+                head(page, "✏️", T.t("Was möchtet ihr festhalten?"), T.t("Tippe an, was ihr eintragen möchtet. Den Rest blendet die App aus. In den Einstellungen könnt ihr das jederzeit ändern."));
+                new TrackPage(a).rows(page);
+                button(page, T.t("Weiter"), true, () -> go(BACKUP));
                 break;
             case BACKUP:
                 backup(page);
@@ -306,9 +329,9 @@ final class StartPage {
             a.store.settings.dueDay = due;
             a.store.hasBirthDay = true;
             a.changed();
-            go(BACKUP);
+            go(KEEP);
         });
-        quiet(page, T.t("Später eintragen"), () -> go(BACKUP));
+        quiet(page, T.t("Später eintragen"), () -> go(KEEP));
     }
 
     private static String date(long day) {
@@ -336,7 +359,7 @@ final class StartPage {
 
     private void afterBackup() {
         if (only) end();
-        else go(REMIND);
+        else go(a.store.tracks(Track.SLEEP) ? REMIND : HOW);
     }
 
     private void remind(LinearLayout page) {
@@ -358,10 +381,12 @@ final class StartPage {
     private void how(LinearLayout page) {
         head(page, "🎉", T.t("So einfach geht es"), T.t("Mehr musst du dir nicht merken."));
         page.addView(new View(a), new LinearLayout.LayoutParams(1, Ui.dp(a, 8)));
-        point(page, "💤", T.t("Schlaf"), T.t("Schläft dein Kind ein, tippe auf „Eingeschlafen“. Wacht es auf, tippe auf „Aufgewacht“. Den Rest berechnet die App."));
-        point(page, "✏️", T.t("Alles andere"), T.t("Darunter trägst du mit einem Tipp Mahlzeiten, Windeln und mehr ein."));
+        if (a.store.tracks(Track.SLEEP)) point(page, "💤", T.t("Schlaf"), T.t("Schläft dein Kind ein, tippe auf „Eingeschlafen“. Wacht es auf, tippe auf „Aufgewacht“. Den Rest berechnet die App."));
+        point(page, "✏️", a.store.tracks(Track.SLEEP) ? T.t("Alles andere") : T.t("Eintragen"), T.t("Auf der Seite Heute trägst du mit einem Tipp ein, was ihr festhalten möchtet."));
         point(page, "📅", T.t("Reiter Orga"), T.t("Dort findest du Termine, Impfungen, Notfallkarte, Kita und Schule."));
         point(page, "⭐", T.t("Sterne"), T.t("Tippe bei einem Punkt auf den Stern, dann steht er ganz vorn."));
+        point(page, "🤍", T.t("Nur eine Unterstützung"), supportText());
+        prefs(a).edit().putBoolean("support", true).apply();
         button(page, T.t("Weiter zum Ausprobieren"), true, () -> go(TOUR));
         quiet(page, T.t("Guide beenden"), this::end);
     }

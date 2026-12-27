@@ -2,6 +2,18 @@
 
 Alle Versionen von Zwergentakt, die neueste zuerst. Ab 2.0 installiert sich jede Version als Update über die alte, die Einträge bleiben erhalten.
 
+## 3.10 (27.12.2026)
+
+- **Was möchtet ihr festhalten?** (Einstellungen und Guide): Wer nur Schlaf, nur Medikamente oder nur Essen eintragen möchte, tippt genau das an. Alles andere verschwindet aus Heute, Tagebuch, Orga und Statistik, auch die Erinnerungen dazu. Ohne Auswahl bleibt alles wie bisher, und Einträge gehen nie verloren.
+- **Nur eine Unterstützung**: Im Guide, auf „Heute“ (einmalig), in der Statistik, bei den Wachstumskurven und unter „Mehr“ steht jetzt klar, dass alle Werte Richtwerte sind und niemand sie zu ernst nehmen sollte.
+- **Heute**: Medikament, Krankheit, Gewicht und Größe gibt es jetzt auch als Knopf.
+- **Statistik**: zeigt, wie oft welches Medikament gegeben wurde.
+- **Sieben neue Sprachen**: Italienisch, Niederländisch, Portugiesisch, Türkisch, Ukrainisch, Russisch und Arabisch, umstellbar in den Einstellungen. Damit sind es 13.
+- **Arabisch** steht von rechts nach links, auch in Bericht, Notfallkarte, Fotobuch und auf den Etiketten.
+- Die Schrift Nunito enthält jetzt auch kyrillische Zeichen.
+- Korrigiert: Auf Polnisch und Französisch wurden einzelne Knöpfe falsch beschriftet, weil ein Wort doppelt übersetzt wurde.
+- Die Übersetzungen sind maschinell entstanden und nicht von Muttersprachlern geprüft. Hinweise auf Fehler sind willkommen.
+
 ## 3.9 (27.12.2026)
 
 - **Menüs anpassen** (Einstellungen, auch unten im Reiter Orga): Was auf „Heute“, im Tagebuch und im Reiter Orga steht, folgt auf Wunsch dem Alter oder der eigenen Auswahl, mit eigener Reihenfolge.

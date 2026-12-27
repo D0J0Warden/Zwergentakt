@@ -43,7 +43,7 @@ final class DiaryPage {
         a.logged(page);
         LinearLayout row = Ui.row(a);
         row.addView(Ui.button(a, T.t("Mehr eintragen"), false, v -> menu()), Ui.share(a, 0));
-        row.addView(Ui.button(a, T.t("Schlaf nachtragen"), false, v -> a.open(MainActivity.CATCH_UP)), Ui.share(a, 8));
+        if (a.store.tracks(Track.SLEEP)) row.addView(Ui.button(a, T.t("Schlaf nachtragen"), false, v -> a.open(MainActivity.CATCH_UP)), Ui.share(a, 8));
         page.addView(row, Ui.full(a, 8));
 
         LinearLayout filter = Ui.row(a);
@@ -183,11 +183,17 @@ final class DiaryPage {
     }
 
     void menu() {
-        String[] names = java.util.Arrays.copyOf(Event.NAMES, Event.NAMES.length + 3);
-        names[Event.NAMES.length] = T.t("Abgepumpt");
-        names[Event.NAMES.length + 1] = Voice.NAME;
-        names[Event.NAMES.length + 2] = Calm.NAME;
-        new AlertDialog.Builder(a).setTitle(T.t("Was möchtest du eintragen?")).setItems(T.all(names), (d, i) -> {
+        // Alles, was festgehalten wird, unabhängig vom Alter.
+        List<Integer> kinds = new ArrayList<>();
+        List<String> names = new ArrayList<>();
+        for (int i = 0; i < Event.NAMES.length + 3; i++) {
+            String name = i < Event.NAMES.length ? Event.NAMES[i] : i == Event.NAMES.length ? "Abgepumpt" : i == Event.NAMES.length + 1 ? Voice.NAME : Calm.NAME;
+            if (!a.tracked(name.equals("Abgepumpt") ? "Abpumpen" : name)) continue;
+            kinds.add(i);
+            names.add(name);
+        }
+        new AlertDialog.Builder(a).setTitle(T.t("Was möchtest du eintragen?")).setItems(T.all(names.toArray(new String[0])), (d, at) -> {
+            int i = kinds.get(at);
             if (i == Event.NAMES.length) a.openMilk();
             else if (i == Event.NAMES.length + 1) a.speak();
             else if (i > Event.NAMES.length) CalmPage.edit(a, null);

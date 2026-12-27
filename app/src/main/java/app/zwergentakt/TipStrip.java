@@ -73,7 +73,7 @@ final class TipStrip extends LinearLayout {
             for (int i = 0; i < count; i++) {
                 LinearLayout.LayoutParams p = (LinearLayout.LayoutParams) row.getChildAt(i).getLayoutParams();
                 p.width = card;
-                p.rightMargin = i + 1 < count ? gap : 0;
+                p.setMarginEnd(i + 1 < count ? gap : 0);
             }
             step = card + gap;
             super.onMeasure(width, height);

@@ -1550,7 +1550,6 @@ geboren am {0}	born on {0}
 Übermorgen	Day after tomorrow
 Alles andere	Everything else
 Alles liegt nur auf diesem Handy. Eine Sicherung schützt eure Einträge, zum Beispiel wenn die App gelöscht wird.	Everything is stored only on this phone. A backup protects your entries, for example if the app is deleted.
-Darunter trägst du mit einem Tipp Mahlzeiten, Windeln und mehr ein.	Below that, one tap records meals, nappies and more.
 Deine Daten werden gesichert	Your data is being backed up
 Der andere Elternteil nutzt die App schon	The other parent already uses the app
 Diese Einführung findest du jederzeit unter Mehr, Hilfe und Tipps.	You can find this introduction any time under More, Help and tips.
@@ -2378,3 +2377,36 @@ Was auf Heute, im Tagebuch und im Reiter Orga steht, mit Empfehlungen vom Baby b
 Was auf Heute, im Tagebuch und im Reiter Orga steht. Gilt nur auf diesem Handy. Einträge gehen dabei nie verloren.	What appears on Today, in the diary and in the Plan tab. Applies to this phone only. Your entries are never lost.
 {0} (eher für ein anderes Alter)	{0} (more for a different age)
 Übernommen. Du kannst alles weiter anpassen.	Done. You can still change everything.
+Was möchtet ihr festhalten?	What would you like to track?
+Was ihr festhaltet	What you track
+Tippe an, was ihr eintragen möchtet. Alles andere verschwindet aus Heute, Tagebuch, Orga und Statistik. Das gilt nur auf diesem Handy, Einträge gehen nie verloren.	Tap what you want to record. Everything else disappears from Today, the diary, Plan and Statistics. This applies to this phone only, and your entries are never lost.
+Tippe an, was ihr eintragen möchtet. Den Rest blendet die App aus. In den Einstellungen könnt ihr das jederzeit ändern.	Tap what you want to record. The app hides the rest. You can change this any time in the settings.
+Tippe an, was ihr eintragen möchtet. Ohne Auswahl bleibt alles sichtbar.	Tap what you want to record. With nothing selected, everything stays visible.
+Nicht jede Familie möchte alles eintragen. Wählt nur, was euch wichtig ist, zum Beispiel Schlaf oder Medikamente. Das lässt sich jederzeit ändern.	Not every family wants to record everything. Choose only what matters to you, for example sleep or medicines. You can change it any time.
+Ohne Auswahl ist alles dabei.	With nothing selected, everything is included.
+Festgehalten wird: {0}	You are tracking: {0}
+Alles festhalten	Track everything
+Haltet ihr gerade nicht fest: {0}	Not tracked at the moment: {0}
+Zum Beispiel nur Schlaf, oder nur Essen und Medikamente.	For example only sleep, or only food and medicines.
+Der laufende Schlaf läuft weiter. Beenden kannst du ihn im Tagebuch.	The current sleep keeps running. You can end it in the diary.
+Medikamente und Krankheit	Medicines and illness
+Wachstum und Entwicklung	Growth and development
+Schule und Aufgaben	School and chores
+Eingeschlafen, aufgewacht und wann es wieder müde wird	Fell asleep, woke up and when your child will be tired again
+Flasche, Stillen und Abpumpen	Bottle, breastfeeding and pumping
+Mahlzeiten und was vertragen wird	Meals and what agrees with your child
+Windeln und Töpfchen	Nappies and potty
+Medikamente, Temperatur und Krankheiten	Medicines, temperature and illnesses
+Gewicht, Größe, Zähne und erste Male	Weight, height, teeth and first times
+Hausaufgaben, Stundenplan, Sterne, Taschengeld und Medienzeit	Homework, timetable, stars, pocket money and screen time
+Was, wie viel und wann	What, how much and when
+Symptome, höchste Temperatur und was geholfen hat	Symptoms, highest temperature and what helped
+Mit Kurve im Vergleich zur WHO	With a curve compared with the WHO
+Medikamente der letzten {0} Tage	Medicines in the last {0} days
+Hier erscheint eine Auswertung, sobald ihr Mahlzeiten, Windeln oder Medikamente eintragt.	A summary appears here as soon as you record meals, nappies or medicines.
+Auf der Seite Heute trägst du mit einem Tipp ein, was ihr festhalten möchtet.	On the Today page, one tap records what you want to track.
+Nur eine Unterstützung	Only a helping hand
+Alle Zeiten, Werte und Vergleiche in der App sind Schätzungen und Richtwerte. Nehmt sie nicht zu ernst: Jedes Kind ist anders, und kein Tag muss nach Plan laufen.\n\nIhr kennt euer Kind am besten. Die App ersetzt keinen Rat aus der Arztpraxis oder von der Hebamme. Macht euch etwas Sorgen, fragt dort nach, auch wenn die Werte gut aussehen.	All times, values and comparisons in the app are estimates and guide values. Don’t take them too seriously: every child is different, and no day has to go to plan.\n\nYou know your child best. The app does not replace advice from a doctor or midwife. If something worries you, ask them, even if the values look fine.
+Alle Werte sind nur Richtwerte, nehmt sie nicht zu ernst. Tippe, um mehr zu lesen.	All values are only a guide, don’t take them too seriously. Tap to read more.
+Nur Richtwerte. Jedes Kind ist anders, nehmt die Zahlen nicht zu ernst.	Guide values only. Every child is different, don’t take the numbers too seriously.
+Warum die Werte nur Richtwerte sind	Why the values are only a guide

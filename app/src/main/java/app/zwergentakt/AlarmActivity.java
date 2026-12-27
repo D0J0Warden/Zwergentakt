@@ -13,6 +13,12 @@ import android.widget.TextView;
 /** Weckerbildschirm, erscheint auch über der Bildschirmsperre. */
 public class AlarmActivity extends Activity {
     @Override
+    protected void attachBaseContext(android.content.Context base) {
+        super.attachBaseContext(base);
+        Ui.enlarge(this, base);
+    }
+
+    @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
         if (Build.VERSION.SDK_INT >= 27) {

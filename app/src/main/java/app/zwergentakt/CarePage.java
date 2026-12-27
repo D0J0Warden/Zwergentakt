@@ -92,7 +92,7 @@ final class CarePage {
             String known = PassPage.known(a.store, d.key);
             if (!known.isEmpty()) text.addView(Ui.text(a, known, 14, Ui.ACCENT));
             TextView state = Ui.text(a, done ? T.t("Erledigt") : more.planned(title) ? T.t("Geplant") : late ? T.t("Praxis fragen") : now ? T.t("Möglich") : "", 15, now ? Ui.ACCENT : Ui.DIM);
-            state.setPadding(Ui.dp(a, 10), 0, 0, 0);
+            state.setPaddingRelative(Ui.dp(a, 10), 0, 0, 0);
             row.addView(state);
             box.addView(row);
             for (Appointment t : a.store.appointments) if (Visit.has(t.title, title)) box.addView(more.appointmentRow(t, false), Ui.full(a, 10));
@@ -140,6 +140,7 @@ final class CarePage {
             if (age >= 0 && age <= 60) own.add(new double[] {age, e.value});
         }
         page.addView(new GrowthView(a, kind, sex, own, Growth.age(a.store.settings, System.currentTimeMillis(), a.zone)), Ui.full(a, 20));
+        page.addView(Ui.text(a, StatsPage.support(), 14, Ui.DIM), Ui.full(a, 6));
         page.addView(Ui.text(a, T.t("{0} nach Alter in Monaten{1}. P50 ist die Mitte: Die Hälfte aller Kinder liegt darunter.", Event.UNITS[type], SleepMath.early(a.store.settings) ? T.t(", bis zwei Jahre korrigiert") : ""), 14, Ui.DIM), Ui.full(a, 6));
         for (int i = events.size() - 1; i >= 0; i--) {
             Event e = events.get(i);

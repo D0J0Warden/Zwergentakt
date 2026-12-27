@@ -38,7 +38,7 @@ public class L {
                 while (m.find()) used.add(m.group(1));
             }
             if (p.endsWith("MorePage.java") || p.endsWith("TodayPage.java") || p.endsWith("LifePage.java") || p.endsWith("ParentLock.java") || p.endsWith("HobbyPage.java")) {
-                m = Pattern.compile("(?:entry|Group|page|Entry|head|plain)\\((?:page, )?((?:\"[^\"]*\"(?:, )?)+)|String\\[\\](?: \\w+ =)? \\{([^}]*)\\}").matcher(text);
+                m = Pattern.compile("(?:entry|Group|page|Entry|head|plain|event)\\((?:page, )?((?:\"[^\"]*\"(?:, )?)+)|String\\[\\](?: \\w+ =)? \\{([^}]*)\\}").matcher(text);
                 while (m.find()) {
                     Matcher q = Pattern.compile("\"([^\"]*)\"").matcher(m.group(1) != null ? m.group(1) : m.group(2));
                     while (q.find()) {
@@ -54,6 +54,8 @@ public class L {
         Collections.addAll(used, Album.EVENTS);
         Collections.addAll(used, Menus.STAGES);
         Collections.addAll(used, Menus.TODAY);
+        Collections.addAll(used, Track.NAMES);
+        Collections.addAll(used, Track.TEXTS);
         for (String[] s : Album.IDEAS) used.add(s[0]);
         Collections.addAll(used, PassReader.OTHER);
         Collections.addAll(used, Learn.REASONS);
@@ -95,6 +97,7 @@ public class L {
                     + T.list("Fieber, Husten, Eigenes") + "; " + T.t("Impfung: Pneumokokken, 2. Dosis") + "; " + T.t("Geholfen hat: Tragen, Singen"));
             check(!T.t("Impfung: Pneumokokken, 2. Dosis").contains("Dosis") || code.equals("x"), code + " Impfung");
             check(T.t("Anna").equals("Anna"), code + " fremder Text bleibt");
+            for (String k : words.keySet()) if (!k.contains("{") && !k.contains("%")) check(T.t(T.t(k)).equals(T.t(k)), code + " doppelt übersetzt: " + k + " = " + T.t(k) + " = " + T.t(T.t(k)));
             for (String k : words.keySet()) if (k.contains("%")) {
                 List<Object> args = new ArrayList<>();
                 Matcher m = Pattern.compile("%[^ ]*?([dsf])").matcher(k);
@@ -108,6 +111,10 @@ public class L {
             e.text = "Fieber, Husten";
             check(e.text.equals("Fieber, Husten") && !e.detail().contains("Husten"), code + " Eintrag: " + e.detail());
         }
+        T.load("ar", new String(Files.readAllBytes(root.resolve("app/src/main/assets/lang/ar.tsv")), "UTF-8"));
+        check(T.t("Ärztlicher Bereitschaftsdienst 116 117").contains("\u200E116 117\u200E"), "ar Rufnummer 116 117");
+        for (String n : new String[] {"0800 111 0 550", "+49 (170) 123-45", "38,5 °C", "-18", "§ 18 PStG"}) check(T.t(n).equals("\u200E" + n + "\u200E") && T.t(T.t(n)).equals(T.t(n)), "ar Zahlengruppe " + n);
+        check(T.t("20:10").equals("20:10") && T.t("d.M.").equals("d/M"), "ar Uhrzeit und Datum");
         T.load("de", "");
         System.out.println("Texte im Quelltext: " + used.size() + "\nFehler: " + bad);
     }

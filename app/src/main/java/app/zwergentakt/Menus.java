@@ -15,7 +15,7 @@ final class Menus {
     private static final int[] MONTHS = {5, 24, 54, 96};
 
     /** Alles, was auf „Heute“ stehen kann, in der üblichen Reihenfolge. */
-    static final String[] TODAY = {"Flasche", "Stillen", "Windel", "Windel nass", "Windel voll", "Essen", "Mehr eintragen", "Weinen", "Notiz", "Scannen", "Musik", "Licht", "Nachtmodus",
+    static final String[] TODAY = {"Flasche", "Stillen", "Windel", "Windel nass", "Windel voll", "Essen", "Medikament", "Krankheit", "Gewicht", "Größe", "Mehr eintragen", "Weinen", "Notiz", "Scannen", "Musik", "Licht", "Nachtmodus",
             "Abpumpen", "Töpfchen", "Bildkarten", "Sanduhr", "Stundenplan", "Hausaufgaben und Arbeiten", "Aufgaben und Sterne", "Medienzeit", "Taschengeld", "Hobbys", "Kita",
             "Wörter und Sprüche", "Termine und U-Untersuchungen", "Notfallkarte", "Album",
             "Stimmung", "Hinweise", "Nachtdienst", "Abendritual", "Trinken", "Ablauf", "Tipp des Tages"};

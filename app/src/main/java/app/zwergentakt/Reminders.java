@@ -114,7 +114,8 @@ final class Reminders {
         }
         l.addAll(Life.alarms(s.things, t, z));
         if (!s.hasBirthDay) return l;
-        if (s.phases && s.deepNote && s.asleep()) {
+        boolean sleep = s.tracks(Track.SLEEP);
+        if (sleep && s.phases && s.deepNote && s.asleep()) {
             long at = Phases.first(s.last(), s.settings, z);
             if (at > t) {
                 Alarm a = new Alarm(at, T.t("Vermutlich Tiefschlaf"), T.t("Geschätzt nach Alter und Schlafdauer. Vielleicht ein guter Moment zum Ablegen oder Rausschleichen."), false, "");
@@ -122,7 +123,7 @@ final class Reminders {
                 l.add(a);
             }
         }
-        if (s.wakeHint > 0 && s.asleep()) {
+        if (sleep && s.wakeHint > 0 && s.asleep()) {
             long by = s.forecast().wakeBy;
             if (by > t) l.add(new Alarm(by, T.t("Langes Schläfchen"), T.t("Soll es mit dem Schlafen gegen {0} Uhr klappen, wäre jetzt sanftes Wecken gut. Kein Muss.", Ui.clockOf(s.settings.bed)), s.wakeHint == 2, ""));
         }

@@ -18,7 +18,7 @@ final class SleepNote {
         NotificationManager nm = c.getSystemService(NotificationManager.class);
         int id = ID + 100 * s.id;
         SleepMath.Sleep last = s.last();
-        if (!s.sleepNote || !s.asleep() || System.currentTimeMillis() - last.start > SleepMath.DAY || WorkMode.quiet(c) > 0) {
+        if (!s.sleepNote || !s.tracks(Track.SLEEP) || !s.asleep() || System.currentTimeMillis() - last.start > SleepMath.DAY || WorkMode.quiet(c) > 0) {
             nm.cancel(id);
             return;
         }

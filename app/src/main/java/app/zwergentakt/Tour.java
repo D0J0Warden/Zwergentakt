@@ -45,6 +45,9 @@ final class Tour {
         this.a = a;
         this.start = start;
         topics = new Topic[] {
+                new Topic("track", "✏️", T.t("Was ihr festhaltet"), MainActivity.TRACK, false,
+                        T.t("Nicht jede Familie möchte alles eintragen. Wählt nur, was euch wichtig ist, zum Beispiel Schlaf oder Medikamente. Das lässt sich jederzeit ändern."),
+                        T.t("Tippe an, was ihr eintragen möchtet. Ohne Auswahl bleibt alles sichtbar.")),
                 new Topic("settings", "⚙️", T.t("Einstellungen"), MainActivity.SETTINGS, false,
                         T.t("Hier passt du die App an euch an: Schlafzeiten, Erinnerungen, Schriftgröße und vieles mehr. Jede Änderung gilt sofort."),
                         T.t("Tippe auf „Morgens wach gegen“ und stelle ein, wann ihr meistens aufsteht.")),
@@ -89,6 +92,8 @@ final class Tour {
     private boolean filled(int i) {
         Store s = a.store;
         switch (topics[i].key) {
+            case "track":
+                return !s.track.isEmpty();
             case "checkups":
                 for (String name : Guide.CHECKUPS) {
                     if (s.checkups.contains(name)) return true;
