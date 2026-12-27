@@ -1099,7 +1099,7 @@ Verbrauch eintragen	Wpisz zużycie
 Verbraucht in {0}	Zużyto ({0})
 Verfügbar: {0} {1}{2}	Dostępne: {0} {1}{2}
 Verglichen werden die letzten {0} Tage ohne Krankheit. Das ist ein Zusammenhang und kein Beweis, probiert es einfach aus.	Porównano ostatnie {0} dni bez choroby. To zależność, a nie dowód, po prostu wypróbujcie.
-Version {0}. Alle Daten bleiben auf diesem Handy, außer du teilst oder exportierst sie selbst. Die App ist freie Software unter der GNU GPL ab Version 3. Codes liest die freie Bibliothek ZXing, Lizenz Apache 2.0. Die App ist kein Medizinprodukt und ersetzt keine ärztliche Beratung.	Wersja {0}. Wszystkie dane zostają na tym telefonie, chyba że je udostępnisz lub wyeksportujesz. Aplikacja jest wolnym oprogramowaniem na licencji GNU GPL w wersji 3 lub nowszej. Kody odczytuje wolna biblioteka ZXing, licencja Apache 2.0. Aplikacja nie jest wyrobem medycznym i nie zastępuje porady lekarza. Tłumaczenie jest maszynowe, zgłaszaj błędy.
+Version {0}. Alle Daten bleiben auf diesem Handy, außer du teilst oder exportierst sie selbst. Die App ist freie Software unter der GNU GPL ab Version 3. Welche freien Bausteine darin stecken, steht unter „Lizenzen“. Die App ist kein Medizinprodukt und ersetzt keine ärztliche Beratung.	Wersja {0}. Wszystkie dane zostają na tym telefonie, chyba że je udostępnisz lub wyeksportujesz. Aplikacja jest wolnym oprogramowaniem na licencji GNU GPL w wersji 3 lub nowszej. Zawarte w niej wolne składniki opisuje pozycja „Licencje”. Aplikacja nie jest wyrobem medycznym i nie zastępuje porady lekarza. Tłumaczenie jest maszynowe, zgłaszaj błędy.
 Versuch eintragen	Zapisz próbę
 Vertragen	Dobrze
 Verwerfen	Odrzuć
@@ -1947,3 +1947,317 @@ mit Termin	z terminem
 {0} Fotos werden eingelesen	Wczytywanie zdjęć: {0}
 {0} Seiten, {1} MB	Strony: {0}, {1} MB
 {0} neue Fotos	Nowe zdjęcia: {0}
+Allein ins Café	Samotna kawa na mieście
+Alte Fotos	Stare zdjęcia
+Andere Idee	Inny pomysł
+Auch ein Nickerchen	Drzemka też dla ciebie
+Ausatmen	Wydech
+Auszeit	Przerwa
+Auszeit beenden	Zakończ przerwę
+Auszeit bis {0} Uhr	Przerwa do {0}
+Auszeit für {0}	Przerwa: {0}
+Auszeit planen	Zaplanuj przerwę
+Auszeit starten	Zacznij przerwę
+Auszeiten in dieser Woche	Przerwy w tym tygodniu
+Badewanne	Kąpiel w wannie
+Bei wie vielen Minuten vorschlagen?	Przy ilu minutach proponować?
+Das Kind in seinem Bett, du in deinem, Handy weg. Einen Wecker brauchst du nicht, du hast ja einen mit Stimme.	Dziecko w swoim łóżku, ty w swoim, telefon daleko. Budzik niepotrzebny, masz już taki z głosem.
+Das angefangene Ding	Ta zaczęta rzecz
+Das gute Versteck	Dobra skrytka
+Dein Kind schläft voraussichtlich noch etwa {0}.	Dziecko pośpi prawdopodobnie jeszcze około {0}.
+Deine Auszeit ist um	Twoja przerwa dobiegła końca
+Deine Serie, nicht die mit den sprechenden Hunden. Eine reicht, zwei verrät niemand.	Twój serial, nie ten z gadającymi psami. Jeden wystarczy, o dwóch nikt nie powie.
+Die zweite Hälfte ist die Verabredung für morgen.	Druga połowa to randka na jutro.
+Duschen ohne Publikum	Prysznic bez widowni
+Eigene Idee hinzufügen	Dodaj własny pomysł
+Ein Buch ohne Pappseiten. Wer einschläft, hat ebenfalls gewonnen.	Książka bez kartonowych stron. Kto zaśnie, też wygrywa.
+Ein Lied nur für dich	Piosenka tylko dla ciebie
+Ein Stimmungstief nach der Geburt vergeht meist nach einigen Tagen. Hält es länger als zwei Wochen an, sprich mit deiner Hebamme oder Arztpraxis. Bei Gedanken, dir oder dem Kind etwas anzutun, ruf sofort die 112. Quelle: {0}	Obniżony nastrój po porodzie zwykle mija po kilku dniach. Jeśli trwa dłużej niż dwa tygodnie, porozmawiaj z położną lub lekarzem. Przy myślach o zrobieniu krzywdy sobie lub dziecku dzwoń od razu pod 112. Źródło: {0}
+Ein Tisch, ein Stuhl, beide Hände frei. Niemand kippt etwas um, höchstens du.	Stolik, krzesło, obie ręce wolne. Nikt nic nie wyleje, co najwyżej ty.
+Ein halber Film	Pół filmu
+Einatmen	Wdech
+Eine Folge	Jeden odcinek
+Eine Nachricht an jemanden	Wiadomość do kogoś
+Eines ohne Tiere, Busse und Räder. Leise mitsingen ist erlaubt, tanzen auch.	Bez zwierząt, autobusów i kółek. Można cicho śpiewać, tańczyć też.
+Einmal lang machen	Porządne przeciąganie
+Einmal um den Block	Raz wokół bloku
+Fenster auf, Schultern runter	Okno otwarte, ramiona w dół
+Folge dem Kreis, so lange du magst. Wird dir schwindelig, atme einfach normal weiter.	Podążaj za kołem, jak długo chcesz. Gdy zakręci ci się w głowie, oddychaj normalnie.
+Freunde treffen	Spotkanie z przyjaciółmi
+Für dich, nicht fürs Kind. Auch fünf Minuten zählen.	Dla ciebie, nie dla dziecka. Nawet pięć minut się liczy.
+Handcreme mit Zeit	Krem do rąk bez pośpiechu
+Heißer Kaffee, wirklich heiß	Gorąca kawa, naprawdę gorąca
+Hol die Schokolade, von der niemand weiß. Im Sitzen schmeckt sie doppelt.	Wyjmij czekoladę, o której nikt nie wie. Na siedząco smakuje podwójnie.
+Hol dir Hilfe, du musst das nicht allein schaffen	Poproś o pomoc, nie musisz radzić sobie bez wsparcia
+Ich	Ja
+Ich brauche heute {0} Minuten für mich. Übernimmst du?	Potrzebuję dziś {0} minut dla siebie. Przejmiesz?
+Ich passe auf	Ja pilnuję
+Ideen für kleine Auszeiten, Timer und Atempause für Eltern	Pomysły na małe przerwy, minutnik i chwila oddechu dla rodziców
+Immer	Zawsze
+Jeder Finger einzeln. Deine Hände haben heute schon genug gewickelt.	Każdy palec osobno. Twoje ręce dość się dziś naprzewijały.
+Jemand anderes	Ktoś inny
+Kannst du diese Woche eine Stunde aufpassen? Ich möchte einfach mal raus.	Możesz w tym tygodniu popilnować przez godzinę? Chcę po prostu wyjść z domu.
+Kein Wettbewerb, nur eine Erinnerung, dass alle mal dran sind. Mit dem gemeinsamen Profil seht ihr beide dieselbe Liste.	To nie zawody, tylko przypomnienie, że każdy ma swoją kolej. We wspólnym profilu oboje widzicie tę samą listę.
+Kochen, was du magst	Gotowanie tego, co lubisz
+Kopfhörer und los	Słuchawki i w drogę
+Kritzeln	Bazgranie
+Kurz durchatmen	Chwila oddechu
+Kurz telefonieren	Krótki telefon
+Leg das Handy ruhig weg, es meldet sich leise.	Spokojnie odłóż telefon, da znać po cichu.
+Leg dich aufs Sofa. Die Wäsche läuft nicht weg, sie hatte dazu schon oft Gelegenheit.	Połóż się na sofie. Pranie nie ucieknie, miało już wiele okazji.
+Leute, die noch wissen, wie du ohne Spucktuch auf der Schulter aussiehst.	Ludzie, którzy pamiętają cię jeszcze bez pieluszki na ramieniu.
+Lieblingsmusik oder ein Hörbuch und dazu ein Weg, den du nicht kennst.	Ulubiona muzyka lub audiobook i droga, której nie znasz.
+Magst du heute Abend übernehmen? Ich würde gern mal in Ruhe baden.	Przejmiesz dziś wieczorem? Marzy mi się spokojna kąpiel.
+Mit Gewürz und ohne Pürierstab. Du darfst es sogar warm essen.	Z przyprawami i bez blendera. Możesz to nawet zjeść na ciepło.
+Mit geschlossener Tür und so lange, bis der Spiegel beschlägt.	Przy zamkniętych drzwiach i aż zaparuje lustro.
+Mit jemandem, der zuhört. Leise, falls nebenan geschlafen wird.	Z kimś, kto słucha. Cicho, jeśli obok ktoś śpi.
+Nichts, aber mit Absicht	Nic, ale celowo
+Nimm die Buntstifte der Kinder und mal irgendetwas. Kein Kühlschrank muss es je zeigen.	Weź kredki dzieci i narysuj cokolwiek. Nie musi wisieć na lodówce.
+Noch keine. Starte oben eine, sie zählt dann hier mit.	Jeszcze żadnej. Zacznij jedną powyżej, a pojawi się tutaj.
+Oder Tee. Setz dich hin und trink aus, bevor du irgendetwas anderes anfasst.	Albo herbata. Usiądź i wypij, zanim dotkniesz czegokolwiek innego.
+Ohne Kinderwagen gehen fühlt sich erst seltsam und dann ziemlich leicht an.	Spacer bez wózka jest najpierw dziwny, a potem całkiem lekki.
+Ohne Quietscheente. Oder mit, wenn du sie dir selbst aussuchst.	Bez gumowej kaczki. Albo z nią, jeśli sam(a) ją wybierzesz.
+Passt immer	Zawsze pasuje
+Schau dir an, was du früher so gemacht hast. Davon geht manches wieder.	Zobacz, co kiedyś robiłeś(-aś). Część z tego znów jest możliwa.
+Schau hinaus und such drei Dinge, die sich bewegen. Mehr ist nicht zu tun.	Wyjrzyj i znajdź trzy rzeczy, które się ruszają. Nic więcej nie trzeba.
+Schreib einem Menschen, der dich zum Lachen bringt. Das Kind muss darin nicht vorkommen.	Napisz do kogoś, kto cię rozśmiesza. Dziecko nie musi się tam pojawić.
+Schwimmen, laufen, tanzen. Nach einer Geburt sag vorher deiner Hebamme oder Praxis Bescheid.	Pływanie, bieganie, taniec. Po porodzie zapytaj najpierw położną lub lekarza.
+Schön, dass du sie dir genommen hast.	Dobrze, że znalazł się na nią czas.
+Sport, der dir Spaß macht	Sport, który sprawia radość
+Strecken, Schultern kreisen, Rücken rund und wieder lang. Nur so weit, wie es sich gut anfühlt.	Przeciągnij się, zakręć ramionami, zaokrąglij plecy i znów je wydłuż. Tylko tyle, ile jest przyjemne.
+Stricken, basteln, schrauben, rätseln: Heute kommt es ein kleines Stück weiter.	Druty, majsterkowanie, łamigłówki: dziś posunie się o kawałek.
+Um eine Pause bitten	Poproś o przerwę
+Verabredung auf dem Sofa	Randka na sofie
+Was mir guttut	Co mi dobrze robi
+Wenn es mehr ist als müde	Gdy to coś więcej niż zmęczenie
+Zehn Seiten	Dziesięć stron
+Zeit für mich	Czas dla mnie
+Zu zweit ein Spiel oder ein Gespräch ohne das Wort Windel. Wer es zuerst sagt, holt die Getränke.	Gra we dwoje albo rozmowa bez słowa pielucha. Kto powie je pierwszy, przynosi napoje.
+Zum Beispiel Gitarre spielen	Na przykład gra na gitarze
+Alles stimmt, speichern	Wszystko się zgadza, zapisz
+Am besten gerade von oben, bei Tageslicht und ohne Schatten. Gedruckte Aufkleber liest die App gut, Handschrift und Stempel oft nicht.	Najlepiej prosto z góry, przy świetle dziennym i bez cieni. Aplikacja dobrze czyta drukowane naklejki, a pismo odręczne i pieczątki często nie.
+Andere Impfung	Inne szczepienie
+Bei {0} fehlt noch das Datum.	Brakuje jeszcze daty: {0}.
+Bitte mit dem Foto vergleichen	Porównaj ze zdjęciem
+Bitte wähle, welche Impfung es war.	Wybierz, które to było szczepienie.
+Charge (Ch.-B. oder Lot)	Seria (Ch.-B. lub Lot)
+Charge {0}	Seria {0}
+Das Foto wird gelesen. Das kann ein paar Sekunden dauern.	Trwa odczytywanie zdjęcia. Może to potrwać kilka sekund.
+Datum fehlt	Brak daty
+Datum wählen	Wybierz datę
+Die Bilder bleiben auf diesem Handy und fehlen in der normalen Sicherung. Im Album lassen sie sich als ZIP sichern.	Zdjęcia zostają na tym telefonie i nie ma ich w zwykłej kopii. W albumie można je zapisać jako ZIP.
+FSME (Zecken)	KZM (kleszcze)
+Foto löschen	Usuń zdjęcie
+Fotografiere eine Seite, die App schlägt Impfstoff, Charge und Datum vor. Das Lesen passiert nur auf diesem Handy. Der gelbe Ausweis bleibt das gültige Dokument.	Sfotografuj stronę, a aplikacja zaproponuje szczepionkę, serię i datę. Odczyt odbywa się tylko na tym telefonie. Papierowa książeczka pozostaje ważnym dokumentem.
+Fotografieren und Impfungen mit Charge übernehmen	Zrób zdjęcie i przejmij szczepienia z serią
+Fotos vom Ausweis	Zdjęcia książeczki
+Freie Bausteine in dieser App und ihre Bedingungen	Wolne składniki tej aplikacji i ich warunki
+Gespeicherte Impfungen	Zapisane szczepienia
+Grippe	Grypa
+HPV	HPV
+Hepatitis A	WZW A
+Impfausweis	Książeczka szczepień
+Impfausweis fotografieren	Sfotografuj książeczkę szczepień
+Impfstoff, zum Beispiel laut Aufkleber	Szczepionka, na przykład z naklejki
+Impfung von Hand eintragen	Wpisz szczepienie ręcznie
+Lizenzen	Licencje
+Meningokokken ACWY	Meningokoki ACWY
+Meningokokken B	Meningokoki B
+Nichts sicher erkannt. Trage die Impfungen neben dem Foto ein.	Nic nie rozpoznano na pewno. Wpisz szczepienia obok zdjęcia.
+Noch einmal lesen	Odczytaj ponownie
+Nur das Foto speichern	Zapisz tylko zdjęcie
+Prüfen	Sprawdź
+Tippe das Foto an, um es groß zu sehen, und eine Impfung, um sie zu ändern oder zu entfernen.	Dotknij zdjęcia, aby je powiększyć, a szczepienia, aby je zmienić lub usunąć.
+Weitere Impfung eintragen	Dodaj kolejne szczepienie
+Welche Impfung?	Które szczepienie?
+Gespeichert	Zapisano
+So wurde gezählt	Tak to policzono
+Gezählt wird genau von {0} bis {1}. Schlaf davor zählt nicht mit.	Liczone dokładnie od {0} do {1}. Wcześniejszy sen się nie liczy.
+{0} von {1}	{0} z {1}
+, {0} liegen vor dem Zeitraum	, {0} przypada przed tym okresem
+, {0} stehen schon in einem anderen Eintrag	, {0} jest już w innym wpisie
+Zusammen: {0}	Razem: {0}
+Alle Einträge in voller Länge: {0}	Wszystkie wpisy w pełnej długości: {0}
+Mitteilung, wenn der Tiefschlaf beginnt	Powiadomienie na początku głębokiego snu
+Kommt einmal je Schlaf, ohne Ton und Vibration, und weckt kurz das Display. Gilt nur auf diesem Handy und schweigt im Arbeitsmodus.	Pojawia się raz na sen, bez dźwięku i wibracji, i na chwilę włącza ekran. Dotyczy tylko tego telefonu i milczy w trybie pracy.
+Vermutlich Tiefschlaf	Prawdopodobnie głęboki sen
+Geschätzt nach Alter und Schlafdauer. Vielleicht ein guter Moment zum Ablegen oder Rausschleichen.	Szacunek według wieku i czasu snu. Może to dobry moment, by odłożyć dziecko lub wymknąć się z pokoju.
+Wie schläft es gerade?	Jak dziecko teraz śpi?
+Nur hinschauen, bitte nicht wecken.	Tylko popatrz, proszę nie budzić.
+Tief: liegt still, atmet gleichmäßig	Głęboko: leży spokojnie, oddycha równo
+Leicht: zuckt, Augen oder Gesicht bewegen sich	Lekko: drga, poruszają się oczy lub twarz
+Von allein aufgewacht?	Obudziło się samo?
+Geweckte Schlafzeiten verfälschen sonst die übliche Dauer.	Inaczej przerwany sen zafałszuje zwykłą długość.
+Von allein	Samo
+Wurde geweckt	Zostało obudzone
+Wie lief das Einschlafen davor?	Jak poszło wcześniejsze zasypianie?
+So findet die App den passenden Zeitpunkt.	Dzięki temu aplikacja znajdzie dobry moment.
+Ging leicht	Poszło łatwo
+Hat gedauert	Trwało długo
+War schon überdreht	Było już przemęczone
+Danke, das fließt in die Vorhersage ein.	Dziękujemy, prognoza to uwzględni.
+Jetzt nicht	Nie teraz
+Die App hat eure letzten zwei Wochen nachgerechnet, jeweils nur mit dem, was sie zu dem Zeitpunkt wusste.	Aplikacja przeliczyła wasze ostatnie dwa tygodnie, za każdym razem tylko z tym, co wtedy wiedziała.
+Einschlafen: noch zu wenige Einträge.	Zasypianie: jeszcze za mało wpisów.
+Einschlafen: im Schnitt {0} Minuten daneben, aus {1} Vorhersagen.	Zasypianie: średnio {0} minut różnicy, z {1} prognoz.
+Aufwachen: noch zu wenige Einträge.	Budzenie: jeszcze za mało wpisów.
+Aufwachen: im Schnitt {0} Minuten daneben, aus {1} Vorhersagen.	Budzenie: średnio {0} minut różnicy, z {1} prognoz.
+Tiefschlaf: noch keine Antwort von euch.	Głęboki sen: jeszcze brak waszych odpowiedzi.
+Tiefschlaf: {0} von {1} Antworten passten zur Schätzung.	Głęboki sen: {0} z {1} odpowiedzi zgadzało się z szacunkiem.
+Ab {0} Antworten passt die App sie an euer Kind an.	Od {0} odpowiedzi aplikacja dopasuje go do waszego dziecka.
+Bei eurem Kind rechnet die App nachts mit dem ersten Tiefschlaf nach etwa {0} Minuten, im Durchschnitt wären es {1}.	U waszego dziecka aplikacja liczy w nocy na pierwszy głęboki sen po około {0} minutach, średnio byłoby to {1}.
+Genauer wird es, wenn ihr Einschlafen und Aufwachen gleich antippt, vergessene Zeiten nachtragt und die kurzen Fragen beantwortet. Alles bleibt auf euren Handys. Wie stark eine Antwort zählt, ist eine eigene Annahme der App.	Będzie dokładniej, jeśli od razu zaznaczycie zaśnięcie i obudzenie, uzupełnicie zapomniane czasy i odpowiecie na krótkie pytania. Wszystko zostaje na waszych telefonach. Waga odpowiedzi to własne założenie aplikacji.
+Wie genau ist die Vorhersage?	Jak dokładna jest prognoza?
+Schlafzeichen	Oznaki snu
+Kurze Fragen zum Schlaf	Krótkie pytania o sen
+Ab und zu	Od czasu do czasu
+Höchstens zwei am Tag, auf der Seite Heute. Die Antworten machen eure eigenen Vorhersagen genauer und werden nicht verschickt, nur mit eurem gemeinsamen Profil abgeglichen.	Najwyżej dwa dziennie, na stronie Dziś. Odpowiedzi poprawiają wasze własne prognozy i nie są nigdzie wysyłane, tylko synchronizowane ze wspólnym profilem.
+Alles für den nächsten Besuch: Zahlen zum Zeigen, eure Fragen und was besprochen wurde.	Wszystko na następną wizytę: liczby do pokazania, wasze pytania i to, co omówiono.
+Am häufigsten: {0}	Najczęściej: {0}
+Auf einen Blick	W skrócie
+Ausführlich als PDF	Szczegółowo jako PDF
+Besuch eintragen	Dodaj wizytę
+Besuche, eure Fragen und die wichtigsten Zahlen zum Zeigen	Wizyty, wasze pytania i najważniejsze liczby do pokazania
+Das Wichtigste für den Anfang. Ihr müsst nicht alles heute schaffen.	Najważniejsze na początek. Nie musicie zrobić wszystkiego dzisiaj.
+Das steht euch zu	Co wam przysługuje
+Die Frist war am {0}, fragt am besten gleich nach.	Termin minął {0}, najlepiej zapytajcie od razu.
+Die ersten Wochen	Pierwsze tygodnie
+Frage	Pytanie
+Frage für den nächsten Besuch	Pytanie na następną wizytę
+Frage notieren	Zapisz pytanie
+Fragt höchstens einmal am Tag, wenn der Schlaf der letzten 24 Stunden klar unter oder über der Empfehlung lag. Die Auswertung steht unter Statistik.	Pyta najwyżej raz dziennie, gdy sen z ostatnich 24 godzin był wyraźnie poniżej lub powyżej zaleceń. Wyniki są w Statystykach.
+Freiwillig, ein Tipp genügt.	Dobrowolne, wystarczy jedno dotknięcie.
+Gesetzlich Versicherte: in den ersten zehn Tagen bis zu 20 Besuche, danach bis zur zwölften Woche bis zu 16 weitere Besuche oder Telefonate. Bei Fragen zum Stillen hilft die Hebamme bis zum Ende der Stillzeit. Wer nicht stillt, kann sich bis zum Ende des neunten Monats noch bis zu achtmal melden.	Przy niemieckim ubezpieczeniu publicznym: do 20 wizyt w pierwszych dziesięciu dniach, potem do dwunastego tygodnia do 16 kolejnych wizyt lub rozmów. W sprawach karmienia piersią położna pomaga do końca karmienia. Kto nie karmi piersią, może skontaktować się jeszcze do ośmiu razy do końca dziewiątego miesiąca.
+Gewicht eintragen	Dodaj wagę
+Gilt für Deutschland. Antippen hakt ab, über die drei Punkte stellst du eine Erinnerung.	Dotyczy Niemiec. Dotknięcie odhacza, trzy kropki ustawiają przypomnienie.
+Hebamme eintragen	Dodaj położną
+Hilfe holen	Kiedy szukać pomocy
+In den letzten 24 Stunden	W ostatnich 24 godzinach
+In den letzten 24 Stunden waren es {0} Schlaf, empfohlen sind {1} bis {2} Stunden.	W ostatnich 24 godzinach było {0} snu, zaleca się od {1} do {2} godzin.
+Mehr Schlaf als empfohlen: {0}	Więcej snu niż zalecane: {0}
+Name	Imię i nazwisko
+Noch kein Termin eingetragen.	Nie dodano jeszcze terminu.
+Notiz zum Besuch	Notatka z wizyty
+Nächste Besuche	Najbliższe wizyty
+Stimmung an ungewöhnlichen Tagen	Nastrój w nietypowe dni
+Stimmung nach ungewöhnlichen Tagen	Nastrój po nietypowych dniach
+Tag {0}, Woche {1}	Dzień {0}, tydzień {1}
+Telefon	Telefon
+Unser Baby	Nasze dziecko
+Unsere Fragen	Nasze pytania
+Vielleicht fehlt ein Eintrag im Tagebuch.	Może w dzienniku brakuje wpisu.
+Was besprochen wurde	Co omówiono
+Was jetzt normal ist	Co jest teraz normalne
+Was normal ist, wann ihr Hilfe holt und was zu erledigen ist	Co jest normalne, kiedy szukać pomocy i co trzeba załatwić
+Was war heute los?	Co się dziś działo?
+Weniger Schlaf als empfohlen: {0}	Mniej snu niż zalecane: {0}
+Wie ist die Stimmung heute?	Jaki jest dziś nastrój?
+Zu erledigen	Do załatwienia
+{0} Prozent des Geburtsgewichts von {1} kg	{0} procent masy urodzeniowej {1} kg
+{0} g seit {1}	{0} g od {1}
+{0} nass, {1} voll	{0} mokrych, {1} pełnych
+Zahnt	Ząbkuje
+Krank	Chore
+Viel erlebt	Dużo wrażeń
+Unterwegs	W drodze
+Schläfchen fiel aus	Bez drzemki
+Nichts Besonderes	Nic szczególnego
+Geburt beim Standesamt melden	Zgłosić narodziny w urzędzie stanu cywilnego
+Nach einer Geburt in Klinik oder Geburtshaus erledigt das meist die Einrichtung, ihr nennt nur den Namen. Nach einer Hausgeburt geht ihr selbst hin.	Po porodzie w szpitalu lub domu narodzin zwykle robi to placówka, podajecie tylko imię i nazwisko. Po porodzie domowym idziecie sami.
+Krankenkasse Bescheid geben	Powiadomić kasę chorych
+Dein Baby ist dann rückwirkend ab der Geburt versichert.	Dziecko jest wtedy ubezpieczone wstecz od narodzin.
+Elterngeld beantragen	Złożyć wniosek o Elterngeld
+Es wird höchstens drei Monate rückwirkend gezahlt.	Wypłaca się go najwyżej trzy miesiące wstecz.
+Kindergeld beantragen	Złożyć wniosek o Kindergeld
+Oft kommt vorher ein Schreiben der Familienkasse. Darauf könnt ihr warten.	Często wcześniej przychodzi pismo z Familienkasse. Możecie na nie poczekać.
+Elternzeit anmelden	Zgłosić urlop rodzicielski
+Beim Arbeitgeber, spätestens sieben Wochen vor dem Beginn.	U pracodawcy, najpóźniej siedem tygodni przed rozpoczęciem.
+Kinderarztpraxis suchen	Znaleźć pediatrę
+Die U2 ist am 3. bis 10. Lebenstag, die U3 in der 4. bis 5. Woche.	Badanie U2 jest między 3. a 10. dniem życia, U3 w 4. lub 5. tygodniu.
+Nachsorge in der Frauenarztpraxis	Kontrola u ginekologa
+Üblich ist sie etwa drei bis acht Wochen nach der Geburt.	Zwykle odbywa się około trzech do ośmiu tygodni po porodzie.
+Rückbildungskurs suchen	Znaleźć kurs ćwiczeń poporodowych
+Beginn etwa acht Wochen nach der Geburt. Frag die Hebamme, wann es für dich passt.	Początek około ośmiu tygodni po porodzie. Zapytaj położną, kiedy będzie to dla ciebie dobre.
+Vaterschaft und Sorge klären	Ustalić ojcostwo i opiekę
+Nur wenn ihr nicht verheiratet seid. Hilfe gibt es kostenlos beim Jugendamt.	Tylko jeśli nie jesteście małżeństwem. Bezpłatnie pomaga Jugendamt.
+Erst leichter, dann schwerer	Najpierw lżej, potem ciężej
+In den ersten Tagen nehmen Babys etwas ab. Nach etwa einer Woche, spätestens um den zehnten Tag, ist das Geburtsgewicht meist wieder erreicht.	W pierwszych dniach dzieci trochę tracą na wadze. Po około tygodniu, najpóźniej około dziesiątego dnia, zwykle wracają do masy urodzeniowej.
+So viel Zunahme ist üblich	Jaki przyrost jest typowy
+In den ersten beiden Monaten sind es etwa 170 bis 330 Gramm pro Woche.	W pierwszych dwóch miesiącach to około 170 do 330 gramów tygodniowo.
+Trinkt es genug?	Czy pije wystarczająco?
+Fünf oder mehr nasse Windeln am Tag und heller Urin sind ein gutes Zeichen, sobald genug Milch fließt.	Pięć lub więcej mokrych pieluch dziennie i jasny mocz to dobry znak, gdy mleko już dobrze płynie.
+Der Nabel	Pępek
+Der Rest der Nabelschnur trocknet ein und fällt nach etwa zwei Wochen ab. Halte ihn sauber und trocken und klappe die Windel darunter um.	Kikut pępowiny wysycha i odpada po około dwóch tygodniach. Utrzymuj go w czystości i suchości i podwijaj pieluchę poniżej.
+Tränen ohne Grund	Łzy bez powodu
+Der Babyblues in den ersten Tagen ist häufig und geht von allein vorbei. Bleibt die Traurigkeit länger als zwei Wochen, sprich mit der Hebamme oder einer Praxis.	Baby blues w pierwszych dniach jest częsty i mija sam. Jeśli smutek trwa dłużej niż dwa tygodnie, porozmawiaj z położną lub lekarzem.
+Wochenbett heißt ausruhen	Połóg to odpoczynek
+Der Körper braucht etwa sechs bis acht Wochen. Der Abwasch zählt nicht zur Rückbildung, den darf der Besuch machen.	Ciało potrzebuje około sześciu do ośmiu tygodni. Zmywanie to nie gimnastyka poporodowa, mogą to zrobić goście.
+Frühe Hilfen	Wczesna pomoc (Frühe Hilfen)
+Kostenlose Unterstützung für Familien von der Schwangerschaft bis zum dritten Geburtstag. Niemand muss dafür ein Problem beweisen.	Bezpłatne wsparcie dla rodzin od ciąży do trzecich urodzin. Nikt nie musi udowadniać problemu.
+Beim Baby gleich in die Praxis	Dziecko: od razu do lekarza
+Fieber ab 38 Grad, es trinkt nicht, ist schlapp oder kaum zu wecken, hat einen Ausschlag oder kaum nasse Windeln. Ist die Praxis zu: 116 117.	Gorączka od 38 °C, nie pije, jest wiotkie lub trudno je obudzić, ma wysypkę lub prawie brak mokrych pieluch. Gdy gabinet zamknięty: 116 117.
+Beim Nabel nachfragen	Zapytać o pępek
+Er ist gerötet oder geschwollen oder es tritt Flüssigkeit aus. Zeig ihn der Hebamme oder der Praxis.	Jest zaczerwieniony lub spuchnięty albo wycieka płyn. Pokaż go położnej lub lekarzowi.
+Bei der Mutter gleich in die Praxis	Mama: od razu do lekarza
+Länger als zwei Stunden jede Stunde eine volle Binde, große Blutklumpen, übel riechender Ausfluss, Fieber ab 38 Grad, Schmerzen beim Wasserlassen oder im Bauch, ein geschwollenes schmerzendes Bein, eine rote schmerzende Brust oder eine veränderte Kaiserschnittnarbe.	Pełna podpaska co godzinę przez ponad dwie godziny, duże skrzepy, cuchnąca wydzielina, gorączka od 38 °C, ból przy oddawaniu moczu lub w brzuchu, spuchnięta bolesna noga, czerwona bolesna pierś lub zmieniona blizna po cesarskim cięciu.
+Sofort die 112	Od razu 112
+Brustschmerzen, Atemnot, eine sehr starke Blutung, das Baby atmet schlecht oder jemand ist nicht ansprechbar. Auch wenn du Angst hast, dir oder dem Baby etwas anzutun.	Ból w klatce piersiowej, duszność, bardzo silne krwawienie, dziecko źle oddycha lub ktoś nie reaguje. Także gdy boisz się, że zrobisz krzywdę sobie lub dziecku.
+112 oder Notaufnahme	112 lub izba przyjęć
+112, 116 117, Kinderarzt oder zu Hause: einfache Richtwerte	112, 116 117, pediatra czy dom: proste wskazówki
+Atemnot, bewusstlos oder kaum ansprechbar, stark verwirrt, Krampfanfall, steifer Nacken, blasse oder bläuliche Haut, sehr starke Schmerzen, schwere Verletzung oder Vergiftung.	Duszność, nieprzytomność lub prawie brak reakcji, silne splątanie, drgawki, sztywny kark, blada lub sina skóra, bardzo silny ból, ciężki uraz lub zatrucie.
+Atemnot, kaum ansprechbar oder steifer Nacken. Auch wenn Flecken bei Fieber unter einem aufgedrückten Glas sichtbar bleiben.	Duszność, prawie brak reakcji lub sztywny kark. Także gdy przy gorączce plamy pozostają widoczne po przyciśnięciu szklanką.
+Atemnot, steifer Nacken oder kaum ansprechbar.	Duszność, sztywny kark lub prawie brak reakcji.
+Atmet schnell oder angestrengt, hustet bis zum Erbrechen, trinkt nicht, hat länger als drei Tage Fieber oder ist nach einer Woche nicht besser dran.	Oddycha szybko lub z wysiłkiem, kaszle aż do wymiotów, nie pije, ma gorączkę ponad trzy dni lub po tygodniu nie jest lepiej.
+Bauchschmerzen	Ból brzucha
+Bellender Husten	Szczekający kaszel
+Bewusstlos, Atemnot, benimmt sich auffällig oder hat eine Knopfzelle oder einen Magneten verschluckt.	Nieprzytomne, duszność, dziwne zachowanie lub połknięta bateria guzikowa albo magnes.
+Bis Hilfe da ist: nicht festhalten, nichts in den Mund geben, weich abpolstern, auf die Uhr schauen. Danach auf die Seite legen.	Do przybycia pomocy: nie przytrzymuj, nic nie wkładaj do ust, zabezpiecz miękko, patrz na zegarek. Potem ułóż na boku.
+Bis Hilfe da ist: ruhig bleiben, aufrecht auf den Arm nehmen und kühle Luft am offenen Fenster atmen lassen.	Do przybycia pomocy: zachowaj spokój, weź na ręce w pozycji pionowej i pozwól oddychać chłodnym powietrzem przy otwartym oknie.
+Die 116 117 ist der ärztliche Bereitschaftsdienst, wenn Praxen geschlossen sind. Die Texte fassen Empfehlungen öffentlicher Stellen zusammen und ersetzen keinen ärztlichen Rat.	116 117 to dyżur lekarski w Niemczech, gdy gabinety są zamknięte. Teksty streszczają zalecenia instytucji publicznych i nie zastępują porady lekarskiej.
+Ein leichter Ausschlag bei einem leichten Infekt vergeht meist von allein. Beobachten.	Lekka wysypka przy lekkiej infekcji zwykle mija sama. Obserwuj.
+Erbrechen und Durchfall	Wymioty i biegunka
+Etwas Giftiges oder Gefährliches verschluckt	Połknięcie czegoś trującego lub niebezpiecznego
+Für euer junges Baby	Dla waszego małego dziecka
+Großflächig, tief oder im Gesicht, an Händen, Füßen oder im Windelbereich. Große Flächen nicht kühlen, nur locker und sauber abdecken.	Rozległe, głębokie lub na twarzy, dłoniach, stopach albo w okolicy pieluchy. Dużych powierzchni nie chłodź, tylko luźno i czysto przykryj.
+Hautausschlag	Wysypka
+Husten und Schnupfen	Kaszel i katar
+Im ersten Lebensjahr ab 38 Grad, später über 39 Grad. Auch wenn es länger als drei Tage dauert, das Kind nichts trinkt oder Ausschlag, Erbrechen, Durchfall oder Bauchschmerzen dazukommen.	W pierwszym roku od 38 °C, później powyżej 39 °C. Także gdy trwa ponad trzy dni, dziecko nie pije lub dochodzi wysypka, wymioty, biegunka albo ból brzucha.
+Im ersten Lebensjahr immer. Später: trinkt nicht, erbricht immer wieder, Blut im Stuhl, Fieber, harter Bauch, trockene Lippen oder acht Stunden lang kein Urin.	W pierwszym roku zawsze. Później: nie pije, ciągle wymiotuje, krew w stolcu, gorączka, twardy brzuch, suche usta lub osiem godzin bez moczu.
+Immer sofort die 112	Zawsze od razu 112
+Jede kleinere Verbrennung mit Blasen.	Każde mniejsze oparzenie z pęcherzami.
+Jeden plötzlichen bellenden Husten untersuchen lassen, auch wenn der Anfall schon vorbei ist.	Każdy nagły szczekający kaszel trzeba zbadać, nawet gdy atak już minął.
+Jeder Ausschlag mit Fieber und jeder, den ihr nicht kennt. Ruft vorher an, er könnte ansteckend sein.	Każda wysypka z gorączką i każda, której nie znacie. Zadzwońcie wcześniej, może być zakaźna.
+Kaum ansprechbar oder sehr schlapp. Auch bei Erbrechen nach einem Sturz auf den Kopf.	Prawie brak reakcji lub bardzo osłabione. Także przy wymiotach po upadku na głowę.
+Kaum ansprechbar, steifer Nacken, atmet schwer oder sehr schnell, blasse oder bläuliche Haut.	Prawie brak reakcji, sztywny kark, ciężki lub bardzo szybki oddech, blada lub sina skóra.
+Kinderarztpraxis, wenn zu: 116 117	Pediatra, gdy zamknięte: 116 117
+Kleine Stellen höchstens zehn Minuten mit handwarmem Wasser kühlen. Kein Eis, keine Salbe, kein Mehl, Blasen nicht öffnen.	Małe miejsca chłodź najwyżej dziesięć minut letnią wodą. Bez lodu, maści i mąki, nie przebijaj pęcherzy.
+Kopfschmerzen oder Schwindel, oder ihr seid unsicher.	Ból głowy lub zawroty, albo gdy nie macie pewności.
+Krampfanfall	Drgawki
+Leichte Schmerzen: hinlegen, trösten und eine Stunde beobachten.	Lekki ból: położyć, pocieszyć i obserwować godzinę.
+Nach einer Stunde nicht besser oder immer wieder da, harter Bauch, Fieber, Erbrechen, Durchfall oder Blut im Stuhl.	Po godzinie nie lepiej lub wciąż wraca, twardy brzuch, gorączka, wymioty, biegunka lub krew w stolcu.
+Nach jedem Krampf untersuchen lassen, auch wenn er schnell vorbei war.	Po każdych drgawkach zbadać dziecko, nawet gdy szybko minęły.
+Nicht zum Erbrechen bringen und keine Milch geben. Packung oder Pflanze bereithalten.	Nie wywołuj wymiotów i nie podawaj mleka. Miej pod ręką opakowanie lub roślinę.
+Nur grobe Richtwerte, keine Diagnose. Wirkt dein Kind schwer krank oder bist du unsicher, hol immer Hilfe.	Tylko ogólne wskazówki, nie diagnoza. Jeśli dziecko wygląda na ciężko chore lub nie masz pewności, zawsze szukaj pomocy.
+Oft kleine Schlucke geben, Stillkinder häufiger anlegen, Säuglingsmilch nicht verdünnen. Elektrolytlösung aus der Apotheke nur mit Wasser anrühren.	Podawaj często małe łyki, częściej przystawiaj do piersi, nie rozcieńczaj mleka modyfikowanego. Elektrolity z apteki rozpuszczaj tylko w wodzie.
+Ohren und Hals	Uszy i gardło
+Ruft die 112, ganz besonders beim ersten Krampf, im ersten Vierteljahr oder wenn er nicht nach wenigen Minuten aufhört.	Dzwońcie pod 112, zwłaszcza przy pierwszych drgawkach, w pierwszych trzech miesiącach lub gdy nie ustają po kilku minutach.
+Ruhe, viel trinken und Wärme, wenn sie guttut. Honig erst ab dem ersten Geburtstag.	Odpoczynek, dużo picia i ciepło, jeśli pomaga. Miód dopiero od pierwszych urodzin.
+Schwere Atemnot oder bläuliche Lippen.	Silna duszność lub sine usta.
+Schwere Atemnot, das Kind ringt nach Luft.	Silna duszność, dziecko walczy o oddech.
+Sehr starke Schmerzen, das Kind ist blass und schreit ununterbrochen.	Bardzo silny ból, dziecko jest blade i krzyczy bez przerwy.
+Selbst helfen	Co możecie zrobić
+Spielt es ganz normal weiter: 24 Stunden gut beobachten, denn Beschwerden können später kommen.	Jeśli bawi się normalnie: dobrze obserwujcie przez 24 godziny, bo objawy mogą przyjść później.
+Sturz auf den Kopf	Upadek na głowę
+Unter drei Monaten gilt: bei Fieber ab 38 Grad, bei Husten oder wenn das Baby nicht trinkt, immer gleich ärztlich untersuchen lassen.	Poniżej trzech miesięcy: przy gorączce od 38 °C, kaszlu lub gdy dziecko nie pije, zawsze od razu do lekarza.
+Unter zwei Jahren immer. Später: länger als zwei Tage, wirkt krank, hohes Fieber oder gelbe Punkte auf den Mandeln.	Poniżej dwóch lat zawsze. Później: dłużej niż dwa dni, wygląda na chore, wysoka gorączka lub żółte punkty na migdałkach.
+Verbrennung und Verbrühung	Oparzenie
+Viel trinken lassen, Ruhe, leicht anziehen. Fiebersaft nur, wenn es dem Kind schlecht geht, nach Packungsbeilage. Kein Aspirin (ASS).	Dużo picia, odpoczynek, lekkie ubranie. Lek na gorączkę tylko gdy dziecko źle się czuje, według ulotki. Bez aspiryny.
+Viel trinken, Ruhe, feuchte Luft im Zimmer, Kochsalztropfen für die Nase. Keine Öle mit Menthol oder Eukalyptus.	Dużo picia, odpoczynek, wilgotne powietrze w pokoju, sól fizjologiczna do nosa. Bez olejków z mentolem lub eukaliptusem.
+War bewusstlos, auch nur kurz. Krampft, erbricht, ist verwirrt oder ungewöhnlich müde, sieht doppelt oder schreit ununterbrochen.	Było nieprzytomne, choćby krótko. Ma drgawki, wymiotuje, jest splątane lub niezwykle senne, widzi podwójnie lub krzyczy bez przerwy.
+Was hat dein Kind?	Co dolega dziecku?
+Wirkt es noch gesund: sofort den Giftnotruf eures Bundeslands anrufen und erst danach etwas tun.	Jeśli wygląda zdrowo: od razu zadzwońcie do regionalnego centrum zatruć i dopiero potem działajcie.
+Wohin bei Beschwerden?	Gdzie po pomoc w chorobie?
+Wann zum Arzt (BIÖG)	Kiedy do lekarza (BIÖG)
+Anlaufstellen bei Krankheit (gesund.bund.de)	Gdzie szukać pomocy w chorobie (gesund.bund.de)
+Hilfe nach der Geburt (gesund.bund.de)	Pomoc po porodzie (gesund.bund.de)
+Checkliste nach der Geburt (familienportal.de)	Lista po porodzie (familienportal.de)

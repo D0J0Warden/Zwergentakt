@@ -23,6 +23,8 @@ final class Alarm {
     int open;
     /** Auf diesem Handy selbst gestellt, klingelt auch im Arbeitsmodus. */
     boolean own;
+    /** Nur jetzt von Belang: lautlos, weckt kurz das Display und wird später nicht nachgeholt. */
+    boolean glance;
 
     Alarm(long at, String title, String text, boolean loud, String medicine) {
         this.at = at;

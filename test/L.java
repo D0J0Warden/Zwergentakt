@@ -49,6 +49,14 @@ public class L {
             for (String x : s) if (!x.isEmpty()) used.add(x);
         Collections.addAll(used, Album.EVENTS);
         for (String[] s : Album.IDEAS) used.add(s[0]);
+        Collections.addAll(used, PassReader.OTHER);
+        Collections.addAll(used, Learn.REASONS);
+        Collections.addAll(used, Where.ALWAYS, Where.SMALL);
+        for (Where.Topic x : Where.TOPICS) Collections.addAll(used, x.name, x.now, x.doctor, x.home);
+        for (Weeks.Task x : Weeks.TASKS) Collections.addAll(used, x.name, x.text);
+        for (Weeks.Fact[] l : new Weeks.Fact[][] {Weeks.FACTS, Weeks.ALARMS}) for (Weeks.Fact x : l) Collections.addAll(used, x.name, x.text);
+        for (String[] p : PassReader.PRODUCTS) if (PassReader.series(p[1]) == null) used.add(p[1]);
+        for (Me.Idea x : Me.IDEAS) Collections.addAll(used, x.title, x.text);
         for (int early : new int[] {0, 60}) {
             SleepMath.Settings s = new SleepMath.Settings();
             for (int month : new int[] {1, 6}) {

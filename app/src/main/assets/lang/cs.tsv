@@ -1099,7 +1099,7 @@ Verbrauch eintragen	Zapsat spotřebu
 Verbraucht in {0}	Spotřebováno ({0})
 Verfügbar: {0} {1}{2}	K dispozici: {0} {1}{2}
 Verglichen werden die letzten {0} Tage ohne Krankheit. Das ist ein Zusammenhang und kein Beweis, probiert es einfach aus.	Porovnává se posledních {0} dnů bez nemoci. Je to souvislost, ne důkaz, prostě to vyzkoušejte.
-Version {0}. Alle Daten bleiben auf diesem Handy, außer du teilst oder exportierst sie selbst. Die App ist freie Software unter der GNU GPL ab Version 3. Codes liest die freie Bibliothek ZXing, Lizenz Apache 2.0. Die App ist kein Medizinprodukt und ersetzt keine ärztliche Beratung.	Verze {0}. Všechna data zůstávají v tomto telefonu, pokud je nesdílíš nebo neexportuješ. Aplikace je svobodný software pod GNU GPL verze 3 nebo novější. Kódy čte svobodná knihovna ZXing, licence Apache 2.0. Aplikace není zdravotnický prostředek a nenahrazuje radu lékaře. Překlad je strojový, dej nám vědět o chybách.
+Version {0}. Alle Daten bleiben auf diesem Handy, außer du teilst oder exportierst sie selbst. Die App ist freie Software unter der GNU GPL ab Version 3. Welche freien Bausteine darin stecken, steht unter „Lizenzen“. Die App ist kein Medizinprodukt und ersetzt keine ärztliche Beratung.	Verze {0}. Všechna data zůstávají v tomto telefonu, pokud je nesdílíš nebo neexportuješ. Aplikace je svobodný software pod GNU GPL verze 3 nebo novější. Jaké svobodné součásti obsahuje, najdeš v části „Licence“. Aplikace není zdravotnický prostředek a nenahrazuje radu lékaře. Překlad je strojový, dej nám vědět o chybách.
 Versuch eintragen	Zapsat pokus
 Vertragen	Snáší dobře
 Verwerfen	Zahodit
@@ -1947,3 +1947,317 @@ mit Termin	s termínem
 {0} Fotos werden eingelesen	Načítají se fotky: {0}
 {0} Seiten, {1} MB	Stránek: {0}, {1} MB
 {0} neue Fotos	Nové fotky: {0}
+Allein ins Café	Do kavárny bez doprovodu
+Alte Fotos	Staré fotky
+Andere Idee	Jiný nápad
+Auch ein Nickerchen	Zdřímnutí i pro tebe
+Ausatmen	Výdech
+Auszeit	Pauza
+Auszeit beenden	Ukončit pauzu
+Auszeit bis {0} Uhr	Pauza do {0}
+Auszeit für {0}	Pauza: {0}
+Auszeit planen	Naplánovat pauzu
+Auszeit starten	Začít pauzu
+Auszeiten in dieser Woche	Pauzy tento týden
+Badewanne	Vana
+Bei wie vielen Minuten vorschlagen?	Při kolika minutách navrhovat?
+Das Kind in seinem Bett, du in deinem, Handy weg. Einen Wecker brauchst du nicht, du hast ja einen mit Stimme.	Dítě ve své posteli, ty ve své, telefon pryč. Budík nepotřebuješ, jeden s hlasem už máš.
+Das angefangene Ding	Ta rozdělaná věc
+Das gute Versteck	Dobrá skrýš
+Dein Kind schläft voraussichtlich noch etwa {0}.	Dítě bude spát asi ještě {0}.
+Deine Auszeit ist um	Tvoje pauza skončila
+Deine Serie, nicht die mit den sprechenden Hunden. Eine reicht, zwei verrät niemand.	Tvůj seriál, ne ten s mluvícími psy. Jeden stačí, o dvou nikdo neřekne.
+Die zweite Hälfte ist die Verabredung für morgen.	Druhá půlka je rande na zítra.
+Duschen ohne Publikum	Sprcha bez publika
+Eigene Idee hinzufügen	Přidat vlastní nápad
+Ein Buch ohne Pappseiten. Wer einschläft, hat ebenfalls gewonnen.	Kniha bez kartonových stránek. Kdo usne, také vyhrál.
+Ein Lied nur für dich	Písnička jen pro tebe
+Ein Stimmungstief nach der Geburt vergeht meist nach einigen Tagen. Hält es länger als zwei Wochen an, sprich mit deiner Hebamme oder Arztpraxis. Bei Gedanken, dir oder dem Kind etwas anzutun, ruf sofort die 112. Quelle: {0}	Pokles nálady po porodu většinou přejde za pár dní. Trvá-li déle než dva týdny, promluv si s porodní asistentkou nebo lékařem. Při myšlenkách na ublížení sobě nebo dítěti volej hned 112. Zdroj: {0}
+Ein Tisch, ein Stuhl, beide Hände frei. Niemand kippt etwas um, höchstens du.	Stůl, židle, obě ruce volné. Nikdo nic nevylije, nanejvýš ty.
+Ein halber Film	Půlka filmu
+Einatmen	Nádech
+Eine Folge	Jeden díl
+Eine Nachricht an jemanden	Zpráva někomu
+Eines ohne Tiere, Busse und Räder. Leise mitsingen ist erlaubt, tanzen auch.	Jedna bez zvířátek, autobusů a kol. Potichu zpívat se smí, tančit také.
+Einmal lang machen	Pořádně se protáhnout
+Einmal um den Block	Jednou kolem bloku
+Fenster auf, Schultern runter	Okno otevřít, ramena dolů
+Folge dem Kreis, so lange du magst. Wird dir schwindelig, atme einfach normal weiter.	Sleduj kruh, jak dlouho chceš. Když se ti zatočí hlava, dýchej normálně.
+Freunde treffen	Setkání s přáteli
+Für dich, nicht fürs Kind. Auch fünf Minuten zählen.	Pro tebe, ne pro dítě. I pět minut se počítá.
+Handcreme mit Zeit	Krém na ruce beze spěchu
+Heißer Kaffee, wirklich heiß	Horká káva, opravdu horká
+Hol die Schokolade, von der niemand weiß. Im Sitzen schmeckt sie doppelt.	Vytáhni čokoládu, o které nikdo neví. Vsedě chutná dvakrát tak dobře.
+Hol dir Hilfe, du musst das nicht allein schaffen	Řekni si o pomoc, nemusíš to zvládat bez podpory
+Ich	Já
+Ich brauche heute {0} Minuten für mich. Übernimmst du?	Potřebuju dnes {0} minut pro sebe. Převezmeš to?
+Ich passe auf	Hlídám já
+Ideen für kleine Auszeiten, Timer und Atempause für Eltern	Nápady na malé pauzy, časovač a chvilka na nadechnutí pro rodiče
+Immer	Vždy
+Jeder Finger einzeln. Deine Hände haben heute schon genug gewickelt.	Každý prst zvlášť. Tvoje ruce už dnes přebalovaly dost.
+Jemand anderes	Někdo jiný
+Kannst du diese Woche eine Stunde aufpassen? Ich möchte einfach mal raus.	Můžeš tento týden hodinu pohlídat? Chci prostě na chvíli ven.
+Kein Wettbewerb, nur eine Erinnerung, dass alle mal dran sind. Mit dem gemeinsamen Profil seht ihr beide dieselbe Liste.	Žádná soutěž, jen připomínka, že na každého dojde. Se společným profilem vidíte oba stejný seznam.
+Kochen, was du magst	Uvařit, co máš rád(a)
+Kopfhörer und los	Sluchátka a jde se
+Kritzeln	Čmárání
+Kurz durchatmen	Na chvíli vydechnout
+Kurz telefonieren	Krátký telefonát
+Leg das Handy ruhig weg, es meldet sich leise.	Klidně telefon odlož, ozve se potichu.
+Leg dich aufs Sofa. Die Wäsche läuft nicht weg, sie hatte dazu schon oft Gelegenheit.	Lehni si na pohovku. Prádlo neuteče, příležitostí už mělo dost.
+Leute, die noch wissen, wie du ohne Spucktuch auf der Schulter aussiehst.	Lidé, kteří ještě vědí, jak vypadáš bez plenky na rameni.
+Lieblingsmusik oder ein Hörbuch und dazu ein Weg, den du nicht kennst.	Oblíbená hudba nebo audiokniha a k tomu cesta, kterou neznáš.
+Magst du heute Abend übernehmen? Ich würde gern mal in Ruhe baden.	Převezmeš to dnes večer? Chtěl(a) bych se v klidu vykoupat.
+Mit Gewürz und ohne Pürierstab. Du darfst es sogar warm essen.	S kořením a bez mixéru. Smíš to dokonce sníst teplé.
+Mit geschlossener Tür und so lange, bis der Spiegel beschlägt.	Se zavřenými dveřmi a tak dlouho, až se zamlží zrcadlo.
+Mit jemandem, der zuhört. Leise, falls nebenan geschlafen wird.	S někým, kdo poslouchá. Potichu, pokud se vedle spí.
+Nichts, aber mit Absicht	Nic, ale schválně
+Nimm die Buntstifte der Kinder und mal irgendetwas. Kein Kühlschrank muss es je zeigen.	Vezmi dětské pastelky a nakresli cokoli. Na lednici to viset nemusí.
+Noch keine. Starte oben eine, sie zählt dann hier mit.	Zatím žádná. Začni nahoře a započítá se sem.
+Oder Tee. Setz dich hin und trink aus, bevor du irgendetwas anderes anfasst.	Nebo čaj. Sedni si a dopij ho, než sáhneš na cokoli jiného.
+Ohne Kinderwagen gehen fühlt sich erst seltsam und dann ziemlich leicht an.	Chůze bez kočárku je nejdřív divná a pak docela lehká.
+Ohne Quietscheente. Oder mit, wenn du sie dir selbst aussuchst.	Bez gumové kachničky. Nebo s ní, když si ji vybereš.
+Passt immer	Hodí se vždy
+Schau dir an, was du früher so gemacht hast. Davon geht manches wieder.	Podívej se, co jsi dřív dělal(a). Něco z toho zase půjde.
+Schau hinaus und such drei Dinge, die sich bewegen. Mehr ist nicht zu tun.	Podívej se ven a najdi tři věci, které se hýbou. Víc není třeba.
+Schreib einem Menschen, der dich zum Lachen bringt. Das Kind muss darin nicht vorkommen.	Napiš někomu, kdo tě rozesměje. Dítě v tom být nemusí.
+Schwimmen, laufen, tanzen. Nach einer Geburt sag vorher deiner Hebamme oder Praxis Bescheid.	Plavání, běh, tanec. Po porodu se napřed poraď s porodní asistentkou nebo lékařem.
+Schön, dass du sie dir genommen hast.	Dobře, že sis ji dopřál(a).
+Sport, der dir Spaß macht	Sport, který tě baví
+Strecken, Schultern kreisen, Rücken rund und wieder lang. Nur so weit, wie es sich gut anfühlt.	Protáhni se, zakruž rameny, záda do oblouku a zase rovně. Jen tak, jak je to příjemné.
+Stricken, basteln, schrauben, rätseln: Heute kommt es ein kleines Stück weiter.	Pletení, tvoření, kutění, hádanky: dnes se to kousek posune.
+Um eine Pause bitten	Požádat o pauzu
+Verabredung auf dem Sofa	Rande na pohovce
+Was mir guttut	Co mi dělá dobře
+Wenn es mehr ist als müde	Když je to víc než únava
+Zehn Seiten	Deset stránek
+Zeit für mich	Čas pro mě
+Zu zweit ein Spiel oder ein Gespräch ohne das Wort Windel. Wer es zuerst sagt, holt die Getränke.	Hra ve dvou nebo rozhovor bez slova plenka. Kdo ho řekne první, jde pro pití.
+Zum Beispiel Gitarre spielen	Například hrát na kytaru
+Alles stimmt, speichern	Vše souhlasí, uložit
+Am besten gerade von oben, bei Tageslicht und ohne Schatten. Gedruckte Aufkleber liest die App gut, Handschrift und Stempel oft nicht.	Nejlépe rovně shora, za denního světla a bez stínů. Tištěné nálepky aplikace čte dobře, rukopis a razítka často ne.
+Andere Impfung	Jiné očkování
+Bei {0} fehlt noch das Datum.	Ještě chybí datum: {0}.
+Bitte mit dem Foto vergleichen	Porovnej prosím s fotkou
+Bitte wähle, welche Impfung es war.	Vyber, které očkování to bylo.
+Charge (Ch.-B. oder Lot)	Šarže (Ch.-B. nebo Lot)
+Charge {0}	Šarže {0}
+Das Foto wird gelesen. Das kann ein paar Sekunden dauern.	Fotka se čte. Může to trvat několik sekund.
+Datum fehlt	Chybí datum
+Datum wählen	Vybrat datum
+Die Bilder bleiben auf diesem Handy und fehlen in der normalen Sicherung. Im Album lassen sie sich als ZIP sichern.	Obrázky zůstávají v tomto telefonu a v běžné záloze chybí. V albu je lze uložit jako ZIP.
+FSME (Zecken)	Klíšťová encefalitida
+Foto löschen	Smazat fotku
+Fotografiere eine Seite, die App schlägt Impfstoff, Charge und Datum vor. Das Lesen passiert nur auf diesem Handy. Der gelbe Ausweis bleibt das gültige Dokument.	Vyfoť stránku a aplikace navrhne vakcínu, šarži a datum. Čtení probíhá jen v tomto telefonu. Platným dokumentem zůstává papírový průkaz.
+Fotografieren und Impfungen mit Charge übernehmen	Vyfotit a převzít očkování i se šarží
+Fotos vom Ausweis	Fotky průkazu
+Freie Bausteine in dieser App und ihre Bedingungen	Svobodné součásti této aplikace a jejich podmínky
+Gespeicherte Impfungen	Uložená očkování
+Grippe	Chřipka
+HPV	HPV
+Hepatitis A	Žloutenka typu A
+Impfausweis	Očkovací průkaz
+Impfausweis fotografieren	Vyfotit očkovací průkaz
+Impfstoff, zum Beispiel laut Aufkleber	Vakcína, například podle nálepky
+Impfung von Hand eintragen	Zapsat očkování ručně
+Lizenzen	Licence
+Meningokokken ACWY	Meningokoky ACWY
+Meningokokken B	Meningokoky B
+Nichts sicher erkannt. Trage die Impfungen neben dem Foto ein.	Nic se nepodařilo spolehlivě přečíst. Zapiš očkování vedle fotky.
+Noch einmal lesen	Přečíst znovu
+Nur das Foto speichern	Uložit jen fotku
+Prüfen	Zkontrolovat
+Tippe das Foto an, um es groß zu sehen, und eine Impfung, um sie zu ändern oder zu entfernen.	Klepni na fotku pro zvětšení a na očkování pro změnu nebo odebrání.
+Weitere Impfung eintragen	Přidat další očkování
+Welche Impfung?	Které očkování?
+Gespeichert	Uloženo
+So wurde gezählt	Jak se to počítalo
+Gezählt wird genau von {0} bis {1}. Schlaf davor zählt nicht mit.	Počítá se přesně od {0} do {1}. Dřívější spánek se nezapočítává.
+{0} von {1}	{0} z {1}
+, {0} liegen vor dem Zeitraum	, {0} spadá před toto období
+, {0} stehen schon in einem anderen Eintrag	, {0} už je v jiném záznamu
+Zusammen: {0}	Celkem: {0}
+Alle Einträge in voller Länge: {0}	Všechny záznamy v plné délce: {0}
+Mitteilung, wenn der Tiefschlaf beginnt	Upozornění na začátku hlubokého spánku
+Kommt einmal je Schlaf, ohne Ton und Vibration, und weckt kurz das Display. Gilt nur auf diesem Handy und schweigt im Arbeitsmodus.	Objeví se jednou za spánek, bez zvuku a vibrací, a krátce rozsvítí displej. Platí jen v tomto telefonu a v pracovním režimu mlčí.
+Vermutlich Tiefschlaf	Pravděpodobně hluboký spánek
+Geschätzt nach Alter und Schlafdauer. Vielleicht ein guter Moment zum Ablegen oder Rausschleichen.	Odhad podle věku a délky spánku. Možná vhodná chvíle dítě odložit nebo se vyplížit.
+Wie schläft es gerade?	Jak dítě právě spí?
+Nur hinschauen, bitte nicht wecken.	Jen se podívejte, prosím nebuďte.
+Tief: liegt still, atmet gleichmäßig	Hluboce: leží klidně, dýchá pravidelně
+Leicht: zuckt, Augen oder Gesicht bewegen sich	Lehce: cuká sebou, hýbou se oči nebo obličej
+Von allein aufgewacht?	Probudilo se samo?
+Geweckte Schlafzeiten verfälschen sonst die übliche Dauer.	Jinak by přerušený spánek zkreslil obvyklou délku.
+Von allein	Samo
+Wurde geweckt	Bylo probuzeno
+Wie lief das Einschlafen davor?	Jak předtím probíhalo usínání?
+So findet die App den passenden Zeitpunkt.	Aplikace tak najde vhodnou chvíli.
+Ging leicht	Šlo to snadno
+Hat gedauert	Chvíli to trvalo
+War schon überdreht	Bylo už přetažené
+Danke, das fließt in die Vorhersage ein.	Děkujeme, předpověď s tím počítá.
+Jetzt nicht	Teď ne
+Die App hat eure letzten zwei Wochen nachgerechnet, jeweils nur mit dem, was sie zu dem Zeitpunkt wusste.	Aplikace přepočítala vaše poslední dva týdny, vždy jen s tím, co v té chvíli věděla.
+Einschlafen: noch zu wenige Einträge.	Usínání: zatím málo záznamů.
+Einschlafen: im Schnitt {0} Minuten daneben, aus {1} Vorhersagen.	Usínání: v průměru o {0} minut vedle, z {1} předpovědí.
+Aufwachen: noch zu wenige Einträge.	Probuzení: zatím málo záznamů.
+Aufwachen: im Schnitt {0} Minuten daneben, aus {1} Vorhersagen.	Probuzení: v průměru o {0} minut vedle, z {1} předpovědí.
+Tiefschlaf: noch keine Antwort von euch.	Hluboký spánek: zatím žádná vaše odpověď.
+Tiefschlaf: {0} von {1} Antworten passten zur Schätzung.	Hluboký spánek: {0} z {1} odpovědí odpovídalo odhadu.
+Ab {0} Antworten passt die App sie an euer Kind an.	Od {0} odpovědí ho aplikace přizpůsobí vašemu dítěti.
+Bei eurem Kind rechnet die App nachts mit dem ersten Tiefschlaf nach etwa {0} Minuten, im Durchschnitt wären es {1}.	U vašeho dítěte aplikace v noci počítá s prvním hlubokým spánkem asi po {0} minutách, průměr by byl {1}.
+Genauer wird es, wenn ihr Einschlafen und Aufwachen gleich antippt, vergessene Zeiten nachtragt und die kurzen Fragen beantwortet. Alles bleibt auf euren Handys. Wie stark eine Antwort zählt, ist eine eigene Annahme der App.	Přesnější to bude, když usnutí a probuzení ťuknete hned, doplníte zapomenuté časy a odpovíte na krátké otázky. Vše zůstává ve vašich telefonech. Jak moc odpověď váží, je vlastní předpoklad aplikace.
+Wie genau ist die Vorhersage?	Jak přesná je předpověď?
+Schlafzeichen	Známky spánku
+Kurze Fragen zum Schlaf	Krátké otázky o spánku
+Ab und zu	Občas
+Höchstens zwei am Tag, auf der Seite Heute. Die Antworten machen eure eigenen Vorhersagen genauer und werden nicht verschickt, nur mit eurem gemeinsamen Profil abgeglichen.	Nejvýše dvě denně, na stránce Dnes. Odpovědi zpřesňují vaše vlastní předpovědi a nikam se neposílají, jen se synchronizují se společným profilem.
+Alles für den nächsten Besuch: Zahlen zum Zeigen, eure Fragen und was besprochen wurde.	Vše pro příští návštěvu: čísla k ukázání, vaše otázky a co se probralo.
+Am häufigsten: {0}	Nejčastěji: {0}
+Auf einen Blick	Na první pohled
+Ausführlich als PDF	Podrobně jako PDF
+Besuch eintragen	Přidat návštěvu
+Besuche, eure Fragen und die wichtigsten Zahlen zum Zeigen	Návštěvy, vaše otázky a nejdůležitější čísla k ukázání
+Das Wichtigste für den Anfang. Ihr müsst nicht alles heute schaffen.	To nejdůležitější pro začátek. Nemusíte všechno zvládnout dnes.
+Das steht euch zu	Na co máte nárok
+Die Frist war am {0}, fragt am besten gleich nach.	Lhůta byla {0}, raději se hned zeptejte.
+Die ersten Wochen	První týdny
+Frage	Otázka
+Frage für den nächsten Besuch	Otázka na příští návštěvu
+Frage notieren	Zapsat otázku
+Fragt höchstens einmal am Tag, wenn der Schlaf der letzten 24 Stunden klar unter oder über der Empfehlung lag. Die Auswertung steht unter Statistik.	Ptá se nejvýše jednou denně, když byl spánek za posledních 24 hodin výrazně pod doporučením nebo nad ním. Vyhodnocení je ve Statistice.
+Freiwillig, ein Tipp genügt.	Dobrovolné, stačí jedno klepnutí.
+Gesetzlich Versicherte: in den ersten zehn Tagen bis zu 20 Besuche, danach bis zur zwölften Woche bis zu 16 weitere Besuche oder Telefonate. Bei Fragen zum Stillen hilft die Hebamme bis zum Ende der Stillzeit. Wer nicht stillt, kann sich bis zum Ende des neunten Monats noch bis zu achtmal melden.	S německým veřejným pojištěním: v prvních deseti dnech až 20 návštěv, pak do dvanáctého týdne až 16 dalších návštěv nebo telefonátů. S kojením pomáhá porodní asistentka až do jeho konce. Kdo nekojí, může se do konce devátého měsíce ozvat ještě až osmkrát.
+Gewicht eintragen	Zapsat váhu
+Gilt für Deutschland. Antippen hakt ab, über die drei Punkte stellst du eine Erinnerung.	Platí pro Německo. Klepnutím odškrtnete, třemi tečkami nastavíte připomínku.
+Hebamme eintragen	Přidat porodní asistentku
+Hilfe holen	Kdy vyhledat pomoc
+In den letzten 24 Stunden	Za posledních 24 hodin
+In den letzten 24 Stunden waren es {0} Schlaf, empfohlen sind {1} bis {2} Stunden.	Za posledních 24 hodin to bylo {0} spánku, doporučuje se {1} až {2} hodin.
+Mehr Schlaf als empfohlen: {0}	Víc spánku, než se doporučuje: {0}
+Name	Jméno
+Noch kein Termin eingetragen.	Zatím žádný termín.
+Notiz zum Besuch	Poznámka k návštěvě
+Nächste Besuche	Příští návštěvy
+Stimmung an ungewöhnlichen Tagen	Nálada v neobvyklých dnech
+Stimmung nach ungewöhnlichen Tagen	Nálada po neobvyklých dnech
+Tag {0}, Woche {1}	Den {0}, týden {1}
+Telefon	Telefon
+Unser Baby	Naše miminko
+Unsere Fragen	Naše otázky
+Vielleicht fehlt ein Eintrag im Tagebuch.	Možná v deníku chybí záznam.
+Was besprochen wurde	Co se probralo
+Was jetzt normal ist	Co je teď normální
+Was normal ist, wann ihr Hilfe holt und was zu erledigen ist	Co je normální, kdy vyhledat pomoc a co vyřídit
+Was war heute los?	Co se dnes dělo?
+Weniger Schlaf als empfohlen: {0}	Méně spánku, než se doporučuje: {0}
+Wie ist die Stimmung heute?	Jaká je dnes nálada?
+Zu erledigen	K vyřízení
+{0} Prozent des Geburtsgewichts von {1} kg	{0} procent porodní váhy {1} kg
+{0} g seit {1}	{0} g od {1}
+{0} nass, {1} voll	{0} mokrých, {1} plných
+Zahnt	Rostou zoubky
+Krank	Nemocné
+Viel erlebt	Hodně zážitků
+Unterwegs	Na cestách
+Schläfchen fiel aus	Vynechaný spánek
+Nichts Besonderes	Nic zvláštního
+Geburt beim Standesamt melden	Nahlásit narození na matrice
+Nach einer Geburt in Klinik oder Geburtshaus erledigt das meist die Einrichtung, ihr nennt nur den Namen. Nach einer Hausgeburt geht ihr selbst hin.	Po porodu v nemocnici nebo porodním domě to většinou vyřídí zařízení, vy jen uvedete jméno. Po domácím porodu jdete sami.
+Krankenkasse Bescheid geben	Oznámit zdravotní pojišťovně
+Dein Baby ist dann rückwirkend ab der Geburt versichert.	Miminko je pak pojištěné zpětně od narození.
+Elterngeld beantragen	Požádat o rodičovský příspěvek (Elterngeld)
+Es wird höchstens drei Monate rückwirkend gezahlt.	Vyplácí se nejvýše tři měsíce zpětně.
+Kindergeld beantragen	Požádat o přídavek na dítě (Kindergeld)
+Oft kommt vorher ein Schreiben der Familienkasse. Darauf könnt ihr warten.	Často předem přijde dopis od Familienkasse. Můžete na něj počkat.
+Elternzeit anmelden	Oznámit rodičovskou dovolenou
+Beim Arbeitgeber, spätestens sieben Wochen vor dem Beginn.	U zaměstnavatele, nejpozději sedm týdnů před začátkem.
+Kinderarztpraxis suchen	Najít dětského lékaře
+Die U2 ist am 3. bis 10. Lebenstag, die U3 in der 4. bis 5. Woche.	Prohlídka U2 je 3. až 10. den života, U3 ve 4. až 5. týdnu.
+Nachsorge in der Frauenarztpraxis	Kontrola u gynekologa
+Üblich ist sie etwa drei bis acht Wochen nach der Geburt.	Obvykle bývá asi tři až osm týdnů po porodu.
+Rückbildungskurs suchen	Najít kurz poporodního cvičení
+Beginn etwa acht Wochen nach der Geburt. Frag die Hebamme, wann es für dich passt.	Začátek asi osm týdnů po porodu. Zeptejte se porodní asistentky, kdy je to pro vás vhodné.
+Vaterschaft und Sorge klären	Vyřešit otcovství a péči
+Nur wenn ihr nicht verheiratet seid. Hilfe gibt es kostenlos beim Jugendamt.	Jen pokud nejste manželé. Zdarma pomůže Jugendamt.
+Erst leichter, dann schwerer	Nejdřív lehčí, pak těžší
+In den ersten Tagen nehmen Babys etwas ab. Nach etwa einer Woche, spätestens um den zehnten Tag, ist das Geburtsgewicht meist wieder erreicht.	V prvních dnech miminka trochu zhubnou. Asi po týdnu, nejpozději kolem desátého dne, mají většinou zase porodní váhu.
+So viel Zunahme ist üblich	Jaký přírůstek je obvyklý
+In den ersten beiden Monaten sind es etwa 170 bis 330 Gramm pro Woche.	V prvních dvou měsících je to asi 170 až 330 gramů týdně.
+Trinkt es genug?	Pije dost?
+Fünf oder mehr nasse Windeln am Tag und heller Urin sind ein gutes Zeichen, sobald genug Milch fließt.	Pět a více mokrých plenek denně a světlá moč jsou dobré znamení, jakmile mléko dobře teče.
+Der Nabel	Pupík
+Der Rest der Nabelschnur trocknet ein und fällt nach etwa zwei Wochen ab. Halte ihn sauber und trocken und klappe die Windel darunter um.	Pahýl pupečníku zaschne a asi po dvou týdnech odpadne. Udržujte ho čistý a suchý a plenku pod ním ohrňte.
+Tränen ohne Grund	Slzy bez důvodu
+Der Babyblues in den ersten Tagen ist häufig und geht von allein vorbei. Bleibt die Traurigkeit länger als zwei Wochen, sprich mit der Hebamme oder einer Praxis.	Poporodní splín v prvních dnech je častý a sám přejde. Trvá-li smutek déle než dva týdny, promluvte si s porodní asistentkou nebo lékařem.
+Wochenbett heißt ausruhen	Šestinedělí znamená odpočinek
+Der Körper braucht etwa sechs bis acht Wochen. Der Abwasch zählt nicht zur Rückbildung, den darf der Besuch machen.	Tělo potřebuje asi šest až osm týdnů. Mytí nádobí není poporodní cvičení, to může udělat návštěva.
+Frühe Hilfen	Včasná pomoc (Frühe Hilfen)
+Kostenlose Unterstützung für Familien von der Schwangerschaft bis zum dritten Geburtstag. Niemand muss dafür ein Problem beweisen.	Bezplatná podpora pro rodiny od těhotenství do třetích narozenin. Nikdo nemusí dokazovat problém.
+Beim Baby gleich in die Praxis	Miminko: hned k lékaři
+Fieber ab 38 Grad, es trinkt nicht, ist schlapp oder kaum zu wecken, hat einen Ausschlag oder kaum nasse Windeln. Ist die Praxis zu: 116 117.	Horečka od 38 °C, nepije, je malátné nebo se těžko budí, má vyrážku nebo skoro žádné mokré plenky. Je-li ordinace zavřená: 116 117.
+Beim Nabel nachfragen	Zeptat se na pupík
+Er ist gerötet oder geschwollen oder es tritt Flüssigkeit aus. Zeig ihn der Hebamme oder der Praxis.	Je zarudlý nebo oteklý nebo z něj vytéká tekutina. Ukažte ho porodní asistentce nebo lékaři.
+Bei der Mutter gleich in die Praxis	Maminka: hned k lékaři
+Länger als zwei Stunden jede Stunde eine volle Binde, große Blutklumpen, übel riechender Ausfluss, Fieber ab 38 Grad, Schmerzen beim Wasserlassen oder im Bauch, ein geschwollenes schmerzendes Bein, eine rote schmerzende Brust oder eine veränderte Kaiserschnittnarbe.	Plná vložka každou hodinu po více než dvě hodiny, velké krevní sraženiny, zapáchající výtok, horečka od 38 °C, bolest při močení nebo v břiše, oteklá bolestivá noha, červené bolestivé prso nebo změněná jizva po císařském řezu.
+Sofort die 112	Hned 112
+Brustschmerzen, Atemnot, eine sehr starke Blutung, das Baby atmet schlecht oder jemand ist nicht ansprechbar. Auch wenn du Angst hast, dir oder dem Baby etwas anzutun.	Bolest na hrudi, dušnost, velmi silné krvácení, miminko špatně dýchá nebo někdo nereaguje. I když máte strach, že ublížíte sobě nebo miminku.
+112 oder Notaufnahme	112 nebo pohotovost
+112, 116 117, Kinderarzt oder zu Hause: einfache Richtwerte	112, 116 117, dětský lékař nebo doma: jednoduchá vodítka
+Atemnot, bewusstlos oder kaum ansprechbar, stark verwirrt, Krampfanfall, steifer Nacken, blasse oder bläuliche Haut, sehr starke Schmerzen, schwere Verletzung oder Vergiftung.	Dušnost, bezvědomí nebo téměř žádná reakce, silná zmatenost, křeče, ztuhlý krk, bledá nebo namodralá kůže, velmi silná bolest, těžké zranění nebo otrava.
+Atemnot, kaum ansprechbar oder steifer Nacken. Auch wenn Flecken bei Fieber unter einem aufgedrückten Glas sichtbar bleiben.	Dušnost, téměř žádná reakce nebo ztuhlý krk. Také když při horečce zůstávají skvrny vidět i pod přitisknutou sklenicí.
+Atemnot, steifer Nacken oder kaum ansprechbar.	Dušnost, ztuhlý krk nebo téměř žádná reakce.
+Atmet schnell oder angestrengt, hustet bis zum Erbrechen, trinkt nicht, hat länger als drei Tage Fieber oder ist nach einer Woche nicht besser dran.	Dýchá rychle nebo namáhavě, kašle až ke zvracení, nepije, má horečku déle než tři dny nebo po týdnu není lépe.
+Bauchschmerzen	Bolest břicha
+Bellender Husten	Štěkavý kašel
+Bewusstlos, Atemnot, benimmt sich auffällig oder hat eine Knopfzelle oder einen Magneten verschluckt.	Bezvědomí, dušnost, nápadné chování nebo spolknutá knoflíková baterie či magnet.
+Bis Hilfe da ist: nicht festhalten, nichts in den Mund geben, weich abpolstern, auf die Uhr schauen. Danach auf die Seite legen.	Než dorazí pomoc: nedržte ho, nic nedávejte do úst, měkce podložte, sledujte čas. Potom položte na bok.
+Bis Hilfe da ist: ruhig bleiben, aufrecht auf den Arm nehmen und kühle Luft am offenen Fenster atmen lassen.	Než dorazí pomoc: zachovejte klid, vezměte ho vzpřímeně do náruče a nechte dýchat chladný vzduch u otevřeného okna.
+Die 116 117 ist der ärztliche Bereitschaftsdienst, wenn Praxen geschlossen sind. Die Texte fassen Empfehlungen öffentlicher Stellen zusammen und ersetzen keinen ärztlichen Rat.	116 117 je v Německu lékařská pohotovostní služba, když jsou ordinace zavřené. Texty shrnují doporučení veřejných institucí a nenahrazují radu lékaře.
+Ein leichter Ausschlag bei einem leichten Infekt vergeht meist von allein. Beobachten.	Mírná vyrážka při lehké infekci většinou sama zmizí. Sledujte ji.
+Erbrechen und Durchfall	Zvracení a průjem
+Etwas Giftiges oder Gefährliches verschluckt	Spolklo něco jedovatého nebo nebezpečného
+Für euer junges Baby	Pro vaše malé miminko
+Großflächig, tief oder im Gesicht, an Händen, Füßen oder im Windelbereich. Große Flächen nicht kühlen, nur locker und sauber abdecken.	Rozsáhlá, hluboká nebo na obličeji, rukou, nohou či v oblasti plenky. Velké plochy nechlaďte, jen volně a čistě zakryjte.
+Hautausschlag	Vyrážka
+Husten und Schnupfen	Kašel a rýma
+Im ersten Lebensjahr ab 38 Grad, später über 39 Grad. Auch wenn es länger als drei Tage dauert, das Kind nichts trinkt oder Ausschlag, Erbrechen, Durchfall oder Bauchschmerzen dazukommen.	V prvním roce od 38 °C, později nad 39 °C. Také když trvá déle než tři dny, dítě nepije nebo se přidá vyrážka, zvracení, průjem či bolest břicha.
+Im ersten Lebensjahr immer. Später: trinkt nicht, erbricht immer wieder, Blut im Stuhl, Fieber, harter Bauch, trockene Lippen oder acht Stunden lang kein Urin.	V prvním roce vždy. Později: nepije, opakovaně zvrací, krev ve stolici, horečka, tvrdé břicho, suché rty nebo osm hodin bez moči.
+Immer sofort die 112	Vždy hned 112
+Jede kleinere Verbrennung mit Blasen.	Každá menší popálenina s puchýři.
+Jeden plötzlichen bellenden Husten untersuchen lassen, auch wenn der Anfall schon vorbei ist.	Každý náhlý štěkavý kašel nechte vyšetřit, i když už záchvat odezněl.
+Jeder Ausschlag mit Fieber und jeder, den ihr nicht kennt. Ruft vorher an, er könnte ansteckend sein.	Každá vyrážka s horečkou a každá, kterou neznáte. Předem zavolejte, může být nakažlivá.
+Kaum ansprechbar oder sehr schlapp. Auch bei Erbrechen nach einem Sturz auf den Kopf.	Téměř nereaguje nebo je velmi malátné. Také při zvracení po pádu na hlavu.
+Kaum ansprechbar, steifer Nacken, atmet schwer oder sehr schnell, blasse oder bläuliche Haut.	Téměř nereaguje, ztuhlý krk, dýchá těžce nebo velmi rychle, bledá nebo namodralá kůže.
+Kinderarztpraxis, wenn zu: 116 117	Dětský lékař, když má zavřeno: 116 117
+Kleine Stellen höchstens zehn Minuten mit handwarmem Wasser kühlen. Kein Eis, keine Salbe, kein Mehl, Blasen nicht öffnen.	Malá místa chlaďte nejvýše deset minut vlažnou vodou. Žádný led, mast ani mouku, puchýře nepropichujte.
+Kopfschmerzen oder Schwindel, oder ihr seid unsicher.	Bolest hlavy nebo závratě, nebo si nejste jistí.
+Krampfanfall	Křeče
+Leichte Schmerzen: hinlegen, trösten und eine Stunde beobachten.	Mírná bolest: položit, utěšit a hodinu sledovat.
+Nach einer Stunde nicht besser oder immer wieder da, harter Bauch, Fieber, Erbrechen, Durchfall oder Blut im Stuhl.	Po hodině není lépe nebo se stále vrací, tvrdé břicho, horečka, zvracení, průjem nebo krev ve stolici.
+Nach jedem Krampf untersuchen lassen, auch wenn er schnell vorbei war.	Po každých křečích nechte dítě vyšetřit, i když rychle přešly.
+Nicht zum Erbrechen bringen und keine Milch geben. Packung oder Pflanze bereithalten.	Nevyvolávejte zvracení a nedávejte mléko. Mějte po ruce obal nebo rostlinu.
+Nur grobe Richtwerte, keine Diagnose. Wirkt dein Kind schwer krank oder bist du unsicher, hol immer Hilfe.	Jen hrubá vodítka, žádná diagnóza. Působí-li dítě vážně nemocně nebo si nejste jistí, vždy vyhledejte pomoc.
+Oft kleine Schlucke geben, Stillkinder häufiger anlegen, Säuglingsmilch nicht verdünnen. Elektrolytlösung aus der Apotheke nur mit Wasser anrühren.	Dávejte často malé doušky, častěji přikládejte k prsu, neřeďte umělé mléko. Elektrolyty z lékárny míchejte jen s vodou.
+Ohren und Hals	Uši a krk
+Ruft die 112, ganz besonders beim ersten Krampf, im ersten Vierteljahr oder wenn er nicht nach wenigen Minuten aufhört.	Volejte 112, zvlášť při prvních křečích, v prvních třech měsících nebo když po několika minutách nepřestanou.
+Ruhe, viel trinken und Wärme, wenn sie guttut. Honig erst ab dem ersten Geburtstag.	Klid, hodně pít a teplo, pokud dělá dobře. Med až od prvních narozenin.
+Schwere Atemnot oder bläuliche Lippen.	Těžká dušnost nebo namodralé rty.
+Schwere Atemnot, das Kind ringt nach Luft.	Těžká dušnost, dítě lapá po dechu.
+Sehr starke Schmerzen, das Kind ist blass und schreit ununterbrochen.	Velmi silná bolest, dítě je bledé a bez přestání křičí.
+Selbst helfen	Co můžete udělat
+Spielt es ganz normal weiter: 24 Stunden gut beobachten, denn Beschwerden können später kommen.	Pokud si dál normálně hraje: 24 hodin ho dobře sledujte, potíže mohou přijít později.
+Sturz auf den Kopf	Pád na hlavu
+Unter drei Monaten gilt: bei Fieber ab 38 Grad, bei Husten oder wenn das Baby nicht trinkt, immer gleich ärztlich untersuchen lassen.	Do tří měsíců platí: při horečce od 38 °C, kašli nebo když miminko nepije, vždy hned k lékaři.
+Unter zwei Jahren immer. Später: länger als zwei Tage, wirkt krank, hohes Fieber oder gelbe Punkte auf den Mandeln.	Do dvou let vždy. Později: déle než dva dny, působí nemocně, vysoká horečka nebo žluté tečky na mandlích.
+Verbrennung und Verbrühung	Popálení a opaření
+Viel trinken lassen, Ruhe, leicht anziehen. Fiebersaft nur, wenn es dem Kind schlecht geht, nach Packungsbeilage. Kein Aspirin (ASS).	Hodně pít, klid, lehké oblečení. Lék na horečku jen když je dítěti špatně, podle příbalového letáku. Žádný aspirin.
+Viel trinken, Ruhe, feuchte Luft im Zimmer, Kochsalztropfen für die Nase. Keine Öle mit Menthol oder Eukalyptus.	Hodně pít, klid, vlhký vzduch v pokoji, fyziologický roztok do nosu. Žádné oleje s mentolem nebo eukalyptem.
+War bewusstlos, auch nur kurz. Krampft, erbricht, ist verwirrt oder ungewöhnlich müde, sieht doppelt oder schreit ununterbrochen.	Bylo v bezvědomí, i jen krátce. Má křeče, zvrací, je zmatené nebo neobvykle unavené, vidí dvojitě nebo bez přestání křičí.
+Was hat dein Kind?	Co vašemu dítěti je?
+Wirkt es noch gesund: sofort den Giftnotruf eures Bundeslands anrufen und erst danach etwas tun.	Pokud ještě působí zdravě: hned zavolejte toxikologické středisko a teprve pak něco dělejte.
+Wohin bei Beschwerden?	Kam při potížích?
+Wann zum Arzt (BIÖG)	Kdy k lékaři (BIÖG)
+Anlaufstellen bei Krankheit (gesund.bund.de)	Kam se obrátit při nemoci (gesund.bund.de)
+Hilfe nach der Geburt (gesund.bund.de)	Pomoc po porodu (gesund.bund.de)
+Checkliste nach der Geburt (familienportal.de)	Seznam po porodu (familienportal.de)

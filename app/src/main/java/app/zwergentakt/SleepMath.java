@@ -53,6 +53,12 @@ final class SleepMath {
         int night;
         /** Krankheitszeiten {von, bis}, bis == 0 bedeutet: dauert an. */
         final List<long[]> sick = new ArrayList<>();
+        /** Aus den Antworten der Eltern, siehe Learn: Zykluslänge und Beginn des Tiefschlafs im Vergleich zum Durchschnitt. */
+        double scale = 1, later;
+        /** Enden der Schlafzeiten, bei denen das Kind geweckt wurde. */
+        final java.util.Set<Long> woken = new java.util.HashSet<>();
+        /** Beginn eines Schlafs und wie das Einschlafen lief. */
+        final java.util.Map<Long, Integer> onset = new java.util.HashMap<>();
 
         /** So viele Minuten sind die Zeiten gerade gegenüber den gewohnten verschoben. */
         int moved;
@@ -67,6 +73,10 @@ final class SleepMath {
             s.bed = Math.max(960, Math.min(1439, bed + minutes));
             s.morning = Math.max(180, Math.min(720, morning + minutes));
             s.sick.addAll(sick);
+            s.scale = scale;
+            s.later = later;
+            s.woken.addAll(woken);
+            s.onset.putAll(onset);
             s.moved = minutes;
             return s;
         }
@@ -267,6 +277,8 @@ final class SleepMath {
 
     static final int DAYS_USED = 14;
     private static final double SICK_FACTOR = 0.85;
+    /** So viele Minuten früher wäre ein überdrehtes Kind wohl leichter eingeschlafen. Eigene Annahme. */
+    private static final int TIRED = 15;
 
     static Wakes wakes(List<Sleep> sleeps, Settings s, long now, ZoneId z, int[] r) {
         Wakes w = new Wakes();
@@ -364,6 +376,10 @@ final class SleepMath {
                 x.before = before(sleeps, a, s, z);
                 x.clock = minuteOfDay(b.start, z) + (toNight && minuteOfDay(b.start, z) < 720 ? 1440 : 0);
                 x.weight = weight(b.start, today);
+                Integer onset = s.onset.get(b.start);
+                // Leicht eingeschlafen war es zur passenden Zeit. Überdreht wäre etwas früher besser gewesen.
+                if (onset != null && onset == Learn.EASY) x.weight *= 2;
+                if (onset != null && onset == Learn.WIRED) x.awake = Math.max(r[0] * 0.5, x.awake - TIRED);
                 x.slot = fromNight ? 0 : toNight ? 2 : 1;
                 x.nth = nth;
                 samples.add(x);
@@ -457,11 +473,17 @@ final class SleepMath {
 
     /** Dauer eines Schläfchens, das um diese Zeit beginnt: am liebsten aus Schläfchen zur gleichen Tageszeit. */
     private static Guess nap(List<Sleep> sleeps, Settings s, long start, long now, ZoneId z, double months) {
+        Guess free = s.woken.isEmpty() ? null : nap(sleeps, s, start, now, z, months, true);
+        // Wer geweckt wurde, hätte länger geschlafen. Gibt es sonst zu wenig Einträge, zählen diese trotzdem.
+        return free != null && free.samples >= 4 ? free : nap(sleeps, s, start, now, z, months, false);
+    }
+
+    private static Guess nap(List<Sleep> sleeps, Settings s, long start, long now, ZoneId z, double months, boolean free) {
         List<Double> all = new ArrayList<>(), same = new ArrayList<>();
         int at = minuteOfDay(start, z);
         for (Sleep x : sleeps) {
             double len = (x.end - x.start) / (double) MIN;
-            if (x.end == 0 || x.start < now - DAYS_USED * DAY || isNight(x, s, z) || len < 15 || len > 240) continue;
+            if (x.end == 0 || x.start < now - DAYS_USED * DAY || isNight(x, s, z) || len < 15 || len > 240 || free && s.woken.contains(x.end)) continue;
             all.add(len);
             if (Math.abs(minuteOfDay(x.start, z) - at) <= 90) same.add(len);
         }
@@ -472,13 +494,16 @@ final class SleepMath {
 
     /** Aufstehzeit in Minuten seit Mitternacht: die eingestellte, angepasst an die letzten Morgen. */
     private static Guess morning(List<Sleep> sleeps, Settings s, long now, ZoneId z) {
-        List<double[]> own = new ArrayList<>();
+        List<double[]> own = new ArrayList<>(), free = new ArrayList<>();
         for (Stats.Day d : Stats.days(sleeps, s, now, z, Stats.dayOf(now, s, z), DAYS_USED)) {
             if (!d.complete || s.sickAt(d.bed)) continue;
             int m = minuteOfDay(d.morning, z);
             // Alles davor war ein nächtliches Aufwachen ohne eingetragenen weiteren Schlaf.
             if (m >= nightEnd(s) - 60 && m <= s.morning + 180) own.add(new double[] {m + s.moved, weight(d.morning, now)});
+            else continue;
+            if (!s.woken.contains(d.morning)) free.add(own.get(own.size() - 1));
         }
+        if (free.size() >= 4) own = free;
         if (own.size() < 4) return new Guess(s.morning, 20, 0);
         return new Guess(blend(s.morning, own, 2), error(own, middle(own)), own.size());
     }
@@ -494,11 +519,14 @@ final class SleepMath {
 
     /** Übliche Dauer der Nacht vom Einschlafen bis zum Morgen, samples == 0 heißt unbekannt. */
     private static Guess usualNight(List<Sleep> sleeps, Settings s, long now, ZoneId z) {
-        List<double[]> own = new ArrayList<>();
+        List<double[]> own = new ArrayList<>(), free = new ArrayList<>();
         for (Stats.Day d : Stats.days(sleeps, s, now, z, Stats.dayOf(now, s, z), DAYS_USED)) {
             int m = minuteOfDay(d.morning, z);
             if (d.complete && !s.sickAt(d.bed) && m >= nightEnd(s) - 60 && m <= s.morning + 180) own.add(new double[] {(d.morning - d.bed) / (double) MIN, weight(d.bed, now)});
+            else continue;
+            if (!s.woken.contains(d.morning)) free.add(own.get(own.size() - 1));
         }
+        if (free.size() >= 4) own = free;
         if (own.size() < 4) return new Guess(0, 30, 0);
         return new Guess(middle(own), error(own, middle(own)), own.size());
     }
@@ -642,15 +670,38 @@ final class SleepMath {
         return f;
     }
 
-    /** Geschlafene Millisekunden zwischen from und to. Die Liste ist nach Beginn sortiert, Überschneidungen zählen einmal. */
-    static long slept(List<Sleep> sleeps, long from, long to, long now) {
-        long sum = 0, done = from;
-        for (Sleep a : sleeps) {
-            long end = Math.min(a.end == 0 ? now : a.end, to), start = Math.max(a.start, done);
-            if (end <= start) continue;
-            sum += end - start;
-            done = end;
+    /** Was ein Eintrag zu einem Zeitraum beiträgt. */
+    static final class Part {
+        final Sleep sleep;
+        /** Davon zählt, liegt vor dem Zeitraum, war durch einen anderen Eintrag schon gezählt. */
+        final long counted, before, twice;
+
+        Part(Sleep sleep, long counted, long before, long twice) {
+            this.sleep = sleep;
+            this.counted = counted;
+            this.before = before;
+            this.twice = twice;
         }
+    }
+
+    /** Alle Einträge, die in den Zeitraum ragen. Die Liste ist nach Beginn sortiert, Überschneidungen zählen einmal. */
+    static List<Part> parts(List<Sleep> sleeps, long from, long to, long now) {
+        List<Part> l = new ArrayList<>();
+        long done = from;
+        for (Sleep a : sleeps) {
+            long end = Math.min(a.end == 0 ? now : a.end, to), start = Math.max(a.start, from);
+            if (end <= start) continue;
+            long counted = Math.max(0, end - Math.max(start, done));
+            l.add(new Part(a, counted, start - a.start, end - start - counted));
+            done = Math.max(done, end);
+        }
+        return l;
+    }
+
+    /** Geschlafene Millisekunden zwischen from und to. */
+    static long slept(List<Sleep> sleeps, long from, long to, long now) {
+        long sum = 0;
+        for (Part p : parts(sleeps, from, to, now)) sum += p.counted;
         return sum;
     }
 

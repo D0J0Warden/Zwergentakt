@@ -37,6 +37,17 @@ final class Thing extends Item {
     static final String HOBBY = "hobby";
     /** Foto im Album: title = Bildunterschrift, text = Ereignis, log = Geschichte dazu, at = Tag, state = 1 ganze Seite im Fotobuch. Das Bild liegt nur auf dem Handy, siehe Media. */
     static final String MEMORY = "memory";
+    /** Eigene Idee für die Auszeit: title, count = Minuten, 0 = passt immer. Genommene Auszeit: title = wer, count = Minuten, at = Tag. */
+    static final String TREAT = "treat", PAUSE = "pause";
+    /** Impfung aus dem Impfausweis: title = Kennung aus Vaccines oder freier Name, text = Impfstoff, log = Charge, at = Tag. Foto einer Seite: at = Tag, das Bild liegt nur auf dem Handy, siehe Media. */
+    static final String SHOT = "shot", PASS = "pass";
+    /** Kurze Antwort zum Schlaf, siehe Learn: title = Thema, text = Kennung des Schlafs, state = Antwort, count = Schätzung der App in dem Moment plus 1, at = Zeit.
+     * Stimmung nach zu wenig (count 1) oder zu viel Schlaf (count 2): state = Stimmung nach Mood, log = Grund. */
+    static final String CHECK = "check";
+    /** Erledigtes aus den ersten Wochen: title = Aufgabe aus Weeks, at = Zeit. */
+    static final String FIRST = "first";
+    /** Hebamme: title = Name, text = Telefon. Frage an sie: title, count = 1 geklärt. Notiz zum Besuch: title, at = Zeit. */
+    static final String MIDWIFE = "midwife", QUESTION = "question", ADVICE = "advice";
     /** Zeile der Notfallkarte: text. */
     static final String INFO = "info";
 

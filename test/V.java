@@ -35,9 +35,14 @@ public class V {
     d.add(new SleepMath.Sleep(t(24,20,0),t(25,6,0)));
     d.add(new SleepMath.Sleep(t(25,5,0),t(25,7,0)));
     ok(SleepMath.lastDay(d,jetzt)==13*std,"24 h: Überschneidung zählt einmal, Nacht über Mitternacht ganz");
+    List<SleepMath.Part> teile=SleepMath.parts(d,jetzt-24*std,jetzt,jetzt);
+    ok(teile.size()==3&&teile.get(0).counted==2*std&&teile.get(0).before==2*std&&teile.get(1).counted==10*std&&teile.get(2).counted==std&&teile.get(2).twice==std,"24 h: Aufstellung je Eintrag");
     d.add(new SleepMath.Sleep(t(25,11,0),0));
     ok(SleepMath.lastDay(d,jetzt)==14*std,"24 h: laufender Schlaf zählt bis jetzt");
     ok(SleepMath.lastDay(d,t(25,14,0))==14*std,"24 h: Fenster wandert mit");
+    SleepMath.Settings halb=new SleepMath.Settings(); halb.birthDay=LocalDate.of(2025,6,25).toEpochDay();
+    long tief=Phases.first(new SleepMath.Sleep(t(25,10,0),0),halb,z)-t(25,10,0);
+    ok(tief>8*60000L&&tief<13*60000L&&new Phases(6,false).deep(tief+1000),"Tiefschlaf beginnt mit 6 Monaten nach rund 9 bis 12 Minuten: "+tief/60000);
     SleepMath.Settings ein=new SleepMath.Settings();
     List<SleepMath.Sleep> doppelt=new ArrayList<>();
     doppelt.add(new SleepMath.Sleep(t(24,13,0),t(24,14,0)));

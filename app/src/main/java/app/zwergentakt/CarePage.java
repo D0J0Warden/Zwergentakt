@@ -70,6 +70,7 @@ final class CarePage {
         top(page, T.t("Impfkalender"), T.t("Empfehlungen der Ständigen Impfkommission (STIKO), Stand 2026. Gerechnet wird ab dem Geburtstag, auch bei Frühgeborenen. Den genauen Plan macht eure Praxis, besonders bei verspätetem Beginn oder Vorerkrankungen. Tippe eine Impfung an, um sie abzuhaken oder einen Termin einzutragen."));
         a.sources.warn(page, MainActivity.VACCINES);
         if (needsBirthDay(page)) return;
+        page.addView(Ui.button(a, T.t("Impfausweis fotografieren"), false, v -> a.open(MainActivity.PASS)), Ui.full(a, 14));
         LocalDate today = LocalDate.now(a.zone), group = null;
         for (Vaccines.Dose d : Vaccines.of(a.store.settings)) {
             if (!d.from.equals(group)) page.addView(Ui.title(a, T.t("Ab {0}", d.from.format(DATE))));
@@ -88,6 +89,8 @@ final class CarePage {
             text.addView(Ui.text(a, d.name, 16, Ui.TEXT));
             if (!d.note.isEmpty()) text.addView(Ui.text(a, d.note, 14, Ui.DIM));
             row.addView(text, Ui.share(a, 0));
+            String known = PassPage.known(a.store, d.key);
+            if (!known.isEmpty()) text.addView(Ui.text(a, known, 14, Ui.ACCENT));
             TextView state = Ui.text(a, done ? T.t("Erledigt") : more.planned(title) ? T.t("Geplant") : late ? T.t("Praxis fragen") : now ? T.t("Möglich") : "", 15, now ? Ui.ACCENT : Ui.DIM);
             state.setPadding(Ui.dp(a, 10), 0, 0, 0);
             row.addView(state);

@@ -18,6 +18,12 @@ Android-App für den Babyalltag ab Android 8, ohne Werbung der App selbst. Paket
 - **Einträge mit einem Tipp**: Auf Wunsch ganz ohne Angaben (Trinken, Stillen, Windel, Essen). Sonst Flasche mit der letzten Menge, Stilluhr für links und rechts, Windeln, jeweils mit Rückgängig. Flasche und Windeln auch über Widget und NFC-Sticker.
 - **Trinken**: Menge am Tag, üblicher Abstand (Median der letzten sieben Tage, Tag und Nacht getrennt) und voraussichtlich nächste Mahlzeit.
 - **Termine**: für U-Untersuchungen und Eigenes, mit Notiz, Wiederholung, Absage, Benachrichtigung oder Wecker. Ein Termin kann eine U-Untersuchung und mehrere Impfungen umfassen, danach hakt ein Tipp alles ab. Bis zu acht Erinnerungen je Termin, frei bis 60 Tage vorher. Die U-Untersuchungen zeigen Zeitraum und Toleranz nach § 2 der [Kinder-Richtlinie](https://www.g-ba.de/downloads/62-492-4251/Kinder-RL_2026-06-18_iK-2026-08-20.pdf).
+- **Zeit für mich** (`Me`, `MePage`): Auszeit für Eltern. Ideen passend zur Zeit, auf Wunsch nach der Schlafvorhersage, stiller Timer, Atempause, Auszeiten je Person in dieser Woche. Alle Texte sind selbst geschrieben.
+- **Impfausweis** (`PassPage`, `PassReader`, `Ocr`): Seite fotografieren, Impfstoff, Charge und Datum mit Tesseract auf dem Handy lesen, prüfen und speichern. Nichts wird ungeprüft übernommen.
+- **Lernen aus kurzen Antworten** (`Learn`, `AskCard`): höchstens zwei Fragen am Tag (Tiefschlaf, geweckt, Einschlafen). Geweckte Schlafzeiten zählen nicht zur üblichen Dauer, ab vier Beobachtungen passt sich die Tiefschlaf-Schätzung an, dazu ein Rückblick auf die Genauigkeit. Eigene Stimmungsfrage, wenn der Schlaf in 24 Stunden klar von der Empfehlung abweicht. Die Gewichte sind eigene Annahmen. Schlafzeichen: South Tees Hospitals NHS.
+- **Mitteilung bei Tiefschlaf** (`Reminders.glance`): freiwillig, lautlos, weckt kurz das Display.
+- **Die ersten Wochen und Hebamme** (`Weeks`, `WeeksPage`): was normal ist, Warnzeichen, Behördengänge mit Fristen, Fragen, Zahlen und Notizen für den Besuch. Jede Angabe nennt ihre Quelle.
+- **Wohin bei Beschwerden?** (`Where`, `WherePage`): Richtwerte für 112, Kinderarztpraxis oder 116 117 und zu Hause. Eigene Zusammenfassung von kindergesundheit-info.de, gesund.bund.de und gesundheitsinformation.de, bei Verbrennungen zusätzlich gesundheit.gv.at.
 - **Album und Fotobuch** (`AlbumPage`, `AlbumBook`, `Album`, `PdfBook`): Fotos mit Ereignis, Geschichte und Aufnahmetag, mehrere auf einmal. Das Fotobuch entsteht auf dem Handy als PDF in A4, quadratisch oder als Heft zum Falten auf A4. `PdfBook` schreibt die Datei selbst, weil `PdfDocument` Fotos unkomprimiert ablegt.
 - **Hobbys** (`Hobby`, `HobbyPage`): Monatskalender, Termine mit Wiederholung und Erinnerung, je Hobby eine Packliste. Die Haken gelten bis zum nächsten Termin, was noch fehlt, steht auf „Heute“ und in der Erinnerung. Ein Termin gehört zum Hobby, wenn er genauso heißt.
 - **Tägliche Häkchen**: bis zu fünf eigene Uhrzeiten für die Erinnerung.
@@ -68,6 +74,8 @@ Android-App für den Babyalltag ab Android 8, ohne Werbung der App selbst. Paket
 - **Mehr**: Nachtlicht und LED mit Timer, Widget, Tipps mit Quellen, Seite „Für Oma und Opa“ mit eigenen Texten, U-Untersuchungen, CSV-Export, Sicherung, tägliche automatische Sicherung in einen Ordner, 7 bis 30 Tage aufbewahrt.
 
 Schlafdaten bleiben auf dem Handy, außer man exportiert oder teilt sie selbst.
+
+Die Texterkennung baut `native/build.sh` beim ersten Mal selbst, dafür `ANDROID_NDK` auf ein Android NDK (r28) zeigen lassen und CMake und Ninja installieren.
 
 Bauen: `ANDROID_HOME=… KEYSTORE=… KEYSTORE_PASS=… ./build.sh`. Mit `BUNDLETOOL=…/bundletool.jar` entsteht zusätzlich das Bundle für Google Play, siehe `playstore/ANLEITUNG.md`. Für ein Update `CODE` in `build.sh` erhöhen und denselben Schlüssel verwenden.
 Rechentests: `test/V.java`, `S.java`, `Y.java`, `D.java`, `M.java`, `N.java`, `G.java`, `W.java`, `K.java`, `A.java`, `I.java`, `H.java`, `Q.java`, `R.java`, `Family.java`, `Safe.java`, `P.java`, `E.java`, `Visits.java` und `L.java` (Sprachen) (org.json nötig), zusammen mit SleepMath, Synth, Stats, YouTube und YouTubeApi übersetzen.

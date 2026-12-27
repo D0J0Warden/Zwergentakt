@@ -25,11 +25,11 @@ final class Look {
         put(SKY, "Windel", "🧷", "Windel nass", "💧", "Windel voll", "💩", "Sicherung speichern", "💾", "Sicherung einlesen", "📂", "Automatische Sicherung", "🔄", "Daten und Sicherung", "💾",
                 "Fotos und Sprachnotizen speichern", "🖼️", "Als Tabelle exportieren (CSV)", "📊", "Kachel in den Schnelleinstellungen", "📱", "Widget auf den Startbildschirm", "📱", "App-Symbol auf den Startbildschirm", "📱",
                 "Gemeinsames Profil", "🔗", "Passwort für Sicherungen", "🔑", "Wiederherstellungscode", "🛟", "Elternsperre", "🔒", "Arbeitsmodus", "💼", "Scannen", "🔍");
-        put(MINT, "Termine und U-Untersuchungen", "🩺", "Impfkalender", "💉", "Zahnkalender", "🦷", "Wachstumskurven", "📏", "Bericht für die Kinderarztpraxis", "📋", "Vorrat und Inventar", "🧺", "Einstellungen", "⚙️",
-                "App und Einstellungen", "⚙️", "Quellen", "📚", "Tipps", "💡", "Für Oma und Opa", "👵", "Tipp des Tages", "💡", "Mehr eintragen", "✏️", "Notiz", "🎙️", "Hinweise", "🔔", "Ablauf", "🕒");
+        put(MINT, "Termine und U-Untersuchungen", "🩺", "Impfkalender", "💉", "Impfausweis", "📒", "Zahnkalender", "🦷", "Wachstumskurven", "📏", "Bericht für die Kinderarztpraxis", "📋", "Vorrat und Inventar", "🧺", "Einstellungen", "⚙️",
+                "App und Einstellungen", "⚙️", "Quellen", "📚", "Tipps", "💡", "Für Oma und Opa", "👵", "Zeit für mich", "🛋️", "Tipp des Tages", "💡", "Mehr eintragen", "✏️", "Notiz", "🎙️", "Hinweise", "🔔", "Ablauf", "🕒");
         put(LILAC, "Musik und Geräusche", "🎵", "Musik", "🎵", "Musik für die Toniebox", "🎶", "Abendritual", "🛁", "Nachtdienst", "🦉", "Nachtmodus", "🦉", "Nachtmodus anpassen", "🎛️", "Nacht und Sticker", "🦉", "NFC-Sticker", "🏷️",
                 "Schläfchen", "🧸", "Nachtschlaf", "💤", "Nacht", "💤");
-        put(CORAL, "Kurze Einführung", "👋", "Wunschliste", "🎁", "Wieso kostet die App nichts?", "💛", "Notfallkarte", "🆘", "Kita", "🧸", "Aufgaben und Sterne", "⭐", "Schule und Taschengeld", "🎒");
+        put(CORAL, "Die ersten Wochen", "🐣", "Hebamme", "🤲", "Wohin bei Beschwerden?", "🧭", "Kurze Einführung", "👋", "Wunschliste", "🎁", "Wieso kostet die App nichts?", "💛", "Notfallkarte", "🆘", "Kita", "🧸", "Aufgaben und Sterne", "⭐", "Schule und Taschengeld", "🎒");
         put(SKY, "Abpumpen", "🍼", "Töpfchen", "🚽", "Hausaufgaben und Arbeiten", "📝", "Medienzeit", "📺");
         put(MINT, "Tägliche Häkchen", "✅", "Stundenplan", "🎒", "Hobbys", "⚽", "Taschengeld", "💰");
         put(LILAC, "Wörter und Sprüche", "💬", "Bildkarten", "🖼️", "Sanduhr", "⏳");

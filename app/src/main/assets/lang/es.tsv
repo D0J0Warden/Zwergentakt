@@ -1099,7 +1099,7 @@ Verbrauch eintragen	Anotar consumo
 Verbraucht in {0}	Consumido, en {0}
 Verfügbar: {0} {1}{2}	Disponible: {0} {1}{2}
 Verglichen werden die letzten {0} Tage ohne Krankheit. Das ist ein Zusammenhang und kein Beweis, probiert es einfach aus.	Se comparan los últimos {0} días sin enfermedad. Es una relación, no una prueba; probadlo sin más.
-Version {0}. Alle Daten bleiben auf diesem Handy, außer du teilst oder exportierst sie selbst. Die App ist freie Software unter der GNU GPL ab Version 3. Codes liest die freie Bibliothek ZXing, Lizenz Apache 2.0. Die App ist kein Medizinprodukt und ersetzt keine ärztliche Beratung.	Versión {0}. Todos los datos se quedan en este móvil salvo que los compartas o exportes tú. La app es software libre bajo la GNU GPL versión 3 o posterior. Los códigos los lee la biblioteca libre ZXing, licencia Apache 2.0. La app no es un producto sanitario y no sustituye el consejo médico. La traducción es automática; avísanos de los errores.
+Version {0}. Alle Daten bleiben auf diesem Handy, außer du teilst oder exportierst sie selbst. Die App ist freie Software unter der GNU GPL ab Version 3. Welche freien Bausteine darin stecken, steht unter „Lizenzen“. Die App ist kein Medizinprodukt und ersetzt keine ärztliche Beratung.	Versión {0}. Todos los datos se quedan en este móvil salvo que los compartas o exportes tú. La app es software libre bajo la GNU GPL versión 3 o posterior. Los componentes libres que contiene figuran en «Licencias». La app no es un producto sanitario y no sustituye el consejo médico. La traducción es automática; avísanos de los errores.
 Versuch eintragen	Anotar un intento
 Vertragen	Le sentó bien
 Verwerfen	Descartar
@@ -1947,3 +1947,317 @@ mit Termin	con cita
 {0} Fotos werden eingelesen	Leyendo {0} fotos
 {0} Seiten, {1} MB	{0} páginas, {1} MB
 {0} neue Fotos	{0} fotos nuevas
+Allein ins Café	A la cafetería sin nadie
+Alte Fotos	Fotos antiguas
+Andere Idee	Otra idea
+Auch ein Nickerchen	Una siesta también para ti
+Ausatmen	Suelta el aire
+Auszeit	Pausa
+Auszeit beenden	Terminar la pausa
+Auszeit bis {0} Uhr	Pausa hasta las {0}
+Auszeit für {0}	Pausa para {0}
+Auszeit planen	Planear una pausa
+Auszeit starten	Empezar la pausa
+Auszeiten in dieser Woche	Pausas de esta semana
+Badewanne	Un baño
+Bei wie vielen Minuten vorschlagen?	¿Para cuántos minutos proponerla?
+Das Kind in seinem Bett, du in deinem, Handy weg. Einen Wecker brauchst du nicht, du hast ja einen mit Stimme.	El peque en su cama, tú en la tuya, el móvil lejos. No necesitas despertador, ya tienes uno con voz.
+Das angefangene Ding	Lo que dejaste a medias
+Das gute Versteck	El buen escondite
+Dein Kind schläft voraussichtlich noch etwa {0}.	Tu peque dormirá probablemente unos {0} más.
+Deine Auszeit ist um	Tu pausa ha terminado
+Deine Serie, nicht die mit den sprechenden Hunden. Eine reicht, zwei verrät niemand.	Tu serie, no la de los perros que hablan. Uno basta, y si son dos nadie lo contará.
+Die zweite Hälfte ist die Verabredung für morgen.	La segunda mitad es la cita de mañana.
+Duschen ohne Publikum	Ducharse sin público
+Eigene Idee hinzufügen	Añadir una idea propia
+Ein Buch ohne Pappseiten. Wer einschläft, hat ebenfalls gewonnen.	Un libro sin páginas de cartón. Quien se duerme también gana.
+Ein Lied nur für dich	Una canción solo para ti
+Ein Stimmungstief nach der Geburt vergeht meist nach einigen Tagen. Hält es länger als zwei Wochen an, sprich mit deiner Hebamme oder Arztpraxis. Bei Gedanken, dir oder dem Kind etwas anzutun, ruf sofort die 112. Quelle: {0}	El bajón después del parto suele pasar en unos días. Si dura más de dos semanas, habla con tu matrona o tu médico. Si piensas en hacerte daño o hacérselo al peque, llama enseguida al 112. Fuente: {0}
+Ein Tisch, ein Stuhl, beide Hände frei. Niemand kippt etwas um, höchstens du.	Una mesa, una silla, las dos manos libres. Nadie tira nada, como mucho tú.
+Ein halber Film	Media película
+Einatmen	Coge aire
+Eine Folge	Un episodio
+Eine Nachricht an jemanden	Un mensaje a alguien
+Eines ohne Tiere, Busse und Räder. Leise mitsingen ist erlaubt, tanzen auch.	Una sin animales, autobuses ni ruedas. Se permite cantar bajito, y bailar también.
+Einmal lang machen	Estirarse a gusto
+Einmal um den Block	Una vuelta a la manzana
+Fenster auf, Schultern runter	Ventana abierta, hombros abajo
+Folge dem Kreis, so lange du magst. Wird dir schwindelig, atme einfach normal weiter.	Sigue el círculo todo lo que quieras. Si te mareas, respira con normalidad.
+Freunde treffen	Quedar con amigos
+Für dich, nicht fürs Kind. Auch fünf Minuten zählen.	Para ti, no para el peque. Cinco minutos también cuentan.
+Handcreme mit Zeit	Crema de manos sin prisa
+Heißer Kaffee, wirklich heiß	Café caliente, caliente de verdad
+Hol die Schokolade, von der niemand weiß. Im Sitzen schmeckt sie doppelt.	Saca el chocolate del que nadie sabe nada. Con asiento sabe el doble de bien.
+Hol dir Hilfe, du musst das nicht allein schaffen	Pide ayuda, no tienes que poder con todo
+Ich	Yo
+Ich brauche heute {0} Minuten für mich. Übernimmst du?	Hoy necesito {0} minutos para mí. ¿Te encargas tú?
+Ich passe auf	Cuido yo
+Ideen für kleine Auszeiten, Timer und Atempause für Eltern	Ideas para pequeñas pausas, temporizador y respiración para padres
+Immer	Siempre
+Jeder Finger einzeln. Deine Hände haben heute schon genug gewickelt.	Dedo a dedo. Tus manos ya han cambiado bastantes pañales hoy.
+Jemand anderes	Otra persona
+Kannst du diese Woche eine Stunde aufpassen? Ich möchte einfach mal raus.	¿Puedes cuidar una hora esta semana? Me gustaría salir un rato.
+Kein Wettbewerb, nur eine Erinnerung, dass alle mal dran sind. Mit dem gemeinsamen Profil seht ihr beide dieselbe Liste.	No es una competición, solo un recordatorio de que a todos les toca. Con el perfil compartido veis la misma lista.
+Kochen, was du magst	Cocinar lo que te gusta
+Kopfhörer und los	Auriculares y en marcha
+Kritzeln	Garabatear
+Kurz durchatmen	Respirar un momento
+Kurz telefonieren	Una llamada rápida
+Leg das Handy ruhig weg, es meldet sich leise.	Deja el móvil sin problema, avisará en voz baja.
+Leg dich aufs Sofa. Die Wäsche läuft nicht weg, sie hatte dazu schon oft Gelegenheit.	Túmbate en el sofá. La ropa no se escapa, ya ha tenido muchas ocasiones.
+Leute, die noch wissen, wie du ohne Spucktuch auf der Schulter aussiehst.	Gente que aún sabe cómo eres sin una muselina en el hombro.
+Lieblingsmusik oder ein Hörbuch und dazu ein Weg, den du nicht kennst.	Tu música favorita o un audiolibro, y un camino que no conoces.
+Magst du heute Abend übernehmen? Ich würde gern mal in Ruhe baden.	¿Te encargas esta noche? Me gustaría bañarme con calma.
+Mit Gewürz und ohne Pürierstab. Du darfst es sogar warm essen.	Con especias y sin batidora. Hasta puedes comértelo caliente.
+Mit geschlossener Tür und so lange, bis der Spiegel beschlägt.	Con la puerta cerrada y hasta que se empañe el espejo.
+Mit jemandem, der zuhört. Leise, falls nebenan geschlafen wird.	Con alguien que escuche. Bajito, si duermen al lado.
+Nichts, aber mit Absicht	Nada, pero a propósito
+Nimm die Buntstifte der Kinder und mal irgendetwas. Kein Kühlschrank muss es je zeigen.	Coge los lápices de los peques y dibuja lo que sea. Ninguna nevera tendrá que enseñarlo.
+Noch keine. Starte oben eine, sie zählt dann hier mit.	Ninguna todavía. Empieza una arriba y contará aquí.
+Oder Tee. Setz dich hin und trink aus, bevor du irgendetwas anderes anfasst.	O té. Siéntate y termínalo antes de tocar cualquier otra cosa.
+Ohne Kinderwagen gehen fühlt sich erst seltsam und dann ziemlich leicht an.	Andar sin carrito se siente raro al principio y luego muy ligero.
+Ohne Quietscheente. Oder mit, wenn du sie dir selbst aussuchst.	Sin patito de goma. O con él, si lo eliges tú.
+Passt immer	Siempre encaja
+Schau dir an, was du früher so gemacht hast. Davon geht manches wieder.	Mira lo que hacías antes. Algo de eso vuelve a ser posible.
+Schau hinaus und such drei Dinge, die sich bewegen. Mehr ist nicht zu tun.	Mira fuera y busca tres cosas que se muevan. No hay que hacer más.
+Schreib einem Menschen, der dich zum Lachen bringt. Das Kind muss darin nicht vorkommen.	Escribe a alguien que te haga reír. No hace falta mencionar al peque.
+Schwimmen, laufen, tanzen. Nach einer Geburt sag vorher deiner Hebamme oder Praxis Bescheid.	Nadar, correr, bailar. Después de un parto, consúltalo antes con tu matrona o tu médico.
+Schön, dass du sie dir genommen hast.	Qué bien que te la hayas tomado.
+Sport, der dir Spaß macht	Deporte que te divierta
+Strecken, Schultern kreisen, Rücken rund und wieder lang. Nur so weit, wie es sich gut anfühlt.	Estírate, gira los hombros, curva la espalda y alárgala. Solo hasta donde te siente bien.
+Stricken, basteln, schrauben, rätseln: Heute kommt es ein kleines Stück weiter.	Punto, manualidades, bricolaje, pasatiempos: hoy avanza un poquito.
+Um eine Pause bitten	Pedir una pausa
+Verabredung auf dem Sofa	Cita en el sofá
+Was mir guttut	Lo que me sienta bien
+Wenn es mehr ist als müde	Cuando es más que cansancio
+Zehn Seiten	Diez páginas
+Zeit für mich	Tiempo para mí
+Zu zweit ein Spiel oder ein Gespräch ohne das Wort Windel. Wer es zuerst sagt, holt die Getränke.	Un juego a dos o una charla sin la palabra pañal. Quien la diga primero trae las bebidas.
+Zum Beispiel Gitarre spielen	Por ejemplo tocar la guitarra
+Alles stimmt, speichern	Todo correcto, guardar
+Am besten gerade von oben, bei Tageslicht und ohne Schatten. Gedruckte Aufkleber liest die App gut, Handschrift und Stempel oft nicht.	Mejor recto desde arriba, con luz natural y sin sombras. La app lee bien las pegatinas impresas, pero a menudo no la escritura a mano ni los sellos.
+Andere Impfung	Otra vacuna
+Bei {0} fehlt noch das Datum.	Falta la fecha de {0}.
+Bitte mit dem Foto vergleichen	Compáralo con la foto
+Bitte wähle, welche Impfung es war.	Elige qué vacuna fue.
+Charge (Ch.-B. oder Lot)	Lote (Ch.-B. o Lot)
+Charge {0}	Lote {0}
+Das Foto wird gelesen. Das kann ein paar Sekunden dauern.	Leyendo la foto. Puede tardar unos segundos.
+Datum fehlt	Falta la fecha
+Datum wählen	Elegir fecha
+Die Bilder bleiben auf diesem Handy und fehlen in der normalen Sicherung. Im Album lassen sie sich als ZIP sichern.	Las imágenes se quedan en este móvil y no están en la copia normal. En el álbum se pueden guardar como ZIP.
+FSME (Zecken)	Encefalitis por garrapatas
+Foto löschen	Borrar foto
+Fotografiere eine Seite, die App schlägt Impfstoff, Charge und Datum vor. Das Lesen passiert nur auf diesem Handy. Der gelbe Ausweis bleibt das gültige Dokument.	Haz una foto de una página y la app propone vacuna, lote y fecha. La lectura se hace solo en este móvil. La cartilla en papel sigue siendo el documento válido.
+Fotografieren und Impfungen mit Charge übernehmen	Hacer una foto y pasar las vacunas con su lote
+Fotos vom Ausweis	Fotos de la cartilla
+Freie Bausteine in dieser App und ihre Bedingungen	Componentes libres de esta app y sus condiciones
+Gespeicherte Impfungen	Vacunas guardadas
+Grippe	Gripe
+HPV	VPH
+Hepatitis A	Hepatitis A
+Impfausweis	Cartilla de vacunación
+Impfausweis fotografieren	Fotografiar la cartilla
+Impfstoff, zum Beispiel laut Aufkleber	Vacuna, por ejemplo según la pegatina
+Impfung von Hand eintragen	Anotar una vacuna a mano
+Lizenzen	Licencias
+Meningokokken ACWY	Meningococo ACWY
+Meningokokken B	Meningococo B
+Nichts sicher erkannt. Trage die Impfungen neben dem Foto ein.	No se ha reconocido nada con seguridad. Anota las vacunas junto a la foto.
+Noch einmal lesen	Leer otra vez
+Nur das Foto speichern	Guardar solo la foto
+Prüfen	Revisar
+Tippe das Foto an, um es groß zu sehen, und eine Impfung, um sie zu ändern oder zu entfernen.	Toca la foto para verla en grande y una vacuna para cambiarla o quitarla.
+Weitere Impfung eintragen	Añadir otra vacuna
+Welche Impfung?	¿Qué vacuna?
+Gespeichert	Guardado
+So wurde gezählt	Así se ha contado
+Gezählt wird genau von {0} bis {1}. Schlaf davor zählt nicht mit.	Se cuenta exactamente desde {0} hasta {1}. El sueño anterior no cuenta.
+{0} von {1}	{0} de {1}
+, {0} liegen vor dem Zeitraum	, {0} son anteriores al periodo
+, {0} stehen schon in einem anderen Eintrag	, {0} ya están en otra entrada
+Zusammen: {0}	Total: {0}
+Alle Einträge in voller Länge: {0}	Todas las entradas completas: {0}
+Mitteilung, wenn der Tiefschlaf beginnt	Aviso cuando empieza el sueño profundo
+Kommt einmal je Schlaf, ohne Ton und Vibration, und weckt kurz das Display. Gilt nur auf diesem Handy und schweigt im Arbeitsmodus.	Aparece una vez por sueño, sin sonido ni vibración, y enciende un momento la pantalla. Solo en este móvil y en silencio en el modo trabajo.
+Vermutlich Tiefschlaf	Probablemente sueño profundo
+Geschätzt nach Alter und Schlafdauer. Vielleicht ein guter Moment zum Ablegen oder Rausschleichen.	Estimado según la edad y el tiempo dormido. Quizá un buen momento para acostar al bebé o salir de puntillas.
+Wie schläft es gerade?	¿Cómo duerme ahora mismo?
+Nur hinschauen, bitte nicht wecken.	Solo mirar, sin despertar.
+Tief: liegt still, atmet gleichmäßig	Profundo: quieto, respira de forma regular
+Leicht: zuckt, Augen oder Gesicht bewegen sich	Ligero: se sacude, mueve los ojos o la cara
+Von allein aufgewacht?	¿Se despertó sin ayuda?
+Geweckte Schlafzeiten verfälschen sonst die übliche Dauer.	Si no, los sueños interrumpidos falsean la duración habitual.
+Von allein	Sin ayuda
+Wurde geweckt	Lo despertaron
+Wie lief das Einschlafen davor?	¿Cómo fue el momento de dormirse?
+So findet die App den passenden Zeitpunkt.	Así la app encuentra el momento adecuado.
+Ging leicht	Fue fácil
+Hat gedauert	Tardó un rato
+War schon überdreht	Ya estaba pasado de sueño
+Danke, das fließt in die Vorhersage ein.	Gracias, se tendrá en cuenta en la previsión.
+Jetzt nicht	Ahora no
+Die App hat eure letzten zwei Wochen nachgerechnet, jeweils nur mit dem, was sie zu dem Zeitpunkt wusste.	La app ha recalculado vuestras dos últimas semanas, cada vez solo con lo que sabía en ese momento.
+Einschlafen: noch zu wenige Einträge.	Dormirse: aún hay pocos registros.
+Einschlafen: im Schnitt {0} Minuten daneben, aus {1} Vorhersagen.	Dormirse: {0} minutos de diferencia de media, en {1} previsiones.
+Aufwachen: noch zu wenige Einträge.	Despertar: aún hay pocos registros.
+Aufwachen: im Schnitt {0} Minuten daneben, aus {1} Vorhersagen.	Despertar: {0} minutos de diferencia de media, en {1} previsiones.
+Tiefschlaf: noch keine Antwort von euch.	Sueño profundo: aún no hay respuestas vuestras.
+Tiefschlaf: {0} von {1} Antworten passten zur Schätzung.	Sueño profundo: {0} de {1} respuestas coincidían con la estimación.
+Ab {0} Antworten passt die App sie an euer Kind an.	A partir de {0} respuestas, la app la adapta a vuestro hijo.
+Bei eurem Kind rechnet die App nachts mit dem ersten Tiefschlaf nach etwa {0} Minuten, im Durchschnitt wären es {1}.	Para vuestro hijo, la app calcula el primer sueño profundo de la noche tras unos {0} minutos; la media sería {1}.
+Genauer wird es, wenn ihr Einschlafen und Aufwachen gleich antippt, vergessene Zeiten nachtragt und die kurzen Fragen beantwortet. Alles bleibt auf euren Handys. Wie stark eine Antwort zählt, ist eine eigene Annahme der App.	Será más preciso si marcáis enseguida cuándo se duerme y se despierta, añadís lo olvidado y respondéis a las preguntas breves. Todo se queda en vuestros móviles. Cuánto cuenta una respuesta es una suposición propia de la app.
+Wie genau ist die Vorhersage?	¿Qué precisión tiene la previsión?
+Schlafzeichen	Señales de sueño
+Kurze Fragen zum Schlaf	Preguntas breves sobre el sueño
+Ab und zu	De vez en cuando
+Höchstens zwei am Tag, auf der Seite Heute. Die Antworten machen eure eigenen Vorhersagen genauer und werden nicht verschickt, nur mit eurem gemeinsamen Profil abgeglichen.	Dos al día como máximo, en la página Hoy. Las respuestas mejoran vuestras propias previsiones y no se envían, solo se sincronizan con vuestro perfil compartido.
+Alles für den nächsten Besuch: Zahlen zum Zeigen, eure Fragen und was besprochen wurde.	Todo para la próxima visita: datos para enseñar, vuestras preguntas y lo hablado.
+Am häufigsten: {0}	Lo más frecuente: {0}
+Auf einen Blick	De un vistazo
+Ausführlich als PDF	Con detalle en PDF
+Besuch eintragen	Añadir una visita
+Besuche, eure Fragen und die wichtigsten Zahlen zum Zeigen	Visitas, vuestras preguntas y los datos más importantes para enseñar
+Das Wichtigste für den Anfang. Ihr müsst nicht alles heute schaffen.	Lo esencial para empezar. No hace falta hacerlo todo hoy.
+Das steht euch zu	Lo que os corresponde
+Die Frist war am {0}, fragt am besten gleich nach.	El plazo terminó el {0}, mejor preguntad enseguida.
+Die ersten Wochen	Las primeras semanas
+Frage	Pregunta
+Frage für den nächsten Besuch	Pregunta para la próxima visita
+Frage notieren	Anotar una pregunta
+Fragt höchstens einmal am Tag, wenn der Schlaf der letzten 24 Stunden klar unter oder über der Empfehlung lag. Die Auswertung steht unter Statistik.	Pregunta como máximo una vez al día si el sueño de las últimas 24 horas estuvo claramente por debajo o por encima de lo recomendado. El resultado está en Estadísticas.
+Freiwillig, ein Tipp genügt.	Opcional, basta un toque.
+Gesetzlich Versicherte: in den ersten zehn Tagen bis zu 20 Besuche, danach bis zur zwölften Woche bis zu 16 weitere Besuche oder Telefonate. Bei Fragen zum Stillen hilft die Hebamme bis zum Ende der Stillzeit. Wer nicht stillt, kann sich bis zum Ende des neunten Monats noch bis zu achtmal melden.	Seguro público alemán: hasta 20 visitas en los primeros diez días y después hasta 16 visitas o llamadas más hasta la semana doce. La matrona ayuda con la lactancia hasta que termine. Si no das el pecho, puedes contactar hasta ocho veces más hasta el final del noveno mes.
+Gewicht eintragen	Anotar el peso
+Gilt für Deutschland. Antippen hakt ab, über die drei Punkte stellst du eine Erinnerung.	Válido para Alemania. Toca para marcar; con los tres puntos creas un recordatorio.
+Hebamme eintragen	Añadir la matrona
+Hilfe holen	Pedir ayuda
+In den letzten 24 Stunden	En las últimas 24 horas
+In den letzten 24 Stunden waren es {0} Schlaf, empfohlen sind {1} bis {2} Stunden.	En las últimas 24 horas fueron {0} de sueño; lo recomendado son de {1} a {2} horas.
+Mehr Schlaf als empfohlen: {0}	Más sueño de lo recomendado: {0}
+Name	Nombre
+Noch kein Termin eingetragen.	Aún no hay ninguna cita.
+Notiz zum Besuch	Nota de la visita
+Nächste Besuche	Próximas visitas
+Stimmung an ungewöhnlichen Tagen	Estado de ánimo en días inusuales
+Stimmung nach ungewöhnlichen Tagen	Estado de ánimo tras días inusuales
+Tag {0}, Woche {1}	Día {0}, semana {1}
+Telefon	Teléfono
+Unser Baby	Nuestro bebé
+Unsere Fragen	Nuestras preguntas
+Vielleicht fehlt ein Eintrag im Tagebuch.	Quizá falta una entrada en el diario.
+Was besprochen wurde	Lo que se habló
+Was jetzt normal ist	Qué es normal ahora
+Was normal ist, wann ihr Hilfe holt und was zu erledigen ist	Qué es normal, cuándo pedir ayuda y qué hay que hacer
+Was war heute los?	¿Qué ha pasado hoy?
+Weniger Schlaf als empfohlen: {0}	Menos sueño de lo recomendado: {0}
+Wie ist die Stimmung heute?	¿Cómo está el ánimo hoy?
+Zu erledigen	Por hacer
+{0} Prozent des Geburtsgewichts von {1} kg	{0} por ciento del peso al nacer de {1} kg
+{0} g seit {1}	{0} g desde {1}
+{0} nass, {1} voll	{0} mojados, {1} sucios
+Zahnt	Le salen los dientes
+Krank	Enfermo
+Viel erlebt	Día intenso
+Unterwegs	Fuera de casa
+Schläfchen fiel aus	Se saltó una siesta
+Nichts Besonderes	Nada especial
+Geburt beim Standesamt melden	Inscribir el nacimiento en el registro civil
+Nach einer Geburt in Klinik oder Geburtshaus erledigt das meist die Einrichtung, ihr nennt nur den Namen. Nach einer Hausgeburt geht ihr selbst hin.	Tras un parto en clínica o casa de partos suele hacerlo el centro y solo dais el nombre. Tras un parto en casa vais vosotros.
+Krankenkasse Bescheid geben	Avisar al seguro médico
+Dein Baby ist dann rückwirkend ab der Geburt versichert.	Tu bebé queda asegurado con efecto desde el nacimiento.
+Elterngeld beantragen	Solicitar la prestación parental (Elterngeld)
+Es wird höchstens drei Monate rückwirkend gezahlt.	Se paga con efecto retroactivo de tres meses como máximo.
+Kindergeld beantragen	Solicitar la ayuda por hijo (Kindergeld)
+Oft kommt vorher ein Schreiben der Familienkasse. Darauf könnt ihr warten.	Suele llegar antes una carta de la Familienkasse. Podéis esperarla.
+Elternzeit anmelden	Comunicar el permiso parental
+Beim Arbeitgeber, spätestens sieben Wochen vor dem Beginn.	A la empresa, como muy tarde siete semanas antes de empezar.
+Kinderarztpraxis suchen	Buscar pediatra
+Die U2 ist am 3. bis 10. Lebenstag, die U3 in der 4. bis 5. Woche.	La revisión U2 es entre el día 3 y el 10, la U3 en la semana 4 o 5.
+Nachsorge in der Frauenarztpraxis	Revisión con ginecología
+Üblich ist sie etwa drei bis acht Wochen nach der Geburt.	Suele ser entre tres y ocho semanas después del parto.
+Rückbildungskurs suchen	Buscar un curso de recuperación posparto
+Beginn etwa acht Wochen nach der Geburt. Frag die Hebamme, wann es für dich passt.	Empieza unas ocho semanas después del parto. Pregunta a la matrona cuándo te conviene.
+Vaterschaft und Sorge klären	Aclarar la paternidad y la custodia
+Nur wenn ihr nicht verheiratet seid. Hilfe gibt es kostenlos beim Jugendamt.	Solo si no estáis casados. El Jugendamt ayuda gratis.
+Erst leichter, dann schwerer	Primero menos peso, luego más
+In den ersten Tagen nehmen Babys etwas ab. Nach etwa einer Woche, spätestens um den zehnten Tag, ist das Geburtsgewicht meist wieder erreicht.	Los bebés pierden algo de peso los primeros días. Tras una semana, como muy tarde hacia el décimo día, suelen recuperar el peso al nacer.
+So viel Zunahme ist üblich	Cuánto aumento es habitual
+In den ersten beiden Monaten sind es etwa 170 bis 330 Gramm pro Woche.	En los dos primeros meses son unos 170 a 330 gramos por semana.
+Trinkt es genug?	¿Bebe lo suficiente?
+Fünf oder mehr nasse Windeln am Tag und heller Urin sind ein gutes Zeichen, sobald genug Milch fließt.	Cinco o más pañales mojados al día y orina clara son buena señal cuando ya fluye suficiente leche.
+Der Nabel	El ombligo
+Der Rest der Nabelschnur trocknet ein und fällt nach etwa zwei Wochen ab. Halte ihn sauber und trocken und klappe die Windel darunter um.	El resto del cordón se seca y cae tras unas dos semanas. Mantenlo limpio y seco y dobla el pañal por debajo.
+Tränen ohne Grund	Lágrimas sin motivo
+Der Babyblues in den ersten Tagen ist häufig und geht von allein vorbei. Bleibt die Traurigkeit länger als zwei Wochen, sprich mit der Hebamme oder einer Praxis.	La tristeza de los primeros días es frecuente y pasa sola. Si dura más de dos semanas, habla con la matrona o con un médico.
+Wochenbett heißt ausruhen	El posparto es para descansar
+Der Körper braucht etwa sechs bis acht Wochen. Der Abwasch zählt nicht zur Rückbildung, den darf der Besuch machen.	El cuerpo necesita unas seis a ocho semanas. Fregar no es ejercicio posparto, eso lo pueden hacer las visitas.
+Frühe Hilfen	Ayudas tempranas (Frühe Hilfen)
+Kostenlose Unterstützung für Familien von der Schwangerschaft bis zum dritten Geburtstag. Niemand muss dafür ein Problem beweisen.	Apoyo gratuito para familias desde el embarazo hasta el tercer cumpleaños. Nadie tiene que demostrar un problema.
+Beim Baby gleich in die Praxis	Bebé: al médico enseguida
+Fieber ab 38 Grad, es trinkt nicht, ist schlapp oder kaum zu wecken, hat einen Ausschlag oder kaum nasse Windeln. Ist die Praxis zu: 116 117.	Fiebre desde 38 °C, no bebe, está decaído o cuesta despertarlo, tiene erupción o casi no moja pañales. Si la consulta está cerrada: 116 117.
+Beim Nabel nachfragen	Consultar por el ombligo
+Er ist gerötet oder geschwollen oder es tritt Flüssigkeit aus. Zeig ihn der Hebamme oder der Praxis.	Está rojo o hinchado, o sale líquido. Enséñaselo a la matrona o al médico.
+Bei der Mutter gleich in die Praxis	Madre: al médico enseguida
+Länger als zwei Stunden jede Stunde eine volle Binde, große Blutklumpen, übel riechender Ausfluss, Fieber ab 38 Grad, Schmerzen beim Wasserlassen oder im Bauch, ein geschwollenes schmerzendes Bein, eine rote schmerzende Brust oder eine veränderte Kaiserschnittnarbe.	Una compresa empapada cada hora durante más de dos horas, coágulos grandes, flujo con mal olor, fiebre desde 38 °C, dolor al orinar o en el vientre, una pierna hinchada y dolorida, un pecho rojo y dolorido o cambios en la cicatriz de la cesárea.
+Sofort die 112	Llama enseguida al 112
+Brustschmerzen, Atemnot, eine sehr starke Blutung, das Baby atmet schlecht oder jemand ist nicht ansprechbar. Auch wenn du Angst hast, dir oder dem Baby etwas anzutun.	Dolor en el pecho, falta de aire, sangrado muy fuerte, el bebé respira mal o alguien no responde. También si tienes miedo de hacerte daño o de hacérselo al bebé.
+112 oder Notaufnahme	112 o urgencias
+112, 116 117, Kinderarzt oder zu Hause: einfache Richtwerte	112, 116 117, pediatra o en casa: orientación sencilla
+Atemnot, bewusstlos oder kaum ansprechbar, stark verwirrt, Krampfanfall, steifer Nacken, blasse oder bläuliche Haut, sehr starke Schmerzen, schwere Verletzung oder Vergiftung.	Dificultad para respirar, inconsciente o apenas responde, muy confuso, convulsión, nuca rígida, piel pálida o azulada, dolor muy fuerte, herida grave o intoxicación.
+Atemnot, kaum ansprechbar oder steifer Nacken. Auch wenn Flecken bei Fieber unter einem aufgedrückten Glas sichtbar bleiben.	Dificultad para respirar, apenas responde o nuca rígida. También si, con fiebre, las manchas siguen viéndose al apretar un vaso encima.
+Atemnot, steifer Nacken oder kaum ansprechbar.	Dificultad para respirar, nuca rígida o apenas responde.
+Atmet schnell oder angestrengt, hustet bis zum Erbrechen, trinkt nicht, hat länger als drei Tage Fieber oder ist nach einer Woche nicht besser dran.	Respira rápido o con esfuerzo, tose hasta vomitar, no bebe, tiene fiebre más de tres días o no mejora tras una semana.
+Bauchschmerzen	Dolor de barriga
+Bellender Husten	Tos perruna
+Bewusstlos, Atemnot, benimmt sich auffällig oder hat eine Knopfzelle oder einen Magneten verschluckt.	Inconsciente, dificultad para respirar, comportamiento extraño, o se ha tragado una pila de botón o un imán.
+Bis Hilfe da ist: nicht festhalten, nichts in den Mund geben, weich abpolstern, auf die Uhr schauen. Danach auf die Seite legen.	Hasta que llegue la ayuda: no sujetarlo, no meterle nada en la boca, protegerlo con algo blando, mirar el reloj. Después, ponerlo de lado.
+Bis Hilfe da ist: ruhig bleiben, aufrecht auf den Arm nehmen und kühle Luft am offenen Fenster atmen lassen.	Hasta que llegue la ayuda: mantener la calma, cogerlo en brazos erguido y dejar que respire aire fresco junto a la ventana abierta.
+Die 116 117 ist der ärztliche Bereitschaftsdienst, wenn Praxen geschlossen sind. Die Texte fassen Empfehlungen öffentlicher Stellen zusammen und ersetzen keinen ärztlichen Rat.	El 116 117 es el servicio médico de guardia en Alemania cuando las consultas están cerradas. Los textos resumen recomendaciones de organismos públicos y no sustituyen el consejo médico.
+Ein leichter Ausschlag bei einem leichten Infekt vergeht meist von allein. Beobachten.	Una erupción leve con una infección leve suele irse sola. Observar.
+Erbrechen und Durchfall	Vómitos y diarrea
+Etwas Giftiges oder Gefährliches verschluckt	Se ha tragado algo tóxico o peligroso
+Für euer junges Baby	Para vuestro bebé pequeño
+Großflächig, tief oder im Gesicht, an Händen, Füßen oder im Windelbereich. Große Flächen nicht kühlen, nur locker und sauber abdecken.	Extensa, profunda o en la cara, manos, pies o zona del pañal. No enfriar zonas grandes, solo cubrirlas sin apretar con algo limpio.
+Hautausschlag	Erupción en la piel
+Husten und Schnupfen	Tos y mocos
+Im ersten Lebensjahr ab 38 Grad, später über 39 Grad. Auch wenn es länger als drei Tage dauert, das Kind nichts trinkt oder Ausschlag, Erbrechen, Durchfall oder Bauchschmerzen dazukommen.	En el primer año desde 38 °C, después por encima de 39 °C. También si dura más de tres días, el niño no bebe o se añaden erupción, vómitos, diarrea o dolor de barriga.
+Im ersten Lebensjahr immer. Später: trinkt nicht, erbricht immer wieder, Blut im Stuhl, Fieber, harter Bauch, trockene Lippen oder acht Stunden lang kein Urin.	Siempre en el primer año. Después: no bebe, vomita una y otra vez, sangre en las heces, fiebre, barriga dura, labios secos u ocho horas sin orinar.
+Immer sofort die 112	Siempre enseguida el 112
+Jede kleinere Verbrennung mit Blasen.	Toda quemadura pequeña con ampollas.
+Jeden plötzlichen bellenden Husten untersuchen lassen, auch wenn der Anfall schon vorbei ist.	Toda tos perruna repentina debe examinarse, aunque el ataque ya haya pasado.
+Jeder Ausschlag mit Fieber und jeder, den ihr nicht kennt. Ruft vorher an, er könnte ansteckend sein.	Toda erupción con fiebre y toda la que no conozcáis. Llamad antes, podría ser contagiosa.
+Kaum ansprechbar oder sehr schlapp. Auch bei Erbrechen nach einem Sturz auf den Kopf.	Apenas responde o está muy decaído. También si vomita tras una caída de cabeza.
+Kaum ansprechbar, steifer Nacken, atmet schwer oder sehr schnell, blasse oder bläuliche Haut.	Apenas responde, nuca rígida, respira con dificultad o muy rápido, piel pálida o azulada.
+Kinderarztpraxis, wenn zu: 116 117	Pediatra, si está cerrado: 116 117
+Kleine Stellen höchstens zehn Minuten mit handwarmem Wasser kühlen. Kein Eis, keine Salbe, kein Mehl, Blasen nicht öffnen.	Enfriar zonas pequeñas diez minutos como máximo con agua tibia. Sin hielo, sin pomada, sin harina y sin abrir ampollas.
+Kopfschmerzen oder Schwindel, oder ihr seid unsicher.	Dolor de cabeza o mareo, o si tenéis dudas.
+Krampfanfall	Convulsión
+Leichte Schmerzen: hinlegen, trösten und eine Stunde beobachten.	Dolor leve: tumbarlo, consolarlo y observar una hora.
+Nach einer Stunde nicht besser oder immer wieder da, harter Bauch, Fieber, Erbrechen, Durchfall oder Blut im Stuhl.	No mejora tras una hora o vuelve una y otra vez, barriga dura, fiebre, vómitos, diarrea o sangre en las heces.
+Nach jedem Krampf untersuchen lassen, auch wenn er schnell vorbei war.	Que lo examinen después de cada convulsión, aunque haya sido breve.
+Nicht zum Erbrechen bringen und keine Milch geben. Packung oder Pflanze bereithalten.	No provocar el vómito ni dar leche. Tener a mano el envase o la planta.
+Nur grobe Richtwerte, keine Diagnose. Wirkt dein Kind schwer krank oder bist du unsicher, hol immer Hilfe.	Solo orientación general, no un diagnóstico. Si tu hijo parece muy enfermo o tienes dudas, pide siempre ayuda.
+Oft kleine Schlucke geben, Stillkinder häufiger anlegen, Säuglingsmilch nicht verdünnen. Elektrolytlösung aus der Apotheke nur mit Wasser anrühren.	Dar pequeños sorbos a menudo, el pecho con más frecuencia, no diluir la leche de fórmula. Preparar la solución de electrolitos de la farmacia solo con agua.
+Ohren und Hals	Oídos y garganta
+Ruft die 112, ganz besonders beim ersten Krampf, im ersten Vierteljahr oder wenn er nicht nach wenigen Minuten aufhört.	Llamad al 112, sobre todo en la primera convulsión, en los tres primeros meses o si no cesa en pocos minutos.
+Ruhe, viel trinken und Wärme, wenn sie guttut. Honig erst ab dem ersten Geburtstag.	Descanso, beber mucho y calor si le alivia. Miel solo a partir del primer cumpleaños.
+Schwere Atemnot oder bläuliche Lippen.	Mucha dificultad para respirar o labios azulados.
+Schwere Atemnot, das Kind ringt nach Luft.	Mucha dificultad para respirar, el niño se queda sin aire.
+Sehr starke Schmerzen, das Kind ist blass und schreit ununterbrochen.	Dolor muy fuerte, el niño está pálido y grita sin parar.
+Selbst helfen	Qué podéis hacer
+Spielt es ganz normal weiter: 24 Stunden gut beobachten, denn Beschwerden können später kommen.	Si sigue jugando con normalidad: observar bien 24 horas, los síntomas pueden aparecer más tarde.
+Sturz auf den Kopf	Caída de cabeza
+Unter drei Monaten gilt: bei Fieber ab 38 Grad, bei Husten oder wenn das Baby nicht trinkt, immer gleich ärztlich untersuchen lassen.	Antes de los tres meses: con fiebre desde 38 °C, tos o si el bebé no bebe, siempre al médico enseguida.
+Unter zwei Jahren immer. Später: länger als zwei Tage, wirkt krank, hohes Fieber oder gelbe Punkte auf den Mandeln.	Siempre antes de los dos años. Después: más de dos días, parece enfermo, fiebre alta o puntos amarillos en las amígdalas.
+Verbrennung und Verbrühung	Quemaduras y escaldaduras
+Viel trinken lassen, Ruhe, leicht anziehen. Fiebersaft nur, wenn es dem Kind schlecht geht, nach Packungsbeilage. Kein Aspirin (ASS).	Beber mucho, descanso, ropa ligera. Antitérmico solo si el niño se encuentra mal, según el prospecto. Nada de aspirina.
+Viel trinken, Ruhe, feuchte Luft im Zimmer, Kochsalztropfen für die Nase. Keine Öle mit Menthol oder Eukalyptus.	Beber mucho, descanso, aire húmedo en la habitación, suero para la nariz. Nada de aceites con mentol o eucalipto.
+War bewusstlos, auch nur kurz. Krampft, erbricht, ist verwirrt oder ungewöhnlich müde, sieht doppelt oder schreit ununterbrochen.	Perdió el conocimiento, aunque sea un momento. Convulsiona, vomita, está confuso o muy cansado, ve doble o grita sin parar.
+Was hat dein Kind?	¿Qué le pasa a tu hijo?
+Wirkt es noch gesund: sofort den Giftnotruf eures Bundeslands anrufen und erst danach etwas tun.	Si aún parece sano: llamar enseguida al centro de toxicología de vuestra región y solo después actuar.
+Wohin bei Beschwerden?	¿Adónde ir si está enfermo?
+Wann zum Arzt (BIÖG)	Cuándo ir al médico (BIÖG)
+Anlaufstellen bei Krankheit (gesund.bund.de)	Dónde acudir en caso de enfermedad (gesund.bund.de)
+Hilfe nach der Geburt (gesund.bund.de)	Ayuda tras el parto (gesund.bund.de)
+Checkliste nach der Geburt (familienportal.de)	Lista tras el parto (familienportal.de)

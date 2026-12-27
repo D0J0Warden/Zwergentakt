@@ -14,13 +14,28 @@ final class Phases {
     final long cycle, from, to;
 
     Phases(double months, boolean night) {
-        cycle = Math.round(at(LENGTH, months) * SleepMath.MIN);
+        this(months, night, 1, 0);
+    }
+
+    /** Mit dem, was die Antworten der Eltern über dieses Kind gezeigt haben. */
+    Phases(double months, boolean night, SleepMath.Settings s) {
+        this(months, night, s.scale, s.later);
+    }
+
+    /** @param scale Zykluslänge im Verhältnis zum Durchschnitt, later = so viel später beginnt der Tiefschlaf, als Anteil des Zyklus */
+    Phases(double months, boolean night, double scale, double later) {
+        cycle = Math.round(at(LENGTH, months) * scale * SleepMath.MIN);
         double deep = at(night ? NIGHT : DAY, months);
         // Neugeborene beginnen mit aktivem Schlaf, der knapp die Hälfte des Zyklus dauert. Später kommt der Tiefschlaf nach
         // wenigen Minuten; das Sechstel davor ist eine eigene Annahme.
-        double before = months < 3 ? .45 : 1 / 6.0;
+        double before = Math.max(.05, (months < 3 ? .45 : 1 / 6.0) + later);
         from = Math.round(cycle * before);
         to = Math.round(cycle * (before + deep));
+    }
+
+    /** Wann in diesem Schlaf geschätzt zum ersten Mal Tiefschlaf beginnt. */
+    static long first(SleepMath.Sleep s, SleepMath.Settings set, java.time.ZoneId z) {
+        return s.start + new Phases(SleepMath.age(set, s.start, z), SleepMath.isNight(s, set, z), set).from;
     }
 
     private static double at(double[] values, double months) {

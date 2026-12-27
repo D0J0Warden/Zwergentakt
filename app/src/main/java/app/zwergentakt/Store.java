@@ -90,6 +90,14 @@ final class Store {
     boolean sleepNote;
     /** Leicht- und Tiefschlaf schätzen. */
     boolean phases;
+    /** Kurze Mitteilung, wenn der erste Tiefschlaf geschätzt beginnt. Gilt nur auf diesem Handy. */
+    boolean deepNote;
+    /** Ab und zu eine kurze Frage zum Schlaf. Gilt nur auf diesem Handy. */
+    boolean asks;
+    /** Bis dahin keine Frage, weil jemand sie weggetippt hat. */
+    long asksOff, moodOff;
+    /** Fragt nach der Stimmung, wenn der Schlaf in 24 Stunden nicht zur Empfehlung passt. Gilt nur auf diesem Handy. */
+    boolean moodAsks;
     int timerMinutes;
     int volume;
     boolean loop;
@@ -152,6 +160,11 @@ final class Store {
         allAges = device.getBoolean("allAges", false);
         sleepNote = device.getBoolean("sleepNote", false);
         phases = device.getBoolean("phases", true);
+        deepNote = device.getBoolean("deepNote", false);
+        asks = device.getBoolean("asks", true);
+        asksOff = device.getLong("asksOff", 0);
+        moodAsks = device.getBoolean("moodAsks", true);
+        moodOff = device.getLong("moodOff", 0);
         unseen.addAll(prefs.getStringSet("unseen", java.util.Collections.emptySet()));
         timerMinutes = device.getInt("timer", 30);
         volume = device.getInt("volume", 40);
@@ -411,6 +424,7 @@ final class Store {
     private void findSick() {
         settings.sick.clear();
         for (Event e : events) if (e.type == Event.SICK) settings.sick.add(new long[] {e.at, e.end});
+        Learn.apply(things, sleeps, settings, System.currentTimeMillis(), ZoneId.systemDefault());
     }
 
     /** Laufende Krankheit oder null. */
@@ -742,7 +756,7 @@ final class Store {
             throw new IllegalStateException(e);
         }
         // Beim ersten Kind ist das dieselbe Datei; der gleiche Schlüssel kommt nie doppelt vor.
-        device.edit().putInt("timer", timerMinutes).putInt("volume", volume).putBoolean("loop", loop).putBoolean("youTubeApp", youTubeApp).putBoolean("tubeMusic", tubeMusic).putBoolean("soundAgain", soundAgain).putString("home", String.join("\n", home)).putString("nightFields", String.join("\n", night)).putBoolean("simple", simple).putBoolean("allAges", allAges).putBoolean("sleepNote", sleepNote).putBoolean("phases", phases).putString("favorites", String.join("\n", favorites)).putInt("lastSound", lastSound)
+        device.edit().putInt("timer", timerMinutes).putInt("volume", volume).putBoolean("loop", loop).putBoolean("youTubeApp", youTubeApp).putBoolean("tubeMusic", tubeMusic).putBoolean("soundAgain", soundAgain).putString("home", String.join("\n", home)).putString("nightFields", String.join("\n", night)).putBoolean("simple", simple).putBoolean("allAges", allAges).putBoolean("sleepNote", sleepNote).putBoolean("phases", phases).putBoolean("deepNote", deepNote).putBoolean("asks", asks).putLong("asksOff", asksOff).putBoolean("moodAsks", moodAsks).putLong("moodOff", moodOff).putString("favorites", String.join("\n", favorites)).putInt("lastSound", lastSound)
                 .putString("videos", v).putString("tags", t).putString("me", me).apply();
         SharedPreferences.Editor e = prefs.edit()
                 .putString("name", name).putInt("bed", settings.bed).putBoolean("wish", settings.wish).putInt("night", settings.night).putInt("morning", settings.morning)

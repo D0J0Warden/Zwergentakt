@@ -218,7 +218,8 @@ final class Life {
     private static final Map<String, int[]> AGES = new HashMap<>();
 
     static {
-        put(0, 18, "Abpumpen");
+        put(0, 6, "Die ersten Wochen");
+        put(0, 18, "Abpumpen", "Hebamme");
         put(0, 24, "Flasche", "Stillen", "Trinken");
         put(0, 36, "Baby weint", "Weinen", "Essen", "Beikost-Liste");
         put(0, 48, "Windel", "Windel nass", "Windel voll");

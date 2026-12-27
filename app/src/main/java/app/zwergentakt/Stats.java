@@ -66,7 +66,7 @@ final class Stats {
             if (i < 0 || i >= count || !fresh && len <= 0) continue;
             Day d = days.get((int) i);
             boolean night = SleepMath.isNight(x, s, z);
-            d.deep += new Phases(SleepMath.age(s, x.start, z), night).deepIn(len);
+            d.deep += new Phases(SleepMath.age(s, x.start, z), night, s).deepIn(len);
             if (night) {
                 if (d.nightParts == 0) d.bed = x.start;
                 if (fresh || d.nightParts == 0) d.nightParts++;

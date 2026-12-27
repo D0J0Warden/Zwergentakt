@@ -3,3 +3,5 @@ out/
 *.jks
 *.keystore
 passwort*
+native/work/
+app/src/main/jniLibs/

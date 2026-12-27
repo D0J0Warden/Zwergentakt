@@ -50,6 +50,7 @@ final class StatsPage {
                     ? T.t("Mehr als die empfohlenen ") : T.t("Im empfohlenen Bereich von ");
             page.addView(Ui.text(a, SleepMath.fullDay(a.store.sleeps, now) ? T.t("{0} bis {1} Stunden", compare + need[0], need[1])
                     : T.t("Die Einträge reichen noch keine 24 Stunden zurück. Empfohlen sind {0} bis {1} Stunden.", need[0], need[1]), 14, Ui.DIM));
+            page.addView(Ui.button(a, T.t("So wurde gezählt"), false, v -> counted(a)), Ui.full(a, 12));
         }
         if (avg == null) {
             page.addView(Ui.text(a, T.t("Für Durchschnitte braucht es mindestens einen Tag mit eingetragener Nacht. Du kannst vergangene Tage schnell nachtragen."), 15, Ui.DIM), Ui.full(a, 16));
@@ -82,6 +83,7 @@ final class StatsPage {
                 value(page, T.t("Tiefschlaf, geschätzt"), T.t("etwa {0}", Ui.span(Math.round(avg.deep / (double) ten) * ten)));
                 value(page, T.t("Leichter Schlaf, geschätzt"), T.t("etwa {0}", Ui.span(Math.round((avg.total - avg.deep) / (double) ten) * ten)));
             }
+            page.addView(Ui.button(a, T.t("Wie genau ist die Vorhersage?"), false, v -> AskCard.review(a)), Ui.full(a, 8));
             value(page, T.t("Bettzeit"), T.t("{0} Uhr", Ui.clockOf(avg.bed)));
             value(page, T.t("Aufgewacht"), T.t("{0} Uhr", Ui.clockOf(avg.morning)));
             SleepMath.Wakes w = SleepMath.wakes(a.store.sleeps, s, now, a.zone, SleepMath.range(SleepMath.age(s, now, a.zone)));
@@ -132,6 +134,13 @@ final class StatsPage {
         page.addView(Ui.text(a, any ? T.t("So siehst du, nach welcher Schlafdauer dein Baby gut gelaunt aufwacht.")
                 : T.t("Tippe nach dem Aufwachen auf der Seite Heute eine Stimmung an, dann erscheint hier die Auswertung."), 14, Ui.DIM), Ui.full(a, 8));
 
+        String few = AskCard.moods(a, 1, from), many = AskCard.moods(a, 2, from);
+        if (!few.isEmpty() || !many.isEmpty()) {
+            page.addView(Ui.title(a, T.t("Stimmung an ungewöhnlichen Tagen")));
+            if (!few.isEmpty()) page.addView(Ui.text(a, T.t("Weniger Schlaf als empfohlen: {0}", few), 15, Ui.TEXT), Ui.full(a, 6));
+            if (!many.isEmpty()) page.addView(Ui.text(a, T.t("Mehr Schlaf als empfohlen: {0}", many), 15, Ui.TEXT), Ui.full(a, 6));
+        }
+
         page.addView(Ui.title(a, T.t("Was beim Schlafen hilft")));
         List<Insights.Finding> found = Insights.of(a.store.sleeps, s, now, a.zone);
         for (Insights.Finding f : found) {
@@ -156,6 +165,26 @@ final class StatsPage {
             if (d.night + d.naps > 0) value(page, d.date.format(SHORT) + (sick(d.date) ? T.t(", krank") : ""), Ui.span(d.night) + " + " + Ui.span(d.naps));
         }
         page.addView(Ui.text(a, T.t("Nacht + Schläfchen"), 14, Ui.DIM), Ui.full(a, 8));
+    }
+
+    /** Zeigt je Eintrag, was davon in die letzten 24 Stunden fällt, damit sich die Summe mit dem Tagebuch vergleichen lässt. */
+    static void counted(MainActivity a) {
+        long now = System.currentTimeMillis(), from = now - SleepMath.DAY, sum = 0, all = 0;
+        StringBuilder b = new StringBuilder(T.t("Gezählt wird genau von {0} bis {1}. Schlaf davor zählt nicht mit.", a.stamp(from), a.stamp(now)));
+        List<SleepMath.Part> parts = SleepMath.parts(a.store.sleeps, from, now, now);
+        for (SleepMath.Part p : parts) {
+            long whole = p.counted + p.before + p.twice;
+            sum += p.counted;
+            all += whole;
+            b.append("\n\n").append(p.sleep.end == 0 ? T.t("{0} bis jetzt", a.stamp(p.sleep.start)) : a.stamp(p.sleep.start) + " – " + Ui.clock(p.sleep.end)).append("\n");
+            if (p.counted == whole) b.append(Ui.span(whole));
+            else b.append(T.t("{0} von {1}", Ui.span(p.counted), Ui.span(whole)));
+            if (p.before > 0) b.append(T.t(", {0} liegen vor dem Zeitraum", Ui.span(p.before)));
+            if (p.twice > 0) b.append(T.t(", {0} stehen schon in einem anderen Eintrag", Ui.span(p.twice)));
+        }
+        b.append("\n\n").append(T.t("Zusammen: {0}", Ui.span(sum)));
+        if (all - sum >= SleepMath.MIN) b.append("\n").append(T.t("Alle Einträge in voller Länge: {0}", Ui.span(all)));
+        new android.app.AlertDialog.Builder(a).setTitle(T.t("So wurde gezählt")).setMessage(b).setPositiveButton(T.t("Gut"), null).show();
     }
 
     private String trend(Stats.Average now, Stats.Average before) {

@@ -1099,7 +1099,7 @@ Verbrauch eintragen	Record usage
 Verbraucht in {0}	Used, in {0}
 Verfügbar: {0} {1}{2}	Available: {0} {1}{2}
 Verglichen werden die letzten {0} Tage ohne Krankheit. Das ist ein Zusammenhang und kein Beweis, probiert es einfach aus.	This compares the last {0} days without illness. It is a correlation and not proof, just try it out.
-Version {0}. Alle Daten bleiben auf diesem Handy, außer du teilst oder exportierst sie selbst. Die App ist freie Software unter der GNU GPL ab Version 3. Codes liest die freie Bibliothek ZXing, Lizenz Apache 2.0. Die App ist kein Medizinprodukt und ersetzt keine ärztliche Beratung.	Version {0}. All data stays on this phone unless you share or export it yourself. The app is free software under the GNU GPL version 3 or later. Codes are read by the free library ZXing, Apache 2.0 licence. The app is not a medical device and does not replace medical advice. The translation was made by machine; please tell us about mistakes.
+Version {0}. Alle Daten bleiben auf diesem Handy, außer du teilst oder exportierst sie selbst. Die App ist freie Software unter der GNU GPL ab Version 3. Welche freien Bausteine darin stecken, steht unter „Lizenzen“. Die App ist kein Medizinprodukt und ersetzt keine ärztliche Beratung.	Version {0}. All data stays on this phone unless you share or export it yourself. The app is free software under the GNU GPL version 3 or later. The free components it contains are listed under “Licences”. The app is not a medical device and does not replace medical advice. The translation was made by machine; please tell us about mistakes.
 Versuch eintragen	Record an attempt
 Vertragen	Tolerated
 Verwerfen	Discard
@@ -1947,3 +1947,317 @@ mit Termin	with a date
 {0} Fotos werden eingelesen	Reading {0} photos
 {0} Seiten, {1} MB	{0} pages, {1} MB
 {0} neue Fotos	{0} new photos
+Allein ins Café	Café on your own
+Alte Fotos	Old photos
+Andere Idee	Another idea
+Auch ein Nickerchen	A nap for you too
+Ausatmen	Breathe out
+Auszeit	Time out
+Auszeit beenden	End time out
+Auszeit bis {0} Uhr	Time out until {0}
+Auszeit für {0}	Time out for {0}
+Auszeit planen	Plan time out
+Auszeit starten	Start time out
+Auszeiten in dieser Woche	Time out this week
+Badewanne	Bath
+Bei wie vielen Minuten vorschlagen?	For how many minutes should it be suggested?
+Das Kind in seinem Bett, du in deinem, Handy weg. Einen Wecker brauchst du nicht, du hast ja einen mit Stimme.	The child in their bed, you in yours, phone away. You need no alarm clock, you have one with a voice.
+Das angefangene Ding	The unfinished thing
+Das gute Versteck	The good hiding place
+Dein Kind schläft voraussichtlich noch etwa {0}.	Your child will probably sleep for about {0} more.
+Deine Auszeit ist um	Your time out is over
+Deine Serie, nicht die mit den sprechenden Hunden. Eine reicht, zwei verrät niemand.	Your series, not the one with the talking dogs. One is enough, nobody will tell about two.
+Die zweite Hälfte ist die Verabredung für morgen.	The second half is tomorrow's date.
+Duschen ohne Publikum	A shower without an audience
+Eigene Idee hinzufügen	Add your own idea
+Ein Buch ohne Pappseiten. Wer einschläft, hat ebenfalls gewonnen.	A book without cardboard pages. Falling asleep counts as winning too.
+Ein Lied nur für dich	A song just for you
+Ein Stimmungstief nach der Geburt vergeht meist nach einigen Tagen. Hält es länger als zwei Wochen an, sprich mit deiner Hebamme oder Arztpraxis. Bei Gedanken, dir oder dem Kind etwas anzutun, ruf sofort die 112. Quelle: {0}	Low mood after a birth usually passes within a few days. If it lasts longer than two weeks, talk to your midwife or doctor. If you think about harming yourself or the child, call 112 right away. Source: {0}
+Ein Tisch, ein Stuhl, beide Hände frei. Niemand kippt etwas um, höchstens du.	A table, a chair, both hands free. Nobody spills anything, except maybe you.
+Ein halber Film	Half a film
+Einatmen	Breathe in
+Eine Folge	One episode
+Eine Nachricht an jemanden	A message to someone
+Eines ohne Tiere, Busse und Räder. Leise mitsingen ist erlaubt, tanzen auch.	One without animals, buses and wheels. Quiet singing is allowed, dancing too.
+Einmal lang machen	A good stretch
+Einmal um den Block	Once around the block
+Fenster auf, Schultern runter	Window open, shoulders down
+Folge dem Kreis, so lange du magst. Wird dir schwindelig, atme einfach normal weiter.	Follow the circle for as long as you like. If you feel dizzy, just breathe normally.
+Freunde treffen	Meet friends
+Für dich, nicht fürs Kind. Auch fünf Minuten zählen.	For you, not for the child. Even five minutes count.
+Handcreme mit Zeit	Hand cream, slowly
+Heißer Kaffee, wirklich heiß	Hot coffee, really hot
+Hol die Schokolade, von der niemand weiß. Im Sitzen schmeckt sie doppelt.	Get the chocolate nobody knows about. It tastes twice as good sitting down.
+Hol dir Hilfe, du musst das nicht allein schaffen	Get help, you do not have to do this alone
+Ich	Me
+Ich brauche heute {0} Minuten für mich. Übernimmst du?	I need {0} minutes for myself today. Can you take over?
+Ich passe auf	I'm in charge
+Ideen für kleine Auszeiten, Timer und Atempause für Eltern	Ideas for small breaks, a timer and a breather for parents
+Immer	Always
+Jeder Finger einzeln. Deine Hände haben heute schon genug gewickelt.	Every finger on its own. Your hands have changed enough nappies today.
+Jemand anderes	Someone else
+Kannst du diese Woche eine Stunde aufpassen? Ich möchte einfach mal raus.	Could you babysit for an hour this week? I would just like to get out.
+Kein Wettbewerb, nur eine Erinnerung, dass alle mal dran sind. Mit dem gemeinsamen Profil seht ihr beide dieselbe Liste.	Not a contest, just a reminder that everyone gets a turn. With the shared profile you both see the same list.
+Kochen, was du magst	Cook what you like
+Kopfhörer und los	Headphones on and go
+Kritzeln	Doodling
+Kurz durchatmen	Take a breather
+Kurz telefonieren	A quick phone call
+Leg das Handy ruhig weg, es meldet sich leise.	Feel free to put the phone away, it will let you know quietly.
+Leg dich aufs Sofa. Die Wäsche läuft nicht weg, sie hatte dazu schon oft Gelegenheit.	Lie down on the sofa. The laundry will not run away, it has had plenty of chances.
+Leute, die noch wissen, wie du ohne Spucktuch auf der Schulter aussiehst.	People who still know what you look like without a burp cloth on your shoulder.
+Lieblingsmusik oder ein Hörbuch und dazu ein Weg, den du nicht kennst.	Favourite music or an audiobook, and a path you do not know.
+Magst du heute Abend übernehmen? Ich würde gern mal in Ruhe baden.	Would you take over tonight? I would love a bath in peace.
+Mit Gewürz und ohne Pürierstab. Du darfst es sogar warm essen.	With spices and without a blender. You may even eat it warm.
+Mit geschlossener Tür und so lange, bis der Spiegel beschlägt.	With the door closed and until the mirror steams up.
+Mit jemandem, der zuhört. Leise, falls nebenan geschlafen wird.	With someone who listens. Quietly, if someone is asleep next door.
+Nichts, aber mit Absicht	Nothing, but on purpose
+Nimm die Buntstifte der Kinder und mal irgendetwas. Kein Kühlschrank muss es je zeigen.	Take the children's crayons and draw anything. No fridge ever has to show it.
+Noch keine. Starte oben eine, sie zählt dann hier mit.	None yet. Start one above and it will count here.
+Oder Tee. Setz dich hin und trink aus, bevor du irgendetwas anderes anfasst.	Or tea. Sit down and finish it before you touch anything else.
+Ohne Kinderwagen gehen fühlt sich erst seltsam und dann ziemlich leicht an.	Walking without a pram feels odd at first and then quite light.
+Ohne Quietscheente. Oder mit, wenn du sie dir selbst aussuchst.	Without a rubber duck. Or with one, if you choose it yourself.
+Passt immer	Always fits
+Schau dir an, was du früher so gemacht hast. Davon geht manches wieder.	Look at what you used to do. Some of it is possible again.
+Schau hinaus und such drei Dinge, die sich bewegen. Mehr ist nicht zu tun.	Look outside and find three things that move. That is all there is to do.
+Schreib einem Menschen, der dich zum Lachen bringt. Das Kind muss darin nicht vorkommen.	Write to someone who makes you laugh. The child need not be mentioned.
+Schwimmen, laufen, tanzen. Nach einer Geburt sag vorher deiner Hebamme oder Praxis Bescheid.	Swimming, running, dancing. After giving birth, check with your midwife or doctor first.
+Schön, dass du sie dir genommen hast.	Good that you took it.
+Sport, der dir Spaß macht	Sport you enjoy
+Strecken, Schultern kreisen, Rücken rund und wieder lang. Nur so weit, wie es sich gut anfühlt.	Stretch, roll your shoulders, round your back and lengthen it again. Only as far as it feels good.
+Stricken, basteln, schrauben, rätseln: Heute kommt es ein kleines Stück weiter.	Knitting, crafting, tinkering, puzzling: today it moves a little further.
+Um eine Pause bitten	Ask for a break
+Verabredung auf dem Sofa	A date on the sofa
+Was mir guttut	What does me good
+Wenn es mehr ist als müde	When it is more than tired
+Zehn Seiten	Ten pages
+Zeit für mich	Time for me
+Zu zweit ein Spiel oder ein Gespräch ohne das Wort Windel. Wer es zuerst sagt, holt die Getränke.	A game for two, or a talk without the word nappy. Whoever says it first gets the drinks.
+Zum Beispiel Gitarre spielen	For example playing the guitar
+Alles stimmt, speichern	All correct, save
+Am besten gerade von oben, bei Tageslicht und ohne Schatten. Gedruckte Aufkleber liest die App gut, Handschrift und Stempel oft nicht.	Best straight from above, in daylight and without shadows. The app reads printed stickers well, handwriting and stamps often not.
+Andere Impfung	Other vaccination
+Bei {0} fehlt noch das Datum.	The date is still missing for {0}.
+Bitte mit dem Foto vergleichen	Please compare with the photo
+Bitte wähle, welche Impfung es war.	Please choose which vaccination it was.
+Charge (Ch.-B. oder Lot)	Batch (Ch.-B. or Lot)
+Charge {0}	Batch {0}
+Das Foto wird gelesen. Das kann ein paar Sekunden dauern.	Reading the photo. This can take a few seconds.
+Datum fehlt	Date missing
+Datum wählen	Choose date
+Die Bilder bleiben auf diesem Handy und fehlen in der normalen Sicherung. Im Album lassen sie sich als ZIP sichern.	The pictures stay on this phone and are not part of the normal backup. You can save them as a ZIP in the album.
+FSME (Zecken)	TBE (ticks)
+Foto löschen	Delete photo
+Fotografiere eine Seite, die App schlägt Impfstoff, Charge und Datum vor. Das Lesen passiert nur auf diesem Handy. Der gelbe Ausweis bleibt das gültige Dokument.	Take a photo of a page and the app suggests vaccine, batch and date. The reading happens only on this phone. The paper record remains the valid document.
+Fotografieren und Impfungen mit Charge übernehmen	Take a photo and add vaccinations with batch
+Fotos vom Ausweis	Photos of the record
+Freie Bausteine in dieser App und ihre Bedingungen	Free components in this app and their terms
+Gespeicherte Impfungen	Saved vaccinations
+Grippe	Flu
+HPV	HPV
+Hepatitis A	Hepatitis A
+Impfausweis	Vaccination record
+Impfausweis fotografieren	Photograph vaccination record
+Impfstoff, zum Beispiel laut Aufkleber	Vaccine, for example from the sticker
+Impfung von Hand eintragen	Enter vaccination by hand
+Lizenzen	Licences
+Meningokokken ACWY	Meningococcal ACWY
+Meningokokken B	Meningococcal B
+Nichts sicher erkannt. Trage die Impfungen neben dem Foto ein.	Nothing recognised reliably. Enter the vaccinations next to the photo.
+Noch einmal lesen	Read again
+Nur das Foto speichern	Save only the photo
+Prüfen	Check
+Tippe das Foto an, um es groß zu sehen, und eine Impfung, um sie zu ändern oder zu entfernen.	Tap the photo to enlarge it, and a vaccination to change or remove it.
+Weitere Impfung eintragen	Add another vaccination
+Welche Impfung?	Which vaccination?
+Gespeichert	Saved
+So wurde gezählt	How this was counted
+Gezählt wird genau von {0} bis {1}. Schlaf davor zählt nicht mit.	Counted exactly from {0} to {1}. Sleep before that does not count.
+{0} von {1}	{0} of {1}
+, {0} liegen vor dem Zeitraum	, {0} are before this period
+, {0} stehen schon in einem anderen Eintrag	, {0} are already in another entry
+Zusammen: {0}	Total: {0}
+Alle Einträge in voller Länge: {0}	All entries at full length: {0}
+Mitteilung, wenn der Tiefschlaf beginnt	Notice when deep sleep begins
+Kommt einmal je Schlaf, ohne Ton und Vibration, und weckt kurz das Display. Gilt nur auf diesem Handy und schweigt im Arbeitsmodus.	Appears once per sleep, without sound or vibration, and briefly wakes the screen. Applies only to this phone and stays quiet in work mode.
+Vermutlich Tiefschlaf	Probably deep sleep
+Geschätzt nach Alter und Schlafdauer. Vielleicht ein guter Moment zum Ablegen oder Rausschleichen.	Estimated from age and time asleep. Perhaps a good moment to put the baby down or sneak out.
+Wie schläft es gerade?	How is your child sleeping right now?
+Nur hinschauen, bitte nicht wecken.	Just look, please don't wake them.
+Tief: liegt still, atmet gleichmäßig	Deep: lies still, breathes evenly
+Leicht: zuckt, Augen oder Gesicht bewegen sich	Light: twitches, eyes or face move
+Von allein aufgewacht?	Woke up without help?
+Geweckte Schlafzeiten verfälschen sonst die übliche Dauer.	Otherwise, interrupted sleeps distort the usual length.
+Von allein	On their own
+Wurde geweckt	Was woken
+Wie lief das Einschlafen davor?	How did falling asleep go before that?
+So findet die App den passenden Zeitpunkt.	This helps the app find the right moment.
+Ging leicht	Went easily
+Hat gedauert	Took a while
+War schon überdreht	Was already overtired
+Danke, das fließt in die Vorhersage ein.	Thanks, this goes into the forecast.
+Jetzt nicht	Not now
+Die App hat eure letzten zwei Wochen nachgerechnet, jeweils nur mit dem, was sie zu dem Zeitpunkt wusste.	The app has recalculated your last two weeks, each time using only what it knew at that moment.
+Einschlafen: noch zu wenige Einträge.	Falling asleep: too few entries yet.
+Einschlafen: im Schnitt {0} Minuten daneben, aus {1} Vorhersagen.	Falling asleep: off by {0} minutes on average, from {1} forecasts.
+Aufwachen: noch zu wenige Einträge.	Waking up: too few entries yet.
+Aufwachen: im Schnitt {0} Minuten daneben, aus {1} Vorhersagen.	Waking up: off by {0} minutes on average, from {1} forecasts.
+Tiefschlaf: noch keine Antwort von euch.	Deep sleep: no answers from you yet.
+Tiefschlaf: {0} von {1} Antworten passten zur Schätzung.	Deep sleep: {0} of {1} answers matched the estimate.
+Ab {0} Antworten passt die App sie an euer Kind an.	From {0} answers on, the app adapts it to your child.
+Bei eurem Kind rechnet die App nachts mit dem ersten Tiefschlaf nach etwa {0} Minuten, im Durchschnitt wären es {1}.	For your child, the app expects the first deep sleep at night after about {0} minutes; the average would be {1}.
+Genauer wird es, wenn ihr Einschlafen und Aufwachen gleich antippt, vergessene Zeiten nachtragt und die kurzen Fragen beantwortet. Alles bleibt auf euren Handys. Wie stark eine Antwort zählt, ist eine eigene Annahme der App.	It gets more accurate if you tap falling asleep and waking up right away, add forgotten times and answer the short questions. Everything stays on your phones. How much an answer counts is the app's own assumption.
+Wie genau ist die Vorhersage?	How accurate is the forecast?
+Schlafzeichen	Sleep signs
+Kurze Fragen zum Schlaf	Short questions about sleep
+Ab und zu	Now and then
+Höchstens zwei am Tag, auf der Seite Heute. Die Antworten machen eure eigenen Vorhersagen genauer und werden nicht verschickt, nur mit eurem gemeinsamen Profil abgeglichen.	At most two a day, on the Today page. The answers make your own forecasts more accurate and are not sent anywhere, only synced with your shared profile.
+Alles für den nächsten Besuch: Zahlen zum Zeigen, eure Fragen und was besprochen wurde.	Everything for the next visit: figures to show, your questions and what was discussed.
+Am häufigsten: {0}	Most often: {0}
+Auf einen Blick	At a glance
+Ausführlich als PDF	In detail as PDF
+Besuch eintragen	Add a visit
+Besuche, eure Fragen und die wichtigsten Zahlen zum Zeigen	Visits, your questions and the key figures to show
+Das Wichtigste für den Anfang. Ihr müsst nicht alles heute schaffen.	The essentials for the start. You don't have to do it all today.
+Das steht euch zu	What you are entitled to
+Die Frist war am {0}, fragt am besten gleich nach.	The deadline was {0}, best ask right away.
+Die ersten Wochen	The first weeks
+Frage	Question
+Frage für den nächsten Besuch	Question for the next visit
+Frage notieren	Note a question
+Fragt höchstens einmal am Tag, wenn der Schlaf der letzten 24 Stunden klar unter oder über der Empfehlung lag. Die Auswertung steht unter Statistik.	Asks at most once a day when sleep in the last 24 hours was clearly below or above the recommendation. The results are under Statistics.
+Freiwillig, ein Tipp genügt.	Optional, one tap is enough.
+Gesetzlich Versicherte: in den ersten zehn Tagen bis zu 20 Besuche, danach bis zur zwölften Woche bis zu 16 weitere Besuche oder Telefonate. Bei Fragen zum Stillen hilft die Hebamme bis zum Ende der Stillzeit. Wer nicht stillt, kann sich bis zum Ende des neunten Monats noch bis zu achtmal melden.	With German statutory insurance: up to 20 visits in the first ten days, then up to 16 more visits or calls until week twelve. The midwife helps with breastfeeding questions until you stop breastfeeding. If you don't breastfeed, you can get in touch up to eight more times until the end of the ninth month.
+Gewicht eintragen	Add weight
+Gilt für Deutschland. Antippen hakt ab, über die drei Punkte stellst du eine Erinnerung.	Applies to Germany. Tap to tick off, use the three dots to set a reminder.
+Hebamme eintragen	Add your midwife
+Hilfe holen	Get help
+In den letzten 24 Stunden	In the last 24 hours
+In den letzten 24 Stunden waren es {0} Schlaf, empfohlen sind {1} bis {2} Stunden.	It was {0} of sleep in the last 24 hours; {1} to {2} hours are recommended.
+Mehr Schlaf als empfohlen: {0}	More sleep than recommended: {0}
+Name	Name
+Noch kein Termin eingetragen.	No appointment added yet.
+Notiz zum Besuch	Note about the visit
+Nächste Besuche	Next visits
+Stimmung an ungewöhnlichen Tagen	Mood on unusual days
+Stimmung nach ungewöhnlichen Tagen	Mood after unusual days
+Tag {0}, Woche {1}	Day {0}, week {1}
+Telefon	Phone
+Unser Baby	Our baby
+Unsere Fragen	Our questions
+Vielleicht fehlt ein Eintrag im Tagebuch.	Perhaps an entry is missing in the diary.
+Was besprochen wurde	What was discussed
+Was jetzt normal ist	What is normal now
+Was normal ist, wann ihr Hilfe holt und was zu erledigen ist	What is normal, when to get help and what needs doing
+Was war heute los?	What happened today?
+Weniger Schlaf als empfohlen: {0}	Less sleep than recommended: {0}
+Wie ist die Stimmung heute?	How is the mood today?
+Zu erledigen	To do
+{0} Prozent des Geburtsgewichts von {1} kg	{0} percent of the birth weight of {1} kg
+{0} g seit {1}	{0} g since {1}
+{0} nass, {1} voll	{0} wet, {1} dirty
+Zahnt	Teething
+Krank	Sick
+Viel erlebt	Eventful day
+Unterwegs	Out and about
+Schläfchen fiel aus	Missed a nap
+Nichts Besonderes	Nothing special
+Geburt beim Standesamt melden	Register the birth at the registry office
+Nach einer Geburt in Klinik oder Geburtshaus erledigt das meist die Einrichtung, ihr nennt nur den Namen. Nach einer Hausgeburt geht ihr selbst hin.	After a birth in a hospital or birth centre, they usually do this and you only give the name. After a home birth you go yourselves.
+Krankenkasse Bescheid geben	Tell your health insurance
+Dein Baby ist dann rückwirkend ab der Geburt versichert.	Your baby is then insured retroactively from birth.
+Elterngeld beantragen	Apply for parental allowance (Elterngeld)
+Es wird höchstens drei Monate rückwirkend gezahlt.	It is paid for at most three months back.
+Kindergeld beantragen	Apply for child benefit (Kindergeld)
+Oft kommt vorher ein Schreiben der Familienkasse. Darauf könnt ihr warten.	The family benefits office often writes first. You can wait for that.
+Elternzeit anmelden	Register parental leave
+Beim Arbeitgeber, spätestens sieben Wochen vor dem Beginn.	With your employer, at least seven weeks before it starts.
+Kinderarztpraxis suchen	Find a paediatrician
+Die U2 ist am 3. bis 10. Lebenstag, die U3 in der 4. bis 5. Woche.	The U2 check-up is on day 3 to 10, the U3 in week 4 to 5.
+Nachsorge in der Frauenarztpraxis	Follow-up with your gynaecologist
+Üblich ist sie etwa drei bis acht Wochen nach der Geburt.	It usually takes place about three to eight weeks after the birth.
+Rückbildungskurs suchen	Find a postnatal exercise class
+Beginn etwa acht Wochen nach der Geburt. Frag die Hebamme, wann es für dich passt.	Starts about eight weeks after the birth. Ask your midwife when it suits you.
+Vaterschaft und Sorge klären	Sort out paternity and custody
+Nur wenn ihr nicht verheiratet seid. Hilfe gibt es kostenlos beim Jugendamt.	Only if you are not married. The youth welfare office helps free of charge.
+Erst leichter, dann schwerer	Lighter first, then heavier
+In den ersten Tagen nehmen Babys etwas ab. Nach etwa einer Woche, spätestens um den zehnten Tag, ist das Geburtsgewicht meist wieder erreicht.	Babies lose a little weight in the first days. After about a week, by around day ten at the latest, most are back to their birth weight.
+So viel Zunahme ist üblich	How much gain is usual
+In den ersten beiden Monaten sind es etwa 170 bis 330 Gramm pro Woche.	In the first two months it is about 170 to 330 grams a week.
+Trinkt es genug?	Are they drinking enough?
+Fünf oder mehr nasse Windeln am Tag und heller Urin sind ein gutes Zeichen, sobald genug Milch fließt.	Five or more wet nappies a day and pale urine are a good sign once the milk is flowing well.
+Der Nabel	The belly button
+Der Rest der Nabelschnur trocknet ein und fällt nach etwa zwei Wochen ab. Halte ihn sauber und trocken und klappe die Windel darunter um.	The cord stump dries up and falls off after about two weeks. Keep it clean and dry and fold the nappy below it.
+Tränen ohne Grund	Tears for no reason
+Der Babyblues in den ersten Tagen ist häufig und geht von allein vorbei. Bleibt die Traurigkeit länger als zwei Wochen, sprich mit der Hebamme oder einer Praxis.	The baby blues in the first days are common and pass on their own. If the sadness lasts longer than two weeks, talk to your midwife or a doctor.
+Wochenbett heißt ausruhen	The postnatal weeks are for resting
+Der Körper braucht etwa sechs bis acht Wochen. Der Abwasch zählt nicht zur Rückbildung, den darf der Besuch machen.	The body needs about six to eight weeks. Washing up is not postnatal exercise, visitors may do that.
+Frühe Hilfen	Early support (Frühe Hilfen)
+Kostenlose Unterstützung für Familien von der Schwangerschaft bis zum dritten Geburtstag. Niemand muss dafür ein Problem beweisen.	Free support for families from pregnancy until the third birthday. Nobody has to prove a problem.
+Beim Baby gleich in die Praxis	Baby: see a doctor right away
+Fieber ab 38 Grad, es trinkt nicht, ist schlapp oder kaum zu wecken, hat einen Ausschlag oder kaum nasse Windeln. Ist die Praxis zu: 116 117.	Fever from 38 °C, not drinking, limp or hard to wake, a rash or hardly any wet nappies. If the practice is closed: 116 117.
+Beim Nabel nachfragen	Ask about the belly button
+Er ist gerötet oder geschwollen oder es tritt Flüssigkeit aus. Zeig ihn der Hebamme oder der Praxis.	It is red or swollen or fluid comes out. Show it to your midwife or doctor.
+Bei der Mutter gleich in die Praxis	Mother: see a doctor right away
+Länger als zwei Stunden jede Stunde eine volle Binde, große Blutklumpen, übel riechender Ausfluss, Fieber ab 38 Grad, Schmerzen beim Wasserlassen oder im Bauch, ein geschwollenes schmerzendes Bein, eine rote schmerzende Brust oder eine veränderte Kaiserschnittnarbe.	A soaked pad every hour for more than two hours, large blood clots, foul-smelling discharge, fever from 38 °C, pain when urinating or in the belly, a swollen painful leg, a red painful breast or a changed caesarean scar.
+Sofort die 112	Call 112 at once
+Brustschmerzen, Atemnot, eine sehr starke Blutung, das Baby atmet schlecht oder jemand ist nicht ansprechbar. Auch wenn du Angst hast, dir oder dem Baby etwas anzutun.	Chest pain, shortness of breath, very heavy bleeding, the baby is struggling to breathe or someone is unresponsive. Also if you are afraid of harming yourself or the baby.
+112 oder Notaufnahme	112 or emergency department
+112, 116 117, Kinderarzt oder zu Hause: einfache Richtwerte	112, 116 117, paediatrician or at home: simple guidance
+Atemnot, bewusstlos oder kaum ansprechbar, stark verwirrt, Krampfanfall, steifer Nacken, blasse oder bläuliche Haut, sehr starke Schmerzen, schwere Verletzung oder Vergiftung.	Struggling to breathe, unconscious or barely responsive, very confused, seizure, stiff neck, pale or bluish skin, very severe pain, serious injury or poisoning.
+Atemnot, kaum ansprechbar oder steifer Nacken. Auch wenn Flecken bei Fieber unter einem aufgedrückten Glas sichtbar bleiben.	Struggling to breathe, barely responsive or stiff neck. Also if, with a fever, spots stay visible when a glass is pressed on them.
+Atemnot, steifer Nacken oder kaum ansprechbar.	Struggling to breathe, stiff neck or barely responsive.
+Atmet schnell oder angestrengt, hustet bis zum Erbrechen, trinkt nicht, hat länger als drei Tage Fieber oder ist nach einer Woche nicht besser dran.	Breathes fast or with effort, coughs until vomiting, doesn't drink, has a fever for more than three days or is no better after a week.
+Bauchschmerzen	Tummy ache
+Bellender Husten	Barking cough
+Bewusstlos, Atemnot, benimmt sich auffällig oder hat eine Knopfzelle oder einen Magneten verschluckt.	Unconscious, struggling to breathe, behaving oddly, or has swallowed a button battery or a magnet.
+Bis Hilfe da ist: nicht festhalten, nichts in den Mund geben, weich abpolstern, auf die Uhr schauen. Danach auf die Seite legen.	Until help arrives: don't hold them down, put nothing in the mouth, cushion them, check the time. Afterwards lay them on their side.
+Bis Hilfe da ist: ruhig bleiben, aufrecht auf den Arm nehmen und kühle Luft am offenen Fenster atmen lassen.	Until help arrives: stay calm, hold them upright and let them breathe cool air at an open window.
+Die 116 117 ist der ärztliche Bereitschaftsdienst, wenn Praxen geschlossen sind. Die Texte fassen Empfehlungen öffentlicher Stellen zusammen und ersetzen keinen ärztlichen Rat.	116 117 is Germany's on-call medical service when practices are closed. The texts summarise advice from public bodies and do not replace medical advice.
+Ein leichter Ausschlag bei einem leichten Infekt vergeht meist von allein. Beobachten.	A mild rash with a mild infection usually goes away on its own. Keep an eye on it.
+Erbrechen und Durchfall	Vomiting and diarrhoea
+Etwas Giftiges oder Gefährliches verschluckt	Swallowed something toxic or dangerous
+Für euer junges Baby	For your young baby
+Großflächig, tief oder im Gesicht, an Händen, Füßen oder im Windelbereich. Große Flächen nicht kühlen, nur locker und sauber abdecken.	Large, deep or on the face, hands, feet or nappy area. Don't cool large areas, just cover them loosely with something clean.
+Hautausschlag	Rash
+Husten und Schnupfen	Cough and runny nose
+Im ersten Lebensjahr ab 38 Grad, später über 39 Grad. Auch wenn es länger als drei Tage dauert, das Kind nichts trinkt oder Ausschlag, Erbrechen, Durchfall oder Bauchschmerzen dazukommen.	In the first year from 38 °C, later above 39 °C. Also if it lasts more than three days, the child won't drink, or a rash, vomiting, diarrhoea or tummy ache is added.
+Im ersten Lebensjahr immer. Später: trinkt nicht, erbricht immer wieder, Blut im Stuhl, Fieber, harter Bauch, trockene Lippen oder acht Stunden lang kein Urin.	Always in the first year. Later: won't drink, keeps vomiting, blood in the stool, fever, hard tummy, dry lips or no urine for eight hours.
+Immer sofort die 112	Always call 112 at once
+Jede kleinere Verbrennung mit Blasen.	Any smaller burn with blisters.
+Jeden plötzlichen bellenden Husten untersuchen lassen, auch wenn der Anfall schon vorbei ist.	Have any sudden barking cough examined, even if the attack is already over.
+Jeder Ausschlag mit Fieber und jeder, den ihr nicht kennt. Ruft vorher an, er könnte ansteckend sein.	Any rash with fever and any you don't recognise. Call ahead, it could be contagious.
+Kaum ansprechbar oder sehr schlapp. Auch bei Erbrechen nach einem Sturz auf den Kopf.	Barely responsive or very limp. Also when vomiting after a fall on the head.
+Kaum ansprechbar, steifer Nacken, atmet schwer oder sehr schnell, blasse oder bläuliche Haut.	Barely responsive, stiff neck, breathing hard or very fast, pale or bluish skin.
+Kinderarztpraxis, wenn zu: 116 117	Paediatrician, if closed: 116 117
+Kleine Stellen höchstens zehn Minuten mit handwarmem Wasser kühlen. Kein Eis, keine Salbe, kein Mehl, Blasen nicht öffnen.	Cool small spots with lukewarm water for ten minutes at most. No ice, no ointment, no flour, don't open blisters.
+Kopfschmerzen oder Schwindel, oder ihr seid unsicher.	Headache or dizziness, or you are unsure.
+Krampfanfall	Seizure
+Leichte Schmerzen: hinlegen, trösten und eine Stunde beobachten.	Mild pain: lie down, comfort and watch for an hour.
+Nach einer Stunde nicht besser oder immer wieder da, harter Bauch, Fieber, Erbrechen, Durchfall oder Blut im Stuhl.	No better after an hour or keeps coming back, hard tummy, fever, vomiting, diarrhoea or blood in the stool.
+Nach jedem Krampf untersuchen lassen, auch wenn er schnell vorbei war.	Have your child examined after every seizure, even if it was over quickly.
+Nicht zum Erbrechen bringen und keine Milch geben. Packung oder Pflanze bereithalten.	Don't make them vomit and don't give milk. Keep the packaging or plant at hand.
+Nur grobe Richtwerte, keine Diagnose. Wirkt dein Kind schwer krank oder bist du unsicher, hol immer Hilfe.	Rough guidance only, no diagnosis. If your child seems very ill or you are unsure, always get help.
+Oft kleine Schlucke geben, Stillkinder häufiger anlegen, Säuglingsmilch nicht verdünnen. Elektrolytlösung aus der Apotheke nur mit Wasser anrühren.	Give small sips often, breastfeed more often, don't dilute formula. Mix electrolyte solution from the pharmacy with water only.
+Ohren und Hals	Ears and throat
+Ruft die 112, ganz besonders beim ersten Krampf, im ersten Vierteljahr oder wenn er nicht nach wenigen Minuten aufhört.	Call 112, especially for a first seizure, in the first three months or if it doesn't stop after a few minutes.
+Ruhe, viel trinken und Wärme, wenn sie guttut. Honig erst ab dem ersten Geburtstag.	Rest, plenty to drink and warmth if it feels good. Honey only from the first birthday.
+Schwere Atemnot oder bläuliche Lippen.	Severe trouble breathing or bluish lips.
+Schwere Atemnot, das Kind ringt nach Luft.	Severe trouble breathing, the child is gasping for air.
+Sehr starke Schmerzen, das Kind ist blass und schreit ununterbrochen.	Very severe pain, the child is pale and screams without stopping.
+Selbst helfen	What you can do
+Spielt es ganz normal weiter: 24 Stunden gut beobachten, denn Beschwerden können später kommen.	If they carry on playing normally: watch closely for 24 hours, as symptoms can appear later.
+Sturz auf den Kopf	Fall on the head
+Unter drei Monaten gilt: bei Fieber ab 38 Grad, bei Husten oder wenn das Baby nicht trinkt, immer gleich ärztlich untersuchen lassen.	Under three months: with a fever from 38 °C, a cough or if the baby won't drink, always see a doctor right away.
+Unter zwei Jahren immer. Später: länger als zwei Tage, wirkt krank, hohes Fieber oder gelbe Punkte auf den Mandeln.	Always under two years. Later: longer than two days, seems ill, high fever or yellow spots on the tonsils.
+Verbrennung und Verbrühung	Burns and scalds
+Viel trinken lassen, Ruhe, leicht anziehen. Fiebersaft nur, wenn es dem Kind schlecht geht, nach Packungsbeilage. Kein Aspirin (ASS).	Plenty to drink, rest, light clothing. Fever medicine only if the child feels unwell, as the leaflet says. No aspirin.
+Viel trinken, Ruhe, feuchte Luft im Zimmer, Kochsalztropfen für die Nase. Keine Öle mit Menthol oder Eukalyptus.	Plenty to drink, rest, humid air in the room, saline drops for the nose. No oils with menthol or eucalyptus.
+War bewusstlos, auch nur kurz. Krampft, erbricht, ist verwirrt oder ungewöhnlich müde, sieht doppelt oder schreit ununterbrochen.	Was unconscious, even briefly. Has a seizure, vomits, is confused or unusually tired, sees double or screams without stopping.
+Was hat dein Kind?	What is wrong with your child?
+Wirkt es noch gesund: sofort den Giftnotruf eures Bundeslands anrufen und erst danach etwas tun.	If they still seem fine: call your regional poison centre at once and only then act.
+Wohin bei Beschwerden?	Where to go when ill?
+Wann zum Arzt (BIÖG)	When to see a doctor (BIÖG)
+Anlaufstellen bei Krankheit (gesund.bund.de)	Where to get help when ill (gesund.bund.de)
+Hilfe nach der Geburt (gesund.bund.de)	Help after the birth (gesund.bund.de)
+Checkliste nach der Geburt (familienportal.de)	Checklist after the birth (familienportal.de)

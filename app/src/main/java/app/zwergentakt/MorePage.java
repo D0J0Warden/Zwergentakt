@@ -184,9 +184,12 @@ final class MorePage {
     /** Alles zum Organisieren. Die Suche unter „Mehr“ findet es ebenfalls. */
     private void orga(LinearLayout page, int kind) {
         new Group(page, "Termine und Gesundheit", kind);
+        entry("Die ersten Wochen", "Was normal ist, wann ihr Hilfe holt und was zu erledigen ist", () -> a.open(MainActivity.WEEKS));
+        entry("Hebamme", "Besuche, eure Fragen und die wichtigsten Zahlen zum Zeigen", () -> a.open(MainActivity.MIDWIFE));
         entry("Notfallkarte", "Allergien, Medikamente, Krankenkasse und Kontakte zum Vorzeigen", () -> a.open(MainActivity.EMERGENCY));
         entry("Termine und U-Untersuchungen", "Mit Erinnerung oder Wecker", () -> a.open(MainActivity.CHECKUPS));
         entry("Impfkalender", "Empfehlungen der STIKO zum Abhaken", () -> a.open(MainActivity.VACCINES));
+        entry("Impfausweis", "Fotografieren und Impfungen mit Charge übernehmen", () -> a.open(MainActivity.PASS));
         entry("Zahnkalender", "Welcher Zahn wann kam", () -> a.open(MainActivity.TEETH));
         entry("Wachstumskurven", "Gewicht, Größe und Kopfumfang im Vergleich mit der WHO", () -> a.open(MainActivity.GROWTH));
         entry("Beikost-Liste", "Was probiert wurde und wie es vertragen wurde", () -> a.open(MainActivity.FOODS));
@@ -252,6 +255,7 @@ final class MorePage {
         call(page, T.t("Notruf"), "112", T.t("Bei Lebensgefahr"));
         call(page, T.t("Ärztlicher Bereitschaftsdienst"), "116 117", T.t("Wenn die Praxis geschlossen ist"));
         call(page, T.t("Elterntelefon"), "0800 111 0 550", T.t("Kostenlos. Mo bis Fr 9 bis 17 Uhr, Di und Do bis 19 Uhr"));
+        page.addView(Ui.button(a, Look.mark("Wohin bei Beschwerden?") + T.t("Wohin bei Beschwerden?"), false, v -> a.open(MainActivity.WHERE)), Ui.full(a, 8));
         search = new EditText(a);
         search.setHint(T.t("Suchen, zum Beispiel Zahn"));
         search.setSingleLine();
@@ -277,8 +281,10 @@ final class MorePage {
         page.addView(top);
         new Group(page, "Hilfe und Tipps", FOLD);
         entry("Kurze Einführung", "Sicherung, Erinnerungen und wie die App funktioniert", a.start::again);
+        entry("Wohin bei Beschwerden?", "112, 116 117, Kinderarzt oder zu Hause: einfache Richtwerte", () -> a.open(MainActivity.WHERE));
         entry("Baby weint", "Was es sein könnte und was bisher geholfen hat", () -> a.open(MainActivity.CALM));
         entry("Tipps", "Schlaf, Fieber und Sicherheit aus öffentlichen Quellen", () -> a.open(MainActivity.TIPS));
+        entry("Zeit für mich", "Ideen für kleine Auszeiten, Timer und Atempause für Eltern", () -> a.open(MainActivity.ME));
         entry("Für Oma und Opa", "Tricks fürs Enkelkind mit einem Augenzwinkern, auch zum Verschicken", () -> a.open(MainActivity.GRAND));
 
         new Group(page, "Familie", FOLD);
@@ -301,6 +307,7 @@ final class MorePage {
         entry("App-Symbol auf den Startbildschirm", "Falls du die App nur über die Suche findest", this::icon);
         List<Sources.Source> fresh = Sources.news(a);
         entry("Quellen", fresh.isEmpty() ? "Woher Impfkalender und Tipps stammen und ob sie noch aktuell sind" : T.t("Geändert: {0}", fresh.get(0).name), () -> a.open(MainActivity.SOURCES));
+        entry("Lizenzen", "Freie Bausteine in dieser App und ihre Bedingungen", this::licenses);
         entry("Rückmeldung zum Testen", "Freiwillig eine kurze Statistik per Mail senden", () -> FeedbackForm.show(a));
         if (a.account.connected()) entry("YouTube-Konto trennen", "Übernommene Playlists bleiben erhalten", a.account::disconnect);
 
@@ -347,7 +354,7 @@ final class MorePage {
         for (String name : a.store.favorites) if (favorites.containsKey(name)) top.addView(favorites.get(name), Ui.full(a, 6));
         howto = Ui.text(a, favorites.isEmpty() ? T.t("Tippe bei einem Eintrag auf den Stern, auch im Reiter Orga. Dann steht er hier oben.") : "", 14, Ui.DIM);
         top.addView(howto);
-        page.addView(Ui.text(a, T.t("Version {0}. Alle Daten bleiben auf diesem Handy, außer du teilst oder exportierst sie selbst. Die App ist freie Software unter der GNU GPL ab Version 3. Codes liest die freie Bibliothek ZXing, Lizenz Apache 2.0. Die App ist kein Medizinprodukt und ersetzt keine ärztliche Beratung.", a.version()), 14, Ui.DIM), Ui.full(a, 14));
+        page.addView(Ui.text(a, T.t("Version {0}. Alle Daten bleiben auf diesem Handy, außer du teilst oder exportierst sie selbst. Die App ist freie Software unter der GNU GPL ab Version 3. Welche freien Bausteine darin stecken, steht unter „Lizenzen“. Die App ist kein Medizinprodukt und ersetzt keine ärztliche Beratung.", a.version()), 14, Ui.DIM), Ui.full(a, 14));
         filter();
     }
 
@@ -468,6 +475,23 @@ final class MorePage {
                     a.render();
                     a.toast(T.t("Entfernt. Einträge bleiben erhalten. Benutzt jemand die App dort weiter, erscheint das Handy wieder."));
                 }).show();
+    }
+
+    /** Name, Verwendung und Lizenztext der fremden Bestandteile, siehe NOTICE.md. */
+    private static final String[][] PARTS = {{"Zwergentakt", "GPL-3.0.txt"}, {"ZXing", "Apache-2.0.txt"}, {"Tesseract OCR, tessdata_fast", "Apache-2.0.txt"}, {"Leptonica", "BSD-2-Clause-Leptonica.txt"}, {"Nunito", "OFL-1.1-Nunito.txt"}};
+
+    private void licenses() {
+        String[] names = new String[PARTS.length];
+        for (int i = 0; i < names.length; i++) names[i] = PARTS[i][0] + "\n" + PARTS[i][1].replace(".txt", "");
+        new AlertDialog.Builder(a).setTitle(T.t("Lizenzen")).setItems(names, (d, i) -> {
+            String text;
+            try (java.io.InputStream in = a.getAssets().open("licenses/" + PARTS[i][1]); java.util.Scanner s = new java.util.Scanner(in, "UTF-8").useDelimiter("\\A")) {
+                text = s.next();
+            } catch (java.io.IOException e) {
+                return;
+            }
+            new AlertDialog.Builder(a).setTitle(PARTS[i][0]).setMessage(text).setPositiveButton(T.t("Schließen"), null).show();
+        }).setPositiveButton(T.t("Schließen"), null).show();
     }
 
     private void rename(EditText me) {
@@ -793,7 +817,7 @@ final class MorePage {
     /** day = Vorschlag für einen neuen Termin, null = morgen oder was zum Anlass passt. */
     void editAppointment(String name, Appointment old, LocalDate day) {
         // Der Name verbindet Termin und Hobby, deshalb steht er fest. Vorsorge gehört dort nicht hin.
-        boolean hobby = Hobby.of(a.store.things, name) != null, birthDay = a.store.hasBirthDay && !hobby;
+        boolean hobby = Hobby.of(a.store.things, name) != null, pause = name.startsWith(T.t("Auszeit")), birthDay = a.store.hasBirthDay && !hobby && !pause;
         Set<String> chosen = new LinkedHashSet<>();
         List<String> free = new ArrayList<>();
         int first = -1;
@@ -807,7 +831,7 @@ final class MorePage {
         if (birthDay && first >= 0 && start.isBefore(Guide.checkup(first, birth)[0])) start = Guide.checkup(first, birth)[0];
         if (birthDay) for (Vaccines.Dose d : Vaccines.of(a.store.settings)) if (chosen.contains(Visit.VACCINE + d.name) && start.isBefore(d.from)) start = d.from;
         if (day != null) start = day;
-        long[] at = {old == null ? start.atTime(hobby ? 16 : 10, 0).atZone(a.zone).toInstant().toEpochMilli() : old.at};
+        long[] at = {old == null ? start.atTime(hobby ? 16 : pause ? 19 : 10, 0).atZone(a.zone).toInstant().toEpochMilli() : old.at};
         boolean[] picked = {old != null};
         int[] cancelled = {old == null ? 0 : old.cancelled};
         LinearLayout box = Ui.column(a), offers = Ui.column(a), quick = Ui.column(a), often = Ui.column(a);
@@ -901,7 +925,7 @@ final class MorePage {
         box.addView(title, Ui.full(a, 6));
         String[] ideas = birthDay ? new String[] {T.t("Kinderarzt"), T.t("Hebamme"), T.t("Kita")} : new String[] {T.t("Kinderarzt"), T.t("Impfung"), T.t("Hebamme"), T.t("Kita")};
         if (hobby) title.setVisibility(View.GONE);
-        else if (old == null) box.addView(Ui.choice(a, ideas, -1, i -> title.setText(ideas[i])), Ui.full(a, 6));
+        else if (old == null && !pause) box.addView(Ui.choice(a, ideas, -1, i -> title.setText(ideas[i])), Ui.full(a, 6));
         show[0].run();
         int[] repeat = {old != null ? old.repeat : hobby ? 2 : 0};
         boolean[] loud = {old != null && old.loud};
