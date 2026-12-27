@@ -1099,7 +1099,7 @@ Verbrauch eintragen	Wpisz zużycie
 Verbraucht in {0}	Zużyto ({0})
 Verfügbar: {0} {1}{2}	Dostępne: {0} {1}{2}
 Verglichen werden die letzten {0} Tage ohne Krankheit. Das ist ein Zusammenhang und kein Beweis, probiert es einfach aus.	Porównano ostatnie {0} dni bez choroby. To zależność, a nie dowód, po prostu wypróbujcie.
-Version {0}. Alle Daten bleiben auf diesem Handy, außer du teilst oder exportierst sie selbst. Die App ist freie Software unter der GNU GPL ab Version 3. Codes liest die freie Bibliothek ZXing, Lizenz Apache 2.0. Die App ist kein Medizinprodukt und ersetzt keine ärztliche Beratung.	Wersja {0}. Wszystkie dane zostają na tym telefonie, chyba że je udostępnisz lub wyeksportujesz. Aplikacja jest wolnym oprogramowaniem na licencji GNU GPL w wersji 3 lub nowszej. Kody odczytuje wolna biblioteka ZXing, licencja Apache 2.0. Aplikacja nie jest wyrobem medycznym i nie zastępuje porady lekarza. Tłumaczenie jest maszynowe, zgłaszaj błędy.
+Version {0}. Alle Daten bleiben auf diesem Handy, außer du teilst oder exportierst sie selbst. Die App ist freie Software unter der GNU GPL ab Version 3. Welche freien Bausteine darin stecken, steht unter „Lizenzen“. Die App ist kein Medizinprodukt und ersetzt keine ärztliche Beratung.	Wersja {0}. Wszystkie dane zostają na tym telefonie, chyba że je udostępnisz lub wyeksportujesz. Aplikacja jest wolnym oprogramowaniem na licencji GNU GPL w wersji 3 lub nowszej. Zawarte w niej wolne składniki opisuje pozycja „Licencje”. Aplikacja nie jest wyrobem medycznym i nie zastępuje porady lekarza. Tłumaczenie jest maszynowe, zgłaszaj błędy.
 Versuch eintragen	Zapisz próbę
 Vertragen	Dobrze
 Verwerfen	Odrzuć
@@ -2034,3 +2034,39 @@ Zehn Seiten	Dziesięć stron
 Zeit für mich	Czas dla mnie
 Zu zweit ein Spiel oder ein Gespräch ohne das Wort Windel. Wer es zuerst sagt, holt die Getränke.	Gra we dwoje albo rozmowa bez słowa pielucha. Kto powie je pierwszy, przynosi napoje.
 Zum Beispiel Gitarre spielen	Na przykład gra na gitarze
+Alles stimmt, speichern	Wszystko się zgadza, zapisz
+Am besten gerade von oben, bei Tageslicht und ohne Schatten. Gedruckte Aufkleber liest die App gut, Handschrift und Stempel oft nicht.	Najlepiej prosto z góry, przy świetle dziennym i bez cieni. Aplikacja dobrze czyta drukowane naklejki, a pismo odręczne i pieczątki często nie.
+Andere Impfung	Inne szczepienie
+Bei {0} fehlt noch das Datum.	Brakuje jeszcze daty: {0}.
+Bitte mit dem Foto vergleichen	Porównaj ze zdjęciem
+Bitte wähle, welche Impfung es war.	Wybierz, które to było szczepienie.
+Charge (Ch.-B. oder Lot)	Seria (Ch.-B. lub Lot)
+Charge {0}	Seria {0}
+Das Foto wird gelesen. Das kann ein paar Sekunden dauern.	Trwa odczytywanie zdjęcia. Może to potrwać kilka sekund.
+Datum fehlt	Brak daty
+Datum wählen	Wybierz datę
+Die Bilder bleiben auf diesem Handy und fehlen in der normalen Sicherung. Im Album lassen sie sich als ZIP sichern.	Zdjęcia zostają na tym telefonie i nie ma ich w zwykłej kopii. W albumie można je zapisać jako ZIP.
+FSME (Zecken)	KZM (kleszcze)
+Foto löschen	Usuń zdjęcie
+Fotografiere eine Seite, die App schlägt Impfstoff, Charge und Datum vor. Das Lesen passiert nur auf diesem Handy. Der gelbe Ausweis bleibt das gültige Dokument.	Sfotografuj stronę, a aplikacja zaproponuje szczepionkę, serię i datę. Odczyt odbywa się tylko na tym telefonie. Papierowa książeczka pozostaje ważnym dokumentem.
+Fotografieren und Impfungen mit Charge übernehmen	Zrób zdjęcie i przejmij szczepienia z serią
+Fotos vom Ausweis	Zdjęcia książeczki
+Freie Bausteine in dieser App und ihre Bedingungen	Wolne składniki tej aplikacji i ich warunki
+Gespeicherte Impfungen	Zapisane szczepienia
+Grippe	Grypa
+HPV	HPV
+Hepatitis A	WZW A
+Impfausweis	Książeczka szczepień
+Impfausweis fotografieren	Sfotografuj książeczkę szczepień
+Impfstoff, zum Beispiel laut Aufkleber	Szczepionka, na przykład z naklejki
+Impfung von Hand eintragen	Wpisz szczepienie ręcznie
+Lizenzen	Licencje
+Meningokokken ACWY	Meningokoki ACWY
+Meningokokken B	Meningokoki B
+Nichts sicher erkannt. Trage die Impfungen neben dem Foto ein.	Nic nie rozpoznano na pewno. Wpisz szczepienia obok zdjęcia.
+Noch einmal lesen	Odczytaj ponownie
+Nur das Foto speichern	Zapisz tylko zdjęcie
+Prüfen	Sprawdź
+Tippe das Foto an, um es groß zu sehen, und eine Impfung, um sie zu ändern oder zu entfernen.	Dotknij zdjęcia, aby je powiększyć, a szczepienia, aby je zmienić lub usunąć.
+Weitere Impfung eintragen	Dodaj kolejne szczepienie
+Welche Impfung?	Które szczepienie?

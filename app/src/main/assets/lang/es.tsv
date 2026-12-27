@@ -1099,7 +1099,7 @@ Verbrauch eintragen	Anotar consumo
 Verbraucht in {0}	Consumido, en {0}
 Verfügbar: {0} {1}{2}	Disponible: {0} {1}{2}
 Verglichen werden die letzten {0} Tage ohne Krankheit. Das ist ein Zusammenhang und kein Beweis, probiert es einfach aus.	Se comparan los últimos {0} días sin enfermedad. Es una relación, no una prueba; probadlo sin más.
-Version {0}. Alle Daten bleiben auf diesem Handy, außer du teilst oder exportierst sie selbst. Die App ist freie Software unter der GNU GPL ab Version 3. Codes liest die freie Bibliothek ZXing, Lizenz Apache 2.0. Die App ist kein Medizinprodukt und ersetzt keine ärztliche Beratung.	Versión {0}. Todos los datos se quedan en este móvil salvo que los compartas o exportes tú. La app es software libre bajo la GNU GPL versión 3 o posterior. Los códigos los lee la biblioteca libre ZXing, licencia Apache 2.0. La app no es un producto sanitario y no sustituye el consejo médico. La traducción es automática; avísanos de los errores.
+Version {0}. Alle Daten bleiben auf diesem Handy, außer du teilst oder exportierst sie selbst. Die App ist freie Software unter der GNU GPL ab Version 3. Welche freien Bausteine darin stecken, steht unter „Lizenzen“. Die App ist kein Medizinprodukt und ersetzt keine ärztliche Beratung.	Versión {0}. Todos los datos se quedan en este móvil salvo que los compartas o exportes tú. La app es software libre bajo la GNU GPL versión 3 o posterior. Los componentes libres que contiene figuran en «Licencias». La app no es un producto sanitario y no sustituye el consejo médico. La traducción es automática; avísanos de los errores.
 Versuch eintragen	Anotar un intento
 Vertragen	Le sentó bien
 Verwerfen	Descartar
@@ -2034,3 +2034,39 @@ Zehn Seiten	Diez páginas
 Zeit für mich	Tiempo para mí
 Zu zweit ein Spiel oder ein Gespräch ohne das Wort Windel. Wer es zuerst sagt, holt die Getränke.	Un juego a dos o una charla sin la palabra pañal. Quien la diga primero trae las bebidas.
 Zum Beispiel Gitarre spielen	Por ejemplo tocar la guitarra
+Alles stimmt, speichern	Todo correcto, guardar
+Am besten gerade von oben, bei Tageslicht und ohne Schatten. Gedruckte Aufkleber liest die App gut, Handschrift und Stempel oft nicht.	Mejor recto desde arriba, con luz natural y sin sombras. La app lee bien las pegatinas impresas, pero a menudo no la escritura a mano ni los sellos.
+Andere Impfung	Otra vacuna
+Bei {0} fehlt noch das Datum.	Falta la fecha de {0}.
+Bitte mit dem Foto vergleichen	Compáralo con la foto
+Bitte wähle, welche Impfung es war.	Elige qué vacuna fue.
+Charge (Ch.-B. oder Lot)	Lote (Ch.-B. o Lot)
+Charge {0}	Lote {0}
+Das Foto wird gelesen. Das kann ein paar Sekunden dauern.	Leyendo la foto. Puede tardar unos segundos.
+Datum fehlt	Falta la fecha
+Datum wählen	Elegir fecha
+Die Bilder bleiben auf diesem Handy und fehlen in der normalen Sicherung. Im Album lassen sie sich als ZIP sichern.	Las imágenes se quedan en este móvil y no están en la copia normal. En el álbum se pueden guardar como ZIP.
+FSME (Zecken)	Encefalitis por garrapatas
+Foto löschen	Borrar foto
+Fotografiere eine Seite, die App schlägt Impfstoff, Charge und Datum vor. Das Lesen passiert nur auf diesem Handy. Der gelbe Ausweis bleibt das gültige Dokument.	Haz una foto de una página y la app propone vacuna, lote y fecha. La lectura se hace solo en este móvil. La cartilla en papel sigue siendo el documento válido.
+Fotografieren und Impfungen mit Charge übernehmen	Hacer una foto y pasar las vacunas con su lote
+Fotos vom Ausweis	Fotos de la cartilla
+Freie Bausteine in dieser App und ihre Bedingungen	Componentes libres de esta app y sus condiciones
+Gespeicherte Impfungen	Vacunas guardadas
+Grippe	Gripe
+HPV	VPH
+Hepatitis A	Hepatitis A
+Impfausweis	Cartilla de vacunación
+Impfausweis fotografieren	Fotografiar la cartilla
+Impfstoff, zum Beispiel laut Aufkleber	Vacuna, por ejemplo según la pegatina
+Impfung von Hand eintragen	Anotar una vacuna a mano
+Lizenzen	Licencias
+Meningokokken ACWY	Meningococo ACWY
+Meningokokken B	Meningococo B
+Nichts sicher erkannt. Trage die Impfungen neben dem Foto ein.	No se ha reconocido nada con seguridad. Anota las vacunas junto a la foto.
+Noch einmal lesen	Leer otra vez
+Nur das Foto speichern	Guardar solo la foto
+Prüfen	Revisar
+Tippe das Foto an, um es groß zu sehen, und eine Impfung, um sie zu ändern oder zu entfernen.	Toca la foto para verla en grande y una vacuna para cambiarla o quitarla.
+Weitere Impfung eintragen	Añadir otra vacuna
+Welche Impfung?	¿Qué vacuna?

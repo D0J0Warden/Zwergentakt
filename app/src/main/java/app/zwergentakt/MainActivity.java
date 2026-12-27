@@ -50,7 +50,7 @@ public class MainActivity extends Activity {
     /** Unterseiten von Tagebuch und Mehr, ab RITUAL von Heute. */
     static final int CATCH_UP = 10, TIPS = 11, CHECKUPS = 12, VACCINES = 13, GROWTH = 14, FOODS = 15, SITTER = 16, SHIFT = 17,
             STOCK = 18, TEETH = 19, ALBUM = 20, HANDOVER = 21, WEEK = 22, SOURCES = 23, SETTINGS = 24, RITUAL = 25, CALM = 26, DUTY = 27,
-            HABITS = 28, PUMP = 29, POTTY = 30, CARDS = 31, WORDS = 32, DAYCARE = 33, SCHOOL = 34, TASKS = 35, CHORES = 36, MONEY = 37, MEDIA = 38, EMERGENCY = 39, SAND = 40, START = 41, WISHES = 42, WHY = 43, GRAND = 44, HOBBIES = 45, ME = 46;
+            HABITS = 28, PUMP = 29, POTTY = 30, CARDS = 31, WORDS = 32, DAYCARE = 33, SCHOOL = 34, TASKS = 35, CHORES = 36, MONEY = 37, MEDIA = 38, EMERGENCY = 39, SAND = 40, START = 41, WISHES = 42, WHY = 43, GRAND = 44, HOBBIES = 45, ME = 46, PASS = 47;
     /** Angabe im Intent: Diese Seite öffnen. */
     static final String OPEN = "open", CHILD = "child";
     private static final int SAVE_BACKUP = 10, OPEN_BACKUP = 11, SAVE_CSV = 12, FOLDER = 13, MUSIC = 14;
@@ -80,6 +80,7 @@ public class MainActivity extends Activity {
     HobbyPage hobbies;
     AlbumPage album;
     MePage me;
+    PassPage pass;
     StartPage start;
     /** Der Hinweis zum Abgleich, wie er gerade auf der Seite steht. */
     private String stuck = "";
@@ -162,6 +163,7 @@ public class MainActivity extends Activity {
         hobbies = new HobbyPage(this);
         album = new AlbumPage(this);
         me = new MePage(this);
+        pass = new PassPage(this);
         start = new StartPage(this);
         if (state == null && StartPage.wanted(this, store)) tab = START;
         if (state != null) {
@@ -316,6 +318,9 @@ public class MainActivity extends Activity {
         } else if (tab == ME) {
             page.addView(Ui.button(this, T.t("Zurück"), false, v -> back()));
             me.draw(page);
+        } else if (tab == PASS) {
+            page.addView(Ui.button(this, T.t("Zurück"), false, v -> back()));
+            pass.draw(page);
         } else if (tab >= HABITS) life.draw(page, tab);
         else catchUp.draw(page);
         tabs.removeAllViews();

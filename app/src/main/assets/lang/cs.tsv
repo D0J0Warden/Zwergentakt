@@ -1099,7 +1099,7 @@ Verbrauch eintragen	Zapsat spotřebu
 Verbraucht in {0}	Spotřebováno ({0})
 Verfügbar: {0} {1}{2}	K dispozici: {0} {1}{2}
 Verglichen werden die letzten {0} Tage ohne Krankheit. Das ist ein Zusammenhang und kein Beweis, probiert es einfach aus.	Porovnává se posledních {0} dnů bez nemoci. Je to souvislost, ne důkaz, prostě to vyzkoušejte.
-Version {0}. Alle Daten bleiben auf diesem Handy, außer du teilst oder exportierst sie selbst. Die App ist freie Software unter der GNU GPL ab Version 3. Codes liest die freie Bibliothek ZXing, Lizenz Apache 2.0. Die App ist kein Medizinprodukt und ersetzt keine ärztliche Beratung.	Verze {0}. Všechna data zůstávají v tomto telefonu, pokud je nesdílíš nebo neexportuješ. Aplikace je svobodný software pod GNU GPL verze 3 nebo novější. Kódy čte svobodná knihovna ZXing, licence Apache 2.0. Aplikace není zdravotnický prostředek a nenahrazuje radu lékaře. Překlad je strojový, dej nám vědět o chybách.
+Version {0}. Alle Daten bleiben auf diesem Handy, außer du teilst oder exportierst sie selbst. Die App ist freie Software unter der GNU GPL ab Version 3. Welche freien Bausteine darin stecken, steht unter „Lizenzen“. Die App ist kein Medizinprodukt und ersetzt keine ärztliche Beratung.	Verze {0}. Všechna data zůstávají v tomto telefonu, pokud je nesdílíš nebo neexportuješ. Aplikace je svobodný software pod GNU GPL verze 3 nebo novější. Jaké svobodné součásti obsahuje, najdeš v části „Licence“. Aplikace není zdravotnický prostředek a nenahrazuje radu lékaře. Překlad je strojový, dej nám vědět o chybách.
 Versuch eintragen	Zapsat pokus
 Vertragen	Snáší dobře
 Verwerfen	Zahodit
@@ -2034,3 +2034,39 @@ Zehn Seiten	Deset stránek
 Zeit für mich	Čas pro mě
 Zu zweit ein Spiel oder ein Gespräch ohne das Wort Windel. Wer es zuerst sagt, holt die Getränke.	Hra ve dvou nebo rozhovor bez slova plenka. Kdo ho řekne první, jde pro pití.
 Zum Beispiel Gitarre spielen	Například hrát na kytaru
+Alles stimmt, speichern	Vše souhlasí, uložit
+Am besten gerade von oben, bei Tageslicht und ohne Schatten. Gedruckte Aufkleber liest die App gut, Handschrift und Stempel oft nicht.	Nejlépe rovně shora, za denního světla a bez stínů. Tištěné nálepky aplikace čte dobře, rukopis a razítka často ne.
+Andere Impfung	Jiné očkování
+Bei {0} fehlt noch das Datum.	Ještě chybí datum: {0}.
+Bitte mit dem Foto vergleichen	Porovnej prosím s fotkou
+Bitte wähle, welche Impfung es war.	Vyber, které očkování to bylo.
+Charge (Ch.-B. oder Lot)	Šarže (Ch.-B. nebo Lot)
+Charge {0}	Šarže {0}
+Das Foto wird gelesen. Das kann ein paar Sekunden dauern.	Fotka se čte. Může to trvat několik sekund.
+Datum fehlt	Chybí datum
+Datum wählen	Vybrat datum
+Die Bilder bleiben auf diesem Handy und fehlen in der normalen Sicherung. Im Album lassen sie sich als ZIP sichern.	Obrázky zůstávají v tomto telefonu a v běžné záloze chybí. V albu je lze uložit jako ZIP.
+FSME (Zecken)	Klíšťová encefalitida
+Foto löschen	Smazat fotku
+Fotografiere eine Seite, die App schlägt Impfstoff, Charge und Datum vor. Das Lesen passiert nur auf diesem Handy. Der gelbe Ausweis bleibt das gültige Dokument.	Vyfoť stránku a aplikace navrhne vakcínu, šarži a datum. Čtení probíhá jen v tomto telefonu. Platným dokumentem zůstává papírový průkaz.
+Fotografieren und Impfungen mit Charge übernehmen	Vyfotit a převzít očkování i se šarží
+Fotos vom Ausweis	Fotky průkazu
+Freie Bausteine in dieser App und ihre Bedingungen	Svobodné součásti této aplikace a jejich podmínky
+Gespeicherte Impfungen	Uložená očkování
+Grippe	Chřipka
+HPV	HPV
+Hepatitis A	Žloutenka typu A
+Impfausweis	Očkovací průkaz
+Impfausweis fotografieren	Vyfotit očkovací průkaz
+Impfstoff, zum Beispiel laut Aufkleber	Vakcína, například podle nálepky
+Impfung von Hand eintragen	Zapsat očkování ručně
+Lizenzen	Licence
+Meningokokken ACWY	Meningokoky ACWY
+Meningokokken B	Meningokoky B
+Nichts sicher erkannt. Trage die Impfungen neben dem Foto ein.	Nic se nepodařilo spolehlivě přečíst. Zapiš očkování vedle fotky.
+Noch einmal lesen	Přečíst znovu
+Nur das Foto speichern	Uložit jen fotku
+Prüfen	Zkontrolovat
+Tippe das Foto an, um es groß zu sehen, und eine Impfung, um sie zu ändern oder zu entfernen.	Klepni na fotku pro zvětšení a na očkování pro změnu nebo odebrání.
+Weitere Impfung eintragen	Přidat další očkování
+Welche Impfung?	Které očkování?

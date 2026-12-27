@@ -39,6 +39,8 @@ final class Thing extends Item {
     static final String MEMORY = "memory";
     /** Eigene Idee für die Auszeit: title, count = Minuten, 0 = passt immer. Genommene Auszeit: title = wer, count = Minuten, at = Tag. */
     static final String TREAT = "treat", PAUSE = "pause";
+    /** Impfung aus dem Impfausweis: title = Kennung aus Vaccines oder freier Name, text = Impfstoff, log = Charge, at = Tag. Foto einer Seite: at = Tag, das Bild liegt nur auf dem Handy, siehe Media. */
+    static final String SHOT = "shot", PASS = "pass";
     /** Zeile der Notfallkarte: text. */
     static final String INFO = "info";
 

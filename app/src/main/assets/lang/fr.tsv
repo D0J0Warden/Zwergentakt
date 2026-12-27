@@ -1099,7 +1099,7 @@ Verbrauch eintragen	Noter la consommation
 Verbraucht in {0}	Consommé, en {0}
 Verfügbar: {0} {1}{2}	Disponible : {0} {1}{2}
 Verglichen werden die letzten {0} Tage ohne Krankheit. Das ist ein Zusammenhang und kein Beweis, probiert es einfach aus.	La comparaison porte sur les {0} derniers jours sans maladie. C’est un lien, pas une preuve, essayez simplement.
-Version {0}. Alle Daten bleiben auf diesem Handy, außer du teilst oder exportierst sie selbst. Die App ist freie Software unter der GNU GPL ab Version 3. Codes liest die freie Bibliothek ZXing, Lizenz Apache 2.0. Die App ist kein Medizinprodukt und ersetzt keine ärztliche Beratung.	Version {0}. Toutes les données restent sur ce téléphone, sauf si tu les partages ou exportes. L’appli est un logiciel libre sous GNU GPL version 3 ou ultérieure. Les codes sont lus par la bibliothèque libre ZXing, licence Apache 2.0. L’appli n’est pas un dispositif médical et ne remplace pas un avis médical. La traduction est automatique, signale-nous les erreurs.
+Version {0}. Alle Daten bleiben auf diesem Handy, außer du teilst oder exportierst sie selbst. Die App ist freie Software unter der GNU GPL ab Version 3. Welche freien Bausteine darin stecken, steht unter „Lizenzen“. Die App ist kein Medizinprodukt und ersetzt keine ärztliche Beratung.	Version {0}. Toutes les données restent sur ce téléphone, sauf si tu les partages ou exportes. L’appli est un logiciel libre sous GNU GPL version 3 ou ultérieure. Les composants libres utilisés figurent sous « Licences ». L’appli n’est pas un dispositif médical et ne remplace pas un avis médical. La traduction est automatique, signale-nous les erreurs.
 Versuch eintragen	Noter un essai
 Vertragen	Bien toléré
 Verwerfen	Ignorer
@@ -2034,3 +2034,39 @@ Zehn Seiten	Dix pages
 Zeit für mich	Du temps pour moi
 Zu zweit ein Spiel oder ein Gespräch ohne das Wort Windel. Wer es zuerst sagt, holt die Getränke.	Un jeu à deux ou une discussion sans le mot couche. Qui le dit en premier va chercher à boire.
 Zum Beispiel Gitarre spielen	Par exemple jouer de la guitare
+Alles stimmt, speichern	Tout est correct, enregistrer
+Am besten gerade von oben, bei Tageslicht und ohne Schatten. Gedruckte Aufkleber liest die App gut, Handschrift und Stempel oft nicht.	De préférence bien d'en haut, à la lumière du jour et sans ombre. L'appli lit bien les étiquettes imprimées, souvent pas l'écriture à la main ni les tampons.
+Andere Impfung	Autre vaccination
+Bei {0} fehlt noch das Datum.	Il manque encore la date pour {0}.
+Bitte mit dem Foto vergleichen	À comparer avec la photo
+Bitte wähle, welche Impfung es war.	Choisis de quelle vaccination il s'agit.
+Charge (Ch.-B. oder Lot)	Lot (Ch.-B. ou Lot)
+Charge {0}	Lot {0}
+Das Foto wird gelesen. Das kann ein paar Sekunden dauern.	Lecture de la photo. Cela peut prendre quelques secondes.
+Datum fehlt	Date manquante
+Datum wählen	Choisir la date
+Die Bilder bleiben auf diesem Handy und fehlen in der normalen Sicherung. Im Album lassen sie sich als ZIP sichern.	Les images restent sur ce téléphone et ne sont pas dans la sauvegarde normale. Dans l'album, tu peux les enregistrer en ZIP.
+FSME (Zecken)	Encéphalite à tiques
+Foto löschen	Supprimer la photo
+Fotografiere eine Seite, die App schlägt Impfstoff, Charge und Datum vor. Das Lesen passiert nur auf diesem Handy. Der gelbe Ausweis bleibt das gültige Dokument.	Photographie une page, l'appli propose le vaccin, le lot et la date. La lecture se fait uniquement sur ce téléphone. Le carnet papier reste le document valable.
+Fotografieren und Impfungen mit Charge übernehmen	Photographier et reprendre les vaccinations avec leur lot
+Fotos vom Ausweis	Photos du carnet
+Freie Bausteine in dieser App und ihre Bedingungen	Composants libres de cette appli et leurs conditions
+Gespeicherte Impfungen	Vaccinations enregistrées
+Grippe	Grippe
+HPV	HPV
+Hepatitis A	Hépatite A
+Impfausweis	Carnet de vaccination
+Impfausweis fotografieren	Photographier le carnet de vaccination
+Impfstoff, zum Beispiel laut Aufkleber	Vaccin, par exemple selon l'étiquette
+Impfung von Hand eintragen	Saisir une vaccination à la main
+Lizenzen	Licences
+Meningokokken ACWY	Méningocoques ACWY
+Meningokokken B	Méningocoques B
+Nichts sicher erkannt. Trage die Impfungen neben dem Foto ein.	Rien de reconnu avec certitude. Saisis les vaccinations à côté de la photo.
+Noch einmal lesen	Relire
+Nur das Foto speichern	Enregistrer seulement la photo
+Prüfen	À vérifier
+Tippe das Foto an, um es groß zu sehen, und eine Impfung, um sie zu ändern oder zu entfernen.	Touche la photo pour l'agrandir, et une vaccination pour la modifier ou la retirer.
+Weitere Impfung eintragen	Ajouter une autre vaccination
+Welche Impfung?	Quelle vaccination ?

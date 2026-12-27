@@ -1099,7 +1099,7 @@ Verbrauch eintragen	Record usage
 Verbraucht in {0}	Used, in {0}
 Verfügbar: {0} {1}{2}	Available: {0} {1}{2}
 Verglichen werden die letzten {0} Tage ohne Krankheit. Das ist ein Zusammenhang und kein Beweis, probiert es einfach aus.	This compares the last {0} days without illness. It is a correlation and not proof, just try it out.
-Version {0}. Alle Daten bleiben auf diesem Handy, außer du teilst oder exportierst sie selbst. Die App ist freie Software unter der GNU GPL ab Version 3. Codes liest die freie Bibliothek ZXing, Lizenz Apache 2.0. Die App ist kein Medizinprodukt und ersetzt keine ärztliche Beratung.	Version {0}. All data stays on this phone unless you share or export it yourself. The app is free software under the GNU GPL version 3 or later. Codes are read by the free library ZXing, Apache 2.0 licence. The app is not a medical device and does not replace medical advice. The translation was made by machine; please tell us about mistakes.
+Version {0}. Alle Daten bleiben auf diesem Handy, außer du teilst oder exportierst sie selbst. Die App ist freie Software unter der GNU GPL ab Version 3. Welche freien Bausteine darin stecken, steht unter „Lizenzen“. Die App ist kein Medizinprodukt und ersetzt keine ärztliche Beratung.	Version {0}. All data stays on this phone unless you share or export it yourself. The app is free software under the GNU GPL version 3 or later. The free components it contains are listed under “Licences”. The app is not a medical device and does not replace medical advice. The translation was made by machine; please tell us about mistakes.
 Versuch eintragen	Record an attempt
 Vertragen	Tolerated
 Verwerfen	Discard
@@ -2034,3 +2034,39 @@ Zehn Seiten	Ten pages
 Zeit für mich	Time for me
 Zu zweit ein Spiel oder ein Gespräch ohne das Wort Windel. Wer es zuerst sagt, holt die Getränke.	A game for two, or a talk without the word nappy. Whoever says it first gets the drinks.
 Zum Beispiel Gitarre spielen	For example playing the guitar
+Alles stimmt, speichern	All correct, save
+Am besten gerade von oben, bei Tageslicht und ohne Schatten. Gedruckte Aufkleber liest die App gut, Handschrift und Stempel oft nicht.	Best straight from above, in daylight and without shadows. The app reads printed stickers well, handwriting and stamps often not.
+Andere Impfung	Other vaccination
+Bei {0} fehlt noch das Datum.	The date is still missing for {0}.
+Bitte mit dem Foto vergleichen	Please compare with the photo
+Bitte wähle, welche Impfung es war.	Please choose which vaccination it was.
+Charge (Ch.-B. oder Lot)	Batch (Ch.-B. or Lot)
+Charge {0}	Batch {0}
+Das Foto wird gelesen. Das kann ein paar Sekunden dauern.	Reading the photo. This can take a few seconds.
+Datum fehlt	Date missing
+Datum wählen	Choose date
+Die Bilder bleiben auf diesem Handy und fehlen in der normalen Sicherung. Im Album lassen sie sich als ZIP sichern.	The pictures stay on this phone and are not part of the normal backup. You can save them as a ZIP in the album.
+FSME (Zecken)	TBE (ticks)
+Foto löschen	Delete photo
+Fotografiere eine Seite, die App schlägt Impfstoff, Charge und Datum vor. Das Lesen passiert nur auf diesem Handy. Der gelbe Ausweis bleibt das gültige Dokument.	Take a photo of a page and the app suggests vaccine, batch and date. The reading happens only on this phone. The paper record remains the valid document.
+Fotografieren und Impfungen mit Charge übernehmen	Take a photo and add vaccinations with batch
+Fotos vom Ausweis	Photos of the record
+Freie Bausteine in dieser App und ihre Bedingungen	Free components in this app and their terms
+Gespeicherte Impfungen	Saved vaccinations
+Grippe	Flu
+HPV	HPV
+Hepatitis A	Hepatitis A
+Impfausweis	Vaccination record
+Impfausweis fotografieren	Photograph vaccination record
+Impfstoff, zum Beispiel laut Aufkleber	Vaccine, for example from the sticker
+Impfung von Hand eintragen	Enter vaccination by hand
+Lizenzen	Licences
+Meningokokken ACWY	Meningococcal ACWY
+Meningokokken B	Meningococcal B
+Nichts sicher erkannt. Trage die Impfungen neben dem Foto ein.	Nothing recognised reliably. Enter the vaccinations next to the photo.
+Noch einmal lesen	Read again
+Nur das Foto speichern	Save only the photo
+Prüfen	Check
+Tippe das Foto an, um es groß zu sehen, und eine Impfung, um sie zu ändern oder zu entfernen.	Tap the photo to enlarge it, and a vaccination to change or remove it.
+Weitere Impfung eintragen	Add another vaccination
+Welche Impfung?	Which vaccination?

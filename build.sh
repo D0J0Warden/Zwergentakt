@@ -5,10 +5,12 @@ set -euo pipefail
 cd "$(dirname "$0")"
 : "${ANDROID_HOME:?}" "${KEYSTORE:?}" "${KEYSTORE_PASS:?}"
 export KEYSTORE_PASS
+# Texterkennung einmal aus dem Quellcode bauen, braucht das Android NDK, CMake und Ninja.
+[ -f app/src/main/jniLibs/x86_64/libocr.so ] || native/build.sh
 ANDROID_JAR=$ANDROID_HOME/platforms/android-36/android.jar
 PATH=$ANDROID_HOME/build-tools/36.0.0:$PATH
 M=app/src/main
-CODE=33 NAME=3.5
+CODE=34 NAME=3.6
 rm -rf build && mkdir -p build/{gen,classes,dex}
 aapt2 compile --dir $M/res -o build/res.zip
 aapt2 link -I "$ANDROID_JAR" --manifest $M/AndroidManifest.xml -A $M/assets --java build/gen \
@@ -17,6 +19,8 @@ aapt2 link -I "$ANDROID_JAR" --manifest $M/AndroidManifest.xml -A $M/assets --ja
 javac --release 8 -Xlint:-options -cp "$ANDROID_JAR:$(ls libs/*.jar)" -d build/classes $(find $M/java build/gen -name '*.java')
 d8 --release --min-api 26 --lib "$ANDROID_JAR" --output build/dex $(find build/classes -name '*.class') libs/*.jar
 (cd build/dex && zip -q ../base.apk classes.dex)
+mkdir -p build/native && cp -r $M/jniLibs build/native/lib
+(cd build/native && zip -qr ../base.apk lib)
 zipalign -f -p 4 build/base.apk build/aligned.apk
 apksigner sign --ks "$KEYSTORE" --ks-pass env:KEYSTORE_PASS --min-sdk-version 26 --out build/Zwergentakt.apk build/aligned.apk
 apksigner verify --min-sdk-version 26 build/Zwergentakt.apk
@@ -26,7 +30,7 @@ apksigner verify --min-sdk-version 26 build/Zwergentakt.apk
 aapt2 link --proto-format -I "$ANDROID_JAR" --manifest $M/AndroidManifest.xml -A $M/assets \
   --min-sdk-version 26 --target-sdk-version 36 --version-code $CODE --version-name $NAME \
   -o build/proto.apk build/res.zip
-mkdir -p build/module && (cd build/module && unzip -q ../proto.apk && mkdir -p manifest dex && mv AndroidManifest.xml manifest/ && cp ../dex/classes.dex dex/ && zip -qr ../module.zip .)
+mkdir -p build/module && (cd build/module && unzip -q ../proto.apk && mkdir -p manifest dex && mv AndroidManifest.xml manifest/ && cp ../dex/classes.dex dex/ && cp -r ../native/lib lib && zip -qr ../module.zip .)
 # Alle Sprachen bleiben im Paket, damit die Sprache in der App umstellbar ist.
 echo '{"optimizations":{"splitsConfig":{"splitDimension":[{"value":"LANGUAGE","negate":true}]}}}' > build/bundle.json
 java -jar "$BUNDLETOOL" build-bundle --modules=build/module.zip --config=build/bundle.json --output=build/Zwergentakt.aab

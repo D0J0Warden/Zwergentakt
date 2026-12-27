@@ -187,6 +187,7 @@ final class MorePage {
         entry("Notfallkarte", "Allergien, Medikamente, Krankenkasse und Kontakte zum Vorzeigen", () -> a.open(MainActivity.EMERGENCY));
         entry("Termine und U-Untersuchungen", "Mit Erinnerung oder Wecker", () -> a.open(MainActivity.CHECKUPS));
         entry("Impfkalender", "Empfehlungen der STIKO zum Abhaken", () -> a.open(MainActivity.VACCINES));
+        entry("Impfausweis", "Fotografieren und Impfungen mit Charge übernehmen", () -> a.open(MainActivity.PASS));
         entry("Zahnkalender", "Welcher Zahn wann kam", () -> a.open(MainActivity.TEETH));
         entry("Wachstumskurven", "Gewicht, Größe und Kopfumfang im Vergleich mit der WHO", () -> a.open(MainActivity.GROWTH));
         entry("Beikost-Liste", "Was probiert wurde und wie es vertragen wurde", () -> a.open(MainActivity.FOODS));
@@ -302,6 +303,7 @@ final class MorePage {
         entry("App-Symbol auf den Startbildschirm", "Falls du die App nur über die Suche findest", this::icon);
         List<Sources.Source> fresh = Sources.news(a);
         entry("Quellen", fresh.isEmpty() ? "Woher Impfkalender und Tipps stammen und ob sie noch aktuell sind" : T.t("Geändert: {0}", fresh.get(0).name), () -> a.open(MainActivity.SOURCES));
+        entry("Lizenzen", "Freie Bausteine in dieser App und ihre Bedingungen", this::licenses);
         entry("Rückmeldung zum Testen", "Freiwillig eine kurze Statistik per Mail senden", () -> FeedbackForm.show(a));
         if (a.account.connected()) entry("YouTube-Konto trennen", "Übernommene Playlists bleiben erhalten", a.account::disconnect);
 
@@ -348,7 +350,7 @@ final class MorePage {
         for (String name : a.store.favorites) if (favorites.containsKey(name)) top.addView(favorites.get(name), Ui.full(a, 6));
         howto = Ui.text(a, favorites.isEmpty() ? T.t("Tippe bei einem Eintrag auf den Stern, auch im Reiter Orga. Dann steht er hier oben.") : "", 14, Ui.DIM);
         top.addView(howto);
-        page.addView(Ui.text(a, T.t("Version {0}. Alle Daten bleiben auf diesem Handy, außer du teilst oder exportierst sie selbst. Die App ist freie Software unter der GNU GPL ab Version 3. Codes liest die freie Bibliothek ZXing, Lizenz Apache 2.0. Die App ist kein Medizinprodukt und ersetzt keine ärztliche Beratung.", a.version()), 14, Ui.DIM), Ui.full(a, 14));
+        page.addView(Ui.text(a, T.t("Version {0}. Alle Daten bleiben auf diesem Handy, außer du teilst oder exportierst sie selbst. Die App ist freie Software unter der GNU GPL ab Version 3. Welche freien Bausteine darin stecken, steht unter „Lizenzen“. Die App ist kein Medizinprodukt und ersetzt keine ärztliche Beratung.", a.version()), 14, Ui.DIM), Ui.full(a, 14));
         filter();
     }
 
@@ -469,6 +471,23 @@ final class MorePage {
                     a.render();
                     a.toast(T.t("Entfernt. Einträge bleiben erhalten. Benutzt jemand die App dort weiter, erscheint das Handy wieder."));
                 }).show();
+    }
+
+    /** Name, Verwendung und Lizenztext der fremden Bestandteile, siehe NOTICE.md. */
+    private static final String[][] PARTS = {{"Zwergentakt", "GPL-3.0.txt"}, {"ZXing", "Apache-2.0.txt"}, {"Tesseract OCR, tessdata_fast", "Apache-2.0.txt"}, {"Leptonica", "BSD-2-Clause-Leptonica.txt"}, {"Nunito", "OFL-1.1-Nunito.txt"}};
+
+    private void licenses() {
+        String[] names = new String[PARTS.length];
+        for (int i = 0; i < names.length; i++) names[i] = PARTS[i][0] + "\n" + PARTS[i][1].replace(".txt", "");
+        new AlertDialog.Builder(a).setTitle(T.t("Lizenzen")).setItems(names, (d, i) -> {
+            String text;
+            try (java.io.InputStream in = a.getAssets().open("licenses/" + PARTS[i][1]); java.util.Scanner s = new java.util.Scanner(in, "UTF-8").useDelimiter("\\A")) {
+                text = s.next();
+            } catch (java.io.IOException e) {
+                return;
+            }
+            new AlertDialog.Builder(a).setTitle(PARTS[i][0]).setMessage(text).setPositiveButton(T.t("Schließen"), null).show();
+        }).setPositiveButton(T.t("Schließen"), null).show();
     }
 
     private void rename(EditText me) {
