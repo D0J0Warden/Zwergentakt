@@ -9,6 +9,7 @@ final class AskCard {
 
     static void draw(MainActivity a, LinearLayout page) {
         Store s = a.store;
+        if (!s.tracks(Track.SLEEP)) return;
         long now = System.currentTimeMillis();
         String topic = !s.asks || now < s.asksOff ? null : Learn.ask(s.things, s.sleeps, s.settings, s.phases, now, a.zone);
         if (topic == null) {

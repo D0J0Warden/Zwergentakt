@@ -41,7 +41,9 @@ final class Labels {
             for (int a = 0; a < q.getWidth(); a++) for (int b = 0; b < q.getHeight(); b++) {
                 if (q.get(a, b)) c.drawRect(x + 6 * MM + a * s, y + 6 * MM + b * s, x + 6 * MM + (a + 1.02f) * s, y + 6 * MM + (b + 1.02f) * s, p);
             }
-            float tx = x + 35 * MM;
+            boolean rtl = T.rtl();
+            float tx = x + (rtl ? 66 : 35) * MM;
+            p.setTextAlign(rtl ? Paint.Align.RIGHT : Paint.Align.LEFT);
             p.setTypeface(Typeface.DEFAULT_BOLD);
             p.setTextSize(10);
             c.drawText(T.t("Muttermilch"), tx, y + 9 * MM, p);
@@ -51,7 +53,7 @@ final class Labels {
             for (int k = 0; k < lines.length; k++) {
                 float ly = y + (17 + k * 7) * MM;
                 c.drawText(lines[k], tx, ly, p);
-                c.drawRect(tx + 13 * MM, ly + 1, x + 66 * MM, ly + 1.5f, p);
+                c.drawRect(x + (rtl ? 35 : 48) * MM, ly + 1, x + (rtl ? 53 : 66) * MM, ly + 1.5f, p);
             }
         }
         doc.finishPage(page);

@@ -107,9 +107,9 @@ final class EmergencyCard {
 
         int inner = W - 2 * EDGE;
         StaticLayout call = layout(T.t(corner), 40, Color.WHITE, true, 300, 1, Layout.Alignment.ALIGN_OPPOSITE);
-        draw(c, call, W - EDGE - 300, (BAND - call.getHeight()) / 2f);
+        draw(c, call, T.rtl() ? EDGE : W - EDGE - 300, (BAND - call.getHeight()) / 2f);
         StaticLayout head = layout(T.t(front ? title : back), 44, Color.WHITE, true, inner - 310, 1, Layout.Alignment.ALIGN_NORMAL);
-        draw(c, head, EDGE, (BAND - head.getHeight()) / 2f);
+        draw(c, head, T.rtl() ? EDGE + 310 : EDGE, (BAND - head.getHeight()) / 2f);
         float y = BAND + 16;
         StaticLayout name = layout(born.isEmpty() ? who : who + ", " + born, front ? 40 : 30, INK, true, inner, front ? 2 : 1, Layout.Alignment.ALIGN_NORMAL);
         draw(c, name, EDGE, y);
@@ -159,8 +159,8 @@ final class EmergencyCard {
         Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
         p.setColor(color);
         c.drawRect(0, 0, PW, 62, p);
-        draw(c, layout(T.t(title), 24, Color.WHITE, true, 300, 1, Layout.Alignment.ALIGN_NORMAL), M, 15);
-        draw(c, layout(T.t(corner), 20, Color.WHITE, true, 180, 1, Layout.Alignment.ALIGN_OPPOSITE), PW - M - 180, 18);
+        draw(c, layout(T.t(title), 24, Color.WHITE, true, 300, 1, Layout.Alignment.ALIGN_NORMAL), T.rtl() ? PW - M - 300 : M, 15);
+        draw(c, layout(T.t(corner), 20, Color.WHITE, true, 180, 1, Layout.Alignment.ALIGN_OPPOSITE), T.rtl() ? M : PW - M - 180, 18);
         float y = 78;
         StaticLayout name = layout(who, 22, INK, true, inner, 2, Layout.Alignment.ALIGN_NORMAL);
         draw(c, name, M, y);
@@ -223,7 +223,7 @@ final class EmergencyCard {
         p.setTypeface(bold ? Ui.STRONG : Ui.BODY);
         p.setTextSize(size);
         p.setColor(color);
-        return StaticLayout.Builder.obtain(s, 0, s.length(), p, width).setAlignment(side).setIncludePad(false).setMaxLines(most).setEllipsize(TextUtils.TruncateAt.END).build();
+        return StaticLayout.Builder.obtain(s, 0, s.length(), p, width).setAlignment(side).setTextDirection(Ui.direction()).setIncludePad(false).setMaxLines(most).setEllipsize(TextUtils.TruncateAt.END).build();
     }
 
     private static void draw(Canvas c, StaticLayout l, float x, float y) {

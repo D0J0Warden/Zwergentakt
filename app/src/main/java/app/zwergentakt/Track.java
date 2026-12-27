@@ -1,0 +1,84 @@
+package app.zwergentakt;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.List;
+
+/**
+ * Was eine Familie festhalten möchte. Ohne Auswahl ist alles dabei.
+ * Die Namen der Punkte sind dieselben wie in Menus.
+ */
+final class Track {
+    static final String SLEEP = "sleep", DRINK = "drink", FOOD = "food", DIAPER = "diaper", HEALTH = "health", GROWTH = "growth", SCHOOL = "school";
+    static final String[] KEYS = {SLEEP, DRINK, FOOD, DIAPER, HEALTH, GROWTH, SCHOOL};
+    static final String[] EMOJI = {"😴", "🍼", "🥣", "🧷", "💊", "📏", "🎒"};
+    static final String[] NAMES = {"Schlaf", "Trinken", "Essen", "Windeln", "Medikamente und Krankheit", "Wachstum und Entwicklung", "Schule und Aufgaben"};
+    static final String[] TEXTS = {"Eingeschlafen, aufgewacht und wann es wieder müde wird", "Flasche, Stillen und Abpumpen", "Mahlzeiten und was vertragen wird", "Windeln und Töpfchen",
+            "Medikamente, Temperatur und Krankheiten", "Gewicht, Größe, Zähne und erste Male", "Hausaufgaben, Stundenplan, Sterne, Taschengeld und Medienzeit"};
+
+    /** Welche Punkte zu einem Bereich gehören. Was hier fehlt, bleibt immer sichtbar. */
+    static final String[][] ITEMS = {
+            {"Stimmung", "Ablauf", "Nachtdienst", "Zeitumstellung und Reise"},
+            {"Flasche", "Stillen", "Trinken", "Abpumpen"},
+            {"Essen", "Beikost", "Beikost-Liste"},
+            {"Windel", "Windel nass", "Windel voll", "Töpfchen"},
+            {"Krankheit", "Medikament", "Temperatur"},
+            {"Gewicht", "Größe", "Kopfumfang", "Wachstumskurven", "Zahn", "Zahnkalender", "Meilenstein", "Wörter und Sprüche"},
+            {"Stundenplan", "Hausaufgaben und Arbeiten", "Aufgaben und Sterne", "Taschengeld", "Medienzeit"}};
+
+    /** Kommt bei einer Auswahl von selbst als Knopf dazu, wenn die Empfehlung zum Alter ihn nicht hat. */
+    private static final String[][] BUTTONS = {{}, {"Flasche"}, {"Essen", "Beikost"}, {}, {"Medikament", "Krankheit"}, {"Gewicht", "Größe"}, {}};
+
+    private Track() {}
+
+    /** Bereiche, die in diesem Alter etwas zu bieten haben. Ohne Geburtstag alle. */
+    static List<String> areas(double months) {
+        List<String> out = new ArrayList<>();
+        for (int i = 0; i < KEYS.length; i++) {
+            boolean any = months < 0;
+            for (String name : ITEMS[i]) any |= Life.fits(name, months);
+            // Einschlafen und Aufwachen gibt es in jedem Alter.
+            if (any || i == 0) out.add(KEYS[i]);
+        }
+        return out;
+    }
+
+    /** Die Auswahl, soweit sie zum Alter passt. Leer heißt alles, auch wenn sie nur aus Unpassendem bestünde. */
+    static List<String> chosen(Collection<String> all, double months) {
+        List<String> out = areas(months);
+        out.retainAll(all);
+        return out;
+    }
+
+    static boolean on(String area, Collection<String> all, double months) {
+        List<String> chosen = chosen(all, months);
+        return chosen.isEmpty() || chosen.contains(area);
+    }
+
+    /** Ob ein Punkt zur Auswahl gehört. */
+    static boolean has(String name, Collection<String> all, double months) {
+        for (int i = 0; i < KEYS.length; i++) if (Arrays.asList(ITEMS[i]).contains(name)) return on(KEYS[i], all, months);
+        return true;
+    }
+
+    /** Ergänzt die Knöpfe der gewählten Bereiche, vor „Mehr eintragen“ oder am Ende. */
+    static List<String> fill(List<String> items, String[] known, Collection<String> all, double months) {
+        List<String> chosen = chosen(all, months), more = new ArrayList<>();
+        for (int i = 0; i < KEYS.length; i++) {
+            if (chosen.contains(KEYS[i])) for (String name : BUTTONS[i]) if (Arrays.asList(known).contains(name) && !items.contains(name)) more.add(name);
+        }
+        if (more.isEmpty()) return items;
+        int at = items.indexOf("Mehr eintragen");
+        List<String> out = new ArrayList<>(items);
+        out.addAll(at < 0 ? out.size() : at, more);
+        return out;
+    }
+
+    static List<String> names(List<String> keys) {
+        List<String> out = new ArrayList<>();
+        for (String k : keys) out.add(NAMES[Arrays.asList(KEYS).indexOf(k)]);
+        return Collections.unmodifiableList(out);
+    }
+}

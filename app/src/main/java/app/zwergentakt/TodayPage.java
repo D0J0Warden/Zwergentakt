@@ -200,8 +200,9 @@ final class TodayPage {
         // Was sofort zählt, steht unabhängig von den Sternen hier.
         String stuck = Sync.blocked(a);
         if (!stuck.isEmpty()) a.card(T.t("Gemeinsames Profil: Abgleich steht"), stuck, a::family);
+        if (StartPage.supportOpen(a)) a.card(T.t("Nur eine Unterstützung"), T.t("Alle Werte sind nur Richtwerte, nehmt sie nicht zu ernst. Tippe, um mehr zu lesen."), () -> StartPage.support(a));
         a.running();
-        if (!store.sleeps.isEmpty()) total(page, f, now);
+        if (store.tracks(Track.SLEEP) && !store.sleeps.isEmpty()) total(page, f, now);
 
         List<Entry> entries = entries(page, f, now);
         int before = entries.size();
@@ -288,6 +289,11 @@ final class TodayPage {
         return new Entry(name, text, button, type, () -> a.logged(Quick.plain(a.store, type)), null);
     }
 
+    /** Öffnet das Formular zum Eintragen. */
+    private Entry event(String name, String text, int type) {
+        return new Entry(name, text, name, -1, () -> a.diary.edit(type, null), null);
+    }
+
     private List<Entry> entries(LinearLayout page, SleepMath.Forecast f, long now) {
         Store store = a.store;
         ZoneId z = ZoneId.systemDefault();
@@ -316,6 +322,10 @@ final class TodayPage {
             l.add(new Entry("Windel voll", "", "Windel voll", Event.DIAPER, () -> a.logged(Quick.diaper(store, true)), null));
             l.add(new Entry("Essen", "Was es gab und wie es vertragen wurde", "Essen", Event.FOOD, () -> a.diary.edit(Event.FOOD, null), null));
         }
+        l.add(event("Medikament", "Was, wie viel und wann", Event.MEDICINE));
+        l.add(event("Krankheit", "Symptome, höchste Temperatur und was geholfen hat", Event.SICK));
+        l.add(event("Gewicht", "Mit Kurve im Vergleich zur WHO", Event.WEIGHT));
+        l.add(event("Größe", "Mit Kurve im Vergleich zur WHO", Event.HEIGHT));
         l.add(new Entry("Mehr eintragen", "Krankheit, Brei, Medikament und alles andere", "Mehr eintragen", -1, () -> a.diary.menu(), null));
         l.add(new Entry("Weinen", "Was bisher geholfen hat", "Baby weint", -1, () -> a.open(MainActivity.CALM), null));
         l.add(new Entry("Notiz", "Sprachnotiz aufnehmen", "Sprachnotiz", -1, a::speak, null));
@@ -363,7 +373,7 @@ final class TodayPage {
         }));
         l.add(new Entry("Abendritual", Ritual.state(a), null, -1, () -> a.open(MainActivity.RITUAL), () -> {
             // Nur am Abend, sonst wäre es im Weg.
-            if (!f.plan.isEmpty() && f.plan.get(0).night && f.plan.get(0).from - now < 2 * 60 * SleepMath.MIN) a.card(T.t("Abendritual"), Ritual.state(a), () -> a.open(MainActivity.RITUAL));
+            if (store.tracks(Track.SLEEP) && !f.plan.isEmpty() && f.plan.get(0).night && f.plan.get(0).from - now < 2 * 60 * SleepMath.MIN) a.card(T.t("Abendritual"), Ritual.state(a), () -> a.open(MainActivity.RITUAL));
         }));
         l.add(new Entry("Trinken", drink, null, -1, () -> a.open(MainActivity.DIARY), () -> {
             if (fed.last != 0) a.card(T.t("Trinken"), drink, () -> a.open(MainActivity.DIARY));
@@ -406,7 +416,8 @@ final class TodayPage {
         List<Runnable> actions = new ArrayList<>();
         Event sick = store.sickNow();
         if (sick != null) hint(texts, actions, T.t("Krank, {0}. Tag", sick.days(now, z)), T.t("{0}Tippe, um etwas zu ergänzen oder wenn es wieder gut ist.", sick.detail().isEmpty() ? "" : sick.detail() + ". "), () -> a.diary.edit(Event.SICK, sick));
-        if (f.wakeBy > 0 && f.wakeAt + f.wakeSpread > f.wakeBy - 15 * SleepMath.MIN) {
+        boolean sleep = store.tracks(Track.SLEEP);
+        if (sleep && f.wakeBy > 0 && f.wakeAt + f.wakeSpread > f.wakeBy - 15 * SleepMath.MIN) {
             hint(texts, actions, T.t("Gewünschte Schlafenszeit {0}", Ui.clockOf(store.settings.bed)), T.t("Dafür wäre Aufwachen bis {0} Uhr günstig. Das ist kein Muss: Schläft dein Baby länger, wird es abends einfach später müde.", Ui.clock(f.wakeBy)), () -> a.open(MainActivity.SETTINGS));
         }
         if (StartPage.backupOpen(a, store)) {
@@ -434,9 +445,9 @@ final class TodayPage {
         hint(texts, actions, T.t("Impfungen"), a.care.vaccineDue(), () -> a.open(MainActivity.VACCINES));
         hint(texts, actions, T.t("Muttermilch"), a.stock.milkDue(), () -> a.stock.show(1));
         hint(texts, actions, T.t("Einkaufen"), a.stock.shopping(), () -> a.stock.show(2));
-        hint(texts, actions, T.t("Bettzeit verschieben"), a.care.shiftToday(), () -> a.open(MainActivity.SHIFT));
+        hint(texts, actions, T.t("Bettzeit verschieben"), sleep ? a.care.shiftToday() : null, () -> a.open(MainActivity.SHIFT));
         int fewer = Insights.fewerNaps(store.sleeps, store.settings, now, z);
-        if (fewer >= 0) hint(texts, actions, T.t("Weniger Schläfchen?"), T.t("Dein Baby kommt an manchen Tagen schon mit {0} aus, an anderen noch nicht. Das passt zum Alter. Lass es wechseln, wie es kommt, und zieh an kurzen Tagen die Bettzeit etwas vor.", fewer == 0 ? T.t("keinem Schläfchen") : fewer == 1 ? T.t("einem Schläfchen") : T.t("{0} Schläfchen", fewer)), () -> a.open(3));
+        if (sleep && fewer >= 0) hint(texts, actions, T.t("Weniger Schläfchen?"), T.t("Dein Baby kommt an manchen Tagen schon mit {0} aus, an anderen noch nicht. Das passt zum Alter. Lass es wechseln, wie es kommt, und zieh an kurzen Tagen die Bettzeit etwas vor.", fewer == 0 ? T.t("keinem Schläfchen") : fewer == 1 ? T.t("einem Schläfchen") : T.t("{0} Schläfchen", fewer)), () -> a.open(3));
         if (texts.size() < 2 || hints) {
             for (int i = 0; i < texts.size(); i++) a.card(texts.get(i)[0], texts.get(i)[1], actions.get(i));
             return;

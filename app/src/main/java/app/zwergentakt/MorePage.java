@@ -106,6 +106,8 @@ final class MorePage {
     private final List<String> hidden = new ArrayList<>();
     /** Selbst ausgeblendet. */
     private final List<String> off = new ArrayList<>();
+    /** Gehört zu einem Bereich, der nicht festgehalten wird. */
+    private final List<String> skipped = new ArrayList<>();
     private final java.util.Set<String> open = new java.util.HashSet<>();
     private EditText search;
     private TextView starred, howto, none;
@@ -149,7 +151,7 @@ final class MorePage {
         boolean on = a.store.favorites.contains(name);
         Group g = groups.get(groups.size() - 1);
         if (g.kind == OPEN && !on && !a.inOrga(name)) {
-            (a.store.hidden.contains(name) ? off : hidden).add(name);
+            (!a.tracked(name) ? skipped : a.store.hidden.contains(name) ? off : hidden).add(name);
             return;
         }
         LinearLayout row = Ui.starred(a, name, text, on, () -> {
@@ -247,6 +249,10 @@ final class MorePage {
         for (Group g : groups) if (g.names.isEmpty()) g.title.setVisibility(View.GONE);
         page.addView(Ui.button(a, T.t("Menüs anpassen"), false, v -> a.open(MainActivity.MENUS)), Ui.full(a, 20));
         if (!off.isEmpty()) page.addView(Ui.text(a, T.t("Selbst ausgeblendet: {0}", String.join(", ", T.all(off.toArray(new String[0])))), 14, Ui.DIM), Ui.full(a, 12));
+        if (!skipped.isEmpty()) {
+            page.addView(Ui.text(a, T.t("Haltet ihr gerade nicht fest: {0}", String.join(", ", T.all(skipped.toArray(new String[0])))), 14, Ui.DIM), Ui.full(a, 12));
+            page.addView(Ui.button(a, T.t("Was möchtet ihr festhalten?"), false, v -> a.open(MainActivity.TRACK)), Ui.full(a, 8));
+        }
         if (hidden.isEmpty() && !a.store.allAges) return;
         page.addView(Ui.text(a, hidden.isEmpty() ? T.t("Du siehst alles, unabhängig vom Alter.") : T.t("Passt gerade nicht zum Alter: {0}", String.join(", ", T.all(hidden.toArray(new String[0])))), 14, Ui.DIM), Ui.full(a, 20));
         page.addView(Ui.button(a, hidden.isEmpty() ? T.t("Nur Passendes anzeigen") : T.t("Alles anzeigen"), false, v -> {
@@ -262,6 +268,7 @@ final class MorePage {
         lines.clear();
         hidden.clear();
         off.clear();
+        skipped.clear();
     }
 
     void draw(LinearLayout page) {
@@ -363,6 +370,7 @@ final class MorePage {
 
         // Steht ohne Überschrift immer sichtbar da.
         new Group(page, "", SHOWN);
+        entry("Nur eine Unterstützung", "Warum die Werte nur Richtwerte sind", () -> StartPage.support(a));
         entry("Wieso kostet die App nichts?", "Die Geschichte hinter Zwergentakt", () -> a.open(MainActivity.WHY));
 
         orga(page, HIDDEN);
@@ -705,7 +713,7 @@ final class MorePage {
         page.addView(Ui.button(a, T.t("Wecker stellen"), false, v -> setAlarm()), Ui.full(a, 8));
         for (Alarm x : Reminders.own(a)) {
             LinearLayout row = Ui.row(a);
-            row.setPadding(Ui.dp(a, 14), Ui.dp(a, 4), Ui.dp(a, 4), Ui.dp(a, 4));
+            row.setPaddingRelative(Ui.dp(a, 14), Ui.dp(a, 4), Ui.dp(a, 4), Ui.dp(a, 4));
             row.setBackground(Ui.box(a, Ui.SURFACE, Ui.ROUND));
             row.addView(Ui.text(a, T.t("{0} um {1} Uhr", x.title, Ui.clock(x.at)), 16, Ui.TEXT), Ui.share(a, 0));
             TextView delete = Ui.button(a, T.t("Löschen"), false, v -> {

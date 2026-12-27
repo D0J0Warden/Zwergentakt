@@ -29,6 +29,8 @@ final class MenuPage {
             a.life.hint(page, store.autoMenu ? T.t("Empfehlung für: {0}. Wird dein Kind älter, ändert sich die Auswahl von selbst.", T.t(Menus.STAGES[a.stage()]))
                     : T.t("Die Seiten bleiben so, wie du sie einrichtest. Was nicht mehr zum Alter passt, verschwindet, außer du hast es selbst hinzugefügt."));
         } else a.life.hint(page, T.t("Mit dem Geburtstag passt die App die Menüs auf Wunsch von selbst an das Alter an."));
+        page.addView(Ui.button(a, T.t("Was möchtet ihr festhalten?"), false, v -> a.open(MainActivity.TRACK)), Ui.full(a, 10));
+        if (!Track.chosen(store.track, store.months()).isEmpty()) a.life.hint(page, TrackPage.state(store));
         page.addView(Ui.button(a, T.t("Empfehlung für ein Alter übernehmen"), false, v -> recommend()), Ui.full(a, 10));
 
         page.addView(Ui.choice(a, new String[] {T.t("Heute"), T.t("Tagebuch"), T.t("Orga")}, part, i -> {
@@ -82,7 +84,7 @@ final class MenuPage {
             save();
         });
         List<String> more = new ArrayList<>();
-        for (String name : known) if (!items.contains(name) && !idle(name)) more.add(name);
+        for (String name : known) if (!items.contains(name) && !idle(name) && a.tracked(name)) more.add(name);
         if (!more.isEmpty()) page.addView(Ui.button(a, T.t("Hinzufügen"), true, v -> add(more)), Ui.full(a, 14));
     }
 
@@ -109,6 +111,7 @@ final class MenuPage {
     private void orga(LinearLayout page) {
         a.life.hint(page, T.t("Tippe an, was du sehen möchtest. Ausgeblendetes findet die Suche unter „Mehr“ weiterhin."));
         for (String name : Menus.ORGA) {
+            if (!a.tracked(name)) continue;
             boolean on = a.inOrga(name);
             a.life.tick(page, T.t(name), Life.fits(name, a.store.months()) || a.store.months() < 0 ? "" : T.t("Eher für ein anderes Alter"), on, () -> {
                 Store s = a.store;

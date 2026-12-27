@@ -55,6 +55,12 @@ public class ScanActivity extends Activity implements TextureView.SurfaceTexture
     private boolean started, opening, light, found;
 
     @Override
+    protected void attachBaseContext(android.content.Context base) {
+        super.attachBaseContext(base);
+        Ui.enlarge(this, base);
+    }
+
+    @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);

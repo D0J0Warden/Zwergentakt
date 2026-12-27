@@ -90,6 +90,8 @@ final class Store {
     final List<String> shown = new ArrayList<>(), hidden = new ArrayList<>();
     /** Zeigt auch, was nicht zum Alter passt. */
     boolean allAges;
+    /** Was festgehalten wird, Schlüssel aus Track. Leer heißt alles. */
+    final List<String> track = new ArrayList<>();
     /** Wer nachts dran ist. */
     final Duty duty = new Duty();
     /** Laufenden Schlaf auf dem Sperrbildschirm zeigen. */
@@ -171,6 +173,7 @@ final class Store {
         for (String f : device.getString("shown", "").split("\n")) if (!f.isEmpty()) shown.add(f);
         for (String f : device.getString("hidden", "").split("\n")) if (!f.isEmpty()) hidden.add(f);
         allAges = device.getBoolean("allAges", false);
+        for (String f : device.getString("track", "").split("\n")) if (!f.isEmpty()) track.add(f);
         sleepNote = device.getBoolean("sleepNote", false);
         phases = device.getBoolean("phases", true);
         deepNote = device.getBoolean("deepNote", false);
@@ -769,7 +772,7 @@ final class Store {
             throw new IllegalStateException(e);
         }
         // Beim ersten Kind ist das dieselbe Datei; der gleiche Schlüssel kommt nie doppelt vor.
-        device.edit().putInt("timer", timerMinutes).putInt("volume", volume).putBoolean("loop", loop).putBoolean("youTubeApp", youTubeApp).putBoolean("tubeMusic", tubeMusic).putBoolean("soundAgain", soundAgain).putString("home", String.join("\n", home)).putString("nightFields", String.join("\n", night)).putBoolean("simple", simple).putBoolean("autoMenu", autoMenu).putString("diary", String.join("\n", diary)).putString("shown", String.join("\n", shown)).putString("hidden", String.join("\n", hidden)).putBoolean("allAges", allAges).putBoolean("sleepNote", sleepNote).putBoolean("phases", phases).putBoolean("deepNote", deepNote).putBoolean("asks", asks).putLong("asksOff", asksOff).putBoolean("moodAsks", moodAsks).putLong("moodOff", moodOff).putString("favorites", String.join("\n", favorites)).putInt("lastSound", lastSound)
+        device.edit().putInt("timer", timerMinutes).putInt("volume", volume).putBoolean("loop", loop).putBoolean("youTubeApp", youTubeApp).putBoolean("tubeMusic", tubeMusic).putBoolean("soundAgain", soundAgain).putString("home", String.join("\n", home)).putString("nightFields", String.join("\n", night)).putBoolean("simple", simple).putBoolean("autoMenu", autoMenu).putString("diary", String.join("\n", diary)).putString("shown", String.join("\n", shown)).putString("hidden", String.join("\n", hidden)).putBoolean("allAges", allAges).putString("track", String.join("\n", track)).putBoolean("sleepNote", sleepNote).putBoolean("phases", phases).putBoolean("deepNote", deepNote).putBoolean("asks", asks).putLong("asksOff", asksOff).putBoolean("moodAsks", moodAsks).putLong("moodOff", moodOff).putString("favorites", String.join("\n", favorites)).putInt("lastSound", lastSound)
                 .putString("videos", v).putString("tags", t).putString("me", me).apply();
         SharedPreferences.Editor e = prefs.edit()
                 .putString("name", name).putInt("bed", settings.bed).putBoolean("wish", settings.wish).putInt("night", settings.night).putInt("morning", settings.morning)
@@ -804,12 +807,12 @@ final class Store {
 
     /** Was gerade auf „Heute“ steht. */
     List<String> today() {
-        return autoMenu && hasBirthDay ? Menus.today(Menus.stage(months())) : home;
+        return autoMenu && hasBirthDay ? Track.fill(Menus.today(Menus.stage(months())), Menus.TODAY, track, months()) : home;
     }
 
     /** Welche Knöpfe gerade im Tagebuch stehen. */
     List<String> diary() {
-        return autoMenu && hasBirthDay ? Menus.diary(Menus.stage(months())) : diary;
+        return autoMenu && hasBirthDay ? Track.fill(Menus.diary(Menus.stage(months())), Menus.DIARY, track, months()) : diary;
     }
 
     /** Ab jetzt gilt die eigene Auswahl. Sie beginnt mit dem, was gerade zu sehen ist. */
@@ -822,6 +825,25 @@ final class Store {
             diary.addAll(d);
         }
         autoMenu = false;
+    }
+
+    /** Ob ein Bereich aus Track festgehalten wird. */
+    boolean tracks(String area) {
+        return Track.on(area, track, months());
+    }
+
+    /** Ergänzt nach einer neuen Auswahl die passenden Knöpfe, falls die Menüs selbst eingerichtet sind. */
+    void fill() {
+        if (autoMenu && hasBirthDay) return;
+        List<String> t = Track.fill(home, Menus.TODAY, track, months()), d = Track.fill(diary, Menus.DIARY, track, months());
+        if (t != home) {
+            home.clear();
+            home.addAll(t);
+        }
+        if (d != diary) {
+            diary.clear();
+            diary.addAll(d);
+        }
     }
 
     /** Nimmt einen Punkt in eine Auswahl auf, auch wenn er nicht zum Alter passt. */

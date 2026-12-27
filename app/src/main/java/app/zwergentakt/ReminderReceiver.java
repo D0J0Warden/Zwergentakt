@@ -33,7 +33,7 @@ public class ReminderReceiver extends BroadcastReceiver {
             c.getSystemService(NotificationManager.class).cancel(ID + FIRST * store.id);
             return;
         }
-        if (store.remind == 0 || !store.hasBirthDay) return;
+        if (store.remind == 0 || !store.hasBirthDay || !store.tracks(Track.SLEEP)) return;
         SleepMath.Forecast f = store.forecast();
         if (f.plan.isEmpty()) return;
         long at = f.plan.get(0).from - store.remind * SleepMath.MIN;
@@ -50,7 +50,7 @@ public class ReminderReceiver extends BroadcastReceiver {
         PendingIntent pi = PendingIntent.getBroadcast(c, FIRST * store.id + 1, new Intent(c, ReminderReceiver.class).setAction(SOUND).putExtra("child", store.id),
                 PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
         am.cancel(pi);
-        if (!store.soundAgain || !store.asleep() || !store.hasBirthDay || Build.VERSION.SDK_INT >= 31 && !am.canScheduleExactAlarms()) return;
+        if (!store.soundAgain || !store.tracks(Track.SLEEP) || !store.asleep() || !store.hasBirthDay || Build.VERSION.SDK_INT >= 31 && !am.canScheduleExactAlarms()) return;
         SleepMath.Forecast f = store.forecast();
         long at = f.wakeAt - f.wakeSpread - 5 * SleepMath.MIN;
         if (at > System.currentTimeMillis()) am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pi);
@@ -96,7 +96,7 @@ public class ReminderReceiver extends BroadcastReceiver {
             return;
         }
         SleepMath.Forecast f = store.forecast();
-        if (store.asleep() || f.plan.isEmpty() || WorkMode.quiet(c) > 0) return;
+        if (store.asleep() || !store.tracks(Track.SLEEP) || f.plan.isEmpty() || WorkMode.quiet(c) > 0) return;
         SleepMath.Step s = f.plan.get(0);
         NotificationManager nm = c.getSystemService(NotificationManager.class);
         nm.createNotificationChannel(new NotificationChannel(

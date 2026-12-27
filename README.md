@@ -1,10 +1,10 @@
-# Zwergentakt - Die App von Klein bis Groß
+# Zwergentakt
 
 Achtung!
 Ich suche zur Veröffentlichung auf dem Google Playstore noch Testkandidaten, hierfür benötige ich die Mailadressen der Testnutzer
-Mail an d0j0warden@gmail.com oder
-
+Mail an d0j0warden@gmail.com
 Genehmigungspflichtige Gruppe für Geschlossene Testphasen:
+
 https://chat.whatsapp.com/GXPrXggXb9W5YngWKW9gzG?s=cl&p=a&iam=2
 
 Android-App für den Babyalltag ab Android 8, ohne Werbung der App selbst. Paketname `app.zwergentakt`. Bis Version 1.20 hieß sie Schlummerzeit und hatte einen anderen Paketnamen. Der Umzug geht über „Sicherung speichern“ in der alten und „Sicherung einlesen“ in der neuen App, Fotos und Sprachnotizen über ihre eigene Datei. NFC-Sticker müssen neu beschrieben werden.
@@ -64,6 +64,7 @@ Die Bilder zeigen erfundene Einträge. Weitere liegen in [playstore/bilder](play
 - **Errechneter Termin**: bei mehr als drei Wochen zu früh geborenen Kindern zählt für Schlaf, Tipps und Fieber bis zum zweiten Geburtstag das korrigierte Alter ([AAP](https://www.healthychildren.org/English/ages-stages/baby/preemie/Pages/Corrected-Age-For-Preemies.aspx)).
 - **Nur ein Tipp**: Mahlzeiten und Windeln trägt ein Tipp ohne weitere Angaben ein, langes Drücken öffnet die Angaben. Das ist der Standard bei neuen Installationen und in den Einstellungen umstellbar.
 - **Heute nach Wunsch**: Unter Bogen und Schlafknopf steht nur, was einen Stern hat. In den Reitern Orga und Mehr stehen Favoriten ebenso oben.
+- **Was festgehalten wird** (`Track`, `TrackPage`): sieben Bereiche von Schlaf bis Schule zum Antippen, in den Einstellungen und im Guide. Ohne Auswahl ist alles dabei. Gilt nur auf dem eigenen Handy.
 - **Menüs anpassen** (`Menus`, `MenuPage`): Heute, Tagebuch und Orga nach Alter empfohlen (Baby, Kleinkind, Kindergartenkind, Schulkind) oder selbst gewählt und geordnet. Die Altersgrenzen einzelner Punkte stehen in `Life.AGES`, beides sind eigene Annahmen.
 - **Gewünschte Schlafenszeit**: freiwillig. Gerechnet wird mit der Wachzeit, der Wunsch verschiebt das Ergebnis höchstens um 20 Minuten.
 - **Timer für YouTube, YouTube Music, Spotify und Amazon Music**: startet den Timer, öffnet die App und pausiert die Musik danach. Geht auch für andere Musik-Apps.
@@ -80,7 +81,7 @@ Die Bilder zeigen erfundene Einträge. Weitere liegen in [playstore/bilder](play
 - **Nachtdienst**: abwechselnd oder nach Wochentag, einzelne Nächte tauschbar, Teil des gemeinsamen Profils.
 - **Leicht- und Tiefschlaf**: Schätzung nach Alter und Schlafdauer (`Phases`), keine Messung, in den Einstellungen abschaltbar. Zykluslänge und Anteile: Louis u. a. 1997 (https://pubmed.ncbi.nlm.nih.gov/9381053/), unter 3 Monaten Grigg-Damberger 2016 (https://pmc.ncbi.nlm.nih.gov/articles/PMC4773630), ab 2 Jahren Lopp u. a. 2017 (https://pmc.ncbi.nlm.nih.gov/articles/PMC5584621). Der Beginn des Tiefschlafs im Zyklus ist eine eigene Annahme.
 - **Schlaf über Mitternacht**: Ein Tag endet mit der Nacht, nicht um 0 Uhr (`Stats.today`). Zeiten über Mitternacht stehen mit Datum.
-- **Sprachen** (`T`, `App`, `assets/lang`): Deutsch, Englisch, Französisch, Spanisch, Polnisch und Tschechisch, umstellbar in den Einstellungen. Der deutsche Text im Quelltext ist der Schlüssel. Gespeichert wird immer Deutsch, damit sich Handys mit verschiedenen Sprachen ein Profil teilen können. Die Übersetzungen sind maschinell entstanden und nicht von Muttersprachlern geprüft.
+- **Sprachen** (`T`, `App`, `assets/lang`): Deutsch, Englisch, Französisch, Spanisch, Italienisch, Polnisch, Tschechisch, Niederländisch, Portugiesisch, Türkisch, Ukrainisch, Russisch und Arabisch (von rechts nach links), umstellbar in den Einstellungen. Der deutsche Text im Quelltext ist der Schlüssel. Gespeichert wird immer Deutsch, damit sich Handys mit verschiedenen Sprachen ein Profil teilen können. Die Übersetzungen sind maschinell entstanden und nicht von Muttersprachlern geprüft.
 - **Verschlüsselung** (`Vault`, `Keys`, `VaultForm`): Sicherungen und gemeinsame Dateien sind verschlüsselt (AES-256-GCM, zufälliger Schlüssel je Datei). Ihn öffnen „Schlösser“ in der Datei: Passwort (PBKDF2, 600.000 Runden) mit Wiederherstellungscode für den Fall, dass es vergessen wird, Einladungscode oder, ohne beides, ein offenes Schloss, das jede Zwergentakt-App kennt. Lesbare Dateien von früher lassen sich weiter einlesen. Gemeinsame Dateien von früher werden erst nach einem Tipp auf „Verschlüsseln“ umgestellt, weil dann alle Handys Version 3.2 brauchen.
 - **Notfallkarte teilen** (`EmergencyCard`): als PDF mit Karten zum Ausschneiden, als Bild im Scheckkartenformat oder als Nachricht.
 - **Wieso kostet die App nichts?** (`StartPage.why`): die Geschichte hinter der App, unter Mehr.

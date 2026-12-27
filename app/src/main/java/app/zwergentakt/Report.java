@@ -57,7 +57,9 @@ final class Report {
         paint.setTypeface(Typeface.create(Typeface.DEFAULT, bold ? Typeface.BOLD : Typeface.NORMAL));
         paint.setTextSize(size);
         paint.setColor(color);
-        c.drawText(t, x, at, paint);
+        // Von rechts nach links steht die ganze Seite gespiegelt.
+        paint.setTextAlign(T.rtl() ? Paint.Align.RIGHT : Paint.Align.LEFT);
+        c.drawText(t, T.rtl() ? W - x : x, at, paint);
     }
 
     private void title(String t) {

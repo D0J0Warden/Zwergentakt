@@ -1550,7 +1550,6 @@ geboren am {0}	data urodzenia: {0}
 Übermorgen	Pojutrze
 Alles andere	Wszystko inne
 Alles liegt nur auf diesem Handy. Eine Sicherung schützt eure Einträge, zum Beispiel wenn die App gelöscht wird.	Wszystko jest tylko na tym telefonie. Kopia zapasowa chroni wasze wpisy, na przykład gdy aplikacja zostanie usunięta.
-Darunter trägst du mit einem Tipp Mahlzeiten, Windeln und mehr ein.	Poniżej jednym dotknięciem zapiszesz posiłki, pieluszki i inne rzeczy.
 Deine Daten werden gesichert	Twoje dane mają kopię zapasową
 Der andere Elternteil nutzt die App schon	Drugi rodzic już używa aplikacji
 Diese Einführung findest du jederzeit unter Mehr, Hilfe und Tipps.	To wprowadzenie znajdziesz zawsze w Więcej, Pomoc i porady.
@@ -2378,3 +2377,36 @@ Was auf Heute, im Tagebuch und im Reiter Orga steht, mit Empfehlungen vom Baby b
 Was auf Heute, im Tagebuch und im Reiter Orga steht. Gilt nur auf diesem Handy. Einträge gehen dabei nie verloren.	Co widać na stronie Dziś, w dzienniku i w zakładce Orga. Dotyczy tylko tego telefonu. Wpisy nigdy nie giną.
 {0} (eher für ein anderes Alter)	{0} (raczej dla innego wieku)
 Übernommen. Du kannst alles weiter anpassen.	Gotowe. Nadal możesz wszystko zmienić.
+Was möchtet ihr festhalten?	Co chcecie zapisywać?
+Was ihr festhaltet	Co zapisujecie
+Tippe an, was ihr eintragen möchtet. Alles andere verschwindet aus Heute, Tagebuch, Orga und Statistik. Das gilt nur auf diesem Handy, Einträge gehen nie verloren.	Dotknij tego, co chcecie wpisywać. Wszystko inne zniknie ze strony Dziś, z dziennika, z zakładki Orga i ze statystyk. Dotyczy tylko tego telefonu, wpisy nigdy nie giną.
+Tippe an, was ihr eintragen möchtet. Den Rest blendet die App aus. In den Einstellungen könnt ihr das jederzeit ändern.	Dotknij tego, co chcecie wpisywać. Resztę aplikacja ukryje. W ustawieniach możecie to zmienić w każdej chwili.
+Tippe an, was ihr eintragen möchtet. Ohne Auswahl bleibt alles sichtbar.	Dotknij tego, co chcecie wpisywać. Bez wyboru wszystko pozostaje widoczne.
+Nicht jede Familie möchte alles eintragen. Wählt nur, was euch wichtig ist, zum Beispiel Schlaf oder Medikamente. Das lässt sich jederzeit ändern.	Nie każda rodzina chce wpisywać wszystko. Wybierzcie tylko to, co dla was ważne, na przykład sen albo leki. Można to zmienić w każdej chwili.
+Ohne Auswahl ist alles dabei.	Bez wyboru widać wszystko.
+Festgehalten wird: {0}	Zapisujecie: {0}
+Alles festhalten	Zapisuj wszystko
+Haltet ihr gerade nicht fest: {0}	Teraz nie zapisujecie: {0}
+Zum Beispiel nur Schlaf, oder nur Essen und Medikamente.	Na przykład tylko sen albo tylko jedzenie i leki.
+Der laufende Schlaf läuft weiter. Beenden kannst du ihn im Tagebuch.	Trwający sen biegnie dalej. Możesz go zakończyć w dzienniku.
+Medikamente und Krankheit	Leki i choroba
+Wachstum und Entwicklung	Wzrost i rozwój
+Schule und Aufgaben	Szkoła i zadania
+Eingeschlafen, aufgewacht und wann es wieder müde wird	Zaśnięcie, pobudka i kiedy znów przyjdzie zmęczenie
+Flasche, Stillen und Abpumpen	Butelka, karmienie piersią i odciąganie
+Mahlzeiten und was vertragen wird	Posiłki i co dziecko dobrze znosi
+Windeln und Töpfchen	Pieluszki i nocnik
+Medikamente, Temperatur und Krankheiten	Leki, temperatura i choroby
+Gewicht, Größe, Zähne und erste Male	Waga, wzrost, zęby i pierwsze razy
+Hausaufgaben, Stundenplan, Sterne, Taschengeld und Medienzeit	Prace domowe, plan lekcji, gwiazdki, kieszonkowe i czas przed ekranem
+Was, wie viel und wann	Co, ile i kiedy
+Symptome, höchste Temperatur und was geholfen hat	Objawy, najwyższa temperatura i co pomogło
+Mit Kurve im Vergleich zur WHO	Z krzywą w porównaniu z WHO
+Medikamente der letzten {0} Tage	Leki z ostatnich {0} dni
+Hier erscheint eine Auswertung, sobald ihr Mahlzeiten, Windeln oder Medikamente eintragt.	Podsumowanie pojawi się tutaj, gdy wpiszecie posiłki, pieluszki lub leki.
+Auf der Seite Heute trägst du mit einem Tipp ein, was ihr festhalten möchtet.	Na stronie Dziś jednym dotknięciem wpiszesz to, co chcecie zapisywać.
+Nur eine Unterstützung	Tylko wsparcie
+Alle Zeiten, Werte und Vergleiche in der App sind Schätzungen und Richtwerte. Nehmt sie nicht zu ernst: Jedes Kind ist anders, und kein Tag muss nach Plan laufen.\n\nIhr kennt euer Kind am besten. Die App ersetzt keinen Rat aus der Arztpraxis oder von der Hebamme. Macht euch etwas Sorgen, fragt dort nach, auch wenn die Werte gut aussehen.	Wszystkie godziny, wartości i porównania w aplikacji to szacunki i wartości orientacyjne. Nie bierzcie ich zbyt poważnie: każde dziecko jest inne i żaden dzień nie musi iść zgodnie z planem.\n\nWy znacie swoje dziecko najlepiej. Aplikacja nie zastępuje porady lekarza ani położnej. Jeśli coś was niepokoi, zapytajcie tam, nawet gdy wartości wyglądają dobrze.
+Alle Werte sind nur Richtwerte, nehmt sie nicht zu ernst. Tippe, um mehr zu lesen.	Wszystkie wartości są tylko orientacyjne, nie bierzcie ich zbyt poważnie. Dotknij, aby przeczytać więcej.
+Nur Richtwerte. Jedes Kind ist anders, nehmt die Zahlen nicht zu ernst.	Tylko wartości orientacyjne. Każde dziecko jest inne, nie bierzcie liczb zbyt poważnie.
+Warum die Werte nur Richtwerte sind	Dlaczego wartości są tylko orientacyjne

@@ -11,8 +11,8 @@ import java.util.Map;
  * damit sich Handys mit verschiedenen Sprachen ein Profil teilen können.
  */
 final class T {
-    static final String[] CODES = {"de", "en", "fr", "es", "pl", "cs"}, NAMES = {"Deutsch", "English", "Français", "Español", "Polski", "Čeština"};
-    /** Trennt in der Übersetzung die Formen für 1, 2 bis 4 und mehr; bestimmend ist die erste Zahl im Text. */
+    static final String[] CODES = {"de", "en", "fr", "es", "it", "pl", "cs", "nl", "pt", "tr", "uk", "ru", "ar"}, NAMES = {"Deutsch", "English", "Français", "Español", "Italiano", "Polski", "Čeština", "Nederlands", "Português", "Türkçe", "Українська", "Русский", "العربية"};
+    /** Trennt in der Übersetzung die Formen je nach Anzahl, siehe pick; bestimmend ist die erste Zahl im Text. */
     private static final String FORMS = "¦";
     private static final String[] PREFIXES = {"Impfung: ", "Geholfen hat: ", "Nicht geholfen hat: "};
     private static Map<String, String> words = new HashMap<>();
@@ -27,12 +27,23 @@ final class T {
             int tab = line.indexOf('\t');
             if (tab > 0) m.put(line.substring(0, tab).replace("\\n", "\n"), line.substring(tab + 1).replace("\\n", "\n"));
         }
+        // „Mehr“ heißt auf Niederländisch „Meer“, und „Meer“ wäre selbst wieder ein deutsches Stichwort.
+        // Ein unsichtbares Zeichen am Ende (U+2060) verhindert, dass so ein Wort ein zweites Mal übersetzt wird.
+        for (Map.Entry<String, String> e : m.entrySet()) {
+            String again = m.get(e.getValue());
+            if (again != null && !again.equals(e.getValue())) e.setValue(e.getValue() + "\u2060");
+        }
         words = m;
         lang = code;
     }
 
     static Locale locale() {
-        return lang.equals("de") ? Locale.GERMANY : lang.equals("en") ? Locale.UK : new Locale(lang);
+        return lang.equals("de") ? Locale.GERMANY : lang.equals("en") ? Locale.UK : Locale.forLanguageTag(lang.equals("ar") ? "ar-u-nu-latn" : lang);
+    }
+
+    /** Wird von rechts nach links geschrieben. */
+    static boolean rtl() {
+        return lang.equals("ar");
     }
 
     static DateTimeFormatter date(String pattern) {
@@ -40,7 +51,24 @@ final class T {
     }
 
     static String t(String s) {
-        if (s == null || words.isEmpty()) return s;
+        return s == null || words.isEmpty() ? s : marks(word(s));
+    }
+
+    /**
+     * Zwischen arabischem Text dreht Android Zahlengruppen um, aus „116 117“ würde „117 116“.
+     * Ein unsichtbares Zeichen davor und danach (U+200E) hält Rufnummern, Bereiche, Vorzeichen, Grad und Paragrafen zusammen.
+     */
+    static String marks(String s) {
+        return rtl() ? GROUPS.matcher(DONE.matcher(s).replaceAll("")).replaceAll("\u200E$0\u200E") : s;
+    }
+
+    /** Schon gesetzte Zeichen, damit eingesetzte Texte sie nicht doppelt bekommen. */
+    private static final java.util.regex.Pattern DONE = java.util.regex.Pattern.compile("\\u200E(?=[+(\\d§-])|(?<=\\w)\\u200E");
+
+    private static final java.util.regex.Pattern GROUPS = java.util.regex.Pattern.compile(
+            "(?<![\\d%])(?:[+(]*\\d+(?:[ ()/-]+\\d+)+|[+-]\\d+(?:[.,]\\d+)*(?: ?°C)?|\\d+(?:[.,]\\d+)* ?°C|§+ ?\\d+ [A-Z]\\w+)");
+
+    private static String word(String s) {
         String w = words.get(s);
         if (w != null) return w;
         for (String p : PREFIXES) if (s.startsWith(p)) {
@@ -65,7 +93,7 @@ final class T {
                 i = end;
             }
         }
-        return b.toString();
+        return marks(b.toString());
     }
 
     private static String form(String[] forms, Object[] args) {
@@ -74,11 +102,25 @@ final class T {
             if (!s.matches("-?\\d+([.,]\\d+)?")) continue;
             boolean whole = s.matches("-?\\d+");
             long n = whole ? Math.abs(Long.parseLong(s)) : 0;
-            int i = !whole ? (forms.length > 2 ? 1 : lang.equals("fr") && s.matches("[01][.,].*") ? 0 : 1) : n == 1 || n == 0 && lang.equals("fr") ? 0
-                    : forms.length < 3 ? 1 : lang.equals("pl") ? n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 1 : 2 : n >= 2 && n <= 4 ? 1 : 2;
+            int i = whole ? pick(n) : forms.length > 2 ? lang.equals("ar") ? 3 : 1 : lang.equals("fr") && s.matches("[01][.,].*") ? 0 : 1;
             return forms[Math.min(i, forms.length - 1)];
         }
         return forms[forms.length - 1];
+    }
+
+    /** Welche Form zur ganzen Zahl gehört. Gibt es weniger Formen, gilt die letzte. */
+    private static int pick(long n) {
+        long ten = n % 10, hundred = n % 100;
+        boolean few = ten >= 2 && ten <= 4 && (hundred < 12 || hundred > 14);
+        switch (lang) {
+            case "fr": return n <= 1 ? 0 : 1;
+            case "pl": return n == 1 ? 0 : few ? 1 : 2;
+            case "cs": return n == 1 ? 0 : n >= 2 && n <= 4 ? 1 : 2;
+            case "uk": case "ru": return ten == 1 && hundred != 11 ? 0 : few ? 1 : 2;
+            // Einzahl, Zweizahl, 3 bis 10, alles Übrige
+            case "ar": return n == 1 ? 0 : n == 2 ? 1 : hundred >= 3 && hundred <= 10 ? 2 : 3;
+            default: return n == 1 ? 0 : 1;
+        }
     }
 
     static String[] all(String[] s) {

@@ -1,0 +1,68 @@
+package app.zwergentakt;
+
+import android.widget.LinearLayout;
+import android.widget.TextView;
+
+import java.util.Arrays;
+import java.util.List;
+
+/** Auswahl, was festgehalten wird. In den Einstellungen und im Guide dieselbe Liste. */
+final class TrackPage {
+    private final MainActivity a;
+
+    TrackPage(MainActivity a) {
+        this.a = a;
+    }
+
+    void draw(LinearLayout page) {
+        page.addView(Ui.button(a, T.t("Zurück"), false, v -> a.back()));
+        a.life.head(page, "Was möchtet ihr festhalten?", hint());
+        rows(page);
+    }
+
+    static String hint() {
+        return T.t("Tippe an, was ihr eintragen möchtet. Alles andere verschwindet aus Heute, Tagebuch, Orga und Statistik. Das gilt nur auf diesem Handy, Einträge gehen nie verloren.");
+    }
+
+    /** Die gewählten Bereiche in einem Satz. */
+    static String state(Store s) {
+        List<String> on = Track.chosen(s.track, s.months());
+        return on.isEmpty() ? T.t("Ohne Auswahl ist alles dabei.") : T.t("Festgehalten wird: {0}", String.join(", ", T.all(Track.names(on).toArray(new String[0]))));
+    }
+
+    void rows(LinearLayout page) {
+        Store s = a.store;
+        List<String> on = Track.chosen(s.track, s.months());
+        page.addView(Ui.text(a, state(s), 15, Ui.ACCENT), Ui.full(a, 14));
+        for (String key : Track.areas(s.months())) {
+            int i = Arrays.asList(Track.KEYS).indexOf(key);
+            boolean set = on.contains(key);
+            LinearLayout row = Ui.row(a), text = Ui.column(a);
+            row.setPadding(Ui.dp(a, 16), Ui.dp(a, 13), Ui.dp(a, 16), Ui.dp(a, 13));
+            row.setBackground(Ui.box(a, set ? Ui.RAISED : Ui.SURFACE, Ui.ROUND));
+            row.addView(Ui.text(a, Track.EMOJI[i], 26, Ui.TEXT), new LinearLayout.LayoutParams(Ui.dp(a, 48), LinearLayout.LayoutParams.WRAP_CONTENT));
+            text.addView(Ui.text(a, T.t(Track.NAMES[i]), 17, Ui.TEXT));
+            text.addView(Ui.text(a, T.t(Track.TEXTS[i]), 14, Ui.DIM));
+            row.addView(text, Ui.share(a, 0));
+            TextView mark = Ui.text(a, set ? "✓" : "○", 22, set ? Ui.ACCENT : Ui.DIM);
+            mark.setPaddingRelative(Ui.dp(a, 10), 0, 0, 0);
+            row.addView(mark);
+            row.setContentDescription(T.t(Track.NAMES[i]) + ", " + (set ? T.t("An") : T.t("Aus")));
+            row.setOnClickListener(v -> toggle(key));
+            page.addView(row, Ui.full(a, 8));
+        }
+        if (!on.isEmpty()) page.addView(Ui.button(a, T.t("Alles festhalten"), false, v -> {
+            a.store.track.clear();
+            a.changed();
+        }), Ui.full(a, 14));
+    }
+
+    private void toggle(String key) {
+        Store s = a.store;
+        boolean sleep = s.tracks(Track.SLEEP);
+        if (!s.track.remove(key)) s.track.add(key);
+        s.fill();
+        if (sleep && !s.tracks(Track.SLEEP) && s.asleep()) a.toast(T.t("Der laufende Schlaf läuft weiter. Beenden kannst du ihn im Tagebuch."));
+        a.changed();
+    }
+}

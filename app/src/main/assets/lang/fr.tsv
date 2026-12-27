@@ -1550,7 +1550,6 @@ geboren am {0}	date de naissance : {0}
 Übermorgen	Après-demain
 Alles andere	Tout le reste
 Alles liegt nur auf diesem Handy. Eine Sicherung schützt eure Einträge, zum Beispiel wenn die App gelöscht wird.	Tout est uniquement sur ce téléphone. Une sauvegarde protège vos saisies, par exemple si l’application est supprimée.
-Darunter trägst du mit einem Tipp Mahlzeiten, Windeln und mehr ein.	Juste en dessous, tu notes d’un geste les repas, les couches et plus encore.
 Deine Daten werden gesichert	Tes données sont sauvegardées
 Der andere Elternteil nutzt die App schon	L’autre parent utilise déjà l’application
 Diese Einführung findest du jederzeit unter Mehr, Hilfe und Tipps.	Tu retrouves cette introduction à tout moment sous Plus, Aide et conseils.
@@ -2378,3 +2377,36 @@ Was auf Heute, im Tagebuch und im Reiter Orga steht, mit Empfehlungen vom Baby b
 Was auf Heute, im Tagebuch und im Reiter Orga steht. Gilt nur auf diesem Handy. Einträge gehen dabei nie verloren.	Ce qui s’affiche sur Aujourd’hui, dans le journal et dans l’onglet Orga. Valable seulement sur ce téléphone. Aucune entrée n’est perdue.
 {0} (eher für ein anderes Alter)	{0} (plutôt pour un autre âge)
 Übernommen. Du kannst alles weiter anpassen.	C’est fait. Tu peux encore tout modifier.
+Was möchtet ihr festhalten?	Que voulez-vous suivre ?
+Was ihr festhaltet	Ce que vous suivez
+Tippe an, was ihr eintragen möchtet. Alles andere verschwindet aus Heute, Tagebuch, Orga und Statistik. Das gilt nur auf diesem Handy, Einträge gehen nie verloren.	Touche ce que vous voulez noter. Tout le reste disparaît d’Aujourd’hui, du journal, d’Orga et des statistiques. Valable seulement sur ce téléphone, aucune entrée n’est perdue.
+Tippe an, was ihr eintragen möchtet. Den Rest blendet die App aus. In den Einstellungen könnt ihr das jederzeit ändern.	Touche ce que vous voulez noter. L’application masque le reste. Vous pouvez changer cela à tout moment dans les réglages.
+Tippe an, was ihr eintragen möchtet. Ohne Auswahl bleibt alles sichtbar.	Touche ce que vous voulez noter. Sans sélection, tout reste visible.
+Nicht jede Familie möchte alles eintragen. Wählt nur, was euch wichtig ist, zum Beispiel Schlaf oder Medikamente. Das lässt sich jederzeit ändern.	Toutes les familles ne veulent pas tout noter. Choisissez seulement ce qui compte pour vous, par exemple le sommeil ou les médicaments. Cela se change à tout moment.
+Ohne Auswahl ist alles dabei.	Sans sélection, tout est inclus.
+Festgehalten wird: {0}	Vous suivez : {0}
+Alles festhalten	Tout suivre
+Haltet ihr gerade nicht fest: {0}	Non suivi en ce moment : {0}
+Zum Beispiel nur Schlaf, oder nur Essen und Medikamente.	Par exemple seulement le sommeil, ou seulement les repas et les médicaments.
+Der laufende Schlaf läuft weiter. Beenden kannst du ihn im Tagebuch.	Le sommeil en cours continue. Tu peux le terminer dans le journal.
+Medikamente und Krankheit	Médicaments et maladie
+Wachstum und Entwicklung	Croissance et développement
+Schule und Aufgaben	École et tâches
+Eingeschlafen, aufgewacht und wann es wieder müde wird	Endormi, réveillé et quand la fatigue reviendra
+Flasche, Stillen und Abpumpen	Biberon, allaitement et tire-lait
+Mahlzeiten und was vertragen wird	Repas et ce qui est bien toléré
+Windeln und Töpfchen	Couches et petit pot
+Medikamente, Temperatur und Krankheiten	Médicaments, température et maladies
+Gewicht, Größe, Zähne und erste Male	Poids, taille, dents et premières fois
+Hausaufgaben, Stundenplan, Sterne, Taschengeld und Medienzeit	Devoirs, emploi du temps, étoiles, argent de poche et temps d’écran
+Was, wie viel und wann	Quoi, combien et quand
+Symptome, höchste Temperatur und was geholfen hat	Symptômes, température la plus élevée et ce qui a aidé
+Mit Kurve im Vergleich zur WHO	Avec une courbe comparée à l’OMS
+Medikamente der letzten {0} Tage	Médicaments des {0} derniers jours
+Hier erscheint eine Auswertung, sobald ihr Mahlzeiten, Windeln oder Medikamente eintragt.	Un bilan apparaît ici dès que vous notez des repas, des couches ou des médicaments.
+Auf der Seite Heute trägst du mit einem Tipp ein, was ihr festhalten möchtet.	Sur la page Aujourd’hui, tu notes d’un geste ce que vous voulez suivre.
+Nur eine Unterstützung	Une simple aide
+Alle Zeiten, Werte und Vergleiche in der App sind Schätzungen und Richtwerte. Nehmt sie nicht zu ernst: Jedes Kind ist anders, und kein Tag muss nach Plan laufen.\n\nIhr kennt euer Kind am besten. Die App ersetzt keinen Rat aus der Arztpraxis oder von der Hebamme. Macht euch etwas Sorgen, fragt dort nach, auch wenn die Werte gut aussehen.	Toutes les heures, valeurs et comparaisons de l’application sont des estimations et des repères. Ne les prenez pas trop au sérieux : chaque enfant est différent, et aucune journée ne doit suivre un plan.\n\nVous connaissez votre enfant mieux que personne. L’application ne remplace pas l’avis d’un médecin ou d’une sage-femme. Si quelque chose vous inquiète, demandez-leur, même si les valeurs semblent bonnes.
+Alle Werte sind nur Richtwerte, nehmt sie nicht zu ernst. Tippe, um mehr zu lesen.	Toutes les valeurs sont de simples repères, ne les prenez pas trop au sérieux. Touche pour en lire plus.
+Nur Richtwerte. Jedes Kind ist anders, nehmt die Zahlen nicht zu ernst.	De simples repères. Chaque enfant est différent, ne prenez pas les chiffres trop au sérieux.
+Warum die Werte nur Richtwerte sind	Pourquoi les valeurs sont de simples repères

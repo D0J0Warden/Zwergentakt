@@ -12,6 +12,11 @@ import java.util.Locale;
 
 final class StatsPage {
     private static final DateTimeFormatter SHORT = T.date("EE d.M.");
+    /** Steht auch bei den Wachstumskurven. */
+    static String support() {
+        return T.t("Nur Richtwerte. Jedes Kind ist anders, nehmt die Zahlen nicht zu ernst.");
+    }
+
     private final MainActivity a;
     private int range = 7, picked = -1;
 
@@ -24,9 +29,7 @@ final class StatsPage {
         SleepMath.Settings s = a.store.settings;
         LocalDate today = Stats.dayOf(now, s, a.zone);
         List<Stats.Day> days = Stats.days(a.store.sleeps, s, now, a.zone, today, range);
-        Stats.Average avg = Stats.average(days, a.zone);
-        Stats.Average before = Stats.average(Stats.days(a.store.sleeps, s, now, a.zone, today.minusDays(range), range), a.zone);
-        if (picked < 0 || picked >= range) picked = range - 1;
+        boolean sleep = a.store.tracks(Track.SLEEP);
 
         page.addView(Ui.head(a, T.t("Statistik"), 26));
         LinearLayout row = Ui.row(a);
@@ -40,7 +43,19 @@ final class StatsPage {
             row.addView(b, Ui.share(a, r == 7 ? 0 : 8));
         }
         page.addView(row, Ui.full(a, 14));
+        page.addView(Ui.text(a, support(), 14, Ui.DIM), Ui.full(a, 10));
 
+        if (sleep) sleep(page, days, today, now, s);
+        boolean any = care(page, now, s);
+        if (sleep) more(page, days, today, now, s);
+        else if (!any) page.addView(Ui.text(a, T.t("Hier erscheint eine Auswertung, sobald ihr Mahlzeiten, Windeln oder Medikamente eintragt."), 15, Ui.DIM), Ui.full(a, 20));
+        if (a.store.months() >= 0 && a.store.months() < 60 && !sleep && a.tracked("Gewicht")) page.addView(Ui.button(a, T.t("Wachstumskurven"), false, v -> a.open(MainActivity.GROWTH)), Ui.full(a, 16));
+    }
+
+    private void sleep(LinearLayout page, List<Stats.Day> days, LocalDate today, long now, SleepMath.Settings s) {
+        Stats.Average avg = Stats.average(days, a.zone);
+        Stats.Average before = Stats.average(Stats.days(a.store.sleeps, s, now, a.zone, today.minusDays(range), range), a.zone);
+        if (picked < 0 || picked >= range) picked = range - 1;
         int[] need = SleepMath.dailySleep(SleepMath.age(s, now, a.zone));
         if (!a.store.sleeps.isEmpty()) {
             long total = SleepMath.lastDay(a.store.sleeps, now);
@@ -95,10 +110,13 @@ final class StatsPage {
             }
             page.addView(Ui.text(a, T.t("{0}, heute zählt noch nicht mit. Wachzeiten sind mittlere Werte der letzten {1} Tage.", avg.days == 1 ? T.t("Aus 1 Tag mit eingetragener Nacht") : T.t("Aus {0} Tagen mit eingetragener Nacht", avg.days), SleepMath.DAYS_USED), 14, Ui.DIM), Ui.full(a, 10));
         }
+    }
 
+    /** Trinken, Windeln und Medikamente. false: dazu gibt es nichts. */
+    private boolean care(LinearLayout page, long now, SleepMath.Settings s) {
         java.util.Map<LocalDate, Double> ml = Feeding.ml(a.store.events, a.zone);
         double sum = 0;
-        int bottles = 0, meals = 0, mealDays = 0, diapers = 0, diaperDays = 0;
+        int bottles = 0, meals = 0, mealDays = 0, diapers = 0, diaperDays = 0, foods = 0, foodDays = 0;
         for (int i = 1; i <= range; i++) {
             LocalDate d = LocalDate.now(a.zone).minusDays(i);
             long start = d.atStartOfDay(a.zone).toInstant().toEpochMilli(), end = d.plusDays(1).atStartOfDay(a.zone).toInstant().toEpochMilli() - 1;
@@ -106,6 +124,10 @@ final class StatsPage {
                 sum += ml.get(d);
                 bottles++;
             }
+            int eaten = 0;
+            for (Event e : a.store.events) if (e.type == Event.FOOD && e.at >= start && e.at <= end) eaten++;
+            foods += eaten;
+            if (eaten > 0) foodDays++;
             int n = Feeding.meals(a.store.events, start, end).size(), w = 0;
             for (Event e : a.store.events) if (e.type == Event.DIAPER && e.at >= start && e.at <= end) w++;
             meals += n;
@@ -113,15 +135,34 @@ final class StatsPage {
             if (n > 0) mealDays++;
             if (w > 0) diaperDays++;
         }
-        if (mealDays + diaperDays > 0) {
-            page.addView(Ui.title(a, T.t("Trinken und Windeln am Tag")));
+        // Was nicht festgehalten wird, steht auch hier nicht.
+        boolean drink = a.tracked("Flasche");
+        if (!drink) mealDays = bottles = 0;
+        if (!a.tracked("Essen")) foodDays = 0;
+        if (!a.tracked("Windel")) diaperDays = 0;
+        if (mealDays + diaperDays + foodDays > 0) {
+            page.addView(Ui.title(a, drink && a.tracked("Windel") ? T.t("Trinken und Windeln am Tag") : T.t("Im Durchschnitt")));
             if (mealDays > 0) value(page, T.t("Mahlzeiten"), number(meals / (double) mealDays));
             if (bottles > 0) value(page, T.t("Aus der Flasche"), T.t("{0} ml", Math.round(sum / bottles)));
             Feeding f = Feeding.of(a.store.events, s, now, a.zone);
-            if (f.gap > 0) value(page, T.t("Üblicher Abstand"), Ui.span(f.gap));
+            if (drink && f.gap > 0) value(page, T.t("Üblicher Abstand"), Ui.span(f.gap));
+            if (foodDays > 0) value(page, T.t("Essen"), number(foods / (double) foodDays));
             if (diaperDays > 0) value(page, T.t("Windeln"), number(diapers / (double) diaperDays));
         }
 
+        java.util.Map<String, Integer> given = new java.util.TreeMap<>();
+        long from = LocalDate.now(a.zone).minusDays(range - 1).atStartOfDay(a.zone).toInstant().toEpochMilli();
+        for (Event e : a.store.events) if (e.type == Event.MEDICINE && e.at >= from && !e.text.isEmpty()) given.merge(e.text, 1, Integer::sum);
+        if (!a.tracked("Medikament")) given.clear();
+        if (!given.isEmpty()) {
+            page.addView(Ui.title(a, T.t("Medikamente der letzten {0} Tage", range)));
+            for (java.util.Map.Entry<String, Integer> g : given.entrySet()) value(page, g.getKey(), T.t("{0} Mal", g.getValue()));
+        }
+        return mealDays + diaperDays + foodDays > 0 || !given.isEmpty();
+    }
+
+    /** Stimmung, Zusammenhänge und die einzelnen Tage. */
+    private void more(LinearLayout page, List<Stats.Day> days, LocalDate today, long now, SleepMath.Settings s) {
         page.addView(Ui.title(a, T.t("Stimmung nach dem Schlaf")));
         long from = today.minusDays(range - 1).atStartOfDay(a.zone).toInstant().toEpochMilli();
         boolean any = false;
@@ -221,7 +262,7 @@ final class StatsPage {
         p.setMarginEnd(Ui.dp(a, 6));
         row.addView(dot, p);
         TextView t = Ui.text(a, name, 13, Ui.DIM);
-        t.setPadding(0, 0, Ui.dp(a, 16), 0);
+        t.setPaddingRelative(0, 0, Ui.dp(a, 16), 0);
         row.addView(t);
     }
 
