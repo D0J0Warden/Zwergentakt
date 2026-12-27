@@ -1,6 +1,15 @@
 # Zwergentakt bei Google Play
 
-Stand: 26. Dezember 2026. Google ändert die Formulare gelegentlich, im Zweifel gilt der Text in der Play Console.
+Stand: 27. Dezember 2026. Google ändert die Formulare gelegentlich, im Zweifel gilt der Text in der Play Console.
+
+## Zwei Fassungen
+
+Google nimmt medizinische Apps nur von [Organisationskonten](https://support.google.com/googleplay/android-developer/answer/10788890) an und hat 3.12 deshalb am 27. Dezember 2026 abgelehnt. Seit 3.13 gibt es darum zwei Fassungen mit gleicher Versionsnummer und gleichen Datendateien:
+
+- **GitHub** (`Zwergentakt.apk`): vollständig wie bisher.
+- **Google Play** (`Zwergentakt.aab`): ohne Krankheit, Medikamente, Temperatur, Impfkalender, Impfausweis, U-Untersuchungen, Hebamme, Bericht für die Praxis, Infos zu Krankheit und Unfall und ohne die Gesundheitsangaben der Notfallkarte. „Die ersten Wochen“ zeigt nur Ämter und Anträge. Vorhandene Einträge bleiben gespeichert, auch in Sicherung und gemeinsamem Profil.
+
+Was fehlt, steht in `Edition.java`. In der Play Console nur die `.aab` hochladen, nie eine APK von GitHub.
 
 ## Reihenfolge
 
@@ -25,14 +34,14 @@ Stand: 26. Dezember 2026. Google ändert die Formulare gelegentlich, im Zweifel 
 | Zielgruppe | Ab 18 Jahren. Die App richtet sich an Eltern, nicht an Kinder. |
 | Einstufung | Fragebogen „Dienstprogramme“: keine Gewalt, keine Inhalte von Nutzern, kein Kauf |
 | Kategorie | Eltern (Parenting). Nicht „Medizin“. |
-| Gesundheits-Apps | Ankreuzen, was zutrifft: Schlafverwaltung sowie Tagebuch zu Krankheit und Medikamenten. Kein Medizinprodukt, keine Diagnose, keine Dosisberechnung. „Infos zu Krankheit und Unfall“ ist eine allgemeine Informationssammlung, die keine Einträge auswertet. |
-| Finanzen, Nachrichten, Behörden | Nein. Die App gibt Empfehlungen von STIKO und G-BA mit Quellenlink wieder und steht in keiner Verbindung zu Behörden. |
+| Gesundheits-Apps | „Schlafanalyse“, „Ernährungs- und Gewichtskontrolle“ (Mahlzeiten, Gewicht, Wachstumskurven) und „Stressmanagement, Entspannung“ (Zeit für mich). Unter „Medizin“ und „Forschung am Menschen“ nichts. Das gilt nur für die Fassung ab 3.13, bei 3.12 und älter wäre es falsch. |
+| Finanzen, Nachrichten, Behörden | Nein. Taschengeld ist nur eine Liste. Die App verlinkt öffentliche Quellen und steht in keiner Verbindung zu Behörden. |
 | Datensicherheit | Der Entwickler erhebt und teilt nichts. Einträge bleiben auf dem Handy. Dateien und Mails gehen nur auf Wunsch des Nutzers hinaus. |
 
 ## Begründung der Berechtigungen (englisch, zum Einfügen)
 
 **USE_EXACT_ALARM**
-> Parents set alarms and appointment reminders in the app (doctor's appointments, medicine, waking from long naps). They must ring at the exact time the user chose, like in an alarm clock or calendar app.
+> Parents set alarms and appointment reminders in the app (appointments, to-dos, waking from long naps). They must ring at the exact time the user chose, like in an alarm clock or calendar app.
 
 **USE_FULL_SCREEN_INTENT**
 > Used only for alarms set by the user. The alarm screen appears over the lock screen so it can be turned off or snoozed.
@@ -41,9 +50,9 @@ Stand: 26. Dezember 2026. Google ändert die Formulare gelegentlich, im Zweifel 
 
 ## Offene Risiken
 
-- Google entscheidet selbst, ob eine App als „Medical“ gilt. Dafür verlangt es ein [Organisationskonto](https://support.google.com/googleplay/android-developer/answer/10788890). Die App ist deshalb als Tagebuch mit Informationssammlung gebaut und beschrieben. Eine Zusage gibt es dafür nicht.
+- Google entscheidet selbst, ob eine App als „Medical“ gilt. Die Fassung ohne medizinische Teile soll das vermeiden, eine Zusage gibt es dafür nicht.
 - `USE_EXACT_ALARM` erlaubt Google nur Apps, bei denen Wecker oder Kalender zum Kern gehören. Lehnt Google das ab, muss die App auf `SCHEDULE_EXACT_ALARM` umgestellt werden. Dann erlaubt jeder Nutzer den genauen Wecker einmal selbst.
-- Impfkalender, Tipps und alle Übersetzungen sollte vor einer öffentlichen Freigabe eine Fachkraft und je Sprache eine Muttersprachlerin oder ein Muttersprachler lesen.
+- Tipps und alle Übersetzungen sollte vor einer öffentlichen Freigabe eine Fachkraft und je Sprache eine Muttersprachlerin oder ein Muttersprachler lesen.
 - Ob in Deutschland ein Impressum nötig ist, hängt davon ab, ob die App geschäftsmäßig angeboten wird. Das bitte vorher klären.
 
 ## Bilder

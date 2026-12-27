@@ -112,7 +112,7 @@ final class DiaryPage {
     private void feed(LinearLayout page) {
         List<Object> list = new ArrayList<>();
         if (!onlyNotes) list.addAll(a.store.sleeps);
-        for (Event e : a.store.events) {
+        for (Event e : Edition.visible(a.store.events)) {
             if (!onlyNotes || e.type != Event.BOTTLE && e.type != Event.NURSING && e.type != Event.DIAPER && e.type != Event.FOOD) list.add(e);
         }
         list.sort((x, y) -> Long.compare(at(y), at(x)));

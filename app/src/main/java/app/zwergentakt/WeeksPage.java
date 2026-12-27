@@ -41,22 +41,24 @@ final class WeeksPage {
         int day = Weeks.day(born, today);
         if (day <= 84) page.addView(Ui.head(a, T.t("Tag {0}, Woche {1}", day, (day + 6) / 7), 20), Ui.full(a, 12));
 
-        page.addView(Ui.title(a, T.t("Hilfe holen")));
-        for (Weeks.Fact f : Weeks.ALARMS) if (day <= f.to) fact(page, f);
-        LinearLayout calls = Ui.row(a);
-        calls.addView(Ui.button(a, "112", false, v -> a.more.dial("112")), Ui.share(a, 0));
-        calls.addView(Ui.button(a, "116 117", false, v -> a.more.dial("116117")), Ui.share(a, 8));
-        page.addView(calls, Ui.full(a, 8));
-        page.addView(Ui.button(a, T.t("Infos zu Krankheit und Unfall"), false, v -> a.open(MainActivity.WHERE)), Ui.full(a, 8));
-        page.addView(Ui.button(a, T.t("Hebamme"), false, v -> a.open(MainActivity.MIDWIFE)), Ui.full(a, 8));
+        if (Edition.medical) {
+            page.addView(Ui.title(a, T.t("Hilfe holen")));
+            for (Weeks.Fact f : Weeks.ALARMS) if (day <= f.to) fact(page, f);
+            LinearLayout calls = Ui.row(a);
+            calls.addView(Ui.button(a, "112", false, v -> a.more.dial("112")), Ui.share(a, 0));
+            calls.addView(Ui.button(a, "116 117", false, v -> a.more.dial("116117")), Ui.share(a, 8));
+            page.addView(calls, Ui.full(a, 8));
+            page.addView(Ui.button(a, T.t("Infos zu Krankheit und Unfall"), false, v -> a.open(MainActivity.WHERE)), Ui.full(a, 8));
+            page.addView(Ui.button(a, T.t("Hebamme"), false, v -> a.open(MainActivity.MIDWIFE)), Ui.full(a, 8));
 
-        page.addView(Ui.title(a, T.t("Was jetzt normal ist")));
-        for (Weeks.Fact f : Weeks.FACTS) if (day >= f.from && day <= f.to) fact(page, f);
+            page.addView(Ui.title(a, T.t("Was jetzt normal ist")));
+            for (Weeks.Fact f : Weeks.FACTS) if (day >= f.from && day <= f.to) fact(page, f);
+        }
 
         page.addView(Ui.title(a, T.t("Zu erledigen")));
         a.life.hint(page, T.t("Gilt für Deutschland. Antippen hakt ab, über die drei Punkte stellst du eine Erinnerung."));
         List<Weeks.Task> done = new ArrayList<>();
-        for (Weeks.Task t : Weeks.TASKS) {
+        for (Weeks.Task t : Weeks.tasks()) {
             if (Weeks.done(a.store.things, t)) done.add(t);
             else task(page, t, born, today, false);
         }

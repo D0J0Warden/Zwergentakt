@@ -1,6 +1,9 @@
 package app.zwergentakt;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 
 /** Tipps aus öffentlichen Quellen, eigene Zusammenfassung, und die Termine der U-Untersuchungen. */
 final class Guide {
@@ -26,7 +29,7 @@ final class Guide {
             FEVER = "https://www.kindergesundheit-info.de/fileadmin/user_upload/kindergesundheit-info.de/Infografiken/Infografiken_als_PDF/Fieber-bei-Kindern_BIOEG_kindergesundheit-info.pdf";
 
     static final String SHAKE = "Niemals schütteln";
-    static final Tip[] TIPS = {
+    private static final Tip[] EVERY = {
             new Tip(0, 12, "Auf dem Rücken schlafen", "Lege dein Baby zum Schlafen immer auf den Rücken, auch tagsüber. Das ist der wichtigste Schutz vor dem plötzlichen Kindstod. Wach darf es unter Aufsicht gern auf dem Bauch liegen.", LGL, SAFE),
             new Tip(0, 12, "Eigenes Bett im Elternzimmer", "Im ersten Jahr schläft dein Baby am sichersten im eigenen Bett bei euch im Zimmer, auf einer festen Matratze. Schlaft nicht zusammen auf dem Sofa.", LGL, SAFE),
             new Tip(0, 12, "Schlafsack statt Decke", "Ein passender Schlafsack ist sicherer als eine Decke. Kissen, Nestchen und dicke Decken gehören nicht ins Bett.", LGL, SAFE),
@@ -44,6 +47,13 @@ final class Guide {
             new Tip(3, 72, "Was bei Fieber hilft", "Oft zu trinken geben, nicht zu warm einpacken, regelmäßig messen und viel Nähe. Fiebersenkende Mittel nur nach Absprache mit der Ärztin oder dem Arzt.", BI, FEVER),
             new Tip(0, 24, SHAKE, "Schütteln ist für Babys lebensgefährlich. Wird dir das Schreien zu viel, lege dein Baby sicher ins Bett, geh kurz aus dem Zimmer und hol dir Hilfe. Sag das auch Großeltern und Babysittern.", LGL, "https://www.lgl.bayern.de/gesundheit/praevention/kindergesundheit/schuetteltrauma/index.htm"),
     };
+
+    /** Die Tipps dieser Fassung. */
+    static final List<Tip> TIPS = new ArrayList<>(Arrays.asList(EVERY));
+
+    static {
+        if (!Edition.medical) TIPS.removeIf(t -> t.url.equals(FEVER));
+    }
 
     /** Passt der Tipp zum Alter? Bei Frühgeborenen genügt eines von beiden, damit kein Sicherheitstipp zu früh verschwindet. */
     static boolean fits(Tip t, SleepMath.Settings s, long now, java.time.ZoneId z) {

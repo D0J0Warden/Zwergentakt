@@ -2,6 +2,12 @@
 
 Alle Versionen von Zwergentakt, die neueste zuerst. Ab 2.0 installiert sich jede Version als Update über die alte, die Einträge bleiben erhalten.
 
+## 3.13 (27.12.2026)
+
+- **Zwei Fassungen**: Auf GitHub bleibt die App vollständig wie bisher. Für Google Play gibt es eine eigene Fassung ohne medizinische Teile, weil Google diese nur von Organisationen annimmt.
+- **In der Fassung für Google Play fehlen** Krankheit, Medikamente, Temperatur, Impfkalender, Impfausweis, U-Untersuchungen, Hebamme, der Bericht für die Praxis, die Infos zu Krankheit und Unfall und die Gesundheitsangaben der Notfallkarte. „Die ersten Wochen“ zeigt dort nur, was zu erledigen ist.
+- **Einträge gehen nicht verloren**: Beide Fassungen lesen dieselben Sicherungen und können dasselbe gemeinsame Profil nutzen. Was die Fassung für Google Play nicht zeigt, bleibt trotzdem gespeichert.
+
 ## 3.12 (27.12.2026)
 
 - **Keine Dienste im Vordergrund mehr**: Die Berechtigungen `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_MEDIA_PLAYBACK` und `FOREGROUND_SERVICE_SPECIAL_USE` sind vorerst entfernt, damit Google Play dafür keine Erklärung mit Videos verlangt.

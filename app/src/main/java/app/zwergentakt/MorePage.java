@@ -148,6 +148,7 @@ final class MorePage {
 
     /** Eine Zeile mit Stern in der letzten Gruppe. Favoriten stehen oben und dafür nicht mehr in ihrer Gruppe. */
     private void entry(String name, String text, Runnable action) {
+        if (!Edition.has(name)) return;
         boolean on = a.store.favorites.contains(name);
         Group g = groups.get(groups.size() - 1);
         if (g.kind == OPEN && !on && !a.inOrga(name)) {
@@ -279,7 +280,7 @@ final class MorePage {
         call(page, T.t("Ärztlicher Bereitschaftsdienst"), "116 117", T.t("Wenn die Praxis geschlossen ist"));
         call(page, T.t("Elterntelefon"), "0800 111 0 550", T.t("Kostenlos. Mo bis Fr 9 bis 17 Uhr, Di und Do bis 19 Uhr"));
         page.addView(Ui.button(a, Look.mark("Guide") + T.t("Guide: die App kennenlernen"), false, v -> a.start.again()), Ui.full(a, 14));
-        page.addView(Ui.button(a, Look.mark("Infos zu Krankheit und Unfall") + T.t("Infos zu Krankheit und Unfall"), false, v -> a.open(MainActivity.WHERE)), Ui.full(a, 8));
+        if (Edition.medical) page.addView(Ui.button(a, Look.mark("Infos zu Krankheit und Unfall") + T.t("Infos zu Krankheit und Unfall"), false, v -> a.open(MainActivity.WHERE)), Ui.full(a, 8));
         search = new EditText(a);
         search.setHint(T.t("Suchen, zum Beispiel Zahn"));
         search.setSingleLine();
@@ -377,6 +378,7 @@ final class MorePage {
         orga(page, HIDDEN);
         favorites(top, T.t("Tippe bei einem Eintrag auf den Stern, auch im Reiter Orga. Dann steht er hier oben."));
         page.addView(Ui.text(a, T.t("Version {0}. Alle Daten bleiben auf diesem Handy, außer du teilst oder exportierst sie selbst. Die App ist freie Software unter der GNU GPL ab Version 3. Welche freien Bausteine darin stecken, steht unter „Lizenzen“. Die App ist kein Medizinprodukt und ersetzt keine ärztliche Beratung.", a.version()), 14, Ui.DIM), Ui.full(a, 14));
+        if (!Edition.medical) page.addView(Ui.text(a, T.t("Fassung für Google Play, ohne medizinische Funktionen. Bereits gespeicherte Einträge dazu bleiben erhalten."), 14, Ui.DIM), Ui.full(a, 8));
         filter();
     }
 
@@ -503,16 +505,19 @@ final class MorePage {
     private static final String[][] PARTS = {{"Zwergentakt", "GPL-3.0.txt"}, {"ZXing", "Apache-2.0.txt"}, {"Tesseract OCR, tessdata_fast", "Apache-2.0.txt"}, {"Leptonica", "BSD-2-Clause-Leptonica.txt"}, {"Nunito", "OFL-1.1-Nunito.txt"}};
 
     private void licenses() {
-        String[] names = new String[PARTS.length];
-        for (int i = 0; i < names.length; i++) names[i] = PARTS[i][0] + "\n" + PARTS[i][1].replace(".txt", "");
+        List<String[]> parts = new ArrayList<>(Arrays.asList(PARTS));
+        // Ohne Impfausweis steckt auch keine Texterkennung darin.
+        if (!Edition.medical) parts.removeIf(p -> p[0].startsWith("Tesseract") || p[0].equals("Leptonica"));
+        String[] names = new String[parts.size()];
+        for (int i = 0; i < names.length; i++) names[i] = parts.get(i)[0] + "\n" + parts.get(i)[1].replace(".txt", "");
         new AlertDialog.Builder(a).setTitle(T.t("Lizenzen")).setItems(names, (d, i) -> {
             String text;
-            try (java.io.InputStream in = a.getAssets().open("licenses/" + PARTS[i][1]); java.util.Scanner s = new java.util.Scanner(in, "UTF-8").useDelimiter("\\A")) {
+            try (java.io.InputStream in = a.getAssets().open("licenses/" + parts.get(i)[1]); java.util.Scanner s = new java.util.Scanner(in, "UTF-8").useDelimiter("\\A")) {
                 text = s.next();
             } catch (java.io.IOException e) {
                 return;
             }
-            new AlertDialog.Builder(a).setTitle(PARTS[i][0]).setMessage(text).setPositiveButton(T.t("Schließen"), null).show();
+            new AlertDialog.Builder(a).setTitle(parts.get(i)[0]).setMessage(text).setPositiveButton(T.t("Schließen"), null).show();
         }).setPositiveButton(T.t("Schließen"), null).show();
     }
 
@@ -668,6 +673,7 @@ final class MorePage {
 
     /** Laufende, noch nicht erledigte Untersuchung als kurzer Hinweis, sonst null. Mit eingetragenem Termin entfällt er. */
     String checkupDue() {
+        if (!Edition.medical) return null;
         LocalDate today = LocalDate.now(a.zone), birth = LocalDate.ofEpochDay(a.store.settings.birthDay);
         for (int i = 0; i < Guide.CHECKUPS.length; i++) {
             int phase = Guide.phase(i, birth, today);
@@ -730,13 +736,17 @@ final class MorePage {
         long current = System.currentTimeMillis();
         List<Appointment> coming = new ArrayList<>(), past = new ArrayList<>();
         for (Appointment t : a.store.appointments) {
-            if (checkups.contains(t.title) && a.store.hasBirthDay) continue;
+            if (Edition.medical && checkups.contains(t.title) && a.store.hasBirthDay) continue;
             if (Alarm.next(t, current, a.zone) > current) coming.add(t);
             else past.add(0, t);
         }
         coming.sort((x, y) -> Long.compare(Alarm.next(x, current, a.zone), Alarm.next(y, current, a.zone)));
         for (Appointment t : coming) page.addView(appointmentRow(t, true), Ui.full(a, 8));
 
+        if (!Edition.medical) {
+            past(page, past);
+            return;
+        }
         page.addView(Ui.title(a, T.t("U-Untersuchungen")));
         if (!a.store.hasBirthDay) {
             page.addView(Ui.text(a, T.t("Trage zuerst den Geburtstag ein."), 15, Ui.DIM));
@@ -775,10 +785,14 @@ final class MorePage {
                     }).show());
             page.addView(box, Ui.full(a, 8));
         }
-        if (!past.isEmpty()) page.addView(Ui.title(a, T.t("Vergangene Termine")));
-        for (Appointment t : past.subList(0, Math.min(20, past.size()))) page.addView(appointmentRow(t, true), Ui.full(a, 8));
+        past(page, past);
         page.addView(Ui.button(a, T.t("Quelle: Gemeinsamer Bundesausschuss"), false, v -> browse(Guide.CHECKUP_URL)), Ui.full(a, 14));
         page.addView(Ui.button(a, T.t("Toleranzgrenzen: Kinder-Richtlinie, § 2"), false, v -> browse(Guide.TOLERANCE_URL)), Ui.full(a, 8));
+    }
+
+    private void past(LinearLayout page, List<Appointment> past) {
+        if (!past.isEmpty()) page.addView(Ui.title(a, T.t("Vergangene Termine")));
+        for (Appointment t : past.subList(0, Math.min(20, past.size()))) page.addView(appointmentRow(t, true), Ui.full(a, 8));
     }
 
     LinearLayout appointmentRow(Appointment t, boolean named) {
@@ -805,7 +819,7 @@ final class MorePage {
             box.addView(Ui.text(a, s, 14, Ui.DIM));
         }
         if (!t.note.isEmpty()) box.addView(Ui.text(a, t.note, 14, Ui.DIM));
-        if (named && a.store.hasBirthDay && Visit.open(java.util.Collections.singletonList(t), a.store.checkups, a.store.settings, System.currentTimeMillis()).size() > 0)
+        if (Edition.medical && named && a.store.hasBirthDay && Visit.open(java.util.Collections.singletonList(t), a.store.checkups, a.store.settings, System.currentTimeMillis()).size() > 0)
             box.addView(Ui.button(a, T.t("War da: alles abhaken"), false, v -> tick(t)), Ui.full(a, 8));
         box.setOnClickListener(v -> editAppointment(t.title, t));
         return box;
@@ -819,6 +833,7 @@ final class MorePage {
 
     /** Der letzte vergangene Termin, bei dem noch etwas abzuhaken ist, sonst null. */
     Appointment toTick() {
+        if (!Edition.medical) return null;
         List<Appointment> l = Visit.open(a.store.appointments, a.store.checkups, a.store.settings, System.currentTimeMillis());
         return l.isEmpty() ? null : l.get(l.size() - 1);
     }
@@ -839,7 +854,7 @@ final class MorePage {
     /** day = Vorschlag für einen neuen Termin, null = morgen oder was zum Anlass passt. */
     void editAppointment(String name, Appointment old, LocalDate day) {
         // Der Name verbindet Termin und Hobby, deshalb steht er fest. Vorsorge gehört dort nicht hin.
-        boolean hobby = Hobby.of(a.store.things, name) != null, pause = name.startsWith(T.t("Auszeit")), birthDay = a.store.hasBirthDay && !hobby && !pause;
+        boolean hobby = Hobby.of(a.store.things, name) != null, pause = name.startsWith(T.t("Auszeit")), birthDay = Edition.medical && a.store.hasBirthDay && !hobby && !pause;
         Set<String> chosen = new LinkedHashSet<>();
         List<String> free = new ArrayList<>();
         int first = -1;
@@ -945,7 +960,7 @@ final class MorePage {
         box.addView(offers, Ui.full(a, 12));
         box.addView(fits, Ui.full(a, 6));
         box.addView(title, Ui.full(a, 6));
-        String[] ideas = birthDay ? new String[] {T.t("Kinderarzt"), T.t("Hebamme"), T.t("Kita")} : new String[] {T.t("Kinderarzt"), T.t("Impfung"), T.t("Hebamme"), T.t("Kita")};
+        String[] ideas = !Edition.medical ? new String[] {T.t("Kita"), T.t("Geburtstag")} : birthDay ? new String[] {T.t("Kinderarzt"), T.t("Hebamme"), T.t("Kita")} : new String[] {T.t("Kinderarzt"), T.t("Impfung"), T.t("Hebamme"), T.t("Kita")};
         if (hobby) title.setVisibility(View.GONE);
         else if (old == null && !pause) box.addView(Ui.choice(a, ideas, -1, i -> title.setText(ideas[i])), Ui.full(a, 6));
         show[0].run();

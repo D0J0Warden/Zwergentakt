@@ -17,7 +17,7 @@ This privacy policy applies to the Android app **Zwergentakt** (`app.zwergentakt
 Only what you enter or record yourself, and only for the feature you are using:
 
 - **Details about the child and family**, such as name, birthday, contacts on the emergency card and appointments
-- **Health details**, such as sleep, meals, nappies, illness, temperature, medicine, vaccinations, weight and height
+- **Health details**, such as sleep, meals, nappies, illness, temperature, medicine, vaccinations, weight and height. In the Google Play edition you cannot enter illnesses, temperatures, medicine or vaccinations. If a backup or the shared profile contains such entries, they are kept but not shown there.
 - **Photos and voice notes** that you record or choose
 - **Settings** of the app
 
@@ -59,7 +59,7 @@ The app is meant for parents and other adults, not for children.
 
 ## Health note
 
-The app is not a medical device. It does not diagnose, treat, cure or prevent any medical condition and does not replace medical advice. Texts on illness and accidents are a general collection of information with sources.
+The app is not a medical device. It does not diagnose, treat, cure or prevent any medical condition and does not replace medical advice. Texts on illness and accidents exist only in the GitHub edition and are a general collection of information with sources.
 
 ## Changes
 

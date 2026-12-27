@@ -39,6 +39,13 @@ final class Weeks {
             new Task("Rückbildungskurs suchen", "Beginn etwa acht Wochen nach der Geburt. Frag die Hebamme, wann es für dich passt.", 0, 0),
             new Task("Vaterschaft und Sorge klären", "Nur wenn ihr nicht verheiratet seid. Hilfe gibt es kostenlos beim Jugendamt.", 0, 0)};
 
+    /** Was in dieser Fassung zu erledigen ist: ohne medizinische Teile bleiben Ämter und Anträge. */
+    static List<Task> tasks() {
+        List<Task> l = new java.util.ArrayList<>(java.util.Arrays.asList(TASKS));
+        if (!Edition.medical) l.removeIf(t -> t.name.contains("praxis") || t.name.startsWith("Rückbildung"));
+        return l;
+    }
+
     /** Wissenswertes für die Lebenstage from bis to. */
     static final class Fact {
         final String emoji, name, text, source, url;
@@ -100,7 +107,7 @@ final class Weeks {
     /** Die erste offene Aufgabe, deren Frist in den nächsten sieben Tagen endet, sonst null. */
     static Task urgent(List<Thing> all, LocalDate born, LocalDate today) {
         Task best = null;
-        for (Task t : TASKS) {
+        for (Task t : tasks()) {
             LocalDate due = t.due(born);
             if (due == null || done(all, t) || today.isAfter(due) || today.plusDays(7).isBefore(due)) continue;
             if (best == null || due.isBefore(best.due(born))) best = t;

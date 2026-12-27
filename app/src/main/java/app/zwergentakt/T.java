@@ -51,6 +51,7 @@ final class T {
     }
 
     static String t(String s) {
+        s = Edition.text(s);
         return s == null || words.isEmpty() ? s : marks(word(s));
     }
 

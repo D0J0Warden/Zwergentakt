@@ -8,6 +8,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
@@ -44,7 +45,7 @@ final class Tour {
     Tour(MainActivity a, StartPage start) {
         this.a = a;
         this.start = start;
-        topics = new Topic[] {
+        List<Topic> all = new ArrayList<>(Arrays.asList(
                 new Topic("track", "✏️", T.t("Was ihr festhaltet"), MainActivity.TRACK, false,
                         T.t("Nicht jede Familie möchte alles eintragen. Wählt nur, was euch wichtig ist, zum Beispiel Schlaf oder Medikamente. Das lässt sich jederzeit ändern."),
                         T.t("Tippe an, was ihr eintragen möchtet. Ohne Auswahl bleibt alles sichtbar.")),
@@ -68,7 +69,9 @@ final class Tour {
                         T.t("Tippe auf „Baden“. Über die drei Punkte stellst du danach ein, wie oft es dran ist.")),
                 new Topic("family", "🔗", T.t("Gemeinsames Profil"), 0, false,
                         T.t("So sehen beide Eltern dieselben Einträge. Ihr braucht dafür nur eine gemeinsame Datei in Google Drive, kein Konto bei der App. Der erste Elternteil legt sie an, der andere öffnet sie."),
-                        T.t("Tippe auf „Jetzt einrichten“. Nutzt du die App allein, geh einfach weiter."))};
+                        T.t("Tippe auf „Jetzt einrichten“. Nutzt du die App allein, geh einfach weiter."))));
+        if (!Edition.medical) all.removeIf(t -> t.key.equals("checkups") || t.tab == MainActivity.VACCINES || t.tab == MainActivity.PASS);
+        topics = all.toArray(new Topic[0]);
     }
 
     int size() {

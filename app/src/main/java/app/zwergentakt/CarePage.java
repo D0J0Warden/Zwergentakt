@@ -57,6 +57,7 @@ final class CarePage {
 
     /** Impfungen, die seit höchstens zwei Monaten möglich und weder erledigt noch geplant sind. */
     String vaccineDue() {
+        if (!Edition.medical) return null;
         LocalDate today = LocalDate.now(a.zone);
         List<String> due = new ArrayList<>();
         for (Vaccines.Dose d : Vaccines.of(a.store.settings)) {
