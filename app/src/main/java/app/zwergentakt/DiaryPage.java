@@ -11,11 +11,11 @@ import java.io.File;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 /** Tagebuch: schnell eintragen und alles nach Tagen lesen. */
 final class DiaryPage {
-    private static final int[] QUICK = {Event.BOTTLE, Event.NURSING, Event.DIAPER, Event.FOOD, Event.SICK, Event.NOTE};
     private final MainActivity a;
     private boolean onlyNotes;
     private int shown = 60;
@@ -28,19 +28,16 @@ final class DiaryPage {
         page.addView(Ui.head(a, T.t("Tagebuch"), 26));
         String today = summary();
         page.addView(Ui.text(a, today.isEmpty() ? T.t("Mahlzeiten, Windeln, Gesundheit und Notizen") : T.t("Heute: {0}", today), 15, Ui.DIM), Ui.full(a, 4));
-        for (int i = 0; i < QUICK.length; i += 2) {
-            LinearLayout row = Ui.row(a);
-            for (int j = i; j < i + 2; j++) {
-                int type = QUICK[j];
-                String words = T.t(type == Event.SICK ? T.t("Krankheit, Fieber") : a.store.simple && type == Event.BOTTLE ? T.t("Trinken") : a.store.simple && type == Event.FOOD ? T.t("Essen") : Event.NAMES[type]);
-                TextView b = a.quickButton(Look.mark(Event.NAMES[type]) + words, type, () -> {
-                    if (a.store.simple && type != Event.SICK && type != Event.NOTE) a.logged(Quick.plain(a.store, type));
-                    else edit(type, null);
-                });
-                b.setContentDescription(words);
-                row.addView(b, Ui.share(a, j == i ? 0 : 8));
+        LinearLayout line = null;
+        for (String name : a.store.diary()) {
+            if (!Arrays.asList(Menus.DIARY).contains(name) || !a.fits(name)) continue;
+            boolean left = line == null || line.getChildCount() == 2;
+            if (left) {
+                int gap = line == null ? 14 : 8;
+                line = Ui.row(a);
+                page.addView(line, Ui.full(a, gap));
             }
-            page.addView(row, Ui.full(a, i == 0 ? 14 : 8));
+            line.addView(quick(name), Ui.share(a, left ? 0 : 8));
         }
         if (a.store.simple) page.addView(Ui.text(a, T.t("Ein Tipp trägt sofort ein. Lange drücken öffnet die genauen Angaben."), 14, Ui.DIM), Ui.full(a, 8));
         a.logged(page);
@@ -59,6 +56,52 @@ final class DiaryPage {
         filter.addView(notes, wide);
         page.addView(filter, Ui.full(a, 24));
         feed(page);
+    }
+
+    /** Beschriftung eines Knopfs, die vom Alter und von „Nur ein Tipp“ abhängt. */
+    static String label(String name, Store store) {
+        return name.equals("Krankheit") ? "Krankheit, Fieber" : name.equals("Flasche") && store.simple ? "Trinken" : name.equals("Beikost") && (store.simple || store.months() >= 12) ? "Essen" : name;
+    }
+
+    /** Ein Eintrag oder eine Seite aus dem Reiter Orga. */
+    private TextView quick(String name) {
+        String words = T.t(label(name, a.store));
+        int type = Arrays.asList(Event.NAMES).indexOf(name);
+        TextView b;
+        if (type < 0) {
+            b = Ui.button(a, Look.mark(name) + words, false, v -> a.open(page(name)));
+            b.setMinHeight(Ui.dp(a, 56));
+            b.setPadding(Ui.dp(a, 6), 0, Ui.dp(a, 6), 0);
+        } else {
+            boolean tap = type == Event.BOTTLE || type == Event.NURSING || type == Event.DIAPER || type == Event.FOOD;
+            b = a.quickButton(Look.mark(name) + words, type, () -> {
+                if (a.store.simple && tap) a.logged(Quick.plain(a.store, type));
+                else edit(type, null);
+            });
+        }
+        b.setContentDescription(words);
+        return b;
+    }
+
+    private static int page(String name) {
+        switch (name) {
+            case "Weinen":
+                return MainActivity.CALM;
+            case "Abpumpen":
+                return MainActivity.PUMP;
+            case "Töpfchen":
+                return MainActivity.POTTY;
+            case "Wörter und Sprüche":
+                return MainActivity.WORDS;
+            case "Hobbys":
+                return MainActivity.HOBBIES;
+            case "Hausaufgaben und Arbeiten":
+                return MainActivity.TASKS;
+            case "Medienzeit":
+                return MainActivity.MEDIA;
+            default:
+                return MainActivity.MONEY;
+        }
     }
 
     private void only(boolean notes) {

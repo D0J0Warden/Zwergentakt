@@ -52,4 +52,6 @@ Für die Vordergrunddienste verlangt Google je ein kurzes Video: Geräusch mit T
 
 ## Bilder
 
-`symbol-512.png` (weitere Größen in `symbol/`), `titelbild-1024x500.png` und die Bildschirmfotos in `bilder/`. Für Deutsch sind es sieben, `de-1` bis `de-7`, alle mit erfundenen Einträgen.
+`symbol-512.png` (weitere Größen in `symbol/`), `titelbild-1024x500.png` und die Bildschirmfotos in `bilder/`. Für Deutsch sind es 17, `de-1` bis `de-17`, alle mit erfundenen Einträgen.
+
+Google Play nimmt höchstens acht Bilder für Handys. Die acht im Ordner `google-play/` sind dafür fertig, im Format 9:16 und nummeriert in der vorgeschlagenen Reihenfolge.

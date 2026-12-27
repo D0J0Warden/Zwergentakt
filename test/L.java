@@ -52,6 +52,8 @@ public class L {
         for (String[] s : new String[][] {Event.NAMES, Event.SYMPTOMS, Event.MEASURES, Stock.KINDS, Stock.PLACES, Synth.NAMES, Alarm.REPEATS, Mood.NAMES})
             for (String x : s) if (!x.isEmpty()) used.add(x);
         Collections.addAll(used, Album.EVENTS);
+        Collections.addAll(used, Menus.STAGES);
+        Collections.addAll(used, Menus.TODAY);
         for (String[] s : Album.IDEAS) used.add(s[0]);
         Collections.addAll(used, PassReader.OTHER);
         Collections.addAll(used, Learn.REASONS);

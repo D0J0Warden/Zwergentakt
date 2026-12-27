@@ -82,6 +82,12 @@ final class Store {
     final List<String> night = new ArrayList<>();
     /** Mahlzeiten und Windeln nur antippen, ohne Menge und Art. */
     boolean simple;
+    /** Die Menüs folgen der Empfehlung zum Alter, siehe Menus. Sonst gelten home und diary. */
+    boolean autoMenu;
+    /** Knöpfe oben im Tagebuch, Namen aus Menus.DIARY. */
+    final List<String> diary = new ArrayList<>();
+    /** Selbst eingeschaltet, obwohl es nicht zum Alter passt, und im Reiter Orga selbst ausgeblendet. */
+    final List<String> shown = new ArrayList<>(), hidden = new ArrayList<>();
     /** Zeigt auch, was nicht zum Alter passt. */
     boolean allAges;
     /** Wer nachts dran ist. */
@@ -159,6 +165,11 @@ final class Store {
         // Neu ist „Nur ein Tipp“ der Standard. Wer die App schon nutzt, behält seine Einstellung.
         boolean fresh = !device.contains("volume");
         simple = device.getBoolean("simple", fresh);
+        autoMenu = device.getBoolean("autoMenu", fresh);
+        if (!device.contains("autoMenu")) Menus.sort(home);
+        for (String f : device.getString("diary", String.join("\n", Menus.diary(Menus.BABY))).split("\n")) if (!f.isEmpty()) diary.add(f);
+        for (String f : device.getString("shown", "").split("\n")) if (!f.isEmpty()) shown.add(f);
+        for (String f : device.getString("hidden", "").split("\n")) if (!f.isEmpty()) hidden.add(f);
         allAges = device.getBoolean("allAges", false);
         sleepNote = device.getBoolean("sleepNote", false);
         phases = device.getBoolean("phases", true);
@@ -758,7 +769,7 @@ final class Store {
             throw new IllegalStateException(e);
         }
         // Beim ersten Kind ist das dieselbe Datei; der gleiche Schlüssel kommt nie doppelt vor.
-        device.edit().putInt("timer", timerMinutes).putInt("volume", volume).putBoolean("loop", loop).putBoolean("youTubeApp", youTubeApp).putBoolean("tubeMusic", tubeMusic).putBoolean("soundAgain", soundAgain).putString("home", String.join("\n", home)).putString("nightFields", String.join("\n", night)).putBoolean("simple", simple).putBoolean("allAges", allAges).putBoolean("sleepNote", sleepNote).putBoolean("phases", phases).putBoolean("deepNote", deepNote).putBoolean("asks", asks).putLong("asksOff", asksOff).putBoolean("moodAsks", moodAsks).putLong("moodOff", moodOff).putString("favorites", String.join("\n", favorites)).putInt("lastSound", lastSound)
+        device.edit().putInt("timer", timerMinutes).putInt("volume", volume).putBoolean("loop", loop).putBoolean("youTubeApp", youTubeApp).putBoolean("tubeMusic", tubeMusic).putBoolean("soundAgain", soundAgain).putString("home", String.join("\n", home)).putString("nightFields", String.join("\n", night)).putBoolean("simple", simple).putBoolean("autoMenu", autoMenu).putString("diary", String.join("\n", diary)).putString("shown", String.join("\n", shown)).putString("hidden", String.join("\n", hidden)).putBoolean("allAges", allAges).putBoolean("sleepNote", sleepNote).putBoolean("phases", phases).putBoolean("deepNote", deepNote).putBoolean("asks", asks).putLong("asksOff", asksOff).putBoolean("moodAsks", moodAsks).putLong("moodOff", moodOff).putString("favorites", String.join("\n", favorites)).putInt("lastSound", lastSound)
                 .putString("videos", v).putString("tags", t).putString("me", me).apply();
         SharedPreferences.Editor e = prefs.edit()
                 .putString("name", name).putInt("bed", settings.bed).putBoolean("wish", settings.wish).putInt("night", settings.night).putInt("morning", settings.morning)
@@ -784,6 +795,40 @@ final class Store {
             if (!home.contains("Essen")) home.add("Essen");
         }
         simple = on;
+    }
+
+    /** Alter in Monaten, -1 ohne Geburtstag. */
+    double months() {
+        return hasBirthDay ? SleepMath.age(settings, System.currentTimeMillis(), ZoneId.systemDefault()) : -1;
+    }
+
+    /** Was gerade auf „Heute“ steht. */
+    List<String> today() {
+        return autoMenu && hasBirthDay ? Menus.today(Menus.stage(months())) : home;
+    }
+
+    /** Welche Knöpfe gerade im Tagebuch stehen. */
+    List<String> diary() {
+        return autoMenu && hasBirthDay ? Menus.diary(Menus.stage(months())) : diary;
+    }
+
+    /** Ab jetzt gilt die eigene Auswahl. Sie beginnt mit dem, was gerade zu sehen ist. */
+    void ownMenu() {
+        if (autoMenu && hasBirthDay) {
+            List<String> t = today(), d = diary();
+            home.clear();
+            home.addAll(t);
+            diary.clear();
+            diary.addAll(d);
+        }
+        autoMenu = false;
+    }
+
+    /** Nimmt einen Punkt in eine Auswahl auf, auch wenn er nicht zum Alter passt. */
+    void show(List<String> own, String name) {
+        own.remove(name);
+        own.add(name);
+        if (hasBirthDay && !Menus.fits(name, months(), shown)) shown.add(name);
     }
 
     boolean asleep() {

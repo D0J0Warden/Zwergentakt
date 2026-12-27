@@ -104,6 +104,8 @@ final class MorePage {
     private final List<Line> lines = new ArrayList<>();
     /** Passt nicht zum Alter und steht deshalb nicht im Reiter Orga. */
     private final List<String> hidden = new ArrayList<>();
+    /** Selbst ausgeblendet. */
+    private final List<String> off = new ArrayList<>();
     private final java.util.Set<String> open = new java.util.HashSet<>();
     private EditText search;
     private TextView starred, howto, none;
@@ -146,8 +148,8 @@ final class MorePage {
     private void entry(String name, String text, Runnable action) {
         boolean on = a.store.favorites.contains(name);
         Group g = groups.get(groups.size() - 1);
-        if (g.kind == OPEN && !on && !a.fits(name)) {
-            hidden.add(name);
+        if (g.kind == OPEN && !on && !a.inOrga(name)) {
+            (a.store.hidden.contains(name) ? off : hidden).add(name);
             return;
         }
         LinearLayout row = Ui.starred(a, name, text, on, () -> {
@@ -243,6 +245,8 @@ final class MorePage {
         orga(page, OPEN);
         favorites(top, T.t("Tippe bei einem Eintrag auf den Stern. Dann steht er hier oben und auch unter „Mehr“."));
         for (Group g : groups) if (g.names.isEmpty()) g.title.setVisibility(View.GONE);
+        page.addView(Ui.button(a, T.t("Menüs anpassen"), false, v -> a.open(MainActivity.MENUS)), Ui.full(a, 20));
+        if (!off.isEmpty()) page.addView(Ui.text(a, T.t("Selbst ausgeblendet: {0}", String.join(", ", T.all(off.toArray(new String[0])))), 14, Ui.DIM), Ui.full(a, 12));
         if (hidden.isEmpty() && !a.store.allAges) return;
         page.addView(Ui.text(a, hidden.isEmpty() ? T.t("Du siehst alles, unabhängig vom Alter.") : T.t("Passt gerade nicht zum Alter: {0}", String.join(", ", T.all(hidden.toArray(new String[0])))), 14, Ui.DIM), Ui.full(a, 20));
         page.addView(Ui.button(a, hidden.isEmpty() ? T.t("Nur Passendes anzeigen") : T.t("Alles anzeigen"), false, v -> {
@@ -257,6 +261,7 @@ final class MorePage {
         groups.clear();
         lines.clear();
         hidden.clear();
+        off.clear();
     }
 
     void draw(LinearLayout page) {

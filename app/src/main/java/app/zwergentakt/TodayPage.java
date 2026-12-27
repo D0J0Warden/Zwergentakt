@@ -48,10 +48,6 @@ final class TodayPage {
         this.a = a;
     }
 
-    void showAll() {
-        all = true;
-    }
-
     void reset() {
         offset = tip = 0;
         all = hints = false;
@@ -213,8 +209,10 @@ final class TodayPage {
         boolean fewer = entries.size() < before;
         habits(page);
         LinearLayout row = null;
-        for (Entry e : entries) {
-            if (e.button == null || !store.home.contains(e.name) || e.name.equals("Stillen") && store.nurseStart != 0) continue;
+        List<Entry> own = new ArrayList<>();
+        for (String name : store.today()) for (Entry e : entries) if (e.name.equals(name)) own.add(e);
+        for (Entry e : own) {
+            if (e.button == null || e.name.equals("Stillen") && store.nurseStart != 0) continue;
             boolean left = row == null || row.getChildCount() == 2;
             if (left) {
                 row = Ui.row(a);
@@ -226,17 +224,18 @@ final class TodayPage {
             b.setMinHeight(Ui.dp(a, 56));
             row.addView(b, Ui.share(a, left ? 0 : 8));
         }
-        for (Entry e : entries) if (e.show != null && store.home.contains(e.name)) e.show.run();
+        for (Entry e : own) if (e.show != null) e.show.run();
 
         if (all) {
             page.addView(Ui.title(a, T.t("Alle Punkte")));
             page.addView(Ui.text(a, T.t("Ein Stern holt den Punkt auf diese Seite, noch ein Tipp nimmt ihn wieder weg."), 14, Ui.DIM));
             for (Entry e : entries) {
-                page.addView(Ui.starred(a, e.name, e.text, store.home.contains(e.name), () -> star(e.name), e.action), Ui.full(a, 6));
+                page.addView(Ui.starred(a, e.name, e.text, own.contains(e), () -> star(e.name), e.action), Ui.full(a, 6));
             }
             if (fewer) page.addView(Ui.text(a, T.t("Was nicht zum Alter passt, ist ausgeblendet. Ganz unten im Reiter Orga lässt sich alles einblenden."), 14, Ui.DIM), Ui.full(a, 12));
             page.addView(Ui.text(a, T.t("Alle Zeiten sind Richtwerte und kein medizinischer Rat. Gähnen, Augenreiben oder ins Leere schauen zählen mehr als die Uhr."), 14, Ui.DIM), Ui.full(a, 12));
         }
+        if (all) page.addView(Ui.button(a, T.t("Menüs anpassen"), false, v -> a.open(MainActivity.MENUS)), Ui.full(a, 16));
         page.addView(Ui.button(a, all ? T.t("Weniger anzeigen") : T.t("Alle Punkte und Sterne"), false, v -> {
             all = !all;
             a.render();
@@ -278,7 +277,8 @@ final class TodayPage {
     }
 
     private void star(String name) {
-        if (!a.store.home.remove(name)) a.store.home.add(name);
+        a.store.ownMenu();
+        if (!a.store.home.remove(name)) a.store.show(a.store.home, name);
         a.store.save();
         a.render();
     }
@@ -335,6 +335,14 @@ final class TodayPage {
         l.add(page("Stundenplan", "Mit Packliste für den nächsten Tag", MainActivity.SCHOOL));
         l.add(page("Aufgaben und Sterne", "Mithelfen und Belohnungen sammeln", MainActivity.CHORES));
         l.add(page("Medienzeit", "Fernsehen, Tablet und Spiele am Tag", MainActivity.MEDIA));
+        l.add(page("Hausaufgaben und Arbeiten", "Mit Erinnerung am Tag davor", MainActivity.TASKS));
+        l.add(page("Taschengeld", "Bekommen, ausgegeben und was übrig ist", MainActivity.MONEY));
+        l.add(page("Hobbys", "Kalender, Erinnerungen und was ihr dafür braucht", MainActivity.HOBBIES));
+        l.add(page("Kita", "Mitbringliste, Schließtage und wer abholen darf", MainActivity.DAYCARE));
+        l.add(page("Wörter und Sprüche", "Erste Wörter und lustige Sätze mit Datum", MainActivity.WORDS));
+        l.add(page("Termine und U-Untersuchungen", "Mit Erinnerung oder Wecker", MainActivity.CHECKUPS));
+        l.add(page("Notfallkarte", "Allergien, Medikamente, Krankenkasse und Kontakte zum Vorzeigen", MainActivity.EMERGENCY));
+        l.add(page("Album", "Fotos mit Ereignissen, auch als Fotobuch zum Drucken", MainActivity.ALBUM));
 
         // Bis zum nächsten Schlaf lässt sich die Stimmung hier antippen; älter geht über das Tagebuch.
         l.add(new Entry("Stimmung", "Vier Gesichter zum Antippen nach dem Aufwachen", null, -1, () -> star("Stimmung"), () -> {
