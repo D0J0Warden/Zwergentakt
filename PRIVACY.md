@@ -2,6 +2,8 @@
 
 Stand: 27. Dezember 2026
 
+**Kontakt** bei Fragen zum Datenschutz: d0j0warden@gmail.com
+
 - **Kein Konto, kein Server, keine Werbung, keine Auswertung durch uns.** Alle Einträge, Fotos und Sprachnotizen liegen nur auf diesem Handy.
 - **Gemeinsames Profil** (freiwillig): Die App liest und schreibt eine Datei an dem Ort, den du auswählst, zum Beispiel Google Drive. Für diesen Ort gelten die Bedingungen des Anbieters. Wer die Datei öffnen darf, bestimmst du. Darin stehen auch Name, App-Version, letzter Abgleich und Tag der letzten Sicherung jedes Handys.
 - **Sicherungen, Berichte und Tabellen** speichert die App nur dort, wo du es auswählst.

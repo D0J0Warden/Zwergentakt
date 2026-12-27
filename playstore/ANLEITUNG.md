@@ -48,7 +48,6 @@ Für die Vordergrunddienste verlangt Google je ein kurzes Video: Geräusch mit T
 ## Offene Risiken
 
 - Google entscheidet selbst, ob eine App als „Medical“ gilt. Dafür verlangt es ein [Organisationskonto](https://support.google.com/googleplay/android-developer/answer/10788890). Die App ist deshalb als Tagebuch mit Informationssammlung gebaut und beschrieben. Eine Zusage gibt es dafür nicht.
-- Google verlangt eine öffentlich erreichbare Datenschutzerklärung mit Kontakt. In `PRIVACY.md` und `PRIVACY.en.md` fehlt noch eine Kontaktadresse.
 - `USE_EXACT_ALARM` erlaubt Google nur Apps, bei denen Wecker oder Kalender zum Kern gehören. Lehnt Google das ab, muss die App auf `SCHEDULE_EXACT_ALARM` umgestellt werden. Dann erlaubt jeder Nutzer den genauen Wecker einmal selbst.
 - Impfkalender, Tipps und alle Übersetzungen sollte vor einer öffentlichen Freigabe eine Fachkraft und je Sprache eine Muttersprachlerin oder ein Muttersprachler lesen.
 - Ob in Deutschland ein Impressum nötig ist, hängt davon ab, ob die App geschäftsmäßig angeboten wird. Das bitte vorher klären.
