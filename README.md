@@ -112,6 +112,8 @@ Schlafdaten bleiben auf dem Handy, außer man exportiert oder teilt sie selbst.
 Die Texterkennung baut `native/build.sh` beim ersten Mal selbst, dafür `ANDROID_NDK` auf ein Android NDK (r28) zeigen lassen und CMake und Ninja installieren.
 
 Bauen: `ANDROID_HOME=… KEYSTORE=… KEYSTORE_PASS=… ./build.sh`. Mit `BUNDLETOOL=…/bundletool.jar` entsteht zusätzlich das Bundle für Google Play, siehe `playstore/ANLEITUNG.md`. Für ein Update `CODE` in `build.sh` erhöhen und denselben Schlüssel verwenden.
+
+Releases: Liegt eine neue, fertig signierte `Zwergentakt-<Version>.apk` im Ordner `release`, legt GitHub nach dem Übernehmen des Pull Requests das Release mit dem passenden Abschnitt aus `CHANGELOG.md` selbst an (`.github/workflows/release.yml`). Der Signaturschlüssel liegt nicht auf GitHub.
 Rechentests: `test/V.java`, `S.java`, `Y.java`, `D.java`, `M.java`, `N.java`, `G.java`, `W.java`, `K.java`, `A.java`, `I.java`, `H.java`, `Q.java`, `R.java`, `Family.java`, `Safe.java`, `P.java`, `E.java`, `Visits.java` und `L.java` (Sprachen) (org.json nötig), zusammen mit SleepMath, Synth, Stats, YouTube und YouTubeApi übersetzen.
 
 ## Fremde Software

@@ -1,0 +1,28 @@
+# Legt nach dem Übernehmen eines Pull Requests das Release zur neuen Version an.
+# Die APK liegt fertig signiert im Ordner release. Der Signaturschlüssel wird hier nicht gebraucht.
+name: Release
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "release/**"
+      - ".github/workflows/release.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: release
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Signatur prüfen und Release anlegen
+        run: bash release/release.sh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          COMMIT: ${{ github.sha }}
