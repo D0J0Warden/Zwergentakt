@@ -237,7 +237,7 @@ final class Reminders {
         if (open == MainActivity.HABITS) {
             long today = java.time.LocalDate.now().toEpochDay();
             // Bei mehreren Kindern steht der Name vor dem Titel.
-            for (Thing t : s.things) if (t.kind.equals(Thing.HABIT) && title.endsWith(T.t(t.title)) && Life.done(t, today)) return true;
+            for (Thing t : s.things) if (t.kind.equals(Thing.HABIT) && title.endsWith(T.t(t.title)) && !Life.due(t, today)) return true;
         }
         if (medicine.isEmpty()) return false;
         for (Event e : s.events) {

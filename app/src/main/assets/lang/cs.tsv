@@ -709,7 +709,7 @@ Der Schlaf ist länger als 24 Stunden.	Spánek je delší než 24 hodin.
 Der Schlaf läuft seit über 24 Stunden. Bitte in der App ändern.	Spánek běží přes 24 hodin. Změň to v aplikaci.
 Der YouTube-Player wurde beendet. Bitte öffne das Video noch einmal.	Přehrávač YouTube se ukončil. Otevři video znovu.
 Der Zugriff wurde abgelehnt.	Přístup byl odmítnut.
-Die App prüft einmal in der Woche im WLAN, ob sich diese Seiten geändert haben. Angaben zu Impfungen oder Fieber ändert sie nie von allein. Du bekommst einen Hinweis, und die Inhalte kommen mit der nächsten Version. Inhalte zuletzt verglichen am {0}.	Jednou týdně přes Wi-Fi aplikace kontroluje, zda se tyto stránky změnily. Údaje o očkování nebo horečce sama nikdy nemění. Dostaneš upozornění a obsah přijde s další verzí. Naposledy porovnáno {0}.
+Die App prüft einmal in der Woche im WLAN, ob sich diese Seiten geändert haben. Angaben zu Gesetzen, Impfungen oder Fieber ändert sie nie von allein. Du bekommst einen Hinweis, und die Inhalte kommen mit der nächsten Version. Inhalte zuletzt verglichen am {0}.	Jednou týdně přes Wi-Fi aplikace kontroluje, zda se tyto stránky změnily. Údaje o zákonech, očkování nebo horečce sama nikdy nemění. Dostaneš upozornění a obsah přijde s další verzí. Naposledy porovnáno {0}.
 Die Aufnahme konnte nicht gespeichert werden.	Nahrávku nešlo uložit.
 Die Aufwachzeit stammt aus {0} eigenen Morgen.	Čas probuzení vychází z vlastních rán ({0}).
 Die Aufwachzeit stammt aus {0} eigenen Schläfchen.	Čas probuzení vychází z vlastních denních spánků ({0}).
@@ -2261,3 +2261,88 @@ Wann zum Arzt (BIÖG)	Kdy k lékaři (BIÖG)
 Anlaufstellen bei Krankheit (gesund.bund.de)	Kam se obrátit při nemoci (gesund.bund.de)
 Hilfe nach der Geburt (gesund.bund.de)	Pomoc po porodu (gesund.bund.de)
 Checkliste nach der Geburt (familienportal.de)	Seznam po porodu (familienportal.de)
+Aufnahmen bleiben auf diesem Handy. Nimm ein Gespräch nur auf, wenn alle vorher zugestimmt haben.	Nahrávky zůstávají v tomto telefonu. Rozhovor nahrávej jen tehdy, když s tím všichni předem souhlasili.
+Aufnehmen	Nahrát
+Die Aufnahme liegt auf einem anderen Handy.	Nahrávka je v jiném telefonu.
+Tippe bei einem Eintrag auf den Stern. Dann steht er hier oben und auch unter „Mehr“.	Klepni u položky na hvězdičku. Pak bude zde nahoře i v části „Více“.
+Allergien, Medikamente, Krankenkasse und wichtige Nummern auf einen Blick. Du kannst die Karte auch als PDF oder Scheckkarte teilen.	Alergie, léky, pojišťovna a důležitá čísla na jednom místě. Kartu můžeš sdílet i jako PDF nebo kartičku do peněženky.
+Angesehen	Zobrazeno
+Ansehen	Zobrazit
+Aus dem Geburtstag berechnet die App, wann welche Untersuchung ansteht, und erinnert dich an eure Termine.	Podle data narození aplikace spočítá, kdy je která prohlídka, a připomene ti vaše termíny.
+Damit rechnet die App alle Zeiträume für euer Kind aus.	Aplikace podle něj spočítá všechna období pro vaše dítě.
+Dein Guide	Tvůj průvodce
+Den Guide findest du jederzeit oben im Reiter „Mehr“.	Průvodce najdeš kdykoli nahoře na kartě „Více“.
+Du kennst jetzt alles Wichtige	Teď už znáš vše důležité
+Fotografiere den gelben Impfausweis, und die App schlägt Impfstoff, Charge und Datum vor. Prüfe die Angaben vor dem Speichern. Der Ausweis selbst bleibt das gültige Dokument.	Vyfoť žlutý očkovací průkaz a aplikace navrhne vakcínu, šarži a datum. Před uložením údaje zkontroluj. Platným dokumentem zůstává samotný průkaz.
+Fotografiere eine Seite oder trage eine Impfung von Hand ein. Liegt der Ausweis gerade nicht bereit, geh einfach weiter.	Vyfoť stránku nebo zapiš očkování ručně. Pokud průkaz nemáš po ruce, prostě pokračuj dál.
+Für euch als Nächstes: {0}, vom {1} bis {2}	Teď vás čeká: {0}, od {1} do {2}
+Geschafft! So einfach geht das.	Hotovo! Takhle je to jednoduché.
+Guide	Průvodce
+Guide beenden	Ukončit průvodce
+Guide: die App kennenlernen	Průvodce: poznej aplikaci
+Hier ist bereits etwas eingetragen. Du kannst es dir trotzdem ansehen.	Tady už je něco zapsáno. I tak se můžeš podívat.
+Hier passt du die App an euch an: Schlafzeiten, Erinnerungen, Schriftgröße und vieles mehr. Jede Änderung gilt sofort.	Tady si aplikaci přizpůsobíš: časy spánku, připomínky, velikost písma a mnoho dalšího. Každá změna platí hned.
+Hier stehen die Empfehlungen der STIKO mit den Daten für euer Kind. Den genauen Plan macht eure Praxis.	Tady jsou doporučení STIKO (Německo) s daty pro vaše dítě. Přesný plán určí váš lékař.
+Ja, Guide starten	Ano, spustit průvodce
+Jetzt ausprobieren	Vyzkoušet teď
+Jetzt einrichten	Nastavit teď
+Kind, Sicherung und Erinnerung einrichten	Nastavit dítě, zálohu a připomínku
+Laut Kalender schon möglich und noch nicht abgehakt: {0}	Podle kalendáře už možná a ještě neodškrtnutá: {0}
+Möchtest du den Guide nutzen? Er richtet die App mit dir ein und zeigt dir die wichtigsten Seiten zum Ausprobieren. Du kannst jederzeit aufhören und später weitermachen.	Chceš použít průvodce? Nastaví aplikaci spolu s tebou a nechá tě vyzkoušet nejdůležitější stránky. Můžeš kdykoli skončit a pokračovat později.
+Nein, ohne Guide starten	Ne, začít bez průvodce
+Probier es aus	Vyzkoušej to
+Schon erledigt	Už hotovo
+Schritt für Schritt durch die wichtigsten Seiten, zum Ausprobieren	Krok za krokem nejdůležitějšími stránkami, na vyzkoušení
+So sehen beide Eltern dieselben Einträge. Ihr braucht dafür nur eine gemeinsame Datei in Google Drive, kein Konto bei der App. Der erste Elternteil legt sie an, der andere öffnet sie.	Oba rodiče tak vidí stejné záznamy. Stačí vám společný soubor na Disku Google, žádný účet v aplikaci. První rodič ho vytvoří, druhý ho otevře.
+Tippe auf ein Feld und trage etwas ein, zum Beispiel die Kinderarztpraxis.	Klepni na pole a něco zapiš, třeba dětského lékaře.
+Tippe auf ein Thema. Die App erklärt es kurz, dann probierst du es gleich aus.	Klepni na téma. Aplikace ho krátce vysvětlí a hned si ho vyzkoušíš.
+Tippe auf eine Impfung. Hake sie ab, wenn euer Kind sie schon hat, oder trage einen Termin ein.	Klepni na očkování. Odškrtni ho, pokud ho dítě už má, nebo zapiš termín.
+Tippe auf eine Untersuchung. Hake sie ab, wenn sie schon war, oder trage den Termin ein.	Klepni na prohlídku. Odškrtni ji, pokud už proběhla, nebo zapiš termín.
+Tippe auf einen Vorschlag oder lege ein eigenes Häkchen an.	Klepni na návrh nebo přidej vlastní položku.
+Tippe auf „Jetzt einrichten“. Nutzt du die App allein, geh einfach weiter.	Klepni na „Nastavit teď“. Pokud aplikaci používáš jen ty, prostě pokračuj dál.
+Tippe auf „Morgens wach gegen“ und stelle ein, wann ihr meistens aufsteht.	Klepni na „Ráno vzhůru kolem“ a nastav, kdy obvykle vstáváte.
+Was jeden Tag dran ist, hakst du mit einem Tipp ab. Offenes steht auch auf der Seite „Heute“, auf Wunsch mit Erinnerung.	Co je potřeba každý den, odškrtneš jedním klepnutím. Nesplněné je i na stránce „Dnes“, na přání s připomínkou.
+Weiter im Guide	Pokračovat v průvodci
+Weiter mit: {0}	Pokračovat: {0}
+Weiter zum Ausprobieren	Dál: vyzkoušet
+Zuerst der Geburtstag	Nejdřív datum narození
+Zur Übersicht	Na přehled
+{0} von {1} Themen angesehen	Zobrazená témata: {0} z {1}
+Baby krankenversichern (§ 198 VVG)	Zdravotní pojištění dítěte (§ 198 VVG, Německo)
+Bellender Husten (BIÖG)	Štěkavý kašel (BIÖG)
+Elterngeld (§ 7 BEEG)	Rodičovský příspěvek (§ 7 BEEG, Německo)
+Elternzeit (§ 16 BEEG)	Rodičovská dovolená (§ 16 BEEG, Německo)
+Erste Hilfe bei Kindern (gesund.bund.de)	První pomoc u dětí (gesund.bund.de)
+Fieber bei Kindern (gesund.bund.de)	Horečka u dětí (gesund.bund.de)
+Fieberkrampf (gesundheitsinformation.de)	Febrilní křeče (gesundheitsinformation.de)
+Geburt melden (§ 18 PStG)	Oznámení narození (§ 18 PStG, Německo)
+Genug Muttermilch (Gesund ins Leben)	Dostatek mateřského mléka (Gesund ins Leben)
+Gesetze und Fristen	Zákony a lhůty
+Gesundheit und Alltag	Zdraví a všední den
+Gewicht in den ersten Monaten (BIÖG)	Váha v prvních měsících (BIÖG)
+Honig und Babys (BfR)	Med a miminka (BfR)
+Husten und Schnupfen (BIÖG)	Kašel a rýma (BIÖG)
+Kindergeld (§ 70 EStG)	Přídavky na dítě (§ 70 EStG, Německo)
+Nabelpflege (BIÖG)	Péče o pupík (BIÖG)
+Schütteltrauma (LGL Bayern)	Syndrom třeseného dítěte (LGL Bavorsko)
+Verbrennungen (BIÖG)	Popáleniny (BIÖG)
+Vergiftungen (BIÖG)	Otravy (BIÖG)
+Wochenbett (gesund.bund.de)	Šestinedělí (gesund.bund.de)
+Wochenbettdepression (gesund.bund.de)	Poporodní deprese (gesund.bund.de)
+Heute dran	Na dnešek
+Später dran	Později
+Ab sofort, Tag wählen	Od teď, vybrat den
+Einmalig, ab {0}	Jednorázově, od: {0}
+Mal pro Woche, von Montag bis Sonntag. Die App verteilt sie und erinnert, wenn es wieder dran ist.	Krát týdně, od pondělí do neděle. Aplikace je rozloží a připomene, až bude zase čas.
+Pro Woche	Za týden
+Tippe auf die drei Punkte, um Rhythmus und Erinnerung zu ändern.	Klepnutím na tři tečky změníš rytmus a připomínku.
+Tippe auf „Baden“. Über die drei Punkte stellst du danach ein, wie oft es dran ist.	Klepni na „Koupání“. Přes tři tečky pak nastavíš, jak často.
+To-do	Úkol
+To-do-Liste	Seznam úkolů
+Täglich, an festen Tagen oder mehrmals pro Woche, mit Erinnerung	Denně, v pevné dny nebo vícekrát týdně, s připomínkou
+Täglich, an festen Wochentagen, mehrmals pro Woche oder einmalig. Was heute dran ist, steht auch auf der Seite Heute.	Denně, v pevné dny, vícekrát týdně nebo jednorázově. Co je na dnešek, je i na stránce Dnes.
+Vitamin D jeden Tag, Baden zweimal pro Woche, Müll immer am Dienstag: Du bestimmst den Rhythmus und die Erinnerung. Was heute dran ist, steht auch auf der Seite „Heute“ und lässt sich mit einem Tipp abhaken.	Vitamin D každý den, koupání dvakrát týdně, odpad vždy v úterý: rytmus i připomínku určuješ ty. Co je na dnešek, je i na stránce „Dnes“ a odškrtneš to jedním klepnutím.
+Was ist zu tun?	Co je potřeba udělat?
+Wie oft?	Jak často?
+Wochentage	Dny v týdnu
+{0}-mal pro Woche, {1} geschafft	{0}× týdně, hotovo: {1}

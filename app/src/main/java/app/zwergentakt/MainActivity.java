@@ -92,7 +92,7 @@ public class MainActivity extends Activity {
     private int photoSide = Media.SIDE;
     private java.util.function.Consumer<String> onCode;
     private ScrollView scroll;
-    private LinearLayout page, tabs;
+    private LinearLayout page, tabs, guide;
     private int tab, from;
     /** Als Object, weil es die Klasse erst ab Android 13 gibt. */
     private Object backCall;
@@ -171,6 +171,7 @@ public class MainActivity extends Activity {
         if (state != null) {
             tab = state.getInt("tab");
             from = state.getInt("from");
+            start.tour.trying(state.getInt("tour", -1));
         }
 
         LinearLayout root = Ui.column(this);
@@ -186,6 +187,8 @@ public class MainActivity extends Activity {
         page.setPadding(pad, Ui.dp(this, 12), pad, Ui.dp(this, 28));
         scroll.addView(page);
         root.addView(scroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
+        guide = Ui.column(this);
+        root.addView(guide);
         tabs = Ui.row(this);
         tabs.setBackgroundColor(Ui.SURFACE);
         root.addView(tabs);
@@ -200,6 +203,7 @@ public class MainActivity extends Activity {
         super.onSaveInstanceState(out);
         out.putInt("tab", tab);
         out.putInt("from", from);
+        out.putInt("tour", start.tour.trying());
     }
 
     @Override
@@ -332,8 +336,9 @@ public class MainActivity extends Activity {
             else new WeeksPage(this).midwife(page);
         } else if (tab >= HABITS) life.draw(page, tab);
         else catchUp.draw(page);
+        start.tour.bar(guide);
         tabs.removeAllViews();
-        // In der Einführung lenkt nichts ab.
+        // Im Guide lenkt nichts ab.
         tabs.setVisibility(tab == START ? android.view.View.GONE : android.view.View.VISIBLE);
         addTab(0, T.t("Heute"), R.drawable.ic_day);
         addTab(DIARY, T.t("Tagebuch"), R.drawable.ic_book);
@@ -368,7 +373,7 @@ public class MainActivity extends Activity {
 
     /** Zurück zu dem Reiter, von dem aus die Seite geöffnet wurde. */
     void back() {
-        open(from);
+        if (!start.tour.back()) open(from);
     }
 
     private void addTab(int index, String name, int icon) {
@@ -1649,8 +1654,8 @@ public class MainActivity extends Activity {
                 Sync.start(this, uri);
                 askCode = request == OPEN_FAMILY;
                 if (request == NEW_FAMILY) Sync.code(this, store.id, Vault.newCode());
-                // In der Einführung geht es nach dem Übernehmen mit dem nächsten Schritt weiter.
-                if (tab == START) start.go(StartPage.BACKUP);
+                // Im Guide geht es nach dem Übernehmen mit dem nächsten Schritt weiter.
+                if (tab == START) start.loaded();
                 else tab = MORE;
                 render();
                 handler.postDelayed(this::syncNow, 500);
@@ -1670,7 +1675,7 @@ public class MainActivity extends Activity {
                                 Children.restore(this, text);
                                 store = new Store(this);
                                 changed();
-                                if (tab == START) start.go(StartPage.BACKUP);
+                                if (tab == START) start.loaded();
                                 toast(T.t("{0} Schlafzeiten und {1} Einträge eingelesen", store.sleeps.size(), store.events.size()));
                                 VaultForm.restored();
                                 App.refresh(this);

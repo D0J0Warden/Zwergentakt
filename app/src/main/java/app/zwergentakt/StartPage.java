@@ -10,11 +10,12 @@ import android.widget.TextView;
 
 import java.time.LocalDate;
 
-/** Einführung beim ersten Start: ein Thema je Seite, alles lässt sich überspringen und später ändern. */
+/** Guide beim ersten Start: ein Thema je Seite, alles lässt sich überspringen und später ändern. Erst das Einrichten, dann die Themen aus Tour. */
 final class StartPage {
-    static final int WELCOME = 0, CHILD = 1, BACKUP = 2, REMIND = 3, HOW = 4;
+    static final int WELCOME = 0, CHILD = 1, BACKUP = 2, REMIND = 3, HOW = 4, TOUR = 5, TOPIC = 10;
     private static final int STEPS = 5;
     private final MainActivity a;
+    final Tour tour;
     /** Angaben zum Kind, solange sie noch nicht gespeichert sind. */
     private String name;
     private long birth = SleepMath.NO_DAY, due = SleepMath.NO_DAY;
@@ -24,6 +25,7 @@ final class StartPage {
 
     StartPage(MainActivity a) {
         this.a = a;
+        tour = new Tour(a, this);
     }
 
     private static SharedPreferences prefs(Context c) {
@@ -42,6 +44,7 @@ final class StartPage {
     }
 
     void go(int step) {
+        tour.trying(-1);
         prefs(a).edit().putInt("step", step).apply();
         a.open(MainActivity.START);
     }
@@ -50,7 +53,17 @@ final class StartPage {
     void again() {
         only = false;
         prefs(a).edit().putBoolean("done", true).apply();
-        go(a.store.hasBirthDay ? BACKUP : WELCOME);
+        go(TOUR);
+    }
+
+    void basics() {
+        go(a.store.hasBirthDay ? BACKUP : CHILD);
+    }
+
+    /** Nach dem Einlesen einer Sicherung oder dem Öffnen eines gemeinsamen Profils. */
+    void loaded() {
+        int step = prefs(a).getInt("step", 0);
+        go(step >= TOUR ? step : BACKUP);
     }
 
     void askBackup() {
@@ -59,9 +72,13 @@ final class StartPage {
         go(BACKUP);
     }
 
-    private void end() {
-        only = false;
+    void finish() {
         prefs(a).edit().putBoolean("done", true).remove("step").apply();
+    }
+
+    void end() {
+        only = false;
+        finish();
         a.open(0);
     }
 
@@ -70,12 +87,23 @@ final class StartPage {
         int step = prefs(a).getInt("step", 0);
         if (only) end();
         else if (step == WELCOME) a.open(0);
+        else if (step == TOUR && prefs(a).getBoolean("done", false)) a.open(MainActivity.MORE);
+        else if (step == TOPIC) go(TOUR);
         else go(step - 1);
     }
 
     void draw(LinearLayout page) {
         int step = prefs(a).getInt("step", 0);
-        if (!only) dots(page, step);
+        if (step >= TOPIC && step < TOPIC + tour.size()) {
+            dots(page, step - TOPIC, tour.size());
+            tour.topic(page, step - TOPIC);
+            return;
+        }
+        if (step >= TOUR) {
+            tour.overview(page);
+            return;
+        }
+        if (!only) dots(page, step, STEPS);
         switch (step) {
             case CHILD:
                 child(page);
@@ -96,11 +124,11 @@ final class StartPage {
 
     // ---------------------------------------------------------------- Bausteine
 
-    private void dots(LinearLayout page, int step) {
+    private void dots(LinearLayout page, int step, int steps) {
         LinearLayout row = Ui.row(a);
         row.setGravity(Gravity.CENTER);
-        row.setContentDescription(T.t("Schritt {0} von {1}", step + 1, STEPS));
-        for (int i = 0; i < STEPS; i++) {
+        row.setContentDescription(T.t("Schritt {0} von {1}", step + 1, steps));
+        for (int i = 0; i < steps; i++) {
             View v = new View(a);
             v.setBackground(Ui.box(a, i <= step ? Ui.ACCENT : Ui.RAISED, 4));
             LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(Ui.dp(a, i == step ? 28 : 14), Ui.dp(a, 8));
@@ -110,7 +138,7 @@ final class StartPage {
         page.addView(row);
     }
 
-    private void head(LinearLayout page, String emoji, String title, String text) {
+    void head(LinearLayout page, String emoji, String title, String text) {
         TextView picture = Ui.text(a, emoji, 64, Ui.TEXT);
         picture.setGravity(Gravity.CENTER);
         picture.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
@@ -126,14 +154,14 @@ final class StartPage {
         page.addView(b, Ui.full(a, 10));
     }
 
-    private void button(LinearLayout page, String text, boolean primary, Runnable action) {
+    void button(LinearLayout page, String text, boolean primary, Runnable action) {
         TextView b = Ui.button(a, text, primary, v -> action.run());
         if (!primary) b.setMinHeight(Ui.dp(a, 56));
         page.addView(b, Ui.full(a, primary ? 24 : 10));
     }
 
     /** Unauffällig, aber groß genug zum Treffen. */
-    private void quiet(LinearLayout page, String text, Runnable action) {
+    void quiet(LinearLayout page, String text, Runnable action) {
         TextView b = Ui.text(a, text, 16, Ui.DIM);
         b.setGravity(Gravity.CENTER);
         b.setMinHeight(Ui.dp(a, 52));
@@ -141,7 +169,7 @@ final class StartPage {
         page.addView(b, Ui.full(a, 10));
     }
 
-    private void point(LinearLayout page, String emoji, String title, String text) {
+    void point(LinearLayout page, String emoji, String title, String text) {
         LinearLayout row = Ui.row(a), words = Ui.column(a);
         row.setPadding(Ui.dp(a, 16), Ui.dp(a, 14), Ui.dp(a, 16), Ui.dp(a, 14));
         row.setBackground(Ui.box(a, Ui.SURFACE, Ui.ROUND));
@@ -209,12 +237,13 @@ final class StartPage {
         p.gravity = Gravity.CENTER_HORIZONTAL;
         p.topMargin = Ui.dp(a, 12);
         page.addView(Look.baby(a, false), p);
-        words(page, T.t("Willkommen bei Zwergentakt"), T.t("In fünf kurzen Schritten ist alles eingerichtet. Du kannst alles später ändern."));
-        button(page, T.t("Neu anfangen"), true, () -> go(CHILD));
+        words(page, T.t("Willkommen bei Zwergentakt"), T.t("Möchtest du den Guide nutzen? Er richtet die App mit dir ein und zeigt dir die wichtigsten Seiten zum Ausprobieren. Du kannst jederzeit aufhören und später weitermachen."));
+        button(page, T.t("Ja, Guide starten"), true, () -> go(CHILD));
+        button(page, T.t("Nein, ohne Guide starten"), false, this::end);
+        page.addView(new View(a), new LinearLayout.LayoutParams(1, Ui.dp(a, 18)));
         button(page, T.t("Ich habe eine Sicherung"), false, a::openBackup);
         button(page, T.t("Der andere Elternteil nutzt die App schon"), false, a::family);
         button(page, "🌐  " + T.t("Sprache"), false, () -> new SettingsPage(a).language());
-        quiet(page, T.t("Einführung überspringen"), this::end);
     }
 
     private void child(LinearLayout page) {
@@ -330,7 +359,7 @@ final class StartPage {
         point(page, "✏️", T.t("Alles andere"), T.t("Darunter trägst du mit einem Tipp Mahlzeiten, Windeln und mehr ein."));
         point(page, "📅", T.t("Reiter Orga"), T.t("Dort findest du Termine, Impfungen, Notfallkarte, Kita und Schule."));
         point(page, "⭐", T.t("Sterne"), T.t("Tippe bei einem Punkt auf den Stern, dann steht er ganz vorn."));
-        button(page, T.t("Los geht’s"), true, this::end);
-        page.addView(Ui.text(a, T.t("Diese Einführung findest du jederzeit unter Mehr, Hilfe und Tipps."), 14, Ui.DIM), Ui.full(a, 14));
+        button(page, T.t("Weiter zum Ausprobieren"), true, () -> go(TOUR));
+        quiet(page, T.t("Guide beenden"), this::end);
     }
 }

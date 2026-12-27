@@ -9,7 +9,7 @@ import java.util.List;
 
 /** Ein allgemeiner Eintrag für alles außer Schlaf, Tagebuch, Terminen und Vorrat. Was die Felder bedeuten, steht bei der Art. */
 final class Thing extends Item {
-    /** Tägliches Häkchen: log = erledigte Tage, text = Uhrzeiten der Erinnerung wie „07:30,18:45“, state = Stunde der ersten für Apps vor 3.3, 0 = keine. */
+    /** To-do: value = Rhythmus, siehe Life.rhythm, at = letzter Tag eines einmaligen, log = erledigte Tage, text = Uhrzeiten der Erinnerung wie „07:30,18:45“, state = Stunde der ersten für Apps vor 3.3, 0 = keine. */
     static final String HABIT = "habit";
     /** Töpfchen: at = Zeit, state = 0 Pipi, 1 groß, 2 daneben. */
     static final String POTTY = "potty";
@@ -46,7 +46,8 @@ final class Thing extends Item {
     static final String CHECK = "check";
     /** Erledigtes aus den ersten Wochen: title = Aufgabe aus Weeks, at = Zeit. */
     static final String FIRST = "first";
-    /** Hebamme: title = Name, text = Telefon. Frage an sie: title, count = 1 geklärt. Notiz zum Besuch: title, at = Zeit. */
+    /** Hebamme: title = Name, text = Telefon. Frage an sie: title, count = 1 geklärt. Notiz zum Besuch: title, at = Zeit.
+     * Eine Aufnahme zu Frage oder Notiz liegt nur auf dem Handy, siehe Media. */
     static final String MIDWIFE = "midwife", QUESTION = "question", ADVICE = "advice";
     /** Zeile der Notfallkarte: text. */
     static final String INFO = "info";

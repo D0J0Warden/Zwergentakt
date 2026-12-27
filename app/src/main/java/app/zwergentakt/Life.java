@@ -94,6 +94,79 @@ final class Life {
         return n;
     }
 
+    // ---------------------------------------------------------------- Rhythmus der To-dos
+
+    /** Rhythmus in Thing.value. Ältere Apps kennen ihn nicht und zeigen das To-do täglich. */
+    static final int DAILY = 0, WEEKDAYS = 1, PER_WEEK = 2, ONCE = 3;
+    private static final int DAYS = 100, SINGLE = 300;
+
+    static int rhythm(Thing t) {
+        int v = (int) t.value;
+        return v >= 1 && v <= 6 ? PER_WEEK : v > DAYS && v < DAYS + 127 ? WEEKDAYS : v == SINGLE ? ONCE : DAILY;
+    }
+
+    /** Montag = Bit 0. Alle sieben oder keiner heißt täglich. */
+    static int weekdays(Thing t) {
+        return rhythm(t) == WEEKDAYS ? (int) t.value - DAYS : 127;
+    }
+
+    static int perWeek(Thing t) {
+        return rhythm(t) == PER_WEEK ? (int) t.value : 7;
+    }
+
+    /** detail: Wochentage als Bits, Anzahl je Woche oder letzter Tag (0 = offen). */
+    static void rhythm(Thing t, int kind, long detail) {
+        t.value = kind == PER_WEEK && detail >= 1 && detail <= 6 ? detail : kind == WEEKDAYS && detail > 0 && detail < 127 ? DAYS + detail : kind == ONCE ? SINGLE : 0;
+        t.at = kind == ONCE ? detail : 0;
+    }
+
+    /** Wie oft in der Woche von day erledigt, Montag bis Sonntag. */
+    static int inWeek(Thing t, long day) {
+        long monday = LocalDate.ofEpochDay(day).with(java.time.DayOfWeek.MONDAY).toEpochDay();
+        int n = 0;
+        for (long d = monday; d < monday + 7; d++) if (done(t, d)) n++;
+        return n;
+    }
+
+    private static long last(Thing t) {
+        long n = Long.MIN_VALUE;
+        for (String x : t.log.split(",")) if (!x.isEmpty()) n = Math.max(n, Long.parseLong(x));
+        return n;
+    }
+
+    /** Für heute oder die ganze Woche erledigt. */
+    static boolean ticked(Thing t, long day) {
+        return done(t, day) || rhythm(t) == ONCE && !t.log.isEmpty() || rhythm(t) == PER_WEEK && inWeek(t, day) >= perWeek(t);
+    }
+
+    /**
+     * Ob das To-do an diesem Tag dran ist. Bei „2-mal pro Woche“ verteilt die App die Male:
+     * erst nach etwas Abstand wieder, spätestens aber, wenn sonst die Tage der Woche nicht mehr reichen.
+     */
+    static boolean due(Thing t, long day) {
+        if (ticked(t, day)) return false;
+        int week = LocalDate.ofEpochDay(day).getDayOfWeek().getValue();
+        switch (rhythm(t)) {
+            case WEEKDAYS:
+                return (weekdays(t) >> (week - 1) & 1) == 1;
+            case PER_WEEK:
+                long last = last(t);
+                return last == Long.MIN_VALUE || day - last >= 7 / perWeek(t) || perWeek(t) - inWeek(t, day) >= 8 - week;
+            case ONCE:
+                return t.at == 0 || day >= t.at;
+            default:
+                return true;
+        }
+    }
+
+    /** Hakt für diesen Tag ab. Ein einmaliges To-do geht auch später wieder auf. */
+    static void check(Thing t, long day) {
+        if (rhythm(t) == ONCE && !t.log.isEmpty()) {
+            t.log = "";
+            t.count = 0;
+        } else toggle(t, day);
+    }
+
     /** Verdiente minus eingelöste Sterne. Entfernte Aufgaben zählen weiter mit. */
     static int stars(List<Thing> all) {
         double n = 0;
@@ -152,7 +225,7 @@ final class Life {
 
     // ---------------------------------------------------------------- Erinnerungen
 
-    /** Uhrzeiten der Erinnerung an ein tägliches Häkchen in Minuten seit Mitternacht, aufsteigend. */
+    /** Uhrzeiten der Erinnerung an ein To-do in Minuten seit Mitternacht, aufsteigend. */
     static List<Integer> times(Thing x) {
         java.util.TreeSet<Integer> l = new java.util.TreeSet<>();
         for (String s : x.text.split(",")) if (s.matches("([01][0-9]|2[0-3]):[0-5][0-9]")) l.add(Integer.parseInt(s.substring(0, 2)) * 60 + Integer.parseInt(s.substring(3)));
@@ -179,8 +252,8 @@ final class Life {
             switch (x.kind) {
                 case Thing.HABIT:
                     long next = 0;
-                    for (long d = today; d <= today + 1 && next == 0; d++) {
-                        if (done(x, d)) continue;
+                    for (long d = today, end = Math.max(today + 7, rhythm(x) == ONCE ? x.at : 0); d <= end && next == 0; d++) {
+                        if (!due(x, d)) continue;
                         for (int m : times(x)) if (next == 0 && SleepMath.at(LocalDate.ofEpochDay(d), m, z) > t) next = SleepMath.at(LocalDate.ofEpochDay(d), m, z);
                     }
                     if (next != 0) out.add(alarm(next, T.t(x.title), T.t("Heute noch abhaken"), 28));

@@ -120,6 +120,9 @@ public class Q {
         ok(!SourceMark.changed(a, mark(page(20, 0, "<p>Heute ist Donnerstag und das ist eine kurze Meldung am Rand der Seite.</p>"))), "kleine Meldung zählt nicht");
         ok(SourceMark.changed(a, mark(page(20, 6, ""))), "anderer Text zählt");
         ok(SourceMark.changed(mark("%PDF-1 a"), mark("%PDF-1 b")) && !SourceMark.changed(mark("%PDF-1 a"), mark("%PDF-1 a")), "PDF");
+        String law = "<p>Die Geburt eines Kindes muss dem Standesamt binnen %s angezeigt werden.</p>";
+        ok(SourceMark.changed(SourceMark.exact(page(20, 0, law.replace("%s", "einer Woche")).getBytes()), SourceMark.exact(page(20, 0, law.replace("%s", "zwei Wochen")).getBytes())), "Gesetz: jede Frist zählt");
+        ok(!SourceMark.changed(SourceMark.exact(page(20, 0, law).getBytes()), SourceMark.exact(page(20, 0, law).getBytes())), "Gesetz unverändert");
         ok(SourceMark.changed(a, "gone") && SourceMark.changed(mark("%PDF-1 a"), a), "entfernt oder ersetzt");
         ok(!SourceMark.changed("", a) && !SourceMark.changed(a, mark("<html></html>")), "erste oder leere Antwort");
         String p = "Kinder-RL_[0-9A-Za-z_-]+\\.pdf";
