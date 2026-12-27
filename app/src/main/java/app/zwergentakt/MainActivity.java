@@ -1629,6 +1629,7 @@ public class MainActivity extends Activity {
                 try (java.io.OutputStream out = getContentResolver().openOutputStream(uri, "wt")) {
                     out.write(Keys.seal(this, Children.backup(this)).getBytes("UTF-8"));
                 }
+                AutoBackup.savedByHand(this);
                 toast(T.t("Sicherung gespeichert"));
             } else if (request == SAVE_RECOVERY) {
                 try (java.io.OutputStream out = getContentResolver().openOutputStream(uri, "wt")) {

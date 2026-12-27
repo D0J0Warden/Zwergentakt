@@ -1,0 +1,80 @@
+# Änderungen
+
+Alle Versionen von Zwergentakt, die neueste zuerst. Ab 2.0 installiert sich jede Version als Update über die alte, die Einträge bleiben erhalten.
+
+## 3.8.1 (27.12.2026)
+
+- **Guide**: fragt beim ersten Start, ob er genutzt werden soll, und führt durch Einrichtung, Einstellungen, U-Untersuchungen, Impfkalender, Impfausweis, Notfallkarte, To-do-Liste und gemeinsames Profil. Jedes Thema lässt sich gleich auf der echten Seite ausprobieren. Jederzeit oben im Reiter „Mehr“.
+- **To-do-Liste** statt täglicher Häkchen: täglich, an festen Wochentagen, 1- bis 6-mal pro Woche oder einmalig, mit Erinnerung. Bisherige Häkchen bleiben täglich.
+- **Hebamme**: Fragen und Notizen lassen sich als Sprachnotiz aufnehmen. Die Aufnahmen bleiben auf dem Handy.
+- **Orga**: Favoriten mit Stern stehen oben.
+- **Nur ein Tipp** für Mahlzeiten und Windeln ist Standard bei neuen Installationen.
+- **Sicherung**: Der Hinweis zeigt, ob ein anderes Handy im gemeinsamen Profil eine Sicherung hat und von wann. Dafür brauchen alle Handys diese Version.
+- **Quellenprüfung**: jetzt auch mit den Gesetzen zu Geburtsmeldung, Elterngeld, Elternzeit, Kindergeld und Krankenversicherung sowie 14 weiteren Quellen.
+- **Wieso kostet die App nichts?**: Hinweis, warum es vorerst keine Version für iOS gibt.
+
+## 3.7 (27.12.2026)
+
+- **Kurze Fragen zum Schlaf** machen die eigenen Vorhersagen genauer, höchstens zwei am Tag. „Wie genau ist die Vorhersage?“ rechnet die letzten zwei Wochen nach.
+- **Stimmungsfrage**, wenn der Schlaf klar von der Empfehlung abweicht, und freiwillige **Mitteilung bei geschätztem Tiefschlaf**.
+- **Die ersten Wochen** und **Hebamme**: was normal ist, Warnzeichen, Behördengänge mit Fristen, Fragen und Zahlen für den Besuch.
+- **Wohin bei Beschwerden?**: Richtwerte für 112, Praxis oder 116 117 und zu Hause, mit Quellen.
+- **Impfausweis** (3.6): Seite fotografieren, Impfstoff, Charge und Datum werden auf dem Handy gelesen und nach dem Prüfen gespeichert.
+- **So wurde gezählt** (3.6.1): zeigt, welcher Eintrag wie viel zum Schlaf der letzten 24 Stunden beiträgt.
+- **Zeit für mich** (3.5): Ideen für kleine Auszeiten, stiller Timer und Atempause für Eltern.
+
+## 3.4.1 (27.12.2026)
+
+- **Hobbys** mit Kalender, Erinnerungen und Packliste.
+- **Fotoalbum** mit Ereignissen und Fotobuch als PDF.
+- **Termine**: bis zu acht Erinnerungen, frei bis 60 Tage vorher.
+- **Kita**: teilen als PDF, Scheckkarte oder Nachricht, dazu Fotos von Dokumenten.
+- **Heute**: farbige Häkchen und Tipps zum Wischen.
+- **Arbeitsmodus** (3.4): hält nur dieses Handy still, von Hand oder nach Arbeitszeiten.
+- **Für Oma und Opa** (3.4): Tipps mit einem Augenzwinkern.
+
+## 3.3 (26.12.2026)
+
+- **Wiederherstellungscode** für Sicherungen mit Passwort.
+- **Spotify und Amazon Music** neben YouTube, mit Timer.
+- **Abendschlaf**: Ein langer Schlaf am Abend zählt als Nacht, die errechnete Aufwachzeit steht direkt da.
+- **Termine**: U-Untersuchung und mehrere Impfungen in einem Termin.
+- Eigene Uhrzeiten für tägliche Häkchen, automatische Sicherungen 7, 14, 21 oder 30 Tage aufheben.
+
+## 3.2 (26.12.2026)
+
+- **Verschlüsselte Sicherungen** und gemeinsame Dateien, Passwort freiwillig.
+- **Notfallkarte teilen** als PDF, Scheckkarte oder Nachricht.
+- **Wunschliste** mit bis zu drei Wünschen je Anlass.
+- **Elternsperre** mit PIN oder Fingerabdruck für ausgewählte Bereiche.
+- Neue Seite „Wieso kostet die App nichts?“.
+
+## 3.1.1 (26.12.2026)
+
+- Der Knopf „−15“ bricht nicht mehr um.
+
+## 3.1 (26.12.2026)
+
+- **Einführung** beim ersten Start mit Frage nach der Datensicherung.
+- **Familienalltag** (3.0): Notfallkarte, tägliche Häkchen, Abpumpen, Töpfchen, Bildkarten, Sanduhr, Wörter und Sprüche, Kita, Stundenplan, Hausaufgaben, Aufgaben und Sterne, Taschengeld, Medienzeit.
+- **Anzeige nach Alter** und freundlicheres Aussehen (3.0).
+- Handys vor 3.0 gleichen erst nach dem Update wieder ab.
+
+## 2.2 (26.12.2026)
+
+- Schlafzeiten werden stärker aus den eigenen Einträgen berechnet, die Wachzeit ist nur noch ein Richtwert.
+
+## 2.1 (26.12.2026)
+
+- Alte Handys lassen sich aus dem gemeinsamen Profil entfernen.
+
+## 2.0 (26.12.2026)
+
+- Neuer Paketname `app.zwergentakt`. Für Android ist das eine neue App: Daten ziehen über „Sicherung speichern“ in der alten und „Sicherung einlesen“ in der neuen App um.
+- NFC-Sticker müssen neu beschrieben werden.
+
+## 1.17 bis 1.20 (26.12.2026)
+
+- Die App heißt jetzt Zwergentakt, früher Schlummerzeit (1.19).
+- Gesamtschlaf immer über die letzten 24 Stunden (1.18).
+- Sechs Sprachen: Deutsch, Englisch, Französisch, Spanisch, Polnisch und Tschechisch (1.17).

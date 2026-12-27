@@ -2346,3 +2346,15 @@ Was ist zu tun?	Que faut-il faire ?
 Wie oft?	À quelle fréquence ?
 Wochentage	Jours fixes
 {0}-mal pro Woche, {1} geschafft	{0}× par semaine, fait : {1}
+Sicherung vom {0}	sauvegarde du {0}
+ohne Sicherung	sans sauvegarde
+{0}: Sicherung vom {1}	{0} : sauvegarde du {1}
+Noch unbekannt, ob es dort eine Sicherung gibt: {0}. Dafür braucht das Handy dort Version 3.8.1 oder neuer.	On ne sait pas encore s’il y a une sauvegarde : {0}. Ce téléphone a besoin de la version 3.8.1 ou plus récente.
+Ob ein anderes Handy eine Sicherung hat, ist nicht bekannt.	On ne sait pas si un autre téléphone a une sauvegarde.
+Auch die anderen Handys in eurem gemeinsamen Profil haben noch keine Sicherung.	Les autres téléphones de votre profil partagé n’ont pas encore de sauvegarde non plus.
+Im gemeinsamen Profil	Dans le profil partagé
+Und fürs iPhone?	Et pour l’iPhone ?
+Eine Version für iOS ist aktuell nicht geplant. Apple verlangt dafür jedes Jahr eine Gebühr, und die müsste ich bei einer kostenlosen App selbst tragen.	Une version iOS n’est pas prévue pour le moment. Apple demande des frais chaque année, que je devrais payer moi-même pour une application gratuite.
+Letzte Sicherung am {0}	Dernière sauvegarde le {0}
+Auf diesem Handy noch keine Sicherung	Pas encore de sauvegarde sur ce téléphone
+Tippe, um auch dieses Handy jeden Tag automatisch zu sichern.	Touche pour sauvegarder aussi ce téléphone automatiquement chaque jour.

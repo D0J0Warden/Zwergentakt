@@ -2346,3 +2346,15 @@ Was ist zu tun?	Co je potřeba udělat?
 Wie oft?	Jak často?
 Wochentage	Dny v týdnu
 {0}-mal pro Woche, {1} geschafft	{0}× týdně, hotovo: {1}
+Sicherung vom {0}	záloha z {0}
+ohne Sicherung	bez zálohy
+{0}: Sicherung vom {1}	{0}: záloha z {1}
+Noch unbekannt, ob es dort eine Sicherung gibt: {0}. Dafür braucht das Handy dort Version 3.8.1 oder neuer.	Zatím není známo, zda tam je záloha: {0}. Ten telefon potřebuje verzi 3.8.1 nebo novější.
+Ob ein anderes Handy eine Sicherung hat, ist nicht bekannt.	Není známo, zda má jiný telefon zálohu.
+Auch die anderen Handys in eurem gemeinsamen Profil haben noch keine Sicherung.	Ani ostatní telefony ve vašem společném profilu zatím nemají zálohu.
+Im gemeinsamen Profil	Ve společném profilu
+Und fürs iPhone?	A co iPhone?
+Eine Version für iOS ist aktuell nicht geplant. Apple verlangt dafür jedes Jahr eine Gebühr, und die müsste ich bei einer kostenlosen App selbst tragen.	Verze pro iOS se teď neplánuje. Apple za ni každý rok účtuje poplatek a u bezplatné aplikace bych ho platil ze svého.
+Letzte Sicherung am {0}	Poslední záloha {0}
+Auf diesem Handy noch keine Sicherung	V tomto telefonu zatím není záloha
+Tippe, um auch dieses Handy jeden Tag automatisch zu sichern.	Klepnutím nastavíš každodenní automatickou zálohu i pro tento telefon.

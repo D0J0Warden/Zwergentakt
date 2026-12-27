@@ -2346,3 +2346,15 @@ Was ist zu tun?	What needs doing?
 Wie oft?	How often?
 Wochentage	Weekdays
 {0}-mal pro Woche, {1} geschafft	{0}× per week, {1} done
+Sicherung vom {0}	backup from {0}
+ohne Sicherung	no backup
+{0}: Sicherung vom {1}	{0}: backup from {1}
+Noch unbekannt, ob es dort eine Sicherung gibt: {0}. Dafür braucht das Handy dort Version 3.8.1 oder neuer.	Not yet known whether there is a backup there: {0}. That phone needs version 3.8.1 or later.
+Ob ein anderes Handy eine Sicherung hat, ist nicht bekannt.	It is not known whether another phone has a backup.
+Auch die anderen Handys in eurem gemeinsamen Profil haben noch keine Sicherung.	The other phones in your shared profile have no backup yet either.
+Im gemeinsamen Profil	In the shared profile
+Und fürs iPhone?	And for iPhone?
+Eine Version für iOS ist aktuell nicht geplant. Apple verlangt dafür jedes Jahr eine Gebühr, und die müsste ich bei einer kostenlosen App selbst tragen.	A version for iOS is not planned at the moment. Apple charges a fee for it every year, and with a free app I would have to pay it myself.
+Letzte Sicherung am {0}	Last backup on {0}
+Auf diesem Handy noch keine Sicherung	No backup on this phone yet
+Tippe, um auch dieses Handy jeden Tag automatisch zu sichern.	Tap to back up this phone automatically every day too.

@@ -2,6 +2,15 @@
 
 Android-App für den Babyalltag ab Android 8, ohne Werbung der App selbst. Paketname `app.zwergentakt`. Bis Version 1.20 hieß sie Schlummerzeit und hatte einen anderen Paketnamen. Der Umzug geht über „Sicherung speichern“ in der alten und „Sicherung einlesen“ in der neuen App, Fotos und Sprachnotizen über ihre eigene Datei. NFC-Sticker müssen neu beschrieben werden.
 
+Was sich je Version geändert hat, steht in [CHANGELOG.md](CHANGELOG.md).
+
+<img src="playstore/bilder/de-1-heute.png" width="200" alt="Seite Heute mit Bogen">
+<img src="playstore/bilder/de-2-tagebuch.png" width="200" alt="Tagebuch">
+<img src="playstore/bilder/de-4-statistik.png" width="200" alt="Statistik">
+<img src="playstore/bilder/de-5-todo.png" width="200" alt="To-do-Liste">
+
+Die Bilder zeigen erfundene Einträge. Weitere liegen in [playstore/bilder](playstore/bilder), das Symbol in [playstore/symbol](playstore/symbol).
+
 - **Schlaf**: Einschlafen und Aufwachen antippen, die App schätzt das nächste Schlaffenster und die Bettzeit. Grundlage sind Wachzeiten nach Alter ([Cleveland Clinic](https://health.clevelandclinic.org/wake-windows-by-age), ab 12 Monaten fortgeschrieben), angepasst an eigene Einträge. Die Wachzeit ist nur ein Richtwert, auch nach der Nacht: Dauer des letzten Schlafs und übliche Uhrzeit rechnen mit, je nachdem, was bei diesem Kind verlässlicher ist (`SleepMath.Rhythm`). Neuere Tage zählen mehr. `test/R.java` vergleicht Vorhersage und Verlauf an erfundenen Kindern. Erinnerung vor dem Fenster.
 - **Aufwachzeit**: geschätzt aus eigenen Schläfchen zur gleichen Tageszeit und den letzten Morgen (Median, 14 Tage), mit üblicher Abweichung. Ab vier Einträgen, vorher ein Richtwert.
 - **Vorrat** (`Stock`, `Pantry`, `StockPage`): Inventar mit Bestand, Tagesverbrauch und Reichweite, Muttermilch mit Haltbarkeit nach der Nationalen Stillkommission, Einkaufsliste, Bar- und QR-Codes, druckbare Etiketten.
@@ -37,7 +46,7 @@ Android-App für den Babyalltag ab Android 8, ohne Werbung der App selbst. Paket
 - **Spotify und Amazon Music** (`MusicLink`): Links lassen sich über „Teilen“ oder Einfügen merken und öffnen sich mit Timer in der jeweiligen App. Gespielt wird nur dort, ohne Konto in Zwergentakt.
 - **Abendschlaf**: Dauert ein Schläfchen ab vier Stunden vor der Bettzeit deutlich länger als sonst, rechnet die App ab einer Stunde vor der Bettzeit mit der Nacht. Endgültig als Nacht zählt es, wenn es bis eine Stunde nach der Bettzeit dauert (`SleepMath.mark`).
 - **Krankheit in einem Formular**: Tage, Symptome, höchste Temperatur und Maßnahmen zum Antippen.
-- **Abgleich im Hintergrund**: etwa alle 15 Minuten, dazu ein Hinweis, wenn ein anderes Handy eine andere Version hat. Alte Handys lassen sich aus der Liste entfernen (`Phones.remove`), sonst verschwinden sie nach drei bis vier Tagen.
+- **Abgleich im Hintergrund**: etwa alle 15 Minuten, dazu ein Hinweis, wenn ein anderes Handy eine andere Version hat. Alte Handys lassen sich aus der Liste entfernen (`Phones.remove`), sonst verschwinden sie nach drei bis vier Tagen. Jedes Handy nennt dort auch den Tag seiner letzten Sicherung (`Phones.backups`), der Hinweis „Noch keine Sicherung“ zeigt ihn.
 - **Quellen**: prüft wöchentlich, ob sich Gesetze (Fristen nach der Geburt), Impfkalender, Richtlinie und Tipps geändert haben. Bei Gesetzen zählt jede Änderung (`SourceMark.exact`), sonst erst eine größere. Die App weist darauf hin. Inhalte ändert die App nie ungeprüft. Nach jedem Vergleich `Sources.CHECKED` setzen.
 - **Rückmeldung**: freiwillige Statistik als Mail-Entwurf, ohne Namen, Notizen und Gesundheitsdaten.
 - **Reiter Orga**: Termine, Impfungen, Zähne, Inventar, Musik, Nachtdienst und mehr.

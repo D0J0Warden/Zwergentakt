@@ -35,6 +35,17 @@ final class AutoBackup {
         return last.isEmpty() ? T.t("Eingeschaltet") : T.t("Zuletzt am {0}. Sicherungen bleiben {1} Tage erhalten.", LocalDate.parse(last).format(T.date("d.M.yyyy")), days(c));
     }
 
+    /** Tag der letzten Sicherung, automatisch oder von Hand, als epochDay, 0 = noch keine. */
+    static long saved(Context c) {
+        String last = prefs(c).getString("last", "");
+        // Vor Version 3.8.1 stand der Tag nur hier.
+        return Math.max(prefs(c).getLong("saved", 0), last.isEmpty() || !active(c) ? 0 : LocalDate.parse(last).toEpochDay());
+    }
+
+    static void savedByHand(Context c) {
+        prefs(c).edit().putLong("saved", LocalDate.now().toEpochDay()).apply();
+    }
+
     /** So viele Tage bleiben Sicherungen erhalten. */
     static int days(Context c) {
         return prefs(c).getInt("days", BackupAge.DAYS[0]);
@@ -52,7 +63,8 @@ final class AutoBackup {
 
     static void stop(Context c) {
         String folder = prefs(c).getString("folder", "");
-        prefs(c).edit().clear().putInt("days", days(c)).apply();
+        // Schon gespeicherte Sicherungen bleiben im Ordner liegen.
+        prefs(c).edit().clear().putInt("days", days(c)).putLong("saved", saved(c)).apply();
         try {
             c.getContentResolver().releasePersistableUriPermission(Uri.parse(folder), FLAGS);
         } catch (SecurityException ignored) {
@@ -95,7 +107,7 @@ final class AutoBackup {
                     }
                     files.remove(x);
                 }
-                p.edit().putString("files", String.join("\n", files)).remove("failed").apply();
+                p.edit().putString("files", String.join("\n", files)).putLong("saved", LocalDate.parse(today).toEpochDay()).remove("failed").apply();
             } catch (java.io.IOException | RuntimeException e) {
                 p.edit().putBoolean("failed", true).remove("last").apply();
             }

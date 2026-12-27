@@ -15,6 +15,8 @@ final class Phones {
     private static final long KEEP = 3 * SleepMath.DAY;
     /** Bis Version 1.10 kannten die Handys diese Liste nicht und schreiben die Datei ohne sie. */
     private static final int FIRST = 12;
+    /** Ab dieser Version nennt jedes Handy seine letzte Sicherung. Ältere lassen die Angabe beim Schreiben weg. */
+    static final int BACKUPS = 38;
 
     static final class Phone {
         String name = "", version = "";
@@ -22,6 +24,8 @@ final class Phones {
         int code;
         /** Beginn des Tages, an dem es zuletzt abgeglichen hat. Genauer würde die Datei ständig neu geschrieben. */
         long at;
+        /** Tag der letzten Sicherung dieses Handys als epochDay, 0 = keine, -1 = unbekannt. */
+        long backup = -1;
     }
 
     final Map<String, Phone> all = new TreeMap<>();
@@ -60,7 +64,10 @@ final class Phones {
             p.version = x.optString("version");
             p.code = x.optInt("code");
             p.at = x.optLong("at");
-            if (known != null && (known.at > p.at || known.at == p.at && known.code >= p.code && known.name.equals(p.name))) continue;
+            p.backup = x.optLong("backup", -1);
+            if (known != null && (known.at > p.at || known.at == p.at && known.code >= p.code && known.name.equals(p.name) && known.backup >= p.backup)) continue;
+            // Ein älteres Handy hat die Angabe weggelassen, dann gilt die letzte bekannte.
+            if (p.backup < 0 && known != null) p.backup = known.backup;
             news |= p.code != 0 && (known == null || known.code != p.code);
             all.put(id, p);
         }
@@ -82,11 +89,16 @@ final class Phones {
 
     /** Trägt dieses Handy ein und vergisst lange nicht gesehene. */
     void me(String id, String name, int code, String version, long day) {
+        me(id, name, code, version, day, -1);
+    }
+
+    void me(String id, String name, int code, String version, long day, long backup) {
         Phone p = new Phone(), known = all.get(id);
         p.name = name;
         p.code = code;
         p.version = version;
         p.at = day;
+        p.backup = backup;
         // Von einem anderen Handy entfernt, aber noch da: Der neuere Stand gewinnt, sonst schrieben beide abwechselnd.
         if (known != null && known.at > day && known.at < day + SleepMath.DAY) p.at = known.code == 0 ? known.at + 1 : known.at;
         all.put(id, p);
@@ -124,8 +136,44 @@ final class Phones {
     private static String text(Phone p) {
         // at ist der Beginn eines Tages nach Weltzeit.
         String day = java.time.LocalDate.ofEpochDay(p.at / SleepMath.DAY).format(T.date("d.M."));
-        return T.t("{0}: Version {1}, zuletzt am {2}", p.name.isEmpty() ? T.t("Anderes Handy") : p.name, p.version, day);
+        return T.t("{0}: Version {1}, zuletzt am {2}", p.name.isEmpty() ? T.t("Anderes Handy") : p.name, p.version, day)
+                + (p.backup > 0 ? ", " + T.t("Sicherung vom {0}", date(p.backup)) : p.backup == 0 ? ", " + T.t("ohne Sicherung") : "");
     }
+
+    private static String date(long day) {
+        return java.time.LocalDate.ofEpochDay(day).format(T.date("d.M.yyyy"));
+    }
+
+    /** Ob andere Handys im Profil eine Sicherung haben, leer ohne andere Handys. */
+    String backups(String id) {
+        List<String> have = new ArrayList<>(), unknown = new ArrayList<>();
+        boolean any = old != 0;
+        for (Map.Entry<String, Phone> e : all.entrySet()) {
+            Phone p = e.getValue();
+            if (e.getKey().equals(id) || p.code == 0) continue;
+            any = true;
+            String who = p.name.isEmpty() ? T.t("Anderes Handy") : p.name;
+            if (p.backup > 0) have.add(T.t("{0}: Sicherung vom {1}", who, date(p.backup)) + ".");
+            else if (p.backup < 0) unknown.add(who);
+        }
+        if (!any) return "";
+        if (!have.isEmpty()) return String.join(" ", have);
+        if (!unknown.isEmpty()) return T.t("Noch unbekannt, ob es dort eine Sicherung gibt: {0}. Dafür braucht das Handy dort Version 3.8.1 oder neuer.", String.join(", ", unknown));
+        return old != 0 ? T.t("Ob ein anderes Handy eine Sicherung hat, ist nicht bekannt.") : T.t("Auch die anderen Handys in eurem gemeinsamen Profil haben noch keine Sicherung.");
+    }
+
+    /**
+     * Ob die Datei schon passt. Fehlt nur die Angabe zur Sicherung, hat ein Handy mit älterer Version sie weggelassen.
+     * Sie dann neu zu schreiben, ginge endlos hin und her.
+     */
+    boolean same(String id, String share, String file) {
+        if (attach(share).equals(file)) return true;
+        boolean older = false;
+        for (Map.Entry<String, Phone> e : all.entrySet()) older |= !e.getKey().equals(id) && e.getValue().code != 0 && e.getValue().code < BACKUPS;
+        return older && attach(share).replaceAll(BACKUP, "").equals(file);
+    }
+
+    private static final String BACKUP = ",\"backup\":\\d+(?=\\})";
 
     /** Hängt die Liste an den Stand des Profils an. */
     String attach(String share) {
@@ -138,7 +186,9 @@ final class Phones {
             Phone p = e.getValue();
             if (b.length() > 1) b.append(',');
             b.append(JSONObject.quote(e.getKey())).append(":{\"name\":").append(JSONObject.quote(p.name)).append(",\"version\":").append(JSONObject.quote(p.version))
-                    .append(",\"code\":").append(p.code).append(",\"at\":").append(p.at).append('}');
+                    .append(",\"code\":").append(p.code).append(",\"at\":").append(p.at);
+            if (p.backup >= 0) b.append(",\"backup\":").append(p.backup);
+            b.append('}');
         }
         return b.append('}').toString();
     }

@@ -3,7 +3,7 @@
 Stand: 27. Dezember 2026
 
 - **Kein Konto, kein Server, keine Werbung, keine Auswertung durch uns.** Alle Einträge, Fotos und Sprachnotizen liegen nur auf diesem Handy.
-- **Gemeinsames Profil** (freiwillig): Die App liest und schreibt eine Datei an dem Ort, den du auswählst, zum Beispiel Google Drive. Für diesen Ort gelten die Bedingungen des Anbieters. Wer die Datei öffnen darf, bestimmst du.
+- **Gemeinsames Profil** (freiwillig): Die App liest und schreibt eine Datei an dem Ort, den du auswählst, zum Beispiel Google Drive. Für diesen Ort gelten die Bedingungen des Anbieters. Wer die Datei öffnen darf, bestimmst du. Darin stehen auch Name, App-Version, letzter Abgleich und Tag der letzten Sicherung jedes Handys.
 - **Sicherungen, Berichte und Tabellen** speichert die App nur dort, wo du es auswählst.
 - **Verschlüsselung**: Sicherungen und neu angelegte gemeinsame Dateien sind verschlüsselt (AES-256). Gemeinsame Dateien öffnet der Einladungscode, Sicherungen dein Passwort, dein Wiederherstellungscode oder der Einladungscode. Ohne beides verhindert die Verschlüsselung nur, dass der Inhalt lesbar in der Datei steht, denn jede Zwergentakt-App kann sie öffnen. Berichte, Tabellen, Notfallkarte, Kita-Karte, Fotobuch und die Datei mit Fotos sind nicht verschlüsselt.
 - **Spotify und Amazon Music** (freiwillig): Die App öffnet nur gespeicherte Links in der jeweiligen App. Beim Hinzufügen eines Spotify-Links fragt sie bei Spotify einmal den Titel ab. Es gelten die Datenschutzerklärungen von [Spotify](https://www.spotify.com/legal/privacy-policy/) und [Amazon](https://www.amazon.de/privacy).

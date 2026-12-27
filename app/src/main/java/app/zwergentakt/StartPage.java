@@ -40,7 +40,7 @@ final class StartPage {
 
     /** Ob an die fehlende Sicherung erinnert werden soll. „Ohne Sicherung weiter“ beendet das. */
     static boolean backupOpen(Context c, Store s) {
-        return !AutoBackup.active(c) && !prefs(c).getBoolean("noBackup", false) && s.sleeps.size() + s.events.size() >= 10;
+        return !AutoBackup.active(c) && AutoBackup.saved(c) < LocalDate.now().toEpochDay() - 30 && !prefs(c).getBoolean("noBackup", false) && s.sleeps.size() + s.events.size() >= 10;
     }
 
     void go(int step) {
@@ -226,6 +226,7 @@ final class StartPage {
         point(page, "🎁", T.t("Keine Werbung und kein Abo"), T.t("Alle Funktionen sind von Anfang an dabei."));
         point(page, "🔒", T.t("Deine Daten gehören dir"), T.t("Du bezahlst auch nicht mit Daten. Alles bleibt auf deinem Handy, außer du teilst es selbst."));
         point(page, "🌍", T.t("Freie Software"), T.t("Die App steht unter der GNU GPL. Jeder darf sie nutzen, weitergeben und verbessern."));
+        point(page, "🍏", T.t("Und fürs iPhone?"), T.t("Eine Version für iOS ist aktuell nicht geplant. Apple verlangt dafür jedes Jahr eine Gebühr, und die müsste ich bei einer kostenlosen App selbst tragen."));
         point(page, "💡", T.t("Fehlt dir etwas?"), T.t("Zwergentakt wächst mit den Ideen aus dem Familienalltag. Schreib mir gern, was dir helfen würde."));
         button(page, T.t("Rückmeldung zum Testen"), false, () -> FeedbackForm.show(a));
     }
@@ -324,6 +325,8 @@ final class StartPage {
             button(page, T.t("Ja, jeden Tag automatisch"), true, a::chooseBackupFolder);
             page.addView(Ui.text(a, T.t("Es öffnet sich eine Ordnerauswahl. Tippe dort unten auf „Diesen Ordner verwenden“ und danach auf „Zulassen“."), 15, Ui.DIM), Ui.full(a, 10));
         }
+        String others = Sync.backups(a);
+        if (!others.isEmpty()) point(page, "👨‍👩‍👧", T.t("Im gemeinsamen Profil"), others);
         point(page, "☁️", T.t("Für den Fall, dass das Handy verloren geht"), T.t("Speichere ab und zu eine Sicherung auf Google Drive. Das geht unter Mehr, Sicherung speichern."));
         if (!on) quiet(page, T.t("Ohne Sicherung weiter"), () -> {
             prefs(a).edit().putBoolean("noBackup", true).apply();

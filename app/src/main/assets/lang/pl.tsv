@@ -2346,3 +2346,15 @@ Was ist zu tun?	Co trzeba zrobić?
 Wie oft?	Jak często?
 Wochentage	Dni tygodnia
 {0}-mal pro Woche, {1} geschafft	{0}× w tygodniu, zrobione: {1}
+Sicherung vom {0}	kopia z {0}
+ohne Sicherung	bez kopii
+{0}: Sicherung vom {1}	{0}: kopia z {1}
+Noch unbekannt, ob es dort eine Sicherung gibt: {0}. Dafür braucht das Handy dort Version 3.8.1 oder neuer.	Nie wiadomo jeszcze, czy jest tam kopia: {0}. Ten telefon potrzebuje wersji 3.8.1 lub nowszej.
+Ob ein anderes Handy eine Sicherung hat, ist nicht bekannt.	Nie wiadomo, czy inny telefon ma kopię.
+Auch die anderen Handys in eurem gemeinsamen Profil haben noch keine Sicherung.	Inne telefony w waszym wspólnym profilu też nie mają jeszcze kopii.
+Im gemeinsamen Profil	We wspólnym profilu
+Und fürs iPhone?	A na iPhone’a?
+Eine Version für iOS ist aktuell nicht geplant. Apple verlangt dafür jedes Jahr eine Gebühr, und die müsste ich bei einer kostenlosen App selbst tragen.	Wersja na iOS nie jest obecnie planowana. Apple pobiera za to coroczną opłatę, którą przy darmowej aplikacji trzeba by pokryć z własnej kieszeni.
+Letzte Sicherung am {0}	Ostatnia kopia: {0}
+Auf diesem Handy noch keine Sicherung	Na tym telefonie nie ma jeszcze kopii
+Tippe, um auch dieses Handy jeden Tag automatisch zu sichern.	Dotknij, aby codziennie automatycznie robić kopię także tego telefonu.

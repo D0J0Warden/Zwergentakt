@@ -2346,3 +2346,15 @@ Was ist zu tun?	¿Qué hay que hacer?
 Wie oft?	¿Cada cuánto?
 Wochentage	Días fijos
 {0}-mal pro Woche, {1} geschafft	{0}× por semana, hechas: {1}
+Sicherung vom {0}	copia del {0}
+ohne Sicherung	sin copia de seguridad
+{0}: Sicherung vom {1}	{0}: copia del {1}
+Noch unbekannt, ob es dort eine Sicherung gibt: {0}. Dafür braucht das Handy dort Version 3.8.1 oder neuer.	Aún no se sabe si hay copia allí: {0}. Ese móvil necesita la versión 3.8.1 o posterior.
+Ob ein anderes Handy eine Sicherung hat, ist nicht bekannt.	No se sabe si otro móvil tiene una copia.
+Auch die anderen Handys in eurem gemeinsamen Profil haben noch keine Sicherung.	Los otros móviles de vuestro perfil compartido tampoco tienen copia todavía.
+Im gemeinsamen Profil	En el perfil compartido
+Und fürs iPhone?	¿Y para iPhone?
+Eine Version für iOS ist aktuell nicht geplant. Apple verlangt dafür jedes Jahr eine Gebühr, und die müsste ich bei einer kostenlosen App selbst tragen.	Por ahora no está prevista una versión para iOS. Apple cobra una cuota cada año y, con una app gratuita, tendría que pagarla yo.
+Letzte Sicherung am {0}	Última copia el {0}
+Auf diesem Handy noch keine Sicherung	Aún no hay copia en este móvil
+Tippe, um auch dieses Handy jeden Tag automatisch zu sichern.	Toca para hacer también copia de este móvil cada día automáticamente.
