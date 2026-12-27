@@ -1,7 +1,8 @@
 package app.zwergentakt;
 
 /**
- * Wegweiser bei Beschwerden: Notruf, Praxis oder zu Hause. Ohne Android-Klassen, damit es sich auf dem PC prüfen lässt.
+ * Infosammlung zu Krankheit und Unfall. Sie ist für alle gleich, fragt nichts ab und wertet keine Einträge aus.
+ * Ohne Android-Klassen, damit es sich auf dem PC prüfen lässt.
  * Die Texte sind selbst geschrieben und fassen die genannten Quellen zusammen. Widersprechen sich Quellen, gilt die vorsichtigere.
  */
 final class Where {

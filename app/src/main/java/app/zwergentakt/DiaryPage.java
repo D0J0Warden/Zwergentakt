@@ -241,6 +241,7 @@ final class DiaryPage {
             if (old != null && old.value != 0) number.setText(Event.number(old.value));
             else if (type == Event.BOTTLE && before != null && before.value > 0) number.setText(Event.number(before.value));
             box.addView(number, Ui.full(a, 6));
+            if (type == Event.TEMPERATURE) box.addView(Ui.text(a, fever(), 14, Ui.DIM), Ui.full(a, 8));
         }
         String[] picked = {old == null ? "" : old.text};
         EditText text = null;
@@ -337,7 +338,6 @@ final class DiaryPage {
             a.changed();
             photo.save(e);
             a.render();
-            if (type == Event.TEMPERATURE) fever(e.value);
         });
     }
 
@@ -360,17 +360,11 @@ final class DiaryPage {
                 ? T.t("Bitte prüfe die Zahl, erwartet sind {0} bis {1} {2}.", Event.number(limit[0]), Event.number(limit[1]), Event.UNITS[e.type]) : null;
     }
 
-    void fever(double value) {
-        // Bei Frühgeborenen das korrigierte Alter: Die strengere Grenze gilt dann länger.
-        double months = SleepMath.age(a.store.settings, System.currentTimeMillis(), a.zone);
-        // Grenzwerte aus der Infografik des Bundesinstituts für Öffentliche Gesundheit, siehe Guide.
-        String text = months <= 3 && value >= 38
-                ? T.t("Bei Babys bis etwa drei Monate gilt ab 38 Grad: bitte gleich ärztlich abklären lassen. Außerhalb der Sprechzeiten hilft die 116 117, im Notfall die 112.")
-                : value >= 38.5 ? T.t("Das ist Fieber. Gib oft zu trinken und miss regelmäßig nach. Wann es zum Kinderarzt geht, steht in den Tipps.") : null;
-        if (text == null) return;
-        AlertDialog.Builder b = new AlertDialog.Builder(a).setTitle(T.t("{0} Grad", Event.number(value))).setMessage(text)
-                .setPositiveButton("OK", null).setNeutralButton(T.t("Tipps"), (d, w) -> a.open(MainActivity.TIPS));
-        if (a.store.sickNow() == null) b.setNegativeButton(T.t("Krankheit eintragen"), (d, w) -> edit(Event.SICK, null));
-        b.show();
+    /**
+     * Allgemeine Info beim Eintragen einer Temperatur. Sie steht bei jedem Wert und jedem Alter gleich da, die App bewertet nichts.
+     * Grenzwerte aus der Infografik des Bundesinstituts für Öffentliche Gesundheit, siehe Guide.
+     */
+    static String fever() {
+        return T.t("Allgemeine Info: Bei Babys bis etwa drei Monate sollte Fieber ab 38 Grad gleich ärztlich abgeklärt werden. Bei älteren Kindern spricht man ab 38,5 Grad von Fieber. Außerhalb der Sprechzeiten hilft die 116 117, im Notfall die 112.");
     }
 }

@@ -279,7 +279,7 @@ final class MorePage {
         call(page, T.t("Ärztlicher Bereitschaftsdienst"), "116 117", T.t("Wenn die Praxis geschlossen ist"));
         call(page, T.t("Elterntelefon"), "0800 111 0 550", T.t("Kostenlos. Mo bis Fr 9 bis 17 Uhr, Di und Do bis 19 Uhr"));
         page.addView(Ui.button(a, Look.mark("Guide") + T.t("Guide: die App kennenlernen"), false, v -> a.start.again()), Ui.full(a, 14));
-        page.addView(Ui.button(a, Look.mark("Wohin bei Beschwerden?") + T.t("Wohin bei Beschwerden?"), false, v -> a.open(MainActivity.WHERE)), Ui.full(a, 8));
+        page.addView(Ui.button(a, Look.mark("Infos zu Krankheit und Unfall") + T.t("Infos zu Krankheit und Unfall"), false, v -> a.open(MainActivity.WHERE)), Ui.full(a, 8));
         search = new EditText(a);
         search.setHint(T.t("Suchen, zum Beispiel Zahn"));
         search.setSingleLine();
@@ -305,7 +305,7 @@ final class MorePage {
         page.addView(top);
         new Group(page, "Hilfe und Tipps", FOLD);
         entry("Guide", "Schritt für Schritt durch die wichtigsten Seiten, zum Ausprobieren", a.start::again);
-        entry("Wohin bei Beschwerden?", "112, 116 117, Kinderarzt oder zu Hause: einfache Richtwerte", () -> a.open(MainActivity.WHERE));
+        entry("Infos zu Krankheit und Unfall", "Zum Nachlesen, was öffentliche Stellen schreiben, mit Quellen", () -> a.open(MainActivity.WHERE));
         entry("Baby weint", "Was es sein könnte und was bisher geholfen hat", () -> a.open(MainActivity.CALM));
         entry("Tipps", "Schlaf, Fieber und Sicherheit aus öffentlichen Quellen", () -> a.open(MainActivity.TIPS));
         entry("Zeit für mich", "Ideen für kleine Auszeiten, Timer und Atempause für Eltern", () -> a.open(MainActivity.ME));

@@ -24,7 +24,8 @@ Stand: 26. Dezember 2026. Google ändert die Formulare gelegentlich, im Zweifel 
 | App-Zugriff | Alle Funktionen ohne Anmeldung nutzbar. Das YouTube-Konto ist freiwillig. |
 | Zielgruppe | Ab 18 Jahren. Die App richtet sich an Eltern, nicht an Kinder. |
 | Einstufung | Fragebogen „Dienstprogramme“: keine Gewalt, keine Inhalte von Nutzern, kein Kauf |
-| Gesundheits-Apps | Schlafverwaltung; Tagebuch zu Krankheit und Medikamenten. Kein Medizinprodukt, keine Diagnose, keine Dosisberechnung. |
+| Kategorie | Eltern (Parenting). Nicht „Medizin“. |
+| Gesundheits-Apps | Ankreuzen, was zutrifft: Schlafverwaltung sowie Tagebuch zu Krankheit und Medikamenten. Kein Medizinprodukt, keine Diagnose, keine Dosisberechnung. „Infos zu Krankheit und Unfall“ ist eine allgemeine Informationssammlung, die keine Einträge auswertet. |
 | Finanzen, Nachrichten, Behörden | Nein. Die App gibt Empfehlungen von STIKO und G-BA mit Quellenlink wieder und steht in keiner Verbindung zu Behörden. |
 | Datensicherheit | Der Entwickler erhebt und teilt nichts. Einträge bleiben auf dem Handy. Dateien und Mails gehen nur auf Wunsch des Nutzers hinaus. |
 
@@ -46,6 +47,7 @@ Für die Vordergrunddienste verlangt Google je ein kurzes Video: Geräusch mit T
 
 ## Offene Risiken
 
+- Google entscheidet selbst, ob eine App als „Medical“ gilt. Dafür verlangt es ein [Organisationskonto](https://support.google.com/googleplay/android-developer/answer/10788890). Die App ist deshalb als Tagebuch mit Informationssammlung gebaut und beschrieben. Eine Zusage gibt es dafür nicht.
 - `USE_EXACT_ALARM` erlaubt Google nur Apps, bei denen Wecker oder Kalender zum Kern gehören. Lehnt Google das ab, muss die App auf `SCHEDULE_EXACT_ALARM` umgestellt werden. Dann erlaubt jeder Nutzer den genauen Wecker einmal selbst.
 - Impfkalender, Tipps und alle Übersetzungen sollte vor einer öffentlichen Freigabe eine Fachkraft und je Sprache eine Muttersprachlerin oder ein Muttersprachler lesen.
 - Ob in Deutschland ein Impressum nötig ist, hängt davon ab, ob die App geschäftsmäßig angeboten wird. Das bitte vorher klären.

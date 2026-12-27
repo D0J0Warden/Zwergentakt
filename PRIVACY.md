@@ -2,6 +2,8 @@
 
 Stand: 27. Dezember 2026
 
+**Kontakt** bei Fragen zum Datenschutz: d0j0warden@gmail.com
+
 - **Kein Konto, kein Server, keine Werbung, keine Auswertung durch uns.** Alle Einträge, Fotos und Sprachnotizen liegen nur auf diesem Handy.
 - **Gemeinsames Profil** (freiwillig): Die App liest und schreibt eine Datei an dem Ort, den du auswählst, zum Beispiel Google Drive. Für diesen Ort gelten die Bedingungen des Anbieters. Wer die Datei öffnen darf, bestimmst du. Darin stehen auch Name, App-Version, letzter Abgleich und Tag der letzten Sicherung jedes Handys.
 - **Sicherungen, Berichte und Tabellen** speichert die App nur dort, wo du es auswählst.
@@ -14,4 +16,4 @@ Stand: 27. Dezember 2026
 - **Fingerabdruck** (freiwillig, für die Elternsperre): Die Prüfung macht Android. Die App erfährt nur, ob sie geklappt hat.
 - **Löschen**: Mit dem Löschen der App oder ihrer Daten verschwindet alles vom Handy. Geteilte Dateien und Sicherungen löschst du dort, wo du sie gespeichert hast.
 
-Die App ist kein Medizinprodukt. Sie stellt keine Diagnose, behandelt nichts und ersetzt keine ärztliche Beratung.
+Die App ist kein Medizinprodukt. Sie diagnostiziert, behandelt, heilt und verhindert keine Krankheiten und ersetzt keine ärztliche Beratung. Texte zu Krankheit und Unfall sind eine allgemeine Informationssammlung mit Quellen.

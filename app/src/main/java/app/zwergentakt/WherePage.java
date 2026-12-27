@@ -4,11 +4,13 @@ import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-/** Seite „Wohin bei Beschwerden?“: Ein Tipp auf die Beschwerde zeigt drei Stufen. */
+/**
+ * Seite „Infos zu Krankheit und Unfall“: ein Nachschlagewerk, für jedes Kind gleich.
+ * Bewusst ohne Alter, Einträge, Fragen und Ampelfarben, denn die App soll nichts beurteilen.
+ */
 final class WherePage {
-    private static final int RED = 0xFFE05A5A, YELLOW = 0xFFFFD166, GREEN = 0xFF4CC9A6;
     private final MainActivity a;
-    /** Die aufgeklappte Beschwerde, -1 = keine. */
+    /** Das aufgeklappte Thema, -1 = keins. */
     private int open = -1;
 
     WherePage(MainActivity a) {
@@ -16,15 +18,15 @@ final class WherePage {
     }
 
     void draw(LinearLayout page) {
-        a.life.head(page, "Wohin bei Beschwerden?", T.t("Nur grobe Richtwerte, keine Diagnose. Wirkt dein Kind schwer krank oder bist du unsicher, hol immer Hilfe."));
+        a.life.head(page, "Infos zu Krankheit und Unfall", T.t("Allgemeine Informationen öffentlicher Stellen zum Nachlesen. Die App beurteilt nicht, was dein Kind hat. Wirkt es schwer krank oder bist du unsicher, hol immer Hilfe."));
         LinearLayout calls = Ui.row(a);
         calls.addView(Ui.button(a, "112", true, v -> a.more.dial("112")), Ui.share(a, 0));
         calls.addView(Ui.button(a, "116 117", false, v -> a.more.dial("116117")), Ui.share(a, 8));
         page.addView(calls, Ui.full(a, 14));
-        level(page, RED, T.t("Immer sofort die 112"), Where.ALWAYS);
-        if (a.store.hasBirthDay && SleepMath.months(a.store.settings.birthDay, System.currentTimeMillis(), a.zone) < 3) level(page, YELLOW, T.t("Für euer junges Baby"), Where.SMALL);
+        part(page, T.t("Warnzeichen für den Notruf 112"), Where.ALWAYS);
+        part(page, T.t("Babys unter drei Monaten"), Where.SMALL);
 
-        page.addView(Ui.title(a, T.t("Was hat dein Kind?")));
+        page.addView(Ui.title(a, T.t("Themen zum Nachlesen")));
         for (int i = 0; i < Where.TOPICS.length; i++) {
             int index = i;
             Where.Topic t = Where.TOPICS[i];
@@ -44,32 +46,28 @@ final class WherePage {
             });
             page.addView(row, Ui.full(a, 8));
             if (!on) continue;
-            level(page, RED, T.t("112 oder Notaufnahme"), t.now);
-            level(page, YELLOW, T.t("Kinderarztpraxis, wenn zu: 116 117"), t.doctor);
-            level(page, GREEN, T.t("Selbst helfen"), t.home);
-            TextView source = Ui.text(a, T.t("Quelle: {0}", t.source), 14, Ui.ACCENT);
+            TextView source = Ui.text(a, T.t("Zusammengefasst nach: {0}", t.source), 14, Ui.ACCENT);
             source.setMinHeight(Ui.dp(a, 48));
             source.setGravity(android.view.Gravity.CENTER_VERTICAL);
             source.setOnClickListener(v -> a.browse(t.url));
             page.addView(source, Ui.full(a, 0));
+            part(page, T.t("Notruf 112 und Notaufnahme"), t.now);
+            part(page, T.t("Kinderarztpraxis oder 116 117"), t.doctor);
+            part(page, T.t("Zu Hause"), t.home);
         }
-        a.life.hint(page, T.t("Die 116 117 ist der ärztliche Bereitschaftsdienst, wenn Praxen geschlossen sind. Die Texte fassen Empfehlungen öffentlicher Stellen zusammen und ersetzen keinen ärztlichen Rat."));
+        a.life.hint(page, T.t("Reine Informationssammlung, keine Diagnose und keine Empfehlung für den Einzelfall. Die App ist kein Medizinprodukt und ersetzt keinen ärztlichen Rat. Die 116 117 ist der ärztliche Bereitschaftsdienst, wenn Praxen geschlossen sind."));
         page.addView(Ui.button(a, T.t("Quelle: {0}", Where.SOURCE), false, v -> a.browse(Where.URL)), Ui.full(a, 8));
     }
 
-    /** Eine Stufe mit farbigem Streifen. Die Überschrift sagt dasselbe wie die Farbe. */
-    private void level(LinearLayout page, int color, String title, String text) {
-        LinearLayout row = Ui.row(a), words = Ui.column(a);
-        row.setBackground(Ui.box(a, Ui.SURFACE, Ui.ROUND));
-        row.setPaddingRelative(Ui.dp(a, 12), Ui.dp(a, 12), Ui.dp(a, 16), Ui.dp(a, 12));
-        View stripe = new View(a);
-        stripe.setBackground(Ui.box(a, color, 3));
-        row.addView(stripe, new LinearLayout.LayoutParams(Ui.dp(a, 6), LinearLayout.LayoutParams.MATCH_PARENT));
-        TextView name = Ui.text(a, title, 16, color);
+    /** Ein Abschnitt mit Überschrift. */
+    private void part(LinearLayout page, String title, String text) {
+        LinearLayout words = Ui.column(a);
+        words.setBackground(Ui.box(a, Ui.SURFACE, Ui.ROUND));
+        words.setPadding(Ui.dp(a, 16), Ui.dp(a, 12), Ui.dp(a, 16), Ui.dp(a, 12));
+        TextView name = Ui.text(a, title, 16, Ui.ACCENT);
         name.setTypeface(Ui.STRONG);
         words.addView(name);
         words.addView(Ui.text(a, text, 15, Ui.TEXT), Ui.full(a, 2));
-        row.addView(words, Ui.share(a, 12));
-        page.addView(row, Ui.full(a, 6));
+        page.addView(words, Ui.full(a, 6));
     }
 }

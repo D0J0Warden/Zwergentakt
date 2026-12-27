@@ -161,7 +161,8 @@ final class Store {
         wakeHint = prefs.getInt("wakeHint", 1);
         weekly = prefs.getBoolean("weekly", true);
         soundAgain = device.getBoolean("soundAgain", false);
-        for (String f : device.getString("favorites", "").split("\n")) if (!f.isEmpty()) favorites.add(f.equals("Kurze Einführung") ? "Guide" : f.equals("Tägliche Häkchen") ? "To-do-Liste" : f);
+        for (String f : device.getString("favorites", "").split("\n")) if (!f.isEmpty()) favorites.add(f.equals("Kurze Einführung") ? "Guide" : f.equals("Tägliche Häkchen") ? "To-do-Liste"
+                : f.equals("Wohin bei Beschwerden?") ? "Infos zu Krankheit und Unfall" : f);
         for (String f : device.getString("home", device.contains("volume") ? HOME : HOME + "\nWindel\nEssen").split("\n")) if (!f.isEmpty()) home.add(f);
         for (String f : device.getString("nightFields", "sleep\nmilk\nwet").split("\n")) if (!f.isEmpty()) night.add(f);
         // Neu ist „Nur ein Tipp“ der Standard. Wer die App schon nutzt, behält seine Einstellung.

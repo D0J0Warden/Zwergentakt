@@ -2,6 +2,8 @@
 
 As of 27 December 2026
 
+**Contact** for privacy questions: d0j0warden@gmail.com
+
 - **No account, no server, no ads, no analytics by us.** All entries, photos and voice notes stay on this phone only.
 - **Shared profile** (optional): the app reads and writes one file in the place you choose, for example Google Drive. The provider's terms apply there. You decide who may open the file. It also holds the name, app version, last sync and day of the last backup of each phone.
 - **Backups, reports and tables** are saved only where you choose.
@@ -14,4 +16,4 @@ As of 27 December 2026
 - **Fingerprint** (optional, for the parental lock): Android does the check. The app only learns whether it succeeded.
 - **Deletion**: deleting the app or its data removes everything from the phone. Delete shared files and backups where you saved them.
 
-The app is not a medical device. It makes no diagnosis, treats nothing and does not replace medical advice.
+The app is not a medical device. It does not diagnose, treat, cure or prevent any medical condition and does not replace medical advice. Texts on illness and accidents are a general collection of information with sources.

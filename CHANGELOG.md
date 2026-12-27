@@ -2,6 +2,12 @@
 
 Alle Versionen von Zwergentakt, die neueste zuerst. Ab 2.0 installiert sich jede Version als Update über die alte, die Einträge bleiben erhalten.
 
+## 3.11 (27.12.2026)
+
+- **Infos zu Krankheit und Unfall** (bisher „Wohin bei Beschwerden?“): jetzt eine reine Informationssammlung zum Nachlesen. Sie ist für alle gleich, nutzt weder Alter noch Einträge und bewertet nichts. Die Inhalte sind dieselben, die Quelle steht bei jedem Thema oben. Der Stern als Favorit bleibt erhalten.
+- **Temperatur eintragen**: Der allgemeine Hinweis zu Fieber steht jetzt immer direkt im Formular. Die Meldung, die je nach Alter und Wert erschien, entfällt.
+- **Store-Texte und Datenschutz**: sagen in allen Sprachen klarer, dass die App kein Medizinprodukt ist.
+
 ## 3.10 (27.12.2026)
 
 - **Was möchtet ihr festhalten?** (Einstellungen und Guide): Wer nur Schlaf, nur Medikamente oder nur Essen eintragen möchte, tippt genau das an. Alles andere verschwindet aus Heute, Tagebuch, Orga und Statistik, auch die Erinnerungen dazu. Ohne Auswahl bleibt alles wie bisher, und Einträge gehen nie verloren.
