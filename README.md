@@ -42,7 +42,7 @@ Die Bilder zeigen erfundene Einträge. Weitere liegen in [playstore/bilder](play
 - **Musik**: YouTube-Videos und Playlists im offiziellen eingebetteten Player mit Timer, zehn selbst erzeugte Geräusche und Spieluhren ohne Internet, Timer für andere Apps.
 - **YouTube-Konto** (optional): liest eigene Playlists über die YouTube Data API, mit eigener OAuth-Client-ID vom Typ „TV und Geräte mit begrenzter Eingabe“.
 - **Kreativ-Tonie**: speichert Geräusche als M4A zum Hochladen in der mytonies-App. Eine offizielle Tonie-Schnittstelle für fremde Apps wurde nicht gefunden.
-- **Eigene Musik**: Musikdateien vom Handy, laufen mit Timer auch bei dunklem Bildschirm.
+- **Eigene Musik**: Musikdateien vom Handy, mit Timer. Sie spielen wie die Geräusche nur bei offener App, der Bildschirm bleibt dann an (`Sounds`). Der Timer für andere Apps und die LED (`Torch`) enden über einen Wecker (`OffReceiver`), deshalb braucht die App keinen Dienst im Vordergrund.
 - **NFC-Sticker**: beschreibt leere Sticker mit `zwergentakt://tag/<id>`. Auflegen startet Musik, Schlaf oder Licht auf dem Handy, nochmal auflegen beendet es. Die Toniebox selbst erkennt ein Handy nicht als Figur.
 - **Tagebuch**: Mahlzeiten, Windeln, Krankheit, Temperatur, Medikamente, Notizen. An Kranktagen werden Wachzeiten mit 0,85 gerechnet (eigene Schätzung) und nicht zum Lernen benutzt.
 - **Stimmung**: nach dem Aufwachen eines von vier Emojis antippen, ausgewertet in der Statistik.

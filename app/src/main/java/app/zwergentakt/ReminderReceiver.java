@@ -45,7 +45,7 @@ public class ReminderReceiver extends BroadcastReceiver {
         }
     }
 
-    /** Das leise Geräusch vor dem Aufwachen. Nur mit exaktem Wecker darf es aus dem Hintergrund starten. */
+    /** Das leise Geräusch vor dem Aufwachen. Es spielt nur, wenn die App dann offen ist, etwa im Nachtmodus. */
     private static void scheduleSound(Context c, Store store, AlarmManager am) {
         PendingIntent pi = PendingIntent.getBroadcast(c, FIRST * store.id + 1, new Intent(c, ReminderReceiver.class).setAction(SOUND).putExtra("child", store.id),
                 PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
@@ -57,14 +57,10 @@ public class ReminderReceiver extends BroadcastReceiver {
     }
 
     private static void sound(Context c, Store s) {
-        if (!s.soundAgain || !s.asleep() || SoundService.playing != SoundService.NONE || WorkMode.quiet(c) > 0) return;
+        if (App.shown == 0 || !s.soundAgain || !s.asleep() || Sounds.playing != Sounds.NONE || WorkMode.quiet(c) > 0) return;
         SleepMath.Forecast f = s.forecast();
-        SoundService.setVolume(s.volume);
-        try {
-            SoundService.startGently(c, s.lastSound, Math.max(20 * SleepMath.MIN, f.wakeAt + f.wakeSpread - System.currentTimeMillis()));
-        } catch (IllegalStateException e) {
-            // Android hat den Start aus dem Hintergrund abgelehnt; dann bleibt es still.
-        }
+        Sounds.setVolume(s.volume);
+        Sounds.startGently(s.lastSound, Math.max(20 * SleepMath.MIN, f.wakeAt + f.wakeSpread - System.currentTimeMillis()));
     }
 
     @Override
@@ -90,7 +86,10 @@ public class ReminderReceiver extends BroadcastReceiver {
             for (int id : Children.ids(c)) SleepNote.update(c, new Store(c, id));
             return;
         }
-        if (Intent.ACTION_BOOT_COMPLETED.equals(action)) Reminders.fire(c, store);
+        if (Intent.ACTION_BOOT_COMPLETED.equals(action)) {
+            Sounds.forget();
+            Reminders.fire(c, store);
+        }
         if (!ACTION.equals(intent.getAction())) {
             for (int id : Children.ids(c)) schedule(c, new Store(c, id));
             return;

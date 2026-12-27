@@ -150,10 +150,10 @@ public class NightActivity extends Activity {
                 big(T.t("Sprachnotiz"), () -> Voice.record(this, this::draw));
                 break;
             case NightForm.MUSIC:
-                boolean plays = SoundService.playing != SoundService.NONE;
+                boolean plays = Sounds.playing != Sounds.NONE;
                 big(plays ? T.t("Musik aus") : T.t("Musik"), () -> {
-                    if (plays) SoundService.stop();
-                    else SoundService.start(this, s.lastSound, s.timerMinutes * SleepMath.MIN);
+                    if (plays) Sounds.stop();
+                    else Sounds.start(this, s.lastSound, s.timerMinutes * SleepMath.MIN);
                     // Der Dienst meldet sich erst kurz danach.
                     handler.postDelayed(this::draw, 600);
                 });

@@ -2,6 +2,16 @@
 
 Alle Versionen von Zwergentakt, die neueste zuerst. Ab 2.0 installiert sich jede Version als Update über die alte, die Einträge bleiben erhalten.
 
+## 3.12 (27.12.2026)
+
+- **Keine Dienste im Vordergrund mehr**: Die Berechtigungen `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_MEDIA_PLAYBACK` und `FOREGROUND_SERVICE_SPECIAL_USE` sind vorerst entfernt, damit Google Play dafür keine Erklärung mit Videos verlangt.
+- **Geräusche und eigene Musik** spielen nur noch, solange die App offen ist. Der Bildschirm bleibt dabei an, im Nachtmodus fast schwarz. Beim Sperren oder Wechseln der App hören sie auf.
+- **Timer für YouTube, Spotify und andere Apps** läuft weiter, auch bei gesperrtem Handy. Er nutzt jetzt einen Wecker von Android.
+- **LED mit Timer** geht weiter, auch bei gesperrtem Handy. Android kann sie dann aber vorzeitig ausschalten.
+- **Leise kurz vor dem Aufwachen** klappt nur noch, wenn die App dann offen ist.
+- **NFC-Sticker mit Musik** öffnen jetzt die Seite Musik.
+- **Datenschutzerklärung**: ausführlicher und unter „Mehr“ verlinkt.
+
 ## 3.11 (27.12.2026)
 
 - **Infos zu Krankheit und Unfall** (bisher „Wohin bei Beschwerden?“): jetzt eine reine Informationssammlung zum Nachlesen. Sie ist für alle gleich, nutzt weder Alter noch Einträge und bewertet nichts. Die Inhalte sind dieselben, die Quelle steht bei jedem Thema oben. Der Stern als Favorit bleibt erhalten.

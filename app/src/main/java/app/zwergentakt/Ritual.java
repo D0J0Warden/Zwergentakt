@@ -72,9 +72,9 @@ final class Ritual {
             page.addView(b, Ui.full(a, 8));
         }
         LinearLayout row = Ui.row(a);
-        boolean plays = SoundService.playing != SoundService.NONE;
+        boolean plays = Sounds.playing != Sounds.NONE;
         row.addView(Ui.button(a, plays ? T.t("Musik stoppen") : T.t("Musik starten"), false, v -> {
-            if (SoundService.playing != SoundService.NONE) SoundService.stop();
+            if (Sounds.playing != Sounds.NONE) Sounds.stop();
             else a.playSound(a.store.lastSound);
         }), Ui.share(a, 0));
         row.addView(Ui.button(a, T.t("Schritte anpassen"), false, v -> edit()), Ui.share(a, 8));

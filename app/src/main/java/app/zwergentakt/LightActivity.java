@@ -94,23 +94,24 @@ public class LightActivity extends Activity {
         box.addView(Ui.text(this, T.t("Timer in Minuten"), 15, Ui.TEXT), Ui.full(this, 8));
         timerBox = new FrameLayout(this);
         box.addView(timerBox, Ui.full(this, 8));
-        String camera = TorchService.findCamera(this);
+        String camera = Torch.findCamera(this);
         if (camera != null) {
             led = Ui.button(this, "", false, v -> {
-                if (TorchService.on) TorchService.turnOff(this);
-                else TorchService.turnOn(this, power, minutes * SleepMath.MIN);
+                if (Torch.on) Torch.turnOff();
+                else Torch.turnOn(this, power, minutes * SleepMath.MIN);
             });
             box.addView(led, Ui.full(this, 14));
-            if (TorchService.maxLevel(this, camera) > 1) {
+            if (Torch.maxLevel(this, camera) > 1) {
                 box.addView(slider(power, T.t("Helligkeit der LED"), p -> {
                     power = Math.max(1, p);
-                    TorchService.setPercent(power);
+                    Torch.setPercent(power);
                 }), Ui.full(this, 4));
             }
             box.addView(Ui.text(this, T.t("Leuchte mit der LED nie in die Augen deines Babys."), 13, Ui.DIM), Ui.full(this, 4));
+            box.addView(Ui.text(this, T.t("Ist das Handy gesperrt oder die App geschlossen, kann Android die LED vorzeitig ausschalten."), 13, Ui.DIM), Ui.full(this, 4));
         }
         box.addView(Ui.button(this, T.t("Licht aus"), true, v -> {
-            if (TorchService.on) TorchService.turnOff(this);
+            Torch.turnOff();
             finish();
         }), Ui.full(this, 14));
         ScrollView scroll = new ScrollView(this);
@@ -182,7 +183,7 @@ public class LightActivity extends Activity {
         minutes = m;
         endsAt = m > 0 ? SystemClock.elapsedRealtime() + m * SleepMath.MIN : 0;
         if (m == 0) status.setText(T.t("Tippe auf das Licht, um dies auszublenden"));
-        if (TorchService.on) TorchService.setDuration(m * SleepMath.MIN);
+        if (Torch.on) Torch.setDuration(m * SleepMath.MIN);
         timerBox.removeAllViews();
         timerBox.addView(Ui.timerRow(this, m, x -> {
             setTimer(x);
@@ -197,20 +198,20 @@ public class LightActivity extends Activity {
 
     private void showLed() {
         if (led == null) return;
-        led.setText(TorchService.on ? T.t("LED ausschalten") : T.t("LED einschalten"));
-        Ui.select(led, TorchService.on);
+        led.setText(Torch.on ? T.t("LED ausschalten") : T.t("LED einschalten"));
+        Ui.select(led, Torch.on);
     }
 
     @Override
     protected void onStart() {
         super.onStart();
-        TorchService.listener = this::showLed;
+        Torch.listener = this::showLed;
         showLed();
     }
 
     @Override
     protected void onStop() {
-        TorchService.listener = null;
+        Torch.listener = null;
         super.onStop();
     }
 

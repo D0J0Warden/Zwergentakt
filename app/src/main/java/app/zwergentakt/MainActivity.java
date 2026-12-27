@@ -152,7 +152,7 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle state) {
         super.onCreate(state);
         store = new Store(this);
-        SoundService.setVolume(store.volume);
+        Sounds.setVolume(store.volume);
         account = new Account(this);
         stats = new StatsPage(this);
         catchUp = new CatchUpPage(this);
@@ -229,7 +229,7 @@ public class MainActivity extends Activity {
         AutoBackup.run(this, store);
         Media.tidy(this, store);
         SleepWidget.update(this);
-        SoundService.listener = () -> {
+        Sounds.listener = () -> {
             if (tab <= 1 || tab == RITUAL) render();
         };
         render();
@@ -250,7 +250,7 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onStop() {
-        SoundService.listener = null;
+        Sounds.listener = null;
         ParentLock.left(this, tab);
         Voice.leave();
         handler.removeCallbacks(tick);
@@ -745,7 +745,7 @@ public class MainActivity extends Activity {
         } else {
             last.end = now;
         }
-        SoundService.woke();
+        Sounds.woke();
         changed();
     }
 
@@ -769,16 +769,18 @@ public class MainActivity extends Activity {
         page.addView(Ui.head(this, T.t("Musik"), 26), Ui.full(this, 16));
         soundStatus = Ui.text(this, "", 16, Ui.ACCENT);
         page.addView(soundStatus);
-        if (SoundService.playing != SoundService.NONE) {
-            page.addView(Ui.button(this, T.t("Stopp"), true, v -> SoundService.stop()), Ui.full(this, 10));
+        if (Sounds.playing != Sounds.NONE) {
+            page.addView(Ui.button(this, T.t("Stopp"), true, v -> Sounds.stop()), Ui.full(this, 10));
         }
         showSoundStatus();
+
+        page.addView(Ui.text(this, T.t("Geräusche und eigene Musik spielen nur, solange die App offen ist. Der Bildschirm bleibt dann an, im Nachtmodus ist er fast schwarz. Bei gesperrtem Handy spielt nur Musik aus anderen Apps, der Timer pausiert sie trotzdem."), 14, Ui.DIM), Ui.full(this, 8));
 
         page.addView(Ui.title(this, T.t("Timer in Minuten")));
         page.addView(Ui.timerRow(this, store.timerMinutes, m -> {
             store.timerMinutes = m;
             store.save();
-            SoundService.setDuration(m * SleepMath.MIN);
+            Sounds.setDuration(m * SleepMath.MIN);
             render();
         }));
 
@@ -799,7 +801,7 @@ public class MainActivity extends Activity {
             LinearLayout row = Ui.row(this);
             TextView b = Ui.button(this, v.link.isEmpty() ? v.title : v.title + "  ·  " + MusicLink.name(v.link), false, x -> play(v));
             b.setGravity(Gravity.CENTER_VERTICAL);
-            Ui.select(b, SoundService.playing == SoundService.FILE && v.file.equals(SoundService.file));
+            Ui.select(b, Sounds.playing == Sounds.FILE && v.file.equals(Sounds.file));
             b.setMaxLines(2);
             b.setEllipsize(android.text.TextUtils.TruncateAt.END);
             b.setOnLongClickListener(x -> {
@@ -832,7 +834,7 @@ public class MainActivity extends Activity {
                 render();
             }), Ui.full(this, 6));
             page.addView(Ui.text(this, store.youTubeApp ? T.t("{0} die Musik auch im Hintergrund und bei gesperrtem Bildschirm. Der Timer oben pausiert sie.", store.tubeMusic ? T.t("Mit YouTube Music Premium spielt") : T.t("Mit YouTube Premium spielt"))
-                    : T.t("Hier muss der Bildschirm an bleiben, so verlangt es YouTube. Geräusche und eigene Musikdateien laufen immer im Hintergrund."), 14, Ui.DIM), Ui.full(this, 6));
+                    : T.t("Hier muss der Bildschirm an bleiben, so verlangt es YouTube."), 14, Ui.DIM), Ui.full(this, 6));
         }
 
         if (linked) page.addView(Ui.text(this, T.t("Lieder aus Spotify und Amazon Music öffnen sich in der jeweiligen App. Tippe dort auf Abspielen, der Timer oben pausiert die Musik."), 14, Ui.DIM), Ui.full(this, 12));
@@ -843,13 +845,13 @@ public class MainActivity extends Activity {
             for (int j = i; j < i + 2; j++) {
                 int index = j;
                 TextView b = Ui.button(this, Synth.NAMES[j], false, v -> {
-                    if (SoundService.playing == index) SoundService.stop();
+                    if (Sounds.playing == index) Sounds.stop();
                     else {
                         playSound(index);
                     }
                 });
                 b.setMinHeight(Ui.dp(this, 60));
-                Ui.select(b, SoundService.playing == index);
+                Ui.select(b, Sounds.playing == index);
                 pair.addView(b, Ui.share(this, j == i ? 0 : 8));
             }
             page.addView(pair, Ui.full(this, i == 0 ? 0 : 8));
@@ -863,7 +865,7 @@ public class MainActivity extends Activity {
         bar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             @Override
             public void onProgressChanged(SeekBar s, int p, boolean user) {
-                SoundService.setVolume(p);
+                Sounds.setVolume(p);
             }
 
             @Override
@@ -880,6 +882,7 @@ public class MainActivity extends Activity {
 
         page.addView(Ui.title(this, T.t("Leise kurz vor dem Aufwachen")));
         page.addView(Ui.text(this, T.t("Startet euer letztes Geräusch, zuletzt {0}, kurz vor der errechneten Aufwachzeit ganz sanft wieder. Vielleicht schläft dein Baby dann weiter. Es endet nach der erwarteten Zeit oder wenn du Aufgewacht tippst.", Synth.NAMES[store.lastSound]), 15, Ui.DIM));
+        page.addView(Ui.text(this, T.t("Das klappt nur, wenn die App dann offen ist, zum Beispiel im Nachtmodus."), 15, Ui.DIM), Ui.full(this, 4));
         page.addView(Ui.choice(this, new String[] {T.t("Aus"), T.t("An")}, store.soundAgain ? 1 : 0, i -> {
             store.soundAgain = i == 1;
             changed();
@@ -890,7 +893,7 @@ public class MainActivity extends Activity {
     private void withTimer(String app) {
         if (store.timerMinutes > 0) {
             askNotifications();
-            SoundService.start(this, SoundService.OTHER_APP, store.timerMinutes * SleepMath.MIN);
+            Sounds.start(this, Sounds.OTHER_APP, store.timerMinutes * SleepMath.MIN);
         } else if (app == null) {
             toast(T.t("Wähle oben zuerst eine Zeit."));
             return;
@@ -908,10 +911,10 @@ public class MainActivity extends Activity {
 
     private void showSoundStatus() {
         if (soundStatus == null) return;
-        int p = SoundService.playing;
-        String s = p == SoundService.NONE ? T.t("Gerade läuft nichts") : p == SoundService.OTHER_APP ? T.t("Timer für andere App") : T.t("{0} läuft", SoundService.name());
-        if (p != SoundService.NONE && SoundService.endsAt > 0) {
-            s += T.t(", noch {0}", Ui.countdown(SoundService.endsAt - SystemClock.elapsedRealtime()));
+        int p = Sounds.playing;
+        String s = p == Sounds.NONE ? T.t("Gerade läuft nichts") : p == Sounds.OTHER_APP ? T.t("Timer für andere App") : T.t("{0} läuft", Sounds.name());
+        if (p != Sounds.NONE && Sounds.endsAt > 0) {
+            s += T.t(", noch {0}", Ui.countdown(Sounds.endsAt - SystemClock.elapsedRealtime()));
         }
         soundStatus.setText(s);
     }
@@ -920,18 +923,18 @@ public class MainActivity extends Activity {
         store.lastSound = index;
         store.save();
         askNotifications();
-        SoundService.start(this, index, store.timerMinutes * SleepMath.MIN);
+        Sounds.start(this, index, store.timerMinutes * SleepMath.MIN);
     }
 
     private void play(Store.Video v) {
         if (v.file.isEmpty()) {
             if (store.youTubeApp || !v.link.isEmpty()) askNotifications();
             PlayerActivity.play(this, v, store);
-        } else if (SoundService.playing == SoundService.FILE && v.file.equals(SoundService.file)) {
-            SoundService.stop();
+        } else if (Sounds.playing == Sounds.FILE && v.file.equals(Sounds.file)) {
+            Sounds.stop();
         } else {
             askNotifications();
-            SoundService.startFile(this, v, store.timerMinutes * SleepMath.MIN);
+            Sounds.startFile(this, v, store.timerMinutes * SleepMath.MIN);
         }
     }
 

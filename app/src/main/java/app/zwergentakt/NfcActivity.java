@@ -45,15 +45,16 @@ public class NfcActivity extends Activity {
             return null;
         }
         long time = s.timerMinutes * SleepMath.MIN;
-        SoundService.setVolume(s.volume);
+        Sounds.setVolume(s.volume);
         if (action.startsWith("sound:")) {
             int i = Integer.parseInt(action.substring(6));
             // Zweites Auflegen stoppt wieder.
-            if (SoundService.playing == i) {
-                SoundService.stop();
+            if (Sounds.playing == i) {
+                Sounds.stop();
                 return T.t("Musik gestoppt");
             }
-            SoundService.start(a, i, time);
+            show(a);
+            Sounds.start(a, i, time);
             return T.t("{0} spielt", Synth.NAMES[i]);
         }
         for (Store.Video v : s.videos) {
@@ -62,14 +63,21 @@ public class NfcActivity extends Activity {
                 PlayerActivity.play(a, v, s);
                 return null;
             }
-            if (SoundService.playing == SoundService.FILE && v.file.equals(SoundService.file)) {
-                SoundService.stop();
+            if (Sounds.playing == Sounds.FILE && v.file.equals(Sounds.file)) {
+                Sounds.stop();
                 return T.t("Musik gestoppt");
             }
-            SoundService.startFile(a, v, time);
+            show(a);
+            Sounds.startFile(a, v, time);
             return T.t("{0} spielt", v.title);
         }
         return T.t("Diese Musik ist nicht mehr in deiner Liste.");
+    }
+
+    /** Eigene Musik spielt nur bei offener App. Ist keine ihrer Seiten zu sehen, öffnet sich die Musik. */
+    private static void show(Activity a) {
+        if (App.shown > 0) return;
+        a.startActivity(new Intent(a, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP).putExtra("open", MainActivity.MUSIC_PAGE));
     }
 
     /** Beschreibt einen Sticker. Blockiert, der Sticker muss so lange anliegen. */
