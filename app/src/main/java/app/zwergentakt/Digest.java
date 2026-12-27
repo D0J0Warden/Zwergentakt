@@ -47,7 +47,7 @@ final class Digest {
             } else if (e.type == Event.DIAPER) {
                 diapers++;
                 lastDiaper = e;
-            } else other.add(clock(e.at, z) + " " + T.t(Event.NAMES[e.type]) + (e.detail().isEmpty() ? "" : ": " + e.detail()));
+            } else other.add(clock(e.at, z) + " " + (Tile.is(e) ? e.name() : T.t(Event.NAMES[e.type])) + (e.detail().isEmpty() ? "" : ": " + e.detail()));
         }
         if (bottles > 0) out.add(T.t("{0}, zuletzt um {1}", Event.bottles(bottles, ml), clock(lastBottle.at, z)));
         if (nursed > 0) out.add(T.t("{0} Mal gestillt, zuletzt um {1}{2}", nursed, clock(lastNursed.at, z), lastNursed.text.isEmpty() ? "" : " " + T.list(lastNursed.text)));

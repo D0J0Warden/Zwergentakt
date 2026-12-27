@@ -2,6 +2,12 @@
 
 Alle Versionen von Zwergentakt, die neueste zuerst. Ab 2.0 installiert sich jede Version als Update über die alte, die Einträge bleiben erhalten.
 
+## 3.14 (27.12.2026)
+
+- **Eigene Kacheln** (beide Fassungen): Knöpfe mit eigenem Namen, Bild und Text für alles, was in der App fehlt. Ein Tipp schreibt den Eintrag ins Tagebuch, auf Wunsch wird vorher nach dem Text gefragt. Sie stehen auf Heute und im Tagebuch oder nur im Tagebuch, sind Teil von Sicherung und gemeinsamem Profil und lassen sich unter Orga, „Eigene Kacheln“, anlegen und ändern. Handys mit einer älteren Version zeigen die Einträge als Notiz.
+- **Hinweis auf die vollständige Fassung** (nur Google Play): Ganz unten im Reiter Orga stehen die Bereiche, die es nur auf GitHub gibt, mit Link zur Projektseite.
+- **Tabelle (CSV)**: Beim Weinen steht nur noch, was geholfen hat, ohne die interne Kennung.
+
 ## 3.13 (27.12.2026)
 
 - **Zwei Fassungen**: Auf GitHub bleibt die App vollständig wie bisher. Für Google Play gibt es eine eigene Fassung ohne medizinische Teile, weil Google diese nur von Organisationen annimmt.

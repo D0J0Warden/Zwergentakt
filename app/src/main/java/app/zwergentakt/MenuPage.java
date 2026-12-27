@@ -31,6 +31,7 @@ final class MenuPage {
         } else a.life.hint(page, T.t("Mit dem Geburtstag passt die App die Menüs auf Wunsch von selbst an das Alter an."));
         page.addView(Ui.button(a, T.t("Was möchtet ihr festhalten?"), false, v -> a.open(MainActivity.TRACK)), Ui.full(a, 10));
         if (!Track.chosen(store.track, store.months()).isEmpty()) a.life.hint(page, TrackPage.state(store));
+        page.addView(Ui.button(a, T.t("Eigene Kacheln"), false, v -> a.open(MainActivity.TILES)), Ui.full(a, 10));
         page.addView(Ui.button(a, T.t("Empfehlung für ein Alter übernehmen"), false, v -> recommend()), Ui.full(a, 10));
 
         page.addView(Ui.choice(a, new String[] {T.t("Heute"), T.t("Tagebuch"), T.t("Orga")}, part, i -> {

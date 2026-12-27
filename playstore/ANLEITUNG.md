@@ -50,6 +50,7 @@ Was fehlt, steht in `Edition.java`. In der Play Console nur die `.aab` hochladen
 
 ## Offene Risiken
 
+- Seit 3.14 nennt die Fassung für Google Play unten im Reiter Orga die Bereiche, die es nur auf GitHub gibt (`Edition.FULL`, `MorePage.full`). Der Link führt zur Projektseite und nicht zur APK, denn Apps aus dem Play Store [dürfen keine Programme von anderswo laden](https://support.google.com/googleplay/android-developer/answer/9888379). Stört sich Google daran, `MorePage.full` nicht mehr aufrufen.
 - Google entscheidet selbst, ob eine App als „Medical“ gilt. Die Fassung ohne medizinische Teile soll das vermeiden, eine Zusage gibt es dafür nicht.
 - `USE_EXACT_ALARM` erlaubt Google nur Apps, bei denen Wecker oder Kalender zum Kern gehören. Lehnt Google das ab, muss die App auf `SCHEDULE_EXACT_ALARM` umgestellt werden. Dann erlaubt jeder Nutzer den genauen Wecker einmal selbst.
 - Tipps und alle Übersetzungen sollte vor einer öffentlichen Freigabe eine Fachkraft und je Sprache eine Muttersprachlerin oder ein Muttersprachler lesen.
