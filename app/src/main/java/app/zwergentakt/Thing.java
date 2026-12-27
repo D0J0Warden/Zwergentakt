@@ -19,6 +19,8 @@ final class Thing extends Item {
     static final String WORD = "word", QUOTE = "quote";
     /** Kita. Mitbringen: count = 1 fehlt noch. Schließtage: at = erster Tag, count = Anzahl. Abholen: text = Telefon. */
     static final String PACK = "pack", CLOSED = "closed", PICKUP = "pickup";
+    /** Foto oder Dokument aus der Kita: title, at = Tag. Das Bild liegt nur auf dem Handy, siehe Media. */
+    static final String PAPER = "paper";
     /** Schultag, je Wochentag einer: state = 1 bis 7, text = Stunden, log = einpacken, beides zeilenweise. */
     static final String SCHOOL = "school";
     /** Hausaufgabe oder Arbeit: at = fällig am, state = 0 Hausaufgabe, 1 Arbeit, count = 1 erledigt. */
@@ -31,6 +33,10 @@ final class Thing extends Item {
     static final String MEDIA = "media", LIMIT = "limit";
     /** Wunsch: title, text = Anlass, log = Größe, Farbe oder Link, state = 1 Lieblingswunsch. */
     static final String WISH = "wish";
+    /** Hobby: text = Ort oder Notiz, log = was gebraucht wird, je Zeile eine Sache, mit „✓ “ davor eingepackt für den Tag at. Termine siehe Hobby. */
+    static final String HOBBY = "hobby";
+    /** Foto im Album: title = Bildunterschrift, text = Ereignis, log = Geschichte dazu, at = Tag, state = 1 ganze Seite im Fotobuch. Das Bild liegt nur auf dem Handy, siehe Media. */
+    static final String MEMORY = "memory";
     /** Zeile der Notfallkarte: text. */
     static final String INFO = "info";
 

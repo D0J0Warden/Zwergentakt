@@ -21,7 +21,7 @@ import java.io.OutputStream;
 import java.time.LocalDate;
 import java.util.List;
 
-/** Die Notfallkarte zum Teilen: als PDF im Format A4 mit Karten zum Ausschneiden oder als Bild im Format einer Scheckkarte. */
+/** Notfallkarte und Kita-Karte zum Teilen: als PDF im Format A4 mit Karten zum Ausschneiden oder als Bild im Format einer Scheckkarte. */
 final class EmergencyCard {
     /** Eine Angabe. front = steht auf der Vorderseite der Scheckkarte. */
     static final class Line {
@@ -37,12 +37,15 @@ final class EmergencyCard {
 
     /** Scheckkarte nach ISO 7810: 85,6 x 54 mm, hier in Zehntelmillimetern. */
     private static final int W = 856, H = 540, EDGE = 36, BAND = 96, FOOT = 34;
-    private static final int INK = 0xFF1B2433, GREY = 0xFF5B6678, RED = 0xFFC62F2F, CUT = 0xFFB4BCC8;
+    private static final int INK = 0xFF1B2433, GREY = 0xFF5B6678, RED = 0xFFC62F2F, CUT = 0xFFB4BCC8, GREEN = 0xFF17705F;
     /** A4 in Punkt. */
     private static final int PW = 595, PH = 842, M = 48;
 
     private final String who, born;
     private final List<Line> lines;
+    /** Überschrift, zugleich Dateiname, Überschrift der Rückseite und Text oben rechts. */
+    private String title = "Notfallkarte", back = "Kontakte", corner = "Notruf 112";
+    private int color = RED;
 
     EmergencyCard(String who, String born, List<Line> lines) {
         this.who = who;
@@ -50,8 +53,18 @@ final class EmergencyCard {
         this.lines = lines;
     }
 
+    /** Vorn, wer abholen darf, hinten Schließtage und was mitzubringen ist. */
+    static EmergencyCard daycare(String who, String born, List<Line> lines) {
+        EmergencyCard c = new EmergencyCard(who, born, lines);
+        c.title = "Kita";
+        c.back = "Termine und Sachen";
+        c.corner = "";
+        c.color = GREEN;
+        return c;
+    }
+
     void share(MainActivity a, boolean pdf) {
-        File f = Media.shared(a, pdf ? "Notfallkarte.pdf" : "Notfallkarte.png");
+        File f = Media.shared(a, title + (pdf ? ".pdf" : ".png"));
         try (OutputStream out = new FileOutputStream(f)) {
             if (pdf) pdf(out);
             else if (!image().compress(Bitmap.CompressFormat.PNG, 100, out)) throw new IOException("Bild");
@@ -59,7 +72,7 @@ final class EmergencyCard {
             a.toast(T.t("Die Karte ließ sich nicht speichern. Vielleicht ist der Speicher voll."));
             return;
         }
-        Files.share(a, f, T.t("Notfallkarte"));
+        Files.share(a, f, T.t(title));
     }
 
     // ---------------------------------------------------------------- Scheckkarte
@@ -84,7 +97,7 @@ final class EmergencyCard {
         RectF card = new RectF(0, 0, W, H);
         p.setColor(Color.WHITE);
         c.drawRoundRect(card, 32, 32, p);
-        p.setColor(RED);
+        p.setColor(color);
         c.drawRoundRect(new RectF(0, 0, W, BAND), 32, 32, p);
         c.drawRect(0, BAND / 2f, W, BAND, p);
         p.setStyle(Paint.Style.STROKE);
@@ -93,9 +106,9 @@ final class EmergencyCard {
         c.drawRoundRect(card, 32, 32, p);
 
         int inner = W - 2 * EDGE;
-        StaticLayout call = layout(T.t("Notruf 112"), 40, Color.WHITE, true, 300, 1, Layout.Alignment.ALIGN_OPPOSITE);
+        StaticLayout call = layout(T.t(corner), 40, Color.WHITE, true, 300, 1, Layout.Alignment.ALIGN_OPPOSITE);
         draw(c, call, W - EDGE - 300, (BAND - call.getHeight()) / 2f);
-        StaticLayout head = layout(front ? T.t("Notfallkarte") : T.t("Kontakte"), 44, Color.WHITE, true, inner - 310, 1, Layout.Alignment.ALIGN_NORMAL);
+        StaticLayout head = layout(T.t(front ? title : back), 44, Color.WHITE, true, inner - 310, 1, Layout.Alignment.ALIGN_NORMAL);
         draw(c, head, EDGE, (BAND - head.getHeight()) / 2f);
         float y = BAND + 16;
         StaticLayout name = layout(born.isEmpty() ? who : who + ", " + born, front ? 40 : 30, INK, true, inner, front ? 2 : 1, Layout.Alignment.ALIGN_NORMAL);
@@ -144,10 +157,10 @@ final class EmergencyCard {
         Canvas c = page.getCanvas();
         int inner = PW - 2 * M;
         Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
-        p.setColor(RED);
+        p.setColor(color);
         c.drawRect(0, 0, PW, 62, p);
-        draw(c, layout(T.t("Notfallkarte"), 24, Color.WHITE, true, 300, 1, Layout.Alignment.ALIGN_NORMAL), M, 15);
-        draw(c, layout(T.t("Notruf 112"), 20, Color.WHITE, true, 180, 1, Layout.Alignment.ALIGN_OPPOSITE), PW - M - 180, 18);
+        draw(c, layout(T.t(title), 24, Color.WHITE, true, 300, 1, Layout.Alignment.ALIGN_NORMAL), M, 15);
+        draw(c, layout(T.t(corner), 20, Color.WHITE, true, 180, 1, Layout.Alignment.ALIGN_OPPOSITE), PW - M - 180, 18);
         float y = 78;
         StaticLayout name = layout(who, 22, INK, true, inner, 2, Layout.Alignment.ALIGN_NORMAL);
         draw(c, name, M, y);

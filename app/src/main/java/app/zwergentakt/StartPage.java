@@ -156,6 +156,15 @@ final class StartPage {
         page.addView(row, Ui.full(a, 8));
     }
 
+    private void verse(LinearLayout box, String emoji, String text) {
+        TextView picture = Ui.text(a, emoji, 30, Ui.TEXT), t = Ui.text(a, text, 17, Ui.TEXT);
+        picture.setGravity(Gravity.CENTER);
+        picture.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        t.setLineSpacing(0, 1.15f);
+        box.addView(picture, Ui.full(a, 14));
+        box.addView(t, Ui.full(a, 4));
+    }
+
     /** Seite unter „Mehr“, vom Entwickler selbst erzählt. */
     void why(LinearLayout page) {
         page.addView(Ui.button(a, T.t("Zurück"), false, v -> a.back()));
@@ -166,10 +175,25 @@ final class StartPage {
         TextView t = Ui.head(a, T.t("Wieso kostet die App nichts?"), 26);
         t.setGravity(Gravity.CENTER);
         page.addView(t, Ui.full(a, 12));
+        TextView kind = Ui.text(a, T.t("Eine kleine Geschichte zum Vorlesen"), 15, Ui.DIM);
+        kind.setGravity(Gravity.CENTER);
+        page.addView(kind, Ui.full(a, 2));
+        LinearLayout tale = Ui.column(a);
+        tale.setPadding(Ui.dp(a, 18), Ui.dp(a, 6), Ui.dp(a, 18), Ui.dp(a, 20));
+        tale.setBackground(Ui.box(a, Ui.SURFACE, Ui.ROUND));
+        verse(tale, "👶", T.t("Es war einmal ein kleiner Zwerg, der gerade erst auf die Welt gekommen war. Er hatte winzige Füße, eine Zipfelmütze und eine erstaunlich laute Stimme."));
+        verse(tale, "🧦", T.t("Sein Papa war noch ganz neu im Papasein. Wann wird der Zwerg müde? Wann hat er Hunger? Und wo ist schon wieder die zweite Socke?"));
+        verse(tale, "📱", T.t("Also holte sich der Papa Helfer auf sein Handy. Einer zählte den Schlaf, einer die Fläschchen, einer die Windeln. Bald war das Handy voller als jede Windel. Trotzdem fehlte immer etwas, und die Helfer hielten die Hand auf und riefen: „Erst bezahlen!“"));
+        verse(tale, "🛠️", T.t("Da hatte der Papa die Nase voll. Zum Glück kannte er sich mit Computern aus. Immer wenn der kleine Zwerg schlief, baute er an einem eigenen Helfer, an einem für alles."));
+        verse(tale, "🎶", T.t("Er nannte ihn Zwergentakt, denn jeder kleine Zwerg hat seinen eigenen Takt."));
+        verse(tale, "💛", T.t("„Und was kostet er?“, fragten die anderen Eltern und gähnten. „Nichts“, sagte der Papa. „Ihr bezahlt doch schon mit eurem Schlaf.“"));
+        verse(tale, "😴", T.t("Und wenn sie nicht eingeschlafen sind, dann schaukeln sie noch heute. Gute Nacht, kleiner Zwerg!"));
+        page.addView(tale, Ui.full(a, 16));
+        page.addView(Ui.title(a, T.t("Und wie war es wirklich?")));
         for (String s : new String[] {
                 T.t("Ich bin selbst frischgebackener Papa und hatte die Nase voll davon, viele Apps zu installieren. Am Ende fehlte trotzdem vieles, und dafür sollte ich auch noch bezahlen."),
                 T.t("Also brauchte ich eine Alternative zu all den Apps da draußen. Weil ich in der IT arbeite, konnte ich den Grundstein selbst legen. So ist Zwergentakt entstanden."),
-                T.t("Andere Eltern haben dieselben kurzen Nächte. Deshalb gebe ich die App kostenlos weiter.")}) page.addView(Ui.text(a, s, 17, Ui.TEXT), Ui.full(a, 14));
+                T.t("Andere Eltern haben dieselben kurzen Nächte. Deshalb gebe ich die App kostenlos weiter.")}) page.addView(Ui.text(a, s, 15, Ui.DIM), Ui.full(a, 8));
         page.addView(new View(a), new LinearLayout.LayoutParams(1, Ui.dp(a, 10)));
         point(page, "🎁", T.t("Keine Werbung und kein Abo"), T.t("Alle Funktionen sind von Anfang an dabei."));
         point(page, "🔒", T.t("Deine Daten gehören dir"), T.t("Du bezahlst auch nicht mit Daten. Alles bleibt auf deinem Handy, außer du teilst es selbst."));

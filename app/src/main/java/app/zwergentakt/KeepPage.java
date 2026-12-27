@@ -1,10 +1,8 @@
 package app.zwergentakt;
 
 import android.app.AlertDialog;
-import android.widget.ImageView;
 import android.widget.LinearLayout;
 
-import java.io.File;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
@@ -13,7 +11,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
 
-/** Unterseiten zum Festhalten und Weitergeben: Übergabe, Wochenrückblick, Zahnkalender und Album. */
+/** Unterseiten zum Festhalten und Weitergeben: Übergabe, Wochenrückblick und Zahnkalender. */
 final class KeepPage {
     private static final DateTimeFormatter DATE = MorePage.DATE;
     private static final int[] HOURS = {0, 4, 8, 12, 24};
@@ -100,7 +98,7 @@ final class KeepPage {
         long from = last.minusDays(6).atStartOfDay(a.zone).toInstant().toEpochMilli(), to = last.plusDays(1).atStartOfDay(a.zone).toInstant().toEpochMilli();
         List<Event> shots = new ArrayList<>();
         for (Event e : a.store.events) if (e.at >= from && e.at < to && Media.has(Media.photo(a, a.store.id, e))) shots.add(e);
-        for (Event e : shots) picture(page, e);
+        for (Event e : shots) a.album.picture(page, e);
         LinearLayout row = Ui.row(a);
         row.addView(Ui.button(a, T.t("Woche davor"), false, v -> go(1)), Ui.share(a, 0));
         if (weeksBack > 0) row.addView(Ui.button(a, T.t("Woche danach"), false, v -> go(-1)), Ui.share(a, 8));
@@ -176,47 +174,5 @@ final class KeepPage {
 
     private String date(long t) {
         return Instant.ofEpochMilli(t).atZone(a.zone).toLocalDate().format(DATE);
-    }
-
-    // ---------------------------------------------------------------- Album
-
-    void album(LinearLayout page) {
-        top(page, T.t("Album"), T.t("Meilensteine und alle Einträge mit Foto. Die Bilder bleiben auf diesem Handy und sind nicht in der normalen Sicherung enthalten."));
-        page.addView(Ui.button(a, T.t("Meilenstein mit Foto"), true, v -> a.edit(Event.MILESTONE)), Ui.full(a, 14));
-        List<Event> list = new ArrayList<>();
-        for (Event e : a.store.events) if (e.type == Event.MILESTONE || Media.has(Media.photo(a, a.store.id, e))) list.add(0, e);
-        if (list.isEmpty()) page.addView(Ui.text(a, T.t("Das erste Lächeln, der erste Brei, das erste Mal gedreht: Hier entsteht euer Album."), 15, Ui.DIM), Ui.full(a, 16));
-        for (Event e : list) picture(page, e);
-        page.addView(Ui.title(a, T.t("Fotos und Sprachnotizen sichern")));
-        page.addView(Ui.text(a, T.t("Für ein neues Handy: zuerst die normale Sicherung einlesen, danach diese ZIP-Datei."), 14, Ui.DIM));
-        LinearLayout row = Ui.row(a);
-        row.addView(Ui.button(a, T.t("Speichern"), false, v -> a.saveMedia()), Ui.share(a, 0));
-        row.addView(Ui.button(a, T.t("Einlesen"), false, v -> a.openMedia()), Ui.share(a, 8));
-        page.addView(row, Ui.full(a, 8));
-    }
-
-    private void picture(LinearLayout page, Event e) {
-        LinearLayout box = Ui.column(a);
-        box.setBackground(Ui.box(a, Ui.SURFACE, Ui.ROUND));
-        File f = Media.photo(a, a.store.id, e);
-        if (Media.has(f)) {
-            ImageView i = PhotoField.image(a, f, 220, () -> PhotoField.show(a, f));
-            box.addView(i);
-        }
-        LinearLayout text = Ui.column(a);
-        text.setPadding(Ui.dp(a, 16), Ui.dp(a, 12), Ui.dp(a, 16), Ui.dp(a, 14));
-        String t = e.detail();
-        text.addView(Ui.text(a, e.type == Event.MILESTONE ? t : T.t(Event.NAMES[e.type]) + (t.isEmpty() ? "" : ": " + t), 17, Ui.TEXT));
-        String when = date(e.at);
-        if (a.store.hasBirthDay && LocalDate.ofEpochDay(a.store.settings.birthDay).compareTo(Instant.ofEpochMilli(e.at).atZone(a.zone).toLocalDate()) <= 0) {
-            when += ", " + MainActivity.ageSince(LocalDate.ofEpochDay(a.store.settings.birthDay), Instant.ofEpochMilli(e.at).atZone(a.zone).toLocalDate());
-        }
-        text.addView(Ui.text(a, when, 14, Ui.DIM), Ui.full(a, 2));
-        if (e.type == Event.MILESTONE) {
-            text.addView(Ui.button(a, T.t("Als Karte teilen"), false, v -> MilestoneCard.share(a, t, e.at, f)), Ui.full(a, 10));
-        }
-        box.addView(text);
-        box.setOnClickListener(v -> a.edit(e));
-        page.addView(box, Ui.full(a, 10));
     }
 }

@@ -103,7 +103,7 @@ final class LifePage {
         return LocalDate.now(a.zone).toEpochDay();
     }
 
-    private void head(LinearLayout page, String name, String text) {
+    void head(LinearLayout page, String name, String text) {
         LinearLayout row = Ui.row(a);
         Look.lead(row, Look.badge(a, name, 48));
         row.addView(Ui.head(a, T.t(name), 26), Ui.share(a, 0));
@@ -111,12 +111,12 @@ final class LifePage {
         page.addView(Ui.text(a, text, 14, Ui.DIM), Ui.full(a, 6));
     }
 
-    private void hint(LinearLayout page, String text) {
+    void hint(LinearLayout page, String text) {
         page.addView(Ui.text(a, text, 14, Ui.DIM), Ui.full(a, 10));
     }
 
     /** Eine Zeile mit Text rechts; action == null lässt sie ruhen. */
-    private void line(LinearLayout page, String name, String below, String right, Runnable action) {
+    void line(LinearLayout page, String name, String below, String right, Runnable action) {
         LinearLayout row = Ui.row(a), text = Ui.column(a);
         row.setPadding(Ui.dp(a, 16), Ui.dp(a, 13), Ui.dp(a, 16), Ui.dp(a, 13));
         row.setBackground(Ui.box(a, Ui.SURFACE, Ui.ROUND));
@@ -131,7 +131,7 @@ final class LifePage {
     }
 
     /** Ein großer Knopf zum Abhaken. Lange drücken öffnet mehr. */
-    private void tick(LinearLayout page, String name, String below, boolean on, Runnable action, Runnable more) {
+    void tick(LinearLayout page, String name, String below, boolean on, Runnable action, Runnable more) {
         LinearLayout row = Ui.row(a), text = Ui.column(a);
         row.setPadding(Ui.dp(a, 16), Ui.dp(a, 13), Ui.dp(a, 6), Ui.dp(a, 13));
         row.setBackground(Ui.box(a, on ? Ui.SURFACE : Ui.RAISED, Ui.ROUND));
@@ -154,7 +154,7 @@ final class LifePage {
         page.addView(row, Ui.full(a, 8));
     }
 
-    private Thing make(String kind, String title) {
+    Thing make(String kind, String title) {
         Thing t = new Thing();
         t.kind = kind;
         t.title = title;
@@ -167,21 +167,21 @@ final class LifePage {
     }
 
     /** Fragt vor dem Löschen, denn es verschwindet auch auf den anderen Handys. */
-    private void remove(Thing t, String name) {
+    void remove(Thing t, String name) {
         new AlertDialog.Builder(a).setTitle(T.t("{0} löschen?", name)).setNegativeButton(T.t("Abbrechen"), null).setPositiveButton(T.t("Löschen"), (d, w) -> {
             a.store.things.removeIf(x -> x.id.equals(t.id));
             a.changed();
         }).show();
     }
 
-    private LinearLayout form() {
+    LinearLayout form() {
         LinearLayout box = Ui.column(a);
         int pad = Ui.dp(a, 20);
         box.setPadding(pad, pad / 2, pad, 0);
         return box;
     }
 
-    private AlertDialog show(String title, LinearLayout box, Runnable save, Runnable delete) {
+    AlertDialog show(String title, LinearLayout box, Runnable save, Runnable delete) {
         ScrollView s = new ScrollView(a);
         s.addView(box);
         AlertDialog.Builder b = new AlertDialog.Builder(a).setTitle(title).setView(s).setNegativeButton(T.t("Abbrechen"), null).setPositiveButton(T.t("Speichern"), (d, w) -> save.run());
@@ -192,7 +192,7 @@ final class LifePage {
         return d;
     }
 
-    private EditText lines(String hint, String text) {
+    EditText lines(String hint, String text) {
         EditText e = a.field(hint, text);
         e.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES | InputType.TYPE_TEXT_FLAG_MULTI_LINE);
         e.setMinLines(3);
@@ -200,12 +200,12 @@ final class LifePage {
         return e;
     }
 
-    private static String get(EditText e) {
+    static String get(EditText e) {
         return e.getText().toString().trim();
     }
 
     /** Vorschläge, die es noch nicht gibt, und ein eigener Name. */
-    private void suggest(LinearLayout page, String[] ideas, List<Thing> have, Consumer<String> pick, Runnable own) {
+    void suggest(LinearLayout page, String[] ideas, List<Thing> have, Consumer<String> pick, Runnable own) {
         List<String> names = new ArrayList<>(Arrays.asList(ideas));
         for (Thing t : have) names.remove(t.title);
         page.addView(Ui.title(a, T.t("Hinzufügen")));
@@ -227,6 +227,11 @@ final class LifePage {
     private String day(long epochDay) {
         long d = epochDay - today();
         return d == 0 ? T.t("Heute") : d == 1 ? T.t("Morgen") : d == -1 ? T.t("Gestern") : LocalDate.ofEpochDay(epochDay).format(T.date("EE d.M."));
+    }
+
+    /** Mit Jahr und ohne „heute“, für alles, was jemand später liest. */
+    private static String date(long epochDay) {
+        return LocalDate.ofEpochDay(epochDay).format(T.date("d.M.yyyy"));
     }
 
     // ---------------------------------------------------------------- Tägliche Häkchen
@@ -632,6 +637,81 @@ final class LifePage {
         for (Thing t : of(Thing.PICKUP)) line(page, t.title, t.text, "", () -> person(t));
         page.addView(Ui.button(a, T.t("Person eintragen"), false, v -> person(null)), Ui.full(a, 8));
         hint(page, T.t("Die Liste ist nur für euch. Die Kita braucht die Erlaubnis meist schriftlich."));
+        papers(page);
+        shareDaycare(page, pack, closed);
+    }
+
+    /** Fotos und Dokumente aus der Kita, die neuesten zuerst. */
+    private void papers(LinearLayout page) {
+        page.addView(Ui.title(a, T.t("Fotos und Dokumente")));
+        List<Thing> list = of(Thing.PAPER);
+        list.sort((x, y) -> Long.compare(y.at, x.at));
+        for (Thing t : list) {
+            java.io.File f = Media.photo(a, a.store.id, t);
+            boolean here = Media.has(f);
+            LinearLayout row = Ui.row(a), words = Ui.column(a);
+            row.setBackground(Ui.box(a, Ui.SURFACE, Ui.ROUND));
+            int pad = Ui.dp(a, 12);
+            row.setPadding(pad, pad, pad, pad);
+            if (here) row.addView(PhotoField.image(a, f, 64, () -> PhotoField.show(a, f)), new LinearLayout.LayoutParams(Ui.dp(a, 64), Ui.dp(a, 64)));
+            words.addView(Ui.text(a, t.title, 16, Ui.TEXT));
+            words.addView(Ui.text(a, here ? date(t.at) : T.t("Das Bild liegt auf einem anderen Handy."), 14, Ui.DIM));
+            row.addView(words, Ui.share(a, here ? 12 : 4));
+            row.addView(Ui.icon(a, R.drawable.ic_more, "Ändern", () -> paper(t, null)), new LinearLayout.LayoutParams(Ui.dp(a, 48), Ui.dp(a, 48)));
+            if (here) row.setOnClickListener(v -> PhotoField.show(a, f));
+            page.addView(row, Ui.full(a, 6));
+        }
+        page.addView(Ui.button(a, T.t("Foto oder Dokument hinzufügen"), false, v -> a.photo(Media.PAPER, f -> paper(null, f))), Ui.full(a, 8));
+        hint(page, T.t("Zum Beispiel Elternbriefe, Speiseplan oder Vertrag. Die Bilder bleiben auf diesem Handy und fehlen in der normalen Sicherung. Im Album lassen sie sich als ZIP sichern."));
+    }
+
+    /** Neues Bild benennen oder ein vorhandenes ändern. */
+    private void paper(Thing old, java.io.File fresh) {
+        LinearLayout box = form();
+        if (fresh != null) box.addView(PhotoField.image(a, fresh, 180, () -> PhotoField.show(a, fresh)));
+        EditText name = a.field(T.t("Was ist das? Zum Beispiel Elternbrief"), old == null ? "" : old.title);
+        long[] at = {old == null ? today() : old.at};
+        TextView when = Ui.button(a, date(at[0]), false, null);
+        when.setOnClickListener(v -> a.pickDay(at[0], System.currentTimeMillis(), d -> {
+            at[0] = d;
+            when.setText(date(d));
+        }, null));
+        box.addView(name, Ui.full(a, 8));
+        box.addView(when, Ui.full(a, 8));
+        show(T.t("Fotos und Dokumente"), box, () -> {
+            Thing t = old == null ? make(Thing.PAPER, "") : old;
+            t.title = get(name).isEmpty() ? T.t("Dokument") : get(name);
+            t.at = at[0];
+            if (old == null) a.store.things.add(t);
+            // Beim Speichern bekommt der Eintrag seine Kennung, danach heißt das Bild.
+            a.store.save();
+            if (fresh != null && !Media.keep(fresh, Media.photo(a, a.store.id, t))) a.toast(T.t("Das Foto konnte nicht gespeichert werden."));
+            a.changed();
+        }, old == null ? null : () -> remove(old, old.title));
+    }
+
+    /** Dieselben drei Wege wie bei der Notfallkarte. Ohne Einträge gibt es nichts zu teilen. */
+    private void shareDaycare(LinearLayout page, List<Thing> pack, List<Thing> closed) {
+        List<String> who = new ArrayList<>(), days = new ArrayList<>(), missing = new ArrayList<>(), there = new ArrayList<>();
+        for (Thing t : of(Thing.PICKUP)) who.add(t.title + (t.text.isEmpty() ? "" : ", " + t.text));
+        for (Thing t : closed) days.add((t.count > 1 ? T.t("{0} bis {1}", date(t.at), date(t.at + t.count - 1)) : date(t.at)) + ": " + T.t(t.title));
+        for (Thing t : pack) (t.count == 1 ? missing : there).add(T.t(t.title));
+        List<EmergencyCard.Line> card = new ArrayList<>();
+        if (!who.isEmpty()) card.add(new EmergencyCard.Line(T.t("Wer abholen darf"), String.join("\n", who), true));
+        if (!days.isEmpty()) card.add(new EmergencyCard.Line(T.t("Schließtage"), String.join("\n", days), false));
+        if (!missing.isEmpty()) card.add(new EmergencyCard.Line(T.t("Fehlt, bitte mitbringen"), String.join(", ", missing), false));
+        if (!there.isEmpty()) card.add(new EmergencyCard.Line(T.t("Schon in der Kita"), String.join(", ", there), false));
+        if (card.isEmpty()) return;
+        List<String> out = new ArrayList<>();
+        out.add(T.t("Kita") + ": " + a.babyName());
+        for (EmergencyCard.Line l : card) out.add("\n" + l.name + ":\n" + l.text);
+        String born = a.store.hasBirthDay ? T.t("geboren am {0}", date(a.store.settings.birthDay)) : "";
+        EmergencyCard c = EmergencyCard.daycare(a.babyName(), born, card);
+        page.addView(Ui.title(a, T.t("Teilen")));
+        page.addView(Ui.button(a, T.t("Als PDF teilen"), false, v -> c.share(a, true)));
+        page.addView(Ui.button(a, T.t("Als Scheckkarte teilen"), false, v -> c.share(a, false)), Ui.full(a, 8));
+        page.addView(Ui.button(a, T.t("Als Nachricht teilen"), false, v -> a.share(String.join("\n", out), T.t("Kita"))), Ui.full(a, 8));
+        hint(page, T.t("Enthält Namen und Telefonnummern. Gib es nur an Menschen, denen du vertraust."));
     }
 
     private void ask(String title, String hint, Consumer<String> done) {

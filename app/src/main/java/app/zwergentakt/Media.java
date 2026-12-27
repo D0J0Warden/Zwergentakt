@@ -23,7 +23,8 @@ import java.util.zip.ZipOutputStream;
 /** Fotos und Sprachnotizen. Sie liegen nur auf diesem Handy, je Kind in einem Ordner, benannt nach der Kennung des Eintrags. */
 final class Media {
     private static final String[] KIND = {"photos", "voice"}, END = {".jpg", ".m4a"};
-    private static final int SIDE = 1600;
+    /** Längste Seite in Pixeln. Auf Dokumenten muss auch Kleingedrucktes lesbar bleiben. */
+    static final int SIDE = 1600, PAPER = 2600, BOOK = 2200;
 
     private Media() {}
 
@@ -115,6 +116,17 @@ final class Media {
         return Bitmap.createBitmap(b, 0, 0, b.getWidth(), b.getHeight(), m, true);
     }
 
+    /** Aufnahmetag laut Kamera, sonst today. */
+    static long taken(Context c, Uri u, long today) {
+        try (InputStream in = open(c, u)) {
+            ExifInterface x = new ExifInterface(in);
+            String s = x.getAttribute(ExifInterface.TAG_DATETIME_ORIGINAL);
+            return Album.taken(s == null ? x.getAttribute(ExifInterface.TAG_DATETIME) : s, today);
+        } catch (IOException | RuntimeException e) {
+            return today;
+        }
+    }
+
     private static InputStream open(Context c, Uri u) throws IOException {
         InputStream in = c.getContentResolver().openInputStream(u);
         if (in == null) throw new IOException("Kein Bild");
@@ -122,8 +134,8 @@ final class Media {
     }
 
     /** Verkleinerte Kopie im eigenen Speicher. */
-    static File copy(Context c, Uri u) throws IOException {
-        Bitmap b = read(c, u, SIDE);
+    static File copy(Context c, Uri u, int side) throws IOException {
+        Bitmap b = read(c, u, side);
         File f = temp(c, ".jpg");
         try (OutputStream out = new FileOutputStream(f)) {
             b.compress(Bitmap.CompressFormat.JPEG, 85, out);
@@ -193,7 +205,7 @@ final class Media {
         return n;
     }
 
-    private static void pipe(InputStream in, OutputStream out) throws IOException {
+    static void pipe(InputStream in, OutputStream out) throws IOException {
         byte[] b = new byte[16384];
         for (int n; (n = in.read(b)) > 0; ) out.write(b, 0, n);
     }

@@ -82,8 +82,12 @@ final class PhotoField {
         Dialog d = new Dialog(a, android.R.style.Theme_Black_NoTitleBar);
         LinearLayout box = Ui.column(a);
         box.setBackgroundColor(0xFF000000);
-        ImageView i = new ImageView(a);
-        i.setImageBitmap(Media.load(f, 1600));
+        Bitmap b = Media.load(f, 1600);
+        if (b == null) {
+            a.toast(T.t("Das Foto konnte nicht gelesen werden."));
+            return;
+        }
+        ZoomView i = new ZoomView(a, b);
         i.setContentDescription(T.t("Foto"));
         box.addView(i, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
         LinearLayout row = Ui.row(a);

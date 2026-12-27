@@ -257,7 +257,6 @@ Was in den letzten Stunden war, für den anderen Elternteil	Lo ocurrido en las �
 Babysitter-Ansicht	Vista para cuidadores
 Schlafplan, Nummern und Hinweise auf einer Seite	Plan de sueño, números y notas en una página
 Album	Álbum
-Meilensteine und Fotos	Hitos y fotos
 Wochenrückblick	Resumen semanal
 Eure Woche in wenigen Sätzen, auch als Nachricht am Sonntag	Vuestra semana en pocas frases, también como aviso el domingo
 Organisatorisches	Organización
@@ -378,7 +377,6 @@ Kita	Guardería
 Liegt im empfohlenen Zeitraum.	Dentro del periodo recomendado.
 Liegt außerhalb der Toleranz. Kläre das vorher mit der Praxis.	Fuera de la tolerancia. Acláralo antes con la consulta.
 Heute	Hoy
-Erinnern vorher	Recordar antes
 Benachrichtigung	Notificación
 Wecker	Alarma
 Findet statt	Se mantiene
@@ -918,8 +916,6 @@ Marke oder Größe (optional)	Marca o talla (opcional)
 Maßnahmen	Medidas
 Mehr als die empfohlenen 	Más de lo recomendado: 
 Mehrere Eltern tragen in dasselbe Profil ein	Varios padres anotan en el mismo perfil
-Meilenstein mit Foto	Hito con foto
-Meilensteine und alle Einträge mit Foto. Die Bilder bleiben auf diesem Handy und sind nicht in der normalen Sicherung enthalten.	Hitos y todas las entradas con foto. Las imágenes se quedan en este móvil y no van en la copia normal.
 Meilensteine: {0}.	Hitos: {0}.
 Meine Musik	Mi música
 Menge in ml	Cantidad en ml
@@ -1754,3 +1750,200 @@ Weitere Uhrzeit	Añadir otra hora
 Zuletzt am {0}. Sicherungen bleiben {1} Tage erhalten.	Última el {0}. Las copias se guardan {1} días.
 So viele Tage aufheben	Guardar durante (días)
 Ältere löscht die App bei der nächsten Sicherung. Die letzten drei bleiben immer erhalten.	La aplicación borra las más antiguas con la próxima copia. Las tres últimas se conservan siempre.
+Arbeitsmodus	Modo trabajo
+Arbeitsmodus einschalten	Activar el modo trabajo
+Arbeitsmodus ausschalten	Desactivar el modo trabajo
+Arbeitsmodus bis {0} Uhr, dieses Handy bleibt still	Modo trabajo hasta las {0}, este móvil queda en silencio
+Eingeschaltet bis {0} Uhr	Activado hasta las {0}
+{0}, {1} bis {2} Uhr	{0}, de {1} a {2}
+Dieses Handy bei der Arbeit still halten	Mantener este móvil en silencio en el trabajo
+Erinnerungen und Wecker aus Terminen und Einträgen bleiben auf diesem Handy still. Andere Handys melden sich weiter. Danach siehst du gesammelt, was war.	Los recordatorios y alarmas de citas y registros quedan en silencio en este móvil. Los otros móviles siguen avisando. Después lo ves todo en un solo mensaje.
+An Arbeitstagen von selbst einschalten	Activar automáticamente los días laborables
+Von {0}	Desde {0}
+Endet am nächsten Tag.	Termina al día siguiente.
+An Medikamente trotzdem erinnern	Recordar igualmente los medicamentos
+Wecker, die du selbst auf diesem Handy stellst, klingeln immer.	Las alarmas que pones tú en este móvil suenan siempre.
+Während der Arbeit war dran	Pendiente mientras trabajabas
+{0} Uhr: {1}	{0}: {1}
+Anpassen	Ajustar
+EE	EE
+Für Oma und Opa	Para la abuela y el abuelo
+Tricks fürs Enkelkind mit einem Augenzwinkern, auch zum Verschicken	Trucos con un guiño, también para enviar
+Mit einem Augenzwinkern geschrieben. Nur der letzte Teil ist ganz ernst gemeint.	Escrito con un guiño. Solo la última parte va totalmente en serio.
+An Oma und Opa schicken	Enviar a los abuelos
+Tricks für das Enkelkind	Trucos para el nieto o la nieta
+Frieden mit den Eltern	Paz con los padres
+Hier hört der Spaß auf	Aquí se acaba la broma
+Sockentheater	Teatro de calcetines
+Zwei Socken, zwei Hände, eine alberne Stimme: Fertig ist das Theater. Der Eintritt kostet ein Lächeln.	Dos calcetines, dos manos y una voz graciosa: ya está el teatro. La entrada cuesta una sonrisa.
+Küchenorchester	Orquesta de cocina
+Kochlöffel und Topf schlagen jedes teure Spielzeug. Dein Gehör verzeiht dir das bestimmt.	Una cuchara de madera y una olla ganan a cualquier juguete caro. Tus oídos seguro que te perdonan.
+Kuckuck	Cucú
+Hände vors Gesicht, Hände weg. Das ist beim hundertsten Mal noch genauso lustig, zumindest für einen von euch.	Manos en la cara, manos fuera. A la centésima vez sigue siendo igual de divertido, al menos para uno de los dos.
+Singen, egal wie	Cantar, da igual cómo
+Schiefe Töne zählen auch. Dein Publikum kennt das Original noch nicht.	Las notas desafinadas también cuentan. Tu público aún no conoce el original.
+Baggerkino	Cine de excavadoras
+Eine Baustelle ist die beste Vorstellung der Stadt, ohne Eintritt und mit Überlänge. Ein Opa mit Fachwissen ist unbezahlbar.	Una obra es el mejor espectáculo de la ciudad, gratis y en versión larga. Un abuelo experto no tiene precio.
+Im Schneckentempo	A paso de caracol
+Plane für hundert Meter eine halbe Stunde ein. Jeder Stein möchte persönlich begrüßt werden.	Calcula media hora para cien metros. Cada piedra quiere que la saluden en persona.
+Geschichten von früher	Historias de antes
+Erzähl, was Mama oder Papa als Kind angestellt haben. Das Enkelkind liebt es, und die Eltern überstehen es.	Cuenta las travesuras de mamá o papá cuando eran pequeños. A los nietos les encanta, y los padres sobrevivirán.
+Der goldene Satz	La frase de oro
+„Früher haben wir das anders gemacht“ stimmt immer und hilft selten. „Wie macht ihr das?“ wirkt Wunder.	«Antes lo hacíamos de otra manera» siempre es verdad y rara vez ayuda. «¿Cómo lo hacéis vosotros?» obra milagros.
+Naschen mit Absprache	Dulces con permiso
+Erst die Eltern fragen, dann den Keks geben. Kinder sind miserable Geheimagenten, die Krümel verraten alles.	Primero pregunta a los padres, luego da la galleta. Los niños son pésimos agentes secretos, las migas lo cuentan todo.
+Vorsicht, Trommel	Cuidado con el tambor
+Wer laute Geschenke macht, bekommt sie zum Übernachten wieder mit. Frag nach der Wunschliste, dort stehen leisere Ideen.	Quien regala cosas ruidosas las recibe de vuelta cuando los nietos se quedan a dormir. Pide la lista de deseos, allí hay ideas más silenciosas.
+Der perfekte Besuch	La visita perfecta
+Er bringt Essen mit, übersieht den Wäscheberg und weckt niemanden, nur um die Augenfarbe zu prüfen.	Trae comida, no ve la montaña de ropa y no despierta a nadie solo para comprobar el color de sus ojos.
+Fotos vom Star	Fotos de la estrella
+Du hast das schönste Enkelkind der Welt, das ist bekannt. Frag trotzdem die Eltern, bevor du Bilder verschickst.	Tienes el nieto más bonito del mundo, eso ya se sabe. Aun así, pregunta a los padres antes de enviar fotos.
+Oma und Opa dürfen müde sein	Los abuelos también se cansan
+Sag ruhig, wenn es genug ist. Superhelden legen den Umhang auch mal ab, meistens aufs Sofa.	Di sin miedo cuando sea suficiente. Los superhéroes también se quitan la capa, casi siempre en el sofá.
+Zum Schlafen auf den Rücken	A dormir boca arriba
+Früher hieß es oft anders. Heute gilt im ersten Jahr: immer auf den Rücken, im Schlafsack, ohne Kissen und Decke.	Antes se decía otra cosa. Hoy, en el primer año: siempre boca arriba, en saco de dormir, sin almohada ni manta.
+Kein Honig im ersten Jahr	Nada de miel el primer año
+Auch kein kleiner Klecks auf dem Schnuller. Honig kann Sporen enthalten, die Babys schwer krank machen.	Ni una gotita en el chupete. La miel puede contener esporas que enferman gravemente a los bebés.
+Kaffee oder Kind	Café o niño
+Kein heißes Getränk trinken, während das Kind auf deinem Arm ist, und keine Tasse an den Tischrand stellen.	No tomes nada caliente con el niño en brazos y no dejes tazas al borde de la mesa.
+Tabletten außer Reichweite	Pastillas fuera del alcance
+Räume Medikamente hoch oder abschließbar weg, auch die aus der Handtasche und den Wochenvorrat auf dem Tisch.	Guarda los medicamentos en alto o bajo llave, también los del bolso y el pastillero de la mesa.
+Knopfzellen und Kleinteile	Pilas de botón y piezas pequeñas
+Was in den Mund passt, landet im Mund. Hat ein Kind eine Knopfzelle verschluckt, ruf sofort die 112.	Lo que cabe en la boca acaba en la boca. Si un niño se ha tragado una pila de botón, llama enseguida al 112.
+Schütteln ist für Babys lebensgefährlich. Wird das Schreien zu viel, lege das Baby sicher ins Bett, atme durch und ruf die Eltern an.	Sacudir a un bebé puede costarle la vida. Si el llanto te supera, acuéstalo seguro en la cama, respira y llama a los padres.
+In {0} Tagen um {1} Uhr	En {0} días a las {1}
+{0}, {1} Uhr	{0}, {1}
+Erinnern vorher, auch mehrmals	Recordar antes, también varias veces
+Mehr als {0} Erinnerungen gehen nicht.	No se pueden poner más de {0} recordatorios.
+Eigene Zeit	Otro plazo
+Keine Erinnerung gewählt.	Ningún recordatorio elegido.
+Wie lange vorher?	¿Con cuánta antelación?
+Bitte trage eine Zahl ein, höchstens 60 Tage.	Introduce un número, 60 días como máximo.
+Tipp {0} von {1}	Consejo {0} de {1}
+Minuten	Minutos
+Stunden	Horas
+Tage	Días
+Anzahl	Número
+{0} Std	{0} h
+Schon in der Kita	Ya en la guardería
+Termine und Sachen	Fechas y cosas
+Enthält Namen und Telefonnummern. Gib es nur an Menschen, denen du vertraust.	Contiene nombres y números de teléfono. Dáselo solo a personas de confianza.
+Eine kleine Geschichte zum Vorlesen	Un cuento para leer en voz alta
+Es war einmal ein kleiner Zwerg, der gerade erst auf die Welt gekommen war. Er hatte winzige Füße, eine Zipfelmütze und eine erstaunlich laute Stimme.	Érase una vez un pequeño duende que acababa de nacer. Tenía unos pies diminutos, un gorro puntiagudo y una voz sorprendentemente fuerte.
+Sein Papa war noch ganz neu im Papasein. Wann wird der Zwerg müde? Wann hat er Hunger? Und wo ist schon wieder die zweite Socke?	Su papá aún era nuevo en eso de ser papá. ¿Cuándo tendrá sueño el duende? ¿Cuándo tendrá hambre? ¿Y dónde está otra vez el segundo calcetín?
+Also holte sich der Papa Helfer auf sein Handy. Einer zählte den Schlaf, einer die Fläschchen, einer die Windeln. Bald war das Handy voller als jede Windel. Trotzdem fehlte immer etwas, und die Helfer hielten die Hand auf und riefen: „Erst bezahlen!“	Así que el papá metió ayudantes en su móvil. Uno contaba el sueño, otro los biberones, otro los pañales. Pronto el móvil estuvo más lleno que cualquier pañal. Aun así siempre faltaba algo, y los ayudantes extendían la mano y gritaban: «¡Primero hay que pagar!»
+Da hatte der Papa die Nase voll. Zum Glück kannte er sich mit Computern aus. Immer wenn der kleine Zwerg schlief, baute er an einem eigenen Helfer, an einem für alles.	Entonces el papá se hartó. Por suerte, entendía de ordenadores. Cada vez que el pequeño duende dormía, construía su propio ayudante, uno para todo.
+Er nannte ihn Zwergentakt, denn jeder kleine Zwerg hat seinen eigenen Takt.	Lo llamó Zwergentakt, «ritmo de duendes», porque cada pequeño duende tiene su propio ritmo.
+„Und was kostet er?“, fragten die anderen Eltern und gähnten. „Nichts“, sagte der Papa. „Ihr bezahlt doch schon mit eurem Schlaf.“	«¿Y cuánto cuesta?», preguntaron los otros padres bostezando. «Nada», dijo el papá. «Ya pagáis con vuestro sueño».
+Und wenn sie nicht eingeschlafen sind, dann schaukeln sie noch heute. Gute Nacht, kleiner Zwerg!	Y si no se han dormido, todavía siguen meciendo. ¡Buenas noches, pequeño duende!
+Und wie war es wirklich?	¿Y qué pasó de verdad?
+Fotos und Dokumente	Fotos y documentos
+Das Bild liegt auf einem anderen Handy.	La imagen está en otro móvil.
+Foto oder Dokument hinzufügen	Añadir foto o documento
+Zum Beispiel Elternbriefe, Speiseplan oder Vertrag. Die Bilder bleiben auf diesem Handy und fehlen in der normalen Sicherung. Im Album lassen sie sich als ZIP sichern.	Por ejemplo circulares, menú o contrato. Las imágenes se quedan en este móvil y no están en la copia normal. En el álbum se pueden guardar como ZIP.
+Was ist das? Zum Beispiel Elternbrief	¿Qué es? Por ejemplo una circular
+Dokument	Documento
+1. Lebensjahr	Primer año
+12 Monate	12 meses
+A4	A4
+Alle Ereignisse	Todos los eventos
+Alle Ereignisse zeigen ({0})	Todos los eventos ({0})
+Alltag	Día a día
+An diesem Tag ist nichts geplant.	No hay nada previsto este día.
+Aufgenommen: {0}	Tomada: {0}
+Aus dem Tagebuch	Del diario
+Beim Vorlesen	La hora del cuento
+Bilder je Seite	Fotos por página
+Bildunterschrift (optional)	Pie de foto (opcional)
+Bitte gib dem Hobby einen Namen.	Ponle un nombre a la afición.
+Brei überall	Papilla por todas partes
+Das Buch entsteht: {0} Prozent	Creando el libro: {0} por ciento
+Das Buch ließ sich nicht speichern. Vielleicht ist der Speicher voll.	No se pudo guardar el libro. Quizá el almacenamiento esté lleno.
+Das Buch von {0}	El libro de {0}
+Das Faltheft liegt auf A4-Bögen: beidseitig drucken, über die kurze Kante wenden, falten und in der Mitte heften.	El cuadernillo va en hojas A4: imprime a doble cara, gira por el lado corto, dobla y grapa en el centro.
+Das Lieblingsspielzeug	El juguete favorito
+Das erste selbst gemalte Bild	El primer dibujo
+Das hast du gesagt	Lo que dijiste
+Der Kuchen und das Chaos danach	La tarta y el caos de después
+Die Geschichte dazu (optional)	La historia de la foto (opcional)
+Die Hände der ganzen Familie	Las manos de toda la familia
+Die Termine dieses Hobbys werden mit gelöscht.	También se borrarán las citas de esta afición.
+Dieselbe Pose wie Mama oder Papa früher	La misma pose que mamá o papá de pequeños
+Dieses Hobby gibt es schon.	Esta afición ya existe.
+Drei Generationen auf einem Bild	Tres generaciones en una foto
+Einpacken: {0}	Preparar: {0}
+Ereignis	Evento
+Ereignis auswählen	Elegir evento
+Ereignis, zum Beispiel Geburtstag	Evento, por ejemplo cumpleaños
+Erste Male	Primeras veces
+Erste Male, Größe und Gewicht, Sprüche	Primeras veces, talla y peso, frases
+Erstellen	Crear
+Euer Fotobuch ist fertig	Vuestro libro de fotos está listo
+Eure Fotos mit Ereignis und Geschichte, dazu Meilensteine und Fotos aus dem Tagebuch. Die Bilder bleiben auf diesem Handy und sind nicht in der normalen Sicherung enthalten.	Vuestras fotos con evento e historia, además de los hitos y las fotos del diario. Las imágenes se quedan en este móvil y no están en la copia normal.
+Faltheft	Cuadernillo
+Familienfest	Fiesta familiar
+Format	Formato
+Foto-Ideen	Ideas de fotos
+Fotobuch als PDF	Libro de fotos en PDF
+Fotobuch gespeichert	Libro de fotos guardado
+Fotos aus dem Tagebuch	Fotos del diario
+Fotos hinzufügen	Añadir fotos
+Fotos mit Ereignissen, auch als Fotobuch zum Drucken	Fotos con eventos, también como libro para imprimir
+Fußabdruck im Sand	Huella en la arena
+Fußball	Fútbol
+Ganze Seite	Página entera
+Geburt	Nacimiento
+Heute um {0} Uhr: {1}	Hoy a las {0}: {1}
+Hobby	Afición
+Hobbys	Aficiones
+In diesem Zeitraum gibt es noch nichts für das Buch.	Aún no hay nada para el libro en este periodo.
+Jeden Monat neben demselben Kuscheltier	Cada mes junto al mismo peluche
+Kalender, Erinnerungen und was ihr dafür braucht	Calendario, recordatorios y lo que necesitáis
+Kapitel	Capítulos
+Kein Termin geplant	Ninguna cita prevista
+Kleine Hand in großer Hand	Mano pequeña en mano grande
+LLLL yyyy	LLLL yyyy
+Liste ändern	Cambiar la lista
+Mehr zeigen	Mostrar más
+Mit Oma und Opa	Con la abuela y el abuelo
+Mit hinein	Incluir
+Monatsbild	Foto del mes
+Morgen um {0} Uhr: {1}	Mañana a las {0}: {1}
+Nach Ereignis	Por evento
+Nach Monat	Por mes
+Name, zum Beispiel Turnen	Nombre, por ejemplo gimnasia
+Normal im Buch	Normal en el libro
+Nächster Monat	Mes siguiente
+Nächstes Mal: {0}	Próxima vez: {0}
+Ohne Ereignis	Sin evento
+Ort oder Notiz (optional)	Lugar o nota (opcional)
+Ort, Telefon oder Notiz (optional)	Lugar, teléfono o nota (opcional)
+Platz für Grüße	Espacio para saludos
+Quadrat	Cuadrado
+Schwimmen	Natación
+Seite für Grüße von Hand	Página para saludos a mano
+So bist du gewachsen	Así has crecido
+Sportschuhe\nTrinkflasche\nHandtuch	Zapatillas\nBotella\nToalla
+Tanzen	Baile
+Termin an diesem Tag	Cita en este día
+Termine aller Hobbys im Kalender und je Hobby eine Liste, was gebraucht wird.	Las citas de todas las aficiones en un calendario y, para cada una, la lista de lo necesario.
+Tippe, um einen Termin einzutragen.	Toca para añadir una cita.
+Titel	Título
+Turnen	Gimnasia
+Unser Fotobuch	Nuestro libro de fotos
+Unser Zuhause von außen	Nuestra casa por fuera
+Urlaub	Vacaciones
+Voriger Monat	Mes anterior
+Was gebraucht wird, je Zeile eine Sache	Lo que hace falta, una cosa por línea
+Was soll zu sehen sein?	¿Qué quieres ver?
+Was wird gebraucht?	¿Qué hace falta?
+Weglassen	Dejar fuera
+Welches Hobby?	¿Qué afición?
+Widmung auf der ersten Seite (optional)	Dedicatoria en la primera página (opcional)
+Zeitraum	Periodo
+Zum Ausfüllen mit der Hand, oder für einen Handabdruck.	Para rellenar a mano o para una huella de la mano.
+mit Termin	con cita
+{0} Fotos ließen sich nicht lesen.	No se pudieron leer {0} fotos.
+{0} Fotos werden eingelesen	Leyendo {0} fotos
+{0} Seiten, {1} MB	{0} páginas, {1} MB
+{0} neue Fotos	{0} fotos nuevas

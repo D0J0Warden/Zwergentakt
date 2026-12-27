@@ -13,8 +13,10 @@ final class Appointment extends Item {
     int cancelled;
     /** Wer genau abgesagt hat oder warum, freiwillig. */
     String who = "";
-    /** Minuten vorher erinnern, -1 = nicht. */
+    /** Minuten vorher erinnern, -1 = nicht. Immer ein Wert aus Alarm.LEADS, denn Apps vor 3.4.1 stürzen bei anderen ab. */
     int remind = -1;
+    /** Freie Zeiten in Minuten vorher wie „120,4320“. Leer, solange remind genügt. */
+    String leads = "";
     boolean loud;
     /** Nummer aus Alarm.REPEATS. */
     int repeat;

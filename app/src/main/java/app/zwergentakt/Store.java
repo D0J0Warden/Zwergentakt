@@ -250,6 +250,7 @@ final class Store {
             if (!Appointment.valid(t.cancelled)) throw new JSONException("Absage");
             t.who = x.optString("who", "");
             t.remind = Math.max(-1, Math.min(10080, x.optInt("remind", -1)));
+            t.leads = Alarm.clean(x.optString("leads", ""));
             t.loud = x.optBoolean("loud", false);
             t.repeat = x.optInt("repeat", 0);
             if (t.repeat < 0 || t.repeat >= Alarm.REPEATS.length) throw new JSONException("Wiederholung");
@@ -384,7 +385,7 @@ final class Store {
 
     private static JSONObject json(Appointment x) throws JSONException {
         return new JSONObject().put("title", x.title).put("at", x.at).put("note", x.note).put("cancelled", x.cancelled).put("who", x.who)
-                .put("remind", x.remind).put("loud", x.loud).put("repeat", x.repeat)
+                .put("remind", x.remind).put("leads", x.leads.isEmpty() ? null : x.leads).put("loud", x.loud).put("repeat", x.repeat)
                 .put("id", x.id).put("mod", x.mod).put("by", x.by);
     }
 
@@ -524,7 +525,7 @@ final class Store {
         }
         if (i instanceof Thing) return ((Thing) i).content();
         Appointment a = (Appointment) i;
-        return a.title + "|" + a.at + "|" + a.cancelled + "|" + a.who + "|" + a.note + "|" + a.remind + "|" + a.loud + "|" + a.repeat;
+        return a.title + "|" + a.at + "|" + a.cancelled + "|" + a.who + "|" + a.note + "|" + a.remind + "|" + a.loud + "|" + a.repeat + (a.leads.isEmpty() ? "" : "|" + a.leads);
     }
 
     private String profile() {
