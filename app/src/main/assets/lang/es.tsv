@@ -709,7 +709,7 @@ Der Schlaf ist länger als 24 Stunden.	El sueño dura más de 24 horas.
 Der Schlaf läuft seit über 24 Stunden. Bitte in der App ändern.	El sueño lleva más de 24 horas. Cámbialo en la app.
 Der YouTube-Player wurde beendet. Bitte öffne das Video noch einmal.	El reproductor de YouTube se cerró. Abre el vídeo de nuevo.
 Der Zugriff wurde abgelehnt.	Se denegó el acceso.
-Die App prüft einmal in der Woche im WLAN, ob sich diese Seiten geändert haben. Angaben zu Impfungen oder Fieber ändert sie nie von allein. Du bekommst einen Hinweis, und die Inhalte kommen mit der nächsten Version. Inhalte zuletzt verglichen am {0}.	Una vez por semana con wifi la app comprueba si estas páginas han cambiado. Nunca cambia por sí sola datos sobre vacunas o fiebre. Recibes un aviso y el contenido llega con la próxima versión. Última comparación el {0}.
+Die App prüft einmal in der Woche im WLAN, ob sich diese Seiten geändert haben. Angaben zu Gesetzen, Impfungen oder Fieber ändert sie nie von allein. Du bekommst einen Hinweis, und die Inhalte kommen mit der nächsten Version. Inhalte zuletzt verglichen am {0}.	Una vez por semana con wifi la app comprueba si estas páginas han cambiado. Nunca cambia por sí sola datos sobre leyes, vacunas o fiebre. Recibes un aviso y el contenido llega con la próxima versión. Última comparación el {0}.
 Die Aufnahme konnte nicht gespeichert werden.	No se pudo guardar la grabación.
 Die Aufwachzeit stammt aus {0} eigenen Morgen.	La hora de despertar sale de {0} mañanas propias.
 Die Aufwachzeit stammt aus {0} eigenen Schläfchen.	La hora de despertar sale de {0} siestas propias.
@@ -2261,3 +2261,100 @@ Wann zum Arzt (BIÖG)	Cuándo ir al médico (BIÖG)
 Anlaufstellen bei Krankheit (gesund.bund.de)	Dónde acudir en caso de enfermedad (gesund.bund.de)
 Hilfe nach der Geburt (gesund.bund.de)	Ayuda tras el parto (gesund.bund.de)
 Checkliste nach der Geburt (familienportal.de)	Lista tras el parto (familienportal.de)
+Aufnahmen bleiben auf diesem Handy. Nimm ein Gespräch nur auf, wenn alle vorher zugestimmt haben.	Las grabaciones se quedan en este móvil. Graba una conversación solo si todos han dado antes su permiso.
+Aufnehmen	Grabar
+Die Aufnahme liegt auf einem anderen Handy.	La grabación está en otro móvil.
+Tippe bei einem Eintrag auf den Stern. Dann steht er hier oben und auch unter „Mehr“.	Toca la estrella de una entrada. Entonces aparece aquí arriba y también en «Más».
+Allergien, Medikamente, Krankenkasse und wichtige Nummern auf einen Blick. Du kannst die Karte auch als PDF oder Scheckkarte teilen.	Alergias, medicamentos, seguro médico y números importantes de un vistazo. También puedes compartir la ficha como PDF o tarjeta de cartera.
+Angesehen	Visto
+Ansehen	Ver
+Aus dem Geburtstag berechnet die App, wann welche Untersuchung ansteht, und erinnert dich an eure Termine.	A partir de la fecha de nacimiento, la app calcula cuándo toca cada revisión y te recuerda vuestras citas.
+Damit rechnet die App alle Zeiträume für euer Kind aus.	Con ella la app calcula todos los plazos para vuestro hijo.
+Dein Guide	Tu guía
+Den Guide findest du jederzeit oben im Reiter „Mehr“.	Encuentras la guía en cualquier momento arriba en la pestaña «Más».
+Du kennst jetzt alles Wichtige	Ya conoces lo más importante
+Fotografiere den gelben Impfausweis, und die App schlägt Impfstoff, Charge und Datum vor. Prüfe die Angaben vor dem Speichern. Der Ausweis selbst bleibt das gültige Dokument.	Fotografía la cartilla de vacunación amarilla y la app propone vacuna, lote y fecha. Comprueba los datos antes de guardar. La cartilla sigue siendo el documento válido.
+Fotografiere eine Seite oder trage eine Impfung von Hand ein. Liegt der Ausweis gerade nicht bereit, geh einfach weiter.	Fotografía una página o introduce una vacuna a mano. Si no tienes la cartilla a mano, sigue adelante.
+Für euch als Nächstes: {0}, vom {1} bis {2}	Lo próximo para vosotros: {0}, del {1} al {2}
+Geschafft! So einfach geht das.	¡Hecho! Así de fácil.
+Guide	Guía
+Guide beenden	Salir de la guía
+Guide: die App kennenlernen	Guía: conoce la app
+Hier ist bereits etwas eingetragen. Du kannst es dir trotzdem ansehen.	Aquí ya hay algo anotado. Aun así puedes echar un vistazo.
+Hier passt du die App an euch an: Schlafzeiten, Erinnerungen, Schriftgröße und vieles mehr. Jede Änderung gilt sofort.	Aquí adaptas la app a vosotros: horas de sueño, avisos, tamaño de letra y mucho más. Cada cambio se aplica al momento.
+Hier stehen die Empfehlungen der STIKO mit den Daten für euer Kind. Den genauen Plan macht eure Praxis.	Aquí están las recomendaciones de la STIKO (Alemania) con las fechas para vuestro hijo. El plan exacto lo hace vuestro médico.
+Ja, Guide starten	Sí, empezar la guía
+Jetzt ausprobieren	Probar ahora
+Jetzt einrichten	Configurar ahora
+Kind, Sicherung und Erinnerung einrichten	Configurar hijo, copia y aviso
+Laut Kalender schon möglich und noch nicht abgehakt: {0}	Ya posibles según el calendario y sin marcar: {0}
+Möchtest du den Guide nutzen? Er richtet die App mit dir ein und zeigt dir die wichtigsten Seiten zum Ausprobieren. Du kannst jederzeit aufhören und später weitermachen.	¿Quieres usar la guía? Configura la app contigo y te deja probar las páginas más importantes. Puedes parar cuando quieras y seguir más tarde.
+Nein, ohne Guide starten	No, empezar sin la guía
+Probier es aus	Pruébalo
+Schon erledigt	Ya hecho
+Schritt für Schritt durch die wichtigsten Seiten, zum Ausprobieren	Paso a paso por las páginas más importantes, para probar
+So sehen beide Eltern dieselben Einträge. Ihr braucht dafür nur eine gemeinsame Datei in Google Drive, kein Konto bei der App. Der erste Elternteil legt sie an, der andere öffnet sie.	Así los dos padres veis las mismas entradas. Solo necesitáis un archivo compartido en Google Drive, sin cuenta en la app. Uno lo crea y el otro lo abre.
+Tippe auf ein Feld und trage etwas ein, zum Beispiel die Kinderarztpraxis.	Toca un campo y escribe algo, por ejemplo el pediatra.
+Tippe auf ein Thema. Die App erklärt es kurz, dann probierst du es gleich aus.	Toca un tema. La app lo explica brevemente y lo pruebas enseguida.
+Tippe auf eine Impfung. Hake sie ab, wenn euer Kind sie schon hat, oder trage einen Termin ein.	Toca una vacuna. Márcala si vuestro hijo ya la tiene, o anota una cita.
+Tippe auf eine Untersuchung. Hake sie ab, wenn sie schon war, oder trage den Termin ein.	Toca una revisión. Márcala si ya se hizo, o anota la cita.
+Tippe auf einen Vorschlag oder lege ein eigenes Häkchen an.	Toca una sugerencia o crea tu propia casilla.
+Tippe auf „Jetzt einrichten“. Nutzt du die App allein, geh einfach weiter.	Toca «Configurar ahora». Si solo tú usas la app, sigue adelante.
+Tippe auf „Morgens wach gegen“ und stelle ein, wann ihr meistens aufsteht.	Toca «Despierta por la mañana hacia» e indica cuándo os soléis levantar.
+Was jeden Tag dran ist, hakst du mit einem Tipp ab. Offenes steht auch auf der Seite „Heute“, auf Wunsch mit Erinnerung.	Marca con un toque lo que toca cada día. Lo pendiente aparece también en la página «Hoy», con aviso si quieres.
+Weiter im Guide	Seguir con la guía
+Weiter mit: {0}	Seguir con: {0}
+Weiter zum Ausprobieren	Ahora, a probar
+Zuerst der Geburtstag	Primero la fecha de nacimiento
+Zur Übersicht	Ir al resumen
+{0} von {1} Themen angesehen	{0} de {1} temas vistos
+Baby krankenversichern (§ 198 VVG)	Seguro médico del bebé (§ 198 VVG, Alemania)
+Bellender Husten (BIÖG)	Tos perruna (BIÖG)
+Elterngeld (§ 7 BEEG)	Subsidio parental (§ 7 BEEG, Alemania)
+Elternzeit (§ 16 BEEG)	Permiso parental (§ 16 BEEG, Alemania)
+Erste Hilfe bei Kindern (gesund.bund.de)	Primeros auxilios en niños (gesund.bund.de)
+Fieber bei Kindern (gesund.bund.de)	Fiebre en niños (gesund.bund.de)
+Fieberkrampf (gesundheitsinformation.de)	Convulsión febril (gesundheitsinformation.de)
+Geburt melden (§ 18 PStG)	Registrar el nacimiento (§ 18 PStG, Alemania)
+Genug Muttermilch (Gesund ins Leben)	Suficiente leche materna (Gesund ins Leben)
+Gesetze und Fristen	Leyes y plazos
+Gesundheit und Alltag	Salud y día a día
+Gewicht in den ersten Monaten (BIÖG)	Peso en los primeros meses (BIÖG)
+Honig und Babys (BfR)	Miel y bebés (BfR)
+Husten und Schnupfen (BIÖG)	Tos y resfriado (BIÖG)
+Kindergeld (§ 70 EStG)	Prestación por hijo (§ 70 EStG, Alemania)
+Nabelpflege (BIÖG)	Cuidado del ombligo (BIÖG)
+Schütteltrauma (LGL Bayern)	Bebé zarandeado (LGL Baviera)
+Verbrennungen (BIÖG)	Quemaduras (BIÖG)
+Vergiftungen (BIÖG)	Intoxicaciones (BIÖG)
+Wochenbett (gesund.bund.de)	Posparto (gesund.bund.de)
+Wochenbettdepression (gesund.bund.de)	Depresión posparto (gesund.bund.de)
+Heute dran	Toca hoy
+Später dran	Más adelante
+Ab sofort, Tag wählen	Desde ahora, elegir día
+Einmalig, ab {0}	Una vez, desde: {0}
+Mal pro Woche, von Montag bis Sonntag. Die App verteilt sie und erinnert, wenn es wieder dran ist.	Veces por semana, de lunes a domingo. La app las reparte y avisa cuando vuelve a tocar.
+Pro Woche	Por semana
+Tippe auf die drei Punkte, um Rhythmus und Erinnerung zu ändern.	Toca los tres puntos para cambiar el ritmo y el aviso.
+Tippe auf „Baden“. Über die drei Punkte stellst du danach ein, wie oft es dran ist.	Toca «Baño». Con los tres puntos ajustas después cada cuánto toca.
+To-do	Tarea
+To-do-Liste	Lista de tareas
+Täglich, an festen Tagen oder mehrmals pro Woche, mit Erinnerung	A diario, en días fijos o varias veces por semana, con aviso
+Täglich, an festen Wochentagen, mehrmals pro Woche oder einmalig. Was heute dran ist, steht auch auf der Seite Heute.	A diario, en días fijos, varias veces por semana o una sola vez. Lo que toca hoy aparece también en la página Hoy.
+Vitamin D jeden Tag, Baden zweimal pro Woche, Müll immer am Dienstag: Du bestimmst den Rhythmus und die Erinnerung. Was heute dran ist, steht auch auf der Seite „Heute“ und lässt sich mit einem Tipp abhaken.	Vitamina D cada día, baño dos veces por semana, basura siempre el martes: tú decides el ritmo y el aviso. Lo que toca hoy aparece también en la página «Hoy» y se marca con un toque.
+Was ist zu tun?	¿Qué hay que hacer?
+Wie oft?	¿Cada cuánto?
+Wochentage	Días fijos
+{0}-mal pro Woche, {1} geschafft	{0}× por semana, hechas: {1}
+Sicherung vom {0}	copia del {0}
+ohne Sicherung	sin copia de seguridad
+{0}: Sicherung vom {1}	{0}: copia del {1}
+Noch unbekannt, ob es dort eine Sicherung gibt: {0}. Dafür braucht das Handy dort Version 3.8.1 oder neuer.	Aún no se sabe si hay copia allí: {0}. Ese móvil necesita la versión 3.8.1 o posterior.
+Ob ein anderes Handy eine Sicherung hat, ist nicht bekannt.	No se sabe si otro móvil tiene una copia.
+Auch die anderen Handys in eurem gemeinsamen Profil haben noch keine Sicherung.	Los otros móviles de vuestro perfil compartido tampoco tienen copia todavía.
+Im gemeinsamen Profil	En el perfil compartido
+Und fürs iPhone?	¿Y para iPhone?
+Eine Version für iOS ist aktuell nicht geplant. Apple verlangt dafür jedes Jahr eine Gebühr, und die müsste ich bei einer kostenlosen App selbst tragen.	Por ahora no está prevista una versión para iOS. Apple cobra una cuota cada año y, con una app gratuita, tendría que pagarla yo.
+Letzte Sicherung am {0}	Última copia el {0}
+Auf diesem Handy noch keine Sicherung	Aún no hay copia en este móvil
+Tippe, um auch dieses Handy jeden Tag automatisch zu sichern.	Toca para hacer también copia de este móvil cada día automáticamente.

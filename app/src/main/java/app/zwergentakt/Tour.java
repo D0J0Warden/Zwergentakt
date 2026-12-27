@@ -1,0 +1,263 @@
+package app.zwergentakt;
+
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.view.Gravity;
+import android.view.View;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+
+import java.time.LocalDate;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
+/**
+ * Der Guide durch die wichtigsten Seiten. Jedes Thema erklärt kurz, wofür es gut ist, und öffnet dann die echte Seite.
+ * Dort steht unten eine Leiste mit einer kleinen Aufgabe, die sich selbst abhakt.
+ */
+final class Tour {
+    private static final class Topic {
+        final String key, emoji, name, why, task;
+        /** Die echte Seite, 0 = Dialog. */
+        final int tab;
+        final boolean birthDay;
+
+        Topic(String key, String emoji, String name, int tab, boolean birthDay, String why, String task) {
+            this.key = key;
+            this.emoji = emoji;
+            this.name = name;
+            this.tab = tab;
+            this.birthDay = birthDay;
+            this.why = why;
+            this.task = task;
+        }
+    }
+
+    private final MainActivity a;
+    private final StartPage start;
+    private final Topic[] topics;
+    /** Das Thema, dessen echte Seite gerade ausprobiert wird, sonst -1. */
+    private int trying = -1;
+
+    Tour(MainActivity a, StartPage start) {
+        this.a = a;
+        this.start = start;
+        topics = new Topic[] {
+                new Topic("settings", "⚙️", T.t("Einstellungen"), MainActivity.SETTINGS, false,
+                        T.t("Hier passt du die App an euch an: Schlafzeiten, Erinnerungen, Schriftgröße und vieles mehr. Jede Änderung gilt sofort."),
+                        T.t("Tippe auf „Morgens wach gegen“ und stelle ein, wann ihr meistens aufsteht.")),
+                new Topic("checkups", "🩺", T.t("U-Untersuchungen"), MainActivity.CHECKUPS, true,
+                        T.t("Aus dem Geburtstag berechnet die App, wann welche Untersuchung ansteht, und erinnert dich an eure Termine."),
+                        T.t("Tippe auf eine Untersuchung. Hake sie ab, wenn sie schon war, oder trage den Termin ein.")),
+                new Topic("vaccines", "💉", T.t("Impfkalender"), MainActivity.VACCINES, true,
+                        T.t("Hier stehen die Empfehlungen der STIKO mit den Daten für euer Kind. Den genauen Plan macht eure Praxis."),
+                        T.t("Tippe auf eine Impfung. Hake sie ab, wenn euer Kind sie schon hat, oder trage einen Termin ein.")),
+                new Topic("pass", "📒", T.t("Impfausweis"), MainActivity.PASS, true,
+                        T.t("Fotografiere den gelben Impfausweis, und die App schlägt Impfstoff, Charge und Datum vor. Prüfe die Angaben vor dem Speichern. Der Ausweis selbst bleibt das gültige Dokument."),
+                        T.t("Fotografiere eine Seite oder trage eine Impfung von Hand ein. Liegt der Ausweis gerade nicht bereit, geh einfach weiter.")),
+                new Topic("emergency", "🆘", T.t("Notfallkarte"), MainActivity.EMERGENCY, false,
+                        T.t("Allergien, Medikamente, Krankenkasse und wichtige Nummern auf einen Blick. Du kannst die Karte auch als PDF oder Scheckkarte teilen."),
+                        T.t("Tippe auf ein Feld und trage etwas ein, zum Beispiel die Kinderarztpraxis.")),
+                new Topic("habits", "✅", T.t("To-do-Liste"), MainActivity.HABITS, false,
+                        T.t("Vitamin D jeden Tag, Baden zweimal pro Woche, Müll immer am Dienstag: Du bestimmst den Rhythmus und die Erinnerung. Was heute dran ist, steht auch auf der Seite „Heute“ und lässt sich mit einem Tipp abhaken."),
+                        T.t("Tippe auf „Baden“. Über die drei Punkte stellst du danach ein, wie oft es dran ist.")),
+                new Topic("family", "🔗", T.t("Gemeinsames Profil"), 0, false,
+                        T.t("So sehen beide Eltern dieselben Einträge. Ihr braucht dafür nur eine gemeinsame Datei in Google Drive, kein Konto bei der App. Der erste Elternteil legt sie an, der andere öffnet sie."),
+                        T.t("Tippe auf „Jetzt einrichten“. Nutzt du die App allein, geh einfach weiter."))};
+    }
+
+    int size() {
+        return topics.length;
+    }
+
+    private SharedPreferences prefs() {
+        return a.getSharedPreferences("start", Context.MODE_PRIVATE);
+    }
+
+    private Set<String> seen() {
+        return new HashSet<>(prefs().getStringSet("seen", new HashSet<>()));
+    }
+
+    private void see(int i) {
+        Set<String> s = seen();
+        if (s.add(topics[i].key)) prefs().edit().putStringSet("seen", s).apply();
+    }
+
+    /** Ob es zu dem Thema schon einen Eintrag gibt. */
+    private boolean filled(int i) {
+        Store s = a.store;
+        switch (topics[i].key) {
+            case "checkups":
+                for (String name : Guide.CHECKUPS) {
+                    if (s.checkups.contains(name)) return true;
+                    for (Appointment t : s.appointments) if (Visit.has(t.title, name)) return true;
+                }
+                return false;
+            case "vaccines":
+                if (!s.hasBirthDay) return false;
+                for (Vaccines.Dose d : Vaccines.of(s.settings)) {
+                    if (s.checkups.contains(d.key)) return true;
+                    for (Appointment t : s.appointments) if (Visit.has(t.title, Visit.VACCINE + d.name)) return true;
+                }
+                return false;
+            case "pass":
+                return !Life.of(s.things, Thing.SHOT).isEmpty() || !Life.of(s.things, Thing.PASS).isEmpty();
+            case "emergency":
+                for (Thing t : Life.of(s.things, Thing.INFO)) if (!t.text.isEmpty()) return true;
+                return false;
+            case "habits":
+                return !Life.of(s.things, Thing.HABIT).isEmpty();
+            case "family":
+                return Sync.active(a);
+            default:
+                return false;
+        }
+    }
+
+    private boolean ticked(int i) {
+        return filled(i) || seen().contains(topics[i].key);
+    }
+
+    private int count() {
+        int n = 0;
+        for (int i = 0; i < topics.length; i++) if (ticked(i)) n++;
+        return n;
+    }
+
+    // ---------------------------------------------------------------- Seiten
+
+    /** Übersicht aller Themen, von hier aus geht es in jeder Reihenfolge weiter. */
+    void overview(LinearLayout page) {
+        int n = count(), next = 0;
+        while (next < topics.length && ticked(next)) next++;
+        start.head(page, n == topics.length ? "🎉" : "👋", n == topics.length ? T.t("Du kennst jetzt alles Wichtige") : T.t("Dein Guide"),
+                T.t("Tippe auf ein Thema. Die App erklärt es kurz, dann probierst du es gleich aus."));
+        TextView state = Ui.text(a, T.t("{0} von {1} Themen angesehen", n, topics.length), 15, Ui.ACCENT);
+        state.setGravity(Gravity.CENTER);
+        page.addView(state, Ui.full(a, 10));
+        if (next < topics.length) {
+            int go = next;
+            start.button(page, T.t("Weiter mit: {0}", topics[next].name), true, () -> start.go(StartPage.TOPIC + go));
+        }
+        for (int i = 0; i < topics.length; i++) {
+            int k = i;
+            LinearLayout row = Ui.row(a);
+            row.setPadding(Ui.dp(a, 16), Ui.dp(a, 14), Ui.dp(a, 16), Ui.dp(a, 14));
+            row.setBackground(Ui.box(a, Ui.SURFACE, Ui.ROUND));
+            TextView picture = Ui.text(a, topics[i].emoji, 24, Ui.TEXT);
+            picture.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+            row.addView(picture, new LinearLayout.LayoutParams(Ui.dp(a, 44), LinearLayout.LayoutParams.WRAP_CONTENT));
+            row.addView(Ui.text(a, topics[i].name, 17, Ui.TEXT), Ui.share(a, 0));
+            if (ticked(i)) {
+                TextView tick = Ui.text(a, "✓", 20, Ui.ACCENT);
+                tick.setContentDescription(T.t("Angesehen"));
+                row.addView(tick);
+            }
+            row.setOnClickListener(v -> start.go(StartPage.TOPIC + k));
+            page.addView(row, Ui.full(a, i == 0 ? 20 : 8));
+        }
+        start.button(page, T.t("Kind, Sicherung und Erinnerung einrichten"), false, start::basics);
+        start.button(page, T.t("Guide beenden"), n == topics.length, start::end);
+        page.addView(Ui.text(a, T.t("Den Guide findest du jederzeit oben im Reiter „Mehr“."), 14, Ui.DIM), Ui.full(a, 14));
+    }
+
+    void topic(LinearLayout page, int i) {
+        Topic t = topics[i];
+        boolean done = filled(i);
+        start.head(page, t.emoji, t.name, t.why);
+        String state = state(t.key);
+        if (!state.isEmpty()) {
+            TextView v = Ui.text(a, state, 16, Ui.ACCENT);
+            v.setGravity(Gravity.CENTER);
+            page.addView(v, Ui.full(a, 12));
+        }
+        boolean blocked = t.birthDay && !a.store.hasBirthDay;
+        if (blocked) start.point(page, "🎂", T.t("Zuerst der Geburtstag"), T.t("Damit rechnet die App alle Zeiträume für euer Kind aus."));
+        else if (done) start.point(page, "🎉", T.t("Schon erledigt"), T.t("Hier ist bereits etwas eingetragen. Du kannst es dir trotzdem ansehen."));
+        else start.point(page, "👉", T.t("Probier es aus"), t.task);
+        String action = blocked ? T.t("Geburtstag eintragen") : done ? T.t("Ansehen") : t.tab == 0 ? T.t("Jetzt einrichten") : T.t("Jetzt ausprobieren");
+        Runnable run = blocked ? a::editProfile : () -> visit(i);
+        if (done) start.button(page, T.t("Weiter"), true, () -> next(i));
+        start.button(page, action, !done, run);
+        if (!done) start.button(page, T.t("Weiter"), false, () -> next(i));
+        start.quiet(page, T.t("Zur Übersicht"), () -> start.go(StartPage.TOUR));
+    }
+
+    /** Was für dieses Kind gerade ansteht. */
+    private String state(String key) {
+        if (!a.store.hasBirthDay) return "";
+        LocalDate today = LocalDate.now(a.zone), birth = LocalDate.ofEpochDay(a.store.settings.birthDay);
+        if (key.equals("checkups")) {
+            for (int i = 0; i < Guide.CHECKUPS.length; i++) {
+                if (a.store.checkups.contains(Guide.CHECKUPS[i]) || Guide.phase(i, birth, today) == 4) continue;
+                LocalDate[] w = Guide.checkup(i, birth);
+                return T.t("Für euch als Nächstes: {0}, vom {1} bis {2}", Guide.CHECKUPS[i], w[0].format(MorePage.DATE), w[1].format(MorePage.DATE));
+            }
+        }
+        if (key.equals("vaccines")) {
+            int n = 0;
+            for (Vaccines.Dose d : Vaccines.of(a.store.settings)) {
+                if (!a.store.checkups.contains(d.key) && !today.isBefore(d.from) && (d.until == null || !today.isAfter(d.until))) n++;
+            }
+            if (n > 0) return T.t("Laut Kalender schon möglich und noch nicht abgehakt: {0}", n);
+        }
+        return "";
+    }
+
+    private void next(int i) {
+        see(i);
+        start.go(i + 1 < topics.length ? StartPage.TOPIC + i + 1 : StartPage.TOUR);
+    }
+
+    private void visit(int i) {
+        see(i);
+        if (topics[i].tab == 0) {
+            a.more.family();
+            return;
+        }
+        trying = i;
+        a.open(topics[i].tab);
+    }
+
+    // ---------------------------------------------------------------- Leiste auf der echten Seite
+
+    int trying() {
+        return trying;
+    }
+
+    void trying(int i) {
+        trying = i;
+    }
+
+    /** „Zurück“ führt von der echten Seite zum Thema. */
+    boolean back() {
+        if (trying < 0) return false;
+        start.go(StartPage.TOPIC + trying);
+        return true;
+    }
+
+    /** Leer, solange nichts ausprobiert wird. */
+    void bar(LinearLayout bar) {
+        bar.removeAllViews();
+        bar.setVisibility(trying < 0 ? View.GONE : View.VISIBLE);
+        if (trying < 0) return;
+        int i = trying;
+        boolean done = filled(i);
+        bar.setBackgroundColor(Ui.RAISED);
+        bar.setPadding(Ui.dp(a, 20), Ui.dp(a, 12), Ui.dp(a, 20), Ui.dp(a, 12));
+        bar.addView(Ui.text(a, (done ? "🎉  " : "👉  ") + (done ? T.t("Geschafft! So einfach geht das.") : topics[i].task), 15, Ui.TEXT));
+        LinearLayout row = Ui.row(a);
+        row.addView(Ui.button(a, T.t("Weiter im Guide"), true, v -> next(i)), Ui.share(a, 0));
+        TextView off = Ui.button(a, T.t("Beenden"), false, v -> {
+            trying = -1;
+            start.finish();
+            a.render();
+        });
+        off.setBackground(null);
+        off.setTextColor(Ui.DIM);
+        row.addView(off);
+        bar.addView(row, Ui.full(a, 8));
+    }
+}

@@ -234,29 +234,70 @@ final class LifePage {
         return LocalDate.ofEpochDay(epochDay).format(T.date("d.M.yyyy"));
     }
 
-    // ---------------------------------------------------------------- Tägliche Häkchen
+    // ---------------------------------------------------------------- To-dos
 
     /** Heute noch offen, für die Startseite. */
     List<Thing> openHabits() {
         List<Thing> l = of(Thing.HABIT);
-        l.removeIf(t -> Life.done(t, today()));
+        l.removeIf(t -> !Life.due(t, today()));
         return l;
     }
 
     void toggle(Thing t) {
-        Life.toggle(t, today());
+        if (t.kind.equals(Thing.HABIT)) Life.check(t, today());
+        else Life.toggle(t, today());
         a.changed();
     }
 
     private void habits(LinearLayout page) {
-        head(page, "Tägliche Häkchen", T.t("Was jeden Tag dran ist. Offenes steht auch auf der Seite Heute."));
-        List<Thing> list = of(Thing.HABIT);
-        for (Thing t : list) {
-            int n = Life.streak(t, today());
-            tick(page, T.t(t.title), (n > 1 ? T.t("{0} Tage in Folge", n) : "") + (Life.times(t).isEmpty() ? "" : (n > 1 ? ", " : "") + T.t("Erinnerung um {0} Uhr", clocks(t))), Life.done(t, today()), () -> toggle(t), () -> habit(t));
-        }
-        suggest(page, HABITS, list, s -> add(make(Thing.HABIT, s)), () -> habit(null));
+        head(page, "To-do-Liste", T.t("Täglich, an festen Wochentagen, mehrmals pro Woche oder einmalig. Was heute dran ist, steht auch auf der Seite Heute."));
+        List<Thing> list = of(Thing.HABIT), now = new ArrayList<>(), later = new ArrayList<>(), done = new ArrayList<>();
+        for (Thing t : list) (Life.ticked(t, today()) ? done : Life.due(t, today()) ? now : later).add(t);
+        todos(page, T.t("Heute dran"), now);
+        todos(page, T.t("Später dran"), later);
+        todos(page, T.t("Erledigt"), done);
+        suggest(page, HABITS, list, s -> {
+            Thing t = make(Thing.HABIT, s);
+            // Nicht alles muss jeden Tag sein, der Rhythmus lässt sich gleich ändern.
+            if (s.equals("Baden")) Life.rhythm(t, Life.PER_WEEK, 2);
+            if (s.equals("Nägel schneiden")) Life.rhythm(t, Life.PER_WEEK, 1);
+            add(t);
+        }, () -> habit(null));
+        hint(page, T.t("Tippe auf die drei Punkte, um Rhythmus und Erinnerung zu ändern."));
         hint(page, T.t("Ob und wie viel Vitamin D dein Kind braucht, sagt dir die Kinderarztpraxis."));
+    }
+
+    private void todos(LinearLayout page, String title, List<Thing> list) {
+        if (list.isEmpty()) return;
+        page.addView(Ui.title(a, title));
+        for (Thing t : list) {
+            int n = Life.rhythm(t) == Life.DAILY ? Life.streak(t, today()) : 0;
+            List<String> below = new ArrayList<>();
+            below.add(rhythm(t));
+            if (n > 1) below.add(T.t("{0} Tage in Folge", n));
+            if (!Life.times(t).isEmpty()) below.add(T.t("Erinnerung um {0} Uhr", clocks(t)));
+            tick(page, T.t(t.title), String.join(", ", below), Life.ticked(t, today()), () -> toggle(t), () -> habit(t));
+        }
+    }
+
+    /** Der Rhythmus in Worten. */
+    private String rhythm(Thing t) {
+        switch (Life.rhythm(t)) {
+            case Life.WEEKDAYS:
+                List<String> l = new ArrayList<>();
+                for (int d = 0; d < 7; d++) if ((Life.weekdays(t) >> d & 1) == 1) l.add(shortDay(d));
+                return String.join(", ", l);
+            case Life.PER_WEEK:
+                return T.t("{0}-mal pro Woche, {1} geschafft", Life.perWeek(t), Life.inWeek(t, today()));
+            case Life.ONCE:
+                return t.at == 0 ? T.t("Einmalig") : T.t("Einmalig, ab {0}", day(t.at));
+            default:
+                return T.t("Täglich");
+        }
+    }
+
+    private static String shortDay(int d) {
+        return java.time.DayOfWeek.of(d + 1).getDisplayName(java.time.format.TextStyle.SHORT_STANDALONE, T.locale());
     }
 
     private static String clocks(Thing t) {
@@ -269,8 +310,50 @@ final class LifePage {
         java.util.TreeSet<Integer> times = new java.util.TreeSet<>();
         if (old != null) times.addAll(Life.times(old));
         LinearLayout box = form(), list = Ui.column(a);
-        EditText name = a.field(T.t("Was ist jeden Tag dran?"), old == null ? "" : T.t(old.title));
+        EditText name = a.field(T.t("Was ist zu tun?"), old == null ? "" : T.t(old.title));
         box.addView(name);
+        int[] kind = {old == null ? Life.DAILY : Life.rhythm(old)}, week = {old == null || kind[0] != Life.WEEKDAYS ? 0 : Life.weekdays(old)}, often = {kind[0] == Life.PER_WEEK ? Life.perWeek(old) : 2};
+        long[] from = {kind[0] == Life.ONCE ? old.at : 0};
+        LinearLayout detail = Ui.column(a);
+        box.addView(Ui.text(a, T.t("Wie oft?"), 14, Ui.DIM), Ui.full(a, 12));
+        Runnable[] rhythm = new Runnable[1];
+        rhythm[0] = () -> {
+            detail.removeAllViews();
+            if (kind[0] == Life.WEEKDAYS) {
+                LinearLayout row = Ui.row(a);
+                for (int d = 0; d < 7; d++) {
+                    int bit = 1 << d;
+                    boolean on = (week[0] & bit) != 0;
+                    TextView b = Ui.button(a, shortDay(d), on, v -> {
+                        week[0] ^= bit;
+                        rhythm[0].run();
+                    });
+                    b.setPadding(0, 0, 0, 0);
+                    b.setTextSize(13);
+                    b.setMaxLines(1);
+                    b.setMinHeight(Ui.dp(a, 48));
+                    b.setSelected(on);
+                    row.addView(b, Ui.share(a, d == 0 ? 0 : 4));
+                }
+                detail.addView(row, Ui.full(a, 6));
+            } else if (kind[0] == Life.PER_WEEK) {
+                detail.addView(Ui.choice(a, new String[] {"1", "2", "3", "4", "5", "6"}, often[0] - 1, i -> often[0] = i + 1), Ui.full(a, 6));
+                hint(detail, T.t("Mal pro Woche, von Montag bis Sonntag. Die App verteilt sie und erinnert, wenn es wieder dran ist."));
+            } else if (kind[0] == Life.ONCE) {
+                detail.addView(Ui.button(a, from[0] == 0 ? T.t("Ab sofort, Tag wählen") : T.t("Ab {0}", day(from[0])), false, v -> a.pickDay(from[0] == 0 ? today() : from[0], System.currentTimeMillis() + 730 * SleepMath.DAY, d -> {
+                    from[0] = d;
+                    rhythm[0].run();
+                }, null)), Ui.full(a, 6));
+            }
+        };
+        box.addView(Ui.grid(a, new String[] {T.t("Täglich"), T.t("Wochentage"), T.t("Pro Woche"), T.t("Einmalig")}, kind[0], i -> {
+            kind[0] = i;
+            // Ohne einen Tag wäre es wieder täglich.
+            if (i == Life.WEEKDAYS && week[0] == 0) week[0] = 1 << (LocalDate.now(a.zone).getDayOfWeek().getValue() - 1);
+            rhythm[0].run();
+        }), Ui.full(a, 6));
+        box.addView(detail);
+        rhythm[0].run();
         box.addView(Ui.text(a, T.t("Erinnern, wenn es noch offen ist"), 14, Ui.DIM), Ui.full(a, 12));
         box.addView(list);
         Runnable[] show = new Runnable[1];
@@ -305,9 +388,10 @@ final class LifePage {
             })), Ui.full(a, 6));
         };
         show[0].run();
-        show(T.t("Tägliche Häkchen"), box, () -> {
+        show(T.t("To-do"), box, () -> {
             if (get(name).isEmpty()) return;
             Thing t = old == null ? make(Thing.HABIT, "") : old;
+            Life.rhythm(t, kind[0], kind[0] == Life.WEEKDAYS ? week[0] : kind[0] == Life.PER_WEEK ? often[0] : kind[0] == Life.ONCE ? from[0] : 0);
             // Ein unveränderter Vorschlag bleibt übersetzbar.
             if (old == null || !get(name).equals(T.t(old.title))) t.title = get(name);
             Life.times(t, times);

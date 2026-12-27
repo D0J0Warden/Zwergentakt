@@ -20,7 +20,7 @@ import java.util.List;
 
 /**
  * Prüft einmal in der Woche, ob sich die amtlichen Quellen geändert haben. Übernommen wird nichts von allein:
- * Falsch gelesene Impf- oder Fieberangaben wären gefährlicher als ein Hinweis auf die geänderte Quelle.
+ * Falsch gelesene Fristen, Impf- oder Fieberangaben wären gefährlicher als ein Hinweis auf die geänderte Quelle.
  */
 public class Sources extends JobService {
     /** An diesem Tag wurden die Inhalte der App zuletzt mit den Quellen verglichen. */
@@ -30,11 +30,15 @@ public class Sources extends JobService {
     private static final Handler MAIN = new Handler(Looper.getMainLooper());
     private static boolean running;
 
+    private static final String LAW = "https://www.gesetze-im-internet.de/", CHILD = "https://www.kindergesundheit-info.de/themen/";
+    /** Gesetzestexte: Hier zählt jede Änderung, und sei es eine einzige Zahl. */
+    private static final String EXACT = "exact";
+
     static final class Source {
         final String key, name, url;
         /** Seite der App, die daraus stammt. */
         final int page;
-        /** Nur diese Stellen zählen, null = der ganze Text. */
+        /** Nur diese Stellen zählen, null = der ganze Text, EXACT = jede Änderung am Text. */
         final String only;
 
         Source(String key, String name, String url, int page) {
@@ -51,6 +55,11 @@ public class Sources extends JobService {
     }
 
     static final Source[] ALL = {
+            new Source("law_birth", "Geburt melden (§ 18 PStG)", LAW + "pstg/__18.html", MainActivity.WEEKS, EXACT),
+            new Source("law_parent", "Elterngeld (§ 7 BEEG)", LAW + "beeg/__7.html", MainActivity.WEEKS, EXACT),
+            new Source("law_leave", "Elternzeit (§ 16 BEEG)", LAW + "beeg/__16.html", MainActivity.WEEKS, EXACT),
+            new Source("law_child", "Kindergeld (§ 70 EStG)", LAW + "estg/__70.html", MainActivity.WEEKS, EXACT),
+            new Source("law_health", "Baby krankenversichern (§ 198 VVG)", LAW + "vvg_2008/__198.html", MainActivity.WEEKS, EXACT),
             new Source("stiko", "Impfkalender der STIKO", Vaccines.URL, MainActivity.VACCINES),
             new Source("u", "U-Untersuchungen (G-BA)", Guide.CHECKUP_URL, MainActivity.CHECKUPS),
             new Source("rl", "Fassungen der Kinder-Richtlinie (G-BA)", Guide.RULES_URL, MainActivity.CHECKUPS, "Kinder-RL_[0-9A-Za-z_-]+\\.pdf"),
@@ -64,6 +73,20 @@ public class Sources extends JobService {
             new Source("where", "Anlaufstellen bei Krankheit (gesund.bund.de)", Where.URL, MainActivity.WHERE),
             new Source("weeks", "Hilfe nach der Geburt (gesund.bund.de)", Weeks.MIDWIFE_URL, MainActivity.WEEKS),
             new Source("office", "Checkliste nach der Geburt (familienportal.de)", Weeks.OFFICE_URL, MainActivity.WEEKS),
+            new Source("bed", "Wochenbett (gesund.bund.de)", "https://gesund.bund.de/wege-im-gesundheitswesen/nach-der-geburt/wochenbett", MainActivity.WEEKS),
+            new Source("weight", "Gewicht in den ersten Monaten (BIÖG)", CHILD + "ernaehrung/0-12-monate/gewichtsentwicklung/", MainActivity.WEEKS),
+            new Source("navel", "Nabelpflege (BIÖG)", CHILD + "entwicklung/0-12-monate/babys-pflege/nabelpflege/", MainActivity.WEEKS),
+            new Source("enough", "Genug Muttermilch (Gesund ins Leben)", "https://www.gesund-ins-leben.de/fuer-familien/das-1-lebensjahr/habe-ich-genug-milch-beim-stillen/", MainActivity.WEEKS),
+            new Source("heat", "Fieber bei Kindern (gesund.bund.de)", "https://gesund.bund.de/fieber-bei-kindern", MainActivity.WHERE),
+            new Source("aid", "Erste Hilfe bei Kindern (gesund.bund.de)", "https://gesund.bund.de/erste-hilfe-bei-kindern", MainActivity.WHERE),
+            new Source("cold", "Husten und Schnupfen (BIÖG)", CHILD + "krankes-kind/erkrankungen/grippaler-infekt/", MainActivity.WHERE),
+            new Source("croup", "Bellender Husten (BIÖG)", CHILD + "krankes-kind/erkrankungen/pseudokrupp-kruppsyndrom/", MainActivity.WHERE),
+            new Source("burn", "Verbrennungen (BIÖG)", CHILD + "sicher-aufwachsen/alltagstipps/sicher-im-alltag/thermische-verletzungen/", MainActivity.WHERE),
+            new Source("poison", "Vergiftungen (BIÖG)", CHILD + "sicher-aufwachsen/alltagstipps/sicher-im-alltag/im-vergiftungsfall/", MainActivity.WHERE),
+            new Source("fit", "Fieberkrampf (gesundheitsinformation.de)", "https://www.gesundheitsinformation.de/was-ist-ein-fieberkrampf.html", MainActivity.WHERE),
+            new Source("honey", "Honig und Babys (BfR)", "https://www.bfr.bund.de/de/faq/botulism-128993.html", MainActivity.GRAND),
+            new Source("shake", "Schütteltrauma (LGL Bayern)", "https://www.lgl.bayern.de/gesundheit/praevention/kindergesundheit/schuetteltrauma/index.htm", MainActivity.GRAND),
+            new Source("blues", "Wochenbettdepression (gesund.bund.de)", "https://gesund.bund.de/wochenbettdepression", MainActivity.ME),
     };
 
     private static SharedPreferences prefs(Context c) {
@@ -162,7 +185,7 @@ public class Sources extends JobService {
                     if (out.size() > LIMIT) throw new IOException("zu groß");
                 }
                 byte[] body = out.toByteArray();
-                return s.only == null ? SourceMark.of(body) : SourceMark.of(body, s.only);
+                return s.only == null ? SourceMark.of(body) : s.only.equals(EXACT) ? SourceMark.exact(body) : SourceMark.of(body, s.only);
             }
         } finally {
             h.disconnect();

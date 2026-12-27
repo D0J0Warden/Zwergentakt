@@ -135,6 +135,11 @@ final class Sync {
         return phones(c, Children.active(c)).others(self(c), System.currentTimeMillis());
     }
 
+    /** Ob andere Handys eine Sicherung haben, leer ohne gemeinsames Profil. */
+    static String backups(Context c) {
+        return active(c) ? phones(c, Children.active(c)).backups(self(c)) : "";
+    }
+
     /** Entfernt Handys bei allen Kindern. Der nächste Abgleich gibt das weiter. */
     static void forget(Context c, java.util.List<String> ids) {
         for (int id : Children.ids(c)) {
@@ -270,9 +275,9 @@ final class Sync {
                 lastRevision = Store.revision;
             }
             android.content.pm.PackageInfo me = app(c);
-            phones.me(self(c), store.me, me.versionCode, me.versionName, now / SleepMath.DAY * SleepMath.DAY);
-            String out = phones.attach(store.share());
-            boolean same = out.equals(plain) && sealed == !code.isEmpty();
+            phones.me(self(c), store.me, me.versionCode, me.versionName, now / SleepMath.DAY * SleepMath.DAY, AutoBackup.saved(c));
+            String share = store.share(), out = phones.attach(share);
+            boolean same = phones.same(self(c), share, plain) && sealed == !code.isEmpty();
             if (!same) phones.wrote = now;
             prefs(c, id).edit().putString("phones", phones.save()).remove("locked").apply();
             if (same) {

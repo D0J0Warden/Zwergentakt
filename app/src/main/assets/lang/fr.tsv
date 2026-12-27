@@ -709,7 +709,7 @@ Der Schlaf ist länger als 24 Stunden.	Le sommeil dure plus de 24 heures.
 Der Schlaf läuft seit über 24 Stunden. Bitte in der App ändern.	Ce sommeil dure depuis plus de 24 heures. Modifie-le dans l’appli.
 Der YouTube-Player wurde beendet. Bitte öffne das Video noch einmal.	Le lecteur YouTube s’est arrêté. Rouvre la vidéo.
 Der Zugriff wurde abgelehnt.	L’accès a été refusé.
-Die App prüft einmal in der Woche im WLAN, ob sich diese Seiten geändert haben. Angaben zu Impfungen oder Fieber ändert sie nie von allein. Du bekommst einen Hinweis, und die Inhalte kommen mit der nächsten Version. Inhalte zuletzt verglichen am {0}.	Une fois par semaine en Wi-Fi, l’appli vérifie si ces pages ont changé. Elle ne modifie jamais seule les informations sur les vaccins ou la fièvre. Tu reçois une remarque, et le contenu arrive avec la prochaine version. Dernière comparaison le {0}.
+Die App prüft einmal in der Woche im WLAN, ob sich diese Seiten geändert haben. Angaben zu Gesetzen, Impfungen oder Fieber ändert sie nie von allein. Du bekommst einen Hinweis, und die Inhalte kommen mit der nächsten Version. Inhalte zuletzt verglichen am {0}.	Une fois par semaine en Wi-Fi, l’appli vérifie si ces pages ont changé. Elle ne modifie jamais seule les informations sur les lois, les vaccins ou la fièvre. Tu reçois une remarque, et le contenu arrive avec la prochaine version. Dernière comparaison le {0}.
 Die Aufnahme konnte nicht gespeichert werden.	L’enregistrement n’a pas pu être sauvegardé.
 Die Aufwachzeit stammt aus {0} eigenen Morgen.	L’heure de réveil vient de {0} matins notés.
 Die Aufwachzeit stammt aus {0} eigenen Schläfchen.	L’heure de réveil vient de {0} siestes notées.
@@ -2261,3 +2261,100 @@ Wann zum Arzt (BIÖG)	Quand consulter (BIÖG)
 Anlaufstellen bei Krankheit (gesund.bund.de)	Où aller en cas de maladie (gesund.bund.de)
 Hilfe nach der Geburt (gesund.bund.de)	Aide après la naissance (gesund.bund.de)
 Checkliste nach der Geburt (familienportal.de)	Liste après la naissance (familienportal.de)
+Aufnahmen bleiben auf diesem Handy. Nimm ein Gespräch nur auf, wenn alle vorher zugestimmt haben.	Les enregistrements restent sur ce téléphone. N'enregistre une conversation que si tout le monde a donné son accord avant.
+Aufnehmen	Audio
+Die Aufnahme liegt auf einem anderen Handy.	L'enregistrement est sur un autre téléphone.
+Tippe bei einem Eintrag auf den Stern. Dann steht er hier oben und auch unter „Mehr“.	Touche l'étoile d'une entrée. Elle apparaît alors en haut ici et aussi sous « Plus ».
+Allergien, Medikamente, Krankenkasse und wichtige Nummern auf einen Blick. Du kannst die Karte auch als PDF oder Scheckkarte teilen.	Allergies, médicaments, assurance maladie et numéros importants en un coup d’œil. Tu peux aussi partager la fiche en PDF ou au format carte bancaire.
+Angesehen	Vu
+Ansehen	Voir
+Aus dem Geburtstag berechnet die App, wann welche Untersuchung ansteht, und erinnert dich an eure Termine.	À partir de la date de naissance, l’application calcule quand chaque examen est prévu et te rappelle vos rendez-vous.
+Damit rechnet die App alle Zeiträume für euer Kind aus.	L’application s’en sert pour calculer toutes les périodes pour votre enfant.
+Dein Guide	Ton guide
+Den Guide findest du jederzeit oben im Reiter „Mehr“.	Tu retrouves le guide à tout moment en haut de l’onglet « Plus ».
+Du kennst jetzt alles Wichtige	Tu connais maintenant l’essentiel
+Fotografiere den gelben Impfausweis, und die App schlägt Impfstoff, Charge und Datum vor. Prüfe die Angaben vor dem Speichern. Der Ausweis selbst bleibt das gültige Dokument.	Photographie le carnet de vaccination jaune et l’application propose le vaccin, le lot et la date. Vérifie les données avant d’enregistrer. Le carnet lui-même reste le document valable.
+Fotografiere eine Seite oder trage eine Impfung von Hand ein. Liegt der Ausweis gerade nicht bereit, geh einfach weiter.	Photographie une page ou saisis un vaccin à la main. Si tu n’as pas le carnet sous la main, continue simplement.
+Für euch als Nächstes: {0}, vom {1} bis {2}	Prochain examen pour vous : {0}, du {1} au {2}
+Geschafft! So einfach geht das.	C’est fait ! C’est aussi simple que ça.
+Guide	Guide
+Guide beenden	Quitter le guide
+Guide: die App kennenlernen	Guide : découvrir l’application
+Hier ist bereits etwas eingetragen. Du kannst es dir trotzdem ansehen.	Il y a déjà quelque chose ici. Tu peux quand même y jeter un œil.
+Hier passt du die App an euch an: Schlafzeiten, Erinnerungen, Schriftgröße und vieles mehr. Jede Änderung gilt sofort.	Ici, tu adaptes l’application à votre famille : heures de sommeil, rappels, taille du texte et bien plus. Chaque modification s’applique aussitôt.
+Hier stehen die Empfehlungen der STIKO mit den Daten für euer Kind. Den genauen Plan macht eure Praxis.	Voici les recommandations de la STIKO (Allemagne) avec les dates pour votre enfant. Votre médecin établit le plan exact.
+Ja, Guide starten	Oui, démarrer le guide
+Jetzt ausprobieren	Essayer maintenant
+Jetzt einrichten	Configurer maintenant
+Kind, Sicherung und Erinnerung einrichten	Configurer enfant, sauvegarde et rappel
+Laut Kalender schon möglich und noch nicht abgehakt: {0}	Déjà possibles selon le calendrier et pas encore cochés : {0}
+Möchtest du den Guide nutzen? Er richtet die App mit dir ein und zeigt dir die wichtigsten Seiten zum Ausprobieren. Du kannst jederzeit aufhören und später weitermachen.	Veux-tu utiliser le guide ? Il configure l’application avec toi et te fait essayer les pages les plus importantes. Tu peux arrêter à tout moment et reprendre plus tard.
+Nein, ohne Guide starten	Non, démarrer sans le guide
+Probier es aus	Essaie
+Schon erledigt	Déjà fait
+Schritt für Schritt durch die wichtigsten Seiten, zum Ausprobieren	Pas à pas à travers les pages les plus importantes, à essayer
+So sehen beide Eltern dieselben Einträge. Ihr braucht dafür nur eine gemeinsame Datei in Google Drive, kein Konto bei der App. Der erste Elternteil legt sie an, der andere öffnet sie.	Ainsi, les deux parents voient les mêmes entrées. Il suffit d’un fichier partagé dans Google Drive, sans compte pour l’application. Le premier parent le crée, l’autre l’ouvre.
+Tippe auf ein Feld und trage etwas ein, zum Beispiel die Kinderarztpraxis.	Touche un champ et saisis quelque chose, par exemple le pédiatre.
+Tippe auf ein Thema. Die App erklärt es kurz, dann probierst du es gleich aus.	Touche un thème. L’application l’explique brièvement, puis tu l’essaies aussitôt.
+Tippe auf eine Impfung. Hake sie ab, wenn euer Kind sie schon hat, oder trage einen Termin ein.	Touche un vaccin. Coche-le si votre enfant l’a déjà reçu, ou saisis un rendez-vous.
+Tippe auf eine Untersuchung. Hake sie ab, wenn sie schon war, oder trage den Termin ein.	Touche un examen. Coche-le s’il a déjà eu lieu, ou saisis le rendez-vous.
+Tippe auf einen Vorschlag oder lege ein eigenes Häkchen an.	Touche une suggestion ou crée ta propre case à cocher.
+Tippe auf „Jetzt einrichten“. Nutzt du die App allein, geh einfach weiter.	Touche « Configurer maintenant ». si tu es seul à utiliser l’application, continue simplement.
+Tippe auf „Morgens wach gegen“ und stelle ein, wann ihr meistens aufsteht.	Touche « Réveil le matin vers » et indique quand vous vous levez d’habitude.
+Was jeden Tag dran ist, hakst du mit einem Tipp ab. Offenes steht auch auf der Seite „Heute“, auf Wunsch mit Erinnerung.	Coche d’un geste ce qui est à faire chaque jour. Ce qui reste apparaît aussi sur la page « Aujourd’hui », avec un rappel si tu veux.
+Weiter im Guide	Continuer le guide
+Weiter mit: {0}	Continuer avec : {0}
+Weiter zum Ausprobieren	Passer aux essais
+Zuerst der Geburtstag	D’abord la date de naissance
+Zur Übersicht	Vers la vue d’ensemble
+{0} von {1} Themen angesehen	{0} thèmes vus sur {1}
+Baby krankenversichern (§ 198 VVG)	Assurer le bébé (§ 198 VVG, Allemagne)
+Bellender Husten (BIÖG)	Toux aboyante (BIÖG)
+Elterngeld (§ 7 BEEG)	Allocation parentale (§ 7 BEEG, Allemagne)
+Elternzeit (§ 16 BEEG)	Congé parental (§ 16 BEEG, Allemagne)
+Erste Hilfe bei Kindern (gesund.bund.de)	Premiers secours aux enfants (gesund.bund.de)
+Fieber bei Kindern (gesund.bund.de)	Fièvre chez l’enfant (gesund.bund.de)
+Fieberkrampf (gesundheitsinformation.de)	Convulsion fébrile (gesundheitsinformation.de)
+Geburt melden (§ 18 PStG)	Déclarer la naissance (§ 18 PStG, Allemagne)
+Genug Muttermilch (Gesund ins Leben)	Assez de lait maternel (Gesund ins Leben)
+Gesetze und Fristen	Lois et délais
+Gesundheit und Alltag	Santé et quotidien
+Gewicht in den ersten Monaten (BIÖG)	Poids des premiers mois (BIÖG)
+Honig und Babys (BfR)	Miel et bébés (BfR)
+Husten und Schnupfen (BIÖG)	Toux et rhume (BIÖG)
+Kindergeld (§ 70 EStG)	Allocations familiales (§ 70 EStG, Allemagne)
+Nabelpflege (BIÖG)	Soin du nombril (BIÖG)
+Schütteltrauma (LGL Bayern)	Bébé secoué (LGL Bavière)
+Verbrennungen (BIÖG)	Brûlures (BIÖG)
+Vergiftungen (BIÖG)	Intoxications (BIÖG)
+Wochenbett (gesund.bund.de)	Post-partum (gesund.bund.de)
+Wochenbettdepression (gesund.bund.de)	Dépression du post-partum (gesund.bund.de)
+Heute dran	À faire aujourd’hui
+Später dran	Plus tard
+Ab sofort, Tag wählen	Dès maintenant, choisir un jour
+Einmalig, ab {0}	Une fois, à partir de : {0}
+Mal pro Woche, von Montag bis Sonntag. Die App verteilt sie und erinnert, wenn es wieder dran ist.	Fois par semaine, du lundi au dimanche. L’application les répartit et te rappelle quand c’est de nouveau le moment.
+Pro Woche	Par semaine
+Tippe auf die drei Punkte, um Rhythmus und Erinnerung zu ändern.	Touche les trois points pour modifier le rythme et le rappel.
+Tippe auf „Baden“. Über die drei Punkte stellst du danach ein, wie oft es dran ist.	Touche « Bain ». Les trois points te permettent ensuite de choisir la fréquence.
+To-do	Tâche
+To-do-Liste	Liste de tâches
+Täglich, an festen Tagen oder mehrmals pro Woche, mit Erinnerung	Chaque jour, à jours fixes ou plusieurs fois par semaine, avec rappel
+Täglich, an festen Wochentagen, mehrmals pro Woche oder einmalig. Was heute dran ist, steht auch auf der Seite Heute.	Chaque jour, à jours fixes, plusieurs fois par semaine ou une seule fois. Ce qui est prévu aujourd’hui apparaît aussi sur la page Aujourd’hui.
+Vitamin D jeden Tag, Baden zweimal pro Woche, Müll immer am Dienstag: Du bestimmst den Rhythmus und die Erinnerung. Was heute dran ist, steht auch auf der Seite „Heute“ und lässt sich mit einem Tipp abhaken.	Vitamine D chaque jour, bain deux fois par semaine, poubelles le mardi : tu choisis le rythme et le rappel. Ce qui est prévu aujourd’hui apparaît aussi sur la page « Aujourd’hui » et se coche d’un geste.
+Was ist zu tun?	Que faut-il faire ?
+Wie oft?	À quelle fréquence ?
+Wochentage	Jours fixes
+{0}-mal pro Woche, {1} geschafft	{0}× par semaine, fait : {1}
+Sicherung vom {0}	sauvegarde du {0}
+ohne Sicherung	sans sauvegarde
+{0}: Sicherung vom {1}	{0} : sauvegarde du {1}
+Noch unbekannt, ob es dort eine Sicherung gibt: {0}. Dafür braucht das Handy dort Version 3.8.1 oder neuer.	On ne sait pas encore s’il y a une sauvegarde : {0}. Ce téléphone a besoin de la version 3.8.1 ou plus récente.
+Ob ein anderes Handy eine Sicherung hat, ist nicht bekannt.	On ne sait pas si un autre téléphone a une sauvegarde.
+Auch die anderen Handys in eurem gemeinsamen Profil haben noch keine Sicherung.	Les autres téléphones de votre profil partagé n’ont pas encore de sauvegarde non plus.
+Im gemeinsamen Profil	Dans le profil partagé
+Und fürs iPhone?	Et pour l’iPhone ?
+Eine Version für iOS ist aktuell nicht geplant. Apple verlangt dafür jedes Jahr eine Gebühr, und die müsste ich bei einer kostenlosen App selbst tragen.	Une version iOS n’est pas prévue pour le moment. Apple demande des frais chaque année, que je devrais payer moi-même pour une application gratuite.
+Letzte Sicherung am {0}	Dernière sauvegarde le {0}
+Auf diesem Handy noch keine Sicherung	Pas encore de sauvegarde sur ce téléphone
+Tippe, um auch dieses Handy jeden Tag automatisch zu sichern.	Touche pour sauvegarder aussi ce téléphone automatiquement chaque jour.

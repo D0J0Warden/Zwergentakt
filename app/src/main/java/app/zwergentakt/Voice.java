@@ -13,37 +13,48 @@ import android.view.WindowManager;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.function.Supplier;
 
-/** Nimmt eine Sprachnotiz auf und trägt sie sofort ins Tagebuch ein. */
+/** Nimmt eine Sprachnotiz auf und speichert sie sofort, ohne andere Angabe im Tagebuch. */
 final class Voice {
     static final String NAME = "Sprachnotiz";
     private static final int LIMIT = 5 * 60_000;
     /** Läuft gerade; wird beendet und gespeichert, wenn die App in den Hintergrund geht. */
     private static Voice active;
     private static MediaPlayer player;
+    private static File current;
+    /** Meldet dem Knopf der laufenden Aufnahme, dass sie endet. */
+    private static Runnable stopped;
 
     private final Activity a;
     private final Runnable done;
+    /** Legt den Eintrag an und nennt den Platz für die Aufnahme, null = Tagebuch. */
+    private final Supplier<File> place;
     private final Handler handler = new Handler(Looper.getMainLooper());
     private MediaRecorder recorder;
     private File file;
     private long start;
     private AlertDialog dialog;
 
-    private Voice(Activity a, Runnable done) {
+    private Voice(Activity a, Supplier<File> place, Runnable done) {
         this.a = a;
+        this.place = place;
         this.done = done;
     }
 
     /** done läuft nach dem Speichern. Beim ersten Mal fragt Android nach dem Mikrofon, dann noch einmal tippen. */
     static void record(Activity a, Runnable done) {
+        record(a, null, done);
+    }
+
+    static void record(Activity a, Supplier<File> place, Runnable done) {
         if (active != null) return;
         if (a.checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
             a.requestPermissions(new String[] {Manifest.permission.RECORD_AUDIO}, 2);
             return;
         }
         stopPlaying();
-        new Voice(a, done).begin();
+        new Voice(a, place, done).begin();
     }
 
     static void leave() {
@@ -108,6 +119,12 @@ final class Voice {
             file.delete();
             return;
         }
+        boolean kept = Media.keep(file, place == null ? diary() : place.get());
+        android.widget.Toast.makeText(a, kept ? T.t("Sprachnotiz gespeichert") : T.t("Die Aufnahme konnte nicht gespeichert werden."), android.widget.Toast.LENGTH_SHORT).show();
+        done.run();
+    }
+
+    private File diary() {
         Store s = new Store(a);
         Event e = new Event();
         e.type = Event.NOTE;
@@ -115,23 +132,26 @@ final class Voice {
         e.text = NAME;
         s.events.add(e);
         s.save();
-        boolean kept = Media.keep(file, Media.voice(a, s.id, e));
-        android.widget.Toast.makeText(a, kept ? T.t("Sprachnotiz gespeichert") : T.t("Die Aufnahme konnte nicht gespeichert werden."), android.widget.Toast.LENGTH_SHORT).show();
-        done.run();
+        return Media.voice(a, s.id, e);
     }
 
-    static boolean playing() {
-        return player != null;
+    static boolean playing(File f) {
+        return player != null && f.equals(current);
     }
 
     /** Spielt ab oder stoppt. changed läuft bei jedem Wechsel, auch am Ende. */
     static void play(File f, Runnable changed) {
+        boolean same = playing(f);
+        // Es läuft immer nur eine Aufnahme.
         if (player != null) {
+            Runnable before = stopped;
             stopPlaying();
-            changed.run();
-            return;
+            before.run();
         }
+        if (same) return;
         player = new MediaPlayer();
+        current = f;
+        stopped = changed;
         try {
             player.setDataSource(f.getPath());
             player.setOnCompletionListener(m -> {

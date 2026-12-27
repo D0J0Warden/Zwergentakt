@@ -29,9 +29,9 @@ final class Look {
                 "App und Einstellungen", "⚙️", "Quellen", "📚", "Tipps", "💡", "Für Oma und Opa", "👵", "Zeit für mich", "🛋️", "Tipp des Tages", "💡", "Mehr eintragen", "✏️", "Notiz", "🎙️", "Hinweise", "🔔", "Ablauf", "🕒");
         put(LILAC, "Musik und Geräusche", "🎵", "Musik", "🎵", "Musik für die Toniebox", "🎶", "Abendritual", "🛁", "Nachtdienst", "🦉", "Nachtmodus", "🦉", "Nachtmodus anpassen", "🎛️", "Nacht und Sticker", "🦉", "NFC-Sticker", "🏷️",
                 "Schläfchen", "🧸", "Nachtschlaf", "💤", "Nacht", "💤");
-        put(CORAL, "Die ersten Wochen", "🐣", "Hebamme", "🤲", "Wohin bei Beschwerden?", "🧭", "Kurze Einführung", "👋", "Wunschliste", "🎁", "Wieso kostet die App nichts?", "💛", "Notfallkarte", "🆘", "Kita", "🧸", "Aufgaben und Sterne", "⭐", "Schule und Taschengeld", "🎒");
+        put(CORAL, "Die ersten Wochen", "🐣", "Hebamme", "🤲", "Wohin bei Beschwerden?", "🧭", "Guide", "👋", "Wunschliste", "🎁", "Wieso kostet die App nichts?", "💛", "Notfallkarte", "🆘", "Kita", "🧸", "Aufgaben und Sterne", "⭐", "Schule und Taschengeld", "🎒");
         put(SKY, "Abpumpen", "🍼", "Töpfchen", "🚽", "Hausaufgaben und Arbeiten", "📝", "Medienzeit", "📺");
-        put(MINT, "Tägliche Häkchen", "✅", "Stundenplan", "🎒", "Hobbys", "⚽", "Taschengeld", "💰");
+        put(MINT, "To-do-Liste", "✅", "Stundenplan", "🎒", "Hobbys", "⚽", "Taschengeld", "💰");
         put(LILAC, "Wörter und Sprüche", "💬", "Bildkarten", "🖼️", "Sanduhr", "⏳");
         put(SUN, "Nachtlicht", "💡", "Licht", "💡", "Aufwachen", "🌞", "Zeitumstellung und Reise", "✈️", "Übergabe", "🤝", "Babysitter-Ansicht", "🧑‍🍼", "Wochenrückblick", "🗓️", "Kinder", "🧒", "Rückmeldung zum Testen", "💌");
     }

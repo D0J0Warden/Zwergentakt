@@ -74,7 +74,7 @@ final class Store {
     boolean weekly;
     /** Das letzte Geräusch kurz vor dem erwarteten Aufwachen leise wieder starten. */
     boolean soundAgain;
-    /** Favoriten im Menü Mehr, in der Reihenfolge des Antippens. */
+    /** Favoriten in den Reitern Orga und Mehr, in der Reihenfolge des Antippens. */
     final List<String> favorites = new ArrayList<>();
     /** Was auf der Seite Heute steht. */
     final List<String> home = new ArrayList<>();
@@ -153,10 +153,12 @@ final class Store {
         wakeHint = prefs.getInt("wakeHint", 1);
         weekly = prefs.getBoolean("weekly", true);
         soundAgain = device.getBoolean("soundAgain", false);
-        for (String f : device.getString("favorites", "").split("\n")) if (!f.isEmpty()) favorites.add(f);
-        for (String f : device.getString("home", HOME).split("\n")) if (!f.isEmpty()) home.add(f);
+        for (String f : device.getString("favorites", "").split("\n")) if (!f.isEmpty()) favorites.add(f.equals("Kurze Einführung") ? "Guide" : f.equals("Tägliche Häkchen") ? "To-do-Liste" : f);
+        for (String f : device.getString("home", device.contains("volume") ? HOME : HOME + "\nWindel\nEssen").split("\n")) if (!f.isEmpty()) home.add(f);
         for (String f : device.getString("nightFields", "sleep\nmilk\nwet").split("\n")) if (!f.isEmpty()) night.add(f);
-        simple = device.getBoolean("simple", false);
+        // Neu ist „Nur ein Tipp“ der Standard. Wer die App schon nutzt, behält seine Einstellung.
+        boolean fresh = !device.contains("volume");
+        simple = device.getBoolean("simple", fresh);
         allAges = device.getBoolean("allAges", false);
         sleepNote = device.getBoolean("sleepNote", false);
         phases = device.getBoolean("phases", true);

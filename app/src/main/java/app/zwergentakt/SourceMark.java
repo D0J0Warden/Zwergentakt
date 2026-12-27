@@ -28,6 +28,12 @@ final class SourceMark {
         return blocks.isEmpty() ? "" : "h:" + String.join(",", blocks);
     }
 
+    /** Der ganze Text, bei dem schon eine geänderte Zahl zählt. Für Seiten ohne Datum und Meldungen am Rand. */
+    static String exact(byte[] body) {
+        String s = of(body);
+        return s.startsWith("h:") ? "p:" + sha(s.getBytes(StandardCharsets.UTF_8)) : s;
+    }
+
     /** Nur bestimmte Stellen einer Seite, etwa der Link zur gültigen Fassung. */
     static String of(byte[] body, String pattern) {
         java.util.regex.Matcher m = java.util.regex.Pattern.compile(pattern).matcher(new String(body, StandardCharsets.UTF_8));

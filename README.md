@@ -2,6 +2,15 @@
 
 Android-App für den Babyalltag ab Android 8, ohne Werbung der App selbst. Paketname `app.zwergentakt`. Bis Version 1.20 hieß sie Schlummerzeit und hatte einen anderen Paketnamen. Der Umzug geht über „Sicherung speichern“ in der alten und „Sicherung einlesen“ in der neuen App, Fotos und Sprachnotizen über ihre eigene Datei. NFC-Sticker müssen neu beschrieben werden.
 
+Was sich je Version geändert hat, steht in [CHANGELOG.md](CHANGELOG.md).
+
+<img src="playstore/bilder/de-1-heute.png" width="200" alt="Seite Heute mit Bogen">
+<img src="playstore/bilder/de-2-tagebuch.png" width="200" alt="Tagebuch">
+<img src="playstore/bilder/de-4-statistik.png" width="200" alt="Statistik">
+<img src="playstore/bilder/de-5-todo.png" width="200" alt="To-do-Liste">
+
+Die Bilder zeigen erfundene Einträge. Weitere liegen in [playstore/bilder](playstore/bilder), das Symbol in [playstore/symbol](playstore/symbol).
+
 - **Schlaf**: Einschlafen und Aufwachen antippen, die App schätzt das nächste Schlaffenster und die Bettzeit. Grundlage sind Wachzeiten nach Alter ([Cleveland Clinic](https://health.clevelandclinic.org/wake-windows-by-age), ab 12 Monaten fortgeschrieben), angepasst an eigene Einträge. Die Wachzeit ist nur ein Richtwert, auch nach der Nacht: Dauer des letzten Schlafs und übliche Uhrzeit rechnen mit, je nachdem, was bei diesem Kind verlässlicher ist (`SleepMath.Rhythm`). Neuere Tage zählen mehr. `test/R.java` vergleicht Vorhersage und Verlauf an erfundenen Kindern. Erinnerung vor dem Fenster.
 - **Aufwachzeit**: geschätzt aus eigenen Schläfchen zur gleichen Tageszeit und den letzten Morgen (Median, 14 Tage), mit üblicher Abweichung. Ab vier Einträgen, vorher ein Richtwert.
 - **Vorrat** (`Stock`, `Pantry`, `StockPage`): Inventar mit Bestand, Tagesverbrauch und Reichweite, Muttermilch mit Haltbarkeit nach der Nationalen Stillkommission, Einkaufsliste, Bar- und QR-Codes, druckbare Etiketten.
@@ -22,22 +31,23 @@ Android-App für den Babyalltag ab Android 8, ohne Werbung der App selbst. Paket
 - **Impfausweis** (`PassPage`, `PassReader`, `Ocr`): Seite fotografieren, Impfstoff, Charge und Datum mit Tesseract auf dem Handy lesen, prüfen und speichern. Nichts wird ungeprüft übernommen.
 - **Lernen aus kurzen Antworten** (`Learn`, `AskCard`): höchstens zwei Fragen am Tag (Tiefschlaf, geweckt, Einschlafen). Geweckte Schlafzeiten zählen nicht zur üblichen Dauer, ab vier Beobachtungen passt sich die Tiefschlaf-Schätzung an, dazu ein Rückblick auf die Genauigkeit. Eigene Stimmungsfrage, wenn der Schlaf in 24 Stunden klar von der Empfehlung abweicht. Die Gewichte sind eigene Annahmen. Schlafzeichen: South Tees Hospitals NHS.
 - **Mitteilung bei Tiefschlaf** (`Reminders.glance`): freiwillig, lautlos, weckt kurz das Display.
-- **Die ersten Wochen und Hebamme** (`Weeks`, `WeeksPage`): was normal ist, Warnzeichen, Behördengänge mit Fristen, Fragen, Zahlen und Notizen für den Besuch. Jede Angabe nennt ihre Quelle.
+- **Die ersten Wochen und Hebamme** (`Weeks`, `WeeksPage`): was normal ist, Warnzeichen, Behördengänge mit Fristen, Fragen und Notizen für den Besuch (auch als Sprachaufnahme, nur auf dem Handy), Zahlen auf einen Blick. Jede Angabe nennt ihre Quelle.
 - **Wohin bei Beschwerden?** (`Where`, `WherePage`): Richtwerte für 112, Kinderarztpraxis oder 116 117 und zu Hause. Eigene Zusammenfassung von kindergesundheit-info.de, gesund.bund.de und gesundheitsinformation.de, bei Verbrennungen zusätzlich gesundheit.gv.at.
 - **Album und Fotobuch** (`AlbumPage`, `AlbumBook`, `Album`, `PdfBook`): Fotos mit Ereignis, Geschichte und Aufnahmetag, mehrere auf einmal. Das Fotobuch entsteht auf dem Handy als PDF in A4, quadratisch oder als Heft zum Falten auf A4. `PdfBook` schreibt die Datei selbst, weil `PdfDocument` Fotos unkomprimiert ablegt.
 - **Hobbys** (`Hobby`, `HobbyPage`): Monatskalender, Termine mit Wiederholung und Erinnerung, je Hobby eine Packliste. Die Haken gelten bis zum nächsten Termin, was noch fehlt, steht auf „Heute“ und in der Erinnerung. Ein Termin gehört zum Hobby, wenn er genauso heißt.
-- **Tägliche Häkchen**: bis zu fünf eigene Uhrzeiten für die Erinnerung.
+- **To-do-Liste** (früher tägliche Häkchen, `Life.rhythm`): täglich, an Wochentagen, 1- bis 6-mal pro Woche oder einmalig, je To-do bis zu fünf Uhrzeiten für die Erinnerung. Mehrmals pro Woche verteilt die App selbst. Ältere Apps im gemeinsamen Profil zeigen alle To-dos täglich.
 - **Medikamente**: Erinnerung im selbst eingetragenen Abstand, mit „Gegeben“ wieder eintragen. Dosen berechnet die App nicht.
 - **Bericht**: PDF für die Kinderarztpraxis über 7, 14 oder 30 Tage.
 - **Errechneter Termin**: bei mehr als drei Wochen zu früh geborenen Kindern zählt für Schlaf, Tipps und Fieber bis zum zweiten Geburtstag das korrigierte Alter ([AAP](https://www.healthychildren.org/English/ages-stages/baby/preemie/Pages/Corrected-Age-For-Preemies.aspx)).
-- **Heute nach Wunsch**: Unter Bogen und Schlafknopf steht nur, was einen Stern hat. Im Menü Mehr stehen Favoriten ebenso oben.
+- **Nur ein Tipp**: Mahlzeiten und Windeln trägt ein Tipp ohne weitere Angaben ein, langes Drücken öffnet die Angaben. Das ist der Standard bei neuen Installationen und in den Einstellungen umstellbar.
+- **Heute nach Wunsch**: Unter Bogen und Schlafknopf steht nur, was einen Stern hat. In den Reitern Orga und Mehr stehen Favoriten ebenso oben.
 - **Gewünschte Schlafenszeit**: freiwillig. Gerechnet wird mit der Wachzeit, der Wunsch verschiebt das Ergebnis höchstens um 20 Minuten.
 - **Timer für YouTube, YouTube Music, Spotify und Amazon Music**: startet den Timer, öffnet die App und pausiert die Musik danach. Geht auch für andere Musik-Apps.
 - **Spotify und Amazon Music** (`MusicLink`): Links lassen sich über „Teilen“ oder Einfügen merken und öffnen sich mit Timer in der jeweiligen App. Gespielt wird nur dort, ohne Konto in Zwergentakt.
 - **Abendschlaf**: Dauert ein Schläfchen ab vier Stunden vor der Bettzeit deutlich länger als sonst, rechnet die App ab einer Stunde vor der Bettzeit mit der Nacht. Endgültig als Nacht zählt es, wenn es bis eine Stunde nach der Bettzeit dauert (`SleepMath.mark`).
 - **Krankheit in einem Formular**: Tage, Symptome, höchste Temperatur und Maßnahmen zum Antippen.
-- **Abgleich im Hintergrund**: etwa alle 15 Minuten, dazu ein Hinweis, wenn ein anderes Handy eine andere Version hat. Alte Handys lassen sich aus der Liste entfernen (`Phones.remove`), sonst verschwinden sie nach drei bis vier Tagen.
-- **Quellen**: prüft wöchentlich, ob sich Impfkalender, Richtlinie und Tipps geändert haben, und weist darauf hin. Inhalte ändert die App nie ungeprüft. Nach jedem Vergleich `Sources.CHECKED` setzen.
+- **Abgleich im Hintergrund**: etwa alle 15 Minuten, dazu ein Hinweis, wenn ein anderes Handy eine andere Version hat. Alte Handys lassen sich aus der Liste entfernen (`Phones.remove`), sonst verschwinden sie nach drei bis vier Tagen. Jedes Handy nennt dort auch den Tag seiner letzten Sicherung (`Phones.backups`), der Hinweis „Noch keine Sicherung“ zeigt ihn.
+- **Quellen**: prüft wöchentlich, ob sich Gesetze (Fristen nach der Geburt), Impfkalender, Richtlinie und Tipps geändert haben. Bei Gesetzen zählt jede Änderung (`SourceMark.exact`), sonst erst eine größere. Die App weist darauf hin. Inhalte ändert die App nie ungeprüft. Nach jedem Vergleich `Sources.CHECKED` setzen.
 - **Rückmeldung**: freiwillige Statistik als Mail-Entwurf, ohne Namen, Notizen und Gesundheitsdaten.
 - **Reiter Orga**: Termine, Impfungen, Zähne, Inventar, Musik, Nachtdienst und mehr.
 - **Menü Mehr**: Suche, Favoriten und zugeklappte Gruppen. **Einstellungen** stehen auf einer Seite und gelten sofort.
@@ -53,8 +63,8 @@ Android-App für den Babyalltag ab Android 8, ohne Werbung der App selbst. Paket
 - **Wunschliste** (`LifePage`, `Life.wishes`): bis zu drei Wünsche je Anlass, mit Lieblingswunsch und Teilen als Nachricht.
 - **Elternsperre** (`ParentLock`): freiwillig, PIN oder Fingerabdruck für ausgewählte Bereiche dieses Handys. Hält Kinder fern, verschlüsselt nichts. Eine vergessene PIN lässt sich mit der Bildschirmsperre des Handys ersetzen.
 - **Arbeitsmodus** (`Work`, `WorkMode`): ein Tipp oben auf „Heute“ hält dieses Handy still, auf Wunsch von selbst nach Arbeitstagen und Uhrzeit. Gilt nur lokal. Verpasstes kommt danach gesammelt.
-- **Einführung** (`StartPage`): beim ersten Start in fünf Schritten, mit Frage nach täglicher Sicherung und Erinnerung. Alles lässt sich überspringen. Wer die App schon nutzt, findet sie unter Mehr. Ohne Sicherung weist die Seite Heute ab zehn Einträgen darauf hin, bis man ablehnt.
-- **Familienalltag** (`Thing`, `Life`, `LifePage`): Notfallkarte, tägliche Häkchen, Abpumpen mit Stoppuhr, Töpfchen mit Stickern, Bildkarten, Sanduhr (`KidActivity`), Wörter und Sprüche, Kita (auch als PDF oder Scheckkarte zum Teilen, mit Fotos von Dokumenten), Stundenplan mit Packliste, Hausaufgaben und Arbeiten, Aufgaben und Sterne, Taschengeld, Medienzeit. Alles ist Teil von Sicherung und gemeinsamem Profil. Dafür steht die gemeinsame Datei auf Version 5, Handys mit einer App vor 3.0 müssen aktualisiert werden.
+- **Guide** (`StartPage`, `Tour`): fragt beim ersten Start, ob er genutzt werden soll. Erst das Einrichten in fünf Schritten, dann sieben Themen (Einstellungen, U-Untersuchungen, Impfkalender, Impfausweis, Notfallkarte, To-do-Liste, gemeinsames Profil): kurz erklärt und auf der echten Seite ausprobiert, unten hakt eine Leiste die Aufgabe ab. Mit Frage nach täglicher Sicherung und Erinnerung. Alles lässt sich überspringen. Wer die App schon nutzt, findet sie unter Mehr. Ohne Sicherung weist die Seite Heute ab zehn Einträgen darauf hin, bis man ablehnt.
+- **Familienalltag** (`Thing`, `Life`, `LifePage`): Notfallkarte, To-do-Liste, Abpumpen mit Stoppuhr, Töpfchen mit Stickern, Bildkarten, Sanduhr (`KidActivity`), Wörter und Sprüche, Kita (auch als PDF oder Scheckkarte zum Teilen, mit Fotos von Dokumenten), Stundenplan mit Packliste, Hausaufgaben und Arbeiten, Aufgaben und Sterne, Taschengeld, Medienzeit. Alles ist Teil von Sicherung und gemeinsamem Profil. Dafür steht die gemeinsame Datei auf Version 5, Handys mit einer App vor 3.0 müssen aktualisiert werden.
 - **Anzeige nach Alter**: Orga und Heute zeigen, was zum Alter passt (`Life.AGES`, eigene Einteilung). Ganz unten im Reiter Orga lässt sich alles einblenden, die Suche unter Mehr findet immer alles.
 - **Ohne Schläfchen**: Steht in 14 Tagen kein Schläfchen im Verlauf, rechnet die App nur noch die Nacht nach der üblichen Uhrzeit. Das gilt ab zweieinhalb Jahren mit mindestens fünf eingetragenen Nächten, ab fünf Jahren sofort.
 - **Karte für erste Male** (`MilestoneCard`): Meilenstein als Bild mit Foto, Alter und Datum teilen.

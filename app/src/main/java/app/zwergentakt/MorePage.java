@@ -156,8 +156,7 @@ final class MorePage {
             a.render();
         }, action);
         lines.add(new Line(row, T.t(name) + " " + T.t(text) + " " + T.t(g.name)));
-        // Auf „Orga“ bleibt alles an seinem Platz.
-        if (on && g.kind != OPEN) {
+        if (on) {
             favorites.put(name, row);
         } else {
             g.names.add(name);
@@ -196,7 +195,7 @@ final class MorePage {
         entry("Bericht für die Kinderarztpraxis", "Schlaf, Trinken, Fieber, Medikamente und Gewicht als PDF", a::saveReport);
 
         new Group(page, "Haushalt und Alltag", kind);
-        entry("Tägliche Häkchen", "Vitamin D, Baden und was sonst jeden Tag dran ist", () -> a.open(MainActivity.HABITS));
+        entry("To-do-Liste", "Täglich, an festen Tagen oder mehrmals pro Woche, mit Erinnerung", () -> a.open(MainActivity.HABITS));
         entry("Abpumpen", "Stoppuhr, danach geht die Menge in den Vorrat", () -> a.open(MainActivity.PUMP));
         entry("Vorrat und Inventar", "Windeln, Muttermilch und mehr, mit Verbrauch und Einkaufsliste", a::openStock);
         entry("Musik und Geräusche", "YouTube, Spotify, Amazon Music und Rauschen, mit Timer", () -> a.open(MainActivity.MUSIC_PAGE));
@@ -227,10 +226,22 @@ final class MorePage {
         entry("Wochenrückblick", "Eure Woche in wenigen Sätzen, auch als Nachricht am Sonntag", () -> a.open(MainActivity.WEEK));
     }
 
+    /** Die Favoriten dieser Seite, in der Reihenfolge des Antippens. */
+    private void favorites(LinearLayout top, String hint) {
+        starred = Ui.title(a, T.t("Favoriten"));
+        top.addView(starred);
+        for (String name : a.store.favorites) if (favorites.containsKey(name)) top.addView(favorites.get(name), Ui.full(a, 6));
+        howto = Ui.text(a, favorites.isEmpty() ? hint : "", 14, Ui.DIM);
+        top.addView(howto);
+    }
+
     void drawOrga(LinearLayout page) {
         clear();
         page.addView(Ui.head(a, T.t("Organisatorisches"), 26));
+        LinearLayout top = Ui.column(a);
+        page.addView(top);
         orga(page, OPEN);
+        favorites(top, T.t("Tippe bei einem Eintrag auf den Stern. Dann steht er hier oben und auch unter „Mehr“."));
         for (Group g : groups) if (g.names.isEmpty()) g.title.setVisibility(View.GONE);
         if (hidden.isEmpty() && !a.store.allAges) return;
         page.addView(Ui.text(a, hidden.isEmpty() ? T.t("Du siehst alles, unabhängig vom Alter.") : T.t("Passt gerade nicht zum Alter: {0}", String.join(", ", T.all(hidden.toArray(new String[0])))), 14, Ui.DIM), Ui.full(a, 20));
@@ -255,6 +266,7 @@ final class MorePage {
         call(page, T.t("Notruf"), "112", T.t("Bei Lebensgefahr"));
         call(page, T.t("Ärztlicher Bereitschaftsdienst"), "116 117", T.t("Wenn die Praxis geschlossen ist"));
         call(page, T.t("Elterntelefon"), "0800 111 0 550", T.t("Kostenlos. Mo bis Fr 9 bis 17 Uhr, Di und Do bis 19 Uhr"));
+        page.addView(Ui.button(a, Look.mark("Guide") + T.t("Guide: die App kennenlernen"), false, v -> a.start.again()), Ui.full(a, 14));
         page.addView(Ui.button(a, Look.mark("Wohin bei Beschwerden?") + T.t("Wohin bei Beschwerden?"), false, v -> a.open(MainActivity.WHERE)), Ui.full(a, 8));
         search = new EditText(a);
         search.setHint(T.t("Suchen, zum Beispiel Zahn"));
@@ -280,7 +292,7 @@ final class MorePage {
         LinearLayout top = Ui.column(a);
         page.addView(top);
         new Group(page, "Hilfe und Tipps", FOLD);
-        entry("Kurze Einführung", "Sicherung, Erinnerungen und wie die App funktioniert", a.start::again);
+        entry("Guide", "Schritt für Schritt durch die wichtigsten Seiten, zum Ausprobieren", a.start::again);
         entry("Wohin bei Beschwerden?", "112, 116 117, Kinderarzt oder zu Hause: einfache Richtwerte", () -> a.open(MainActivity.WHERE));
         entry("Baby weint", "Was es sein könnte und was bisher geholfen hat", () -> a.open(MainActivity.CALM));
         entry("Tipps", "Schlaf, Fieber und Sicherheit aus öffentlichen Quellen", () -> a.open(MainActivity.TIPS));
@@ -349,11 +361,7 @@ final class MorePage {
         entry("Wieso kostet die App nichts?", "Die Geschichte hinter Zwergentakt", () -> a.open(MainActivity.WHY));
 
         orga(page, HIDDEN);
-        starred = Ui.title(a, T.t("Favoriten"));
-        top.addView(starred);
-        for (String name : a.store.favorites) if (favorites.containsKey(name)) top.addView(favorites.get(name), Ui.full(a, 6));
-        howto = Ui.text(a, favorites.isEmpty() ? T.t("Tippe bei einem Eintrag auf den Stern, auch im Reiter Orga. Dann steht er hier oben.") : "", 14, Ui.DIM);
-        top.addView(howto);
+        favorites(top, T.t("Tippe bei einem Eintrag auf den Stern, auch im Reiter Orga. Dann steht er hier oben."));
         page.addView(Ui.text(a, T.t("Version {0}. Alle Daten bleiben auf diesem Handy, außer du teilst oder exportierst sie selbst. Die App ist freie Software unter der GNU GPL ab Version 3. Welche freien Bausteine darin stecken, steht unter „Lizenzen“. Die App ist kein Medizinprodukt und ersetzt keine ärztliche Beratung.", a.version()), 14, Ui.DIM), Ui.full(a, 14));
         filter();
     }

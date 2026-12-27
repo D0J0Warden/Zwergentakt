@@ -14,6 +14,8 @@ Stand: 26. Dezember 2026. Google ändert die Formulare gelegentlich, im Zweifel 
 
 **Zum Schlüssel:** Google Play signiert die App selbst. Lässt man Google den Schlüssel erzeugen (Voreinstellung), kann die Version aus dem Play Store eine direkt installierte APK nicht aktualisieren. Dann einmal: Sicherung speichern, APK deinstallieren, aus dem Play Store installieren, Sicherung einlesen. Unter „Test“, „Interner Test“ lässt sich die App schon vor dem geschlossenen Test für bis zu 100 eigene Adressen aus dem Play Store installieren.
 
+**Name im Store:** Vor der ersten Prüfung zeigt Google nur einen vorläufigen Namen, vermutlich den Paketnamen. Den Namen aus `texte.md` deshalb im Store-Eintrag speichern und unter „Veröffentlichungsübersicht“ zur Prüfung schicken. Im internen und geschlossenen Test findet man die App nicht über die Suche, sondern nur über den Teilnahme-Link. Quellen: [Tests einrichten](https://support.google.com/googleplay/android-developer/answer/9845334), [Sichtbarkeit](https://support.google.com/googleplay/android-developer/troubleshooter/3055329).
+
 ## Angaben unter „App-Inhalte“
 
 | Punkt | Angabe |
@@ -50,4 +52,4 @@ Für die Vordergrunddienste verlangt Google je ein kurzes Video: Geräusch mit T
 
 ## Bilder
 
-`symbol-512.png`, `titelbild-1024x500.png` und die Bildschirmfotos in `bilder/`.
+`symbol-512.png` (weitere Größen in `symbol/`), `titelbild-1024x500.png` und die Bildschirmfotos in `bilder/`. Für Deutsch sind es sieben, `de-1` bis `de-7`, alle mit erfundenen Einträgen.

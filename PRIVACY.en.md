@@ -3,7 +3,7 @@
 As of 27 December 2026
 
 - **No account, no server, no ads, no analytics by us.** All entries, photos and voice notes stay on this phone only.
-- **Shared profile** (optional): the app reads and writes one file in the place you choose, for example Google Drive. The provider's terms apply there. You decide who may open the file.
+- **Shared profile** (optional): the app reads and writes one file in the place you choose, for example Google Drive. The provider's terms apply there. You decide who may open the file. It also holds the name, app version, last sync and day of the last backup of each phone.
 - **Backups, reports and tables** are saved only where you choose.
 - **Encryption**: backups and newly created shared files are encrypted (AES-256). Shared files open with the invitation code, backups with your password, your recovery code or the invitation code. Without either, encryption only keeps the content from being readable in the file, because any Zwergentakt app can open it. Reports, tables, the emergency and daycare card, photo books and the file with photos are not encrypted.
 - **Spotify and Amazon Music** (optional): the app only opens saved links in the respective app. When you add a Spotify link, it asks Spotify once for the title. The privacy policies of [Spotify](https://www.spotify.com/legal/privacy-policy/) and [Amazon](https://www.amazon.com/privacy) apply.

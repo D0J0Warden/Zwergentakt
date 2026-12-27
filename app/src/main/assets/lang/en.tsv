@@ -709,7 +709,7 @@ Der Schlaf ist länger als 24 Stunden.	The sleep is longer than 24 hours.
 Der Schlaf läuft seit über 24 Stunden. Bitte in der App ändern.	This sleep has been running for over 24 hours. Please change it in the app.
 Der YouTube-Player wurde beendet. Bitte öffne das Video noch einmal.	The YouTube player was closed. Please open the video again.
 Der Zugriff wurde abgelehnt.	Access was denied.
-Die App prüft einmal in der Woche im WLAN, ob sich diese Seiten geändert haben. Angaben zu Impfungen oder Fieber ändert sie nie von allein. Du bekommst einen Hinweis, und die Inhalte kommen mit der nächsten Version. Inhalte zuletzt verglichen am {0}.	Once a week on Wi-Fi the app checks whether these pages have changed. It never changes information on vaccinations or fever by itself. You get a note, and the content comes with the next version. Content last compared on {0}.
+Die App prüft einmal in der Woche im WLAN, ob sich diese Seiten geändert haben. Angaben zu Gesetzen, Impfungen oder Fieber ändert sie nie von allein. Du bekommst einen Hinweis, und die Inhalte kommen mit der nächsten Version. Inhalte zuletzt verglichen am {0}.	Once a week on Wi-Fi the app checks whether these pages have changed. It never changes information on laws, vaccinations or fever by itself. You get a note, and the content comes with the next version. Content last compared on {0}.
 Die Aufnahme konnte nicht gespeichert werden.	The recording could not be saved.
 Die Aufwachzeit stammt aus {0} eigenen Morgen.	The wake-up time comes from {0} mornings of your own.
 Die Aufwachzeit stammt aus {0} eigenen Schläfchen.	The wake-up time comes from {0} naps of your own.
@@ -2261,3 +2261,100 @@ Wann zum Arzt (BIÖG)	When to see a doctor (BIÖG)
 Anlaufstellen bei Krankheit (gesund.bund.de)	Where to get help when ill (gesund.bund.de)
 Hilfe nach der Geburt (gesund.bund.de)	Help after the birth (gesund.bund.de)
 Checkliste nach der Geburt (familienportal.de)	Checklist after the birth (familienportal.de)
+Aufnahmen bleiben auf diesem Handy. Nimm ein Gespräch nur auf, wenn alle vorher zugestimmt haben.	Recordings stay on this phone. Only record a conversation if everyone agreed beforehand.
+Aufnehmen	Record
+Die Aufnahme liegt auf einem anderen Handy.	The recording is on another phone.
+Tippe bei einem Eintrag auf den Stern. Dann steht er hier oben und auch unter „Mehr“.	Tap the star on an entry. It then appears at the top here and also under “More”.
+Allergien, Medikamente, Krankenkasse und wichtige Nummern auf einen Blick. Du kannst die Karte auch als PDF oder Scheckkarte teilen.	Allergies, medicines, health insurance and important numbers at a glance. You can also share the card as a PDF or wallet card.
+Angesehen	Viewed
+Ansehen	View
+Aus dem Geburtstag berechnet die App, wann welche Untersuchung ansteht, und erinnert dich an eure Termine.	From the birthday the app works out when each check-up is due and reminds you of your appointments.
+Damit rechnet die App alle Zeiträume für euer Kind aus.	The app uses it to work out all the time windows for your child.
+Dein Guide	Your guide
+Den Guide findest du jederzeit oben im Reiter „Mehr“.	You can find the guide any time at the top of the “More” tab.
+Du kennst jetzt alles Wichtige	You now know the essentials
+Fotografiere den gelben Impfausweis, und die App schlägt Impfstoff, Charge und Datum vor. Prüfe die Angaben vor dem Speichern. Der Ausweis selbst bleibt das gültige Dokument.	Photograph the yellow vaccination record and the app suggests vaccine, batch and date. Check the details before saving. The record itself remains the valid document.
+Fotografiere eine Seite oder trage eine Impfung von Hand ein. Liegt der Ausweis gerade nicht bereit, geh einfach weiter.	Photograph a page or enter a vaccination by hand. If you don’t have the record at hand, simply move on.
+Für euch als Nächstes: {0}, vom {1} bis {2}	Next for you: {0}, from {1} to {2}
+Geschafft! So einfach geht das.	Done! It’s that easy.
+Guide	Guide
+Guide beenden	Exit guide
+Guide: die App kennenlernen	Guide: get to know the app
+Hier ist bereits etwas eingetragen. Du kannst es dir trotzdem ansehen.	Something is already entered here. You can still take a look.
+Hier passt du die App an euch an: Schlafzeiten, Erinnerungen, Schriftgröße und vieles mehr. Jede Änderung gilt sofort.	Here you adapt the app to your family: sleep times, reminders, text size and much more. Every change applies immediately.
+Hier stehen die Empfehlungen der STIKO mit den Daten für euer Kind. Den genauen Plan macht eure Praxis.	Here you find the recommendations of STIKO (Germany) with the dates for your child. Your doctor makes the exact plan.
+Ja, Guide starten	Yes, start the guide
+Jetzt ausprobieren	Try it now
+Jetzt einrichten	Set up now
+Kind, Sicherung und Erinnerung einrichten	Set up child, backup and reminder
+Laut Kalender schon möglich und noch nicht abgehakt: {0}	Already possible according to the schedule and not yet ticked off: {0}
+Möchtest du den Guide nutzen? Er richtet die App mit dir ein und zeigt dir die wichtigsten Seiten zum Ausprobieren. Du kannst jederzeit aufhören und später weitermachen.	Would you like to use the guide? It sets up the app with you and lets you try the most important pages. You can stop at any time and continue later.
+Nein, ohne Guide starten	No, start without the guide
+Probier es aus	Try it out
+Schon erledigt	Already done
+Schritt für Schritt durch die wichtigsten Seiten, zum Ausprobieren	Step by step through the most important pages, to try out
+So sehen beide Eltern dieselben Einträge. Ihr braucht dafür nur eine gemeinsame Datei in Google Drive, kein Konto bei der App. Der erste Elternteil legt sie an, der andere öffnet sie.	This way both parents see the same entries. All you need is a shared file in Google Drive, no account with the app. The first parent creates it, the other opens it.
+Tippe auf ein Feld und trage etwas ein, zum Beispiel die Kinderarztpraxis.	Tap a field and enter something, for example the paediatrician.
+Tippe auf ein Thema. Die App erklärt es kurz, dann probierst du es gleich aus.	Tap a topic. The app explains it briefly, then you try it right away.
+Tippe auf eine Impfung. Hake sie ab, wenn euer Kind sie schon hat, oder trage einen Termin ein.	Tap a vaccination. Tick it off if your child has already had it, or enter an appointment.
+Tippe auf eine Untersuchung. Hake sie ab, wenn sie schon war, oder trage den Termin ein.	Tap a check-up. Tick it off if it has already taken place, or enter the appointment.
+Tippe auf einen Vorschlag oder lege ein eigenes Häkchen an.	Tap a suggestion or create your own daily tick.
+Tippe auf „Jetzt einrichten“. Nutzt du die App allein, geh einfach weiter.	Tap “Set up now”. If you use the app on your own, simply move on.
+Tippe auf „Morgens wach gegen“ und stelle ein, wann ihr meistens aufsteht.	Tap “Awake in the morning around” and set when you usually get up.
+Was jeden Tag dran ist, hakst du mit einem Tipp ab. Offenes steht auch auf der Seite „Heute“, auf Wunsch mit Erinnerung.	Tick off what has to be done every day with one tap. Open items also appear on the “Today” page, with a reminder if you like.
+Weiter im Guide	Continue guide
+Weiter mit: {0}	Continue with: {0}
+Weiter zum Ausprobieren	Next: try it out
+Zuerst der Geburtstag	First the birthday
+Zur Übersicht	To the overview
+{0} von {1} Themen angesehen	{0} of {1} topics viewed
+Baby krankenversichern (§ 198 VVG)	Health insurance for the baby (§ 198 VVG, Germany)
+Bellender Husten (BIÖG)	Barking cough (BIÖG)
+Elterngeld (§ 7 BEEG)	Parental allowance (§ 7 BEEG, Germany)
+Elternzeit (§ 16 BEEG)	Parental leave (§ 16 BEEG, Germany)
+Erste Hilfe bei Kindern (gesund.bund.de)	First aid for children (gesund.bund.de)
+Fieber bei Kindern (gesund.bund.de)	Fever in children (gesund.bund.de)
+Fieberkrampf (gesundheitsinformation.de)	Febrile seizure (gesundheitsinformation.de)
+Geburt melden (§ 18 PStG)	Registering the birth (§ 18 PStG, Germany)
+Genug Muttermilch (Gesund ins Leben)	Enough breast milk (Gesund ins Leben)
+Gesetze und Fristen	Laws and deadlines
+Gesundheit und Alltag	Health and everyday life
+Gewicht in den ersten Monaten (BIÖG)	Weight in the first months (BIÖG)
+Honig und Babys (BfR)	Honey and babies (BfR)
+Husten und Schnupfen (BIÖG)	Cough and cold (BIÖG)
+Kindergeld (§ 70 EStG)	Child benefit (§ 70 EStG, Germany)
+Nabelpflege (BIÖG)	Navel care (BIÖG)
+Schütteltrauma (LGL Bayern)	Shaken baby syndrome (LGL Bavaria)
+Verbrennungen (BIÖG)	Burns (BIÖG)
+Vergiftungen (BIÖG)	Poisoning (BIÖG)
+Wochenbett (gesund.bund.de)	Postnatal period (gesund.bund.de)
+Wochenbettdepression (gesund.bund.de)	Postnatal depression (gesund.bund.de)
+Heute dran	Due today
+Später dran	Due later
+Ab sofort, Tag wählen	From now on, choose a day
+Einmalig, ab {0}	Once, from {0}
+Mal pro Woche, von Montag bis Sonntag. Die App verteilt sie und erinnert, wenn es wieder dran ist.	Times per week, Monday to Sunday. The app spreads them out and reminds you when it is due again.
+Pro Woche	Per week
+Tippe auf die drei Punkte, um Rhythmus und Erinnerung zu ändern.	Tap the three dots to change how often and when to be reminded.
+Tippe auf „Baden“. Über die drei Punkte stellst du danach ein, wie oft es dran ist.	Tap “Bath”. Then use the three dots to set how often it is due.
+To-do	To-do
+To-do-Liste	To-do list
+Täglich, an festen Tagen oder mehrmals pro Woche, mit Erinnerung	Daily, on set days or several times a week, with reminder
+Täglich, an festen Wochentagen, mehrmals pro Woche oder einmalig. Was heute dran ist, steht auch auf der Seite Heute.	Daily, on set weekdays, several times a week or once. What is due today also appears on the Today page.
+Vitamin D jeden Tag, Baden zweimal pro Woche, Müll immer am Dienstag: Du bestimmst den Rhythmus und die Erinnerung. Was heute dran ist, steht auch auf der Seite „Heute“ und lässt sich mit einem Tipp abhaken.	Vitamin D every day, a bath twice a week, bins always on Tuesday: you set the rhythm and the reminder. What is due today also appears on the “Today” page and can be ticked off with one tap.
+Was ist zu tun?	What needs doing?
+Wie oft?	How often?
+Wochentage	Weekdays
+{0}-mal pro Woche, {1} geschafft	{0}× per week, {1} done
+Sicherung vom {0}	backup from {0}
+ohne Sicherung	no backup
+{0}: Sicherung vom {1}	{0}: backup from {1}
+Noch unbekannt, ob es dort eine Sicherung gibt: {0}. Dafür braucht das Handy dort Version 3.8.1 oder neuer.	Not yet known whether there is a backup there: {0}. That phone needs version 3.8.1 or later.
+Ob ein anderes Handy eine Sicherung hat, ist nicht bekannt.	It is not known whether another phone has a backup.
+Auch die anderen Handys in eurem gemeinsamen Profil haben noch keine Sicherung.	The other phones in your shared profile have no backup yet either.
+Im gemeinsamen Profil	In the shared profile
+Und fürs iPhone?	And for iPhone?
+Eine Version für iOS ist aktuell nicht geplant. Apple verlangt dafür jedes Jahr eine Gebühr, und die müsste ich bei einer kostenlosen App selbst tragen.	A version for iOS is not planned at the moment. Apple charges a fee for it every year, and with a free app I would have to pay it myself.
+Letzte Sicherung am {0}	Last backup on {0}
+Auf diesem Handy noch keine Sicherung	No backup on this phone yet
+Tippe, um auch dieses Handy jeden Tag automatisch zu sichern.	Tap to back up this phone automatically every day too.

@@ -130,12 +130,13 @@ final class WeeksPage {
 
         page.addView(Ui.title(a, T.t("Unsere Fragen")));
         for (Thing q : Life.of(a.store.things, Thing.QUESTION)) {
-            a.life.tick(page, q.title, "", q.count == 1, () -> {
+            a.life.tick(page, title(q), voiceInfo(q), q.count == 1, () -> {
                 q.count = 1 - q.count;
                 a.changed();
-            }, () -> a.life.remove(q, T.t("Frage")));
+            }, () -> write(Thing.QUESTION, T.t("Frage für den nächsten Besuch"), q));
+            play(page, q);
         }
-        page.addView(Ui.button(a, T.t("Frage notieren"), true, v -> write(Thing.QUESTION, T.t("Frage für den nächsten Besuch"), null)), Ui.full(a, 8));
+        both(page, Thing.QUESTION, T.t("Frage notieren"), T.t("Frage für den nächsten Besuch"), true);
 
         page.addView(Ui.title(a, T.t("Auf einen Blick")));
         for (String[] l : overview()) a.life.line(page, l[0], l[2], l[1], null);
@@ -147,13 +148,48 @@ final class WeeksPage {
         List<Thing> notes = Life.of(a.store.things, Thing.ADVICE);
         for (int i = notes.size() - 1; i >= 0; i--) {
             Thing n = notes.get(i);
-            a.life.line(page, n.title, day(n.at), "", () -> write(Thing.ADVICE, T.t("Was besprochen wurde"), n));
+            a.life.line(page, title(n), voiceInfo(n).isEmpty() ? day(n.at) : voiceInfo(n), "", () -> write(Thing.ADVICE, T.t("Was besprochen wurde"), n));
+            play(page, n);
         }
-        page.addView(Ui.button(a, T.t("Notiz zum Besuch"), false, v -> write(Thing.ADVICE, T.t("Was besprochen wurde"), null)), Ui.full(a, 8));
+        both(page, Thing.ADVICE, T.t("Notiz zum Besuch"), T.t("Was besprochen wurde"), false);
+        a.life.hint(page, T.t("Aufnahmen bleiben auf diesem Handy. Nimm ein Gespräch nur auf, wenn alle vorher zugestimmt haben."));
 
         page.addView(Ui.title(a, T.t("Das steht euch zu")));
         a.life.hint(page, T.t("Gesetzlich Versicherte: in den ersten zehn Tagen bis zu 20 Besuche, danach bis zur zwölften Woche bis zu 16 weitere Besuche oder Telefonate. Bei Fragen zum Stillen hilft die Hebamme bis zum Ende der Stillzeit. Wer nicht stillt, kann sich bis zum Ende des neunten Monats noch bis zu achtmal melden."));
         page.addView(Ui.button(a, T.t("Quelle: {0}", "gesund.bund.de"), false, v -> a.browse(Weeks.MIDWIFE_URL)), Ui.full(a, 8));
+    }
+
+    /** Ohne eigenen Text heißt eine Aufnahme in jeder Sprache „Sprachnotiz“. */
+    private static String title(Thing t) {
+        return t.title.equals(Voice.NAME) ? T.t(Voice.NAME) : t.title;
+    }
+
+    private boolean here(Thing t) {
+        return Media.has(Media.voice(a, a.store.id, t));
+    }
+
+    /** Tag der Aufnahme oder warum sie sich hier nicht abspielen lässt, leer bei reinem Text. */
+    private String voiceInfo(Thing t) {
+        return here(t) ? day(t.at) : t.title.equals(Voice.NAME) ? T.t("Die Aufnahme liegt auf einem anderen Handy.") : "";
+    }
+
+    private void play(LinearLayout page, Thing t) {
+        if (here(t)) page.addView(DiaryPage.play(a, Media.voice(a, a.store.id, t)), Ui.full(a, 6));
+    }
+
+    /** Schreiben oder Aufnehmen nebeneinander. */
+    private void both(LinearLayout page, String kind, String name, String title, boolean primary) {
+        LinearLayout row = Ui.row(a);
+        row.addView(Ui.button(a, name, primary, v -> write(kind, title, null)), Ui.share(a, 0));
+        row.addView(Ui.button(a, "🎙️  " + T.t("Aufnehmen"), false, v -> Voice.record(a, () -> {
+            Thing t = a.life.make(kind, Voice.NAME);
+            t.at = System.currentTimeMillis();
+            a.store.things.add(t);
+            // Erst das Speichern vergibt die Kennung, nach der die Datei heißt.
+            a.store.save();
+            return Media.voice(a, a.store.id, t);
+        }, a::changed)), Ui.share(a, 8));
+        page.addView(row, Ui.full(a, 8));
     }
 
     /** Zeilen aus Name, Wert und Erklärung für die letzten 24 Stunden. */
@@ -206,7 +242,7 @@ final class WeeksPage {
         t.add((a.store.name.isEmpty() ? T.t("Unser Baby") : a.store.name) + ", " + T.t("geboren am {0}", born().format(DATE)));
         for (String[] l : overview()) t.add(l[0] + ": " + l[1] + " (" + l[2].replace("\n", ", ") + ")");
         List<String> open = new ArrayList<>();
-        for (Thing q : Life.of(a.store.things, Thing.QUESTION)) if (q.count == 0) open.add("• " + q.title);
+        for (Thing q : Life.of(a.store.things, Thing.QUESTION)) if (q.count == 0) open.add("• " + title(q));
         if (!open.isEmpty()) {
             t.add("\n" + T.t("Unsere Fragen") + ":");
             t.addAll(open);
@@ -232,11 +268,11 @@ final class WeeksPage {
 
     private void write(String kind, String title, Thing old) {
         LinearLayout box = a.life.form();
-        EditText words = a.life.lines(title, old == null ? "" : old.title);
+        EditText words = a.life.lines(title, old == null ? "" : title(old));
         box.addView(words);
         AlertDialog d = a.life.show(title, box, () -> {
             String s = words.getText().toString().trim();
-            if (s.isEmpty()) return;
+            if (s.isEmpty() || old != null && s.equals(title(old))) return;
             Thing t = old == null ? a.life.make(kind, s) : old;
             t.title = s;
             if (old == null) {
@@ -244,7 +280,7 @@ final class WeeksPage {
                 a.store.things.add(t);
             }
             a.changed();
-        }, old == null ? null : () -> a.life.remove(old, T.t("Notiz")));
+        }, old == null ? null : () -> a.life.remove(old, kind.equals(Thing.QUESTION) ? T.t("Frage") : T.t("Notiz")));
         words.requestFocus();
         d.getWindow().setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE | android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
     }

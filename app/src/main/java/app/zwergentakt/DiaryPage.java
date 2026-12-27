@@ -108,16 +108,16 @@ final class DiaryPage {
         if (!detail.isEmpty()) text.addView(Ui.text(a, detail, 15, Ui.DIM));
         row.addView(text, Ui.share(a, 0));
         File voice = Media.voice(a, a.store.id, e), photo = Media.photo(a, a.store.id, e);
-        if (Media.has(voice)) row.addView(play(voice));
+        if (Media.has(voice)) row.addView(play(a, voice));
         if (Media.has(photo)) row.addView(PhotoField.image(a, photo, 52, () -> PhotoField.show(a, photo)), new LinearLayout.LayoutParams(Ui.dp(a, 52), Ui.dp(a, 52)));
         row.setOnClickListener(v -> edit(e.type, e));
         return row;
     }
 
     /** Ein Knopf, der die Aufnahme abspielt und wieder stoppt. */
-    private TextView play(File f) {
+    static TextView play(MainActivity a, File f) {
         TextView b = Ui.button(a, T.t("Abspielen"), false, null);
-        b.setOnClickListener(v -> Voice.play(f, () -> b.setText(Voice.playing() ? T.t("Stopp") : T.t("Abspielen"))));
+        b.setOnClickListener(v -> Voice.play(f, () -> b.setText(Voice.playing(f) ? T.t("Stopp") : T.t("Abspielen"))));
         return b;
     }
 
@@ -243,7 +243,7 @@ final class DiaryPage {
         }));
         box.addView(time, Ui.full(a, 10));
         File voice = old == null ? null : Media.voice(a, a.store.id, old);
-        if (voice != null && Media.has(voice)) box.addView(play(voice), Ui.full(a, 8));
+        if (voice != null && Media.has(voice)) box.addView(play(a, voice), Ui.full(a, 8));
         PhotoField photo = new PhotoField(a, old);
         box.addView(photo.view, Ui.full(a, 8));
         ScrollView s = new ScrollView(a);

@@ -709,7 +709,7 @@ Der Schlaf ist länger als 24 Stunden.	Sen trwa dłużej niż 24 godziny.
 Der Schlaf läuft seit über 24 Stunden. Bitte in der App ändern.	Sen trwa ponad 24 godziny. Zmień to w aplikacji.
 Der YouTube-Player wurde beendet. Bitte öffne das Video noch einmal.	Odtwarzacz YouTube został zamknięty. Otwórz film ponownie.
 Der Zugriff wurde abgelehnt.	Odmówiono dostępu.
-Die App prüft einmal in der Woche im WLAN, ob sich diese Seiten geändert haben. Angaben zu Impfungen oder Fieber ändert sie nie von allein. Du bekommst einen Hinweis, und die Inhalte kommen mit der nächsten Version. Inhalte zuletzt verglichen am {0}.	Raz w tygodniu przez Wi-Fi aplikacja sprawdza, czy te strony się zmieniły. Informacji o szczepieniach czy gorączce nigdy nie zmienia sama. Dostaniesz wskazówkę, a treść pojawi się w następnej wersji. Ostatnie porównanie: {0}.
+Die App prüft einmal in der Woche im WLAN, ob sich diese Seiten geändert haben. Angaben zu Gesetzen, Impfungen oder Fieber ändert sie nie von allein. Du bekommst einen Hinweis, und die Inhalte kommen mit der nächsten Version. Inhalte zuletzt verglichen am {0}.	Raz w tygodniu przez Wi-Fi aplikacja sprawdza, czy te strony się zmieniły. Informacji o przepisach, szczepieniach czy gorączce nigdy nie zmienia sama. Dostaniesz wskazówkę, a treść pojawi się w następnej wersji. Ostatnie porównanie: {0}.
 Die Aufnahme konnte nicht gespeichert werden.	Nie udało się zapisać nagrania.
 Die Aufwachzeit stammt aus {0} eigenen Morgen.	Godzina pobudki pochodzi z własnych poranków ({0}).
 Die Aufwachzeit stammt aus {0} eigenen Schläfchen.	Godzina pobudki pochodzi z własnych drzemek ({0}).
@@ -2261,3 +2261,100 @@ Wann zum Arzt (BIÖG)	Kiedy do lekarza (BIÖG)
 Anlaufstellen bei Krankheit (gesund.bund.de)	Gdzie szukać pomocy w chorobie (gesund.bund.de)
 Hilfe nach der Geburt (gesund.bund.de)	Pomoc po porodzie (gesund.bund.de)
 Checkliste nach der Geburt (familienportal.de)	Lista po porodzie (familienportal.de)
+Aufnahmen bleiben auf diesem Handy. Nimm ein Gespräch nur auf, wenn alle vorher zugestimmt haben.	Nagrania zostają na tym telefonie. Nagrywaj rozmowę tylko wtedy, gdy wszyscy wcześniej się zgodzili.
+Aufnehmen	Nagraj
+Die Aufnahme liegt auf einem anderen Handy.	Nagranie jest na innym telefonie.
+Tippe bei einem Eintrag auf den Stern. Dann steht er hier oben und auch unter „Mehr“.	Dotknij gwiazdki przy wpisie. Pojawi się wtedy tutaj na górze, a także w „Więcej”.
+Allergien, Medikamente, Krankenkasse und wichtige Nummern auf einen Blick. Du kannst die Karte auch als PDF oder Scheckkarte teilen.	Alergie, leki, ubezpieczenie i ważne numery w jednym miejscu. Kartę możesz też udostępnić jako PDF lub kartę do portfela.
+Angesehen	Obejrzane
+Ansehen	Zobacz
+Aus dem Geburtstag berechnet die App, wann welche Untersuchung ansteht, und erinnert dich an eure Termine.	Na podstawie daty urodzenia aplikacja oblicza, kiedy wypada które badanie, i przypomina o waszych wizytach.
+Damit rechnet die App alle Zeiträume für euer Kind aus.	Na jej podstawie aplikacja oblicza wszystkie terminy dla waszego dziecka.
+Dein Guide	Twój przewodnik
+Den Guide findest du jederzeit oben im Reiter „Mehr“.	Przewodnik znajdziesz zawsze na górze zakładki „Więcej”.
+Du kennst jetzt alles Wichtige	Znasz już wszystko, co najważniejsze
+Fotografiere den gelben Impfausweis, und die App schlägt Impfstoff, Charge und Datum vor. Prüfe die Angaben vor dem Speichern. Der Ausweis selbst bleibt das gültige Dokument.	Sfotografuj żółtą książeczkę szczepień, a aplikacja zaproponuje szczepionkę, serię i datę. Sprawdź dane przed zapisaniem. Ważnym dokumentem pozostaje sama książeczka.
+Fotografiere eine Seite oder trage eine Impfung von Hand ein. Liegt der Ausweis gerade nicht bereit, geh einfach weiter.	Sfotografuj stronę lub wpisz szczepienie ręcznie. Jeśli nie masz książeczki pod ręką, po prostu przejdź dalej.
+Für euch als Nächstes: {0}, vom {1} bis {2}	Następne u was: {0}, od {1} do {2}
+Geschafft! So einfach geht das.	Gotowe! To takie proste.
+Guide	Przewodnik
+Guide beenden	Zakończ przewodnik
+Guide: die App kennenlernen	Przewodnik: poznaj aplikację
+Hier ist bereits etwas eingetragen. Du kannst es dir trotzdem ansehen.	Tu jest już coś wpisane. Mimo to możesz to obejrzeć.
+Hier passt du die App an euch an: Schlafzeiten, Erinnerungen, Schriftgröße und vieles mehr. Jede Änderung gilt sofort.	Tutaj dopasujesz aplikację do siebie: pory snu, przypomnienia, wielkość tekstu i wiele więcej. Każda zmiana działa od razu.
+Hier stehen die Empfehlungen der STIKO mit den Daten für euer Kind. Den genauen Plan macht eure Praxis.	Tu są zalecenia STIKO (Niemcy) z datami dla waszego dziecka. Dokładny plan ustala wasz lekarz.
+Ja, Guide starten	Tak, uruchom przewodnik
+Jetzt ausprobieren	Wypróbuj teraz
+Jetzt einrichten	Skonfiguruj teraz
+Kind, Sicherung und Erinnerung einrichten	Ustaw dziecko, kopię i przypomnienie
+Laut Kalender schon möglich und noch nicht abgehakt: {0}	Według kalendarza już możliwe i jeszcze nieodhaczone: {0}
+Möchtest du den Guide nutzen? Er richtet die App mit dir ein und zeigt dir die wichtigsten Seiten zum Ausprobieren. Du kannst jederzeit aufhören und später weitermachen.	Chcesz skorzystać z przewodnika? Skonfiguruje z tobą aplikację i pozwoli wypróbować najważniejsze strony. Możesz przerwać w każdej chwili i wrócić później.
+Nein, ohne Guide starten	Nie, zacznij bez przewodnika
+Probier es aus	Wypróbuj
+Schon erledigt	Już zrobione
+Schritt für Schritt durch die wichtigsten Seiten, zum Ausprobieren	Krok po kroku przez najważniejsze strony, do wypróbowania
+So sehen beide Eltern dieselben Einträge. Ihr braucht dafür nur eine gemeinsame Datei in Google Drive, kein Konto bei der App. Der erste Elternteil legt sie an, der andere öffnet sie.	Dzięki temu oboje rodzice widzą te same wpisy. Potrzebujecie tylko wspólnego pliku na Dysku Google, bez konta w aplikacji. Jedno z rodziców go tworzy, drugie otwiera.
+Tippe auf ein Feld und trage etwas ein, zum Beispiel die Kinderarztpraxis.	Dotknij pola i wpisz coś, na przykład pediatrę.
+Tippe auf ein Thema. Die App erklärt es kurz, dann probierst du es gleich aus.	Dotknij tematu. Aplikacja krótko go wyjaśni, a potem od razu go wypróbujesz.
+Tippe auf eine Impfung. Hake sie ab, wenn euer Kind sie schon hat, oder trage einen Termin ein.	Dotknij szczepienia. Odhacz je, jeśli dziecko już je ma, albo wpisz wizytę.
+Tippe auf eine Untersuchung. Hake sie ab, wenn sie schon war, oder trage den Termin ein.	Dotknij badania. Odhacz je, jeśli już się odbyło, albo wpisz wizytę.
+Tippe auf einen Vorschlag oder lege ein eigenes Häkchen an.	Dotknij propozycji lub dodaj własny punkt.
+Tippe auf „Jetzt einrichten“. Nutzt du die App allein, geh einfach weiter.	Dotknij „Skonfiguruj teraz”. Jeśli korzystasz z aplikacji tylko ty, po prostu przejdź dalej.
+Tippe auf „Morgens wach gegen“ und stelle ein, wann ihr meistens aufsteht.	Dotknij „Rano pobudka około” i ustaw, kiedy zwykle wstajecie.
+Was jeden Tag dran ist, hakst du mit einem Tipp ab. Offenes steht auch auf der Seite „Heute“, auf Wunsch mit Erinnerung.	Codzienne sprawy odhaczasz jednym dotknięciem. Otwarte punkty widać też na stronie „Dziś”, na życzenie z przypomnieniem.
+Weiter im Guide	Dalej w przewodniku
+Weiter mit: {0}	Dalej: {0}
+Weiter zum Ausprobieren	Dalej: wypróbuj
+Zuerst der Geburtstag	Najpierw data urodzenia
+Zur Übersicht	Do przeglądu
+{0} von {1} Themen angesehen	Obejrzane tematy: {0} z {1}
+Baby krankenversichern (§ 198 VVG)	Ubezpieczenie zdrowotne dziecka (§ 198 VVG, Niemcy)
+Bellender Husten (BIÖG)	Szczekający kaszel (BIÖG)
+Elterngeld (§ 7 BEEG)	Zasiłek rodzicielski (§ 7 BEEG, Niemcy)
+Elternzeit (§ 16 BEEG)	Urlop rodzicielski (§ 16 BEEG, Niemcy)
+Erste Hilfe bei Kindern (gesund.bund.de)	Pierwsza pomoc u dzieci (gesund.bund.de)
+Fieber bei Kindern (gesund.bund.de)	Gorączka u dzieci (gesund.bund.de)
+Fieberkrampf (gesundheitsinformation.de)	Drgawki gorączkowe (gesundheitsinformation.de)
+Geburt melden (§ 18 PStG)	Zgłoszenie urodzenia (§ 18 PStG, Niemcy)
+Genug Muttermilch (Gesund ins Leben)	Dość mleka matki (Gesund ins Leben)
+Gesetze und Fristen	Przepisy i terminy
+Gesundheit und Alltag	Zdrowie i codzienność
+Gewicht in den ersten Monaten (BIÖG)	Waga w pierwszych miesiącach (BIÖG)
+Honig und Babys (BfR)	Miód a niemowlęta (BfR)
+Husten und Schnupfen (BIÖG)	Kaszel i katar (BIÖG)
+Kindergeld (§ 70 EStG)	Zasiłek na dziecko (§ 70 EStG, Niemcy)
+Nabelpflege (BIÖG)	Pielęgnacja pępka (BIÖG)
+Schütteltrauma (LGL Bayern)	Zespół dziecka potrząsanego (LGL Bawaria)
+Verbrennungen (BIÖG)	Oparzenia (BIÖG)
+Vergiftungen (BIÖG)	Zatrucia (BIÖG)
+Wochenbett (gesund.bund.de)	Połóg (gesund.bund.de)
+Wochenbettdepression (gesund.bund.de)	Depresja poporodowa (gesund.bund.de)
+Heute dran	Na dziś
+Später dran	Na później
+Ab sofort, Tag wählen	Od zaraz, wybierz dzień
+Einmalig, ab {0}	Jednorazowo, od: {0}
+Mal pro Woche, von Montag bis Sonntag. Die App verteilt sie und erinnert, wenn es wieder dran ist.	Razy w tygodniu, od poniedziałku do niedzieli. Aplikacja je rozkłada i przypomina, gdy znów przyjdzie pora.
+Pro Woche	Na tydzień
+Tippe auf die drei Punkte, um Rhythmus und Erinnerung zu ändern.	Dotknij trzech kropek, aby zmienić rytm i przypomnienie.
+Tippe auf „Baden“. Über die drei Punkte stellst du danach ein, wie oft es dran ist.	Dotknij „Kąpiel”. Trzema kropkami ustawisz potem, jak często.
+To-do	Zadanie
+To-do-Liste	Lista zadań
+Täglich, an festen Tagen oder mehrmals pro Woche, mit Erinnerung	Codziennie, w stałe dni lub kilka razy w tygodniu, z przypomnieniem
+Täglich, an festen Wochentagen, mehrmals pro Woche oder einmalig. Was heute dran ist, steht auch auf der Seite Heute.	Codziennie, w stałe dni, kilka razy w tygodniu lub jednorazowo. To, co na dziś, widać też na stronie Dziś.
+Vitamin D jeden Tag, Baden zweimal pro Woche, Müll immer am Dienstag: Du bestimmst den Rhythmus und die Erinnerung. Was heute dran ist, steht auch auf der Seite „Heute“ und lässt sich mit einem Tipp abhaken.	Witamina D codziennie, kąpiel dwa razy w tygodniu, śmieci zawsze we wtorek: ty ustalasz rytm i przypomnienie. To, co na dziś, widać też na stronie „Dziś” i odhaczysz to jednym dotknięciem.
+Was ist zu tun?	Co trzeba zrobić?
+Wie oft?	Jak często?
+Wochentage	Dni tygodnia
+{0}-mal pro Woche, {1} geschafft	{0}× w tygodniu, zrobione: {1}
+Sicherung vom {0}	kopia z {0}
+ohne Sicherung	bez kopii
+{0}: Sicherung vom {1}	{0}: kopia z {1}
+Noch unbekannt, ob es dort eine Sicherung gibt: {0}. Dafür braucht das Handy dort Version 3.8.1 oder neuer.	Nie wiadomo jeszcze, czy jest tam kopia: {0}. Ten telefon potrzebuje wersji 3.8.1 lub nowszej.
+Ob ein anderes Handy eine Sicherung hat, ist nicht bekannt.	Nie wiadomo, czy inny telefon ma kopię.
+Auch die anderen Handys in eurem gemeinsamen Profil haben noch keine Sicherung.	Inne telefony w waszym wspólnym profilu też nie mają jeszcze kopii.
+Im gemeinsamen Profil	We wspólnym profilu
+Und fürs iPhone?	A na iPhone’a?
+Eine Version für iOS ist aktuell nicht geplant. Apple verlangt dafür jedes Jahr eine Gebühr, und die müsste ich bei einer kostenlosen App selbst tragen.	Wersja na iOS nie jest obecnie planowana. Apple pobiera za to coroczną opłatę, którą przy darmowej aplikacji trzeba by pokryć z własnej kieszeni.
+Letzte Sicherung am {0}	Ostatnia kopia: {0}
+Auf diesem Handy noch keine Sicherung	Na tym telefonie nie ma jeszcze kopii
+Tippe, um auch dieses Handy jeden Tag automatisch zu sichern.	Dotknij, aby codziennie automatycznie robić kopię także tego telefonu.
