@@ -7,7 +7,7 @@ final class Quick {
     /** Ein Schlaf, der jetzt beginnt. Merkt sich, was dabei in der App spielt. */
     static SleepMath.Sleep sleep(long now) {
         SleepMath.Sleep s = new SleepMath.Sleep(now, 0);
-        if (SoundService.playing != SoundService.NONE) s.sound = SoundService.name();
+        if (Sounds.playing != Sounds.NONE) s.sound = Sounds.name();
         return s;
     }
 

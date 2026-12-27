@@ -37,13 +37,7 @@ Stand: 26. Dezember 2026. Google ändert die Formulare gelegentlich, im Zweifel 
 **USE_FULL_SCREEN_INTENT**
 > Used only for alarms set by the user. The alarm screen appears over the lock screen so it can be turned off or snoozed.
 
-**FOREGROUND_SERVICE_MEDIA_PLAYBACK**
-> Plays lullabies, noise and the user's own music files with a sleep timer while the screen is off.
-
-**FOREGROUND_SERVICE_SPECIAL_USE**
-> Keeps the camera LED on as a night light until the timer set by the user ends. A visible notification with an "off" button is shown the whole time. No other service type covers this.
-
-Für die Vordergrunddienste verlangt Google je ein kurzes Video: Geräusch mit Timer starten und Bildschirm sperren; LED mit Timer einschalten und über die Benachrichtigung ausschalten.
+**Dienste im Vordergrund**: Ab 3.12 verwendet die App keine mehr, eine Erklärung mit Video ist dafür nicht nötig. Google zählt aber alle aktiven App-Bundles, auch in Testtracks ([Quelle](https://support.google.com/googleplay/android-developer/answer/9214102)). Ist 3.11 oder älter noch in einem Track aktiv, fragt die Play Console weiter danach. Dann 3.12 in diesen Track hochladen und voll ausrollen.
 
 ## Offene Risiken
 

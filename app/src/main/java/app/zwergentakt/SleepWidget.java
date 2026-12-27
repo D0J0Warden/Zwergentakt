@@ -28,7 +28,7 @@ public class SleepWidget extends AppWidgetProvider {
             // Unter einer Minute war es ein versehentlicher Tipp.
             if (now - last.start < SleepMath.MIN) s.sleeps.remove(last);
             else last.end = now;
-            SoundService.woke();
+            Sounds.woke();
             message = T.t("Aufgewacht um {0}", Ui.clock(now));
         } else {
             String problem = s.check(null, now, 0);

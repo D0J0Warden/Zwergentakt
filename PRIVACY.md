@@ -1,19 +1,66 @@
-# Datenschutz
+# Datenschutzerklärung für die App Zwergentakt
 
 Stand: 27. Dezember 2026
 
+Diese Datenschutzerklärung gilt für die Android-App **Zwergentakt** (`app.zwergentakt`). Anbieter ist der Entwickler der App, [D0J0Warden auf GitHub](https://github.com/D0J0Warden/Zwergentakt).
+
 **Kontakt** bei Fragen zum Datenschutz: d0j0warden@gmail.com
 
-- **Kein Konto, kein Server, keine Werbung, keine Auswertung durch uns.** Alle Einträge, Fotos und Sprachnotizen liegen nur auf diesem Handy.
-- **Gemeinsames Profil** (freiwillig): Die App liest und schreibt eine Datei an dem Ort, den du auswählst, zum Beispiel Google Drive. Für diesen Ort gelten die Bedingungen des Anbieters. Wer die Datei öffnen darf, bestimmst du. Darin stehen auch Name, App-Version, letzter Abgleich und Tag der letzten Sicherung jedes Handys.
-- **Sicherungen, Berichte und Tabellen** speichert die App nur dort, wo du es auswählst.
-- **Verschlüsselung**: Sicherungen und neu angelegte gemeinsame Dateien sind verschlüsselt (AES-256). Gemeinsame Dateien öffnet der Einladungscode, Sicherungen dein Passwort, dein Wiederherstellungscode oder der Einladungscode. Ohne beides verhindert die Verschlüsselung nur, dass der Inhalt lesbar in der Datei steht, denn jede Zwergentakt-App kann sie öffnen. Berichte, Tabellen, Notfallkarte, Kita-Karte, Fotobuch und die Datei mit Fotos sind nicht verschlüsselt.
+[English version](PRIVACY.en.md)
+
+## Das Wichtigste
+
+**Kein Konto, kein eigener Server, keine Werbung, keine Auswertung durch uns.** Alle Einträge bleiben auf deinem Handy, außer du teilst sie selbst. Der Entwickler erhält keine Daten, verkauft keine und gibt keine weiter.
+
+## Welche Daten die App verarbeitet und wofür
+
+Nur das, was du selbst einträgst oder aufnimmst, und nur für die Funktion, die du gerade nutzt:
+
+- **Angaben zum Kind und zur Familie**, zum Beispiel Name, Geburtstag, Kontakte auf der Notfallkarte und Termine
+- **Gesundheitsangaben**, zum Beispiel Schlaf, Mahlzeiten, Windeln, Krankheit, Temperatur, Medikamente, Impfungen, Gewicht und Größe
+- **Fotos und Sprachnotizen**, die du aufnimmst oder auswählst
+- **Einstellungen** der App
+
+Daraus berechnet die App auf dem Handy zum Beispiel Schlafzeiten, Erinnerungen und Statistiken.
+
+## An wen Daten gehen
+
+Ohne dein Zutun überträgt die App keine Einträge. Diese Verbindungen gibt es:
+
+- **Gemeinsames Profil** (freiwillig): Die App liest und schreibt eine Datei an dem Ort, den du auswählst, zum Beispiel Google Drive. Empfänger sind der Anbieter dieses Orts und die Personen, denen du die Datei freigibst. Für den Ort gelten die Bedingungen des Anbieters. In der Datei stehen auch Name, App-Version, letzter Abgleich und Tag der letzten Sicherung jedes Handys.
+- **Sicherungen, Berichte, Tabellen und Karten** gehen nur dorthin, wo du sie speicherst, oder an die, denen du sie schickst.
+- **YouTube** (freiwillig): Die App nutzt die YouTube API Services von Google. Beim Suchen des Titels, beim Abspielen und beim Verknüpfen verbindet sich das Handy mit Google. Es gelten die [Datenschutzerklärung von Google](https://policies.google.com/privacy) und die [Nutzungsbedingungen von YouTube](https://www.youtube.com/t/terms). Verknüpfst du ein Konto, liest die App nur deine Playlists. Der Zugriffsschlüssel dafür bleibt auf dem Handy. Den Zugriff beendest du in der App oder unter https://myaccount.google.com/permissions.
 - **Spotify und Amazon Music** (freiwillig): Die App öffnet nur gespeicherte Links in der jeweiligen App. Beim Hinzufügen eines Spotify-Links fragt sie bei Spotify einmal den Titel ab. Es gelten die Datenschutzerklärungen von [Spotify](https://www.spotify.com/legal/privacy-policy/) und [Amazon](https://www.amazon.de/privacy).
-- **YouTube** (freiwillig): Beim Abspielen oder Verknüpfen verbindet sich das Handy mit Google. Es gilt die [Datenschutzerklärung von Google](https://policies.google.com/privacy). Die App liest dabei nur deine Playlists. Den Zugriff kannst du in der App oder unter https://myaccount.google.com/permissions beenden.
-- **Quellenprüfung**: Einmal pro Woche ruft die App die öffentlichen Seiten der genannten Quellen ab. Dabei sehen diese Seiten wie bei jedem Aufruf die IP-Adresse. Einträge werden nicht übertragen.
-- **Rückmeldung** (freiwillig): Die App erstellt einen Mail-Entwurf mit einer sichtbaren Statistik. Abgeschickt wird er nur von dir.
+- **Quellenprüfung**: Einmal pro Woche ruft die App die öffentlichen Seiten der genannten Quellen ab, zum Beispiel von Behörden. Dabei sehen diese Seiten wie bei jedem Aufruf die IP-Adresse. Einträge werden nicht übertragen.
+- **Rückmeldung** (freiwillig): Die App erstellt einen Mail-Entwurf mit einer sichtbaren Statistik an den Entwickler. Abgeschickt wird er nur von dir. Die Mail nutzen wir nur, um die App zu verbessern und dir zu antworten. Auf Wunsch löschen wir sie.
+
+## Berechtigungen
+
 - **Kamera, Mikrofon und NFC** nutzt die App nur, wenn du scannst, fotografierst, aufnimmst oder einen Sticker auflegst. Fotos vom Impfausweis liest die App auf dem Handy selbst, ohne Internet.
 - **Fingerabdruck** (freiwillig, für die Elternsperre): Die Prüfung macht Android. Die App erfährt nur, ob sie geklappt hat.
-- **Löschen**: Mit dem Löschen der App oder ihrer Daten verschwindet alles vom Handy. Geteilte Dateien und Sicherungen löschst du dort, wo du sie gespeichert hast.
+
+## Sicherheit
+
+- Einträge liegen im geschützten Speicher der App, auf den andere Apps keinen Zugriff haben. Sie sind von der Cloud-Sicherung durch Android ausgenommen.
+- Verbindungen ins Internet sind verschlüsselt (HTTPS).
+- Sicherungen und neu angelegte gemeinsame Dateien sind verschlüsselt (AES-256). Gemeinsame Dateien öffnet der Einladungscode, Sicherungen dein Passwort, dein Wiederherstellungscode oder der Einladungscode. Ohne beides verhindert die Verschlüsselung nur, dass der Inhalt lesbar in der Datei steht, denn jede Zwergentakt-App kann sie öffnen.
+- Berichte, Tabellen, Notfallkarte, Kita-Karte, Fotobuch und die Datei mit Fotos sind nicht verschlüsselt.
+
+## Speicherdauer und Löschen
+
+- Die App behält Einträge, bis du sie löschst. Einzelne Einträge und ganze Kinder löschst du in der App.
+- Mit dem Löschen der App oder ihrer Daten verschwindet alles vom Handy.
+- Automatische Sicherungen löscht die App nach der Zeit, die du einstellst. Die letzten drei bleiben erhalten.
+- Geteilte Dateien und Sicherungen löschst du dort, wo du sie gespeichert hast. Wir haben darauf keinen Zugriff.
+
+## Kinder
+
+Die App richtet sich an Eltern und andere Erwachsene, nicht an Kinder.
+
+## Hinweis zur Gesundheit
 
 Die App ist kein Medizinprodukt. Sie diagnostiziert, behandelt, heilt und verhindert keine Krankheiten und ersetzt keine ärztliche Beratung. Texte zu Krankheit und Unfall sind eine allgemeine Informationssammlung mit Quellen.
+
+## Änderungen
+
+Ändert sich etwas, steht die neue Fassung mit Datum auf dieser Seite. Frühere Fassungen sind auf GitHub im Verlauf zu sehen.

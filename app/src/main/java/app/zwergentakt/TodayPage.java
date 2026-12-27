@@ -330,9 +330,9 @@ final class TodayPage {
         l.add(new Entry("Weinen", "Was bisher geholfen hat", "Baby weint", -1, () -> a.open(MainActivity.CALM), null));
         l.add(new Entry("Notiz", "Sprachnotiz aufnehmen", "Sprachnotiz", -1, a::speak, null));
         l.add(new Entry("Scannen", "Code auf Packung oder Milchbeutel", "Scannen", -1, () -> a.scan(a.stock::scanned), null));
-        boolean plays = SoundService.playing != SoundService.NONE;
+        boolean plays = Sounds.playing != Sounds.NONE;
         l.add(new Entry("Musik", Synth.NAMES[store.lastSound], plays ? "Musik stoppen" : "Musik", -1, () -> {
-            if (SoundService.playing != SoundService.NONE) SoundService.stop();
+            if (Sounds.playing != Sounds.NONE) Sounds.stop();
             else a.playSound(store.lastSound);
         }, null));
         l.add(new Entry("Licht", "Nachtlicht und LED mit Timer", "Licht", -1, () -> a.startActivity(new Intent(a, LightActivity.class)), null));

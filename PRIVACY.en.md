@@ -1,19 +1,66 @@
-# Privacy
+# Privacy policy for the app Zwergentakt
 
 As of 27 December 2026
 
+This privacy policy applies to the Android app **Zwergentakt** (`app.zwergentakt`). It is provided by the app's developer, [D0J0Warden on GitHub](https://github.com/D0J0Warden/Zwergentakt).
+
 **Contact** for privacy questions: d0j0warden@gmail.com
 
-- **No account, no server, no ads, no analytics by us.** All entries, photos and voice notes stay on this phone only.
-- **Shared profile** (optional): the app reads and writes one file in the place you choose, for example Google Drive. The provider's terms apply there. You decide who may open the file. It also holds the name, app version, last sync and day of the last backup of each phone.
-- **Backups, reports and tables** are saved only where you choose.
-- **Encryption**: backups and newly created shared files are encrypted (AES-256). Shared files open with the invitation code, backups with your password, your recovery code or the invitation code. Without either, encryption only keeps the content from being readable in the file, because any Zwergentakt app can open it. Reports, tables, the emergency and daycare card, photo books and the file with photos are not encrypted.
+[Deutsche Fassung](PRIVACY.md)
+
+## In short
+
+**No account, no server of our own, no ads, no analytics by us.** All entries stay on your phone unless you share them yourself. The developer receives no data, sells none and passes none on.
+
+## What data the app handles, and why
+
+Only what you enter or record yourself, and only for the feature you are using:
+
+- **Details about the child and family**, such as name, birthday, contacts on the emergency card and appointments
+- **Health details**, such as sleep, meals, nappies, illness, temperature, medicine, vaccinations, weight and height
+- **Photos and voice notes** that you record or choose
+- **Settings** of the app
+
+From these the app works out things like sleep times, reminders and statistics on the phone.
+
+## Who receives data
+
+The app sends no entries unless you act. These connections exist:
+
+- **Shared profile** (optional): the app reads and writes one file in the place you choose, for example Google Drive. Recipients are the provider of that place and the people you give access to the file. The provider's terms apply there. The file also holds the name, app version, last sync and day of the last backup of each phone.
+- **Backups, reports, tables and cards** go only where you save them, or to the people you send them to.
+- **YouTube** (optional): the app uses Google's YouTube API Services. Looking up a title, playing videos or linking an account connects the phone to Google. [Google's privacy policy](https://policies.google.com/privacy) and the [YouTube Terms of Service](https://www.youtube.com/t/terms) apply. If you link an account, the app only reads your playlists. The access key for this stays on the phone. You can end access in the app or at https://myaccount.google.com/permissions.
 - **Spotify and Amazon Music** (optional): the app only opens saved links in the respective app. When you add a Spotify link, it asks Spotify once for the title. The privacy policies of [Spotify](https://www.spotify.com/legal/privacy-policy/) and [Amazon](https://www.amazon.com/privacy) apply.
-- **YouTube** (optional): playing videos or linking an account connects the phone to Google. [Google's privacy policy](https://policies.google.com/privacy) applies. The app only reads your playlists. You can end access in the app or at https://myaccount.google.com/permissions.
-- **Source check**: once a week the app opens the public pages of the listed sources. As with any visit, these pages see the IP address. No entries are sent.
-- **Feedback** (optional): the app creates an email draft with visible statistics. Only you can send it.
+- **Source check**: once a week the app opens the public pages of the listed sources, for example of public authorities. As with any visit, these pages see the IP address. No entries are sent.
+- **Feedback** (optional): the app creates an email draft to the developer with visible statistics. Only you can send it. We use the email only to improve the app and to answer you, and delete it on request.
+
+## Permissions
+
 - **Camera, microphone and NFC** are used only when you scan, take a photo, record or use a sticker. Photos of the vaccination record are read on the phone itself, without internet.
 - **Fingerprint** (optional, for the parental lock): Android does the check. The app only learns whether it succeeded.
-- **Deletion**: deleting the app or its data removes everything from the phone. Delete shared files and backups where you saved them.
+
+## Security
+
+- Entries are kept in the app's protected storage, which other apps cannot access. They are excluded from Android's cloud backup.
+- Internet connections are encrypted (HTTPS).
+- Backups and newly created shared files are encrypted (AES-256). Shared files open with the invitation code, backups with your password, your recovery code or the invitation code. Without either, encryption only keeps the content from being readable in the file, because any Zwergentakt app can open it.
+- Reports, tables, the emergency and daycare card, photo books and the file with photos are not encrypted.
+
+## Retention and deletion
+
+- The app keeps entries until you delete them. You delete single entries and whole children in the app.
+- Deleting the app or its data removes everything from the phone.
+- The app deletes automatic backups after the time you set. The last three are kept.
+- Delete shared files and backups where you saved them. We have no access to them.
+
+## Children
+
+The app is meant for parents and other adults, not for children.
+
+## Health note
 
 The app is not a medical device. It does not diagnose, treat, cure or prevent any medical condition and does not replace medical advice. Texts on illness and accidents are a general collection of information with sources.
+
+## Changes
+
+If something changes, the new version appears on this page with its date. Earlier versions can be seen in the history on GitHub.

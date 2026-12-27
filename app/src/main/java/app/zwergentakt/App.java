@@ -1,10 +1,13 @@
 package app.zwergentakt;
 
+import android.app.Activity;
 import android.app.Application;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.res.Configuration;
+import android.os.Bundle;
+import android.widget.Toast;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -30,6 +33,49 @@ public class App extends Application {
         super.attachBaseContext(base);
         load(base);
         Ui.fonts(base);
+    }
+
+    /** So viele Seiten der App sind gerade zu sehen. */
+    static int shown;
+
+    @Override
+    public void onCreate() {
+        super.onCreate();
+        Sounds.prepare(this);
+        Torch.prepare(this);
+        registerActivityLifecycleCallbacks(new ActivityLifecycleCallbacks() {
+            @Override
+            public void onActivityStarted(Activity a) {
+                shown++;
+                Sounds.window = a.getWindow();
+                Sounds.awake();
+            }
+
+            @Override
+            public void onActivityStopped(Activity a) {
+                shown--;
+                if (Sounds.window == a.getWindow()) Sounds.window = null;
+                // Beim Drehen des Handys ist gleich wieder eine Seite da.
+                if (shown > 0 || a.isChangingConfigurations() || !Sounds.own()) return;
+                Sounds.stop();
+                Toast.makeText(App.this, T.t("Musik gestoppt. Sie spielt nur, solange die App offen ist."), Toast.LENGTH_LONG).show();
+            }
+
+            @Override
+            public void onActivityCreated(Activity a, Bundle state) {}
+
+            @Override
+            public void onActivityResumed(Activity a) {}
+
+            @Override
+            public void onActivityPaused(Activity a) {}
+
+            @Override
+            public void onActivitySaveInstanceState(Activity a, Bundle state) {}
+
+            @Override
+            public void onActivityDestroyed(Activity a) {}
+        });
     }
 
     @Override

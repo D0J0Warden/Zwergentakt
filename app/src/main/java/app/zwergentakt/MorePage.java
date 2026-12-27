@@ -372,6 +372,7 @@ final class MorePage {
         new Group(page, "", SHOWN);
         entry("Nur eine Unterstützung", "Warum die Werte nur Richtwerte sind", () -> StartPage.support(a));
         entry("Wieso kostet die App nichts?", "Die Geschichte hinter Zwergentakt", () -> a.open(MainActivity.WHY));
+        entry("Datenschutzerklärung", "Welche Daten die App nutzt und wer sie bekommt", () -> a.browse("https://github.com/D0J0Warden/Zwergentakt/blob/main/PRIVACY" + (T.lang.equals("de") ? "" : ".en") + ".md"));
 
         orga(page, HIDDEN);
         favorites(top, T.t("Tippe bei einem Eintrag auf den Stern, auch im Reiter Orga. Dann steht er hier oben."));

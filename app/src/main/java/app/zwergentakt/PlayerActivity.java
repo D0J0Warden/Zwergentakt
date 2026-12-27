@@ -68,8 +68,8 @@ public class PlayerActivity extends Activity {
 
     /** Pausiert die andere App nach der gewählten Zeit. */
     private static void timer(Activity a, Store s) {
-        if (s.timerMinutes > 0) SoundService.start(a, SoundService.OTHER_APP, s.timerMinutes * SleepMath.MIN);
-        else SoundService.stop();
+        if (s.timerMinutes > 0) Sounds.start(a, Sounds.OTHER_APP, s.timerMinutes * SleepMath.MIN);
+        else Sounds.stop();
     }
 
     private static Intent intent(android.content.Context c, Store.Video v) {
@@ -192,7 +192,7 @@ public class PlayerActivity extends Activity {
         setContentView(root);
         showTimer();
 
-        SoundService.stop();
+        Sounds.stop();
         web.loadDataWithBaseURL(ORIGIN + "/", page(), "text/html", "utf-8", null);
         handler.postDelayed(slow, 20_000);
     }
@@ -279,7 +279,7 @@ public class PlayerActivity extends Activity {
     private void openApp() {
         js("pause()");
         if (store.timerMinutes > 0) {
-            SoundService.start(this, SoundService.OTHER_APP, store.timerMinutes * SleepMath.MIN);
+            Sounds.start(this, Sounds.OTHER_APP, store.timerMinutes * SleepMath.MIN);
         }
         open(Uri.parse(YouTube.link(video, list)));
     }
