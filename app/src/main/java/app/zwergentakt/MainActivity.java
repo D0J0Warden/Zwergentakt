@@ -50,7 +50,7 @@ public class MainActivity extends Activity {
     /** Unterseiten von Tagebuch und Mehr, ab RITUAL von Heute. */
     static final int CATCH_UP = 10, TIPS = 11, CHECKUPS = 12, VACCINES = 13, GROWTH = 14, FOODS = 15, SITTER = 16, SHIFT = 17,
             STOCK = 18, TEETH = 19, ALBUM = 20, HANDOVER = 21, WEEK = 22, SOURCES = 23, SETTINGS = 24, RITUAL = 25, CALM = 26, DUTY = 27,
-            HABITS = 28, PUMP = 29, POTTY = 30, CARDS = 31, WORDS = 32, DAYCARE = 33, SCHOOL = 34, TASKS = 35, CHORES = 36, MONEY = 37, MEDIA = 38, EMERGENCY = 39, SAND = 40, START = 41, WISHES = 42, WHY = 43, GRAND = 44, HOBBIES = 45, ME = 46, PASS = 47;
+            HABITS = 28, PUMP = 29, POTTY = 30, CARDS = 31, WORDS = 32, DAYCARE = 33, SCHOOL = 34, TASKS = 35, CHORES = 36, MONEY = 37, MEDIA = 38, EMERGENCY = 39, SAND = 40, START = 41, WISHES = 42, WHY = 43, GRAND = 44, HOBBIES = 45, ME = 46, PASS = 47, WEEKS = 48, MIDWIFE = 49, WHERE = 50;
     /** Angabe im Intent: Diese Seite öffnen. */
     static final String OPEN = "open", CHILD = "child";
     private static final int SAVE_BACKUP = 10, OPEN_BACKUP = 11, SAVE_CSV = 12, FOLDER = 13, MUSIC = 14;
@@ -77,6 +77,7 @@ public class MainActivity extends Activity {
     StockPage stock;
     KeepPage keep;
     LifePage life;
+    private WherePage where;
     HobbyPage hobbies;
     AlbumPage album;
     MePage me;
@@ -160,6 +161,7 @@ public class MainActivity extends Activity {
         stock = new StockPage(this);
         keep = new KeepPage(this);
         life = new LifePage(this);
+        where = new WherePage(this);
         hobbies = new HobbyPage(this);
         album = new AlbumPage(this);
         me = new MePage(this);
@@ -321,6 +323,13 @@ public class MainActivity extends Activity {
         } else if (tab == PASS) {
             page.addView(Ui.button(this, T.t("Zurück"), false, v -> back()));
             pass.draw(page);
+        } else if (tab == WHERE) {
+            page.addView(Ui.button(this, T.t("Zurück"), false, v -> back()));
+            where.draw(page);
+        } else if (tab == WEEKS || tab == MIDWIFE) {
+            page.addView(Ui.button(this, T.t("Zurück"), false, v -> back()));
+            if (tab == WEEKS) new WeeksPage(this).first(page);
+            else new WeeksPage(this).midwife(page);
         } else if (tab >= HABITS) life.draw(page, tab);
         else catchUp.draw(page);
         tabs.removeAllViews();
@@ -344,6 +353,7 @@ public class MainActivity extends Activity {
             case SOURCES:
             case WHY:
             case GRAND:
+            case WHERE:
             case ME:
             case SETTINGS:
                 return MORE;
@@ -512,7 +522,7 @@ public class MainActivity extends Activity {
                 t.setGravity(Gravity.CENTER);
                 page.addView(t, Ui.full(this, 4));
             }
-            if (store.phases) phase(arc, new Phases(SleepMath.age(store.settings, now, zone), night), now - last.start, now);
+            if (store.phases) phase(arc, new Phases(SleepMath.age(store.settings, now, zone), night, store.settings), now - last.start, now);
         } else if (last == null || (f.plan.isEmpty() && !f.nightWaking)) {
             arc.show(T.t("Bereit"), T.t("Los geht’s"), T.t("Tippe, sobald dein Baby schläft oder aufwacht"));
         } else if (f.nightWaking) {
@@ -552,6 +562,7 @@ public class MainActivity extends Activity {
             page.addView(row, Ui.full(this, 10));
         }
 
+        AskCard.draw(this, page);
         today.draw(page, f);
     }
 

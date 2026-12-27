@@ -83,6 +83,7 @@ final class StatsPage {
                 value(page, T.t("Tiefschlaf, geschätzt"), T.t("etwa {0}", Ui.span(Math.round(avg.deep / (double) ten) * ten)));
                 value(page, T.t("Leichter Schlaf, geschätzt"), T.t("etwa {0}", Ui.span(Math.round((avg.total - avg.deep) / (double) ten) * ten)));
             }
+            page.addView(Ui.button(a, T.t("Wie genau ist die Vorhersage?"), false, v -> AskCard.review(a)), Ui.full(a, 8));
             value(page, T.t("Bettzeit"), T.t("{0} Uhr", Ui.clockOf(avg.bed)));
             value(page, T.t("Aufgewacht"), T.t("{0} Uhr", Ui.clockOf(avg.morning)));
             SleepMath.Wakes w = SleepMath.wakes(a.store.sleeps, s, now, a.zone, SleepMath.range(SleepMath.age(s, now, a.zone)));
@@ -132,6 +133,13 @@ final class StatsPage {
         }
         page.addView(Ui.text(a, any ? T.t("So siehst du, nach welcher Schlafdauer dein Baby gut gelaunt aufwacht.")
                 : T.t("Tippe nach dem Aufwachen auf der Seite Heute eine Stimmung an, dann erscheint hier die Auswertung."), 14, Ui.DIM), Ui.full(a, 8));
+
+        String few = AskCard.moods(a, 1, from), many = AskCard.moods(a, 2, from);
+        if (!few.isEmpty() || !many.isEmpty()) {
+            page.addView(Ui.title(a, T.t("Stimmung an ungewöhnlichen Tagen")));
+            if (!few.isEmpty()) page.addView(Ui.text(a, T.t("Weniger Schlaf als empfohlen: {0}", few), 15, Ui.TEXT), Ui.full(a, 6));
+            if (!many.isEmpty()) page.addView(Ui.text(a, T.t("Mehr Schlaf als empfohlen: {0}", many), 15, Ui.TEXT), Ui.full(a, 6));
+        }
 
         page.addView(Ui.title(a, T.t("Was beim Schlafen hilft")));
         List<Insights.Finding> found = Insights.of(a.store.sleeps, s, now, a.zone);

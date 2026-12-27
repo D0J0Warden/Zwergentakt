@@ -184,6 +184,8 @@ final class MorePage {
     /** Alles zum Organisieren. Die Suche unter „Mehr“ findet es ebenfalls. */
     private void orga(LinearLayout page, int kind) {
         new Group(page, "Termine und Gesundheit", kind);
+        entry("Die ersten Wochen", "Was normal ist, wann ihr Hilfe holt und was zu erledigen ist", () -> a.open(MainActivity.WEEKS));
+        entry("Hebamme", "Besuche, eure Fragen und die wichtigsten Zahlen zum Zeigen", () -> a.open(MainActivity.MIDWIFE));
         entry("Notfallkarte", "Allergien, Medikamente, Krankenkasse und Kontakte zum Vorzeigen", () -> a.open(MainActivity.EMERGENCY));
         entry("Termine und U-Untersuchungen", "Mit Erinnerung oder Wecker", () -> a.open(MainActivity.CHECKUPS));
         entry("Impfkalender", "Empfehlungen der STIKO zum Abhaken", () -> a.open(MainActivity.VACCINES));
@@ -253,6 +255,7 @@ final class MorePage {
         call(page, T.t("Notruf"), "112", T.t("Bei Lebensgefahr"));
         call(page, T.t("Ärztlicher Bereitschaftsdienst"), "116 117", T.t("Wenn die Praxis geschlossen ist"));
         call(page, T.t("Elterntelefon"), "0800 111 0 550", T.t("Kostenlos. Mo bis Fr 9 bis 17 Uhr, Di und Do bis 19 Uhr"));
+        page.addView(Ui.button(a, Look.mark("Wohin bei Beschwerden?") + T.t("Wohin bei Beschwerden?"), false, v -> a.open(MainActivity.WHERE)), Ui.full(a, 8));
         search = new EditText(a);
         search.setHint(T.t("Suchen, zum Beispiel Zahn"));
         search.setSingleLine();
@@ -278,6 +281,7 @@ final class MorePage {
         page.addView(top);
         new Group(page, "Hilfe und Tipps", FOLD);
         entry("Kurze Einführung", "Sicherung, Erinnerungen und wie die App funktioniert", a.start::again);
+        entry("Wohin bei Beschwerden?", "112, 116 117, Kinderarzt oder zu Hause: einfache Richtwerte", () -> a.open(MainActivity.WHERE));
         entry("Baby weint", "Was es sein könnte und was bisher geholfen hat", () -> a.open(MainActivity.CALM));
         entry("Tipps", "Schlaf, Fieber und Sicherheit aus öffentlichen Quellen", () -> a.open(MainActivity.TIPS));
         entry("Zeit für mich", "Ideen für kleine Auszeiten, Timer und Atempause für Eltern", () -> a.open(MainActivity.ME));

@@ -11,6 +11,7 @@ import android.content.SharedPreferences;
 import android.media.AudioAttributes;
 import android.media.RingtoneManager;
 import android.os.Build;
+import android.os.PowerManager;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -24,8 +25,8 @@ import java.util.List;
 final class Reminders {
     static final String FIRE = "app.zwergentakt.FIRE", DONE = "app.zwergentakt.DONE",
             LATER = "app.zwergentakt.LATER", GIVEN = "app.zwergentakt.GIVEN";
-    private static final String QUIET = "dates", LOUD = "alarm";
-    private static final int MISSED = 900;
+    private static final String QUIET = "dates", LOUD = "alarm", DEEP = "deep";
+    private static final int MISSED = 900, DEEP_ID = 901;
 
     private Reminders() {}
 
@@ -89,6 +90,7 @@ final class Reminders {
             for (Alarm a : mine) {
                 Alarm b = several ? new Alarm(a.at, Children.name(c, id) + ": " + T.t(a.title), a.text, a.loud, a.medicine) : a;
                 b.open = a.open;
+                b.glance = a.glance;
                 b.child = id;
                 l.add(b);
             }
@@ -112,6 +114,14 @@ final class Reminders {
         }
         l.addAll(Life.alarms(s.things, t, z));
         if (!s.hasBirthDay) return l;
+        if (s.phases && s.deepNote && s.asleep()) {
+            long at = Phases.first(s.last(), s.settings, z);
+            if (at > t) {
+                Alarm a = new Alarm(at, T.t("Vermutlich Tiefschlaf"), T.t("Geschätzt nach Alter und Schlafdauer. Vielleicht ein guter Moment zum Ablegen oder Rausschleichen."), false, "");
+                a.glance = true;
+                l.add(a);
+            }
+        }
         if (s.wakeHint > 0 && s.asleep()) {
             long by = s.forecast().wakeBy;
             if (by > t) l.add(new Alarm(by, T.t("Langes Schläfchen"), T.t("Soll es mit dem Schlafen gegen {0} Uhr klappen, wäre jetzt sanftes Wecken gut. Kein Muss.", Ui.clockOf(s.settings.bed)), s.wakeHint == 2, ""));
@@ -131,6 +141,7 @@ final class Reminders {
     }
 
     static void schedule(Context c, Store s) {
+        if (!s.asleep()) awake(c);
         long now = System.currentTimeMillis();
         // Eine Minute Luft, falls der Wecker gerade fällig, aber noch nicht zugestellt ist.
         schedule(c, after(c, s, Math.max(last(c, now), now - SleepMath.MIN)));
@@ -165,7 +176,10 @@ final class Reminders {
         for (Alarm a : list) {
             if (a.at > now + 1000) break;
             if (a.title.isEmpty()) continue;
-            if (quiet && !a.own && (a.medicine.isEmpty() || !work.medicine)) silent.add(a);
+            if (a.glance) {
+                // Nach einem Neustart oder einer Verspätung stimmt die Schätzung nicht mehr.
+                if (!quiet && now - a.at < 5 * SleepMath.MIN) glance(c, a);
+            } else if (quiet && !a.own && (a.medicine.isEmpty() || !work.medicine)) silent.add(a);
             else show(c, a);
             left.removeIf(x -> x.at == a.at && x.title.equals(a.title));
         }
@@ -261,6 +275,27 @@ final class Reminders {
         // Klingelt weiter, bis jemand reagiert, höchstens zehn Minuten.
         if (a.loud) n.flags |= Notification.FLAG_INSISTENT;
         nm.notify(id, n);
+    }
+
+    /** Ohne Ton und Vibration, denn das Kind schläft oft auf dem Arm. */
+    private static void glance(Context c, Alarm a) {
+        NotificationManager nm = c.getSystemService(NotificationManager.class);
+        NotificationChannel deep = new NotificationChannel(DEEP, T.t("Tiefschlaf"), NotificationManager.IMPORTANCE_DEFAULT);
+        deep.setSound(null, null);
+        deep.enableVibration(false);
+        nm.createNotificationChannel(deep);
+        nm.notify(DEEP_ID, new Notification.Builder(c, DEEP).setSmallIcon(R.drawable.ic_day).setContentTitle(a.title).setContentText(a.text)
+                .setStyle(new Notification.BigTextStyle().bigText(a.text)).setAutoCancel(true).setTimeoutAfter(20 * SleepMath.MIN).setCategory(Notification.CATEGORY_STATUS)
+                .setContentIntent(PendingIntent.getActivity(c, 0, new Intent(c, MainActivity.class), PendingIntent.FLAG_IMMUTABLE)).build());
+        if (!nm.areNotificationsEnabled()) return;
+        // Danach geht der Bildschirm so aus, wie es am Handy eingestellt ist.
+        PowerManager.WakeLock w = c.getSystemService(PowerManager.class).newWakeLock(PowerManager.SCREEN_DIM_WAKE_LOCK | PowerManager.ACQUIRE_CAUSES_WAKEUP, "zwergentakt:deep");
+        w.acquire(5000);
+    }
+
+    /** Nach dem Aufwachen ist die Mitteilung überholt. */
+    static void awake(Context c) {
+        c.getSystemService(NotificationManager.class).cancel(DEEP_ID);
     }
 
     private static Notification.Action action(Context c, Alarm a, int id, String what, String name) {

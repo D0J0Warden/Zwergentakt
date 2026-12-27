@@ -2078,3 +2078,186 @@ Gezählt wird genau von {0} bis {1}. Schlaf davor zählt nicht mit.	Compté exac
 , {0} stehen schon in einem anderen Eintrag	, {0} figurent déjà dans une autre entrée
 Zusammen: {0}	Total : {0}
 Alle Einträge in voller Länge: {0}	Toutes les entrées en entier : {0}
+Mitteilung, wenn der Tiefschlaf beginnt	Message au début du sommeil profond
+Kommt einmal je Schlaf, ohne Ton und Vibration, und weckt kurz das Display. Gilt nur auf diesem Handy und schweigt im Arbeitsmodus.	Apparaît une fois par sommeil, sans son ni vibration, et allume brièvement l'écran. Vaut seulement pour ce téléphone et se tait en mode travail.
+Vermutlich Tiefschlaf	Sans doute sommeil profond
+Geschätzt nach Alter und Schlafdauer. Vielleicht ein guter Moment zum Ablegen oder Rausschleichen.	Estimé selon l'âge et la durée du sommeil. Peut-être le bon moment pour poser bébé ou filer en douce.
+Wie schläft es gerade?	Comment dort votre enfant en ce moment ?
+Nur hinschauen, bitte nicht wecken.	Regardez seulement, sans réveiller.
+Tief: liegt still, atmet gleichmäßig	Profond : immobile, respiration régulière
+Leicht: zuckt, Augen oder Gesicht bewegen sich	Léger : petits sursauts, yeux ou visage bougent
+Von allein aufgewacht?	Réveil spontané ?
+Geweckte Schlafzeiten verfälschen sonst die übliche Dauer.	Sinon, les sommeils interrompus faussent la durée habituelle.
+Von allein	Tout seul
+Wurde geweckt	A été réveillé
+Wie lief das Einschlafen davor?	Comment s'est passé l'endormissement ?
+So findet die App den passenden Zeitpunkt.	Ainsi l'appli trouve le bon moment.
+Ging leicht	Facilement
+Hat gedauert	A pris du temps
+War schon überdreht	Déjà surexcité de fatigue
+Danke, das fließt in die Vorhersage ein.	Merci, la prévision en tiendra compte.
+Jetzt nicht	Pas maintenant
+Die App hat eure letzten zwei Wochen nachgerechnet, jeweils nur mit dem, was sie zu dem Zeitpunkt wusste.	L'appli a recalculé vos deux dernières semaines, chaque fois avec ce qu'elle savait à ce moment-là.
+Einschlafen: noch zu wenige Einträge.	Endormissement : pas encore assez de données.
+Einschlafen: im Schnitt {0} Minuten daneben, aus {1} Vorhersagen.	Endormissement : {0} minutes d'écart en moyenne, sur {1} prévisions.
+Aufwachen: noch zu wenige Einträge.	Réveil : pas encore assez de données.
+Aufwachen: im Schnitt {0} Minuten daneben, aus {1} Vorhersagen.	Réveil : {0} minutes d'écart en moyenne, sur {1} prévisions.
+Tiefschlaf: noch keine Antwort von euch.	Sommeil profond : pas encore de réponse de votre part.
+Tiefschlaf: {0} von {1} Antworten passten zur Schätzung.	Sommeil profond : {0} réponses sur {1} correspondaient à l'estimation.
+Ab {0} Antworten passt die App sie an euer Kind an.	À partir de {0} réponses, l'appli l'adapte à votre enfant.
+Bei eurem Kind rechnet die App nachts mit dem ersten Tiefschlaf nach etwa {0} Minuten, im Durchschnitt wären es {1}.	Pour votre enfant, l'appli prévoit la nuit le premier sommeil profond après environ {0} minutes ; la moyenne serait de {1}.
+Genauer wird es, wenn ihr Einschlafen und Aufwachen gleich antippt, vergessene Zeiten nachtragt und die kurzen Fragen beantwortet. Alles bleibt auf euren Handys. Wie stark eine Antwort zählt, ist eine eigene Annahme der App.	C'est plus précis si vous notez tout de suite l'endormissement et le réveil, ajoutez les oublis et répondez aux petites questions. Tout reste sur vos téléphones. Le poids d'une réponse est une hypothèse propre à l'appli.
+Wie genau ist die Vorhersage?	La prévision est-elle précise ?
+Schlafzeichen	Signes de sommeil
+Kurze Fragen zum Schlaf	Petites questions sur le sommeil
+Ab und zu	De temps en temps
+Höchstens zwei am Tag, auf der Seite Heute. Die Antworten machen eure eigenen Vorhersagen genauer und werden nicht verschickt, nur mit eurem gemeinsamen Profil abgeglichen.	Deux par jour au maximum, sur la page Aujourd'hui. Les réponses rendent vos propres prévisions plus précises et ne sont envoyées nulle part, seulement synchronisées avec votre profil commun.
+Alles für den nächsten Besuch: Zahlen zum Zeigen, eure Fragen und was besprochen wurde.	Tout pour la prochaine visite : chiffres à montrer, vos questions et ce qui a été dit.
+Am häufigsten: {0}	Le plus souvent : {0}
+Auf einen Blick	En un coup d'œil
+Ausführlich als PDF	En détail au format PDF
+Besuch eintragen	Ajouter une visite
+Besuche, eure Fragen und die wichtigsten Zahlen zum Zeigen	Visites, vos questions et les chiffres clés à montrer
+Das Wichtigste für den Anfang. Ihr müsst nicht alles heute schaffen.	L'essentiel pour commencer. Rien n'oblige à tout faire aujourd'hui.
+Das steht euch zu	Ce à quoi vous avez droit
+Die Frist war am {0}, fragt am besten gleich nach.	Le délai était le {0}, renseignez-vous sans tarder.
+Die ersten Wochen	Les premières semaines
+Frage	Question
+Frage für den nächsten Besuch	Question pour la prochaine visite
+Frage notieren	Noter une question
+Fragt höchstens einmal am Tag, wenn der Schlaf der letzten 24 Stunden klar unter oder über der Empfehlung lag. Die Auswertung steht unter Statistik.	Demande au plus une fois par jour si le sommeil des dernières 24 heures était nettement en dessous ou au-dessus de la recommandation. Le résultat figure dans les statistiques.
+Freiwillig, ein Tipp genügt.	Facultatif, un geste suffit.
+Gesetzlich Versicherte: in den ersten zehn Tagen bis zu 20 Besuche, danach bis zur zwölften Woche bis zu 16 weitere Besuche oder Telefonate. Bei Fragen zum Stillen hilft die Hebamme bis zum Ende der Stillzeit. Wer nicht stillt, kann sich bis zum Ende des neunten Monats noch bis zu achtmal melden.	Assurance publique allemande : jusqu'à 20 visites les dix premiers jours, puis jusqu'à 16 autres visites ou appels jusqu'à la douzième semaine. La sage-femme répond aux questions d'allaitement jusqu'à la fin de celui-ci. Sans allaitement, jusqu'à huit contacts de plus sont possibles jusqu'à la fin du neuvième mois.
+Gewicht eintragen	Noter le poids
+Gilt für Deutschland. Antippen hakt ab, über die drei Punkte stellst du eine Erinnerung.	Valable pour l'Allemagne. Touchez pour cocher, les trois points servent à créer un rappel.
+Hebamme eintragen	Ajouter la sage-femme
+Hilfe holen	Demander de l'aide
+In den letzten 24 Stunden	Dans les dernières 24 heures
+In den letzten 24 Stunden waren es {0} Schlaf, empfohlen sind {1} bis {2} Stunden.	{0} de sommeil ces dernières 24 heures ; la recommandation est de {1} à {2} heures.
+Mehr Schlaf als empfohlen: {0}	Plus de sommeil que recommandé : {0}
+Name	Nom
+Noch kein Termin eingetragen.	Aucun rendez-vous noté pour l'instant.
+Notiz zum Besuch	Note sur la visite
+Nächste Besuche	Prochaines visites
+Stimmung an ungewöhnlichen Tagen	Humeur les jours inhabituels
+Stimmung nach ungewöhnlichen Tagen	Humeur après les jours inhabituels
+Tag {0}, Woche {1}	Jour {0}, semaine {1}
+Telefon	Téléphone
+Unser Baby	Notre bébé
+Unsere Fragen	Nos questions
+Vielleicht fehlt ein Eintrag im Tagebuch.	Il manque peut-être une entrée dans le journal.
+Was besprochen wurde	Ce qui a été dit
+Was jetzt normal ist	Ce qui est normal en ce moment
+Was normal ist, wann ihr Hilfe holt und was zu erledigen ist	Ce qui est normal, quand demander de l'aide et les démarches à faire
+Was war heute los?	Que s'est-il passé aujourd'hui ?
+Weniger Schlaf als empfohlen: {0}	Moins de sommeil que recommandé : {0}
+Wie ist die Stimmung heute?	Quelle est l'humeur aujourd'hui ?
+Zu erledigen	À faire
+{0} Prozent des Geburtsgewichts von {1} kg	{0} pour cent du poids de naissance de {1} kg
+{0} g seit {1}	{0} g depuis {1}
+{0} nass, {1} voll	{0} mouillées, {1} sales
+Zahnt	Fait ses dents
+Krank	Malade
+Viel erlebt	Journée riche
+Unterwegs	En déplacement
+Schläfchen fiel aus	Sieste sautée
+Nichts Besonderes	Rien de spécial
+Geburt beim Standesamt melden	Déclarer la naissance à l'état civil
+Nach einer Geburt in Klinik oder Geburtshaus erledigt das meist die Einrichtung, ihr nennt nur den Namen. Nach einer Hausgeburt geht ihr selbst hin.	Après une naissance en clinique ou maison de naissance, l'établissement s'en charge en général, vous donnez seulement le prénom et le nom. Après un accouchement à domicile, vous y allez vous-mêmes.
+Krankenkasse Bescheid geben	Prévenir la caisse maladie
+Dein Baby ist dann rückwirkend ab der Geburt versichert.	Votre bébé est alors assuré rétroactivement depuis la naissance.
+Elterngeld beantragen	Demander l'allocation parentale (Elterngeld)
+Es wird höchstens drei Monate rückwirkend gezahlt.	Il est versé rétroactivement pour trois mois au maximum.
+Kindergeld beantragen	Demander les allocations familiales (Kindergeld)
+Oft kommt vorher ein Schreiben der Familienkasse. Darauf könnt ihr warten.	La Familienkasse envoie souvent un courrier avant. Vous pouvez l'attendre.
+Elternzeit anmelden	Déclarer le congé parental
+Beim Arbeitgeber, spätestens sieben Wochen vor dem Beginn.	Auprès de l'employeur, au plus tard sept semaines avant le début.
+Kinderarztpraxis suchen	Trouver un pédiatre
+Die U2 ist am 3. bis 10. Lebenstag, die U3 in der 4. bis 5. Woche.	L'examen U2 a lieu du 3e au 10e jour, le U3 à la 4e ou 5e semaine.
+Nachsorge in der Frauenarztpraxis	Visite de suivi chez le gynécologue
+Üblich ist sie etwa drei bis acht Wochen nach der Geburt.	Elle a lieu en général trois à huit semaines après la naissance.
+Rückbildungskurs suchen	Trouver un cours de rééducation postnatale
+Beginn etwa acht Wochen nach der Geburt. Frag die Hebamme, wann es für dich passt.	Début environ huit semaines après la naissance. Demandez à la sage-femme quand cela vous convient.
+Vaterschaft und Sorge klären	Régler la paternité et l'autorité parentale
+Nur wenn ihr nicht verheiratet seid. Hilfe gibt es kostenlos beim Jugendamt.	Seulement si vous n'êtes pas mariés. Le Jugendamt vous aide gratuitement.
+Erst leichter, dann schwerer	D'abord plus léger, puis plus lourd
+In den ersten Tagen nehmen Babys etwas ab. Nach etwa einer Woche, spätestens um den zehnten Tag, ist das Geburtsgewicht meist wieder erreicht.	Les bébés perdent un peu de poids les premiers jours. Après une semaine environ, au plus tard vers le dixième jour, le poids de naissance est en général retrouvé.
+So viel Zunahme ist üblich	Une prise de poids habituelle
+In den ersten beiden Monaten sind es etwa 170 bis 330 Gramm pro Woche.	Les deux premiers mois, c'est environ 170 à 330 grammes par semaine.
+Trinkt es genug?	Boit-il assez ?
+Fünf oder mehr nasse Windeln am Tag und heller Urin sind ein gutes Zeichen, sobald genug Milch fließt.	Cinq couches mouillées ou plus par jour et une urine claire sont bon signe, dès que le lait coule bien.
+Der Nabel	Le nombril
+Der Rest der Nabelschnur trocknet ein und fällt nach etwa zwei Wochen ab. Halte ihn sauber und trocken und klappe die Windel darunter um.	Le reste du cordon sèche et tombe après deux semaines environ. Gardez-le propre et sec et repliez la couche en dessous.
+Tränen ohne Grund	Des larmes sans raison
+Der Babyblues in den ersten Tagen ist häufig und geht von allein vorbei. Bleibt die Traurigkeit länger als zwei Wochen, sprich mit der Hebamme oder einer Praxis.	Le baby blues des premiers jours est fréquent et passe tout seul. Si la tristesse dure plus de deux semaines, parlez-en à la sage-femme ou à un médecin.
+Wochenbett heißt ausruhen	Après la naissance, on se repose
+Der Körper braucht etwa sechs bis acht Wochen. Der Abwasch zählt nicht zur Rückbildung, den darf der Besuch machen.	Le corps a besoin d'environ six à huit semaines. La vaisselle ne fait pas partie de la rééducation, les visiteurs peuvent s'en charger.
+Frühe Hilfen	Aides précoces (Frühe Hilfen)
+Kostenlose Unterstützung für Familien von der Schwangerschaft bis zum dritten Geburtstag. Niemand muss dafür ein Problem beweisen.	Un soutien gratuit pour les familles, de la grossesse au troisième anniversaire. Personne n'a à prouver un problème.
+Beim Baby gleich in die Praxis	Bébé : consulter tout de suite
+Fieber ab 38 Grad, es trinkt nicht, ist schlapp oder kaum zu wecken, hat einen Ausschlag oder kaum nasse Windeln. Ist die Praxis zu: 116 117.	Fièvre à partir de 38 °C, refus de boire, bébé mou ou difficile à réveiller, éruption ou presque pas de couches mouillées. Cabinet fermé : 116 117.
+Beim Nabel nachfragen	Demander conseil pour le nombril
+Er ist gerötet oder geschwollen oder es tritt Flüssigkeit aus. Zeig ihn der Hebamme oder der Praxis.	Il est rouge ou gonflé, ou du liquide s'écoule. Montrez-le à la sage-femme ou au médecin.
+Bei der Mutter gleich in die Praxis	Mère : consulter tout de suite
+Länger als zwei Stunden jede Stunde eine volle Binde, große Blutklumpen, übel riechender Ausfluss, Fieber ab 38 Grad, Schmerzen beim Wasserlassen oder im Bauch, ein geschwollenes schmerzendes Bein, eine rote schmerzende Brust oder eine veränderte Kaiserschnittnarbe.	Une serviette pleine chaque heure pendant plus de deux heures, de gros caillots, des pertes malodorantes, une fièvre à partir de 38 °C, des douleurs en urinant ou au ventre, une jambe gonflée et douloureuse, un sein rouge et douloureux ou une cicatrice de césarienne modifiée.
+Sofort die 112	Appeler tout de suite le 112
+Brustschmerzen, Atemnot, eine sehr starke Blutung, das Baby atmet schlecht oder jemand ist nicht ansprechbar. Auch wenn du Angst hast, dir oder dem Baby etwas anzutun.	Douleurs dans la poitrine, difficulté à respirer, saignement très abondant, le bébé respire mal ou quelqu'un ne réagit plus. Aussi si vous avez peur de vous faire du mal ou d'en faire au bébé.
+112 oder Notaufnahme	112 ou urgences
+112, 116 117, Kinderarzt oder zu Hause: einfache Richtwerte	112, 116 117, pédiatre ou à la maison : repères simples
+Atemnot, bewusstlos oder kaum ansprechbar, stark verwirrt, Krampfanfall, steifer Nacken, blasse oder bläuliche Haut, sehr starke Schmerzen, schwere Verletzung oder Vergiftung.	Difficulté à respirer, inconscient ou réagissant à peine, très confus, convulsions, nuque raide, peau pâle ou bleutée, douleurs très fortes, blessure grave ou intoxication.
+Atemnot, kaum ansprechbar oder steifer Nacken. Auch wenn Flecken bei Fieber unter einem aufgedrückten Glas sichtbar bleiben.	Difficulté à respirer, réagit à peine ou nuque raide. Aussi si, avec de la fièvre, des taches restent visibles sous un verre pressé.
+Atemnot, steifer Nacken oder kaum ansprechbar.	Difficulté à respirer, nuque raide ou réagit à peine.
+Atmet schnell oder angestrengt, hustet bis zum Erbrechen, trinkt nicht, hat länger als drei Tage Fieber oder ist nach einer Woche nicht besser dran.	Respire vite ou avec effort, tousse jusqu'à vomir, ne boit pas, a de la fièvre depuis plus de trois jours ou ne va pas mieux après une semaine.
+Bauchschmerzen	Mal au ventre
+Bellender Husten	Toux aboyante
+Bewusstlos, Atemnot, benimmt sich auffällig oder hat eine Knopfzelle oder einen Magneten verschluckt.	Inconscient, difficulté à respirer, comportement étrange, ou a avalé une pile bouton ou un aimant.
+Bis Hilfe da ist: nicht festhalten, nichts in den Mund geben, weich abpolstern, auf die Uhr schauen. Danach auf die Seite legen.	En attendant les secours : ne pas le retenir, ne rien mettre dans la bouche, protéger avec du mou, regarder l'heure. Ensuite, l'allonger sur le côté.
+Bis Hilfe da ist: ruhig bleiben, aufrecht auf den Arm nehmen und kühle Luft am offenen Fenster atmen lassen.	En attendant les secours : rester calme, le tenir droit dans les bras et lui faire respirer l'air frais à la fenêtre ouverte.
+Die 116 117 ist der ärztliche Bereitschaftsdienst, wenn Praxen geschlossen sind. Die Texte fassen Empfehlungen öffentlicher Stellen zusammen und ersetzen keinen ärztlichen Rat.	Le 116 117 est le service médical de garde en Allemagne quand les cabinets sont fermés. Les textes résument les conseils d'organismes publics et ne remplacent pas un avis médical.
+Ein leichter Ausschlag bei einem leichten Infekt vergeht meist von allein. Beobachten.	Une légère éruption lors d'une petite infection disparaît en général toute seule. À surveiller.
+Erbrechen und Durchfall	Vomissements et diarrhée
+Etwas Giftiges oder Gefährliches verschluckt	A avalé quelque chose de toxique ou dangereux
+Für euer junges Baby	Pour votre tout-petit
+Großflächig, tief oder im Gesicht, an Händen, Füßen oder im Windelbereich. Große Flächen nicht kühlen, nur locker und sauber abdecken.	Étendue, profonde ou au visage, aux mains, aux pieds ou sous la couche. Ne pas refroidir les grandes surfaces, seulement couvrir proprement sans serrer.
+Hautausschlag	Éruption cutanée
+Husten und Schnupfen	Toux et rhume
+Im ersten Lebensjahr ab 38 Grad, später über 39 Grad. Auch wenn es länger als drei Tage dauert, das Kind nichts trinkt oder Ausschlag, Erbrechen, Durchfall oder Bauchschmerzen dazukommen.	La première année dès 38 °C, ensuite au-dessus de 39 °C. Aussi si cela dure plus de trois jours, si l'enfant ne boit pas ou si s'ajoutent éruption, vomissements, diarrhée ou mal au ventre.
+Im ersten Lebensjahr immer. Später: trinkt nicht, erbricht immer wieder, Blut im Stuhl, Fieber, harter Bauch, trockene Lippen oder acht Stunden lang kein Urin.	Toujours la première année. Ensuite : ne boit pas, vomit sans arrêt, sang dans les selles, fièvre, ventre dur, lèvres sèches ou pas d'urine depuis huit heures.
+Immer sofort die 112	Toujours tout de suite le 112
+Jede kleinere Verbrennung mit Blasen.	Toute petite brûlure avec des cloques.
+Jeden plötzlichen bellenden Husten untersuchen lassen, auch wenn der Anfall schon vorbei ist.	Faire examiner toute toux aboyante soudaine, même si la crise est passée.
+Jeder Ausschlag mit Fieber und jeder, den ihr nicht kennt. Ruft vorher an, er könnte ansteckend sein.	Toute éruption avec fièvre et toute éruption inconnue. Appelez avant, elle pourrait être contagieuse.
+Kaum ansprechbar oder sehr schlapp. Auch bei Erbrechen nach einem Sturz auf den Kopf.	Réagit à peine ou très mou. Aussi en cas de vomissements après une chute sur la tête.
+Kaum ansprechbar, steifer Nacken, atmet schwer oder sehr schnell, blasse oder bläuliche Haut.	Réagit à peine, nuque raide, respiration difficile ou très rapide, peau pâle ou bleutée.
+Kinderarztpraxis, wenn zu: 116 117	Pédiatre, si fermé : 116 117
+Kleine Stellen höchstens zehn Minuten mit handwarmem Wasser kühlen. Kein Eis, keine Salbe, kein Mehl, Blasen nicht öffnen.	Refroidir les petites zones dix minutes au plus à l'eau tiède. Pas de glace, pas de pommade, pas de farine, ne pas percer les cloques.
+Kopfschmerzen oder Schwindel, oder ihr seid unsicher.	Maux de tête ou vertiges, ou si vous avez un doute.
+Krampfanfall	Convulsions
+Leichte Schmerzen: hinlegen, trösten und eine Stunde beobachten.	Douleurs légères : allonger, consoler et observer une heure.
+Nach einer Stunde nicht besser oder immer wieder da, harter Bauch, Fieber, Erbrechen, Durchfall oder Blut im Stuhl.	Pas mieux après une heure ou revient sans cesse, ventre dur, fièvre, vomissements, diarrhée ou sang dans les selles.
+Nach jedem Krampf untersuchen lassen, auch wenn er schnell vorbei war.	Faire examiner l'enfant après chaque convulsion, même brève.
+Nicht zum Erbrechen bringen und keine Milch geben. Packung oder Pflanze bereithalten.	Ne pas faire vomir et ne pas donner de lait. Garder l'emballage ou la plante à portée de main.
+Nur grobe Richtwerte, keine Diagnose. Wirkt dein Kind schwer krank oder bist du unsicher, hol immer Hilfe.	Simples repères, pas un diagnostic. Si votre enfant semble très malade ou en cas de doute, demandez toujours de l'aide.
+Oft kleine Schlucke geben, Stillkinder häufiger anlegen, Säuglingsmilch nicht verdünnen. Elektrolytlösung aus der Apotheke nur mit Wasser anrühren.	Donner souvent de petites gorgées, allaiter plus souvent, ne pas diluer le lait infantile. Mélanger la solution de réhydratation de la pharmacie uniquement avec de l'eau.
+Ohren und Hals	Oreilles et gorge
+Ruft die 112, ganz besonders beim ersten Krampf, im ersten Vierteljahr oder wenn er nicht nach wenigen Minuten aufhört.	Appelez le 112, surtout pour une première convulsion, les trois premiers mois ou si elle ne s'arrête pas en quelques minutes.
+Ruhe, viel trinken und Wärme, wenn sie guttut. Honig erst ab dem ersten Geburtstag.	Repos, beaucoup à boire et de la chaleur si cela fait du bien. Du miel seulement après le premier anniversaire.
+Schwere Atemnot oder bläuliche Lippen.	Grande difficulté à respirer ou lèvres bleutées.
+Schwere Atemnot, das Kind ringt nach Luft.	Grande difficulté à respirer, l'enfant cherche son air.
+Sehr starke Schmerzen, das Kind ist blass und schreit ununterbrochen.	Douleurs très fortes, l'enfant est pâle et crie sans arrêt.
+Selbst helfen	Ce que vous pouvez faire
+Spielt es ganz normal weiter: 24 Stunden gut beobachten, denn Beschwerden können später kommen.	S'il continue à jouer normalement : bien surveiller pendant 24 heures, des troubles peuvent apparaître plus tard.
+Sturz auf den Kopf	Chute sur la tête
+Unter drei Monaten gilt: bei Fieber ab 38 Grad, bei Husten oder wenn das Baby nicht trinkt, immer gleich ärztlich untersuchen lassen.	Avant trois mois : en cas de fièvre dès 38 °C, de toux ou si le bébé ne boit pas, consulter toujours tout de suite.
+Unter zwei Jahren immer. Später: länger als zwei Tage, wirkt krank, hohes Fieber oder gelbe Punkte auf den Mandeln.	Toujours avant deux ans. Ensuite : plus de deux jours, semble malade, forte fièvre ou points jaunes sur les amygdales.
+Verbrennung und Verbrühung	Brûlures
+Viel trinken lassen, Ruhe, leicht anziehen. Fiebersaft nur, wenn es dem Kind schlecht geht, nach Packungsbeilage. Kein Aspirin (ASS).	Beaucoup boire, repos, vêtements légers. Un médicament contre la fièvre seulement si l'enfant se sent mal, selon la notice. Pas d'aspirine.
+Viel trinken, Ruhe, feuchte Luft im Zimmer, Kochsalztropfen für die Nase. Keine Öle mit Menthol oder Eukalyptus.	Beaucoup boire, repos, air humide dans la chambre, sérum physiologique pour le nez. Pas d'huiles au menthol ou à l'eucalyptus.
+War bewusstlos, auch nur kurz. Krampft, erbricht, ist verwirrt oder ungewöhnlich müde, sieht doppelt oder schreit ununterbrochen.	A perdu connaissance, même brièvement. Convulse, vomit, est confus ou anormalement fatigué, voit double ou crie sans arrêt.
+Was hat dein Kind?	Qu'a votre enfant ?
+Wirkt es noch gesund: sofort den Giftnotruf eures Bundeslands anrufen und erst danach etwas tun.	S'il semble encore bien : appeler tout de suite le centre antipoison de votre région, puis seulement agir.
+Wohin bei Beschwerden?	Où aller en cas de maladie ?
+Wann zum Arzt (BIÖG)	Quand consulter (BIÖG)
+Anlaufstellen bei Krankheit (gesund.bund.de)	Où aller en cas de maladie (gesund.bund.de)
+Hilfe nach der Geburt (gesund.bund.de)	Aide après la naissance (gesund.bund.de)
+Checkliste nach der Geburt (familienportal.de)	Liste après la naissance (familienportal.de)

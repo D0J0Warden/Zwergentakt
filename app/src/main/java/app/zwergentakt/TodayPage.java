@@ -416,6 +416,8 @@ final class TodayPage {
         if (visit != null) hint(texts, actions, T.t("Termin war da"), T.t("{0}. Tippe, um alles abzuhaken.", Visit.label(visit.title)), () -> a.more.askTick(visit));
         hint(texts, actions, T.t("Nächster Termin"), a.more.nextAppointment(), () -> a.open(MainActivity.CHECKUPS));
         hint(texts, actions, T.t("U-Untersuchung"), a.more.checkupDue(), () -> a.open(MainActivity.CHECKUPS));
+        Weeks.Task first = store.hasBirthDay ? Weeks.urgent(store.things, LocalDate.ofEpochDay(store.settings.birthDay), LocalDate.now(z)) : null;
+        hint(texts, actions, T.t("Die ersten Wochen"), first == null ? null : T.t("{0} bis {1}", T.t(first.name), first.due(LocalDate.ofEpochDay(store.settings.birthDay)).format(MorePage.DATE)), () -> a.open(MainActivity.WEEKS));
         hint(texts, actions, T.t("Impfungen"), a.care.vaccineDue(), () -> a.open(MainActivity.VACCINES));
         hint(texts, actions, T.t("Muttermilch"), a.stock.milkDue(), () -> a.stock.show(1));
         hint(texts, actions, T.t("Einkaufen"), a.stock.shopping(), () -> a.stock.show(2));

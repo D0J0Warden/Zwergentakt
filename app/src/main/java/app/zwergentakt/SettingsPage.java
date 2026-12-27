@@ -68,6 +68,28 @@ final class SettingsPage {
             a.changed();
         });
         hint(page, T.t("Eine Schätzung nach Alter und Schlafdauer. Das Handy misst nichts."));
+        if (store.phases) {
+            choice(page, T.t("Mitteilung, wenn der Tiefschlaf beginnt"), new String[] {T.t("Aus"), T.t("An")}, store.deepNote ? 1 : 0, i -> {
+                a.store.deepNote = i == 1;
+                a.changed();
+                if (i == 1) a.askNotifications();
+            });
+            hint(page, T.t("Kommt einmal je Schlaf, ohne Ton und Vibration, und weckt kurz das Display. Gilt nur auf diesem Handy und schweigt im Arbeitsmodus."));
+        }
+
+        choice(page, T.t("Kurze Fragen zum Schlaf"), new String[] {T.t("Aus"), T.t("Ab und zu")}, store.asks ? 1 : 0, i -> {
+            a.store.asks = i == 1;
+            a.store.asksOff = 0;
+            a.changed();
+        });
+        hint(page, T.t("Höchstens zwei am Tag, auf der Seite Heute. Die Antworten machen eure eigenen Vorhersagen genauer und werden nicht verschickt, nur mit eurem gemeinsamen Profil abgeglichen."));
+
+        choice(page, T.t("Stimmung nach ungewöhnlichen Tagen"), new String[] {T.t("Aus"), T.t("An")}, store.moodAsks ? 1 : 0, i -> {
+            a.store.moodAsks = i == 1;
+            a.store.moodOff = 0;
+            a.changed();
+        });
+        hint(page, T.t("Fragt höchstens einmal am Tag, wenn der Schlaf der letzten 24 Stunden klar unter oder über der Empfehlung lag. Die Auswertung steht unter Statistik."));
 
         page.addView(Ui.title(a, T.t("Bedienung")));
         page.addView(Ui.text(a, T.t("Mahlzeiten und Windeln eintragen"), 16, Ui.TEXT));
