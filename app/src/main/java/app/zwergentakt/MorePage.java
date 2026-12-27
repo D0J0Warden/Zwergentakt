@@ -279,6 +279,7 @@ final class MorePage {
         entry("Kurze Einführung", "Sicherung, Erinnerungen und wie die App funktioniert", a.start::again);
         entry("Baby weint", "Was es sein könnte und was bisher geholfen hat", () -> a.open(MainActivity.CALM));
         entry("Tipps", "Schlaf, Fieber und Sicherheit aus öffentlichen Quellen", () -> a.open(MainActivity.TIPS));
+        entry("Zeit für mich", "Ideen für kleine Auszeiten, Timer und Atempause für Eltern", () -> a.open(MainActivity.ME));
         entry("Für Oma und Opa", "Tricks fürs Enkelkind mit einem Augenzwinkern, auch zum Verschicken", () -> a.open(MainActivity.GRAND));
 
         new Group(page, "Familie", FOLD);
@@ -793,7 +794,7 @@ final class MorePage {
     /** day = Vorschlag für einen neuen Termin, null = morgen oder was zum Anlass passt. */
     void editAppointment(String name, Appointment old, LocalDate day) {
         // Der Name verbindet Termin und Hobby, deshalb steht er fest. Vorsorge gehört dort nicht hin.
-        boolean hobby = Hobby.of(a.store.things, name) != null, birthDay = a.store.hasBirthDay && !hobby;
+        boolean hobby = Hobby.of(a.store.things, name) != null, pause = name.startsWith(T.t("Auszeit")), birthDay = a.store.hasBirthDay && !hobby && !pause;
         Set<String> chosen = new LinkedHashSet<>();
         List<String> free = new ArrayList<>();
         int first = -1;
@@ -807,7 +808,7 @@ final class MorePage {
         if (birthDay && first >= 0 && start.isBefore(Guide.checkup(first, birth)[0])) start = Guide.checkup(first, birth)[0];
         if (birthDay) for (Vaccines.Dose d : Vaccines.of(a.store.settings)) if (chosen.contains(Visit.VACCINE + d.name) && start.isBefore(d.from)) start = d.from;
         if (day != null) start = day;
-        long[] at = {old == null ? start.atTime(hobby ? 16 : 10, 0).atZone(a.zone).toInstant().toEpochMilli() : old.at};
+        long[] at = {old == null ? start.atTime(hobby ? 16 : pause ? 19 : 10, 0).atZone(a.zone).toInstant().toEpochMilli() : old.at};
         boolean[] picked = {old != null};
         int[] cancelled = {old == null ? 0 : old.cancelled};
         LinearLayout box = Ui.column(a), offers = Ui.column(a), quick = Ui.column(a), often = Ui.column(a);
@@ -901,7 +902,7 @@ final class MorePage {
         box.addView(title, Ui.full(a, 6));
         String[] ideas = birthDay ? new String[] {T.t("Kinderarzt"), T.t("Hebamme"), T.t("Kita")} : new String[] {T.t("Kinderarzt"), T.t("Impfung"), T.t("Hebamme"), T.t("Kita")};
         if (hobby) title.setVisibility(View.GONE);
-        else if (old == null) box.addView(Ui.choice(a, ideas, -1, i -> title.setText(ideas[i])), Ui.full(a, 6));
+        else if (old == null && !pause) box.addView(Ui.choice(a, ideas, -1, i -> title.setText(ideas[i])), Ui.full(a, 6));
         show[0].run();
         int[] repeat = {old != null ? old.repeat : hobby ? 2 : 0};
         boolean[] loud = {old != null && old.loud};

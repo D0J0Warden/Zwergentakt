@@ -49,6 +49,7 @@ public class L {
             for (String x : s) if (!x.isEmpty()) used.add(x);
         Collections.addAll(used, Album.EVENTS);
         for (String[] s : Album.IDEAS) used.add(s[0]);
+        for (Me.Idea x : Me.IDEAS) Collections.addAll(used, x.title, x.text);
         for (int early : new int[] {0, 60}) {
             SleepMath.Settings s = new SleepMath.Settings();
             for (int month : new int[] {1, 6}) {

@@ -37,6 +37,8 @@ final class Thing extends Item {
     static final String HOBBY = "hobby";
     /** Foto im Album: title = Bildunterschrift, text = Ereignis, log = Geschichte dazu, at = Tag, state = 1 ganze Seite im Fotobuch. Das Bild liegt nur auf dem Handy, siehe Media. */
     static final String MEMORY = "memory";
+    /** Eigene Idee für die Auszeit: title, count = Minuten, 0 = passt immer. Genommene Auszeit: title = wer, count = Minuten, at = Tag. */
+    static final String TREAT = "treat", PAUSE = "pause";
     /** Zeile der Notfallkarte: text. */
     static final String INFO = "info";
 
