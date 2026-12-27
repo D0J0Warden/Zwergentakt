@@ -642,15 +642,38 @@ final class SleepMath {
         return f;
     }
 
-    /** Geschlafene Millisekunden zwischen from und to. Die Liste ist nach Beginn sortiert, Überschneidungen zählen einmal. */
-    static long slept(List<Sleep> sleeps, long from, long to, long now) {
-        long sum = 0, done = from;
-        for (Sleep a : sleeps) {
-            long end = Math.min(a.end == 0 ? now : a.end, to), start = Math.max(a.start, done);
-            if (end <= start) continue;
-            sum += end - start;
-            done = end;
+    /** Was ein Eintrag zu einem Zeitraum beiträgt. */
+    static final class Part {
+        final Sleep sleep;
+        /** Davon zählt, liegt vor dem Zeitraum, war durch einen anderen Eintrag schon gezählt. */
+        final long counted, before, twice;
+
+        Part(Sleep sleep, long counted, long before, long twice) {
+            this.sleep = sleep;
+            this.counted = counted;
+            this.before = before;
+            this.twice = twice;
         }
+    }
+
+    /** Alle Einträge, die in den Zeitraum ragen. Die Liste ist nach Beginn sortiert, Überschneidungen zählen einmal. */
+    static List<Part> parts(List<Sleep> sleeps, long from, long to, long now) {
+        List<Part> l = new ArrayList<>();
+        long done = from;
+        for (Sleep a : sleeps) {
+            long end = Math.min(a.end == 0 ? now : a.end, to), start = Math.max(a.start, from);
+            if (end <= start) continue;
+            long counted = Math.max(0, end - Math.max(start, done));
+            l.add(new Part(a, counted, start - a.start, end - start - counted));
+            done = Math.max(done, end);
+        }
+        return l;
+    }
+
+    /** Geschlafene Millisekunden zwischen from und to. */
+    static long slept(List<Sleep> sleeps, long from, long to, long now) {
+        long sum = 0;
+        for (Part p : parts(sleeps, from, to, now)) sum += p.counted;
         return sum;
     }
 

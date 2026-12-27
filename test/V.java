@@ -35,6 +35,8 @@ public class V {
     d.add(new SleepMath.Sleep(t(24,20,0),t(25,6,0)));
     d.add(new SleepMath.Sleep(t(25,5,0),t(25,7,0)));
     ok(SleepMath.lastDay(d,jetzt)==13*std,"24 h: Überschneidung zählt einmal, Nacht über Mitternacht ganz");
+    List<SleepMath.Part> teile=SleepMath.parts(d,jetzt-24*std,jetzt,jetzt);
+    ok(teile.size()==3&&teile.get(0).counted==2*std&&teile.get(0).before==2*std&&teile.get(1).counted==10*std&&teile.get(2).counted==std&&teile.get(2).twice==std,"24 h: Aufstellung je Eintrag");
     d.add(new SleepMath.Sleep(t(25,11,0),0));
     ok(SleepMath.lastDay(d,jetzt)==14*std,"24 h: laufender Schlaf zählt bis jetzt");
     ok(SleepMath.lastDay(d,t(25,14,0))==14*std,"24 h: Fenster wandert mit");

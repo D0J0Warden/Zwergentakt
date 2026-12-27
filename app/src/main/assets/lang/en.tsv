@@ -2071,3 +2071,10 @@ Tippe das Foto an, um es groß zu sehen, und eine Impfung, um sie zu ändern ode
 Weitere Impfung eintragen	Add another vaccination
 Welche Impfung?	Which vaccination?
 Gespeichert	Saved
+So wurde gezählt	How this was counted
+Gezählt wird genau von {0} bis {1}. Schlaf davor zählt nicht mit.	Counted exactly from {0} to {1}. Sleep before that does not count.
+{0} von {1}	{0} of {1}
+, {0} liegen vor dem Zeitraum	, {0} are before this period
+, {0} stehen schon in einem anderen Eintrag	, {0} are already in another entry
+Zusammen: {0}	Total: {0}
+Alle Einträge in voller Länge: {0}	All entries at full length: {0}

@@ -273,7 +273,7 @@ final class TodayPage {
         TextView v = Ui.text(a, t, 15, Ui.DIM);
         v.setGravity(Gravity.CENTER);
         v.setMinHeight(Ui.dp(a, 48));
-        v.setOnClickListener(x -> new AlertDialog.Builder(a).setTitle(T.t("Letzte 24 Stunden")).setMessage(t + ". " + basis(f, a.store.last(), now, ZoneId.systemDefault())).setPositiveButton(T.t("Gut"), null).show());
+        v.setOnClickListener(x -> new AlertDialog.Builder(a).setTitle(T.t("Letzte 24 Stunden")).setMessage(t + ". " + basis(f, a.store.last(), now, ZoneId.systemDefault())).setPositiveButton(T.t("Gut"), null).setNeutralButton(T.t("So wurde gezählt"), (d, i) -> StatsPage.counted(a)).show());
         page.addView(v, Ui.full(a, 4));
     }
 
