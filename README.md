@@ -1,4 +1,4 @@
-# Zwergentakt
+# Zwergentakt - Die App von Klein bis Groß
 
 Achtung!
 Ich suche zur Veröffentlichung auf dem Google Playstore noch Testkandidaten, hierfür benötige ich die Mailadressen der Testnutzer
