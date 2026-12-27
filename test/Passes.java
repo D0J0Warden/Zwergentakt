@@ -99,6 +99,12 @@ public class Passes {
         l.get(0).checked = true;
         PassReader.assign(l, doses, new ArrayList<>());
         ok(before.equals("I-six2") && l.get(0).key.equals("I-six1") && l.get(1).key.equals("I-six2"), "nachgetragenes Datum ordnet neu");
+        Thing saved = shot("I-six1", "Hexyon");
+        saved.at = l.get(0).day.toEpochDay();
+        PassReader.assign(l, doses, Arrays.asList(saved));
+        ok(l.get(0).known && l.get(0).key.equals("I-six1") && !l.get(1).known && l.get(1).key.equals("I-six2"), "zweites Lesen erkennt Gespeichertes");
+        PassReader.assign(l, doses, new ArrayList<>());
+        ok(!l.get(0).known && l.get(0).key.equals("I-six1"), "nach dem Löschen wieder neu");
         l.get(1).key = "I-six3";
         l.get(1).chosen = true;
         PassReader.assign(l, doses, new ArrayList<>());

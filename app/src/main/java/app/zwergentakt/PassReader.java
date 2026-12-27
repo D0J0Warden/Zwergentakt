@@ -48,6 +48,8 @@ final class PassReader {
         boolean unsure;
         /** Von Hand geprüft. Mit chosen steht auch die Dosis fest, sonst richtet sie sich weiter nach der Reihenfolge der Tage. */
         boolean checked, chosen;
+        /** Dieselbe Impfung ist schon gespeichert, etwa weil die Seite zum zweiten Mal gelesen wird. */
+        boolean known;
         /** Kennung aus Vaccines, leer = nicht im Kalender oder unklar. */
         String key = "";
     }
@@ -259,7 +261,15 @@ final class PassReader {
         for (Thing t : shots) take(used, t.title, kind(t.text));
         for (Found f : l) if (f.chosen && !f.key.isEmpty()) take(used, f.key, f.kind);
         for (Found f : l) {
-            if (f.chosen) continue;
+            if (f.known) f.key = "";
+            f.known = false;
+            for (Thing t : shots) {
+                if (f.day == null || t.at != f.day.toEpochDay() || !kind(t.text).equals(f.kind) || f.kind.isEmpty()) continue;
+                f.known = true;
+                f.unsure = false;
+                f.key = t.title.startsWith("I-") ? t.title : "";
+            }
+            if (f.known || f.chosen) continue;
             String s = series(f.kind);
             f.key = "";
             if (s == null) continue;

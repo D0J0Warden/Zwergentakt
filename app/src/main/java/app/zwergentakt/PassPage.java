@@ -171,7 +171,7 @@ final class PassPage {
         page.addView(Ui.title(a, T.t("Bitte mit dem Foto vergleichen")));
         a.life.hint(page, found.isEmpty() ? T.t("Nichts sicher erkannt. Trage die Impfungen neben dem Foto ein.") : T.t("Tippe das Foto an, um es groß zu sehen, und eine Impfung, um sie zu ändern oder zu entfernen."));
         for (PassReader.Found x : found) {
-            String state = x.day == null ? T.t("Datum fehlt") : x.unsure ? T.t("Prüfen") : "";
+            String state = x.known ? T.t("Gespeichert") : x.day == null ? T.t("Datum fehlt") : x.unsure ? T.t("Prüfen") : "";
             Thing t = thing(x);
             a.life.line(page, name(t.title), (x.day == null ? "" : day(x.day.toEpochDay()) + "\n") + detail(t), state, () -> edit(x, null, false));
         }
@@ -201,11 +201,8 @@ final class PassPage {
             return;
         }
         for (PassReader.Found x : found) {
+            if (x.known) continue;
             Thing t = thing(x);
-            // Dieselbe Seite zweimal fotografiert: nichts doppelt ablegen.
-            boolean known = false;
-            for (Thing o : Life.of(a.store.things, Thing.SHOT)) known |= o.at == t.at && o.title.equals(t.title) && o.text.equalsIgnoreCase(t.text);
-            if (known) continue;
             a.store.things.add(t);
             tick(t.title);
         }
