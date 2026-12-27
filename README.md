@@ -3,7 +3,9 @@
 Achtung!
 Ich suche zur Veröffentlichung auf dem Google Playstore noch Testkandidaten, hierfür benötige ich die Mailadressen der Testnutzer
 Mail an d0j0warden@gmail.com
-https://chat.whatsapp.com/J9aWYPvlYJSIpHOSKJNhCu?s=cl&p=a&iam=2
+Genehmigungspflichtige Gruppe für Geschlossene Testphasen:
+
+https://chat.whatsapp.com/GXPrXggXb9W5YngWKW9gzG?s=cl&p=a&iam=2
 
 Android-App für den Babyalltag ab Android 8, ohne Werbung der App selbst. Paketname `app.zwergentakt`. Bis Version 1.20 hieß sie Schlummerzeit und hatte einen anderen Paketnamen. Der Umzug geht über „Sicherung speichern“ in der alten und „Sicherung einlesen“ in der neuen App, Fotos und Sprachnotizen über ihre eigene Datei. NFC-Sticker müssen neu beschrieben werden.
 
