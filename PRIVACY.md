@@ -14,4 +14,4 @@ Stand: 27. Dezember 2026
 - **Fingerabdruck** (freiwillig, für die Elternsperre): Die Prüfung macht Android. Die App erfährt nur, ob sie geklappt hat.
 - **Löschen**: Mit dem Löschen der App oder ihrer Daten verschwindet alles vom Handy. Geteilte Dateien und Sicherungen löschst du dort, wo du sie gespeichert hast.
 
-Die App ist kein Medizinprodukt. Sie stellt keine Diagnose, behandelt nichts und ersetzt keine ärztliche Beratung.
+Die App ist kein Medizinprodukt. Sie diagnostiziert, behandelt, heilt und verhindert keine Krankheiten und ersetzt keine ärztliche Beratung. Texte zu Krankheit und Unfall sind eine allgemeine Informationssammlung mit Quellen.

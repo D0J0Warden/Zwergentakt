@@ -139,6 +139,7 @@ final class SickForm {
         hot.setKeyListener(android.text.method.DigitsKeyListener.getInstance("0123456789,."));
         if (old != null && old.value > 0) hot.setText(Event.number(old.value));
         box.addView(hot);
+        box.addView(Ui.text(a, DiaryPage.fever(), 14, Ui.DIM), Ui.full(a, 8));
         Chips measures = new Chips(a, box, T.t("Maßnahmen"), Event.MEASURES, old == null ? "" : old.note, T.t("Andere Maßnahme (optional)"));
         PhotoField photo = new PhotoField(a, old);
         box.addView(photo.view, Ui.full(a, 8));
@@ -194,7 +195,6 @@ final class SickForm {
             a.changed();
             photo.save(e);
             a.render();
-            if (e.end == 0 && e.value > (old == null ? 0 : old.value)) a.diary.fever(e.value);
         });
     }
 }

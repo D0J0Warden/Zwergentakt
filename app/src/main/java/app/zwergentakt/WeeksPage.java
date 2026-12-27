@@ -47,7 +47,7 @@ final class WeeksPage {
         calls.addView(Ui.button(a, "112", false, v -> a.more.dial("112")), Ui.share(a, 0));
         calls.addView(Ui.button(a, "116 117", false, v -> a.more.dial("116117")), Ui.share(a, 8));
         page.addView(calls, Ui.full(a, 8));
-        page.addView(Ui.button(a, T.t("Wohin bei Beschwerden?"), false, v -> a.open(MainActivity.WHERE)), Ui.full(a, 8));
+        page.addView(Ui.button(a, T.t("Infos zu Krankheit und Unfall"), false, v -> a.open(MainActivity.WHERE)), Ui.full(a, 8));
         page.addView(Ui.button(a, T.t("Hebamme"), false, v -> a.open(MainActivity.MIDWIFE)), Ui.full(a, 8));
 
         page.addView(Ui.title(a, T.t("Was jetzt normal ist")));

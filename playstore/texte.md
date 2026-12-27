@@ -18,7 +18,7 @@ Wann wird dein Baby wieder müde? Zwergentakt rechnet mit dem Alter und euren ei
 
 Keine Werbung, kein Konto, freie Software (GPL 3). Eure Daten bleiben auf dem Handy, außer ihr teilt sie selbst.
 
-Alle Zeiten sind Schätzungen. Die App ist kein Medizinprodukt, stellt keine Diagnose und ersetzt keine ärztliche Beratung.
+Alle Zeiten sind Schätzungen. Texte zu Krankheit und Unfall sind eine allgemeine Informationssammlung mit Quellen. Die App ist kein Medizinprodukt. Sie diagnostiziert, behandelt, heilt und verhindert keine Krankheiten und ersetzt keine ärztliche Beratung. Bitte fragt bei gesundheitlichen Fragen immer eine Ärztin oder einen Arzt.
 
 ## English
 Name: Zwergentakt: Baby Tracker
@@ -36,7 +36,7 @@ When will your baby be tired again? Zwergentakt uses the age and your own entrie
 
 No ads, no account, free software (GPL 3). Your data stays on the phone unless you share it.
 
-All times are estimates. The app is not a medical device, makes no diagnosis and does not replace medical advice.
+All times are estimates. Texts on illness and accidents are a general collection of information with sources. The app is not a medical device and does not diagnose, treat, cure or prevent any medical condition. It does not replace medical advice. Please always ask a doctor about health questions.
 
 ## Français
 Name: Zwergentakt : suivi de bébé
@@ -54,7 +54,7 @@ Quand ton bébé sera-t-il de nouveau fatigué ? Zwergentakt utilise l’âge et
 
 Sans publicité, sans compte, logiciel libre (GPL 3). Les données restent sur le téléphone, sauf si tu les partages.
 
-Toutes les heures sont des estimations. L’appli n’est pas un dispositif médical, ne pose pas de diagnostic et ne remplace pas un avis médical.
+Toutes les heures sont des estimations. Les textes sur les maladies et les accidents sont un recueil d’informations générales avec leurs sources. L’appli n’est pas un dispositif médical : elle ne diagnostique, ne traite, ne guérit et ne prévient aucune maladie et ne remplace pas un avis médical. Pour toute question de santé, consulte toujours un médecin.
 
 ## Español
 Name: Zwergentakt: diario del bebé
@@ -72,7 +72,7 @@ Kurz: Calcula el sueño del bebé, diario y sonidos. Sin anuncios ni cuenta.
 
 Sin anuncios, sin cuenta, software libre (GPL 3). Los datos se quedan en el móvil salvo que los compartas.
 
-Todas las horas son estimaciones. La app no es un producto sanitario, no hace diagnósticos y no sustituye el consejo médico.
+Todas las horas son estimaciones. Los textos sobre enfermedades y accidentes son una recopilación de información general con fuentes. La app no es un producto sanitario: no diagnostica, trata, cura ni previene ninguna enfermedad y no sustituye el consejo médico. Para cuestiones de salud, consulta siempre a un médico.
 
 ## Polski
 Name: Zwergentakt: dziennik dziecka
@@ -90,7 +90,7 @@ Kiedy dziecko znów będzie zmęczone? Zwergentakt liczy z wieku i własnych wpi
 
 Bez reklam, bez konta, wolne oprogramowanie (GPL 3). Dane zostają na telefonie, chyba że je udostępnisz.
 
-Wszystkie godziny są szacunkowe. Aplikacja nie jest wyrobem medycznym, nie stawia diagnoz i nie zastępuje porady lekarza.
+Wszystkie godziny są szacunkowe. Teksty o chorobach i wypadkach to zbiór ogólnych informacji ze źródłami. Aplikacja nie jest wyrobem medycznym: nie diagnozuje, nie leczy ani nie zapobiega chorobom i nie zastępuje porady lekarza. W sprawach zdrowia zawsze pytaj lekarza.
 
 ## Čeština
 Name: Zwergentakt: deník miminka
@@ -108,7 +108,7 @@ Kdy bude miminko zase unavené? Zwergentakt počítá s věkem a vlastními záz
 
 Bez reklam, bez účtu, svobodný software (GPL 3). Data zůstávají v telefonu, pokud je sami nesdílíte.
 
-Všechny časy jsou odhad. Aplikace není zdravotnický prostředek, nestanovuje diagnózu a nenahrazuje radu lékaře.
+Všechny časy jsou odhad. Texty o nemocech a úrazech jsou sbírka obecných informací se zdroji. Aplikace není zdravotnický prostředek: nemoci nediagnostikuje, neléčí ani jim nepředchází a nenahrazuje radu lékaře. Se zdravotními otázkami se vždy obrať na lékaře.
 
 ## Italiano
 Name: Zwergentakt: diario del bimbo
@@ -126,7 +126,7 @@ Quando avrà di nuovo sonno il tuo bimbo? Zwergentakt usa l’età e le tue regi
 
 Niente pubblicità, niente account, software libero (GPL 3). I dati restano sul telefono, a meno che non li condivida tu.
 
-Tutti gli orari sono stime. L’app non è un dispositivo medico, non fa diagnosi e non sostituisce il parere del medico.
+Tutti gli orari sono stime. I testi su malattie e incidenti sono una raccolta di informazioni generali con le fonti. L’app non è un dispositivo medico: non diagnostica, tratta, cura né previene alcuna malattia e non sostituisce il parere del medico. Per domande sulla salute chiedi sempre a un medico.
 
 ## Nederlands
 Name: Zwergentakt: babydagboek
@@ -144,7 +144,7 @@ Wanneer is je baby weer moe? Zwergentakt rekent met de leeftijd en je eigen noti
 
 Geen reclame, geen account, vrije software (GPL 3). Je gegevens blijven op de telefoon, tenzij je ze zelf deelt.
 
-Alle tijden zijn schattingen. De app is geen medisch hulpmiddel, stelt geen diagnose en vervangt geen medisch advies.
+Alle tijden zijn schattingen. Teksten over ziekte en ongevallen zijn een algemene verzameling informatie met bronnen. De app is geen medisch hulpmiddel: ze diagnosticeert, behandelt, geneest en voorkomt geen ziekten en vervangt geen medisch advies. Vraag bij vragen over gezondheid altijd een arts.
 
 ## Português
 Name: Zwergentakt: diário do bebé
@@ -162,7 +162,7 @@ Quando é que o teu bebé volta a ter sono? O Zwergentakt usa a idade e os teus 
 
 Sem anúncios, sem conta, software livre (GPL 3). Os dados ficam no telemóvel, a não ser que os partilhes.
 
-Todas as horas são estimativas. A app não é um dispositivo médico, não faz diagnósticos e não substitui o conselho médico.
+Todas as horas são estimativas. Os textos sobre doenças e acidentes são uma recolha de informações gerais com fontes. A app não é um dispositivo médico: não diagnostica, trata, cura nem previne qualquer doença e não substitui o conselho médico. Em questões de saúde, consulta sempre um médico.
 
 ## Türkçe
 Name: Zwergentakt: bebek günlüğü
@@ -180,7 +180,7 @@ Bebeğin ne zaman yine yorulacak? Zwergentakt, yaşı ve kendi kayıtlarını ku
 
 Reklam yok, hesap yok, özgür yazılım (GPL 3). Sen paylaşmadıkça veriler telefonda kalır.
 
-Tüm saatler tahmindir. Uygulama tıbbi cihaz değildir, teşhis koymaz ve doktor tavsiyesinin yerini tutmaz.
+Tüm saatler tahmindir. Hastalık ve kaza metinleri, kaynaklı genel bilgi derlemesidir. Uygulama tıbbi cihaz değildir: hiçbir hastalığı teşhis etmez, tedavi etmez, iyileştirmez ya da önlemez ve doktor tavsiyesinin yerini tutmaz. Sağlıkla ilgili sorularda her zaman bir doktora danış.
 
 ## Українська
 Name: Zwergentakt: щоденник малюка
@@ -198,7 +198,7 @@ Kurz: Прогноз сну дитини, щоденник і звуки. Без
 
 Без реклами, без акаунта, вільне програмне забезпечення (GPL 3). Дані лишаються на телефоні, якщо ти ними не ділишся.
 
-Увесь час є приблизним. Застосунок не є медичним виробом, не ставить діагнозів і не замінює консультації лікаря.
+Увесь час є приблизним. Тексти про хвороби та нещасні випадки є збіркою загальної інформації з джерелами. Застосунок не є медичним виробом: він не діагностує, не лікує та не запобігає хворобам і не замінює консультації лікаря. З питаннями про здоров’я завжди звертайся до лікаря.
 
 ## Русский
 Name: Zwergentakt: дневник малыша
@@ -216,7 +216,7 @@ Kurz: Прогноз сна малыша, дневник и звуки. Без �
 
 Без рекламы, без аккаунта, свободная программа (GPL 3). Данные остаются на телефоне, если ты ими не делишься.
 
-Всё время приблизительное. Приложение не является медицинским изделием, не ставит диагнозов и не заменяет консультацию врача.
+Всё время приблизительное. Тексты о болезнях и несчастных случаях являются сборником общей информации с источниками. Приложение не является медицинским изделием: оно не диагностирует, не лечит и не предотвращает болезни и не заменяет консультацию врача. С вопросами о здоровье всегда обращайся к врачу.
 
 ## العربية
 Name: Zwergentakt: يوميات الطفل
@@ -234,4 +234,4 @@ Kurz: توقّع نوم طفلك مع يوميات وأصوات. بلا إعلا
 
 بلا إعلانات وبلا حساب، برنامج حر (GPL 3). تبقى البيانات على الهاتف ما لم تشاركها بنفسك.
 
-كل الأوقات تقديرية. التطبيق ليس جهازًا طبيًا ولا يقدّم تشخيصًا ولا يغني عن استشارة الطبيب.
+كل الأوقات تقديرية. النصوص عن المرض والحوادث مجموعة معلومات عامة مع المصادر. التطبيق ليس جهازًا طبيًا: فهو لا يشخّص أي مرض ولا يعالجه ولا يشفيه ولا يمنعه، ولا يغني عن استشارة الطبيب. في الأسئلة الصحية استشر الطبيب دائمًا.

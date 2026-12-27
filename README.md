@@ -55,7 +55,7 @@ Die Bilder zeigen erfundene Einträge. Weitere liegen in [playstore/bilder](play
 - **Lernen aus kurzen Antworten** (`Learn`, `AskCard`): höchstens zwei Fragen am Tag (Tiefschlaf, geweckt, Einschlafen). Geweckte Schlafzeiten zählen nicht zur üblichen Dauer, ab vier Beobachtungen passt sich die Tiefschlaf-Schätzung an, dazu ein Rückblick auf die Genauigkeit. Eigene Stimmungsfrage, wenn der Schlaf in 24 Stunden klar von der Empfehlung abweicht. Die Gewichte sind eigene Annahmen. Schlafzeichen: South Tees Hospitals NHS.
 - **Mitteilung bei Tiefschlaf** (`Reminders.glance`): freiwillig, lautlos, weckt kurz das Display.
 - **Die ersten Wochen und Hebamme** (`Weeks`, `WeeksPage`): was normal ist, Warnzeichen, Behördengänge mit Fristen, Fragen und Notizen für den Besuch (auch als Sprachaufnahme, nur auf dem Handy), Zahlen auf einen Blick. Jede Angabe nennt ihre Quelle.
-- **Wohin bei Beschwerden?** (`Where`, `WherePage`): Richtwerte für 112, Kinderarztpraxis oder 116 117 und zu Hause. Eigene Zusammenfassung von kindergesundheit-info.de, gesund.bund.de und gesundheitsinformation.de, bei Verbrennungen zusätzlich gesundheit.gv.at.
+- **Infos zu Krankheit und Unfall** (`Where`, `WherePage`): reine Informationssammlung zum Nachlesen, für alle gleich. Die Seite nutzt weder Alter noch Einträge und bewertet nichts. Eigene Zusammenfassung von kindergesundheit-info.de, gesund.bund.de und gesundheitsinformation.de, bei Verbrennungen zusätzlich gesundheit.gv.at.
 - **Album und Fotobuch** (`AlbumPage`, `AlbumBook`, `Album`, `PdfBook`): Fotos mit Ereignis, Geschichte und Aufnahmetag, mehrere auf einmal. Das Fotobuch entsteht auf dem Handy als PDF in A4, quadratisch oder als Heft zum Falten auf A4. `PdfBook` schreibt die Datei selbst, weil `PdfDocument` Fotos unkomprimiert ablegt.
 - **Hobbys** (`Hobby`, `HobbyPage`): Monatskalender, Termine mit Wiederholung und Erinnerung, je Hobby eine Packliste. Die Haken gelten bis zum nächsten Termin, was noch fehlt, steht auf „Heute“ und in der Erinnerung. Ein Termin gehört zum Hobby, wenn er genauso heißt.
 - **To-do-Liste** (früher tägliche Häkchen, `Life.rhythm`): täglich, an Wochentagen, 1- bis 6-mal pro Woche oder einmalig, je To-do bis zu fünf Uhrzeiten für die Erinnerung. Mehrmals pro Woche verteilt die App selbst. Ältere Apps im gemeinsamen Profil zeigen alle To-dos täglich.
@@ -125,4 +125,4 @@ Rechentests: `test/V.java`, `S.java`, `Y.java`, `D.java`, `M.java`, `N.java`, `G
 
 GNU General Public License, Version 3 oder neuer (`GPL-3.0-or-later`), siehe [LICENSE](LICENSE). Fremde Bestandteile stehen in [NOTICE.md](NOTICE.md), der Datenschutz in [PRIVACY.md](PRIVACY.md).
 
-Die App ist kein Medizinprodukt und ersetzt keine ärztliche Beratung.
+Die App ist kein Medizinprodukt. Sie diagnostiziert, behandelt, heilt und verhindert keine Krankheiten und ersetzt keine ärztliche Beratung.
