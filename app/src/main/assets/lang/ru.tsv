@@ -3229,3 +3229,27 @@ Dieser Code steht noch nicht in der Datei auf diesem Handy. Lass auf dem anderen
 Warte auf die Einladung …	Ожидание приглашения …
 {0} ist jetzt dabei.	{0} теперь в семье.
 ✓ Der Code steht in der gemeinsamen Datei. Bis er auf dem anderen Handy ankommt, kann es etwas dauern. Lass dieses Fenster so lange offen.	✓ Код есть в общем файле. Пока он дойдёт до другого телефона, может пройти немного времени. Оставь это окно открытым до тех пор.
+Abgeglichen und von allen anderen bestätigt	Синхронизировано и подтверждено всеми другими телефонами
+Bei allen anderen angekommen, Stand: {0}	Дошло до всех остальных: твоё состояние от {0}
+Datei abgeglichen. Die anderen Handys müssen den Empfang noch bestätigen.	Файл синхронизирован. Другие телефоны ещё должны подтвердить получение.
+Dein Stand ist bei allen anderen angekommen.	Твоё состояние дошло до всех других телефонов.
+Noch nicht von allen anderen bestätigt.	Ещё не подтверждено всеми другими телефонами.
+„Abgeglichen“ heißt: Dieses Handy hatte Internet und hat die gemeinsame Datei gelesen und geschrieben. Übertragen muss sie Google Drive. Ob dein Stand bei den anderen ist, bestätigen deshalb deren Handys.	«Синхронизировано» означает: у этого телефона был интернет, он прочитал и записал общий файл. Передать его должен Google Диск. Поэтому другие телефоны сами подтверждают, дошло ли до них твоё состояние.
+Kein Internet. Deine Einträge bleiben auf diesem Handy und gehen raus, sobald es wieder da ist.	Нет интернета. Твои записи остаются на этом телефоне и уйдут, как только он появится.
+1. Tippe in Safari auf Teilen, das Quadrat mit dem Pfeil nach oben.\n2. Wähle „Zum Home-Bildschirm“ und tippe auf „Hinzufügen“.\n3. Öffne Zwergentakt ab jetzt über das neue Symbol.	1. В Safari нажми «Поделиться», квадрат со стрелкой вверх.\n2. Выбери «На экран „Домой“» и нажми «Добавить».\n3. Теперь открывай Zwergentakt новым значком.
+Auf den Startbildschirm	На главный экран
+Eine App im App Store ist nicht geplant. Apple verlangt dafür jedes Jahr eine Gebühr, und die müsste ich bei einer kostenlosen App selbst tragen. Auf dem iPhone läuft Zwergentakt aber als Web-App im Browser, vorerst ohne Abgleich mit der Familie.	Приложение в App Store не планируется. Apple каждый год берёт за это плату, и для бесплатного приложения мне пришлось бы платить её из своего кармана. Но на iPhone Zwergentakt работает как веб-приложение в браузере, пока без синхронизации с семьёй.
+Einträge aus Safari wandern nicht mit. Hast du hier schon etwas eingetragen, speichere vorher eine Sicherung und lies sie danach in der neuen App ein.	Записи из Safari не переносятся. Если здесь уже что-то записано, сначала сохрани резервную копию, а потом загрузи её в новом приложении.
+So öffnest du Zwergentakt wie eine App, auch ohne Internet. Am besten gleich, bevor du etwas einträgst.	Так Zwergentakt открывается как приложение, даже без интернета. Лучше сделать это сразу, пока ничего не записано.
+Öffne das Menü des Browsers und wähle „Zum Startbildschirm hinzufügen“ oder „App installieren“.	Открой меню браузера и выбери «Добавить на главный экран» или «Установить приложение».
+Auf iPhone und iPad gibt es noch keinen Abgleich mit der Familie und keine Erinnerungen, solange die App zu ist.	На iPhone и iPad пока нет синхронизации с семьёй и напоминаний, когда приложение закрыто.
+Der Notfall-Patch wird geladen …	Загружается экстренное исправление…
+Einträge von vor dem Update öffnen ({0})	Открыть записи до обновления ({0})
+Notfall-Patch	Экстренное исправление
+Notfall-Patch {0} ist installiert	Экстренное исправление {0} установлено
+Nur für schwere Fehler: Zwergentakt liest einmal am Tag bei GitHub eine winzige Datei, auch im Mobilfunk. Steht dort ein Notfall-Patch, lädt die App ihn im WLAN, sichert vorher alle Einträge und installiert ihn von selbst, wenn Android das erlaubt. GitHub sieht dabei die IP-Adresse, Einträge werden nicht übertragen.	Только для серьёзных ошибок: раз в день Zwergentakt читает на GitHub крошечный файл, в том числе через мобильный интернет. Если в нём объявлено экстренное исправление, приложение загружает его по Wi-Fi, сначала сохраняет копию всех записей и устанавливает его само, если Android это разрешает. GitHub при этом видит IP-адрес; записи не передаются.
+Tippe, um ihn zu installieren. Vorher sichert die App alle Einträge.	Нажми, чтобы установить его. Сначала приложение сохранит копию всех записей.
+Wichtig: Notfall-Patch {0}	Важно: экстренное исправление {0}
+{0} Eure Einträge sind unverändert. Tippe, um diesen Hinweis zu schließen.	{0} Ваши записи не изменились. Нажми, чтобы закрыть это сообщение.
+{0}: Der Notfall-Patch {1} fehlt noch. Bitte dort aktualisieren.	{0}: ещё не хватает экстренного исправления {1}. Обнови там приложение.
+Öffne Zwergentakt und tippe auf „Heute“ auf den roten Hinweis.	Открой Zwergentakt и нажми на красное сообщение на странице «Сегодня».

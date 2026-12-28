@@ -17,6 +17,7 @@ import android.os.Looper;
 import android.os.SystemClock;
 import android.text.InputType;
 import android.view.Gravity;
+import android.view.View;
 import android.view.ViewGroup;
 import android.widget.EditText;
 import android.widget.FrameLayout;
@@ -152,6 +153,7 @@ public class MainActivity extends Activity {
         @Override
         public void synced(boolean changed) {
             syncBar.show();
+            if (Sync.confirmed()) toast(T.t("Dein Stand ist bei allen anderen angekommen."));
             if (askCode && Sync.locked(MainActivity.this) >= 0 && hasWindowFocus()) {
                 askCode = false;
                 int home = Sync.locked(MainActivity.this);
@@ -219,10 +221,20 @@ public class MainActivity extends Activity {
         page.setPadding(pad, Ui.dp(this, 12), pad, Ui.dp(this, 28));
         scroll.addView(page);
         root.addView(pull.head);
-        root.addView(scroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
+        View body = scroll;
+        FrameLayout over = SyncCorner.here() ? new FrameLayout(this) : null;
+        if (over != null) {
+            // Im Browser wüchse der Rahmen sonst mit der Seite, statt sie rollen zu lassen.
+            over.setMinimumHeight(0);
+            over.addView(scroll);
+            // Der letzte Eintrag der Seite soll nicht unter dem Knopf liegen.
+            page.setPadding(pad, Ui.dp(this, 12), pad, Ui.dp(this, 80));
+            body = over;
+        }
+        root.addView(body, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
         guide = Ui.column(this);
         root.addView(guide);
-        syncBar = new SyncBar(this);
+        syncBar = new SyncBar(this, over == null ? null : new SyncCorner(this, over));
         root.addView(syncBar.view);
         tabs = Ui.row(this);
         tabs.setBackgroundColor(Ui.SURFACE);
@@ -617,6 +629,7 @@ public class MainActivity extends Activity {
             page.addView(row, Ui.full(this, 10));
         }
 
+        Updates.urgent(this);
         if (!store.hasBirthDay && hands.only(page)) return;
         if (!store.hasBirthDay) {
             LinearLayout.LayoutParams big = new LinearLayout.LayoutParams(Ui.dp(this, 160), Ui.dp(this, 160));
@@ -818,13 +831,17 @@ public class MainActivity extends Activity {
     }
 
     void card(String name, String text, Runnable action) {
+        card(name, text, action, Ui.SURFACE);
+    }
+
+    void card(String name, String text, Runnable action, int color) {
         LinearLayout box = Ui.column(this);
         box.setPadding(Ui.dp(this, 16), Ui.dp(this, 13), Ui.dp(this, 16), Ui.dp(this, 13));
-        box.setBackground(Ui.box(this, Ui.SURFACE, Ui.ROUND));
-        TextView title = Ui.text(this, name, 16, Ui.ACCENT);
+        box.setBackground(Ui.box(this, color, Ui.ROUND));
+        TextView title = Ui.text(this, name, 16, color == Ui.SURFACE ? Ui.ACCENT : Ui.TEXT);
         title.setTypeface(Ui.STRONG);
         box.addView(title);
-        box.addView(Ui.text(this, text, 14, Ui.DIM));
+        box.addView(Ui.text(this, text, 14, color == Ui.SURFACE ? Ui.DIM : Ui.TEXT));
         box.setOnClickListener(v -> action.run());
         page.addView(box, Ui.full(this, 10));
     }

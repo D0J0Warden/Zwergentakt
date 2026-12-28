@@ -45,6 +45,22 @@ public class Circles {
             odd = true;
         }
         check(odd, "Update: fremder Name wird abgelehnt");
+        try {
+            String sum = String.join("", java.util.Collections.nCopies(64, "a"));
+            check(Notice.of("{}\n") == null, "Notfall: leere Datei heißt kein Notfall");
+            Notice n = Notice.of("{\"version\":\"5.7.1\",\"since\":\"5.7\",\"sha256\":\"" + sum + "\",\"reason\":{\"de\":\"Grund\",\"en\":\"Reason\"}}");
+            check(n.hits("5.7") && !n.hits("5.7.1") && !n.hits("5.6") && !n.hits("5.8") && !n.hits("?"), "Notfall: nur betroffene Versionen");
+            check(n.reason("de").equals("Grund") && n.reason("tr").equals("Reason"), "Notfall: Grund in der eigenen Sprache oder auf Englisch");
+            boolean bad = false;
+            try {
+                Notice.of("{\"version\":\"5.7.1\",\"since\":\"5.7\",\"sha256\":\"\",\"reason\":{\"de\":\"x\"}}");
+            } catch (IllegalArgumentException e) {
+                bad = true;
+            }
+            check(bad, "Notfall: ohne Prüfsumme gilt der Hinweis nicht");
+        } catch (org.json.JSONException e) {
+            check(false, "Notfall: " + e);
+        }
     }
 
     /** Frage und Antwort über die gemeinsame Datei. */
@@ -75,6 +91,30 @@ public class Circles {
         check(Role.may(Role.VIEWER, null, "", null, l.get(1)) && Role.may(Role.CHILD, null, "", l.get(1), l.get(1)), "Prüfung: antworten darf jede Rolle");
         l.get(1).log = "a\tkaputt";
         check(Echo.answered(l, "a", "b") == 0, "Prüfung: kaputte Antwort zählt nicht");
+        settled();
+    }
+
+    /** Wann feststeht, dass die anderen alles haben, und wann neu gefragt wird. */
+    static void settled() {
+        java.util.List<Thing> l = new java.util.ArrayList<>();
+        Phones p = new Phones();
+        long t = 20_000 * SleepMath.DAY, min = 60_000;
+        p.me("a", "Papa", 55, "5.7", 0);
+        Echo.ask(l, "a", t);
+        check(!Echo.settled(l, "a", p.all), "Bestätigung: allein kann niemand bestätigen");
+        p.me("b", "Mama", 55, "5.7", 0);
+        check(!Echo.settled(l, "a", p.all), "Bestätigung: ohne Antwort offen");
+        Echo.renew(l, "a", p.all, t + 90 * min, 30 * min);
+        check(Echo.asked(l, "a") == t, "Bestätigung: offene Frage bleibt stehen");
+        Echo.answer(l, "b", t + 91 * min);
+        check(Echo.settled(l, "a", p.all), "Bestätigung: beantwortet");
+        Echo.renew(l, "a", p.all, t + 20 * min, 30 * min);
+        check(Echo.asked(l, "a") == t, "Bestätigung: nicht zu oft fragen");
+        Echo.renew(l, "a", p.all, t + 92 * min, 30 * min);
+        check(Echo.asked(l, "a") == t + 92 * min && !Echo.settled(l, "a", p.all), "Bestätigung: neuer Stand, neue Frage");
+        Echo.answer(l, "b", t + 93 * min);
+        p.me("c", "Oma", 51, "5.3", 0);
+        check(!Echo.settled(l, "a", p.all), "Bestätigung: eine alte Version kann nicht bestätigen");
     }
 
     public static void main(String[] a) throws Exception {

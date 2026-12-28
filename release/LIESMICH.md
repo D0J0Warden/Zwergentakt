@@ -1,0 +1,21 @@
+# Releases und Notfall-Patch
+
+`release.sh` legt nach dem Übernehmen eines Pull Requests das Release zur APK in diesem Ordner an.
+
+**Vorabversion**: Steht in der Überschrift im CHANGELOG `Vorabversion`, etwa `## 5.7 (28.12.2026, Vorabversion)`, entsteht ein Pre-Release. Updates in der App und der Link `releases/latest` bleiben dann bei der letzten normalen Version. Sobald das Wort per Pull Request verschwindet, wird daraus das normale Release.
+
+**Notfall-Patch**: Nur für schwere Fehler, etwa wenn Einträge verloren gehen können oder die App nicht mehr startet. Die Fassung von GitHub liest `notfall.json` einmal am Tag. Normal steht darin `{}`. Im Notfall:
+
+```json
+{
+  "version": "5.7.1",
+  "since": "5.7",
+  "sha256": "Prüfsumme von Zwergentakt-5.7.1.apk",
+  "reason": { "de": "Beim Löschen konnten Einträge verloren gehen.", "en": "Deleting could lose entries." }
+}
+```
+
+- `since` ist die älteste betroffene Version. Handys davor und ab `version` bleiben in Ruhe.
+- `reason` kann alle Sprachen der App enthalten, sonst gilt Englisch, dann Deutsch.
+- Die App nimmt nur eine APK mit dieser Prüfsumme und derselben Unterschrift wie die installierte App an.
+- Ist der Fehler Vergangenheit, kommt wieder `{}` hinein.

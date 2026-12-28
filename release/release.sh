@@ -7,14 +7,30 @@ cd "$(dirname "$0")/.."
 SIGNER=ee01fbf56d17ee5db02abcd46a6ded0791ab733ba6c227b84d8cacbf626257cd
 tools=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
 
+# Der Notfall-Hinweis erreicht jedes Handy mit der Fassung von GitHub, deshalb muss er stimmen. Aufbau: release/LIESMICH.md
+jq -e 'length == 0 or ((.version, .since | test("^[0-9]+(\\.[0-9]+)+$")) and (.sha256 | test("^[0-9a-f]{64}$")) and (.reason.de | length > 0))' release/notfall.json > /dev/null
+urgent=$(jq -r '.version // ""' release/notfall.json)
+if [ -n "$urgent" ] && [ -f "release/Zwergentakt-$urgent.apk" ]; then
+  jq -r '.sha256 + "  release/Zwergentakt-" + .version + ".apk"' release/notfall.json | sha256sum -c -
+fi
+
 shopt -s nullglob
 for apk in release/Zwergentakt-*.apk; do
   version=$(basename "$apk" .apk)
   version=${version#Zwergentakt-}
   tag="V$version"
 
-  if gh release view "$tag" --repo "$GH_REPO" > /dev/null 2>&1; then
-    echo "$tag gibt es schon."
+  # Steht in der Überschrift im CHANGELOG „Vorabversion“, wird es ein Pre-Release. Fällt das Wort weg, wird daraus das normale Release.
+  early=false
+  if grep -F "## $version (" CHANGELOG.md | grep -q Vorabversion; then early=true; fi
+
+  if was=$(gh release view "$tag" --repo "$GH_REPO" --json isPrerelease --jq .isPrerelease 2> /dev/null); then
+    if [ "$was" = true ] && [ "$early" = false ]; then
+      gh release edit "$tag" --repo "$GH_REPO" --prerelease=false --latest
+      echo "$tag ist jetzt das normale Release."
+    else
+      echo "$tag gibt es schon."
+    fi
     continue
   fi
 
@@ -43,6 +59,6 @@ for apk in release/Zwergentakt-*.apk; do
     echo "SHA-256 der APK: \`$(sha256sum "$apk" | cut -d' ' -f1)\`"
   } >> "$notes"
 
-  gh release create "$tag" "$apk" --repo "$GH_REPO" --target "$COMMIT" --title "Zwergentakt $version" --notes-file "$notes"
+  gh release create "$tag" "$apk" --prerelease="$early" --repo "$GH_REPO" --target "$COMMIT" --title "Zwergentakt $version" --notes-file "$notes"
   echo "$tag angelegt."
 done

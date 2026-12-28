@@ -3229,3 +3229,27 @@ Dieser Code steht noch nicht in der Datei auf diesem Handy. Lass auf dem anderen
 Warte auf die Einladung …	Davet bekleniyor …
 {0} ist jetzt dabei.	{0} artık ailede.
 ✓ Der Code steht in der gemeinsamen Datei. Bis er auf dem anderen Handy ankommt, kann es etwas dauern. Lass dieses Fenster so lange offen.	✓ Kod ortak dosyada. Diğer telefona ulaşması biraz sürebilir. O zamana kadar bu pencereyi açık bırak.
+Abgeglichen und von allen anderen bestätigt	Eşitlendi ve diğer tüm telefonlar onayladı
+Bei allen anderen angekommen, Stand: {0}	Diğer herkese ulaştı: {0} tarihli durumun
+Datei abgeglichen. Die anderen Handys müssen den Empfang noch bestätigen.	Dosya eşitlendi. Diğer telefonların aldıklarını onaylaması gerekiyor.
+Dein Stand ist bei allen anderen angekommen.	Durumun diğer tüm telefonlara ulaştı.
+Noch nicht von allen anderen bestätigt.	Henüz diğer tüm telefonlar onaylamadı.
+„Abgeglichen“ heißt: Dieses Handy hatte Internet und hat die gemeinsame Datei gelesen und geschrieben. Übertragen muss sie Google Drive. Ob dein Stand bei den anderen ist, bestätigen deshalb deren Handys.	“Eşitlendi” şu demek: Bu telefonun interneti vardı ve ortak dosyayı okuyup yazdı. Dosyayı Google Drive aktarır. Bu yüzden durumunun ulaşıp ulaşmadığını diğer telefonlar onaylar.
+Kein Internet. Deine Einträge bleiben auf diesem Handy und gehen raus, sobald es wieder da ist.	İnternet yok. Kayıtların bu telefonda kalır ve bağlantı gelir gelmez gönderilir.
+1. Tippe in Safari auf Teilen, das Quadrat mit dem Pfeil nach oben.\n2. Wähle „Zum Home-Bildschirm“ und tippe auf „Hinzufügen“.\n3. Öffne Zwergentakt ab jetzt über das neue Symbol.	1. Safari’de Paylaş’a, yukarı oklu kareye dokun.\n2. “Ana Ekrana Ekle”yi seç ve “Ekle”ye dokun.\n3. Bundan sonra Zwergentakt’ı yeni simgeyle aç.
+Auf den Startbildschirm	Ana ekrana ekle
+Eine App im App Store ist nicht geplant. Apple verlangt dafür jedes Jahr eine Gebühr, und die müsste ich bei einer kostenlosen App selbst tragen. Auf dem iPhone läuft Zwergentakt aber als Web-App im Browser, vorerst ohne Abgleich mit der Familie.	App Store’da bir uygulama planlanmıyor. Apple bunun için her yıl ücret alıyor ve ücretsiz bir uygulamada bunu benim ödemem gerekirdi. Ancak iPhone’da Zwergentakt tarayıcıda web uygulaması olarak çalışır, şimdilik aileyle eşitleme olmadan.
+Einträge aus Safari wandern nicht mit. Hast du hier schon etwas eingetragen, speichere vorher eine Sicherung und lies sie danach in der neuen App ein.	Safari’deki kayıtlar taşınmaz. Burada zaten bir şey girdiysen önce bir yedek kaydet, sonra onu yeni uygulamada yükle.
+So öffnest du Zwergentakt wie eine App, auch ohne Internet. Am besten gleich, bevor du etwas einträgst.	Böylece Zwergentakt’ı bir uygulama gibi açarsın, internet olmadan da. En iyisi bunu bir şey girmeden önce hemen yapmak.
+Öffne das Menü des Browsers und wähle „Zum Startbildschirm hinzufügen“ oder „App installieren“.	Tarayıcının menüsünü aç ve “Ana ekrana ekle” veya “Uygulamayı yükle”yi seç.
+Auf iPhone und iPad gibt es noch keinen Abgleich mit der Familie und keine Erinnerungen, solange die App zu ist.	iPhone ve iPad’de henüz aileyle eşitleme ve uygulama kapalıyken hatırlatma yok.
+Der Notfall-Patch wird geladen …	Acil durum yaması indiriliyor …
+Einträge von vor dem Update öffnen ({0})	Güncellemeden önceki kayıtları aç ({0})
+Notfall-Patch	Acil durum yaması
+Notfall-Patch {0} ist installiert	Acil durum yaması {0} yüklendi
+Nur für schwere Fehler: Zwergentakt liest einmal am Tag bei GitHub eine winzige Datei, auch im Mobilfunk. Steht dort ein Notfall-Patch, lädt die App ihn im WLAN, sichert vorher alle Einträge und installiert ihn von selbst, wenn Android das erlaubt. GitHub sieht dabei die IP-Adresse, Einträge werden nicht übertragen.	Yalnızca ciddi hatalar için: Zwergentakt günde bir kez GitHub’da küçücük bir dosyayı okur, mobil veride de. Dosya bir acil durum yaması bildiriyorsa uygulama onu Wi-Fi’de indirir, önce tüm kayıtları yedekler ve Android izin verirse kendiliğinden yükler. GitHub bu sırada IP adresini görür; kayıtlar aktarılmaz.
+Tippe, um ihn zu installieren. Vorher sichert die App alle Einträge.	Yüklemek için dokun. Uygulama önce tüm kayıtları yedekler.
+Wichtig: Notfall-Patch {0}	Önemli: acil durum yaması {0}
+{0} Eure Einträge sind unverändert. Tippe, um diesen Hinweis zu schließen.	{0} Kayıtlarınız değişmedi. Bu bildirimi kapatmak için dokun.
+{0}: Der Notfall-Patch {1} fehlt noch. Bitte dort aktualisieren.	{0}: acil durum yaması {1} henüz eksik. Lütfen orada güncelle.
+Öffne Zwergentakt und tippe auf „Heute“ auf den roten Hinweis.	Zwergentakt’ı aç ve “Bugün” sayfasındaki kırmızı bildirime dokun.

@@ -3227,3 +3227,27 @@ Dieser Code steht noch nicht in der Datei auf diesem Handy. Lass auf dem anderen
 Warte auf die Einladung …	Waiting for the invitation …
 {0} ist jetzt dabei.	{0} has joined.
 ✓ Der Code steht in der gemeinsamen Datei. Bis er auf dem anderen Handy ankommt, kann es etwas dauern. Lass dieses Fenster so lange offen.	✓ The code is in the shared file. It can take a while to reach the other phone. Keep this window open until then.
+Abgeglichen und von allen anderen bestätigt	Synced and confirmed by all other phones
+Bei allen anderen angekommen, Stand: {0}	Reached everyone else: your state from {0}
+Datei abgeglichen. Die anderen Handys müssen den Empfang noch bestätigen.	File synced. The other phones still have to confirm they received it.
+Dein Stand ist bei allen anderen angekommen.	Your state has reached all other phones.
+Noch nicht von allen anderen bestätigt.	Not yet confirmed by all other phones.
+„Abgeglichen“ heißt: Dieses Handy hatte Internet und hat die gemeinsame Datei gelesen und geschrieben. Übertragen muss sie Google Drive. Ob dein Stand bei den anderen ist, bestätigen deshalb deren Handys.	“Synced” means: this phone had internet and has read and written the shared file. Google Drive has to transfer it. That is why the other phones confirm whether your state has reached them.
+Kein Internet. Deine Einträge bleiben auf diesem Handy und gehen raus, sobald es wieder da ist.	No internet. Your entries stay on this phone and go out as soon as it is back.
+1. Tippe in Safari auf Teilen, das Quadrat mit dem Pfeil nach oben.\n2. Wähle „Zum Home-Bildschirm“ und tippe auf „Hinzufügen“.\n3. Öffne Zwergentakt ab jetzt über das neue Symbol.	1. In Safari, tap Share, the square with the arrow pointing up.\n2. Choose “Add to Home Screen” and tap “Add”.\n3. From now on, open Zwergentakt with the new icon.
+Auf den Startbildschirm	Add to the home screen
+Eine App im App Store ist nicht geplant. Apple verlangt dafür jedes Jahr eine Gebühr, und die müsste ich bei einer kostenlosen App selbst tragen. Auf dem iPhone läuft Zwergentakt aber als Web-App im Browser, vorerst ohne Abgleich mit der Familie.	An app in the App Store is not planned. Apple charges a fee for it every year, and with a free app I would have to pay it myself. On the iPhone, however, Zwergentakt runs as a web app in the browser, for now without syncing with the family.
+Einträge aus Safari wandern nicht mit. Hast du hier schon etwas eingetragen, speichere vorher eine Sicherung und lies sie danach in der neuen App ein.	Entries from Safari do not move along. If you have already entered something here, save a backup first and then load it in the new app.
+So öffnest du Zwergentakt wie eine App, auch ohne Internet. Am besten gleich, bevor du etwas einträgst.	This lets you open Zwergentakt like an app, even without internet. Best done now, before you enter anything.
+Öffne das Menü des Browsers und wähle „Zum Startbildschirm hinzufügen“ oder „App installieren“.	Open the browser menu and choose “Add to Home screen” or “Install app”.
+Auf iPhone und iPad gibt es noch keinen Abgleich mit der Familie und keine Erinnerungen, solange die App zu ist.	On iPhone and iPad there is no syncing with the family yet and no reminders while the app is closed.
+Der Notfall-Patch wird geladen …	Downloading the emergency patch …
+Einträge von vor dem Update öffnen ({0})	Open entries from before the update ({0})
+Notfall-Patch	Emergency patch
+Notfall-Patch {0} ist installiert	Emergency patch {0} is installed
+Nur für schwere Fehler: Zwergentakt liest einmal am Tag bei GitHub eine winzige Datei, auch im Mobilfunk. Steht dort ein Notfall-Patch, lädt die App ihn im WLAN, sichert vorher alle Einträge und installiert ihn von selbst, wenn Android das erlaubt. GitHub sieht dabei die IP-Adresse, Einträge werden nicht übertragen.	Only for serious errors: once a day Zwergentakt reads a tiny file on GitHub, also on mobile data. If it announces an emergency patch, the app downloads it on Wi-Fi, backs up all entries first and installs it by itself if Android allows it. GitHub sees the IP address; no entries are sent.
+Tippe, um ihn zu installieren. Vorher sichert die App alle Einträge.	Tap to install it. The app backs up all entries first.
+Wichtig: Notfall-Patch {0}	Important: emergency patch {0}
+{0} Eure Einträge sind unverändert. Tippe, um diesen Hinweis zu schließen.	{0} Your entries are unchanged. Tap to close this notice.
+{0}: Der Notfall-Patch {1} fehlt noch. Bitte dort aktualisieren.	{0}: emergency patch {1} is still missing. Please update there.
+Öffne Zwergentakt und tippe auf „Heute“ auf den roten Hinweis.	Open Zwergentakt and tap the red notice under “Today”.

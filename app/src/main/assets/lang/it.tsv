@@ -3229,3 +3229,27 @@ Dieser Code steht noch nicht in der Datei auf diesem Handy. Lass auf dem anderen
 Warte auf die Einladung …	In attesa dell’invito …
 {0} ist jetzt dabei.	{0} ora fa parte della famiglia.
 ✓ Der Code steht in der gemeinsamen Datei. Bis er auf dem anderen Handy ankommt, kann es etwas dauern. Lass dieses Fenster so lange offen.	✓ Il codice è nel file condiviso. Può volerci un po’ prima che arrivi sull’altro telefono. Lascia aperta questa finestra fino ad allora.
+Abgeglichen und von allen anderen bestätigt	Sincronizzato e confermato da tutti gli altri telefoni
+Bei allen anderen angekommen, Stand: {0}	Arrivato a tutti gli altri: il tuo stato del {0}
+Datei abgeglichen. Die anderen Handys müssen den Empfang noch bestätigen.	File sincronizzato. Gli altri telefoni devono ancora confermare la ricezione.
+Dein Stand ist bei allen anderen angekommen.	Il tuo stato è arrivato su tutti gli altri telefoni.
+Noch nicht von allen anderen bestätigt.	Non ancora confermato da tutti gli altri telefoni.
+„Abgeglichen“ heißt: Dieses Handy hatte Internet und hat die gemeinsame Datei gelesen und geschrieben. Übertragen muss sie Google Drive. Ob dein Stand bei den anderen ist, bestätigen deshalb deren Handys.	«Sincronizzato» significa: questo telefono aveva internet e ha letto e scritto il file condiviso. A trasferirlo deve pensare Google Drive. Per questo sono gli altri telefoni a confermare se il tuo stato è arrivato.
+Kein Internet. Deine Einträge bleiben auf diesem Handy und gehen raus, sobald es wieder da ist.	Niente internet. Le tue voci restano su questo telefono e partono appena torna.
+1. Tippe in Safari auf Teilen, das Quadrat mit dem Pfeil nach oben.\n2. Wähle „Zum Home-Bildschirm“ und tippe auf „Hinzufügen“.\n3. Öffne Zwergentakt ab jetzt über das neue Symbol.	1. In Safari tocca Condividi, il quadrato con la freccia verso l’alto.\n2. Scegli «Aggiungi alla schermata Home» e tocca «Aggiungi».\n3. D’ora in poi apri Zwergentakt con la nuova icona.
+Auf den Startbildschirm	Sulla schermata Home
+Eine App im App Store ist nicht geplant. Apple verlangt dafür jedes Jahr eine Gebühr, und die müsste ich bei einer kostenlosen App selbst tragen. Auf dem iPhone läuft Zwergentakt aber als Web-App im Browser, vorerst ohne Abgleich mit der Familie.	Un’app nell’App Store non è prevista. Apple chiede per questo una quota ogni anno e con un’app gratuita dovrei pagarla io. Sull’iPhone però Zwergentakt funziona come app web nel browser, per ora senza sincronizzazione con la famiglia.
+Einträge aus Safari wandern nicht mit. Hast du hier schon etwas eingetragen, speichere vorher eine Sicherung und lies sie danach in der neuen App ein.	Le voci di Safari non vengono trasferite. Se hai già inserito qualcosa qui, salva prima un backup e poi caricalo nella nuova app.
+So öffnest du Zwergentakt wie eine App, auch ohne Internet. Am besten gleich, bevor du etwas einträgst.	Così apri Zwergentakt come un’app, anche senza internet. Meglio farlo subito, prima di inserire qualcosa.
+Öffne das Menü des Browsers und wähle „Zum Startbildschirm hinzufügen“ oder „App installieren“.	Apri il menu del browser e scegli «Aggiungi a schermata Home» o «Installa app».
+Auf iPhone und iPad gibt es noch keinen Abgleich mit der Familie und keine Erinnerungen, solange die App zu ist.	Su iPhone e iPad non ci sono ancora la sincronizzazione con la famiglia né i promemoria ad app chiusa.
+Der Notfall-Patch wird geladen …	Download della correzione d’emergenza in corso…
+Einträge von vor dem Update öffnen ({0})	Apri le voci di prima dell’aggiornamento ({0})
+Notfall-Patch	Correzione d’emergenza
+Notfall-Patch {0} ist installiert	La correzione d’emergenza {0} è installata
+Nur für schwere Fehler: Zwergentakt liest einmal am Tag bei GitHub eine winzige Datei, auch im Mobilfunk. Steht dort ein Notfall-Patch, lädt die App ihn im WLAN, sichert vorher alle Einträge und installiert ihn von selbst, wenn Android das erlaubt. GitHub sieht dabei die IP-Adresse, Einträge werden nicht übertragen.	Solo per errori gravi: una volta al giorno Zwergentakt legge un file minuscolo su GitHub, anche con i dati mobili. Se annuncia una correzione d’emergenza, l’app la scarica con il Wi-Fi, prima salva una copia di tutte le voci e la installa da sola se Android lo permette. GitHub vede l’indirizzo IP; nessuna voce viene trasmessa.
+Tippe, um ihn zu installieren. Vorher sichert die App alle Einträge.	Tocca per installarla. Prima l’app salva una copia di tutte le voci.
+Wichtig: Notfall-Patch {0}	Importante: correzione d’emergenza {0}
+{0} Eure Einträge sind unverändert. Tippe, um diesen Hinweis zu schließen.	{0} Le vostre voci sono invariate. Tocca per chiudere questo avviso.
+{0}: Der Notfall-Patch {1} fehlt noch. Bitte dort aktualisieren.	{0}: manca ancora la correzione d’emergenza {1}. Aggiorna l’app su quel telefono.
+Öffne Zwergentakt und tippe auf „Heute“ auf den roten Hinweis.	Apri Zwergentakt e tocca l’avviso rosso in “Oggi”.

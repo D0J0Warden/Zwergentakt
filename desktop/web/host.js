@@ -45,8 +45,17 @@ var host = (function() {
     put('prefs', name, value);
   };
 
+  /** Texte und Lizenzen der Web-App, vor dem Start geladen: Ein wartender Abruf geht nicht in jedem Browser über worker.js und fehlte sonst ohne Internet. */
+  var loaded = new Map();
+  function load() {
+    return Promise.all((window.assets || []).map(function(n) {
+      return fetch('assets/' + n).then(function(r) { return r.ok ? r.arrayBuffer() : null; }).then(function(b) { if (b) loaded.set(n, new Int8Array(b)); }, function() {});
+    }));
+  }
+
   h.asset = function(path) {
     var text;
+    if (loaded.has(path)) return loaded.get(path);
     if (window.embedded) {
       if (!(path in embedded)) return null;
       text = atob(embedded[path]);
@@ -179,6 +188,9 @@ var host = (function() {
   }
 
   h.download = function(name, type, data) {
+    // Vom iPhone-Startbildschirm aus kann Safari nichts herunterladen, Teilen bietet dort auch „In Dateien sichern“.
+    var f = apple && new File([data], name, {type: type});
+    if (f && navigator.canShare && navigator.canShare({files: [f]})) return navigator.share({files: [f]}).catch(function() {});
     var a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([data], {type: type}));
     a.download = name;
@@ -351,6 +363,34 @@ var host = (function() {
     e.textContent = (navigator.language || '').startsWith('de') ? de : en;
   }
 
+  // ---------------------------------------------------------------- Web-App
+
+  /** Von einer Webseite geöffnet, nicht als einzelne Datei und nicht im Windows-Programm. */
+  h.site = /^https?:$/.test(location.protocol) && 'serviceWorker' in navigator && !window.embedded && !window.desktop;
+  var alone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  var apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
+  var offer = null;
+  addEventListener('beforeinstallprompt', function(e) { e.preventDefault(); offer = e; });
+  addEventListener('appinstalled', function() { offer = null; alone = true; });
+  /** Siehe HomeForm. */
+  h.place = function() { return !h.site || alone ? 0 : apple ? 1 : offer ? 2 : 3; };
+  h.apple = apple;
+  h.install = function() { if (offer) offer.prompt(); offer = null; };
+
+  /** Eine neue Version lädt im Hintergrund. Sie gilt beim nächsten Öffnen, spätestens wenn jemand nach einer Pause zurückkommt und gerade nichts offen ist. */
+  function site() {
+    var w = navigator.serviceWorker, old = !!w.controller, fresh = false, left = 0, looked = Date.now(), reg;
+    w.register('worker.js').then(function(r) { reg = r; }, function() {});
+    w.addEventListener('controllerchange', function() { if (old) fresh = true; old = true; });
+    document.addEventListener('visibilitychange', function() {
+      var now = Date.now();
+      if (document.hidden) { left = now; return; }
+      var busy = document.querySelector('.veil') || /^(TEXTAREA|INPUT)$/.test((document.activeElement || {}).tagName) || h.busy && h.busy();
+      if (fresh && now - left > 60000 && !busy) return location.reload();
+      if (reg && now - looked > 3600000) { looked = now; reg.update().catch(function() {}); }
+    });
+  }
+
   h.begin = function() {
     // Zwei offene Fenster würden sich gegenseitig alte Stände überschreiben.
     var lock = navigator.locks ? new Promise(function(done) {
@@ -371,6 +411,7 @@ var host = (function() {
         if (window.revive) handles.forEach(function(x, k) { handles.set(k, revive(x)); });
         if (navigator.permissions) await navigator.permissions.query({name: 'microphone'}).then(function(p) { h.microphone = p.state === 'granted'; }, function() {});
         await Promise.all(['body', 'strong', 'head'].map(function(n) { return document.fonts.load('16px nunito-' + n); })).catch(function() {});
+        await load();
         document.getElementById('wait').remove();
         start();
       };
@@ -380,7 +421,7 @@ var host = (function() {
     addEventListener('keydown', function(e) { if (e.key === 'Escape') { e.preventDefault(); h.back(); } });
     addEventListener('focus', function() { h.window(); });
     addEventListener('blur', function() { h.window(); });
-    if (location.protocol === 'https:' && 'serviceWorker' in navigator && !window.embedded) navigator.serviceWorker.register('worker.js');
+    if (h.site) site();
   };
   if (window.desktop) desktop(h);
   return h;

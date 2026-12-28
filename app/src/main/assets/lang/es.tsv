@@ -3227,3 +3227,27 @@ Dieser Code steht noch nicht in der Datei auf diesem Handy. Lass auf dem anderen
 Warte auf die Einladung …	Esperando la invitación …
 {0} ist jetzt dabei.	{0} ya forma parte de la familia.
 ✓ Der Code steht in der gemeinsamen Datei. Bis er auf dem anderen Handy ankommt, kann es etwas dauern. Lass dieses Fenster so lange offen.	✓ El código está en el archivo compartido. Puede tardar un poco en llegar al otro móvil. Deja esta ventana abierta hasta entonces.
+Abgeglichen und von allen anderen bestätigt	Sincronizado y confirmado por todos los demás móviles
+Bei allen anderen angekommen, Stand: {0}	Ha llegado a todos los demás: tu estado del {0}
+Datei abgeglichen. Die anderen Handys müssen den Empfang noch bestätigen.	Archivo sincronizado. Los demás móviles aún tienen que confirmar la recepción.
+Dein Stand ist bei allen anderen angekommen.	Tu estado ha llegado a todos los demás móviles.
+Noch nicht von allen anderen bestätigt.	Aún sin confirmar por todos los demás móviles.
+„Abgeglichen“ heißt: Dieses Handy hatte Internet und hat die gemeinsame Datei gelesen und geschrieben. Übertragen muss sie Google Drive. Ob dein Stand bei den anderen ist, bestätigen deshalb deren Handys.	«Sincronizado» significa: este móvil tenía internet y ha leído y escrito el archivo compartido. Transferirlo es tarea de Google Drive. Por eso son los demás móviles los que confirman si les ha llegado tu estado.
+Kein Internet. Deine Einträge bleiben auf diesem Handy und gehen raus, sobald es wieder da ist.	Sin internet. Tus entradas se quedan en este móvil y saldrán en cuanto vuelva.
+1. Tippe in Safari auf Teilen, das Quadrat mit dem Pfeil nach oben.\n2. Wähle „Zum Home-Bildschirm“ und tippe auf „Hinzufügen“.\n3. Öffne Zwergentakt ab jetzt über das neue Symbol.	1. En Safari, toca Compartir, el cuadrado con la flecha hacia arriba.\n2. Elige «Añadir a pantalla de inicio» y toca «Añadir».\n3. A partir de ahora, abre Zwergentakt con el nuevo icono.
+Auf den Startbildschirm	En la pantalla de inicio
+Eine App im App Store ist nicht geplant. Apple verlangt dafür jedes Jahr eine Gebühr, und die müsste ich bei einer kostenlosen App selbst tragen. Auf dem iPhone läuft Zwergentakt aber als Web-App im Browser, vorerst ohne Abgleich mit der Familie.	No está prevista una app en el App Store. Apple cobra por ello una cuota cada año, y con una app gratuita tendría que pagarla yo. En el iPhone, sin embargo, Zwergentakt funciona como aplicación web en el navegador, por ahora sin sincronización con la familia.
+Einträge aus Safari wandern nicht mit. Hast du hier schon etwas eingetragen, speichere vorher eine Sicherung und lies sie danach in der neuen App ein.	Las entradas de Safari no se trasladan. Si ya has anotado algo aquí, guarda antes una copia de seguridad y cárgala después en la nueva app.
+So öffnest du Zwergentakt wie eine App, auch ohne Internet. Am besten gleich, bevor du etwas einträgst.	Así abres Zwergentakt como una app, también sin internet. Lo mejor es hacerlo ahora, antes de anotar nada.
+Öffne das Menü des Browsers und wähle „Zum Startbildschirm hinzufügen“ oder „App installieren“.	Abre el menú del navegador y elige «Añadir a pantalla de inicio» o «Instalar aplicación».
+Auf iPhone und iPad gibt es noch keinen Abgleich mit der Familie und keine Erinnerungen, solange die App zu ist.	En iPhone y iPad todavía no hay sincronización con la familia ni recordatorios mientras la app está cerrada.
+Der Notfall-Patch wird geladen …	Descargando el parche de emergencia…
+Einträge von vor dem Update öffnen ({0})	Abrir los registros de antes de la actualización ({0})
+Notfall-Patch	Parche de emergencia
+Notfall-Patch {0} ist installiert	El parche de emergencia {0} está instalado
+Nur für schwere Fehler: Zwergentakt liest einmal am Tag bei GitHub eine winzige Datei, auch im Mobilfunk. Steht dort ein Notfall-Patch, lädt die App ihn im WLAN, sichert vorher alle Einträge und installiert ihn von selbst, wenn Android das erlaubt. GitHub sieht dabei die IP-Adresse, Einträge werden nicht übertragen.	Solo para errores graves: una vez al día, Zwergentakt lee un archivo diminuto en GitHub, también con datos móviles. Si anuncia un parche de emergencia, la app lo descarga con wifi, guarda antes una copia de todos los registros y lo instala por sí sola si Android lo permite. GitHub ve la dirección IP; no se envían registros.
+Tippe, um ihn zu installieren. Vorher sichert die App alle Einträge.	Toca para instalarlo. Antes, la app guarda una copia de todos los registros.
+Wichtig: Notfall-Patch {0}	Importante: parche de emergencia {0}
+{0} Eure Einträge sind unverändert. Tippe, um diesen Hinweis zu schließen.	{0} Vuestros registros no han cambiado. Toca para cerrar este aviso.
+{0}: Der Notfall-Patch {1} fehlt noch. Bitte dort aktualisieren.	{0}: todavía falta el parche de emergencia {1}. Actualiza allí la app.
+Öffne Zwergentakt und tippe auf „Heute“ auf den roten Hinweis.	Abre Zwergentakt y toca el aviso rojo en «Hoy».

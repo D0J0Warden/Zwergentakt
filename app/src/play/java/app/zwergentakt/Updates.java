@@ -13,7 +13,11 @@ final class Updates {
 
     static void plan(Context c) {}
 
+    static void urgent(MainActivity a) {}
+
     static void card(MainActivity a) {}
+
+    static void family(MainActivity a, LinearLayout page, int home) {}
 
     static void settings(MainActivity a, LinearLayout box) {}
 }

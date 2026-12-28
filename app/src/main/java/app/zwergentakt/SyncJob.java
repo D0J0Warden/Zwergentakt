@@ -45,7 +45,7 @@ public class SyncJob extends JobService {
     }
 
     /** Nach einem Funkloch gleich weiter, sobald es wieder Internet gibt, egal ob WLAN oder Mobilfunk. */
-    private static void retry(Context c) {
+    static void retry(Context c) {
         c.getSystemService(JobScheduler.class).schedule(job(c, RETRY).setMinimumLatency(DELAY).setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY).build());
     }
 

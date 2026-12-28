@@ -3229,3 +3229,27 @@ Dieser Code steht noch nicht in der Datei auf diesem Handy. Lass auf dem anderen
 Warte auf die Einladung …	Wachten op de uitnodiging …
 {0} ist jetzt dabei.	{0} doet nu mee.
 ✓ Der Code steht in der gemeinsamen Datei. Bis er auf dem anderen Handy ankommt, kann es etwas dauern. Lass dieses Fenster so lange offen.	✓ De code staat in het gedeelde bestand. Het kan even duren voordat hij op de andere telefoon aankomt. Laat dit venster zo lang open.
+Abgeglichen und von allen anderen bestätigt	Gesynchroniseerd en bevestigd door alle andere telefoons
+Bei allen anderen angekommen, Stand: {0}	Bij alle anderen aangekomen: jouw stand van {0}
+Datei abgeglichen. Die anderen Handys müssen den Empfang noch bestätigen.	Bestand gesynchroniseerd. De andere telefoons moeten de ontvangst nog bevestigen.
+Dein Stand ist bei allen anderen angekommen.	Jouw stand is op alle andere telefoons aangekomen.
+Noch nicht von allen anderen bestätigt.	Nog niet door alle andere telefoons bevestigd.
+„Abgeglichen“ heißt: Dieses Handy hatte Internet und hat die gemeinsame Datei gelesen und geschrieben. Übertragen muss sie Google Drive. Ob dein Stand bei den anderen ist, bestätigen deshalb deren Handys.	„Gesynchroniseerd” betekent: deze telefoon had internet en heeft het gedeelde bestand gelezen en geschreven. Google Drive moet het overbrengen. Daarom bevestigen de andere telefoons zelf of jouw stand is aangekomen.
+Kein Internet. Deine Einträge bleiben auf diesem Handy und gehen raus, sobald es wieder da ist.	Geen internet. Je notities blijven op deze telefoon en gaan weg zodra het er weer is.
+1. Tippe in Safari auf Teilen, das Quadrat mit dem Pfeil nach oben.\n2. Wähle „Zum Home-Bildschirm“ und tippe auf „Hinzufügen“.\n3. Öffne Zwergentakt ab jetzt über das neue Symbol.	1. Tik in Safari op Deel, het vierkant met de pijl omhoog.\n2. Kies „Zet op beginscherm” en tik op „Voeg toe”.\n3. Open Zwergentakt vanaf nu met het nieuwe symbool.
+Auf den Startbildschirm	Op het beginscherm
+Eine App im App Store ist nicht geplant. Apple verlangt dafür jedes Jahr eine Gebühr, und die müsste ich bei einer kostenlosen App selbst tragen. Auf dem iPhone läuft Zwergentakt aber als Web-App im Browser, vorerst ohne Abgleich mit der Familie.	Een app in de App Store is niet gepland. Apple vraagt daar elk jaar geld voor, en dat zou ik bij een gratis app zelf moeten betalen. Op de iPhone werkt Zwergentakt wel als webapp in de browser, voorlopig zonder synchronisatie met de familie.
+Einträge aus Safari wandern nicht mit. Hast du hier schon etwas eingetragen, speichere vorher eine Sicherung und lies sie danach in der neuen App ein.	Notities uit Safari gaan niet mee. Heb je hier al iets ingevoerd, bewaar dan eerst een back-up en laad die daarna in de nieuwe app.
+So öffnest du Zwergentakt wie eine App, auch ohne Internet. Am besten gleich, bevor du etwas einträgst.	Zo open je Zwergentakt als een app, ook zonder internet. Het beste meteen, voordat je iets invoert.
+Öffne das Menü des Browsers und wähle „Zum Startbildschirm hinzufügen“ oder „App installieren“.	Open het menu van de browser en kies „Toevoegen aan startscherm” of „App installeren”.
+Auf iPhone und iPad gibt es noch keinen Abgleich mit der Familie und keine Erinnerungen, solange die App zu ist.	Op iPhone en iPad is er nog geen synchronisatie met de familie en zijn er geen herinneringen zolang de app dicht is.
+Der Notfall-Patch wird geladen …	De noodpatch wordt gedownload …
+Einträge von vor dem Update öffnen ({0})	Notities van vóór de update openen ({0})
+Notfall-Patch	Noodpatch
+Notfall-Patch {0} ist installiert	Noodpatch {0} is geïnstalleerd
+Nur für schwere Fehler: Zwergentakt liest einmal am Tag bei GitHub eine winzige Datei, auch im Mobilfunk. Steht dort ein Notfall-Patch, lädt die App ihn im WLAN, sichert vorher alle Einträge und installiert ihn von selbst, wenn Android das erlaubt. GitHub sieht dabei die IP-Adresse, Einträge werden nicht übertragen.	Alleen bij ernstige fouten: Zwergentakt leest één keer per dag een piepklein bestand op GitHub, ook via mobiele data. Staat daar een noodpatch in, dan downloadt de app die via wifi, maakt eerst een back-up van alle notities en installeert hem vanzelf als Android dat toestaat. GitHub ziet daarbij het IP-adres; notities worden niet verstuurd.
+Tippe, um ihn zu installieren. Vorher sichert die App alle Einträge.	Tik om hem te installeren. De app maakt eerst een back-up van alle notities.
+Wichtig: Notfall-Patch {0}	Belangrijk: noodpatch {0}
+{0} Eure Einträge sind unverändert. Tippe, um diesen Hinweis zu schließen.	{0} Jullie notities zijn ongewijzigd. Tik om deze melding te sluiten.
+{0}: Der Notfall-Patch {1} fehlt noch. Bitte dort aktualisieren.	{0}: noodpatch {1} ontbreekt nog. Werk de app daar bij.
+Öffne Zwergentakt und tippe auf „Heute“ auf den roten Hinweis.	Open Zwergentakt en tik bij ‘Vandaag’ op de rode melding.

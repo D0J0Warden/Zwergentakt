@@ -77,8 +77,15 @@ body('MainActivity.java', '    void watchBack() {', '')
 # Am Computer gibt es weder Mobilfunk noch die Drive-App.
 body('MobileForm.java', 'static boolean here() {', 'return false;')
 body('MobileForm.java', 'static boolean metered(Context c) {', 'return false;')
+body('MobileForm.java', 'static boolean online(Context c) {', 'return web.Js.online();')
 body('MobileForm.java', 'static String net(Context c) {', 'return "";')
 body('MobileForm.java', 'static void show(MainActivity a) {', '')
+# Mit der Maus wischt niemand, dafür gibt es einen Knopf in der Ecke.
+body('SyncCorner.java', 'static boolean here() {', 'return true;')
+body('SyncCorner.java', 'private static void tip(ViewGroup v, String s) {', 'v.setContentDescription(s);\n        web.Js.attr(v.el, "title", s);')
+body('HomeForm.java', 'static int place() {', 'return web.Js.place();')
+body('HomeForm.java', 'static boolean apple() {', 'return web.Js.apple();')
+body('HomeForm.java', 'private static void install() {', 'web.Js.install();')
 # Der Computer bremst nichts im Hintergrund.
 body('AwakeForm.java', 'static boolean here() {', 'return false;')
 body('AwakeForm.java', 'static boolean limited(Context c) {', 'return false;')

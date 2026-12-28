@@ -2,6 +2,15 @@
 
 Alle Versionen von Zwergentakt, die neueste zuerst. Ab 2.0 installiert sich jede Version als Update über die alte, die Einträge bleiben erhalten.
 
+## 5.7 (28.12.2026, Vorabversion)
+
+- **„Abgeglichen“ steht nur noch da, wenn es stimmt**: Google Drive gibt der App auch ohne Internet eine alte Kopie der gemeinsamen Datei. Bisher zählte das als Abgleich. Jetzt prüft die App vorher und nachher, ob das Handy wirklich Internet hat. Ohne Internet bleiben die Einträge auf dem Handy und gehen raus, sobald es wieder da ist.
+- **Die anderen Handys bestätigen, was angekommen ist**: Unter „Familie“ steht, welcher Stand bei allen anderen ist. Wer selbst abgleicht, bekommt Bescheid, sobald alle ihn haben. Um Daten zu sparen, fragt die App von selbst höchstens alle 30 Minuten nach, im Mobilfunk alle zwei Stunden, und nur nach eigenen Einträgen.
+- **Knopf zum Abgleichen in Browser und Windows-App**: Unten in der Ecke gleicht ein runder Knopf auf jeder Seite sofort ab. Er dreht sich dabei, wird farbig, wenn der letzte Abgleich 10 Minuten her ist oder etwas nicht klappt, und zeigt beim Darüberfahren, wann es zuletzt so weit war.
+- **Web-App für iPhone, iPad und alle anderen Geräte**: Zwergentakt lässt sich im Browser öffnen, auf den Startbildschirm legen und dann auch ohne Internet nutzen. Neue Versionen kommen von selbst. Auf iPhone und iPad gibt es noch keinen Abgleich mit der Familie und keine Erinnerungen, solange die App zu ist. Darauf weist die App dort gleich am Anfang hin.
+- **Notfall-Patch**, nur in der Fassung von GitHub: Gibt es einmal einen schweren Fehler, erfährt die App davon am selben oder nächsten Tag. Sie lädt die korrigierte Version im WLAN, sichert vorher alle Einträge und installiert sie von selbst, sobald niemand die App benutzt und Android es erlaubt. Sonst steht oben auf „Heute“ ein roter Hinweis mit dem Grund, dazu kommt eine Benachrichtigung. Unter „Familie“ steht, auf welchem Handy der Patch noch fehlt. Angenommen werden nur Dateien mit der Unterschrift von Zwergentakt. Abschalten geht unter „Einstellungen“, „Handy und Geräte“. Gewöhnliche Updates bleiben freiwillig.
+- **Kopie vor jedem Update aus der App**: Den Stand davor öffnest du in den Einstellungen mit einem Tipp.
+
 ## 5.6 (28.12.2026)
 
 - **Einladung annehmen klappt zuverlässig**, auch nach einer Neuinstallation: Der Einladungscode steht jetzt sofort in der gemeinsamen Datei. Bisher kam er erst hinein, wenn das Fenster mit dem QR-Code geschlossen war, und das andere Handy meldete so lange „Der Code stimmt nicht“.

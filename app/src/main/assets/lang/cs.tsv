@@ -3227,3 +3227,27 @@ Dieser Code steht noch nicht in der Datei auf diesem Handy. Lass auf dem anderen
 Warte auf die Einladung …	Čekám na pozvánku …
 {0} ist jetzt dabei.	{0} už je v rodině.
 ✓ Der Code steht in der gemeinsamen Datei. Bis er auf dem anderen Handy ankommt, kann es etwas dauern. Lass dieses Fenster so lange offen.	✓ Kód je ve společném souboru. Než dorazí na druhý telefon, může to chvíli trvat. Nech toto okno do té doby otevřené.
+Abgeglichen und von allen anderen bestätigt	Synchronizováno a potvrzeno všemi ostatními telefony
+Bei allen anderen angekommen, Stand: {0}	Dorazilo ke všem ostatním: tvůj stav z {0}
+Datei abgeglichen. Die anderen Handys müssen den Empfang noch bestätigen.	Soubor synchronizován. Ostatní telefony ještě musí potvrdit přijetí.
+Dein Stand ist bei allen anderen angekommen.	Tvůj stav dorazil na všechny ostatní telefony.
+Noch nicht von allen anderen bestätigt.	Zatím nepotvrzeno všemi ostatními telefony.
+„Abgeglichen“ heißt: Dieses Handy hatte Internet und hat die gemeinsame Datei gelesen und geschrieben. Übertragen muss sie Google Drive. Ob dein Stand bei den anderen ist, bestätigen deshalb deren Handys.	„Synchronizováno“ znamená: tento telefon měl internet a přečetl a zapsal společný soubor. Přenést ho musí Disk Google. Proto ostatní telefony samy potvrzují, zda k nim tvůj stav dorazil.
+Kein Internet. Deine Einträge bleiben auf diesem Handy und gehen raus, sobald es wieder da ist.	Bez internetu. Tvoje záznamy zůstanou na tomto telefonu a odejdou, jakmile bude zase k dispozici.
+1. Tippe in Safari auf Teilen, das Quadrat mit dem Pfeil nach oben.\n2. Wähle „Zum Home-Bildschirm“ und tippe auf „Hinzufügen“.\n3. Öffne Zwergentakt ab jetzt über das neue Symbol.	1. V Safari klepni na Sdílet, čtverec se šipkou nahoru.\n2. Vyber „Přidat na plochu“ a klepni na „Přidat“.\n3. Od teď otevírej Zwergentakt novou ikonou.
+Auf den Startbildschirm	Na plochu
+Eine App im App Store ist nicht geplant. Apple verlangt dafür jedes Jahr eine Gebühr, und die müsste ich bei einer kostenlosen App selbst tragen. Auf dem iPhone läuft Zwergentakt aber als Web-App im Browser, vorerst ohne Abgleich mit der Familie.	Aplikace v App Store se neplánuje. Apple za ni každý rok požaduje poplatek, který by u bezplatné aplikace šel z mé kapsy. Na iPhonu ale Zwergentakt běží jako webová aplikace v prohlížeči, zatím bez synchronizace s rodinou.
+Einträge aus Safari wandern nicht mit. Hast du hier schon etwas eingetragen, speichere vorher eine Sicherung und lies sie danach in der neuen App ein.	Záznamy ze Safari se nepřenesou. Pokud tu už něco máš, ulož nejdřív zálohu a potom ji načti v nové aplikaci.
+So öffnest du Zwergentakt wie eine App, auch ohne Internet. Am besten gleich, bevor du etwas einträgst.	Takto otevřeš Zwergentakt jako aplikaci, i bez internetu. Nejlépe hned, než něco zapíšeš.
+Öffne das Menü des Browsers und wähle „Zum Startbildschirm hinzufügen“ oder „App installieren“.	Otevři nabídku prohlížeče a vyber „Přidat na plochu“ nebo „Nainstalovat aplikaci“.
+Auf iPhone und iPad gibt es noch keinen Abgleich mit der Familie und keine Erinnerungen, solange die App zu ist.	Na iPhonu a iPadu zatím není synchronizace s rodinou ani připomínky, když je aplikace zavřená.
+Der Notfall-Patch wird geladen …	Stahuje se nouzová oprava…
+Einträge von vor dem Update öffnen ({0})	Otevřít záznamy z doby před aktualizací ({0})
+Notfall-Patch	Nouzová oprava
+Notfall-Patch {0} ist installiert	Nouzová oprava {0} je nainstalovaná
+Nur für schwere Fehler: Zwergentakt liest einmal am Tag bei GitHub eine winzige Datei, auch im Mobilfunk. Steht dort ein Notfall-Patch, lädt die App ihn im WLAN, sichert vorher alle Einträge und installiert ihn von selbst, wenn Android das erlaubt. GitHub sieht dabei die IP-Adresse, Einträge werden nicht übertragen.	Jen pro závažné chyby: Zwergentakt si jednou denně přečte na GitHubu maličký soubor, i přes mobilní data. Pokud ohlásí nouzovou opravu, aplikace ji stáhne přes Wi-Fi, nejdřív zálohuje všechny záznamy a nainstaluje ji sama, pokud to Android dovolí. GitHub přitom vidí IP adresu, záznamy se nepřenášejí.
+Tippe, um ihn zu installieren. Vorher sichert die App alle Einträge.	Klepni a nainstaluj ji. Aplikace nejdřív zálohuje všechny záznamy.
+Wichtig: Notfall-Patch {0}	Důležité: nouzová oprava {0}
+{0} Eure Einträge sind unverändert. Tippe, um diesen Hinweis zu schließen.	{0} Vaše záznamy jsou beze změny. Klepnutím toto upozornění zavřeš.
+{0}: Der Notfall-Patch {1} fehlt noch. Bitte dort aktualisieren.	{0}: nouzová oprava {1} ještě chybí. Aktualizuj tam prosím aplikaci.
+Öffne Zwergentakt und tippe auf „Heute“ auf den roten Hinweis.	Otevři Zwergentakt a klepni na červené upozornění na stránce „Dnes“.

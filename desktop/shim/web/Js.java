@@ -389,6 +389,18 @@ public final class Js {
     public static native void words(String allow, String yes, String folder, String copied);
 
     /** Ob sich gewählte Dateien merken und wieder beschreiben lassen. */
+    @JSBody(script = "return host.place();")
+    public static native int place();
+
+    @JSBody(script = "return host.apple;")
+    public static native boolean apple();
+
+    @JSBody(script = "host.install();")
+    public static native void install();
+
+    @JSBody(script = "return navigator.onLine !== false;")
+    public static native boolean online();
+
     @JSBody(script = "return host.real;")
     public static native boolean keeps();
 
