@@ -28,7 +28,7 @@ final class StatsPage {
         long now = System.currentTimeMillis();
         SleepMath.Settings s = a.store.settings;
         LocalDate today = Stats.dayOf(now, s, a.zone);
-        List<Stats.Day> days = Stats.days(a.store.sleeps, s, now, a.zone, today, range);
+        List<Stats.Day> days = Stats.days(a.store.seenSleeps(), s, now, a.zone, today, range);
         boolean sleep = a.store.tracks(Track.SLEEP);
 
         page.addView(Ui.head(a, T.t("Statistik"), 26));
@@ -54,7 +54,7 @@ final class StatsPage {
 
     private void sleep(LinearLayout page, List<Stats.Day> days, LocalDate today, long now, SleepMath.Settings s) {
         Stats.Average avg = Stats.average(days, a.zone);
-        Stats.Average before = Stats.average(Stats.days(a.store.sleeps, s, now, a.zone, today.minusDays(range), range), a.zone);
+        Stats.Average before = Stats.average(Stats.days(a.store.seenSleeps(), s, now, a.zone, today.minusDays(range), range), a.zone);
         if (picked < 0 || picked >= range) picked = range - 1;
         int[] need = SleepMath.dailySleep(SleepMath.age(s, now, a.zone));
         if (!a.store.sleeps.isEmpty()) {
@@ -114,7 +114,7 @@ final class StatsPage {
 
     /** Trinken, Windeln und Medikamente. false: dazu gibt es nichts. */
     private boolean care(LinearLayout page, long now, SleepMath.Settings s) {
-        java.util.Map<LocalDate, Double> ml = Feeding.ml(a.store.events, a.zone);
+        java.util.Map<LocalDate, Double> ml = Feeding.ml(a.store.seenEvents(), a.zone);
         double sum = 0;
         int bottles = 0, meals = 0, mealDays = 0, diapers = 0, diaperDays = 0, foods = 0, foodDays = 0;
         for (int i = 1; i <= range; i++) {
@@ -125,11 +125,11 @@ final class StatsPage {
                 bottles++;
             }
             int eaten = 0;
-            for (Event e : a.store.events) if (e.type == Event.FOOD && e.at >= start && e.at <= end) eaten++;
+            for (Event e : a.store.seenEvents()) if (e.type == Event.FOOD && e.at >= start && e.at <= end) eaten++;
             foods += eaten;
             if (eaten > 0) foodDays++;
-            int n = Feeding.meals(a.store.events, start, end).size(), w = 0;
-            for (Event e : a.store.events) if (e.type == Event.DIAPER && e.at >= start && e.at <= end) w++;
+            int n = Feeding.meals(a.store.seenEvents(), start, end).size(), w = 0;
+            for (Event e : a.store.seenEvents()) if (e.type == Event.DIAPER && e.at >= start && e.at <= end) w++;
             meals += n;
             diapers += w;
             if (n > 0) mealDays++;
@@ -144,7 +144,7 @@ final class StatsPage {
             page.addView(Ui.title(a, drink && a.tracked("Windel") ? T.t("Trinken und Windeln am Tag") : T.t("Im Durchschnitt")));
             if (mealDays > 0) value(page, T.t("Mahlzeiten"), number(meals / (double) mealDays));
             if (bottles > 0) value(page, T.t("Aus der Flasche"), T.t("{0} ml", Math.round(sum / bottles)));
-            Feeding f = Feeding.of(a.store.events, s, now, a.zone);
+            Feeding f = Feeding.of(a.store.seenEvents(), s, now, a.zone);
             if (drink && f.gap > 0) value(page, T.t("Üblicher Abstand"), Ui.span(f.gap));
             if (foodDays > 0) value(page, T.t("Essen"), number(foods / (double) foodDays));
             if (diaperDays > 0) value(page, T.t("Windeln"), number(diapers / (double) diaperDays));
@@ -152,7 +152,7 @@ final class StatsPage {
 
         java.util.Map<String, Integer> given = new java.util.TreeMap<>();
         long from = LocalDate.now(a.zone).minusDays(range - 1).atStartOfDay(a.zone).toInstant().toEpochMilli();
-        for (Event e : a.store.events) if (e.type == Event.MEDICINE && e.at >= from && !e.text.isEmpty()) given.merge(e.text, 1, Integer::sum);
+        for (Event e : a.store.seenEvents()) if (e.type == Event.MEDICINE && e.at >= from && !e.text.isEmpty()) given.merge(e.text, 1, Integer::sum);
         if (!a.tracked("Medikament")) given.clear();
         if (!given.isEmpty()) {
             page.addView(Ui.title(a, T.t("Medikamente der letzten {0} Tage", range)));

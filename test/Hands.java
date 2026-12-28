@@ -57,7 +57,7 @@ public class Hands {
         e.at = 100;
         is("Medikamente nur mit Terminen", !Hand.gives(new HashSet<>(Hand.USUAL), e, 0) && Hand.gives(all, e, 0) && !Hand.gives(all, e, 200));
         Rights r = Hand.rights(new HashSet<>(Hand.USUAL));
-        is("Rechte", r.levels[Rights.SLEEP] == Rights.EDIT && r.levels[Rights.SCHOOL] == Rights.EDIT && r.levels[Rights.DATES] == Rights.HIDE && r.levels[Rights.MONEY] == Rights.HIDE && r.levels[Rights.FAMILY] == Rights.HIDE);
+        is("Rechte", r.levels[Rights.SLEEP] == Rights.EDIT && r.levels[Rights.HOMEWORK] == Rights.EDIT && r.levels[Rights.DATES] == Rights.HIDE && r.levels[Rights.MONEY] == Rights.HIDE && r.levels[Rights.BOARD] == Rights.HIDE);
         // Spiegel in der Familie
         List<Thing> family = new ArrayList<>();
         Hand.step(t, Hand.WITH);

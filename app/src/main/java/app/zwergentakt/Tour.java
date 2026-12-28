@@ -71,7 +71,7 @@ final class Tour {
                         T.t("Hier legst du fest, wer zu eurer Familie gehört, auch ohne eigenes Handy. Mit einer Einladung sind andere auf ihrem Handy dabei. Jede Person bekommt dafür einen eigenen Code, den du jederzeit zurücknehmen kannst. Ihr braucht nur eine gemeinsame Datei in Google Drive, kein Konto bei der App."),
                         T.t("Tippe auf „Person hinzufügen“, zum Beispiel für den anderen Elternteil. Nutzt du die App allein, geh einfach weiter.")),
                 new Topic("roles", "👥", T.t("Rollen und Berechtigungen"), MainActivity.ROLES, false,
-                        T.t("Eltern verwalten alles. Bei allen anderen bestimmst du je Bereich, was sie sehen und ändern dürfen. So sehen Großeltern zum Beispiel das Tagebuch, aber nicht die Einkaufsliste."),
+                        T.t("Eltern verwalten alles. Bei allen anderen stellst du jede Kategorie einzeln ein: nicht zeigen, ansehen oder ändern. Großeltern sehen am Anfang alles und ändern nur den Schlaf."),
                         T.t("Tippe unten auf „Großeltern und Betreuung“ und sieh dir an, was sie dürfen.")),
                 new Topic("team", "📌", T.t("Pinnwand, Einkauf und Abstimmungen"), MainActivity.BOARD, false,
                         T.t("Was die ganze Familie angeht, steht an einem Ort und nicht bei einem einzelnen Kind. Lebt ein Kind in zwei Familien, bleiben beide getrennt. Welche Neuigkeiten dein Handy meldet, stellst du unter Mehr, Benachrichtigungen ein."),

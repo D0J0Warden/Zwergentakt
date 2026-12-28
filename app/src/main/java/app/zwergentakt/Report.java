@@ -98,9 +98,9 @@ final class Report {
         y += 14;
         put(T.t("Zeitraum {0} bis {1}", first.format(DATE), today.format(DATE)), M, y, 10, GREY, false);
 
-        List<Stats.Day> days = Stats.days(s.sleeps, s.settings, now, z, today, count);
+        List<Stats.Day> days = Stats.days(s.seenSleeps(), s.settings, now, z, today, count);
         Stats.Average a = Stats.average(days, z);
-        if (!s.sleeps.isEmpty()) line(T.t("Gesamtschlaf der letzten 24 Stunden: {0}", Ui.span(SleepMath.lastDay(s.sleeps, now))));
+        if (!s.seenSleeps().isEmpty()) line(T.t("Gesamtschlaf der letzten 24 Stunden: {0}", Ui.span(SleepMath.lastDay(s.seenSleeps(), now))));
         title(T.t("Im Durchschnitt"));
         if (a == null) line(T.t("Kein Tag mit vollständig eingetragener Nacht."));
         else {
@@ -108,7 +108,7 @@ final class Report {
             line(String.format(T.locale(), T.t("Nachts %.1f Mal wach, %.1f Schläfchen am Tag. Bettzeit %s Uhr, wach ab %s Uhr. Aus %d Tagen."),
                     a.wakings, a.napCount, Ui.clockOf(a.bed), Ui.clockOf(a.morning), a.days));
         }
-        Map<LocalDate, Double> ml = Feeding.ml(s.events, z);
+        Map<LocalDate, Double> ml = Feeding.ml(s.seenEvents(), z);
         double sum = 0;
         int bottleDays = 0;
         for (LocalDate d = first; d.isBefore(today); d = d.plusDays(1)) {
@@ -124,7 +124,7 @@ final class Report {
             Stats.Day d = days.get(i);
             int nursed = 0, food = 0, diapers = 0;
             double hot = 0;
-            for (Event e : s.events) {
+            for (Event e : s.seenEvents()) {
                 if (!Instant.ofEpochMilli(e.at).atZone(z).toLocalDate().equals(d.date)) continue;
                 if (e.type == Event.NURSING) nursed++;
                 if (e.type == Event.FOOD) food++;
@@ -145,7 +145,7 @@ final class Report {
         }
 
         List<String> health = new ArrayList<>(), growth = new ArrayList<>();
-        for (Event e : s.events) {
+        for (Event e : s.seenEvents()) {
             String at = Instant.ofEpochMilli(e.at).atZone(z).format(STAMP);
             boolean ends = e.end != 0;
             if (e.type == Event.SICK && (!ends || e.end >= from)) {

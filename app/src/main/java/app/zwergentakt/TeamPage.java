@@ -3,6 +3,7 @@ package app.zwergentakt;
 import android.app.AlertDialog;
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.view.Gravity;
 import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.LinearLayout;
@@ -709,16 +710,85 @@ final class TeamPage {
 
     private static final String[] LEVELS = {"Nicht zeigen", "Ansehen", "Abhaken", "Ändern"};
 
-    /** Je Stufe die Bereiche, etwa „Ändern: Einkaufslisten“. */
+    /** So viele Kategorien nennt die Übersicht mit Namen, sonst nur ihre Zahl. */
+    private static final int NAMED = 5;
+
+    /** Kategorien dieser Fassung, Nummern wie in Rights. */
+    private static List<Integer> areas() {
+        List<Integer> l = new ArrayList<>();
+        for (int i = 0; i < Rights.AREAS.size(); i++) if (Edition.has(Rights.AREAS.get(i).name) && (Edition.medical || i != Rights.CHECKUPS)) l.add(i);
+        return l;
+    }
+
+    /** Je Stufe die Kategorien, etwa „Ändern: Einkaufslisten“. */
     private static String summary(Rights r) {
         List<String> lines = new ArrayList<>();
-        for (int level = Rights.EDIT; level > Rights.HIDE; level--) {
+        List<Integer> areas = areas();
+        for (int level = Rights.EDIT; level >= Rights.HIDE; level--) {
             List<String> names = new ArrayList<>();
-            for (int i = 0; i < Rights.AREAS.length; i++) if (r.levels[i] == level) names.add(T.t(Rights.AREAS[i]));
-            if (!names.isEmpty()) lines.add(T.t(LEVELS[level]) + ": " + String.join("; ", names));
+            for (int i : areas) if (r.levels[i] == level) names.add(T.t(Rights.AREAS.get(i).name));
+            if (names.isEmpty()) continue;
+            lines.add(T.t(LEVELS[level]) + ": " + (names.size() == areas.size() ? T.t("alle Kategorien") : names.size() <= NAMED ? String.join("; ", names) : T.t("{0} Kategorien", names.size())));
         }
         if (r.plain) lines.add(T.t("Einfache Ansicht mit Kacheln"));
         return String.join("\n", lines);
+    }
+
+    /** Eine Zeile je Kategorie, rechts die Stufe. Über den Gruppen lassen sich mehrere auf einmal stellen. */
+    private void levels(LinearLayout box, Rights r) {
+        List<Runnable> fresh = new ArrayList<>();
+        box.addView(Ui.text(a, T.t("Tippe auf eine Kategorie, um sie einzeln einzustellen."), 14, Ui.DIM), Ui.full(a, 14));
+        List<Integer> areas = areas(), every = new ArrayList<>();
+        for (int i = 0; i < Rights.AREAS.size(); i++) every.add(i);
+        box.addView(Ui.button(a, T.t("Alle Kategorien auf einmal"), false, v -> several(T.t("Alle Kategorien auf einmal"), r, every, fresh)), Ui.full(a, 10));
+        String group = "";
+        for (int i : areas) {
+            Rights.Area x = Rights.AREAS.get(i);
+            if (!x.group.equals(group)) {
+                group = x.group;
+                List<Integer> same = new ArrayList<>(every);
+                same.removeIf(k -> !Rights.AREAS.get(k).group.equals(x.group));
+                LinearLayout head = Ui.row(a);
+                head.setGravity(Gravity.CENTER_VERTICAL);
+                head.addView(Ui.head(a, T.t(group), 17), Ui.share(a, 0));
+                TextView all = Ui.button(a, T.t("Alle"), false, v -> several(T.t(x.group), r, same, fresh));
+                all.setContentDescription(T.t(x.group) + ": " + T.t("Alle"));
+                head.addView(all);
+                box.addView(head, Ui.full(a, 18));
+            }
+            LinearLayout row = Ui.row(a);
+            row.setGravity(Gravity.CENTER_VERTICAL);
+            row.setMinimumHeight(Ui.dp(a, 48));
+            row.setPadding(Ui.dp(a, 12), Ui.dp(a, 8), Ui.dp(a, 12), Ui.dp(a, 8));
+            row.setBackground(Ui.box(a, Ui.SURFACE, Ui.ROUND));
+            row.addView(Ui.text(a, T.t(x.name), 15, Ui.TEXT), Ui.share(a, 0));
+            TextView level = Ui.text(a, "", 15, Ui.DIM);
+            row.addView(level, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT));
+            Runnable show = () -> {
+                level.setText(T.t(LEVELS[r.levels[i]]));
+                level.setTextColor(r.levels[i] >= Rights.TICK ? Ui.ACCENT : r.levels[i] == Rights.SEE ? Ui.TEXT : Ui.DIM);
+            };
+            show.run();
+            fresh.add(show);
+            row.setOnClickListener(v -> level(T.t(x.name), x.choices, r.levels[i], l -> {
+                r.levels[i] = l;
+                show.run();
+            }));
+            box.addView(row, Ui.full(a, 6));
+        }
+    }
+
+    private void several(String title, Rights r, List<Integer> areas, List<Runnable> fresh) {
+        level(title, new int[] {Rights.HIDE, Rights.SEE, Rights.EDIT}, -1, l -> {
+            for (int i : areas) r.set(i, l);
+            for (Runnable f : fresh) f.run();
+        });
+    }
+
+    private void level(String title, int[] choices, int now, java.util.function.IntConsumer done) {
+        String[] names = new String[choices.length];
+        for (int k = 0; k < names.length; k++) names[k] = (choices[k] == now ? "✓ " : "") + T.t(LEVELS[choices[k]]);
+        new AlertDialog.Builder(a).setTitle(title).setItems(names, (d, k) -> done.accept(choices[k])).setNegativeButton(T.t("Abbrechen"), null).show();
     }
 
     /** Legt eine eigene Rolle an, ändert sie oder passt eine feste an. t == null legt an. */
@@ -735,20 +805,10 @@ final class TeamPage {
         name.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
         if (t != null) name.setText(t.title);
         if (!fixed) box.addView(name);
-        for (int i = 0; i < Rights.AREAS.length; i++) {
-            int area = i, now = 0;
-            int[] all = Rights.choices(i);
-            String[] names = new String[all.length];
-            for (int k = 0; k < all.length; k++) {
-                names[k] = T.t(LEVELS[all[k]]);
-                if (all[k] == r.levels[i]) now = k;
-            }
-            box.addView(Ui.text(a, T.t(Rights.AREAS[i]), 15, Ui.TEXT), Ui.full(a, 16));
-            box.addView(all.length > 3 ? Ui.grid(a, names, now, k -> r.levels[area] = all[k]) : Ui.choice(a, names, now, k -> r.levels[area] = all[k]), Ui.full(a, 6));
-        }
         box.addView(Ui.text(a, T.t("Aussehen"), 15, Ui.TEXT), Ui.full(a, 16));
         box.addView(Ui.choice(a, new String[] {T.t("Alle Seiten"), T.t("Nur Kacheln")}, r.plain ? 1 : 0, k -> r.plain = k == 1), Ui.full(a, 6));
         box.addView(Ui.text(a, T.t("Angaben zum Kind, Elternabende und Rollen ändern immer nur Eltern.") + " " + T.t("Nicht gezeigte Bereiche sind nur ausgeblendet, ihre Einträge liegen trotzdem auf dem Handy."), 13, Ui.DIM), Ui.full(a, 12));
+        levels(box, r);
         android.widget.ScrollView scroll = new android.widget.ScrollView(a);
         scroll.addView(box);
         AlertDialog.Builder b = new AlertDialog.Builder(a).setTitle(fixed ? T.t(Role.NAMES[role]) : t == null ? T.t("Eigene Rolle") : t.title).setView(scroll).setNegativeButton(T.t("Abbrechen"), null)

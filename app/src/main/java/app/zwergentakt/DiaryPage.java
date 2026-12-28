@@ -30,7 +30,7 @@ final class DiaryPage {
         page.addView(Ui.text(a, today.isEmpty() ? T.t("Mahlzeiten, Windeln, Gesundheit und Notizen") : T.t("Heute: {0}", today), 15, Ui.DIM), Ui.full(a, 4));
         LinearLayout line = null;
         for (String name : a.store.diary()) {
-            if (!Arrays.asList(Menus.DIARY).contains(name) || !a.fits(name)) continue;
+            if (!Arrays.asList(Menus.DIARY).contains(name) || !a.fits(name) || !a.store.enters(name)) continue;
             boolean left = line == null || line.getChildCount() == 2;
             if (left) {
                 int gap = line == null ? 14 : 8;
@@ -39,7 +39,7 @@ final class DiaryPage {
             }
             line.addView(quick(name), Ui.share(a, left ? 0 : 8));
         }
-        for (Thing t : Tile.all(a.store.things)) {
+        if (a.store.can(Rights.TILE)) for (Thing t : Tile.all(a.store.things)) {
             boolean left = line == null || line.getChildCount() == 2;
             if (left) {
                 line = Ui.row(a);
@@ -50,8 +50,8 @@ final class DiaryPage {
         if (a.store.simple) page.addView(Ui.text(a, T.t("Ein Tipp trägt sofort ein. Lange drücken öffnet die genauen Angaben."), 14, Ui.DIM), Ui.full(a, 8));
         a.logged(page);
         LinearLayout row = Ui.row(a);
-        row.addView(Ui.button(a, T.t("Mehr eintragen"), false, v -> menu()), Ui.share(a, 0));
-        if (a.store.tracks(Track.SLEEP)) row.addView(Ui.button(a, T.t("Schlaf nachtragen"), false, v -> a.open(MainActivity.CATCH_UP)), Ui.share(a, 8));
+        if (a.store.enters("Mehr eintragen")) row.addView(Ui.button(a, T.t("Mehr eintragen"), false, v -> menu()), Ui.share(a, 0));
+        if (a.store.tracks(Track.SLEEP) && a.store.can(Rights.SLEEP)) row.addView(Ui.button(a, T.t("Schlaf nachtragen"), false, v -> a.open(MainActivity.CATCH_UP)), Ui.share(a, row.getChildCount() == 0 ? 0 : 8));
         page.addView(row, Ui.full(a, 8));
 
         LinearLayout filter = Ui.row(a);
@@ -119,8 +119,8 @@ final class DiaryPage {
 
     private void feed(LinearLayout page) {
         List<Object> list = new ArrayList<>();
-        if (!onlyNotes) list.addAll(a.store.sleeps);
-        for (Event e : Edition.visible(a.store.events)) {
+        if (!onlyNotes) list.addAll(a.store.seenSleeps());
+        for (Event e : a.store.seenEvents()) {
             if (!onlyNotes || e.type != Event.BOTTLE && e.type != Event.NURSING && e.type != Event.DIAPER && e.type != Event.FOOD) list.add(e);
         }
         list.sort((x, y) -> Long.compare(at(y), at(x)));
@@ -177,7 +177,7 @@ final class DiaryPage {
         long start = LocalDate.now(a.zone).atStartOfDay(a.zone).toInstant().toEpochMilli();
         int[] n = new int[Event.NAMES.length];
         double ml = 0;
-        for (Event e : a.store.events) {
+        for (Event e : a.store.seenEvents()) {
             if (e.at < start) continue;
             n[e.type]++;
             if (e.type == Event.BOTTLE) ml += e.value;
@@ -196,17 +196,19 @@ final class DiaryPage {
         List<String> names = new ArrayList<>();
         for (int i = 0; i < Event.NAMES.length + 3; i++) {
             String name = i < Event.NAMES.length ? Event.NAMES[i] : i == Event.NAMES.length ? "Abgepumpt" : i == Event.NAMES.length + 1 ? Voice.NAME : Calm.NAME;
-            if (!a.tracked(name.equals("Abgepumpt") ? "Abpumpen" : name)) continue;
+            String item = name.equals("Abgepumpt") ? "Abpumpen" : name.equals(Voice.NAME) ? "Notiz" : name;
+            if (!a.tracked(name.equals("Abgepumpt") ? item : name) || !a.store.enters(item)) continue;
             kinds.add(i);
             names.add(name);
         }
         // Eigene Kacheln heißen, wie die Familie sie nennt, und werden nicht übersetzt.
-        List<Thing> tiles = Tile.all(a.store.things);
+        List<Thing> tiles = a.store.can(Rights.TILE) ? Tile.all(a.store.things) : new ArrayList<>();
         List<String> items = new ArrayList<>(Arrays.asList(T.all(names.toArray(new String[0]))));
         for (Thing t : tiles) items.add(t.title);
-        items.add(T.t("Neue Kachel"));
+        boolean more = a.store.can(Rights.TILE);
+        if (more) items.add(T.t("Neue Kachel"));
         new AlertDialog.Builder(a).setTitle(T.t("Was möchtest du eintragen?")).setItems(items.toArray(new String[0]), (d, at) -> {
-            if (at == items.size() - 1) {
+            if (more && at == items.size() - 1) {
                 a.tiles.form(null);
                 return;
             }

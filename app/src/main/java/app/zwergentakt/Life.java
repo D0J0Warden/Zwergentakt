@@ -260,7 +260,7 @@ final class Life {
         List<Alarm> out = new ArrayList<>();
         long today = Instant.ofEpochMilli(t).atZone(z).toLocalDate().toEpochDay();
         for (Thing x : all) {
-            if (!Role.rings(role, own, x.kind)) continue;
+            if (!Role.rings(role, own, x.kind) || role == Role.OWN && own != null && own.level(x) == Rights.HIDE) continue;
             switch (x.kind) {
                 case Thing.JOB:
                     for (long d = today, end = Math.max(today + 7, rhythm(x) == ONCE ? x.at : 0); d <= end; d++) {

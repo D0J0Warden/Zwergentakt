@@ -1350,9 +1350,14 @@ public class MainActivity extends Activity {
         stock.show(0);
     }
 
+    /** Ob die Rolle dieses Handys einen Punkt zeigt. */
+    boolean sees(String name) {
+        return Rights.team(name) ? team.shows(name) : store.rights == null || store.rights.shows(name);
+    }
+
     /** Ob ein Punkt zu dem gehört, was festgehalten wird. */
     boolean tracked(String name) {
-        return (Rights.team(name) ? team.shows(name) : store.rights == null || store.rights.shows(name)) && Track.has(name, store.track, store.months());
+        return sees(name) && Track.has(name, store.track, store.months());
     }
 
     /** Ob ein Punkt festgehalten wird und zum Alter passt. Ohne Geburtstag passt alles. */

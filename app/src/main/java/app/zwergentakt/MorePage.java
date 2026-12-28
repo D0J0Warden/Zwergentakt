@@ -152,7 +152,8 @@ final class MorePage {
         boolean on = a.store.favorites.contains(name);
         Group g = groups.get(groups.size() - 1);
         if (g.kind == OPEN && !on && !a.inOrga(name)) {
-            (!a.tracked(name) ? skipped : a.store.hidden.contains(name) ? off : hidden).add(name);
+            // Was die Rolle dieses Handys nicht zeigt, wird auch hier nicht genannt.
+            if (a.sees(name)) (!a.tracked(name) ? skipped : a.store.hidden.contains(name) ? off : hidden).add(name);
             return;
         }
         LinearLayout row = Ui.starred(a, name, text, on, () -> {
@@ -615,7 +616,7 @@ final class MorePage {
         long now = System.currentTimeMillis();
         Appointment best = null;
         long at = now + 14 * SleepMath.DAY;
-        for (Appointment t : a.store.appointments) {
+        for (Appointment t : a.store.seenAppointments()) {
             long next = Alarm.next(t, now, a.zone);
             // Hobbys heute und morgen haben einen eigenen Hinweis.
             if (t.cancelled != 0 || next <= now || next >= at || Hobby.of(a.store.things, t.title) != null && Hobby.day(next, a.zone) <= LocalDate.now(a.zone).toEpochDay() + 1) continue;
@@ -633,7 +634,7 @@ final class MorePage {
         page.addView(Ui.button(a, T.t("Zurück"), false, v -> a.back()));
         page.addView(Ui.head(a, T.t("Termine"), 26), Ui.full(a, 16));
         a.sources.warn(page, MainActivity.CHECKUPS);
-        page.addView(Ui.button(a, T.t("Termin eintragen"), true, v -> editAppointment("", null)), Ui.full(a, 12));
+        if (a.store.can(Rights.DATES) || a.store.can(Rights.CHECKUPS)) page.addView(Ui.button(a, T.t("Termin eintragen"), true, v -> editAppointment("", null)), Ui.full(a, 12));
         page.addView(Ui.button(a, T.t("Wecker stellen"), false, v -> setAlarm()), Ui.full(a, 8));
         for (Alarm x : Reminders.own(a)) {
             LinearLayout row = Ui.row(a);
@@ -652,7 +653,7 @@ final class MorePage {
         List<String> checkups = Arrays.asList(Guide.CHECKUPS);
         long current = System.currentTimeMillis();
         List<Appointment> coming = new ArrayList<>(), past = new ArrayList<>();
-        for (Appointment t : a.store.appointments) {
+        for (Appointment t : a.store.seenAppointments()) {
             if (Edition.medical && checkups.contains(t.title) && a.store.hasBirthDay) continue;
             if (Alarm.next(t, current, a.zone) > current) coming.add(t);
             else past.add(0, t);
@@ -660,7 +661,7 @@ final class MorePage {
         coming.sort((x, y) -> Long.compare(Alarm.next(x, current, a.zone), Alarm.next(y, current, a.zone)));
         for (Appointment t : coming) page.addView(appointmentRow(t, true), Ui.full(a, 8));
 
-        if (!Edition.medical) {
+        if (!Edition.medical || !a.store.sees(Rights.CHECKUPS)) {
             past(page, past);
             return;
         }
@@ -689,7 +690,7 @@ final class MorePage {
             row.addView(Ui.text(a, done ? T.t("Erledigt") : planned(name) ? T.t("Geplant") : new String[] {"", T.t("Schon möglich"), T.t("Jetzt"), T.t("Bald vorbei"), T.t("Vorbei")}[phase],
                     15, now && !done ? Ui.ACCENT : Ui.DIM));
             box.addView(row);
-            for (Appointment t : a.store.appointments) if (Visit.has(t.title, name)) box.addView(appointmentRow(t, false), Ui.full(a, 10));
+            for (Appointment t : a.store.seenAppointments()) if (Visit.has(t.title, name)) box.addView(appointmentRow(t, false), Ui.full(a, 10));
             box.setOnClickListener(v -> new AlertDialog.Builder(a).setTitle(name)
                     .setItems(new String[] {T.t("Termin eintragen"), done ? T.t("Doch nicht erledigt") : T.t("Als erledigt markieren")}, (d, k) -> {
                         if (k == 0) {

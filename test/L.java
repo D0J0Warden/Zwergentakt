@@ -53,6 +53,9 @@ public class L {
             for (String x : s) if (!x.isEmpty()) used.add(x);
         Collections.addAll(used, Album.EVENTS);
         Collections.addAll(used, Hand.NAMES);
+        for (Rights.Area x : Rights.AREAS) Collections.addAll(used, x.name, x.group);
+        Collections.addAll(used, Role.NAMES);
+        Collections.addAll(used, Role.TEXTS);
         Collections.addAll(used, Menus.STAGES);
         Collections.addAll(used, Menus.TODAY);
         Collections.addAll(used, Track.NAMES);

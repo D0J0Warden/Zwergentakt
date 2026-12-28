@@ -931,15 +931,21 @@ final class LifePage {
     /** Was heute oder morgen fällig ist, null = nichts. */
     String tasksDue() {
         List<String> l = new ArrayList<>();
-        for (Thing t : Life.open(a.store.things)) if (t.at <= today() + (t.state >= 1 ? 3 : 1)) l.add(T.t("{0} bis {1}", t.title, day(t.at)));
+        for (Thing t : tasks(Life.open(a.store.things))) if (t.at <= today() + (t.state >= 1 ? 3 : 1)) l.add(T.t("{0} bis {1}", t.title, day(t.at)));
         return l.isEmpty() ? null : String.join("\n", l);
+    }
+
+    /** Ohne Arbeiten und Prüfungen, wenn die Rolle dieses Handys sie nicht zeigt. */
+    private List<Thing> tasks(List<Thing> all) {
+        if (!a.store.sees(Rights.EXAMS)) all.removeIf(Exams::is);
+        return all;
     }
 
     private void tasks(LinearLayout page) {
         head(page, "Hausaufgaben und Arbeiten", T.t("Die App erinnert am Tag davor um {0} Uhr, bei Arbeiten zusätzlich drei Tage vorher.", Life.EVENING));
         pair(page, T.t("Neue Hausaufgabe"), () -> task(null), T.t("Neue Arbeit"), () -> a.school.exam(null));
-        page.addView(Ui.button(a, Look.mark("Klassenarbeiten und Prüfungen") + T.t("Klassenarbeiten und Prüfungen"), false, v -> a.open(MainActivity.EXAMS)), Ui.full(a, 8));
-        List<Thing> open = Life.open(a.store.things), done = of(Thing.TASK);
+        if (a.store.sees(Rights.EXAMS)) page.addView(Ui.button(a, Look.mark("Klassenarbeiten und Prüfungen") + T.t("Klassenarbeiten und Prüfungen"), false, v -> a.open(MainActivity.EXAMS)), Ui.full(a, 8));
+        List<Thing> open = tasks(Life.open(a.store.things)), done = tasks(of(Thing.TASK));
         if (open.isEmpty()) hint(page, T.t("Nichts offen."));
         for (Thing t : open) task(page, t);
         done.removeIf(t -> t.count == 0);

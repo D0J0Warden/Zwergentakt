@@ -834,9 +834,11 @@ final class Store {
             old.read(new JSONArray(prefs.getString("sleeps", "[]")), new JSONArray());
             old.readMore(new JSONObject(prefs.getString("more", "{}")));
             boolean hit = limit(sleeps, old.sleeps) | limit(events, old.events) | limit(appointments, old.appointments) | limit(stock, old.stock) | limit(things, old.things);
-            if (!checkups.equals(savedCheckups) && !dates()) {
-                checkups.clear();
-                checkups.addAll(savedCheckups);
+            java.util.Set<String> changed = new java.util.HashSet<>(checkups);
+            changed.addAll(savedCheckups);
+            for (String key : changed) {
+                if (checkups.contains(key) == savedCheckups.contains(key) || ticks(key)) continue;
+                if (!checkups.remove(key)) checkups.add(key);
                 hit = true;
             }
             if (!profile().equals(savedProfile)) {
@@ -882,12 +884,23 @@ final class Store {
     private boolean may(Item before, Item after) {
         Item x = after == null ? before : after;
         if (x instanceof Thing) return Role.may(role, rights, me, (Thing) before, (Thing) after);
-        return x instanceof Appointment ? dates() : Role.diary(role, rights);
+        if (x instanceof Event) return edits(Rights.area((Event) x));
+        if (x instanceof Appointment) return (before == null || all((Appointment) before)) && (after == null || all((Appointment) after));
+        return edits(x instanceof Stock ? Rights.STOCK : Rights.SLEEP);
     }
 
-    /** Termine ändern Eltern und Rollen, denen sie es erlaubt haben. */
-    private boolean dates() {
-        return role == Role.OWN && rights != null && rights.levels[Rights.DATES] == Rights.EDIT;
+    private boolean all(Appointment a) {
+        for (int area : Rights.areas(a, things)) if (!edits(area)) return false;
+        return true;
+    }
+
+    /** Abgehaktes aus U-Untersuchungen und Impfkalender. Wer den Impfausweis führt, hakt damit auch Impfungen ab. */
+    private boolean ticks(String key) {
+        return Visit.checkup(key) >= 0 ? edits(Rights.CHECKUPS) : edits(Rights.VACCINES) || edits(Rights.PASS);
+    }
+
+    private boolean edits(int area) {
+        return Role.level(role, rights, area) == Rights.EDIT;
     }
 
     /** Ob dieses Handy neue Einträge dieser Art anlegen darf. */
@@ -895,9 +908,47 @@ final class Store {
         return Role.level(role, rights, kind) == Rights.EDIT;
     }
 
-    /** Ob es auf diesem Handy keinen Schlaf und kein Tagebuch gibt. */
-    boolean awake() {
-        return role == Role.CHILD || role == Role.OWN && rights != null && rights.levels[Rights.SLEEP] == Rights.HIDE;
+    /** Dasselbe für eine Kategorie aus Rights. */
+    boolean can(int area) {
+        return edits(area);
+    }
+
+    /** Ob sich über einen Menüpunkt etwas eintragen lässt. */
+    boolean enters(String name) {
+        Rights r = Role.allowed(role, rights);
+        return r == null || r.enters(name);
+    }
+
+    /** Ob dieses Handy eine Kategorie aus Rights zeigt. Feste Rollen ohne Anpassung blenden hier nichts aus. */
+    boolean sees(int area) {
+        return rights == null || rights.levels[area] > Rights.HIDE;
+    }
+
+    /** Was von Tagebuch, Schlaf, Vorrat und Terminen auf diesem Handy zu sehen ist. */
+    List<Event> seenEvents() {
+        List<Event> all = Edition.visible(events);
+        if (rights == null) return all;
+        List<Event> l = new ArrayList<>(all);
+        l.removeIf(e -> !sees(Rights.area(e)));
+        return l;
+    }
+
+    List<SleepMath.Sleep> seenSleeps() {
+        return sees(Rights.SLEEP) ? sleeps : new ArrayList<>();
+    }
+
+    List<Stock> seenStock() {
+        return sees(Rights.STOCK) ? stock : new ArrayList<>();
+    }
+
+    List<Appointment> seenAppointments() {
+        if (rights == null) return appointments;
+        List<Appointment> l = new ArrayList<>(appointments);
+        l.removeIf(a -> {
+            for (int area : Rights.areas(a, things)) if (sees(area)) return false;
+            return true;
+        });
+        return l;
     }
 
     /** Speichert ohne Prüfung der Rolle, für alles, was aus der gemeinsamen Datei kommt. */
@@ -978,7 +1029,8 @@ final class Store {
     /** Ob ein Bereich aus Track festgehalten wird. */
     boolean tracks(String area) {
         // Ein Kinderhandy erinnert nicht an Schlaf und zeigt kein Tagebuch.
-        if (awake()) return area.equals(Track.SCHOOL);
+        if (role == Role.CHILD) return area.equals(Track.SCHOOL);
+        if (area.equals(Track.SLEEP) && !sees(Rights.SLEEP)) return false;
         return Track.on(area, track, months()) && (!area.equals(Track.SLEEP) || Track.sleeps(sleepMode, months(), sleeps.isEmpty() ? 0 : last().start, System.currentTimeMillis()));
     }
 

@@ -8,8 +8,10 @@ import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 /** Rollen, Pinnwand, Aufgabenverteilung, Abstimmungen, Schulferien und Klassenarbeiten. */
 public class Teams {
@@ -178,7 +180,7 @@ public class Teams {
         ticked.log = "20000";
         renamed.title = "Nichts";
         check(Role.may(Role.CHILD, "Mia", job, ticked) && !Role.may(Role.CHILD, "Mia", job, renamed) && !Role.may(Role.CHILD, "Mia", job, null) && !Role.may(Role.CHILD, "Mia", null, job), "Kind hakt nur ab");
-        check(Role.may(Role.CARER, "Oma", null, job) && !Role.may(Role.VIEWER, "Oma", job, ticked), "Betreuung trägt ein, Nur ansehen nicht");
+        check(!Role.may(Role.CARER, "Oma", null, job) && !Role.may(Role.VIEWER, "Oma", job, ticked), "Großeltern und Nur ansehen ändern keine Aufgaben");
         Thing pin = make(Thing.PIN, "Hallo", "Mama"), told = copy(pin), gone = copy(pin);
         told.count = 1;
         gone.title = "";
@@ -195,6 +197,29 @@ public class Teams {
     static void own() throws Exception {
         Rights r = Rights.read("plain=1\nsleep=0\ndates=9\nchores=2\nfamily=1\nshop=3\nneu=3");
         check(r.plain && r.levels[Rights.SLEEP] == Rights.HIDE && r.levels[Rights.DATES] == Rights.SEE && r.levels[Rights.SHOP] == Rights.EDIT && r.levels[Rights.MONEY] == Rights.SEE, "Rechte lesen, Unbekanntes bleibt Ansehen");
+        // Zusammengefasste Bereiche aus 4.0 und 4.1 gehen auf ihre Kategorien über.
+        check(r.levels[Rights.DIAPER] == Rights.HIDE && r.levels[Rights.STOCK] == Rights.HIDE && r.levels[Rights.JOBS] == Rights.TICK && r.levels[Rights.HABITS] == Rights.TICK && r.levels[Rights.CARDS] == Rights.SEE && r.levels[Rights.POLLS] == Rights.SEE, "frühere Bereiche übernommen");
+        check(r.levels[Rights.INFO] == Rights.SEE && Rights.read("dates=0").levels[Rights.INFO] == Rights.SEE && Rights.read("dates=0\nsleep=3").levels[Rights.SICK] == Rights.HIDE && Rights.read("dates=1\nsleep=3").levels[Rights.SICK] == Rights.EDIT, "Notfallkarte immer, Krankheit wie bisher");
+        // Jede Kategorie für sich.
+        Set<String> keys = new HashSet<>();
+        for (int i = 0; i < Rights.AREAS.size(); i++) {
+            check(keys.add(Rights.AREAS.get(i).key), "Kennung doppelt: " + Rights.AREAS.get(i).key);
+            Rights one = new Rights();
+            one.set(i, Rights.HIDE);
+            Rights again = Rights.read(one.text());
+            for (int k = 0; k < one.levels.length; k++) check(again.levels[k] == (k == i && k != Rights.INFO ? Rights.HIDE : Rights.SEE), "eigenständig: " + Rights.AREAS.get(i).key + " und " + Rights.AREAS.get(k).key);
+        }
+        Rights apart = new Rights();
+        apart.set(Rights.EXAMS, Rights.HIDE);
+        apart.set(Rights.POLLS, Rights.HIDE);
+        apart.set(Rights.WISHES, Rights.EDIT);
+        Thing exam = make(Thing.TASK, "Mathe", "");
+        exam.state = 1;
+        check(apart.level(exam) == Rights.HIDE && apart.level(make(Thing.TASK, "x", "")) == Rights.SEE && !apart.opens(60) && apart.opens(35), "Prüfungen ohne Hausaufgaben");
+        check(!apart.shows("Abstimmungen") && apart.shows("Familienpinnwand") && apart.level(Thing.WISH) == Rights.EDIT && apart.level(Thing.MEMORY) == Rights.SEE, "Abstimmungen ohne Pinnwand, Wünsche ohne Album");
+        // Großeltern sehen alles und ändern nur den Schlaf.
+        Rights oma = Rights.standard(Role.CARER);
+        for (int i = 0; i < oma.levels.length; i++) check(oma.levels[i] == (i == Rights.SLEEP ? Rights.EDIT : Rights.SEE), "Großeltern: " + Rights.AREAS.get(i).key);
         check(Rights.read(r.text()).text().equals(r.text()), "Rechte bleiben beim Speichern gleich");
         Thing job = make(Thing.JOB, "Müll", "Mama"), ticked = copy(job), pin = make(Thing.PIN, "Hallo", "Mama"), told = copy(pin);
         ticked.count++;
@@ -230,6 +255,44 @@ public class Teams {
         check(Store.denied && back.sleeps.size() == 1 && back.name.equals("Mia") && back.appointments.size() == 1, "Eigene Rolle: Termin ja, Schlaf und Name nein");
         s.rights = Rights.read("sleep=0");
         check(!s.tracks(Track.SLEEP) && s.tracks(Track.SCHOOL), "Schlaf nicht zeigen");
+        // Großeltern am Handy: Schlaf eintragen ja, Windel und Termin nein.
+        s = new Store(c, 0);
+        s.role = Role.CARER;
+        s.rights = null;
+        s.sleeps.add(new SleepMath.Sleep(8_000_000, 9_600_000));
+        Event wet = new Event();
+        wet.type = Event.DIAPER;
+        wet.at = 9_700_000;
+        s.events.add(wet);
+        s.appointments.clear();
+        s.checkups.add(Guide.CHECKUPS[2]);
+        Store.denied = false;
+        s.save();
+        back = new Store(c, 0);
+        check(Store.denied && back.sleeps.size() == 2 && back.events.isEmpty() && back.appointments.size() == 1 && back.checkups.isEmpty(), "Großeltern ändern nur den Schlaf");
+        check(!s.enters("Windel") && !s.enters("Mehr eintragen") && s.sees(Rights.DIAPER), "keine Knöpfe zum Eintragen");
+        // Nur Windeln verbergen.
+        s.role = Role.OWN;
+        s.rights = Rights.standard(Role.CARER);
+        s.rights.set(Rights.DIAPER, Rights.HIDE);
+        Event milk = new Event();
+        milk.type = Event.BOTTLE;
+        s.events.clear();
+        s.events.add(wet);
+        s.events.add(milk);
+        check(s.seenEvents().size() == 1 && s.seenEvents().get(0) == milk && s.seenSleeps().size() == 2, "Windeln ausgeblendet, Trinken nicht");
+        s.rights.set(Rights.CHECKUPS, Rights.EDIT);
+        s.appointments.clear();
+        Appointment u = new Appointment();
+        u.at = 6_000_000;
+        u.title = Guide.CHECKUPS[4];
+        Appointment both = new Appointment();
+        both.at = 7_000_000;
+        both.title = Guide.CHECKUPS[4] + " + " + Visit.VACCINE + "x";
+        s.appointments.add(u);
+        s.appointments.add(both);
+        s.save();
+        check(new Store(c, 0).appointments.stream().anyMatch(a -> a.title.equals(Guide.CHECKUPS[4])) && new Store(c, 0).appointments.size() == 2, "U-Termin ja, zusammen mit Impfung nein");
         Store.denied = false;
     }
 

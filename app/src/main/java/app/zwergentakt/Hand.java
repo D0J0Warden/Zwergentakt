@@ -92,14 +92,32 @@ final class Hand {
         return t != null && (t.state == WITH || t.state == RETURNING);
     }
 
+    private static final Set<Integer> SICK = new HashSet<>(Arrays.asList(Rights.SICK, Rights.TEMPERATURE, Rights.MEDICINE));
+
+    /** Zu welchem Teil der Übergabe eine Kategorie aus Rights gehört, leer = wird nie übergeben. */
+    private static String share(int area) {
+        switch (Rights.AREAS.get(area).old) {
+            case "sleep":
+                return DIARY;
+            case "dates":
+                // Gewicht, Zähne und erste Male stehen im Tagebuch.
+                return area == Rights.GROWTH || area == Rights.TEETH || area == Rights.MILESTONE ? DIARY : DATES;
+            case "school":
+                return SCHOOL;
+            case "chores":
+                return CHORES;
+            default:
+                return "";
+        }
+    }
+
     /** Die Rechte der Betreuung in diesen Kindern. */
     static Rights rights(Set<String> areas) {
         Rights r = new Rights();
-        Arrays.fill(r.levels, Rights.HIDE);
-        if (areas.contains(DIARY)) r.levels[Rights.SLEEP] = Rights.EDIT;
-        if (areas.contains(DATES)) r.levels[Rights.DATES] = Rights.SEE;
-        if (areas.contains(SCHOOL)) r.levels[Rights.SCHOOL] = Rights.EDIT;
-        if (areas.contains(CHORES)) r.levels[Rights.CHORES] = Rights.EDIT;
+        for (int i = 0; i < r.levels.length; i++) {
+            String share = share(i);
+            r.set(i, !areas.contains(share) ? Rights.HIDE : !share.equals(DATES) || SICK.contains(i) && areas.contains(DIARY) ? Rights.EDIT : Rights.SEE);
+        }
         return r;
     }
 
@@ -112,8 +130,7 @@ final class Hand {
         if (t.kind.equals(Thing.INFO)) return true;
         if (KEEP.contains(t.kind) || Homes.KINDS.contains(t.kind)) return false;
         // Wer abholen darf und wann die Kita zu ist, gehört zum Bereich Kita.
-        int area = Rights.area(t.kind);
-        return area == Rights.SLEEP && areas.contains(DIARY) || area == Rights.DATES && areas.contains(DATES) || area == Rights.SCHOOL && areas.contains(SCHOOL) || area == Rights.CHORES && areas.contains(CHORES);
+        return areas.contains(share(Rights.area(t)));
     }
 
     /** day = heutiger Tag, damit beide Handys denselben Auszug bilden. */

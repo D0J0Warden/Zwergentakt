@@ -208,18 +208,19 @@ final class CarePage {
     private List<String> plan() {
         List<String> out = new ArrayList<>();
         SleepMath.Forecast f = a.store.forecast();
-        SleepMath.Sleep last = a.store.last();
+        boolean sleep = a.store.sees(Rights.SLEEP);
+        SleepMath.Sleep last = sleep ? a.store.last() : null;
         if (last != null) out.add(last.end == 0 ? T.t("Schläft seit {0} Uhr, wach gegen {1} Uhr", Ui.clock(last.start), Ui.clock(f.wakeAt)) : T.t("Wach seit {0} Uhr", Ui.clock(last.end)));
         if (last != null) out.add(T.t("Gesamtschlaf der letzten 24 Stunden: {0}", Ui.span(SleepMath.lastDay(a.store.sleeps, System.currentTimeMillis()))));
-        for (SleepMath.Step s : f.plan) out.add(T.t("{0} bis {1} Uhr, wach gegen {2} Uhr", (s.night ? T.t("Müde für die Nacht etwa ") : T.t("Müde für ein Schläfchen etwa ")) + Ui.clock(s.from), Ui.clock(s.to), Ui.clock(s.wake)));
-        if (f.plan.isEmpty() && a.store.settings.wish) out.add(T.t("Gewünschte Schlafenszeit {0} Uhr", Ui.clockOf(a.store.settings.bed)));
-        Feeding m = Feeding.of(a.store.events, a.store.settings, System.currentTimeMillis(), a.zone);
+        if (sleep) for (SleepMath.Step s : f.plan) out.add(T.t("{0} bis {1} Uhr, wach gegen {2} Uhr", (s.night ? T.t("Müde für die Nacht etwa ") : T.t("Müde für ein Schläfchen etwa ")) + Ui.clock(s.from), Ui.clock(s.to), Ui.clock(s.wake)));
+        if (sleep && f.plan.isEmpty() && a.store.settings.wish) out.add(T.t("Gewünschte Schlafenszeit {0} Uhr", Ui.clockOf(a.store.settings.bed)));
+        Feeding m = Feeding.of(a.store.seenEvents(), a.store.settings, System.currentTimeMillis(), a.zone);
         if (m.last != 0) out.add(T.t("Zuletzt getrunken um {0} Uhr{1}", Ui.clock(m.last), m.next > System.currentTimeMillis() ? T.t(", wieder etwa um {0} Uhr", Ui.clock(m.next)) : ""));
-        Event bottle = Quick.lastBottle(a.store);
+        Event bottle = a.store.sees(Rights.DRINK) ? Quick.lastBottle(a.store) : null;
         if (bottle != null) out.add(T.t("Übliche Flasche: {0} ml", Event.number(bottle.value)));
-        Event sick = a.store.sickNow();
+        Event sick = a.store.sees(Rights.SICK) ? a.store.sickNow() : null;
         if (sick != null) out.add(T.t("Gerade krank: {0}", sick.text));
-        for (Alarm x : Alarm.upcoming(a.store.appointments, a.store.events, System.currentTimeMillis(), a.zone)) {
+        for (Alarm x : Alarm.upcoming(a.store.seenAppointments(), a.store.seenEvents(), System.currentTimeMillis(), a.zone)) {
             if (!x.medicine.isEmpty() && x.at < System.currentTimeMillis() + SleepMath.DAY) out.add(T.t("Medikament {0} wieder um {1} Uhr", x.title, Ui.clock(x.at)));
         }
         return out;

@@ -27,6 +27,8 @@ final class AllPage {
     static void draw(MainActivity a, LinearLayout page, int tab) {
         page.addView(Ui.button(a, T.t("Zurück"), false, v -> a.back()));
         AllPage p = new AllPage(a);
+        // Bei anderen Kindern kann eine andere Rolle gelten.
+        p.kids.removeIf(s -> s.rights != null && !s.rights.opens(tab));
         if (tab == MainActivity.CHECKUPS) p.visits(page);
         else if (tab == MainActivity.WISHES) p.wishes(page);
         else if (tab == MainActivity.DAYCARE) p.daycare(page);
@@ -80,7 +82,7 @@ final class AllPage {
         long now = System.currentTimeMillis();
         List<Row> rows = new ArrayList<>();
         for (Store s : kids) {
-            for (Appointment t : s.appointments) {
+            for (Appointment t : s.seenAppointments()) {
                 long at = Alarm.next(t, now, a.zone);
                 if (at <= now) continue;
                 String below = a.more.when(at) + (t.note.isEmpty() ? "" : "\n" + t.note) + (t.cancelled == 0 ? "" : "\n" + t.cancelText());
