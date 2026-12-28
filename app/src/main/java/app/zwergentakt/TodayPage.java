@@ -204,6 +204,7 @@ final class TodayPage {
         else if (HomeForm.open(a)) a.card(T.t("Auf den Startbildschirm"), T.t("So öffnest du Zwergentakt wie eine App, auch ohne Internet. Am besten gleich, bevor du etwas einträgst."), () -> HomeForm.show(a));
         else if (AwakeForm.open(a)) a.card(T.t("Abgleich im Hintergrund"), T.t("Dieses Handy bremst Apps, die nicht offen sind. Tippe, damit Einträge schneller bei allen ankommen."), () -> AwakeForm.show(a));
         else if (MobileForm.open(a)) a.card(T.t("Abgleich im Mobilfunk"), T.t("Du bist gerade ohne WLAN unterwegs. Tippe, damit eure Handys sich auch so abgleichen."), () -> MobileForm.show(a));
+        sleepy(now);
         Updates.card(a);
         if (StartPage.supportOpen(a)) a.card(T.t("Nur eine Unterstützung"), T.t("Alle Werte sind nur Richtwerte, nehmt sie nicht zu ernst. Tippe, um mehr zu lesen."), () -> StartPage.support(a));
         a.running();
@@ -213,19 +214,26 @@ final class TodayPage {
         int before = entries.size();
         entries.removeIf(e -> !a.fits(e.name) || LOGS.contains(e.name) && !store.enters(e.name));
         boolean fewer = entries.size() < before;
+        a.team.notes(page);
         habits(page);
+        a.team.turns(page);
         a.shopping.card(page);
         LinearLayout row = null;
         List<Entry> own = new ArrayList<>();
         for (String name : store.today()) for (Entry e : entries) if (e.name.equals(name)) own.add(e);
         for (Entry e : own) {
-            if (e.button == null || e.name.equals("Stillen") && store.nurseStart != 0) continue;
+            // Beim Entfernen stehen auch die Karten als Kachel da, sonst ließen sie sich nicht wegnehmen.
+            if (!a.edit.on() && (e.button == null || e.name.equals("Stillen") && store.nurseStart != 0)) continue;
             boolean left = row == null || row.getChildCount() == 2;
             if (left) {
                 row = Ui.row(a);
                 page.addView(row, Ui.full(a, 8));
             }
-            String words = T.t(e.button);
+            String words = T.t(e.button == null ? e.name : e.button);
+            if (a.edit.on()) {
+                row.addView(a.edit.remove(e.name, words, true), Ui.share(a, left ? 0 : 8));
+                continue;
+            }
             TextView b = e.type >= 0 ? a.quickButton(Look.mark(e.name) + words, e.type, e.action) : Ui.button(a, Look.mark(e.name) + words, false, v -> e.action.run());
             b.setContentDescription(words);
             b.setMinHeight(Ui.dp(a, 56));
@@ -237,9 +245,10 @@ final class TodayPage {
                 row = Ui.row(a);
                 page.addView(row, Ui.full(a, 8));
             }
-            row.addView(a.tiles.button(t), Ui.share(a, left ? 0 : 8));
+            row.addView(a.edit.on() ? a.edit.own(t) : a.tiles.button(t), Ui.share(a, left ? 0 : 8));
         }
-        for (Entry e : own) if (e.show != null) e.show.run();
+        a.edit.bar(page, 0);
+        if (!a.edit.on()) for (Entry e : own) if (e.show != null) e.show.run();
 
         if (all) {
             page.addView(Ui.title(a, T.t("Alle Punkte")));
@@ -255,6 +264,24 @@ final class TodayPage {
             all = !all;
             a.render();
         }), Ui.full(a, 16));
+    }
+
+    /** Deutlich mehr Schlaf als sonst: meistens harmlos, aber gut zu wissen, worauf es ankommt. */
+    private void sleepy(long now) {
+        Store store = a.store;
+        android.content.SharedPreferences read = a.getSharedPreferences("phone", android.content.Context.MODE_PRIVATE);
+        if (!Edition.medical || !store.tracks(Track.SLEEP) || !store.sees(Rights.SICK) || now - read.getLong("sleepy_" + store.id, 0) < SleepMath.DAY) return;
+        long piece = Insights.longest(store.sleeps, store.settings, now, a.zone), more = Insights.more(store.sleeps, now);
+        if (piece == 0 && more == 0) return;
+        String what = piece > 0 ? T.t("Schon {0} am Stück. Ist dein Kind längst wach, trage es nach.", Ui.span(piece)) : T.t("In den letzten 24 Stunden {0} mehr als an den Tagen davor.", Ui.span(more));
+        a.card(T.t(Where.LONG), what + " " + T.t("Tippe, um zu lesen, worauf du achten solltest."), () -> {
+            for (Where.Topic t : Where.TOPICS) if (t.name.equals(Where.LONG)) new AlertDialog.Builder(a).setTitle(t.emoji + "  " + T.t(t.name))
+                    .setMessage(T.t(t.home) + "\n\n" + T.t("Notruf 112 und Notaufnahme") + "\n" + T.t(t.now) + "\n\n" + T.t("Kinderarztpraxis oder 116 117") + "\n" + T.t(t.doctor) + (store.hasBirthDay && store.months() < 3 ? " " + T.t(Where.SMALL) : "") + "\n\n" + T.t("Nur Richtwerte. Hast du ein ungutes Gefühl, hol dir Hilfe."))
+                    .setPositiveButton(T.t("Verstanden"), (d, w) -> {
+                        read.edit().putLong("sleepy_" + store.id, System.currentTimeMillis()).apply();
+                        a.render();
+                    }).setNeutralButton(T.t("Infos zu Krankheit und Unfall"), (d, w) -> a.open(MainActivity.WHERE)).show();
+        });
     }
 
     /** Was heute noch abzuhaken ist, ein Tipp genügt. */
@@ -467,8 +494,8 @@ final class TodayPage {
         if (!other.isEmpty()) hint(texts, actions, T.t("Verschiedene App-Versionen"), other, a::family);
         hint(texts, actions, T.t("Neu vom anderen Elternteil"), a.keep.news(), MainActivity.HANDOVER);
         hint(texts, actions, T.t("Betreuung"), a.hands.news(), MainActivity.CARE);
-        hint(texts, actions, T.t("Familienpinnwand"), ParentLock.veil(a, MainActivity.BOARD, a.team.news()), () -> a.team.show(MainActivity.BOARD));
-        hint(texts, actions, T.t("Du bist dran"), ParentLock.veil(a, MainActivity.JOBS, a.team.myJobs()), () -> a.team.show(MainActivity.JOBS));
+        if (!a.team.card(MainActivity.BOARD)) hint(texts, actions, T.t("Familienpinnwand"), ParentLock.veil(a, MainActivity.BOARD, a.team.news()), () -> a.team.show(MainActivity.BOARD));
+        if (!a.team.card(MainActivity.JOBS)) hint(texts, actions, T.t("Du bist dran"), ParentLock.veil(a, MainActivity.JOBS, a.team.myJobs()), () -> a.team.show(MainActivity.JOBS));
         hint(texts, actions, T.t("Abstimmungen"), ParentLock.veil(a, MainActivity.POLLS, a.team.openVotes()), () -> a.team.show(MainActivity.POLLS));
         hint(texts, actions, T.t("Heute lernen"), a.school.learning(), MainActivity.EXAMS);
         hint(texts, actions, T.t("Schulferien"), a.school.holidaySoon(), MainActivity.HOLIDAYS);

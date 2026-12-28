@@ -51,7 +51,7 @@ final class Thing extends Item {
     static final String MIDWIFE = "midwife", QUESTION = "question", ADVICE = "advice";
     /** Eigene Kachel, siehe Tile: title = Name, text = steht jedes Mal dabei, log = Emoji, count = 1 fragt vorher nach dem Text, state = 1 nur im Tagebuch. */
     static final String TILE = "tile";
-    /** Pinnwand: title = Text, at = Zeit, state = 1 oben angeheftet, value = letzter Tag, 0 = bleibt, count = 1 gemeldet, log = von wem gemeldet,
+    /** Pinnwand: title = Text, at = Zeit, state = 1 oben angeheftet, value = letzter Tag, 0 = bleibt, count = 1 gemeldet, log = von wem gemeldet und davor ein Termin, siehe Team.invite,
      * text = Ton einer Sprachnachricht als Base64. */
     static final String PIN = "pin";
     /** Aufgabe für jemanden aus der Familie, siehe Team: text = Personen, je Zeile eine, Rhythmus wie bei HABIT in value, at und log, count = wie oft erledigt,
@@ -77,6 +77,8 @@ final class Thing extends Item {
     static final String CARE = "care";
     /** Frage und Antwort zwischen den Handys, siehe Echo. */
     static final String ECHO = "echo";
+    /** Einrichtung eines Handys zum Übernehmen, siehe Setup. */
+    static final String SETUP = "setup";
     /** Essen in Kita oder Schule: at = Tag, title = Gericht, text = Notiz. */
     static final String MEAL = "meal";
     /** Schulferien: Bundesland, je Kind eines, text = Kürzel aus Holidays. Eigene freie Tage: title, at = erster Tag, count = Anzahl. */
@@ -89,6 +91,11 @@ final class Thing extends Item {
     long at;
     double value;
     int count, state;
+
+    /** Schreibt ein Handy von selbst über sich, niemand hat es eingetragen. */
+    boolean own() {
+        return kind.equals(ECHO) || kind.equals(SETUP);
+    }
 
     String content() {
         return kind + "|" + title + "|" + text + "|" + log + "|" + at + "|" + value + "|" + count + "|" + state;

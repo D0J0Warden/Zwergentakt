@@ -38,7 +38,11 @@ final class ParentPage {
         past.sort((x, y) -> Long.compare(y.at, x.at));
 
         page.addView(Ui.title(a, T.t("Elternabende und Gespräche")));
-        for (Thing t : coming) a.life.line(page, t.title, below(t), "", parent() ? () -> evening(t) : null);
+        for (Thing t : coming) {
+            a.life.line(page, t.title, below(t), "", parent() ? () -> evening(t) : null);
+            String place = parts(t)[0];
+            if (t.at > now && SendForm.here(a.store)) ((LinearLayout) page.getChildAt(page.getChildCount() - 1)).addView(SendForm.icon(a, () -> SendForm.date(a, t.title, t.title, a.store.name, t.at, place == null ? "" : place)), SendForm.size(a));
+        }
         if (coming.isEmpty()) a.life.hint(page, T.t("Gerade steht nichts an."));
         if (parent()) page.addView(Ui.button(a, T.t("Elternabend eintragen"), true, v -> evening(null)), Ui.full(a, 10));
 
@@ -105,7 +109,7 @@ final class ParentPage {
         EditText notes = a.life.lines(T.t("Fragen und Notizen (optional)"), old == null ? "" : old.log);
         box.addView(where, Ui.full(a, 8));
         box.addView(who, Ui.full(a, 8));
-        box.addView(notes, Ui.full(a, 8));
+        box.addView(Speech.field(a, notes, false), Ui.full(a, 8));
         a.life.show(T.t("Elternabend"), box, () -> {
             if (LifePage.get(name).isEmpty()) return;
             Thing t = old == null ? a.life.make(Thing.EVENING, "") : old;

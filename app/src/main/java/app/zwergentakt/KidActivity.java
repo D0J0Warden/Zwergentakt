@@ -58,6 +58,7 @@ public class KidActivity extends Activity {
         root.setBackgroundColor(Ui.BG);
         int pad = Ui.dp(this, 24);
         root.setPadding(pad, pad, pad, pad);
+        Ui.edges(this);
         root.setOnApplyWindowInsetsListener((v, in) -> {
             v.setPadding(in.getSystemWindowInsetLeft() + pad, in.getSystemWindowInsetTop() + pad, in.getSystemWindowInsetRight() + pad, in.getSystemWindowInsetBottom() + pad);
             return in;

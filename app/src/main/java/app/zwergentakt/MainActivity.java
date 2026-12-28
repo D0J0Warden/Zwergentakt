@@ -79,8 +79,9 @@ public class MainActivity extends Activity {
     ParentPage parents;
     TeamPage team;
     Shopping shopping;
+    TileEdit edit;
     SchoolPage school;
-    private MenuPage menus;
+    MenuPage menus;
     /** Nach dem Öffnen eines gemeinsamen Profils: gleich nach dem Einladungscode fragen, falls er fehlt. */
     boolean askCode;
     CarePage care;
@@ -141,6 +142,9 @@ public class MainActivity extends Activity {
 
     /** Die App ist gerade zu sehen und gleicht selbst ab. */
     static boolean visible;
+    /** Höhe der Bedienleiste von Android unten und die Fläche dahinter. */
+    int below;
+    private View foot;
 
     private final Sync.Host host = new Sync.Host() {
         @Override
@@ -197,6 +201,7 @@ public class MainActivity extends Activity {
         families = new FamiliesPage(this);
         team = new TeamPage(this);
         shopping = new Shopping(this);
+        edit = new TileEdit(this);
         school = new SchoolPage(this);
         parents = new ParentPage(this);
         start = new StartPage(this);
@@ -210,10 +215,18 @@ public class MainActivity extends Activity {
         LinearLayout root = Ui.column(this);
         root.setBackgroundColor(Ui.BG);
         root.setOnApplyWindowInsetsListener((v, in) -> {
-            v.setPadding(in.getSystemWindowInsetLeft(), in.getSystemWindowInsetTop(),
-                    in.getSystemWindowInsetRight(), in.getSystemWindowInsetBottom());
+            // Die Fläche hinter Gestenstrich oder den drei Tasten gehört zu den Reitern. Die Tastatur schiebt dagegen alles nach oben.
+            int all = in.getSystemWindowInsetBottom();
+            below = Math.min(all, in.getStableInsetBottom());
+            v.setPadding(in.getSystemWindowInsetLeft(), in.getSystemWindowInsetTop(), in.getSystemWindowInsetRight(), all - below);
+            // Ein leeres View mit WRAP_CONTENT nähme den ganzen Platz, deshalb die Höhe fest setzen.
+            if (foot.getLayoutParams().height != below) {
+                foot.getLayoutParams().height = below;
+                foot.requestLayout();
+            }
             return in;
         });
+        Ui.edges(this);
         PullSync pull = new PullSync(this);
         scroll = pull;
         page = Ui.column(this);
@@ -239,6 +252,8 @@ public class MainActivity extends Activity {
         tabs = Ui.row(this);
         tabs.setBackgroundColor(Ui.SURFACE);
         root.addView(tabs);
+        foot = new View(this);
+        root.addView(foot, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0));
         setContentView(root);
         spots = new Spots(this, root, scroll, page, tabs);
 
@@ -283,6 +298,7 @@ public class MainActivity extends Activity {
         };
         render();
         tick.run();
+        if (tab == 0 && !spots.active()) Fresh.open(this);
     }
 
     @Override
@@ -335,6 +351,7 @@ public class MainActivity extends Activity {
         }
         if (sub(t) && !sub(tab)) from = tab;
         if (t != tab) all = false;
+        if (t != tab) edit.stop();
         more.close();
         refresh();
         tab = t;
@@ -421,6 +438,7 @@ public class MainActivity extends Activity {
         tabs.removeAllViews();
         // Im Guide lenkt nichts ab.
         tabs.setVisibility(tab == START || child ? android.view.View.GONE : android.view.View.VISIBLE);
+        foot.setBackgroundColor(tab == START || child ? Ui.BG : Ui.SURFACE);
         addTab(0, T.t("Heute"), R.drawable.ic_day);
         if (allowed(DIARY)) addTab(DIARY, T.t("Tagebuch"), R.drawable.ic_book);
         addTab(ORGA, T.t("Orga"), R.drawable.ic_plan);

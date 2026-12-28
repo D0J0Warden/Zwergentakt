@@ -77,12 +77,25 @@ final class SyncBar {
 
     /** Abgleich auf Wunsch: Geht etwas schief, steht danach da, was hilft. Genau eines von beiden läuft am Ende. */
     void sync(Runnable good, Runnable bad) {
+        sync(good, bad, 20);
+    }
+
+    private void sync(Runnable good, Runnable bad, int tries) {
+        // Läuft gerade einer von selbst, kommt der gewünschte gleich danach.
+        if (Sync.running() && tries > 0) {
+            view.postDelayed(() -> sync(good, bad, tries - 1), 500);
+            return;
+        }
         Sync.hurry(a);
         Sync.wish(a);
         boolean started = a.syncNow(() -> {
             String problem = Sync.problem(a);
             if (problem.isEmpty()) {
                 good.run();
+                // Kommt die neue Fassung erst später an, geht es ohne zweites Ziehen weiter.
+                Sync.peek(a, 12_000, () -> {
+                    if (MainActivity.visible && !a.isFinishing()) a.syncNow();
+                });
                 return;
             }
             bad.run();

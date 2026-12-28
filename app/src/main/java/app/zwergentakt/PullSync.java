@@ -24,6 +24,8 @@ final class PullSync extends ScrollView {
     private float x, y;
     /** ready: Von hier aus darf gezogen werden. pulling: Die Seite wird gerade gezogen. */
     private boolean ready, pulling;
+    /** Ein gezogener Abgleich läuft noch. */
+    private boolean busy;
 
     PullSync(MainActivity a) {
         super(a);
@@ -49,9 +51,9 @@ final class PullSync extends ScrollView {
         head.setLayoutParams(new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, px));
     }
 
-    /** Ohne gemeinsame Datei, im Guide und während eines Abgleichs gibt es nichts zu ziehen. */
+    /** Ohne gemeinsame Datei, im Guide und solange noch gezogen abgeglichen wird, gibt es nichts zu ziehen. */
     private boolean may() {
-        return getScrollY() <= 0 && Sync.any(a) && !Sync.running() && a.tab != MainActivity.START && !a.spots.active();
+        return getScrollY() <= 0 && Sync.any(a) && !busy && a.tab != MainActivity.START && !a.spots.active();
     }
 
     @Override
@@ -112,10 +114,15 @@ final class PullSync extends ScrollView {
             return;
         }
         text.setText(T.t("Wird abgeglichen …"));
+        busy = true;
         a.syncBar.sync(() -> {
+            busy = false;
             text.setText(Sync.result(a));
             postDelayed(this::close, REST);
-        }, this::close);
+        }, () -> {
+            busy = false;
+            close();
+        });
     }
 
     private void close() {

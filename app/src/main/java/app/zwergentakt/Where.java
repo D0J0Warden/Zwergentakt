@@ -30,12 +30,21 @@ final class Where {
     static final String ALWAYS = "Atemnot, bewusstlos oder kaum ansprechbar, stark verwirrt, Krampfanfall, steifer Nacken, blasse oder bläuliche Haut, sehr starke Schmerzen, schwere Verletzung oder Vergiftung.";
     static final String SMALL = "Unter drei Monaten gilt: bei Fieber ab 38 Grad, bei Husten oder wenn das Baby nicht trinkt, immer gleich ärztlich untersuchen lassen.";
 
+    static final String LONG = "Schläft mehr als sonst";
+    /** Weitere Quellen dazu. */
+    static final String TIRED = "https://www.nhs.uk/baby/health/when-to-get-urgent-medical-help-for-babies-and-children-under-5/", VACCINATED = "https://www.gesundheit.gv.at/leben/gesundheitsvorsorge/impfungen/impfreaktion.html";
+
     static final Topic[] TOPICS = {
             new Topic("🌡️", "Fieber",
                     "Kaum ansprechbar, steifer Nacken, atmet schwer oder sehr schnell, blasse oder bläuliche Haut.",
                     "Im ersten Lebensjahr ab 38 Grad, später über 39 Grad. Auch wenn es länger als drei Tage dauert, das Kind nichts trinkt oder Ausschlag, Erbrechen, Durchfall oder Bauchschmerzen dazukommen.",
                     "Viel trinken lassen, Ruhe, leicht anziehen. Fiebersaft nur, wenn es dem Kind schlecht geht, nach Packungsbeilage. Kein Aspirin (ASS).",
                     "gesund.bund.de", "https://gesund.bund.de/fieber-bei-kindern"),
+            new Topic("😴", LONG,
+                    "Lässt sich kaum oder gar nicht wecken, ist schlaff, atmet schwer oder sehr schnell, hat blaue, graue oder sehr blasse Haut. Auch wenn es nach einem Sturz auf den Kopf ungewöhnlich müde ist.",
+                    "Wirkt auch wach teilnahmslos oder auffällig ruhig, trinkt nicht, hat kaum nasse Windeln oder Fieber dazu.",
+                    "Lässt es sich gut wecken, ist danach wach und trinkt normal, ist ein Tag mit mehr Schlaf oft harmlos. Nach einer Impfung ist Müdigkeit für ein bis drei Tage bekannt. Auch ein Wachstumsschub, ein Infekt oder eine kurze Nacht davor können dahinterstecken. Miss Fieber und sieh öfter nach deinem Kind.",
+                    CHILD, MUST),
             new Topic("🤧", "Husten und Schnupfen",
                     "Schwere Atemnot oder bläuliche Lippen.",
                     "Atmet schnell oder angestrengt, hustet bis zum Erbrechen, trinkt nicht, hat länger als drei Tage Fieber oder ist nach einer Woche nicht besser dran.",

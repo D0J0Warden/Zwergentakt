@@ -242,6 +242,57 @@ final class Team {
     /** So viele Sprachnachrichten hängen höchstens gleichzeitig, denn jedes Handy lädt die ganze Familiendatei. Abgelaufene werden deshalb auch gelöscht, siehe stale. */
     static final int VOICES = 5;
 
+    // ---------------------------------------------------------------- Von einer Familie zur anderen
+
+    /** Ein Termin als Nachricht. log = „@Zeit, Tabulator, Name im Kalender“, ältere Apps zeigen einfach den Text. */
+    static Thing invite(String text, long at, String title, long day) {
+        Thing t = new Thing();
+        t.kind = Thing.PIN;
+        t.title = text;
+        t.log = "@" + at + "\t" + title.replaceAll("\\s+", " ");
+        t.value = day;
+        return t;
+    }
+
+    /** Dieselbe Nachricht für eine andere Familie. Wer sie dort oben anheftet, entscheidet sie selbst. */
+    static Thing forward(Thing pin) {
+        Thing t = new Thing();
+        t.kind = Thing.PIN;
+        t.title = pin.title;
+        t.text = pin.text;
+        t.value = pin.value;
+        t.log = pin.log;
+        reporter(t, "");
+        return t;
+    }
+
+    private static String[] dated(Thing pin) {
+        String[] p = pin.log.split("\t", 3);
+        return p.length > 1 && p[0].matches("@\\d{1,15}") ? p : null;
+    }
+
+    /** Wann der Termin in dieser Nachricht ist, 0 = keiner. */
+    static long date(Thing pin) {
+        String[] p = dated(pin);
+        return p == null ? 0 : Long.parseLong(p[0].substring(1));
+    }
+
+    static String dateTitle(Thing pin) {
+        String[] p = dated(pin);
+        return p == null ? "" : p[1];
+    }
+
+    /** Wer die Nachricht gemeldet hat. Es steht hinter dem Termin, falls es einen gibt. */
+    static String reporter(Thing pin) {
+        String[] p = dated(pin);
+        return p == null ? pin.log : p.length > 2 ? p[2] : "";
+    }
+
+    static void reporter(Thing pin, String who) {
+        String[] p = dated(pin);
+        pin.log = p == null ? who : p[0] + "\t" + p[1] + (who.isEmpty() ? "" : "\t" + who);
+    }
+
     static boolean voice(Thing pin) {
         return pin.kind.equals(Thing.PIN) && !pin.text.isEmpty();
     }

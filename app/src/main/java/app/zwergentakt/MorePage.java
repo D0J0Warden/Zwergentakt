@@ -275,6 +275,11 @@ final class MorePage {
     void drawOrga(LinearLayout page) {
         clear();
         page.addView(Ui.head(a, T.t("Organisatorisches"), 26));
+        a.edit.toggle(page);
+        if (a.edit.on()) {
+            a.menus.orga(page);
+            return;
+        }
         LinearLayout top = Ui.column(a);
         page.addView(top);
         orga = true;
@@ -481,6 +486,7 @@ final class MorePage {
         new Group(page, "", SHOWN);
         entry("Wieso kostet die App nichts?", "Die Geschichte hinter Zwergentakt", () -> a.open(MainActivity.WHY));
         entry("Fragen und Antworten", "Warum manches in Zwergentakt so gelöst ist", () -> a.open(MainActivity.FAQ));
+        entry("Neu in Zwergentakt", "Was sich in den letzten Versionen geändert hat", () -> Fresh.all(a));
         entry("Datenschutzerklärung", "Welche Daten die App nutzt und wer sie bekommt", () -> a.browse("https://github.com/D0J0Warden/Zwergentakt/blob/main/PRIVACY" + (T.lang.equals("de") ? "" : ".en") + ".md"));
 
         orga(page, HIDDEN);
@@ -788,8 +794,6 @@ final class MorePage {
     /** at = welches Mal gezeigt wird, wenn sich der Termin wiederholt. */
     LinearLayout appointmentRow(Appointment t, boolean named, long at) {
         LinearLayout box = Ui.column(a);
-        box.setPadding(Ui.dp(a, 14), Ui.dp(a, 12), Ui.dp(a, 14), Ui.dp(a, 12));
-        box.setBackground(Ui.box(a, named ? Ui.SURFACE : Ui.BG, Ui.ROUND));
         if (named || Visit.parts(t.title).size() > 1) box.addView(Ui.text(a, Visit.label(t.title), named ? 17 : 15, Ui.TEXT));
         String detail = Visit.detail(t.title);
         if (named && !detail.isEmpty()) box.addView(Ui.text(a, detail, 14, Ui.DIM));
@@ -807,8 +811,14 @@ final class MorePage {
         if (!t.note.isEmpty()) box.addView(Ui.text(a, t.note, 14, Ui.DIM));
         if (Edition.medical && named && a.store.hasBirthDay && Visit.open(java.util.Collections.singletonList(t), a.store.checkups, a.store.settings, System.currentTimeMillis()).size() > 0)
             box.addView(Ui.button(a, T.t("War da: alles abhaken"), false, v -> tick(t)), Ui.full(a, 8));
-        box.setOnClickListener(v -> editAppointment(t.title, t));
-        return box;
+        LinearLayout row = Ui.row(a);
+        row.setPadding(Ui.dp(a, 14), Ui.dp(a, 12), Ui.dp(a, 14), Ui.dp(a, 12));
+        row.setBackground(Ui.box(a, named ? Ui.SURFACE : Ui.BG, Ui.ROUND));
+        row.addView(box, Ui.share(a, 0));
+        if (t.cancelled == 0 && at > System.currentTimeMillis() && SendForm.here(a.store))
+            row.addView(SendForm.icon(a, () -> SendForm.date(a, t.title, Visit.label(t.title), a.store.name, at, t.note)), SendForm.size(a));
+        row.setOnClickListener(v -> editAppointment(t.title, t));
+        return row;
     }
 
     private void tick(Appointment t) {
@@ -957,7 +967,7 @@ final class MorePage {
         box.addView(Ui.choice(a, new String[] {T.t("Benachrichtigung"), T.t("Wecker")}, loud[0] ? 1 : 0, i -> loud[0] = i == 1), Ui.full(a, 6));
         often.addView(Ui.choice(a, Alarm.REPEATS, repeat[0], i -> repeat[0] = i));
         box.addView(often, Ui.full(a, 12));
-        box.addView(note, Ui.full(a, 8));
+        box.addView(Speech.field(a, note, false), Ui.full(a, 8));
 
         LinearLayout state = Ui.row(a), by = Ui.row(a), more = Ui.column(a);
         TextView on = Ui.button(a, T.t("Findet statt"), false, null), off = Ui.button(a, T.t("Abgesagt"), false, null);

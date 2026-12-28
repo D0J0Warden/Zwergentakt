@@ -54,6 +54,11 @@
       }
     };
     h.shareFile = h.download;
+    h.renew = async function(version, sum, settled) {
+      await invoke('load_update', {version: version, sum: sum});
+      await settled();
+      await invoke('install_update', {version: version, sum: sum});
+    };
     h.system = function() { return 'Windows-Programm'; };
   };
 })();

@@ -81,7 +81,7 @@ final class Tour {
                         T.t("Tippe unten auf „Großeltern und Betreuung“ und sieh dir an, was sie dürfen.")),
                 new Topic("team", "📌", T.t("Pinnwand, Einkauf und Abstimmungen"), MainActivity.BOARD, false,
                         T.t("Was die ganze Familie angeht, steht an einem Ort und nicht bei einem einzelnen Kind. Lebt ein Kind in zwei Familien, bleiben beide getrennt. Welche Neuigkeiten dein Handy meldet, stellst du in den Einstellungen ein."),
-                        T.t("Pinne eine kurze Nachricht an, getippt, gesprochen oder als Aufnahme. Einkaufslisten, Aufgaben und Abstimmungen findest du im Reiter Orga.")),
+                        T.t("Pinne eine kurze Nachricht an, getippt, gesprochen oder als Aufnahme. Der kleine Pfeil daneben schickt sie an eine andere Familie. Einkaufslisten, Aufgaben und Abstimmungen findest du im Reiter Orga.")),
                 new Topic("care", "🧸", T.t("Babysitter und Betreuung"), MainActivity.CARE, false,
                         T.t("Übergib Kinder für ein paar Stunden an Babysitter, Tagesmutter oder Großeltern. Du bestimmst, was sie sehen. Sie bestätigen die Übernahme, du bestätigst die Rückgabe. Betreust du selbst Kinder, nimmst du hier die Einladung der Eltern an."),
                         T.t("Tippe auf „Betreuung einrichten“. Braucht ihr das gerade nicht, geh einfach weiter."))));

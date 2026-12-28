@@ -29,6 +29,8 @@ public class Window {
 
     public void setNavigationBarColor(int c) {}
 
+    public void setNavigationBarContrastEnforced(boolean on) {}
+
     public void setSoftInputMode(int m) {}
 
     public void setLayout(int w, int h) {}

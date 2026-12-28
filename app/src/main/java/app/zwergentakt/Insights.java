@@ -142,4 +142,54 @@ final class Insights {
         }
         return -1;
     }
+
+    /** Wie viel mehr Schlaf als an den Tagen davor in den letzten 24 Stunden zusammenkam, 0 = nichts Auffälliges oder zu wenige Einträge. */
+    static long more(List<SleepMath.Sleep> sleeps, long now) {
+        List<Double> days = new ArrayList<>();
+        for (int d = 1; d <= 14; d++) {
+            long to = now - d * SleepMath.DAY, slept = SleepMath.slept(sleeps, to - SleepMath.DAY, to, now);
+            // An Tagen mit so wenig Schlaf fehlen Einträge.
+            if (slept >= 6 * 60 * SleepMath.MIN) days.add((double) slept);
+        }
+        if (days.size() < 5) return 0;
+        double extra = SleepMath.lastDay(sleeps, now) - mean(days);
+        return extra >= Math.max(2 * 60 * SleepMath.MIN, 2 * Math.sqrt(variance(days))) ? (long) extra : 0;
+    }
+
+    /**
+     * Rückblick auf Tage mit deutlich mehr Schlaf als davor, die neuesten zuerst: {Beginn, Ende, höchstens so viel mehr}.
+     * Bei Babys fallen sie oft mit einem Wachstumsschub zusammen, siehe Growth.SPURT. Tage aus except (von, bis) bleiben draußen.
+     */
+    static List<long[]> peaks(List<SleepMath.Sleep> sleeps, List<long[]> except, long now) {
+        List<long[]> out = new ArrayList<>();
+        long[] open = null;
+        for (int i = 0; i < 60; i++) {
+            long to = now - i * SleepMath.DAY, from = to - SleepMath.DAY, more = more(sleeps, to);
+            for (long[] x : except) if (x[0] < to && (x[1] == 0 || x[1] > from)) more = 0;
+            if (more == 0) {
+                open = null;
+                continue;
+            }
+            if (open == null) out.add(open = new long[] {from, to, 0});
+            open[0] = from;
+            open[2] = Math.max(open[2], more);
+        }
+        return out;
+    }
+
+    /** Wie lange das Kind schon am Stück schläft, wenn es in zwei Wochen nie so lange war, sonst 0. */
+    static long longest(List<SleepMath.Sleep> sleeps, SleepMath.Settings s, long now, ZoneId z) {
+        if (sleeps.isEmpty()) return 0;
+        SleepMath.Sleep last = sleeps.get(sleeps.size() - 1);
+        if (last.end != 0) return 0;
+        boolean night = SleepMath.isNight(last, s, z);
+        long max = 0;
+        int n = 0;
+        for (SleepMath.Sleep x : sleeps) {
+            if (x == last || x.end == 0 || x.start < now - 14 * SleepMath.DAY || SleepMath.isNight(x, s, z) != night) continue;
+            max = Math.max(max, x.end - x.start);
+            n++;
+        }
+        return n >= 5 && now - last.start >= max + 45 * SleepMath.MIN ? now - last.start : 0;
+    }
 }

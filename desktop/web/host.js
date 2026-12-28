@@ -2,7 +2,7 @@
 'use strict';
 var host = (function() {
   var kept = new Map(), files = new Map(), handles = new Map(), ready = new Map(), parts = new Map(), notes = new Map();
-  var base, next = 1, h = {back: function() {}, window: function() {}, microphone: false, words: {}};
+  var base, next = 1, h = {back: function() {}, limits: function() {}, window: function() {}, microphone: false, words: {}};
   var real = h.real = 'showOpenFilePicker' in window;
 
   // ---------------------------------------------------------------- Speicher
@@ -121,7 +121,7 @@ var host = (function() {
     showSaveFilePicker({suggestedName: name}).then(function(x) { done(add('kept', x.name, x)); }, function() { done(''); });
   };
   h.folder = function(done) {
-    if (!window.showDirectoryPicker) { h.toast(h.words.folder); return done(''); }
+    if (!window.showDirectoryPicker) { h.limits(); return done(''); }
     showDirectoryPicker({mode: 'readwrite'}).then(function(x) { done(add('kept', x.name, x)); }, function() { done(''); });
   };
   h.fileName = function(uri) { return decodeURIComponent(uri.split('/').pop()); };
@@ -278,8 +278,8 @@ var host = (function() {
     }, function() { done(false); });
   };
   var Ear = window.SpeechRecognition || window.webkitSpeechRecognition;
-  /** In der Windows-App gibt es die Schnittstelle zwar, aber keinen Dienst dahinter. */
-  h.hears = function() { return !!Ear && !window.__TAURI_INTERNALS__; };
+  /** In der Windows-App und in Brave gibt es die Schnittstelle zwar, aber keinen Dienst dahinter. */
+  h.hears = function() { return !!Ear && !window.__TAURI_INTERNALS__ && !navigator.brave; };
   h.listen = function(lang, heard) {
     var r = new Ear(), out = '', over = false;
     function end(s) { if (!over) { over = true; heard(s); } }
@@ -290,6 +290,31 @@ var host = (function() {
     r.onend = function() { end(out); };
     try { r.start(); } catch (e) { setTimeout(function() { end(null); }); }
     return r;
+  };
+  /** Schreibt mit, bis stop() kommt. live bekommt immer den ganzen Text, over läuft einmal am Ende. */
+  h.scribe = function(lang, live, over) {
+    var r, sure = '', open = '', stopped = false, ended = false;
+    function end() { if (!ended) { ended = true; over(); } }
+    function begin() {
+      r = new Ear();
+      r.lang = lang;
+      r.continuous = r.interimResults = true;
+      r.onresult = function(e) {
+        open = '';
+        for (var i = e.resultIndex; i < e.results.length; i++) {
+          var t = e.results[i][0].transcript.trim();
+          if (e.results[i].isFinal) sure += (sure ? ' ' : '') + t;
+          else open += (open ? ' ' : '') + t;
+        }
+        live(sure + (sure && open ? ' ' : '') + open);
+      };
+      r.onerror = function(e) { if (e.error !== 'no-speech') stopped = true; };
+      // Nach längerer Stille hört der Browser von selbst auf.
+      r.onend = function() { if (stopped) end(); else setTimeout(function() { if (stopped) end(); else begin(); }, 200); };
+      try { r.start(); } catch (e) { stopped = true; setTimeout(end); }
+    }
+    begin();
+    return {stop: function() { stopped = true; try { r.stop(); } catch (e) { end(); } setTimeout(end, 4000); }};
   };
   h.record = function(bits) {
     var chunks = [], stream, r;
@@ -363,6 +388,95 @@ var host = (function() {
     e.textContent = (navigator.language || '').startsWith('de') ? de : en;
   }
 
+  // ---------------------------------------------------------------- Updates
+
+  /* SPEED: Bytes je Millisekunde nach dem Entpacken. Das Laden dauert damit etwa 17 Sekunden und lässt das Internet für alle frei. */
+  var SELF = 'update://datei', REPO = 'D0J0Warden/Zwergentakt', LIMIT = 100000000, SPEED = 1000, mine = null;
+
+  /** Siehe Js.updates. */
+  h.updates = function() { return window.desktop ? 1 : !window.embedded || h.site ? 0 : !real ? 4 : mine ? 2 : 3; };
+  h.self = function() { return decodeURIComponent(location.pathname.split('/').pop()) || 'Zwergentakt.html'; };
+
+  function release() {
+    return fetch('https://api.github.com/repos/' + REPO + '/releases/latest', {cache: 'no-store'}).then(function(r) {
+      if (!r.ok) throw new Error('Status ' + r.status);
+      return r.json();
+    });
+  }
+  /** Eine Version zählt erst, wenn die passende Datei mit Prüfsumme daran hängt. */
+  function file(r) {
+    var v = r.tag_name.replace(/^v/i, ''), name = window.desktop ? 'Zwergentakt-Windows-' + v + '.msi' : 'Zwergentakt-Browser-' + v + '.html';
+    var a = /^\d{1,4}(\.\d{1,4})*$/.test(v) && r.assets.find(function(x) { return x.name === name && /^sha256:[0-9a-f]{64}$/.test(x.digest); });
+    return a ? {version: v, tag: r.tag_name, name: name, sum: a.digest.slice(7)} : null;
+  }
+  h.latest = function(done) {
+    // Hängt noch nichts daran, gilt die eigene Version als neueste.
+    release().then(function(r) { done(file(r) ? r.tag_name : '0'); }, function() { done(''); });
+  };
+
+  /** Downloads von Releases darf eine Seite nicht lesen, dieselbe Datei im Repository schon. */
+  async function content(f) {
+    var r = await fetch('https://raw.githubusercontent.com/' + REPO + '/' + f.tag + '/release/' + f.name, {cache: 'no-store'});
+    if (!r.ok) throw new Error('Status ' + r.status);
+    var reader = r.body.getReader(), l = [], n = 0, start = performance.now(), x;
+    while (!(x = await reader.read()).done) {
+      l.push(x.value);
+      n += x.value.length;
+      if (n > LIMIT) throw new Error('zu groß');
+      var early = n / SPEED - (performance.now() - start);
+      if (early > 0) await new Promise(function(go) { setTimeout(go, early); });
+    }
+    var b = await new Blob(l).arrayBuffer();
+    var sum = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', b)), function(x) { return x.toString(16).padStart(2, '0'); }).join('');
+    if (sum !== f.sum) throw new Error('unvollständig');
+    return b;
+  }
+  /** Wartet, bis alle Einträge wirklich gespeichert sind. */
+  function settled() {
+    return new Promise(function(done, fail) {
+      var t = base.transaction(['prefs', 'files', 'handles'], 'readwrite');
+      t.oncomplete = done;
+      t.onabort = function() { fail(t.error); };
+      t.objectStore('prefs').get('');
+    });
+  }
+
+  h.update = async function(done) {
+    var target = mine;
+    try {
+      if (!window.desktop && real) {
+        // Auswahl und Erlaubnis gibt der Browser nur direkt nach einem Tipp, also vor dem Laden.
+        if (!target) target = (await showOpenFilePicker())[0];
+        if (target.name !== h.self()) return done('other');
+        if (await target.requestPermission({mode: 'readwrite'}) !== 'granted') return done('stopped');
+      }
+    } catch (e) {
+      return done(e.name === 'AbortError' ? 'stopped' : 'failed');
+    }
+    done('load');
+    try {
+      var f = file(await release());
+      if (!f) throw new Error('fehlt');
+      if (window.desktop) return await h.renew(f.version, f.sum, settled);
+      var b = await content(f);
+      if (!real) {
+        h.download(h.self(), 'text/html', b);
+        return done('done');
+      }
+      var w = await target.createWritable();
+      await w.write(b);
+      await w.close();
+      if (!mine) put('handles', SELF, mine = target);
+      await settled();
+      location.reload();
+    } catch (e) {
+      console.error('Update', e);
+      // Die gemerkte Datei wurde vielleicht verschoben, dann fragt das nächste Mal wieder.
+      if (mine && e.name === 'NotFoundError') put('handles', SELF, mine = null);
+      done('failed');
+    }
+  };
+
   // ---------------------------------------------------------------- Web-App
 
   /** Von einer Webseite geöffnet, nicht als einzelne Datei und nicht im Windows-Programm. */
@@ -407,6 +521,9 @@ var host = (function() {
         kept = await all('prefs');
         files = await all('files');
         handles = await all('handles');
+        // Die eigene Datei gehört nicht zu denen, nach denen ask fragt.
+        mine = handles.get(SELF) || null;
+        handles.delete(SELF);
         // Im Windows-Programm sind es eigene Dateien, siehe windows/windows.js.
         if (window.revive) handles.forEach(function(x, k) { handles.set(k, revive(x)); });
         if (navigator.permissions) await navigator.permissions.query({name: 'microphone'}).then(function(p) { h.microphone = p.state === 'granted'; }, function() {});

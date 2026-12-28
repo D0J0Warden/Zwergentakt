@@ -16,6 +16,12 @@ public class ScrollView extends FrameLayout {
         web.Js.mark(el, "fill", on);
     }
 
+    /** Nur nach unten. */
+    public boolean fullScroll(int direction) {
+        web.Js.scroll(el, 0, 1 << 24, false);
+        return true;
+    }
+
     public void setVerticalScrollBarEnabled(boolean on) {}
 
     public void smoothScrollTo(int x, int y) {

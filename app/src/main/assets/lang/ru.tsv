@@ -3253,3 +3253,125 @@ Wichtig: Notfall-Patch {0}	Важно: экстренное исправлени
 {0} Eure Einträge sind unverändert. Tippe, um diesen Hinweis zu schließen.	{0} Ваши записи не изменились. Нажми, чтобы закрыть это сообщение.
 {0}: Der Notfall-Patch {1} fehlt noch. Bitte dort aktualisieren.	{0}: ещё не хватает экстренного исправления {1}. Обнови там приложение.
 Öffne Zwergentakt und tippe auf „Heute“ auf den roten Hinweis.	Открой Zwergentakt и нажми на красное сообщение на странице «Сегодня».
+Bei schweren Fehlern lädt die App die Reparatur selbst und sichert vorher alle Einträge.	При серьёзных ошибках приложение само загружает исправление и сначала сохраняет копию всех записей.
+Der runde Knopf unten in der Ecke gleicht auf jeder Seite sofort ab.	Круглая кнопка в нижнем углу сразу синхронизирует на каждой странице.
+Ehrlicher Abgleich	Честная синхронизация
+Knopf zum Abgleichen	Кнопка синхронизации
+Nach jedem Update zeigt dieses Fenster einmal, was sich geändert hat. Später findest du es unter „Mehr“.	После каждого обновления это окно один раз показывает, что изменилось. Позже ты найдёшь его в разделе «Ещё».
+Neu in Zwergentakt	Новое в Zwergentakt
+Version {0}	Версия {0}
+Was sich in den letzten Versionen geändert hat	Что изменилось в последних версиях
+„Abgeglichen“ steht nur noch da, wenn wirklich Internet da war. Die anderen Handys bestätigen, was angekommen ist.	«Синхронизировано» появляется, только если интернет действительно был. Другие телефоны подтверждают, что дошло.
+Platz für die Android-Leiste	Место для панели Android
+Hat dein Handy unten eine Leiste mit drei Tasten, richtet sich die App danach. So wird nichts verdeckt.	Если на твоём телефоне внизу есть панель с тремя кнопками, приложение подстраивается под неё. Так ничего не закрывается.
+Neues von den anderen ist da.	Есть новое от остальных.
+Nichts Neues von den anderen.	Ничего нового от остальных.
+Selbst abgleichen holt Neues sofort	Ручная синхронизация сразу получает новое
+Nach dem Herunterziehen wartet die App kurz auf den neuesten Stand und sagt, ob etwas Neues von den anderen dabei war.	После потягивания вниз приложение немного ждёт самое новое состояние и сообщает, было ли что-то новое от остальных.
+Alles ist wieder wie vorher.	Всё снова как раньше.
+Auf „Heute“ und im Tagebuch stehen unter den Kacheln „Hinzufügen“ und „Entfernen“, in Orga oben ein Knopf.	На странице «Сегодня» и в дневнике под плитками есть «Добавить» и «Убрать», в Orga — кнопка вверху.
+Danach gilt deine Auswahl und nicht mehr die Empfehlung zum Alter.	После этого действует твой выбор, а не рекомендация по возрасту.
+Das Wichtigste zuerst: Zieh oben auf der Seite mit dem Finger nach unten und lass los. Dann holt die App sofort, was die anderen eingetragen haben. Das geht auf jeder Seite.	Самое важное сначала: потяни пальцем вниз от верха страницы и отпусти. Приложение сразу получит то, что записали другие. Это работает на каждой странице.
+Der runde Knopf unten in der Ecke gleicht sofort ab.	Круглая кнопка внизу в углу синхронизирует сразу.
+Einrichtung von {0}	Настройка: {0}
+Gelesen	Прочитано
+Heute, Tagebuch und Orga sehen danach auf diesem Handy so aus wie bei {0}. Das gilt für alle Kinder auf diesem Handy. Einträge ändern sich nicht, und du kannst es wieder zurückholen.	После этого «Сегодня», «Дневник» и Orga будут выглядеть на этом телефоне так, как здесь: {0}. Это касается всех детей на этом телефоне. Записи не изменятся, и всё можно вернуть.
+Hier holst du Kacheln auf die Seite oder nimmst sie wieder weg.	Здесь ты добавляешь плитки на страницу или убираешь их.
+Hinzufügen und entfernen	Добавить и убрать
+Kacheln direkt auf der Seite ändern	Изменение плиток прямо на странице
+Kacheln von anderen übernehmen	Плитки как у других
+Neue Nachrichten stehen auf „Heute“ als Notizzettel. Deine Aufgaben haben eine eigene Karte, dort hakst du sie direkt ab.	Новые сообщения появляются на странице «Сегодня» как записка. У твоих задач есть своя карточка, где их можно сразу отметить.
+Neues von den anderen holen	Получить новое от других
+Noch liegt keine Einrichtung von anderen vor. Dafür braucht das andere Handy mindestens Version 5.8 und muss einmal abgeglichen haben.	Настроек от других пока нет. На другом телефоне нужна как минимум версия 5.8 и хотя бы одна синхронизация.
+Noch {0} weitere	Ещё {0}
+Pinnwand und Aufgaben fallen auf	Доска и задачи заметнее
+Tippe an, was weg soll. Einträge bleiben erhalten.	Коснись того, что нужно убрать. Записи сохранятся.
+Unter „Entfernen“ oder „Menüs anpassen“ übernimmst du mit einem Tipp, wie jemand aus der Familie Heute, Tagebuch und Orga eingerichtet hat.	В «Убрать» или «Настроить меню» одним касанием берёшь то, как кто-то из семьи настроил «Сегодня», «Дневник» и Orga.
+Von jemand anderem übernehmen	Взять у кого-то другого
+Von wem übernehmen?	У кого взять?
+Vorherige Einrichtung zurückholen	Вернуть прежнюю настройку
+Zieh auf jeder Seite oben mit dem Finger nach unten. Dann ist sofort alles auf dem neuesten Stand.	На каждой странице потяни пальцем вниз от верха. Тогда всё сразу актуально.
+Hinweis bei ungewöhnlich viel Schlaf	Подсказка при необычно долгом сне
+Schläft ein Kind deutlich mehr als sonst, erklärt die App mögliche Gründe und wann ihr Hilfe holen solltet.	Если ребёнок спит заметно больше обычного, приложение объясняет возможные причины и когда обращаться за помощью.
+Schläft mehr als sonst	Спит больше обычного
+In den letzten 24 Stunden {0} mehr als an den Tagen davor.	За последние 24 часа на {0} больше, чем в предыдущие дни.
+Schon {0} am Stück. Ist dein Kind längst wach, trage es nach.	Уже {0} подряд. Если ребёнок давно не спит, допиши это.
+Tippe, um zu lesen, worauf du achten solltest.	Коснись, чтобы прочитать, на что обращать внимание.
+Lässt sich kaum oder gar nicht wecken, ist schlaff, atmet schwer oder sehr schnell, hat blaue, graue oder sehr blasse Haut. Auch wenn es nach einem Sturz auf den Kopf ungewöhnlich müde ist.	Ребёнка трудно или невозможно разбудить, он вялый, дышит тяжело или очень быстро, у него синяя, серая или очень бледная кожа. Также если после падения на голову он необычно уставший.
+Wirkt auch wach teilnahmslos oder auffällig ruhig, trinkt nicht, hat kaum nasse Windeln oder Fieber dazu.	Даже когда не спит, кажется безучастным или слишком тихим, не пьёт, почти нет мокрых подгузников или есть ещё и температура.
+Lässt es sich gut wecken, ist danach wach und trinkt normal, ist ein Tag mit mehr Schlaf oft harmlos. Nach einer Impfung ist Müdigkeit für ein bis drei Tage bekannt. Auch ein Wachstumsschub, ein Infekt oder eine kurze Nacht davor können dahinterstecken. Miss Fieber und sieh öfter nach deinem Kind.	Если ребёнка легко разбудить, потом он бодрый и нормально пьёт, день с более долгим сном часто безвреден. После прививки известна усталость в течение одного-трёх дней. Причиной могут быть и скачок роста, инфекция или короткая ночь накануне. Измерь температуру и чаще заглядывай к ребёнку.
+Nur Richtwerte. Hast du ein ungutes Gefühl, hol dir Hilfe.	Только ориентировочные значения. Если что-то тревожит, обратись за помощью.
+Reaktionen nach Impfungen (gesundheit.gv.at)	Реакции после прививок (gesundheit.gv.at)
+Warnzeichen bei Kindern unter fünf (NHS)	Тревожные признаки у детей до пяти лет (NHS)
+Bei den Wachstumskurven siehst du in den ersten 18 Monaten Tage mit deutlich mehr Schlaf, die ein Schub gewesen sein könnten.	В кривых роста в первые 18 месяцев видны дни с заметно более долгим сном, которые могли быть скачком роста.
+Bis zu {0} mehr Schlaf am Tag	До {0} больше сна в день
+Danach {0} cm mehr gemessen	После этого измерено на {0} см больше
+In den letzten 60 Tagen war nichts Auffälliges dabei.	За последние 60 дней ничего заметного не было.
+Misst du die Größe vor und nach solchen Tagen, siehst du hier, ob dein Kind gewachsen ist.	Если измеряешь рост до и после таких дней, здесь видно, вырос ли ребёнок.
+Mögliche Wachstumsschübe	Возможные скачки роста
+Rückblick auf Tage, an denen dein Kind deutlich mehr schlief als davor. In einer kleinen Studie mit 23 Babys fiel das oft mit einem Wachstumsschub zusammen, aber nicht immer. Vorhersagen lässt er sich nicht. Tage mit eingetragener Krankheit oder Impfung zählen nicht mit.	Взгляд назад на дни, когда ребёнок спал заметно больше, чем раньше. В небольшом исследовании с 23 младенцами это часто совпадало со скачком роста, но не всегда. Предсказать его нельзя. Дни с записанной болезнью или прививкой не учитываются.
+Rückblick auf Wachstumsschübe	Взгляд назад на скачки роста
+Zwergentakt sieht höchstens einmal am Tag nach und lädt eine neue Version erst, wenn du es antippst. GitHub sieht dabei wie bei jedem Aufruf die IP-Adresse, Einträge werden nicht übertragen.	Zwergentakt проверяет не чаще раза в день и загружает новую версию только после нажатия. Как и при любом запросе, GitHub видит IP-адрес, записи не передаются.
+Nach neuen Versionen sehen?	Проверять новые версии?
+Tippe, um zu wählen, ob Zwergentakt selbst nach neuen Versionen sieht.	Нажми, чтобы выбрать, должен ли Zwergentakt сам проверять новые версии.
+Zwergentakt lädt das Update, schließt sich und öffnet sich danach wieder. Windows fragt dabei, ob Änderungen am Computer erlaubt sind. Eure Einträge bleiben erhalten.	Zwergentakt загрузит обновление, закроется и затем снова откроется. Windows спросит, разрешены ли изменения на компьютере. Ваши записи сохранятся.
+Installieren	Установить
+Wähle einmal die Datei „{0}“ aus, mit der du Zwergentakt öffnest. Zwergentakt ersetzt sie durch die neue Version und lädt sich neu. Beim nächsten Update reicht ein Tipp. Eure Einträge bleiben erhalten.	Выбери один раз файл «{0}», которым ты открываешь Zwergentakt. Zwergentakt заменит его новой версией и перезагрузится. Для следующего обновления хватит одного нажатия. Ваши записи сохранятся.
+Datei auswählen	Выбрать файл
+Speichere die neue Datei im selben Ordner unter demselben Namen „{0}“ und ersetze die alte, sonst findet der Browser eure Einträge nicht. Erstelle vorher eine Sicherung.	Сохрани новый файл в той же папке под тем же именем «{0}» и замени старый, иначе браузер не найдёт ваши записи. Сначала создай резервную копию.
+Herunterladen	Скачать
+Das Update wird geladen …	Обновление загружается …
+Das ist nicht die Datei, mit der Zwergentakt gerade offen ist.	Это не тот файл, из которого сейчас открыт Zwergentakt.
+Auf Wunsch sieht Zwergentakt am Computer einmal am Tag nach einer neuen Version und holt sie auf einen Tipp.	По желанию Zwergentakt на компьютере раз в день проверяет, есть ли новая версия, и загружает её одним нажатием.
+Hier geht nicht alles	Здесь работает не всё
+Tippe, um zu sehen, mit welchem Browser alle Funktionen gehen.	Нажми, чтобы увидеть, в каком браузере работают все функции.
+Browser für alle Funktionen	Браузер для всех функций
+In diesem Browser fehlen die gemeinsame Datei für die Familie und die automatische Sicherung in einen Ordner. Updates speicherst du von Hand.	В этом браузере нет общего файла для семьи и автоматической резервной копии в папку. Обновления ты сохраняешь вручную.
+Brave kann das auch, wenn du es einmal einschaltest: Öffne {0} in einem neuen Tab, stelle „File System Access API“ auf „Enabled“ und starte Brave neu. Danach darf dich jede Webseite fragen, ob sie Dateien öffnen darf. Möchtest du das nicht, nimm Chrome oder Edge.	Brave тоже это умеет, если один раз включить: открой {0} в новой вкладке, поставь «File System Access API» на «Enabled» и перезапусти Brave. После этого любой сайт сможет спросить тебя, можно ли ему открывать файлы. Если не хочешь этого, используй Chrome или Edge.
+Adresse kopieren	Копировать адрес
+Für den vollen Funktionsumfang öffne Zwergentakt am Computer mit Chrome oder Edge. Brave geht auch, dort ist einmal eine Einstellung nötig. Jeder Browser hat seine eigenen Einträge: Nimm sie mit „Sicherung speichern“ und „Sicherung einlesen“ mit.	Чтобы работали все функции, открой Zwergentakt на компьютере в Chrome или Edge. Brave тоже подходит, там нужно один раз изменить настройку. У каждого браузера свои записи: перенеси их через «Сохранить резервную копию» и «Загрузить резервную копию».
+Welchen Browser brauche ich am Computer?	Какой браузер нужен на компьютере?
+Für den vollen Funktionsumfang nimm Chrome oder Edge. Brave geht auch, wenn du dort einmal die Adresse brave://flags/#file-system-access-api öffnest, „File System Access API“ auf „Enabled“ stellst und Brave neu startest. In Firefox und Safari startet die App ebenfalls, dort fehlen aber die gemeinsame Datei für die Familie und die automatische Sicherung in einen Ordner. Die Windows-App braucht keinen Browser.	Для всех функций используй Chrome или Edge. Brave тоже подходит, если один раз открыть в нём адрес brave://flags/#file-system-access-api, поставить «File System Access API» на «Enabled» и перезапустить Brave. В Firefox и Safari приложение тоже открывается, но там нет общего файла для семьи и автоматической резервной копии в папку. Приложению для Windows браузер не нужен.
+Unterwegs braucht das Nachsehen nur wenige Kilobyte. Eine neue Version lädt die App von selbst nur im WLAN, und zwar langsam, damit das Internet für alle frei bleibt. Installiert wird erst, wenn du es antippst. GitHub sieht dabei wie bei jedem Aufruf die IP-Adresse, Einträge werden nicht übertragen.	В дороге проверка расходует лишь несколько килобайт. Новую версию приложение само загружает только по Wi-Fi, причём медленно, чтобы интернет оставался свободным для всех. Установка начнётся только после нажатия. Как и при любом запросе, GitHub видит IP-адрес, записи не передаются.
+Die App lädt sie von selbst im WLAN. Tippe, um sie jetzt zu laden ({0} MB).	Приложение само загрузит её по Wi-Fi. Нажми, чтобы загрузить сейчас ({0} МБ).
+Version {0} jetzt laden ({1} MB)	Загрузить версию {0} сейчас ({1} МБ)
+Mitschreiben geht hier gerade nicht. Die Aufnahme läuft trotzdem.	Записать текст сейчас здесь не получается. Запись звука всё равно идёт.
+Für deine Sprache fehlt noch ein Paket. Android lädt es jetzt, beim nächsten Mal geht das Mitschreiben. Die Aufnahme läuft trotzdem.	Для твоего языка пока не хватает пакета. Android сейчас его загружает, в следующий раз текст будет записываться. Запись звука всё равно идёт.
+Diese Sprache kann das Handy nicht mitschreiben. Die Aufnahme läuft trotzdem.	Телефон не умеет записывать текст на этом языке. Запись звука всё равно идёт.
+Hier erscheint gleich der Text.	Здесь сейчас появится текст.
+Der Text wird fertig …	Текст завершается …
+Kein Text erkannt. Die Aufnahme ist gespeichert.	Текст не распознан. Запись сохранена.
+Text übernehmen?	Использовать текст?
+Lies ihn kurz durch, du kannst ihn noch ändern. Die Aufnahme wird in jedem Fall gespeichert.	Быстро прочитай его, ещё можно что-то изменить. Запись сохранится в любом случае.
+Nur die Aufnahme	Только запись
+Auf dem Handy	На телефоне
+Auch über das Internet	Также через интернет
+Aufnahmen mitschreiben	Превращать записи в текст
+Das Umwandeln übernimmt die Spracherkennung von Handy oder Browser, meist die von Google. Sie kann deine Aufnahme dafür über das Internet an ihren Anbieter senden. Nimm andere nur auf, wenn alle zugestimmt haben.	Преобразованием занимается распознавание речи телефона или браузера, обычно от Google. Для этого оно может отправить твою запись через интернет своему поставщику. Записывай других, только если все согласны.
+Bei Sprachnotizen und Sprachnachrichten erscheint der Text schon beim Sprechen. Am Ende fragt die App, ob du ihn übernimmst.	В голосовых заметках и голосовых сообщениях текст появляется уже во время речи. В конце приложение спрашивает, использовать ли его.
+„Auf dem Handy“ verschickt nichts.	«На телефоне» ничего не отправляет.
+Ab Android 13 kann der Text von Sprachnotizen und Sprachnachrichten schon beim Sprechen erscheinen. Einschalten kannst du das unter „Einstellungen“, „Bedienung und Sprache“.	Начиная с Android 13 текст голосовых заметок и голосовых сообщений может появляться уже во время речи. Включить это можно в «Настройки», «Управление и язык».
+An andere Familie senden	Отправить другой семье
+An andere Familien senden	Отправка другим семьям
+Auf diesem Handy gibt es keine andere Familie, in die du schreiben darfst.	На этом телефоне нет другой семьи, в которой ты можешь писать.
+Das Blatt neben „Abspielen“ schreibt eine Aufnahme als Text auf.	Лист рядом с «Воспроизвести» записывает звук как текст.
+Als Text aufschreiben	Записать как текст
+Das hat gerade nicht geklappt. Fehlt noch das Sprachpaket, lädt Android es jetzt. Versuche es später noch einmal.	Сейчас не получилось. Если ещё не хватает языкового пакета, Android его загружает. Попробуй позже ещё раз.
+Der kleine Pfeil neben Terminen und Nachrichten der Pinnwand schickt sie an eine andere Familie. Einen Termin übernimmt dort ein Tipp in den Kalender.	Маленькая стрелка рядом с приёмами и сообщениями на доске отправляет их другой семье. Там одно касание добавляет приём в календарь.
+Der kleine Pfeil schickt den Termin an eine andere Familie, etwa an Papa oder Oma. Dort übernimmt ihn ein Tipp in den Kalender.	Маленькая стрелка отправляет приём другой семье, например папе или бабушке. Там одно касание добавляет его в календарь.
+Der kleine Pfeil schickt die Nachricht an eine andere Familie, in der du auch bist.	Маленькая стрелка отправляет сообщение другой семье, в которой ты тоже состоишь.
+Es steht dann dort an der Familienpinnwand.	Оно появится там на семейной доске.
+Für wen?	Для кого?
+Gesendet: {0}	Отправлено: {0}
+Hier stellst du ein, ob die App Aufnahmen gleich als Text mitschreibt.	Здесь ты выбираешь, превращает ли приложение записи сразу в текст.
+In Termine übernehmen	Добавить в приёмы
+Kein Text erkannt.	Текст не распознан.
+Mit einer anderen App senden	Отправить другим приложением
+Nachricht senden	Отправить сообщение
+Notiz mitschicken	Приложить заметку
+Pinne eine kurze Nachricht an, getippt, gesprochen oder als Aufnahme. Der kleine Pfeil daneben schickt sie an eine andere Familie. Einkaufslisten, Aufgaben und Abstimmungen findest du im Reiter Orga.	Прикрепи короткое сообщение, набранное, надиктованное или записанное. Маленькая стрелка рядом отправляет его другой семье. Списки покупок, задачи и голосования есть на вкладке Orga.
+Soll die App deine Aufnahmen auch als Text aufschreiben? Das kannst du jederzeit in den Einstellungen ändern.	Должно ли приложение также превращать твои записи в текст? Это всегда можно изменить в настройках.
+Steht im Kalender	Есть в календаре
+Termin für {0} eingetragen	Приём добавлен: {0}
+Termin senden	Отправить приём
+Zum Schreiben keine Hand frei? Nimm bis zu 20 Sekunden auf, alle in der Familie können es abspielen. Auf Wunsch schreibt die App gleich mit.	Нет свободной руки, чтобы писать? Запиши до 20 секунд, все в семье смогут это прослушать. По желанию приложение сразу запишет текст.

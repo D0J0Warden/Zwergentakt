@@ -264,7 +264,7 @@ final class StartPage {
         point(page, "🎁", T.t("Keine Werbung und kein Abo"), T.t("Alle Funktionen sind von Anfang an dabei."));
         point(page, "🔒", T.t("Deine Daten gehören dir"), T.t("Du bezahlst auch nicht mit Daten. Alles bleibt auf deinem Handy, außer du teilst es selbst."));
         point(page, "🌍", T.t("Quellcode für alle einsehbar"), T.t("Der Quellcode steht auf GitHub. Die App darfst du kostenlos nutzen und unverändert weitergeben."));
-        point(page, "🍏", T.t("Und fürs iPhone?"), T.t("Eine App im App Store ist nicht geplant. Apple verlangt dafür jedes Jahr eine Gebühr, und die müsste ich bei einer kostenlosen App selbst tragen. Auf dem iPhone läuft Zwergentakt aber als Web-App im Browser, vorerst ohne Abgleich mit der Familie."));
+        point(page, "🍏", T.t("Und fürs iPhone?"), T.t("Eine Version für iOS ist aktuell nicht geplant. Apple verlangt dafür jedes Jahr eine Gebühr, und die müsste ich bei einer kostenlosen App selbst tragen."));
         point(page, "💡", T.t("Fehlt dir etwas?"), T.t("Zwergentakt wächst mit den Ideen aus dem Familienalltag. Schreib mir gern, was dir helfen würde."));
         button(page, T.t("Fragen und Antworten"), false, () -> a.open(MainActivity.FAQ));
         button(page, T.t("Rückmeldung zum Testen"), false, () -> FeedbackForm.show(a));
@@ -283,7 +283,8 @@ final class StartPage {
         point(page, "🩹", T.t("Warum sind alle Werte nur Richtwerte?"), T.t("Die App rechnet mit euren Einträgen und allgemeinen Empfehlungen. Jedes Kind hat aber seinen eigenen Takt. Fragt bei Sorgen immer ärztlich nach, das kann keine App ersetzen."));
         point(page, "👀", T.t("Warum ist der Quellcode offen, darf aber nicht verändert werden?"), T.t("Alle sollen nachsehen können, was die App mit ihren Daten macht. Veränderte Kopien erlaubt die Lizenz nicht. Unverändert und kostenlos weitergeben darfst du die App gern."));
         point(page, "🎵", T.t("Warum kann ich YouTube-Musik nicht als Datei speichern?"), T.t("Das erlauben die Regeln von YouTube nicht. Für die Toniebox kannst du die Geräusche der App als Datei speichern."));
-        point(page, "🍏", T.t("Und fürs iPhone?"), T.t("Eine App im App Store ist nicht geplant. Apple verlangt dafür jedes Jahr eine Gebühr, und die müsste ich bei einer kostenlosen App selbst tragen. Auf dem iPhone läuft Zwergentakt aber als Web-App im Browser, vorerst ohne Abgleich mit der Familie."));
+        point(page, "🍏", T.t("Und fürs iPhone?"), T.t("Eine Version für iOS ist aktuell nicht geplant. Apple verlangt dafür jedes Jahr eine Gebühr, und die müsste ich bei einer kostenlosen App selbst tragen."));
+        point(page, "🌐", T.t("Welchen Browser brauche ich am Computer?"), T.t("Für den vollen Funktionsumfang nimm Chrome oder Edge. Brave geht auch, wenn du dort einmal die Adresse brave://flags/#file-system-access-api öffnest, „File System Access API“ auf „Enabled“ stellst und Brave neu startest. In Firefox und Safari startet die App ebenfalls, dort fehlen aber die gemeinsame Datei für die Familie und die automatische Sicherung in einen Ordner. Die Windows-App braucht keinen Browser."));
         point(page, "💻", T.t("Warum warnt Windows bei der Installation?"), T.t("Windows vertraut neuen Programmen erst mit einer bezahlten Signatur. Die habe ich nicht. Lade die Windows-App deshalb nur von der Projektseite auf GitHub."));
         point(page, "🗣️", T.t("Warum klingen manche Übersetzungen holprig?"), T.t("Geschrieben ist die App auf Deutsch. Die anderen Sprachen sind maschinell übersetzt und noch nicht von Menschen geprüft, die damit aufgewachsen sind. Über Hinweise freue ich mich."));
         button(page, T.t("Rückmeldung zum Testen"), false, () -> FeedbackForm.show(a));
@@ -456,6 +457,7 @@ final class StartPage {
     private void how(LinearLayout page) {
         head(page, "🎉", T.t("So einfach geht es"), T.t("Mehr musst du dir nicht merken."));
         page.addView(new View(a), new LinearLayout.LayoutParams(1, Ui.dp(a, 8)));
+        point(page, "🔄", T.t("Neues von den anderen holen"), SyncCorner.here() ? T.t("Der runde Knopf unten in der Ecke gleicht sofort ab.") : T.t("Zieh auf jeder Seite oben mit dem Finger nach unten. Dann ist sofort alles auf dem neuesten Stand."));
         if (a.store.tracks(Track.SLEEP)) point(page, "💤", T.t("Schlaf"), T.t("Schläft dein Kind ein, tippe auf „Eingeschlafen“. Wacht es auf, tippe auf „Aufgewacht“. Den Rest berechnet die App."));
         point(page, "✏️", a.store.tracks(Track.SLEEP) ? T.t("Alles andere") : T.t("Eintragen"), T.t("Auf der Seite Heute trägst du mit einem Tipp ein, was ihr festhalten möchtet."));
         point(page, "📅", T.t("Reiter Orga"), T.t("Dort findest du Termine, Impfungen, Notfallkarte, Kita und Schule."));

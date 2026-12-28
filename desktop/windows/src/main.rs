@@ -1,6 +1,8 @@
 //! Fenster für die Browser-App unter Windows. Dateien liest und schreibt sie nur, wenn sie vorher im Dateidialog gewählt wurden.
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
+mod update;
+
 use std::collections::BTreeSet;
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -135,7 +137,7 @@ fn main() {
             app.manage(Chosen::load(app.path().app_data_dir()?.join("dateien.json")));
             Ok(())
         })
-        .invoke_handler(tauri::generate_handler![pick, pick_new, pick_folder, read, write, erase, open, notify])
+        .invoke_handler(tauri::generate_handler![pick, pick_new, pick_folder, read, write, erase, open, notify, update::load_update, update::install_update])
         .run(tauri::generate_context!())
         .expect("Zwergentakt konnte nicht starten");
 }

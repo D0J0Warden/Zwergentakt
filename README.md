@@ -11,6 +11,14 @@ https://chat.whatsapp.com/LJ0nBHMYDFqEvHVnyBLXYY?s=cl&p=a&iam=2
 
 Was sich je Version geändert hat, steht in [CHANGELOG.md](CHANGELOG.md). Warum manches so gelöst ist, zum Beispiel warum sich die App bei Google Play von der auf GitHub unterscheidet, steht in den [Fragen und Antworten](FAQ.md).
 
+**Am Computer:** Zwergentakt gibt es als Windows-App (MSI) und als Datei für den Browser, beide hängen am [neuesten Release](https://github.com/D0J0Warden/Zwergentakt/releases/latest). Für den vollen Funktionsumfang im Browser:
+
+| Browser | Was geht |
+| --- | --- |
+| **Chrome, Edge** | alles |
+| **Brave** | alles, sobald unter `brave://flags/#file-system-access-api` die „File System Access API“ auf „Enabled“ steht und Brave neu gestartet ist |
+| **Firefox, Safari** | ohne gemeinsame Datei für die Familie und ohne automatische Sicherung in einen Ordner |
+
 **Baby**
 
 <img src="playstore/bilder/de-1-heute.png" width="200" alt="Seite Heute mit Bogen">
@@ -88,6 +96,8 @@ Die Bilder zeigen erfundene Einträge und die vollständige Fassung von GitHub. 
 - **Menü Mehr**: Suche, Favoriten und zugeklappte Gruppen. **Einstellungen** (`SettingsPage`, `Fold`): alles zum Einrichten auf einer Seite, nach Themen zum Aufklappen, gilt sofort. Die Suche unter „Mehr“ findet jeden Punkt.
 - **Bereiche** (`Need`, `NeedPage`): Bei der Einrichtung und in den Einstellungen wählt die Familie, welche Themen sie nutzt. Ohne Auswahl ist alles dabei.
 - **Sprechen statt tippen** (`Speech`): nutzt die Spracheingabe, die das Handy oder der Browser mitbringt, ohne eigenen Baustein und ohne Ton zu speichern. **Sprachnachrichten** an der Pinnwand liegen als kurze Aufnahme in der Familiendatei.
+- **An andere Familien senden** (`SendForm`, `Team.invite`): Termine und Nachrichten der Pinnwand gehen mit einem Tipp in eine andere Familie auf demselben Handy und lassen sich dort in den Kalender übernehmen.
+- **Aufnahmen mitschreiben** (`Scribe`, `Tape`, `Listen`): wandelt Sprachnotizen und Sprachnachrichten auf Wunsch schon beim Sprechen in Text um, mit der Spracherkennung von Android (ab 13), Chrome oder Edge, ohne eigenen Baustein.
 - **Ohne die App zu öffnen**: Kachel in den Schnelleinstellungen, Kurzbefehle am App-Symbol, auf Wunsch der laufende Schlaf auf dem Sperrbildschirm.
 - **Baby weint**: zeigt Wachzeit, letzte Mahlzeit und Windel, merkt sich, was geholfen hat. Gespeichert als Notiz mit Kennung, damit ältere Versionen es lesen.
 - **Nachtdienst**: abwechselnd oder nach Wochentag, einzelne Nächte tauschbar, für alle in der Familie.
@@ -99,7 +109,7 @@ Die Bilder zeigen erfundene Einträge und die vollständige Fassung von GitHub. 
 - **Wieso kostet die App nichts?** (`StartPage.why`): die Geschichte hinter der App, unter Mehr.
 - **Fragen und Antworten** (`StartPage.faq`, [FAQ.md](FAQ.md)): warum manches so gelöst ist. Beide Stellen gemeinsam ändern.
 - **Abgleich prüfen** (`Echo`, `Sync.reach`): Ein Handy fragt über die gemeinsame Datei, die anderen antworten beim nächsten Abgleich. Von selbst höchstens einmal am Tag.
-- **Updates von GitHub** (`app/src/github`, `Updates`): nur in der Fassung von GitHub und erst nach einem Ja. Prüft Herkunft, Größe, Prüfsumme und Paketname, die Signatur prüft Android. In `app/src/play` steht dafür eine leere Klasse, Rechte und Programmteile fehlen dort ganz, denn Google Play erlaubt Updates nur über den Store.
+- **Updates von GitHub** (`app/src/github`, `Updates`): nur in der Fassung von GitHub und erst nach einem Ja. Prüft Herkunft, Größe, Prüfsumme und Paketname, die Signatur prüft Android. Browser und Windows haben eine eigene Fassung (`desktop/app`, `host.js`, `desktop/windows/src/update.rs`): Sie vergleicht die SHA-256-Summe mit der aus dem Release und lädt nur aus diesem Repository. In `app/src/play` steht dafür eine leere Klasse, Rechte und Programmteile fehlen dort ganz, denn Google Play erlaubt Updates nur über den Store.
 - **Notfall-Patch** (`app/src/github`, `Rescue`): nur in der Fassung von GitHub, von Anfang an eingeschaltet, abschaltbar. Liest einmal am Tag `release/notfall.json`, normal steht dort `{}`. Prüft zusätzlich Prüfsumme und Unterschrift, sichert vorher alle Einträge. Aufbau der Datei: [release/LIESMICH.md](release/LIESMICH.md).
 - **Abgleich im Hintergrund** (`SyncJob`, `Sync.secure`, `AwakeForm`): Beim Verlassen der App sichert ein kurzer Auftrag den letzten Eintrag, falls Android die App vorher anhält. Auf Handys, die Apps im Hintergrund bremsen, öffnet die App nur deren Einstellungen, ohne eigene Berechtigung dafür, wie es Google Play verlangt.
 - **Wunschliste** (`LifePage`, `Life.wishes`): bis zu drei Wünsche je Anlass, mit Lieblingswunsch und Teilen als Nachricht.
@@ -133,7 +143,7 @@ Bauen: `ANDROID_HOME=… KEYSTORE=… KEYSTORE_PASS=… ./build.sh`. Es entstehe
 
 Browser-App (`desktop`): `desktop/build.sh` übersetzt denselben Java-Code mit [TeaVM](https://teavm.org) in JavaScript, die benutzten Android-Klassen sind in `desktop/shim` mit HTML nachgebaut. `desktop/single.py` packt alles in eine einzige HTML-Datei zum Doppelklicken. Vorher einmal `build.sh` ausführen, weil Texte und Symbole von dort kommen.
 
-Web-App (`desktop/seite.mjs`): zerlegt die fertige Browser-Datei in einzelne Dateien und ergänzt, was zum Einrichten auf dem Startbildschirm nötig ist. `.github/workflows/pages.yml` probiert sie in Safaris Browserkern aus und stellt sie auf GitHub Pages bereit, sobald Pages im Repository eingeschaltet ist. **Hinweis zu iOS:** Auf iPhone und iPad gibt es noch keinen Abgleich mit der Familie und keine Erinnerungen, solange die App zu ist.
+Web-App (`desktop/seite.mjs`), vorbereitet, aber derzeit pausiert und nicht öffentlich: zerlegt die fertige Browser-Datei in einzelne Dateien und ergänzt, was zum Einrichten auf dem Startbildschirm nötig ist. `.github/workflows/pages.yml` probiert sie in Safaris Browserkern aus und stellt sie auf GitHub Pages bereit, sobald Pages im Repository eingeschaltet ist. **Hinweis zu iOS:** Auf iPhone und iPad gibt es noch keinen Abgleich mit der Familie und keine Erinnerungen, solange die App zu ist.
 
 Windows-Programm (`desktop/windows`): ein kleines Fenster mit [Tauri](https://tauri.app) um dieselbe Browser-App. Es liest und schreibt nur Dateien, die vorher im Dateidialog gewählt wurden. `.github/workflows/windows.yml` baut das MSI aus `release/Zwergentakt-Browser-<Version>.html`, installiert es auf einem Windows-Rechner von GitHub und probiert es aus. Das MSI ist nicht signiert, Windows warnt deshalb beim ersten Start der Installation.
 

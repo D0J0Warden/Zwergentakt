@@ -46,6 +46,11 @@ final class Sync {
     private static boolean running, again;
     /** wish: Jemand hat selbst abgeglichen und will wissen, ob es ankommt. own: In diesem Lauf geht Eigenes raus. */
     private static boolean wish, own, waits, confirmed;
+    /** Ob seit dem letzten Wunsch Einträge von anderen dazukamen. */
+    private static boolean fetched;
+    /** So lange darf die Speicher-App nach einem Wunsch brauchen, um die neue Fassung der Datei zu holen. */
+    private static final long PATIENCE = 4_000;
+    private static long patient;
     private static long lastRun, eager, hurried;
     private static int lastRevision = -1;
 
@@ -273,6 +278,8 @@ final class Sync {
     /** Jemand gleicht selbst ab: Die anderen Handys sollen bestätigen, was ankommt. */
     static void wish(Context c) {
         wish = true;
+        fetched = false;
+        patient = SystemClock.elapsedRealtime() + PATIENCE;
         if (!MobileForm.metered(c)) eager = SystemClock.elapsedRealtime() + OFTEN;
     }
 
@@ -300,7 +307,18 @@ final class Sync {
             others = true;
             open |= !Echo.settled(new Store(c, f).things, self(c), phones(c, f).all);
         }
-        return !others ? T.t("Abgeglichen") : open ? T.t("Datei abgeglichen. Die anderen Handys müssen den Empfang noch bestätigen.") : T.t("Abgeglichen und von allen anderen bestätigt");
+        String news = fetched ? T.t("Neues von den anderen ist da.") : T.t("Nichts Neues von den anderen.");
+        return !others ? T.t("Abgeglichen") : news + " " + (open ? T.t("Datei abgeglichen. Die anderen Handys müssen den Empfang noch bestätigen.") : T.t("Abgeglichen und von allen anderen bestätigt"));
+    }
+
+    /** Wie andere ihre Seiten eingerichtet haben: Name und Text für Setup. */
+    static java.util.Map<String, String> setups(Context c) {
+        java.util.Map<String, String> out = new java.util.TreeMap<>();
+        for (int f : active(c)) {
+            if (Homes.care(c, f)) continue;
+            for (java.util.Map.Entry<String, String> e : Setup.others(new Store(c, f).things, phones(c, f).names(self(c))).entrySet()) out.putIfAbsent(e.getKey(), e.getValue());
+        }
+        return out;
     }
 
     static boolean running() {
@@ -560,7 +578,7 @@ final class Sync {
         SyncJob.plan(c);
         Store s = new Store(c, home);
         // Die Codes und Handys der anderen gelten nur mit der Datei.
-        s.things.removeIf(t -> t.kind.equals(Thing.KEY) || t.kind.equals(Thing.ROLE) || t.kind.equals(Thing.ECHO));
+        s.things.removeIf(t -> t.kind.equals(Thing.KEY) || t.kind.equals(Thing.ROLE) || t.own());
         for (Thing t : s.things) if (t.kind.equals(Thing.PERSON)) Person.alone(t);
         s.write();
         try {
@@ -642,6 +660,33 @@ final class Sync {
         }
     }
 
+    /**
+     * Google Drive liefert nach einer Bitte um Neues erst einmal die alte Kopie. Wer selbst abgleicht, soll aber den neuen Stand sehen:
+     * kurz warten, bis sich die Datei laut Speicher-App ändert. Am Computer liegt sie im eigenen Ordner. Nicht auf dem Hauptthread.
+     */
+    private static void await(Context c, Uri file) {
+        if (SyncCorner.here()) return;
+        long before = stamp(c, file);
+        while (before != 0 && SystemClock.elapsedRealtime() < patient && stamp(c, file) == before) SystemClock.sleep(400);
+    }
+
+    /** Kurz nach einem Wunsch: Hat sich doch noch eine Datei geändert? Dafür wird sie nicht übertragen. then läuft nur dann, auf dem Hauptthread. */
+    static void peek(Context context, long delay, Runnable then) {
+        if (SyncCorner.here()) return;
+        Context c = context.getApplicationContext();
+        List<Uri> files = new ArrayList<>();
+        for (int f : active(c)) files.add(Uri.parse(file(c, f)));
+        new Thread(() -> {
+            List<Long> before = new ArrayList<>();
+            for (Uri f : files) before.add(stamp(c, f));
+            SystemClock.sleep(delay);
+            for (int i = 0; i < files.size(); i++) if (stamp(c, files.get(i)) != before.get(i)) {
+                MAIN.post(then);
+                return;
+            }
+        }).start();
+    }
+
     /** Auf dem Hauptthread aufrufen. host == null arbeitet mit dem gespeicherten Stand. */
     static void run(Context context, Host host) {
         run(context, host, () -> {});
@@ -719,8 +764,10 @@ final class Sync {
                 done(NO_NET, false);
                 return;
             }
+            boolean asked = wish;
             new Thread(() -> {
                 try {
+                    if (asked) await(c, file);
                     stamp = Sync.stamp(c, file);
                     String text = read(c, file);
                     MAIN.post(() -> merge(text));
@@ -842,6 +889,11 @@ final class Sync {
                     }
                     Echo.daily(family.things, self(c), phones.all, now);
                     if (wish || own) Echo.renew(family.things, self(c), phones.all, now, wish ? EVERY : MobileForm.metered(c) ? 120 * EVERY : 30 * EVERY);
+                    if (!stores.isEmpty() && Sync.role(c, stores.get(0).id) != Role.CHILD) {
+                        java.util.Map<String, Integer> sleep = new java.util.TreeMap<>();
+                        for (Store s : stores) sleep.put(Homes.slot(c, home, s.id), s.sleepMode);
+                        Setup.publish(family.things, self(c), Setup.pack(shown != null ? shown : stores.get(0), sleep));
+                    }
                     waits |= wish && !Echo.open(family.things, self(c), phones.all).isEmpty();
                 }
                 java.util.Map<String, String> sent = new java.util.TreeMap<>();
@@ -920,6 +972,7 @@ final class Sync {
             if (!care) Notes.show(c, home, Team.fresh(family.things, known, family.me, family.rights, now));
             if (!same) phones.wrote = now;
             note(x -> x.putString("phones", phones.save()).remove("locked"));
+            fetched |= got;
             if (got) note(x -> x.putLong("got", now));
             Runnable end = leave;
             String codes = codes(family.things);
@@ -969,10 +1022,10 @@ final class Sync {
             return hand.state == Hand.OFFERED ? T.t("Du sollst übernehmen: {0}. Bitte bestätigen.", kids) : hand.state == Hand.HOME && !here.isEmpty() ? T.t("Wieder bei den Eltern: {0}", kids) : "";
         }
 
-        /** Einträge der Familie ohne die Fragen und Antworten der Prüfung. */
+        /** Einträge der Familie ohne das, was die Handys von selbst über sich schreiben. */
         private String entries(Store s) {
             StringBuilder b = new StringBuilder();
-            for (Thing t : s.things) if (!t.kind.equals(Thing.ECHO)) b.append(t.id).append(t.content()).append('\n');
+            for (Thing t : s.things) if (!t.own()) b.append(t.id).append(t.content()).append('\n');
             return b.toString();
         }
 

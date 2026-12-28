@@ -3251,3 +3251,125 @@ Wichtig: Notfall-Patch {0}	Ważne: poprawka awaryjna {0}
 {0} Eure Einträge sind unverändert. Tippe, um diesen Hinweis zu schließen.	{0} Wasze wpisy są bez zmian. Stuknij, aby zamknąć tę wiadomość.
 {0}: Der Notfall-Patch {1} fehlt noch. Bitte dort aktualisieren.	{0}: brakuje jeszcze poprawki awaryjnej {1}. Zaktualizuj tam aplikację.
 Öffne Zwergentakt und tippe auf „Heute“ auf den roten Hinweis.	Otwórz Zwergentakt i stuknij czerwoną wiadomość w „Dziś”.
+Bei schweren Fehlern lädt die App die Reparatur selbst und sichert vorher alle Einträge.	Przy poważnych błędach aplikacja sama pobiera poprawkę i najpierw zapisuje kopię wszystkich wpisów.
+Der runde Knopf unten in der Ecke gleicht auf jeder Seite sofort ab.	Okrągły przycisk w dolnym rogu od razu synchronizuje na każdej stronie.
+Ehrlicher Abgleich	Uczciwa synchronizacja
+Knopf zum Abgleichen	Przycisk synchronizacji
+Nach jedem Update zeigt dieses Fenster einmal, was sich geändert hat. Später findest du es unter „Mehr“.	Po każdej aktualizacji to okno raz pokazuje, co się zmieniło. Później znajdziesz je w „Więcej”.
+Neu in Zwergentakt	Nowości w Zwergentakt
+Version {0}	Wersja {0}
+Was sich in den letzten Versionen geändert hat	Co się zmieniło w ostatnich wersjach
+„Abgeglichen“ steht nur noch da, wenn wirklich Internet da war. Die anderen Handys bestätigen, was angekommen ist.	„Zsynchronizowano” pojawia się już tylko wtedy, gdy naprawdę był internet. Pozostałe telefony potwierdzają, co dotarło.
+Platz für die Android-Leiste	Miejsce na pasek Androida
+Hat dein Handy unten eine Leiste mit drei Tasten, richtet sich die App danach. So wird nichts verdeckt.	Jeśli twój telefon ma na dole pasek z trzema przyciskami, aplikacja się do niego dopasowuje. Dzięki temu nic nie jest zasłonięte.
+Neues von den anderen ist da.	Są nowe wpisy od pozostałych.
+Nichts Neues von den anderen.	Nic nowego od pozostałych.
+Selbst abgleichen holt Neues sofort	Ręczna synchronizacja od razu pobiera nowości
+Nach dem Herunterziehen wartet die App kurz auf den neuesten Stand und sagt, ob etwas Neues von den anderen dabei war.	Po pociągnięciu w dół aplikacja chwilę czeka na najnowszy stan i mówi, czy było coś nowego od pozostałych.
+Alles ist wieder wie vorher.	Wszystko jest znowu jak wcześniej.
+Auf „Heute“ und im Tagebuch stehen unter den Kacheln „Hinzufügen“ und „Entfernen“, in Orga oben ein Knopf.	Na stronie „Dziś” i w dzienniku pod kafelkami są „Dodaj” i „Usuń”, w Orga jest przycisk na górze.
+Danach gilt deine Auswahl und nicht mehr die Empfehlung zum Alter.	Potem obowiązuje twój wybór, a nie zalecenie według wieku.
+Das Wichtigste zuerst: Zieh oben auf der Seite mit dem Finger nach unten und lass los. Dann holt die App sofort, was die anderen eingetragen haben. Das geht auf jeder Seite.	Najważniejsze na początek: przeciągnij palcem w dół od góry strony i puść. Aplikacja od razu pobierze to, co wpisali inni. Działa to na każdej stronie.
+Der runde Knopf unten in der Ecke gleicht sofort ab.	Okrągły przycisk na dole w rogu od razu synchronizuje.
+Einrichtung von {0}	Układ: {0}
+Gelesen	Przeczytane
+Heute, Tagebuch und Orga sehen danach auf diesem Handy so aus wie bei {0}. Das gilt für alle Kinder auf diesem Handy. Einträge ändern sich nicht, und du kannst es wieder zurückholen.	Dziś, Dziennik i Orga będą potem na tym telefonie wyglądać tak jak u: {0}. Dotyczy to wszystkich dzieci na tym telefonie. Wpisy się nie zmienią i możesz to cofnąć.
+Hier holst du Kacheln auf die Seite oder nimmst sie wieder weg.	Tutaj dodajesz kafelki do strony albo je usuwasz.
+Hinzufügen und entfernen	Dodaj i usuń
+Kacheln direkt auf der Seite ändern	Zmiana kafelków prosto na stronie
+Kacheln von anderen übernehmen	Przejmowanie kafelków od innych
+Neue Nachrichten stehen auf „Heute“ als Notizzettel. Deine Aufgaben haben eine eigene Karte, dort hakst du sie direkt ab.	Nowe wiadomości są na stronie „Dziś” jako karteczka. Twoje zadania mają własną kartę, na której od razu je odhaczysz.
+Neues von den anderen holen	Pobieranie nowości od innych
+Noch liegt keine Einrichtung von anderen vor. Dafür braucht das andere Handy mindestens Version 5.8 und muss einmal abgeglichen haben.	Nie ma jeszcze układu od innych. Drugi telefon potrzebuje co najmniej wersji 5.8 i musi się raz zsynchronizować.
+Noch {0} weitere	Jeszcze {0}
+Pinnwand und Aufgaben fallen auf	Tablica i zadania rzucają się w oczy
+Tippe an, was weg soll. Einträge bleiben erhalten.	Dotknij tego, co ma zniknąć. Wpisy zostają.
+Unter „Entfernen“ oder „Menüs anpassen“ übernimmst du mit einem Tipp, wie jemand aus der Familie Heute, Tagebuch und Orga eingerichtet hat.	W „Usuń” lub „Dostosuj menu” jednym dotknięciem przejmiesz układ stron Dziś, Dziennik i Orga od kogoś z rodziny.
+Von jemand anderem übernehmen	Przejmij od kogoś innego
+Von wem übernehmen?	Od kogo przejąć?
+Vorherige Einrichtung zurückholen	Przywróć poprzedni układ
+Zieh auf jeder Seite oben mit dem Finger nach unten. Dann ist sofort alles auf dem neuesten Stand.	Na każdej stronie przeciągnij palcem w dół od góry. Wtedy wszystko jest od razu aktualne.
+Hinweis bei ungewöhnlich viel Schlaf	Wskazówka przy wyjątkowo długim śnie
+Schläft ein Kind deutlich mehr als sonst, erklärt die App mögliche Gründe und wann ihr Hilfe holen solltet.	Gdy dziecko śpi wyraźnie więcej niż zwykle, aplikacja wyjaśnia możliwe przyczyny i kiedy szukać pomocy.
+Schläft mehr als sonst	Śpi więcej niż zwykle
+In den letzten 24 Stunden {0} mehr als an den Tagen davor.	W ostatnich 24 godzinach o {0} więcej niż w poprzednich dniach.
+Schon {0} am Stück. Ist dein Kind längst wach, trage es nach.	Już {0} bez przerwy. Jeśli dziecko dawno nie śpi, uzupełnij wpis.
+Tippe, um zu lesen, worauf du achten solltest.	Dotknij, aby przeczytać, na co zwrócić uwagę.
+Lässt sich kaum oder gar nicht wecken, ist schlaff, atmet schwer oder sehr schnell, hat blaue, graue oder sehr blasse Haut. Auch wenn es nach einem Sturz auf den Kopf ungewöhnlich müde ist.	Prawie lub wcale nie daje się obudzić, jest wiotkie, oddycha z trudem albo bardzo szybko, ma siną, szarą lub bardzo bladą skórę. Także gdy po upadku na głowę jest niezwykle zmęczone.
+Wirkt auch wach teilnahmslos oder auffällig ruhig, trinkt nicht, hat kaum nasse Windeln oder Fieber dazu.	Także po przebudzeniu jest apatyczne lub uderzająco spokojne, nie pije, ma bardzo mało mokrych pieluch albo do tego gorączkę.
+Lässt es sich gut wecken, ist danach wach und trinkt normal, ist ein Tag mit mehr Schlaf oft harmlos. Nach einer Impfung ist Müdigkeit für ein bis drei Tage bekannt. Auch ein Wachstumsschub, ein Infekt oder eine kurze Nacht davor können dahinterstecken. Miss Fieber und sieh öfter nach deinem Kind.	Jeśli łatwo je obudzić, potem jest rześkie i pije normalnie, dzień z większą ilością snu jest często niegroźny. Po szczepieniu znane jest zmęczenie przez jeden do trzech dni. Przyczyną może być też skok wzrostu, infekcja albo krótka noc wcześniej. Zmierz temperaturę i częściej zaglądaj do dziecka.
+Nur Richtwerte. Hast du ein ungutes Gefühl, hol dir Hilfe.	Tylko wartości orientacyjne. Jeśli coś cię niepokoi, poszukaj pomocy.
+Reaktionen nach Impfungen (gesundheit.gv.at)	Reakcje po szczepieniach (gesundheit.gv.at)
+Warnzeichen bei Kindern unter fünf (NHS)	Sygnały ostrzegawcze u dzieci do pięciu lat (NHS)
+Bei den Wachstumskurven siehst du in den ersten 18 Monaten Tage mit deutlich mehr Schlaf, die ein Schub gewesen sein könnten.	Przy siatkach centylowych przez pierwsze 18 miesięcy widzisz dni z wyraźnie dłuższym snem, które mogły być skokiem wzrostu.
+Bis zu {0} mehr Schlaf am Tag	Do {0} więcej snu dziennie
+Danach {0} cm mehr gemessen	Potem zmierzono o {0} cm więcej
+In den letzten 60 Tagen war nichts Auffälliges dabei.	W ostatnich 60 dniach nic się nie wyróżniało.
+Misst du die Größe vor und nach solchen Tagen, siehst du hier, ob dein Kind gewachsen ist.	Jeśli mierzysz wzrost przed takimi dniami i po nich, zobaczysz tutaj, czy dziecko urosło.
+Mögliche Wachstumsschübe	Możliwe skoki wzrostu
+Rückblick auf Tage, an denen dein Kind deutlich mehr schlief als davor. In einer kleinen Studie mit 23 Babys fiel das oft mit einem Wachstumsschub zusammen, aber nicht immer. Vorhersagen lässt er sich nicht. Tage mit eingetragener Krankheit oder Impfung zählen nicht mit.	Spojrzenie wstecz na dni, w których dziecko spało wyraźnie więcej niż wcześniej. W małym badaniu z udziałem 23 niemowląt często zbiegało się to ze skokiem wzrostu, ale nie zawsze. Nie da się go przewidzieć. Dni z wpisaną chorobą lub szczepieniem się nie liczą.
+Rückblick auf Wachstumsschübe	Skoki wzrostu z perspektywy czasu
+Zwergentakt sieht höchstens einmal am Tag nach und lädt eine neue Version erst, wenn du es antippst. GitHub sieht dabei wie bei jedem Aufruf die IP-Adresse, Einträge werden nicht übertragen.	Zwergentakt sprawdza najwyżej raz dziennie i pobiera nową wersję dopiero po dotknięciu. Jak przy każdym zapytaniu GitHub widzi adres IP, wpisy nie są przesyłane.
+Nach neuen Versionen sehen?	Sprawdzać nowe wersje?
+Tippe, um zu wählen, ob Zwergentakt selbst nach neuen Versionen sieht.	Dotknij, aby wybrać, czy Zwergentakt ma sam sprawdzać nowe wersje.
+Zwergentakt lädt das Update, schließt sich und öffnet sich danach wieder. Windows fragt dabei, ob Änderungen am Computer erlaubt sind. Eure Einträge bleiben erhalten.	Zwergentakt pobierze aktualizację, zamknie się i otworzy ponownie. Windows zapyta, czy zmiany na komputerze są dozwolone. Wasze wpisy pozostaną.
+Installieren	Zainstaluj
+Wähle einmal die Datei „{0}“ aus, mit der du Zwergentakt öffnest. Zwergentakt ersetzt sie durch die neue Version und lädt sich neu. Beim nächsten Update reicht ein Tipp. Eure Einträge bleiben erhalten.	Wybierz jeden raz plik „{0}”, którym otwierasz Zwergentakt. Zwergentakt zastąpi go nową wersją i załaduje się ponownie. Przy następnej aktualizacji wystarczy jedno dotknięcie. Wasze wpisy pozostaną.
+Datei auswählen	Wybierz plik
+Speichere die neue Datei im selben Ordner unter demselben Namen „{0}“ und ersetze die alte, sonst findet der Browser eure Einträge nicht. Erstelle vorher eine Sicherung.	Zapisz nowy plik w tym samym folderze pod tą samą nazwą „{0}” i zastąp stary, inaczej przeglądarka nie znajdzie waszych wpisów. Najpierw utwórz kopię zapasową.
+Herunterladen	Pobierz
+Das Update wird geladen …	Pobieranie aktualizacji …
+Das ist nicht die Datei, mit der Zwergentakt gerade offen ist.	To nie jest plik, z którego Zwergentakt jest teraz otwarty.
+Auf Wunsch sieht Zwergentakt am Computer einmal am Tag nach einer neuen Version und holt sie auf einen Tipp.	Na życzenie Zwergentakt na komputerze raz dziennie sprawdza, czy jest nowa wersja, i pobiera ją jednym dotknięciem.
+Hier geht nicht alles	Tutaj nie wszystko działa
+Tippe, um zu sehen, mit welchem Browser alle Funktionen gehen.	Dotknij, aby zobaczyć, w której przeglądarce działa wszystko.
+Browser für alle Funktionen	Przeglądarka do wszystkich funkcji
+In diesem Browser fehlen die gemeinsame Datei für die Familie und die automatische Sicherung in einen Ordner. Updates speicherst du von Hand.	W tej przeglądarce brakuje wspólnego pliku dla rodziny i automatycznej kopii zapasowej w folderze. Aktualizacje zapisujesz ręcznie.
+Brave kann das auch, wenn du es einmal einschaltest: Öffne {0} in einem neuen Tab, stelle „File System Access API“ auf „Enabled“ und starte Brave neu. Danach darf dich jede Webseite fragen, ob sie Dateien öffnen darf. Möchtest du das nicht, nimm Chrome oder Edge.	Brave też to potrafi, jeśli raz to włączysz: otwórz {0} w nowej karcie, ustaw „File System Access API” na „Enabled” i uruchom Brave ponownie. Potem każda strona może cię zapytać, czy może otwierać pliki. Jeśli tego nie chcesz, użyj Chrome lub Edge.
+Adresse kopieren	Kopiuj adres
+Für den vollen Funktionsumfang öffne Zwergentakt am Computer mit Chrome oder Edge. Brave geht auch, dort ist einmal eine Einstellung nötig. Jeder Browser hat seine eigenen Einträge: Nimm sie mit „Sicherung speichern“ und „Sicherung einlesen“ mit.	Aby mieć wszystkie funkcje, otwórz Zwergentakt na komputerze w Chrome lub Edge. Brave też działa, wymaga jednorazowego ustawienia. Każda przeglądarka ma własne wpisy: przenieś je przez „Zapisz kopię zapasową” i „Wczytaj kopię zapasową”.
+Welchen Browser brauche ich am Computer?	Jakiej przeglądarki potrzebuję na komputerze?
+Für den vollen Funktionsumfang nimm Chrome oder Edge. Brave geht auch, wenn du dort einmal die Adresse brave://flags/#file-system-access-api öffnest, „File System Access API“ auf „Enabled“ stellst und Brave neu startest. In Firefox und Safari startet die App ebenfalls, dort fehlen aber die gemeinsame Datei für die Familie und die automatische Sicherung in einen Ordner. Die Windows-App braucht keinen Browser.	Do wszystkich funkcji użyj Chrome lub Edge. Brave też działa, jeśli raz otworzysz w nim adres brave://flags/#file-system-access-api, ustawisz „File System Access API” na „Enabled” i uruchomisz Brave ponownie. Aplikacja otwiera się też w Firefoksie i Safari, ale brakuje tam wspólnego pliku dla rodziny i automatycznej kopii zapasowej w folderze. Aplikacja dla Windows nie potrzebuje przeglądarki.
+Unterwegs braucht das Nachsehen nur wenige Kilobyte. Eine neue Version lädt die App von selbst nur im WLAN, und zwar langsam, damit das Internet für alle frei bleibt. Installiert wird erst, wenn du es antippst. GitHub sieht dabei wie bei jedem Aufruf die IP-Adresse, Einträge werden nicht übertragen.	Poza domem sprawdzanie zużywa tylko kilka kilobajtów. Nową wersję aplikacja sama pobiera tylko przez Wi-Fi, i to powoli, aby internet był wolny dla wszystkich. Instalacja następuje dopiero po dotknięciu. Jak przy każdym zapytaniu GitHub widzi adres IP, wpisy nie są przesyłane.
+Die App lädt sie von selbst im WLAN. Tippe, um sie jetzt zu laden ({0} MB).	Aplikacja sama pobierze ją przez Wi-Fi. Dotknij, aby pobrać ją teraz ({0} MB).
+Version {0} jetzt laden ({1} MB)	Pobierz teraz wersję {0} ({1} MB)
+Mitschreiben geht hier gerade nicht. Die Aufnahme läuft trotzdem.	Zapisywanie tekstu teraz tu nie działa. Nagranie trwa mimo to.
+Für deine Sprache fehlt noch ein Paket. Android lädt es jetzt, beim nächsten Mal geht das Mitschreiben. Die Aufnahme läuft trotzdem.	Brakuje jeszcze pakietu dla twojego języka. Android właśnie go pobiera, następnym razem zapisywanie tekstu zadziała. Nagranie trwa mimo to.
+Diese Sprache kann das Handy nicht mitschreiben. Die Aufnahme läuft trotzdem.	Telefon nie potrafi zapisywać tekstu w tym języku. Nagranie trwa mimo to.
+Hier erscheint gleich der Text.	Tutaj zaraz pojawi się tekst.
+Der Text wird fertig …	Kończenie tekstu …
+Kein Text erkannt. Die Aufnahme ist gespeichert.	Nie rozpoznano tekstu. Nagranie jest zapisane.
+Text übernehmen?	Użyć tekstu?
+Lies ihn kurz durch, du kannst ihn noch ändern. Die Aufnahme wird in jedem Fall gespeichert.	Przeczytaj go szybko, możesz go jeszcze zmienić. Nagranie zostanie zapisane w każdym przypadku.
+Nur die Aufnahme	Tylko nagranie
+Auf dem Handy	Na telefonie
+Auch über das Internet	Także przez internet
+Aufnahmen mitschreiben	Zapisywanie nagrań jako tekst
+Das Umwandeln übernimmt die Spracherkennung von Handy oder Browser, meist die von Google. Sie kann deine Aufnahme dafür über das Internet an ihren Anbieter senden. Nimm andere nur auf, wenn alle zugestimmt haben.	Zamianą na tekst zajmuje się rozpoznawanie mowy telefonu lub przeglądarki, zwykle od Google. Może w tym celu wysłać nagranie przez internet do swojego dostawcy. Nagrywaj innych tylko wtedy, gdy wszyscy się zgodzili.
+Bei Sprachnotizen und Sprachnachrichten erscheint der Text schon beim Sprechen. Am Ende fragt die App, ob du ihn übernimmst.	Przy notatkach głosowych i wiadomościach głosowych tekst pojawia się już podczas mówienia. Na końcu aplikacja pyta, czy chcesz go użyć.
+„Auf dem Handy“ verschickt nichts.	„Na telefonie” niczego nie wysyła.
+Ab Android 13 kann der Text von Sprachnotizen und Sprachnachrichten schon beim Sprechen erscheinen. Einschalten kannst du das unter „Einstellungen“, „Bedienung und Sprache“.	Od Androida 13 tekst notatek głosowych i wiadomości głosowych może pojawiać się już podczas mówienia. Włączysz to w „Ustawienia”, „Obsługa i język”.
+An andere Familie senden	Wyślij do innej rodziny
+An andere Familien senden	Wysyłanie do innych rodzin
+Auf diesem Handy gibt es keine andere Familie, in die du schreiben darfst.	Na tym telefonie nie ma innej rodziny, w której możesz pisać.
+Das Blatt neben „Abspielen“ schreibt eine Aufnahme als Text auf.	Kartka obok „Odtwórz” zapisuje nagranie jako tekst.
+Als Text aufschreiben	Zapisz jako tekst
+Das hat gerade nicht geklappt. Fehlt noch das Sprachpaket, lädt Android es jetzt. Versuche es später noch einmal.	Teraz się nie udało. Jeśli brakuje jeszcze pakietu języka, Android właśnie go pobiera. Spróbuj później.
+Der kleine Pfeil neben Terminen und Nachrichten der Pinnwand schickt sie an eine andere Familie. Einen Termin übernimmt dort ein Tipp in den Kalender.	Mała strzałka obok terminów i wiadomości na tablicy wysyła je do innej rodziny. Tam jedno dotknięcie dodaje termin do kalendarza.
+Der kleine Pfeil schickt den Termin an eine andere Familie, etwa an Papa oder Oma. Dort übernimmt ihn ein Tipp in den Kalender.	Mała strzałka wysyła termin do innej rodziny, na przykład do taty lub babci. Tam jedno dotknięcie dodaje go do kalendarza.
+Der kleine Pfeil schickt die Nachricht an eine andere Familie, in der du auch bist.	Mała strzałka wysyła wiadomość do innej rodziny, do której też należysz.
+Es steht dann dort an der Familienpinnwand.	Pojawi się tam na tablicy rodzinnej.
+Für wen?	Dla kogo?
+Gesendet: {0}	Wysłano: {0}
+Hier stellst du ein, ob die App Aufnahmen gleich als Text mitschreibt.	Tu ustawiasz, czy aplikacja od razu zapisuje nagrania jako tekst.
+In Termine übernehmen	Dodaj do terminów
+Kein Text erkannt.	Nie rozpoznano tekstu.
+Mit einer anderen App senden	Wyślij inną aplikacją
+Nachricht senden	Wyślij wiadomość
+Notiz mitschicken	Dołącz notatkę
+Pinne eine kurze Nachricht an, getippt, gesprochen oder als Aufnahme. Der kleine Pfeil daneben schickt sie an eine andere Familie. Einkaufslisten, Aufgaben und Abstimmungen findest du im Reiter Orga.	Przypnij krótką wiadomość, napisaną, podyktowaną lub nagraną. Mała strzałka obok wysyła ją do innej rodziny. Listy zakupów, zadania i głosowania znajdziesz w zakładce Orga.
+Soll die App deine Aufnahmen auch als Text aufschreiben? Das kannst du jederzeit in den Einstellungen ändern.	Czy aplikacja ma też zapisywać twoje nagrania jako tekst? Możesz to w każdej chwili zmienić w ustawieniach.
+Steht im Kalender	Jest w kalendarzu
+Termin für {0} eingetragen	Dodano termin: {0}
+Termin senden	Wyślij termin
+Zum Schreiben keine Hand frei? Nimm bis zu 20 Sekunden auf, alle in der Familie können es abspielen. Auf Wunsch schreibt die App gleich mit.	Nie masz wolnej ręki do pisania? Nagraj do 20 sekund, każdy w rodzinie może to odtworzyć. Jeśli chcesz, aplikacja od razu zapisze tekst.

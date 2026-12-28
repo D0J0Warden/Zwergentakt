@@ -3253,3 +3253,125 @@ Wichtig: Notfall-Patch {0}	Importante: correção de emergência {0}
 {0} Eure Einträge sind unverändert. Tippe, um diesen Hinweis zu schließen.	{0} Os vossos registos não mudaram. Toca para fechar este aviso.
 {0}: Der Notfall-Patch {1} fehlt noch. Bitte dort aktualisieren.	{0}: ainda falta a correção de emergência {1}. Atualiza a app nesse telemóvel.
 Öffne Zwergentakt und tippe auf „Heute“ auf den roten Hinweis.	Abre o Zwergentakt e toca no aviso vermelho em “Hoje”.
+Bei schweren Fehlern lädt die App die Reparatur selbst und sichert vorher alle Einträge.	Em caso de erros graves, a app descarrega sozinha a correção e guarda primeiro uma cópia de todos os registos.
+Der runde Knopf unten in der Ecke gleicht auf jeder Seite sofort ab.	O botão redondo no canto inferior sincroniza logo em todas as páginas.
+Ehrlicher Abgleich	Sincronização honesta
+Knopf zum Abgleichen	Botão para sincronizar
+Nach jedem Update zeigt dieses Fenster einmal, was sich geändert hat. Später findest du es unter „Mehr“.	Depois de cada atualização, esta janela mostra uma vez o que mudou. Mais tarde encontras tudo em “Mais”.
+Neu in Zwergentakt	Novidades no Zwergentakt
+Version {0}	Versão {0}
+Was sich in den letzten Versionen geändert hat	O que mudou nas últimas versões
+„Abgeglichen“ steht nur noch da, wenn wirklich Internet da war. Die anderen Handys bestätigen, was angekommen ist.	“Sincronizado” só aparece se havia mesmo internet. Os outros telemóveis confirmam o que chegou.
+Platz für die Android-Leiste	Espaço para a barra do Android
+Hat dein Handy unten eine Leiste mit drei Tasten, richtet sich die App danach. So wird nichts verdeckt.	Se o teu telemóvel tiver em baixo uma barra com três botões, a aplicação adapta-se a ela. Assim nada fica tapado.
+Neues von den anderen ist da.	Há novidades dos outros.
+Nichts Neues von den anderen.	Nada de novo dos outros.
+Selbst abgleichen holt Neues sofort	Sincronizar manualmente traz logo as novidades
+Nach dem Herunterziehen wartet die App kurz auf den neuesten Stand und sagt, ob etwas Neues von den anderen dabei war.	Depois de puxares para baixo, a aplicação espera um momento pela versão mais recente e diz-te se havia algo de novo dos outros.
+Alles ist wieder wie vorher.	Está tudo de novo como antes.
+Auf „Heute“ und im Tagebuch stehen unter den Kacheln „Hinzufügen“ und „Entfernen“, in Orga oben ein Knopf.	Em «Hoje» e no diário, por baixo dos mosaicos estão «Adicionar» e «Remover»; em Orga há um botão em cima.
+Danach gilt deine Auswahl und nicht mehr die Empfehlung zum Alter.	Depois vale a tua escolha e já não a recomendação para a idade.
+Das Wichtigste zuerst: Zieh oben auf der Seite mit dem Finger nach unten und lass los. Dann holt die App sofort, was die anderen eingetragen haben. Das geht auf jeder Seite.	O mais importante primeiro: puxa a página para baixo com o dedo, a partir de cima, e larga. A app vai logo buscar o que os outros registaram. Funciona em todas as páginas.
+Der runde Knopf unten in der Ecke gleicht sofort ab.	O botão redondo em baixo no canto sincroniza de imediato.
+Einrichtung von {0}	Organização de {0}
+Gelesen	Lido
+Heute, Tagebuch und Orga sehen danach auf diesem Handy so aus wie bei {0}. Das gilt für alle Kinder auf diesem Handy. Einträge ändern sich nicht, und du kannst es wieder zurückholen.	Hoje, Diário e Orga ficam depois neste telemóvel como em {0}. Vale para todas as crianças neste telemóvel. Os registos não mudam e podes voltar atrás.
+Hier holst du Kacheln auf die Seite oder nimmst sie wieder weg.	Aqui pões mosaicos na página ou voltas a tirá-los.
+Hinzufügen und entfernen	Adicionar e remover
+Kacheln direkt auf der Seite ändern	Mudar mosaicos diretamente na página
+Kacheln von anderen übernehmen	Usar os mosaicos de outros
+Neue Nachrichten stehen auf „Heute“ als Notizzettel. Deine Aufgaben haben eine eigene Karte, dort hakst du sie direkt ab.	As mensagens novas aparecem em «Hoje» como um bilhete. As tuas tarefas têm um cartão próprio, onde as marcas logo como feitas.
+Neues von den anderen holen	Ir buscar novidades dos outros
+Noch liegt keine Einrichtung von anderen vor. Dafür braucht das andere Handy mindestens Version 5.8 und muss einmal abgeglichen haben.	Ainda não há nenhuma organização de outros. O outro telemóvel precisa pelo menos da versão 5.8 e de ter sincronizado uma vez.
+Noch {0} weitere	Mais {0}
+Pinnwand und Aufgaben fallen auf	Quadro e tarefas dão nas vistas
+Tippe an, was weg soll. Einträge bleiben erhalten.	Toca no que deve sair. Os registos ficam guardados.
+Unter „Entfernen“ oder „Menüs anpassen“ übernimmst du mit einem Tipp, wie jemand aus der Familie Heute, Tagebuch und Orga eingerichtet hat.	Em «Remover» ou «Personalizar menus» adotas com um toque a forma como alguém da família organizou Hoje, Diário e Orga.
+Von jemand anderem übernehmen	Usar a de outra pessoa
+Von wem übernehmen?	De quem queres usar?
+Vorherige Einrichtung zurückholen	Repor a organização anterior
+Zieh auf jeder Seite oben mit dem Finger nach unten. Dann ist sofort alles auf dem neuesten Stand.	Em qualquer página, puxa para baixo com o dedo a partir de cima. Assim fica logo tudo atualizado.
+Hinweis bei ungewöhnlich viel Schlaf	Aviso em caso de sono invulgarmente longo
+Schläft ein Kind deutlich mehr als sonst, erklärt die App mögliche Gründe und wann ihr Hilfe holen solltet.	Se uma criança dorme bastante mais do que o habitual, a app explica possíveis razões e quando procurar ajuda.
+Schläft mehr als sonst	Dorme mais do que o habitual
+In den letzten 24 Stunden {0} mehr als an den Tagen davor.	Nas últimas 24 horas, mais {0} do que nos dias anteriores.
+Schon {0} am Stück. Ist dein Kind längst wach, trage es nach.	Já {0} seguidas. Se já está acordada há muito, regista isso.
+Tippe, um zu lesen, worauf du achten solltest.	Toca para ler a que deves prestar atenção.
+Lässt sich kaum oder gar nicht wecken, ist schlaff, atmet schwer oder sehr schnell, hat blaue, graue oder sehr blasse Haut. Auch wenn es nach einem Sturz auf den Kopf ungewöhnlich müde ist.	Mal se consegue acordar ou não acorda, está mole, respira com dificuldade ou muito depressa, tem a pele azul, cinzenta ou muito pálida. Também se depois de uma queda sobre a cabeça estiver invulgarmente cansada.
+Wirkt auch wach teilnahmslos oder auffällig ruhig, trinkt nicht, hat kaum nasse Windeln oder Fieber dazu.	Mesmo acordada parece apática ou estranhamente calma, não bebe, quase não tem fraldas molhadas ou tem também febre.
+Lässt es sich gut wecken, ist danach wach und trinkt normal, ist ein Tag mit mehr Schlaf oft harmlos. Nach einer Impfung ist Müdigkeit für ein bis drei Tage bekannt. Auch ein Wachstumsschub, ein Infekt oder eine kurze Nacht davor können dahinterstecken. Miss Fieber und sieh öfter nach deinem Kind.	Se acorda bem, depois está desperta e bebe normalmente, um dia com mais sono é muitas vezes inofensivo. Depois de uma vacina é conhecido o cansaço durante um a três dias. Também pode dever-se a um salto de crescimento, uma infeção ou uma noite curta. Mede a febre e vai ver a criança mais vezes.
+Nur Richtwerte. Hast du ein ungutes Gefühl, hol dir Hilfe.	Apenas valores de referência. Se tiveres um mau pressentimento, procura ajuda.
+Reaktionen nach Impfungen (gesundheit.gv.at)	Reações após as vacinas (gesundheit.gv.at)
+Warnzeichen bei Kindern unter fünf (NHS)	Sinais de alerta em crianças com menos de cinco anos (NHS)
+Bei den Wachstumskurven siehst du in den ersten 18 Monaten Tage mit deutlich mehr Schlaf, die ein Schub gewesen sein könnten.	Nas curvas de crescimento vês, nos primeiros 18 meses, os dias com bastante mais sono que podem ter sido um salto de crescimento.
+Bis zu {0} mehr Schlaf am Tag	Até mais {0} de sono por dia
+Danach {0} cm mehr gemessen	Depois, mais {0} cm medidos
+In den letzten 60 Tagen war nichts Auffälliges dabei.	Nos últimos 60 dias não houve nada fora do comum.
+Misst du die Größe vor und nach solchen Tagen, siehst du hier, ob dein Kind gewachsen ist.	Se medires a altura antes e depois desses dias, vês aqui se a criança cresceu.
+Mögliche Wachstumsschübe	Possíveis saltos de crescimento
+Rückblick auf Tage, an denen dein Kind deutlich mehr schlief als davor. In einer kleinen Studie mit 23 Babys fiel das oft mit einem Wachstumsschub zusammen, aber nicht immer. Vorhersagen lässt er sich nicht. Tage mit eingetragener Krankheit oder Impfung zählen nicht mit.	Um olhar para os dias em que a criança dormiu bastante mais do que antes. Num pequeno estudo com 23 bebés, isso coincidiu muitas vezes com um salto de crescimento, mas nem sempre. Não é possível prevê-lo. Os dias com doença ou vacina registada não contam.
+Rückblick auf Wachstumsschübe	Um olhar para os saltos de crescimento
+Zwergentakt sieht höchstens einmal am Tag nach und lädt eine neue Version erst, wenn du es antippst. GitHub sieht dabei wie bei jedem Aufruf die IP-Adresse, Einträge werden nicht übertragen.	O Zwergentakt verifica no máximo uma vez por dia e só descarrega uma nova versão quando tocas nela. Como em qualquer pedido, o GitHub vê o endereço IP, os registos não são transmitidos.
+Nach neuen Versionen sehen?	Procurar novas versões?
+Tippe, um zu wählen, ob Zwergentakt selbst nach neuen Versionen sieht.	Toca para escolher se o Zwergentakt procura novas versões por si.
+Zwergentakt lädt das Update, schließt sich und öffnet sich danach wieder. Windows fragt dabei, ob Änderungen am Computer erlaubt sind. Eure Einträge bleiben erhalten.	O Zwergentakt descarrega a atualização, fecha e volta a abrir. O Windows pergunta se são permitidas alterações no computador. Os vossos registos mantêm-se.
+Installieren	Instalar
+Wähle einmal die Datei „{0}“ aus, mit der du Zwergentakt öffnest. Zwergentakt ersetzt sie durch die neue Version und lädt sich neu. Beim nächsten Update reicht ein Tipp. Eure Einträge bleiben erhalten.	Escolhe uma única vez o ficheiro «{0}» com que abres o Zwergentakt. O Zwergentakt substitui-o pela nova versão e recarrega. Na próxima atualização basta um toque. Os vossos registos mantêm-se.
+Datei auswählen	Escolher ficheiro
+Speichere die neue Datei im selben Ordner unter demselben Namen „{0}“ und ersetze die alte, sonst findet der Browser eure Einträge nicht. Erstelle vorher eine Sicherung.	Guarda o novo ficheiro na mesma pasta com o mesmo nome «{0}» e substitui o antigo, senão o navegador não encontra os vossos registos. Cria primeiro uma cópia de segurança.
+Herunterladen	Descarregar
+Das Update wird geladen …	A descarregar a atualização …
+Das ist nicht die Datei, mit der Zwergentakt gerade offen ist.	Este não é o ficheiro com que o Zwergentakt está aberto neste momento.
+Auf Wunsch sieht Zwergentakt am Computer einmal am Tag nach einer neuen Version und holt sie auf einen Tipp.	Se quiseres, no computador o Zwergentakt procura uma nova versão uma vez por dia e obtém-na com um toque.
+Hier geht nicht alles	Aqui nem tudo funciona
+Tippe, um zu sehen, mit welchem Browser alle Funktionen gehen.	Toca para ver em que navegador funciona tudo.
+Browser für alle Funktionen	Navegador para todas as funções
+In diesem Browser fehlen die gemeinsame Datei für die Familie und die automatische Sicherung in einen Ordner. Updates speicherst du von Hand.	Neste navegador faltam o ficheiro partilhado para a família e a cópia de segurança automática numa pasta. As atualizações guardas à mão.
+Brave kann das auch, wenn du es einmal einschaltest: Öffne {0} in einem neuen Tab, stelle „File System Access API“ auf „Enabled“ und starte Brave neu. Danach darf dich jede Webseite fragen, ob sie Dateien öffnen darf. Möchtest du das nicht, nimm Chrome oder Edge.	O Brave também consegue se o ativares uma vez: abre {0} num novo separador, põe «File System Access API» em «Enabled» e reinicia o Brave. Depois, qualquer site pode perguntar-te se pode abrir ficheiros. Se não quiseres isso, usa o Chrome ou o Edge.
+Adresse kopieren	Copiar endereço
+Für den vollen Funktionsumfang öffne Zwergentakt am Computer mit Chrome oder Edge. Brave geht auch, dort ist einmal eine Einstellung nötig. Jeder Browser hat seine eigenen Einträge: Nimm sie mit „Sicherung speichern“ und „Sicherung einlesen“ mit.	Para teres todas as funções, abre o Zwergentakt no computador com o Chrome ou o Edge. O Brave também serve, com uma definição que se muda uma vez. Cada navegador tem os seus próprios registos: leva-os contigo com «Guardar cópia de segurança» e «Importar cópia de segurança».
+Welchen Browser brauche ich am Computer?	De que navegador preciso no computador?
+Für den vollen Funktionsumfang nimm Chrome oder Edge. Brave geht auch, wenn du dort einmal die Adresse brave://flags/#file-system-access-api öffnest, „File System Access API“ auf „Enabled“ stellst und Brave neu startest. In Firefox und Safari startet die App ebenfalls, dort fehlen aber die gemeinsame Datei für die Familie und die automatische Sicherung in einen Ordner. Die Windows-App braucht keinen Browser.	Para teres todas as funções, usa o Chrome ou o Edge. O Brave também serve se lá abrires uma vez o endereço brave://flags/#file-system-access-api, puseres «File System Access API» em «Enabled» e reiniciares o Brave. A app também abre no Firefox e no Safari, mas aí faltam o ficheiro partilhado para a família e a cópia de segurança automática numa pasta. A app para Windows não precisa de navegador.
+Unterwegs braucht das Nachsehen nur wenige Kilobyte. Eine neue Version lädt die App von selbst nur im WLAN, und zwar langsam, damit das Internet für alle frei bleibt. Installiert wird erst, wenn du es antippst. GitHub sieht dabei wie bei jedem Aufruf die IP-Adresse, Einträge werden nicht übertragen.	Fora de casa, a verificação gasta apenas alguns kilobytes. A app só descarrega uma nova versão sozinha por Wi-Fi, e devagar, para a internet ficar livre para todos. Nada é instalado até tocares. Como em qualquer pedido, o GitHub vê o endereço IP, os registos não são transmitidos.
+Die App lädt sie von selbst im WLAN. Tippe, um sie jetzt zu laden ({0} MB).	A app descarrega-a sozinha por Wi-Fi. Toca para a descarregar agora ({0} MB).
+Version {0} jetzt laden ({1} MB)	Descarregar agora a versão {0} ({1} MB)
+Mitschreiben geht hier gerade nicht. Die Aufnahme läuft trotzdem.	De momento não é possível transcrever aqui. A gravação continua na mesma.
+Für deine Sprache fehlt noch ein Paket. Android lädt es jetzt, beim nächsten Mal geht das Mitschreiben. Die Aufnahme läuft trotzdem.	Ainda falta um pacote para a tua língua. O Android está a descarregá-lo e da próxima vez a transcrição já funciona. A gravação continua na mesma.
+Diese Sprache kann das Handy nicht mitschreiben. Die Aufnahme läuft trotzdem.	O telemóvel não consegue transcrever esta língua. A gravação continua na mesma.
+Hier erscheint gleich der Text.	O texto aparece aqui dentro de momentos.
+Der Text wird fertig …	A terminar o texto …
+Kein Text erkannt. Die Aufnahme ist gespeichert.	Nenhum texto reconhecido. A gravação está guardada.
+Text übernehmen?	Usar o texto?
+Lies ihn kurz durch, du kannst ihn noch ändern. Die Aufnahme wird in jedem Fall gespeichert.	Lê-o rapidamente, ainda o podes alterar. A gravação é guardada em qualquer caso.
+Nur die Aufnahme	Só a gravação
+Auf dem Handy	No telemóvel
+Auch über das Internet	Também pela internet
+Aufnahmen mitschreiben	Transcrever gravações
+Das Umwandeln übernimmt die Spracherkennung von Handy oder Browser, meist die von Google. Sie kann deine Aufnahme dafür über das Internet an ihren Anbieter senden. Nimm andere nur auf, wenn alle zugestimmt haben.	A conversão é feita pelo reconhecimento de voz do telemóvel ou do navegador, normalmente o da Google. Para isso, pode enviar a tua gravação pela internet ao seu fornecedor. Grava outras pessoas só se todas concordarem.
+Bei Sprachnotizen und Sprachnachrichten erscheint der Text schon beim Sprechen. Am Ende fragt die App, ob du ihn übernimmst.	Nas notas de voz e nas mensagens de voz, o texto aparece enquanto falas. No fim, a app pergunta se o queres usar.
+„Auf dem Handy“ verschickt nichts.	«No telemóvel» não envia nada.
+Ab Android 13 kann der Text von Sprachnotizen und Sprachnachrichten schon beim Sprechen erscheinen. Einschalten kannst du das unter „Einstellungen“, „Bedienung und Sprache“.	A partir do Android 13, o texto das notas de voz e das mensagens de voz pode aparecer enquanto falas. Ativas isto em «Definições», «Utilização e idioma».
+An andere Familie senden	Enviar a outra família
+An andere Familien senden	Enviar a outras famílias
+Auf diesem Handy gibt es keine andere Familie, in die du schreiben darfst.	Neste telemóvel não há outra família em que possas escrever.
+Das Blatt neben „Abspielen“ schreibt eine Aufnahme als Text auf.	A folha ao lado de «Reproduzir» passa uma gravação a texto.
+Als Text aufschreiben	Passar a texto
+Das hat gerade nicht geklappt. Fehlt noch das Sprachpaket, lädt Android es jetzt. Versuche es später noch einmal.	Não funcionou agora. Se ainda falta o pacote de idioma, o Android está a descarregá-lo. Tenta de novo mais tarde.
+Der kleine Pfeil neben Terminen und Nachrichten der Pinnwand schickt sie an eine andere Familie. Einen Termin übernimmt dort ein Tipp in den Kalender.	A pequena seta ao lado dos compromissos e das mensagens do quadro envia-os a outra família. Lá, um toque adiciona o compromisso ao calendário.
+Der kleine Pfeil schickt den Termin an eine andere Familie, etwa an Papa oder Oma. Dort übernimmt ihn ein Tipp in den Kalender.	A pequena seta envia o compromisso a outra família, por exemplo ao pai ou à avó. Lá, um toque adiciona-o ao calendário.
+Der kleine Pfeil schickt die Nachricht an eine andere Familie, in der du auch bist.	A pequena seta envia a mensagem a outra família de que também fazes parte.
+Es steht dann dort an der Familienpinnwand.	Fica depois lá no quadro da família.
+Für wen?	Para quem?
+Gesendet: {0}	Enviado: {0}
+Hier stellst du ein, ob die App Aufnahmen gleich als Text mitschreibt.	Aqui escolhes se a app transcreve logo as gravações.
+In Termine übernehmen	Adicionar aos compromissos
+Kein Text erkannt.	Nenhum texto reconhecido.
+Mit einer anderen App senden	Enviar com outra app
+Nachricht senden	Enviar mensagem
+Notiz mitschicken	Incluir a nota
+Pinne eine kurze Nachricht an, getippt, gesprochen oder als Aufnahme. Der kleine Pfeil daneben schickt sie an eine andere Familie. Einkaufslisten, Aufgaben und Abstimmungen findest du im Reiter Orga.	Afixa uma mensagem curta, escrita, ditada ou gravada. A pequena seta ao lado envia-a a outra família. As listas de compras, as tarefas e as votações estão no separador Orga.
+Soll die App deine Aufnahmen auch als Text aufschreiben? Das kannst du jederzeit in den Einstellungen ändern.	Queres que a app passe também as tuas gravações a texto? Podes mudar isto a qualquer momento nas definições.
+Steht im Kalender	Está no calendário
+Termin für {0} eingetragen	Compromisso adicionado para {0}
+Termin senden	Enviar compromisso
+Zum Schreiben keine Hand frei? Nimm bis zu 20 Sekunden auf, alle in der Familie können es abspielen. Auf Wunsch schreibt die App gleich mit.	Sem mãos livres para escrever? Grava até 20 segundos, todos na família podem ouvir. Se quiseres, a app transcreve logo.

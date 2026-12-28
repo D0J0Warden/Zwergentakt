@@ -130,6 +130,7 @@ final class CarePage {
                 a.store.sex = i + 1;
                 a.changed();
             }), Ui.full(a, 8));
+            spurts(page);
             return;
         }
         List<double[]> own = new ArrayList<>();
@@ -155,6 +156,44 @@ final class CarePage {
             page.addView(row, Ui.full(a, i == events.size() - 1 ? 14 : 6));
         }
         page.addView(Ui.button(a, T.t("Quelle: WHO Child Growth Standards"), false, v -> more.browse(Growth.URL)), Ui.full(a, 14));
+        spurts(page);
+    }
+
+    /** Rückblick auf mögliche Wachstumsschübe. Vorhersagen lassen sie sich nicht. */
+    private void spurts(LinearLayout page) {
+        Store store = a.store;
+        if (!Edition.medical || store.months() >= Growth.SPURTS || !store.tracks(Track.SLEEP)) return;
+        page.addView(Ui.title(a, T.t("Mögliche Wachstumsschübe")));
+        page.addView(Ui.text(a, T.t("Rückblick auf Tage, an denen dein Kind deutlich mehr schlief als davor. In einer kleinen Studie mit 23 Babys fiel das oft mit einem Wachstumsschub zusammen, aber nicht immer. Vorhersagen lässt er sich nicht. Tage mit eingetragener Krankheit oder Impfung zählen nicht mit."), 14, Ui.DIM));
+        List<long[]> except = new ArrayList<>(store.settings.sick);
+        for (Thing t : Life.of(store.things, Thing.SHOT)) {
+            long day = SleepMath.at(LocalDate.ofEpochDay(t.at), 0, a.zone);
+            except.add(new long[] {day, day + 3 * SleepMath.DAY});
+        }
+        List<long[]> peaks = Insights.peaks(store.sleeps, except, System.currentTimeMillis());
+        if (peaks.isEmpty()) page.addView(Ui.text(a, T.t("In den letzten 60 Tagen war nichts Auffälliges dabei."), 16, Ui.TEXT), Ui.full(a, 10));
+        for (long[] p : peaks) {
+            LinearLayout box = Ui.column(a);
+            box.setPadding(Ui.dp(a, 16), Ui.dp(a, 13), Ui.dp(a, 16), Ui.dp(a, 13));
+            box.setBackground(Ui.box(a, Ui.SURFACE, Ui.ROUND));
+            box.addView(Ui.text(a, T.t("{0} bis {1}", date(p[0]).format(DATE), date(p[1]).format(DATE)), 16, Ui.TEXT));
+            String grown = grown(p);
+            box.addView(Ui.text(a, T.t("Bis zu {0} mehr Schlaf am Tag", Ui.span(p[2])) + (grown.isEmpty() ? "" : "\n" + grown), 14, Ui.DIM));
+            page.addView(box, Ui.full(a, 8));
+        }
+        if (!peaks.isEmpty()) page.addView(Ui.text(a, T.t("Misst du die Größe vor und nach solchen Tagen, siehst du hier, ob dein Kind gewachsen ist."), 14, Ui.DIM), Ui.full(a, 8));
+        page.addView(Ui.button(a, T.t("Quelle: {0}", "Lampl, Johnson 2011"), false, v -> a.browse(Growth.SPURT)), Ui.full(a, 12));
+    }
+
+    /** Was zwischen der letzten Messung davor und der ersten danach dazukam, leer ohne Messungen in der Nähe. */
+    private String grown(long[] peak) {
+        Event before = null, after = null;
+        for (Event e : a.store.events) {
+            if (e.type != Event.HEIGHT) continue;
+            if (e.at <= peak[0] + SleepMath.DAY && e.at > peak[0] - 21 * SleepMath.DAY && (before == null || e.at > before.at)) before = e;
+            if (e.at >= peak[1] && e.at < peak[1] + 21 * SleepMath.DAY && (after == null || e.at < after.at)) after = e;
+        }
+        return before == null || after == null || after.value <= before.value ? "" : T.t("Danach {0} cm mehr gemessen", Event.number(Math.round((after.value - before.value) * 10) / 10.0));
     }
 
     private LocalDate date(long t) {

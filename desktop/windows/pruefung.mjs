@@ -77,6 +77,16 @@ if (uri) {
   const back = await p.evaluate(async u => new TextDecoder().decode(new Uint8Array(await host.read(u))), uri);
   check(back === 'Hallo', 'Datei ist nach einem Neustart ohne Nachfrage lesbar');
 }
+// Updates: lädt das MSI des neuesten Releases wirklich, nimmt aber keine falsche Prüfsumme und nichts Älteres an.
+const update = await p.evaluate(async () => {
+  const r = await (await fetch('https://api.github.com/repos/D0J0Warden/Zwergentakt/releases/latest')).json(), msi = r.assets?.find(x => x.name.endsWith('.msi'));
+  if (!msi) return null;
+  const call = (name, version, sum) => window.__TAURI__.core.invoke(name, {version, sum}).then(() => 'ok', e => String(e));
+  const version = r.tag_name.slice(1), sum = msi.digest.slice(7);
+  return [await call('load_update', version, '0'.repeat(64)), await call('load_update', version, sum), await call('install_update', '1.0', sum), await call('load_update', '../5', sum)];
+});
+if (!update) console.log('GitHub antwortet nicht, Updates nicht geprüft');
+else check(update.join('|') === 'Prüfsumme stimmt nicht|ok|nicht neuer|unbekannte Version', 'Updates laden und prüfen: ' + update.join('|'));
 const read = await p.evaluate(async () => (await host.ocr(null, new Int8Array(200 * 60).fill(-1), 200, 60, 11)).length);
 check(read >= 0, 'Texterkennung startet');
 await stop();

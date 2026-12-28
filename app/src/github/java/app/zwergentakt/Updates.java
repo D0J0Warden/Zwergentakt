@@ -30,6 +30,7 @@ import org.json.JSONObject;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
+import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -41,21 +42,26 @@ import java.security.MessageDigest;
 import java.util.Arrays;
 
 /**
- * Nur in der Fassung von GitHub: sieht einmal am Tag nach einer neuen Version, lädt sie im WLAN und installiert sie auf einen Tipp.
+ * Nur in der Fassung von GitHub: sieht einmal am Tag nach einer neuen Version, auch im Mobilfunk. Von selbst lädt sie nur im WLAN, installiert wird auf einen Tipp.
  * Android nimmt ein Update nur an, wenn es mit demselben Schlüssel signiert ist wie die installierte App.
  */
 public class Updates extends JobService {
+    /** Hängt an jedem Release, siehe release.sh. Anders als die Schnittstelle von GitHub hat sie keine Grenze je Internetadresse, und im Mobilfunk teilen sich viele Handys eine. */
+    private static final String STAND = "https://github.com/D0J0Warden/Zwergentakt/releases/latest/download/stand.json";
+    /** Nur für Releases, an denen stand.json noch fehlt. */
     private static final String LATEST = "https://api.github.com/repos/D0J0Warden/Zwergentakt/releases/latest";
     static final String FROM = "https://github.com/D0J0Warden/Zwergentakt/releases/download/";
     /** Nummern gelten für die ganze App, siehe SyncJob und Sources. */
-    private static final int JOB = 7;
-    private static final String ABOUT = "Zwergentakt lädt eine neue Version nur im WLAN und installiert sie erst, wenn du es antippst. GitHub sieht dabei wie bei jedem Aufruf die IP-Adresse, Einträge werden nicht übertragen.";
+    private static final int JOB = 7, LOAD = 10;
+    private static final String ABOUT = "Unterwegs braucht das Nachsehen nur wenige Kilobyte. Eine neue Version lädt die App von selbst nur im WLAN, und zwar langsam, damit das Internet für alle frei bleibt. Installiert wird erst, wenn du es antippst. GitHub sieht dabei wie bei jedem Aufruf die IP-Adresse, Einträge werden nicht übertragen.";
     private static final int LIMIT = 100_000_000;
+    /** Höchstens so viele Bytes in der Sekunde. Eine Version ist damit in etwa 12 Sekunden da. */
+    private static final int SPEED = 500_000;
     private static final Handler MAIN = new Handler(Looper.getMainLooper());
     private static boolean running;
 
     /** Ergebnis einer Prüfung. */
-    private static final int NONE = 0, READY = 1, FAILED = 2;
+    private static final int NONE = 0, READY = 1, FAILED = 2, WAITS = 3;
 
     interface Result {
         void done(int result);
@@ -93,10 +99,24 @@ public class Updates extends JobService {
     static void plan(Context c) {
         JobScheduler s = c.getSystemService(JobScheduler.class);
         Rescue.plan(c);
-        if (!on(c)) s.cancel(JOB);
-        else if (s.getPendingJob(JOB) == null) {
-            s.schedule(new JobInfo.Builder(JOB, new ComponentName(c, Updates.class)).setPeriodic(SleepMath.DAY).setRequiredNetworkType(JobInfo.NETWORK_TYPE_UNMETERED).setPersisted(true).build());
+        JobInfo old = s.getPendingJob(JOB);
+        if (!on(c)) {
+            s.cancel(JOB);
+            s.cancel(LOAD);
+        } else if (old == null || old.getNetworkType() != JobInfo.NETWORK_TYPE_NOT_ROAMING) {
+            // Bis 5.7 sah die App nur im WLAN nach.
+            s.schedule(new JobInfo.Builder(JOB, new ComponentName(c, Updates.class)).setPeriodic(SleepMath.DAY).setRequiredNetworkType(JobInfo.NETWORK_TYPE_NOT_ROAMING).setPersisted(true).build());
         }
+    }
+
+    /** Eine neuere Version, die noch nicht geladen ist, sonst leer. */
+    private static String waiting(Context c) {
+        String v = prefs(c).getString("news", "");
+        return !v.isEmpty() && !ready(c) && Version.compare(v, name(c)) > 0 ? v : "";
+    }
+
+    private static String megabytes(Context c) {
+        return String.valueOf(Math.max(1, Math.round(prefs(c).getLong("size", 0) / 1e6)));
     }
 
     private static File file(Context c) {
@@ -141,6 +161,7 @@ public class Updates extends JobService {
 
     static void card(MainActivity a) {
         if (ready(a)) a.card(T.t("Zwergentakt {0} ist da", prefs(a).getString("version", "")), T.t("Tippe, um das Update zu installieren. Eure Einträge bleiben erhalten."), () -> install(a));
+        else if (!waiting(a).isEmpty()) a.card(T.t("Zwergentakt {0} ist da", waiting(a)), T.t("Die App lädt sie von selbst im WLAN. Tippe, um sie jetzt zu laden ({0} MB).", megabytes(a)), () -> fetch(a));
         else if (!prefs(a).getBoolean("asked", false)) a.card(T.t("Updates automatisch laden?"), T.t("Tippe, um zu wählen, ob Zwergentakt neue Versionen selbst von GitHub holt."), () -> offer(a));
     }
 
@@ -150,11 +171,12 @@ public class Updates extends JobService {
         box.addView(Ui.choice(a, new String[] {T.t("Täglich nachsehen"), T.t("Aus")}, on(a) ? 0 : 1, i -> turn(a, i == 0)), Ui.full(a, 6));
         box.addView(Ui.text(a, T.t(ABOUT), 14, Ui.DIM), Ui.full(a, 6));
         if (ready(a)) box.addView(Ui.button(a, T.t("Version {0} installieren", prefs(a).getString("version", "")), true, v -> install(a)), Ui.full(a, 8));
+        else if (!waiting(a).isEmpty()) box.addView(Ui.button(a, T.t("Version {0} jetzt laden ({1} MB)", waiting(a), megabytes(a)), true, v -> fetch(a)), Ui.full(a, 8));
         else box.addView(Ui.button(a, T.t("Jetzt nach Updates sehen"), false, v -> {
             a.toast(T.t("Sieht bei GitHub nach …"));
-            check(a, result -> {
+            check(a, false, result -> {
                 if (a.isFinishing()) return;
-                a.toast(result == READY ? T.t("Eine neue Version ist geladen.") : result == NONE ? T.t("Du hast schon die neueste Version.") : T.t("Das hat nicht geklappt. Versuche es später noch einmal."));
+                a.toast(result == READY ? T.t("Eine neue Version ist geladen.") : result == WAITS ? T.t("Zwergentakt {0} ist da", waiting(a)) : result == NONE ? T.t("Du hast schon die neueste Version.") : T.t("Das hat nicht geklappt. Versuche es später noch einmal."));
                 a.render();
             });
         }), Ui.full(a, 8));
@@ -162,14 +184,26 @@ public class Updates extends JobService {
 
     // ---------------------------------------------------------------- Laden
 
-    private static void check(Context context, Result end) {
+    /** Auf einen Tipp, auch im Mobilfunk. */
+    private static void fetch(MainActivity a) {
+        a.toast(T.t("Das Update wird geladen …"));
+        check(a, true, result -> {
+            if (a.isFinishing()) return;
+            if (result == READY) install(a);
+            else if (result == FAILED) a.toast(T.t("Das hat nicht geklappt. Versuche es später noch einmal."));
+            a.render();
+        });
+    }
+
+    /** Ohne always lädt sie im Mobilfunk nichts, sondern wartet auf das nächste WLAN. */
+    private static void check(Context context, boolean always, Result end) {
         if (running) return;
         running = true;
         Context c = context.getApplicationContext();
         new Thread(() -> {
             int result;
             try {
-                result = ready(c) && !newer(c) ? READY : fetch(c);
+                result = look(c, always);
             } catch (IOException | JSONException | RuntimeException e) {
                 result = ready(c) ? READY : FAILED;
             }
@@ -181,33 +215,50 @@ public class Updates extends JobService {
         }).start();
     }
 
-    private static JSONObject latest() throws IOException, JSONException {
+    private static JSONObject read(String url) throws IOException, JSONException {
         ByteArrayOutputStream out = new ByteArrayOutputStream();
-        load(LATEST, out, 2_000_000);
+        load(url, out, 2_000_000);
         return new JSONObject(out.toString("UTF-8"));
     }
 
-    /** Auf GitHub liegt schon wieder etwas Neueres als das Geladene. */
-    private static boolean newer(Context c) throws IOException, JSONException {
-        return !Version.of(latest().getString("tag_name")).equals(prefs(c).getString("version", ""));
+    /** Neueste Version mit Größe und Prüfsumme ihrer APK, null solange keine APK daran hängt. */
+    private static JSONObject latest() throws IOException, JSONException {
+        try {
+            return read(STAND);
+        } catch (FileNotFoundException e) {
+            JSONObject release = read(LATEST);
+            String version = Version.of(release.getString("tag_name"));
+            JSONArray assets = release.getJSONArray("assets");
+            for (int i = 0; i < assets.length(); i++) {
+                JSONObject x = assets.getJSONObject(i);
+                String digest = x.optString("digest");
+                if (x.getString("name").equals("Zwergentakt-" + version + ".apk") && digest.startsWith("sha256:")) {
+                    return new JSONObject().put("version", version).put("size", x.getLong("size")).put("sha256", digest.substring(7));
+                }
+            }
+            return null;
+        }
     }
 
-    private static int fetch(Context c) throws IOException, JSONException {
-        JSONObject release = latest();
-        String version = Version.of(release.getString("tag_name"));
+    private static int look(Context c, boolean always) throws IOException, JSONException {
+        JSONObject o = latest();
+        if (o == null) return NONE;
+        String version = Version.of(o.getString("version")), sum = o.getString("sha256");
+        if (!sum.matches("[0-9a-f]{64}")) throw new IOException("Prüfsumme fehlt");
         if (Version.compare(version, name(c)) <= 0) return NONE;
-        JSONArray assets = release.getJSONArray("assets");
-        for (int i = 0; i < assets.length(); i++) {
-            JSONObject x = assets.getJSONObject(i);
-            String url = x.getString("browser_download_url");
-            if (!url.startsWith(FROM) || !url.endsWith(".apk")) continue;
-            String digest = x.optString("digest");
-            int code = fetch(c, url, digest.startsWith("sha256:") ? digest.substring(7) : "", file(c));
-            prefs(c).edit().putInt("code", code).putString("version", version).apply();
-            return READY;
+        if (ready(c) && version.equals(prefs(c).getString("version", ""))) return READY;
+        prefs(c).edit().putString("news", version).putLong("size", o.getLong("size")).apply();
+        if (!always && MobileForm.metered(c)) {
+            if (on(c)) c.getSystemService(JobScheduler.class).schedule(new JobInfo.Builder(LOAD, new ComponentName(c, Updates.class)).setRequiredNetworkType(JobInfo.NETWORK_TYPE_UNMETERED).setPersisted(true).build());
+            return WAITS;
         }
-        // Die Version ist angelegt, aber die App hängt noch nicht daran.
-        return NONE;
+        int code = fetch(c, address(version), sum, file(c));
+        prefs(c).edit().putInt("code", code).putString("version", version).apply();
+        return READY;
+    }
+
+    static String address(String version) {
+        return FROM + "V" + version + "/Zwergentakt-" + version + ".apk";
     }
 
     /** Lädt eine APK und behält sie nur, wenn Prüfsumme, App, Version und Unterschrift stimmen. Liefert ihren Versionscode. */
@@ -218,7 +269,7 @@ public class Updates extends JobService {
             try (OutputStream out = new FileOutputStream(part)) {
                 got = load(url, out, LIMIT);
             }
-            if (!sum.isEmpty() && !sum.equals(got)) throw new IOException("unvollständig");
+            if (!sum.equals(got)) throw new IOException("unvollständig");
             PackageInfo p = c.getPackageManager().getPackageArchiveInfo(part.getPath(), signed());
             if (p == null || !p.packageName.equals(c.getPackageName()) || p.versionCode <= installed(c)) throw new IOException("passt nicht");
             PackageInfo mine;
@@ -246,22 +297,27 @@ public class Updates extends JobService {
         return Build.VERSION.SDK_INT < 28 ? p.signatures : p.signingInfo == null ? null : p.signingInfo.getApkContentsSigners();
     }
 
-    /** Liefert die SHA-256-Summe. */
+    /** Lädt höchstens mit SPEED und liefert die SHA-256-Summe. */
     static String load(String url, OutputStream out, int limit) throws IOException {
         HttpURLConnection h = (HttpURLConnection) new URL(url).openConnection();
         try {
             h.setConnectTimeout(15_000);
             h.setReadTimeout(30_000);
+            if (h.getResponseCode() == 404) throw new FileNotFoundException(url);
             if (h.getResponseCode() != 200) throw new IOException("Status " + h.getResponseCode());
             MessageDigest d = MessageDigest.getInstance("SHA-256");
             try (InputStream in = h.getInputStream()) {
                 byte[] b = new byte[32768];
-                long sum = 0;
+                long sum = 0, start = System.nanoTime();
                 for (int n; (n = in.read(b)) > 0; ) {
                     if ((sum += n) > limit) throw new IOException("zu groß");
                     d.update(b, 0, n);
                     out.write(b, 0, n);
+                    long early = sum * 1000 / SPEED - (System.nanoTime() - start) / 1_000_000;
+                    if (early > 0) Thread.sleep(early);
                 }
+            } catch (InterruptedException e) {
+                throw new IOException(e);
             }
             StringBuilder s = new StringBuilder();
             for (byte x : d.digest()) s.append(String.format("%02x", x));
@@ -280,13 +336,14 @@ public class Updates extends JobService {
             return true;
         }
         if (!on(this) || running) return false;
-        check(this, result -> jobFinished(p, false));
+        check(this, false, result -> jobFinished(p, false));
         return true;
     }
 
     @Override
     public boolean onStopJob(JobParameters p) {
-        return false;
+        // Reißt das WLAN beim Laden ab, versucht Android es im nächsten wieder.
+        return p.getJobId() == LOAD;
     }
 
     // ---------------------------------------------------------------- Installieren

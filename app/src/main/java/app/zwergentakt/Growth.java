@@ -7,6 +7,10 @@ import java.time.ZoneId;
  * Stützstellen sind die Wochen 0 bis 13 und danach die Monate 4 bis 60.
  */
 final class Growth {
+    /** Schlaf und Längenwachstum bei 23 Babys bis 17 Monate, Lampl und Johnson 2011. */
+    static final String SPURT = "https://pmc.ncbi.nlm.nih.gov/articles/PMC3079944";
+    /** Bis zu diesem Alter in Monaten gibt es den Rückblick. */
+    static final int SPURTS = 18;
     static final String URL = "https://www.who.int/tools/child-growth-standards/standards";
     /** Arten von Einträgen in der Reihenfolge der Tabelle. */
     static final int[] TYPES = {Event.WEIGHT, Event.HEIGHT, Event.HEAD};

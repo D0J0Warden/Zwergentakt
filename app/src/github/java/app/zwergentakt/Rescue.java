@@ -89,7 +89,9 @@ final class Rescue {
         if (s.getPendingJob(DAILY) == null) s.schedule(job(c, DAILY).setPeriodic(SleepMath.DAY).setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY).build());
         if (open(c) == null) c.getSystemService(NotificationManager.class).cancel(NOTE);
         // Manche Handys halten Aufgaben im Hintergrund an, dann holt das Öffnen der App es nach.
-        if (Math.abs(System.currentTimeMillis() - prefs(c).getLong("checked", 0)) > SleepMath.DAY) {
+        if (Math.abs(System.currentTimeMillis() - prefs(c).getLong("checked", 0)) > SleepMath.DAY && Math.abs(System.currentTimeMillis() - prefs(c).getLong("tried", 0)) > SleepMath.DAY / 24) {
+            // Ist GitHub gestört, soll nicht jedes Öffnen eine neue Anfrage schicken.
+            prefs(c).edit().putLong("tried", System.currentTimeMillis()).apply();
             Notice before = open(c);
             check(c, () -> {
                 Notice now = open(c);
@@ -188,7 +190,7 @@ final class Rescue {
     }
 
     private static void fetch(Context c, Notice n) throws IOException {
-        Updates.fetch(c, Updates.FROM + "V" + n.version + "/Zwergentakt-" + n.version + ".apk", n.sum, file(c));
+        Updates.fetch(c, Updates.address(n.version), n.sum, file(c));
         prefs(c).edit().putString("loaded", n.version).apply();
     }
 
