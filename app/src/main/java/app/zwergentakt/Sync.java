@@ -78,10 +78,14 @@ final class Sync {
     }
 
     static String state(Context c) {
-        if (!active(c)) return T.t("Mehrere Eltern tragen in dasselbe Profil ein");
-        String problem = prefs(c).getString("problem", "");
+        return state(c, Children.active(c));
+    }
+
+    static String state(Context c, int id) {
+        if (!active(c, id)) return T.t("Mehrere Eltern tragen in dasselbe Profil ein");
+        String problem = prefs(c, id).getString("problem", "");
         if (!problem.isEmpty()) return problem;
-        long last = prefs(c).getLong("last", 0);
+        long last = prefs(c, id).getLong("last", 0);
         return last == 0 ? T.t("Eingeschaltet, noch nicht abgeglichen") : T.t("Zuletzt abgeglichen um {0} Uhr", Ui.clock(last));
     }
 
@@ -92,8 +96,12 @@ final class Sync {
 
     /** Dasselbe für die Startseite: Kurz ohne Internet zu sein, ist dort noch keinen Hinweis wert. */
     static String blocked(Context c) {
-        String p = problem(c);
-        return p.equals(OFFLINE) && System.currentTimeMillis() - prefs(c).getLong("last", 0) < SleepMath.DAY ? "" : p;
+        return blocked(c, Children.active(c));
+    }
+
+    static String blocked(Context c, int id) {
+        String p = active(c, id) ? prefs(c, id).getString("problem", "") : "";
+        return p.equals(OFFLINE) && System.currentTimeMillis() - prefs(c, id).getLong("last", 0) < SleepMath.DAY ? "" : p;
     }
 
     /** Kennung dieses Handys für die Liste der Versionen, zufällig und ohne Bezug zum Gerät. */
@@ -127,7 +135,11 @@ final class Sync {
     }
 
     static String list(Context c) {
-        return String.join("\n", phones(c, Children.active(c)).list(self(c)));
+        return list(c, Children.active(c));
+    }
+
+    static String list(Context c, int id) {
+        return String.join("\n", phones(c, id).list(self(c)));
     }
 
     /** Kennung und Text der anderen Handys beim gewählten Kind. */
@@ -148,6 +160,34 @@ final class Sync {
             p.remove(ids);
             prefs(c, id).edit().putString("phones", p.save()).apply();
         }
+    }
+
+    /** Das Kind, zu dem diese Datei schon gehört, sonst -1. Zwei Kinder in einer Datei würden vermischt. */
+    static int holder(Context c, Uri file) {
+        for (int id : Children.ids(c)) if (file.toString().equals(prefs(c, id).getString("file", ""))) return id;
+        return -1;
+    }
+
+    /** Code für ein neues gemeinsames Profil: derselbe wie bei Kindern mit demselben Profilnamen, dort sind es dieselben Personen. */
+    static String newCode(Context c, int child) {
+        String group = Children.group(c, child);
+        if (!group.isEmpty()) for (int id : Children.ids(c)) {
+            if (id != child && group.equals(Children.group(c, id)) && !locked(c, id) && !code(c, id).isEmpty()) return code(c, id);
+        }
+        return Vault.newCode();
+    }
+
+    /** Öffnet mit einem Code, den dieses Handy schon von einem anderen Kind kennt, sonst null. */
+    private static String known(Context c, String text) {
+        for (String code : Keys.known(c)) {
+            try {
+                Vault.open(text, java.util.Collections.singleton(code), null);
+                return code;
+            } catch (JSONException | Vault.Locked e) {
+                // Der nächste passt vielleicht.
+            }
+        }
+        return null;
     }
 
     static void start(Context c, Uri file) {
@@ -250,6 +290,14 @@ final class Sync {
             long now = System.currentTimeMillis();
             Phones phones = phones(c, id);
             String code = code(c, id);
+            if (code.isEmpty() && Vault.sealed(text)) {
+                String other = known(c, text);
+                if (other != null) {
+                    code(c, id, other);
+                    code = other;
+                }
+            }
+            String key = code;
             boolean changed, sealed = Vault.sealed(text);
             String plain;
             try {
@@ -285,7 +333,7 @@ final class Sync {
                 return;
             }
             new Thread(() -> {
-                String problem = "", safe = code.isEmpty() ? out : Vault.seal(Store.APP + Store.FAMILY, out, java.util.Collections.singletonList(Vault.code(code)));
+                String problem = "", safe = key.isEmpty() ? out : Vault.seal(Store.APP + Store.FAMILY, out, java.util.Collections.singletonList(Vault.code(key)));
                 try (OutputStream o = c.getContentResolver().openOutputStream(file, "wt")) {
                     o.write(safe.getBytes("UTF-8"));
                 } catch (IOException | RuntimeException e) {

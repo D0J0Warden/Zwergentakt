@@ -50,14 +50,14 @@ public class MainActivity extends Activity {
     /** Unterseiten von Tagebuch und Mehr, ab RITUAL von Heute. */
     static final int CATCH_UP = 10, TIPS = 11, CHECKUPS = 12, VACCINES = 13, GROWTH = 14, FOODS = 15, SITTER = 16, SHIFT = 17,
             STOCK = 18, TEETH = 19, ALBUM = 20, HANDOVER = 21, WEEK = 22, SOURCES = 23, SETTINGS = 24, RITUAL = 25, CALM = 26, DUTY = 27,
-            HABITS = 28, PUMP = 29, POTTY = 30, CARDS = 31, WORDS = 32, DAYCARE = 33, SCHOOL = 34, TASKS = 35, CHORES = 36, MONEY = 37, MEDIA = 38, EMERGENCY = 39, SAND = 40, START = 41, WISHES = 42, WHY = 43, GRAND = 44, HOBBIES = 45, ME = 46, PASS = 47, WEEKS = 48, MIDWIFE = 49, WHERE = 50, MENUS = 51, TRACK = 52, TILES = 53;
+            HABITS = 28, PUMP = 29, POTTY = 30, CARDS = 31, WORDS = 32, DAYCARE = 33, SCHOOL = 34, TASKS = 35, CHORES = 36, MONEY = 37, MEDIA = 38, EMERGENCY = 39, SAND = 40, START = 41, WISHES = 42, WHY = 43, GRAND = 44, HOBBIES = 45, ME = 46, PASS = 47, WEEKS = 48, MIDWIFE = 49, WHERE = 50, MENUS = 51, TRACK = 52, TILES = 53, FAMILIES = 54;
     /** Angabe im Intent: Diese Seite öffnen. */
     static final String OPEN = "open", CHILD = "child";
     private static final int SAVE_BACKUP = 10, OPEN_BACKUP = 11, SAVE_CSV = 12, FOLDER = 13, MUSIC = 14;
     static final int NEW_FAMILY = 15, OPEN_FAMILY = 16;
     private static final int REPORT = 17, CAMERA = 18, GALLERY = 19, SCAN = 20, SAVE_MEDIA = 21, OPEN_MEDIA = 22;
     static final int FORGOT = 23;
-    private static final int SAVE_RECOVERY = 24, PHOTOS = 25, SAVE_BOOK = 26;
+    private static final int SAVE_RECOVERY = 24, PHOTOS = 25, SAVE_BOOK = 26, JOIN_FAMILY = 27;
 
     interface TimeCallback {
         void set(long millis);
@@ -296,6 +296,7 @@ public class MainActivity extends Activity {
         nurseStatus = null;
         drawn = SystemClock.elapsedRealtime();
         stuck = Sync.blocked(this);
+        if (kids()) KidsBar.draw(this, page, tab == 0);
         if (tab == 0) sleepPage();
         else if (tab == 1) musicPage();
         else if (tab == DIARY) diary.draw(page);
@@ -321,6 +322,7 @@ public class MainActivity extends Activity {
         else if (tab == SETTINGS) new SettingsPage(this).draw(page);
         else if (tab == MENUS) menus.draw(page);
         else if (tab == TRACK) new TrackPage(this).draw(page);
+        else if (tab == FAMILIES) new FamiliesPage(this).draw(page);
         else if (tab == TILES) tiles.draw(page);
         else if (tab == RITUAL) new Ritual(this).draw(page);
         else if (tab == CALM) new CalmPage(this).draw(page);
@@ -373,10 +375,16 @@ public class MainActivity extends Activity {
             case SETTINGS:
             case MENUS:
             case TRACK:
+            case FAMILIES:
                 return MORE;
             default:
                 return sub(tab) ? ORGA : tab;
         }
+    }
+
+    /** Auf diesen Seiten geht es um ein bestimmtes Kind. */
+    private boolean kids() {
+        return tab != START && tab != MUSIC_PAGE && tab != RITUAL && (tab == MORE || section() != MORE);
     }
 
     private static boolean sub(int t) {
@@ -457,23 +465,17 @@ public class MainActivity extends Activity {
         editProfile();
     }
 
+    void openFamily() {
+        pickFile(new Intent(Intent.ACTION_OPEN_DOCUMENT).setType("*/*"), OPEN_FAMILY);
+    }
+
+    /** Öffnet ein gemeinsames Profil als weiteres Kind. Angelegt wird es erst, wenn eine Datei gewählt ist. */
+    void join() {
+        pickFile(new Intent(Intent.ACTION_OPEN_DOCUMENT).setType("*/*"), JOIN_FAMILY);
+    }
+
     private void sleepPage() {
         long now = System.currentTimeMillis();
-        int[] children = Children.ids(this);
-        if (children.length > 1) {
-            LinearLayout row = Ui.row(this);
-            for (int i = 0; i < children.length; i++) {
-                int id = children[i];
-                TextView b = Ui.button(this, Children.name(this, id), false, v -> choose(id));
-                b.setMaxLines(1);
-                b.setPadding(Ui.dp(this, 6), 0, Ui.dp(this, 6), 0);
-                b.setEllipsize(android.text.TextUtils.TruncateAt.END);
-                Ui.select(b, id == store.id);
-                row.addView(b, Ui.share(this, i == 0 ? 0 : 8));
-            }
-            page.addView(row);
-            page.addView(new android.view.View(this), new LinearLayout.LayoutParams(1, Ui.dp(this, 16)));
-        }
         LinearLayout head = Ui.row(this);
         String who = store.name.isEmpty() ? T.t("Dein Baby") : store.name;
         LinearLayout names = Ui.column(this);
@@ -1685,14 +1687,24 @@ public class MainActivity extends Activity {
                 AutoBackup.start(this, uri, store);
                 render();
                 toast(T.t("Automatische Sicherung ist eingeschaltet"));
-            } else if (request == NEW_FAMILY || request == OPEN_FAMILY) {
-                if (request == OPEN_FAMILY) store.yieldProfile();
+            } else if (request == NEW_FAMILY || request == OPEN_FAMILY || request == JOIN_FAMILY) {
+                int holder = Sync.holder(this, uri);
+                if (holder >= 0) {
+                    toast(T.t("Diese Datei ist schon mit {0} verbunden.", Children.name(this, holder)));
+                    return;
+                }
+                if (request == JOIN_FAMILY) {
+                    Children.add(this);
+                    store = new Store(this);
+                    undo = null;
+                }
+                if (request != NEW_FAMILY) store.yieldProfile();
                 Sync.start(this, uri);
-                askCode = request == OPEN_FAMILY;
-                if (request == NEW_FAMILY) Sync.code(this, store.id, Vault.newCode());
+                askCode = request != NEW_FAMILY;
+                if (request == NEW_FAMILY) Sync.code(this, store.id, Sync.newCode(this, store.id));
                 // Im Guide geht es nach dem Übernehmen mit dem nächsten Schritt weiter.
                 if (tab == START) start.loaded();
-                else tab = MORE;
+                else tab = Children.several(this) ? FAMILIES : MORE;
                 render();
                 handler.postDelayed(this::syncNow, 500);
                 if (request == NEW_FAMILY) more.familyCreated();

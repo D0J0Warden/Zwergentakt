@@ -340,7 +340,7 @@ final class MorePage {
 
         new Group(page, "Familie", FOLD);
         entry("Gemeinsames Profil", Sync.state(a) + (Sync.versions(a).isEmpty() ? "" : "\n" + Sync.versions(a)), this::family);
-        entry("Kinder", Children.several(a) ? "Wechseln, hinzufügen oder entfernen" : "Geschwister oder Zwillinge hinzufügen", this::children);
+        entry("Kinder", Children.several(a) ? "Wechseln, Profile verwalten, hinzufügen oder entfernen" : "Geschwister oder Zwillinge hinzufügen", () -> a.open(MainActivity.FAMILIES));
 
         new Group(page, "Nacht und Sticker", FOLD);
         entry("Nachtmodus", "Fast schwarz, mit bis zu fünf großen Feldern", () -> a.startActivity(new Intent(a, NightActivity.class)));
@@ -421,34 +421,6 @@ final class MorePage {
 
     // ---------------------------------------------------------------- Gemeinsames Profil
 
-    private void children() {
-        ParentLock.guard(a, ParentLock.FAMILY, this::childrenForm);
-    }
-
-    private void childrenForm() {
-        int[] ids = Children.ids(a);
-        List<String> names = new ArrayList<>();
-        for (int id : ids) names.add(Children.name(a, id) + (id == a.store.id ? T.t(" (gewählt)") : ""));
-        names.add(T.t("Weiteres Kind hinzufügen"));
-        if (ids.length > 1) names.add(T.t("{0} von diesem Handy entfernen", Children.name(a, a.store.id)));
-        new AlertDialog.Builder(a).setTitle(T.t("Kinder")).setItems(T.all(names.toArray(new String[0])), (d, i) -> {
-            if (i < ids.length) {
-                a.choose(ids[i]);
-                a.open(0);
-            } else if (i == ids.length) {
-                a.addChild();
-            } else {
-                new AlertDialog.Builder(a).setTitle(T.t("{0} entfernen?", Children.name(a, a.store.id)))
-                        .setMessage(T.t("Alle Einträge zu diesem Kind werden auf diesem Handy gelöscht. Speichere vorher eine Sicherung, falls du sie noch brauchst. Auf anderen Handys und in der gemeinsamen Datei bleiben sie."))
-                        .setNegativeButton(T.t("Abbrechen"), null).setPositiveButton(T.t("Entfernen"), (e, w) -> {
-                            Children.remove(a, a.store.id);
-                            a.choose(Children.active(a));
-                            ReminderReceiver.schedule(a, a.store);
-                        }).show();
-            }
-        }).show();
-    }
-
     void family() {
         ParentLock.guard(a, ParentLock.FAMILY, this::familyForm);
     }
@@ -458,7 +430,7 @@ final class MorePage {
         int pad = Ui.dp(a, 20);
         box.setPadding(pad, pad / 2, pad, 0);
         EditText me = field(T.t("Dein Name, zum Beispiel Mama"), a.store.me);
-        AlertDialog.Builder b = new AlertDialog.Builder(a).setTitle(T.t("Gemeinsames Profil")).setView(box);
+        AlertDialog.Builder b = new AlertDialog.Builder(a).setTitle(T.t("Gemeinsames Profil") + (Children.several(a) ? ": " + Children.name(a, a.store.id) : "")).setView(box);
         AlertDialog[] shown = new AlertDialog[1];
         if (Sync.active(a)) {
             box.addView(Ui.text(a, Sync.state(a), 15, Ui.DIM));
@@ -497,7 +469,7 @@ final class MorePage {
             box.addView(me, Ui.full(a, 8));
             b.setNegativeButton(T.t("Abbrechen"), null).setNeutralButton(T.t("Öffnen"), (d, w) -> {
                 rename(me);
-                a.pickFile(new Intent(Intent.ACTION_OPEN_DOCUMENT).setType("*/*"), MainActivity.OPEN_FAMILY);
+                openFamily();
             });
             if (a.store.hasBirthDay) b.setPositiveButton(T.t("Anlegen"), (d, w) -> {
                 rename(me);
@@ -506,6 +478,19 @@ final class MorePage {
             });
         }
         shown[0] = b.show();
+    }
+
+    /** Hat das Kind schon Einträge, könnte die Datei zu einem anderen gehören. Zusammengeführtes lässt sich nicht mehr trennen. */
+    private void openFamily() {
+        if (!a.store.hasBirthDay) {
+            a.openFamily();
+            return;
+        }
+        String name = Children.name(a, a.store.id);
+        new AlertDialog.Builder(a).setTitle(T.t("Geht es um {0}?", name))
+                .setMessage(T.t("Die Einträge aus der Datei werden mit denen von {0} zusammengeführt. Gehört die Datei zu einem anderen Kind, legt die App dafür einen eigenen Bereich an.", name))
+                .setNeutralButton(T.t("Abbrechen"), null).setNegativeButton(T.t("Anderes Kind"), (d, w) -> a.join())
+                .setPositiveButton(T.t("Ja, {0}", name), (d, w) -> a.openFamily()).show();
     }
 
     /** Alte Handys und deinstallierte Apps aus der Liste nehmen. */

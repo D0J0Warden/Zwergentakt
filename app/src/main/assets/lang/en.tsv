@@ -2477,3 +2477,22 @@ Text (optional)	Text (optional)
 Text abfragen	Ask for text
 Text, der jedes Mal dabeisteht (optional)	Text added every time (optional)
 Kachel ändern	Edit tile
+Anderes Kind	Another child
+Die Einträge aus der Datei werden mit denen von {0} zusammengeführt. Gehört die Datei zu einem anderen Kind, legt die App dafür einen eigenen Bereich an.	The entries in the file will be merged with those of {0}. If the file belongs to another child, the app creates a separate area for it.
+Diese Datei ist schon mit {0} verbunden.	This file is already linked to {0}.
+Eine Sicherung enthält alle Kinder. Lege sie deshalb nicht in einen Ordner, den andere sehen.	A backup contains all children. So do not put it in a folder that others can see.
+Er steht nur auf diesem Handy unter dem Namen des Kindes. Kinder mit demselben Profilnamen haben dieselbe Farbe und bekommen beim Anlegen denselben Einladungscode.	It only appears on this phone, below the child’s name. Children with the same profile name share a colour and get the same invitation code when you create their profiles.
+Geht es um {0}?	Is this about {0}?
+Hat dir jemand ein Profil freigegeben? Öffne die Datei hier. Die App legt dafür ein neues Kind an, deine bisherigen Einträge bleiben getrennt.	Has someone shared a profile with you? Open the file here. The app creates a new child for it, and your existing entries stay separate.
+Ihr habt mehrere Einladungscodes, und jeder davon öffnet die ganze Sicherung. Mit einem Passwort kannst nur du sie öffnen.	You have several invitation codes, and each of them opens the whole backup. With a password, only you can open it.
+Ja, {0}	Yes, {0}
+Jedes Kind kann sein eigenes gemeinsames Profil haben, mit eigenen Personen. Wer bei einem Kind mitmacht, sieht die anderen Kinder nicht. Das hilft zum Beispiel in Patchwork-Familien.	Each child can have its own shared profile with its own people. Anyone who joins one child does not see the others. This helps blended families, for example.
+Nur auf diesem Handy	On this phone only
+Profilname	Profile name
+Weiteres gemeinsames Profil öffnen	Open another shared profile
+Zum Beispiel: Bei Papa	For example: At Dad’s
+wach seit {0}	awake since {0}
+Kinder und Profile	Children and profiles
+Verwalten	Manage
+Gemeinsam nutzen	Share
+Wechseln, Profile verwalten, hinzufügen oder entfernen	Switch, manage profiles, add or remove

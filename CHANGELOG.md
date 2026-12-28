@@ -2,6 +2,13 @@
 
 Alle Versionen von Zwergentakt, die neueste zuerst. Ab 2.0 installiert sich jede Version als Update über die alte, die Einträge bleiben erhalten.
 
+## 3.15 (28.12.2026)
+
+- **Mehrere gemeinsame Profile**: Unter „Mehr“, „Kinder“, stehen jetzt alle Kinder mit ihrem gemeinsamen Profil und den Handys, die mitmachen. Jedes Kind kann eigene Personen haben, zum Beispiel in Patchwork-Familien. Wer bei einem Kind mitmacht, sieht die anderen nicht.
+- **Weiteres gemeinsames Profil öffnen**: Die App legt dafür ein neues Kind an. Vor dem Zusammenführen mit einem vorhandenen Kind fragt sie nach, und dieselbe Datei lässt sich nicht zweimal verbinden.
+- **Profilname**: Ein eigener Name wie „Bei Papa“ mit Farbe, nur auf diesem Handy. Kinder mit demselben Profilnamen bekommen denselben Einladungscode. Bekannte Codes probiert die App beim Öffnen selbst.
+- **Kinder oben**: Bei mehreren Kindern steht die Auswahl auf allen Seiten, die zu einem Kind gehören, auf „Heute“ auch mit „schläft seit“ oder „wach seit“. Steht ein Abgleich, zeigt das Kind ein Warnzeichen.
+
 ## 3.14 (27.12.2026)
 
 - **Eigene Kacheln** (beide Fassungen): Knöpfe mit eigenem Namen, Bild und Text für alles, was in der App fehlt. Ein Tipp schreibt den Eintrag ins Tagebuch, auf Wunsch wird vorher nach dem Text gefragt. Sie stehen auf Heute und im Tagebuch oder nur im Tagebuch, sind Teil von Sicherung und gemeinsamem Profil und lassen sich unter Orga, „Eigene Kacheln“, anlegen und ändern. Handys mit einer älteren Version zeigen die Einträge als Notiz.

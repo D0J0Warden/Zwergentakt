@@ -75,6 +75,8 @@ final class ParentLock {
             case MainActivity.MONEY:
             case MainActivity.MEDIA:
                 return REWARDS;
+            case MainActivity.FAMILIES:
+                return FAMILY;
             case MainActivity.WISHES:
                 return WISHES;
             default:

@@ -76,6 +76,18 @@ final class Keys {
         prefs(c).edit().putStringSet("codes", all).apply();
     }
 
+    /** Alle Codes, die dieses Handy kennt. */
+    static Set<String> known(Context c) {
+        Set<String> all = new LinkedHashSet<>(codes(c));
+        all.addAll(prefs(c).getStringSet("codes", new LinkedHashSet<>()));
+        return all;
+    }
+
+    /** Ohne Passwort öffnet jeder der verschiedenen Einladungscodes die Sicherung mit allen Kindern. */
+    static boolean mixed(Context c) {
+        return !password(c) && new LinkedHashSet<>(codes(c)).size() > 1;
+    }
+
     private static List<String> codes(Context c) {
         List<String> l = new ArrayList<>();
         for (int id : Children.ids(c)) if (!Sync.code(c, id).isEmpty() && !Sync.locked(c, id)) l.add(Sync.code(c, id));
@@ -104,8 +116,6 @@ final class Keys {
     }
 
     static String open(Context c, String text) throws org.json.JSONException, Vault.Locked {
-        Set<String> all = new LinkedHashSet<>(codes(c));
-        all.addAll(prefs(c).getStringSet("codes", new LinkedHashSet<>()));
-        return Vault.open(text, all, lock(c));
+        return Vault.open(text, known(c), lock(c));
     }
 }

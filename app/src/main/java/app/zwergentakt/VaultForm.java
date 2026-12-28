@@ -339,7 +339,7 @@ final class VaultForm {
         letters(field);
         box.addView(field, Ui.full(a, 10));
         AlertDialog d = new AlertDialog.Builder(a).setTitle(T.t("Einladungscode")).setView(scroll(a, box))
-                .setNegativeButton(T.t("Später"), null).setPositiveButton(T.t("Öffnen"), null)
+                .setNegativeButton(T.t("Später"), (x, w) -> a.render()).setPositiveButton(T.t("Öffnen"), null)
                 .setNeutralButton(T.t("Code scannen"), (x, w) -> a.scan(c -> {
                     if (!use(a, c)) enterCode(a);
                 })).show();

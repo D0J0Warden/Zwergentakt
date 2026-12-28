@@ -2477,3 +2477,22 @@ Text (optional)	Tekst (optioneel)
 Text abfragen	Om tekst vragen
 Text, der jedes Mal dabeisteht (optional)	Tekst die er elke keer bij staat (optioneel)
 Kachel ändern	Tegel wijzigen
+Anderes Kind	Een ander kind
+Die Einträge aus der Datei werden mit denen von {0} zusammengeführt. Gehört die Datei zu einem anderen Kind, legt die App dafür einen eigenen Bereich an.	De notities uit het bestand worden samengevoegd met die van {0}. Hoort het bestand bij een ander kind, dan maakt de app daarvoor een eigen plek.
+Diese Datei ist schon mit {0} verbunden.	Dit bestand is al gekoppeld aan {0}.
+Eine Sicherung enthält alle Kinder. Lege sie deshalb nicht in einen Ordner, den andere sehen.	Een back-up bevat alle kinderen. Zet hem daarom niet in een map die anderen kunnen zien.
+Er steht nur auf diesem Handy unter dem Namen des Kindes. Kinder mit demselben Profilnamen haben dieselbe Farbe und bekommen beim Anlegen denselben Einladungscode.	Hij staat alleen op deze telefoon onder de naam van het kind. Kinderen met dezelfde profielnaam hebben dezelfde kleur en krijgen bij het aanmaken dezelfde uitnodigingscode.
+Geht es um {0}?	Gaat het om {0}?
+Hat dir jemand ein Profil freigegeben? Öffne die Datei hier. Die App legt dafür ein neues Kind an, deine bisherigen Einträge bleiben getrennt.	Heeft iemand een profiel met je gedeeld? Open het bestand hier. De app maakt er een nieuw kind voor aan, je huidige notities blijven gescheiden.
+Ihr habt mehrere Einladungscodes, und jeder davon öffnet die ganze Sicherung. Mit einem Passwort kannst nur du sie öffnen.	Jullie hebben meerdere uitnodigingscodes en elke code opent de hele back-up. Met een wachtwoord kun alleen jij hem openen.
+Ja, {0}	Ja, {0}
+Jedes Kind kann sein eigenes gemeinsames Profil haben, mit eigenen Personen. Wer bei einem Kind mitmacht, sieht die anderen Kinder nicht. Das hilft zum Beispiel in Patchwork-Familien.	Elk kind kan een eigen gedeeld profiel hebben, met eigen personen. Wie bij het ene kind meedoet, ziet de andere kinderen niet. Dat helpt bijvoorbeeld in samengestelde gezinnen.
+Nur auf diesem Handy	Alleen op deze telefoon
+Profilname	Profielnaam
+Weiteres gemeinsames Profil öffnen	Nog een gedeeld profiel openen
+Zum Beispiel: Bei Papa	Bijvoorbeeld: Bij papa
+wach seit {0}	wakker sinds {0}
+Kinder und Profile	Kinderen en profielen
+Verwalten	Beheren
+Gemeinsam nutzen	Delen
+Wechseln, Profile verwalten, hinzufügen oder entfernen	Wisselen, profielen beheren, toevoegen of verwijderen

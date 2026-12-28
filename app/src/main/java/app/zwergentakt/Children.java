@@ -47,6 +47,55 @@ final class Children {
         return name.isEmpty() ? T.t("Kind {0}", id + 1) : name;
     }
 
+    // ---------------------------------------------------------------- Profilname
+
+    static final int LENGTH = 24;
+    /** Je Profilname eine Farbe. Sie bleibt, auch wenn andere Kinder dazukommen oder wegfallen. */
+    private static final int[] COLORS = {0xFF5CCFB8, 0xFF7DB8FF, 0xFFFFD166, 0xFFC9B3FF, 0xFFFF9EC4};
+
+    /** Freiwilliger Name des Profils, zum Beispiel „Bei Papa“. Nur auf diesem Handy. */
+    static String group(Context c, int id) {
+        return prefs(c).getString("group_" + id, "");
+    }
+
+    static void group(Context c, int id, String name) {
+        String s = name.replaceAll("\\s+", " ").trim();
+        if (s.codePointCount(0, s.length()) > LENGTH) s = s.substring(0, s.offsetByCodePoints(0, LENGTH)).trim();
+        SharedPreferences.Editor e = prefs(c).edit();
+        if (s.isEmpty()) e.remove("group_" + id).remove("tint_" + id);
+        else if (!s.equals(group(c, id))) e.putString("group_" + id, s).putInt("tint_" + id, tint(c, id, s));
+        e.apply();
+    }
+
+    /** Dieselbe Farbe wie andere Kinder mit diesem Namen, sonst die erste freie. */
+    private static int tint(Context c, int child, String name) {
+        java.util.Set<Integer> used = new java.util.HashSet<>();
+        for (int id : ids(c)) {
+            if (id == child || group(c, id).isEmpty()) continue;
+            int i = prefs(c).getInt("tint_" + id, 0);
+            if (group(c, id).equals(name)) return i;
+            used.add(i);
+        }
+        for (int i = 0; i < COLORS.length; i++) if (!used.contains(i)) return i;
+        return used.size() % COLORS.length;
+    }
+
+    static java.util.List<String> groups(Context c) {
+        java.util.Set<String> all = new java.util.LinkedHashSet<>();
+        for (int id : ids(c)) if (!group(c, id).isEmpty()) all.add(group(c, id));
+        return new java.util.ArrayList<>(all);
+    }
+
+    /** 0 ohne Profilnamen. */
+    static int color(Context c, int id) {
+        return group(c, id).isEmpty() ? 0 : COLORS[prefs(c).getInt("tint_" + id, 0) % COLORS.length];
+    }
+
+    private static JSONObject backup(Context c, int id) throws JSONException {
+        JSONObject o = new JSONObject(new Store(c, id).backup());
+        return group(c, id).isEmpty() ? o : o.put("group", group(c, id));
+    }
+
     private static void ids(Context c, java.util.List<String> ids) {
         prefs(c).edit().putString("ids", String.join(",", ids)).apply();
     }
@@ -74,6 +123,7 @@ final class Children {
         if (l.size() < 2) return;
         Sync.stop(c, id);
         Media.forget(c, id);
+        group(c, id, "");
         l.remove(id + "");
         ids(c, l);
         SharedPreferences p = c.getSharedPreferences(file("zwergentakt", id), Context.MODE_PRIVATE);
@@ -119,10 +169,10 @@ final class Children {
     static String backup(Context c) {
         int[] ids = ids(c);
         try {
-            JSONObject o = new JSONObject(new Store(c, ids[0]).backup()).put("phone", phone(c));
+            JSONObject o = backup(c, ids[0]).put("phone", phone(c));
             if (ids.length == 1) return o.toString(1);
             JSONArray others = new JSONArray();
-            for (int i = 1; i < ids.length; i++) others.put(new JSONObject(new Store(c, ids[i]).backup()));
+            for (int i = 1; i < ids.length; i++) others.put(backup(c, ids[i]));
             return o.put("others", others).toString(1);
         } catch (JSONException e) {
             throw new IllegalStateException(e);
@@ -144,6 +194,7 @@ final class Children {
         JSONArray others = o.optJSONArray("others");
         if (others == null) {
             new Store(c).restore(text);
+            if (o.has("group")) group(c, active(c), o.optString("group"));
             phone(c, o.optJSONObject("phone"));
             return;
         }
@@ -152,7 +203,12 @@ final class Children {
         int[] ids = ids(c);
         for (int i = 1; i < ids.length; i++) remove(c, ids[i]);
         new Store(c, ids[0]).restore(text);
-        for (int i = 0; i < others.length(); i++) new Store(c, add(c)).restore(others.getJSONObject(i).toString());
+        group(c, ids[0], o.optString("group"));
+        for (int i = 0; i < others.length(); i++) {
+            int id = add(c);
+            new Store(c, id).restore(others.getJSONObject(i).toString());
+            group(c, id, others.getJSONObject(i).optString("group"));
+        }
         phone(c, o.optJSONObject("phone"));
         select(c, ids[0]);
     }
