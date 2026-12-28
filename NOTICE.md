@@ -17,7 +17,7 @@ Nur in der Fassung für Browser und Windows, alle Lizenztexte stehen in `desktop
 | [tesseract.js 7 und tesseract.js-core 7](https://github.com/naptha/tesseract.js) | Text im Impfausweis erkennen | Apache-2.0 |
 | libjpeg, libpng, zlib, libtiff, giflib, libwebp, OpenLibm, Emscripten | in tesseract.js-core enthalten | IJG, libpng, zlib, MIT, BSD, ISC |
 | regenerator-runtime, bmp-js, is-url, zlibjs, idb-keyval, wasm-feature-detect | in tesseract.js enthalten | MIT, Apache-2.0 |
-| [Tauri 2](https://github.com/tauri-apps/tauri) mit Erweiterungen | Fenster für Windows | Apache-2.0 oder MIT |
+| [Tauri 2](https://github.com/tauri-apps/tauri) mit Erweiterungen | Fenster für Windows, alle Teile stehen in `desktop/windows/Lizenzen.txt` und neben dem installierten Programm | Apache-2.0, MIT, BSD, Unicode, einzelne Teile MPL-2.0 (unverändert) |
 | [JSON-java 20240303](https://github.com/stleary/JSON-java) | Daten lesen und schreiben | Public Domain |
 
 This software is based in part on the work of the Independent JPEG Group.

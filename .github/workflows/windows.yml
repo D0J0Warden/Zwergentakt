@@ -43,6 +43,8 @@ jobs:
           cp "$msi" "Zwergentakt-Windows-$VERSION.msi"
           powershell -NoProfile -Command "exit (Start-Process msiexec -ArgumentList '/i','Zwergentakt-Windows-$VERSION.msi','/qn','/l*v','install.log' -Wait -PassThru).ExitCode"
           exe=$(ls -d "/c/Program Files/Zwergentakt/"*.exe | head -1)
+          # Die Prüfung läuft mit Administratorrechten. WebView2 nimmt den Prüfanschluss dann nur aus dieser Richtlinie an, sie gilt nur auf diesem Rechner.
+          powershell -NoProfile -Command "New-Item -Force 'HKLM:\SOFTWARE\Policies\Microsoft\Edge\WebView2\AdditionalBrowserArguments' | New-ItemProperty -Name '*' -Value '--remote-debugging-port=9222' | Out-Null"
           node pruefung.mjs "$(cygpath -w "$exe")" bilder
       - uses: actions/upload-artifact@v4
         if: always()

@@ -11,7 +11,8 @@ const check = (ok, what) => { console.log(ok ? 'ok  ' : 'FEHLER', what); if (!ok
 let app;
 
 async function start() {
-  app = spawn(exe, [], {env: {...process.env, WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: '--remote-debugging-port=9222'}});
+  app = spawn(exe);
+  app.on('exit', code => console.log('Programm beendet, Code', code));
   for (let i = 0; i < 60; i++) {
     await wait(1000);
     try {
@@ -20,10 +21,15 @@ async function start() {
       p.on('pageerror', e => check(false, 'Seite meldet: ' + e.message));
       await p.locator('.tap').first().waitFor({timeout: 30000});
       return p;
-    } catch (e) { if (i === 59) throw e; }
+    } catch (e) {
+      if (i < 59) continue;
+      screen('0-fehler.png');
+      throw e;
+    }
   }
 }
 async function stop() {
+  app.removeAllListeners('exit');
   app.kill();
   await wait(4000);
 }
