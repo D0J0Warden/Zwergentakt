@@ -3192,3 +3192,32 @@ Warum warnt Windows bei der Installation?	Windows kurulumda neden uyarı veriyor
 Windows vertraut neuen Programmen erst mit einer bezahlten Signatur. Die habe ich nicht. Lade die Windows-App deshalb nur von der Projektseite auf GitHub.	Windows yeni programlara ancak ücretli bir imzayla güvenir. Bende o imza yok. Bu yüzden Windows uygulamasını yalnızca GitHub’daki proje sayfasından indir.
 Warum klingen manche Übersetzungen holprig?	Bazı çeviriler neden kulağa tuhaf geliyor?
 Geschrieben ist die App auf Deutsch. Die anderen Sprachen sind maschinell übersetzt und noch nicht von Menschen geprüft, die damit aufgewachsen sind. Über Hinweise freue ich mich.	Uygulama Almanca yazıldı. Diğer diller makineyle çevrildi ve henüz ana dili olan kişilerce kontrol edilmedi. Her öneriye sevinirim.
+Abgleich im Hintergrund	Arka planda eşitleme
+Akku: Öffne beide Apps hier, tippe auf „Akku“ und wähle „Keine Einschränkungen“ oder „Uneingeschränkt“. Je nach Handy heißt es etwas anders.	Pil: İki uygulamayı da buradan aç, “Pil”e dokun ve “Kısıtlama yok” ya da “Kısıtlanmamış” seçeneğini seç. Adı telefona göre değişebilir.
+Autostart öffnen	Otomatik başlatmayı aç
+Autostart: Schalte in der Liste Zwergentakt und Google Drive ein.	Otomatik başlatma: Listede Zwergentakt ve Google Drive’ı etkinleştir.
+Das ist freiwillig und kann etwas mehr Akku brauchen. Am besten stellt ihr es auf allen Handys der Familie um.	Bu isteğe bağlıdır ve biraz daha fazla pil kullanabilir. En iyisi bunu ailedeki tüm telefonlarda değiştirmek.
+Dieses Handy bremst Apps, die nicht offen sind. Tippe, damit Einträge schneller bei allen ankommen.	Bu telefon açık olmayan uygulamaları yavaşlatıyor. Kayıtların herkese daha hızlı ulaşması için dokun.
+Dieses Handy lässt Zwergentakt gerade nicht im Hintergrund arbeiten.	Bu telefon şu anda Zwergentakt’ın arka planda çalışmasına izin vermiyor.
+Dieses Handy lässt Zwergentakt im Hintergrund nicht arbeiten. Was hilft, steht unter „Abgleich im Hintergrund“.	Bu telefon Zwergentakt’ın arka planda çalışmasına izin vermiyor. Çözümü “Arka planda eşitleme” altında bulursun.
+Ein Eintrag von diesem Handy wartet noch auf den Abgleich.	Bu telefondaki bir kayıt hâlâ eşitlenmeyi bekliyor.
+Zuletzt Neues von den anderen: {0}	Diğerlerinden gelen son yenilik: {0}
+Zwergentakt gleicht auch ab, wenn die App zu ist. Manche Handys bremsen das, um Strom zu sparen. Dann kommen Einträge erst an, wenn jemand die App öffnet. Das betrifft auch Google Drive, das die Datei überträgt.	Zwergentakt uygulama kapalıyken de eşitler. Bazı telefonlar enerji tasarrufu için bunu yavaşlatır. O zaman kayıtlar ancak biri uygulamayı açınca ulaşır. Bu, dosyayı aktaran Google Drive için de geçerlidir.
+Android fragt, ob Zwergentakt Apps installieren darf. Das braucht die App nur für ihre eigenen Updates von GitHub. Schalte es auf der nächsten Seite ein, geh zurück und tippe noch einmal auf das Update.	Android, Zwergentakt’ın uygulama yükleyip yükleyemeyeceğini soruyor. Uygulama buna yalnızca GitHub’daki kendi güncellemeleri için ihtiyaç duyar. Sonraki sayfada aç, geri dön ve güncellemeye yeniden dokun.
+Das Update ließ sich nicht installieren. Du kannst die Datei auch auf GitHub laden.	Güncelleme yüklenemedi. Dosyayı GitHub’dan da indirebilirsin.
+Das Update wird installiert. Öffne Zwergentakt danach wieder.	Güncelleme yükleniyor. Sonra Zwergentakt’ı yeniden aç.
+Das hat nicht geklappt. Versuche es später noch einmal.	Olmadı. Daha sonra yeniden dene.
+Du hast schon die neueste Version.	En yeni sürüm zaten sende.
+Eine neue Version ist geladen.	Yeni bir sürüm indirildi.
+Einmal erlauben	Bir kez izin ver
+Jetzt nach Updates sehen	Şimdi güncelleme ara
+Sieht bei GitHub nach …	GitHub’a bakılıyor …
+Tippe, um das Update zu installieren. Eure Einträge bleiben erhalten.	Güncellemeyi yüklemek için dokun. Kayıtlarınız korunur.
+Täglich nachsehen	Her gün bak
+Updates von GitHub	GitHub güncellemeleri
+Version {0} installieren	{0} sürümünü yükle
+Zwergentakt lädt eine neue Version nur im WLAN und installiert sie erst, wenn du es antippst. GitHub sieht dabei wie bei jedem Aufruf die IP-Adresse, Einträge werden nicht übertragen.	Zwergentakt yeni bir sürümü yalnızca Wi-Fi’de indirir ve ancak sen dokununca yükler. GitHub her ziyarette olduğu gibi IP adresini görür; kayıtlar aktarılmaz.
+Zwergentakt {0} ist da	Zwergentakt {0} çıktı
+Soll Zwergentakt einmal am Tag nach einer neuen Version sehen? {0} Ändern kannst du das jederzeit unter „Einstellungen“, „Handy und Geräte“.	Zwergentakt günde bir kez yeni sürüm arasın mı? {0} Bunu istediğin zaman “Ayarlar”, “Telefon ve cihazlar” altında değiştirebilirsin.
+Tippe, um zu wählen, ob Zwergentakt neue Versionen selbst von GitHub holt.	Zwergentakt’ın yeni sürümleri GitHub’dan kendisinin alıp almayacağını seçmek için dokun.
+Updates automatisch laden?	Güncellemeler otomatik indirilsin mi?

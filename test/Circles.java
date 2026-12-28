@@ -35,6 +35,18 @@ public class Circles {
         s.save();
     }
 
+    /** Updates der Fassung von GitHub. */
+    static void versions() {
+        check(Version.compare("V5.10", "5.9") > 0 && Version.compare("5.5", "V5.5.0") == 0 && Version.compare("5.5", "5.5.1") < 0 && Version.compare("6.0", "5.99") > 0, "Update: Versionen vergleichen");
+        boolean odd = false;
+        try {
+            Version.of("neu/../5");
+        } catch (IllegalArgumentException e) {
+            odd = true;
+        }
+        check(odd, "Update: fremder Name wird abgelehnt");
+    }
+
     /** Frage und Antwort über die gemeinsame Datei. */
     static void echo() {
         java.util.List<Thing> l = new java.util.ArrayList<>();
@@ -133,6 +145,7 @@ public class Circles {
 
         backups(c);
         echo();
+        versions();
         System.out.println("Fehler: " + bad);
     }
 

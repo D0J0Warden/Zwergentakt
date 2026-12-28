@@ -55,6 +55,8 @@ public class SyncJob extends JobService {
         boolean timer = id == REGULAR || id == CHAIN[0] || id == CHAIN[1];
         if (id == REGULAR) plan(this);
         else if (timer && Sync.any(this)) next(this, id == CHAIN[0] ? CHAIN[1] : CHAIN[0]);
+        // Der Auftrag nach dem Schließen: Inzwischen ist alles draußen.
+        if (id == SOON && !Sync.unsent(this)) return false;
         // Die offene App gleicht selbst ab und kennt den Stand auf dem Bildschirm.
         if (MainActivity.visible || timer && Sync.recent(this)) return false;
         if (!timer || !MobileForm.metered(this)) return run(p);

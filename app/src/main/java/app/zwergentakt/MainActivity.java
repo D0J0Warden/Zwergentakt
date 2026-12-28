@@ -257,6 +257,7 @@ public class MainActivity extends Activity {
         if (ParentLock.closed(this, ParentLock.area(tab))) tab = 0;
         SyncJob.plan(this);
         Sources.plan(this);
+        Updates.plan(this);
         ShortcutActivity.offer(this, store);
         // Widget oder Sticker können inzwischen etwas eingetragen haben.
         if (store.seen != Store.revision) store = new Store(this);
@@ -291,6 +292,8 @@ public class MainActivity extends Activity {
         Voice.leave();
         handler.removeCallbacks(tick);
         visible = false;
+        // Auch wenn gerade ein Abgleich läuft, soll der letzte Eintrag nicht liegen bleiben.
+        Sync.secure(this);
         if (Sync.leaving(this)) Sync.run(this, null);
         super.onStop();
     }

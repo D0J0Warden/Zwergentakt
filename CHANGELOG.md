@@ -2,6 +2,14 @@
 
 Alle Versionen von Zwergentakt, die neueste zuerst. Ab 2.0 installiert sich jede Version als Update über die alte, die Einträge bleiben erhalten.
 
+## 5.5 (28.12.2026)
+
+- **Der letzte Eintrag bleibt nicht mehr liegen**: Wer etwas einträgt und die App gleich schließt, dessen Eintrag geht jetzt auch dann sofort in die gemeinsame Datei, wenn gerade noch ein Abgleich läuft. Beendet das Handy die App zu früh, holt ein kurzer Lauf im Hintergrund das nach. Das gilt auch für Widget, Kachel und Benachrichtigungen.
+- **„Abgleich im Hintergrund“** unter „Familie“: Manche Handys bremsen Apps, die nicht offen sind, besonders Xiaomi, Redmi und Poco. Die App erklärt, was hilft, und öffnet die passenden Einstellungen für Zwergentakt und Google Drive. Auf solchen Handys steht der Hinweis einmal auf „Heute“. Umstellen kannst nur du, eine neue Berechtigung braucht die App nicht.
+- **Mehr zu sehen unter „Abgleich“**: wann zuletzt etwas Neues von den anderen ankam und ob ein eigener Eintrag noch wartet. „Abgleich prüfen“ meldet auch, wenn das Handy Zwergentakt im Hintergrund nicht arbeiten lässt.
+- **Updates von GitHub**, freiwillig und nur in der Fassung von GitHub: Sagst du Ja, sieht die App einmal am Tag im WLAN nach einer neuen Version, lädt sie und zeigt sie auf „Heute“. Installiert wird erst auf deinen Tipp, die Einträge bleiben erhalten. Beim ersten Mal fragt Android, ob Zwergentakt das darf. Ändern lässt sich das unter „Einstellungen“, „Handy und Geräte“. Die Fassung für Google Play aktualisiert weiterhin nur der Store.
+- Im WLAN bittet die App Google Drive jetzt auch von selbst, nach Neuem zu sehen, nicht nur beim Wischen.
+
 ## 5.4 (28.12.2026)
 
 - **Wischen zum Abgleichen**: Auf jeder Seite oben nach unten wischen und loslassen, dann gleicht das Handy sofort ab und zeigt, wann es zuletzt so weit war. Unter „Familie“ gibt es dafür auch einen Knopf.

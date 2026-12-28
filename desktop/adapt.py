@@ -33,7 +33,7 @@ ONLY = {'T.java': [(r's == null \|\| words\.isEmpty\(\) \? s :', 's == null || w
     (r'(?s)web\.getSettings\(\)\.\w+\([^;]*;\n\s*', ''),
     (r'(?s)web\.setWebViewClient\(.*?\n        \}\);', ''),
 ], 'SettingsPage.java': [
-    (r'"Kachel in den Schnelleinstellungen", "Widget auf den Startbildschirm", "Smartwatch", "NFC-Sticker"', '"YouTube-Konto trennen"'),
+    (r'"Kachel in den Schnelleinstellungen", "Widget auf den Startbildschirm", "Smartwatch", "NFC-Sticker", "Updates von GitHub"', '"YouTube-Konto trennen"'),
 ]}
 for p in pathlib.Path(sys.argv[1]).rglob('*.java'):
     s = old = p.read_text()
@@ -79,6 +79,13 @@ body('MobileForm.java', 'static boolean here() {', 'return false;')
 body('MobileForm.java', 'static boolean metered(Context c) {', 'return false;')
 body('MobileForm.java', 'static String net(Context c) {', 'return "";')
 body('MobileForm.java', 'static void show(MainActivity a) {', '')
+# Der Computer bremst nichts im Hintergrund.
+body('AwakeForm.java', 'static boolean here() {', 'return false;')
+body('AwakeForm.java', 'static boolean limited(Context c) {', 'return false;')
+body('AwakeForm.java', 'static boolean open(Context c) {', 'return false;')
+body('AwakeForm.java', 'static void show(MainActivity a) {', '')
+body('AwakeForm.java', 'private static void autostart(MainActivity a) {', '')
+body('AwakeForm.java', 'private static void details(MainActivity a, String app) {', '')
 body('Speech.java', 'static boolean here(Context c) {', 'return web.Js.hears();')
 body('Speech.java', 'private static void listen(MainActivity a, Consumer<String> done) {', '''
         boolean[] over = {false};

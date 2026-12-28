@@ -15,7 +15,7 @@ import android.widget.LinearLayout;
  * aber Google Drive und der Datensparmodus von Android können die Datei zurückhalten. Umstellen kann das nur ein Mensch.
  */
 final class MobileForm {
-    private static final String DRIVE = "com.google.android.apps.docs";
+    static final String DRIVE = "com.google.android.apps.docs";
 
     private MobileForm() {}
 
@@ -73,10 +73,10 @@ final class MobileForm {
         go(a, new Intent(Settings.ACTION_IGNORE_BACKGROUND_DATA_RESTRICTIONS_SETTINGS, Uri.parse("package:" + app)));
     }
 
-    private static void go(MainActivity a, Intent i) {
+    static void go(MainActivity a, Intent i) {
         try {
             a.startActivity(i);
-        } catch (ActivityNotFoundException e) {
+        } catch (ActivityNotFoundException | SecurityException e) {
             a.toast(T.t("Das lässt sich hier nicht öffnen."));
         }
     }

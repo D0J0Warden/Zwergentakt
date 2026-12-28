@@ -12,21 +12,25 @@ export KEYSTORE_PASS
 ANDROID_JAR=$ANDROID_HOME/platforms/android-36/android.jar
 PATH=$ANDROID_HOME/build-tools/36.0.0:$PATH
 M=app/src/main
-CODE=52 NAME=5.4
+CODE=53 NAME=5.5
 rm -rf build && mkdir -p build
 aapt2 compile --dir $M/res -o build/res.zip
 # Die Texterkennung braucht nur der Impfausweis.
 cp -r $M/assets build/assets-play && rm -r build/assets-play/ocr build/assets-play/licenses/BSD-2-Clause-Leptonica.txt
 
-# fassung <Ordner> <mit medizinischen Teilen> <Assets> <Ziel>
+# Nur die Fassung von GitHub aktualisiert sich selbst. Google Play verbietet das, dort fehlen Rechte und Programmteile dafür ganz.
+sed -e '/android.permission.INTERNET"/r app/src/github/rechte.xml' -e '/android:theme="@style\/AppTheme">/r app/src/github/dienste.xml' $M/AndroidManifest.xml > build/AndroidManifest.xml
+[ "$(grep -c 'REQUEST_INSTALL_PACKAGES\|".Updates' build/AndroidManifest.xml)" = 3 ]
+
+# fassung <Ordner> <mit medizinischen Teilen> <Assets> <Ziel> <Quellen> <Manifest>
 fassung() {
   local B=build/$1
   mkdir -p $B/{gen/app/zwergentakt,classes,dex}
   echo "package app.zwergentakt; final class BuildEdition { static final boolean MEDICAL = $2; }" > $B/gen/app/zwergentakt/BuildEdition.java
-  aapt2 link -I "$ANDROID_JAR" --manifest $M/AndroidManifest.xml -A "$3" --java $B/gen \
+  aapt2 link -I "$ANDROID_JAR" --manifest $6 -A "$3" --java $B/gen \
     --min-sdk-version 26 --target-sdk-version 36 --version-code $CODE --version-name $NAME \
     -o $B/base.apk build/res.zip
-  javac --release 8 -Xlint:-options -cp "$ANDROID_JAR:$(ls libs/*.jar)" -d $B/classes $(find $M/java $B/gen -name '*.java')
+  javac --release 8 -Xlint:-options -cp "$ANDROID_JAR:$(ls libs/*.jar)" -d $B/classes $(find $M/java app/src/$5/java $B/gen -name '*.java')
   d8 --release --min-api 26 --lib "$ANDROID_JAR" --output $B/dex $(find $B/classes -name '*.class') libs/*.jar
   (cd $B/dex && zip -q ../base.apk classes.dex)
   if [ "$2" = true ]; then
@@ -37,8 +41,8 @@ fassung() {
   apksigner sign --ks "$KEYSTORE" --ks-pass env:KEYSTORE_PASS --min-sdk-version 26 --out "$4" $B/aligned.apk
   apksigner verify --min-sdk-version 26 "$4"
 }
-fassung voll true $M/assets build/Zwergentakt.apk
-fassung play false build/assets-play build/Zwergentakt-Play.apk
+fassung voll true $M/assets build/Zwergentakt.apk github build/AndroidManifest.xml
+fassung play false build/assets-play build/Zwergentakt-Play.apk play $M/AndroidManifest.xml
 
 # Bundle für Google Play, nur wenn BUNDLETOOL auf bundletool.jar zeigt (https://github.com/google/bundletool).
 [ -n "${BUNDLETOOL:-}" ] || exit 0

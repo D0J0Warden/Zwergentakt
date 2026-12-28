@@ -29,12 +29,12 @@ final class SettingsPage {
             {"Benachrichtigungen und Erinnerungen", "Arbeitsmodus", "Benachrichtigungen", "Einkaufslisten", "Wochenrückblick am Sonntag"},
             {"Familie und Elternsperre", "Familie", "Rollen", "Elternsperre"},
             {"Daten und Sicherung", "Sicherung speichern", "Sicherung einlesen", "Automatische Sicherung", "Passwort für Sicherungen"},
-            {"Handy und Geräte", "Kachel in den Schnelleinstellungen", "Widget auf den Startbildschirm", "Smartwatch", "NFC-Sticker"}};
+            {"Handy und Geräte", "Kachel in den Schnelleinstellungen", "Widget auf den Startbildschirm", "Smartwatch", "NFC-Sticker", "Updates von GitHub"}};
     private final Set<String> open = new HashSet<>();
     private final Fold[] folds = new Fold[TOPICS.length];
 
     static String inside(String[] topic) {
-        return String.join(", ", T.all(Arrays.copyOfRange(topic, 1, topic.length)));
+        return String.join(", ", T.all(Arrays.stream(topic, 1, topic.length).filter(n -> Updates.here() || !n.equals("Updates von GitHub")).toArray(String[]::new)));
     }
 
     /** Öffnet die Einstellungen mit nur diesem Thema aufgeklappt. */
@@ -194,6 +194,7 @@ final class SettingsPage {
 
         box = topic(page, 6);
         a.more.devices(rows(box));
+        Updates.settings(a, box);
         if (box.getChildCount() == 0) {
             page.removeViewAt(page.getChildCount() - 1);
             page.removeViewAt(page.getChildCount() - 1);
