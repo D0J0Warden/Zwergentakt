@@ -209,6 +209,7 @@ final class TodayPage {
         entries.removeIf(e -> !a.fits(e.name) || LOGS.contains(e.name) && !store.enters(e.name));
         boolean fewer = entries.size() < before;
         habits(page);
+        a.shopping.card(page);
         LinearLayout row = null;
         List<Entry> own = new ArrayList<>();
         for (String name : store.today()) for (Entry e : entries) if (e.name.equals(name)) own.add(e);

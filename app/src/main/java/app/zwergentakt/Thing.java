@@ -53,7 +53,8 @@ final class Thing extends Item {
     static final String TILE = "tile";
     /** Pinnwand: title = Text, at = Zeit, state = 1 oben angeheftet, value = letzter Tag, 0 = bleibt, count = 1 gemeldet, log = von wem gemeldet. */
     static final String PIN = "pin";
-    /** Aufgabe für jemanden aus der Familie, siehe Team: text = Personen, je Zeile eine, Rhythmus wie bei HABIT in value, at und log, count = wie oft erledigt. */
+    /** Aufgabe für jemanden aus der Familie, siehe Team: text = Personen, je Zeile eine, Rhythmus wie bei HABIT in value, at und log, count = wie oft erledigt,
+     * state = Aufteilung aus Team. Bei Team.FIXED stehen nach dem Namen ein Tabulator und die Wochentage der Person als Bits. */
     static final String JOB = "job";
     /** Abstimmung: title = Frage, text = Möglichkeiten, je Zeile eine, at = letzter Tag, 0 = offen, state = 1 beendet, count = 1 gemeldet, log = von wem.
      * Stimme: title = Kennung der Abstimmung, text = Person, state = Nummer der Möglichkeit. */

@@ -62,10 +62,15 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: var(--back);
 .camera { width: 100%; height: 100%; object-fit: contain; }
 iframe { border: 0; }
 
+.over { z-index: 5; }
+.over.stack { pointer-events: none; }
+.over.stack > * { pointer-events: auto; }
+
 /* Am großen Bildschirm bleibt der Inhalt in einer gut lesbaren Spalte. */
 @media (min-width: 820px) {
   .screen > .column > .scroll > .column, .screen > .column > .stack > .scroll > .column { width: min(100%, 760px) !important; margin-inline: auto !important; }
 }
+@media (min-width: 820px) { .over.stack > * { width: min(100% - 28px, 560px) !important; justify-self: center !important; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
 @media (min-width: 1000px) {
   .screen > .column:has(> .tabs:not(.gone)) { padding-inline-start: 232px; }

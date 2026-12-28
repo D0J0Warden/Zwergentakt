@@ -379,6 +379,15 @@ public class View {
         return getWidth();
     }
 
+    public void getLocationInWindow(int[] p) {
+        p[0] = (int) Js.place(el, "left");
+        p[1] = (int) Js.place(el, "top");
+    }
+
+    public boolean hasOnClickListeners() {
+        return click != null;
+    }
+
     public final int getLeft() {
         return (int) Js.num(el, "offsetLeft");
     }

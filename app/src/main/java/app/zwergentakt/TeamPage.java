@@ -63,7 +63,7 @@ final class TeamPage {
         return store(Homes.current(a));
     }
 
-    private Store store(int id) {
+    Store store(int id) {
         if (revision != Store.revision) homes.clear();
         revision = Store.revision;
         return homes.computeIfAbsent(id, x -> new Store(a, x));
@@ -295,7 +295,7 @@ final class TeamPage {
     }
 
     /** Bei mehreren Familien steht dabei, aus welcher etwas kommt. */
-    private String from(int home) {
+    String from(int home) {
         return Homes.several(a) ? Homes.name(a, home) + ", " : "";
     }
 
@@ -321,7 +321,7 @@ final class TeamPage {
     // ---------------------------------------------------------------- Aufgabenverteilung
 
     private void jobs(LinearLayout page) {
-        a.life.head(page, "Aufgabenverteilung", T.t("Wer macht was? Mehrere Personen wechseln sich ab: Nach dem Abhaken ist die nächste dran."));
+        a.life.head(page, "Aufgabenverteilung", T.t("Wer macht was? Im Wechsel, an festen Tagen oder einfach, wer aus der Liste Zeit hat."));
         List<Thing> list = Life.of(all(), Thing.JOB), now = new ArrayList<>(), later = new ArrayList<>(), done = new ArrayList<>();
         for (Thing t : list) (Life.ticked(t, today()) ? done : Life.due(t, today()) ? now : later).add(t);
         jobs(page, T.t("Heute dran"), now);
@@ -338,13 +338,30 @@ final class TeamPage {
         if (list.isEmpty()) return;
         page.addView(Ui.title(a, title));
         for (Thing t : list) {
-            String who = Team.turn(t, today()), below = (who.isEmpty() ? T.t("Wer Zeit hat") : "👤 " + who) + "\n" + a.life.rhythm(t);
+            String below = who(t) + (t.state == Team.FIXED ? "" : "\n" + a.life.rhythm(t));
             a.life.tick(page, t.title, below, Life.ticked(t, today()), () -> edit(t, x -> Life.check(x, today())), !home().can(Thing.JOB) ? null : () -> jobMenu(t));
         }
     }
 
+    /** Wer dran ist. Bei festen Tagen steht darunter die ganze Woche, damit auch die nächsten Tage klar sind. */
+    private String who(Thing t) {
+        List<String> turn = Team.turn(t, today());
+        String now = turn.isEmpty() ? T.t("Wer Zeit hat") : turn.size() == 1 ? "👤 " + turn.get(0) : "👥 " + T.t("Wer Zeit hat: {0}", String.join(", ", turn));
+        if (t.state == Team.FIXED) {
+            List<String> l = new ArrayList<>();
+            if (!turn.isEmpty()) l.add(now);
+            for (Map.Entry<String, Integer> e : Team.days(t).entrySet()) {
+                List<String> days = new ArrayList<>();
+                for (int d = 0; d < 7; d++) if ((e.getValue() >> d & 1) == 1) days.add(LifePage.shortDay(d));
+                if (!days.isEmpty()) l.add(e.getKey() + ": " + String.join(", ", days));
+            }
+            return String.join("\n", l);
+        }
+        return now;
+    }
+
     private void jobMenu(Thing t) {
-        if (Team.people(t).size() < 2) {
+        if (!Team.swaps(t)) {
             job(t, t.title);
             return;
         }
@@ -358,10 +375,29 @@ final class TeamPage {
         LinearLayout box = a.life.form(), list = Ui.column(a);
         EditText name = a.field(T.t("Was ist zu tun?"), title);
         box.addView(name);
-        box.addView(Ui.text(a, T.t("Wer? Mehrere wechseln sich ab, ohne Auswahl macht es, wer Zeit hat."), 14, Ui.DIM), Ui.full(a, 12));
+        box.addView(Ui.text(a, T.t("Wer? Ohne Auswahl macht es, wer Zeit hat."), 14, Ui.DIM), Ui.full(a, 12));
         List<String> chosen = new ArrayList<>(old == null ? new ArrayList<>() : Team.people(old)), known = people();
         for (String s : chosen) if (!known.contains(s)) known.add(s);
-        Runnable[] show = new Runnable[1];
+        int[] mode = {old == null ? Team.TURNS : old.state};
+        Map<String, Integer> week = new HashMap<>(old == null ? new HashMap<>() : Team.days(old));
+        LinearLayout split = Ui.column(a), fixed = Ui.column(a), often = Ui.column(a);
+        Runnable[] show = new Runnable[1], days = new Runnable[1];
+        days[0] = () -> {
+            // Allein oder ohne Namen gibt es nichts aufzuteilen.
+            split.setVisibility(chosen.size() > 1 ? android.view.View.VISIBLE : android.view.View.GONE);
+            boolean fix = mode[0] == Team.FIXED && chosen.size() > 1;
+            often.setVisibility(fix ? android.view.View.GONE : android.view.View.VISIBLE);
+            fixed.removeAllViews();
+            if (!fix) return;
+            for (String s : chosen) {
+                fixed.addView(Ui.text(a, s, 15, Ui.TEXT), Ui.full(a, 10));
+                fixed.addView(a.life.week(week.getOrDefault(s, 0), bits -> {
+                    week.put(s, bits);
+                    days[0].run();
+                }), Ui.full(a, 4));
+            }
+            a.life.hint(fixed, T.t("Tippe bei jeder Person ihre Tage an. Sind an einem Tag mehrere eingetragen, reicht eine davon."));
+        };
         show[0] = () -> {
             list.removeAllViews();
             for (String s : known) {
@@ -369,6 +405,7 @@ final class TeamPage {
                 c.setOnCheckedChangeListener((v, on) -> {
                     if (on) chosen.add(s);
                     else chosen.remove(s);
+                    days[0].run();
                 });
                 list.addView(c);
             }
@@ -379,14 +416,29 @@ final class TeamPage {
             if (!known.contains(s)) known.add(s);
             if (!chosen.contains(s)) chosen.add(s);
             show[0].run();
+            days[0].run();
         })), Ui.full(a, 6));
-        LifePage.Rhythm often = a.life.new Rhythm(box, old);
+        split.addView(Ui.text(a, T.t("Wie teilt ihr es auf?"), 14, Ui.DIM), Ui.full(a, 12));
+        split.addView(Ui.grid(a, new String[] {T.t("Im Wechsel"), T.t("Wer Zeit hat"), T.t("Feste Tage je Person")}, mode[0], i -> {
+            mode[0] = i;
+            days[0].run();
+        }), Ui.full(a, 6));
+        box.addView(split);
+        box.addView(fixed);
+        LifePage.Rhythm rhythm = a.life.new Rhythm(often, old);
+        box.addView(often);
+        days[0].run();
         a.life.show(T.t("Aufgabe"), box, () -> {
             if (LifePage.get(name).isEmpty()) return;
             Consumer<Thing> fill = t -> {
                 t.title = LifePage.get(name);
+                rhythm.save(t);
+                t.state = chosen.size() > 1 ? mode[0] : Team.TURNS;
                 t.text = String.join("\n", chosen);
-                often.save(t);
+                if (t.state != Team.FIXED) return;
+                Map<String, Integer> l = new java.util.LinkedHashMap<>();
+                for (String s : chosen) l.put(s, week.getOrDefault(s, 0));
+                Team.fix(t, l);
             };
             if (old == null) {
                 Thing t = a.life.make(Thing.JOB, "");
@@ -441,7 +493,9 @@ final class TeamPage {
             a.render();
         }), Ui.full(a, 14));
         boolean may = home().can(Thing.SHOP);
-        if (may) page.addView(Ui.button(a, T.t("Eintragen"), true, v -> goods()), Ui.full(a, 12));
+        if (may) page.addView(Ui.button(a, T.t("Eintragen"), true, v -> goods(home(), shop)), Ui.full(a, 12));
+
+        if (Team.goods(all, Long.MAX_VALUE).size() > 1) page.addView(Ui.button(a, "🛒  " + T.t("Alle Listen auf einmal"), false, v -> a.shopping.open()), Ui.full(a, 8));
 
         List<Thing> open = new ArrayList<>(), done = new ArrayList<>();
         for (Thing t : all) if (t.log.equals(shop)) (t.state == 0 ? open : done).add(t);
@@ -459,7 +513,7 @@ final class TeamPage {
             for (Thing t : done) good(page, t, may);
             if (may) page.addView(Ui.button(a, T.t("Gekauftes entfernen"), false, v -> bought(shop)), Ui.full(a, 8));
         }
-        if (may) a.life.suggest(page, T.all(GOODS), open, this::good, this::goods);
+        if (may) a.life.suggest(page, T.all(GOODS), open, this::good, () -> goods(home(), shop));
     }
 
     private void good(LinearLayout page, Thing t, boolean may) {
@@ -489,15 +543,15 @@ final class TeamPage {
         add(t);
     }
 
-    private void goods() {
+    void goods(Store to, String list) {
         LinearLayout box = a.life.form();
         EditText e = a.life.lines(T.t("Je Zeile etwas, zum Beispiel 2 Milch"), "");
         box.addView(e);
-        a.life.show(T.t(shop), box, () -> {
-            Store s = home();
+        a.life.show(T.t(list), box, () -> {
+            Store s = store(to.id);
             for (String x : Life.lines(LifePage.get(e))) {
                 Thing t = a.life.make(Thing.SHOP, x);
-                t.log = shop;
+                t.log = list;
                 t.by = s.me;
                 s.things.add(t);
             }
@@ -734,27 +788,20 @@ final class TeamPage {
         return String.join("\n", lines);
     }
 
-    /** Eine Zeile je Kategorie, rechts die Stufe. Über den Gruppen lassen sich mehrere auf einmal stellen. */
+    /** Eine Zeile je Kategorie, rechts die Stufe. Je Gruppe und für alles lassen sich mehrere auf einmal stellen. */
     private void levels(LinearLayout box, Rights r) {
         List<Runnable> fresh = new ArrayList<>();
-        box.addView(Ui.text(a, T.t("Tippe auf eine Kategorie, um sie einzeln einzustellen."), 14, Ui.DIM), Ui.full(a, 14));
+        box.addView(Ui.text(a, T.t("Klappe ein Thema auf und stelle jede Kategorie einzeln ein."), 14, Ui.DIM), Ui.full(a, 14));
         List<Integer> areas = areas(), every = new ArrayList<>();
         for (int i = 0; i < Rights.AREAS.size(); i++) every.add(i);
         box.addView(Ui.button(a, T.t("Alle Kategorien auf einmal"), false, v -> several(T.t("Alle Kategorien auf einmal"), r, every, fresh)), Ui.full(a, 10));
         String group = "";
+        LinearLayout inside = null;
         for (int i : areas) {
             Rights.Area x = Rights.AREAS.get(i);
             if (!x.group.equals(group)) {
                 group = x.group;
-                List<Integer> same = new ArrayList<>(every);
-                same.removeIf(k -> !Rights.AREAS.get(k).group.equals(x.group));
-                LinearLayout head = Ui.row(a);
-                head.setGravity(Gravity.CENTER_VERTICAL);
-                head.addView(Ui.head(a, T.t(group), 17), Ui.share(a, 0));
-                TextView all = Ui.button(a, T.t("Alle"), false, v -> several(T.t(x.group), r, same, fresh));
-                all.setContentDescription(T.t(x.group) + ": " + T.t("Alle"));
-                head.addView(all);
-                box.addView(head, Ui.full(a, 18));
+                inside = group(box, r, areas, group, fresh);
             }
             LinearLayout row = Ui.row(a);
             row.setGravity(Gravity.CENTER_VERTICAL);
@@ -772,10 +819,48 @@ final class TeamPage {
             fresh.add(show);
             row.setOnClickListener(v -> level(T.t(x.name), x.choices, r.levels[i], l -> {
                 r.levels[i] = l;
-                show.run();
+                for (Runnable f : fresh) f.run();
             }));
-            box.addView(row, Ui.full(a, 6));
+            inside.addView(row, Ui.full(a, 6));
         }
+    }
+
+    /** Eine Gruppe zum Aufklappen, damit nicht alle Kategorien auf einmal dastehen. Darunter steht, was gerade gilt. */
+    private LinearLayout group(LinearLayout box, Rights r, List<Integer> areas, String name, List<Runnable> fresh) {
+        List<Integer> same = new ArrayList<>(areas), every = new ArrayList<>();
+        same.removeIf(k -> !Rights.AREAS.get(k).group.equals(name));
+        for (int k = 0; k < Rights.AREAS.size(); k++) if (Rights.AREAS.get(k).group.equals(name)) every.add(k);
+        LinearLayout head = Ui.row(a), words = Ui.column(a), inside = Ui.column(a);
+        head.setGravity(Gravity.CENTER_VERTICAL);
+        head.setPadding(Ui.dp(a, 14), Ui.dp(a, 10), Ui.dp(a, 10), Ui.dp(a, 10));
+        head.setBackground(Ui.box(a, Ui.RAISED, Ui.ROUND));
+        TextView title = Ui.head(a, "", 17), state = Ui.text(a, "", 14, Ui.DIM);
+        words.addView(title);
+        words.addView(state);
+        head.addView(words, Ui.share(a, 0));
+        TextView all = Ui.button(a, T.t("Alle"), false, v -> several(T.t(name), r, every, fresh));
+        all.setContentDescription(T.t(name) + ": " + T.t("Alle"));
+        head.addView(all);
+        inside.setVisibility(android.view.View.GONE);
+        Runnable show = () -> {
+            title.setText((inside.getVisibility() == android.view.View.VISIBLE ? "▾  " : "▸  ") + T.t(name));
+            List<String> l = new ArrayList<>();
+            for (int level = Rights.EDIT; level >= Rights.HIDE; level--) {
+                int n = 0;
+                for (int k : same) if (r.levels[k] == level) n++;
+                if (n > 0) l.add(T.t(LEVELS[level]) + ": " + n);
+            }
+            state.setText(String.join(", ", l));
+        };
+        head.setOnClickListener(v -> {
+            inside.setVisibility(inside.getVisibility() == android.view.View.VISIBLE ? android.view.View.GONE : android.view.View.VISIBLE);
+            show.run();
+        });
+        show.run();
+        fresh.add(show);
+        box.addView(head, Ui.full(a, 10));
+        box.addView(inside);
+        return inside;
     }
 
     private void several(String title, Rights r, List<Integer> areas, List<Runnable> fresh) {

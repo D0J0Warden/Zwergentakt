@@ -66,7 +66,7 @@ body('Labels.java', 'static void print(Context c) {', '''
         }
         web.Js.download("Zwergentakt Etiketten.pdf", "application/pdf", out.toByteArray());
     ''')
-body('MainActivity.java', 'private void watchBack() {', '')
+body('MainActivity.java', '    void watchBack() {', '')
 body('TipStrip.java', 'private final class Strip extends HorizontalScrollView {', '''
         Strip(Context c) {
             super(c);

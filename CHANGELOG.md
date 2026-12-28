@@ -2,6 +2,15 @@
 
 Alle Versionen von Zwergentakt, die neueste zuerst. Ab 2.0 installiert sich jede Version als Update über die alte, die Einträge bleiben erhalten.
 
+## 5.1 (28.12.2026)
+
+- **Guide zeigt dir die App**: Ein Rundgang führt dich durch alle fünf Reiter, dunkelt den Rest ab, rahmt die wichtige Stelle ein und erklärt sie. Auch die anderen Themen im Guide zeigen erst auf der echten Seite, wo etwas steht, danach probierst du es selbst aus.
+- **„Diese Seite erklären“**: Der Knopf steht unten auf den wichtigsten Seiten und startet die Erklärung jederzeit wieder.
+- **Rollen übersichtlicher**: Die Kategorien sind nach Themen zum Aufklappen geordnet, darunter steht, wie viele davon gezeigt oder geändert werden dürfen. Jede bleibt einzeln einstellbar.
+- **Aufgabenverteilung**: Neben „Im Wechsel“ gibt es jetzt „Wer Zeit hat“, dann reicht irgendjemand aus der Liste, und „Feste Tage je Person“, zum Beispiel montags Mama und mittwochs Papa. Erinnert werden nur die Personen, die an dem Tag gemeint sind.
+- **Einkaufslisten im Fenster**: Auf „Heute“ steht groß, was fehlt. Ein Tipp öffnet ein Fenster mit allen Listen zum Abhaken und Ergänzen. Es erscheint auch von selbst, wenn jemand anderes etwas aufgeschrieben hat, das lässt sich auf jedem Gerät abschalten.
+- Auch für 5.1 gilt: Alle Handys einer Familie sollten dieselbe Version haben. In 5.0 sieht eine Aufgabe ohne Wechsel aus wie eine im Wechsel.
+
 ## 5.0 (28.12.2026)
 
 - **Familie als eigener Bereich**: Unter „Mehr“, „Familie“ legst du fest, wer dazugehört: Kinder, Eltern, Großeltern und andere, auch ohne eigenes Handy. Pinnwand, Aufgabenverteilung, Einkaufslisten, Abstimmungen und Rollen gehören jetzt zur Familie und nicht mehr zu einem einzelnen Kind.

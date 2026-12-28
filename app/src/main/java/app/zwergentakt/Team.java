@@ -11,24 +11,70 @@ final class Team {
 
     // ---------------------------------------------------------------- Aufgabenverteilung
 
-    /** Alle, die sich abwechseln, in ihrer Reihenfolge. Leer = wer gerade Zeit hat. */
+    /** Aufteilung in Thing.state: im Wechsel, irgendjemand aus der Liste, feste Wochentage je Person. */
+    static final int TURNS = 0, ANYONE = 1, FIXED = 2;
+
+    /** Alle aus der Liste, in ihrer Reihenfolge. Leer = wer gerade Zeit hat. */
     static List<String> people(Thing job) {
-        return Life.lines(job.text);
+        List<String> l = new ArrayList<>();
+        for (String s : Life.lines(job.text)) l.add(s.split("\t", 2)[0].trim());
+        return l;
     }
 
-    /** Wer jetzt dran ist, leer = wer gerade Zeit hat. Mit jedem Abhaken ist die nächste Person dran. */
-    static String turn(Thing job, long day) {
+    /** Je Person ihre Wochentage, Montag = Bit 0. Nur bei fester Aufteilung gefüllt. */
+    static Map<String, Integer> days(Thing job) {
+        Map<String, Integer> out = new LinkedHashMap<>();
+        if (job.state != FIXED) return out;
+        for (String s : Life.lines(job.text)) {
+            String[] p = s.split("\t", 2);
+            int bits = 0;
+            try {
+                if (p.length > 1) bits = Integer.parseInt(p[1].trim()) & 127;
+            } catch (NumberFormatException e) {
+                // Unlesbare Tage zählen wie keine.
+            }
+            out.put(p[0].trim(), bits);
+        }
+        return out;
+    }
+
+    /** Setzt feste Tage und damit auch den Rhythmus. Personen ohne Tag bleiben in der Liste. Ohne einen einzigen Tag gilt „irgendjemand“. */
+    static void fix(Thing job, Map<String, Integer> days) {
+        int all = 0;
+        List<String> l = new ArrayList<>();
+        for (Map.Entry<String, Integer> e : days.entrySet()) {
+            all |= e.getValue();
+            l.add(e.getKey() + "\t" + e.getValue());
+        }
+        job.state = all == 0 ? ANYONE : FIXED;
+        job.text = String.join("\n", all == 0 ? new ArrayList<>(days.keySet()) : l);
+        Life.rhythm(job, all == 0 ? Life.DAILY : Life.WEEKDAYS, all);
+    }
+
+    /** Wer an diesem Tag dran ist, mehrere heißt: eine Person davon reicht. Leer = wer gerade Zeit hat. */
+    static List<String> turn(Thing job, long day) {
         List<String> l = people(job);
-        if (l.isEmpty()) return "";
+        if (l.isEmpty() || job.state == ANYONE) return l;
+        if (job.state == FIXED) {
+            int bit = 1 << java.time.LocalDate.ofEpochDay(day).getDayOfWeek().getValue() - 1;
+            List<String> out = new ArrayList<>();
+            for (Map.Entry<String, Integer> e : days(job).entrySet()) if ((e.getValue() & bit) != 0) out.add(e.getKey());
+            return out;
+        }
         // Gerade abgehakt: noch zeigen, wer es war.
         int n = job.count - (Life.ticked(job, day) ? 1 : 0);
-        return l.get(Math.floorMod(n, l.size()));
+        return java.util.Collections.singletonList(l.get(Math.floorMod(n, l.size())));
+    }
+
+    /** Ob sich eine Person diesmal vertreten lassen kann. */
+    static boolean swaps(Thing job) {
+        return job.state == TURNS && people(job).size() > 1;
     }
 
     /** Gibt die Aufgabe an die nächste Person weiter, ohne sie abzuhaken. */
     static void skip(Thing job, long day) {
+        if (!swaps(job)) return;
         List<String> l = people(job);
-        if (l.size() < 2) return;
         // Nur die beiden tauschen, danach geht es in der alten Reihenfolge weiter.
         int n = Math.floorMod(job.count - (Life.ticked(job, day) ? 1 : 0), l.size()), next = (n + 1) % l.size();
         String x = l.get(n);
@@ -38,7 +84,9 @@ final class Team {
     }
 
     static boolean mine(Thing job, String me, long day) {
-        return !me.isEmpty() && turn(job, day).equalsIgnoreCase(me);
+        if (me.isEmpty()) return false;
+        for (String s : turn(job, day)) if (s.equalsIgnoreCase(me)) return true;
+        return false;
     }
 
     // ---------------------------------------------------------------- Abstimmungen
@@ -84,6 +132,23 @@ final class Team {
     /** Löscht eine Abstimmung mit allen Stimmen. */
     static void drop(List<Thing> all, String poll) {
         all.removeIf(t -> t.id.equals(poll) || t.kind.equals(Thing.VOTE) && t.title.equals(poll));
+    }
+
+    // ---------------------------------------------------------------- Einkaufslisten
+
+    /** Je Liste, was offen ist, dahinter was seit since gekauft wurde. Leere Listen fehlen. */
+    static Map<String, List<Thing>> goods(List<Thing> all, long since) {
+        Map<String, List<Thing>> out = new LinkedHashMap<>();
+        // Die Listen behalten ihren Platz, auch wenn auf einer gerade das Letzte abgehakt wurde.
+        for (Thing t : Life.of(all, Thing.SHOP)) if (t.state == 0 || t.at >= since) out.computeIfAbsent(t.log, x -> new ArrayList<>()).add(t);
+        for (List<Thing> l : out.values()) l.sort((x, y) -> x.state - y.state);
+        return out;
+    }
+
+    /** Ob andere etwas aufgeschrieben haben, das dieses Handy noch nicht gezeigt hat. */
+    static boolean newGoods(List<Thing> all, java.util.Set<String> seen, String me) {
+        for (Thing t : all) if (t.kind.equals(Thing.SHOP) && t.state == 0 && !seen.contains(t.id) && !t.by.equals(me)) return true;
+        return false;
     }
 
     // ---------------------------------------------------------------- Pinnwand

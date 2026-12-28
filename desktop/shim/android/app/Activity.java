@@ -56,6 +56,12 @@ public class Activity extends Context {
         box.addView(v, new FrameLayout.LayoutParams(-1, -1));
     }
 
+    /** Liegt über der Seite. Ein leerer Rahmen lässt Berührungen durch. */
+    public void addContentView(View v, android.view.ViewGroup.LayoutParams p) {
+        web.Js.mark(v.el, "over", true);
+        box.addView(v, p);
+    }
+
     public void startActivityForResult(Intent i, int request) {
         Stage.start(i, request);
     }

@@ -268,6 +268,10 @@ public final class Js {
     @JSBody(params = "done", script = "host.askMicrophone(done);")
     public static native void askMicrophone(Done done);
 
+    /** Abstand vom Rand des Fensters. */
+    @JSBody(params = {"e", "side"}, script = "return e.getBoundingClientRect()[side];")
+    public static native double place(JSObject e, String side);
+
     /** Setzt die Eingabe auf das erste Feld eines Dialogs, sonst auf den Dialog selbst. */
     @JSBody(params = "e", script = "var f = e.querySelector('textarea, input'); if (f && matchMedia('(pointer: fine)').matches) f.focus(); else { e.tabIndex = -1; e.focus(); }")
     public static native void first(JSObject e);
