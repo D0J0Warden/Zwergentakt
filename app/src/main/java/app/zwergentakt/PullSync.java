@@ -13,7 +13,7 @@ import android.widget.TextView;
 /** Die Seite unter dem Kopf: Oben nach unten gewischt, gleicht sie ab. Darüber zeigt eine Zeile, was gerade passiert. */
 final class PullSync extends ScrollView {
     private static final int FAR = 90, TALL = 64;
-    private static final long REST = 1_200;
+    private static final long REST = 2_500;
 
     /** Gehört direkt über diese Ansicht. */
     final LinearLayout head;
@@ -39,7 +39,7 @@ final class PullSync extends ScrollView {
         p.setMarginEnd(Ui.dp(a, 10));
         head.addView(icon, p);
         text = Ui.text(a, "", 14, Ui.TEXT);
-        text.setMaxLines(2);
+        text.setMaxLines(3);
         head.addView(text);
         tall(0);
     }
@@ -113,7 +113,7 @@ final class PullSync extends ScrollView {
         }
         text.setText(T.t("Wird abgeglichen …"));
         a.syncBar.sync(() -> {
-            text.setText(T.t("Abgeglichen"));
+            text.setText(Sync.result(a));
             postDelayed(this::close, REST);
         }, this::close);
     }

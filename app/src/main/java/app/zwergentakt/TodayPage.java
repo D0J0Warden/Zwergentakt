@@ -201,6 +201,7 @@ final class TodayPage {
         String stuck = Sync.blocked(a, store.id);
         if (!stuck.isEmpty()) a.card(T.t("Der Abgleich mit der Familie steht"), stuck, a::family);
         else if (!Sync.silent(a, store.id).isEmpty()) a.card(T.t("Der Abgleich kommt nicht überall an"), T.t("Seit über einem Tag keine Antwort von: {0}. Tippe, um nachzusehen.", Sync.silent(a, store.id)), a::family);
+        else if (HomeForm.open(a)) a.card(T.t("Auf den Startbildschirm"), T.t("So öffnest du Zwergentakt wie eine App, auch ohne Internet. Am besten gleich, bevor du etwas einträgst."), () -> HomeForm.show(a));
         else if (AwakeForm.open(a)) a.card(T.t("Abgleich im Hintergrund"), T.t("Dieses Handy bremst Apps, die nicht offen sind. Tippe, damit Einträge schneller bei allen ankommen."), () -> AwakeForm.show(a));
         else if (MobileForm.open(a)) a.card(T.t("Abgleich im Mobilfunk"), T.t("Du bist gerade ohne WLAN unterwegs. Tippe, damit eure Handys sich auch so abgleichen."), () -> MobileForm.show(a));
         Updates.card(a);

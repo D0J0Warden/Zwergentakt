@@ -3,13 +3,13 @@
 @font-face { font-family: 'nunito-head'; src: url(assets/fonts/nunito-head.ttf); }
 :root { color-scheme: dark; --back: #0D1932; --surface: #16264A; --raised: #22355F; --text: #EEF2FA; --accent: #8FD3C4; }
 * { box-sizing: border-box; }
-html, body { margin: 0; height: 100%; overflow: hidden; background: var(--back); color: var(--text); font-family: nunito-body, system-ui, sans-serif; }
+html, body { margin: 0; height: 100%; overflow: hidden; overscroll-behavior: none; -webkit-text-size-adjust: 100%; -webkit-touch-callout: none; background: var(--back); color: var(--text); font-family: nunito-body, system-ui, sans-serif; }
 #wait { position: fixed; inset: 0; display: grid; place-content: center; padding: 24px; text-align: center; font-size: 18px; }
 
 .v { min-width: 0; position: relative; -webkit-tap-highlight-color: transparent; }
 .gone { display: none !important; }
 .off { opacity: .45; pointer-events: none; }
-.screen { position: fixed; inset: 0; background: var(--back); }
+.screen { position: fixed; inset: 0; background: var(--back); padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
 .row { display: flex; flex-direction: row; }
 .column { flex-direction: column; }
 .stack { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); }

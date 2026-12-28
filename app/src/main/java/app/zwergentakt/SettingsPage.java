@@ -194,6 +194,8 @@ final class SettingsPage {
 
         box = topic(page, 6);
         a.more.devices(rows(box));
+        if (HomeForm.place() != HomeForm.NONE) box.addView(Ui.button(a, T.t("Auf den Startbildschirm"), false, v -> HomeForm.show(a)), Ui.full(a, 8));
+        if (HomeForm.apple()) hint(box, T.t(HomeForm.LIMITS));
         Updates.settings(a, box);
         if (box.getChildCount() == 0) {
             page.removeViewAt(page.getChildCount() - 1);

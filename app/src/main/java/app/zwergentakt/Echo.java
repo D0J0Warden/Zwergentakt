@@ -83,6 +83,23 @@ final class Echo {
         return l;
     }
 
+    /** Ob alle anderen Handys antworten können und die letzte Frage beantwortet haben. Dann haben sie alles, was bis zu dieser Frage eingetragen war. */
+    static boolean settled(List<Thing> things, String self, Map<String, Phones.Phone> phones) {
+        if (asked(things, self) == 0 || !open(things, self, phones).isEmpty()) return false;
+        boolean others = false;
+        for (Map.Entry<String, Phones.Phone> p : phones.entrySet()) {
+            if (p.getKey().equals(self) || p.getValue().code == 0) continue;
+            if (p.getValue().code < FIRST) return false;
+            others = true;
+        }
+        return others;
+    }
+
+    /** Fragt nach, ob ein neuer Stand angekommen ist. Eine offene Frage bleibt stehen, und öfter als alle gap wird nicht gefragt, denn jede Antwort überträgt die Datei. */
+    static void renew(List<Thing> things, String self, Map<String, Phones.Phone> phones, long now, long gap) {
+        if (settled(things, self, phones) && now - asked(things, self) >= gap) ask(things, self, now);
+    }
+
     /** Fragt von selbst höchstens einmal am Tag und erst, wenn alle geantwortet haben. So bleibt sichtbar, seit wann jemand fehlt. */
     static void daily(List<Thing> things, String self, Map<String, Phones.Phone> phones, long now) {
         boolean others = false;

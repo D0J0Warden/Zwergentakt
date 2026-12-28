@@ -3227,3 +3227,27 @@ Dieser Code steht noch nicht in der Datei auf diesem Handy. Lass auf dem anderen
 Warte auf die Einladung …	Czekam na zaproszenie …
 {0} ist jetzt dabei.	{0} jest już w rodzinie.
 ✓ Der Code steht in der gemeinsamen Datei. Bis er auf dem anderen Handy ankommt, kann es etwas dauern. Lass dieses Fenster so lange offen.	✓ Kod jest we wspólnym pliku. Zanim dotrze na drugi telefon, może minąć chwila. Zostaw to okno do tego czasu otwarte.
+Abgeglichen und von allen anderen bestätigt	Zsynchronizowano i potwierdzono na wszystkich innych telefonach
+Bei allen anderen angekommen, Stand: {0}	Dotarło do wszystkich innych: twój stan z {0}
+Datei abgeglichen. Die anderen Handys müssen den Empfang noch bestätigen.	Plik zsynchronizowany. Inne telefony muszą jeszcze potwierdzić odbiór.
+Dein Stand ist bei allen anderen angekommen.	Twój stan dotarł na wszystkie inne telefony.
+Noch nicht von allen anderen bestätigt.	Jeszcze niepotwierdzone przez wszystkie inne telefony.
+„Abgeglichen“ heißt: Dieses Handy hatte Internet und hat die gemeinsame Datei gelesen und geschrieben. Übertragen muss sie Google Drive. Ob dein Stand bei den anderen ist, bestätigen deshalb deren Handys.	„Zsynchronizowano” oznacza: ten telefon miał internet oraz odczytał i zapisał wspólny plik. Przesłać musi go Dysk Google. Dlatego to inne telefony potwierdzają, czy twój stan do nich dotarł.
+Kein Internet. Deine Einträge bleiben auf diesem Handy und gehen raus, sobald es wieder da ist.	Brak internetu. Twoje wpisy zostają na tym telefonie i zostaną wysłane, gdy tylko wróci.
+1. Tippe in Safari auf Teilen, das Quadrat mit dem Pfeil nach oben.\n2. Wähle „Zum Home-Bildschirm“ und tippe auf „Hinzufügen“.\n3. Öffne Zwergentakt ab jetzt über das neue Symbol.	1. W Safari dotknij Udostępnij, kwadratu ze strzałką w górę.\n2. Wybierz „Do ekranu początkowego” i dotknij „Dodaj”.\n3. Od teraz otwieraj Zwergentakt nową ikoną.
+Auf den Startbildschirm	Na ekran główny
+Eine App im App Store ist nicht geplant. Apple verlangt dafür jedes Jahr eine Gebühr, und die müsste ich bei einer kostenlosen App selbst tragen. Auf dem iPhone läuft Zwergentakt aber als Web-App im Browser, vorerst ohne Abgleich mit der Familie.	Aplikacja w App Store nie jest planowana. Apple pobiera za to co roku opłatę, którą przy bezpłatnej aplikacji trzeba by pokryć z własnej kieszeni. Na iPhonie Zwergentakt działa jednak jako aplikacja internetowa w przeglądarce, na razie bez synchronizacji z rodziną.
+Einträge aus Safari wandern nicht mit. Hast du hier schon etwas eingetragen, speichere vorher eine Sicherung und lies sie danach in der neuen App ein.	Wpisy z Safari nie przechodzą dalej. Jeśli masz tu już jakieś wpisy, zapisz najpierw kopię zapasową, a potem wczytaj ją w nowej aplikacji.
+So öffnest du Zwergentakt wie eine App, auch ohne Internet. Am besten gleich, bevor du etwas einträgst.	Tak otworzysz Zwergentakt jak aplikację, także bez internetu. Najlepiej od razu, zanim coś wpiszesz.
+Öffne das Menü des Browsers und wähle „Zum Startbildschirm hinzufügen“ oder „App installieren“.	Otwórz menu przeglądarki i wybierz „Dodaj do ekranu głównego” lub „Zainstaluj aplikację”.
+Auf iPhone und iPad gibt es noch keinen Abgleich mit der Familie und keine Erinnerungen, solange die App zu ist.	Na iPhonie i iPadzie nie ma jeszcze synchronizacji z rodziną ani przypomnień, gdy aplikacja jest zamknięta.
+Der Notfall-Patch wird geladen …	Pobieranie poprawki awaryjnej…
+Einträge von vor dem Update öffnen ({0})	Otwórz wpisy sprzed aktualizacji ({0})
+Notfall-Patch	Poprawka awaryjna
+Notfall-Patch {0} ist installiert	Poprawka awaryjna {0} jest zainstalowana
+Nur für schwere Fehler: Zwergentakt liest einmal am Tag bei GitHub eine winzige Datei, auch im Mobilfunk. Steht dort ein Notfall-Patch, lädt die App ihn im WLAN, sichert vorher alle Einträge und installiert ihn von selbst, wenn Android das erlaubt. GitHub sieht dabei die IP-Adresse, Einträge werden nicht übertragen.	Tylko przy poważnych błędach: raz dziennie Zwergentakt odczytuje z GitHuba maleńki plik, także przez dane komórkowe. Jeśli zapowiada on poprawkę awaryjną, aplikacja pobiera ją przez Wi-Fi, najpierw zapisuje kopię wszystkich wpisów i instaluje ją sama, jeśli Android na to pozwala. GitHub widzi przy tym adres IP; wpisy nie są przesyłane.
+Tippe, um ihn zu installieren. Vorher sichert die App alle Einträge.	Stuknij, aby ją zainstalować. Najpierw aplikacja zapisze kopię wszystkich wpisów.
+Wichtig: Notfall-Patch {0}	Ważne: poprawka awaryjna {0}
+{0} Eure Einträge sind unverändert. Tippe, um diesen Hinweis zu schließen.	{0} Wasze wpisy są bez zmian. Stuknij, aby zamknąć tę wiadomość.
+{0}: Der Notfall-Patch {1} fehlt noch. Bitte dort aktualisieren.	{0}: brakuje jeszcze poprawki awaryjnej {1}. Zaktualizuj tam aplikację.
+Öffne Zwergentakt und tippe auf „Heute“ auf den roten Hinweis.	Otwórz Zwergentakt i stuknij czerwoną wiadomość w „Dziś”.

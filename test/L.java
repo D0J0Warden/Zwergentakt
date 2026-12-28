@@ -46,7 +46,7 @@ public class L {
                 m = Pattern.compile("\"([^\"]*)\"").matcher(text.substring(text.indexOf("TOPICS = {"), text.indexOf("}};")));
                 while (m.find()) used.add(m.group(1));
             }
-            if (p.endsWith("Updates.java")) {
+            if (p.endsWith("Updates.java") || p.endsWith("Rescue.java")) {
                 m = Pattern.compile("ABOUT = \"([^\"]*)\"").matcher(text);
                 while (m.find()) used.add(m.group(1));
             }

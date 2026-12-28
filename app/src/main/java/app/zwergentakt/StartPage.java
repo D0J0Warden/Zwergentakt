@@ -264,7 +264,7 @@ final class StartPage {
         point(page, "🎁", T.t("Keine Werbung und kein Abo"), T.t("Alle Funktionen sind von Anfang an dabei."));
         point(page, "🔒", T.t("Deine Daten gehören dir"), T.t("Du bezahlst auch nicht mit Daten. Alles bleibt auf deinem Handy, außer du teilst es selbst."));
         point(page, "🌍", T.t("Quellcode für alle einsehbar"), T.t("Der Quellcode steht auf GitHub. Die App darfst du kostenlos nutzen und unverändert weitergeben."));
-        point(page, "🍏", T.t("Und fürs iPhone?"), T.t("Eine Version für iOS ist aktuell nicht geplant. Apple verlangt dafür jedes Jahr eine Gebühr, und die müsste ich bei einer kostenlosen App selbst tragen."));
+        point(page, "🍏", T.t("Und fürs iPhone?"), T.t("Eine App im App Store ist nicht geplant. Apple verlangt dafür jedes Jahr eine Gebühr, und die müsste ich bei einer kostenlosen App selbst tragen. Auf dem iPhone läuft Zwergentakt aber als Web-App im Browser, vorerst ohne Abgleich mit der Familie."));
         point(page, "💡", T.t("Fehlt dir etwas?"), T.t("Zwergentakt wächst mit den Ideen aus dem Familienalltag. Schreib mir gern, was dir helfen würde."));
         button(page, T.t("Fragen und Antworten"), false, () -> a.open(MainActivity.FAQ));
         button(page, T.t("Rückmeldung zum Testen"), false, () -> FeedbackForm.show(a));
@@ -283,7 +283,7 @@ final class StartPage {
         point(page, "🩹", T.t("Warum sind alle Werte nur Richtwerte?"), T.t("Die App rechnet mit euren Einträgen und allgemeinen Empfehlungen. Jedes Kind hat aber seinen eigenen Takt. Fragt bei Sorgen immer ärztlich nach, das kann keine App ersetzen."));
         point(page, "👀", T.t("Warum ist der Quellcode offen, darf aber nicht verändert werden?"), T.t("Alle sollen nachsehen können, was die App mit ihren Daten macht. Veränderte Kopien erlaubt die Lizenz nicht. Unverändert und kostenlos weitergeben darfst du die App gern."));
         point(page, "🎵", T.t("Warum kann ich YouTube-Musik nicht als Datei speichern?"), T.t("Das erlauben die Regeln von YouTube nicht. Für die Toniebox kannst du die Geräusche der App als Datei speichern."));
-        point(page, "🍏", T.t("Und fürs iPhone?"), T.t("Eine Version für iOS ist aktuell nicht geplant. Apple verlangt dafür jedes Jahr eine Gebühr, und die müsste ich bei einer kostenlosen App selbst tragen."));
+        point(page, "🍏", T.t("Und fürs iPhone?"), T.t("Eine App im App Store ist nicht geplant. Apple verlangt dafür jedes Jahr eine Gebühr, und die müsste ich bei einer kostenlosen App selbst tragen. Auf dem iPhone läuft Zwergentakt aber als Web-App im Browser, vorerst ohne Abgleich mit der Familie."));
         point(page, "💻", T.t("Warum warnt Windows bei der Installation?"), T.t("Windows vertraut neuen Programmen erst mit einer bezahlten Signatur. Die habe ich nicht. Lade die Windows-App deshalb nur von der Projektseite auf GitHub."));
         point(page, "🗣️", T.t("Warum klingen manche Übersetzungen holprig?"), T.t("Geschrieben ist die App auf Deutsch. Die anderen Sprachen sind maschinell übersetzt und noch nicht von Menschen geprüft, die damit aufgewachsen sind. Über Hinweise freue ich mich."));
         button(page, T.t("Rückmeldung zum Testen"), false, () -> FeedbackForm.show(a));
@@ -297,6 +297,12 @@ final class StartPage {
         p.topMargin = Ui.dp(a, 12);
         page.addView(Look.baby(a, false), p);
         words(page, T.t("Willkommen bei Zwergentakt"), T.t("Möchtest du den Guide nutzen? Er richtet die App mit dir ein und zeigt dir die wichtigsten Seiten zum Ausprobieren. Du kannst jederzeit aufhören und später weitermachen."));
+        if (HomeForm.place() != HomeForm.NONE) {
+            // Auf dem iPhone fängt die App auf dem Startbildschirm leer an, deshalb gehört das vor den ersten Eintrag.
+            page.addView(Ui.text(a, T.t("So öffnest du Zwergentakt wie eine App, auch ohne Internet. Am besten gleich, bevor du etwas einträgst."), 14, Ui.DIM), Ui.full(a, 14));
+            button(page, "📲  " + T.t("Auf den Startbildschirm"), false, () -> HomeForm.show(a));
+        }
+        if (HomeForm.apple()) page.addView(Ui.text(a, T.t(HomeForm.LIMITS), 14, Ui.ACCENT), Ui.full(a, 10));
         button(page, T.t("Ja, Guide starten"), true, () -> go(WHO));
         button(page, T.t("Nein, ohne Guide starten"), false, this::end);
         page.addView(new View(a), new LinearLayout.LayoutParams(1, Ui.dp(a, 18)));

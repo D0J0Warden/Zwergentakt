@@ -39,9 +39,13 @@ final class Sync {
     }
 
     private static final String OFFLINE = "Die gemeinsame Datei ist gerade nicht erreichbar.";
+    /** Google Drive reicht ohne Internet eine alte Kopie herein und nimmt auch Geschriebenes an. Das ist kein Abgleich. */
+    private static final String NO_NET = "Kein Internet. Deine Einträge bleiben auf diesem Handy und gehen raus, sobald es wieder da ist.";
     /** Ab dieser Version gibt es Familien mit eigenen Codes je Person. */
     private static final int HOMES = 48;
     private static boolean running, again;
+    /** wish: Jemand hat selbst abgeglichen und will wissen, ob es ankommt. own: In diesem Lauf geht Eigenes raus. */
+    private static boolean wish, own, waits, confirmed;
     private static long lastRun, eager, hurried;
     private static int lastRevision = -1;
 
@@ -259,7 +263,44 @@ final class Sync {
     }
 
     static boolean offline(Context c) {
-        return problem(c).equals(OFFLINE);
+        return problem(c).equals(OFFLINE) || nonet(c);
+    }
+
+    static boolean nonet(Context c) {
+        return problem(c).equals(NO_NET);
+    }
+
+    /** Jemand gleicht selbst ab: Die anderen Handys sollen bestätigen, was ankommt. */
+    static void wish(Context c) {
+        wish = true;
+        if (!MobileForm.metered(c)) eager = SystemClock.elapsedRealtime() + OFTEN;
+    }
+
+    /** Einmal true, wenn alle anderen den Stand eines selbst angestoßenen Abgleichs bestätigt haben. */
+    static boolean confirmed() {
+        boolean now = confirmed;
+        confirmed = false;
+        return now;
+    }
+
+    /** Bis wann die anderen Handys alles von hier haben, leer = niemand sonst dabei. */
+    static String proof(Context c, int home) {
+        boolean others = false;
+        for (java.util.Map.Entry<String, Phones.Phone> p : phones(c, home).all.entrySet()) others |= !p.getKey().equals(self(c)) && p.getValue().code != 0;
+        if (!others || Homes.care(c, home)) return "";
+        long proof = prefs(c, home).getLong("proof", 0);
+        return proof == 0 ? T.t("Noch nicht von allen anderen bestätigt.") : T.t("Bei allen anderen angekommen, Stand: {0}", Ui.since(proof));
+    }
+
+    /** Was nach einem geglückten Abgleich dasteht. Ob er auch ankam, wissen nur die anderen Handys. */
+    static String result(Context c) {
+        boolean others = false, open = unsent(c);
+        for (int f : active(c)) {
+            if (proof(c, f).isEmpty()) continue;
+            others = true;
+            open |= !Echo.settled(new Store(c, f).things, self(c), phones(c, f).all);
+        }
+        return !others ? T.t("Abgeglichen") : open ? T.t("Datei abgeglichen. Die anderen Handys müssen den Empfang noch bestätigen.") : T.t("Abgeglichen und von allen anderen bestätigt");
     }
 
     static boolean running() {
@@ -301,7 +342,7 @@ final class Sync {
     static String blocked(Context c, int id) {
         for (int f : homes(c, id)) {
             String p = prefs(c, f).getString("problem", "");
-            if (!p.isEmpty() && !(p.equals(OFFLINE) && System.currentTimeMillis() - prefs(c, f).getLong("last", 0) < SleepMath.DAY)) return p;
+            if (!p.isEmpty() && !((p.equals(OFFLINE) || p.equals(NO_NET)) && System.currentTimeMillis() - prefs(c, f).getLong("last", 0) < SleepMath.DAY)) return p;
         }
         return "";
     }
@@ -335,6 +376,16 @@ final class Sync {
         android.content.pm.PackageInfo me = app(c);
         for (int f : homes(c, id)) l.addAll(phones(c, f).different(self(c), me.versionCode, me.versionName, System.currentTimeMillis()));
         return String.join("\n", l);
+    }
+
+    /** Andere Handys, auf deren Version die Bedingung zutrifft. */
+    static java.util.List<String> behind(Context c, int home, java.util.function.Predicate<String> version) {
+        java.util.List<String> l = new java.util.ArrayList<>();
+        for (java.util.Map.Entry<String, Phones.Phone> e : phones(c, home).all.entrySet()) {
+            Phones.Phone p = e.getValue();
+            if (!e.getKey().equals(self(c)) && p.code != 0 && version.test(p.version)) l.add(p.name.isEmpty() ? T.t("Ein anderes Handy") : p.name);
+        }
+        return l;
     }
 
     static String list(Context c, int home) {
@@ -378,7 +429,7 @@ final class Sync {
             if (p.code < HOMES) out.put(T.t("{0}: Dort läuft noch Version {1}. Diese Version kann die Datei nicht mehr lesen und bekommt nichts Neues.", who, p.version), false);
             else if (p.code < Echo.FIRST) out.put(T.t("{0}: Dort läuft noch Version {1}. Ob alles ankommt, lässt sich erst ab Version 5.4 prüfen.", who, p.version), null);
             else if (back != 0) out.put(T.t("{0}: Hat am {1} Uhr geantwortet. Der Abgleich klappt in beide Richtungen.", who, Ui.since(back)), true);
-            else if (asked != 0) out.put(T.t("{0}: Noch keine Antwort auf die Prüfung vom {1} Uhr.", who, Ui.since(asked)), now - asked < 15 * EVERY ? null : (Boolean) false);
+            else if (asked != 0) out.put(T.t("{0}: Noch keine Antwort auf die Prüfung vom {1} Uhr.", who, Ui.since(asked)), now - asked < 60 * EVERY ? null : (Boolean) false);
         }
         return out;
     }
@@ -535,6 +586,8 @@ final class Sync {
         if (!any(c)) return false;
         long since = SystemClock.elapsedRealtime() - lastRun;
         if (eager()) return since > EVERY / 4;
+        // Wieder Internet: gleich weiter.
+        if (nonet(c)) return MobileForm.online(c) || since > EVERY;
         boolean thrifty = MobileForm.metered(c);
         return lastRevision == -1 || lastRevision != Store.revision && (!thrifty || since > EVERY) || since > (thrifty ? OFTEN : EVERY);
     }
@@ -608,6 +661,9 @@ final class Sync {
             return false;
         }
         lastRun = SystemClock.elapsedRealtime();
+        // Klappt der Lauf nicht, wartet der Eintrag weiter.
+        if (pending()) phone(c).edit().putBoolean("unsent", true).apply();
+        own = unsent(c);
         lastRevision = Store.revision;
         // Im WLAN darf die Speicher-App gleich nachsehen, ob es Neues gibt. Das hilft spätestens dem nächsten Lauf.
         if (!MobileForm.metered(c) && (hurried == 0 || lastRun - hurried > OFTEN - EVERY)) {
@@ -623,6 +679,7 @@ final class Sync {
         running = !homes.isEmpty();
         if (!running) {
             if (lastRevision == Store.revision && problem(c).isEmpty()) phone(c).edit().remove("unsent").apply();
+            wish = false;
             boolean more = again;
             again = false;
             // Während des Laufs kam noch ein Eintrag dazu. Das Ende gehört dann zum zweiten Lauf, damit Android so lange wartet.
@@ -656,6 +713,10 @@ final class Sync {
         void start() {
             if (name.isEmpty()) {
                 after.run();
+                return;
+            }
+            if (!MobileForm.online(c)) {
+                done(NO_NET, false);
                 return;
             }
             new Thread(() -> {
@@ -771,7 +832,17 @@ final class Sync {
                 changed |= role(family, me);
                 if (!care) {
                     Echo.answer(family.things, self(c), now);
+                    if (Echo.settled(family.things, self(c), phones.all)) {
+                        long proof = Echo.asked(family.things, self(c));
+                        if (waits && proof != prefs(c, home).getLong("proof", 0)) {
+                            confirmed = true;
+                            waits = false;
+                        }
+                        note(x -> x.putLong("proof", proof));
+                    }
                     Echo.daily(family.things, self(c), phones.all, now);
+                    if (wish || own) Echo.renew(family.things, self(c), phones.all, now, wish ? EVERY : MobileForm.metered(c) ? 120 * EVERY : 30 * EVERY);
+                    waits |= wish && !Echo.open(family.things, self(c), phones.all).isEmpty();
                 }
                 java.util.Map<String, String> sent = new java.util.TreeMap<>();
                 for (Store s : stores) {
@@ -975,7 +1046,11 @@ final class Sync {
             else if (!stuck.isEmpty() && !told && Notes.show(c, Notes.SYNC, home, java.util.Collections.singletonList(T.t(stuck) + " " + words(prefs(c, home).getLong("last", 0))))) note(e -> e.putBoolean("told", true));
         }
 
-        private void done(String problem, boolean changed) {
+        private void done(String result, boolean changed) {
+            // Ging das Internet währenddessen weg, ist offen, was ankam.
+            String problem = result.isEmpty() && !MobileForm.online(c) ? NO_NET : result;
+            // Auch wenn die App gleich geschlossen wird: weiter, sobald das Handy wieder Internet hat.
+            if (host != null && (problem.equals(NO_NET) || problem.equals(OFFLINE))) SyncJob.retry(c);
             note(e -> {
                 e.putString("problem", problem);
                 if (problem.isEmpty()) e.putLong("last", System.currentTimeMillis()).putLong("stamp", stamp);

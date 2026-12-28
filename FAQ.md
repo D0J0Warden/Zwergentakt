@@ -36,7 +36,7 @@ Das erlauben die Regeln von YouTube nicht. Für die Toniebox kannst du die Gerä
 
 ## Und fürs iPhone?
 
-Eine Version für iOS ist aktuell nicht geplant. Apple verlangt dafür jedes Jahr eine Gebühr, und die müsste ich bei einer kostenlosen App selbst tragen.
+Eine App im App Store ist nicht geplant. Apple verlangt dafür jedes Jahr eine Gebühr, und die müsste ich bei einer kostenlosen App selbst tragen. Auf dem iPhone läuft Zwergentakt aber als Web-App im Browser, vorerst ohne Abgleich mit der Familie.
 
 ## Warum warnt Windows bei der Installation?
 

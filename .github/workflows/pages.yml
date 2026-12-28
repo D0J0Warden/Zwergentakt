@@ -1,0 +1,63 @@
+# Stellt die Browser-Fassung als Web-App auf GitHub Pages bereit, zum Beispiel fürs iPhone.
+# Solange Pages im Repository ausgeschaltet ist, passiert hier nichts. Einschalten: Settings, Pages, Source „GitHub Actions“.
+name: Web-App
+
+on:
+  push:
+    branches: [main, "claude/**"]
+    paths:
+      - "release/*.html"
+      - "desktop/seite.mjs"
+      - "desktop/seite/**"
+      - "desktop/web/worker.js"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency: pages
+
+jobs:
+  bauen:
+    runs-on: ubuntu-latest
+    outputs:
+      an: ${{ steps.pages.outputs.an }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ist GitHub Pages eingeschaltet?
+        id: pages
+        run: |
+          if [ "$GITHUB_REF" = refs/heads/main ] && [ "$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type 2>/dev/null)" = workflow ]; then echo "an=ja" >> "$GITHUB_OUTPUT"
+          else echo "::notice::Kein main oder GitHub Pages ist aus: Die Web-App wird nur gebaut und geprüft."; fi
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Web-App bauen
+        run: node desktop/seite.mjs "$(ls release/Zwergentakt-Browser-*.html | sort -V | tail -1)" seite
+      - name: In Safaris Browserkern ausprobieren
+        run: |
+          mkdir pruefung && cd pruefung && npm init -y > /dev/null && npm install playwright@1.58 > /dev/null
+          npx playwright install --with-deps webkit > /dev/null
+          PLAYWRIGHT="$PWD/package.json" node ../desktop/seite/pruefung.mjs ../seite webkit bilder
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: web-app-bilder
+          path: pruefung/bilder
+      - if: steps.pages.outputs.an == 'ja'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: seite
+
+  bereitstellen:
+    needs: bauen
+    if: needs.bauen.outputs.an == 'ja'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.ort.outputs.page_url }}
+    steps:
+      - id: ort
+        uses: actions/deploy-pages@v4

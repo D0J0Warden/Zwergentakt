@@ -14,6 +14,8 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageInstaller;
+import android.content.pm.PackageManager;
+import android.content.pm.Signature;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Handler;
@@ -36,13 +38,15 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 import java.security.GeneralSecurityException;
 import java.security.MessageDigest;
+import java.util.Arrays;
 
 /**
  * Nur in der Fassung von GitHub: sieht einmal am Tag nach einer neuen Version, lädt sie im WLAN und installiert sie auf einen Tipp.
  * Android nimmt ein Update nur an, wenn es mit demselben Schlüssel signiert ist wie die installierte App.
  */
 public class Updates extends JobService {
-    private static final String LATEST = "https://api.github.com/repos/D0J0Warden/Zwergentakt/releases/latest", FROM = "https://github.com/D0J0Warden/Zwergentakt/releases/download/";
+    private static final String LATEST = "https://api.github.com/repos/D0J0Warden/Zwergentakt/releases/latest";
+    static final String FROM = "https://github.com/D0J0Warden/Zwergentakt/releases/download/";
     /** Nummern gelten für die ganze App, siehe SyncJob und Sources. */
     private static final int JOB = 7;
     private static final String ABOUT = "Zwergentakt lädt eine neue Version nur im WLAN und installiert sie erst, wenn du es antippst. GitHub sieht dabei wie bei jedem Aufruf die IP-Adresse, Einträge werden nicht übertragen.";
@@ -88,6 +92,7 @@ public class Updates extends JobService {
 
     static void plan(Context c) {
         JobScheduler s = c.getSystemService(JobScheduler.class);
+        Rescue.plan(c);
         if (!on(c)) s.cancel(JOB);
         else if (s.getPendingJob(JOB) == null) {
             s.schedule(new JobInfo.Builder(JOB, new ComponentName(c, Updates.class)).setPeriodic(SleepMath.DAY).setRequiredNetworkType(JobInfo.NETWORK_TYPE_UNMETERED).setPersisted(true).build());
@@ -112,9 +117,26 @@ public class Updates extends JobService {
     private static int installed(Context c) {
         try {
             return c.getPackageManager().getPackageInfo(c.getPackageName(), 0).versionCode;
-        } catch (android.content.pm.PackageManager.NameNotFoundException e) {
+        } catch (PackageManager.NameNotFoundException e) {
             throw new IllegalStateException(e);
         }
+    }
+
+    static String name(Context c) {
+        try {
+            return c.getPackageManager().getPackageInfo(c.getPackageName(), 0).versionName;
+        } catch (PackageManager.NameNotFoundException e) {
+            throw new IllegalStateException(e);
+        }
+    }
+
+    static void family(MainActivity a, LinearLayout page, int home) {
+        Rescue.family(a, page, home);
+    }
+
+    /** Ganz oben auf „Heute“. */
+    static void urgent(MainActivity a) {
+        Rescue.card(a);
     }
 
     static void card(MainActivity a) {
@@ -123,6 +145,7 @@ public class Updates extends JobService {
     }
 
     static void settings(MainActivity a, LinearLayout box) {
+        Rescue.settings(a, box);
         box.addView(Ui.text(a, T.t("Updates von GitHub"), 16, Ui.TEXT), Ui.full(a, 14));
         box.addView(Ui.choice(a, new String[] {T.t("Täglich nachsehen"), T.t("Aus")}, on(a) ? 0 : 1, i -> turn(a, i == 0)), Ui.full(a, 6));
         box.addView(Ui.text(a, T.t(ABOUT), 14, Ui.DIM), Ui.full(a, 6));
@@ -171,41 +194,60 @@ public class Updates extends JobService {
 
     private static int fetch(Context c) throws IOException, JSONException {
         JSONObject release = latest();
-        String version = Version.of(release.getString("tag_name")), mine;
-        try {
-            mine = c.getPackageManager().getPackageInfo(c.getPackageName(), 0).versionName;
-        } catch (android.content.pm.PackageManager.NameNotFoundException e) {
-            throw new IllegalStateException(e);
-        }
-        if (Version.compare(version, mine) <= 0) return NONE;
+        String version = Version.of(release.getString("tag_name"));
+        if (Version.compare(version, name(c)) <= 0) return NONE;
         JSONArray assets = release.getJSONArray("assets");
         for (int i = 0; i < assets.length(); i++) {
             JSONObject x = assets.getJSONObject(i);
             String url = x.getString("browser_download_url");
             if (!url.startsWith(FROM) || !url.endsWith(".apk")) continue;
-            File part = new File(c.getCacheDir(), "update.part");
-            try {
-                String sum;
-                try (OutputStream out = new FileOutputStream(part)) {
-                    sum = load(url, out, LIMIT);
-                }
-                String digest = x.optString("digest");
-                if (part.length() != x.getLong("size") || digest.startsWith("sha256:") && !digest.equals("sha256:" + sum)) throw new IOException("unvollständig");
-                PackageInfo p = c.getPackageManager().getPackageArchiveInfo(part.getPath(), 0);
-                if (p == null || !p.packageName.equals(c.getPackageName()) || p.versionCode <= installed(c)) throw new IOException("passt nicht");
-                if (!part.renameTo(file(c))) throw new IOException("voll");
-                prefs(c).edit().putInt("code", p.versionCode).putString("version", version).apply();
-                return READY;
-            } finally {
-                part.delete();
-            }
+            String digest = x.optString("digest");
+            int code = fetch(c, url, digest.startsWith("sha256:") ? digest.substring(7) : "", file(c));
+            prefs(c).edit().putInt("code", code).putString("version", version).apply();
+            return READY;
         }
         // Die Version ist angelegt, aber die App hängt noch nicht daran.
         return NONE;
     }
 
+    /** Lädt eine APK und behält sie nur, wenn Prüfsumme, App, Version und Unterschrift stimmen. Liefert ihren Versionscode. */
+    static int fetch(Context c, String url, String sum, File target) throws IOException {
+        File part = new File(target.getPath() + ".part");
+        try {
+            String got;
+            try (OutputStream out = new FileOutputStream(part)) {
+                got = load(url, out, LIMIT);
+            }
+            if (!sum.isEmpty() && !sum.equals(got)) throw new IOException("unvollständig");
+            PackageInfo p = c.getPackageManager().getPackageArchiveInfo(part.getPath(), signed());
+            if (p == null || !p.packageName.equals(c.getPackageName()) || p.versionCode <= installed(c)) throw new IOException("passt nicht");
+            PackageInfo mine;
+            try {
+                mine = c.getPackageManager().getPackageInfo(c.getPackageName(), signed());
+            } catch (PackageManager.NameNotFoundException e) {
+                throw new IOException(e);
+            }
+            Signature[] a = signers(mine), b = signers(p);
+            if (a == null || a.length == 0 || !Arrays.equals(a, b)) throw new IOException("fremde Unterschrift");
+            if (!part.renameTo(target)) throw new IOException("voll");
+            return p.versionCode;
+        } finally {
+            part.delete();
+        }
+    }
+
+    @SuppressWarnings("deprecation")
+    private static int signed() {
+        return Build.VERSION.SDK_INT >= 28 ? PackageManager.GET_SIGNING_CERTIFICATES : PackageManager.GET_SIGNATURES;
+    }
+
+    @SuppressWarnings("deprecation")
+    private static Signature[] signers(PackageInfo p) {
+        return Build.VERSION.SDK_INT < 28 ? p.signatures : p.signingInfo == null ? null : p.signingInfo.getApkContentsSigners();
+    }
+
     /** Liefert die SHA-256-Summe. */
-    private static String load(String url, OutputStream out, int limit) throws IOException {
+    static String load(String url, OutputStream out, int limit) throws IOException {
         HttpURLConnection h = (HttpURLConnection) new URL(url).openConnection();
         try {
             h.setConnectTimeout(15_000);
@@ -233,6 +275,10 @@ public class Updates extends JobService {
 
     @Override
     public boolean onStartJob(JobParameters p) {
+        if (p.getJobId() == Rescue.DAILY || p.getJobId() == Rescue.LOAD) {
+            Rescue.check(this, () -> jobFinished(p, false));
+            return true;
+        }
         if (!on(this) || running) return false;
         check(this, result -> jobFinished(p, false));
         return true;
@@ -250,8 +296,23 @@ public class Updates extends JobService {
             a.render();
             return;
         }
-        if (!a.getPackageManager().canRequestPackageInstalls()) {
-            new AlertDialog.Builder(a).setTitle(T.t("Einmal erlauben"))
+        if (!allowed(a)) return;
+        a.toast(T.t("Das Update wird installiert. Öffne Zwergentakt danach wieder."));
+        Context c = a.getApplicationContext();
+        new Thread(() -> {
+            try {
+                Rescue.save(c);
+                commit(c, file(c));
+            } catch (IOException | RuntimeException e) {
+                MAIN.post(() -> failed(c));
+            }
+        }).start();
+    }
+
+    /** Darf die App Updates installieren? Sonst erklärt sie, wo man das erlaubt. */
+    static boolean allowed(MainActivity a) {
+        if (a.getPackageManager().canRequestPackageInstalls()) return true;
+        new AlertDialog.Builder(a).setTitle(T.t("Einmal erlauben"))
                     .setMessage(T.t("Android fragt, ob Zwergentakt Apps installieren darf. Das braucht die App nur für ihre eigenen Updates von GitHub. Schalte es auf der nächsten Seite ein, geh zurück und tippe noch einmal auf das Update."))
                     .setNegativeButton(T.t("Abbrechen"), null).setPositiveButton(T.t("Weiter"), (d, w) -> {
                         try {
@@ -260,20 +321,10 @@ public class Updates extends JobService {
                             a.toast(T.t("Das lässt sich hier nicht öffnen."));
                         }
                     }).show();
-            return;
-        }
-        a.toast(T.t("Das Update wird installiert. Öffne Zwergentakt danach wieder."));
-        Context c = a.getApplicationContext();
-        new Thread(() -> {
-            try {
-                commit(c);
-            } catch (IOException | RuntimeException e) {
-                MAIN.post(() -> failed(c));
-            }
-        }).start();
+        return false;
     }
 
-    private static void commit(Context c) throws IOException {
+    static void commit(Context c, File file) throws IOException {
         PackageInstaller all = c.getPackageManager().getPackageInstaller();
         PackageInstaller.SessionParams p = new PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL);
         p.setAppPackageName(c.getPackageName());
@@ -281,7 +332,7 @@ public class Updates extends JobService {
         if (Build.VERSION.SDK_INT >= 31) p.setRequireUserAction(PackageInstaller.SessionParams.USER_ACTION_NOT_REQUIRED);
         int id = all.createSession(p);
         try (PackageInstaller.Session s = all.openSession(id)) {
-            try (InputStream in = new FileInputStream(file(c)); OutputStream out = s.openWrite("app", 0, file(c).length())) {
+            try (InputStream in = new FileInputStream(file); OutputStream out = s.openWrite("app", 0, file.length())) {
                 byte[] b = new byte[65536];
                 for (int n; (n = in.read(b)) > 0; ) out.write(b, 0, n);
                 s.fsync(out);
@@ -292,7 +343,7 @@ public class Updates extends JobService {
         }
     }
 
-    private static void failed(Context c) {
+    static void failed(Context c) {
         android.widget.Toast.makeText(c, T.t("Das Update ließ sich nicht installieren. Du kannst die Datei auch auf GitHub laden."), android.widget.Toast.LENGTH_LONG).show();
     }
 
@@ -303,8 +354,15 @@ public class Updates extends JobService {
             int status = i.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE);
             if (status == PackageInstaller.STATUS_PENDING_USER_ACTION) {
                 Intent ask = i.getParcelableExtra(Intent.EXTRA_INTENT);
-                if (ask != null) c.startActivity(ask.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
-            } else if (status != PackageInstaller.STATUS_SUCCESS && status != PackageInstaller.STATUS_FAILURE_ABORTED) failed(c);
+                if (!MainActivity.visible) {
+                    // Aus dem Hintergrund darf und soll kein Fenster aufgehen.
+                    c.getPackageManager().getPackageInstaller().abandonSession(i.getIntExtra(PackageInstaller.EXTRA_SESSION_ID, 0));
+                    Rescue.asks(c);
+                } else if (ask != null) c.startActivity(ask.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+            } else if (status != PackageInstaller.STATUS_SUCCESS && status != PackageInstaller.STATUS_FAILURE_ABORTED) {
+                if (MainActivity.visible) failed(c);
+                else Rescue.asks(c);
+            }
         }
     }
 }

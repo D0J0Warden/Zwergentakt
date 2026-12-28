@@ -3227,3 +3227,27 @@ Dieser Code steht noch nicht in der Datei auf diesem Handy. Lass auf dem anderen
 Warte auf die Einladung …	En attente de l’invitation …
 {0} ist jetzt dabei.	{0} a rejoint la famille.
 ✓ Der Code steht in der gemeinsamen Datei. Bis er auf dem anderen Handy ankommt, kann es etwas dauern. Lass dieses Fenster so lange offen.	✓ Le code est dans le fichier partagé. Il peut mettre un peu de temps à arriver sur l’autre téléphone. Laisse cette fenêtre ouverte jusque-là.
+Abgeglichen und von allen anderen bestätigt	Synchronisé et confirmé par tous les autres téléphones
+Bei allen anderen angekommen, Stand: {0}	Arrivé chez tous les autres : ton état du {0}
+Datei abgeglichen. Die anderen Handys müssen den Empfang noch bestätigen.	Fichier synchronisé. Les autres téléphones doivent encore confirmer la réception.
+Dein Stand ist bei allen anderen angekommen.	Ton état est arrivé sur tous les autres téléphones.
+Noch nicht von allen anderen bestätigt.	Pas encore confirmé par tous les autres téléphones.
+„Abgeglichen“ heißt: Dieses Handy hatte Internet und hat die gemeinsame Datei gelesen und geschrieben. Übertragen muss sie Google Drive. Ob dein Stand bei den anderen ist, bestätigen deshalb deren Handys.	« Synchronisé » signifie : ce téléphone avait Internet et a lu et écrit le fichier partagé. C’est Google Drive qui doit le transmettre. Les autres téléphones confirment donc eux-mêmes s’ils ont reçu ton état.
+Kein Internet. Deine Einträge bleiben auf diesem Handy und gehen raus, sobald es wieder da ist.	Pas d’Internet. Tes entrées restent sur ce téléphone et partiront dès qu’il sera de retour.
+1. Tippe in Safari auf Teilen, das Quadrat mit dem Pfeil nach oben.\n2. Wähle „Zum Home-Bildschirm“ und tippe auf „Hinzufügen“.\n3. Öffne Zwergentakt ab jetzt über das neue Symbol.	1. Dans Safari, touche Partager, le carré avec la flèche vers le haut.\n2. Choisis « Sur l’écran d’accueil » et touche « Ajouter ».\n3. Ouvre désormais Zwergentakt avec la nouvelle icône.
+Auf den Startbildschirm	Sur l’écran d’accueil
+Eine App im App Store ist nicht geplant. Apple verlangt dafür jedes Jahr eine Gebühr, und die müsste ich bei einer kostenlosen App selbst tragen. Auf dem iPhone läuft Zwergentakt aber als Web-App im Browser, vorerst ohne Abgleich mit der Familie.	Une app dans l’App Store n’est pas prévue. Apple demande pour cela des frais chaque année, que je devrais payer moi-même pour une app gratuite. Sur l’iPhone, Zwergentakt fonctionne toutefois comme application web dans le navigateur, pour l’instant sans synchronisation avec la famille.
+Einträge aus Safari wandern nicht mit. Hast du hier schon etwas eingetragen, speichere vorher eine Sicherung und lies sie danach in der neuen App ein.	Les entrées de Safari ne suivent pas. Si tu as déjà saisi quelque chose ici, enregistre d’abord une sauvegarde, puis charge-la dans la nouvelle app.
+So öffnest du Zwergentakt wie eine App, auch ohne Internet. Am besten gleich, bevor du etwas einträgst.	Tu ouvres ainsi Zwergentakt comme une app, même sans Internet. Le mieux est de le faire maintenant, avant de saisir quoi que ce soit.
+Öffne das Menü des Browsers und wähle „Zum Startbildschirm hinzufügen“ oder „App installieren“.	Ouvre le menu du navigateur et choisis « Ajouter à l’écran d’accueil » ou « Installer l’application ».
+Auf iPhone und iPad gibt es noch keinen Abgleich mit der Familie und keine Erinnerungen, solange die App zu ist.	Sur iPhone et iPad, il n’y a pas encore de synchronisation avec la famille, ni de rappels lorsque l’app est fermée.
+Der Notfall-Patch wird geladen …	Téléchargement du correctif d’urgence…
+Einträge von vor dem Update öffnen ({0})	Ouvrir les entrées d’avant la mise à jour ({0})
+Notfall-Patch	Correctif d’urgence
+Notfall-Patch {0} ist installiert	Le correctif d’urgence {0} est installé
+Nur für schwere Fehler: Zwergentakt liest einmal am Tag bei GitHub eine winzige Datei, auch im Mobilfunk. Steht dort ein Notfall-Patch, lädt die App ihn im WLAN, sichert vorher alle Einträge und installiert ihn von selbst, wenn Android das erlaubt. GitHub sieht dabei die IP-Adresse, Einträge werden nicht übertragen.	Seulement pour les erreurs graves : une fois par jour, Zwergentakt lit un tout petit fichier sur GitHub, aussi en données mobiles. S’il annonce un correctif d’urgence, l’appli le télécharge en Wi-Fi, sauvegarde d’abord toutes les entrées et l’installe toute seule si Android le permet. GitHub voit l’adresse IP ; aucune entrée n’est transmise.
+Tippe, um ihn zu installieren. Vorher sichert die App alle Einträge.	Touche ici pour l’installer. L’appli sauvegarde d’abord toutes les entrées.
+Wichtig: Notfall-Patch {0}	Important : correctif d’urgence {0}
+{0} Eure Einträge sind unverändert. Tippe, um diesen Hinweis zu schließen.	{0} Vos entrées sont inchangées. Touche ici pour fermer ce message.
+{0}: Der Notfall-Patch {1} fehlt noch. Bitte dort aktualisieren.	{0} : il manque encore le correctif d’urgence {1}. Fais la mise à jour sur ce téléphone.
+Öffne Zwergentakt und tippe auf „Heute“ auf den roten Hinweis.	Ouvre Zwergentakt et touche le message rouge sous « Aujourd’hui ».

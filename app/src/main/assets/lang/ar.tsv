@@ -3229,3 +3229,27 @@ Dieser Code steht noch nicht in der Datei auf diesem Handy. Lass auf dem anderen
 Warte auf die Einladung …	في انتظار الدعوة …
 {0} ist jetzt dabei.	انضم {0} الآن.
 ✓ Der Code steht in der gemeinsamen Datei. Bis er auf dem anderen Handy ankommt, kann es etwas dauern. Lass dieses Fenster so lange offen.	✓ الرمز موجود في الملف المشترك. قد يستغرق وصوله إلى الهاتف الآخر بعض الوقت. اترك هذه النافذة مفتوحة حتى ذلك الحين.
+Abgeglichen und von allen anderen bestätigt	تمت المزامنة وأكدتها جميع الهواتف الأخرى
+Bei allen anderen angekommen, Stand: {0}	وصل إلى جميع الآخرين: وضعك بتاريخ {0}
+Datei abgeglichen. Die anderen Handys müssen den Empfang noch bestätigen.	تمت مزامنة الملف. ما زال على الهواتف الأخرى تأكيد الاستلام.
+Dein Stand ist bei allen anderen angekommen.	وصل وضعك إلى جميع الهواتف الأخرى.
+Noch nicht von allen anderen bestätigt.	لم تؤكده جميع الهواتف الأخرى بعد.
+„Abgeglichen“ heißt: Dieses Handy hatte Internet und hat die gemeinsame Datei gelesen und geschrieben. Übertragen muss sie Google Drive. Ob dein Stand bei den anderen ist, bestätigen deshalb deren Handys.	«تمت المزامنة» تعني: كان هذا الهاتف متصلاً بالإنترنت وقرأ الملف المشترك وكتبه. أما نقله فيتولاه Google Drive. لذلك تؤكد الهواتف الأخرى بنفسها ما إذا وصل إليها وضعك.
+Kein Internet. Deine Einträge bleiben auf diesem Handy und gehen raus, sobald es wieder da ist.	لا يوجد إنترنت. تبقى إدخالاتك على هذا الهاتف وتُرسل بمجرد عودته.
+1. Tippe in Safari auf Teilen, das Quadrat mit dem Pfeil nach oben.\n2. Wähle „Zum Home-Bildschirm“ und tippe auf „Hinzufügen“.\n3. Öffne Zwergentakt ab jetzt über das neue Symbol.	1. في Safari اضغط على «مشاركة»، المربع ذي السهم المتجه إلى الأعلى.\n2. اختر «إضافة إلى الشاشة الرئيسية» ثم اضغط على «إضافة».\n3. افتح Zwergentakt من الآن فصاعدًا عبر الأيقونة الجديدة.
+Auf den Startbildschirm	على الشاشة الرئيسية
+Eine App im App Store ist nicht geplant. Apple verlangt dafür jedes Jahr eine Gebühr, und die müsste ich bei einer kostenlosen App selbst tragen. Auf dem iPhone läuft Zwergentakt aber als Web-App im Browser, vorerst ohne Abgleich mit der Familie.	لا يُخطط لتطبيق في App Store. تطلب Apple مقابل ذلك رسومًا كل عام، وسأضطر إلى دفعها بنفسي لتطبيق مجاني. لكن Zwergentakt يعمل على iPhone كتطبيق ويب في المتصفح، دون مزامنة مع العائلة في الوقت الحالي.
+Einträge aus Safari wandern nicht mit. Hast du hier schon etwas eingetragen, speichere vorher eine Sicherung und lies sie danach in der neuen App ein.	لا تنتقل الإدخالات من Safari. إذا كنت قد أدخلت شيئًا هنا، فاحفظ أولًا نسخة احتياطية ثم حمّلها في التطبيق الجديد.
+So öffnest du Zwergentakt wie eine App, auch ohne Internet. Am besten gleich, bevor du etwas einträgst.	هكذا تفتح Zwergentakt كتطبيق، حتى دون إنترنت. من الأفضل فعل ذلك الآن قبل إدخال أي شيء.
+Öffne das Menü des Browsers und wähle „Zum Startbildschirm hinzufügen“ oder „App installieren“.	افتح قائمة المتصفح واختر «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق».
+Auf iPhone und iPad gibt es noch keinen Abgleich mit der Familie und keine Erinnerungen, solange die App zu ist.	على iPhone وiPad لا تتوفر بعد المزامنة مع العائلة ولا التذكيرات عندما يكون التطبيق مغلقًا.
+Der Notfall-Patch wird geladen …	جارٍ تنزيل الإصلاح الطارئ …
+Einträge von vor dem Update öffnen ({0})	فتح الإدخالات من قبل التحديث ({0})
+Notfall-Patch	الإصلاح الطارئ
+Notfall-Patch {0} ist installiert	تم تثبيت الإصلاح الطارئ {0}
+Nur für schwere Fehler: Zwergentakt liest einmal am Tag bei GitHub eine winzige Datei, auch im Mobilfunk. Steht dort ein Notfall-Patch, lädt die App ihn im WLAN, sichert vorher alle Einträge und installiert ihn von selbst, wenn Android das erlaubt. GitHub sieht dabei die IP-Adresse, Einträge werden nicht übertragen.	للأخطاء الخطيرة فقط: يقرأ Zwergentakt مرة في اليوم ملفًا صغيرًا جدًا على GitHub، حتى عبر بيانات الهاتف. إذا أعلن الملف عن إصلاح طارئ، ينزّله التطبيق عبر Wi-Fi، ويحفظ أولًا نسخة من كل الإدخالات، ثم يثبّته تلقائيًا إذا سمح Android بذلك. يرى GitHub عنوان IP، ولا تُنقل أي إدخالات.
+Tippe, um ihn zu installieren. Vorher sichert die App alle Einträge.	اضغط لتثبيته. يحفظ التطبيق أولًا نسخة من كل الإدخالات.
+Wichtig: Notfall-Patch {0}	مهم: الإصلاح الطارئ {0}
+{0} Eure Einträge sind unverändert. Tippe, um diesen Hinweis zu schließen.	{0} لم تتغير إدخالاتكم. اضغط لإغلاق هذا التنبيه.
+{0}: Der Notfall-Patch {1} fehlt noch. Bitte dort aktualisieren.	{0}: ما زال الإصلاح الطارئ {1} ناقصًا. يُرجى التحديث هناك.
+Öffne Zwergentakt und tippe auf „Heute“ auf den roten Hinweis.	افتح Zwergentakt واضغط على التنبيه الأحمر في صفحة «اليوم».

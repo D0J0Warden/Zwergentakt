@@ -17,11 +17,14 @@ final class SyncBar {
     final LinearLayout view;
     private final MainActivity a;
     private final TextView text;
+    private final SyncCorner corner;
     /** Der Stand, zu dem der Hinweis weggeklickt wurde. Erst nach einem neuen Abgleich kann er wiederkommen. */
     private long hushed = -1;
 
-    SyncBar(MainActivity a) {
+    /** corner gibt es nur am Computer, sonst null. */
+    SyncBar(MainActivity a, SyncCorner corner) {
         this.a = a;
+        this.corner = corner;
         view = Ui.row(a);
         view.setGravity(Gravity.CENTER);
         view.setMinimumHeight(Ui.dp(a, 48));
@@ -58,6 +61,7 @@ final class SyncBar {
         String problem = Sync.any(a) ? Sync.problem(a) : "";
         // Gleich nach dem Öffnen läuft der erste Abgleich noch an.
         boolean on = a.tab != MainActivity.START && last != hushed && !Sync.soon() && (last == 0 ? !problem.isEmpty() : since >= LATE);
+        if (corner != null) corner.show(!problem.isEmpty() || last != 0 && since >= LATE);
         view.setVisibility(on ? View.VISIBLE : View.GONE);
         if (!on) return;
         String s = Sync.running() ? T.t("Wird abgeglichen …") : (problem.isEmpty() ? "" : (Sync.offline(a) ? T.t("Keine Verbindung") : T.t("Der Abgleich steht")) + ". ")
@@ -68,12 +72,13 @@ final class SyncBar {
     }
 
     void sync() {
-        sync(() -> a.toast(T.t("Abgeglichen")), () -> {});
+        sync(() -> a.toast(Sync.result(a)), () -> {});
     }
 
     /** Abgleich auf Wunsch: Geht etwas schief, steht danach da, was hilft. Genau eines von beiden läuft am Ende. */
     void sync(Runnable good, Runnable bad) {
         Sync.hurry(a);
+        Sync.wish(a);
         boolean started = a.syncNow(() -> {
             String problem = Sync.problem(a);
             if (problem.isEmpty()) {
@@ -82,7 +87,8 @@ final class SyncBar {
             }
             bad.run();
             if (a.isFinishing() || !a.hasWindowFocus()) return;
-            if (Sync.offline(a) && MobileForm.here()) MobileForm.show(a);
+            if (Sync.nonet(a)) a.toast(problem);
+            else if (Sync.offline(a) && MobileForm.here()) MobileForm.show(a);
             else {
                 a.toast(problem);
                 if (!Sync.offline(a)) a.open(MainActivity.FAMILIES);
