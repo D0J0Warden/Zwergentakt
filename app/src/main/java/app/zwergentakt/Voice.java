@@ -19,6 +19,8 @@ import java.util.function.Supplier;
 final class Voice {
     static final String NAME = "Sprachnotiz";
     private static final int LIMIT = 5 * 60_000;
+    /** Eine Sprachnachricht geht an alle Handys der Familie und bleibt deshalb kurz und klein. */
+    static final int MESSAGE = 20_000;
     /** Läuft gerade; wird beendet und gespeichert, wenn die App in den Hintergrund geht. */
     private static Voice active;
     private static MediaPlayer player;
@@ -36,8 +38,11 @@ final class Voice {
     private long start;
     private AlertDialog dialog;
 
-    private Voice(Activity a, Supplier<File> place, Runnable done) {
+    private final boolean message;
+
+    private Voice(Activity a, Supplier<File> place, boolean message, Runnable done) {
         this.a = a;
+        this.message = message;
         this.place = place;
         this.done = done;
     }
@@ -48,13 +53,22 @@ final class Voice {
     }
 
     static void record(Activity a, Supplier<File> place, Runnable done) {
+        record(a, place, false, done);
+    }
+
+    /** Kurze Nachricht in eine Datei. */
+    static void message(Activity a, File to, Runnable done) {
+        record(a, () -> to, true, done);
+    }
+
+    private static void record(Activity a, Supplier<File> place, boolean message, Runnable done) {
         if (active != null) return;
         if (a.checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
             a.requestPermissions(new String[] {Manifest.permission.RECORD_AUDIO}, 2);
             return;
         }
         stopPlaying();
-        new Voice(a, place, done).begin();
+        new Voice(a, place, message, done).begin();
     }
 
     static void leave() {
@@ -70,9 +84,9 @@ final class Voice {
             recorder.setAudioSource(MediaRecorder.AudioSource.MIC);
             recorder.setOutputFormat(MediaRecorder.OutputFormat.MPEG_4);
             recorder.setAudioEncoder(MediaRecorder.AudioEncoder.AAC);
-            recorder.setAudioSamplingRate(44100);
-            recorder.setAudioEncodingBitRate(64000);
-            recorder.setMaxDuration(LIMIT);
+            recorder.setAudioSamplingRate(message ? 16000 : 44100);
+            recorder.setAudioEncodingBitRate(message ? 24000 : 64000);
+            recorder.setMaxDuration(message ? MESSAGE : LIMIT);
             recorder.setOnInfoListener((r, what, extra) -> {
                 if (what == MediaRecorder.MEDIA_RECORDER_INFO_MAX_DURATION_REACHED) end(true);
             });
@@ -99,7 +113,7 @@ final class Voice {
     private void tick() {
         if (active != this) return;
         long s = (SystemClock.elapsedRealtime() - start) / 1000;
-        dialog.setMessage(String.format(java.util.Locale.GERMANY, "%d:%02d", s / 60, s % 60));
+        dialog.setMessage(String.format(java.util.Locale.GERMANY, "%d:%02d", s / 60, s % 60) + (message ? " / 0:" + MESSAGE / 1000 : ""));
         handler.postDelayed(this::tick, 500);
     }
 
@@ -120,7 +134,7 @@ final class Voice {
             return;
         }
         boolean kept = Media.keep(file, place == null ? diary() : place.get());
-        android.widget.Toast.makeText(a, kept ? T.t("Sprachnotiz gespeichert") : T.t("Die Aufnahme konnte nicht gespeichert werden."), android.widget.Toast.LENGTH_SHORT).show();
+        if (!message || !kept) android.widget.Toast.makeText(a, kept ? T.t("Sprachnotiz gespeichert") : T.t("Die Aufnahme konnte nicht gespeichert werden."), android.widget.Toast.LENGTH_SHORT).show();
         done.run();
     }
 

@@ -98,7 +98,7 @@ final class Children {
         SharedPreferences p = c.getSharedPreferences(file("zwergentakt", id), Context.MODE_PRIVATE);
         SharedPreferences.Editor e = p.edit();
         // In der Datei des ersten Kindes stehen auch die Angaben zum Handy.
-        for (String k : p.getAll().keySet()) if (!java.util.Arrays.asList("timer", "volume", "loop", "youTubeApp", "tubeMusic", "soundAgain", "favorites", "home", "nightFields", "simple", "autoMenu", "diary", "shown", "hidden", "allAges", "track", "sleepNote", "watch", "phases", "deepNote", "asks", "asksOff", "moodAsks", "moodOff", "lang", "letters", "lastSound", "videos", "tags", "me").contains(k)) e.remove(k);
+        for (String k : p.getAll().keySet()) if (!java.util.Arrays.asList("timer", "volume", "loop", "youTubeApp", "tubeMusic", "soundAgain", "favorites", "home", "nightFields", "simple", "autoMenu", "diary", "shown", "hidden", "allAges", "track", "need", "sleepNote", "watch", "phases", "deepNote", "asks", "asksOff", "moodAsks", "moodOff", "lang", "letters", "lastSound", "videos", "tags", "me").contains(k)) e.remove(k);
         e.apply();
         select(c, active(c));
     }
@@ -119,7 +119,7 @@ final class Children {
     /** Einstellungen dieses Handys: Ablage, Schlüssel und ein Wert der erlaubten Art. */
     private static final Object[][] PHONE = {
             {"zwergentakt", "timer", 0}, {"zwergentakt", "volume", 0}, {"zwergentakt", "loop", true}, {"zwergentakt", "youTubeApp", true}, {"zwergentakt", "tubeMusic", true},
-            {"zwergentakt", "soundAgain", true}, {"zwergentakt", "favorites", ""}, {"zwergentakt", "home", ""}, {"zwergentakt", "nightFields", ""}, {"zwergentakt", "simple", true}, {"zwergentakt", "autoMenu", true}, {"zwergentakt", "diary", ""}, {"zwergentakt", "shown", ""}, {"zwergentakt", "hidden", ""}, {"zwergentakt", "allAges", true}, {"zwergentakt", "track", ""},
+            {"zwergentakt", "soundAgain", true}, {"zwergentakt", "favorites", ""}, {"zwergentakt", "home", ""}, {"zwergentakt", "nightFields", ""}, {"zwergentakt", "simple", true}, {"zwergentakt", "autoMenu", true}, {"zwergentakt", "diary", ""}, {"zwergentakt", "shown", ""}, {"zwergentakt", "hidden", ""}, {"zwergentakt", "allAges", true}, {"zwergentakt", "track", ""}, {"zwergentakt", "need", ""},
             {"zwergentakt", "sleepNote", true}, {"zwergentakt", "watch", true}, {"zwergentakt", "phases", true}, {"zwergentakt", "deepNote", false}, {"zwergentakt", "asks", true}, {"zwergentakt", "moodAsks", true}, {"zwergentakt", "lang", ""}, {"zwergentakt", "letters", 0}, {"zwergentakt", "lastSound", 0},
             {"ritual", "steps", ""}, {"light", "color", 0}, {"light", "bright", 0}, {"light", "power", 0}, {"light", "minutes", 0}};
 

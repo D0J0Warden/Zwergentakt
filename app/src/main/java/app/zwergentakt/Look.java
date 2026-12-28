@@ -21,14 +21,14 @@ final class Look {
 
     static {
         put(CORAL, "Flasche", "🍼", "Trinken", "🍼", "Stillen", "🤱", "Essen", "🥣", "Beikost-Liste", "🥕", "Baby weint", "🤗", "Weinen", "🤗", "Familie", "👨‍👩‍👧", "Album", "📷",
-                "Familie und Betreuung", "👨‍👩‍👧", "Hilfe und Tipps", "💡", "Stimmung", "😊", "Beikost", "🥣", "Krankheit", "🤒", "Temperatur", "🌡️");
+                "Familie gemeinsam", "👨‍👩‍👧", "Kita und Betreuung", "🧸", "Familie und Elternsperre", "👨‍👩‍👧", "Hilfe und Tipps", "💡", "Stimmung", "😊", "Beikost", "🥣", "Krankheit", "🤒", "Temperatur", "🌡️");
         put(SKY, "Windel", "🧷", "Windel nass", "💧", "Windel voll", "💩", "Sicherung speichern", "💾", "Sicherung einlesen", "📂", "Automatische Sicherung", "🔄", "Daten und Sicherung", "💾",
                 "Fotos und Sprachnotizen speichern", "🖼️", "Als Tabelle exportieren (CSV)", "📊", "Kachel in den Schnelleinstellungen", "📱", "Smartwatch", "⌚", "Widget auf den Startbildschirm", "📱", "App-Symbol auf den Startbildschirm", "📱",
                 "Gemeinsames Profil", "🔗", "Passwort für Sicherungen", "🔑", "Wiederherstellungscode", "🛟", "Elternsperre", "🔒", "Arbeitsmodus", "💼", "Scannen", "🔍");
-        put(MINT, "Termine und U-Untersuchungen", Edition.medical ? "🩺" : "📅", "Impfkalender", "💉", "Impfausweis", "📒", "Zahnkalender", "🦷", "Wachstumskurven", "📏", "Bericht für die Kinderarztpraxis", "📋", "Vorrat und Inventar", "🧺", "Einstellungen", "⚙️", "Menüs anpassen", "🎛️", "Medikament", "💊", "Größe", "📏", "Gewicht", "📏", "Kopfumfang", "📏", "Zahn", "🦷", "Meilenstein", "🎉",
-                "App und Einstellungen", "⚙️", "Quellen", "📚", "Tipps", "💡", "Für Oma und Opa", "👵", "Zeit für mich", "🛋️", "Tipp des Tages", "💡", "Mehr eintragen", "✏️", "Notiz", "🎙️", "Hinweise", "🔔", "Ablauf", "🕒");
+        put(MINT, "Termine und Gesundheit", "📅", "Haushalt und Alltag", "🧺", "Termine und U-Untersuchungen", Edition.medical ? "🩺" : "📅", "Impfkalender", "💉", "Impfausweis", "📒", "Zahnkalender", "🦷", "Wachstumskurven", "📏", "Bericht für die Kinderarztpraxis", "📋", "Vorrat und Inventar", "🧺", "Einstellungen", "⚙️", "Menüs anpassen", "🎛️", "Medikament", "💊", "Größe", "📏", "Gewicht", "📏", "Kopfumfang", "📏", "Zahn", "🦷", "Meilenstein", "🎉",
+                "Über die App", "💛", "Bedienung und Sprache", "👆", "Was ihr seht", "👁️", "Quellen", "📚", "Tipps", "💡", "Für Oma und Opa", "👵", "Zeit für mich", "🛋️", "Tipp des Tages", "💡", "Mehr eintragen", "✏️", "Notiz", "🎙️", "Hinweise", "🔔", "Ablauf", "🕒");
         put(LILAC, "Musik und Geräusche", "🎵", "Musik", "🎵", "Musik für die Toniebox", "🎶", "Abendritual", "🛁", "Nachtdienst", "🦉", "Nachtmodus", "🦉", "Nachtmodus anpassen", "🎛️", "Nacht und Sticker", "🦉", "NFC-Sticker", "🏷️",
-                "Schläfchen", "🧸", "Nachtschlaf", "💤", "Nacht", "💤");
+                "Schläfchen", "🧸", "Nachtschlaf", "💤", "Nacht", "💤", "Kind und Schlaf", "👶", "Spielen und Rituale", "🎨", "Welche Bereiche braucht ihr?", "🧭", "Was möchtet ihr festhalten?", "✏️");
         put(CORAL, "Die ersten Wochen", "🐣", "Hebamme", "🤲", "Infos zu Krankheit und Unfall", "📖", "Guide", "👋", "Idee senden", "💡", "Wunschliste", "🎁", "Wieso kostet die App nichts?", "💛", "Datenschutzerklärung", "🔐", "Nur eine Unterstützung", "🤍", "Notfallkarte", "🆘", "Kita", "🧸", "Aufgaben und Sterne", "⭐", "Schule und Taschengeld", "🎒");
         put(SKY, "Abpumpen", "🍼", "Töpfchen", "🚽", "Hausaufgaben und Arbeiten", "📝", "Medienzeit", "📺", "Klassenarbeiten und Prüfungen", "🎓", "Schulferien", "🏖️", "Elternabende und Fristen", "🗓️");
         put(SUN, "Familienpinnwand", "📌", "Speiseplan", "🍝");
@@ -36,7 +36,7 @@ final class Look {
         put(LILAC, "Abstimmungen", "🗳️", "Einkaufslisten", "🛒", "Rollen", "👥");
         put(MINT, "Eigene Kacheln", "🧩", "To-do-Liste", "✅", "Stundenplan", "🎒", "Hobbys", "⚽", "Taschengeld", "💰");
         put(LILAC, "Wörter und Sprüche", "💬", "Bildkarten", "🖼️", "Sanduhr", "⏳");
-        put(SUN, "Nachtlicht", "💡", "Licht", "💡", "Aufwachen", "🌞", "Zeitumstellung und Reise", "✈️", "Übergabe", "🤝", "Babysitter-Ansicht", "🧑‍🍼", "Betreuung", "🧸", "Benachrichtigungen", "🔔", "Wochenrückblick", "🗓️", "Kinder", "🧒", "Rückmeldung zum Testen", "💌");
+        put(SUN, "Nachtlicht", "💡", "Licht", "💡", "Aufwachen", "🌞", "Zeitumstellung und Reise", "✈️", "Übergabe", "🤝", "Babysitter-Ansicht", "🧑‍🍼", "Betreuung", "🧸", "Benachrichtigungen", "🔔", "Benachrichtigungen und Erinnerungen", "🔔", "Handy und Geräte", "📱", "Feste und Andenken", "📷", "Wochenrückblick", "🗓️", "Kinder", "🧒", "Rückmeldung zum Testen", "💌");
     }
 
     private Look() {}

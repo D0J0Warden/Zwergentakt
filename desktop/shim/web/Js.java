@@ -268,6 +268,23 @@ public final class Js {
     @JSBody(params = "done", script = "host.askMicrophone(done);")
     public static native void askMicrophone(Done done);
 
+    /** Ob der Browser Sprache in Text umwandeln kann. */
+    @JSBody(script = "return host.hears();")
+    public static native boolean hears();
+
+    @JSFunctor
+    public interface Heard extends JSObject {
+        void text(String s);
+    }
+
+    /** heard bekommt den Text, leer = nichts gehört, null = geht hier nicht. */
+    @JSBody(params = {"lang", "heard"}, script = "return host.listen(lang, heard);")
+    public static native JSObject listen(String lang, Heard heard);
+
+    /** Hört auf zuzuhören, das bis dahin Gesagte kommt noch an. */
+    @JSBody(params = "ear", script = "if (ear) ear.stop();")
+    public static native void deaf(JSObject ear);
+
     /** Abstand vom Rand des Fensters. */
     @JSBody(params = {"e", "side"}, script = "return e.getBoundingClientRect()[side];")
     public static native double place(JSObject e, String side);

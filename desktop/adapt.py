@@ -16,7 +16,7 @@ ONLY = {'T.java': [(r's == null \|\| words\.isEmpty\(\) \? s :', 's == null || w
 ], 'MorePage.java': [
     (r'\{"pygrowup", "BSD-3-Clause-pygrowup\.txt"\}\}', '{"pygrowup", "BSD-3-Clause-pygrowup.txt"}, {"TeaVM, tesseract.js, JSON-java", "Computer-Bausteine.txt"}}'),
     # Gibt es nur auf dem Handy.
-    (r'\n +entry\("(Kachel in den Schnelleinstellungen|Smartwatch|Widget auf den Startbildschirm|App-Symbol auf den Startbildschirm|NFC-Sticker[^"]*)".*', ''),
+    (r'\n +r\.add\("(Kachel in den Schnelleinstellungen|Smartwatch|Widget auf den Startbildschirm|App-Symbol auf den Startbildschirm|NFC-Sticker[^"]*)".*', ''),
 ], 'FamiliesPage.java': [
     # Eine gemeinsame Datei geht nur in Browsern, die sich Dateien merken.
     (r'void invited\(\) \{', 'void invited() {\n        if (!web.Js.keeps()) {\n            a.toast(T.t("Dieser Browser kann keine gemeinsame Datei nutzen. Nimm am Computer Chrome oder Edge."));\n            return;\n        }'),
@@ -27,6 +27,8 @@ ONLY = {'T.java': [(r's == null \|\| words\.isEmpty\(\) \? s :', 's == null || w
     (r'web\.addJavascriptInterface\(new Bridge\(\), "app"\);', 'Bridge b = new Bridge();\n        web.events(b::ready, b::state, b::error);'),
     (r'(?s)web\.getSettings\(\)\.\w+\([^;]*;\n\s*', ''),
     (r'(?s)web\.setWebViewClient\(.*?\n        \}\);', ''),
+], 'SettingsPage.java': [
+    (r'"Kachel in den Schnelleinstellungen", "Widget auf den Startbildschirm", "Smartwatch", "NFC-Sticker"', '"YouTube-Konto trennen"'),
 ]}
 for p in pathlib.Path(sys.argv[1]).rglob('*.java'):
     s = old = p.read_text()
@@ -67,6 +69,22 @@ body('Labels.java', 'static void print(Context c) {', '''
         web.Js.download("Zwergentakt Etiketten.pdf", "application/pdf", out.toByteArray());
     ''')
 body('MainActivity.java', '    void watchBack() {', '')
+body('Speech.java', 'static boolean here(Context c) {', 'return web.Js.hears();')
+body('Speech.java', 'private static void listen(MainActivity a, Consumer<String> done) {', '''
+        boolean[] over = {false};
+        org.teavm.jso.JSObject[] ear = {null};
+        AlertDialog d = new AlertDialog.Builder(a).setTitle(T.t("Ich höre zu …")).setMessage(T.t("Sprich jetzt. Nach einer Pause erscheint der Text.")).setNegativeButton(T.t("Abbrechen"), (x, w) -> over[0] = true)
+                .setPositiveButton(T.t("Fertig"), null).create();
+        d.setOnDismissListener(x -> web.Js.deaf(ear[0]));
+        d.show();
+        ear[0] = web.Js.listen(tag(), s -> {
+            if (over[0]) return;
+            over[0] = true;
+            d.dismiss();
+            if (s == null) failed(a);
+            else if (!s.isEmpty()) done.accept(s);
+        });
+    ''')
 body('TipStrip.java', 'private final class Strip extends HorizontalScrollView {', '''
         Strip(Context c) {
             super(c);

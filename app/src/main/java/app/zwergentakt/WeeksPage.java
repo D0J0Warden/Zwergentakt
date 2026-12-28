@@ -271,7 +271,7 @@ final class WeeksPage {
     private void write(String kind, String title, Thing old) {
         LinearLayout box = a.life.form();
         EditText words = a.life.lines(title, old == null ? "" : title(old));
-        box.addView(words);
+        box.addView(Speech.field(a, words, false));
         AlertDialog d = a.life.show(title, box, () -> {
             String s = words.getText().toString().trim();
             if (s.isEmpty() || old != null && s.equals(title(old))) return;

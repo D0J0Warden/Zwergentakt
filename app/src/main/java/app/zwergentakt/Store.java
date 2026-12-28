@@ -99,6 +99,8 @@ final class Store {
     boolean allAges;
     /** Was festgehalten wird, Schlüssel aus Track. Leer heißt alles. */
     final List<String> track = new ArrayList<>();
+    /** Welche Bereiche die Familie sonst nutzt, Schlüssel aus Need. Leer heißt alle. */
+    final List<String> need = new ArrayList<>();
     /** Schlaf bei diesem Kind, siehe Track.sleeps. Gilt nur auf diesem Handy. */
     int sleepMode = Track.BY_AGE;
     /** Wer nachts dran ist. */
@@ -192,6 +194,7 @@ final class Store {
         for (String f : device.getString("hidden", "").split("\n")) if (!f.isEmpty()) hidden.add(f);
         allAges = device.getBoolean("allAges", false);
         for (String f : device.getString("track", "").split("\n")) if (!f.isEmpty()) track.add(f);
+        for (String f : device.getString("need", "").split("\n")) if (!f.isEmpty()) need.add(f);
         sleepNote = device.getBoolean("sleepNote", false);
         watch = device.getBoolean("watch", false);
         phases = device.getBoolean("phases", true);
@@ -970,7 +973,7 @@ final class Store {
             throw new IllegalStateException(e);
         }
         // Beim ersten Kind ist das dieselbe Datei; der gleiche Schlüssel kommt nie doppelt vor.
-        if (!Homes.is(id)) device.edit().putInt("timer", timerMinutes).putInt("volume", volume).putBoolean("loop", loop).putBoolean("youTubeApp", youTubeApp).putBoolean("tubeMusic", tubeMusic).putBoolean("soundAgain", soundAgain).putString("home", String.join("\n", home)).putString("nightFields", String.join("\n", night)).putBoolean("simple", simple).putBoolean("autoMenu", autoMenu).putString("diary", String.join("\n", diary)).putString("shown", String.join("\n", shown)).putString("hidden", String.join("\n", hidden)).putBoolean("allAges", allAges).putString("track", String.join("\n", track)).putBoolean("sleepNote", sleepNote).putBoolean("watch", watch).putBoolean("phases", phases).putBoolean("deepNote", deepNote).putBoolean("asks", asks).putLong("asksOff", asksOff).putBoolean("moodAsks", moodAsks).putLong("moodOff", moodOff).putString("favorites", String.join("\n", favorites)).putInt("lastSound", lastSound)
+        if (!Homes.is(id)) device.edit().putInt("timer", timerMinutes).putInt("volume", volume).putBoolean("loop", loop).putBoolean("youTubeApp", youTubeApp).putBoolean("tubeMusic", tubeMusic).putBoolean("soundAgain", soundAgain).putString("home", String.join("\n", home)).putString("nightFields", String.join("\n", night)).putBoolean("simple", simple).putBoolean("autoMenu", autoMenu).putString("diary", String.join("\n", diary)).putString("shown", String.join("\n", shown)).putString("hidden", String.join("\n", hidden)).putBoolean("allAges", allAges).putString("track", String.join("\n", track)).putString("need", String.join("\n", need)).putBoolean("sleepNote", sleepNote).putBoolean("watch", watch).putBoolean("phases", phases).putBoolean("deepNote", deepNote).putBoolean("asks", asks).putLong("asksOff", asksOff).putBoolean("moodAsks", moodAsks).putLong("moodOff", moodOff).putString("favorites", String.join("\n", favorites)).putInt("lastSound", lastSound)
                 .putString("videos", v).putString("tags", t).putString("me", me).apply();
         SharedPreferences.Editor e = prefs.edit()
                 .putString("name", name).putInt("bed", settings.bed).putBoolean("wish", settings.wish).putInt("night", settings.night).putInt("morning", settings.morning)

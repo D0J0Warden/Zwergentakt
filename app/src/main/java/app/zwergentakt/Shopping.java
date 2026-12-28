@@ -137,8 +137,8 @@ final class Shopping {
         pop.setTextColor(Ui.DIM);
         pop.setTextSize(14);
         pop.setMinHeight(Ui.dp(a, 48));
-        pop.setChecked(prefs().getBoolean(POP, true));
-        pop.setOnCheckedChangeListener((v, on) -> prefs().edit().putBoolean(POP, on).apply());
+        pop.setChecked(pops());
+        pop.setOnCheckedChangeListener((v, on) -> pops(on));
         box.addView(pop, Ui.full(a, 16));
     }
 
@@ -147,8 +147,7 @@ final class Shopping {
         Store s = a.team.store(home);
         for (Thing t : s.things) {
             if (!t.id.equals(id)) continue;
-            t.state = 1 - t.state;
-            t.at = System.currentTimeMillis();
+            Team.buy(s.things, t, s.me, System.currentTimeMillis());
             a.changed(s);
             return;
         }
@@ -156,14 +155,24 @@ final class Shopping {
 
     // ---------------------------------------------------------------- Von selbst
 
+    /** Ob sich das Fenster auf diesem Handy von selbst öffnet. */
+    boolean pops() {
+        return prefs().getBoolean(POP, true);
+    }
+
+    void pops(boolean on) {
+        prefs().edit().putBoolean(POP, on).apply();
+    }
+
     /** Öffnet das Fenster auf „Heute“, wenn andere seit dem letzten Mal etwas aufgeschrieben haben. */
     void pop() {
         if (a.tab != 0 || !a.hasWindowFocus() || a.spots.active() || closed() || !a.fits(NAME) || checked == Store.revision) return;
+        a.team.clean();
         checked = Store.revision;
         Set<String> seen = prefs().getStringSet(SEEN, null);
         boolean fresh = false;
         for (Store s : homes()) fresh |= seen != null && Team.newGoods(s.things, seen, s.me);
-        if (fresh && prefs().getBoolean(POP, true)) open();
+        if (fresh && pops()) open();
         else remember();
     }
 

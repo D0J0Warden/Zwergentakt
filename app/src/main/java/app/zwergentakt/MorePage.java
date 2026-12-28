@@ -49,6 +49,8 @@ final class MorePage {
 
     /** Gruppen zum Aufklappen, nur für die Suche oder immer offen. */
     private static final int FOLD = 0, HIDDEN = 1, OPEN = 2, SHOWN = 3;
+    /** Bis zu so vielen Punkten steht im Reiter Orga alles offen da. */
+    private static final int FEW = 8;
 
     /** Eine Gruppe von Zeilen. */
     private final class Group {
@@ -85,6 +87,7 @@ final class MorePage {
                 if (!open.remove(name)) open.add(name);
                 filter();
             });
+            head.setTag(Fold.HEAD);
             page.addView(head, Ui.full(a, 10));
             page.addView(body);
         }
@@ -108,6 +111,10 @@ final class MorePage {
     private final List<String> off = new ArrayList<>();
     /** Gehört zu einem Bereich, der nicht festgehalten wird. */
     private final List<String> skipped = new ArrayList<>();
+    /** Gehört zu einem Bereich, den die Familie nicht braucht. */
+    private final List<String> spare = new ArrayList<>();
+    /** Es wird gerade der Reiter Orga gezeichnet. */
+    private boolean orga;
     private final java.util.Set<String> open = new java.util.HashSet<>();
     private EditText search;
     private TextView starred, howto, none;
@@ -125,6 +132,16 @@ final class MorePage {
         search = null;
     }
 
+    /** Für den Guide: klappt im Reiter Orga das erste Thema mit einem Stern auf. */
+    void reveal() {
+        for (Group g : groups) {
+            if (g.kind != FOLD || g.names.isEmpty()) continue;
+            open.add(g.name);
+            filter();
+            return;
+        }
+    }
+
     private void filter() {
         String[] words = query.trim().toLowerCase(Locale.ROOT).split("\\s+");
         boolean all = query.trim().isEmpty();
@@ -136,14 +153,14 @@ final class MorePage {
             if (fits) hits++;
         }
         for (Group g : groups) {
-            boolean shown = g.kind == SHOWN || g.kind == FOLD && open.contains(g.name);
+            boolean shown = g.kind == SHOWN || g.kind == OPEN || g.kind == FOLD && open.contains(g.name);
             g.head.setVisibility(all && g.kind == FOLD && !g.names.isEmpty() ? View.VISIBLE : View.GONE);
             g.body.setVisibility(!all || shown ? View.VISIBLE : View.GONE);
             g.text.setText(shown ? T.t("Tippen zum Zuklappen") : String.join(", ", T.all(g.names.toArray(new String[0]))));
             g.head.setContentDescription(T.t(g.name) + (shown ? T.t(", aufgeklappt") : T.t(", zugeklappt")));
         }
         for (View v : new View[] {starred, howto}) v.setVisibility(all ? View.VISIBLE : View.GONE);
-        none.setVisibility(hits == 0 ? View.VISIBLE : View.GONE);
+        if (none != null) none.setVisibility(hits == 0 ? View.VISIBLE : View.GONE);
     }
 
     /** Eine Zeile mit Stern in der letzten Gruppe. Favoriten stehen oben und dafür nicht mehr in ihrer Gruppe. */
@@ -151,9 +168,9 @@ final class MorePage {
         if (!Edition.has(name)) return;
         boolean on = a.store.favorites.contains(name);
         Group g = groups.get(groups.size() - 1);
-        if (g.kind == OPEN && !on && !a.inOrga(name)) {
+        if (orga && !on && !a.inOrga(name)) {
             // Was die Rolle dieses Handys nicht zeigt, wird auch hier nicht genannt.
-            if (a.sees(name)) (!a.tracked(name) ? skipped : a.store.hidden.contains(name) ? off : hidden).add(name);
+            if (a.sees(name)) (!Track.has(name, a.store.track, a.store.months()) ? skipped : !a.tracked(name) ? spare : a.store.hidden.contains(name) ? off : hidden).add(name);
             return;
         }
         LinearLayout row = Ui.starred(a, name, text, on, () -> {
@@ -201,19 +218,32 @@ final class MorePage {
         entry("Bericht für die Kinderarztpraxis", "Schlaf, Trinken, Fieber, Medikamente und Gewicht als PDF", a::saveReport);
 
         new Group(page, "Haushalt und Alltag", kind);
+        entry("Einkaufslisten", "Gemeinsam einkaufen, je Geschäft eine Liste", () -> a.open(MainActivity.SHOP));
         entry("To-do-Liste", "Täglich, an festen Tagen oder mehrmals pro Woche, mit Erinnerung", () -> a.open(MainActivity.HABITS));
+        entry("Vorrat und Inventar", "Windeln, Muttermilch und mehr, mit Verbrauch und Einkaufsliste", a::openStock);
         entry("Eigene Kacheln", "Selbst gemachte Knöpfe für alles, was noch fehlt", () -> a.open(MainActivity.TILES));
         entry("Abpumpen", "Stoppuhr, danach geht die Menge in den Vorrat", () -> a.open(MainActivity.PUMP));
-        entry("Vorrat und Inventar", "Windeln, Muttermilch und mehr, mit Verbrauch und Einkaufsliste", a::openStock);
-        entry("Musik und Geräusche", "YouTube, Spotify, Amazon Music und Rauschen, mit Timer", () -> a.open(MainActivity.MUSIC_PAGE));
-        entry("Abendritual", Ritual.state(a), () -> a.open(MainActivity.RITUAL));
         entry("Zeitumstellung und Reise", "Bettzeit in kleinen Schritten verschieben", () -> a.open(MainActivity.SHIFT));
 
-        new Group(page, "Spielen und Lernen", kind);
-        entry("Töpfchen", "Mit Stickern für jeden Erfolg", () -> a.open(MainActivity.POTTY));
+        new Group(page, "Familie gemeinsam", kind);
+        entry("Familienpinnwand", "Kurze Nachrichten für die ganze Familie", () -> a.open(MainActivity.BOARD));
+        entry("Aufgabenverteilung", "Wer macht was, auf Wunsch immer abwechselnd", () -> a.open(MainActivity.JOBS));
+        entry("Abstimmungen", "Gemeinsam entscheiden, zum Beispiel über den Ausflug", () -> a.open(MainActivity.POLLS));
+        entry("Nachtdienst", a.store.duty.on() ? DutyPage.tonight(a.store, a.zone) : "Planen, wer nachts aufsteht", () -> a.open(MainActivity.DUTY));
+        entry("Übergabe", "Was in den letzten Stunden war, für den anderen Elternteil", () -> a.open(MainActivity.HANDOVER));
+
+        new Group(page, "Kita und Betreuung", kind);
+        entry("Kita", "Mitbringliste, Schließtage und wer abholen darf", () -> a.open(MainActivity.DAYCARE));
+        if (a.store.role == Role.PARENT || !Homes.cares(a).isEmpty()) entry("Betreuung", "Kinder an Babysitter oder Tagesmutter übergeben und zurücknehmen", () -> a.open(MainActivity.CARE));
+        entry("Babysitter-Ansicht", "Schlafplan, Nummern und Hinweise auf einer Seite", () -> a.open(MainActivity.SITTER));
+
+        new Group(page, "Spielen und Rituale", kind);
+        entry("Musik und Geräusche", "YouTube, Spotify, Amazon Music und Rauschen, mit Timer", () -> a.open(MainActivity.MUSIC_PAGE));
+        entry("Abendritual", Ritual.state(a), () -> a.open(MainActivity.RITUAL));
         entry("Bildkarten", "Der Ablauf am Morgen und Abend in Bildern", () -> a.open(MainActivity.CARDS));
         entry("Sanduhr", "Zeit zum Sehen, für „noch fünf Minuten spielen“", () -> a.open(MainActivity.SAND));
         entry("Hobbys", "Kalender, Erinnerungen und was ihr dafür braucht", () -> a.open(MainActivity.HOBBIES));
+        entry("Töpfchen", "Mit Stickern für jeden Erfolg", () -> a.open(MainActivity.POTTY));
         entry("Wörter und Sprüche", "Erste Wörter und lustige Sätze mit Datum", () -> a.open(MainActivity.WORDS));
 
         new Group(page, "Schule und Taschengeld", kind);
@@ -227,18 +257,9 @@ final class MorePage {
         entry("Taschengeld", "Bekommen, ausgegeben und was übrig ist", () -> a.open(MainActivity.MONEY));
         entry("Medienzeit", "Fernsehen, Tablet und Spiele am Tag", () -> a.open(MainActivity.MEDIA));
 
-        new Group(page, "Familie und Betreuung", kind);
-        if (a.store.role == Role.PARENT || !Homes.cares(a).isEmpty()) entry("Betreuung", "Kinder an Babysitter oder Tagesmutter übergeben und zurücknehmen", () -> a.open(MainActivity.CARE));
-        entry("Familienpinnwand", "Kurze Nachrichten für die ganze Familie", () -> a.open(MainActivity.BOARD));
-        entry("Aufgabenverteilung", "Wer macht was, auf Wunsch immer abwechselnd", () -> a.open(MainActivity.JOBS));
-        entry("Einkaufslisten", "Gemeinsam einkaufen, je Geschäft eine Liste", () -> a.open(MainActivity.SHOP));
-        entry("Abstimmungen", "Gemeinsam entscheiden, zum Beispiel über den Ausflug", () -> a.open(MainActivity.POLLS));
-        entry("Kita", "Mitbringliste, Schließtage und wer abholen darf", () -> a.open(MainActivity.DAYCARE));
-        entry("Wunschliste", "Bis zu drei Wünsche je Anlass, auch zum Teilen mit den Großeltern", () -> a.open(MainActivity.WISHES));
-        entry("Nachtdienst", a.store.duty.on() ? DutyPage.tonight(a.store, a.zone) : "Planen, wer nachts aufsteht", () -> a.open(MainActivity.DUTY));
-        entry("Übergabe", "Was in den letzten Stunden war, für den anderen Elternteil", () -> a.open(MainActivity.HANDOVER));
-        entry("Babysitter-Ansicht", "Schlafplan, Nummern und Hinweise auf einer Seite", () -> a.open(MainActivity.SITTER));
+        new Group(page, "Feste und Andenken", kind);
         entry("Album", "Fotos mit Ereignissen, auch als Fotobuch zum Drucken", () -> a.open(MainActivity.ALBUM));
+        entry("Wunschliste", "Bis zu drei Wünsche je Anlass, auch zum Teilen mit den Großeltern", () -> a.open(MainActivity.WISHES));
         entry("Wochenrückblick", "Eure Woche in wenigen Sätzen, auch als Nachricht am Sonntag", () -> a.open(MainActivity.WEEK));
     }
 
@@ -256,14 +277,25 @@ final class MorePage {
         page.addView(Ui.head(a, T.t("Organisatorisches"), 26));
         LinearLayout top = Ui.column(a);
         page.addView(top);
-        orga(page, OPEN);
-        favorites(top, T.t("Tippe bei einem Eintrag auf den Stern. Dann steht er hier oben und auch unter „Mehr“."));
-        for (Group g : groups) if (g.names.isEmpty()) g.title.setVisibility(View.GONE);
+        orga = true;
+        none = null;
+        // Bei wenigen Punkten lohnt sich das Aufklappen nicht.
+        int count = 0;
+        for (String name : Menus.ORGA) if (a.inOrga(name)) count++;
+        orga(page, count > FEW ? FOLD : OPEN);
+        orga = false;
+        favorites(top, T.t("Klappe ein Thema auf und tippe bei einem Eintrag auf den Stern. Dann steht er hier oben und auch unter „Mehr“."));
+        filter();
+        for (Group g : groups) if (g.kind == OPEN && g.names.isEmpty()) g.title.setVisibility(View.GONE);
         page.addView(Ui.button(a, T.t("Menüs anpassen"), false, v -> a.open(MainActivity.MENUS)), Ui.full(a, 20));
         if (!off.isEmpty()) page.addView(Ui.text(a, T.t("Selbst ausgeblendet: {0}", String.join(", ", T.all(off.toArray(new String[0])))), 14, Ui.DIM), Ui.full(a, 12));
         if (!skipped.isEmpty()) {
             page.addView(Ui.text(a, T.t("Haltet ihr gerade nicht fest: {0}", String.join(", ", T.all(skipped.toArray(new String[0])))), 14, Ui.DIM), Ui.full(a, 12));
             page.addView(Ui.button(a, T.t("Was möchtet ihr festhalten?"), false, v -> a.open(MainActivity.TRACK)), Ui.full(a, 8));
+        }
+        if (!spare.isEmpty()) {
+            page.addView(Ui.text(a, T.t("Braucht ihr gerade nicht: {0}", String.join(", ", T.all(spare.toArray(new String[0])))), 14, Ui.DIM), Ui.full(a, 12));
+            page.addView(Ui.button(a, T.t("Welche Bereiche braucht ihr?"), false, v -> a.open(MainActivity.NEED)), Ui.full(a, 8));
         }
         if (!hidden.isEmpty() || a.store.allAges) ages(page);
         if (!Edition.medical) full(page);
@@ -306,6 +338,75 @@ final class MorePage {
         hidden.clear();
         off.clear();
         skipped.clear();
+        spare.clear();
+    }
+
+    /** Ein Punkt aus den Einstellungen: Name, Stand oder Erklärung und was ein Tipp macht. */
+    interface Row {
+        void add(String name, String text, Runnable action);
+    }
+
+    void sights(Row r) {
+        r.add("Welche Bereiche braucht ihr?", NeedPage.state(a.store), () -> a.open(MainActivity.NEED));
+        r.add("Was möchtet ihr festhalten?", TrackPage.state(a.store), () -> a.open(MainActivity.TRACK));
+        r.add("Menüs anpassen", a.store.autoMenu && a.store.hasBirthDay ? "Heute, Tagebuch und Orga richten sich nach dem Alter" : "Heute, Tagebuch und Orga sind selbst gewählt", () -> a.open(MainActivity.MENUS));
+        r.add("Nachtmodus anpassen", "Felder auswählen und anordnen", () -> NightForm.show(a, () -> {
+            a.store = new Store(a);
+            a.render();
+        }));
+    }
+
+    void reminders(Row r) {
+        r.add("Arbeitsmodus", WorkMode.state(a), () -> WorkMode.show(a));
+        r.add("Benachrichtigungen", Notes.state(a), () -> Notes.choose(a));
+    }
+
+    void family(Row r) {
+        r.add("Rollen", "Wer darf was sehen und ändern?", () -> ParentLock.guard(a, ParentLock.FAMILY, () -> a.open(MainActivity.ROLES)));
+        r.add("Elternsperre", ParentLock.state(a), () -> ParentLock.show(a));
+    }
+
+    void devices(Row r) {
+        r.add("Kachel in den Schnelleinstellungen", "Schlaf eintragen, wenn du vom oberen Rand wischst", this::tile);
+        r.add("Widget auf den Startbildschirm", "Einschlafen und Aufwachen ohne die App zu öffnen", this::widget);
+        r.add("App-Symbol auf den Startbildschirm", "Falls du die App nur über die Suche findest", this::icon);
+        r.add("Smartwatch", a.store.watch ? "Eingeschaltet" : "Eingeschlafen und Aufgewacht auf der Uhr antippen", () -> WatchForm.show(a));
+        r.add("NFC-Sticker", "Handy auflegen, Musik startet", this::sticker);
+        if (a.account.connected()) r.add("YouTube-Konto trennen", "Übernommene Playlists bleiben erhalten", a.account::disconnect);
+    }
+
+    void data(Row r) {
+        r.add("Sicherung speichern", Children.several(a) ? "Alle Kinder oder nur eines, auch auf Google Drive möglich" : "Alles in einer Datei, auch auf Google Drive möglich", a::saveBackup);
+        r.add("Sicherung einlesen", "Du siehst vorher, was ersetzt wird und was dazukommt", a::openBackup);
+        String auto = AutoBackup.state(a);
+        r.add("Passwort für Sicherungen", VaultForm.state(a), () -> ParentLock.guard(a, ParentLock.DATA, () -> VaultForm.password(a)));
+        if (Keys.password(a)) r.add("Wiederherstellungscode", VaultForm.recoveryState(a), () -> ParentLock.guard(a, ParentLock.DATA, () -> VaultForm.recovery(a)));
+        r.add("Automatische Sicherung", auto, () -> ParentLock.guard(a, ParentLock.DATA, () -> {
+            if (!AutoBackup.active(a)) {
+                a.chooseBackupFolder();
+                return;
+            }
+            LinearLayout box = Ui.column(a);
+            box.setPadding(Ui.dp(a, 20), Ui.dp(a, 10), Ui.dp(a, 20), 0);
+            TextView state = Ui.text(a, auto, 15, Ui.DIM);
+            box.addView(state);
+            box.addView(Ui.text(a, T.t("So viele Tage aufheben"), 15, Ui.TEXT), Ui.full(a, 14));
+            String[] names = new String[BackupAge.DAYS.length];
+            for (int i = 0; i < names.length; i++) names[i] = String.valueOf(BackupAge.DAYS[i]);
+            box.addView(Ui.choice(a, names, DiaryPage.index(BackupAge.DAYS, AutoBackup.days(a)), i -> {
+                AutoBackup.days(a, BackupAge.DAYS[i]);
+                state.setText(AutoBackup.state(a));
+                a.render();
+            }), Ui.full(a, 6));
+            box.addView(Ui.text(a, T.t("Ältere löscht die App bei der nächsten Sicherung. Die letzten drei bleiben immer erhalten."), 14, Ui.DIM), Ui.full(a, 8));
+            new AlertDialog.Builder(a).setTitle(T.t("Automatische Sicherung")).setView(box)
+                    .setPositiveButton(T.t("Ordner ändern"), (d, w) -> a.chooseBackupFolder())
+                    .setNegativeButton(T.t("Ausschalten"), (d, w) -> {
+                        AutoBackup.stop(a);
+                        a.render();
+                    }).show();
+        }));
+        r.add("Als Tabelle exportieren (CSV)", "Schlaf und Tagebuch für Excel oder die Kinderarztpraxis", a::saveCsv);
     }
 
     void draw(LinearLayout page) {
@@ -316,6 +417,7 @@ final class MorePage {
         call(page, T.t("Ärztlicher Bereitschaftsdienst"), "116 117", T.t("Wenn die Praxis geschlossen ist"));
         call(page, T.t("Elterntelefon"), "0800 111 0 550", T.t("Kostenlos. Mo bis Fr 9 bis 17 Uhr, Di und Do bis 19 Uhr"));
         page.addView(Ui.button(a, Look.mark("Guide") + T.t("Guide: die App kennenlernen"), false, v -> a.start.again()), Ui.full(a, 14));
+        page.addView(Ui.button(a, Look.mark("Einstellungen") + T.t("Einstellungen"), false, v -> a.open(MainActivity.SETTINGS)), Ui.full(a, 8));
         if (Edition.medical) page.addView(Ui.button(a, Look.mark("Infos zu Krankheit und Unfall") + T.t("Infos zu Krankheit und Unfall"), false, v -> a.open(MainActivity.WHERE)), Ui.full(a, 8));
         IdeaForm.add(a, page);
         search = new EditText(a);
@@ -351,67 +453,32 @@ final class MorePage {
 
         new Group(page, "Familie", FOLD);
         entry("Familie", Homes.several(a) ? T.t("{0} Familien mit Kindern, Personen und Einladungen", Homes.ids(a).length) : T.t("Kinder, Personen und Einladungen") + ". " + Sync.state(a, a.store.id) + (Sync.versions(a, a.store.id).isEmpty() ? "" : "\n" + Sync.versions(a, a.store.id)), () -> a.open(MainActivity.FAMILIES));
-        entry("Benachrichtigungen", Notes.state(a), () -> Notes.choose(a));
-        entry("Rollen", "Wer darf was sehen und ändern?", () -> ParentLock.guard(a, ParentLock.FAMILY, () -> a.open(MainActivity.ROLES)));
         entry("Einladung annehmen", "In eine Familie oder als Betreuung", () -> a.families.invited());
 
         new Group(page, "Nacht und Sticker", FOLD);
         entry("Nachtmodus", "Fast schwarz, mit bis zu fünf großen Feldern", () -> a.startActivity(new Intent(a, NightActivity.class)));
-        entry("Nachtmodus anpassen", "Felder auswählen und anordnen", () -> NightForm.show(a, () -> a.store = new Store(a)));
         entry("Nachtlicht", "Farbiges Displaylicht und LED mit Timer", () -> a.startActivity(new Intent(a, LightActivity.class)));
-        entry("NFC-Sticker", "Handy auflegen, Musik startet", this::sticker);
         entry("Musik für die Toniebox", "Geräusche als Datei für einen Kreativ-Tonie speichern", a::exportSound);
 
-        new Group(page, "App und Einstellungen", FOLD);
-        entry("Einstellungen", "Geburtstag, Schlafzeiten, Sprache, Bedienung und Erinnerungen", () -> a.open(MainActivity.SETTINGS));
-        entry("Arbeitsmodus", WorkMode.state(a), () -> WorkMode.show(a));
-        entry("Elternsperre", ParentLock.state(a), () -> ParentLock.show(a));
-        entry("Kachel in den Schnelleinstellungen", "Schlaf eintragen, wenn du vom oberen Rand wischst", this::tile);
-        entry("Smartwatch", a.store.watch ? "Eingeschaltet" : "Eingeschlafen und Aufgewacht auf der Uhr antippen", () -> WatchForm.show(a));
-        entry("Widget auf den Startbildschirm", "Einschlafen und Aufwachen ohne die App zu öffnen", this::widget);
-        entry("App-Symbol auf den Startbildschirm", "Falls du die App nur über die Suche findest", this::icon);
+        new Group(page, "Über die App", FOLD);
+        entry("Nur eine Unterstützung", "Warum die Werte nur Richtwerte sind", () -> StartPage.support(a));
         List<Sources.Source> fresh = Sources.news(a);
         entry("Quellen", fresh.isEmpty() ? "Woher Impfkalender und Tipps stammen und ob sie noch aktuell sind" : T.t("Geändert: {0}", fresh.get(0).name), () -> a.open(MainActivity.SOURCES));
         entry("Lizenzen", "Freie Bausteine in dieser App und ihre Bedingungen", this::licenses);
         entry("Rückmeldung zum Testen", "Freiwillig eine kurze Statistik per Mail senden", () -> FeedbackForm.show(a));
-        if (a.account.connected()) entry("YouTube-Konto trennen", "Übernommene Playlists bleiben erhalten", a.account::disconnect);
 
-        new Group(page, "Daten und Sicherung", FOLD);
-        entry("Sicherung speichern", Children.several(a) ? "Alle Kinder oder nur eines, auch auf Google Drive möglich" : "Alles in einer Datei, auch auf Google Drive möglich", a::saveBackup);
-        entry("Sicherung einlesen", "Du siehst vorher, was ersetzt wird und was dazukommt", a::openBackup);
-        String auto = AutoBackup.state(a);
-        entry("Passwort für Sicherungen", VaultForm.state(a), () -> ParentLock.guard(a, ParentLock.DATA, () -> VaultForm.password(a)));
-        if (Keys.password(a)) entry("Wiederherstellungscode", VaultForm.recoveryState(a), () -> ParentLock.guard(a, ParentLock.DATA, () -> VaultForm.recovery(a)));
-        entry("Automatische Sicherung", auto, () -> ParentLock.guard(a, ParentLock.DATA, () -> {
-            if (!AutoBackup.active(a)) {
-                a.chooseBackupFolder();
-                return;
-            }
-            LinearLayout box = Ui.column(a);
-            box.setPadding(Ui.dp(a, 20), Ui.dp(a, 10), Ui.dp(a, 20), 0);
-            TextView state = Ui.text(a, auto, 15, Ui.DIM);
-            box.addView(state);
-            box.addView(Ui.text(a, T.t("So viele Tage aufheben"), 15, Ui.TEXT), Ui.full(a, 14));
-            String[] names = new String[BackupAge.DAYS.length];
-            for (int i = 0; i < names.length; i++) names[i] = String.valueOf(BackupAge.DAYS[i]);
-            box.addView(Ui.choice(a, names, DiaryPage.index(BackupAge.DAYS, AutoBackup.days(a)), i -> {
-                AutoBackup.days(a, BackupAge.DAYS[i]);
-                state.setText(AutoBackup.state(a));
-                a.render();
-            }), Ui.full(a, 6));
-            box.addView(Ui.text(a, T.t("Ältere löscht die App bei der nächsten Sicherung. Die letzten drei bleiben immer erhalten."), 14, Ui.DIM), Ui.full(a, 8));
-            new AlertDialog.Builder(a).setTitle(T.t("Automatische Sicherung")).setView(box)
-                    .setPositiveButton(T.t("Ordner ändern"), (d, w) -> a.chooseBackupFolder())
-                    .setNegativeButton(T.t("Ausschalten"), (d, w) -> {
-                        AutoBackup.stop(a);
-                        a.render();
-                    }).show();
-        }));
-        entry("Als Tabelle exportieren (CSV)", "Schlaf und Tagebuch für Excel oder die Kinderarztpraxis", a::saveCsv);
+        // Zum Einstellen gibt es nur einen Ort. Die Suche und die Sterne kennen die einzelnen Punkte trotzdem.
+        new Group(page, "Einstellungen", HIDDEN);
+        entry("Einstellungen", "Alles zum Einstellen an einem Ort", () -> a.open(MainActivity.SETTINGS));
+        for (String[] t : SettingsPage.TOPICS) entry(t[0], SettingsPage.inside(t), () -> a.settings.at(t[0]));
+        sights(this::entry);
+        reminders(this::entry);
+        family(this::entry);
+        devices(this::entry);
+        data(this::entry);
 
         // Steht ohne Überschrift immer sichtbar da.
         new Group(page, "", SHOWN);
-        entry("Nur eine Unterstützung", "Warum die Werte nur Richtwerte sind", () -> StartPage.support(a));
         entry("Wieso kostet die App nichts?", "Die Geschichte hinter Zwergentakt", () -> a.open(MainActivity.WHY));
         entry("Datenschutzerklärung", "Welche Daten die App nutzt und wer sie bekommt", () -> a.browse("https://github.com/D0J0Warden/Zwergentakt/blob/main/PRIVACY" + (T.lang.equals("de") ? "" : ".en") + ".md"));
 

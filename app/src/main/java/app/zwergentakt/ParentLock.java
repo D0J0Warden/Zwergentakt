@@ -69,6 +69,7 @@ final class ParentLock {
         switch (tab) {
             case MainActivity.SETTINGS:
             case MainActivity.MENUS:
+            case MainActivity.NEED:
                 return SETTINGS;
             case MainActivity.DIARY:
             case MainActivity.CATCH_UP:

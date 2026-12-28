@@ -52,8 +52,11 @@ final class Tour {
                 new Topic("track", "✏️", T.t("Was ihr festhaltet"), MainActivity.TRACK, false,
                         T.t("Nicht jede Familie möchte alles eintragen. Wählt nur, was euch wichtig ist, zum Beispiel Schlaf oder Medikamente. Das lässt sich jederzeit ändern."),
                         T.t("Tippe an, was ihr eintragen möchtet. Ohne Auswahl bleibt alles sichtbar.")),
+                new Topic("need", "🧭", T.t("Eure Bereiche"), MainActivity.NEED, false,
+                        T.t("Schule, Kita, Haushalt oder Pinnwand: Blendet aus, was ihr nicht braucht. Dann bleibt die App übersichtlich."),
+                        T.t("Tippe an, was ihr nutzen möchtet. Ohne Auswahl bleibt alles sichtbar.")),
                 new Topic("settings", "⚙️", T.t("Einstellungen"), MainActivity.SETTINGS, false,
-                        T.t("Hier passt du die App an euch an: Schlafzeiten, Erinnerungen, Schriftgröße und vieles mehr. Jede Änderung gilt sofort."),
+                        T.t("Hier passt du die App an euch an: Schlafzeiten, Erinnerungen, Schriftgröße, Sperre und Sicherung. Alles ist nach Themen sortiert, und jede Änderung gilt sofort."),
                         T.t("Tippe auf „Morgens wach gegen“ und stelle ein, wann ihr meistens aufsteht.")),
                 new Topic("checkups", "🩺", T.t("U-Untersuchungen"), MainActivity.CHECKUPS, true,
                         T.t("Aus dem Geburtstag berechnet die App, wann welche Untersuchung ansteht, und erinnert dich an eure Termine."),
@@ -77,8 +80,8 @@ final class Tour {
                         T.t("Eltern verwalten alles. Bei allen anderen stellst du jede Kategorie einzeln ein: nicht zeigen, ansehen oder ändern. Großeltern sehen am Anfang alles und ändern nur den Schlaf."),
                         T.t("Tippe unten auf „Großeltern und Betreuung“ und sieh dir an, was sie dürfen.")),
                 new Topic("team", "📌", T.t("Pinnwand, Einkauf und Abstimmungen"), MainActivity.BOARD, false,
-                        T.t("Was die ganze Familie angeht, steht an einem Ort und nicht bei einem einzelnen Kind. Lebt ein Kind in zwei Familien, bleiben beide getrennt. Welche Neuigkeiten dein Handy meldet, stellst du unter Mehr, Benachrichtigungen ein."),
-                        T.t("Pinne eine kurze Nachricht an. Einkaufslisten, Aufgaben und Abstimmungen findest du im Reiter Orga.")),
+                        T.t("Was die ganze Familie angeht, steht an einem Ort und nicht bei einem einzelnen Kind. Lebt ein Kind in zwei Familien, bleiben beide getrennt. Welche Neuigkeiten dein Handy meldet, stellst du in den Einstellungen ein."),
+                        T.t("Pinne eine kurze Nachricht an, getippt, gesprochen oder als Aufnahme. Einkaufslisten, Aufgaben und Abstimmungen findest du im Reiter Orga.")),
                 new Topic("care", "🧸", T.t("Babysitter und Betreuung"), MainActivity.CARE, false,
                         T.t("Übergib Kinder für ein paar Stunden an Babysitter, Tagesmutter oder Großeltern. Du bestimmst, was sie sehen. Sie bestätigen die Übernahme, du bestätigst die Rückgabe. Betreust du selbst Kinder, nimmst du hier die Einladung der Eltern an."),
                         T.t("Tippe auf „Betreuung einrichten“. Braucht ihr das gerade nicht, geh einfach weiter."))));
@@ -109,6 +112,8 @@ final class Tour {
         switch (topics[i].key) {
             case "track":
                 return !s.track.isEmpty();
+            case "need":
+                return !s.need.isEmpty();
             case "checkups":
                 for (String name : Guide.CHECKUPS) {
                     if (s.checkups.contains(name)) return true;
