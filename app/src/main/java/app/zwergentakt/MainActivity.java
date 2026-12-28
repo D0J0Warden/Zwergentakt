@@ -157,7 +157,7 @@ public class MainActivity extends Activity {
                 VaultForm.enterCode(MainActivity.this, home);
             }
             if (Children.active(MainActivity.this) != store.id) reload();
-            if (changed && hasWindowFocus() && !more.typing() || (tab == MORE || tab == ORGA) && !more.typing() || (tab == STOCK || tab == 0 && !Sync.blocked(MainActivity.this, store.id).equals(stuck)) && hasWindowFocus()) render();
+            if (changed && hasWindowFocus() && !more.typing() || (tab == MORE || tab == ORGA || tab == FAMILIES) && !more.typing() || (tab == STOCK || tab == 0 && !Sync.blocked(MainActivity.this, store.id).equals(stuck)) && hasWindowFocus()) render();
         }
     };
 
@@ -210,11 +210,13 @@ public class MainActivity extends Activity {
                     in.getSystemWindowInsetRight(), in.getSystemWindowInsetBottom());
             return in;
         });
-        scroll = new ScrollView(this);
+        PullSync pull = new PullSync(this);
+        scroll = pull;
         page = Ui.column(this);
         int pad = Ui.dp(this, 20);
         page.setPadding(pad, Ui.dp(this, 12), pad, Ui.dp(this, 28));
         scroll.addView(page);
+        root.addView(pull.head);
         root.addView(scroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
         guide = Ui.column(this);
         root.addView(guide);

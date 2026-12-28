@@ -22,7 +22,7 @@ import java.util.List;
  */
 final class Spots {
     /** Besondere Stellen, die keinen festen Text haben. */
-    private static final String ARC = "@arc", STAR = "@star", SEARCH = "@search", CHECKUP = "@checkup", DOSE = "@dose", TOPIC = "@topic", SYNC = "@sync";
+    private static final String ARC = "@arc", STAR = "@star", SEARCH = "@search", CHECKUP = "@checkup", DOSE = "@dose", TOPIC = "@topic";
 
     private static final class Spot {
         final int tab;
@@ -61,7 +61,6 @@ final class Spots {
             look(MainActivity.MORE, "Notruf und Bereitschaftsdienst stehen immer ganz oben.", "Notruf"),
             look(MainActivity.MORE, "Du suchst etwas? Schreibe hier ein Wort, zum Beispiel „Zahn“. Das findet auch alles aus „Orga“.", SEARCH),
             look(MainActivity.MORE, "Hier legst du fest, wer zur Familie gehört und wer was sehen darf.", "Familie"),
-            look(MainActivity.MORE, "Hier siehst du auf jeder Seite, wann eure Handys zuletzt abgeglichen haben. Ein Tipp gleicht sofort ab.", SYNC),
             look(MainActivity.MORE, "Alles zum Einstellen steckt hier: Bereiche, Schlaf, Erinnerungen, Sperre und Sicherung.", "Einstellungen"),
 
             act(MainActivity.TRACK, "Tippe an, was ihr eintragen möchtet. Ohne Auswahl bleibt alles sichtbar.", "Schlaf"),
@@ -80,6 +79,7 @@ final class Spots {
             act(MainActivity.HABITS, "Tippe auf „Baden“. Über die drei Punkte stellst du danach ein, wie oft es dran ist.", "Baden"),
             look(MainActivity.FAMILIES, "Hier stellst du ein, was jede Rolle sehen und ändern darf.", "Rollen und Berechtigungen"),
             look(MainActivity.FAMILIES, "Hast du einen Code bekommen? Damit kommst du zu einer Familie dazu.", "Einladung annehmen"),
+            look(MainActivity.FAMILIES, "Hier siehst du, wann zuletzt abgeglichen wurde, und gleichst sofort ab. Schneller geht es auf jeder Seite: oben mit dem Finger nach unten wischen.", "Jetzt abgleichen"),
             act(MainActivity.FAMILIES, "Tippe auf „Person hinzufügen“, zum Beispiel für den anderen Elternteil. Nutzt du die App allein, geh einfach weiter.", "Person hinzufügen"),
             look(MainActivity.ROLES, "Soll jemand eigene Rechte haben, legst du dafür eine eigene Rolle an.", "Eigene Rolle anlegen"),
             act(MainActivity.ROLES, "Tippe hier. Jede Kategorie stellst du einzeln ein: nicht zeigen, ansehen oder ändern.", "Großeltern und Betreuung"),
@@ -154,7 +154,6 @@ final class Spots {
         stop();
         // Was hier gerade nicht zu sehen ist, zählt nicht mit, etwa eine Liste, die es in dieser Fassung nicht gibt.
         for (Spot s : l) {
-            if (s.names[0].equals(SYNC) && !Sync.any(a)) continue;
             if (s.tab == a.tab) reveal(s);
             if (s.tab != a.tab || target(s) != null) run.add(s);
         }
@@ -222,7 +221,7 @@ final class Spots {
                 return;
             }
             target = v;
-            if (!s.bottom && !s.names[0].equals(SYNC)) scroll.scrollTo(0, Math.max(0, scroll.getScrollY() + place(v)[1] - place(scroll)[1] - scroll.getHeight() / 4));
+            if (!s.bottom) scroll.scrollTo(0, Math.max(0, scroll.getScrollY() + place(v)[1] - place(scroll)[1] - scroll.getHeight() / 4));
             page.postDelayed(() -> {
                 if (target == v && active()) show(s);
             }, 60);
@@ -323,9 +322,8 @@ final class Spots {
 
     private View target(Spot s) {
         for (String name : names(s)) {
-            // Die Leiste zum Abgleichen steht fest unter der Seite.
-            View v = name.equals(SYNC) ? a.syncBar.view.getVisibility() == View.VISIBLE ? a.syncBar.view : null : search(s.bottom ? tabs : page, name);
-            if (v != null) return name.equals(SYNC) ? v : whole(v);
+            View v = search(s.bottom ? tabs : page, name);
+            if (v != null) return whole(v);
         }
         return null;
     }

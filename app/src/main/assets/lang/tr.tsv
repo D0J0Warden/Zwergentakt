@@ -3149,3 +3149,11 @@ Pinnwand, Abstimmungen, Einkaufslisten, Übergaben und Abgleich	Pano, oylamalar,
 Wenn der Abgleich nicht klappt	Eşitleme başarısız olduğunda
 Hinweis schließen	İpucunu kapat
 Seit {0} nicht abgeglichen	{0} süredir eşitlenmedi
+Bei geschlossener App wird etwa alle 5 Minuten abgeglichen. Ruht das Handy länger oder spart es Strom, macht Android das seltener.	Uygulama kapalıyken yaklaşık her 5 dakikada bir eşitlenir. Telefon uzun süre kullanılmazsa veya güç tasarrufu yaparsa Android bunu daha seyrek yapar.
+Im Mobilfunk spart Zwergentakt Daten: Eigene Einträge gehen gebündelt raus, höchstens einmal pro Minute. Nach Neuem von den anderen sieht die App alle 5 Minuten. Bei geschlossener App überträgt sie die Datei nur, wenn sich etwas geändert hat, sonst höchstens alle 30 Minuten. Wischst du auf einer Seite oben nach unten, gleicht sie sofort ab.	Mobil veride Zwergentakt tasarruf eder: kendi kayıtların toplu olarak, en fazla dakikada bir gönderilir. Uygulama diğerlerinden yenilik olup olmadığına 5 dakikada bir bakar. Kapalıyken dosyayı yalnızca bir şey değiştiyse, aksi halde en fazla 30 dakikada bir aktarır. Hemen eşitlemek için bir sayfanın üstünde aşağı kaydır.
+Das geht auch auf jeder Seite: oben mit dem Finger nach unten wischen.	Bu her sayfada da olur: üstte parmağınla aşağı kaydır.
+Die Uhrzeit des letzten Abgleichs zeigt, wann dieses Handy die Datei zuletzt gelesen und geschrieben hat. Ob Google Drive sie schon hochgeladen hat, erfährt Zwergentakt nicht.	Son eşitleme saati, bu telefonun dosyayı en son ne zaman okuyup yazdığını gösterir. Google Drive’ın dosyayı yükleyip yüklemediğini Zwergentakt bilemez.
+Hier siehst du, wann zuletzt abgeglichen wurde, und gleichst sofort ab. Schneller geht es auf jeder Seite: oben mit dem Finger nach unten wischen.	Burada en son ne zaman eşitlendiğini görür ve hemen eşitlersin. Her sayfada daha hızlısı: üstte parmağınla aşağı kaydır.
+Loslassen zum Abgleichen	Eşitlemek için bırak
+Noch nie abgeglichen	Henüz hiç eşitlenmedi
+Weiterziehen zum Abgleichen	Eşitlemek için çekmeye devam et

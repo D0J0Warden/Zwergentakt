@@ -3149,3 +3149,11 @@ Pinnwand, Abstimmungen, Einkaufslisten, Übergaben und Abgleich	Дошка, го
 Wenn der Abgleich nicht klappt	Коли синхронізація не вдається
 Hinweis schließen	Закрити підказку
 Seit {0} nicht abgeglichen	Без синхронізації вже {0}
+Bei geschlossener App wird etwa alle 5 Minuten abgeglichen. Ruht das Handy länger oder spart es Strom, macht Android das seltener.	Коли застосунок закрито, синхронізація відбувається приблизно кожні 5 хвилин. Якщо телефон довго лежить або заощаджує заряд, Android робить це рідше.
+Im Mobilfunk spart Zwergentakt Daten: Eigene Einträge gehen gebündelt raus, höchstens einmal pro Minute. Nach Neuem von den anderen sieht die App alle 5 Minuten. Bei geschlossener App überträgt sie die Datei nur, wenn sich etwas geändert hat, sonst höchstens alle 30 Minuten. Wischst du auf einer Seite oben nach unten, gleicht sie sofort ab.	У мобільному інтернеті Zwergentakt заощаджує трафік: твої записи надсилаються разом, не частіше разу на хвилину. Новини від інших застосунок перевіряє кожні 5 хвилин. Закритий, він передає файл лише тоді, коли щось змінилося, інакше не частіше ніж кожні 30 хвилин. Проведи вниз угорі сторінки, щоб синхронізувати одразу.
+Das geht auch auf jeder Seite: oben mit dem Finger nach unten wischen.	Це працює й на кожній сторінці: проведи пальцем вниз угорі.
+Die Uhrzeit des letzten Abgleichs zeigt, wann dieses Handy die Datei zuletzt gelesen und geschrieben hat. Ob Google Drive sie schon hochgeladen hat, erfährt Zwergentakt nicht.	Час останньої синхронізації показує, коли цей телефон востаннє прочитав і записав файл. Чи Google Диск уже його завантажив, Zwergentakt не знає.
+Hier siehst du, wann zuletzt abgeglichen wurde, und gleichst sofort ab. Schneller geht es auf jeder Seite: oben mit dem Finger nach unten wischen.	Тут видно, коли була остання синхронізація, і можна синхронізувати одразу. Швидше на кожній сторінці: проведи пальцем вниз угорі.
+Loslassen zum Abgleichen	Відпусти, щоб синхронізувати
+Noch nie abgeglichen	Ще не синхронізовано
+Weiterziehen zum Abgleichen	Тягни далі, щоб синхронізувати

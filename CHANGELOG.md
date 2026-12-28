@@ -2,6 +2,13 @@
 
 Alle Versionen von Zwergentakt, die neueste zuerst. Ab 2.0 installiert sich jede Version als Update über die alte, die Einträge bleiben erhalten.
 
+## 5.4 (28.12.2026)
+
+- **Wischen zum Abgleichen**: Auf jeder Seite oben nach unten wischen und loslassen, dann gleicht das Handy sofort ab und zeigt, wann es zuletzt so weit war. Unter „Familie“ gibt es dafür auch einen Knopf.
+- **Leiste nur noch, wenn sie gebraucht wird**: Sie erscheint erst, wenn der letzte Abgleich 10 Minuten her ist, und verschwindet nach dem Abgleichen oder mit ✕.
+- **Abgleich im Hintergrund etwa alle 5 Minuten** statt alle 15, auch im Mobilfunk. Liegt das Handy länger still oder spart es Strom, macht Android das seltener.
+- **Weiter datensparsam**: Im Mobilfunk fragt die App bei geschlossener App zuerst nur, ob sich die gemeinsame Datei geändert hat. Ohne Änderung überträgt sie die Datei höchstens alle 30 Minuten.
+
 ## 5.3 (28.12.2026)
 
 - **Abgleichen von jeder Seite aus**: Über den Reitern steht jetzt immer dieselbe Leiste. Sie zeigt, wann dieses Handy zuletzt abgeglichen hat, und ein Tipp gleicht sofort ab. Klappt etwas nicht, steht es dort. Ist der letzte Abgleich 20 Minuten her, wird die Leiste zum auffälligen Hinweis, der sich mit ✕ wegklicken lässt. Ohne gemeinsame Familie bleibt die Leiste weg.

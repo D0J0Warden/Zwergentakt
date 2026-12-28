@@ -3149,3 +3149,11 @@ Pinnwand, Abstimmungen, Einkaufslisten, Übergaben und Abgleich	Доска, го
 Wenn der Abgleich nicht klappt	Когда синхронизация не удаётся
 Hinweis schließen	Закрыть подсказку
 Seit {0} nicht abgeglichen	Без синхронизации уже {0}
+Bei geschlossener App wird etwa alle 5 Minuten abgeglichen. Ruht das Handy länger oder spart es Strom, macht Android das seltener.	Когда приложение закрыто, синхронизация идёт примерно каждые 5 минут. Если телефон долго лежит или экономит заряд, Android делает это реже.
+Im Mobilfunk spart Zwergentakt Daten: Eigene Einträge gehen gebündelt raus, höchstens einmal pro Minute. Nach Neuem von den anderen sieht die App alle 5 Minuten. Bei geschlossener App überträgt sie die Datei nur, wenn sich etwas geändert hat, sonst höchstens alle 30 Minuten. Wischst du auf einer Seite oben nach unten, gleicht sie sofort ab.	В мобильном интернете Zwergentakt экономит трафик: твои записи отправляются вместе, не чаще раза в минуту. Новости от других приложение проверяет каждые 5 минут. В закрытом виде оно передаёт файл, только если что-то изменилось, иначе не чаще чем каждые 30 минут. Проведи вниз в верхней части страницы, чтобы синхронизировать сразу.
+Das geht auch auf jeder Seite: oben mit dem Finger nach unten wischen.	Это работает и на каждой странице: проведи пальцем вниз сверху.
+Die Uhrzeit des letzten Abgleichs zeigt, wann dieses Handy die Datei zuletzt gelesen und geschrieben hat. Ob Google Drive sie schon hochgeladen hat, erfährt Zwergentakt nicht.	Время последней синхронизации показывает, когда этот телефон в последний раз прочитал и записал файл. Загрузил ли его уже Google Диск, Zwergentakt не знает.
+Hier siehst du, wann zuletzt abgeglichen wurde, und gleichst sofort ab. Schneller geht es auf jeder Seite: oben mit dem Finger nach unten wischen.	Здесь видно, когда была последняя синхронизация, и можно синхронизировать сразу. Быстрее на любой странице: проведи пальцем вниз сверху.
+Loslassen zum Abgleichen	Отпусти, чтобы синхронизировать
+Noch nie abgeglichen	Ещё не синхронизировано
+Weiterziehen zum Abgleichen	Тяни дальше, чтобы синхронизировать

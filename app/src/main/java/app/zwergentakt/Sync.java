@@ -24,8 +24,10 @@ import java.util.List;
 final class Sync {
     private static final int FLAGS = Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION;
     private static final long EVERY = 60_000;
-    /** Im Mobilfunk seltener nach Neuem sehen, bei offener App und im Hintergrund. */
-    private static final long THRIFTY = 5 * EVERY, BACKGROUND = 28 * EVERY;
+    /** So oft im Hintergrund und bei offener App im Mobilfunk. */
+    static final long OFTEN = 5 * EVERY;
+    /** Spätestens dann wird im Mobilfunk auch ohne Anzeichen für Neues gelesen. */
+    private static final long BACKGROUND = 28 * EVERY;
     private static final Handler MAIN = new Handler(Looper.getMainLooper());
 
     /** Die sichtbare Oberfläche, damit sie mit demselben Stand weiterarbeitet. */
@@ -462,7 +464,7 @@ final class Sync {
         if (!any(c)) return false;
         long since = SystemClock.elapsedRealtime() - lastRun;
         boolean thrifty = MobileForm.metered(c);
-        return lastRevision == -1 || lastRevision != Store.revision && (!thrifty || since > EVERY) || since > (thrifty ? THRIFTY : EVERY);
+        return lastRevision == -1 || lastRevision != Store.revision && (!thrifty || since > EVERY) || since > (thrifty ? OFTEN : EVERY);
     }
 
     /** Beim Verlassen der App: Eigenes geht auch im Mobilfunk sofort raus. */
@@ -470,9 +472,25 @@ final class Sync {
         return any(c) && lastRevision != Store.revision || due(c);
     }
 
-    /** Der regelmäßige Lauf im Hintergrund darf im Mobilfunk jedes zweite Mal ausfallen. */
+    /** Gerade erst abgeglichen, der Lauf im Hintergrund kann ausfallen. */
+    static boolean recent(Context c) {
+        return problem(c).isEmpty() && System.currentTimeMillis() - lastAt(c) < OFTEN - EVERY;
+    }
+
+    /** Im Hintergrund lohnt sich das Übertragen im Mobilfunk nur, wenn sich eine Datei geändert hat. Nicht auf dem Hauptthread. */
     static boolean spare(Context c) {
-        return MobileForm.metered(c) && problem(c).isEmpty() && System.currentTimeMillis() - last(c, active(c)) < BACKGROUND;
+        if (!problem(c).isEmpty() || System.currentTimeMillis() - lastAt(c) > BACKGROUND) return false;
+        for (int f : active(c)) if (stamp(c, Uri.parse(file(c, f))) != prefs(c, f).getLong("stamp", 0)) return false;
+        return true;
+    }
+
+    /** Wann die Datei laut Speicher-App zuletzt geändert wurde, 0 = unbekannt. Dafür wird sie nicht übertragen. */
+    private static long stamp(Context c, Uri file) {
+        try (android.database.Cursor q = c.getContentResolver().query(file, new String[] {android.provider.DocumentsContract.Document.COLUMN_LAST_MODIFIED}, null, null, null)) {
+            return q != null && q.moveToFirst() && q.getString(0) != null ? Long.parseLong(q.getString(0)) : 0;
+        } catch (RuntimeException e) {
+            return 0;
+        }
     }
 
     /** Auf dem Hauptthread aufrufen. host == null arbeitet mit dem gespeicherten Stand. */
@@ -513,6 +531,8 @@ final class Sync {
         final String name;
         final Uri file;
         final Runnable after;
+        /** Stand der Datei vor dem Lesen. */
+        private volatile long stamp;
 
         Run(Context c, int home, Host host, Runnable after) {
             this.c = c;
@@ -530,6 +550,7 @@ final class Sync {
             }
             new Thread(() -> {
                 try {
+                    stamp = Sync.stamp(c, file);
                     String text = read(c, file);
                     MAIN.post(() -> merge(text));
                 } catch (IOException | RuntimeException e) {
@@ -826,7 +847,7 @@ final class Sync {
         private void done(String problem, boolean changed) {
             note(e -> {
                 e.putString("problem", problem);
-                if (problem.isEmpty()) e.putLong("last", System.currentTimeMillis());
+                if (problem.isEmpty()) e.putLong("last", System.currentTimeMillis()).putLong("stamp", stamp);
             });
             warn();
             after.run();

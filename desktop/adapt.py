@@ -23,6 +23,11 @@ ONLY = {'T.java': [(r's == null \|\| words\.isEmpty\(\) \? s :', 's == null || w
     (r'a\.more\.rename\(me\);\n(\s+chosen = ids;)', 'a.more.rename(me);\n                    if (!web.Js.keeps()) {\n                        a.toast(T.t("Dieser Browser kann keine gemeinsame Datei nutzen. Nimm am Computer Chrome oder Edge."));\n                        return;\n                    }\n\\1'),
 ], 'PassPage.java': [
     (r'java\.nio\.file\.Files\.copy\(f\.toPath\(\), copy\.toPath\(\), java\.nio\.file\.StandardCopyOption\.REPLACE_EXISTING\);', 'web.Js.save(copy.getPath(), web.Js.load(f.getPath()));'),
+], 'PullSync.java': [
+    # Berührungen meldet hier der Browser.
+    (r'(?s)    @Override\n    public boolean dispatchTouchEvent.*?\n    }\n\n', ''),
+    (r'        tall\(0\);\n    }\n\n    private void tall', '        tall(0);\n        web.Js.pull(el, this::may, d -> {\n            pulling = true;\n            drag((float) d);\n        }, d -> {\n            pulling = false;\n            drop((float) d);\n        });\n    }\n\n    private void tall'),
+    (r'slop = [^;]*;', 'slop = 0;'), (r'import android.view.(MotionEvent|ViewConfiguration);\n', ''),
 ], 'PlayerActivity.java': [
     (r'web\.addJavascriptInterface\(new Bridge\(\), "app"\);', 'Bridge b = new Bridge();\n        web.events(b::ready, b::state, b::error);'),
     (r'(?s)web\.getSettings\(\)\.\w+\([^;]*;\n\s*', ''),

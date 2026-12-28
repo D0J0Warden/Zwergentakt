@@ -3149,3 +3149,11 @@ Pinnwand, Abstimmungen, Einkaufslisten, Übergaben und Abgleich	Quadro, votaçõ
 Wenn der Abgleich nicht klappt	Quando a sincronização falha
 Hinweis schließen	Fechar o aviso
 Seit {0} nicht abgeglichen	Sem sincronizar há {0}
+Bei geschlossener App wird etwa alle 5 Minuten abgeglichen. Ruht das Handy länger oder spart es Strom, macht Android das seltener.	Com a app fechada, a sincronização é feita cerca de 5 em 5 minutos. Se o telemóvel estiver muito tempo parado ou a poupar energia, o Android fá-lo com menos frequência.
+Im Mobilfunk spart Zwergentakt Daten: Eigene Einträge gehen gebündelt raus, höchstens einmal pro Minute. Nach Neuem von den anderen sieht die App alle 5 Minuten. Bei geschlossener App überträgt sie die Datei nur, wenn sich etwas geändert hat, sonst höchstens alle 30 Minuten. Wischst du auf einer Seite oben nach unten, gleicht sie sofort ab.	Com dados móveis, o Zwergentakt poupa dados: os teus registos seguem agrupados, no máximo uma vez por minuto. A app procura novidades dos outros de 5 em 5 minutos. Fechada, só transfere o ficheiro se algo tiver mudado, caso contrário no máximo de 30 em 30 minutos. Desliza para baixo no topo de uma página para sincronizar logo.
+Das geht auch auf jeder Seite: oben mit dem Finger nach unten wischen.	Também funciona em cada página: desliza o dedo para baixo no topo.
+Die Uhrzeit des letzten Abgleichs zeigt, wann dieses Handy die Datei zuletzt gelesen und geschrieben hat. Ob Google Drive sie schon hochgeladen hat, erfährt Zwergentakt nicht.	A hora da última sincronização mostra quando este telemóvel leu e escreveu o ficheiro pela última vez. O Zwergentakt não sabe se o Google Drive já o carregou.
+Hier siehst du, wann zuletzt abgeglichen wurde, und gleichst sofort ab. Schneller geht es auf jeder Seite: oben mit dem Finger nach unten wischen.	Aqui vês quando foi a última sincronização e podes sincronizar logo. Mais rápido em qualquer página: desliza o dedo para baixo no topo.
+Loslassen zum Abgleichen	Larga para sincronizar
+Noch nie abgeglichen	Ainda sem sincronizar
+Weiterziehen zum Abgleichen	Continua a puxar para sincronizar

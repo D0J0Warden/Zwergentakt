@@ -3149,3 +3149,11 @@ Pinnwand, Abstimmungen, Einkaufslisten, Übergaben und Abgleich	Bacheca, votazio
 Wenn der Abgleich nicht klappt	Quando la sincronizzazione non riesce
 Hinweis schließen	Chiudi l’avviso
 Seit {0} nicht abgeglichen	Non sincronizzato da {0}
+Bei geschlossener App wird etwa alle 5 Minuten abgeglichen. Ruht das Handy länger oder spart es Strom, macht Android das seltener.	Con l’app chiusa la sincronizzazione avviene circa ogni 5 minuti. Se il telefono resta a lungo a riposo o risparmia energia, Android la fa più raramente.
+Im Mobilfunk spart Zwergentakt Daten: Eigene Einträge gehen gebündelt raus, höchstens einmal pro Minute. Nach Neuem von den anderen sieht die App alle 5 Minuten. Bei geschlossener App überträgt sie die Datei nur, wenn sich etwas geändert hat, sonst höchstens alle 30 Minuten. Wischst du auf einer Seite oben nach unten, gleicht sie sofort ab.	Con i dati mobili Zwergentakt risparmia dati: le tue voci partono raggruppate, al massimo una volta al minuto. L’app controlla le novità degli altri ogni 5 minuti. Da chiusa trasferisce il file solo se qualcosa è cambiato, altrimenti al massimo ogni 30 minuti. Scorri verso il basso in cima a una pagina per sincronizzare subito.
+Das geht auch auf jeder Seite: oben mit dem Finger nach unten wischen.	Funziona anche in ogni pagina: scorri in alto con il dito verso il basso.
+Die Uhrzeit des letzten Abgleichs zeigt, wann dieses Handy die Datei zuletzt gelesen und geschrieben hat. Ob Google Drive sie schon hochgeladen hat, erfährt Zwergentakt nicht.	L’ora dell’ultima sincronizzazione mostra quando questo telefono ha letto e scritto il file l’ultima volta. Zwergentakt non sa se Google Drive lo ha già caricato.
+Hier siehst du, wann zuletzt abgeglichen wurde, und gleichst sofort ab. Schneller geht es auf jeder Seite: oben mit dem Finger nach unten wischen.	Qui vedi quando è avvenuta l’ultima sincronizzazione e puoi sincronizzare subito. Più veloce in ogni pagina: scorri in alto con il dito verso il basso.
+Loslassen zum Abgleichen	Rilascia per sincronizzare
+Noch nie abgeglichen	Mai sincronizzato
+Weiterziehen zum Abgleichen	Continua a tirare per sincronizzare

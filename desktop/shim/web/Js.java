@@ -22,6 +22,26 @@ public final class Js {
     }
 
     @JSFunctor
+    public interface Ask extends JSObject {
+        boolean ask();
+    }
+
+    @JSFunctor
+    public interface Far extends JSObject {
+        void on(double pixels);
+    }
+
+    /** Ziehen mit dem Finger von ganz oben nach unten. Der Browser soll dabei nicht selbst rollen oder neu laden. */
+    @JSBody(params = {"e", "may", "drag", "drop"}, script = "var x = 0, y = 0, ready = false, on = false;"
+            + "e.addEventListener('touchstart', function(v) { if (on) return; x = v.touches[0].clientX; y = v.touches[0].clientY; ready = v.touches.length === 1 && may(); }, {passive: true});"
+            + "e.addEventListener('touchmove', function(v) { var dx = v.touches[0].clientX - x, dy = v.touches[0].clientY - y;"
+            + "if (!on) { if (Math.abs(dx) > 8 && Math.abs(dx) > dy || dy < -8) ready = false; if (ready && dy > 0 && e.scrollTop <= 0) { if (v.cancelable) v.preventDefault(); on = dy > 16; } }"
+            + "if (on) { if (v.cancelable) v.preventDefault(); drag(dy); } }, {passive: false});"
+            + "e.addEventListener('touchend', function(v) { if (!on) return; on = false; if (v.cancelable) v.preventDefault(); drop(v.changedTouches[0].clientY - y); });"
+            + "e.addEventListener('touchcancel', function() { if (on) { on = false; drop(0); } });")
+    public static native void pull(JSObject e, Ask may, Far drag, Far drop);
+
+    @JSFunctor
     public interface Text extends JSObject {
         void on(String text);
     }

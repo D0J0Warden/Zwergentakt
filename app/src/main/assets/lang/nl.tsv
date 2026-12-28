@@ -3149,3 +3149,11 @@ Pinnwand, Abstimmungen, Einkaufslisten, Übergaben und Abgleich	Prikbord, stemmi
 Wenn der Abgleich nicht klappt	Als het synchroniseren niet lukt
 Hinweis schließen	Melding sluiten
 Seit {0} nicht abgeglichen	Al {0} niet gesynchroniseerd
+Bei geschlossener App wird etwa alle 5 Minuten abgeglichen. Ruht das Handy länger oder spart es Strom, macht Android das seltener.	Als de app gesloten is, wordt er ongeveer elke 5 minuten gesynchroniseerd. Ligt de telefoon lang stil of spaart hij energie, dan doet Android dat minder vaak.
+Im Mobilfunk spart Zwergentakt Daten: Eigene Einträge gehen gebündelt raus, höchstens einmal pro Minute. Nach Neuem von den anderen sieht die App alle 5 Minuten. Bei geschlossener App überträgt sie die Datei nur, wenn sich etwas geändert hat, sonst höchstens alle 30 Minuten. Wischst du auf einer Seite oben nach unten, gleicht sie sofort ab.	Via mobiele data gaat Zwergentakt zuinig met data om: je eigen notities worden gebundeld verstuurd, hooguit één keer per minuut. De app kijkt elke 5 minuten of er nieuws van de anderen is. Gesloten verstuurt ze het bestand alleen als er iets veranderd is, anders hooguit elke 30 minuten. Veeg boven aan een pagina naar beneden om meteen te synchroniseren.
+Das geht auch auf jeder Seite: oben mit dem Finger nach unten wischen.	Dit kan ook op elke pagina: veeg bovenaan met je vinger naar beneden.
+Die Uhrzeit des letzten Abgleichs zeigt, wann dieses Handy die Datei zuletzt gelesen und geschrieben hat. Ob Google Drive sie schon hochgeladen hat, erfährt Zwergentakt nicht.	De tijd van de laatste synchronisatie laat zien wanneer deze telefoon het bestand voor het laatst heeft gelezen en geschreven. Zwergentakt weet niet of Google Drive het al heeft geüpload.
+Hier siehst du, wann zuletzt abgeglichen wurde, und gleichst sofort ab. Schneller geht es auf jeder Seite: oben mit dem Finger nach unten wischen.	Hier zie je wanneer er voor het laatst is gesynchroniseerd en synchroniseer je meteen. Sneller op elke pagina: veeg bovenaan met je vinger naar beneden.
+Loslassen zum Abgleichen	Laat los om te synchroniseren
+Noch nie abgeglichen	Nog nooit gesynchroniseerd
+Weiterziehen zum Abgleichen	Trek verder om te synchroniseren
