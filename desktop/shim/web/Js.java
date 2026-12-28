@@ -136,6 +136,9 @@ public final class Js {
     @JSBody(params = "s", script = "console.log(s);")
     public static native void log(String s);
 
+    @JSBody(params = "e", script = "return getComputedStyle(e).direction === 'rtl';")
+    public static native boolean rtl(JSObject e);
+
     @JSBody(params = {"e", "x", "y", "smooth"}, script = "e.scrollTo({left: x, top: y, behavior: smooth ? 'smooth' : 'auto'});")
     public static native void scroll(JSObject e, int x, int y, boolean smooth);
 

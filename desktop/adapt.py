@@ -115,14 +115,25 @@ body('TipStrip.java', 'private final class Strip extends HorizontalScrollView {'
             super(c);
             web.Js.mark(el, "snap", true);
             web.Js.mark(el, "single", count < 2);
-            post(() -> scrollTo(now * step(), 0));
+            post(() -> scrollTo(side() * pos * step(), 0));
             web.Js.on(el, "scroll", e -> {
-                int to = step() == 0 ? now : Math.max(0, Math.min(count - 1, Math.round(Math.abs(getScrollX()) / (float) step())));
-                if (to == now) return;
-                now = to;
-                mark();
-                moved.set(to);
+                if (step() == 0) return;
+                at(Math.max(0, Math.min(total - 1, Math.round(Math.abs(getScrollX()) / (float) step()))));
+                removeCallbacks(rest);
+                if (turn() != 0) postDelayed(rest, 150);
             });
+        }
+
+        /** Nach dem Einrasten von einer doppelten Karte zur echten. */
+        private final Runnable rest = () -> {
+            int by = turn();
+            if (by == 0) return;
+            pos += by;
+            scrollTo(side() * pos * step(), 0);
+        };
+
+        private int side() {
+            return web.Js.rtl(el) ? -1 : 1;
         }
 
         private int step() {
