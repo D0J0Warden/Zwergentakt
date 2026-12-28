@@ -24,7 +24,7 @@ Alle Versionen von Zwergentakt, die neueste zuerst. Ab 2.0 installiert sich jede
 - **Lizenz genauer gefasst**: Es gibt keine Zusage mehr, dass Funktionen dauerhaft kostenlos bleiben. Spätere Versionen können Funktionen ändern oder nur gegen Bezahlung anbieten. Alles, was bis dahin damit gemacht wurde, bleibt erhalten. Das gilt ab 5.8.
 - **Tipps ohne Ende wischen**: Auf „Heute“ geht es nach dem letzten Tipp wieder beim ersten weiter, auch rückwärts.
 - **Herunterziehen steht am Anfang des Guides**, als erster Schritt im Rundgang und auf der Seite „So einfach geht es“.
-- **In Vorbereitung: sparsameres Dateiformat `.zwergenfile`**: Eine spätere Version legt die gemeinsame Datei kompakter ab, damit der Abgleich auch nach Jahren schnell bleibt und weniger Daten braucht. Die App übernimmt dann alle Einträge von selbst, vorher legt sie eine Kopie an. In 5.8 ändert sich an euren Dateien noch nichts, und ihr müsst nichts tun.
+- **In Vorbereitung: sparsameres Dateiformat `.zwergenfile`**: Eine spätere Version legt die gemeinsame Datei kompakter ab, damit der Abgleich auch nach Jahren schnell bleibt und weniger Daten braucht. Der Aufbau in Kürze: vorne ein Verzeichnis, dahinter je Kind und Jahr ein eigenes Fach, einzeln komprimiert und verschlüsselt. Ein Handy öffnet nur die Fächer, die sich geändert haben. Innen steht das offene Format CBOR statt JSON, das Lesbare als JSON gibt es weiter als Sicherung. Die App übernimmt dann alle Einträge von selbst, vorher legt sie eine Kopie an. In 5.8 ändert sich an euren Dateien noch nichts, und ihr müsst nichts tun.
 - **Releases sind sofort vollständig**: Eine Version erscheint auf GitHub erst, wenn APK, Windows- und Browserversion dabei sind.
 
 ## 5.7 (28.12.2026, Vorabversion)
