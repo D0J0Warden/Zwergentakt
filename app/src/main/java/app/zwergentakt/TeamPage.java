@@ -393,7 +393,8 @@ final class TeamPage {
         if (!card(MainActivity.BOARD)) return;
         LinearLayout note = Ui.column(a);
         int n = 0;
-        for (int f : Homes.ids(a)) for (Thing t : unread(f)) {
+        int f = Homes.current(a);
+        for (Thing t : unread(f)) {
             if (++n > CARD) continue;
             TextView text = Ui.text(a, (Team.voice(t) ? "🎙️ " : "") + t.title, 17, Ui.TEXT);
             text.setMaxLines(4);
@@ -413,9 +414,7 @@ final class TeamPage {
         read.setMinHeight(Ui.dp(a, 48));
         read.setPaddingRelative(Ui.dp(a, 16), 0, Ui.dp(a, 16), 0);
         read.setOnClickListener(v -> {
-            SharedPreferences.Editor e = prefs().edit();
-            for (int f : Homes.ids(a)) e.putLong("board_" + f, System.currentTimeMillis());
-            e.apply();
+            prefs().edit().putLong("board_" + f, System.currentTimeMillis()).apply();
             a.render();
         });
         head.addView(read);
@@ -423,7 +422,7 @@ final class TeamPage {
         note.setPaddingRelative(Ui.dp(a, 16), Ui.dp(a, 2), 0, Ui.dp(a, 14));
         // Fast eckig wie ein Zettel, damit er zwischen den runden Karten auffällt.
         note.setBackground(Ui.box(a, Ui.NOTE, 5));
-        note.setOnClickListener(v -> show(MainActivity.BOARD));
+        note.setOnClickListener(v -> a.open(MainActivity.BOARD));
         page.addView(note, Ui.full(a, 8));
     }
 
@@ -432,28 +431,27 @@ final class TeamPage {
         if (!card(MainActivity.JOBS)) return;
         LinearLayout list = Ui.column(a);
         int n = 0;
-        for (int f : Homes.ids(a)) {
-            Store s = store(f);
-            for (Thing t : turns(s)) {
-                if (++n > CARD) continue;
-                LinearLayout row = Ui.row(a), text = Ui.column(a);
-                row.setMinimumHeight(Ui.dp(a, 48));
-                boolean may = s.can(Thing.JOB);
-                TextView mark = Ui.text(a, may ? "○" : "•", 24, Ui.LIGHT_SLEEP);
-                mark.setImportantForAccessibility(android.view.View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-                row.addView(mark, new LinearLayout.LayoutParams(Ui.dp(a, 36), LinearLayout.LayoutParams.WRAP_CONTENT));
-                text.addView(Ui.text(a, t.title, 17, Ui.TEXT));
-                List<String> turn = Team.turn(t, today());
-                String below = from(f) + (turn.size() > 1 ? T.t("Wer Zeit hat: {0}", String.join(", ", turn)) : "");
-                if (!below.isEmpty()) text.addView(Ui.text(a, turn.size() > 1 ? below : Homes.name(a, f), 13, Ui.DIM));
-                row.addView(text, Ui.share(a, 0));
-                row.setContentDescription(t.title + T.t(", offen"));
-                row.setOnClickListener(v -> {
-                    if (may) done(f, t.id);
-                    else show(MainActivity.JOBS);
-                });
-                list.addView(row);
-            }
+        int f = Homes.current(a);
+        Store s = store(f);
+        for (Thing t : turns(s)) {
+            if (++n > CARD) continue;
+            LinearLayout row = Ui.row(a), text = Ui.column(a);
+            row.setMinimumHeight(Ui.dp(a, 48));
+            boolean may = s.can(Thing.JOB);
+            TextView mark = Ui.text(a, may ? "○" : "•", 24, Ui.LIGHT_SLEEP);
+            mark.setImportantForAccessibility(android.view.View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+            row.addView(mark, new LinearLayout.LayoutParams(Ui.dp(a, 36), LinearLayout.LayoutParams.WRAP_CONTENT));
+            text.addView(Ui.text(a, t.title, 17, Ui.TEXT));
+            List<String> turn = Team.turn(t, today());
+            String below = from(f) + (turn.size() > 1 ? T.t("Wer Zeit hat: {0}", String.join(", ", turn)) : "");
+            if (!below.isEmpty()) text.addView(Ui.text(a, turn.size() > 1 ? below : Homes.name(a, f), 13, Ui.DIM));
+            row.addView(text, Ui.share(a, 0));
+            row.setContentDescription(t.title + T.t(", offen"));
+            row.setOnClickListener(v -> {
+                if (may) done(f, t.id);
+                else a.open(MainActivity.JOBS);
+            });
+            list.addView(row);
         }
         if (n == 0) return;
         more(list, n);
@@ -471,7 +469,7 @@ final class TeamPage {
         card.addView(list, Ui.share(a, 0));
         card.setPaddingRelative(Ui.dp(a, 8), Ui.dp(a, 8), 0, Ui.dp(a, 8));
         card.setBackground(Ui.box(a, Ui.SURFACE, Ui.ROUND));
-        card.setOnClickListener(v -> show(MainActivity.JOBS));
+        card.setOnClickListener(v -> a.open(MainActivity.JOBS));
         page.addView(card, Ui.full(a, 8));
     }
 
@@ -497,10 +495,11 @@ final class TeamPage {
         }
     }
 
-    /** Neue Nachrichten von anderen in allen Familien, null = keine. */
+    /** Neue Nachrichten von anderen in der gewählten Familie, null = keine. */
     String news() {
         List<String> l = new ArrayList<>();
-        for (int f : Homes.ids(a)) for (Thing t : unread(f)) l.add(from(f) + (t.by.isEmpty() ? "" : t.by + ": ") + t.title);
+        int f = Homes.current(a);
+        for (Thing t : unread(f)) l.add(from(f) + (t.by.isEmpty() ? "" : t.by + ": ") + t.title);
         return l.isEmpty() ? null : String.join("\n", l.subList(0, Math.min(3, l.size())));
     }
 
@@ -509,17 +508,29 @@ final class TeamPage {
         return Homes.several(a) ? Homes.name(a, home) + ", " : "";
     }
 
-    /** Die Familie, zu der es auf einer Seite gerade etwas gibt, sonst bleibt die gewählte. */
-    void show(int tab) {
+    /** Die Seite, auf der es in einer Familie etwas zu tun oder Neues gibt, -1 = keine. */
+    private int waiting(int home) {
+        Store s = store(home);
+        if (visible(s, MainActivity.JOBS, "Aufgabenverteilung") && !turns(s).isEmpty()) return MainActivity.JOBS;
+        if (visible(s, MainActivity.BOARD, "Familienpinnwand") && !unread(home).isEmpty()) return MainActivity.BOARD;
+        if (visible(s, MainActivity.POLLS, "Abstimmungen")) for (Thing t : Life.of(s.things, Thing.POLL)) if (open(s, t)) return MainActivity.POLLS;
+        return visible(s, MainActivity.SHOP, Shopping.NAME) && a.shopping.fresh(s) ? MainActivity.SHOP : -1;
+    }
+
+    private boolean visible(Store s, int tab, String name) {
+        return (s.rights == null || s.rights.opens(tab)) && !ParentLock.closed(a, ParentLock.area(tab)) && a.fits(name);
+    }
+
+    /** „Heute“ zeigt nur die gewählte Familie. Wartet in einer anderen etwas, steht dort eine Zeile dazu. */
+    void elsewhere(LinearLayout page) {
         for (int f : Homes.ids(a)) {
-            Store s = store(f);
-            boolean here = tab == MainActivity.BOARD && !unread(f).isEmpty() || tab == MainActivity.JOBS && !turns(s).isEmpty();
-            if (tab == MainActivity.POLLS) for (Thing t : Life.of(s.things, Thing.POLL)) here |= open(s, t);
-            if (!here) continue;
-            Homes.select(a, f);
-            break;
+            int tab = f == Homes.current(a) ? -1 : waiting(f);
+            if (tab < 0) continue;
+            page.addView(Ui.button(a, T.t("Auch etwas offen in: {0}", Homes.name(a, f)), false, v -> {
+                Homes.select(a, f);
+                a.open(tab);
+            }), Ui.full(a, 8));
         }
-        a.open(tab);
     }
 
     private boolean open(Store s, Thing poll) {
@@ -670,15 +681,15 @@ final class TeamPage {
     /** Was heute für mich ansteht, null = nichts. */
     String myJobs() {
         List<String> l = new ArrayList<>();
-        for (int f : Homes.ids(a)) {
-            for (Thing t : turns(store(f))) l.add(from(f) + t.title);
-        }
+        int f = Homes.current(a);
+        for (Thing t : turns(store(f))) l.add(from(f) + t.title);
         return l.isEmpty() ? null : String.join(Homes.several(a) ? "\n" : ", ", l);
     }
 
     // ---------------------------------------------------------------- Einkaufslisten
 
     private void shop(LinearLayout page) {
+        a.shopping.remember();
         a.life.head(page, "Einkaufslisten", T.t("Eine Liste je Geschäft, für alle in dieser Familie. Im Laden antippen, was im Wagen liegt."));
         clean();
         List<Thing> all = Life.of(all(), Thing.SHOP);
@@ -967,7 +978,8 @@ final class TeamPage {
     /** Offene Abstimmungen ohne eigene Stimme, null = keine. */
     String openVotes() {
         List<String> l = new ArrayList<>();
-        for (int f : Homes.ids(a)) for (Thing t : Life.of(store(f).things, Thing.POLL)) if (open(store(f), t)) l.add(from(f) + t.title);
+        int f = Homes.current(a);
+        for (Thing t : Life.of(store(f).things, Thing.POLL)) if (open(store(f), t)) l.add(from(f) + t.title);
         return l.isEmpty() ? null : String.join("\n", l);
     }
 

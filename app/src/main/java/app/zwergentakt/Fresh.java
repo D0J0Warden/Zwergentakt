@@ -23,6 +23,7 @@ final class Fresh {
             {"5.8", "", "➕", "Kacheln direkt auf der Seite ändern", "Auf „Heute“ und im Tagebuch stehen unter den Kacheln „Hinzufügen“ und „Entfernen“, in Orga oben ein Knopf."},
             {"5.8", "", "🧩", "Kacheln von anderen übernehmen", "Unter „Entfernen“ oder „Menüs anpassen“ übernimmst du mit einem Tipp, wie jemand aus der Familie Heute, Tagebuch und Orga eingerichtet hat."},
             {"5.8", "", "📌", "Pinnwand und Aufgaben fallen auf", "Neue Nachrichten stehen auf „Heute“ als Notizzettel. Deine Aufgaben haben eine eigene Karte, dort hakst du sie direkt ab."},
+            {"5.8", "", "👨‍👩‍👧", "Jede Familie für sich", "„Heute“ zeigt Aufgaben, Einkaufslisten, Pinnwand und Abstimmungen nur noch aus der Familie des gewählten Kindes. Wartet in einer anderen Familie etwas, steht dort ein Knopf dazu."},
             {"5.8", "", "✈️", "An andere Familien senden", "Der kleine Pfeil neben Terminen und Nachrichten der Pinnwand schickt sie an eine andere Familie. Einen Termin übernimmt dort ein Tipp in den Kalender."},
             {"5.8", "A", "📝", "Aufnahmen mitschreiben", "Ab Android 13 kann der Text von Sprachnotizen und Sprachnachrichten schon beim Sprechen erscheinen. Einschalten kannst du das unter „Einstellungen“, „Bedienung und Sprache“."},
             {"5.8", "F", "🕗", "Uhrzeit für Updates wählen", "Unter „Einstellungen“, „Handy und Geräte“ stellst du ein, wann Zwergentakt nach Updates sieht, höchstens zweimal am Tag. Voreingestellt ist 20 Uhr."},

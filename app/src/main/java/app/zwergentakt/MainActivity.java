@@ -373,6 +373,7 @@ public class MainActivity extends Activity {
         if (kids()) KidsBar.draw(this, page, tab == 0, AllPage.has(tab) && !Sync.child(this));
         boolean child = Sync.child(this);
         if (!allowed(tab)) tab = 0;
+        if (tab == 0 && !all) Homes.follow(this);
         if (child && tab == 0) KidPage.draw(this, page);
         else if (all) AllPage.draw(this, page, tab);
         else if (tab == 0) sleepPage();
@@ -590,6 +591,7 @@ public class MainActivity extends Activity {
     void choose(int child) {
         all = false;
         Children.select(this, child);
+        Homes.follow(this);
         store = new Store(this);
         undo = null;
         SleepWidget.update(this);

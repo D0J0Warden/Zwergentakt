@@ -2,7 +2,7 @@
 
 Alle Versionen von Zwergentakt, die neueste zuerst. Ab 2.0 installiert sich jede Version als Update über die alte, die Einträge bleiben erhalten.
 
-## 5.8 (28.12.2026, Vorabversion)
+## 5.8 (29.12.2026, Vorabversion)
 
 - **Neu in Zwergentakt**: Nach einem Update zeigt ein Fenster einmal, was sich geändert hat, in allen Fassungen und Sprachen. Später steht es unter „Mehr“.
 - **Platz für die Android-Leiste**: Auf Handys mit den drei Tasten unten richtet sich die App nach der Leiste, auch im Guide, in Nachtansicht, Kinderansicht und Wecker.
@@ -16,6 +16,7 @@ Alle Versionen von Zwergentakt, die neueste zuerst. Ab 2.0 installiert sich jede
 - **Welcher Browser alles kann**, steht jetzt in der App, in den Fragen und Antworten und in der Readme: Chrome und Edge sofort, Brave nach dem Einschalten einer Einstellung. In anderen Browsern sagt die App, was fehlt und wie es weitergeht.
 - **Sparsamer nach Updates sehen**, nur in der Fassung von GitHub: Das Nachsehen klappt jetzt auch unterwegs und braucht nur wenige Kilobyte. Von selbst geladen wird weiter nur im WLAN, im Mobilfunk auf deinen Tipp mit Angabe der Größe. Auf Handy, Windows und im Browser laden Updates absichtlich langsam, etwa 10 bis 20 Sekunden, damit das Internet für alle frei bleibt.
 - **Uhrzeit für Updates wählen**, nur in der Fassung von GitHub, am Computer und im Browser: Unter „Einstellungen“, „Handy und Geräte“ stellst du ein, wann Zwergentakt nach Updates sieht, höchstens zweimal am Tag. Voreingestellt ist 20 Uhr. Auf dem Handy gilt das auch für den Notfall-Patch. War das Handy da ohne Internet oder die App zu, holt sie es nach.
+- **Jede Familie für sich**: „Heute“ zeigte Aufgaben, Einkaufslisten, Pinnwand und Abstimmungen aller Familien gemischt, und beim Wechsel des Kindes blieb die vorige Familie gewählt. Jetzt folgt die Familie dem gewählten Kind, und alles stammt nur aus ihr, auch das Einkaufsfenster. Ist ein Kind in mehreren Familien, bleibt die zuletzt gewählte. Wartet in einer anderen Familie etwas, steht auf „Heute“ ein Knopf dorthin. Benachrichtigungen nennen weiter die Familie. Gespeichert und geteilt war schon immer jede Familie getrennt.
 - **An andere Familien senden**: Ein kleiner Pfeil neben Terminen, Elternabenden und Nachrichten der Familienpinnwand schickt sie an eine andere Familie auf diesem Handy oder über eine App wie WhatsApp. Dort steht es an der Pinnwand, und ein Tipp übernimmt den Termin in den Kalender. Eine Notiz am Termin geht nur mit, wenn du es anhakst.
 - **Aufnahmen mitschreiben**, freiwillig: Überall, wo du etwas aufnimmst (Tagebuch, Nachtansicht, Fragen und Notizen zur Hebamme, Pinnwand), erscheint der Text schon beim Sprechen. Am Ende fragt die App, ob du ihn übernimmst, vorher kannst du ihn ändern. Die Aufnahme bleibt in jedem Fall. Einschalten unter „Einstellungen“, „Bedienung und Sprache“: nur auf dem Handy oder auch über das Internet. Das geht ab Android 13 sowie in Chrome und Edge, nicht in der Windows-App und nicht in Brave.
 - **Fertige Aufnahmen als Text**: Auf dem Handy schreibt das Blatt neben „Abspielen“ auch ältere Aufnahmen auf, dazu Sprachnachrichten von anderen.

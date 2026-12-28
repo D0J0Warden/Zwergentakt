@@ -195,6 +195,7 @@ public class Circles {
         check(Circle.match(e, Homes.ids(e)[0], share(c, 0)) == 0, "Kinder dieser Familie zählen nicht");
         check(Circle.match(e, Homes.ids(e)[0], share(c, 2)) == -1, "anderes Kind");
 
+        follow();
         backups(c);
         echo();
         versions();
@@ -246,6 +247,25 @@ public class Circles {
         r.log = x.text();
         l.add(r);
         check(Role.effective(l, oma) == Role.OWN && Rights.read(Role.rights(l, oma).log).level(Thing.SHOP) == Rights.HIDE && Role.effective(l, mama) == Role.PARENT, "Großeltern ohne Einkaufsliste");
+    }
+
+    /** Die Familie wechselt mit dem Kind, außer das Kind ist auch in der gewählten. */
+    private static void follow() {
+        Context c = new Context(new SharedPreferences());
+        int mama = Homes.ids(c)[0], ben = Children.append(c), mia = Children.ids(c)[0], papa = Homes.add(c, "Bei Papa"), ohne = Homes.add(c, "Verein");
+        Homes.join(c, papa, ben, "p");
+        Homes.join(c, papa, mia, "q");
+        Homes.part(c, mama, ben);
+        Homes.select(c, mama);
+        Children.select(c, ben);
+        Homes.follow(c);
+        check(Homes.current(c) == papa, "Familie folgt dem Kind");
+        Children.select(c, mia);
+        Homes.follow(c);
+        check(Homes.current(c) == papa, "Kind in beiden Familien: Auswahl bleibt");
+        Homes.select(c, ohne);
+        Homes.follow(c);
+        check(Homes.current(c) == mama, "Familie ohne dieses Kind");
     }
 
     private static void backups(Context c) throws Exception {

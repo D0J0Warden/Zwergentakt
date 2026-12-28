@@ -218,6 +218,7 @@ final class TodayPage {
         habits(page);
         a.team.turns(page);
         a.shopping.card(page);
+        a.team.elsewhere(page);
         LinearLayout row = null;
         List<Entry> own = new ArrayList<>();
         for (String name : store.today()) for (Entry e : entries) if (e.name.equals(name)) own.add(e);
@@ -494,9 +495,9 @@ final class TodayPage {
         if (!other.isEmpty()) hint(texts, actions, T.t("Verschiedene App-Versionen"), other, a::family);
         hint(texts, actions, T.t("Neu vom anderen Elternteil"), a.keep.news(), MainActivity.HANDOVER);
         hint(texts, actions, T.t("Betreuung"), a.hands.news(), MainActivity.CARE);
-        if (!a.team.card(MainActivity.BOARD)) hint(texts, actions, T.t("Familienpinnwand"), ParentLock.veil(a, MainActivity.BOARD, a.team.news()), () -> a.team.show(MainActivity.BOARD));
-        if (!a.team.card(MainActivity.JOBS)) hint(texts, actions, T.t("Du bist dran"), ParentLock.veil(a, MainActivity.JOBS, a.team.myJobs()), () -> a.team.show(MainActivity.JOBS));
-        hint(texts, actions, T.t("Abstimmungen"), ParentLock.veil(a, MainActivity.POLLS, a.team.openVotes()), () -> a.team.show(MainActivity.POLLS));
+        if (!a.team.card(MainActivity.BOARD)) hint(texts, actions, T.t("Familienpinnwand"), ParentLock.veil(a, MainActivity.BOARD, a.team.news()), MainActivity.BOARD);
+        if (!a.team.card(MainActivity.JOBS)) hint(texts, actions, T.t("Du bist dran"), ParentLock.veil(a, MainActivity.JOBS, a.team.myJobs()), MainActivity.JOBS);
+        hint(texts, actions, T.t("Abstimmungen"), ParentLock.veil(a, MainActivity.POLLS, a.team.openVotes()), MainActivity.POLLS);
         hint(texts, actions, T.t("Heute lernen"), a.school.learning(), MainActivity.EXAMS);
         hint(texts, actions, T.t("Schulferien"), a.school.holidaySoon(), MainActivity.HOLIDAYS);
         hint(texts, actions, T.t("Elternabende und Fristen"), a.parents.soon(), MainActivity.EVENINGS);

@@ -197,6 +197,12 @@ final class Homes {
         prefs(c).edit().putInt("current", id).apply();
     }
 
+    /** Die Familie folgt dem gewählten Kind. Ist es in mehreren, bleibt die Auswahl. */
+    static void follow(Context c) {
+        List<Integer> l = of(c, Children.active(c));
+        if (!l.isEmpty() && !l.contains(current(c))) select(c, l.get(0));
+    }
+
     /** Der eingetragene Name, leer = keiner. */
     static String called(Context c, int id) {
         return prefs(c).getString("name_" + id, "");

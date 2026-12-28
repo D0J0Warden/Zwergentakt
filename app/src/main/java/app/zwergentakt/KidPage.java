@@ -46,6 +46,7 @@ final class KidPage {
             return;
         }
         int stars = Life.stars(a.store.things), open = homework(a), todos = a.life.openHabits().size();
+        a.team.elsewhere(page);
         tile(a, page, "Aufgabenverteilung", Edition.medical ? "Meine Aufgaben" : "Aufgabenverteilung", a.team.myJobs(), MainActivity.JOBS);
         if (todos > 0) tile(a, page, "To-do-Liste", "Heute zu tun", T.t("{0} offen", todos), MainActivity.HABITS);
         tile(a, page, "Aufgaben und Sterne", Edition.medical ? "Meine Sterne" : "Aufgaben und Sterne", "⭐ " + stars, MainActivity.CHORES);
