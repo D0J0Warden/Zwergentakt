@@ -49,12 +49,6 @@ final class Shopping {
         return l;
     }
 
-    /** Ob andere hier seit dem letzten Mal etwas aufgeschrieben haben. */
-    boolean fresh(Store s) {
-        Set<String> seen = prefs().getStringSet(SEEN, null);
-        return seen != null && Team.newGoods(s.things, seen, s.me);
-    }
-
     // ---------------------------------------------------------------- Karte auf „Heute“
 
     /** Zeigt je Liste, was fehlt. Ohne offene Einträge bleibt der Platz frei. */
@@ -175,8 +169,9 @@ final class Shopping {
         if (checked.equals(now)) return;
         a.team.clean();
         checked = Store.revision + " " + Homes.current(a);
+        Set<String> seen = prefs().getStringSet(SEEN, null);
         boolean fresh = false;
-        for (Store s : homes()) fresh |= fresh(s);
+        for (Store s : homes()) fresh |= seen != null && Team.newGoods(s.things, seen, s.me);
         if (fresh && pops()) open();
         else remember();
     }

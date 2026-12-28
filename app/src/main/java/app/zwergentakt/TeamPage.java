@@ -6,6 +6,7 @@ import android.content.SharedPreferences;
 import android.view.Gravity;
 import android.widget.CheckBox;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
@@ -14,6 +15,8 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
@@ -47,6 +50,7 @@ final class TeamPage {
     void draw(LinearLayout page, int tab) {
         page.addView(Ui.button(a, T.t("Zurück"), false, v -> a.back()));
         switcher(page);
+        seen(tab);
         if (home().rights != null && !home().rights.opens(tab)) {
             a.life.hint(page, T.t("Diese Seite ist in dieser Familie für dich ausgeblendet."));
             return;
@@ -122,8 +126,9 @@ final class TeamPage {
         String[] names = new String[ids.length];
         int now = 0;
         for (int i = 0; i < ids.length; i++) {
-            names[i] = Homes.name(a, ids[i]);
-            if (ids[i] == Homes.current(a)) now = i;
+            boolean on = ids[i] == Homes.current(a);
+            names[i] = Homes.name(a, ids[i]) + (on || waiting(ids[i]) < 0 ? "" : "  🔔");
+            if (on) now = i;
         }
         page.addView(Ui.grid(a, names, now, i -> {
             Homes.select(a, ids[i]);
@@ -508,29 +513,63 @@ final class TeamPage {
         return Homes.several(a) ? Homes.name(a, home) + ", " : "";
     }
 
-    /** Die Seite, auf der es in einer Familie etwas zu tun oder Neues gibt, -1 = keine. */
-    private int waiting(int home) {
+    /** Was andere in einer Familie Neues für mich haben, je Eintrag die Seite dazu. */
+    private Map<String, Integer> fresh(int home) {
         Store s = store(home);
-        if (visible(s, MainActivity.JOBS, "Aufgabenverteilung") && !turns(s).isEmpty()) return MainActivity.JOBS;
-        if (visible(s, MainActivity.BOARD, "Familienpinnwand") && !unread(home).isEmpty()) return MainActivity.BOARD;
-        if (visible(s, MainActivity.POLLS, "Abstimmungen")) for (Thing t : Life.of(s.things, Thing.POLL)) if (open(s, t)) return MainActivity.POLLS;
-        return visible(s, MainActivity.SHOP, Shopping.NAME) && a.shopping.fresh(s) ? MainActivity.SHOP : -1;
+        Map<String, Integer> m = new LinkedHashMap<>();
+        if (visible(s, MainActivity.BOARD, "Familienpinnwand")) for (Thing t : unread(home)) m.put(t.id, MainActivity.BOARD);
+        if (visible(s, MainActivity.JOBS, "Aufgabenverteilung")) for (Thing t : turns(s)) m.put(t.id, MainActivity.JOBS);
+        if (visible(s, MainActivity.POLLS, "Abstimmungen")) for (Thing t : Life.of(s.things, Thing.POLL)) if (open(s, t)) m.put(t.id, MainActivity.POLLS);
+        if (visible(s, MainActivity.SHOP, Shopping.NAME)) for (Thing t : Life.of(s.things, Thing.SHOP)) if (t.state == 0) m.put(t.id, MainActivity.SHOP);
+        for (Thing t : s.things) if (t.by.equals(s.me)) m.remove(t.id);
+        return m;
     }
 
     private boolean visible(Store s, int tab, String name) {
         return (s.rights == null || s.rights.opens(tab)) && !ParentLock.closed(a, ParentLock.area(tab)) && a.fits(name);
     }
 
-    /** „Heute“ zeigt nur die gewählte Familie. Wartet in einer anderen etwas, steht dort eine Zeile dazu. */
-    void elsewhere(LinearLayout page) {
+    /** Was auf der Seite steht, ist gesehen. „Heute“ (0) zeigt alles aus der gewählten Familie. */
+    private void seen(int tab) {
+        int f = Homes.current(a);
+        Set<String> before = prefs().getStringSet("seen_" + f, new HashSet<>()), now = new HashSet<>();
+        for (Map.Entry<String, Integer> e : fresh(f).entrySet()) if (tab == 0 || e.getValue() == tab || before.contains(e.getKey())) now.add(e.getKey());
+        if (!now.equals(before)) prefs().edit().putStringSet("seen_" + f, now).apply();
+    }
+
+    /** Die Seite mit dem ersten Neuen, das hier noch nicht zu sehen war, -1 = nichts. */
+    private int waiting(int home) {
+        Set<String> seen = prefs().getStringSet("seen_" + home, new HashSet<>());
+        for (Map.Entry<String, Integer> e : fresh(home).entrySet()) if (!seen.contains(e.getKey())) return e.getValue();
+        return -1;
+    }
+
+    /** Die kleine Glocke auf „Heute“: In einer anderen Familie gibt es Neues. null = keine Glocke. */
+    ImageView bell() {
+        seen(0);
+        List<Integer> homes = new ArrayList<>();
+        List<String> names = new ArrayList<>();
         for (int f : Homes.ids(a)) {
-            int tab = f == Homes.current(a) ? -1 : waiting(f);
-            if (tab < 0) continue;
-            page.addView(Ui.button(a, T.t("Auch etwas offen in: {0}", Homes.name(a, f)), false, v -> {
-                Homes.select(a, f);
-                a.open(tab);
-            }), Ui.full(a, 8));
+            if (f == Homes.current(a) || waiting(f) < 0) continue;
+            homes.add(f);
+            names.add(Homes.name(a, f));
         }
+        if (homes.isEmpty()) return null;
+        String title = T.t("Neues in: {0}", String.join(", ", names));
+        ImageView i = Ui.icon(a, R.drawable.ic_bell, "Familie", () -> {
+            if (homes.size() == 1) visit(homes.get(0));
+            else new AlertDialog.Builder(a).setTitle(title).setItems(names.toArray(new String[0]), (d, n) -> visit(homes.get(n))).show();
+        });
+        i.setContentDescription(title);
+        i.setImageTintList(android.content.res.ColorStateList.valueOf(Homes.color(a, homes.get(0))));
+        i.setBackground(Ui.box(a, Ui.SURFACE, Ui.ROUND));
+        return i;
+    }
+
+    private void visit(int home) {
+        int tab = waiting(home);
+        Homes.select(a, home);
+        a.open(tab < 0 ? MainActivity.BOARD : tab);
     }
 
     private boolean open(Store s, Thing poll) {

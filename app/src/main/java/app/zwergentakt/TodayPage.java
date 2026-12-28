@@ -218,7 +218,6 @@ final class TodayPage {
         habits(page);
         a.team.turns(page);
         a.shopping.card(page);
-        a.team.elsewhere(page);
         LinearLayout row = null;
         List<Entry> own = new ArrayList<>();
         for (String name : store.today()) for (Entry e : entries) if (e.name.equals(name)) own.add(e);

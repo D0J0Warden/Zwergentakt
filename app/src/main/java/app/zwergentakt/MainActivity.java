@@ -627,6 +627,12 @@ public class MainActivity extends Activity {
         names.addView(Ui.head(this, who, 26));
         if (store.hasBirthDay) names.addView(Ui.text(this, age(), 14, Ui.DIM));
         head.addView(names, Ui.share(this, 0));
+        ImageView bell = team.bell();
+        if (bell != null) {
+            LinearLayout.LayoutParams before = new LinearLayout.LayoutParams(Ui.dp(this, 48), Ui.dp(this, 48));
+            before.setMarginEnd(Ui.dp(this, 8));
+            head.addView(bell, before);
+        }
         long quiet = WorkMode.quiet(this);
         ImageView work = Ui.icon(this, R.drawable.ic_work, quiet > 0 ? "Arbeitsmodus ausschalten" : "Arbeitsmodus einschalten", () -> WorkMode.toggle(this));
         work.setBackground(Ui.box(this, quiet > 0 ? Ui.ACCENT : Ui.SURFACE, Ui.ROUND));

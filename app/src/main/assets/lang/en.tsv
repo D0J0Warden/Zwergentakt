@@ -3385,6 +3385,6 @@ Nur für schwere Fehler: Zwergentakt liest jeden Tag bei GitHub eine winzige Dat
 Eine neue Version lädt Zwergentakt erst, wenn du es antippst. GitHub sieht dabei wie bei jedem Aufruf die IP-Adresse, Einträge werden nicht übertragen.	Zwergentakt only downloads a new version when you tap it. As with any request, GitHub sees the IP address, no entries are transferred.
 Aktuell ohne Kosten, Abo und Werbung	Currently without costs, subscription or ads
 Ich versuche, dass es so bleibt, versprechen kann ich es nicht. Funktionen können sich später ändern oder Geld kosten. Was du bis dahin damit eingetragen oder erstellt hast, bleibt dir erhalten, das verspreche ich.	I try to keep it that way, but I cannot promise it. Features may change later or cost money. What you have entered or created with them up to then stays yours, that I promise.
-Auch etwas offen in: {0}	Also open in: {0}
+Neues in: {0}	New in: {0}
 Jede Familie für sich	Each family on its own
-„Heute“ zeigt Aufgaben, Einkaufslisten, Pinnwand und Abstimmungen nur noch aus der Familie des gewählten Kindes. Wartet in einer anderen Familie etwas, steht dort ein Knopf dazu.	“Today” now shows tasks, shopping lists, board and polls only from the family of the selected child. If something is waiting in another family, there is a button for it.
+„Heute“ zeigt Aufgaben, Einkaufslisten, Pinnwand und Abstimmungen nur noch aus der Familie des gewählten Kindes. Kommt in einer anderen Familie etwas Neues, erscheint oben eine kleine Glocke.	“Today” now shows tasks, shopping lists, board and polls only from the family of the selected child. When something new arrives in another family, a small bell appears at the top.

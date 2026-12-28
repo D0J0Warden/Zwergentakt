@@ -3387,6 +3387,6 @@ Nur für schwere Fehler: Zwergentakt liest jeden Tag bei GitHub eine winzige Dat
 Eine neue Version lädt Zwergentakt erst, wenn du es antippst. GitHub sieht dabei wie bei jedem Aufruf die IP-Adresse, Einträge werden nicht übertragen.	Zwergentakt yeni sürümü ancak dokunduğunda indirir. Her istekte olduğu gibi GitHub IP adresini görür, kayıtlar aktarılmaz.
 Aktuell ohne Kosten, Abo und Werbung	Şu anda ücretsiz, aboneliksiz ve reklamsız
 Ich versuche, dass es so bleibt, versprechen kann ich es nicht. Funktionen können sich später ändern oder Geld kosten. Was du bis dahin damit eingetragen oder erstellt hast, bleibt dir erhalten, das verspreche ich.	Böyle kalması için çabalıyorum ama söz veremem. İşlevler ileride değişebilir veya ücretli olabilir. O zamana kadar onlarla girdiğin ya da oluşturduğun her şey sende kalır, buna söz veriyorum.
-Auch etwas offen in: {0}	Burada da bekleyen var: {0}
 Jede Familie für sich	Her aile ayrı
-„Heute“ zeigt Aufgaben, Einkaufslisten, Pinnwand und Abstimmungen nur noch aus der Familie des gewählten Kindes. Wartet in einer anderen Familie etwas, steht dort ein Knopf dazu.	“Bugün” artık görevleri, alışveriş listelerini, panoyu ve oylamaları yalnızca seçili çocuğun ailesinden gösterir. Başka bir ailede bekleyen bir şey varsa orada bir düğme çıkar.
+Neues in: {0}	Yenilik var: {0}
+„Heute“ zeigt Aufgaben, Einkaufslisten, Pinnwand und Abstimmungen nur noch aus der Familie des gewählten Kindes. Kommt in einer anderen Familie etwas Neues, erscheint oben eine kleine Glocke.	“Bugün” artık görevleri, alışveriş listelerini, panoyu ve oylamaları yalnızca seçili çocuğun ailesinden gösterir. Başka bir ailede yeni bir şey olursa üstte küçük bir zil görünür.

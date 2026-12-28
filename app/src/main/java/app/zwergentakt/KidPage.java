@@ -39,14 +39,17 @@ final class KidPage {
 
     static void draw(MainActivity a, LinearLayout page) {
         String me = a.store.me.isEmpty() ? a.babyName() : a.store.me;
-        page.addView(Ui.head(a, T.t("Hallo {0}!", me), 28));
+        LinearLayout head = Ui.row(a);
+        head.addView(Ui.head(a, T.t("Hallo {0}!", me), 28), Ui.share(a, 0));
+        android.widget.ImageView bell = a.team.bell();
+        if (bell != null) head.addView(bell, new LinearLayout.LayoutParams(Ui.dp(a, 48), Ui.dp(a, 48)));
+        page.addView(head);
         boolean kid = a.store.role == Role.CHILD;
         if (!Edition.medical && kid) {
             a.note(T.t("Dieses Handy hat in der Familie die Rolle „Kind“. Diese Ansicht gibt es nur in der vollständigen Fassung. Eltern können die Rolle auf ihrem Handy ändern."));
             return;
         }
         int stars = Life.stars(a.store.things), open = homework(a), todos = a.life.openHabits().size();
-        a.team.elsewhere(page);
         tile(a, page, "Aufgabenverteilung", Edition.medical ? "Meine Aufgaben" : "Aufgabenverteilung", a.team.myJobs(), MainActivity.JOBS);
         if (todos > 0) tile(a, page, "To-do-Liste", "Heute zu tun", T.t("{0} offen", todos), MainActivity.HABITS);
         tile(a, page, "Aufgaben und Sterne", Edition.medical ? "Meine Sterne" : "Aufgaben und Sterne", "⭐ " + stars, MainActivity.CHORES);
