@@ -3144,3 +3144,5 @@ Bei geschlossener App wird etwa alle 15 Minuten abgeglichen, im Mobilfunk etwa a
 Im Mobilfunk spart Zwergentakt Daten: Eigene Einträge gehen gebündelt raus, höchstens einmal pro Minute. Neues von den anderen holt die App alle 5 Minuten, bei geschlossener App etwa alle 30 Minuten. Ein Tipp auf die Leiste gleicht sofort ab.	Przy danych mobilnych Zwergentakt oszczędza transfer: twoje wpisy są wysyłane razem, najwyżej raz na minutę. Nowości od innych aplikacja pobiera co 5 minut, a gdy jest zamknięta, co około 30 minut. Dotknięcie paska synchronizuje od razu.
 Pinnwand, Abstimmungen, Einkaufslisten, Übergaben und Abgleich	Tablica, głosowania, listy zakupów, przekazania i synchronizacja
 Wenn der Abgleich nicht klappt	Gdy synchronizacja się nie udaje
+Hinweis schließen	Zamknij wskazówkę
+Seit {0} nicht abgeglichen	Brak synchronizacji od {0}

@@ -3147,3 +3147,5 @@ Bei geschlossener App wird etwa alle 15 Minuten abgeglichen, im Mobilfunk etwa a
 Im Mobilfunk spart Zwergentakt Daten: Eigene Einträge gehen gebündelt raus, höchstens einmal pro Minute. Neues von den anderen holt die App alle 5 Minuten, bei geschlossener App etwa alle 30 Minuten. Ein Tipp auf die Leiste gleicht sofort ab.	В мобильном интернете Zwergentakt экономит трафик: твои записи отправляются вместе, не чаще раза в минуту. Новости от других приложение получает каждые 5 минут, а в закрытом виде примерно каждые 30 минут. Нажатие на панель синхронизирует сразу.
 Pinnwand, Abstimmungen, Einkaufslisten, Übergaben und Abgleich	Доска, голосования, списки покупок, передачи и синхронизация
 Wenn der Abgleich nicht klappt	Когда синхронизация не удаётся
+Hinweis schließen	Закрыть подсказку
+Seit {0} nicht abgeglichen	Без синхронизации уже {0}

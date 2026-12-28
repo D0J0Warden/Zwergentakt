@@ -224,6 +224,16 @@ final class Sync {
         return words(last(c, active(c)));
     }
 
+    /** Zeitpunkt des letzten Abgleichs, 0 = noch nie. */
+    static long lastAt(Context c) {
+        return last(c, active(c));
+    }
+
+    /** Gleich nach dem Öffnen steht der erste Abgleich noch bevor. */
+    static boolean soon() {
+        return lastRevision == -1;
+    }
+
     /** Was gerade irgendeine Familie aufhält, sonst leer. */
     static String problem(Context c) {
         for (int f : active(c)) if (!prefs(c, f).getString("problem", "").isEmpty()) return prefs(c, f).getString("problem", "");

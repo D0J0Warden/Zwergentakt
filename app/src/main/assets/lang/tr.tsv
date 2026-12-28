@@ -3147,3 +3147,5 @@ Bei geschlossener App wird etwa alle 15 Minuten abgeglichen, im Mobilfunk etwa a
 Im Mobilfunk spart Zwergentakt Daten: Eigene Einträge gehen gebündelt raus, höchstens einmal pro Minute. Neues von den anderen holt die App alle 5 Minuten, bei geschlossener App etwa alle 30 Minuten. Ein Tipp auf die Leiste gleicht sofort ab.	Mobil veride Zwergentakt tasarruf eder: kendi kayıtların toplu olarak, en fazla dakikada bir gönderilir. Uygulama diğerlerinden gelen yenilikleri 5 dakikada bir, kapalıyken yaklaşık 30 dakikada bir alır. Çubuğa bir dokunuş hemen eşitler.
 Pinnwand, Abstimmungen, Einkaufslisten, Übergaben und Abgleich	Pano, oylamalar, alışveriş listeleri, teslimler ve eşitleme
 Wenn der Abgleich nicht klappt	Eşitleme başarısız olduğunda
+Hinweis schließen	İpucunu kapat
+Seit {0} nicht abgeglichen	{0} süredir eşitlenmedi
