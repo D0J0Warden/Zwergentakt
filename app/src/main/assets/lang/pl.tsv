@@ -2477,3 +2477,316 @@ Text (optional)	Tekst (opcjonalnie)
 Text abfragen	Zapytaj o tekst
 Text, der jedes Mal dabeisteht (optional)	Tekst dodawany za każdym razem (opcjonalnie)
 Kachel ändern	Zmień kafelek
+Anderes Kind	Inne dziecko
+Die Einträge aus der Datei werden mit denen von {0} zusammengeführt. Gehört die Datei zu einem anderen Kind, legt die App dafür einen eigenen Bereich an.	Wpisy z pliku zostaną połączone z wpisami: {0}. Jeśli plik dotyczy innego dziecka, aplikacja utworzy dla niego osobne miejsce.
+Diese Datei ist schon mit {0} verbunden.	Ten plik jest już połączony z profilem: {0}.
+Eine Sicherung enthält alle Kinder. Lege sie deshalb nicht in einen Ordner, den andere sehen.	Kopia zapasowa zawiera wszystkie dzieci. Dlatego nie umieszczaj jej w folderze, który widzą inni.
+Er steht nur auf diesem Handy unter dem Namen des Kindes. Kinder mit demselben Profilnamen haben dieselbe Farbe und bekommen beim Anlegen denselben Einladungscode.	Widać ją tylko na tym telefonie, pod imieniem dziecka. Dzieci z tą samą nazwą profilu mają ten sam kolor i przy tworzeniu dostają ten sam kod zaproszenia.
+Geht es um {0}?	Czy chodzi o: {0}?
+Hat dir jemand ein Profil freigegeben? Öffne die Datei hier. Die App legt dafür ein neues Kind an, deine bisherigen Einträge bleiben getrennt.	Ktoś udostępnił ci profil? Otwórz plik tutaj. Aplikacja doda nowe dziecko, a twoje dotychczasowe wpisy pozostaną osobno.
+Ihr habt mehrere Einladungscodes, und jeder davon öffnet die ganze Sicherung. Mit einem Passwort kannst nur du sie öffnen.	Macie kilka kodów zaproszenia i każdy z nich otwiera całą kopię zapasową. Z hasłem otworzysz ją tylko ty.
+Ja, {0}	Tak, {0}
+Jedes Kind kann sein eigenes gemeinsames Profil haben, mit eigenen Personen. Wer bei einem Kind mitmacht, sieht die anderen Kinder nicht. Das hilft zum Beispiel in Patchwork-Familien.	Każde dziecko może mieć własny wspólny profil z własnymi osobami. Kto dołączy do jednego dziecka, nie widzi pozostałych. Przydaje się to na przykład w rodzinach patchworkowych.
+Nur auf diesem Handy	Tylko na tym telefonie
+Profilname	Nazwa profilu
+Weiteres gemeinsames Profil öffnen	Otwórz kolejny wspólny profil
+Zum Beispiel: Bei Papa	Na przykład: U taty
+wach seit {0}	nie śpi od {0}
+Kinder und Profile	Dzieci i profile
+Verwalten	Zarządzaj
+Gemeinsam nutzen	Udostępnij
+Wechseln, Profile verwalten, hinzufügen oder entfernen	Przełącz, zarządzaj profilami, dodaj lub usuń
+1. Öffne Google Drive und suche „{0}“.\n2. Tippe auf Teilen, gib die Adresse der anderen Person ein und wähle „Mitbearbeiter“.\n3. Auf dem anderen Handy Zwergentakt installieren, dann Mehr, Kinder, Einladung annehmen. Die Datei liegt in Drive unter „Für mich freigegeben“.\n\nTeile die Datei nur mit einzelnen Personen und nicht über einen offenen Link.	1. Otwórz Dysk Google i wyszukaj „{0}”.\n2. Dotknij Udostępnij, wpisz adres drugiej osoby i wybierz „Edytujący”.\n3. Na drugim telefonie zainstaluj Zwergentakt, potem Więcej, Dzieci, Przyjmij zaproszenie. Na Dysku plik jest w „Udostępnione dla mnie”.\n\nUdostępniaj plik tylko konkretnym osobom, nie przez otwarty link.
+1. Öffne die Datei, die für dich freigegeben wurde. In Google Drive liegt sie unter „Für mich freigegeben“.\n2. Scanne den Einladungscode vom anderen Handy oder tippe ihn ein.\n\nDeine bisherigen Einträge bleiben erhalten.	1. Otwórz plik, który ci udostępniono. Na Dysku Google jest w „Udostępnione dla mnie”.\n2. Zeskanuj kod zaproszenia z drugiego telefonu albo go wpisz.\n\nTwoje dotychczasowe wpisy zostają.
+Alle Kinder und Einstellungen	Wszystkie dzieci i ustawienia
+Alle anderen Kinder auf diesem Handy bleiben, wie sie sind.	Wszystkie inne dzieci na tym telefonie pozostają bez zmian.
+Auf diesem Handy gibt es schon {0}. Bei demselben Kind werden die Einträge zusammengeführt. Das lässt sich nicht rückgängig machen.	Na tym telefonie jest już {0}. Jeśli to to samo dziecko, wpisy zostaną połączone. Tego nie można cofnąć.
+Auf einem anderen Handy läuft noch eine ältere Version. Es gleicht erst wieder ab, wenn Zwergentakt dort mindestens Version 3.15 hat. Einträge gehen dabei nicht verloren.	Na innym telefonie działa jeszcze starsza wersja. Zsynchronizuje się znowu dopiero, gdy Zwergentakt będzie tam mieć co najmniej wersję 3.15. Żadne wpisy nie przepadną.
+Bei geteilten Kindern gleichen sich die Einträge danach mit den anderen Handys ab.	U udostępnionych dzieci wpisy zsynchronizują się potem z innymi telefonami.
+Bei mehreren Kindern bekommt jedes seine eigene Mitteilung, solange ihr den Schlaf eintragt. Wischst du sie weg, kommt sie beim nächsten Eintrag oder beim Öffnen der App wieder.	Przy kilkorgu dzieciach każde ma własne powiadomienie, dopóki zapisujecie sen. Jeśli je odrzucisz, wróci przy następnym wpisie lub po otwarciu aplikacji.
+Das geht mit Uhren, die Mitteilungen vom Handy mit Tasten anzeigen, zum Beispiel mit Wear OS. Erlaube in der App deiner Uhr Mitteilungen von Zwergentakt. Auf der Uhr selbst musst du nichts installieren, das Handy muss aber verbunden sein.	Działa to z zegarkami, które pokazują powiadomienia z telefonu z przyciskami, na przykład z Wear OS. Zezwól na powiadomienia Zwergentakt w aplikacji zegarka. Na zegarku nic nie trzeba instalować, ale telefon musi być połączony.
+Datei öffnen	Otwórz plik
+Dein Name	Twoje imię
+Den Einladungscode zeigt das andere Handy unter Mehr, Kinder, Einladen.	Drugi telefon pokazuje kod zaproszenia w Więcej, Dzieci, Zaproś.
+Die Datei ist noch leer. Öffne die App zuerst auf dem anderen Handy und warte kurz.	Plik jest jeszcze pusty. Najpierw otwórz aplikację na drugim telefonie i chwilę poczekaj.
+Die Einträge von {0} auf diesem Handy werden durch die Sicherung ersetzt.	Wpisy na tym telefonie ({0}) zostaną zastąpione kopią zapasową.
+Diese Datei wird schon benutzt.	Ten plik jest już używany.
+Diese Sicherung ist nur für dich. Lege sie nicht in einen Ordner, den andere sehen.	Ta kopia zapasowa jest tylko dla ciebie. Nie umieszczaj jej w folderze, który widzą inni.
+Dieses gemeinsame Profil ist hier schon eingerichtet.	Ten wspólny profil jest tu już skonfigurowany.
+Du siehst vorher, was ersetzt wird und was dazukommt	Najpierw zobaczysz, co zostanie zastąpione, a co dodane
+Eine Mitteilung zeigt, ob dein Kind schläft oder wach ist. Auf der Uhr tippst du darin auf „Eingeschlafen“ oder „Aufgewacht“. „Vor 10 Min“ hilft, wenn du später daran denkst.	Powiadomienie pokazuje, czy dziecko śpi, czy nie. Na zegarku dotknij w nim „Zasnęło” lub „Obudziło się”. „10 min temu” pomaga, gdy przypomnisz sobie później.
+Einladen: {0}	Zaproś: {0}
+Einladung annehmen	Przyjmij zaproszenie
+Einschalten	Włącz
+Erst alle Handys aktualisieren	Najpierw zaktualizuj wszystkie telefony
+Gemeinsam mit {0}	Razem z: {0}
+Gleich mit teilen:	Udostępnij od razu także:
+Hat jemand ein Kind mit dir geteilt? Dann nimm hier die Einladung an.	Ktoś udostępnił ci dziecko? Przyjmij tutaj zaproszenie.
+Hinzufügen, teilen, einladen oder eine Einladung annehmen	Dodaj, udostępnij, zaproś lub przyjmij zaproszenie
+Ist {0} dasselbe Kind?	Czy {0} to to samo dziecko?
+Ja, zusammenführen	Tak, połącz
+Kind	Dziecko
+Kurzer Name für dieses Profil, nur auf diesem Handy	Krótka nazwa tego profilu, tylko na tym telefonie
+Mit denselben Personen wie bei:	Z tymi samymi osobami co:
+Nein, anderes Kind	Nie, inne dziecko
+Neu geteilt: {0}. Hinzufügen	Nowe: {0}. Dodaj
+Noch niemand dabei. Tippe auf „Einladen“.	Nikt jeszcze nie dołączył. Dotknij „Zaproś”.
+Nur {0}	Tylko {0}
+Oder mit anderen Personen:	Lub z innymi osobami:
+Oder nur ein Kind, zum Beispiel zum Weitergeben:	Lub tylko jedno dziecko, na przykład do przekazania:
+Ohne eigenes Passwort öffnet sie jeder eurer Einladungscodes.	Bez własnego hasła otworzy ją każdy z waszych kodów zaproszenia.
+Smartwatch	Smartwatch
+So geht es: Du legst eine Datei in Google Drive an und lädst die andere Person ein. Danach gleichen sich eure Handys von selbst ab.	Jak to działa: tworzysz plik na Dysku Google i zapraszasz drugą osobę. Potem wasze telefony synchronizują się same.
+Teile ein Kind mit den Personen, die sich darum kümmern. Alle sehen dieselben Einträge, andere Kinder bleiben für sie unsichtbar.	Udostępnij dziecko osobom, które się nim opiekują. Wszyscy widzą te same wpisy, inne dzieci pozostają dla nich niewidoczne.
+Trotzdem teilen	Mimo to udostępnij
+Vor 10 Min	10 min temu
+Was möchtest du sichern?	Co chcesz zapisać?
+kommt dazu	zostanie dodane
+wird ersetzt	zostanie zastąpione
+{0} erscheint bald auch bei: {1}	{0} pojawi się wkrótce także u: {1}
+{0} kommt auf dieses Handy.	{0} zostanie dodane na tym telefonie.
+{0} teilen	Udostępnij: {0}
+{0} wird jetzt mit geteilt.	{0} jest teraz też udostępniane.
+Eingeschlafen und Aufgewacht auf der Uhr antippen	Dotknij Zasnęło i Obudziło się na zegarku
+Alle Kinder oder nur eines, auch auf Google Drive möglich	Wszystkie dzieci lub tylko jedno, także na Dysku Google
+Müll rausbringen	Wynieść śmieci
+Spülmaschine ausräumen	Opróżnić zmywarkę
+Wäsche	Pranie
+Kochen	Gotowanie
+Staubsaugen	Odkurzanie
+Kind hinbringen	Zaprowadzić dziecko
+Kind abholen	Odebrać dziecko
+Unsere Regeln	Nasze zasady
+Was du hier schreibst, sehen alle in eurem gemeinsamen Profil.\n\nNicht erlaubt sind Beleidigungen, Drohungen, Hass, Gewalt, sexuelle Inhalte und private Angaben über andere.\n\nStört dich ein Beitrag, tippe auf die drei Punkte und dann auf „Melden“. Er ist dann ausgeblendet, bis Eltern entscheiden. Eltern können Beiträge löschen und Handys aus dem gemeinsamen Profil entfernen.\n\nDie Beiträge liegen nur auf euren Handys und in eurer gemeinsamen Datei. Der Entwickler der App kann sie nicht sehen.	To, co tu piszesz, widzą wszyscy w waszym wspólnym profilu.\n\nNiedozwolone są obelgi, groźby, nienawiść, przemoc, treści seksualne i prywatne informacje o innych.\n\nJeśli jakiś wpis ci przeszkadza, dotknij trzech kropek, a potem „Zgłoś”. Będzie ukryty, dopóki rodzice nie zdecydują. Rodzice mogą usuwać wpisy i telefony ze wspólnego profilu.\n\nWpisy są tylko na waszych telefonach i w waszym wspólnym pliku. Twórca aplikacji ich nie widzi.
+Einverstanden	Zgoda
+Beitrag melden?	Zgłosić wpis?
+Er wird ausgeblendet, bis Eltern entscheiden, ob er bleibt.	Będzie ukryty, dopóki rodzice nie zdecydują, czy zostaje.
+Melden	Zgłoś
+Ein Beitrag wurde gemeldet. Eltern schauen ihn sich an.	Zgłoszono wpis. Rodzice go sprawdzą.
+Gemeldet	Zgłoszono
+Gemeldet von {0}	Zgłoszenie od: {0}
+Geschrieben von {0}	Napisane przez: {0}
+Entscheiden	Zdecyduj
+Gemeldeter Beitrag	Zgłoszony wpis
+Behalten	Zostaw
+Familienpinnwand	Tablica rodzinna
+Kurze Nachrichten für alle, die sich diese Kinder teilen.	Krótkie wiadomości dla wszystkich, którzy dzielą te dzieci.
+Kurze Notizen für die Familie. Teilst du ein Kind, sehen sie auch die anderen.	Krótkie notatki dla rodziny. Jeśli udostępnisz dziecko, zobaczą je też inni.
+Nachricht anpinnen	Przypnij wiadomość
+Noch nichts angepinnt.	Nic jeszcze nie przypięto.
+Nicht mehr oben	Już nie na górze
+Oben anheften	Przypnij na górze
+Nachricht	Wiadomość
+Zum Beispiel: Oma kommt am Samstag	Na przykład: babcia przyjeżdża w sobotę
+Wie lange soll sie hängen?	Jak długo ma wisieć?
+Bleibt	Zostaje
+Bis morgen	Do jutra
+Aufgabenverteilung	Podział zadań
+Wer macht was? Mehrere Personen wechseln sich ab: Nach dem Abhaken ist die nächste dran.	Kto co robi? Kilka osób robi to na zmianę: po odhaczeniu kolej na następną.
+Am Tag selbst erinnert die App um {0} Uhr das Handy der Person, die dran ist. Dafür muss dort derselbe Name eingetragen sein.	Tego dnia o {0}:00 aplikacja przypomina na telefonie osoby, której kolej. Musi tam być wpisane to samo imię.
+Deinen Namen eintragen	Wpisz swoje imię
+Wer Zeit hat	Kto ma czas
+Diesmal tauschen	Zamień tym razem
+Wer? Mehrere wechseln sich ab, ohne Auswahl macht es, wer Zeit hat.	Kto? Kilka osób robi to na zmianę, bez wyboru robi ten, kto ma czas.
+Weitere Person	Inna osoba
+Abstimmungen	Głosowania
+Was essen wir, wohin geht der Ausflug? Jede Person hat eine Stimme und kann sie bis zum Ende ändern.	Co jemy, dokąd na wycieczkę? Każda osoba ma jeden głos i może go zmienić do końca.
+Neue Abstimmung	Nowe głosowanie
+Gerade läuft keine Abstimmung.	Teraz nie ma żadnego głosowania.
+Beendet	Zakończone
+Alle anzeigen	Pokaż wszystko
+Wer stimmt ab?	Kto głosuje?
+Es stimmt ab: {0}	Głosuje: {0}
+Auswählen	Wybierz
+Wechseln	Zmień
+Läuft bis {0}	Trwa do {0}
+Läuft, bis jemand sie beendet	Trwa, dopóki ktoś go nie zakończy
+Niemand hat abgestimmt.	Nikt nie głosował.
+Gleichstand	Remis
+Gewonnen hat: {0}	Wygrywa: {0}
+Jetzt beenden	Zakończ teraz
+Wieder öffnen	Otwórz ponownie
+Abstimmung	Głosowanie
+Frage, zum Beispiel: Was essen wir am Sonntag?	Pytanie, na przykład: co jemy w niedzielę?
+Je Zeile eine Möglichkeit	Jedna możliwość w wierszu
+Ja oder Nein	Tak lub nie
+Wie lange?	Jak długo?
+3 Tage	3 dni
+Es braucht eine Frage und mindestens zwei Möglichkeiten.	Potrzebne jest pytanie i co najmniej dwie możliwości.
+Rollen	Role
+Lege fest, wer in eurem gemeinsamen Profil was ändern darf. Eltern sind die Verwalter.	Ustal, kto może co zmieniać w waszym wspólnym profilu. Rodzice są administratorami.
+Rollen gibt es, sobald du ein Kind mit anderen Personen teilst.	Role pojawią się, gdy udostępnisz dziecko innym osobom.
+Tippe, um die Rolle zu ändern	Dotknij, aby zmienić rolę
+Noch niemand dabei. Beim Einladen wählst du die Rolle gleich mit aus.	Nikogo jeszcze nie ma. Rolę wybierasz od razu przy zapraszaniu.
+Mindestens ein Handy hat noch eine ältere Version. Rollen wirken dort erst ab Version 4.0.	Co najmniej jeden telefon ma jeszcze starszą wersję. Role działają tam dopiero od wersji 4.0.
+Was die Rollen bedeuten	Co oznaczają role
+Die Rollen verhindern versehentliche Änderungen in der App, sie sind keine Verschlüsselung. Wer den Einladungscode hat, könnte die Datei auch anders öffnen. Soll jemand sicher nichts ändern können, gib die Datei in Google Drive nur als „Betrachter“ frei.	Role zapobiegają przypadkowym zmianom w aplikacji, nie są szyfrowaniem. Kto ma kod zaproszenia, mógłby otworzyć plik inaczej. Jeśli ktoś na pewno nie ma nic zmieniać, udostępnij plik na Dysku Google tylko jako „Wyświetlający”.
+Rolle für {0}	Rola: {0}
+Wen lädst du ein?	Kogo zapraszasz?
+morgen	jutro
+in {0} Tagen	za {0} dni
+Speiseplan	Jadłospis
+Was es in Kita oder Schule zu essen gibt. Das Gericht von heute steht auch auf der Seite Heute.	Co jest do jedzenia w żłobku, przedszkolu lub szkole. Dzisiejsze danie jest też na stronie Dziś.
+Von letzter Woche übernehmen	Skopiuj z zeszłego tygodnia
+Ein Foto vom Speiseplan kannst du unter Kita bei „Fotos und Dokumente“ ablegen.	Zdjęcie jadłospisu możesz zapisać w dziale Żłobek, w „Zdjęcia i dokumenty”.
+Eine Woche zurück	Tydzień wstecz
+Eine Woche weiter	Tydzień dalej
+Gericht, zum Beispiel Nudeln mit Tomatensoße	Danie, na przykład makaron z sosem pomidorowym
+Notiz (optional), zum Beispiel ohne Nüsse	Notatka (opcjonalnie), na przykład bez orzechów
+Schulferien	Ferie szkolne
+Für jedes Kind eigene, falls es in einem anderen Bundesland zur Schule geht. In den Ferien erinnert der Stundenplan nicht ans Packen.	Osobno dla każdego dziecka, jeśli chodzi do szkoły w innym landzie. W ferie plan lekcji nie przypomina o pakowaniu.
+Bundesland wählen	Wybierz land
+Bundesland: {0}	Land: {0}
+noch {0} Tage	jeszcze {0} dni
+Noch keine Ferien eingetragen.	Nie wpisano jeszcze ferii.
+Eigenen freien Tag eintragen	Dodaj własny dzień wolny
+Bewegliche Ferientage legt jede Schule selbst fest, trage sie hier ein. Auf den Nordseeinseln und Halligen in Schleswig-Holstein gelten teils andere Termine.	Ruchome dni wolne ustala każda szkoła sama, wpisz je tutaj. Na wyspach Morza Północnego i Halligach w Szlezwiku-Holsztynie część terminów jest inna.
+Quelle: Kultusministerkonferenz, Stand {0}, bis Sommer {1}. Ohne Gewähr, im Zweifel gilt die Auskunft der Schule. Zwergentakt gehört zu keiner Behörde.	Źródło: Kultusministerkonferenz (ministrowie edukacji Niemiec), stan na {0}, do lata {1}. Bez gwarancji, w razie wątpliwości obowiązuje informacja szkoły. Zwergentakt nie należy do żadnego urzędu.
+Quelle öffnen	Otwórz źródło
+Keines	Żaden
+Wo geht {0} zur Schule?	Gdzie {0} chodzi do szkoły?
+Zum Beispiel beweglicher Ferientag	Na przykład ruchomy dzień wolny
+Wie viele Tage ab {0}?	Ile dni od {0}?
+Freier Tag	Dzień wolny
+Klassenarbeiten und Prüfungen	Sprawdziany i egzaminy
+Trage ein, was gelernt werden soll. Die App verteilt die Themen auf die Tage davor. Was liegen bleibt, rückt weiter.	Wpisz, czego trzeba się nauczyć. Aplikacja rozkłada tematy na dni przed sprawdzianem. Co zostanie, przechodzi dalej.
+Neue Arbeit oder Prüfung	Nowy sprawdzian lub egzamin
+Schon vorbei, trage das Ergebnis ein.	Już po terminie, wpisz wynik.
+{0} von {1} Themen gelernt	Nauczone tematy: {0} z {1}
+Geschrieben, Ergebnis eintragen	Napisane, wpisz wynik
+Note oder Punkte (optional)	Ocena lub punkty (opcjonalnie)
+Diese Note verstehe ich nicht. Möglich sind zum Beispiel 2, 2,5, 2- oder Punkte bis 15.	Nie rozumiem tej oceny. Możliwe są na przykład 2, 2,5, 2- lub punkty do 15.
+Wieder offen	Znowu otwarte
+Fach, zum Beispiel Mathe	Przedmiot, na przykład matematyka
+Lernthemen, je Zeile eines (optional)	Tematy do nauki, jeden w wierszu (opcjonalnie)
+Am {0}	Dnia {0}
+Erinnert wird drei Tage und einen Tag vorher um {0} Uhr, ans Lernen an jedem Tag mit einem Thema um {1} Uhr.	Przypomnienie trzy dni i dzień wcześniej o {0}:00, a o nauce o {1}:00 każdego dnia z tematem.
+Arbeit oder Prüfung	Sprawdzian lub egzamin
+Hallo {0}!	Cześć, {0}!
+Dieses Handy hat im gemeinsamen Profil die Rolle „Kind“. Diese Ansicht gibt es nur in der vollständigen Fassung. Eltern können die Rolle auf ihrem Handy ändern.	Ten telefon ma we wspólnym profilu rolę „Dziecko”. Ten widok jest tylko w pełnej wersji. Rodzice mogą zmienić rolę na swoim telefonie.
+Meine Aufgaben	Moje zadania
+Heute zu tun	Do zrobienia dziś
+{0} offen	Do zrobienia: {0}
+Meine Sterne	Moje gwiazdki
+Hausaufgaben	Zadania domowe
+Eltern legen auf ihrem Handy fest, wer was sehen und ändern darf.	Rodzice ustalają na swoim telefonie, kto co może widzieć i zmieniać.
+Großeltern und Betreuung	Dziadkowie i opiekunowie
+Nur ansehen	Tylko podgląd
+Dürfen alles und vergeben die Rollen	Mogą wszystko i przydzielają role
+Tragen ein, was im Alltag passiert. Angaben zum Kind, Termine, Notfallkarte und Taschengeld ändern nur Eltern	Wpisują to, co dzieje się na co dzień. Dane dziecka, terminy, kartę alarmową i kieszonkowe zmieniają tylko rodzice
+Sieht nur eine einfache Ansicht mit eigenen Aufgaben, Schule, Pinnwand und Abstimmungen	Widzi tylko prosty widok z własnymi zadaniami, szkołą, tablicą i głosowaniami
+Sieht alles, ändert aber nichts	Widzi wszystko, ale niczego nie zmienia
+Klassenarbeit	Klasówka
+Test	Test
+Referat	Referat
+Mündliche Prüfung	Egzamin ustny
+Abschlussprüfung	Egzamin końcowy
+Herbstferien	Ferie jesienne
+Weihnachtsferien	Ferie bożonarodzeniowe
+Winterferien	Ferie zimowe
+Osterferien	Ferie wielkanocne
+Himmelfahrt und Pfingsten	Wniebowstąpienie i Zielone Świątki
+Sommerferien	Wakacje letnie
+Unterrichtsfreier Tag	Dzień bez lekcji
+Frühjahrsferien	Ferie wiosenne
+Deine Rolle: {0}	Twoja rola: {0}
+Du bist heute dran	Dziś twoja kolej
+Morgen ist wieder Schule	Jutro znowu szkoła
+Die Ferien sind vorbei	Ferie się skończyły
+Heute lernen: {0}	Nauka na dziś: {0}
+Das können in eurem gemeinsamen Profil nur Eltern ändern.	W waszym wspólnym profilu mogą to zmieniać tylko rodzice.
+Mit Lernplan, Countdown und Noten	Z planem nauki, odliczaniem i ocenami
+Ferien eures Bundeslandes, für jedes Kind eigene	Ferie waszego landu, osobno dla każdego dziecka
+Was es in Kita oder Schule zu essen gibt	Co jest do jedzenia w żłobku, przedszkolu lub szkole
+Kurze Nachrichten für die ganze Familie	Krótkie wiadomości dla całej rodziny
+Wer macht was, auf Wunsch immer abwechselnd	Kto co robi, jeśli chcecie, na zmianę
+Gemeinsam entscheiden, zum Beispiel über den Ausflug	Wspólne decyzje, na przykład o wycieczce
+Eltern, Großeltern oder Kind: Wer darf was ändern?	Rodzice, dziadkowie czy dziecko: kto może co zmieniać?
+Schulferien (Kultusministerkonferenz)	Ferie szkolne (Kultusministerkonferenz)
+Du bist dran	Twoja kolej
+Heute lernen	Nauka na dziś
+Heute gibt es	Dziś do jedzenia
+{0}: {1}	{0}: {1}
+Alle	Wszystkie
+Alle Kinder	Wszystkie dzieci
+Alle Kinder zusammen. Tippe auf einen Eintrag, um ihn beim Kind zu öffnen und zu ändern.	Wszystkie dzieci razem. Dotknij wpisu, aby otworzyć go u dziecka i zmienić.
+Auf dieser Liste steht nichts mehr.	Na tej liście nic już nie ma.
+Ausgeblendet. Zurück geht es hier oder in den Einstellungen.	Ukryto. Przywrócisz to tutaj lub w ustawieniach.
+Betrag in Euro (optional)	Kwota w euro (opcjonalnie)
+Bis wann zu erledigen	Do załatwienia w terminie
+Eine Liste je Geschäft, für alle, die sich die Kinder teilen. Im Laden antippen, was im Wagen liegt.	Jedna lista na sklep, dla wszystkich, którzy dzielą dzieci. W sklepie dotknij tego, co jest w koszyku.
+Einkaufslisten	Listy zakupów
+Elternabend	Zebranie rodziców
+Elternabend eintragen	Dodaj zebranie rodziców
+Elternabende und Fristen	Zebrania i terminy
+Elternabende und Gespräche	Zebrania rodziców i rozmowy
+Elternabende, Zettel, Geld und Anmeldungen im Blick	Zebrania, kartki, pieniądze i zapisy na oku
+Erinnert wird einen Tag vorher um {0} Uhr, an Fristen auch drei Tage vorher und an Elternabende noch einmal zwei Stunden vorher. Zettel kannst du unter Kita bei „Fotos und Dokumente“ ablegen.	Przypomnienie dzień wcześniej o {0}:00, o terminach także trzy dni wcześniej, a o zebraniach jeszcze raz dwie godziny wcześniej. Kartki możesz zapisać w dziale Żłobek, w „Zdjęcia i dokumenty”.
+Fragen und Notizen (optional)	Pytania i notatki (opcjonalnie)
+Frist	Termin
+Frist eintragen	Dodaj termin
+Gekauft	Kupione
+Gekauftes entfernen	Usuń kupione
+Gemeinsam einkaufen, je Geschäft eine Liste	Wspólne zakupy, jedna lista na sklep
+Gemeinsam frei	Wolne w tym samym czasie
+Gerade steht nichts an.	Teraz nic nie jest zaplanowane.
+Je Zeile etwas, zum Beispiel 2 Milch	Jedna rzecz w wierszu, na przykład 2 mleka
+Keine gemeinsamen freien Tage.	Brak wspólnych dni wolnych.
+Keine kommenden Termine.	Brak nadchodzących terminów.
+Morgen ist der letzte Tag	Jutro ostatni dzień
+Nach Alter: Ab 6 Jahren fehlt der Schlaf, wenn zwei Wochen lang keiner eingetragen wurde. Gilt nur für dieses Kind und nur auf diesem Handy, Einträge bleiben erhalten.	Według wieku: od 6 lat sen jest ukryty, jeśli przez dwa tygodnie go nie wpisano. Dotyczy tylko tego dziecka i tego telefonu, wpisy zostają.
+Name der Liste, zum Beispiel Wochenmarkt	Nazwa listy, na przykład targ
+Neue Liste	Nowa lista
+Nichts eingetragen.	Nic nie wpisano.
+Noch keine Wünsche.	Nie ma jeszcze życzeń.
+Noch zu bezahlen: {0}	Do zapłaty: {0}
+Noch {0} Tage Zeit	Zostało dni: {0}
+Schlaf bei {0} ausblenden	Ukryj sen: {0}
+Schlaf bei {0} einblenden	Pokaż sen: {0}
+Schlaf bei {0} festhalten	Zapisywanie snu: {0}
+Vergangene Elternabende	Minione zebrania
+Was Kita oder Schule von euch Eltern braucht. Eintragen und ändern können es nur Eltern.	Czego żłobek, przedszkole lub szkoła potrzebuje od rodziców. Dodawać i zmieniać mogą to tylko rodzice.
+Was? Zum Beispiel Elternabend	Co? Na przykład zebranie rodziców
+Wer geht hin? (optional)	Kto idzie? (opcjonalnie)
+Wer kümmert sich? (optional)	Kto się tym zajmie? (opcjonalnie)
+Wird laut Inventar knapp	Według inwentarza się kończy
+Wo? (optional)	Gdzie? (opcjonalnie)
+Zum Beispiel Zettel für den Ausflug	Na przykład zgoda na wycieczkę
+Supermarkt	Supermarket
+Drogerie	Drogeria
+Baumarkt	Market budowlany
+Milch	Mleko
+Brot	Chleb
+Eier	Jajka
+Obst	Owoce
+Gemüse	Warzywa
+Feuchttücher	Chusteczki nawilżane
+Waschmittel	Proszek do prania
+Unterschreiben	Podpisać
+Bezahlen	Zapłacić
+Anmelden	Zapisać
+Besorgen	Załatwić
+Elterngespräch	Rozmowa z rodzicami
+Elternbeirat	Rada rodziców
+Schulfest	Festyn szkolny
+Nicht zeigen	Ukryj
+Abhaken	Odhacz
+Schlaf, Tagebuch und Vorrat	Sen, dziennik i zapasy
+Kita und Schule	Przedszkole i szkoła
+Aufgaben und To-dos	Zadania i sprawy do zrobienia
+Pinnwand und Abstimmungen	Tablica i głosowania
+Hobbys, Album und Wünsche	Hobby, album i życzenia
+Taschengeld und Medienzeit	Kieszonkowe i czas przed ekranem
+Alle Seiten	Wszystkie strony
+Nur Kacheln	Tylko kafelki
+Aussehen	Wygląd
+Einfache Ansicht mit Kacheln	Prosty widok z kafelkami
+Eigene Rolle	Własna rola
+Eigene Rollen	Własne role
+Eigene Rolle anlegen	Utwórz własną rolę
+Name der Rolle, zum Beispiel Babysitter	Nazwa roli, na przykład opiekunka
+Bitte gib der Rolle einen Namen.	Nadaj roli nazwę.
+Passt keine der Rollen unten? Lege selbst eine an und bestimme je Bereich, was sie sieht und ändern darf.	Żadna z poniższych ról nie pasuje? Utwórz własną i określ dla każdego obszaru, co widzi i co może zmieniać.
+Angaben zum Kind, Elternabende und Rollen ändern immer nur Eltern.	Dane dziecka, zebrania i role zmieniają zawsze tylko rodzice.
+Nicht gezeigte Bereiche sind nur ausgeblendet, ihre Einträge liegen trotzdem auf dem Handy.	Ukryte obszary po prostu nie są pokazywane, ich wpisy nadal są zapisane w telefonie.
+Handys mit dieser Rolle können danach nur noch ansehen, bis du ihnen eine andere gibst.	Telefony z tą rolą będą mogły tylko przeglądać, dopóki nie nadasz im innej.

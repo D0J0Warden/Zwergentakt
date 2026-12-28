@@ -23,7 +23,7 @@ final class Thing extends Item {
     static final String PAPER = "paper";
     /** Schultag, je Wochentag einer: state = 1 bis 7, text = Stunden, log = einpacken, beides zeilenweise. */
     static final String SCHOOL = "school";
-    /** Hausaufgabe oder Arbeit: at = fällig am, state = 0 Hausaufgabe, 1 Arbeit, count = 1 erledigt. */
+    /** Hausaufgabe oder Arbeit: at = fällig am, state = 0 Hausaufgabe, ab 1 Arbeit oder Prüfung, siehe Exams, count = 1 erledigt, log = Lernthemen, value = Note in Zehnteln. */
     static final String TASK = "task";
     /** Kleine Aufgabe: value = Sterne, count = wie oft insgesamt, log = Tage, state = 1 entfernt. Belohnung: value = Sterne, count = wie oft eingelöst. */
     static final String CHORE = "chore", REWARD = "reward";
@@ -51,6 +51,27 @@ final class Thing extends Item {
     static final String MIDWIFE = "midwife", QUESTION = "question", ADVICE = "advice";
     /** Eigene Kachel, siehe Tile: title = Name, text = steht jedes Mal dabei, log = Emoji, count = 1 fragt vorher nach dem Text, state = 1 nur im Tagebuch. */
     static final String TILE = "tile";
+    /** Pinnwand: title = Text, at = Zeit, state = 1 oben angeheftet, value = letzter Tag, 0 = bleibt, count = 1 gemeldet, log = von wem gemeldet. */
+    static final String PIN = "pin";
+    /** Aufgabe für jemanden aus der Familie, siehe Team: text = Personen, je Zeile eine, Rhythmus wie bei HABIT in value, at und log, count = wie oft erledigt. */
+    static final String JOB = "job";
+    /** Abstimmung: title = Frage, text = Möglichkeiten, je Zeile eine, at = letzter Tag, 0 = offen, state = 1 beendet, count = 1 gemeldet, log = von wem.
+     * Stimme: title = Kennung der Abstimmung, text = Person, state = Nummer der Möglichkeit. */
+    static final String POLL = "poll", VOTE = "vote";
+    /** Elternabend: title, at = Zeit, text = Ort und in der zweiten Zeile, wer hingeht, log = Fragen und Notizen. */
+    static final String EVENING = "evening";
+    /** Frist für Eltern: title, at = letzter Tag, state = Art aus ParentPage.TYPES, value = Betrag in Cent, text = wer sich kümmert, count = 1 erledigt. */
+    static final String DUE = "due";
+    /** Einkaufsliste der Familie: title = was, log = Name der Liste, state = 1 gekauft, at = wann gekauft. */
+    static final String SHOP = "shop";
+    /** Rolle eines Handys, siehe Role: title = Name der Person, state = Rolle. */
+    static final String ROLE = "role";
+    /** Selbst angelegte Rolle, siehe Rights: title = Name, log = Bereiche mit Stufe. Bei ROLE mit state Role.OWN steht ihre Kennung in text. */
+    static final String RIGHTS = "rights";
+    /** Essen in Kita oder Schule: at = Tag, title = Gericht, text = Notiz. */
+    static final String MEAL = "meal";
+    /** Schulferien: Bundesland, je Kind eines, text = Kürzel aus Holidays. Eigene freie Tage: title, at = erster Tag, count = Anzahl. */
+    static final String LAND = "land", OFF = "off";
     /** Zeile der Notfallkarte: text. */
     static final String INFO = "info";
 
@@ -95,7 +116,7 @@ final class Thing extends Item {
             x.state = o.optInt("state", 0);
             if (Double.isNaN(x.value) || Double.isInfinite(x.value)) throw new JSONException("Wert");
             // Feste Listen werden damit angesprochen.
-            if (x.kind.equals(SCHOOL) && (x.state < 1 || x.state > 7) || x.kind.equals(POTTY) && (x.state < 0 || x.state > 2) || x.kind.equals(HABIT) && (x.state < 0 || x.state > 23)) throw new JSONException("Angabe");
+            if (x.kind.equals(SCHOOL) && (x.state < 1 || x.state > 7) || x.kind.equals(POTTY) && (x.state < 0 || x.state > 2) || x.kind.equals(HABIT) && (x.state < 0 || x.state > 23) || x.kind.equals(ROLE) && !Role.valid(x.state)) throw new JSONException("Angabe");
             x.id = o.optString("id", "");
             x.mod = o.optLong("mod", 0);
             x.by = o.optString("by", "");

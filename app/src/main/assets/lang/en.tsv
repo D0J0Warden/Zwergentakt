@@ -2477,3 +2477,316 @@ Text (optional)	Text (optional)
 Text abfragen	Ask for text
 Text, der jedes Mal dabeisteht (optional)	Text added every time (optional)
 Kachel ändern	Edit tile
+Anderes Kind	Another child
+Die Einträge aus der Datei werden mit denen von {0} zusammengeführt. Gehört die Datei zu einem anderen Kind, legt die App dafür einen eigenen Bereich an.	The entries in the file will be merged with those of {0}. If the file belongs to another child, the app creates a separate area for it.
+Diese Datei ist schon mit {0} verbunden.	This file is already linked to {0}.
+Eine Sicherung enthält alle Kinder. Lege sie deshalb nicht in einen Ordner, den andere sehen.	A backup contains all children. So do not put it in a folder that others can see.
+Er steht nur auf diesem Handy unter dem Namen des Kindes. Kinder mit demselben Profilnamen haben dieselbe Farbe und bekommen beim Anlegen denselben Einladungscode.	It only appears on this phone, below the child’s name. Children with the same profile name share a colour and get the same invitation code when you create their profiles.
+Geht es um {0}?	Is this about {0}?
+Hat dir jemand ein Profil freigegeben? Öffne die Datei hier. Die App legt dafür ein neues Kind an, deine bisherigen Einträge bleiben getrennt.	Has someone shared a profile with you? Open the file here. The app creates a new child for it, and your existing entries stay separate.
+Ihr habt mehrere Einladungscodes, und jeder davon öffnet die ganze Sicherung. Mit einem Passwort kannst nur du sie öffnen.	You have several invitation codes, and each of them opens the whole backup. With a password, only you can open it.
+Ja, {0}	Yes, {0}
+Jedes Kind kann sein eigenes gemeinsames Profil haben, mit eigenen Personen. Wer bei einem Kind mitmacht, sieht die anderen Kinder nicht. Das hilft zum Beispiel in Patchwork-Familien.	Each child can have its own shared profile with its own people. Anyone who joins one child does not see the others. This helps blended families, for example.
+Nur auf diesem Handy	On this phone only
+Profilname	Profile name
+Weiteres gemeinsames Profil öffnen	Open another shared profile
+Zum Beispiel: Bei Papa	For example: At Dad’s
+wach seit {0}	awake since {0}
+Kinder und Profile	Children and profiles
+Verwalten	Manage
+Gemeinsam nutzen	Share
+Wechseln, Profile verwalten, hinzufügen oder entfernen	Switch, manage profiles, add or remove
+1. Öffne Google Drive und suche „{0}“.\n2. Tippe auf Teilen, gib die Adresse der anderen Person ein und wähle „Mitbearbeiter“.\n3. Auf dem anderen Handy Zwergentakt installieren, dann Mehr, Kinder, Einladung annehmen. Die Datei liegt in Drive unter „Für mich freigegeben“.\n\nTeile die Datei nur mit einzelnen Personen und nicht über einen offenen Link.	1. Open Google Drive and search for “{0}”.\n2. Tap Share, enter the other person’s address and choose “Editor”.\n3. Install Zwergentakt on the other phone, then More, Children, Accept invitation. In Drive the file is under “Shared with me”.\n\nShare the file only with individual people and not through an open link.
+1. Öffne die Datei, die für dich freigegeben wurde. In Google Drive liegt sie unter „Für mich freigegeben“.\n2. Scanne den Einladungscode vom anderen Handy oder tippe ihn ein.\n\nDeine bisherigen Einträge bleiben erhalten.	1. Open the file that was shared with you. In Google Drive it is under “Shared with me”.\n2. Scan the invitation code from the other phone or type it in.\n\nYour existing entries are kept.
+Alle Kinder und Einstellungen	All children and settings
+Alle anderen Kinder auf diesem Handy bleiben, wie sie sind.	All other children on this phone stay as they are.
+Auf diesem Handy gibt es schon {0}. Bei demselben Kind werden die Einträge zusammengeführt. Das lässt sich nicht rückgängig machen.	This phone already has {0}. If it is the same child, the entries are merged. This cannot be undone.
+Auf einem anderen Handy läuft noch eine ältere Version. Es gleicht erst wieder ab, wenn Zwergentakt dort mindestens Version 3.15 hat. Einträge gehen dabei nicht verloren.	Another phone still runs an older version. It will only sync again once Zwergentakt there has at least version 3.15. No entries are lost.
+Bei geteilten Kindern gleichen sich die Einträge danach mit den anderen Handys ab.	For shared children, the entries then sync with the other phones.
+Bei mehreren Kindern bekommt jedes seine eigene Mitteilung, solange ihr den Schlaf eintragt. Wischst du sie weg, kommt sie beim nächsten Eintrag oder beim Öffnen der App wieder.	With several children, each gets its own notification as long as you log sleep. If you swipe it away, it returns with the next entry or when you open the app.
+Das geht mit Uhren, die Mitteilungen vom Handy mit Tasten anzeigen, zum Beispiel mit Wear OS. Erlaube in der App deiner Uhr Mitteilungen von Zwergentakt. Auf der Uhr selbst musst du nichts installieren, das Handy muss aber verbunden sein.	This works with watches that show phone notifications with buttons, for example with Wear OS. Allow notifications from Zwergentakt in your watch’s app. You do not need to install anything on the watch, but the phone must be connected.
+Datei öffnen	Open file
+Dein Name	Your name
+Den Einladungscode zeigt das andere Handy unter Mehr, Kinder, Einladen.	The other phone shows the invitation code under More, Children, Invite.
+Die Datei ist noch leer. Öffne die App zuerst auf dem anderen Handy und warte kurz.	The file is still empty. First open the app on the other phone and wait a moment.
+Die Einträge von {0} auf diesem Handy werden durch die Sicherung ersetzt.	The entries of {0} on this phone will be replaced by the backup.
+Diese Datei wird schon benutzt.	This file is already in use.
+Diese Sicherung ist nur für dich. Lege sie nicht in einen Ordner, den andere sehen.	This backup is only for you. Do not put it in a folder that others can see.
+Dieses gemeinsame Profil ist hier schon eingerichtet.	This shared profile is already set up here.
+Du siehst vorher, was ersetzt wird und was dazukommt	You see beforehand what is replaced and what is added
+Eine Mitteilung zeigt, ob dein Kind schläft oder wach ist. Auf der Uhr tippst du darin auf „Eingeschlafen“ oder „Aufgewacht“. „Vor 10 Min“ hilft, wenn du später daran denkst.	A notification shows whether your child is asleep or awake. On the watch, tap “Fell asleep” or “Woke up” in it. “10 min ago” helps when you remember later.
+Einladen: {0}	Invite: {0}
+Einladung annehmen	Accept invitation
+Einschalten	Turn on
+Erst alle Handys aktualisieren	Update all phones first
+Gemeinsam mit {0}	Together with {0}
+Gleich mit teilen:	Share at the same time:
+Hat jemand ein Kind mit dir geteilt? Dann nimm hier die Einladung an.	Has someone shared a child with you? Then accept the invitation here.
+Hinzufügen, teilen, einladen oder eine Einladung annehmen	Add, share, invite or accept an invitation
+Ist {0} dasselbe Kind?	Is {0} the same child?
+Ja, zusammenführen	Yes, merge
+Kind	Child
+Kurzer Name für dieses Profil, nur auf diesem Handy	Short name for this profile, on this phone only
+Mit denselben Personen wie bei:	With the same people as for:
+Nein, anderes Kind	No, another child
+Neu geteilt: {0}. Hinzufügen	Newly shared: {0}. Add
+Noch niemand dabei. Tippe auf „Einladen“.	Nobody has joined yet. Tap “Invite”.
+Nur {0}	Only {0}
+Oder mit anderen Personen:	Or with other people:
+Oder nur ein Kind, zum Beispiel zum Weitergeben:	Or just one child, for example to pass on:
+Ohne eigenes Passwort öffnet sie jeder eurer Einladungscodes.	Without your own password, any of your invitation codes opens it.
+Smartwatch	Smartwatch
+So geht es: Du legst eine Datei in Google Drive an und lädst die andere Person ein. Danach gleichen sich eure Handys von selbst ab.	How it works: You create a file in Google Drive and invite the other person. After that, your phones sync by themselves.
+Teile ein Kind mit den Personen, die sich darum kümmern. Alle sehen dieselben Einträge, andere Kinder bleiben für sie unsichtbar.	Share a child with the people who look after them. Everyone sees the same entries, other children stay invisible to them.
+Trotzdem teilen	Share anyway
+Vor 10 Min	10 min ago
+Was möchtest du sichern?	What would you like to back up?
+kommt dazu	will be added
+wird ersetzt	will be replaced
+{0} erscheint bald auch bei: {1}	{0} will soon also appear for: {1}
+{0} kommt auf dieses Handy.	{0} will be added to this phone.
+{0} teilen	Share {0}
+{0} wird jetzt mit geteilt.	{0} is now shared too.
+Eingeschlafen und Aufgewacht auf der Uhr antippen	Tap Fell asleep and Woke up on your watch
+Alle Kinder oder nur eines, auch auf Google Drive möglich	All children or just one, also possible on Google Drive
+Müll rausbringen	Take out the rubbish
+Spülmaschine ausräumen	Empty the dishwasher
+Wäsche	Laundry
+Kochen	Cooking
+Staubsaugen	Vacuuming
+Kind hinbringen	Take child there
+Kind abholen	Pick child up
+Unsere Regeln	Our rules
+Was du hier schreibst, sehen alle in eurem gemeinsamen Profil.\n\nNicht erlaubt sind Beleidigungen, Drohungen, Hass, Gewalt, sexuelle Inhalte und private Angaben über andere.\n\nStört dich ein Beitrag, tippe auf die drei Punkte und dann auf „Melden“. Er ist dann ausgeblendet, bis Eltern entscheiden. Eltern können Beiträge löschen und Handys aus dem gemeinsamen Profil entfernen.\n\nDie Beiträge liegen nur auf euren Handys und in eurer gemeinsamen Datei. Der Entwickler der App kann sie nicht sehen.	Everyone in your shared profile can see what you write here.\n\nInsults, threats, hate, violence, sexual content and private details about others are not allowed.\n\nIf a post bothers you, tap the three dots and then “Report”. It is then hidden until parents decide. Parents can delete posts and remove phones from the shared profile.\n\nPosts are stored only on your phones and in your shared file. The developer of the app cannot see them.
+Einverstanden	I agree
+Beitrag melden?	Report this post?
+Er wird ausgeblendet, bis Eltern entscheiden, ob er bleibt.	It is hidden until parents decide whether it stays.
+Melden	Report
+Ein Beitrag wurde gemeldet. Eltern schauen ihn sich an.	A post was reported. Parents will look at it.
+Gemeldet	Reported
+Gemeldet von {0}	Reported by {0}
+Geschrieben von {0}	Written by {0}
+Entscheiden	Decide
+Gemeldeter Beitrag	Reported post
+Behalten	Keep
+Familienpinnwand	Family board
+Kurze Nachrichten für alle, die sich diese Kinder teilen.	Short messages for everyone who shares these children.
+Kurze Notizen für die Familie. Teilst du ein Kind, sehen sie auch die anderen.	Short notes for the family. If you share a child, the others see them too.
+Nachricht anpinnen	Pin a message
+Noch nichts angepinnt.	Nothing pinned yet.
+Nicht mehr oben	No longer at the top
+Oben anheften	Keep at the top
+Nachricht	Message
+Zum Beispiel: Oma kommt am Samstag	For example: Grandma is coming on Saturday
+Wie lange soll sie hängen?	How long should it stay up?
+Bleibt	Stays
+Bis morgen	Until tomorrow
+Aufgabenverteilung	Who does what
+Wer macht was? Mehrere Personen wechseln sich ab: Nach dem Abhaken ist die nächste dran.	Who does what? Several people take turns: once ticked, the next person is up.
+Am Tag selbst erinnert die App um {0} Uhr das Handy der Person, die dran ist. Dafür muss dort derselbe Name eingetragen sein.	On the day itself the app reminds the phone of the person whose turn it is at {0}:00. The same name must be entered on that phone.
+Deinen Namen eintragen	Enter your name
+Wer Zeit hat	Whoever has time
+Diesmal tauschen	Swap this time
+Wer? Mehrere wechseln sich ab, ohne Auswahl macht es, wer Zeit hat.	Who? Several people take turns. If nobody is chosen, whoever has time does it.
+Weitere Person	Another person
+Abstimmungen	Polls
+Was essen wir, wohin geht der Ausflug? Jede Person hat eine Stimme und kann sie bis zum Ende ändern.	What shall we eat, where shall we go? Each person has one vote and can change it until the end.
+Neue Abstimmung	New poll
+Gerade läuft keine Abstimmung.	No poll is running right now.
+Beendet	Finished
+Alle anzeigen	Show all
+Wer stimmt ab?	Who is voting?
+Es stimmt ab: {0}	Voting: {0}
+Auswählen	Choose
+Wechseln	Change
+Läuft bis {0}	Runs until {0}
+Läuft, bis jemand sie beendet	Runs until someone ends it
+Niemand hat abgestimmt.	Nobody voted.
+Gleichstand	It’s a tie
+Gewonnen hat: {0}	The winner is: {0}
+Jetzt beenden	End now
+Wieder öffnen	Reopen
+Abstimmung	Poll
+Frage, zum Beispiel: Was essen wir am Sonntag?	Question, for example: What shall we eat on Sunday?
+Je Zeile eine Möglichkeit	One option per line
+Ja oder Nein	Yes or no
+Wie lange?	How long?
+3 Tage	3 days
+Es braucht eine Frage und mindestens zwei Möglichkeiten.	It needs a question and at least two options.
+Rollen	Roles
+Lege fest, wer in eurem gemeinsamen Profil was ändern darf. Eltern sind die Verwalter.	Decide who may change what in your shared profile. Parents are the administrators.
+Rollen gibt es, sobald du ein Kind mit anderen Personen teilst.	Roles are available once you share a child with other people.
+Tippe, um die Rolle zu ändern	Tap to change the role
+Noch niemand dabei. Beim Einladen wählst du die Rolle gleich mit aus.	Nobody has joined yet. You choose the role when you send the invitation.
+Mindestens ein Handy hat noch eine ältere Version. Rollen wirken dort erst ab Version 4.0.	At least one phone still has an older version. Roles only work there from version 4.0.
+Was die Rollen bedeuten	What the roles mean
+Die Rollen verhindern versehentliche Änderungen in der App, sie sind keine Verschlüsselung. Wer den Einladungscode hat, könnte die Datei auch anders öffnen. Soll jemand sicher nichts ändern können, gib die Datei in Google Drive nur als „Betrachter“ frei.	Roles prevent accidental changes in the app, they are not encryption. Anyone with the invitation code could open the file in another way. If someone must not be able to change anything, share the file in Google Drive as “Viewer” only.
+Rolle für {0}	Role for {0}
+Wen lädst du ein?	Who are you inviting?
+morgen	tomorrow
+in {0} Tagen	in {0} days
+Speiseplan	Meal plan
+Was es in Kita oder Schule zu essen gibt. Das Gericht von heute steht auch auf der Seite Heute.	What there is to eat at nursery or school. Today’s dish is also shown on the Today page.
+Von letzter Woche übernehmen	Copy from last week
+Ein Foto vom Speiseplan kannst du unter Kita bei „Fotos und Dokumente“ ablegen.	You can keep a photo of the meal plan under Nursery in “Photos and documents”.
+Eine Woche zurück	One week back
+Eine Woche weiter	One week forward
+Gericht, zum Beispiel Nudeln mit Tomatensoße	Dish, for example pasta with tomato sauce
+Notiz (optional), zum Beispiel ohne Nüsse	Note (optional), for example no nuts
+Schulferien	School holidays
+Für jedes Kind eigene, falls es in einem anderen Bundesland zur Schule geht. In den Ferien erinnert der Stundenplan nicht ans Packen.	Separate for each child, in case one goes to school in another federal state. During the holidays the timetable does not remind you to pack.
+Bundesland wählen	Choose federal state
+Bundesland: {0}	Federal state: {0}
+noch {0} Tage	{0} days left
+Noch keine Ferien eingetragen.	No holidays entered yet.
+Eigenen freien Tag eintragen	Add your own day off
+Bewegliche Ferientage legt jede Schule selbst fest, trage sie hier ein. Auf den Nordseeinseln und Halligen in Schleswig-Holstein gelten teils andere Termine.	Each school sets its own flexible days off, add them here. On the North Sea islands and Halligen in Schleswig-Holstein some dates differ.
+Quelle: Kultusministerkonferenz, Stand {0}, bis Sommer {1}. Ohne Gewähr, im Zweifel gilt die Auskunft der Schule. Zwergentakt gehört zu keiner Behörde.	Source: Kultusministerkonferenz (German education ministers), as of {0}, until summer {1}. No guarantee, if in doubt the school’s information applies. Zwergentakt does not belong to any authority.
+Quelle öffnen	Open source
+Keines	None
+Wo geht {0} zur Schule?	Where does {0} go to school?
+Zum Beispiel beweglicher Ferientag	For example flexible day off
+Wie viele Tage ab {0}?	How many days from {0}?
+Freier Tag	Day off
+Klassenarbeiten und Prüfungen	Tests and exams
+Trage ein, was gelernt werden soll. Die App verteilt die Themen auf die Tage davor. Was liegen bleibt, rückt weiter.	Enter what needs to be learned. The app spreads the topics over the days before. Whatever is left moves on.
+Neue Arbeit oder Prüfung	New test or exam
+Schon vorbei, trage das Ergebnis ein.	Already over, enter the result.
+{0} von {1} Themen gelernt	{0} of {1} topics learned
+Geschrieben, Ergebnis eintragen	Written, enter result
+Note oder Punkte (optional)	Grade or points (optional)
+Diese Note verstehe ich nicht. Möglich sind zum Beispiel 2, 2,5, 2- oder Punkte bis 15.	I don’t understand this grade. Possible are for example 2, 2.5, 2- or points up to 15.
+Wieder offen	Open again
+Fach, zum Beispiel Mathe	Subject, for example maths
+Lernthemen, je Zeile eines (optional)	Topics to learn, one per line (optional)
+Am {0}	On {0}
+Erinnert wird drei Tage und einen Tag vorher um {0} Uhr, ans Lernen an jedem Tag mit einem Thema um {1} Uhr.	You are reminded three days and one day before at {0}:00, and to study at {1}:00 on every day with a topic.
+Arbeit oder Prüfung	Test or exam
+Hallo {0}!	Hello {0}!
+Dieses Handy hat im gemeinsamen Profil die Rolle „Kind“. Diese Ansicht gibt es nur in der vollständigen Fassung. Eltern können die Rolle auf ihrem Handy ändern.	This phone has the role “Child” in the shared profile. This view is only available in the full edition. Parents can change the role on their phone.
+Meine Aufgaben	My chores
+Heute zu tun	To do today
+{0} offen	{0} open
+Meine Sterne	My stars
+Hausaufgaben	Homework
+Eltern legen auf ihrem Handy fest, wer was sehen und ändern darf.	Parents decide on their phone who may see and change what.
+Großeltern und Betreuung	Grandparents and carers
+Nur ansehen	View only
+Dürfen alles und vergeben die Rollen	May do everything and assign the roles
+Tragen ein, was im Alltag passiert. Angaben zum Kind, Termine, Notfallkarte und Taschengeld ändern nur Eltern	Enter what happens in everyday life. Only parents change details about the child, appointments, emergency card and pocket money
+Sieht nur eine einfache Ansicht mit eigenen Aufgaben, Schule, Pinnwand und Abstimmungen	Only sees a simple view with their own chores, school, board and polls
+Sieht alles, ändert aber nichts	Sees everything but changes nothing
+Klassenarbeit	Class test
+Test	Short test
+Referat	Presentation
+Mündliche Prüfung	Oral exam
+Abschlussprüfung	Final exam
+Herbstferien	Autumn holidays
+Weihnachtsferien	Christmas holidays
+Winterferien	Winter holidays
+Osterferien	Easter holidays
+Himmelfahrt und Pfingsten	Ascension Day and Whitsun
+Sommerferien	Summer holidays
+Unterrichtsfreier Tag	Day off school
+Frühjahrsferien	Spring holidays
+Deine Rolle: {0}	Your role: {0}
+Du bist heute dran	It’s your turn today
+Morgen ist wieder Schule	School starts again tomorrow
+Die Ferien sind vorbei	The holidays are over
+Heute lernen: {0}	Study today: {0}
+Das können in eurem gemeinsamen Profil nur Eltern ändern.	Only parents can change this in your shared profile.
+Mit Lernplan, Countdown und Noten	With study plan, countdown and grades
+Ferien eures Bundeslandes, für jedes Kind eigene	Holidays of your federal state, separate for each child
+Was es in Kita oder Schule zu essen gibt	What there is to eat at nursery or school
+Kurze Nachrichten für die ganze Familie	Short messages for the whole family
+Wer macht was, auf Wunsch immer abwechselnd	Who does what, taking turns if you like
+Gemeinsam entscheiden, zum Beispiel über den Ausflug	Decide together, for example about the next trip
+Eltern, Großeltern oder Kind: Wer darf was ändern?	Parents, grandparents or child: who may change what?
+Schulferien (Kultusministerkonferenz)	School holidays (Kultusministerkonferenz)
+Du bist dran	It’s your turn
+Heute lernen	Study today
+Heute gibt es	On the menu today
+{0}: {1}	{0}: {1}
+Alle	All
+Alle Kinder	All children
+Alle Kinder zusammen. Tippe auf einen Eintrag, um ihn beim Kind zu öffnen und zu ändern.	All children together. Tap an entry to open and change it for that child.
+Auf dieser Liste steht nichts mehr.	Nothing left on this list.
+Ausgeblendet. Zurück geht es hier oder in den Einstellungen.	Hidden. You can bring it back here or in the settings.
+Betrag in Euro (optional)	Amount in euros (optional)
+Bis wann zu erledigen	Due dates
+Eine Liste je Geschäft, für alle, die sich die Kinder teilen. Im Laden antippen, was im Wagen liegt.	One list per shop, for everyone who shares the children. In the shop, tap what is in the trolley.
+Einkaufslisten	Shopping lists
+Elternabend	Parents’ evening
+Elternabend eintragen	Add parents’ evening
+Elternabende und Fristen	Parents’ evenings and deadlines
+Elternabende und Gespräche	Parents’ evenings and meetings
+Elternabende, Zettel, Geld und Anmeldungen im Blick	Parents’ evenings, forms, money and registrations at a glance
+Erinnert wird einen Tag vorher um {0} Uhr, an Fristen auch drei Tage vorher und an Elternabende noch einmal zwei Stunden vorher. Zettel kannst du unter Kita bei „Fotos und Dokumente“ ablegen.	You are reminded one day before at {0}:00, for deadlines also three days before and for parents’ evenings again two hours before. You can keep forms under Nursery in “Photos and documents”.
+Fragen und Notizen (optional)	Questions and notes (optional)
+Frist	Deadline
+Frist eintragen	Add deadline
+Gekauft	Bought
+Gekauftes entfernen	Remove bought items
+Gemeinsam einkaufen, je Geschäft eine Liste	Shop together, one list per shop
+Gemeinsam frei	Free at the same time
+Gerade steht nichts an.	Nothing coming up.
+Je Zeile etwas, zum Beispiel 2 Milch	One item per line, for example 2 milk
+Keine gemeinsamen freien Tage.	No free days in common.
+Keine kommenden Termine.	No upcoming appointments.
+Morgen ist der letzte Tag	Tomorrow is the last day
+Nach Alter: Ab 6 Jahren fehlt der Schlaf, wenn zwei Wochen lang keiner eingetragen wurde. Gilt nur für dieses Kind und nur auf diesem Handy, Einträge bleiben erhalten.	By age: from 6 years, sleep is hidden if none was entered for two weeks. Applies only to this child and only on this phone, entries are kept.
+Name der Liste, zum Beispiel Wochenmarkt	Name of the list, for example farmers’ market
+Neue Liste	New list
+Nichts eingetragen.	Nothing entered.
+Noch keine Wünsche.	No wishes yet.
+Noch zu bezahlen: {0}	Still to pay: {0}
+Noch {0} Tage Zeit	{0} days left to do it
+Schlaf bei {0} ausblenden	Hide sleep for {0}
+Schlaf bei {0} einblenden	Show sleep for {0}
+Schlaf bei {0} festhalten	Track sleep for {0}
+Vergangene Elternabende	Past parents’ evenings
+Was Kita oder Schule von euch Eltern braucht. Eintragen und ändern können es nur Eltern.	What nursery or school needs from you as parents. Only parents can add and change it.
+Was? Zum Beispiel Elternabend	What? For example parents’ evening
+Wer geht hin? (optional)	Who is going? (optional)
+Wer kümmert sich? (optional)	Who takes care of it? (optional)
+Wird laut Inventar knapp	Running low according to the inventory
+Wo? (optional)	Where? (optional)
+Zum Beispiel Zettel für den Ausflug	For example form for the school trip
+Supermarkt	Supermarket
+Drogerie	Chemist
+Baumarkt	DIY store
+Milch	Milk
+Brot	Bread
+Eier	Eggs
+Obst	Fruit
+Gemüse	Vegetables
+Feuchttücher	Wet wipes
+Waschmittel	Detergent
+Unterschreiben	Sign
+Bezahlen	Pay
+Anmelden	Register
+Besorgen	Get
+Elterngespräch	Parent-teacher meeting
+Elternbeirat	Parents’ council
+Schulfest	School fair
+Nicht zeigen	Hide
+Abhaken	Tick off
+Schlaf, Tagebuch und Vorrat	Sleep, diary and supplies
+Kita und Schule	Daycare and school
+Aufgaben und To-dos	Chores and to-dos
+Pinnwand und Abstimmungen	Board and polls
+Hobbys, Album und Wünsche	Hobbies, album and wishes
+Taschengeld und Medienzeit	Pocket money and screen time
+Alle Seiten	All pages
+Nur Kacheln	Tiles only
+Aussehen	Appearance
+Einfache Ansicht mit Kacheln	Simple view with tiles
+Eigene Rolle	Custom role
+Eigene Rollen	Custom roles
+Eigene Rolle anlegen	Create a custom role
+Name der Rolle, zum Beispiel Babysitter	Name of the role, for example babysitter
+Bitte gib der Rolle einen Namen.	Please give the role a name.
+Passt keine der Rollen unten? Lege selbst eine an und bestimme je Bereich, was sie sieht und ändern darf.	None of the roles below fits? Create your own and decide for each area what it can see and change.
+Angaben zum Kind, Elternabende und Rollen ändern immer nur Eltern.	Only parents can ever change the child’s details, parents’ evenings and roles.
+Nicht gezeigte Bereiche sind nur ausgeblendet, ihre Einträge liegen trotzdem auf dem Handy.	Hidden areas are only not shown, their entries are still stored on the phone.
+Handys mit dieser Rolle können danach nur noch ansehen, bis du ihnen eine andere gibst.	Phones with this role can then only view until you give them another one.

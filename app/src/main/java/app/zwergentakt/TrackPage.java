@@ -51,10 +51,35 @@ final class TrackPage {
             row.setOnClickListener(v -> toggle(key));
             page.addView(row, Ui.full(a, 8));
         }
+        if (Track.on(Track.SLEEP, s.track, s.months())) sleep(a, page);
         if (!on.isEmpty()) page.addView(Ui.button(a, T.t("Alles festhalten"), false, v -> {
             a.store.track.clear();
             a.changed();
         }), Ui.full(a, 14));
+    }
+
+    /** Schlaf nur bei diesem Kind, zum Beispiel aus beim Schulkind und an beim Baby. */
+    static void sleep(MainActivity a, LinearLayout page) {
+        page.addView(Ui.text(a, T.t("Schlaf bei {0} festhalten", a.babyName()), 16, Ui.TEXT), Ui.full(a, 18));
+        page.addView(Ui.choice(a, new String[] {T.t("Nach Alter"), T.t("An"), T.t("Aus")}, a.store.sleepMode, i -> sleep(a, i)), Ui.full(a, 6));
+        page.addView(Ui.text(a, T.t("Nach Alter: Ab 6 Jahren fehlt der Schlaf, wenn zwei Wochen lang keiner eingetragen wurde. Gilt nur für dieses Kind und nur auf diesem Handy, Einträge bleiben erhalten."), 14, Ui.DIM), Ui.full(a, 6));
+    }
+
+    static void sleep(MainActivity a, int mode) {
+        a.store.sleepMode = mode;
+        if (!a.store.tracks(Track.SLEEP) && a.store.asleep()) a.toast(T.t("Der laufende Schlaf läuft weiter. Beenden kannst du ihn im Tagebuch."));
+        a.changed();
+    }
+
+    /** Auf „Heute“ bei größeren Kindern: ein Tipp blendet Bogen und Schlafknöpfe aus oder wieder ein. */
+    static void offer(MainActivity a, LinearLayout page) {
+        Store s = a.store;
+        if (s.months() < Track.OFFER || s.asleep() || !Track.on(Track.SLEEP, s.track, s.months())) return;
+        boolean on = s.tracks(Track.SLEEP);
+        page.addView(Ui.button(a, on ? T.t("Schlaf bei {0} ausblenden", a.babyName()) : T.t("Schlaf bei {0} einblenden", a.babyName()), false, v -> {
+            sleep(a, on ? Track.SLEEP_OFF : Track.SLEEP_ON);
+            if (on) a.toast(T.t("Ausgeblendet. Zurück geht es hier oder in den Einstellungen."));
+        }), Ui.full(a, 8));
     }
 
     private void toggle(String key) {

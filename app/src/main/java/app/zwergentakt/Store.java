@@ -54,6 +54,12 @@ final class Store {
     private final java.util.Map<String, String> saved = new java.util.HashMap<>();
     private java.util.Set<String> savedCheckups = new java.util.TreeSet<>();
     private String savedProfile = "";
+    /** Rolle dieses Handys im gemeinsamen Profil dieses Kindes, siehe Role. */
+    int role;
+    /** Rechte dazu, nur bei Role.OWN. */
+    Rights rights;
+    /** Eine Änderung wurde zurückgenommen, weil sie nur Eltern zusteht. Die Oberfläche sagt es einmal. */
+    static boolean denied;
     /** Name der Person an diesem Handy, für das gemeinsame Profil. */
     String me;
     String name;
@@ -92,10 +98,14 @@ final class Store {
     boolean allAges;
     /** Was festgehalten wird, Schlüssel aus Track. Leer heißt alles. */
     final List<String> track = new ArrayList<>();
+    /** Schlaf bei diesem Kind, siehe Track.sleeps. Gilt nur auf diesem Handy. */
+    int sleepMode = Track.BY_AGE;
     /** Wer nachts dran ist. */
     final Duty duty = new Duty();
     /** Laufenden Schlaf auf dem Sperrbildschirm zeigen. */
     boolean sleepNote;
+    /** Stand mit Tasten als Mitteilung, die auch auf der Smartwatch erscheint. Gilt für dieses Handy. */
+    boolean watch;
     /** Leicht- und Tiefschlaf schätzen. */
     boolean phases;
     /** Kurze Mitteilung, wenn der erste Tiefschlaf geschätzt beginnt. Gilt nur auf diesem Handy. */
@@ -148,6 +158,9 @@ final class Store {
         this.id = id;
         device = c.getSharedPreferences(Children.file("zwergentakt", 0), Context.MODE_PRIVATE);
         prefs = c.getSharedPreferences(Children.file("zwergentakt", id), Context.MODE_PRIVATE);
+        SharedPreferences family = c.getSharedPreferences(Children.file("family", id), Context.MODE_PRIVATE);
+        role = family.getInt("role", Role.PARENT);
+        if (role == Role.OWN) rights = Rights.read(family.getString("rights", ""));
         name = prefs.getString("name", "");
         hasBirthDay = prefs.contains("birthDay");
         settings.birthDay = prefs.getLong("birthDay", 0);
@@ -158,6 +171,7 @@ final class Store {
         settings.wish = prefs.getBoolean("wish", prefs.contains("bed"));
         settings.morning = prefs.getInt("morning", settings.morning);
         remind = prefs.getInt("remind", 15);
+        sleepMode = prefs.getInt("sleepMode", Track.BY_AGE);
         wakeHint = prefs.getInt("wakeHint", 1);
         weekly = prefs.getBoolean("weekly", true);
         soundAgain = device.getBoolean("soundAgain", false);
@@ -176,6 +190,7 @@ final class Store {
         allAges = device.getBoolean("allAges", false);
         for (String f : device.getString("track", "").split("\n")) if (!f.isEmpty()) track.add(f);
         sleepNote = device.getBoolean("sleepNote", false);
+        watch = device.getBoolean("watch", false);
         phases = device.getBoolean("phases", true);
         deepNote = device.getBoolean("deepNote", false);
         asks = device.getBoolean("asks", true);
@@ -515,6 +530,11 @@ final class Store {
         new Store().restore(backup);
     }
 
+    /** Dasselbe für ein Kind aus einer gemeinsamen Datei. */
+    static void checkShared(String kid) throws JSONException {
+        new Store().merge(kid);
+    }
+
     private JSONArray sleepsJson() throws JSONException {
         JSONArray s = new JSONArray();
         for (SleepMath.Sleep x : sleeps) s.put(new JSONArray().put(x.start).put(x.end).put(x.mood).put(x.id).put(x.mod).put(x.by).put(x.sound));
@@ -696,7 +716,8 @@ final class Store {
         }
         remember();
         boolean changed = !share().equals(before);
-        if (changed) save();
+        // Eine leere Ablage prüft nur.
+        if (changed && prefs != null) write();
         return changed;
     }
 
@@ -756,6 +777,85 @@ final class Store {
     }
 
     void save() {
+        if (role != Role.PARENT) limit();
+        write();
+    }
+
+    /** Nimmt zurück, was diese Rolle nicht ändern darf. An einer Stelle geprüft, damit es auch für Widget, Uhr und Sticker gilt. */
+    private void limit() {
+        Store old = new Store();
+        try {
+            old.read(new JSONArray(prefs.getString("sleeps", "[]")), new JSONArray());
+            old.readMore(new JSONObject(prefs.getString("more", "{}")));
+            boolean hit = limit(sleeps, old.sleeps) | limit(events, old.events) | limit(appointments, old.appointments) | limit(stock, old.stock) | limit(things, old.things);
+            if (!checkups.equals(savedCheckups) && !dates()) {
+                checkups.clear();
+                checkups.addAll(savedCheckups);
+                hit = true;
+            }
+            if (!profile().equals(savedProfile)) {
+                name = prefs.getString("name", "");
+                hasBirthDay = prefs.contains("birthDay");
+                settings.birthDay = prefs.getLong("birthDay", 0);
+                settings.dueDay = prefs.getLong("dueDay", SleepMath.NO_DAY);
+                settings.bed = prefs.getInt("bed", settings.bed);
+                settings.night = prefs.getInt("night", 0);
+                settings.wish = prefs.getBoolean("wish", prefs.contains("bed"));
+                settings.morning = prefs.getInt("morning", settings.morning);
+                sex = prefs.getInt("sex", 0);
+                shift.read(prefs.getString("shift", ""));
+                duty.read(prefs.getString("duty", ""));
+                readSitter(new JSONArray(prefs.getString("sitter", "[]")));
+                hit = true;
+            }
+            denied |= hit;
+        } catch (JSONException e) {
+            throw new IllegalStateException(e);
+        }
+    }
+
+    private <T extends Item> boolean limit(List<T> now, List<T> old) {
+        java.util.Map<String, T> before = new java.util.LinkedHashMap<>();
+        for (T x : old) before.put(x.id, x);
+        boolean hit = false;
+        for (java.util.ListIterator<T> i = now.listIterator(); i.hasNext(); ) {
+            T x = i.next(), was = x.id.isEmpty() ? null : before.remove(x.id);
+            if (was != null && content(was).equals(content(x)) || may(was, x)) continue;
+            if (was == null) i.remove();
+            else i.set(was);
+            hit = true;
+        }
+        for (T gone : before.values()) {
+            if (may(gone, null)) continue;
+            now.add(gone);
+            hit = true;
+        }
+        return hit;
+    }
+
+    private boolean may(Item before, Item after) {
+        Item x = after == null ? before : after;
+        if (x instanceof Thing) return Role.may(role, rights, me, (Thing) before, (Thing) after);
+        return x instanceof Appointment ? dates() : Role.diary(role, rights);
+    }
+
+    /** Termine ändern Eltern und Rollen, denen sie es erlaubt haben. */
+    private boolean dates() {
+        return role == Role.OWN && rights != null && rights.levels[Rights.DATES] == Rights.EDIT;
+    }
+
+    /** Ob dieses Handy neue Einträge dieser Art anlegen darf. */
+    boolean can(String kind) {
+        return Role.level(role, rights, kind) == Rights.EDIT;
+    }
+
+    /** Ob es auf diesem Handy keinen Schlaf und kein Tagebuch gibt. */
+    boolean awake() {
+        return role == Role.CHILD || role == Role.OWN && rights != null && rights.levels[Rights.SLEEP] == Rights.HIDE;
+    }
+
+    /** Speichert ohne Prüfung der Rolle, für alles, was aus der gemeinsamen Datei kommt. */
+    void write() {
         stamp();
         remember();
         sortSleeps();
@@ -773,11 +873,11 @@ final class Store {
             throw new IllegalStateException(e);
         }
         // Beim ersten Kind ist das dieselbe Datei; der gleiche Schlüssel kommt nie doppelt vor.
-        device.edit().putInt("timer", timerMinutes).putInt("volume", volume).putBoolean("loop", loop).putBoolean("youTubeApp", youTubeApp).putBoolean("tubeMusic", tubeMusic).putBoolean("soundAgain", soundAgain).putString("home", String.join("\n", home)).putString("nightFields", String.join("\n", night)).putBoolean("simple", simple).putBoolean("autoMenu", autoMenu).putString("diary", String.join("\n", diary)).putString("shown", String.join("\n", shown)).putString("hidden", String.join("\n", hidden)).putBoolean("allAges", allAges).putString("track", String.join("\n", track)).putBoolean("sleepNote", sleepNote).putBoolean("phases", phases).putBoolean("deepNote", deepNote).putBoolean("asks", asks).putLong("asksOff", asksOff).putBoolean("moodAsks", moodAsks).putLong("moodOff", moodOff).putString("favorites", String.join("\n", favorites)).putInt("lastSound", lastSound)
+        device.edit().putInt("timer", timerMinutes).putInt("volume", volume).putBoolean("loop", loop).putBoolean("youTubeApp", youTubeApp).putBoolean("tubeMusic", tubeMusic).putBoolean("soundAgain", soundAgain).putString("home", String.join("\n", home)).putString("nightFields", String.join("\n", night)).putBoolean("simple", simple).putBoolean("autoMenu", autoMenu).putString("diary", String.join("\n", diary)).putString("shown", String.join("\n", shown)).putString("hidden", String.join("\n", hidden)).putBoolean("allAges", allAges).putString("track", String.join("\n", track)).putBoolean("sleepNote", sleepNote).putBoolean("watch", watch).putBoolean("phases", phases).putBoolean("deepNote", deepNote).putBoolean("asks", asks).putLong("asksOff", asksOff).putBoolean("moodAsks", moodAsks).putLong("moodOff", moodOff).putString("favorites", String.join("\n", favorites)).putInt("lastSound", lastSound)
                 .putString("videos", v).putString("tags", t).putString("me", me).apply();
         SharedPreferences.Editor e = prefs.edit()
                 .putString("name", name).putInt("bed", settings.bed).putBoolean("wish", settings.wish).putInt("night", settings.night).putInt("morning", settings.morning)
-                .putInt("remind", remind).putInt("wakeHint", wakeHint).putBoolean("weekly", weekly).putStringSet("unseen", new java.util.HashSet<>(unseen)).putString("sleeps", s).putString("more", m)
+                .putInt("remind", remind).putInt("sleepMode", sleepMode).putInt("wakeHint", wakeHint).putBoolean("weekly", weekly).putStringSet("unseen", new java.util.HashSet<>(unseen)).putString("sleeps", s).putString("more", m)
                 .putLong("nurseStart", nurseStart).putLong("nurseSince", nurseSince).putLong("nurseLeft", nurseLeft)
                 .putLong("nurseRight", nurseRight).putBoolean("nurseIsRight", nurseIsRight)
                 .putInt("sex", sex).putString("shift", shift.text()).putString("duty", duty.text()).putString("sitter", sitterJson().toString())
@@ -830,7 +930,9 @@ final class Store {
 
     /** Ob ein Bereich aus Track festgehalten wird. */
     boolean tracks(String area) {
-        return Track.on(area, track, months());
+        // Ein Kinderhandy erinnert nicht an Schlaf und zeigt kein Tagebuch.
+        if (awake()) return area.equals(Track.SCHOOL);
+        return Track.on(area, track, months()) && (!area.equals(Track.SLEEP) || Track.sleeps(sleepMode, months(), sleeps.isEmpty() ? 0 : last().start, System.currentTimeMillis()));
     }
 
     /** Ergänzt nach einer neuen Auswahl die passenden Knöpfe, falls die Menüs selbst eingerichtet sind. */

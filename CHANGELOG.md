@@ -2,6 +2,33 @@
 
 Alle Versionen von Zwergentakt, die neueste zuerst. Ab 2.0 installiert sich jede Version als Update über die alte, die Einträge bleiben erhalten.
 
+## 4.0 (28.12.2026)
+
+- **Familienpinnwand**: Kurze Nachrichten für alle, die sich die Kinder teilen. Wichtiges lässt sich oben anheften, auf Wunsch verschwindet eine Nachricht nach einem Tag, einer Woche oder einem Monat.
+- **Aufgabenverteilung**: Wer macht was? Mehrere Personen wechseln sich ab, nach dem Abhaken ist die nächste dran. Mit „Diesmal tauschen“ und einer Erinnerung nur auf dem Handy der Person, die dran ist.
+- **Abstimmungen**: Frage und Möglichkeiten eintragen, jede Person hat eine Stimme. Eltern tippen auch für alle ohne eigenes Handy.
+- **Rollen im gemeinsamen Profil**: Eltern verwalten, Großeltern und Betreuung tragen ein, was im Alltag passiert, „Nur ansehen“ ändert nichts. Beim Einladen wählst du die Rolle gleich mit aus. Rollen verhindern versehentliche Änderungen, sie sind keine Verschlüsselung.
+- **Eigene Rollen**: Eltern legen selbst Rollen mit Namen an und bestimmen für acht Bereiche, ob sie nicht gezeigt, nur angesehen, abgehakt oder geändert werden. Auf Wunsch zeigt die Rolle nur eine einfache Ansicht mit Kacheln. Änderst du eine Rolle, gilt das für alle Handys, die sie haben.
+- **Rolle „Kind“** (nur in der Fassung von GitHub): einfache Ansicht für das eigene Handy oder Tablet mit Aufgaben, Schule, Pinnwand und Abstimmungen. Google Play ordnet Apps mit solchen Ansichten als Apps für Kinder ein, für die eigene Regeln gelten.
+- **Speiseplan** für Kita und Schule: eine Woche auf einen Blick, das Gericht von heute steht auf „Heute“.
+- **Schulferien** je Kind und Bundesland bis Sommer 2028, dazu eigene freie Tage. In den Ferien erinnert der Stundenplan nicht ans Packen. Quelle ist die Kultusministerkonferenz.
+- **Klassenarbeiten und Prüfungen**: eigene Seite mit Countdown, Lernthemen, die sich auf die Tage davor verteilen, und Noten. Bisherige Arbeiten sind übernommen.
+- **Elternabende und Fristen**: Elternabende mit Ort, wer hingeht, Fragen und Notizen, dazu alles, was bis zu einem Tag unterschrieben, bezahlt oder angemeldet sein muss, mit Erinnerung. Nur Eltern können es ändern.
+- **Einkaufslisten**: eine Liste je Geschäft, gemeinsam mit allen im Profil. Was laut Inventar knapp wird, kommt mit einem Tipp dazu.
+- **Alle Kinder auf einen Blick**: Bei mehreren Kindern steht oben neben den Namen „Alle“, bei Terminen, Wunschliste, Kita, Hausaufgaben, Speiseplan, Schulferien (mit gemeinsamen freien Tagen), Elternabenden und Fristen sowie Klassenarbeiten und Prüfungen. Ein Tipp auf einen Eintrag öffnet ihn beim Kind.
+- **Heute für größere Kinder**: Ab 3 Jahren blendet ein Tipp unten auf „Heute“ Bogen und Schlafknöpfe aus und wieder ein, für jedes Kind einzeln. Ab 6 Jahren fehlen sie von selbst, wenn zwei Wochen lang kein Schlaf eingetragen wurde. Dafür stehen Hausaufgaben, Schule und Termine direkt da. Einträge bleiben erhalten.
+- Rollen wirken nur auf Handys ab Version 4.0. Ältere Versionen zeigen die neuen Bereiche nicht, löschen aber nichts.
+
+## 3.15 (28.12.2026)
+
+- **Kinder teilen, einfacher**: Unter „Mehr“, „Kinder“, tippst du bei einem Kind auf „Teilen“ und lädst die Personen ein, die sich darum kümmern. Eine Einladung reicht für mehrere Kinder, auch für später hinzugefügte.
+- **Patchwork-Familien**: Verschiedene Kinder können mit verschiedenen Personen geteilt sein. Andere Kinder bleiben für sie unsichtbar. Ein kurzer Name wie „Bei Papa“ mit eigener Farbe hilft beim Unterscheiden, nur auf diesem Handy.
+- **Einladung annehmen**: Datei öffnen, Code scannen, fertig. Gibt es das Kind hier schon, fragt die App, ob sie die Einträge zusammenführen soll.
+- **Kinder oben**: Bei mehreren Kindern steht die Auswahl auf allen Seiten, die zu einem Kind gehören, auf „Heute“ auch mit „schläft seit“ oder „wach seit“. Steht ein Abgleich, zeigt das Kind ein Warnzeichen.
+- **Sicherungen für mehrere Kinder**: Beim Speichern wählst du alle Kinder oder nur eines, zum Beispiel zum Weitergeben. Beim Einlesen siehst du, wer ersetzt wird und wer dazukommt. Andere Kinder auf dem Handy bleiben jetzt erhalten.
+- **Smartwatch**: Auf Wunsch zeigt eine Mitteilung, ob dein Kind schläft oder wach ist, mit den Tasten „Eingeschlafen“, „Aufgewacht“ und „Vor 10 Min“. Uhren, die Mitteilungen mit Tasten vom Handy übernehmen, brauchen dafür keine eigene App.
+- Teilt ihr mehrere Kinder zusammen, brauchen alle Handys dafür mindestens Version 3.15. Ältere warten mit dem Abgleich bis zur Aktualisierung.
+
 ## 3.14 (27.12.2026)
 
 - **Eigene Kacheln** (beide Fassungen): Knöpfe mit eigenem Namen, Bild und Text für alles, was in der App fehlt. Ein Tipp schreibt den Eintrag ins Tagebuch, auf Wunsch wird vorher nach dem Text gefragt. Sie stehen auf Heute und im Tagebuch oder nur im Tagebuch, sind Teil von Sicherung und gemeinsamem Profil und lassen sich unter Orga, „Eigene Kacheln“, anlegen und ändern. Handys mit einer älteren Version zeigen die Einträge als Notiz.

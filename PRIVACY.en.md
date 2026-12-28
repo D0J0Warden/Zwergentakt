@@ -1,6 +1,6 @@
 # Privacy policy for the app Zwergentakt
 
-As of 27 December 2026
+As of 28 December 2026
 
 This privacy policy applies to the Android app **Zwergentakt** (`app.zwergentakt`). It is provided by the app's developer, [D0J0Warden on GitHub](https://github.com/D0J0Warden/Zwergentakt).
 
@@ -16,7 +16,7 @@ This privacy policy applies to the Android app **Zwergentakt** (`app.zwergentakt
 
 Only what you enter or record yourself, and only for the feature you are using:
 
-- **Details about the child and family**, such as name, birthday, contacts on the emergency card and appointments
+- **Details about the child and family**, such as name, birthday, contacts on the emergency card, appointments, school grades, messages on the family board and polls
 - **Health details**, such as sleep, meals, nappies, illness, temperature, medicine, vaccinations, weight and height. In the Google Play edition you cannot enter illnesses, temperatures, medicine or vaccinations. If a backup or the shared profile contains such entries, they are kept but not shown there.
 - **Photos and voice notes** that you record or choose
 - **Settings** of the app
@@ -27,7 +27,8 @@ From these the app works out things like sleep times, reminders and statistics o
 
 The app sends no entries unless you act. These connections exist:
 
-- **Shared profile** (optional): the app reads and writes one file in the place you choose, for example Google Drive. Recipients are the provider of that place and the people you give access to the file. The provider's terms apply there. The file also holds the name, app version, last sync and day of the last backup of each phone.
+- **Shared profile** (optional): the app reads and writes one file in the place you choose, for example Google Drive. Recipients are the provider of that place and the people you give access to the file. The provider's terms apply there. The file also holds the name, app version, last sync, day of the last backup and role of each phone. Messages on the family board and polls are visible to everyone you share the profile with. “Report” only hides a post within your family, we receive nothing.
+- **Smartwatch** (optional): if you turn on this notification, it contains the child's name and since when the child has been asleep or awake. If your watch shows notifications from the phone, the watch maker's app transfers them. Its terms apply.
 - **Backups, reports, tables and cards** go only where you save them, or to the people you send them to.
 - **YouTube** (optional): the app uses Google's YouTube API Services. Looking up a title, playing videos or linking an account connects the phone to Google. [Google's privacy policy](https://policies.google.com/privacy) and the [YouTube Terms of Service](https://www.youtube.com/t/terms) apply. If you link an account, the app only reads your playlists. The access key for this stays on the phone. You can end access in the app or at https://myaccount.google.com/permissions.
 - **Spotify and Amazon Music** (optional): the app only opens saved links in the respective app. When you add a Spotify link, it asks Spotify once for the title. The privacy policies of [Spotify](https://www.spotify.com/legal/privacy-policy/) and [Amazon](https://www.amazon.com/privacy) apply.
@@ -55,7 +56,7 @@ The app sends no entries unless you act. These connections exist:
 
 ## Children
 
-The app is meant for parents and other adults, not for children.
+The app is meant for parents and other adults, not for children. In the GitHub edition parents can give a phone the role “Child”. It then only shows a simple view. Parents can also create their own roles, whose name and permissions are stored only in the shared file. We receive no data there either, parents decide about the role and the shared file. The Google Play edition does not have this role.
 
 ## Health note
 

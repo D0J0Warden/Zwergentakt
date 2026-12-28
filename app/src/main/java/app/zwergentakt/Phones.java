@@ -133,6 +133,32 @@ final class Phones {
         return out;
     }
 
+    /** Kennung und Name der anderen Handys, für die Rollen. */
+    Map<String, String> names(String id) {
+        Map<String, String> out = new TreeMap<>();
+        for (Map.Entry<String, Phone> e : all.entrySet()) if (!e.getKey().equals(id) && e.getValue().code != 0) out.put(e.getKey(), e.getValue().name.isEmpty() ? T.t("Anderes Handy") : e.getValue().name);
+        return out;
+    }
+
+    /** Namen der Personen an den anderen Handys. */
+    List<String> people(String id) {
+        List<String> out = new ArrayList<>();
+        for (Map.Entry<String, Phone> e : all.entrySet()) {
+            Phone p = e.getValue();
+            String who = p.name.isEmpty() ? T.t("Anderes Handy") : p.name;
+            if (!e.getKey().equals(id) && p.code != 0 && !out.contains(who)) out.add(who);
+        }
+        java.util.Collections.sort(out);
+        return out;
+    }
+
+    /** Ob ein anderes Handy eine Version vor code hat. */
+    boolean older(String id, int code) {
+        if (old != 0) return true;
+        for (Map.Entry<String, Phone> e : all.entrySet()) if (!e.getKey().equals(id) && e.getValue().code != 0 && e.getValue().code < code) return true;
+        return false;
+    }
+
     private static String text(Phone p) {
         // at ist der Beginn eines Tages nach Weltzeit.
         String day = java.time.LocalDate.ofEpochDay(p.at / SleepMath.DAY).format(T.date("d.M."));

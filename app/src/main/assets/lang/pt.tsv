@@ -2477,3 +2477,316 @@ Text (optional)	Texto (opcional)
 Text abfragen	Pedir o texto
 Text, der jedes Mal dabeisteht (optional)	Texto acrescentado de cada vez (opcional)
 Kachel ändern	Alterar mosaico
+Anderes Kind	Outra criança
+Die Einträge aus der Datei werden mit denen von {0} zusammengeführt. Gehört die Datei zu einem anderen Kind, legt die App dafür einen eigenen Bereich an.	Os registos do ficheiro serão juntos aos de {0}. Se o ficheiro for de outra criança, a aplicação cria um espaço próprio para ela.
+Diese Datei ist schon mit {0} verbunden.	Este ficheiro já está ligado a {0}.
+Eine Sicherung enthält alle Kinder. Lege sie deshalb nicht in einen Ordner, den andere sehen.	Uma cópia de segurança contém todas as crianças. Por isso, não a guardes numa pasta que outros vejam.
+Er steht nur auf diesem Handy unter dem Namen des Kindes. Kinder mit demselben Profilnamen haben dieselbe Farbe und bekommen beim Anlegen denselben Einladungscode.	Só aparece neste telemóvel, por baixo do nome da criança. As crianças com o mesmo nome de perfil têm a mesma cor e recebem o mesmo código de convite ao criar.
+Geht es um {0}?	Trata-se de {0}?
+Hat dir jemand ein Profil freigegeben? Öffne die Datei hier. Die App legt dafür ein neues Kind an, deine bisherigen Einträge bleiben getrennt.	Alguém partilhou um perfil contigo? Abre aqui o ficheiro. A aplicação cria uma nova criança e os teus registos atuais ficam separados.
+Ihr habt mehrere Einladungscodes, und jeder davon öffnet die ganze Sicherung. Mit einem Passwort kannst nur du sie öffnen.	Têm vários códigos de convite e cada um abre toda a cópia de segurança. Com uma palavra-passe, só tu a podes abrir.
+Ja, {0}	Sim, {0}
+Jedes Kind kann sein eigenes gemeinsames Profil haben, mit eigenen Personen. Wer bei einem Kind mitmacht, sieht die anderen Kinder nicht. Das hilft zum Beispiel in Patchwork-Familien.	Cada criança pode ter o seu próprio perfil partilhado, com as suas próprias pessoas. Quem participa numa criança não vê as outras. Ajuda, por exemplo, em famílias reconstituídas.
+Nur auf diesem Handy	Só neste telemóvel
+Profilname	Nome do perfil
+Weiteres gemeinsames Profil öffnen	Abrir outro perfil partilhado
+Zum Beispiel: Bei Papa	Por exemplo: Em casa do pai
+wach seit {0}	sem dormir desde {0}
+Kinder und Profile	Crianças e perfis
+Verwalten	Gerir
+Gemeinsam nutzen	Partilhar
+Wechseln, Profile verwalten, hinzufügen oder entfernen	Mudar, gerir perfis, adicionar ou remover
+1. Öffne Google Drive und suche „{0}“.\n2. Tippe auf Teilen, gib die Adresse der anderen Person ein und wähle „Mitbearbeiter“.\n3. Auf dem anderen Handy Zwergentakt installieren, dann Mehr, Kinder, Einladung annehmen. Die Datei liegt in Drive unter „Für mich freigegeben“.\n\nTeile die Datei nur mit einzelnen Personen und nicht über einen offenen Link.	1. Abre o Google Drive e procura «{0}».\n2. Toca em Partilhar, introduz o endereço da outra pessoa e escolhe «Editor».\n3. No outro telemóvel instala o Zwergentakt, depois Mais, Crianças, Aceitar convite. O ficheiro está no Drive em «Partilhados comigo».\n\nPartilha o ficheiro só com pessoas concretas e não com um link aberto.
+1. Öffne die Datei, die für dich freigegeben wurde. In Google Drive liegt sie unter „Für mich freigegeben“.\n2. Scanne den Einladungscode vom anderen Handy oder tippe ihn ein.\n\nDeine bisherigen Einträge bleiben erhalten.	1. Abre o ficheiro que foi partilhado contigo. No Google Drive está em «Partilhados comigo».\n2. Lê o código de convite do outro telemóvel ou escreve-o.\n\nOs teus registos atuais mantêm-se.
+Alle Kinder und Einstellungen	Todas as crianças e definições
+Alle anderen Kinder auf diesem Handy bleiben, wie sie sind.	Todas as outras crianças neste telemóvel ficam como estão.
+Auf diesem Handy gibt es schon {0}. Bei demselben Kind werden die Einträge zusammengeführt. Das lässt sich nicht rückgängig machen.	Neste telemóvel já existe {0}. Se for a mesma criança, os registos são juntos. Não é possível anular.
+Auf einem anderen Handy läuft noch eine ältere Version. Es gleicht erst wieder ab, wenn Zwergentakt dort mindestens Version 3.15 hat. Einträge gehen dabei nicht verloren.	Noutro telemóvel ainda há uma versão mais antiga. Só volta a sincronizar quando o Zwergentakt lá tiver pelo menos a versão 3.15. Nenhum registo se perde.
+Bei geteilten Kindern gleichen sich die Einträge danach mit den anderen Handys ab.	Nas crianças partilhadas, os registos sincronizam-se depois com os outros telemóveis.
+Bei mehreren Kindern bekommt jedes seine eigene Mitteilung, solange ihr den Schlaf eintragt. Wischst du sie weg, kommt sie beim nächsten Eintrag oder beim Öffnen der App wieder.	Com várias crianças, cada uma tem a sua notificação enquanto registarem o sono. Se a descartares, volta no próximo registo ou ao abrir a app.
+Das geht mit Uhren, die Mitteilungen vom Handy mit Tasten anzeigen, zum Beispiel mit Wear OS. Erlaube in der App deiner Uhr Mitteilungen von Zwergentakt. Auf der Uhr selbst musst du nichts installieren, das Handy muss aber verbunden sein.	Funciona com relógios que mostram as notificações do telemóvel com botões, por exemplo com Wear OS. Permite as notificações do Zwergentakt na app do teu relógio. Não precisas de instalar nada no relógio, mas o telemóvel tem de estar ligado.
+Datei öffnen	Abrir ficheiro
+Dein Name	O teu nome
+Den Einladungscode zeigt das andere Handy unter Mehr, Kinder, Einladen.	O outro telemóvel mostra o código de convite em Mais, Crianças, Convidar.
+Die Datei ist noch leer. Öffne die App zuerst auf dem anderen Handy und warte kurz.	O ficheiro ainda está vazio. Abre primeiro a app no outro telemóvel e espera um pouco.
+Die Einträge von {0} auf diesem Handy werden durch die Sicherung ersetzt.	Os registos de {0} neste telemóvel serão substituídos pela cópia de segurança.
+Diese Datei wird schon benutzt.	Este ficheiro já está a ser usado.
+Diese Sicherung ist nur für dich. Lege sie nicht in einen Ordner, den andere sehen.	Esta cópia de segurança é só para ti. Não a guardes numa pasta que outros vejam.
+Dieses gemeinsame Profil ist hier schon eingerichtet.	Este perfil partilhado já está configurado aqui.
+Du siehst vorher, was ersetzt wird und was dazukommt	Vês antes o que é substituído e o que é adicionado
+Eine Mitteilung zeigt, ob dein Kind schläft oder wach ist. Auf der Uhr tippst du darin auf „Eingeschlafen“ oder „Aufgewacht“. „Vor 10 Min“ hilft, wenn du später daran denkst.	Uma notificação mostra se a criança dorme ou está acordada. No relógio, toca nela em «Adormeceu» ou «Acordou». «Há 10 min» ajuda se te lembrares mais tarde.
+Einladen: {0}	Convidar: {0}
+Einladung annehmen	Aceitar convite
+Einschalten	Ativar
+Erst alle Handys aktualisieren	Atualiza primeiro todos os telemóveis
+Gemeinsam mit {0}	Em conjunto com {0}
+Gleich mit teilen:	Partilhar também:
+Hat jemand ein Kind mit dir geteilt? Dann nimm hier die Einladung an.	Alguém partilhou uma criança contigo? Aceita aqui o convite.
+Hinzufügen, teilen, einladen oder eine Einladung annehmen	Adicionar, partilhar, convidar ou aceitar um convite
+Ist {0} dasselbe Kind?	{0} é a mesma criança?
+Ja, zusammenführen	Sim, juntar
+Kind	Criança
+Kurzer Name für dieses Profil, nur auf diesem Handy	Nome curto para este perfil, só neste telemóvel
+Mit denselben Personen wie bei:	Com as mesmas pessoas de:
+Nein, anderes Kind	Não, outra criança
+Neu geteilt: {0}. Hinzufügen	Nova partilha: {0}. Adicionar
+Noch niemand dabei. Tippe auf „Einladen“.	Ainda ninguém aderiu. Toca em «Convidar».
+Nur {0}	Só {0}
+Oder mit anderen Personen:	Ou com outras pessoas:
+Oder nur ein Kind, zum Beispiel zum Weitergeben:	Ou só uma criança, por exemplo para passar a outra pessoa:
+Ohne eigenes Passwort öffnet sie jeder eurer Einladungscodes.	Sem palavra-passe própria, qualquer um dos vossos códigos de convite a abre.
+Smartwatch	Smartwatch
+So geht es: Du legst eine Datei in Google Drive an und lädst die andere Person ein. Danach gleichen sich eure Handys von selbst ab.	Como funciona: crias um ficheiro no Google Drive e convidas a outra pessoa. Depois, os vossos telemóveis sincronizam-se sozinhos.
+Teile ein Kind mit den Personen, die sich darum kümmern. Alle sehen dieselben Einträge, andere Kinder bleiben für sie unsichtbar.	Partilha uma criança com as pessoas que cuidam dela. Todos veem os mesmos registos, as outras crianças ficam invisíveis para eles.
+Trotzdem teilen	Partilhar mesmo assim
+Vor 10 Min	Há 10 min
+Was möchtest du sichern?	O que queres guardar?
+kommt dazu	é adicionada
+wird ersetzt	é substituída
+{0} erscheint bald auch bei: {1}	{0} aparece em breve também para: {1}
+{0} kommt auf dieses Handy.	{0} será adicionada a este telemóvel.
+{0} teilen	Partilhar {0}
+{0} wird jetzt mit geteilt.	{0} também é partilhada agora.
+Eingeschlafen und Aufgewacht auf der Uhr antippen	Tocar em Adormeceu e Acordou no relógio
+Alle Kinder oder nur eines, auch auf Google Drive möglich	Todas as crianças ou só uma, também no Google Drive
+Müll rausbringen	Levar o lixo
+Spülmaschine ausräumen	Esvaziar a máquina da loiça
+Wäsche	Roupa
+Kochen	Cozinhar
+Staubsaugen	Aspirar
+Kind hinbringen	Levar a criança
+Kind abholen	Ir buscar a criança
+Unsere Regeln	As nossas regras
+Was du hier schreibst, sehen alle in eurem gemeinsamen Profil.\n\nNicht erlaubt sind Beleidigungen, Drohungen, Hass, Gewalt, sexuelle Inhalte und private Angaben über andere.\n\nStört dich ein Beitrag, tippe auf die drei Punkte und dann auf „Melden“. Er ist dann ausgeblendet, bis Eltern entscheiden. Eltern können Beiträge löschen und Handys aus dem gemeinsamen Profil entfernen.\n\nDie Beiträge liegen nur auf euren Handys und in eurer gemeinsamen Datei. Der Entwickler der App kann sie nicht sehen.	Todos no vosso perfil partilhado veem o que escreves aqui.\n\nNão são permitidos insultos, ameaças, ódio, violência, conteúdos sexuais nem dados privados de outras pessoas.\n\nSe uma mensagem te incomodar, toca nos três pontos e depois em «Denunciar». Fica oculta até os pais decidirem. Os pais podem apagar mensagens e remover telemóveis do perfil partilhado.\n\nAs mensagens estão só nos vossos telemóveis e no vosso ficheiro comum. O programador da app não as pode ver.
+Einverstanden	Concordo
+Beitrag melden?	Denunciar a mensagem?
+Er wird ausgeblendet, bis Eltern entscheiden, ob er bleibt.	Fica oculta até os pais decidirem se permanece.
+Melden	Denunciar
+Ein Beitrag wurde gemeldet. Eltern schauen ihn sich an.	Foi denunciada uma mensagem. Os pais vão vê-la.
+Gemeldet	Denunciada
+Gemeldet von {0}	Denunciada por {0}
+Geschrieben von {0}	Escrita por {0}
+Entscheiden	Decidir
+Gemeldeter Beitrag	Mensagem denunciada
+Behalten	Manter
+Familienpinnwand	Quadro da família
+Kurze Nachrichten für alle, die sich diese Kinder teilen.	Mensagens curtas para todos os que partilham estas crianças.
+Kurze Notizen für die Familie. Teilst du ein Kind, sehen sie auch die anderen.	Notas curtas para a família. Se partilhares uma criança, os outros também as veem.
+Nachricht anpinnen	Afixar mensagem
+Noch nichts angepinnt.	Ainda nada afixado.
+Nicht mehr oben	Já não em cima
+Oben anheften	Fixar em cima
+Nachricht	Mensagem
+Zum Beispiel: Oma kommt am Samstag	Por exemplo: a avó vem no sábado
+Wie lange soll sie hängen?	Quanto tempo deve ficar?
+Bleibt	Fica
+Bis morgen	Até amanhã
+Aufgabenverteilung	Divisão de tarefas
+Wer macht was? Mehrere Personen wechseln sich ab: Nach dem Abhaken ist die nächste dran.	Quem faz o quê? Várias pessoas alternam: depois de marcada, é a vez da seguinte.
+Am Tag selbst erinnert die App um {0} Uhr das Handy der Person, die dran ist. Dafür muss dort derselbe Name eingetragen sein.	No próprio dia, a app avisa às {0}:00 no telemóvel da pessoa que está na vez. Lá tem de estar escrito o mesmo nome.
+Deinen Namen eintragen	Escrever o teu nome
+Wer Zeit hat	Quem tiver tempo
+Diesmal tauschen	Trocar desta vez
+Wer? Mehrere wechseln sich ab, ohne Auswahl macht es, wer Zeit hat.	Quem? Várias pessoas alternam, sem escolha faz quem tiver tempo.
+Weitere Person	Outra pessoa
+Abstimmungen	Votações
+Was essen wir, wohin geht der Ausflug? Jede Person hat eine Stimme und kann sie bis zum Ende ändern.	O que comemos, onde vamos? Cada pessoa tem um voto e pode mudá-lo até ao fim.
+Neue Abstimmung	Nova votação
+Gerade läuft keine Abstimmung.	Neste momento não há votações.
+Beendet	Terminadas
+Alle anzeigen	Mostrar tudo
+Wer stimmt ab?	Quem vota?
+Es stimmt ab: {0}	Vota: {0}
+Auswählen	Escolher
+Wechseln	Mudar
+Läuft bis {0}	Até {0}
+Läuft, bis jemand sie beendet	Aberta até alguém a terminar
+Niemand hat abgestimmt.	Ninguém votou.
+Gleichstand	Empate
+Gewonnen hat: {0}	Ganhou: {0}
+Jetzt beenden	Terminar agora
+Wieder öffnen	Reabrir
+Abstimmung	Votação
+Frage, zum Beispiel: Was essen wir am Sonntag?	Pergunta, por exemplo: o que comemos no domingo?
+Je Zeile eine Möglichkeit	Uma opção por linha
+Ja oder Nein	Sim ou não
+Wie lange?	Quanto tempo?
+3 Tage	3 dias
+Es braucht eine Frage und mindestens zwei Möglichkeiten.	É preciso uma pergunta e pelo menos duas opções.
+Rollen	Funções
+Lege fest, wer in eurem gemeinsamen Profil was ändern darf. Eltern sind die Verwalter.	Define quem pode alterar o quê no vosso perfil partilhado. Os pais são os administradores.
+Rollen gibt es, sobald du ein Kind mit anderen Personen teilst.	Há funções assim que partilhas uma criança com outras pessoas.
+Tippe, um die Rolle zu ändern	Toca para mudar a função
+Noch niemand dabei. Beim Einladen wählst du die Rolle gleich mit aus.	Ainda ninguém entrou. Ao convidar escolhes logo a função.
+Mindestens ein Handy hat noch eine ältere Version. Rollen wirken dort erst ab Version 4.0.	Pelo menos um telemóvel ainda tem uma versão mais antiga. Lá, as funções só funcionam a partir da versão 4.0.
+Was die Rollen bedeuten	O que significam as funções
+Die Rollen verhindern versehentliche Änderungen in der App, sie sind keine Verschlüsselung. Wer den Einladungscode hat, könnte die Datei auch anders öffnen. Soll jemand sicher nichts ändern können, gib die Datei in Google Drive nur als „Betrachter“ frei.	As funções evitam alterações por engano na app, não são uma encriptação. Quem tiver o código de convite poderia abrir o ficheiro de outra forma. Se alguém não puder mesmo alterar nada, partilha o ficheiro no Google Drive só como «Leitor».
+Rolle für {0}	Função de {0}
+Wen lädst du ein?	Quem convidas?
+morgen	amanhã
+in {0} Tagen	daqui a {0} dias
+Speiseplan	Ementa
+Was es in Kita oder Schule zu essen gibt. Das Gericht von heute steht auch auf der Seite Heute.	O que há para comer na creche ou na escola. O prato de hoje aparece também na página Hoje.
+Von letzter Woche übernehmen	Copiar da semana passada
+Ein Foto vom Speiseplan kannst du unter Kita bei „Fotos und Dokumente“ ablegen.	Podes guardar uma foto da ementa em Creche, em «Fotos e documentos».
+Eine Woche zurück	Uma semana para trás
+Eine Woche weiter	Uma semana para a frente
+Gericht, zum Beispiel Nudeln mit Tomatensoße	Prato, por exemplo massa com molho de tomate
+Notiz (optional), zum Beispiel ohne Nüsse	Nota (opcional), por exemplo sem nozes
+Schulferien	Férias escolares
+Für jedes Kind eigene, falls es in einem anderen Bundesland zur Schule geht. In den Ferien erinnert der Stundenplan nicht ans Packen.	Próprias para cada criança, caso ande na escola noutro estado federado. Nas férias, o horário não lembra de preparar a mochila.
+Bundesland wählen	Escolher estado federado
+Bundesland: {0}	Estado federado: {0}
+noch {0} Tage	faltam {0} dias
+Noch keine Ferien eingetragen.	Ainda não há férias registadas.
+Eigenen freien Tag eintragen	Adicionar dia livre próprio
+Bewegliche Ferientage legt jede Schule selbst fest, trage sie hier ein. Auf den Nordseeinseln und Halligen in Schleswig-Holstein gelten teils andere Termine.	Cada escola define os seus dias livres móveis, regista-os aqui. Nas ilhas do Mar do Norte e nas Halligen, em Schleswig-Holstein, algumas datas são diferentes.
+Quelle: Kultusministerkonferenz, Stand {0}, bis Sommer {1}. Ohne Gewähr, im Zweifel gilt die Auskunft der Schule. Zwergentakt gehört zu keiner Behörde.	Fonte: Kultusministerkonferenz (ministros da Educação da Alemanha), situação em {0}, até ao verão de {1}. Sem garantia, em caso de dúvida vale a informação da escola. O Zwergentakt não pertence a nenhuma autoridade.
+Quelle öffnen	Abrir a fonte
+Keines	Nenhum
+Wo geht {0} zur Schule?	Onde anda {0} na escola?
+Zum Beispiel beweglicher Ferientag	Por exemplo dia livre móvel
+Wie viele Tage ab {0}?	Quantos dias a partir de {0}?
+Freier Tag	Dia livre
+Klassenarbeiten und Prüfungen	Testes e exames
+Trage ein, was gelernt werden soll. Die App verteilt die Themen auf die Tage davor. Was liegen bleibt, rückt weiter.	Regista o que é preciso estudar. A app distribui os temas pelos dias anteriores. O que ficar por fazer passa para a frente.
+Neue Arbeit oder Prüfung	Novo teste ou exame
+Schon vorbei, trage das Ergebnis ein.	Já passou, regista o resultado.
+{0} von {1} Themen gelernt	{0} de {1} temas estudados
+Geschrieben, Ergebnis eintragen	Feito, registar resultado
+Note oder Punkte (optional)	Nota ou pontos (opcional)
+Diese Note verstehe ich nicht. Möglich sind zum Beispiel 2, 2,5, 2- oder Punkte bis 15.	Não percebo esta nota. São possíveis, por exemplo, 2, 2,5, 2- ou pontos até 15.
+Wieder offen	De novo em aberto
+Fach, zum Beispiel Mathe	Disciplina, por exemplo Matemática
+Lernthemen, je Zeile eines (optional)	Temas para estudar, um por linha (opcional)
+Am {0}	Em {0}
+Erinnert wird drei Tage und einen Tag vorher um {0} Uhr, ans Lernen an jedem Tag mit einem Thema um {1} Uhr.	Aviso três dias e um dia antes às {0}:00, e para estudar às {1}:00 em cada dia com um tema.
+Arbeit oder Prüfung	Teste ou exame
+Hallo {0}!	Olá, {0}!
+Dieses Handy hat im gemeinsamen Profil die Rolle „Kind“. Diese Ansicht gibt es nur in der vollständigen Fassung. Eltern können die Rolle auf ihrem Handy ändern.	Este telemóvel tem a função «Criança» no perfil partilhado. Esta vista só existe na versão completa. Os pais podem mudar a função no telemóvel deles.
+Meine Aufgaben	As minhas tarefas
+Heute zu tun	Para fazer hoje
+{0} offen	{0} por fazer
+Meine Sterne	As minhas estrelas
+Hausaufgaben	Trabalhos de casa
+Eltern legen auf ihrem Handy fest, wer was sehen und ändern darf.	Os pais definem no telemóvel deles quem pode ver e alterar o quê.
+Großeltern und Betreuung	Avós e cuidadores
+Nur ansehen	Só ver
+Dürfen alles und vergeben die Rollen	Podem fazer tudo e atribuem as funções
+Tragen ein, was im Alltag passiert. Angaben zum Kind, Termine, Notfallkarte und Taschengeld ändern nur Eltern	Registam o que acontece no dia a dia. Só os pais alteram os dados da criança, consultas, cartão de emergência e mesada
+Sieht nur eine einfache Ansicht mit eigenen Aufgaben, Schule, Pinnwand und Abstimmungen	Vê só uma vista simples com as suas tarefas, escola, quadro e votações
+Sieht alles, ändert aber nichts	Vê tudo, mas não altera nada
+Klassenarbeit	Teste escrito
+Test	Miniteste
+Referat	Apresentação
+Mündliche Prüfung	Exame oral
+Abschlussprüfung	Exame final
+Herbstferien	Férias de outono
+Weihnachtsferien	Férias de Natal
+Winterferien	Férias de inverno
+Osterferien	Férias da Páscoa
+Himmelfahrt und Pfingsten	Ascensão e Pentecostes
+Sommerferien	Férias de verão
+Unterrichtsfreier Tag	Dia sem aulas
+Frühjahrsferien	Férias da primavera
+Deine Rolle: {0}	A tua função: {0}
+Du bist heute dran	Hoje é a tua vez
+Morgen ist wieder Schule	Amanhã há escola outra vez
+Die Ferien sind vorbei	As férias acabaram
+Heute lernen: {0}	Estudar hoje: {0}
+Das können in eurem gemeinsamen Profil nur Eltern ändern.	No vosso perfil partilhado, só os pais podem alterar isso.
+Mit Lernplan, Countdown und Noten	Com plano de estudo, contagem decrescente e notas
+Ferien eures Bundeslandes, für jedes Kind eigene	Férias do vosso estado federado, próprias para cada criança
+Was es in Kita oder Schule zu essen gibt	O que há para comer na creche ou na escola
+Kurze Nachrichten für die ganze Familie	Mensagens curtas para toda a família
+Wer macht was, auf Wunsch immer abwechselnd	Quem faz o quê, à vez se quiserem
+Gemeinsam entscheiden, zum Beispiel über den Ausflug	Decidir em conjunto, por exemplo o passeio
+Eltern, Großeltern oder Kind: Wer darf was ändern?	Pais, avós ou criança: quem pode alterar o quê?
+Schulferien (Kultusministerkonferenz)	Férias escolares (Kultusministerkonferenz)
+Du bist dran	É a tua vez
+Heute lernen	Estudar hoje
+Heute gibt es	Hoje há para comer
+{0}: {1}	{0}: {1}
+Alle	Todas
+Alle Kinder	Todas as crianças
+Alle Kinder zusammen. Tippe auf einen Eintrag, um ihn beim Kind zu öffnen und zu ändern.	Todas as crianças juntas. Toca num registo para o abrires e mudares na criança.
+Auf dieser Liste steht nichts mehr.	Já não há nada nesta lista.
+Ausgeblendet. Zurück geht es hier oder in den Einstellungen.	Oculto. Podes voltar a mostrar aqui ou nas definições.
+Betrag in Euro (optional)	Valor em euros (opcional)
+Bis wann zu erledigen	Para tratar até uma data
+Eine Liste je Geschäft, für alle, die sich die Kinder teilen. Im Laden antippen, was im Wagen liegt.	Uma lista por loja, para todos os que partilham as crianças. Na loja, toca no que já está no carrinho.
+Einkaufslisten	Listas de compras
+Elternabend	Reunião de pais
+Elternabend eintragen	Adicionar reunião de pais
+Elternabende und Fristen	Reuniões e prazos
+Elternabende und Gespräche	Reuniões de pais e conversas
+Elternabende, Zettel, Geld und Anmeldungen im Blick	Reuniões, papéis, dinheiro e inscrições à vista
+Erinnert wird einen Tag vorher um {0} Uhr, an Fristen auch drei Tage vorher und an Elternabende noch einmal zwei Stunden vorher. Zettel kannst du unter Kita bei „Fotos und Dokumente“ ablegen.	Aviso um dia antes às {0}:00, nos prazos também três dias antes e nas reuniões outra vez duas horas antes. Podes guardar os papéis em Creche, em «Fotos e documentos».
+Fragen und Notizen (optional)	Perguntas e notas (opcional)
+Frist	Prazo
+Frist eintragen	Adicionar prazo
+Gekauft	Comprado
+Gekauftes entfernen	Retirar o que foi comprado
+Gemeinsam einkaufen, je Geschäft eine Liste	Fazer compras em conjunto, uma lista por loja
+Gemeinsam frei	Livres ao mesmo tempo
+Gerade steht nichts an.	De momento não há nada marcado.
+Je Zeile etwas, zum Beispiel 2 Milch	Uma coisa por linha, por exemplo 2 leites
+Keine gemeinsamen freien Tage.	Não há dias livres em comum.
+Keine kommenden Termine.	Não há consultas marcadas.
+Morgen ist der letzte Tag	Amanhã é o último dia
+Nach Alter: Ab 6 Jahren fehlt der Schlaf, wenn zwei Wochen lang keiner eingetragen wurde. Gilt nur für dieses Kind und nur auf diesem Handy, Einträge bleiben erhalten.	Pela idade: a partir dos 6 anos, o sono fica oculto se não for registado durante duas semanas. Vale só para esta criança e neste telemóvel, os registos ficam guardados.
+Name der Liste, zum Beispiel Wochenmarkt	Nome da lista, por exemplo mercado
+Neue Liste	Nova lista
+Nichts eingetragen.	Nada registado.
+Noch keine Wünsche.	Ainda não há desejos.
+Noch zu bezahlen: {0}	Falta pagar: {0}
+Noch {0} Tage Zeit	Ainda há {0} dias
+Schlaf bei {0} ausblenden	Ocultar o sono de {0}
+Schlaf bei {0} einblenden	Mostrar o sono de {0}
+Schlaf bei {0} festhalten	Registar o sono de {0}
+Vergangene Elternabende	Reuniões passadas
+Was Kita oder Schule von euch Eltern braucht. Eintragen und ändern können es nur Eltern.	O que a creche ou a escola precisa dos pais. Só os pais podem adicionar e alterar.
+Was? Zum Beispiel Elternabend	O quê? Por exemplo reunião de pais
+Wer geht hin? (optional)	Quem vai? (opcional)
+Wer kümmert sich? (optional)	Quem trata disso? (opcional)
+Wird laut Inventar knapp	A acabar segundo o inventário
+Wo? (optional)	Onde? (opcional)
+Zum Beispiel Zettel für den Ausflug	Por exemplo papel para o passeio
+Supermarkt	Supermercado
+Drogerie	Drogaria
+Baumarkt	Loja de bricolage
+Milch	Leite
+Brot	Pão
+Eier	Ovos
+Obst	Fruta
+Gemüse	Legumes
+Feuchttücher	Toalhitas
+Waschmittel	Detergente
+Unterschreiben	Assinar
+Bezahlen	Pagar
+Anmelden	Inscrever
+Besorgen	Arranjar
+Elterngespräch	Conversa com os pais
+Elternbeirat	Associação de pais
+Schulfest	Festa da escola
+Nicht zeigen	Ocultar
+Abhaken	Assinalar
+Schlaf, Tagebuch und Vorrat	Sono, diário e reservas
+Kita und Schule	Creche e escola
+Aufgaben und To-dos	Tarefas e afazeres
+Pinnwand und Abstimmungen	Quadro e votações
+Hobbys, Album und Wünsche	Passatempos, álbum e desejos
+Taschengeld und Medienzeit	Mesada e tempo de ecrã
+Alle Seiten	Todas as páginas
+Nur Kacheln	Só mosaicos
+Aussehen	Aspeto
+Einfache Ansicht mit Kacheln	Vista simples com mosaicos
+Eigene Rolle	Função própria
+Eigene Rollen	Funções próprias
+Eigene Rolle anlegen	Criar função própria
+Name der Rolle, zum Beispiel Babysitter	Nome da função, por exemplo babysitter
+Bitte gib der Rolle einen Namen.	Dá um nome à função.
+Passt keine der Rollen unten? Lege selbst eine an und bestimme je Bereich, was sie sieht und ändern darf.	Nenhuma das funções abaixo serve? Cria a tua e decide, para cada área, o que pode ver e alterar.
+Angaben zum Kind, Elternabende und Rollen ändern immer nur Eltern.	Os dados da criança, as reuniões de pais e as funções só podem ser alterados pelos pais.
+Nicht gezeigte Bereiche sind nur ausgeblendet, ihre Einträge liegen trotzdem auf dem Handy.	As áreas ocultas apenas não são mostradas, os registos continuam guardados no telemóvel.
+Handys mit dieser Rolle können danach nur noch ansehen, bis du ihnen eine andere gibst.	Os telemóveis com esta função só poderão ver, até lhes dares outra.

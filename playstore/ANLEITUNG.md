@@ -31,11 +31,11 @@ Was fehlt, steht in `Edition.java`. In der Play Console nur die `.aab` hochladen
 |---|---|
 | Werbung | Nein |
 | App-Zugriff | Alle Funktionen ohne Anmeldung nutzbar. Das YouTube-Konto ist freiwillig. |
-| Zielgruppe | Ab 18 Jahren. Die App richtet sich an Eltern, nicht an Kinder. |
-| Einstufung | Fragebogen „Dienstprogramme“: keine Gewalt, keine Inhalte von Nutzern, kein Kauf |
+| Zielgruppe | Ab 18 Jahren. Die App richtet sich an Eltern, nicht an Kinder. Die Rolle „Kind“ und ihre Ansicht fehlen in dieser Fassung (`TeamPage.choices`, `KidPage`). Selbst angelegte Rollen gibt es auch hier, sie sind allgemein gehalten, etwa für Babysitter. Keine Bilder oder Texte im Eintrag, die Kinder als Nutzer zeigen, sonst gälten die [Regeln für Familien](https://support.google.com/googleplay/android-developer/answer/9893335). |
+| Einstufung | Fragebogen „Dienstprogramme“: keine Gewalt, kein Kauf. Ab 4.0 bei Kontakt oder Austausch zwischen Nutzern „Ja“, weil es Pinnwand und Abstimmungen gibt. Zusatz: nur im selbst eingeladenen Kreis, mit Regeln, Melden und Löschen. |
 | Kategorie | Eltern (Parenting). Nicht „Medizin“. |
 | Gesundheits-Apps | „Schlafanalyse“, „Ernährungs- und Gewichtskontrolle“ (Mahlzeiten, Gewicht, Wachstumskurven) und „Stressmanagement, Entspannung“ (Zeit für mich). Unter „Medizin“ und „Forschung am Menschen“ nichts. Das gilt nur für die Fassung ab 3.13, bei 3.12 und älter wäre es falsch. |
-| Finanzen, Nachrichten, Behörden | Nein. Taschengeld ist nur eine Liste. Die App verlinkt öffentliche Quellen und steht in keiner Verbindung zu Behörden. |
+| Finanzen, Nachrichten, Behörden | Nein. Taschengeld ist nur eine Liste. Die App verlinkt öffentliche Quellen und steht in keiner Verbindung zu Behörden. Die Schulferien nennen auf ihrer Seite die Kultusministerkonferenz als Quelle mit Link. |
 | Datensicherheit | Der Entwickler erhebt und teilt nichts. Einträge bleiben auf dem Handy. Dateien und Mails gehen nur auf Wunsch des Nutzers hinaus. |
 
 ## Begründung der Berechtigungen (englisch, zum Einfügen)
@@ -51,6 +51,7 @@ Was fehlt, steht in `Edition.java`. In der Play Console nur die `.aab` hochladen
 ## Offene Risiken
 
 - Seit 3.14 nennt die Fassung für Google Play unten im Reiter Orga die Bereiche, die es nur auf GitHub gibt (`Edition.FULL`, `MorePage.full`). Der Link führt zur Projektseite und nicht zur APK, denn Apps aus dem Play Store [dürfen keine Programme von anderswo laden](https://support.google.com/googleplay/android-developer/answer/9888379). Stört sich Google daran, `MorePage.full` nicht mehr aufrufen.
+- Pinnwand und Abstimmungen sind [Inhalte von Nutzern](https://support.google.com/googleplay/android-developer/answer/9876937). Dafür gibt es Regeln vor dem ersten Beitrag, „Melden“, Löschen durch Eltern und das Entfernen von Handys.
 - Google entscheidet selbst, ob eine App als „Medical“ gilt. Die Fassung ohne medizinische Teile soll das vermeiden, eine Zusage gibt es dafür nicht.
 - `USE_EXACT_ALARM` erlaubt Google nur Apps, bei denen Wecker oder Kalender zum Kern gehören. Lehnt Google das ab, muss die App auf `SCHEDULE_EXACT_ALARM` umgestellt werden. Dann erlaubt jeder Nutzer den genauen Wecker einmal selbst.
 - Tipps und alle Übersetzungen sollte vor einer öffentlichen Freigabe eine Fachkraft und je Sprache eine Muttersprachlerin oder ein Muttersprachler lesen.

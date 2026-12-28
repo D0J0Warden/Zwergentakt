@@ -2477,3 +2477,316 @@ Text (optional)	Texto (opcional)
 Text abfragen	Pedir el texto
 Text, der jedes Mal dabeisteht (optional)	Texto que se añade cada vez (opcional)
 Kachel ändern	Cambiar mosaico
+Anderes Kind	Otro niño
+Die Einträge aus der Datei werden mit denen von {0} zusammengeführt. Gehört die Datei zu einem anderen Kind, legt die App dafür einen eigenen Bereich an.	Las entradas del archivo se unirán con las de {0}. Si el archivo es de otro niño, la aplicación crea para él un espacio propio.
+Diese Datei ist schon mit {0} verbunden.	Este archivo ya está vinculado con {0}.
+Eine Sicherung enthält alle Kinder. Lege sie deshalb nicht in einen Ordner, den andere sehen.	Una copia de seguridad contiene a todos los niños. Por eso, no la guardes en una carpeta que vean otras personas.
+Er steht nur auf diesem Handy unter dem Namen des Kindes. Kinder mit demselben Profilnamen haben dieselbe Farbe und bekommen beim Anlegen denselben Einladungscode.	Solo aparece en este móvil, debajo del nombre del niño. Los niños con el mismo nombre de perfil tienen el mismo color y reciben el mismo código de invitación al crearlo.
+Geht es um {0}?	¿Se trata de {0}?
+Hat dir jemand ein Profil freigegeben? Öffne die Datei hier. Die App legt dafür ein neues Kind an, deine bisherigen Einträge bleiben getrennt.	¿Alguien ha compartido un perfil contigo? Abre aquí el archivo. La aplicación crea para ello un niño nuevo y tus entradas actuales quedan separadas.
+Ihr habt mehrere Einladungscodes, und jeder davon öffnet die ganze Sicherung. Mit einem Passwort kannst nur du sie öffnen.	Tenéis varios códigos de invitación y cada uno abre toda la copia de seguridad. Con una contraseña solo tú puedes abrirla.
+Ja, {0}	Sí, {0}
+Jedes Kind kann sein eigenes gemeinsames Profil haben, mit eigenen Personen. Wer bei einem Kind mitmacht, sieht die anderen Kinder nicht. Das hilft zum Beispiel in Patchwork-Familien.	Cada niño puede tener su propio perfil compartido, con sus propias personas. Quien participa con un niño no ve a los demás. Es útil, por ejemplo, en familias reconstituidas.
+Nur auf diesem Handy	Solo en este móvil
+Profilname	Nombre del perfil
+Weiteres gemeinsames Profil öffnen	Abrir otro perfil compartido
+Zum Beispiel: Bei Papa	Por ejemplo: Con papá
+wach seit {0}	sin dormir desde las {0}
+Kinder und Profile	Niños y perfiles
+Verwalten	Gestionar
+Gemeinsam nutzen	Compartir
+Wechseln, Profile verwalten, hinzufügen oder entfernen	Cambiar, gestionar perfiles, añadir o quitar
+1. Öffne Google Drive und suche „{0}“.\n2. Tippe auf Teilen, gib die Adresse der anderen Person ein und wähle „Mitbearbeiter“.\n3. Auf dem anderen Handy Zwergentakt installieren, dann Mehr, Kinder, Einladung annehmen. Die Datei liegt in Drive unter „Für mich freigegeben“.\n\nTeile die Datei nur mit einzelnen Personen und nicht über einen offenen Link.	1. Abre Google Drive y busca «{0}».\n2. Toca Compartir, escribe la dirección de la otra persona y elige «Editor».\n3. Instala Zwergentakt en el otro móvil y luego Más, Hijos, Aceptar invitación. En Drive, el archivo está en «Compartido conmigo».\n\nComparte el archivo solo con personas concretas y no con un enlace abierto.
+1. Öffne die Datei, die für dich freigegeben wurde. In Google Drive liegt sie unter „Für mich freigegeben“.\n2. Scanne den Einladungscode vom anderen Handy oder tippe ihn ein.\n\nDeine bisherigen Einträge bleiben erhalten.	1. Abre el archivo que han compartido contigo. En Google Drive está en «Compartido conmigo».\n2. Escanea el código de invitación del otro móvil o escríbelo.\n\nTus entradas actuales se conservan.
+Alle Kinder und Einstellungen	Todos los niños y los ajustes
+Alle anderen Kinder auf diesem Handy bleiben, wie sie sind.	Todos los demás niños de este móvil se quedan como están.
+Auf diesem Handy gibt es schon {0}. Bei demselben Kind werden die Einträge zusammengeführt. Das lässt sich nicht rückgängig machen.	En este móvil ya está {0}. Si es el mismo niño, las entradas se unen. No se puede deshacer.
+Auf einem anderen Handy läuft noch eine ältere Version. Es gleicht erst wieder ab, wenn Zwergentakt dort mindestens Version 3.15 hat. Einträge gehen dabei nicht verloren.	Otro móvil usa todavía una versión anterior. No volverá a sincronizar hasta que Zwergentakt tenga allí al menos la versión 3.15. No se pierde ninguna entrada.
+Bei geteilten Kindern gleichen sich die Einträge danach mit den anderen Handys ab.	En los niños compartidos, las entradas se sincronizan después con los otros móviles.
+Bei mehreren Kindern bekommt jedes seine eigene Mitteilung, solange ihr den Schlaf eintragt. Wischst du sie weg, kommt sie beim nächsten Eintrag oder beim Öffnen der App wieder.	Con varios niños, cada uno tiene su propia notificación mientras anotéis el sueño. Si la descartas, vuelve con la siguiente entrada o al abrir la aplicación.
+Das geht mit Uhren, die Mitteilungen vom Handy mit Tasten anzeigen, zum Beispiel mit Wear OS. Erlaube in der App deiner Uhr Mitteilungen von Zwergentakt. Auf der Uhr selbst musst du nichts installieren, das Handy muss aber verbunden sein.	Funciona con relojes que muestran las notificaciones del móvil con botones, por ejemplo con Wear OS. Permite las notificaciones de Zwergentakt en la aplicación de tu reloj. No hay que instalar nada en el reloj, pero el móvil debe estar conectado.
+Datei öffnen	Abrir archivo
+Dein Name	Tu nombre
+Den Einladungscode zeigt das andere Handy unter Mehr, Kinder, Einladen.	El otro móvil muestra el código de invitación en Más, Hijos, Invitar.
+Die Datei ist noch leer. Öffne die App zuerst auf dem anderen Handy und warte kurz.	El archivo aún está vacío. Abre primero la aplicación en el otro móvil y espera un momento.
+Die Einträge von {0} auf diesem Handy werden durch die Sicherung ersetzt.	Las entradas de {0} en este móvil se sustituirán por la copia de seguridad.
+Diese Datei wird schon benutzt.	Este archivo ya se está usando.
+Diese Sicherung ist nur für dich. Lege sie nicht in einen Ordner, den andere sehen.	Esta copia de seguridad es solo para ti. No la pongas en una carpeta que vean otros.
+Dieses gemeinsame Profil ist hier schon eingerichtet.	Este perfil compartido ya está configurado aquí.
+Du siehst vorher, was ersetzt wird und was dazukommt	Antes ves qué se sustituye y qué se añade
+Eine Mitteilung zeigt, ob dein Kind schläft oder wach ist. Auf der Uhr tippst du darin auf „Eingeschlafen“ oder „Aufgewacht“. „Vor 10 Min“ hilft, wenn du später daran denkst.	Una notificación muestra si tu hijo duerme o está despierto. En el reloj, toca en ella «Se durmió» o «Se despertó». «Hace 10 min» ayuda si te acuerdas más tarde.
+Einladen: {0}	Invitar: {0}
+Einladung annehmen	Aceptar invitación
+Einschalten	Activar
+Erst alle Handys aktualisieren	Actualizar primero todos los móviles
+Gemeinsam mit {0}	Junto con {0}
+Gleich mit teilen:	Compartir también:
+Hat jemand ein Kind mit dir geteilt? Dann nimm hier die Einladung an.	¿Alguien ha compartido un niño contigo? Acepta aquí la invitación.
+Hinzufügen, teilen, einladen oder eine Einladung annehmen	Añadir, compartir, invitar o aceptar una invitación
+Ist {0} dasselbe Kind?	¿{0} es el mismo niño?
+Ja, zusammenführen	Sí, unir
+Kind	Niño
+Kurzer Name für dieses Profil, nur auf diesem Handy	Nombre corto para este perfil, solo en este móvil
+Mit denselben Personen wie bei:	Con las mismas personas que en:
+Nein, anderes Kind	No, es otro niño
+Neu geteilt: {0}. Hinzufügen	Nuevo compartido: {0}. Añadir
+Noch niemand dabei. Tippe auf „Einladen“.	Todavía no hay nadie. Toca «Invitar».
+Nur {0}	Solo {0}
+Oder mit anderen Personen:	O con otras personas:
+Oder nur ein Kind, zum Beispiel zum Weitergeben:	O solo un niño, por ejemplo para pasarlo a otra persona:
+Ohne eigenes Passwort öffnet sie jeder eurer Einladungscodes.	Sin contraseña propia, la abre cualquiera de vuestros códigos de invitación.
+Smartwatch	Reloj inteligente
+So geht es: Du legst eine Datei in Google Drive an und lädst die andere Person ein. Danach gleichen sich eure Handys von selbst ab.	Así funciona: creas un archivo en Google Drive e invitas a la otra persona. Después, vuestros móviles se sincronizan solos.
+Teile ein Kind mit den Personen, die sich darum kümmern. Alle sehen dieselben Einträge, andere Kinder bleiben für sie unsichtbar.	Comparte un niño con las personas que lo cuidan. Todos ven las mismas entradas, los demás niños siguen siendo invisibles para ellos.
+Trotzdem teilen	Compartir de todos modos
+Vor 10 Min	Hace 10 min
+Was möchtest du sichern?	¿Qué quieres guardar?
+kommt dazu	se añade
+wird ersetzt	se sustituye
+{0} erscheint bald auch bei: {1}	{0} aparecerá pronto también para: {1}
+{0} kommt auf dieses Handy.	{0} se añadirá a este móvil.
+{0} teilen	Compartir: {0}
+{0} wird jetzt mit geteilt.	{0} ahora también se comparte.
+Eingeschlafen und Aufgewacht auf der Uhr antippen	Tocar Se durmió y Se despertó en el reloj
+Alle Kinder oder nur eines, auch auf Google Drive möglich	Todos los niños o solo uno, también en Google Drive
+Müll rausbringen	Sacar la basura
+Spülmaschine ausräumen	Vaciar el lavavajillas
+Wäsche	Colada
+Kochen	Cocinar
+Staubsaugen	Pasar la aspiradora
+Kind hinbringen	Llevar al niño
+Kind abholen	Recoger al niño
+Unsere Regeln	Nuestras reglas
+Was du hier schreibst, sehen alle in eurem gemeinsamen Profil.\n\nNicht erlaubt sind Beleidigungen, Drohungen, Hass, Gewalt, sexuelle Inhalte und private Angaben über andere.\n\nStört dich ein Beitrag, tippe auf die drei Punkte und dann auf „Melden“. Er ist dann ausgeblendet, bis Eltern entscheiden. Eltern können Beiträge löschen und Handys aus dem gemeinsamen Profil entfernen.\n\nDie Beiträge liegen nur auf euren Handys und in eurer gemeinsamen Datei. Der Entwickler der App kann sie nicht sehen.	Todos en vuestro perfil compartido ven lo que escribes aquí.\n\nNo se permiten insultos, amenazas, odio, violencia, contenido sexual ni datos privados de otras personas.\n\nSi un mensaje te molesta, toca los tres puntos y luego «Denunciar». Queda oculto hasta que los padres decidan. Los padres pueden borrar mensajes y quitar móviles del perfil compartido.\n\nLos mensajes solo están en vuestros móviles y en vuestro archivo común. El desarrollador de la app no puede verlos.
+Einverstanden	De acuerdo
+Beitrag melden?	¿Denunciar el mensaje?
+Er wird ausgeblendet, bis Eltern entscheiden, ob er bleibt.	Queda oculto hasta que los padres decidan si se queda.
+Melden	Denunciar
+Ein Beitrag wurde gemeldet. Eltern schauen ihn sich an.	Se ha denunciado un mensaje. Los padres lo revisarán.
+Gemeldet	Denunciado
+Gemeldet von {0}	Denunciado por {0}
+Geschrieben von {0}	Escrito por {0}
+Entscheiden	Decidir
+Gemeldeter Beitrag	Mensaje denunciado
+Behalten	Mantener
+Familienpinnwand	Tablón familiar
+Kurze Nachrichten für alle, die sich diese Kinder teilen.	Mensajes cortos para todos los que comparten estos niños.
+Kurze Notizen für die Familie. Teilst du ein Kind, sehen sie auch die anderen.	Notas cortas para la familia. Si compartes un niño, los demás también las ven.
+Nachricht anpinnen	Fijar un mensaje
+Noch nichts angepinnt.	Todavía no hay nada fijado.
+Nicht mehr oben	Ya no arriba
+Oben anheften	Dejar arriba
+Nachricht	Mensaje
+Zum Beispiel: Oma kommt am Samstag	Por ejemplo: la abuela viene el sábado
+Wie lange soll sie hängen?	¿Cuánto tiempo debe quedarse?
+Bleibt	Se queda
+Bis morgen	Hasta mañana
+Aufgabenverteilung	Reparto de tareas
+Wer macht was? Mehrere Personen wechseln sich ab: Nach dem Abhaken ist die nächste dran.	¿Quién hace qué? Varias personas se turnan: al marcarla, le toca a la siguiente.
+Am Tag selbst erinnert die App um {0} Uhr das Handy der Person, die dran ist. Dafür muss dort derselbe Name eingetragen sein.	El mismo día, la app avisa a las {0}:00 en el móvil de la persona a la que le toca. Allí debe estar escrito el mismo nombre.
+Deinen Namen eintragen	Escribir tu nombre
+Wer Zeit hat	Quien tenga tiempo
+Diesmal tauschen	Cambiar esta vez
+Wer? Mehrere wechseln sich ab, ohne Auswahl macht es, wer Zeit hat.	¿Quién? Varias personas se turnan. Sin elegir a nadie, lo hace quien tenga tiempo.
+Weitere Person	Otra persona
+Abstimmungen	Votaciones
+Was essen wir, wohin geht der Ausflug? Jede Person hat eine Stimme und kann sie bis zum Ende ändern.	¿Qué comemos, adónde vamos? Cada persona tiene un voto y puede cambiarlo hasta el final.
+Neue Abstimmung	Nueva votación
+Gerade läuft keine Abstimmung.	Ahora no hay ninguna votación.
+Beendet	Terminadas
+Alle anzeigen	Mostrar todo
+Wer stimmt ab?	¿Quién vota?
+Es stimmt ab: {0}	Vota: {0}
+Auswählen	Elegir
+Wechseln	Cambiar
+Läuft bis {0}	Hasta el {0}
+Läuft, bis jemand sie beendet	Abierta hasta que alguien la termine
+Niemand hat abgestimmt.	Nadie ha votado.
+Gleichstand	Empate
+Gewonnen hat: {0}	Ha ganado: {0}
+Jetzt beenden	Terminar ahora
+Wieder öffnen	Volver a abrir
+Abstimmung	Votación
+Frage, zum Beispiel: Was essen wir am Sonntag?	Pregunta, por ejemplo: ¿qué comemos el domingo?
+Je Zeile eine Möglichkeit	Una opción por línea
+Ja oder Nein	Sí o no
+Wie lange?	¿Cuánto tiempo?
+3 Tage	3 días
+Es braucht eine Frage und mindestens zwei Möglichkeiten.	Hace falta una pregunta y al menos dos opciones.
+Rollen	Roles
+Lege fest, wer in eurem gemeinsamen Profil was ändern darf. Eltern sind die Verwalter.	Decide quién puede cambiar qué en vuestro perfil compartido. Los padres son los administradores.
+Rollen gibt es, sobald du ein Kind mit anderen Personen teilst.	Hay roles en cuanto compartes un niño con otras personas.
+Tippe, um die Rolle zu ändern	Toca para cambiar el rol
+Noch niemand dabei. Beim Einladen wählst du die Rolle gleich mit aus.	Todavía no hay nadie. Al invitar eliges también el rol.
+Mindestens ein Handy hat noch eine ältere Version. Rollen wirken dort erst ab Version 4.0.	Al menos un móvil tiene todavía una versión anterior. Allí los roles funcionan a partir de la versión 4.0.
+Was die Rollen bedeuten	Qué significan los roles
+Die Rollen verhindern versehentliche Änderungen in der App, sie sind keine Verschlüsselung. Wer den Einladungscode hat, könnte die Datei auch anders öffnen. Soll jemand sicher nichts ändern können, gib die Datei in Google Drive nur als „Betrachter“ frei.	Los roles evitan cambios por error en la app, no son un cifrado. Quien tenga el código de invitación podría abrir el archivo de otra manera. Si alguien no debe poder cambiar nada con seguridad, comparte el archivo en Google Drive solo como «Lector».
+Rolle für {0}	Rol para {0}
+Wen lädst du ein?	¿A quién invitas?
+morgen	mañana
+in {0} Tagen	en {0} días
+Speiseplan	Menú del comedor
+Was es in Kita oder Schule zu essen gibt. Das Gericht von heute steht auch auf der Seite Heute.	Qué hay de comer en la guardería o la escuela. El plato de hoy también aparece en la página Hoy.
+Von letzter Woche übernehmen	Copiar de la semana pasada
+Ein Foto vom Speiseplan kannst du unter Kita bei „Fotos und Dokumente“ ablegen.	Puedes guardar una foto del menú en Guardería, en «Fotos y documentos».
+Eine Woche zurück	Una semana atrás
+Eine Woche weiter	Una semana adelante
+Gericht, zum Beispiel Nudeln mit Tomatensoße	Plato, por ejemplo pasta con salsa de tomate
+Notiz (optional), zum Beispiel ohne Nüsse	Nota (opcional), por ejemplo sin nueces
+Schulferien	Vacaciones escolares
+Für jedes Kind eigene, falls es in einem anderen Bundesland zur Schule geht. In den Ferien erinnert der Stundenplan nicht ans Packen.	Propias para cada niño, por si uno va a la escuela en otro estado federado. En vacaciones, el horario no recuerda preparar la mochila.
+Bundesland wählen	Elegir estado federado
+Bundesland: {0}	Estado federado: {0}
+noch {0} Tage	quedan {0} días
+Noch keine Ferien eingetragen.	Todavía no hay vacaciones.
+Eigenen freien Tag eintragen	Añadir un día libre propio
+Bewegliche Ferientage legt jede Schule selbst fest, trage sie hier ein. Auf den Nordseeinseln und Halligen in Schleswig-Holstein gelten teils andere Termine.	Cada escuela fija sus días libres variables, añádelos aquí. En las islas del mar del Norte y las Halligen de Schleswig-Holstein algunas fechas son distintas.
+Quelle: Kultusministerkonferenz, Stand {0}, bis Sommer {1}. Ohne Gewähr, im Zweifel gilt die Auskunft der Schule. Zwergentakt gehört zu keiner Behörde.	Fuente: Kultusministerkonferenz (ministros de Educación de Alemania), a fecha de {0}, hasta el verano de {1}. Sin garantía, en caso de duda vale lo que diga la escuela. Zwergentakt no pertenece a ninguna autoridad.
+Quelle öffnen	Abrir la fuente
+Keines	Ninguno
+Wo geht {0} zur Schule?	¿Dónde va {0} a la escuela?
+Zum Beispiel beweglicher Ferientag	Por ejemplo, día libre variable
+Wie viele Tage ab {0}?	¿Cuántos días desde el {0}?
+Freier Tag	Día libre
+Klassenarbeiten und Prüfungen	Controles y exámenes
+Trage ein, was gelernt werden soll. Die App verteilt die Themen auf die Tage davor. Was liegen bleibt, rückt weiter.	Anota lo que hay que aprender. La app reparte los temas en los días anteriores. Lo que quede pendiente pasa al siguiente.
+Neue Arbeit oder Prüfung	Nuevo control o examen
+Schon vorbei, trage das Ergebnis ein.	Ya ha pasado, anota el resultado.
+{0} von {1} Themen gelernt	{0} de {1} temas aprendidos
+Geschrieben, Ergebnis eintragen	Hecho, anotar resultado
+Note oder Punkte (optional)	Nota o puntos (opcional)
+Diese Note verstehe ich nicht. Möglich sind zum Beispiel 2, 2,5, 2- oder Punkte bis 15.	No entiendo esta nota. Son posibles, por ejemplo, 2, 2,5, 2- o puntos hasta 15.
+Wieder offen	Otra vez pendiente
+Fach, zum Beispiel Mathe	Asignatura, por ejemplo Mates
+Lernthemen, je Zeile eines (optional)	Temas para estudiar, uno por línea (opcional)
+Am {0}	El {0}
+Erinnert wird drei Tage und einen Tag vorher um {0} Uhr, ans Lernen an jedem Tag mit einem Thema um {1} Uhr.	Se avisa tres días y un día antes a las {0}:00, y para estudiar a las {1}:00 cada día con un tema.
+Arbeit oder Prüfung	Control o examen
+Hallo {0}!	¡Hola, {0}!
+Dieses Handy hat im gemeinsamen Profil die Rolle „Kind“. Diese Ansicht gibt es nur in der vollständigen Fassung. Eltern können die Rolle auf ihrem Handy ändern.	Este móvil tiene el rol «Niño» en el perfil compartido. Esta vista solo existe en la versión completa. Los padres pueden cambiar el rol en su móvil.
+Meine Aufgaben	Mis tareas
+Heute zu tun	Para hoy
+{0} offen	{0} pendientes
+Meine Sterne	Mis estrellas
+Hausaufgaben	Deberes
+Eltern legen auf ihrem Handy fest, wer was sehen und ändern darf.	Los padres deciden en su móvil quién puede ver y cambiar qué.
+Großeltern und Betreuung	Abuelos y cuidadores
+Nur ansehen	Solo ver
+Dürfen alles und vergeben die Rollen	Pueden hacerlo todo y asignan los roles
+Tragen ein, was im Alltag passiert. Angaben zum Kind, Termine, Notfallkarte und Taschengeld ändern nur Eltern	Anotan lo que pasa en el día a día. Solo los padres cambian los datos del niño, las citas, la ficha de emergencia y la paga
+Sieht nur eine einfache Ansicht mit eigenen Aufgaben, Schule, Pinnwand und Abstimmungen	Solo ve una vista sencilla con sus tareas, la escuela, el tablón y las votaciones
+Sieht alles, ändert aber nichts	Lo ve todo, pero no cambia nada
+Klassenarbeit	Examen de clase
+Test	Control
+Referat	Exposición
+Mündliche Prüfung	Examen oral
+Abschlussprüfung	Examen final
+Herbstferien	Vacaciones de otoño
+Weihnachtsferien	Vacaciones de Navidad
+Winterferien	Vacaciones de invierno
+Osterferien	Vacaciones de Pascua
+Himmelfahrt und Pfingsten	Ascensión y Pentecostés
+Sommerferien	Vacaciones de verano
+Unterrichtsfreier Tag	Día sin clase
+Frühjahrsferien	Vacaciones de primavera
+Deine Rolle: {0}	Tu rol: {0}
+Du bist heute dran	Hoy te toca a ti
+Morgen ist wieder Schule	Mañana vuelve a haber clase
+Die Ferien sind vorbei	Las vacaciones han terminado
+Heute lernen: {0}	Estudiar hoy: {0}
+Das können in eurem gemeinsamen Profil nur Eltern ändern.	En vuestro perfil compartido, esto solo pueden cambiarlo los padres.
+Mit Lernplan, Countdown und Noten	Con plan de estudio, cuenta atrás y notas
+Ferien eures Bundeslandes, für jedes Kind eigene	Vacaciones de vuestro estado federado, propias para cada niño
+Was es in Kita oder Schule zu essen gibt	Qué hay de comer en la guardería o la escuela
+Kurze Nachrichten für die ganze Familie	Mensajes cortos para toda la familia
+Wer macht was, auf Wunsch immer abwechselnd	Quién hace qué, por turnos si queréis
+Gemeinsam entscheiden, zum Beispiel über den Ausflug	Decidir juntos, por ejemplo la próxima excursión
+Eltern, Großeltern oder Kind: Wer darf was ändern?	Padres, abuelos o niño: ¿quién puede cambiar qué?
+Schulferien (Kultusministerkonferenz)	Vacaciones escolares (Kultusministerkonferenz)
+Du bist dran	Te toca a ti
+Heute lernen	Estudiar hoy
+Heute gibt es	Hoy hay de comer
+{0}: {1}	{0}: {1}
+Alle	Todos
+Alle Kinder	Todos los niños
+Alle Kinder zusammen. Tippe auf einen Eintrag, um ihn beim Kind zu öffnen und zu ändern.	Todos los niños juntos. Toca una entrada para abrirla y cambiarla en ese niño.
+Auf dieser Liste steht nichts mehr.	No queda nada en esta lista.
+Ausgeblendet. Zurück geht es hier oder in den Einstellungen.	Oculto. Puedes volver a mostrarlo aquí o en los ajustes.
+Betrag in Euro (optional)	Importe en euros (opcional)
+Bis wann zu erledigen	Con fecha límite
+Eine Liste je Geschäft, für alle, die sich die Kinder teilen. Im Laden antippen, was im Wagen liegt.	Una lista por tienda, para todos los que comparten los niños. En la tienda, toca lo que ya está en el carro.
+Einkaufslisten	Listas de la compra
+Elternabend	Reunión de padres
+Elternabend eintragen	Añadir reunión de padres
+Elternabende und Fristen	Reuniones y plazos
+Elternabende und Gespräche	Reuniones de padres y tutorías
+Elternabende, Zettel, Geld und Anmeldungen im Blick	Reuniones, papeles, dinero e inscripciones a la vista
+Erinnert wird einen Tag vorher um {0} Uhr, an Fristen auch drei Tage vorher und an Elternabende noch einmal zwei Stunden vorher. Zettel kannst du unter Kita bei „Fotos und Dokumente“ ablegen.	Se avisa un día antes a las {0}:00, en los plazos también tres días antes y en las reuniones otra vez dos horas antes. Puedes guardar los papeles en Guardería, en «Fotos y documentos».
+Fragen und Notizen (optional)	Preguntas y notas (opcional)
+Frist	Plazo
+Frist eintragen	Añadir plazo
+Gekauft	Comprado
+Gekauftes entfernen	Quitar lo comprado
+Gemeinsam einkaufen, je Geschäft eine Liste	Comprar juntos, una lista por tienda
+Gemeinsam frei	Libres a la vez
+Gerade steht nichts an.	Ahora no hay nada previsto.
+Je Zeile etwas, zum Beispiel 2 Milch	Una cosa por línea, por ejemplo 2 leches
+Keine gemeinsamen freien Tage.	No hay días libres en común.
+Keine kommenden Termine.	No hay próximas citas.
+Morgen ist der letzte Tag	Mañana es el último día
+Nach Alter: Ab 6 Jahren fehlt der Schlaf, wenn zwei Wochen lang keiner eingetragen wurde. Gilt nur für dieses Kind und nur auf diesem Handy, Einträge bleiben erhalten.	Según la edad: a partir de los 6 años el sueño se oculta si no se ha anotado en dos semanas. Solo vale para este niño y en este móvil, las entradas se conservan.
+Name der Liste, zum Beispiel Wochenmarkt	Nombre de la lista, por ejemplo mercado
+Neue Liste	Nueva lista
+Nichts eingetragen.	Nada anotado.
+Noch keine Wünsche.	Todavía no hay deseos.
+Noch zu bezahlen: {0}	Queda por pagar: {0}
+Noch {0} Tage Zeit	Quedan {0} días
+Schlaf bei {0} ausblenden	Ocultar el sueño de {0}
+Schlaf bei {0} einblenden	Mostrar el sueño de {0}
+Schlaf bei {0} festhalten	Registrar el sueño de {0}
+Vergangene Elternabende	Reuniones pasadas
+Was Kita oder Schule von euch Eltern braucht. Eintragen und ändern können es nur Eltern.	Lo que la guardería o la escuela necesita de los padres. Solo los padres pueden añadirlo y cambiarlo.
+Was? Zum Beispiel Elternabend	¿Qué? Por ejemplo, reunión de padres
+Wer geht hin? (optional)	¿Quién va? (opcional)
+Wer kümmert sich? (optional)	¿Quién se encarga? (opcional)
+Wird laut Inventar knapp	Se está acabando según el inventario
+Wo? (optional)	¿Dónde? (opcional)
+Zum Beispiel Zettel für den Ausflug	Por ejemplo, papel para la excursión
+Supermarkt	Supermercado
+Drogerie	Droguería
+Baumarkt	Tienda de bricolaje
+Milch	Leche
+Brot	Pan
+Eier	Huevos
+Obst	Fruta
+Gemüse	Verdura
+Feuchttücher	Toallitas húmedas
+Waschmittel	Detergente
+Unterschreiben	Firmar
+Bezahlen	Pagar
+Anmelden	Inscribir
+Besorgen	Conseguir
+Elterngespräch	Tutoría con los padres
+Elternbeirat	Consejo de padres
+Schulfest	Fiesta de la escuela
+Nicht zeigen	Ocultar
+Abhaken	Marcar
+Schlaf, Tagebuch und Vorrat	Sueño, diario y provisiones
+Kita und Schule	Guardería y colegio
+Aufgaben und To-dos	Tareas y pendientes
+Pinnwand und Abstimmungen	Tablón y votaciones
+Hobbys, Album und Wünsche	Aficiones, álbum y deseos
+Taschengeld und Medienzeit	Paga y tiempo de pantalla
+Alle Seiten	Todas las páginas
+Nur Kacheln	Solo mosaicos
+Aussehen	Aspecto
+Einfache Ansicht mit Kacheln	Vista sencilla con mosaicos
+Eigene Rolle	Rol propio
+Eigene Rollen	Roles propios
+Eigene Rolle anlegen	Crear un rol propio
+Name der Rolle, zum Beispiel Babysitter	Nombre del rol, por ejemplo canguro
+Bitte gib der Rolle einen Namen.	Ponle un nombre al rol.
+Passt keine der Rollen unten? Lege selbst eine an und bestimme je Bereich, was sie sieht und ändern darf.	¿No te sirve ninguno de los roles de abajo? Crea uno propio y decide en cada área qué puede ver y cambiar.
+Angaben zum Kind, Elternabende und Rollen ändern immer nur Eltern.	Los datos del niño, las reuniones de padres y los roles solo los cambian los padres.
+Nicht gezeigte Bereiche sind nur ausgeblendet, ihre Einträge liegen trotzdem auf dem Handy.	Las áreas ocultas solo dejan de mostrarse, sus entradas siguen guardadas en el móvil.
+Handys mit dieser Rolle können danach nur noch ansehen, bis du ihnen eine andere gibst.	Los móviles con este rol solo podrán ver hasta que les des otro.

@@ -3,6 +3,7 @@ package app.zwergentakt;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -208,10 +209,11 @@ final class Life {
         return null;
     }
 
-    /** Der nächste Schultag nach day mit eingetragenen Stunden oder Packliste, höchstens eine Woche weit; -1 = keiner. */
+    /** Der nächste Schultag nach day mit eingetragenen Stunden oder Packliste, höchstens eine Woche weit; -1 = keiner, auch in den Ferien. */
     static long nextSchool(List<Thing> all, long day) {
         for (long d = day + 1; d <= day + 7; d++) {
             Thing t = school(all, d);
+            if (Holidays.on(all, d) != null) continue;
             if (t != null && !(t.text + t.log).trim().isEmpty()) return d;
         }
         return -1;
@@ -246,10 +248,36 @@ final class Life {
 
     /** Je Eintrag nur die nächste Erinnerung nach t. */
     static List<Alarm> alarms(List<Thing> all, long t, ZoneId z) {
+        return alarms(all, "", Role.PARENT, t, z);
+    }
+
+    /** me und role: An Aufgaben der Familie erinnert nur das Handy der Person, die dran ist, und ein Kinderhandy nur an das, was es angeht. */
+    static List<Alarm> alarms(List<Thing> all, String me, int role, long t, ZoneId z) {
+        return alarms(all, me, role, null, t, z);
+    }
+
+    static List<Alarm> alarms(List<Thing> all, String me, int role, Rights own, long t, ZoneId z) {
         List<Alarm> out = new ArrayList<>();
         long today = Instant.ofEpochMilli(t).atZone(z).toLocalDate().toEpochDay();
         for (Thing x : all) {
+            if (!Role.rings(role, own, x.kind)) continue;
             switch (x.kind) {
+                case Thing.JOB:
+                    for (long d = today, end = Math.max(today + 7, rhythm(x) == ONCE ? x.at : 0); d <= end; d++) {
+                        if (!due(x, d) || !Team.mine(x, me, d) || at(d, EVENING, z) <= t) continue;
+                        out.add(alarm(at(d, EVENING, z), x.title, T.t("Du bist heute dran"), 56));
+                        break;
+                    }
+                    break;
+                case Thing.LAND:
+                    for (Holidays.Span s : Holidays.from(all, today)) {
+                        long back = Holidays.back(s);
+                        if (s.own == null && back > 0 && at(back - 1, EVENING, z) > t) {
+                            out.add(alarm(at(back - 1, EVENING, z), T.t("Morgen ist wieder Schule"), T.t("Die Ferien sind vorbei"), 59));
+                            break;
+                        }
+                    }
+                    break;
                 case Thing.HABIT:
                     long next = 0;
                     for (long d = today, end = Math.max(today + 7, rhythm(x) == ONCE ? x.at : 0); d <= end && next == 0; d++) {
@@ -258,13 +286,32 @@ final class Life {
                     }
                     if (next != 0) out.add(alarm(next, T.t(x.title), T.t("Heute noch abhaken"), 28));
                     break;
-                case Thing.TASK:
-                    if (x.count != 0) break;
-                    for (int before : x.state == 1 ? new int[] {3, 1} : new int[] {1}) {
-                        if (at(x.at - before, EVENING, z) <= t) continue;
-                        out.add(alarm(at(x.at - before, EVENING, z), x.title, x.state == 0 ? T.t("Hausaufgabe bis morgen") : before == 1 ? T.t("Die Arbeit ist morgen") : T.t("Die Arbeit ist in {0} Tagen", before), 35));
+                case Thing.EVENING:
+                    for (long when : new long[] {at(Instant.ofEpochMilli(x.at).atZone(z).toLocalDate().toEpochDay() - 1, EVENING, z), x.at - 120 * SleepMath.MIN}) {
+                        if (when <= t) continue;
+                        out.add(alarm(when, x.title, T.t("{0} Uhr", Instant.ofEpochMilli(x.at).atZone(z).format(DateTimeFormatter.ofPattern("HH:mm"))), 63));
                         break;
                     }
+                    break;
+                case Thing.DUE:
+                    if (x.count != 0) break;
+                    for (int before : new int[] {3, 1}) {
+                        if (at(x.at - before, EVENING, z) <= t) continue;
+                        out.add(alarm(at(x.at - before, EVENING, z), x.title, before == 1 ? T.t("Morgen ist der letzte Tag") : T.t("Noch {0} Tage Zeit", before), 63));
+                        break;
+                    }
+                    break;
+                case Thing.TASK:
+                    if (x.count != 0) break;
+                    for (int before : x.state >= 1 ? new int[] {3, 1} : new int[] {1}) {
+                        if (at(x.at - before, EVENING, z) <= t) continue;
+                        out.add(alarm(at(x.at - before, EVENING, z), x.title, x.state == 0 ? T.t("Hausaufgabe bis morgen") : before == 1 ? T.t("Die Arbeit ist morgen") : T.t("Die Arbeit ist in {0} Tagen", before), x.state == 0 ? 35 : 60));
+                        break;
+                    }
+                    // Eine Stunde früher, damit danach noch Zeit zum Lernen ist.
+                    long learn = at(today, EVENING - 1, z) > t ? today : today + 1;
+                    List<String> topics = Exams.today(x, learn);
+                    if (!topics.isEmpty()) out.add(alarm(at(learn, EVENING - 1, z), T.t("Heute lernen: {0}", x.title), String.join(", ", topics), 60));
                     break;
                 case Thing.CLOSED:
                     if (at(x.at - 1, EVENING, z) > t) out.add(alarm(at(x.at - 1, EVENING, z), T.t("Morgen ist die Kita zu"), x.title, 33));
@@ -305,7 +352,10 @@ final class Life {
         put(24, 999, "Medienzeit");
         put(36, 999, "Aufgaben und Sterne");
         put(48, 999, "Taschengeld");
-        put(60, 999, "Stundenplan", "Hausaufgaben und Arbeiten");
+        put(9, 228, "Elternabende und Fristen");
+        put(60, 999, "Stundenplan", "Hausaufgaben und Arbeiten", "Schulferien");
+        put(72, 999, "Klassenarbeiten und Prüfungen");
+        put(9, 228, "Speiseplan");
     }
 
     private static void put(int from, int to, String... names) {

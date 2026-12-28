@@ -2477,3 +2477,316 @@ Text (optional)	Текст (необязательно)
 Text abfragen	Спросить текст
 Text, der jedes Mal dabeisteht (optional)	Текст, который добавляется каждый раз (необязательно)
 Kachel ändern	Изменить плитку
+Anderes Kind	Другой ребёнок
+Die Einträge aus der Datei werden mit denen von {0} zusammengeführt. Gehört die Datei zu einem anderen Kind, legt die App dafür einen eigenen Bereich an.	Записи из файла будут объединены с записями: {0}. Если файл относится к другому ребёнку, приложение создаст для него отдельное место.
+Diese Datei ist schon mit {0} verbunden.	Этот файл уже связан с профилем: {0}.
+Eine Sicherung enthält alle Kinder. Lege sie deshalb nicht in einen Ordner, den andere sehen.	Резервная копия содержит всех детей. Поэтому не клади её в папку, которую видят другие.
+Er steht nur auf diesem Handy unter dem Namen des Kindes. Kinder mit demselben Profilnamen haben dieselbe Farbe und bekommen beim Anlegen denselben Einladungscode.	Оно видно только на этом телефоне под именем ребёнка. У детей с одинаковым названием профиля один цвет, и при создании они получают один и тот же код приглашения.
+Geht es um {0}?	Речь о ребёнке: {0}?
+Hat dir jemand ein Profil freigegeben? Öffne die Datei hier. Die App legt dafür ein neues Kind an, deine bisherigen Einträge bleiben getrennt.	С тобой поделились профилем? Открой файл здесь. Приложение добавит нового ребёнка, а твои прежние записи останутся отдельно.
+Ihr habt mehrere Einladungscodes, und jeder davon öffnet die ganze Sicherung. Mit einem Passwort kannst nur du sie öffnen.	У вас несколько кодов приглашения, и каждый открывает всю резервную копию. С паролем её сможешь открыть только ты.
+Ja, {0}	Да, {0}
+Jedes Kind kann sein eigenes gemeinsames Profil haben, mit eigenen Personen. Wer bei einem Kind mitmacht, sieht die anderen Kinder nicht. Das hilft zum Beispiel in Patchwork-Familien.	У каждого ребёнка может быть свой общий профиль со своими людьми. Кто присоединился к одному ребёнку, не видит остальных. Это удобно, например, в смешанных семьях.
+Nur auf diesem Handy	Только на этом телефоне
+Profilname	Название профиля
+Weiteres gemeinsames Profil öffnen	Открыть ещё один общий профиль
+Zum Beispiel: Bei Papa	Например: У папы
+wach seit {0}	не спит с {0}
+Kinder und Profile	Дети и профили
+Verwalten	Управлять
+Gemeinsam nutzen	Поделиться
+Wechseln, Profile verwalten, hinzufügen oder entfernen	Переключить, управлять профилями, добавить или убрать
+1. Öffne Google Drive und suche „{0}“.\n2. Tippe auf Teilen, gib die Adresse der anderen Person ein und wähle „Mitbearbeiter“.\n3. Auf dem anderen Handy Zwergentakt installieren, dann Mehr, Kinder, Einladung annehmen. Die Datei liegt in Drive unter „Für mich freigegeben“.\n\nTeile die Datei nur mit einzelnen Personen und nicht über einen offenen Link.	1. Открой Google Диск и найди «{0}».\n2. Нажми «Поделиться», введи адрес другого человека и выбери «Редактор».\n3. На другом телефоне установи Zwergentakt, затем «Ещё», «Дети», «Принять приглашение». Файл лежит на Диске в разделе «Доступные мне».\n\nДелись файлом только с отдельными людьми, а не по открытой ссылке.
+1. Öffne die Datei, die für dich freigegeben wurde. In Google Drive liegt sie unter „Für mich freigegeben“.\n2. Scanne den Einladungscode vom anderen Handy oder tippe ihn ein.\n\nDeine bisherigen Einträge bleiben erhalten.	1. Открой файл, которым с тобой поделились. На Google Диске он в разделе «Доступные мне».\n2. Отсканируй код приглашения с другого телефона или введи его.\n\nТвои прежние записи останутся.
+Alle Kinder und Einstellungen	Все дети и настройки
+Alle anderen Kinder auf diesem Handy bleiben, wie sie sind.	Все остальные дети на этом телефоне останутся без изменений.
+Auf diesem Handy gibt es schon {0}. Bei demselben Kind werden die Einträge zusammengeführt. Das lässt sich nicht rückgängig machen.	На этом телефоне уже есть {0}. Если это тот же ребёнок, записи будут объединены. Это нельзя отменить.
+Auf einem anderen Handy läuft noch eine ältere Version. Es gleicht erst wieder ab, wenn Zwergentakt dort mindestens Version 3.15 hat. Einträge gehen dabei nicht verloren.	На другом телефоне ещё старая версия. Он снова синхронизируется, когда у Zwergentakt там будет версия не ниже 3.15. Записи не потеряются.
+Bei geteilten Kindern gleichen sich die Einträge danach mit den anderen Handys ab.	У общих детей записи затем синхронизируются с другими телефонами.
+Bei mehreren Kindern bekommt jedes seine eigene Mitteilung, solange ihr den Schlaf eintragt. Wischst du sie weg, kommt sie beim nächsten Eintrag oder beim Öffnen der App wieder.	Если детей несколько, у каждого своё уведомление, пока вы записываете сон. Если его смахнуть, оно вернётся со следующей записью или при открытии приложения.
+Das geht mit Uhren, die Mitteilungen vom Handy mit Tasten anzeigen, zum Beispiel mit Wear OS. Erlaube in der App deiner Uhr Mitteilungen von Zwergentakt. Auf der Uhr selbst musst du nichts installieren, das Handy muss aber verbunden sein.	Это работает с часами, которые показывают уведомления телефона с кнопками, например с Wear OS. Разреши уведомления Zwergentakt в приложении часов. На часы ничего устанавливать не нужно, но телефон должен быть подключён.
+Datei öffnen	Открыть файл
+Dein Name	Твоё имя
+Den Einladungscode zeigt das andere Handy unter Mehr, Kinder, Einladen.	Другой телефон показывает код приглашения в разделе «Ещё», «Дети», «Пригласить».
+Die Datei ist noch leer. Öffne die App zuerst auf dem anderen Handy und warte kurz.	Файл ещё пуст. Сначала открой приложение на другом телефоне и немного подожди.
+Die Einträge von {0} auf diesem Handy werden durch die Sicherung ersetzt.	Записи на этом телефоне ({0}) будут заменены резервной копией.
+Diese Datei wird schon benutzt.	Этот файл уже используется.
+Diese Sicherung ist nur für dich. Lege sie nicht in einen Ordner, den andere sehen.	Эта резервная копия только для тебя. Не клади её в папку, которую видят другие.
+Dieses gemeinsame Profil ist hier schon eingerichtet.	Этот общий профиль здесь уже настроен.
+Du siehst vorher, was ersetzt wird und was dazukommt	Сначала видно, что будет заменено, а что добавлено
+Eine Mitteilung zeigt, ob dein Kind schläft oder wach ist. Auf der Uhr tippst du darin auf „Eingeschlafen“ oder „Aufgewacht“. „Vor 10 Min“ hilft, wenn du später daran denkst.	Уведомление показывает, спит ли ребёнок. На часах нажми в нём «Уснул» или «Проснулся». «10 мин назад» поможет, если вспомнишь позже.
+Einladen: {0}	Пригласить: {0}
+Einladung annehmen	Принять приглашение
+Einschalten	Включить
+Erst alle Handys aktualisieren	Сначала обнови все телефоны
+Gemeinsam mit {0}	Вместе: {0}
+Gleich mit teilen:	Поделиться также:
+Hat jemand ein Kind mit dir geteilt? Dann nimm hier die Einladung an.	С тобой поделились ребёнком? Прими приглашение здесь.
+Hinzufügen, teilen, einladen oder eine Einladung annehmen	Добавить, поделиться, пригласить или принять приглашение
+Ist {0} dasselbe Kind?	{0} — это тот же ребёнок?
+Ja, zusammenführen	Да, объединить
+Kind	Ребёнок
+Kurzer Name für dieses Profil, nur auf diesem Handy	Короткое название этого профиля, только на этом телефоне
+Mit denselben Personen wie bei:	С теми же людьми, что и:
+Nein, anderes Kind	Нет, другой ребёнок
+Neu geteilt: {0}. Hinzufügen	Новое: {0}. Добавить
+Noch niemand dabei. Tippe auf „Einladen“.	Пока никто не присоединился. Нажми «Пригласить».
+Nur {0}	Только {0}
+Oder mit anderen Personen:	Или с другими людьми:
+Oder nur ein Kind, zum Beispiel zum Weitergeben:	Или только один ребёнок, например чтобы передать:
+Ohne eigenes Passwort öffnet sie jeder eurer Einladungscodes.	Без своего пароля её откроет любой из ваших кодов приглашения.
+Smartwatch	Смарт-часы
+So geht es: Du legst eine Datei in Google Drive an und lädst die andere Person ein. Danach gleichen sich eure Handys von selbst ab.	Как это работает: ты создаёшь файл на Google Диске и приглашаешь другого человека. Дальше ваши телефоны синхронизируются сами.
+Teile ein Kind mit den Personen, die sich darum kümmern. Alle sehen dieselben Einträge, andere Kinder bleiben für sie unsichtbar.	Поделись ребёнком с людьми, которые о нём заботятся. Все видят одни и те же записи, остальные дети для них невидимы.
+Trotzdem teilen	Всё равно поделиться
+Vor 10 Min	10 мин назад
+Was möchtest du sichern?	Что ты хочешь сохранить?
+kommt dazu	будет добавлен
+wird ersetzt	будет заменён
+{0} erscheint bald auch bei: {1}	{0} скоро появится также у: {1}
+{0} kommt auf dieses Handy.	Будет добавлено на этот телефон: {0}.
+{0} teilen	Поделиться: {0}
+{0} wird jetzt mit geteilt.	Теперь общий доступ есть и к: {0}.
+Eingeschlafen und Aufgewacht auf der Uhr antippen	Нажимать Уснул и Проснулся на часах
+Alle Kinder oder nur eines, auch auf Google Drive möglich	Все дети или только один, также на Google Диск
+Müll rausbringen	Вынести мусор
+Spülmaschine ausräumen	Разобрать посудомойку
+Wäsche	Стирка
+Kochen	Готовка
+Staubsaugen	Пропылесосить
+Kind hinbringen	Отвести ребёнка
+Kind abholen	Забрать ребёнка
+Unsere Regeln	Наши правила
+Was du hier schreibst, sehen alle in eurem gemeinsamen Profil.\n\nNicht erlaubt sind Beleidigungen, Drohungen, Hass, Gewalt, sexuelle Inhalte und private Angaben über andere.\n\nStört dich ein Beitrag, tippe auf die drei Punkte und dann auf „Melden“. Er ist dann ausgeblendet, bis Eltern entscheiden. Eltern können Beiträge löschen und Handys aus dem gemeinsamen Profil entfernen.\n\nDie Beiträge liegen nur auf euren Handys und in eurer gemeinsamen Datei. Der Entwickler der App kann sie nicht sehen.	То, что ты здесь пишешь, видят все в вашем общем профиле.\n\nЗапрещены оскорбления, угрозы, ненависть, насилие, сексуальное содержание и личные данные о других.\n\nЕсли запись тебе мешает, нажми на три точки, а затем «Пожаловаться». Она будет скрыта, пока родители не решат. Родители могут удалять записи и телефоны из общего профиля.\n\nЗаписи хранятся только на ваших телефонах и в вашем общем файле. Разработчик приложения их не видит.
+Einverstanden	Согласен
+Beitrag melden?	Пожаловаться на запись?
+Er wird ausgeblendet, bis Eltern entscheiden, ob er bleibt.	Она будет скрыта, пока родители не решат, оставить ли её.
+Melden	Пожаловаться
+Ein Beitrag wurde gemeldet. Eltern schauen ihn sich an.	Есть жалоба на запись. Родители её посмотрят.
+Gemeldet	Есть жалоба
+Gemeldet von {0}	Жалоба от: {0}
+Geschrieben von {0}	Автор: {0}
+Entscheiden	Решить
+Gemeldeter Beitrag	Запись с жалобой
+Behalten	Оставить
+Familienpinnwand	Семейная доска
+Kurze Nachrichten für alle, die sich diese Kinder teilen.	Короткие сообщения для всех, кто вместе ведёт этих детей.
+Kurze Notizen für die Familie. Teilst du ein Kind, sehen sie auch die anderen.	Короткие заметки для семьи. Если поделиться ребёнком, их увидят и другие.
+Nachricht anpinnen	Прикрепить сообщение
+Noch nichts angepinnt.	Пока ничего не прикреплено.
+Nicht mehr oben	Больше не вверху
+Oben anheften	Закрепить вверху
+Nachricht	Сообщение
+Zum Beispiel: Oma kommt am Samstag	Например: бабушка приедет в субботу
+Wie lange soll sie hängen?	Сколько оно должно висеть?
+Bleibt	Остаётся
+Bis morgen	До завтра
+Aufgabenverteilung	Распределение дел
+Wer macht was? Mehrere Personen wechseln sich ab: Nach dem Abhaken ist die nächste dran.	Кто что делает? Несколько человек чередуются: после отметки очередь следующего.
+Am Tag selbst erinnert die App um {0} Uhr das Handy der Person, die dran ist. Dafür muss dort derselbe Name eingetragen sein.	В нужный день в {0}:00 приложение напомнит на телефоне того, чья очередь. Там должно быть указано то же имя.
+Deinen Namen eintragen	Указать своё имя
+Wer Zeit hat	У кого есть время
+Diesmal tauschen	В этот раз поменяться
+Wer? Mehrere wechseln sich ab, ohne Auswahl macht es, wer Zeit hat.	Кто? Несколько человек чередуются, без выбора делает тот, у кого есть время.
+Weitere Person	Другой человек
+Abstimmungen	Голосования
+Was essen wir, wohin geht der Ausflug? Jede Person hat eine Stimme und kann sie bis zum Ende ändern.	Что едим, куда едем? У каждого один голос, его можно менять до конца.
+Neue Abstimmung	Новое голосование
+Gerade läuft keine Abstimmung.	Сейчас нет голосований.
+Beendet	Завершённые
+Alle anzeigen	Показать все
+Wer stimmt ab?	Кто голосует?
+Es stimmt ab: {0}	Голосует: {0}
+Auswählen	Выбрать
+Wechseln	Сменить
+Läuft bis {0}	Идёт до {0}
+Läuft, bis jemand sie beendet	Идёт, пока кто-нибудь не завершит
+Niemand hat abgestimmt.	Никто не голосовал.
+Gleichstand	Ничья
+Gewonnen hat: {0}	Побеждает: {0}
+Jetzt beenden	Завершить сейчас
+Wieder öffnen	Открыть снова
+Abstimmung	Голосование
+Frage, zum Beispiel: Was essen wir am Sonntag?	Вопрос, например: что едим в воскресенье?
+Je Zeile eine Möglichkeit	Один вариант в строке
+Ja oder Nein	Да или нет
+Wie lange?	Как долго?
+3 Tage	3 дня
+Es braucht eine Frage und mindestens zwei Möglichkeiten.	Нужны вопрос и как минимум два варианта.
+Rollen	Роли
+Lege fest, wer in eurem gemeinsamen Profil was ändern darf. Eltern sind die Verwalter.	Определи, кто что может менять в вашем общем профиле. Администраторы здесь родители.
+Rollen gibt es, sobald du ein Kind mit anderen Personen teilst.	Роли появятся, как только ты поделишься ребёнком с другими людьми.
+Tippe, um die Rolle zu ändern	Нажми, чтобы изменить роль
+Noch niemand dabei. Beim Einladen wählst du die Rolle gleich mit aus.	Пока никого нет. Роль выбираешь сразу при приглашении.
+Mindestens ein Handy hat noch eine ältere Version. Rollen wirken dort erst ab Version 4.0.	Как минимум на одном телефоне ещё старая версия. Роли там действуют только с версии 4.0.
+Was die Rollen bedeuten	Что означают роли
+Die Rollen verhindern versehentliche Änderungen in der App, sie sind keine Verschlüsselung. Wer den Einladungscode hat, könnte die Datei auch anders öffnen. Soll jemand sicher nichts ändern können, gib die Datei in Google Drive nur als „Betrachter“ frei.	Роли предотвращают случайные изменения в приложении, это не шифрование. Тот, у кого есть код приглашения, мог бы открыть файл и иначе. Если кто-то точно не должен ничего менять, поделись файлом на Google Диске только как «Читатель».
+Rolle für {0}	Роль: {0}
+Wen lädst du ein?	Кого приглашаешь?
+morgen	завтра
+in {0} Tagen	через {0} дн.
+Speiseplan	Меню на неделю
+Was es in Kita oder Schule zu essen gibt. Das Gericht von heute steht auch auf der Seite Heute.	Что едят в детском саду или школе. Сегодняшнее блюдо есть и на странице «Сегодня».
+Von letzter Woche übernehmen	Взять с прошлой недели
+Ein Foto vom Speiseplan kannst du unter Kita bei „Fotos und Dokumente“ ablegen.	Фото меню можно сохранить в разделе «Детский сад», в «Фото и документы».
+Eine Woche zurück	На неделю назад
+Eine Woche weiter	На неделю вперёд
+Gericht, zum Beispiel Nudeln mit Tomatensoße	Блюдо, например макароны с томатным соусом
+Notiz (optional), zum Beispiel ohne Nüsse	Заметка (необязательно), например без орехов
+Schulferien	Школьные каникулы
+Für jedes Kind eigene, falls es in einem anderen Bundesland zur Schule geht. In den Ferien erinnert der Stundenplan nicht ans Packen.	Для каждого ребёнка отдельно, если он ходит в школу в другой земле. В каникулы расписание не напоминает собирать вещи.
+Bundesland wählen	Выбрать землю
+Bundesland: {0}	Земля: {0}
+noch {0} Tage	ещё {0} дн.
+Noch keine Ferien eingetragen.	Каникулы ещё не указаны.
+Eigenen freien Tag eintragen	Добавить свой свободный день
+Bewegliche Ferientage legt jede Schule selbst fest, trage sie hier ein. Auf den Nordseeinseln und Halligen in Schleswig-Holstein gelten teils andere Termine.	Подвижные свободные дни каждая школа назначает сама, впиши их здесь. На островах Северного моря и Халлигах в Шлезвиг-Гольштейне часть дат другая.
+Quelle: Kultusministerkonferenz, Stand {0}, bis Sommer {1}. Ohne Gewähr, im Zweifel gilt die Auskunft der Schule. Zwergentakt gehört zu keiner Behörde.	Источник: Kultusministerkonferenz (министры образования Германии), по состоянию на {0}, до лета {1}. Без гарантии, при сомнении верна информация школы. Zwergentakt не относится ни к какому ведомству.
+Quelle öffnen	Открыть источник
+Keines	Никакая
+Wo geht {0} zur Schule?	Где {0} ходит в школу?
+Zum Beispiel beweglicher Ferientag	Например подвижный свободный день
+Wie viele Tage ab {0}?	Сколько дней с {0}?
+Freier Tag	Свободный день
+Klassenarbeiten und Prüfungen	Контрольные и экзамены
+Trage ein, was gelernt werden soll. Die App verteilt die Themen auf die Tage davor. Was liegen bleibt, rückt weiter.	Впиши, что нужно выучить. Приложение распределит темы по дням до этого. Что останется, переходит дальше.
+Neue Arbeit oder Prüfung	Новая контрольная или экзамен
+Schon vorbei, trage das Ergebnis ein.	Уже прошло, впиши результат.
+{0} von {1} Themen gelernt	Выучено тем: {0} из {1}
+Geschrieben, Ergebnis eintragen	Написано, указать результат
+Note oder Punkte (optional)	Оценка или баллы (необязательно)
+Diese Note verstehe ich nicht. Möglich sind zum Beispiel 2, 2,5, 2- oder Punkte bis 15.	Я не понимаю эту оценку. Возможны, например, 2, 2,5, 2- или баллы до 15.
+Wieder offen	Снова открыто
+Fach, zum Beispiel Mathe	Предмет, например математика
+Lernthemen, je Zeile eines (optional)	Темы для изучения, по одной в строке (необязательно)
+Am {0}	Дата: {0}
+Erinnert wird drei Tage und einen Tag vorher um {0} Uhr, ans Lernen an jedem Tag mit einem Thema um {1} Uhr.	Напоминание за три дня и за день в {0}:00, об учёбе в {1}:00 каждый день, когда есть тема.
+Arbeit oder Prüfung	Контрольная или экзамен
+Hallo {0}!	Привет, {0}!
+Dieses Handy hat im gemeinsamen Profil die Rolle „Kind“. Diese Ansicht gibt es nur in der vollständigen Fassung. Eltern können die Rolle auf ihrem Handy ändern.	У этого телефона в общем профиле роль «Ребёнок». Этот вид есть только в полной версии. Родители могут изменить роль на своём телефоне.
+Meine Aufgaben	Мои задания
+Heute zu tun	Сделать сегодня
+{0} offen	Открыто: {0}
+Meine Sterne	Мои звёздочки
+Hausaufgaben	Домашние задания
+Eltern legen auf ihrem Handy fest, wer was sehen und ändern darf.	Родители решают на своём телефоне, кто что может видеть и менять.
+Großeltern und Betreuung	Бабушки, дедушки и няни
+Nur ansehen	Только просмотр
+Dürfen alles und vergeben die Rollen	Могут всё и назначают роли
+Tragen ein, was im Alltag passiert. Angaben zum Kind, Termine, Notfallkarte und Taschengeld ändern nur Eltern	Записывают, что происходит каждый день. Данные ребёнка, приёмы, карточку экстренной помощи и карманные деньги меняют только родители
+Sieht nur eine einfache Ansicht mit eigenen Aufgaben, Schule, Pinnwand und Abstimmungen	Видит только простой вид со своими заданиями, школой, доской и голосованиями
+Sieht alles, ändert aber nichts	Видит всё, но ничего не меняет
+Klassenarbeit	Контрольная работа
+Test	Тест
+Referat	Доклад
+Mündliche Prüfung	Устный экзамен
+Abschlussprüfung	Выпускной экзамен
+Herbstferien	Осенние каникулы
+Weihnachtsferien	Рождественские каникулы
+Winterferien	Зимние каникулы
+Osterferien	Пасхальные каникулы
+Himmelfahrt und Pfingsten	Вознесение и Троица
+Sommerferien	Летние каникулы
+Unterrichtsfreier Tag	День без уроков
+Frühjahrsferien	Весенние каникулы
+Deine Rolle: {0}	Твоя роль: {0}
+Du bist heute dran	Сегодня твоя очередь
+Morgen ist wieder Schule	Завтра снова в школу
+Die Ferien sind vorbei	Каникулы закончились
+Heute lernen: {0}	Учить сегодня: {0}
+Das können in eurem gemeinsamen Profil nur Eltern ändern.	В вашем общем профиле это могут менять только родители.
+Mit Lernplan, Countdown und Noten	С планом учёбы, обратным отсчётом и оценками
+Ferien eures Bundeslandes, für jedes Kind eigene	Каникулы вашей земли, для каждого ребёнка отдельно
+Was es in Kita oder Schule zu essen gibt	Что едят в детском саду или школе
+Kurze Nachrichten für die ganze Familie	Короткие сообщения для всей семьи
+Wer macht was, auf Wunsch immer abwechselnd	Кто что делает, при желании по очереди
+Gemeinsam entscheiden, zum Beispiel über den Ausflug	Решать вместе, например о поездке
+Eltern, Großeltern oder Kind: Wer darf was ändern?	Родители, бабушки, дедушки или ребёнок: кто что может менять?
+Schulferien (Kultusministerkonferenz)	Школьные каникулы (Kultusministerkonferenz)
+Du bist dran	Твоя очередь
+Heute lernen	Учить сегодня
+Heute gibt es	Сегодня на обед
+{0}: {1}	{0}: {1}
+Alle	Все
+Alle Kinder	Все дети
+Alle Kinder zusammen. Tippe auf einen Eintrag, um ihn beim Kind zu öffnen und zu ändern.	Все дети вместе. Нажми на запись, чтобы открыть и изменить её у ребёнка.
+Auf dieser Liste steht nichts mehr.	В этом списке больше ничего нет.
+Ausgeblendet. Zurück geht es hier oder in den Einstellungen.	Скрыто. Вернуть можно здесь или в настройках.
+Betrag in Euro (optional)	Сумма в евро (необязательно)
+Bis wann zu erledigen	Сделать к сроку
+Eine Liste je Geschäft, für alle, die sich die Kinder teilen. Im Laden antippen, was im Wagen liegt.	Один список на магазин, для всех, кто вместе ведёт детей. В магазине нажми на то, что уже в тележке.
+Einkaufslisten	Списки покупок
+Elternabend	Родительское собрание
+Elternabend eintragen	Добавить собрание
+Elternabende und Fristen	Собрания и сроки
+Elternabende und Gespräche	Родительские собрания и беседы
+Elternabende, Zettel, Geld und Anmeldungen im Blick	Собрания, бумаги, деньги и записи под контролем
+Erinnert wird einen Tag vorher um {0} Uhr, an Fristen auch drei Tage vorher und an Elternabende noch einmal zwei Stunden vorher. Zettel kannst du unter Kita bei „Fotos und Dokumente“ ablegen.	Напоминание за день в {0}:00, о сроках ещё за три дня, а о собраниях ещё раз за два часа. Бумаги можно сохранить в разделе «Детский сад», в «Фото и документы».
+Fragen und Notizen (optional)	Вопросы и заметки (необязательно)
+Frist	Срок
+Frist eintragen	Добавить срок
+Gekauft	Куплено
+Gekauftes entfernen	Убрать купленное
+Gemeinsam einkaufen, je Geschäft eine Liste	Покупать вместе, один список на магазин
+Gemeinsam frei	Общие свободные дни
+Gerade steht nichts an.	Сейчас ничего не запланировано.
+Je Zeile etwas, zum Beispiel 2 Milch	По одному в строке, например 2 молока
+Keine gemeinsamen freien Tage.	Общих свободных дней нет.
+Keine kommenden Termine.	Ближайших приёмов нет.
+Morgen ist der letzte Tag	Завтра последний день
+Nach Alter: Ab 6 Jahren fehlt der Schlaf, wenn zwei Wochen lang keiner eingetragen wurde. Gilt nur für dieses Kind und nur auf diesem Handy, Einträge bleiben erhalten.	По возрасту: с 6 лет сон скрыт, если его не записывали две недели. Действует только для этого ребёнка и на этом телефоне, записи сохраняются.
+Name der Liste, zum Beispiel Wochenmarkt	Название списка, например рынок
+Neue Liste	Новый список
+Nichts eingetragen.	Ничего не указано.
+Noch keine Wünsche.	Желаний пока нет.
+Noch zu bezahlen: {0}	Ещё оплатить: {0}
+Noch {0} Tage Zeit	Осталось дней: {0}
+Schlaf bei {0} ausblenden	Скрыть сон: {0}
+Schlaf bei {0} einblenden	Показать сон: {0}
+Schlaf bei {0} festhalten	Записывать сон: {0}
+Vergangene Elternabende	Прошедшие собрания
+Was Kita oder Schule von euch Eltern braucht. Eintragen und ändern können es nur Eltern.	Что детскому саду или школе нужно от родителей. Добавлять и менять это могут только родители.
+Was? Zum Beispiel Elternabend	Что? Например родительское собрание
+Wer geht hin? (optional)	Кто идёт? (необязательно)
+Wer kümmert sich? (optional)	Кто этим займётся? (необязательно)
+Wird laut Inventar knapp	По инвентарю заканчивается
+Wo? (optional)	Где? (необязательно)
+Zum Beispiel Zettel für den Ausflug	Например разрешение на экскурсию
+Supermarkt	Супермаркет
+Drogerie	Магазин бытовой химии
+Baumarkt	Строительный магазин
+Milch	Молоко
+Brot	Хлеб
+Eier	Яйца
+Obst	Фрукты
+Gemüse	Овощи
+Feuchttücher	Влажные салфетки
+Waschmittel	Стиральный порошок
+Unterschreiben	Подписать
+Bezahlen	Оплатить
+Anmelden	Записаться
+Besorgen	Достать
+Elterngespräch	Беседа с родителями
+Elternbeirat	Родительский комитет
+Schulfest	Школьный праздник
+Nicht zeigen	Не показывать
+Abhaken	Отмечать
+Schlaf, Tagebuch und Vorrat	Сон, дневник и запасы
+Kita und Schule	Детский сад и школа
+Aufgaben und To-dos	Задания и дела
+Pinnwand und Abstimmungen	Доска и голосования
+Hobbys, Album und Wünsche	Хобби, альбом и желания
+Taschengeld und Medienzeit	Карманные деньги и экранное время
+Alle Seiten	Все страницы
+Nur Kacheln	Только плитки
+Aussehen	Вид
+Einfache Ansicht mit Kacheln	Простой вид с плитками
+Eigene Rolle	Своя роль
+Eigene Rollen	Свои роли
+Eigene Rolle anlegen	Создать свою роль
+Name der Rolle, zum Beispiel Babysitter	Название роли, например няня
+Bitte gib der Rolle einen Namen.	Дай роли название.
+Passt keine der Rollen unten? Lege selbst eine an und bestimme je Bereich, was sie sieht und ändern darf.	Ни одна из ролей ниже не подходит? Создай свою и определи для каждого раздела, что она видит и может менять.
+Angaben zum Kind, Elternabende und Rollen ändern immer nur Eltern.	Данные ребёнка, родительские собрания и роли всегда меняют только родители.
+Nicht gezeigte Bereiche sind nur ausgeblendet, ihre Einträge liegen trotzdem auf dem Handy.	Скрытые разделы просто не показываются, их записи всё равно хранятся на телефоне.
+Handys mit dieser Rolle können danach nur noch ansehen, bis du ihnen eine andere gibst.	Телефоны с этой ролью смогут только просматривать, пока ты не дашь им другую.

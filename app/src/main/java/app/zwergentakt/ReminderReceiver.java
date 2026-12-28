@@ -83,7 +83,7 @@ public class ReminderReceiver extends BroadcastReceiver {
         if (Reminders.FIRE.equals(action)) {
             Reminders.fire(c, store);
             // Auch der Beginn und das Ende des Arbeitsmodus kommen hier an.
-            for (int id : Children.ids(c)) SleepNote.update(c, new Store(c, id));
+            SleepNote.all(c);
             return;
         }
         if (Intent.ACTION_BOOT_COMPLETED.equals(action)) {

@@ -2477,3 +2477,316 @@ Text (optional)	Text (nepovinný)
 Text abfragen	Zeptat se na text
 Text, der jedes Mal dabeisteht (optional)	Text, který se přidá pokaždé (nepovinný)
 Kachel ändern	Upravit dlaždici
+Anderes Kind	Jiné dítě
+Die Einträge aus der Datei werden mit denen von {0} zusammengeführt. Gehört die Datei zu einem anderen Kind, legt die App dafür einen eigenen Bereich an.	Záznamy ze souboru se sloučí se záznamy: {0}. Pokud soubor patří jinému dítěti, vytvoří pro něj aplikace vlastní místo.
+Diese Datei ist schon mit {0} verbunden.	Tento soubor už je propojen s profilem: {0}.
+Eine Sicherung enthält alle Kinder. Lege sie deshalb nicht in einen Ordner, den andere sehen.	Záloha obsahuje všechny děti. Neukládej ji proto do složky, kterou vidí ostatní.
+Er steht nur auf diesem Handy unter dem Namen des Kindes. Kinder mit demselben Profilnamen haben dieselbe Farbe und bekommen beim Anlegen denselben Einladungscode.	Je vidět jen v tomto telefonu pod jménem dítěte. Děti se stejným názvem profilu mají stejnou barvu a při vytvoření dostanou stejný kód pozvánky.
+Geht es um {0}?	Jde o: {0}?
+Hat dir jemand ein Profil freigegeben? Öffne die Datei hier. Die App legt dafür ein neues Kind an, deine bisherigen Einträge bleiben getrennt.	Sdílel s tebou někdo profil? Otevři soubor tady. Aplikace pro něj přidá nové dítě a tvoje dosavadní záznamy zůstanou oddělené.
+Ihr habt mehrere Einladungscodes, und jeder davon öffnet die ganze Sicherung. Mit einem Passwort kannst nur du sie öffnen.	Máte několik kódů pozvánky a každý z nich otevře celou zálohu. S heslem ji otevřeš jen ty.
+Ja, {0}	Ano, {0}
+Jedes Kind kann sein eigenes gemeinsames Profil haben, mit eigenen Personen. Wer bei einem Kind mitmacht, sieht die anderen Kinder nicht. Das hilft zum Beispiel in Patchwork-Familien.	Každé dítě může mít vlastní společný profil s vlastními lidmi. Kdo se připojí k jednomu dítěti, ostatní nevidí. Hodí se to například v sešívaných rodinách.
+Nur auf diesem Handy	Jen v tomto telefonu
+Profilname	Název profilu
+Weiteres gemeinsames Profil öffnen	Otevřít další společný profil
+Zum Beispiel: Bei Papa	Například: U táty
+wach seit {0}	vzhůru od {0}
+Kinder und Profile	Děti a profily
+Verwalten	Spravovat
+Gemeinsam nutzen	Sdílet
+Wechseln, Profile verwalten, hinzufügen oder entfernen	Přepnout, spravovat profily, přidat nebo odebrat
+1. Öffne Google Drive und suche „{0}“.\n2. Tippe auf Teilen, gib die Adresse der anderen Person ein und wähle „Mitbearbeiter“.\n3. Auf dem anderen Handy Zwergentakt installieren, dann Mehr, Kinder, Einladung annehmen. Die Datei liegt in Drive unter „Für mich freigegeben“.\n\nTeile die Datei nur mit einzelnen Personen und nicht über einen offenen Link.	1. Otevři Disk Google a vyhledej „{0}“.\n2. Klepni na Sdílet, zadej adresu druhé osoby a vyber „Editor“.\n3. Na druhém telefonu nainstaluj Zwergentakt, pak Více, Děti, Přijmout pozvánku. Na Disku je soubor v části „Sdíleno se mnou“.\n\nSdílej soubor jen s konkrétními lidmi, ne přes otevřený odkaz.
+1. Öffne die Datei, die für dich freigegeben wurde. In Google Drive liegt sie unter „Für mich freigegeben“.\n2. Scanne den Einladungscode vom anderen Handy oder tippe ihn ein.\n\nDeine bisherigen Einträge bleiben erhalten.	1. Otevři soubor, který s tebou někdo sdílí. Na Disku Google je v části „Sdíleno se mnou“.\n2. Naskenuj kód pozvánky z druhého telefonu nebo ho napiš.\n\nTvoje dosavadní záznamy zůstanou.
+Alle Kinder und Einstellungen	Všechny děti a nastavení
+Alle anderen Kinder auf diesem Handy bleiben, wie sie sind.	Všechny ostatní děti v tomto telefonu zůstanou beze změny.
+Auf diesem Handy gibt es schon {0}. Bei demselben Kind werden die Einträge zusammengeführt. Das lässt sich nicht rückgängig machen.	V tomto telefonu už je {0}. Pokud jde o stejné dítě, záznamy se sloučí. Nelze to vrátit zpět.
+Auf einem anderen Handy läuft noch eine ältere Version. Es gleicht erst wieder ab, wenn Zwergentakt dort mindestens Version 3.15 hat. Einträge gehen dabei nicht verloren.	Na jiném telefonu běží ještě starší verze. Znovu se synchronizuje, až tam bude mít Zwergentakt aspoň verzi 3.15. Žádné záznamy se neztratí.
+Bei geteilten Kindern gleichen sich die Einträge danach mit den anderen Handys ab.	U sdílených dětí se pak záznamy synchronizují s ostatními telefony.
+Bei mehreren Kindern bekommt jedes seine eigene Mitteilung, solange ihr den Schlaf eintragt. Wischst du sie weg, kommt sie beim nächsten Eintrag oder beim Öffnen der App wieder.	Při více dětech má každé své oznámení, dokud zapisujete spánek. Když ho odstraníš, vrátí se s dalším záznamem nebo po otevření aplikace.
+Das geht mit Uhren, die Mitteilungen vom Handy mit Tasten anzeigen, zum Beispiel mit Wear OS. Erlaube in der App deiner Uhr Mitteilungen von Zwergentakt. Auf der Uhr selbst musst du nichts installieren, das Handy muss aber verbunden sein.	Funguje to s hodinkami, které zobrazují oznámení z telefonu s tlačítky, například s Wear OS. V aplikaci hodinek povol oznámení od Zwergentakt. Na hodinky nemusíš nic instalovat, telefon ale musí být připojený.
+Datei öffnen	Otevřít soubor
+Dein Name	Tvoje jméno
+Den Einladungscode zeigt das andere Handy unter Mehr, Kinder, Einladen.	Druhý telefon ukazuje kód pozvánky v části Více, Děti, Pozvat.
+Die Datei ist noch leer. Öffne die App zuerst auf dem anderen Handy und warte kurz.	Soubor je zatím prázdný. Nejdřív otevři aplikaci na druhém telefonu a chvíli počkej.
+Die Einträge von {0} auf diesem Handy werden durch die Sicherung ersetzt.	Záznamy v tomto telefonu ({0}) se nahradí zálohou.
+Diese Datei wird schon benutzt.	Tento soubor se už používá.
+Diese Sicherung ist nur für dich. Lege sie nicht in einen Ordner, den andere sehen.	Tato záloha je jen pro tebe. Neukládej ji do složky, kterou vidí ostatní.
+Dieses gemeinsame Profil ist hier schon eingerichtet.	Tento společný profil je tu už nastavený.
+Du siehst vorher, was ersetzt wird und was dazukommt	Předem uvidíš, co se nahradí a co přibude
+Eine Mitteilung zeigt, ob dein Kind schläft oder wach ist. Auf der Uhr tippst du darin auf „Eingeschlafen“ oder „Aufgewacht“. „Vor 10 Min“ hilft, wenn du später daran denkst.	Oznámení ukazuje, jestli dítě spí, nebo je vzhůru. Na hodinkách v něm klepni na „Usnulo“ nebo „Vzbudilo se“. „Před 10 min“ pomůže, když si vzpomeneš později.
+Einladen: {0}	Pozvat: {0}
+Einladung annehmen	Přijmout pozvánku
+Einschalten	Zapnout
+Erst alle Handys aktualisieren	Nejdřív aktualizuj všechny telefony
+Gemeinsam mit {0}	Společně: {0}
+Gleich mit teilen:	Sdílet zároveň:
+Hat jemand ein Kind mit dir geteilt? Dann nimm hier die Einladung an.	Sdílí s tebou někdo dítě? Přijmi pozvánku tady.
+Hinzufügen, teilen, einladen oder eine Einladung annehmen	Přidat, sdílet, pozvat nebo přijmout pozvánku
+Ist {0} dasselbe Kind?	Je {0} stejné dítě?
+Ja, zusammenführen	Ano, sloučit
+Kind	Dítě
+Kurzer Name für dieses Profil, nur auf diesem Handy	Krátký název tohoto profilu, jen v tomto telefonu
+Mit denselben Personen wie bei:	Se stejnými lidmi jako:
+Nein, anderes Kind	Ne, jiné dítě
+Neu geteilt: {0}. Hinzufügen	Nově sdíleno: {0}. Přidat
+Noch niemand dabei. Tippe auf „Einladen“.	Zatím se nikdo nepřipojil. Klepni na „Pozvat“.
+Nur {0}	Jen {0}
+Oder mit anderen Personen:	Nebo s jinými lidmi:
+Oder nur ein Kind, zum Beispiel zum Weitergeben:	Nebo jen jedno dítě, například k předání:
+Ohne eigenes Passwort öffnet sie jeder eurer Einladungscodes.	Bez vlastního hesla ji otevře každý z vašich kódů pozvánky.
+Smartwatch	Chytré hodinky
+So geht es: Du legst eine Datei in Google Drive an und lädst die andere Person ein. Danach gleichen sich eure Handys von selbst ab.	Jak to funguje: vytvoříš soubor na Disku Google a pozveš druhou osobu. Potom se vaše telefony synchronizují samy.
+Teile ein Kind mit den Personen, die sich darum kümmern. Alle sehen dieselben Einträge, andere Kinder bleiben für sie unsichtbar.	Sdílej dítě s lidmi, kteří se o ně starají. Všichni vidí stejné záznamy, ostatní děti pro ně zůstanou neviditelné.
+Trotzdem teilen	Přesto sdílet
+Vor 10 Min	Před 10 min
+Was möchtest du sichern?	Co chceš zálohovat?
+kommt dazu	přibude
+wird ersetzt	nahradí se
+{0} erscheint bald auch bei: {1}	{0} se brzy objeví také u: {1}
+{0} kommt auf dieses Handy.	{0} přibude v tomto telefonu.
+{0} teilen	Sdílet: {0}
+{0} wird jetzt mit geteilt.	{0} se teď sdílí také.
+Eingeschlafen und Aufgewacht auf der Uhr antippen	Klepnout na Usnulo a Vzbudilo se na hodinkách
+Alle Kinder oder nur eines, auch auf Google Drive möglich	Všechny děti nebo jen jedno, i na Disk Google
+Müll rausbringen	Vynést odpadky
+Spülmaschine ausräumen	Vyklidit myčku
+Wäsche	Prádlo
+Kochen	Vaření
+Staubsaugen	Vysávání
+Kind hinbringen	Odvést dítě
+Kind abholen	Vyzvednout dítě
+Unsere Regeln	Naše pravidla
+Was du hier schreibst, sehen alle in eurem gemeinsamen Profil.\n\nNicht erlaubt sind Beleidigungen, Drohungen, Hass, Gewalt, sexuelle Inhalte und private Angaben über andere.\n\nStört dich ein Beitrag, tippe auf die drei Punkte und dann auf „Melden“. Er ist dann ausgeblendet, bis Eltern entscheiden. Eltern können Beiträge löschen und Handys aus dem gemeinsamen Profil entfernen.\n\nDie Beiträge liegen nur auf euren Handys und in eurer gemeinsamen Datei. Der Entwickler der App kann sie nicht sehen.	Co sem napíšeš, vidí všichni ve vašem společném profilu.\n\nNejsou dovoleny urážky, výhrůžky, nenávist, násilí, sexuální obsah a soukromé údaje o jiných.\n\nPokud ti nějaký příspěvek vadí, klepni na tři tečky a pak na „Nahlásit“. Bude skrytý, dokud rodiče nerozhodnou. Rodiče mohou příspěvky mazat a odebírat telefony ze společného profilu.\n\nPříspěvky jsou jen ve vašich telefonech a ve vašem společném souboru. Vývojář aplikace je nevidí.
+Einverstanden	Souhlasím
+Beitrag melden?	Nahlásit příspěvek?
+Er wird ausgeblendet, bis Eltern entscheiden, ob er bleibt.	Bude skrytý, dokud rodiče nerozhodnou, jestli zůstane.
+Melden	Nahlásit
+Ein Beitrag wurde gemeldet. Eltern schauen ihn sich an.	Byl nahlášen příspěvek. Rodiče se na něj podívají.
+Gemeldet	Nahlášeno
+Gemeldet von {0}	Nahlásil(a): {0}
+Geschrieben von {0}	Napsal(a): {0}
+Entscheiden	Rozhodnout
+Gemeldeter Beitrag	Nahlášený příspěvek
+Behalten	Ponechat
+Familienpinnwand	Rodinná nástěnka
+Kurze Nachrichten für alle, die sich diese Kinder teilen.	Krátké vzkazy pro všechny, kdo sdílejí tyto děti.
+Kurze Notizen für die Familie. Teilst du ein Kind, sehen sie auch die anderen.	Krátké poznámky pro rodinu. Když dítě sdílíš, uvidí je i ostatní.
+Nachricht anpinnen	Připnout vzkaz
+Noch nichts angepinnt.	Zatím nic připnutého.
+Nicht mehr oben	Už ne nahoře
+Oben anheften	Připnout nahoru
+Nachricht	Vzkaz
+Zum Beispiel: Oma kommt am Samstag	Například: v sobotu přijede babička
+Wie lange soll sie hängen?	Jak dlouho má viset?
+Bleibt	Zůstane
+Bis morgen	Do zítřka
+Aufgabenverteilung	Rozdělení úkolů
+Wer macht was? Mehrere Personen wechseln sich ab: Nach dem Abhaken ist die nächste dran.	Kdo co dělá? Více lidí se střídá: po odškrtnutí je na řadě další.
+Am Tag selbst erinnert die App um {0} Uhr das Handy der Person, die dran ist. Dafür muss dort derselbe Name eingetragen sein.	V daný den připomene aplikace v {0}:00 úkol v telefonu toho, kdo je na řadě. Musí tam být zadané stejné jméno.
+Deinen Namen eintragen	Zadat své jméno
+Wer Zeit hat	Kdo má čas
+Diesmal tauschen	Tentokrát vyměnit
+Wer? Mehrere wechseln sich ab, ohne Auswahl macht es, wer Zeit hat.	Kdo? Více lidí se střídá, bez výběru to udělá, kdo má čas.
+Weitere Person	Další osoba
+Abstimmungen	Hlasování
+Was essen wir, wohin geht der Ausflug? Jede Person hat eine Stimme und kann sie bis zum Ende ändern.	Co budeme jíst, kam na výlet? Každý má jeden hlas a může ho do konce změnit.
+Neue Abstimmung	Nové hlasování
+Gerade läuft keine Abstimmung.	Teď žádné hlasování neběží.
+Beendet	Ukončené
+Alle anzeigen	Zobrazit vše
+Wer stimmt ab?	Kdo hlasuje?
+Es stimmt ab: {0}	Hlasuje: {0}
+Auswählen	Vybrat
+Wechseln	Změnit
+Läuft bis {0}	Běží do {0}
+Läuft, bis jemand sie beendet	Běží, dokud ho někdo neukončí
+Niemand hat abgestimmt.	Nikdo nehlasoval.
+Gleichstand	Nerozhodně
+Gewonnen hat: {0}	Vyhrává: {0}
+Jetzt beenden	Ukončit teď
+Wieder öffnen	Znovu otevřít
+Abstimmung	Hlasování
+Frage, zum Beispiel: Was essen wir am Sonntag?	Otázka, například: co budeme jíst v neděli?
+Je Zeile eine Möglichkeit	Jedna možnost na řádek
+Ja oder Nein	Ano nebo ne
+Wie lange?	Jak dlouho?
+3 Tage	3 dny
+Es braucht eine Frage und mindestens zwei Möglichkeiten.	Je potřeba otázka a aspoň dvě možnosti.
+Rollen	Role
+Lege fest, wer in eurem gemeinsamen Profil was ändern darf. Eltern sind die Verwalter.	Urči, kdo smí ve vašem společném profilu co měnit. Rodiče jsou správci.
+Rollen gibt es, sobald du ein Kind mit anderen Personen teilst.	Role jsou k dispozici, jakmile dítě sdílíš s dalšími lidmi.
+Tippe, um die Rolle zu ändern	Klepnutím změníš roli
+Noch niemand dabei. Beim Einladen wählst du die Rolle gleich mit aus.	Zatím tu nikdo není. Roli vybereš rovnou při pozvání.
+Mindestens ein Handy hat noch eine ältere Version. Rollen wirken dort erst ab Version 4.0.	Aspoň jeden telefon má ještě starší verzi. Role tam fungují až od verze 4.0.
+Was die Rollen bedeuten	Co role znamenají
+Die Rollen verhindern versehentliche Änderungen in der App, sie sind keine Verschlüsselung. Wer den Einladungscode hat, könnte die Datei auch anders öffnen. Soll jemand sicher nichts ändern können, gib die Datei in Google Drive nur als „Betrachter“ frei.	Role brání nechtěným změnám v aplikaci, nejsou to šifrování. Kdo má kód pozvánky, mohl by soubor otevřít i jinak. Pokud někdo opravdu nemá nic měnit, sdílej soubor na Disku Google jen jako „Čtenář“.
+Rolle für {0}	Role: {0}
+Wen lädst du ein?	Koho zveš?
+morgen	zítra
+in {0} Tagen	za {0} dní
+Speiseplan	Jídelníček
+Was es in Kita oder Schule zu essen gibt. Das Gericht von heute steht auch auf der Seite Heute.	Co je k jídlu v jeslích, školce nebo škole. Dnešní jídlo je i na stránce Dnes.
+Von letzter Woche übernehmen	Převzít z minulého týdne
+Ein Foto vom Speiseplan kannst du unter Kita bei „Fotos und Dokumente“ ablegen.	Fotku jídelníčku si můžeš uložit v části Jesle pod „Fotky a dokumenty“.
+Eine Woche zurück	O týden zpět
+Eine Woche weiter	O týden dál
+Gericht, zum Beispiel Nudeln mit Tomatensoße	Jídlo, například těstoviny s rajskou omáčkou
+Notiz (optional), zum Beispiel ohne Nüsse	Poznámka (nepovinné), například bez ořechů
+Schulferien	Školní prázdniny
+Für jedes Kind eigene, falls es in einem anderen Bundesland zur Schule geht. In den Ferien erinnert der Stundenplan nicht ans Packen.	Pro každé dítě zvlášť, kdyby chodilo do školy v jiné spolkové zemi. O prázdninách rozvrh nepřipomíná balení.
+Bundesland wählen	Vybrat spolkovou zemi
+Bundesland: {0}	Spolková země: {0}
+noch {0} Tage	ještě {0} dní
+Noch keine Ferien eingetragen.	Zatím žádné prázdniny.
+Eigenen freien Tag eintragen	Přidat vlastní volný den
+Bewegliche Ferientage legt jede Schule selbst fest, trage sie hier ein. Auf den Nordseeinseln und Halligen in Schleswig-Holstein gelten teils andere Termine.	Pohyblivé volné dny si určuje každá škola sama, zapiš je sem. Na ostrovech v Severním moři a Halligách ve Šlesvicku-Holštýnsku platí zčásti jiné termíny.
+Quelle: Kultusministerkonferenz, Stand {0}, bis Sommer {1}. Ohne Gewähr, im Zweifel gilt die Auskunft der Schule. Zwergentakt gehört zu keiner Behörde.	Zdroj: Kultusministerkonferenz (němečtí ministři školství), stav k {0}, do léta {1}. Bez záruky, v případě pochybností platí informace školy. Zwergentakt nepatří žádnému úřadu.
+Quelle öffnen	Otevřít zdroj
+Keines	Žádná
+Wo geht {0} zur Schule?	Kam chodí {0} do školy?
+Zum Beispiel beweglicher Ferientag	Například pohyblivý volný den
+Wie viele Tage ab {0}?	Kolik dní od {0}?
+Freier Tag	Volný den
+Klassenarbeiten und Prüfungen	Písemky a zkoušky
+Trage ein, was gelernt werden soll. Die App verteilt die Themen auf die Tage davor. Was liegen bleibt, rückt weiter.	Zapiš, co je potřeba se naučit. Aplikace rozdělí témata na dny předtím. Co zbude, posune se dál.
+Neue Arbeit oder Prüfung	Nová písemka nebo zkouška
+Schon vorbei, trage das Ergebnis ein.	Už proběhlo, zapiš výsledek.
+{0} von {1} Themen gelernt	Naučená témata: {0} z {1}
+Geschrieben, Ergebnis eintragen	Napsáno, zapsat výsledek
+Note oder Punkte (optional)	Známka nebo body (nepovinné)
+Diese Note verstehe ich nicht. Möglich sind zum Beispiel 2, 2,5, 2- oder Punkte bis 15.	Této známce nerozumím. Možné je například 2, 2,5, 2- nebo body do 15.
+Wieder offen	Znovu otevřené
+Fach, zum Beispiel Mathe	Předmět, například matematika
+Lernthemen, je Zeile eines (optional)	Témata k učení, jedno na řádek (nepovinné)
+Am {0}	Dne {0}
+Erinnert wird drei Tage und einen Tag vorher um {0} Uhr, ans Lernen an jedem Tag mit einem Thema um {1} Uhr.	Připomenutí tři dny a den předem v {0}:00, učení v {1}:00 každý den, kdy je na řadě téma.
+Arbeit oder Prüfung	Písemka nebo zkouška
+Hallo {0}!	Ahoj, {0}!
+Dieses Handy hat im gemeinsamen Profil die Rolle „Kind“. Diese Ansicht gibt es nur in der vollständigen Fassung. Eltern können die Rolle auf ihrem Handy ändern.	Tento telefon má ve společném profilu roli „Dítě“. Toto zobrazení je jen v úplné verzi. Rodiče mohou roli změnit ve svém telefonu.
+Meine Aufgaben	Moje úkoly
+Heute zu tun	Dnes udělat
+{0} offen	Zbývá: {0}
+Meine Sterne	Moje hvězdičky
+Hausaufgaben	Domácí úkoly
+Eltern legen auf ihrem Handy fest, wer was sehen und ändern darf.	Rodiče určují ve svém telefonu, kdo smí co vidět a měnit.
+Großeltern und Betreuung	Prarodiče a hlídání
+Nur ansehen	Jen prohlížení
+Dürfen alles und vergeben die Rollen	Smějí všechno a přidělují role
+Tragen ein, was im Alltag passiert. Angaben zum Kind, Termine, Notfallkarte und Taschengeld ändern nur Eltern	Zapisují, co se děje během dne. Údaje o dítěti, termíny, kartu pro nouzi a kapesné mění jen rodiče
+Sieht nur eine einfache Ansicht mit eigenen Aufgaben, Schule, Pinnwand und Abstimmungen	Vidí jen jednoduché zobrazení s vlastními úkoly, školou, nástěnkou a hlasováním
+Sieht alles, ändert aber nichts	Vidí všechno, ale nic nemění
+Klassenarbeit	Písemka
+Test	Test
+Referat	Referát
+Mündliche Prüfung	Ústní zkouška
+Abschlussprüfung	Závěrečná zkouška
+Herbstferien	Podzimní prázdniny
+Weihnachtsferien	Vánoční prázdniny
+Winterferien	Zimní prázdniny
+Osterferien	Velikonoční prázdniny
+Himmelfahrt und Pfingsten	Nanebevstoupení a Letnice
+Sommerferien	Letní prázdniny
+Unterrichtsfreier Tag	Den bez školy
+Frühjahrsferien	Jarní prázdniny
+Deine Rolle: {0}	Tvoje role: {0}
+Du bist heute dran	Dnes jsi na řadě
+Morgen ist wieder Schule	Zítra je zase škola
+Die Ferien sind vorbei	Prázdniny skončily
+Heute lernen: {0}	Dnes se učit: {0}
+Das können in eurem gemeinsamen Profil nur Eltern ändern.	Ve vašem společném profilu to mohou měnit jen rodiče.
+Mit Lernplan, Countdown und Noten	S plánem učení, odpočtem a známkami
+Ferien eures Bundeslandes, für jedes Kind eigene	Prázdniny vaší spolkové země, pro každé dítě zvlášť
+Was es in Kita oder Schule zu essen gibt	Co je k jídlu v jeslích, školce nebo škole
+Kurze Nachrichten für die ganze Familie	Krátké vzkazy pro celou rodinu
+Wer macht was, auf Wunsch immer abwechselnd	Kdo co dělá, na přání střídavě
+Gemeinsam entscheiden, zum Beispiel über den Ausflug	Rozhodovat společně, například o výletě
+Eltern, Großeltern oder Kind: Wer darf was ändern?	Rodiče, prarodiče nebo dítě: kdo smí co měnit?
+Schulferien (Kultusministerkonferenz)	Školní prázdniny (Kultusministerkonferenz)
+Du bist dran	Jsi na řadě
+Heute lernen	Dnes se učit
+Heute gibt es	Dnes k jídlu
+{0}: {1}	{0}: {1}
+Alle	Všechny
+Alle Kinder	Všechny děti
+Alle Kinder zusammen. Tippe auf einen Eintrag, um ihn beim Kind zu öffnen und zu ändern.	Všechny děti pohromadě. Klepnutím na záznam ho otevřeš a změníš u dítěte.
+Auf dieser Liste steht nichts mehr.	Na tomto seznamu už nic není.
+Ausgeblendet. Zurück geht es hier oder in den Einstellungen.	Skryto. Zpět to vrátíš tady nebo v nastavení.
+Betrag in Euro (optional)	Částka v eurech (nepovinné)
+Bis wann zu erledigen	Vyřídit do termínu
+Eine Liste je Geschäft, für alle, die sich die Kinder teilen. Im Laden antippen, was im Wagen liegt.	Jeden seznam na obchod, pro všechny, kdo děti sdílejí. V obchodě klepni na to, co už je v košíku.
+Einkaufslisten	Nákupní seznamy
+Elternabend	Rodičovská schůzka
+Elternabend eintragen	Přidat rodičovskou schůzku
+Elternabende und Fristen	Schůzky a termíny
+Elternabende und Gespräche	Rodičovské schůzky a pohovory
+Elternabende, Zettel, Geld und Anmeldungen im Blick	Schůzky, papíry, peníze a přihlášky na očích
+Erinnert wird einen Tag vorher um {0} Uhr, an Fristen auch drei Tage vorher und an Elternabende noch einmal zwei Stunden vorher. Zettel kannst du unter Kita bei „Fotos und Dokumente“ ablegen.	Připomenutí den předem v {0}:00, u termínů i tři dny předem a u schůzek ještě dvě hodiny předem. Papíry si můžeš uložit v části Jesle pod „Fotky a dokumenty“.
+Fragen und Notizen (optional)	Otázky a poznámky (nepovinné)
+Frist	Termín
+Frist eintragen	Přidat termín
+Gekauft	Koupeno
+Gekauftes entfernen	Odebrat koupené
+Gemeinsam einkaufen, je Geschäft eine Liste	Společný nákup, jeden seznam na obchod
+Gemeinsam frei	Společné volno
+Gerade steht nichts an.	Teď nic nečeká.
+Je Zeile etwas, zum Beispiel 2 Milch	Jedna věc na řádek, například 2 mléka
+Keine gemeinsamen freien Tage.	Žádné společné volné dny.
+Keine kommenden Termine.	Žádné nadcházející termíny.
+Morgen ist der letzte Tag	Zítra je poslední den
+Nach Alter: Ab 6 Jahren fehlt der Schlaf, wenn zwei Wochen lang keiner eingetragen wurde. Gilt nur für dieses Kind und nur auf diesem Handy, Einträge bleiben erhalten.	Podle věku: od 6 let se spánek skryje, když ho dva týdny nikdo nezapsal. Platí jen pro toto dítě a jen v tomto telefonu, záznamy zůstávají.
+Name der Liste, zum Beispiel Wochenmarkt	Název seznamu, například trh
+Neue Liste	Nový seznam
+Nichts eingetragen.	Nic není zapsáno.
+Noch keine Wünsche.	Zatím žádná přání.
+Noch zu bezahlen: {0}	Zbývá zaplatit: {0}
+Noch {0} Tage Zeit	Zbývá dní: {0}
+Schlaf bei {0} ausblenden	Skrýt spánek: {0}
+Schlaf bei {0} einblenden	Zobrazit spánek: {0}
+Schlaf bei {0} festhalten	Zapisovat spánek: {0}
+Vergangene Elternabende	Minulé schůzky
+Was Kita oder Schule von euch Eltern braucht. Eintragen und ändern können es nur Eltern.	Co jesle, školka nebo škola potřebuje od rodičů. Přidávat a měnit to mohou jen rodiče.
+Was? Zum Beispiel Elternabend	Co? Například rodičovská schůzka
+Wer geht hin? (optional)	Kdo půjde? (nepovinné)
+Wer kümmert sich? (optional)	Kdo to zařídí? (nepovinné)
+Wird laut Inventar knapp	Podle inventáře dochází
+Wo? (optional)	Kde? (nepovinné)
+Zum Beispiel Zettel für den Ausflug	Například papír na výlet
+Supermarkt	Supermarket
+Drogerie	Drogerie
+Baumarkt	Hobbymarket
+Milch	Mléko
+Brot	Chléb
+Eier	Vejce
+Obst	Ovoce
+Gemüse	Zelenina
+Feuchttücher	Vlhčené ubrousky
+Waschmittel	Prací prášek
+Unterschreiben	Podepsat
+Bezahlen	Zaplatit
+Anmelden	Přihlásit
+Besorgen	Obstarat
+Elterngespräch	Pohovor s rodiči
+Elternbeirat	Rada rodičů
+Schulfest	Školní slavnost
+Nicht zeigen	Nezobrazovat
+Abhaken	Odškrtávat
+Schlaf, Tagebuch und Vorrat	Spánek, deník a zásoby
+Kita und Schule	Školka a škola
+Aufgaben und To-dos	Úkoly a povinnosti
+Pinnwand und Abstimmungen	Nástěnka a hlasování
+Hobbys, Album und Wünsche	Koníčky, album a přání
+Taschengeld und Medienzeit	Kapesné a čas u obrazovky
+Alle Seiten	Všechny stránky
+Nur Kacheln	Jen dlaždice
+Aussehen	Vzhled
+Einfache Ansicht mit Kacheln	Jednoduché zobrazení s dlaždicemi
+Eigene Rolle	Vlastní role
+Eigene Rollen	Vlastní role
+Eigene Rolle anlegen	Vytvořit vlastní roli
+Name der Rolle, zum Beispiel Babysitter	Název role, například chůva
+Bitte gib der Rolle einen Namen.	Pojmenuj prosím roli.
+Passt keine der Rollen unten? Lege selbst eine an und bestimme je Bereich, was sie sieht und ändern darf.	Nehodí se žádná z rolí níže? Vytvoř si vlastní a u každé oblasti urči, co vidí a co smí měnit.
+Angaben zum Kind, Elternabende und Rollen ändern immer nur Eltern.	Údaje o dítěti, třídní schůzky a role mění vždy jen rodiče.
+Nicht gezeigte Bereiche sind nur ausgeblendet, ihre Einträge liegen trotzdem auf dem Handy.	Skryté oblasti se jen nezobrazují, jejich záznamy jsou v telefonu dál uložené.
+Handys mit dieser Rolle können danach nur noch ansehen, bis du ihnen eine andere gibst.	Telefony s touto rolí pak budou moci jen prohlížet, dokud jim nedáš jinou.

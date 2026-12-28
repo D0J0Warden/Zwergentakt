@@ -50,7 +50,7 @@ public class MainActivity extends Activity {
     /** Unterseiten von Tagebuch und Mehr, ab RITUAL von Heute. */
     static final int CATCH_UP = 10, TIPS = 11, CHECKUPS = 12, VACCINES = 13, GROWTH = 14, FOODS = 15, SITTER = 16, SHIFT = 17,
             STOCK = 18, TEETH = 19, ALBUM = 20, HANDOVER = 21, WEEK = 22, SOURCES = 23, SETTINGS = 24, RITUAL = 25, CALM = 26, DUTY = 27,
-            HABITS = 28, PUMP = 29, POTTY = 30, CARDS = 31, WORDS = 32, DAYCARE = 33, SCHOOL = 34, TASKS = 35, CHORES = 36, MONEY = 37, MEDIA = 38, EMERGENCY = 39, SAND = 40, START = 41, WISHES = 42, WHY = 43, GRAND = 44, HOBBIES = 45, ME = 46, PASS = 47, WEEKS = 48, MIDWIFE = 49, WHERE = 50, MENUS = 51, TRACK = 52, TILES = 53;
+            HABITS = 28, PUMP = 29, POTTY = 30, CARDS = 31, WORDS = 32, DAYCARE = 33, SCHOOL = 34, TASKS = 35, CHORES = 36, MONEY = 37, MEDIA = 38, EMERGENCY = 39, SAND = 40, START = 41, WISHES = 42, WHY = 43, GRAND = 44, HOBBIES = 45, ME = 46, PASS = 47, WEEKS = 48, MIDWIFE = 49, WHERE = 50, MENUS = 51, TRACK = 52, TILES = 53, FAMILIES = 54, BOARD = 55, JOBS = 56, POLLS = 57, MEALS = 58, HOLIDAYS = 59, EXAMS = 60, ROLES = 61, SHOP = 62, EVENINGS = 63;
     /** Angabe im Intent: Diese Seite öffnen. */
     static final String OPEN = "open", CHILD = "child";
     private static final int SAVE_BACKUP = 10, OPEN_BACKUP = 11, SAVE_CSV = 12, FOLDER = 13, MUSIC = 14;
@@ -71,6 +71,12 @@ public class MainActivity extends Activity {
     private CatchUpPage catchUp;
     DiaryPage diary;
     MorePage more;
+    FamiliesPage families;
+    /** Ob die Seite gerade alle Kinder zusammen zeigt, siehe AllPage. */
+    boolean all;
+    ParentPage parents;
+    TeamPage team;
+    SchoolPage school;
     private MenuPage menus;
     /** Nach dem Öffnen eines gemeinsamen Profils: gleich nach dem Einladungscode fragen, falls er fehlt. */
     boolean askCode;
@@ -95,8 +101,11 @@ public class MainActivity extends Activity {
     private java.util.function.Consumer<String> onCode;
     private ScrollView scroll;
     private LinearLayout page, tabs, guide;
-    private int tab, from;
+    int tab;
+    private int from;
     /** Als Object, weil es die Klasse erst ab Android 13 gibt. */
+    /** Kind für die Sicherung, die gerade gespeichert wird, -1 = alle. */
+    private int backupOf = -1;
     private Object backCall;
     private boolean backWatched;
     private TextView soundStatus, nurseStatus;
@@ -137,7 +146,7 @@ public class MainActivity extends Activity {
             if (askCode && Sync.locked(MainActivity.this, store.id) && hasWindowFocus()) {
                 askCode = false;
                 if (!Sync.code(MainActivity.this, store.id).isEmpty()) toast(T.t("Der Code stimmt nicht."));
-                VaultForm.enterCode(MainActivity.this);
+                VaultForm.enterCode(MainActivity.this, store.id);
             }
             if (changed && hasWindowFocus() && !more.typing() || (tab == MORE || tab == ORGA) && !more.typing() || (tab == STOCK || tab == 0 && !Sync.blocked(MainActivity.this).equals(stuck)) && hasWindowFocus()) render();
         }
@@ -170,6 +179,10 @@ public class MainActivity extends Activity {
         album = new AlbumPage(this);
         me = new MePage(this);
         pass = new PassPage(this);
+        families = new FamiliesPage(this);
+        team = new TeamPage(this);
+        school = new SchoolPage(this);
+        parents = new ParentPage(this);
         start = new StartPage(this);
         if (state == null && StartPage.wanted(this, store)) tab = START;
         if (state != null) {
@@ -231,6 +244,7 @@ public class MainActivity extends Activity {
         AutoBackup.run(this, store);
         Media.tidy(this, store);
         SleepWidget.update(this);
+        if (store.watch) SleepNote.all(this);
         Sounds.listener = () -> {
             if (tab <= 1 || tab == RITUAL) render();
         };
@@ -270,7 +284,13 @@ public class MainActivity extends Activity {
 
     void open(int t) {
         if (gone(t)) t = ORGA;
+        if (!allowed(t)) t = 0;
         show(t);
+    }
+
+    /** Ob die Rolle dieses Handys die Seite zeigt. */
+    private boolean allowed(int t) {
+        return (store.rights == null || store.rights.opens(t)) && (!Sync.child(this) || KidPage.open(t, store.role));
     }
 
     private void show(int t) {
@@ -279,6 +299,7 @@ public class MainActivity extends Activity {
             return;
         }
         if (sub(t) && !sub(tab)) from = tab;
+        if (t != tab) all = false;
         more.close();
         refresh();
         tab = t;
@@ -296,7 +317,13 @@ public class MainActivity extends Activity {
         nurseStatus = null;
         drawn = SystemClock.elapsedRealtime();
         stuck = Sync.blocked(this);
-        if (tab == 0) sleepPage();
+        all &= AllPage.has(tab) && Children.several(this) && !Sync.child(this);
+        if (kids()) KidsBar.draw(this, page, tab == 0, AllPage.has(tab) && !Sync.child(this));
+        boolean child = Sync.child(this);
+        if (!allowed(tab)) tab = 0;
+        if (child && tab == 0) KidPage.draw(this, page);
+        else if (all) AllPage.draw(this, page, tab);
+        else if (tab == 0) sleepPage();
         else if (tab == 1) musicPage();
         else if (tab == DIARY) diary.draw(page);
         else if (tab == 3) stats.draw(page);
@@ -321,6 +348,10 @@ public class MainActivity extends Activity {
         else if (tab == SETTINGS) new SettingsPage(this).draw(page);
         else if (tab == MENUS) menus.draw(page);
         else if (tab == TRACK) new TrackPage(this).draw(page);
+        else if (tab == FAMILIES) families.draw(page);
+        else if (tab == BOARD || tab == JOBS || tab == POLLS || tab == SHOP || tab == ROLES) team.draw(page, tab);
+        else if (tab == MEALS || tab == HOLIDAYS || tab == EXAMS) school.draw(page, tab);
+        else if (tab == EVENINGS) parents.draw(page);
         else if (tab == TILES) tiles.draw(page);
         else if (tab == RITUAL) new Ritual(this).draw(page);
         else if (tab == CALM) new CalmPage(this).draw(page);
@@ -349,11 +380,11 @@ public class MainActivity extends Activity {
         start.tour.bar(guide);
         tabs.removeAllViews();
         // Im Guide lenkt nichts ab.
-        tabs.setVisibility(tab == START ? android.view.View.GONE : android.view.View.VISIBLE);
+        tabs.setVisibility(tab == START || child ? android.view.View.GONE : android.view.View.VISIBLE);
         addTab(0, T.t("Heute"), R.drawable.ic_day);
-        addTab(DIARY, T.t("Tagebuch"), R.drawable.ic_book);
+        if (allowed(DIARY)) addTab(DIARY, T.t("Tagebuch"), R.drawable.ic_book);
         addTab(ORGA, T.t("Orga"), R.drawable.ic_plan);
-        addTab(3, T.t("Statistik"), R.drawable.ic_chart);
+        if (allowed(3)) addTab(3, T.t("Statistik"), R.drawable.ic_chart);
         addTab(MORE, T.t("Mehr"), R.drawable.ic_more);
     }
 
@@ -373,10 +404,17 @@ public class MainActivity extends Activity {
             case SETTINGS:
             case MENUS:
             case TRACK:
+            case FAMILIES:
+            case ROLES:
                 return MORE;
             default:
                 return sub(tab) ? ORGA : tab;
         }
+    }
+
+    /** Auf diesen Seiten geht es um ein bestimmtes Kind. */
+    private boolean kids() {
+        return tab != START && tab != MUSIC_PAGE && tab != RITUAL && (tab == MORE || section() != MORE);
     }
 
     private static boolean sub(int t) {
@@ -418,6 +456,22 @@ public class MainActivity extends Activity {
         if (store.seen != Store.revision && hasWindowFocus()) store = new Store(this);
     }
 
+    /** Nach dem Teilen oder Annehmen: neu laden, anzeigen und gleich abgleichen. */
+    void familyReady() {
+        store = new Store(this);
+        undo = null;
+        // Im Guide geht es danach mit dem nächsten Schritt weiter.
+        if (tab == START) start.loaded();
+        else tab = FAMILIES;
+        render();
+        handler.postDelayed(this::syncNow, 500);
+    }
+
+    /** Für Dateinamen, bei nur einem Kind leer. */
+    private String kid() {
+        return Children.several(this) ? Children.name(this, store.id).replaceAll("[\\\\/:*?\"<>|]", " ") + " " : "";
+    }
+
     void syncNow() {
         Sync.run(this, host);
     }
@@ -432,16 +486,31 @@ public class MainActivity extends Activity {
 
     /** Nach jeder Änderung am Schlaf: speichern, Wecker neu stellen, anzeigen. */
     void changed() {
-        store.save();
-        ReminderReceiver.schedule(this, store);
+        changed(store);
+    }
+
+    /** Dasselbe für ein anderes Kind, etwa wenn dort die Einträge der ganzen Familie liegen. */
+    void changed(Store s) {
+        s.save();
+        ReminderReceiver.schedule(this, s);
         SleepWidget.update(this);
         render();
+        if (Store.denied) toast(T.t("Das können in eurem gemeinsamen Profil nur Eltern ändern."));
+        Store.denied = false;
     }
 
     // ---------------------------------------------------------------- Schlaf
 
     /** Wechselt zu einem anderen Kind auf diesem Handy. */
+    /** Zeigt die Seite für alle Kinder zusammen. */
+    void everyone() {
+        all = true;
+        render();
+        scroll.scrollTo(0, 0);
+    }
+
     void choose(int child) {
+        all = false;
         Children.select(this, child);
         store = new Store(this);
         undo = null;
@@ -459,21 +528,6 @@ public class MainActivity extends Activity {
 
     private void sleepPage() {
         long now = System.currentTimeMillis();
-        int[] children = Children.ids(this);
-        if (children.length > 1) {
-            LinearLayout row = Ui.row(this);
-            for (int i = 0; i < children.length; i++) {
-                int id = children[i];
-                TextView b = Ui.button(this, Children.name(this, id), false, v -> choose(id));
-                b.setMaxLines(1);
-                b.setPadding(Ui.dp(this, 6), 0, Ui.dp(this, 6), 0);
-                b.setEllipsize(android.text.TextUtils.TruncateAt.END);
-                Ui.select(b, id == store.id);
-                row.addView(b, Ui.share(this, i == 0 ? 0 : 8));
-            }
-            page.addView(row);
-            page.addView(new android.view.View(this), new LinearLayout.LayoutParams(1, Ui.dp(this, 16)));
-        }
         LinearLayout head = Ui.row(this);
         String who = store.name.isEmpty() ? T.t("Dein Baby") : store.name;
         LinearLayout names = Ui.column(this);
@@ -519,7 +573,7 @@ public class MainActivity extends Activity {
             page.addView(Ui.button(this, T.t("Geburtstag eintragen"), true, v -> editProfile()), Ui.full(this, 20));
             // Wer umzieht oder ein zweites Handy einrichtet, muss nichts eintippen.
             if (!Children.several(this)) page.addView(Ui.button(this, T.t("Sicherung einlesen"), false, v -> openBackup()), Ui.full(this, 8));
-            page.addView(Ui.button(this, T.t("Profil übernehmen"), false, v -> more.family()), Ui.full(this, 8));
+            page.addView(Ui.button(this, T.t("Einladung annehmen"), false, v -> families.invited()), Ui.full(this, 8));
             return;
         }
 
@@ -528,6 +582,7 @@ public class MainActivity extends Activity {
         if (!store.tracks(Track.SLEEP)) {
             page.addView(Ui.title(this, T.t("Heute, {0}", Ui.day(java.time.LocalDate.now(zone)))));
             today.draw(page, f);
+            TrackPage.offer(this, page);
             return;
         }
         if (!today.arrows(page)) return;
@@ -586,6 +641,7 @@ public class MainActivity extends Activity {
 
         AskCard.draw(this, page);
         today.draw(page, f);
+        TrackPage.offer(this, page);
     }
 
     /** Geschätzter Leicht- und Tiefschlaf unter dem Bogen. */
@@ -1276,7 +1332,7 @@ public class MainActivity extends Activity {
 
     /** Ob ein Punkt zu dem gehört, was festgehalten wird. */
     boolean tracked(String name) {
-        return Track.has(name, store.track, store.months());
+        return (store.rights == null || store.rights.shows(name)) && Track.has(name, store.track, store.months());
     }
 
     /** Ob ein Punkt festgehalten wird und zum Alter passt. Ohne Geburtstag passt alles. */
@@ -1540,7 +1596,7 @@ public class MainActivity extends Activity {
         AlertDialog.Builder b = new AlertDialog.Builder(this).setTitle(T.t("Dein Baby")).setView(s)
                 .setNegativeButton(T.t("Abbrechen"), null).setPositiveButton(T.t("Speichern"), null);
         // Der zweite Elternteil braucht nichts einzutippen.
-        if (!store.hasBirthDay) b.setNeutralButton(T.t("Profil übernehmen"), (d, w) -> more.family());
+        if (!store.hasBirthDay) b.setNeutralButton(T.t("Einladung annehmen"), (d, w) -> families.invited());
         AlertDialog dialog = b.show();
         dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
             if (birth[0] == SleepMath.NO_DAY) {
@@ -1574,8 +1630,14 @@ public class MainActivity extends Activity {
     // ---------------------------------------------------------------- Dateien
 
     void saveBackup() {
-        ParentLock.guard(this, ParentLock.DATA, () -> VaultForm.before(this, () -> pickFile(new Intent(Intent.ACTION_CREATE_DOCUMENT).setType("application/json")
-                .putExtra(Intent.EXTRA_TITLE, "Zwergentakt " + LocalDate.now(zone) + ".json"), SAVE_BACKUP)));
+        ParentLock.guard(this, ParentLock.DATA, () -> VaultForm.before(this, () -> BackupForm.save(this)));
+    }
+
+    /** child < 0 = alle Kinder und die Einstellungen. */
+    void saveBackup(int child) {
+        backupOf = child;
+        String who = child < 0 ? "" : " " + Children.name(this, child).replaceAll("[\\\\/:*?\"<>|]", " ");
+        pickFile(new Intent(Intent.ACTION_CREATE_DOCUMENT).setType("application/json").putExtra(Intent.EXTRA_TITLE, "Zwergentakt" + who + " " + LocalDate.now(zone) + ".json"), SAVE_BACKUP);
     }
 
     void saveRecovery() {
@@ -1591,13 +1653,13 @@ public class MainActivity extends Activity {
         new AlertDialog.Builder(this).setTitle(T.t("Zeitraum für den Bericht")).setItems(new String[] {T.t("7 Tage"), T.t("14 Tage"), T.t("30 Tage")}, (d, i) -> {
             reportDays = days[i];
             pickFile(new Intent(Intent.ACTION_CREATE_DOCUMENT).setType("application/pdf")
-                    .putExtra(Intent.EXTRA_TITLE, "Zwergentakt Bericht " + LocalDate.now(zone) + ".pdf"), REPORT);
+                    .putExtra(Intent.EXTRA_TITLE, "Zwergentakt Bericht " + kid() + LocalDate.now(zone) + ".pdf"), REPORT);
         }).show();
     }
 
     void saveCsv() {
         ParentLock.guard(this, ParentLock.DATA, () -> pickFile(new Intent(Intent.ACTION_CREATE_DOCUMENT).setType("text/csv")
-                .putExtra(Intent.EXTRA_TITLE, "Zwergentakt " + LocalDate.now(zone) + ".csv"), SAVE_CSV));
+                .putExtra(Intent.EXTRA_TITLE, "Zwergentakt " + kid() + LocalDate.now(zone) + ".csv"), SAVE_CSV));
     }
 
     void chooseBackupFolder() {
@@ -1662,9 +1724,9 @@ public class MainActivity extends Activity {
         try {
             if (request == SAVE_BACKUP) {
                 try (java.io.OutputStream out = getContentResolver().openOutputStream(uri, "wt")) {
-                    out.write(Keys.seal(this, Children.backup(this)).getBytes("UTF-8"));
+                    out.write((backupOf < 0 ? Keys.seal(this, Children.backup(this)) : Keys.seal(this, Children.single(this, backupOf), backupOf)).getBytes("UTF-8"));
                 }
-                AutoBackup.savedByHand(this);
+                if (backupOf < 0 || !Children.several(this)) AutoBackup.savedByHand(this);
                 toast(T.t("Sicherung gespeichert"));
             } else if (request == SAVE_RECOVERY) {
                 try (java.io.OutputStream out = getContentResolver().openOutputStream(uri, "wt")) {
@@ -1686,39 +1748,15 @@ public class MainActivity extends Activity {
                 render();
                 toast(T.t("Automatische Sicherung ist eingeschaltet"));
             } else if (request == NEW_FAMILY || request == OPEN_FAMILY) {
-                if (request == OPEN_FAMILY) store.yieldProfile();
-                Sync.start(this, uri);
-                askCode = request == OPEN_FAMILY;
-                if (request == NEW_FAMILY) Sync.code(this, store.id, Vault.newCode());
-                // Im Guide geht es nach dem Übernehmen mit dem nächsten Schritt weiter.
-                if (tab == START) start.loaded();
-                else tab = MORE;
-                render();
-                handler.postDelayed(this::syncNow, 500);
-                if (request == NEW_FAMILY) more.familyCreated();
-                else toast(T.t("Das gemeinsame Profil wird geladen."));
+                if (request == NEW_FAMILY) families.created(uri);
+                else families.accept(uri);
             } else if (request == OPEN_BACKUP) {
                 String file;
                 try (InputStream in = getContentResolver().openInputStream(uri)) {
                     java.util.Scanner s = new java.util.Scanner(in, "UTF-8").useDelimiter("\\A");
                     file = s.hasNext() ? s.next() : "";
                 }
-                VaultForm.unlock(this, file, text -> new AlertDialog.Builder(this).setTitle(T.t("Sicherung einlesen?"))
-                        .setMessage(T.t("Die Einträge auf diesem Handy werden dadurch ersetzt.{0}", Sync.active(this) ? T.t(" Das gilt auch für alle Handys mit dem gemeinsamen Profil.") : ""))
-                        .setNegativeButton(T.t("Abbrechen"), null)
-                        .setPositiveButton(T.t("Ersetzen"), (d, w) -> {
-                            try {
-                                Children.restore(this, text);
-                                store = new Store(this);
-                                changed();
-                                if (tab == START) start.loaded();
-                                toast(T.t("{0} Schlafzeiten und {1} Einträge eingelesen", store.sleeps.size(), store.events.size()));
-                                VaultForm.restored();
-                                App.refresh(this);
-                            } catch (org.json.JSONException e) {
-                                toast(T.t("Das ist keine gültige Sicherung. Es wurde nichts geändert."));
-                            }
-                        }).show());
+                VaultForm.unlock(this, file, text -> BackupForm.open(this, text));
             }
         } catch (java.io.IOException | RuntimeException e) {
             toast(T.t("Die Datei konnte nicht gelesen oder geschrieben werden."));
