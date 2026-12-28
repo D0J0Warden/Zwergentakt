@@ -76,6 +76,7 @@ public class MainActivity extends Activity {
     boolean all;
     ParentPage parents;
     TeamPage team;
+    Shopping shopping;
     SchoolPage school;
     private MenuPage menus;
     /** Nach dem Öffnen eines gemeinsamen Profils: gleich nach dem Einladungscode fragen, falls er fehlt. */
@@ -92,6 +93,7 @@ public class MainActivity extends Activity {
     MePage me;
     PassPage pass;
     StartPage start;
+    Spots spots;
     /** Der Hinweis zum Abgleich, wie er gerade auf der Seite steht. */
     private String stuck = "";
     final SourcesPage sources = new SourcesPage(this);
@@ -185,6 +187,7 @@ public class MainActivity extends Activity {
         pass = new PassPage(this);
         families = new FamiliesPage(this);
         team = new TeamPage(this);
+        shopping = new Shopping(this);
         school = new SchoolPage(this);
         parents = new ParentPage(this);
         start = new StartPage(this);
@@ -214,6 +217,7 @@ public class MainActivity extends Activity {
         tabs.setBackgroundColor(Ui.SURFACE);
         root.addView(tabs);
         setContentView(root);
+        spots = new Spots(this, root, scroll, page, tabs);
 
         render();
         if (state == null) receive(getIntent());
@@ -264,7 +268,7 @@ public class MainActivity extends Activity {
         if (focus && store != null && store.seen != Store.revision) {
             refresh();
             if (!more.typing()) render();
-        }
+        } else if (focus && store != null) shopping.redrawn();
         // Beim Start und nach jedem Dialog: vorher war der Abgleich zurückgestellt.
         if (focus && store != null && Sync.due(this)) Sync.run(this, host);
     }
@@ -383,6 +387,7 @@ public class MainActivity extends Activity {
             else new WeeksPage(this).midwife(page);
         } else if (tab >= HABITS) life.draw(page, tab);
         else catchUp.draw(page);
+        if (!child && !all && spots.can(tab)) page.addView(Ui.button(this, "❓  " + T.t("Diese Seite erklären"), false, v -> spots.page(tab, null)), Ui.full(this, 24));
         start.tour.bar(guide);
         tabs.removeAllViews();
         // Im Guide lenkt nichts ab.
@@ -392,6 +397,8 @@ public class MainActivity extends Activity {
         addTab(ORGA, T.t("Orga"), R.drawable.ic_plan);
         if (allowed(3)) addTab(3, T.t("Statistik"), R.drawable.ic_chart);
         addTab(MORE, T.t("Mehr"), R.drawable.ic_more);
+        spots.redrawn();
+        shopping.redrawn();
     }
 
     /** Der Reiter unten, zu dem die Seite gehört. */
@@ -1827,21 +1834,22 @@ public class MainActivity extends Activity {
     /** Bis Android 12. */
     @Override
     public void onBackPressed() {
-        if (tab == 0) super.onBackPressed();
+        if (tab == 0 && !spots.active()) super.onBackPressed();
         else goBack();
     }
 
     private void goBack() {
+        if (spots.back()) return;
         if (tab == START) start.back();
         else if (sub(tab)) back();
         else open(0);
     }
 
     /** Ab Android 13 meldet sich die App nur an, solange „Zurück“ in der App bleibt. Auf Heute führt es zum Startbildschirm. */
-    private void watchBack() {
+    void watchBack() {
         if (Build.VERSION.SDK_INT < 33) return;
         if (backCall == null) backCall = (android.window.OnBackInvokedCallback) this::goBack;
-        boolean wanted = tab != 0;
+        boolean wanted = tab != 0 || spots.active();
         if (wanted == backWatched) return;
         backWatched = wanted;
         android.window.OnBackInvokedDispatcher d = getOnBackInvokedDispatcher();

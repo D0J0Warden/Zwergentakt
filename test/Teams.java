@@ -48,6 +48,7 @@ public class Teams {
         holidays();
         exams();
         jobs();
+        goods();
         polls();
         roles();
         own();
@@ -112,23 +113,27 @@ public class Teams {
         check(Exams.grade("2-") == 23 && Exams.grade("2+") == 17 && Exams.grade("2,5") == 25 && Exams.grade("15") == 150 && Exams.grade("") == 0 && Exams.grade("sehr gut") == -1 && Exams.grade("16") == -1, "Noten");
     }
 
+    private static String who(Thing t, long day) {
+        return String.join(", ", Team.turn(t, day));
+    }
+
     static void jobs() throws Exception {
         long d = 20000;
         Thing t = make(Thing.JOB, "Müll", "Mama");
-        check(Team.turn(t, d).isEmpty() && !Team.mine(t, "", d), "ohne Person: wer Zeit hat");
+        check(who(t, d).isEmpty() && !Team.mine(t, "", d), "ohne Person: wer Zeit hat");
         t.text = "Mama\nPapa\nMia";
         Life.rhythm(t, Life.DAILY, 0);
-        check(Team.turn(t, d).equals("Mama"), "die erste Person fängt an");
+        check(who(t, d).equals("Mama"), "die erste Person fängt an");
         Life.check(t, d);
-        check(Team.turn(t, d).equals("Mama") && Team.turn(t, d + 1).equals("Papa"), "abgehakt: morgen die nächste");
+        check(who(t, d).equals("Mama") && who(t, d + 1).equals("Papa"), "abgehakt: morgen die nächste");
         Life.check(t, d);
-        check(Team.turn(t, d).equals("Mama") && Team.turn(t, d + 1).equals("Mama"), "Haken zurück");
+        check(who(t, d).equals("Mama") && who(t, d + 1).equals("Mama"), "Haken zurück");
         Team.skip(t, d);
-        check(Team.turn(t, d).equals("Papa"), "getauscht");
+        check(who(t, d).equals("Papa"), "getauscht");
         Life.check(t, d);
-        check(Team.turn(t, d + 1).equals("Mama") && Team.mine(copy(t), "mama", d + 1), "danach die getauschte Person");
+        check(who(t, d + 1).equals("Mama") && Team.mine(copy(t), "mama", d + 1), "danach die getauschte Person");
         Life.check(t, d + 1);
-        check(Team.turn(t, d + 2).equals("Mia"), "dann geht es normal weiter");
+        check(who(t, d + 2).equals("Mia"), "dann geht es normal weiter");
         long noon = d * 86400_000L + 43200_000L;
         Thing u = make(Thing.JOB, "Einkaufen", "");
         u.text = "Papa";
@@ -136,6 +141,34 @@ public class Teams {
         List<Thing> l = Collections.singletonList(u);
         ZoneId z = ZoneId.of("UTC");
         check(Life.alarms(l, "Papa", Role.PARENT, noon, z).size() == 1 && Life.alarms(l, "Mama", Role.PARENT, noon, z).isEmpty() && Life.alarms(l, "", Role.PARENT, noon, z).isEmpty(), "nur die Person, die dran ist, wird erinnert");
+        // Ohne Wechsel: irgendjemand aus der Liste.
+        t.state = Team.ANYONE;
+        int before = t.count;
+        check(who(t, d).equals("Papa, Mama, Mia") && Team.mine(t, "mia", d) && Team.mine(t, "Papa", d) && !Team.mine(t, "Oma", d), "irgendjemand: alle aus der Liste sind gemeint");
+        Life.check(t, d + 5);
+        check(t.count == before + 1 && !Life.due(t, d + 5) && who(t, d + 6).equals("Papa, Mama, Mia") && !Team.swaps(t), "einmal abhaken reicht für alle, niemand rückt nach");
+        String text = t.text;
+        Team.skip(t, d);
+        check(t.text.equals(text), "ohne Wechsel kein Tauschen");
+        // Feste Tage je Person: Montag = 1, Mittwoch = 4, Freitag = 16.
+        long monday = java.time.LocalDate.of(2026, 12, 28).toEpochDay();
+        Thing f = make(Thing.JOB, "Kochen", "Mama");
+        java.util.Map<String, Integer> days = new java.util.LinkedHashMap<>();
+        days.put("Mama", 1 | 16);
+        days.put("Papa", 4 | 16);
+        days.put("Mia", 0);
+        Team.fix(f, days);
+        f = copy(f);
+        check(Team.people(f).equals(java.util.Arrays.asList("Mama", "Papa", "Mia")) && Team.days(f).equals(days), "feste Tage überstehen Speichern und Abgleich");
+        check(who(f, monday).equals("Mama") && who(f, monday + 2).equals("Papa") && who(f, monday + 4).equals("Mama, Papa") && who(f, monday + 1).isEmpty(), "feste Tage: wer wann dran ist");
+        check(Life.due(f, monday) && !Life.due(f, monday + 1) && Life.due(f, monday + 4), "nur an den gewählten Tagen dran");
+        check(Team.mine(f, "papa", monday + 2) && !Team.mine(f, "Papa", monday) && !Team.mine(f, "Mia", monday), "Erinnerung nur am eigenen Tag");
+        long morning = monday * 86400_000L + 28800_000L;
+        List<Thing> one = Collections.singletonList(f);
+        check(Life.alarms(one, "Mama", Role.PARENT, morning, z).size() == 1 && !Life.alarms(one, "Papa", Role.PARENT, morning, z).isEmpty() && Life.alarms(one, "Mia", Role.PARENT, morning, z).isEmpty(), "Wecker folgen den festen Tagen");
+        for (String k : days.keySet()) days.put(k, 0);
+        Team.fix(f, days);
+        check(f.state == Team.ANYONE && who(f, monday).equals("Mama, Papa, Mia") && Life.due(f, monday + 1), "ohne Tage gilt irgendjemand");
     }
 
     static void polls() {
@@ -191,6 +224,28 @@ public class Teams {
         check(!Role.may(Role.CHILD, "Mia", null, vote) && Role.may(Role.CHILD, "Papa", null, vote), "Kind stimmt nur für sich ab");
         for (int r = Role.CARER; r <= Role.VIEWER; r++) check(!Role.may(r, "x", null, make(Thing.ROLE, "x", "x")) && !Role.may(r, "x", null, make(Thing.MONEY, "x", "x")), "Rollen und Taschengeld nur Eltern, Rolle " + r);
         check(!Role.rings(Role.CHILD, Thing.MONEY) && Role.rings(Role.CHILD, Thing.JOB) && Role.rings(Role.CARER, Thing.MONEY), "Erinnerungen am Kinderhandy");
+    }
+
+    static void goods() throws Exception {
+        List<Thing> l = new ArrayList<>();
+        String[][] names = {{"Milch", "Supermarkt", "Mama"}, {"Seife", "Drogerie", "Papa"}, {"Brot", "Supermarkt", "Papa"}};
+        for (String[] n : names) {
+            Thing t = make(Thing.SHOP, n[0], n[2]);
+            t.log = n[1];
+            l.add(t);
+        }
+        for (Thing t : l) t.id = "id-" + t.title;
+        check(Team.goods(l, 0).size() == 2 && Team.goods(l, 0).get("Supermarkt").size() == 2, "Einkauf: alle Listen auf einmal");
+        for (Thing t : l) if (!t.title.equals("Brot")) {
+            t.state = 1;
+            t.at = t.title.equals("Milch") ? 500 : 50;
+        }
+        java.util.Map<String, List<Thing>> g = Team.goods(l, 100);
+        check(g.size() == 1 && g.get("Supermarkt").get(0).title.equals("Brot") && g.get("Supermarkt").get(1).title.equals("Milch"), "eben Gekauftes steht unten, Altes fehlt");
+        java.util.Set<String> seen = new java.util.HashSet<>();
+        check(Team.newGoods(l, seen, "Mama") && !Team.newGoods(l, seen, "Papa"), "nur Neues von anderen öffnet das Fenster");
+        seen.add("id-Brot");
+        check(!Team.newGoods(l, seen, "Mama"), "Gezeigtes öffnet es nicht noch einmal");
     }
 
     /** Selbst angelegte Rollen. */

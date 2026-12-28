@@ -33,6 +33,15 @@ public class L {
             while (m.find()) used.add(m.group(1).replace("\\\"", "\"").replace("\\n", "\n"));
             // Namen und Beschreibungen von Zeilen übersetzt erst die Zeile selbst.
             String text = new String(Files.readAllBytes(p), "UTF-8");
+            if (p.endsWith("Spots.java")) {
+                m = Pattern.compile("\\b(?:look|act|go)\\([\\w.]+, \"([^\"]*)\"").matcher(text);
+                int found = 0;
+                while (m.find()) {
+                    used.add(m.group(1));
+                    found++;
+                }
+                check(found > 30, "Texte der geführten Erklärung gefunden: " + found);
+            }
             if (p.endsWith("Sources.java")) {
                 m = Pattern.compile("new Source\\(\"\\w+\", \"([^\"]*)\"").matcher(text);
                 while (m.find()) used.add(m.group(1));

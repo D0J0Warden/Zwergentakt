@@ -16,7 +16,7 @@ import java.util.Set;
 
 /**
  * Der Guide durch die wichtigsten Seiten. Jedes Thema erklärt kurz, wofür es gut ist, und öffnet dann die echte Seite.
- * Dort steht unten eine Leiste mit einer kleinen Aufgabe, die sich selbst abhakt.
+ * Dort rahmt Spots die wichtigen Stellen ein, danach steht unten eine Leiste mit einer kleinen Aufgabe, die sich selbst abhakt.
  */
 final class Tour {
     private static final class Topic {
@@ -46,6 +46,9 @@ final class Tour {
         this.a = a;
         this.start = start;
         List<Topic> all = new ArrayList<>(Arrays.asList(
+                new Topic("walk", "🧭", T.t("Rundgang durch die App"), 0, false,
+                        T.t("Ich führe dich durch die fünf Reiter und zeige dir, was wo steckt. Die Stelle, um die es geht, ist hell und eingerahmt."),
+                        T.t("Tippe auf das Eingerahmte oder auf „Weiter“. Es wird dabei nichts eingetragen.")),
                 new Topic("track", "✏️", T.t("Was ihr festhaltet"), MainActivity.TRACK, false,
                         T.t("Nicht jede Familie möchte alles eintragen. Wählt nur, was euch wichtig ist, zum Beispiel Schlaf oder Medikamente. Das lässt sich jederzeit ändern."),
                         T.t("Tippe an, was ihr eintragen möchtet. Ohne Auswahl bleibt alles sichtbar.")),
@@ -200,7 +203,7 @@ final class Tour {
         if (blocked) start.point(page, "🎂", T.t("Zuerst der Geburtstag"), T.t("Damit rechnet die App alle Zeiträume für euer Kind aus."));
         else if (done) start.point(page, "🎉", T.t("Schon erledigt"), T.t("Hier ist bereits etwas eingetragen. Du kannst es dir trotzdem ansehen."));
         else start.point(page, "👉", T.t("Probier es aus"), t.task);
-        String action = blocked ? T.t("Geburtstag eintragen") : done ? T.t("Ansehen") : T.t("Jetzt ausprobieren");
+        String action = blocked ? T.t("Geburtstag eintragen") : T.t("Zeig es mir");
         Runnable run = blocked ? a::editProfile : () -> visit(i);
         if (done) start.button(page, T.t("Weiter"), true, () -> next(i));
         start.button(page, action, !done, run);
@@ -236,8 +239,16 @@ final class Tour {
 
     private void visit(int i) {
         see(i);
+        // Der Rundgang geht über mehrere Seiten und hat keine Aufgabe zum Abhaken.
+        if (topics[i].key.equals("walk")) {
+            a.open(0);
+            a.spots.walk(() -> next(i));
+            return;
+        }
         trying = i;
         a.open(topics[i].tab);
+        // Erst zeigen, wo etwas steht, dann selbst ausprobieren.
+        if (a.tab == topics[i].tab) a.spots.page(a.tab, null);
     }
 
     // ---------------------------------------------------------------- Leiste auf der echten Seite
@@ -260,8 +271,9 @@ final class Tour {
     /** Leer, solange nichts ausprobiert wird. */
     void bar(LinearLayout bar) {
         bar.removeAllViews();
-        bar.setVisibility(trying < 0 ? View.GONE : View.VISIBLE);
-        if (trying < 0) return;
+        boolean off = trying < 0 || a.spots.active();
+        bar.setVisibility(off ? View.GONE : View.VISIBLE);
+        if (off) return;
         int i = trying;
         boolean done = filled(i);
         bar.setBackgroundColor(Ui.RAISED);
@@ -269,14 +281,14 @@ final class Tour {
         bar.addView(Ui.text(a, (done ? "🎉  " : "👉  ") + (done ? T.t("Geschafft! So einfach geht das.") : topics[i].task), 15, Ui.TEXT));
         LinearLayout row = Ui.row(a);
         row.addView(Ui.button(a, T.t("Weiter im Guide"), true, v -> next(i)), Ui.share(a, 0));
-        TextView off = Ui.button(a, T.t("Beenden"), false, v -> {
+        TextView stop = Ui.button(a, T.t("Beenden"), false, v -> {
             trying = -1;
             start.finish();
             a.render();
         });
-        off.setBackground(null);
-        off.setTextColor(Ui.DIM);
-        row.addView(off);
+        stop.setBackground(null);
+        stop.setTextColor(Ui.DIM);
+        row.addView(stop);
         bar.addView(row, Ui.full(a, 8));
     }
 }

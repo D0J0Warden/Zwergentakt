@@ -302,6 +302,23 @@ final class LifePage {
         return java.time.DayOfWeek.of(d + 1).getDisplayName(java.time.format.TextStyle.SHORT_STANDALONE, T.locale());
     }
 
+    /** Sieben Knöpfe für die Wochentage, Montag = Bit 0. Nach einem Tipp zeichnet done die Zeile neu. */
+    LinearLayout week(int bits, java.util.function.IntConsumer done) {
+        LinearLayout row = Ui.row(a);
+        for (int d = 0; d < 7; d++) {
+            int bit = 1 << d;
+            boolean on = (bits & bit) != 0;
+            TextView b = Ui.button(a, shortDay(d), on, v -> done.accept(bits ^ bit));
+            b.setPadding(0, 0, 0, 0);
+            b.setTextSize(13);
+            b.setMaxLines(1);
+            b.setMinHeight(Ui.dp(a, 48));
+            b.setSelected(on);
+            row.addView(b, Ui.share(a, d == 0 ? 0 : 4));
+        }
+        return row;
+    }
+
     private static String clocks(Thing t) {
         List<String> l = new ArrayList<>();
         for (int m : Life.times(t)) l.add(Ui.clockOf(m));
@@ -324,22 +341,10 @@ final class LifePage {
             rhythm[0] = () -> {
                 detail.removeAllViews();
                 if (kind[0] == Life.WEEKDAYS) {
-                    LinearLayout row = Ui.row(a);
-                    for (int d = 0; d < 7; d++) {
-                        int bit = 1 << d;
-                        boolean on = (week[0] & bit) != 0;
-                        TextView b = Ui.button(a, shortDay(d), on, v -> {
-                            week[0] ^= bit;
-                            rhythm[0].run();
-                        });
-                        b.setPadding(0, 0, 0, 0);
-                        b.setTextSize(13);
-                        b.setMaxLines(1);
-                        b.setMinHeight(Ui.dp(a, 48));
-                        b.setSelected(on);
-                        row.addView(b, Ui.share(a, d == 0 ? 0 : 4));
-                    }
-                    detail.addView(row, Ui.full(a, 6));
+                    detail.addView(week(week[0], bits -> {
+                        week[0] = bits;
+                        rhythm[0].run();
+                    }), Ui.full(a, 6));
                 } else if (kind[0] == Life.PER_WEEK) {
                     detail.addView(Ui.choice(a, new String[] {"1", "2", "3", "4", "5", "6"}, often[0] - 1, i -> often[0] = i + 1), Ui.full(a, 6));
                     hint(detail, T.t("Mal pro Woche, von Montag bis Sonntag. Die App verteilt sie und erinnert, wenn es wieder dran ist."));
