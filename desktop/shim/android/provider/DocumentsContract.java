@@ -8,6 +8,10 @@ import java.io.FileNotFoundException;
 public final class DocumentsContract {
     public static final String EXTRA_INITIAL_URI = "android.provider.extra.INITIAL_URI";
 
+    public static final class Document {
+        public static final String COLUMN_LAST_MODIFIED = "last_modified";
+    }
+
     private DocumentsContract() {}
 
     public static Uri buildDocumentUri(String authority, String id) {

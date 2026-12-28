@@ -35,6 +35,36 @@ public class Circles {
         s.save();
     }
 
+    /** Frage und Antwort über die gemeinsame Datei. */
+    static void echo() {
+        java.util.List<Thing> l = new java.util.ArrayList<>();
+        Phones p = new Phones();
+        long day = SleepMath.DAY, t = 20_000 * day + 5000;
+        p.me("a", "Papa", 52, "5.4", 0);
+        Echo.daily(l, "a", p.all, t);
+        check(l.isEmpty(), "Prüfung: allein wird nichts gefragt");
+        p.me("b", "Mama", 52, "5.4", 0);
+        p.me("c", "Oma", 51, "5.3", 0);
+        Echo.daily(l, "a", p.all, t);
+        check(Echo.asked(l, "a") == t && Echo.open(l, "a", p.all).toString().equals("[b]"), "Prüfung: gefragt wird nur, wer antworten kann");
+        Echo.daily(l, "a", p.all, t + 3 * day);
+        check(Echo.asked(l, "a") == t, "Prüfung: ohne Antwort bleibt sichtbar, seit wann");
+        Echo.answer(l, "b", t + 60_000);
+        String once = l.get(1).content();
+        Echo.answer(l, "b", t + 120_000);
+        check(Echo.answered(l, "a", "b") == t + 60_000 && l.size() == 2 && once.equals(l.get(1).content()), "Prüfung: eine Antwort, kein Hin und Her");
+        Echo.daily(l, "a", p.all, t + 60_000);
+        check(Echo.asked(l, "a") == t, "Prüfung: am selben Tag keine neue Frage");
+        Echo.ask(l, "a", t + 200_000);
+        check(Echo.answered(l, "a", "b") == 0 && Echo.open(l, "a", p.all).size() == 1, "Prüfung: neue Frage braucht neue Antwort");
+        Echo.answer(l, "b", t + 210_000);
+        Echo.daily(l, "a", p.all, t + day);
+        check(Echo.asked(l, "a") == t + day, "Prüfung: am nächsten Tag wieder");
+        check(Role.may(Role.VIEWER, null, "", null, l.get(1)) && Role.may(Role.CHILD, null, "", l.get(1), l.get(1)), "Prüfung: antworten darf jede Rolle");
+        l.get(1).log = "a\tkaputt";
+        check(Echo.answered(l, "a", "b") == 0, "Prüfung: kaputte Antwort zählt nicht");
+    }
+
     public static void main(String[] a) throws Exception {
         Context c = new Context(new SharedPreferences());
         Families.child(c, 0, "Mia");
@@ -102,6 +132,7 @@ public class Circles {
         check(Circle.match(e, Homes.ids(e)[0], share(c, 2)) == -1, "anderes Kind");
 
         backups(c);
+        echo();
         System.out.println("Fehler: " + bad);
     }
 

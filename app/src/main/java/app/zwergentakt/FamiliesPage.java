@@ -170,10 +170,13 @@ final class FamiliesPage {
         page.addView(Ui.title(a, T.t("Abgleich")));
         String wrong = Sync.versions(a, f), list = Sync.list(a, f);
         page.addView(Ui.text(a, Sync.state(a, f), 15, Sync.problem(a, f).isEmpty() ? Ui.DIM : Ui.ACCENT), Ui.full(a, 6));
+        page.addView(Ui.button(a, T.t("Jetzt abgleichen"), false, v -> a.syncBar.sync()), Ui.full(a, 8));
+        a.life.hint(page, T.t("Das geht auch auf jeder Seite: oben mit dem Finger nach unten wischen."));
         if (Sync.locked(a, f)) page.addView(Ui.button(a, T.t("Einladungscode eingeben"), true, v -> VaultForm.enterCode(a, f)), Ui.full(a, 8));
+        check(page, f);
         if (!list.isEmpty()) page.addView(Ui.text(a, list, 14, Ui.DIM), Ui.full(a, 6));
         if (!wrong.isEmpty()) page.addView(Ui.text(a, wrong, 14, Ui.ACCENT), Ui.full(a, 6));
-        a.life.hint(page, T.t("Bei geschlossener App wird etwa alle 15 Minuten abgeglichen, im Mobilfunk etwa alle 30 Minuten, im Stromsparmodus seltener."));
+        a.life.hint(page, T.t("Bei geschlossener App wird etwa alle 5 Minuten abgeglichen. Ruht das Handy länger oder spart es Strom, macht Android das seltener."));
         if (MobileForm.here()) page.addView(Ui.button(a, T.t("Abgleich im Mobilfunk"), false, v -> MobileForm.show(a)), Ui.full(a, 8));
         if (parent && !Sync.others(a, f).isEmpty()) page.addView(Ui.button(a, T.t("Handys entfernen"), false, v -> guard(() -> forget(f))), Ui.full(a, 8));
         page.addView(Ui.button(a, T.t("Nicht mehr gemeinsam nutzen"), false, v -> guard(() -> new AlertDialog.Builder(a).setTitle(T.t("Nicht mehr gemeinsam nutzen?"))
@@ -183,6 +186,27 @@ final class FamiliesPage {
                     a.familyReady();
                     a.toast(T.t("Getrennt. Deine Einträge bleiben auf diesem Handy."));
                 }).show())), Ui.full(a, 8));
+    }
+
+    /** Was dieses Handy selbst prüfen kann, und die Antworten der anderen. */
+    private void check(LinearLayout page, int f) {
+        page.addView(Ui.button(a, T.t("Abgleich prüfen"), false, v -> {
+            Sync.ask(a, f);
+            a.syncBar.sync(a::render, a::render);
+            a.toast(T.t("Die anderen Handys werden gefragt."));
+        }), Ui.full(a, 8));
+        String net = MobileForm.net(a), problem = Sync.problem(a, f);
+        Map<String, Boolean> reach = Sync.reach(a, f);
+        if (!net.isEmpty()) mark(page, net, false);
+        if (problem.isEmpty() && net.isEmpty()) mark(page, T.t("Dieses Handy erreicht die gemeinsame Datei."), true);
+        for (Map.Entry<String, Boolean> r : reach.entrySet()) mark(page, r.getKey(), r.getValue());
+        if (reach.isEmpty()) a.life.hint(page, T.t("Noch hat sich kein anderes Handy gemeldet."));
+        else if (reach.containsValue(false) || reach.containsValue(null)) a.life.hint(page, T.t("Ein Handy antwortet, sobald es abgleicht. Am schnellsten geht es, wenn dort Zwergentakt offen ist. Kommt nach 15 Minuten nichts, prüft auf beiden Handys, ob Google Drive Dateien nur über WLAN überträgt, und öffnet Google Drive dort einmal."));
+    }
+
+    /** ok = null heißt: noch offen. */
+    private void mark(LinearLayout page, String text, Boolean ok) {
+        page.addView(Ui.text(a, (ok == null ? "… " : ok ? "✓ " : "✕ ") + text, 15, ok == null ? Ui.DIM : ok ? Ui.TEXT : Ui.ACCENT), Ui.full(a, 8));
     }
 
     /** Alte Handys und deinstallierte Apps aus der Liste nehmen. */

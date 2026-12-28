@@ -200,6 +200,7 @@ final class TodayPage {
         // Was sofort zählt, steht unabhängig von den Sternen hier.
         String stuck = Sync.blocked(a, store.id);
         if (!stuck.isEmpty()) a.card(T.t("Der Abgleich mit der Familie steht"), stuck, a::family);
+        else if (!Sync.silent(a, store.id).isEmpty()) a.card(T.t("Der Abgleich kommt nicht überall an"), T.t("Seit über einem Tag keine Antwort von: {0}. Tippe, um nachzusehen.", Sync.silent(a, store.id)), a::family);
         else if (MobileForm.open(a)) a.card(T.t("Abgleich im Mobilfunk"), T.t("Du bist gerade ohne WLAN unterwegs. Tippe, damit eure Handys sich auch so abgleichen."), () -> MobileForm.show(a));
         if (StartPage.supportOpen(a)) a.card(T.t("Nur eine Unterstützung"), T.t("Alle Werte sind nur Richtwerte, nehmt sie nicht zu ernst. Tippe, um mehr zu lesen."), () -> StartPage.support(a));
         a.running();

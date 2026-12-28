@@ -266,6 +266,26 @@ final class StartPage {
         point(page, "🌍", T.t("Quellcode für alle einsehbar"), T.t("Der Quellcode steht auf GitHub. Die App darfst du kostenlos nutzen und unverändert weitergeben."));
         point(page, "🍏", T.t("Und fürs iPhone?"), T.t("Eine Version für iOS ist aktuell nicht geplant. Apple verlangt dafür jedes Jahr eine Gebühr, und die müsste ich bei einer kostenlosen App selbst tragen."));
         point(page, "💡", T.t("Fehlt dir etwas?"), T.t("Zwergentakt wächst mit den Ideen aus dem Familienalltag. Schreib mir gern, was dir helfen würde."));
+        button(page, T.t("Fragen und Antworten"), false, () -> a.open(MainActivity.FAQ));
+        button(page, T.t("Rückmeldung zum Testen"), false, () -> FeedbackForm.show(a));
+    }
+
+    /** Warum manches so gelöst ist, vom Entwickler selbst erklärt. Dieselben Fragen stehen in FAQ.md. */
+    void faq(LinearLayout page) {
+        page.addView(Ui.button(a, T.t("Zurück"), false, v -> a.back()));
+        a.life.head(page, "Fragen und Antworten", T.t("Warum manches in Zwergentakt so gelöst ist"));
+        page.addView(new View(a), new LinearLayout.LayoutParams(1, Ui.dp(a, 6)));
+        point(page, "🛍️", T.t("Warum ist die App bei Google Play anders als auf GitHub?"), T.t("Google nimmt Apps mit medizinischen Funktionen nur von Organisationen an. Ich veröffentliche als Privatperson und möchte dafür keine Firma und keinen Verein gründen. Deshalb fehlen dort zum Beispiel Krankheit, Medikamente, Impfkalender und U-Untersuchungen. Auf GitHub steht die vollständige App."));
+        point(page, "🔑", T.t("Lassen sich diese Teile mit einem Code freischalten?"), T.t("Nein. Versteckte Funktionen, die erst nach der Prüfung durch Google auftauchen, verstoßen gegen die Regeln von Google Play. Wer die App aus Google Play hat, sieht deshalb nur, was es in der vollständigen App noch gibt."));
+        point(page, "☁️", T.t("Warum läuft der Abgleich über Google Drive?"), T.t("Ein eigener Server kostet jeden Monat Geld, und eure Einträge lägen dann bei mir. So liegen sie verschlüsselt in einer Datei, die euch gehört, und die App kann kostenlos bleiben."));
+        point(page, "⏱️", T.t("Warum dauert der Abgleich manchmal länger?"), T.t("Zwergentakt schreibt eure Einträge in die gemeinsame Datei, aber hoch- und herunterladen muss sie Google Drive. Außerdem bremst Android Apps im Hintergrund, um Strom zu sparen. Unter „Familie“ zeigt „Abgleich prüfen“, ob alles ankommt."));
+        point(page, "🔄", T.t("Warum brauchen alle Handys eine aktuelle Version?"), T.t("Neue Funktionen ändern manchmal den Aufbau der gemeinsamen Datei. Ein Handy mit alter Version lässt sie dann in Ruhe, damit nichts verloren geht, und bittet um eine Aktualisierung."));
+        point(page, "🩹", T.t("Warum sind alle Werte nur Richtwerte?"), T.t("Die App rechnet mit euren Einträgen und allgemeinen Empfehlungen. Jedes Kind hat aber seinen eigenen Takt. Fragt bei Sorgen immer ärztlich nach, das kann keine App ersetzen."));
+        point(page, "👀", T.t("Warum ist der Quellcode offen, darf aber nicht verändert werden?"), T.t("Alle sollen nachsehen können, was die App mit ihren Daten macht. Veränderte Kopien erlaubt die Lizenz nicht. Unverändert und kostenlos weitergeben darfst du die App gern."));
+        point(page, "🎵", T.t("Warum kann ich YouTube-Musik nicht als Datei speichern?"), T.t("Das erlauben die Regeln von YouTube nicht. Für die Toniebox kannst du die Geräusche der App als Datei speichern."));
+        point(page, "🍏", T.t("Und fürs iPhone?"), T.t("Eine Version für iOS ist aktuell nicht geplant. Apple verlangt dafür jedes Jahr eine Gebühr, und die müsste ich bei einer kostenlosen App selbst tragen."));
+        point(page, "💻", T.t("Warum warnt Windows bei der Installation?"), T.t("Windows vertraut neuen Programmen erst mit einer bezahlten Signatur. Die habe ich nicht. Lade die Windows-App deshalb nur von der Projektseite auf GitHub."));
+        point(page, "🗣️", T.t("Warum klingen manche Übersetzungen holprig?"), T.t("Geschrieben ist die App auf Deutsch. Die anderen Sprachen sind maschinell übersetzt und noch nicht von Menschen geprüft, die damit aufgewachsen sind. Über Hinweise freue ich mich."));
         button(page, T.t("Rückmeldung zum Testen"), false, () -> FeedbackForm.show(a));
     }
 

@@ -50,7 +50,7 @@ public class MainActivity extends Activity {
     /** Unterseiten von Tagebuch und Mehr, ab RITUAL von Heute. */
     static final int CATCH_UP = 10, TIPS = 11, CHECKUPS = 12, VACCINES = 13, GROWTH = 14, FOODS = 15, SITTER = 16, SHIFT = 17,
             STOCK = 18, TEETH = 19, ALBUM = 20, HANDOVER = 21, WEEK = 22, SOURCES = 23, SETTINGS = 24, RITUAL = 25, CALM = 26, DUTY = 27,
-            HABITS = 28, PUMP = 29, POTTY = 30, CARDS = 31, WORDS = 32, DAYCARE = 33, SCHOOL = 34, TASKS = 35, CHORES = 36, MONEY = 37, MEDIA = 38, EMERGENCY = 39, SAND = 40, START = 41, WISHES = 42, WHY = 43, GRAND = 44, HOBBIES = 45, ME = 46, PASS = 47, WEEKS = 48, MIDWIFE = 49, WHERE = 50, MENUS = 51, TRACK = 52, TILES = 53, FAMILIES = 54, BOARD = 55, JOBS = 56, POLLS = 57, MEALS = 58, HOLIDAYS = 59, EXAMS = 60, ROLES = 61, SHOP = 62, EVENINGS = 63, CARE = 64, NEED = 65;
+            HABITS = 28, PUMP = 29, POTTY = 30, CARDS = 31, WORDS = 32, DAYCARE = 33, SCHOOL = 34, TASKS = 35, CHORES = 36, MONEY = 37, MEDIA = 38, EMERGENCY = 39, SAND = 40, START = 41, WISHES = 42, WHY = 43, GRAND = 44, HOBBIES = 45, ME = 46, PASS = 47, WEEKS = 48, MIDWIFE = 49, WHERE = 50, MENUS = 51, TRACK = 52, TILES = 53, FAMILIES = 54, BOARD = 55, JOBS = 56, POLLS = 57, MEALS = 58, HOLIDAYS = 59, EXAMS = 60, ROLES = 61, SHOP = 62, EVENINGS = 63, CARE = 64, NEED = 65, FAQ = 66;
     /** Angabe im Intent: Diese Seite öffnen. */
     static final String OPEN = "open", CHILD = "child";
     private static final int SAVE_BACKUP = 10, OPEN_BACKUP = 11, SAVE_CSV = 12, FOLDER = 13, MUSIC = 14;
@@ -126,8 +126,10 @@ public class MainActivity extends Activity {
         public void run() {
             handler.removeCallbacks(this);
             refresh();
-            if (Sync.due(MainActivity.this)) syncNow();
-            else syncBar.show();
+            if (Sync.due(MainActivity.this)) {
+                if (Sync.eager()) Sync.hurry(MainActivity.this);
+                syncNow();
+            } else syncBar.show();
             boolean nursing = tab == 0 && store.nurseStart != 0;
             if (tab == 0 && (!nursing || SystemClock.elapsedRealtime() - drawn > 20_000)) render();
             else if (nursing) showNurse();
@@ -157,7 +159,7 @@ public class MainActivity extends Activity {
                 VaultForm.enterCode(MainActivity.this, home);
             }
             if (Children.active(MainActivity.this) != store.id) reload();
-            if (changed && hasWindowFocus() && !more.typing() || (tab == MORE || tab == ORGA) && !more.typing() || (tab == STOCK || tab == 0 && !Sync.blocked(MainActivity.this, store.id).equals(stuck)) && hasWindowFocus()) render();
+            if (changed && hasWindowFocus() && !more.typing() || (tab == MORE || tab == ORGA || tab == FAMILIES) && !more.typing() || (tab == STOCK || tab == 0 && !Sync.blocked(MainActivity.this, store.id).equals(stuck)) && hasWindowFocus()) render();
         }
     };
 
@@ -210,11 +212,13 @@ public class MainActivity extends Activity {
                     in.getSystemWindowInsetRight(), in.getSystemWindowInsetBottom());
             return in;
         });
-        scroll = new ScrollView(this);
+        PullSync pull = new PullSync(this);
+        scroll = pull;
         page = Ui.column(this);
         int pad = Ui.dp(this, 20);
         page.setPadding(pad, Ui.dp(this, 12), pad, Ui.dp(this, 28));
         scroll.addView(page);
+        root.addView(pull.head);
         root.addView(scroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
         guide = Ui.column(this);
         root.addView(guide);
@@ -376,6 +380,7 @@ public class MainActivity extends Activity {
         else if (tab == DUTY) new DutyPage(this).draw(page);
         else if (tab == START) start.draw(page);
         else if (tab == WHY) start.why(page);
+        else if (tab == FAQ) start.faq(page);
         else if (tab == GRAND) new GrandPage(this).draw(page);
         else if (tab == HOBBIES) {
             page.addView(Ui.button(this, T.t("Zurück"), false, v -> back()));
@@ -420,6 +425,7 @@ public class MainActivity extends Activity {
             case TIPS:
             case SOURCES:
             case WHY:
+            case FAQ:
             case GRAND:
             case WHERE:
             case ME:

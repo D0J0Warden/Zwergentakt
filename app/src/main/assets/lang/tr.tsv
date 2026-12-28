@@ -3149,3 +3149,46 @@ Pinnwand, Abstimmungen, Einkaufslisten, Übergaben und Abgleich	Pano, oylamalar,
 Wenn der Abgleich nicht klappt	Eşitleme başarısız olduğunda
 Hinweis schließen	İpucunu kapat
 Seit {0} nicht abgeglichen	{0} süredir eşitlenmedi
+Bei geschlossener App wird etwa alle 5 Minuten abgeglichen. Ruht das Handy länger oder spart es Strom, macht Android das seltener.	Uygulama kapalıyken yaklaşık her 5 dakikada bir eşitlenir. Telefon uzun süre kullanılmazsa veya güç tasarrufu yaparsa Android bunu daha seyrek yapar.
+Im Mobilfunk spart Zwergentakt Daten: Eigene Einträge gehen gebündelt raus, höchstens einmal pro Minute. Nach Neuem von den anderen sieht die App alle 5 Minuten. Bei geschlossener App überträgt sie die Datei nur, wenn sich etwas geändert hat, sonst höchstens alle 30 Minuten. Wischst du auf einer Seite oben nach unten, gleicht sie sofort ab.	Mobil veride Zwergentakt tasarruf eder: kendi kayıtların toplu olarak, en fazla dakikada bir gönderilir. Uygulama diğerlerinden yenilik olup olmadığına 5 dakikada bir bakar. Kapalıyken dosyayı yalnızca bir şey değiştiyse, aksi halde en fazla 30 dakikada bir aktarır. Hemen eşitlemek için bir sayfanın üstünde aşağı kaydır.
+Das geht auch auf jeder Seite: oben mit dem Finger nach unten wischen.	Bu her sayfada da olur: üstte parmağınla aşağı kaydır.
+Die Uhrzeit des letzten Abgleichs zeigt, wann dieses Handy die Datei zuletzt gelesen und geschrieben hat. Ob Google Drive sie schon hochgeladen hat, erfährt Zwergentakt nicht.	Son eşitleme saati, bu telefonun dosyayı en son ne zaman okuyup yazdığını gösterir. Google Drive’ın dosyayı yükleyip yüklemediğini Zwergentakt bilemez.
+Hier siehst du, wann zuletzt abgeglichen wurde, und gleichst sofort ab. Schneller geht es auf jeder Seite: oben mit dem Finger nach unten wischen.	Burada en son ne zaman eşitlendiğini görür ve hemen eşitlersin. Her sayfada daha hızlısı: üstte parmağınla aşağı kaydır.
+Loslassen zum Abgleichen	Eşitlemek için bırak
+Noch nie abgeglichen	Henüz hiç eşitlenmedi
+Weiterziehen zum Abgleichen	Eşitlemek için çekmeye devam et
+Abgleich prüfen	Eşitlemeyi kontrol et
+Der Abgleich kommt nicht überall an	Eşitleme her yere ulaşmıyor
+Der Datensparmodus hält den Abgleich im Hintergrund auf. Was hilft, steht unter „Abgleich im Mobilfunk“.	Veri tasarrufu arka plandaki eşitlemeyi engelliyor. Ne yapılacağı “Mobil veriyle eşitleme” altında yazıyor.
+Die anderen Handys werden gefragt.	Diğer telefonlara soruluyor.
+Dieses Handy erreicht die gemeinsame Datei.	Bu telefon ortak dosyaya ulaşıyor.
+Dieses Handy hat gerade kein Internet.	Bu telefonda şu anda internet yok.
+Ein Handy antwortet, sobald es abgleicht. Am schnellsten geht es, wenn dort Zwergentakt offen ist. Kommt nach 15 Minuten nichts, prüft auf beiden Handys, ob Google Drive Dateien nur über WLAN überträgt, und öffnet Google Drive dort einmal.	Bir telefon eşitlenir eşitlenmez yanıt verir. Orada Zwergentakt açıksa en hızlısı olur. 15 dakika sonra bir şey gelmezse iki telefonda da Google Drive’ın dosyaları yalnızca Wi-Fi ile aktarıp aktarmadığına bakın ve orada Google Drive’ı bir kez açın.
+Noch hat sich kein anderes Handy gemeldet.	Henüz başka bir telefon görünmedi.
+Seit über einem Tag keine Antwort von: {0}. Tippe, um nachzusehen.	Bir günden uzun süredir yanıt yok: {0}. Bakmak için dokun.
+{0}: Dort läuft noch Version {1}. Diese Version kann die Datei nicht mehr lesen und bekommt nichts Neues.	{0}: Orada hâlâ {1} sürümü var. Bu sürüm dosyayı artık okuyamaz ve yeni bir şey almaz.
+{0}: Dort läuft noch Version {1}. Ob alles ankommt, lässt sich erst ab Version 5.4 prüfen.	{0}: Orada hâlâ {1} sürümü var. Her şeyin ulaşıp ulaşmadığı ancak 5.4 sürümünden itibaren kontrol edilebilir.
+{0}: Hat am {1} Uhr geantwortet. Der Abgleich klappt in beide Richtungen.	{0}: Yanıt verdi ({1}). Eşitleme iki yönde de çalışıyor.
+{0}: Noch keine Antwort auf die Prüfung vom {1} Uhr.	{0}: Kontrole henüz yanıt yok ({1}).
+Fragen und Antworten	Sorular ve yanıtlar
+Warum manches in Zwergentakt so gelöst ist	Zwergentakt’ta bazı şeyler neden böyle çözüldü
+Warum ist die App bei Google Play anders als auf GitHub?	Google Play’deki uygulama neden GitHub’dakinden farklı?
+Google nimmt Apps mit medizinischen Funktionen nur von Organisationen an. Ich veröffentliche als Privatperson und möchte dafür keine Firma und keinen Verein gründen. Deshalb fehlen dort zum Beispiel Krankheit, Medikamente, Impfkalender und U-Untersuchungen. Auf GitHub steht die vollständige App.	Google, tıbbi işlevleri olan uygulamaları yalnızca kuruluşlardan kabul ediyor. Ben bireysel olarak yayımlıyorum ve bunun için şirket ya da dernek kurmak istemiyorum. Bu yüzden orada örneğin hastalık, ilaçlar, aşı takvimi ve sağlık kontrolleri yok. Uygulamanın tamamı GitHub’da.
+Lassen sich diese Teile mit einem Code freischalten?	Bu bölümler bir kodla açılabilir mi?
+Nein. Versteckte Funktionen, die erst nach der Prüfung durch Google auftauchen, verstoßen gegen die Regeln von Google Play. Wer die App aus Google Play hat, sieht deshalb nur, was es in der vollständigen App noch gibt.	Hayır. Google’ın incelemesinden sonra ortaya çıkan gizli işlevler Google Play kurallarına aykırıdır. Bu yüzden Google Play’deki uygulamada yalnızca tam uygulamada başka neler olduğunu görürsün.
+Warum läuft der Abgleich über Google Drive?	Eşitleme neden Google Drive üzerinden yapılıyor?
+Ein eigener Server kostet jeden Monat Geld, und eure Einträge lägen dann bei mir. So liegen sie verschlüsselt in einer Datei, die euch gehört, und die App kann kostenlos bleiben.	Kendi sunucum her ay para tutar ve kayıtlarınız o zaman bende dururdu. Böylece size ait bir dosyada şifreli duruyorlar ve uygulama ücretsiz kalabiliyor.
+Warum dauert der Abgleich manchmal länger?	Eşitleme neden bazen daha uzun sürüyor?
+Zwergentakt schreibt eure Einträge in die gemeinsame Datei, aber hoch- und herunterladen muss sie Google Drive. Außerdem bremst Android Apps im Hintergrund, um Strom zu sparen. Unter „Familie“ zeigt „Abgleich prüfen“, ob alles ankommt.	Zwergentakt kayıtlarınızı ortak dosyaya yazar, ama dosyayı yükleyip indiren Google Drive’dır. Ayrıca Android, pil tasarrufu için arka plandaki uygulamaları yavaşlatır. “Aile” altındaki “Eşitlemeyi kontrol et” her şeyin ulaşıp ulaşmadığını gösterir.
+Warum brauchen alle Handys eine aktuelle Version?	Neden tüm telefonlarda güncel sürüm gerekiyor?
+Neue Funktionen ändern manchmal den Aufbau der gemeinsamen Datei. Ein Handy mit alter Version lässt sie dann in Ruhe, damit nichts verloren geht, und bittet um eine Aktualisierung.	Yeni işlevler bazen ortak dosyanın yapısını değiştirir. Eski sürümlü bir telefon o zaman bir şey kaybolmasın diye dosyaya dokunmaz ve güncelleme ister.
+Warum sind alle Werte nur Richtwerte?	Neden tüm değerler yalnızca yaklaşık değerdir?
+Die App rechnet mit euren Einträgen und allgemeinen Empfehlungen. Jedes Kind hat aber seinen eigenen Takt. Fragt bei Sorgen immer ärztlich nach, das kann keine App ersetzen.	Uygulama kayıtlarınızla ve genel önerilerle hesap yapar. Ama her çocuğun kendi ritmi vardır. Endişelendiğinizde mutlaka doktora sorun, hiçbir uygulama bunun yerini tutmaz.
+Warum ist der Quellcode offen, darf aber nicht verändert werden?	Kaynak kodu neden açık ama değiştirilemiyor?
+Alle sollen nachsehen können, was die App mit ihren Daten macht. Veränderte Kopien erlaubt die Lizenz nicht. Unverändert und kostenlos weitergeben darfst du die App gern.	Herkes uygulamanın verileriyle ne yaptığını görebilmeli. Lisans değiştirilmiş kopyalara izin vermiyor. Uygulamayı değiştirmeden ve ücretsiz olarak paylaşabilirsin.
+Warum kann ich YouTube-Musik nicht als Datei speichern?	YouTube müziğini neden dosya olarak kaydedemiyorum?
+Das erlauben die Regeln von YouTube nicht. Für die Toniebox kannst du die Geräusche der App als Datei speichern.	YouTube kuralları buna izin vermiyor. Toniebox için uygulamanın seslerini dosya olarak kaydedebilirsin.
+Warum warnt Windows bei der Installation?	Windows kurulumda neden uyarı veriyor?
+Windows vertraut neuen Programmen erst mit einer bezahlten Signatur. Die habe ich nicht. Lade die Windows-App deshalb nur von der Projektseite auf GitHub.	Windows yeni programlara ancak ücretli bir imzayla güvenir. Bende o imza yok. Bu yüzden Windows uygulamasını yalnızca GitHub’daki proje sayfasından indir.
+Warum klingen manche Übersetzungen holprig?	Bazı çeviriler neden kulağa tuhaf geliyor?
+Geschrieben ist die App auf Deutsch. Die anderen Sprachen sind maschinell übersetzt und noch nicht von Menschen geprüft, die damit aufgewachsen sind. Über Hinweise freue ich mich.	Uygulama Almanca yazıldı. Diğer diller makineyle çevrildi ve henüz ana dili olan kişilerce kontrol edilmedi. Her öneriye sevinirim.

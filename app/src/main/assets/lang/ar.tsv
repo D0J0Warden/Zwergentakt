@@ -3149,3 +3149,46 @@ Pinnwand, Abstimmungen, Einkaufslisten, Übergaben und Abgleich	اللوحة و�
 Wenn der Abgleich nicht klappt	عندما تفشل المزامنة
 Hinweis schließen	إغلاق التنبيه
 Seit {0} nicht abgeglichen	لم تتم المزامنة منذ {0}
+Bei geschlossener App wird etwa alle 5 Minuten abgeglichen. Ruht das Handy länger oder spart es Strom, macht Android das seltener.	عندما يكون التطبيق مغلقًا تتم المزامنة كل 5 دقائق تقريبًا. وإذا بقي الهاتف ساكنًا طويلًا أو كان يوفّر الطاقة، يفعل Android ذلك على فترات أطول.
+Im Mobilfunk spart Zwergentakt Daten: Eigene Einträge gehen gebündelt raus, höchstens einmal pro Minute. Nach Neuem von den anderen sieht die App alle 5 Minuten. Bei geschlossener App überträgt sie die Datei nur, wenn sich etwas geändert hat, sonst höchstens alle 30 Minuten. Wischst du auf einer Seite oben nach unten, gleicht sie sofort ab.	عبر بيانات الجوال يوفّر Zwergentakt البيانات: تُرسل إدخالاتك مجمّعة، مرة واحدة في الدقيقة على الأكثر. ويبحث التطبيق عن جديد الآخرين كل 5 دقائق. وعندما يكون مغلقًا لا ينقل الملف إلا إذا تغيّر شيء، وإلا فكل 30 دقيقة على الأكثر. اسحب إلى الأسفل من أعلى أي صفحة للمزامنة فورًا.
+Das geht auch auf jeder Seite: oben mit dem Finger nach unten wischen.	يعمل ذلك أيضًا في كل صفحة: اسحب بإصبعك من الأعلى إلى الأسفل.
+Die Uhrzeit des letzten Abgleichs zeigt, wann dieses Handy die Datei zuletzt gelesen und geschrieben hat. Ob Google Drive sie schon hochgeladen hat, erfährt Zwergentakt nicht.	يوضح وقت آخر مزامنة متى قرأ هذا الهاتف الملف وكتبه آخر مرة. لا يعرف Zwergentakt هل رفعه Google Drive بعد.
+Hier siehst du, wann zuletzt abgeglichen wurde, und gleichst sofort ab. Schneller geht es auf jeder Seite: oben mit dem Finger nach unten wischen.	ترى هنا متى تمت آخر مزامنة ويمكنك المزامنة فورًا. والأسرع في أي صفحة: اسحب بإصبعك من الأعلى إلى الأسفل.
+Loslassen zum Abgleichen	اترك للمزامنة
+Noch nie abgeglichen	لم تتم المزامنة بعد
+Weiterziehen zum Abgleichen	تابع السحب للمزامنة
+Abgleich prüfen	فحص المزامنة
+Der Abgleich kommt nicht überall an	المزامنة لا تصل إلى الجميع
+Der Datensparmodus hält den Abgleich im Hintergrund auf. Was hilft, steht unter „Abgleich im Mobilfunk“.	وضع توفير البيانات يعيق المزامنة في الخلفية. تجد ما يساعد ضمن «المزامنة عبر بيانات الجوال».
+Die anderen Handys werden gefragt.	جارٍ سؤال الهواتف الأخرى.
+Dieses Handy erreicht die gemeinsame Datei.	هذا الهاتف يصل إلى الملف المشترك.
+Dieses Handy hat gerade kein Internet.	لا يوجد إنترنت على هذا الهاتف الآن.
+Ein Handy antwortet, sobald es abgleicht. Am schnellsten geht es, wenn dort Zwergentakt offen ist. Kommt nach 15 Minuten nichts, prüft auf beiden Handys, ob Google Drive Dateien nur über WLAN überträgt, und öffnet Google Drive dort einmal.	يجيب الهاتف فور مزامنته. الأسرع أن يكون Zwergentakt مفتوحًا هناك. إذا لم يصل شيء بعد 15 دقيقة، فتحققوا في كلا الهاتفين مما إذا كان Google Drive ينقل الملفات عبر Wi-Fi فقط، وافتحوا Google Drive هناك مرة واحدة.
+Noch hat sich kein anderes Handy gemeldet.	لم يظهر أي هاتف آخر بعد.
+Seit über einem Tag keine Antwort von: {0}. Tippe, um nachzusehen.	لا رد منذ أكثر من يوم من: {0}. انقر للاطلاع.
+{0}: Dort läuft noch Version {1}. Diese Version kann die Datei nicht mehr lesen und bekommt nichts Neues.	{0}: ما زال الإصدار {1} هناك. لم يعد هذا الإصدار قادرًا على قراءة الملف ولا يصله أي جديد.
+{0}: Dort läuft noch Version {1}. Ob alles ankommt, lässt sich erst ab Version 5.4 prüfen.	{0}: ما زال الإصدار {1} هناك. لا يمكن فحص وصول كل شيء إلا بدءًا من الإصدار 5.4.
+{0}: Hat am {1} Uhr geantwortet. Der Abgleich klappt in beide Richtungen.	{0}: وصل الرد ({1}). المزامنة تعمل في الاتجاهين.
+{0}: Noch keine Antwort auf die Prüfung vom {1} Uhr.	{0}: لا رد بعد على الفحص ({1}).
+Fragen und Antworten	أسئلة وأجوبة
+Warum manches in Zwergentakt so gelöst ist	لماذا صُممت بعض الأمور في Zwergentakt بهذا الشكل
+Warum ist die App bei Google Play anders als auf GitHub?	لماذا يختلف التطبيق في Google Play عن التطبيق في GitHub؟
+Google nimmt Apps mit medizinischen Funktionen nur von Organisationen an. Ich veröffentliche als Privatperson und möchte dafür keine Firma und keinen Verein gründen. Deshalb fehlen dort zum Beispiel Krankheit, Medikamente, Impfkalender und U-Untersuchungen. Auf GitHub steht die vollständige App.	لا تقبل Google التطبيقات ذات الوظائف الطبية إلا من المؤسسات. أنا أنشر بصفة شخصية ولا أريد تأسيس شركة أو جمعية لهذا الغرض. لذلك لا توجد هناك مثلًا الأمراض والأدوية وجدول التطعيمات والفحوصات الدورية. التطبيق الكامل موجود على GitHub.
+Lassen sich diese Teile mit einem Code freischalten?	هل يمكن فتح هذه الأجزاء برمز؟
+Nein. Versteckte Funktionen, die erst nach der Prüfung durch Google auftauchen, verstoßen gegen die Regeln von Google Play. Wer die App aus Google Play hat, sieht deshalb nur, was es in der vollständigen App noch gibt.	لا. الوظائف المخفية التي لا تظهر إلا بعد مراجعة Google تخالف قواعد Google Play. لذلك لا يعرض التطبيق من Google Play إلا ما يوجد أيضًا في التطبيق الكامل.
+Warum läuft der Abgleich über Google Drive?	لماذا تتم المزامنة عبر Google Drive؟
+Ein eigener Server kostet jeden Monat Geld, und eure Einträge lägen dann bei mir. So liegen sie verschlüsselt in einer Datei, die euch gehört, und die App kann kostenlos bleiben.	الخادم الخاص يكلف مالًا كل شهر، وستكون بياناتكم حينها لديّ. أما هكذا فهي مشفرة في ملف يخصكم، ويمكن أن يبقى التطبيق مجانيًا.
+Warum dauert der Abgleich manchmal länger?	لماذا تستغرق المزامنة أحيانًا وقتًا أطول؟
+Zwergentakt schreibt eure Einträge in die gemeinsame Datei, aber hoch- und herunterladen muss sie Google Drive. Außerdem bremst Android Apps im Hintergrund, um Strom zu sparen. Unter „Familie“ zeigt „Abgleich prüfen“, ob alles ankommt.	يكتب Zwergentakt بياناتكم في الملف المشترك، لكن Google Drive هو من يرفعه وينزّله. كما يبطئ Android التطبيقات في الخلفية لتوفير الطاقة. ضمن «العائلة» يبيّن «فحص المزامنة» ما إذا كان كل شيء يصل.
+Warum brauchen alle Handys eine aktuelle Version?	لماذا تحتاج كل الهواتف إلى إصدار حديث؟
+Neue Funktionen ändern manchmal den Aufbau der gemeinsamen Datei. Ein Handy mit alter Version lässt sie dann in Ruhe, damit nichts verloren geht, und bittet um eine Aktualisierung.	تغيّر الوظائف الجديدة أحيانًا بنية الملف المشترك. عندها لا يمسّه الهاتف ذو الإصدار القديم حتى لا يضيع شيء، ويطلب التحديث.
+Warum sind alle Werte nur Richtwerte?	لماذا كل القيم إرشادية فقط؟
+Die App rechnet mit euren Einträgen und allgemeinen Empfehlungen. Jedes Kind hat aber seinen eigenen Takt. Fragt bei Sorgen immer ärztlich nach, das kann keine App ersetzen.	يحسب التطبيق وفق بياناتكم وتوصيات عامة. لكن لكل طفل إيقاعه الخاص. عند القلق اسألوا الطبيب دائمًا، فلا يمكن لأي تطبيق أن يحل محله.
+Warum ist der Quellcode offen, darf aber nicht verändert werden?	لماذا الشيفرة المصدرية مفتوحة لكن لا يجوز تعديلها؟
+Alle sollen nachsehen können, was die App mit ihren Daten macht. Veränderte Kopien erlaubt die Lizenz nicht. Unverändert und kostenlos weitergeben darfst du die App gern.	ينبغي أن يتمكن الجميع من رؤية ما يفعله التطبيق ببياناتهم. لا يسمح الترخيص بنسخ معدّلة. ويسعدني أن تشارك التطبيق مجانًا ودون تغيير.
+Warum kann ich YouTube-Musik nicht als Datei speichern?	لماذا لا يمكنني حفظ موسيقى YouTube كملف؟
+Das erlauben die Regeln von YouTube nicht. Für die Toniebox kannst du die Geräusche der App als Datei speichern.	قواعد YouTube لا تسمح بذلك. من أجل Toniebox يمكنك حفظ أصوات التطبيق كملف.
+Warum warnt Windows bei der Installation?	لماذا يعرض Windows تحذيرًا عند التثبيت؟
+Windows vertraut neuen Programmen erst mit einer bezahlten Signatur. Die habe ich nicht. Lade die Windows-App deshalb nur von der Projektseite auf GitHub.	لا يثق Windows بالبرامج الجديدة إلا بتوقيع مدفوع. وليس لديّ هذا التوقيع. لذلك نزّل تطبيق Windows من صفحة المشروع على GitHub فقط.
+Warum klingen manche Übersetzungen holprig?	لماذا تبدو بعض الترجمات ركيكة؟
+Geschrieben ist die App auf Deutsch. Die anderen Sprachen sind maschinell übersetzt und noch nicht von Menschen geprüft, die damit aufgewachsen sind. Über Hinweise freue ich mich.	كُتب التطبيق بالألمانية. أما اللغات الأخرى فترجمت آليًا ولم يراجعها بعد متحدثون أصليون. يسعدني أي تنبيه.

@@ -3149,3 +3149,46 @@ Pinnwand, Abstimmungen, Einkaufslisten, Übergaben und Abgleich	Дошка, го
 Wenn der Abgleich nicht klappt	Коли синхронізація не вдається
 Hinweis schließen	Закрити підказку
 Seit {0} nicht abgeglichen	Без синхронізації вже {0}
+Bei geschlossener App wird etwa alle 5 Minuten abgeglichen. Ruht das Handy länger oder spart es Strom, macht Android das seltener.	Коли застосунок закрито, синхронізація відбувається приблизно кожні 5 хвилин. Якщо телефон довго лежить або заощаджує заряд, Android робить це рідше.
+Im Mobilfunk spart Zwergentakt Daten: Eigene Einträge gehen gebündelt raus, höchstens einmal pro Minute. Nach Neuem von den anderen sieht die App alle 5 Minuten. Bei geschlossener App überträgt sie die Datei nur, wenn sich etwas geändert hat, sonst höchstens alle 30 Minuten. Wischst du auf einer Seite oben nach unten, gleicht sie sofort ab.	У мобільному інтернеті Zwergentakt заощаджує трафік: твої записи надсилаються разом, не частіше разу на хвилину. Новини від інших застосунок перевіряє кожні 5 хвилин. Закритий, він передає файл лише тоді, коли щось змінилося, інакше не частіше ніж кожні 30 хвилин. Проведи вниз угорі сторінки, щоб синхронізувати одразу.
+Das geht auch auf jeder Seite: oben mit dem Finger nach unten wischen.	Це працює й на кожній сторінці: проведи пальцем вниз угорі.
+Die Uhrzeit des letzten Abgleichs zeigt, wann dieses Handy die Datei zuletzt gelesen und geschrieben hat. Ob Google Drive sie schon hochgeladen hat, erfährt Zwergentakt nicht.	Час останньої синхронізації показує, коли цей телефон востаннє прочитав і записав файл. Чи Google Диск уже його завантажив, Zwergentakt не знає.
+Hier siehst du, wann zuletzt abgeglichen wurde, und gleichst sofort ab. Schneller geht es auf jeder Seite: oben mit dem Finger nach unten wischen.	Тут видно, коли була остання синхронізація, і можна синхронізувати одразу. Швидше на кожній сторінці: проведи пальцем вниз угорі.
+Loslassen zum Abgleichen	Відпусти, щоб синхронізувати
+Noch nie abgeglichen	Ще не синхронізовано
+Weiterziehen zum Abgleichen	Тягни далі, щоб синхронізувати
+Abgleich prüfen	Перевірити синхронізацію
+Der Abgleich kommt nicht überall an	Синхронізація доходить не всюди
+Der Datensparmodus hält den Abgleich im Hintergrund auf. Was hilft, steht unter „Abgleich im Mobilfunk“.	Заощадження трафіку стримує синхронізацію у фоновому режимі. Що допоможе, описано в розділі «Синхронізація через мобільний інтернет».
+Die anderen Handys werden gefragt.	Запитуємо інші телефони.
+Dieses Handy erreicht die gemeinsame Datei.	Цей телефон має доступ до спільного файлу.
+Dieses Handy hat gerade kein Internet.	На цьому телефоні зараз немає інтернету.
+Ein Handy antwortet, sobald es abgleicht. Am schnellsten geht es, wenn dort Zwergentakt offen ist. Kommt nach 15 Minuten nichts, prüft auf beiden Handys, ob Google Drive Dateien nur über WLAN überträgt, und öffnet Google Drive dort einmal.	Телефон відповідає, щойно синхронізується. Найшвидше, коли там відкрито Zwergentakt. Якщо за 15 хвилин нічого не надійде, перевірте на обох телефонах, чи Google Drive передає файли лише через Wi-Fi, і один раз відкрийте там Google Drive.
+Noch hat sich kein anderes Handy gemeldet.	Жоден інший телефон ще не озвався.
+Seit über einem Tag keine Antwort von: {0}. Tippe, um nachzusehen.	Понад добу немає відповіді від: {0}. Торкнися, щоб переглянути.
+{0}: Dort läuft noch Version {1}. Diese Version kann die Datei nicht mehr lesen und bekommt nichts Neues.	{0}: там ще версія {1}. Вона вже не може прочитати файл і не отримує нічого нового.
+{0}: Dort läuft noch Version {1}. Ob alles ankommt, lässt sich erst ab Version 5.4 prüfen.	{0}: там ще версія {1}. Перевірити, чи все доходить, можна лише від версії 5.4.
+{0}: Hat am {1} Uhr geantwortet. Der Abgleich klappt in beide Richtungen.	{0}: є відповідь ({1}). Синхронізація працює в обох напрямках.
+{0}: Noch keine Antwort auf die Prüfung vom {1} Uhr.	{0}: ще немає відповіді на перевірку ({1}).
+Fragen und Antworten	Запитання та відповіді
+Warum manches in Zwergentakt so gelöst ist	Чому дещо в Zwergentakt зроблено саме так
+Warum ist die App bei Google Play anders als auf GitHub?	Чому застосунок у Google Play відрізняється від того, що на GitHub?
+Google nimmt Apps mit medizinischen Funktionen nur von Organisationen an. Ich veröffentliche als Privatperson und möchte dafür keine Firma und keinen Verein gründen. Deshalb fehlen dort zum Beispiel Krankheit, Medikamente, Impfkalender und U-Untersuchungen. Auf GitHub steht die vollständige App.	Google приймає застосунки з медичними функціями лише від організацій. Я публікую як приватна особа й не хочу заради цього засновувати фірму чи товариство. Тому там немає, наприклад, хвороб, ліків, календаря щеплень і профілактичних оглядів. Повний застосунок є на GitHub.
+Lassen sich diese Teile mit einem Code freischalten?	Чи можна відкрити ці частини кодом?
+Nein. Versteckte Funktionen, die erst nach der Prüfung durch Google auftauchen, verstoßen gegen die Regeln von Google Play. Wer die App aus Google Play hat, sieht deshalb nur, was es in der vollständigen App noch gibt.	Ні. Приховані функції, які з’являються лише після перевірки Google, порушують правила Google Play. Тому в застосунку з Google Play видно лише те, що ще є в повній версії.
+Warum läuft der Abgleich über Google Drive?	Чому синхронізація йде через Google Drive?
+Ein eigener Server kostet jeden Monat Geld, und eure Einträge lägen dann bei mir. So liegen sie verschlüsselt in einer Datei, die euch gehört, und die App kann kostenlos bleiben.	Власний сервер коштує грошей щомісяця, і ваші записи лежали б тоді в мене. А так вони зашифровані у файлі, який належить вам, і застосунок може лишатися безплатним.
+Warum dauert der Abgleich manchmal länger?	Чому синхронізація іноді триває довше?
+Zwergentakt schreibt eure Einträge in die gemeinsame Datei, aber hoch- und herunterladen muss sie Google Drive. Außerdem bremst Android Apps im Hintergrund, um Strom zu sparen. Unter „Familie“ zeigt „Abgleich prüfen“, ob alles ankommt.	Zwergentakt записує ваші дані у спільний файл, але передавати його має Google Drive. До того ж Android сповільнює застосунки у фоні, щоб заощадити заряд. У розділі «Родина» кнопка «Перевірити синхронізацію» показує, чи все доходить.
+Warum brauchen alle Handys eine aktuelle Version?	Чому на всіх телефонах потрібна актуальна версія?
+Neue Funktionen ändern manchmal den Aufbau der gemeinsamen Datei. Ein Handy mit alter Version lässt sie dann in Ruhe, damit nichts verloren geht, und bittet um eine Aktualisierung.	Нові функції іноді змінюють будову спільного файлу. Телефон зі старою версією тоді не чіпає його, щоб нічого не загубилося, і просить оновлення.
+Warum sind alle Werte nur Richtwerte?	Чому всі значення лише орієнтовні?
+Die App rechnet mit euren Einträgen und allgemeinen Empfehlungen. Jedes Kind hat aber seinen eigenen Takt. Fragt bei Sorgen immer ärztlich nach, das kann keine App ersetzen.	Застосунок рахує за вашими записами та загальними рекомендаціями. Але кожна дитина має свій ритм. Якщо щось турбує, завжди питайте лікаря, цього не замінить жоден застосунок.
+Warum ist der Quellcode offen, darf aber nicht verändert werden?	Чому вихідний код відкритий, але змінювати його не можна?
+Alle sollen nachsehen können, was die App mit ihren Daten macht. Veränderte Kopien erlaubt die Lizenz nicht. Unverändert und kostenlos weitergeben darfst du die App gern.	Кожен має змогу побачити, що застосунок робить з його даними. Ліцензія не дозволяє змінених копій. Передавати застосунок далі без змін і безплатно можна залюбки.
+Warum kann ich YouTube-Musik nicht als Datei speichern?	Чому не можна зберегти музику з YouTube як файл?
+Das erlauben die Regeln von YouTube nicht. Für die Toniebox kannst du die Geräusche der App als Datei speichern.	Цього не дозволяють правила YouTube. Для Toniebox можна зберегти як файл звуки застосунку.
+Warum warnt Windows bei der Installation?	Чому Windows попереджає під час встановлення?
+Windows vertraut neuen Programmen erst mit einer bezahlten Signatur. Die habe ich nicht. Lade die Windows-App deshalb nur von der Projektseite auf GitHub.	Windows довіряє новим програмам лише з платним підписом. У мене його немає. Тому завантажуй застосунок для Windows лише зі сторінки проєкту на GitHub.
+Warum klingen manche Übersetzungen holprig?	Чому деякі переклади звучать незграбно?
+Geschrieben ist die App auf Deutsch. Die anderen Sprachen sind maschinell übersetzt und noch nicht von Menschen geprüft, die damit aufgewachsen sind. Über Hinweise freue ich mich.	Застосунок написано німецькою. Інші мови перекладено машинно, і носії мови їх ще не перевіряли. Мене тішить кожна підказка.

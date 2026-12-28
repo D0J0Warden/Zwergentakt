@@ -29,7 +29,7 @@ final class Look {
                 "Über die App", "💛", "Bedienung und Sprache", "👆", "Was ihr seht", "👁️", "Quellen", "📚", "Tipps", "💡", "Für Oma und Opa", "👵", "Zeit für mich", "🛋️", "Tipp des Tages", "💡", "Mehr eintragen", "✏️", "Notiz", "🎙️", "Hinweise", "🔔", "Ablauf", "🕒");
         put(LILAC, "Musik und Geräusche", "🎵", "Musik", "🎵", "Musik für die Toniebox", "🎶", "Abendritual", "🛁", "Nachtdienst", "🦉", "Nachtmodus", "🦉", "Nachtmodus anpassen", "🎛️", "Nacht und Sticker", "🦉", "NFC-Sticker", "🏷️",
                 "Schläfchen", "🧸", "Nachtschlaf", "💤", "Nacht", "💤", "Kind und Schlaf", "👶", "Spielen und Rituale", "🎨", "Welche Bereiche braucht ihr?", "🧭", "Was möchtet ihr festhalten?", "✏️");
-        put(CORAL, "Die ersten Wochen", "🐣", "Hebamme", "🤲", "Infos zu Krankheit und Unfall", "📖", "Guide", "👋", "Idee senden", "💡", "Wunschliste", "🎁", "Wieso kostet die App nichts?", "💛", "Datenschutzerklärung", "🔐", "Nur eine Unterstützung", "🤍", "Notfallkarte", "🆘", "Kita", "🧸", "Aufgaben und Sterne", "⭐", "Schule und Taschengeld", "🎒");
+        put(CORAL, "Die ersten Wochen", "🐣", "Hebamme", "🤲", "Infos zu Krankheit und Unfall", "📖", "Guide", "👋", "Idee senden", "💡", "Wunschliste", "🎁", "Wieso kostet die App nichts?", "💛", "Fragen und Antworten", "💬", "Datenschutzerklärung", "🔐", "Nur eine Unterstützung", "🤍", "Notfallkarte", "🆘", "Kita", "🧸", "Aufgaben und Sterne", "⭐", "Schule und Taschengeld", "🎒");
         put(SKY, "Abpumpen", "🍼", "Töpfchen", "🚽", "Hausaufgaben und Arbeiten", "📝", "Medienzeit", "📺", "Klassenarbeiten und Prüfungen", "🎓", "Schulferien", "🏖️", "Elternabende und Fristen", "🗓️");
         put(SUN, "Familienpinnwand", "📌", "Speiseplan", "🍝");
         put(MINT, "Aufgabenverteilung", "🧹");

@@ -75,6 +75,8 @@ final class Thing extends Item {
     static final String HOME = "home", PERSON = "person", KEY = "key";
     /** Übergabe von Kindern an eine Betreuung, siehe Hand: title = wer betreut, text = Name der Eltern, log = Kinder und Bereiche, state = Stand, at = seit wann. */
     static final String CARE = "care";
+    /** Frage und Antwort zwischen den Handys, siehe Echo. */
+    static final String ECHO = "echo";
     /** Essen in Kita oder Schule: at = Tag, title = Gericht, text = Notiz. */
     static final String MEAL = "meal";
     /** Schulferien: Bundesland, je Kind eines, text = Kürzel aus Holidays. Eigene freie Tage: title, at = erster Tag, count = Anzahl. */

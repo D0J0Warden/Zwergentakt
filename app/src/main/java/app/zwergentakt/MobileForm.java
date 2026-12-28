@@ -39,6 +39,15 @@ final class MobileForm {
         return m.getActiveNetwork() != null && m.isActiveNetworkMetered();
     }
 
+    /** Was Android gerade am Übertragen hindert, sonst leer. */
+    static String net(Context c) {
+        ConnectivityManager m = c.getSystemService(ConnectivityManager.class);
+        android.net.NetworkCapabilities n = m.getNetworkCapabilities(m.getActiveNetwork());
+        if (n == null || !n.hasCapability(android.net.NetworkCapabilities.NET_CAPABILITY_VALIDATED)) return T.t("Dieses Handy hat gerade kein Internet.");
+        if (metered(c) && m.getRestrictBackgroundStatus() == ConnectivityManager.RESTRICT_BACKGROUND_STATUS_ENABLED) return T.t("Der Datensparmodus hält den Abgleich im Hintergrund auf. Was hilft, steht unter „Abgleich im Mobilfunk“.");
+        return "";
+    }
+
     static void show(MainActivity a) {
         prefs(a).edit().putBoolean("mobile", true).apply();
         boolean saver = a.getSystemService(ConnectivityManager.class).getRestrictBackgroundStatus() == ConnectivityManager.RESTRICT_BACKGROUND_STATUS_ENABLED;
@@ -53,8 +62,8 @@ final class MobileForm {
             box.addView(Ui.button(a, "Zwergentakt", false, v -> data(a, a.getPackageName())), Ui.full(a, 10));
             if (drive != null) box.addView(Ui.button(a, "Google Drive", false, v -> data(a, DRIVE)), Ui.full(a, 8));
         }
-        box.addView(Ui.text(a, T.t("Im Mobilfunk spart Zwergentakt Daten: Eigene Einträge gehen gebündelt raus, höchstens einmal pro Minute. Neues von den anderen holt die App alle 5 Minuten, bei geschlossener App etwa alle 30 Minuten. Ein Tipp auf die Leiste gleicht sofort ab."), 14, Ui.DIM), Ui.full(a, 18));
-        box.addView(Ui.text(a, T.t("Die Uhrzeit in der Leiste zeigt, wann dieses Handy die Datei zuletzt gelesen und geschrieben hat. Ob Google Drive sie schon hochgeladen hat, erfährt Zwergentakt nicht."), 14, Ui.DIM), Ui.full(a, 10));
+        box.addView(Ui.text(a, T.t("Im Mobilfunk spart Zwergentakt Daten: Eigene Einträge gehen gebündelt raus, höchstens einmal pro Minute. Nach Neuem von den anderen sieht die App alle 5 Minuten. Bei geschlossener App überträgt sie die Datei nur, wenn sich etwas geändert hat, sonst höchstens alle 30 Minuten. Wischst du auf einer Seite oben nach unten, gleicht sie sofort ab."), 14, Ui.DIM), Ui.full(a, 18));
+        box.addView(Ui.text(a, T.t("Die Uhrzeit des letzten Abgleichs zeigt, wann dieses Handy die Datei zuletzt gelesen und geschrieben hat. Ob Google Drive sie schon hochgeladen hat, erfährt Zwergentakt nicht."), 14, Ui.DIM), Ui.full(a, 10));
         android.widget.ScrollView scroll = new android.widget.ScrollView(a);
         scroll.addView(box);
         new AlertDialog.Builder(a).setTitle(T.t("Abgleich im Mobilfunk")).setView(scroll).setPositiveButton(T.t("Fertig"), (d, w) -> a.render()).show();

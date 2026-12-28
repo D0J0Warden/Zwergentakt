@@ -480,6 +480,7 @@ final class MorePage {
         // Steht ohne Überschrift immer sichtbar da.
         new Group(page, "", SHOWN);
         entry("Wieso kostet die App nichts?", "Die Geschichte hinter Zwergentakt", () -> a.open(MainActivity.WHY));
+        entry("Fragen und Antworten", "Warum manches in Zwergentakt so gelöst ist", () -> a.open(MainActivity.FAQ));
         entry("Datenschutzerklärung", "Welche Daten die App nutzt und wer sie bekommt", () -> a.browse("https://github.com/D0J0Warden/Zwergentakt/blob/main/PRIVACY" + (T.lang.equals("de") ? "" : ".en") + ".md"));
 
         orga(page, HIDDEN);
