@@ -156,6 +156,6 @@ Rechentests: `test/V.java`, `S.java`, `Y.java`, `D.java`, `M.java`, `N.java`, `G
 
 ## Lizenz
 
-Der Quellcode ist für alle einsehbar („source available“). Du darfst die App kostenlos nutzen und unverändert weitergeben. Änderungen, eigene Apps daraus und der Verkauf sind nicht erlaubt. Maßgeblich ist die [Zwergentakt-Lizenz](LICENSE), sie beruht auf der PolyForm Strict License 1.0.0. Versionen bis 4.0 bleiben unter der GNU GPL 3. Fremde Bestandteile stehen in [NOTICE.md](NOTICE.md), der Datenschutz in [PRIVACY.md](PRIVACY.md).
+Der Quellcode ist für alle einsehbar („source available“). Du darfst die App kostenlos nutzen und unverändert weitergeben. Änderungen, eigene Apps daraus und der Verkauf sind nicht erlaubt. Maßgeblich ist die [Zwergentakt-Lizenz](LICENSE), sie beruht auf der PolyForm Strict License 1.0.0. Eine Zusage, dass alle Funktionen dauerhaft kostenlos bleiben, gibt es nicht: Spätere Versionen können Funktionen ändern oder nur gegen Bezahlung anbieten. Was bis dahin damit gemacht wurde, bleibt erhalten. Versionen bis 4.0 bleiben unter der GNU GPL 3. Fremde Bestandteile stehen in [NOTICE.md](NOTICE.md), der Datenschutz in [PRIVACY.md](PRIVACY.md).
 
 Die App ist kein Medizinprodukt. Sie diagnostiziert, behandelt, heilt und verhindert keine Krankheiten und ersetzt keine ärztliche Beratung.

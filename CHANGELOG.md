@@ -20,6 +20,7 @@ Alle Versionen von Zwergentakt, die neueste zuerst. Ab 2.0 installiert sich jede
 - **Aufnahmen mitschreiben**, freiwillig: Überall, wo du etwas aufnimmst (Tagebuch, Nachtansicht, Fragen und Notizen zur Hebamme, Pinnwand), erscheint der Text schon beim Sprechen. Am Ende fragt die App, ob du ihn übernimmst, vorher kannst du ihn ändern. Die Aufnahme bleibt in jedem Fall. Einschalten unter „Einstellungen“, „Bedienung und Sprache“: nur auf dem Handy oder auch über das Internet. Das geht ab Android 13 sowie in Chrome und Edge, nicht in der Windows-App und nicht in Brave.
 - **Fertige Aufnahmen als Text**: Auf dem Handy schreibt das Blatt neben „Abspielen“ auch ältere Aufnahmen auf, dazu Sprachnachrichten von anderen.
 - **Mikrofon neben mehr Textfeldern**: auch bei Notizen im Tagebuch, an Terminen, Elternabenden, Hobbys, Lernthemen, im Album und bei eigenen Kacheln.
+- **Lizenz genauer gefasst**: Es gibt keine Zusage mehr, dass Funktionen dauerhaft kostenlos bleiben. Spätere Versionen können Funktionen ändern oder nur gegen Bezahlung anbieten. Alles, was bis dahin damit gemacht wurde, bleibt erhalten. Das gilt ab 5.8.
 - **Herunterziehen steht am Anfang des Guides**, als erster Schritt im Rundgang und auf der Seite „So einfach geht es“.
 - **Releases sind sofort vollständig**: Eine Version erscheint auf GitHub erst, wenn APK, Windows- und Browserversion dabei sind.
 
