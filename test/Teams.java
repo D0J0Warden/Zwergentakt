@@ -254,6 +254,72 @@ public class Teams {
         check(Team.newGoods(l, seen, "Mama") && !Team.newGoods(l, seen, "Papa"), "nur Neues von anderen öffnet das Fenster");
         seen.add("id-Brot");
         check(!Team.newGoods(l, seen, "Mama"), "Gezeigtes öffnet es nicht noch einmal");
+        history();
+        spoken();
+        needs();
+    }
+
+    static Thing good(String title, String list) {
+        Thing t = make(Thing.SHOP, title, "Mama");
+        t.log = list;
+        t.id = "id-" + title;
+        return t;
+    }
+
+    /** Einkäufe: wer abgehakt hat, wann etwas in den Verlauf kommt und wann es gelöscht wird. */
+    static void history() {
+        java.time.ZoneId z = java.time.ZoneId.of("Europe/Berlin");
+        long today = java.time.LocalDate.of(2026, 12, 28).toEpochDay(), now = java.time.LocalDate.of(2026, 12, 28).atTime(11, 0).atZone(z).toInstant().toEpochMilli(), day = 86_400_000L;
+        List<Thing> l = new ArrayList<>(java.util.Arrays.asList(good("Milch", "Supermarkt"), good("Brot", "Supermarkt"), good("Seife", "Drogerie")));
+        Team.buy(l, l.get(0), "Mama", now);
+        check(l.get(0).text.equals("Mama") && !Team.past(l.get(0), today, z) && Team.trips(l, today, z).isEmpty(), "Verlauf erst nach dem Einkauf");
+        Team.buy(l, l.get(0), "Mama", now);
+        check(l.get(0).state == 0 && l.get(0).text.isEmpty(), "Haken zurück");
+        Team.buy(l, l.get(0), "Mama", now);
+        Team.buy(l, l.get(1), "Papa", now + 1000);
+        List<List<Thing>> t = Team.trips(l, today, z);
+        check(t.size() == 1 && t.get(0).size() == 2 && t.get(0).get(0).text.equals("Papa") && l.get(2).value == 0, "letzter Haken schließt nur diese Liste ab");
+        l.add(good("Käse", "Supermarkt"));
+        check(Team.past(l.get(0), today, z) && !Team.past(l.get(3), today, z), "Neues öffnet den alten Einkauf nicht wieder");
+        Team.buy(l, l.get(3), "Oma", now + 5 * day);
+        t = Team.trips(l, today + 5, z);
+        check(t.size() == 2 && t.get(0).get(0).title.equals("Käse"), "je Tag ein Einkauf, neuester zuerst");
+        l.add(good("Eier", "Supermarkt"));
+        l.add(good("Mehl", "Supermarkt"));
+        Team.buy(l, l.get(4), "Mama", now + 5 * day);
+        check(!Team.past(l.get(4), today + 5, z) && Team.past(l.get(4), today + 6, z), "am nächsten Tag von selbst im Verlauf");
+        Team.close(l, "Supermarkt");
+        check(Team.past(l.get(4), today + 5, z) && l.get(5).state == 0 && l.get(5).value == 0, "abschließen, obwohl noch etwas offen ist");
+        check(Team.stale(l, today + 14, z).isEmpty() && Team.stale(l, today + 15, z).size() == 2 && Team.trips(l, today + 15, z).size() == 1, "nach 14 Tagen gelöscht");
+        Thing v = make(Thing.PIN, "Sprachnachricht", "Mama"), p = make(Thing.PIN, "Zettel", "Mama");
+        v.text = "AAAA";
+        v.value = p.value = today;
+        l = new ArrayList<>(java.util.Arrays.asList(v, p));
+        check(Team.stale(l, today, z).isEmpty() && Team.stale(l, today + 1, z).equals(java.util.Collections.singletonList(v)), "abgelaufene Sprachnachricht wird gelöscht, Text nur ausgeblendet");
+    }
+
+    static void spoken() {
+        is("de", Team.spoken("Milch und zwei Brote, Butter und und Sand", "de"), "Milch", "Zwei Brote", "Butter", "Und Sand");
+        is("Komma in Zahlen", Team.spoken("1,5 Liter Milch, und Hundefutter", "de"), "1,5 Liter Milch", "Hundefutter");
+        is("oder", Team.spoken("Zoo oder Schwimmbad", "de"), "Zoo", "Schwimmbad");
+        is("en", Team.spoken("milk and bread and candy", "en"), "Milk", "Bread", "Candy");
+        is("uk", Team.spoken("молоко і хліб та масло", "uk"), "Молоко", "Хліб", "Масло");
+        is("ar", Team.spoken("حليب، خبز أو زبدة", "ar"), "حليب", "خبز", "زبدة");
+        check(Team.spoken("  ", "de").isEmpty(), "nichts gesagt");
+    }
+
+    static void is(String what, List<String> got, String... want) {
+        check(got.equals(java.util.Arrays.asList(want)), "Gesprochenes " + what + ": " + got);
+    }
+
+    /** Bereiche: alles in Orga und Menus bekannt, ohne Auswahl alles sichtbar, Notfallkarte immer. */
+    static void needs() {
+        for (String[] l : Need.ITEMS) check(java.util.Arrays.asList(Menus.ORGA).containsAll(java.util.Arrays.asList(l)), "Bereich mit unbekanntem Punkt");
+        check(Need.KEYS.length == Need.ITEMS.length && Need.NAMES.length == Need.ITEMS.length && Need.TEXTS.length == Need.ITEMS.length && Need.EMOJI.length == Need.ITEMS.length, "Bereiche vollständig");
+        for (String n : Menus.ORGA) check(Need.has(n, new ArrayList<>(), 5), "ohne Auswahl alles");
+        List<String> home = java.util.Collections.singletonList("home");
+        check(Need.has("Einkaufslisten", home, 5) && !Need.has("Kita", home, 5) && Need.has("Notfallkarte", home, 5) && Need.has("Flasche", home, 5), "nur Haushalt");
+        for (String[] l : Need.ITEMS) for (String n : l) for (String[] t : Track.ITEMS) check(!java.util.Arrays.asList(t).contains(n), "doppelt gefragt: " + n);
     }
 
     /** Selbst angelegte Rollen. */

@@ -29,6 +29,7 @@ final class Edition {
     private static final String[] TEXTS = {
             "Termine und U-Untersuchungen", "Termine",
             "Termine und Gesundheit", "Termine und Entwicklung",
+            "Termine mit Erinnerung, Vorsorge und die ersten Wochen", "Termine mit Erinnerung und die ersten Wochen",
             "Mahlzeiten, Windeln, Gesundheit und Notizen", "Mahlzeiten, Windeln und Notizen",
             "Notizen und Gesundheit", "Notizen und mehr",
             "Krankheit, Brei, Medikament und alles andere", "Brei, Gewicht und alles andere",
@@ -41,7 +42,6 @@ final class Edition {
             "Dort findest du Termine, Impfungen, Notfallkarte, Kita und Schule.", "Dort findest du Termine, Notfallkarte, Kita und Schule.",
             "Nicht jede Familie möchte alles eintragen. Wählt nur, was euch wichtig ist, zum Beispiel Schlaf oder Medikamente. Das lässt sich jederzeit ändern.",
             "Nicht jede Familie möchte alles eintragen. Wählt nur, was euch wichtig ist, zum Beispiel Schlaf oder Essen. Das lässt sich jederzeit ändern.",
-            "Zum Beispiel nur Schlaf, oder nur Essen und Medikamente.", "Zum Beispiel nur Schlaf oder nur Essen.",
             "Allergien, Medikamente, Krankenkasse und wichtige Nummern auf einen Blick. Du kannst die Karte auch als PDF oder Scheckkarte teilen.",
             "Wichtige Nummern auf einen Blick. Du kannst die Karte auch als PDF oder Scheckkarte teilen.",
             "Vitamin D jeden Tag, Baden zweimal pro Woche, Müll immer am Dienstag: Du bestimmst den Rhythmus und die Erinnerung. Was heute dran ist, steht auch auf der Seite „Heute“ und lässt sich mit einem Tipp abhaken.",

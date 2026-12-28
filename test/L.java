@@ -42,12 +42,16 @@ public class L {
                 }
                 check(found > 30, "Texte der geführten Erklärung gefunden: " + found);
             }
+            if (p.endsWith("SettingsPage.java")) {
+                m = Pattern.compile("\"([^\"]*)\"").matcher(text.substring(text.indexOf("TOPICS = {"), text.indexOf("}};")));
+                while (m.find()) used.add(m.group(1));
+            }
             if (p.endsWith("Sources.java")) {
                 m = Pattern.compile("new Source\\(\"\\w+\", \"([^\"]*)\"").matcher(text);
                 while (m.find()) used.add(m.group(1));
             }
             if (p.endsWith("MorePage.java") || p.endsWith("TodayPage.java") || p.endsWith("LifePage.java") || p.endsWith("ParentLock.java") || p.endsWith("Notes.java") || p.endsWith("HobbyPage.java")) {
-                m = Pattern.compile("(?:entry|Group|page|Entry|head|plain|event)\\((?:page, )?((?:\"[^\"]*\"(?:, )?)+)|String\\[\\](?: \\w+ =)? \\{([^}]*)\\}").matcher(text);
+                m = Pattern.compile("(?:entry|r\\.add|Group|page|Entry|head|plain|event)\\((?:page, )?((?:\"[^\"]*\"(?:, )?)+)|String\\[\\](?: \\w+ =)? \\{([^}]*)\\}").matcher(text);
                 while (m.find()) {
                     Matcher q = Pattern.compile("\"([^\"]*)\"").matcher(m.group(1) != null ? m.group(1) : m.group(2));
                     while (q.find()) {
@@ -69,6 +73,8 @@ public class L {
         Collections.addAll(used, Menus.TODAY);
         Collections.addAll(used, Track.NAMES);
         Collections.addAll(used, Track.TEXTS);
+        Collections.addAll(used, Need.NAMES);
+        Collections.addAll(used, Need.TEXTS);
         for (String[] s : Album.IDEAS) used.add(s[0]);
         Collections.addAll(used, PassReader.OTHER);
         Collections.addAll(used, Learn.REASONS);

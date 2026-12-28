@@ -220,6 +220,10 @@ final class TeamPage {
     private void board(LinearLayout page) {
         a.life.head(page, "Familienpinnwand", T.t("Kurze Nachrichten für alle in dieser Familie. Andere Familien sehen sie nicht."));
         if (home().can(Thing.PIN)) page.addView(Ui.button(a, T.t("Nachricht anpinnen"), true, v -> rules(() -> pin(null))), Ui.full(a, 14));
+        if (home().can(Thing.PIN)) {
+            page.addView(Ui.button(a, "🎙️  " + T.t("Sprachnachricht aufnehmen"), false, v -> rules(this::speak)), Ui.full(a, 8));
+        }
+        clean();
         List<Thing> pins = Team.pins(all(), today());
         if (pins.isEmpty()) a.life.hint(page, T.t("Noch nichts angepinnt."));
         for (Thing t : pins) if (!reported(page, t)) pin(page, t);
@@ -230,13 +234,65 @@ final class TeamPage {
         LinearLayout row = Ui.row(a), text = Ui.column(a);
         row.setPaddingRelative(Ui.dp(a, 16), Ui.dp(a, 12), Ui.dp(a, 6), Ui.dp(a, 12));
         row.setBackground(Ui.box(a, t.state == 1 ? Ui.RAISED : Ui.SURFACE, Ui.ROUND));
-        TextView words = Ui.text(a, (t.state == 1 ? "📌 " : "") + t.title, 17, Ui.TEXT);
-        text.addView(words);
+        text.addView(Ui.text(a, (t.state == 1 ? "📌 " : "") + (Team.voice(t) ? "🎙️ " : "") + t.title, 17, Ui.TEXT));
         String when = a.life.day(Instant.ofEpochMilli(t.at).atZone(a.zone).toLocalDate().toEpochDay()) + ", " + Ui.clock(t.at);
         text.addView(Ui.text(a, (t.by.isEmpty() ? "" : t.by + ", ") + when + (t.value > 0 ? ", " + T.t("bis {0}", a.life.day((long) t.value)) : ""), 13, Ui.DIM), Ui.full(a, 4));
+        if (Team.voice(t)) {
+            java.io.File sound = sound(t);
+            if (sound != null) text.addView(DiaryPage.play(a, sound), Ui.full(a, 8));
+        }
         row.addView(text, Ui.share(a, 0));
         if (home().role != Role.VIEWER) row.addView(Ui.icon(a, R.drawable.ic_more, "Ändern", () -> pinMenu(t)), new LinearLayout.LayoutParams(Ui.dp(a, 48), Ui.dp(a, 48)));
         page.addView(row, Ui.full(a, 8));
+    }
+
+    /** Der Ton liegt im Eintrag, zum Abspielen braucht es eine Datei. null = nicht lesbar. */
+    private java.io.File sound(Thing t) {
+        java.io.File f = Media.shared(a, "Pinnwand " + t.id.replaceAll("[^A-Za-z0-9-]", "_") + ".m4a");
+        if (Media.has(f)) return f;
+        try (java.io.OutputStream out = new java.io.FileOutputStream(f)) {
+            out.write(java.util.Base64.getDecoder().decode(t.text));
+            return f;
+        } catch (java.io.IOException | IllegalArgumentException e) {
+            return null;
+        }
+    }
+
+    /** Eine kurze Aufnahme, die alle in der Familie abspielen können. Sie hängt eine Woche. */
+    private void speak() {
+        int n = 0;
+        for (Thing t : Team.pins(all(), today())) if (Team.voice(t)) n++;
+        if (n >= Team.VOICES) {
+            a.toast(T.t("Es hängen schon {0} Sprachnachrichten. Lösche zuerst eine alte.", n));
+            return;
+        }
+        int home = Homes.current(a);
+        java.io.File f = Media.shared(a, "Aufnahme.m4a");
+        f.delete();
+        Voice.message(a, f, () -> {
+            String text;
+            try (java.io.InputStream in = new java.io.FileInputStream(f)) {
+                java.io.ByteArrayOutputStream all = new java.io.ByteArrayOutputStream();
+                byte[] b = new byte[8192];
+                for (int k; (k = in.read(b)) > 0; ) all.write(b, 0, k);
+                text = java.util.Base64.getEncoder().encodeToString(all.toByteArray());
+            } catch (java.io.IOException e) {
+                text = "";
+            }
+            f.delete();
+            if (text.isEmpty()) {
+                a.toast(T.t("Die Aufnahme konnte nicht gespeichert werden."));
+                return;
+            }
+            Store s = store(home);
+            Thing t = a.life.make(Thing.PIN, T.t("Sprachnachricht"));
+            t.text = text;
+            t.at = System.currentTimeMillis();
+            t.value = today() + 7;
+            t.by = s.me;
+            s.things.add(t);
+            a.changed(s);
+        });
     }
 
     private void pinMenu(Thing t) {
@@ -260,7 +316,7 @@ final class TeamPage {
     private void pin(Thing old) {
         LinearLayout box = a.life.form();
         EditText text = a.life.lines(T.t("Zum Beispiel: Oma kommt am Samstag"), old == null ? "" : old.title);
-        box.addView(text);
+        box.addView(Speech.field(a, text, false));
         long[] end = {old == null ? 0 : (long) old.value};
         int[] days = {0, 1, 7, 30};
         int now = end[0] == 0 ? 0 : -1;
@@ -280,6 +336,18 @@ final class TeamPage {
             t.value = end[0];
             add(t);
         }, null);
+    }
+
+    /** Löscht, was seine Zeit hinter sich hat. */
+    void clean() {
+        for (int f : Homes.ids(a)) {
+            Store s = store(f);
+            List<Thing> l = Team.stale(s.things, today(), a.zone);
+            l.removeIf(t -> !s.can(t.kind));
+            if (l.isEmpty()) continue;
+            for (Thing t : l) Team.drop(s.things, t.id);
+            s.save();
+        }
     }
 
     /** Neue Nachrichten von anderen in allen Familien, null = keine. */
@@ -374,7 +442,7 @@ final class TeamPage {
     private void job(Thing old, String title) {
         LinearLayout box = a.life.form(), list = Ui.column(a);
         EditText name = a.field(T.t("Was ist zu tun?"), title);
-        box.addView(name);
+        box.addView(Speech.field(a, name, false));
         box.addView(Ui.text(a, T.t("Wer? Ohne Auswahl macht es, wer Zeit hat."), 14, Ui.DIM), Ui.full(a, 12));
         List<String> chosen = new ArrayList<>(old == null ? new ArrayList<>() : Team.people(old)), known = people();
         for (String s : chosen) if (!known.contains(s)) known.add(s);
@@ -473,6 +541,7 @@ final class TeamPage {
 
     private void shop(LinearLayout page) {
         a.life.head(page, "Einkaufslisten", T.t("Eine Liste je Geschäft, für alle in dieser Familie. Im Laden antippen, was im Wagen liegt."));
+        clean();
         List<Thing> all = Life.of(all(), Thing.SHOP);
         Set<String> lists = new LinkedHashSet<>(Arrays.asList(LISTS));
         for (Thing t : all) lists.add(t.log);
@@ -498,7 +567,7 @@ final class TeamPage {
         if (Team.goods(all, Long.MAX_VALUE).size() > 1) page.addView(Ui.button(a, "🛒  " + T.t("Alle Listen auf einmal"), false, v -> a.shopping.open()), Ui.full(a, 8));
 
         List<Thing> open = new ArrayList<>(), done = new ArrayList<>();
-        for (Thing t : all) if (t.log.equals(shop)) (t.state == 0 ? open : done).add(t);
+        for (Thing t : all) if (t.log.equals(shop) && !Team.past(t, today(), a.zone)) (t.state == 0 ? open : done).add(t);
         done.sort((x, y) -> Long.compare(y.at, x.at));
         for (Thing t : open) good(page, t, may);
         if (open.isEmpty()) a.life.hint(page, T.t("Auf dieser Liste steht nichts mehr."));
@@ -511,16 +580,14 @@ final class TeamPage {
         if (!done.isEmpty()) {
             page.addView(Ui.title(a, T.t("Gekauft")));
             for (Thing t : done) good(page, t, may);
-            if (may) page.addView(Ui.button(a, T.t("Gekauftes entfernen"), false, v -> bought(shop)), Ui.full(a, 8));
+            if (may) page.addView(Ui.button(a, T.t("Einkauf abschließen"), false, v -> bought(shop)), Ui.full(a, 8));
         }
         if (may) a.life.suggest(page, T.all(GOODS), open, this::good, () -> goods(home(), shop));
+        history(page, may);
     }
 
     private void good(LinearLayout page, Thing t, boolean may) {
-        a.life.tick(page, t.title, "", t.state == 1, () -> edit(t, x -> {
-            x.state = 1 - x.state;
-            x.at = System.currentTimeMillis();
-        }), may ? () -> ask(t, t.title) : null);
+        a.life.tick(page, t.title, t.state == 1 && !t.text.isEmpty() ? T.t("Abgehakt von {0}", t.text) : "", t.state == 1, () -> edit(t, x -> Team.buy(home().things, x, me(), System.currentTimeMillis())), may ? () -> ask(t, t.title) : null);
     }
 
     private List<Store> kids() {
@@ -546,7 +613,8 @@ final class TeamPage {
     void goods(Store to, String list) {
         LinearLayout box = a.life.form();
         EditText e = a.life.lines(T.t("Je Zeile etwas, zum Beispiel 2 Milch"), "");
-        box.addView(e);
+        box.addView(Speech.field(a, e, true));
+        if (Speech.here(a)) a.life.hint(box, T.t("Beim Sprechen trennt „und“ die Einträge, zum Beispiel: Milch und Brot und Butter."));
         a.life.show(T.t(list), box, () -> {
             Store s = store(to.id);
             for (String x : Life.lines(LifePage.get(e))) {
@@ -561,7 +629,49 @@ final class TeamPage {
 
     private void bought(String list) {
         Store s = home();
-        if (s.things.removeIf(t -> t.kind.equals(Thing.SHOP) && t.state == 1 && t.log.equals(list))) a.changed(s);
+        Team.close(s.things, list);
+        a.changed(s);
+    }
+
+    /** Abgeschlossene Einkäufe aller Listen dieser Familie. */
+    private void history(LinearLayout page, boolean may) {
+        List<List<Thing>> trips = Team.trips(all(), today(), a.zone);
+        if (trips.isEmpty()) return;
+        page.addView(Ui.title(a, T.t("Verlauf")));
+        for (List<Thing> l : trips) {
+            Set<String> who = new LinkedHashSet<>();
+            for (Thing t : l) if (!t.text.isEmpty()) who.add(t.text);
+            List<String> lines = new ArrayList<>();
+            lines.add(a.life.day(Instant.ofEpochMilli(l.get(0).at).atZone(a.zone).toLocalDate().toEpochDay()) + ", " + Ui.clock(l.get(0).at));
+            if (!who.isEmpty()) lines.add(T.t("Abgehakt von {0}", String.join(", ", who)));
+            // Waren mehrere dabei, steht der Name hinter jeder Sache.
+            for (Thing t : l) lines.add("✓ " + t.title + (who.size() > 1 && !t.text.isEmpty() ? " (" + t.text + ")" : ""));
+            a.life.line(page, T.t(l.get(0).log), String.join("\n", lines), "", !may ? null : () -> again(l));
+        }
+        a.life.hint(page, T.t("Einkäufe bleiben {0} Tage im Verlauf und werden dann gelöscht.", Team.HISTORY));
+    }
+
+    /** Aus dem Verlauf zurück auf die Liste oder ganz weg. */
+    private void again(List<Thing> trip) {
+        String[] names = new String[trip.size()];
+        boolean[] on = new boolean[names.length];
+        for (int i = 0; i < names.length; i++) names[i] = trip.get(i).title;
+        new AlertDialog.Builder(a).setTitle(T.t("Was soll wieder auf die Liste?")).setMultiChoiceItems(names, on, (d, i, now) -> on[i] = now)
+                .setNegativeButton(T.t("Abbrechen"), null).setNeutralButton(T.t("Löschen"), (d, w) -> {
+                    Store s = home();
+                    for (Thing t : trip) Team.drop(s.things, t.id);
+                    a.changed(s);
+                }).setPositiveButton(T.t("Auf die Liste"), (d, w) -> {
+                    Store s = home();
+                    for (int i = 0; i < on.length; i++) {
+                        if (!on[i]) continue;
+                        Thing t = a.life.make(Thing.SHOP, names[i]);
+                        t.log = trip.get(i).log;
+                        t.by = s.me;
+                        s.things.add(t);
+                    }
+                    a.changed(s);
+                }).show();
     }
 
     /** Auf Kinderhandys stimmt nur das Kind selbst ab. */
@@ -694,8 +804,9 @@ final class TeamPage {
     private void poll() {
         LinearLayout box = a.life.form();
         EditText title = a.field(T.t("Frage, zum Beispiel: Was essen wir am Sonntag?"), ""), options = a.life.lines(T.t("Je Zeile eine Möglichkeit"), "");
-        box.addView(title);
-        box.addView(options, Ui.full(a, 8));
+        box.addView(Speech.field(a, title, false));
+        box.addView(Speech.field(a, options, true), Ui.full(a, 8));
+        if (Speech.here(a)) a.life.hint(box, T.t("Beim Sprechen trennt „oder“ die Möglichkeiten, zum Beispiel: Zoo oder Schwimmbad."));
         box.addView(Ui.button(a, T.t("Ja oder Nein"), false, v -> options.setText(T.t("Ja") + "\n" + T.t("Nein"))), Ui.full(a, 8));
         long[] end = {0};
         int[] days = {0, 1, 3, 7};

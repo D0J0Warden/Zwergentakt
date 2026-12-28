@@ -7,9 +7,11 @@ import android.widget.LinearLayout;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
-import java.util.Locale;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Set;
 
-/** Alle Einstellungen auf einer Seite. Jede Änderung gilt sofort. */
+/** Alles zum Einstellen auf einer Seite, nach Themen. Jede Änderung gilt sofort. */
 final class SettingsPage {
     private static final DateTimeFormatter DATE = T.date("d. MMMM yyyy");
     private static final int[] REMIND = {0, 5, 10, 15, 30};
@@ -17,6 +19,46 @@ final class SettingsPage {
 
     SettingsPage(MainActivity a) {
         this.a = a;
+    }
+
+    /** Name des Themas und was darin steckt, zum Anzeigen und für die Suche. */
+    static final String[][] TOPICS = {
+            {"Kind und Schlaf", "Geburtstag", "Morgens wach gegen", "Gewünschte Schlafenszeit", "Nachtschlaf insgesamt", "Leicht- und Tiefschlaf schätzen", "Kurze Fragen zum Schlaf"},
+            {"Was ihr seht", "Welche Bereiche braucht ihr?", "Was möchtet ihr festhalten?", "Menüs anpassen", "Nachtmodus anpassen"},
+            {"Bedienung und Sprache", "Sprache", "Schriftgröße", "Mahlzeiten und Windeln eintragen"},
+            {"Benachrichtigungen und Erinnerungen", "Arbeitsmodus", "Benachrichtigungen", "Einkaufslisten", "Wochenrückblick am Sonntag"},
+            {"Familie und Elternsperre", "Familie", "Rollen", "Elternsperre"},
+            {"Daten und Sicherung", "Sicherung speichern", "Sicherung einlesen", "Automatische Sicherung", "Passwort für Sicherungen"},
+            {"Handy und Geräte", "Kachel in den Schnelleinstellungen", "Widget auf den Startbildschirm", "Smartwatch", "NFC-Sticker"}};
+    private final Set<String> open = new HashSet<>();
+    private final Fold[] folds = new Fold[TOPICS.length];
+
+    static String inside(String[] topic) {
+        return String.join(", ", T.all(Arrays.copyOfRange(topic, 1, topic.length)));
+    }
+
+    /** Öffnet die Einstellungen mit nur diesem Thema aufgeklappt. */
+    void at(String topic) {
+        open.clear();
+        open.add(topic);
+        a.open(MainActivity.SETTINGS);
+    }
+
+    /** Für den Guide: klappt auf, worin die Stelle steckt. */
+    void reveal(String name) {
+        for (int i = 0; i < TOPICS.length; i++) if (folds[i] != null && Arrays.asList(TOPICS[i]).indexOf(name) > 0) folds[i].open();
+    }
+
+    private LinearLayout topic(LinearLayout page, int i) {
+        folds[i] = new Fold(a, page, open, TOPICS[i][0], inside(TOPICS[i]));
+        return folds[i].body;
+    }
+
+    /** Die Punkte, die auch die Suche unter „Mehr“ kennt. */
+    private MorePage.Row rows(LinearLayout box) {
+        return (name, text, action) -> {
+            if (Edition.has(name)) a.life.line(box, T.t(name), T.t(text), "", action);
+        };
     }
 
     /** Zeile mit dem jetzigen Stand. */
@@ -45,13 +87,11 @@ final class SettingsPage {
         Store store = a.store;
         SleepMath.Settings s = store.settings;
         page.addView(Ui.button(a, T.t("Zurück"), false, v -> a.back()));
-        page.addView(Ui.head(a, T.t("Einstellungen"), 26), Ui.full(a, 16));
+        a.life.head(page, "Einstellungen", T.t("Alles zum Einstellen an einem Ort. Tippe auf ein Thema, um es aufzuklappen. Jede Änderung gilt sofort."));
 
-        page.addView(Ui.title(a, T.t("Dein Baby")));
-        line(page, store.name.isEmpty() ? T.t("Name und Geburtstag") : store.name, store.hasBirthDay ? LocalDate.ofEpochDay(s.birthDay).format(DATE) : T.t("Eintragen"), a::editProfile);
-
-        page.addView(Ui.title(a, T.t("Schlaf")));
-        line(page, T.t("Morgens wach gegen"), Ui.clockOf(s.morning), () -> new TimePickerDialog(a, (w, h, m) -> {
+        LinearLayout box = topic(page, 0);
+        line(box, store.name.isEmpty() ? T.t("Name und Geburtstag") : store.name, store.hasBirthDay ? LocalDate.ofEpochDay(s.birthDay).format(DATE) : T.t("Eintragen"), a::editProfile);
+        line(box, T.t("Morgens wach gegen"), Ui.clockOf(s.morning), () -> new TimePickerDialog(a, (w, h, m) -> {
             if (h < 3 || h * 60 + m > 12 * 60) {
                 a.toast(T.t("Aufstehen geht von 3 bis 12 Uhr."));
                 return;
@@ -59,95 +99,105 @@ final class SettingsPage {
             a.store.settings.morning = h * 60 + m;
             a.changed();
         }, s.morning / 60, s.morning % 60, true).show());
-        line(page, T.t("Gewünschte Schlafenszeit"), s.wish ? Ui.clockOf(s.bed) : T.t("Keine"), this::bed);
-        line(page, T.t("Nachtschlaf insgesamt"), s.night == 0 ? T.t("Keine Angabe") : T.t("Etwa {0}", Ui.span(s.night * SleepMath.MIN)), this::night);
-        hint(page, T.t("Gerechnet wird mit der Wachzeit. Die Schlafenszeit ist freiwillig und verschiebt das Ergebnis höchstens um {0} Minuten. Der Nachtschlaf ist auch freiwillig und zählt zur Hälfte für das Aufwachen am Morgen.", SleepMath.PULL));
+        line(box, T.t("Gewünschte Schlafenszeit"), s.wish ? Ui.clockOf(s.bed) : T.t("Keine"), this::bed);
+        line(box, T.t("Nachtschlaf insgesamt"), s.night == 0 ? T.t("Keine Angabe") : T.t("Etwa {0}", Ui.span(s.night * SleepMath.MIN)), this::night);
+        hint(box, T.t("Gerechnet wird mit der Wachzeit. Die Schlafenszeit ist freiwillig und verschiebt das Ergebnis höchstens um {0} Minuten. Der Nachtschlaf ist auch freiwillig und zählt zur Hälfte für das Aufwachen am Morgen.", SleepMath.PULL));
 
-        choice(page, T.t("Leicht- und Tiefschlaf schätzen"), new String[] {T.t("Aus"), T.t("An")}, store.phases ? 1 : 0, i -> {
+        choice(box, T.t("Leicht- und Tiefschlaf schätzen"), new String[] {T.t("Aus"), T.t("An")}, store.phases ? 1 : 0, i -> {
             a.store.phases = i == 1;
             a.changed();
         });
-        hint(page, T.t("Eine Schätzung nach Alter und Schlafdauer. Das Handy misst nichts."));
+        hint(box, T.t("Eine Schätzung nach Alter und Schlafdauer. Das Handy misst nichts."));
         if (store.phases) {
-            choice(page, T.t("Mitteilung, wenn der Tiefschlaf beginnt"), new String[] {T.t("Aus"), T.t("An")}, store.deepNote ? 1 : 0, i -> {
+            choice(box, T.t("Mitteilung, wenn der Tiefschlaf beginnt"), new String[] {T.t("Aus"), T.t("An")}, store.deepNote ? 1 : 0, i -> {
                 a.store.deepNote = i == 1;
                 a.changed();
                 if (i == 1) a.askNotifications();
             });
-            hint(page, T.t("Kommt einmal je Schlaf, ohne Ton und Vibration, und weckt kurz das Display. Gilt nur auf diesem Handy und schweigt im Arbeitsmodus."));
+            hint(box, T.t("Kommt einmal je Schlaf, ohne Ton und Vibration, und weckt kurz das Display. Gilt nur auf diesem Handy und schweigt im Arbeitsmodus."));
         }
 
-        choice(page, T.t("Kurze Fragen zum Schlaf"), new String[] {T.t("Aus"), T.t("Ab und zu")}, store.asks ? 1 : 0, i -> {
+        choice(box, T.t("Kurze Fragen zum Schlaf"), new String[] {T.t("Aus"), T.t("Ab und zu")}, store.asks ? 1 : 0, i -> {
             a.store.asks = i == 1;
             a.store.asksOff = 0;
             a.changed();
         });
-        hint(page, T.t("Höchstens zwei am Tag, auf der Seite Heute. Die Antworten machen eure eigenen Vorhersagen genauer und werden nicht verschickt, nur in eurer Familie abgeglichen."));
+        hint(box, T.t("Höchstens zwei am Tag, auf der Seite Heute. Die Antworten machen eure eigenen Vorhersagen genauer und werden nicht verschickt, nur in eurer Familie abgeglichen."));
 
-        choice(page, T.t("Stimmung nach ungewöhnlichen Tagen"), new String[] {T.t("Aus"), T.t("An")}, store.moodAsks ? 1 : 0, i -> {
+        choice(box, T.t("Stimmung nach ungewöhnlichen Tagen"), new String[] {T.t("Aus"), T.t("An")}, store.moodAsks ? 1 : 0, i -> {
             a.store.moodAsks = i == 1;
             a.store.moodOff = 0;
             a.changed();
         });
-        hint(page, T.t("Fragt höchstens einmal am Tag, wenn der Schlaf der letzten 24 Stunden klar unter oder über der Empfehlung lag. Die Auswertung steht unter Statistik."));
+        hint(box, T.t("Fragt höchstens einmal am Tag, wenn der Schlaf der letzten 24 Stunden klar unter oder über der Empfehlung lag. Die Auswertung steht unter Statistik."));
 
-        page.addView(Ui.title(a, T.t("Bedienung")));
-        page.addView(Ui.text(a, T.t("Mahlzeiten und Windeln eintragen"), 16, Ui.TEXT));
-        page.addView(Ui.choice(a, new String[] {T.t("Mit Angaben"), T.t("Nur ein Tipp")}, store.simple ? 1 : 0, i -> {
-            a.store.simple(i == 1);
-            a.changed();
-        }), Ui.full(a, 6));
-        hint(page, T.t("Nur ein Tipp: ohne Menge und Art. Milchpulver im Inventar wird dabei nicht abgezogen, Windeln schon."));
-        line(page, T.t("Felder im Nachtmodus"), store.night.size() + "", () -> NightForm.show(a, () -> {
-            a.store = new Store(a);
-            a.render();
-        }));
-        int kept = Track.chosen(store.track, store.months()).size();
-        line(page, T.t("Was ihr festhaltet"), kept == 0 ? T.t("Alles") : T.t("{0} von {1}", kept, Track.areas(store.months()).size()), () -> a.open(MainActivity.TRACK));
-        hint(page, T.t("Zum Beispiel nur Schlaf, oder nur Essen und Medikamente."));
-        if (Track.on(Track.SLEEP, store.track, store.months())) TrackPage.sleep(a, page);
-        line(page, T.t("Menüs anpassen"), store.autoMenu && store.hasBirthDay ? T.t("Nach Alter") : T.t("Selbst gewählt"), () -> a.open(MainActivity.MENUS));
-        hint(page, T.t("Was auf Heute, im Tagebuch und im Reiter Orga steht, mit Empfehlungen vom Baby bis zum Schulkind."));
+        if (Track.on(Track.SLEEP, store.track, store.months())) TrackPage.sleep(a, box);
 
-        line(page, T.t("Sprache"), App.chosen(a).isEmpty() ? T.t("Wie das Handy") : T.NAMES[java.util.Arrays.asList(T.CODES).indexOf(App.chosen(a))], this::language);
-        choice(page, T.t("Schriftgröße"), new String[] {T.t("Normal"), T.t("Groß"), T.t("Sehr groß")}, Ui.letters(a), i -> {
+        box = topic(page, 1);
+        a.more.sights(rows(box));
+
+        box = topic(page, 2);
+        line(box, T.t("Sprache"), App.chosen(a).isEmpty() ? T.t("Wie das Handy") : T.NAMES[java.util.Arrays.asList(T.CODES).indexOf(App.chosen(a))], this::language);
+        choice(box, T.t("Schriftgröße"), new String[] {T.t("Normal"), T.t("Groß"), T.t("Sehr groß")}, Ui.letters(a), i -> {
             Ui.letters(a, i);
             a.recreate();
         });
 
-        page.addView(Ui.title(a, T.t("Erinnerungen")));
-        line(page, T.t("Arbeitsmodus"), WorkMode.state(a), () -> WorkMode.show(a));
+        box.addView(Ui.text(a, T.t("Mahlzeiten und Windeln eintragen"), 16, Ui.TEXT));
+        box.addView(Ui.choice(a, new String[] {T.t("Mit Angaben"), T.t("Nur ein Tipp")}, store.simple ? 1 : 0, i -> {
+            a.store.simple(i == 1);
+            a.changed();
+        }), Ui.full(a, 6));
+        hint(box, T.t("Nur ein Tipp: ohne Menge und Art. Milchpulver im Inventar wird dabei nicht abgezogen, Windeln schon."));
+
+        box = topic(page, 3);
+        a.more.reminders(rows(box));
+        choice(box, T.t("Einkaufslisten beim Öffnen zeigen, wenn etwas Neues darauf steht"), new String[] {T.t("Aus"), T.t("An")}, a.shopping.pops() ? 1 : 0, i -> a.shopping.pops(i == 1));
         String[] names = new String[REMIND.length];
         int now = 0;
         for (int i = 0; i < REMIND.length; i++) {
             names[i] = REMIND[i] == 0 ? T.t("Aus") : T.t("{0} Min", REMIND[i]);
             if (REMIND[i] == store.remind) now = i;
         }
-        page.addView(Ui.text(a, T.t("Bevor dein Baby wohl müde wird"), 16, Ui.TEXT));
-        page.addView(Ui.choice(a, names, now, i -> {
+        box.addView(Ui.text(a, T.t("Bevor dein Baby wohl müde wird"), 16, Ui.TEXT));
+        box.addView(Ui.choice(a, names, now, i -> {
             a.store.remind = REMIND[i];
             a.changed();
             if (i > 0) a.askNotifications();
         }), Ui.full(a, 6));
-        choice(page, T.t("Laufender Schlaf auf dem Sperrbildschirm"), new String[] {T.t("Aus"), T.t("An")}, store.sleepNote ? 1 : 0, i -> {
+        choice(box, T.t("Laufender Schlaf auf dem Sperrbildschirm"), new String[] {T.t("Aus"), T.t("An")}, store.sleepNote ? 1 : 0, i -> {
             a.store.sleepNote = i == 1;
             a.changed();
             if (i == 1) a.askNotifications();
         });
-        hint(page, T.t("Zeigt die Schlafdauer und eine Taste „Aufgewacht“, ohne das Handy zu entsperren."));
+        hint(box, T.t("Zeigt die Schlafdauer und eine Taste „Aufgewacht“, ohne das Handy zu entsperren."));
         if (s.wish) {
-            choice(page, T.t("Langes Schläfchen vor der Schlafenszeit"), new String[] {T.t("Aus"), T.t("Hinweis"), T.t("Wecker")}, store.wakeHint, i -> {
+            choice(box, T.t("Langes Schläfchen vor der Schlafenszeit"), new String[] {T.t("Aus"), T.t("Hinweis"), T.t("Wecker")}, store.wakeHint, i -> {
                 a.store.wakeHint = i;
                 a.changed();
                 if (i == 2) a.askAlarm();
                 else if (i == 1) a.askNotifications();
             });
         }
-        choice(page, T.t("Wochenrückblick am Sonntag"), new String[] {T.t("Aus"), T.t("An")}, store.weekly ? 1 : 0, i -> {
+        choice(box, T.t("Wochenrückblick am Sonntag"), new String[] {T.t("Aus"), T.t("An")}, store.weekly ? 1 : 0, i -> {
             a.store.weekly = i == 1;
             a.changed();
             if (i == 1) a.askNotifications();
         });
+
+        box = topic(page, 4);
+        a.life.line(box, T.t("Familie"), T.t("Kinder, Personen und Einladungen"), "", () -> a.open(MainActivity.FAMILIES));
+        a.more.family(rows(box));
+
+        box = topic(page, 5);
+        a.more.data(rows(box));
+
+        box = topic(page, 6);
+        a.more.devices(rows(box));
+        if (box.getChildCount() == 0) {
+            page.removeViewAt(page.getChildCount() - 1);
+            page.removeViewAt(page.getChildCount() - 1);
+        }
     }
 
     void language() {

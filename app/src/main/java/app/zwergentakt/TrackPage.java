@@ -37,25 +37,30 @@ final class TrackPage {
         for (String key : Track.areas(s.months())) {
             int i = Arrays.asList(Track.KEYS).indexOf(key);
             boolean set = on.contains(key);
-            LinearLayout row = Ui.row(a), text = Ui.column(a);
-            row.setPadding(Ui.dp(a, 16), Ui.dp(a, 13), Ui.dp(a, 16), Ui.dp(a, 13));
-            row.setBackground(Ui.box(a, set ? Ui.RAISED : Ui.SURFACE, Ui.ROUND));
-            row.addView(Ui.text(a, Track.EMOJI[i], 26, Ui.TEXT), new LinearLayout.LayoutParams(Ui.dp(a, 48), LinearLayout.LayoutParams.WRAP_CONTENT));
-            text.addView(Ui.text(a, T.t(Track.NAMES[i]), 17, Ui.TEXT));
-            text.addView(Ui.text(a, T.t(Track.TEXTS[i]), 14, Ui.DIM));
-            row.addView(text, Ui.share(a, 0));
-            TextView mark = Ui.text(a, set ? "✓" : "○", 22, set ? Ui.ACCENT : Ui.DIM);
-            mark.setPaddingRelative(Ui.dp(a, 10), 0, 0, 0);
-            row.addView(mark);
-            row.setContentDescription(T.t(Track.NAMES[i]) + ", " + (set ? T.t("An") : T.t("Aus")));
-            row.setOnClickListener(v -> toggle(key));
-            page.addView(row, Ui.full(a, 8));
+            row(a, page, Track.EMOJI[i], Track.NAMES[i], Track.TEXTS[i], set, () -> toggle(key));
         }
         if (Track.on(Track.SLEEP, s.track, s.months())) sleep(a, page);
         if (!on.isEmpty()) page.addView(Ui.button(a, T.t("Alles festhalten"), false, v -> {
             a.store.track.clear();
             a.changed();
         }), Ui.full(a, 14));
+    }
+
+    /** Eine Zeile zum An- und Abwählen. */
+    static void row(MainActivity a, LinearLayout page, String emoji, String name, String about, boolean set, Runnable action) {
+        LinearLayout row = Ui.row(a), text = Ui.column(a);
+        row.setPadding(Ui.dp(a, 16), Ui.dp(a, 13), Ui.dp(a, 16), Ui.dp(a, 13));
+        row.setBackground(Ui.box(a, set ? Ui.RAISED : Ui.SURFACE, Ui.ROUND));
+        row.addView(Ui.text(a, emoji, 26, Ui.TEXT), new LinearLayout.LayoutParams(Ui.dp(a, 48), LinearLayout.LayoutParams.WRAP_CONTENT));
+        text.addView(Ui.text(a, T.t(name), 17, Ui.TEXT));
+        text.addView(Ui.text(a, T.t(about), 14, Ui.DIM));
+        row.addView(text, Ui.share(a, 0));
+        TextView mark = Ui.text(a, set ? "✓" : "○", 22, set ? Ui.ACCENT : Ui.DIM);
+        mark.setPaddingRelative(Ui.dp(a, 10), 0, 0, 0);
+        row.addView(mark);
+        row.setContentDescription(T.t(name) + ", " + (set ? T.t("An") : T.t("Aus")));
+        row.setOnClickListener(v -> action.run());
+        page.addView(row, Ui.full(a, 8));
     }
 
     /** Schlaf nur bei diesem Kind, zum Beispiel aus beim Schulkind und an beim Baby. */

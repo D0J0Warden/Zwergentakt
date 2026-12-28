@@ -22,7 +22,7 @@ import java.util.List;
  */
 final class Spots {
     /** Besondere Stellen, die keinen festen Text haben. */
-    private static final String ARC = "@arc", STAR = "@star", SEARCH = "@search", CHECKUP = "@checkup", DOSE = "@dose";
+    private static final String ARC = "@arc", STAR = "@star", SEARCH = "@search", CHECKUP = "@checkup", DOSE = "@dose", TOPIC = "@topic";
 
     private static final class Spot {
         final int tab;
@@ -52,16 +52,21 @@ final class Spots {
             look(MainActivity.DIARY, "Mit diesem Knopf trägst du alles Weitere ein. Ein Tipp auf einen Eintrag darunter ändert oder löscht ihn.", "Mehr eintragen"),
             look(MainActivity.DIARY, "Hast du etwas vergessen? Schlaf lässt sich auch für mehrere Tage nachtragen.", "Schlaf nachtragen"),
             go(MainActivity.DIARY, "Unter „Orga“ liegen Termine, Kita, Schule und alles für die Familie. Tippe auf den Reiter.", "Orga"),
+            look(MainActivity.ORGA, "Alles ist nach Themen sortiert. Ein Tipp klappt ein Thema auf oder zu.", TOPIC),
             look(MainActivity.ORGA, "Der Stern holt einen Punkt ganz nach oben. So findest du ihn schnell wieder.", STAR),
             look(MainActivity.ORGA, "Ist dir das zu viel? Hier blendest du aus, was ihr nicht braucht.", "Menüs anpassen"),
             go(MainActivity.ORGA, "Die Statistik fasst eure Einträge zusammen. Tippe auf den Reiter.", "Statistik"),
             look(3, "Hier wählst du, wie viele Tage die Auswertung zeigt.", "14 Tage"),
-            go(3, "Unter „Mehr“ findest du Familie, Sicherung, Einstellungen und Hilfe. Tippe auf den Reiter.", "Mehr"),
+            go(3, "Unter „Mehr“ findest du Familie, Einstellungen und Hilfe. Tippe auf den Reiter.", "Mehr"),
             look(MainActivity.MORE, "Notruf und Bereitschaftsdienst stehen immer ganz oben.", "Notruf"),
             look(MainActivity.MORE, "Du suchst etwas? Schreibe hier ein Wort, zum Beispiel „Zahn“. Das findet auch alles aus „Orga“.", SEARCH),
             look(MainActivity.MORE, "Hier legst du fest, wer zur Familie gehört und wer was sehen darf.", "Familie"),
+            look(MainActivity.MORE, "Alles zum Einstellen steckt hier: Bereiche, Schlaf, Erinnerungen, Sperre und Sicherung.", "Einstellungen"),
 
             act(MainActivity.TRACK, "Tippe an, was ihr eintragen möchtet. Ohne Auswahl bleibt alles sichtbar.", "Schlaf"),
+            act(MainActivity.NEED, "Tippe an, was ihr nutzen möchtet. Ohne Auswahl bleibt alles sichtbar.", "Haushalt und Alltag"),
+            look(MainActivity.SETTINGS, "Alles ist nach Themen sortiert. Ein Tipp klappt ein Thema auf oder zu.", TOPIC),
+            look(MainActivity.SETTINGS, "Hier blendest du aus, was ihr nicht braucht.", "Welche Bereiche braucht ihr?"),
             look(MainActivity.SETTINGS, "Ist dir die Schrift zu klein, stellst du sie hier größer.", "Schriftgröße"),
             act(MainActivity.SETTINGS, "Tippe auf „Morgens wach gegen“ und stelle ein, wann ihr meistens aufsteht.", "Morgens wach gegen"),
             look(MainActivity.CHECKUPS, "Hier trägst du einen Termin ein, auf Wunsch mit Erinnerung oder Wecker.", "Termin eintragen"),
@@ -78,6 +83,7 @@ final class Spots {
             look(MainActivity.ROLES, "Soll jemand eigene Rechte haben, legst du dafür eine eigene Rolle an.", "Eigene Rolle anlegen"),
             act(MainActivity.ROLES, "Tippe hier. Jede Kategorie stellst du einzeln ein: nicht zeigen, ansehen oder ändern.", "Großeltern und Betreuung"),
             act(MainActivity.BOARD, "Hier schreibst du eine kurze Nachricht, die alle in der Familie sehen.", "Nachricht anpinnen"),
+            look(MainActivity.BOARD, "Zum Schreiben keine Hand frei? Nimm bis zu 20 Sekunden auf, alle in der Familie können es abspielen.", "Sprachnachricht aufnehmen"),
             act(MainActivity.SHOP, "Hier kommt etwas auf die Liste. Wer einkauft, hakt es ab, und alle sehen es.", "Eintragen"),
             act(MainActivity.POLLS, "Stelle eine Frage mit mehreren Antworten. Jede Person hat eine Stimme.", "Neue Abstimmung"),
             look(MainActivity.CARE, "Betreust du selbst Kinder, nimmst du hier die Einladung der Eltern an.", "Ich betreue Kinder: Einladung annehmen"),
@@ -146,7 +152,10 @@ final class Spots {
     private void start(List<Spot> l, Runnable end) {
         stop();
         // Was hier gerade nicht zu sehen ist, zählt nicht mit, etwa eine Liste, die es in dieser Fassung nicht gibt.
-        for (Spot s : l) if (s.tab != a.tab || target(s) != null) run.add(s);
+        for (Spot s : l) {
+            if (s.tab == a.tab) reveal(s);
+            if (s.tab != a.tab || target(s) != null) run.add(s);
+        }
         this.end = end;
         at = -1;
         step(1);
@@ -190,9 +199,17 @@ final class Spots {
         find(by, 0);
     }
 
+    /** Klappt das Thema auf, in dem die Stelle steckt. */
+    private void reveal(Spot s) {
+        if (s.bottom) return;
+        if (s.tab == MainActivity.SETTINGS) a.settings.reveal(s.names[0]);
+        if (s.tab == MainActivity.ORGA && s.names[0].equals(STAR)) a.more.reveal();
+    }
+
     /** Erst nach dem Anordnen der Seite steht fest, wo etwas liegt. */
     private void find(int by, int tries) {
         Spot s = run.get(at);
+        reveal(s);
         page.postDelayed(() -> {
             if (run.isEmpty() || run.get(Math.min(at, run.size() - 1)) != s) return;
             View v = target(s);
@@ -326,7 +343,7 @@ final class Spots {
 
     private static View search(View v, String name) {
         if (v.getVisibility() != View.VISIBLE) return null;
-        if (name.equals(ARC) ? v instanceof ArcView : name.equals(SEARCH) ? v instanceof EditText : name.equals(STAR) ? star(v) : v instanceof TextView && !(v instanceof EditText) && says((TextView) v, T.t(name))) return v;
+        if (name.equals(ARC) ? v instanceof ArcView : name.equals(SEARCH) ? v instanceof EditText : name.equals(STAR) ? star(v) : name.equals(TOPIC) ? v.getTag() == Fold.HEAD : v instanceof TextView && !(v instanceof EditText) && says((TextView) v, T.t(name))) return v;
         if (!(v instanceof ViewGroup)) return null;
         ViewGroup g = (ViewGroup) v;
         for (int i = 0; i < g.getChildCount(); i++) {

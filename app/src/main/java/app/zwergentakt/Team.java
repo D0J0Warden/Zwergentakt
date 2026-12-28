@@ -1,6 +1,7 @@
 package app.zwergentakt;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -151,6 +152,51 @@ final class Team {
         return false;
     }
 
+    /** So viele Tage bleibt Gekauftes im Verlauf. */
+    static final int HISTORY = 14;
+
+    /** Hakt ab oder nimmt den Haken zurück. Mit dem letzten offenen Punkt ist der Einkauf abgeschlossen und kommt in den Verlauf. */
+    static void buy(List<Thing> all, Thing t, String me, long now) {
+        t.state = 1 - t.state;
+        t.at = now;
+        t.text = t.state == 1 ? me : "";
+        t.value = 0;
+        if (t.state == 0) return;
+        for (Thing x : all) if (x.kind.equals(Thing.SHOP) && x.log.equals(t.log) && x.state == 0) return;
+        close(all, t.log);
+    }
+
+    /** Alles Abgehakte einer Liste kommt in den Verlauf, auch wenn noch etwas offen ist. */
+    static void close(List<Thing> all, String list) {
+        for (Thing x : all) if (x.kind.equals(Thing.SHOP) && x.log.equals(list) && x.state == 1) x.value = 1;
+    }
+
+    /** Was vor heute abgehakt wurde, gehört auch ohne Abschließen in den Verlauf. */
+    static boolean past(Thing t, long today, java.time.ZoneId zone) {
+        return t.state == 1 && (t.value == 1 || day(t, zone) < today);
+    }
+
+    private static long day(Thing t, java.time.ZoneId zone) {
+        return java.time.Instant.ofEpochMilli(t.at).atZone(zone).toLocalDate().toEpochDay();
+    }
+
+    /** Der Verlauf: je Liste und Tag ein Einkauf, der neueste zuerst. */
+    static List<List<Thing>> trips(List<Thing> all, long today, java.time.ZoneId zone) {
+        Map<String, List<Thing>> out = new LinkedHashMap<>();
+        List<Thing> l = Life.of(all, Thing.SHOP);
+        l.removeIf(t -> !past(t, today, zone) || day(t, zone) < today - HISTORY);
+        l.sort((x, y) -> Long.compare(y.at, x.at));
+        for (Thing t : l) out.computeIfAbsent(day(t, zone) + "|" + t.log, x -> new ArrayList<>()).add(t);
+        return new ArrayList<>(out.values());
+    }
+
+    /** Alles, was nach seiner Zeit gelöscht wird: alte Einkäufe und abgelaufene Sprachnachrichten. */
+    static List<Thing> stale(List<Thing> all, long today, java.time.ZoneId zone) {
+        List<Thing> l = new ArrayList<>();
+        for (Thing t : all) if (voice(t) && t.value > 0 && t.value < today || t.kind.equals(Thing.SHOP) && t.state == 1 && day(t, zone) < today - HISTORY) l.add(t);
+        return l;
+    }
+
     // ---------------------------------------------------------------- Pinnwand
 
     /** Angeheftete zuerst, dann die neuesten. Abgelaufene fehlen. */
@@ -171,5 +217,32 @@ final class Team {
             out.computeIfAbsent(t.kind, x -> new ArrayList<>()).add(t.kind.equals(Thing.SHOP) || t.by.isEmpty() ? t.title : t.by + ": " + t.title);
         }
         return out;
+    }
+
+    // ---------------------------------------------------------------- Gesprochenes
+
+    /** „und“ und „oder“ in der Reihenfolge von T.CODES, sie trennen gesprochene Listen. */
+    private static final String[] AND = {"und|oder", "and|or", "et|ou", "y|e|o|u", "e|ed|o", "i|oraz|lub|albo", "a|nebo", "en|of", "e|ou", "ve|veya", "і|й|та|або", "и|или", "و|أو|ثم"};
+
+    /** Aus „Milch und zwei Brote, Butter“ werden drei Zeilen. */
+    static List<String> spoken(String s, String lang) {
+        List<String> out = new ArrayList<>();
+        String and = "(?:" + AND[Math.max(0, Arrays.asList(T.CODES).indexOf(lang))] + ")\\s+";
+        for (String x : s.split("(?iu)\\s*(?:[,;،]\\s+|\\n\\s*)(?:" + and + ")?|\\s+" + and)) {
+            String t = upper(x.trim());
+            if (!t.isEmpty()) out.add(t);
+        }
+        return out;
+    }
+
+    static String upper(String s) {
+        return s.isEmpty() ? s : s.substring(0, 1).toUpperCase(T.locale()) + s.substring(1);
+    }
+
+    /** So viele Sprachnachrichten hängen höchstens gleichzeitig, denn jedes Handy lädt die ganze Familiendatei. Abgelaufene werden deshalb auch gelöscht, siehe stale. */
+    static final int VOICES = 5;
+
+    static boolean voice(Thing pin) {
+        return pin.kind.equals(Thing.PIN) && !pin.text.isEmpty();
     }
 }

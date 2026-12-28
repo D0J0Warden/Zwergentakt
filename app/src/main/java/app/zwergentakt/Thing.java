@@ -51,7 +51,8 @@ final class Thing extends Item {
     static final String MIDWIFE = "midwife", QUESTION = "question", ADVICE = "advice";
     /** Eigene Kachel, siehe Tile: title = Name, text = steht jedes Mal dabei, log = Emoji, count = 1 fragt vorher nach dem Text, state = 1 nur im Tagebuch. */
     static final String TILE = "tile";
-    /** Pinnwand: title = Text, at = Zeit, state = 1 oben angeheftet, value = letzter Tag, 0 = bleibt, count = 1 gemeldet, log = von wem gemeldet. */
+    /** Pinnwand: title = Text, at = Zeit, state = 1 oben angeheftet, value = letzter Tag, 0 = bleibt, count = 1 gemeldet, log = von wem gemeldet,
+     * text = Ton einer Sprachnachricht als Base64. */
     static final String PIN = "pin";
     /** Aufgabe für jemanden aus der Familie, siehe Team: text = Personen, je Zeile eine, Rhythmus wie bei HABIT in value, at und log, count = wie oft erledigt,
      * state = Aufteilung aus Team. Bei Team.FIXED stehen nach dem Namen ein Tabulator und die Wochentage der Person als Bits. */
@@ -63,7 +64,8 @@ final class Thing extends Item {
     static final String EVENING = "evening";
     /** Frist für Eltern: title, at = letzter Tag, state = Art aus ParentPage.TYPES, value = Betrag in Cent, text = wer sich kümmert, count = 1 erledigt. */
     static final String DUE = "due";
-    /** Einkaufsliste der Familie: title = was, log = Name der Liste, state = 1 gekauft, at = wann gekauft. */
+    /** Einkaufsliste der Familie: title = was, log = Name der Liste, state = 1 gekauft, at = wann gekauft, text = wer es abgehakt hat,
+     * value = 1 im Verlauf. */
     static final String SHOP = "shop";
     /** Rolle eines Handys, siehe Role: title = Name der Person, state = Rolle. */
     static final String ROLE = "role";

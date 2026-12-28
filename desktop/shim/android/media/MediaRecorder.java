@@ -31,7 +31,7 @@ public class MediaRecorder {
 
     private JSObject own;
     private String path;
-    private int most, timer;
+    private int most, timer, bits = 64000;
     private OnInfoListener info;
 
     public void setAudioSource(int i) {}
@@ -42,7 +42,9 @@ public class MediaRecorder {
 
     public void setAudioSamplingRate(int i) {}
 
-    public void setAudioEncodingBitRate(int i) {}
+    public void setAudioEncodingBitRate(int i) {
+        bits = i;
+    }
 
     public void setMaxDuration(int ms) {
         most = ms;
@@ -58,14 +60,14 @@ public class MediaRecorder {
 
     public void prepare() throws IOException {}
 
-    @JSBody(script = "return host.record();")
-    private static native JSObject begin();
+    @JSBody(params = "bits", script = "return host.record(bits);")
+    private static native JSObject begin(int bits);
 
     @JSBody(params = "r", script = "return r.end();")
     private static native Int8Array end(JSObject r);
 
     public void start() {
-        own = begin();
+        own = begin(bits);
         timer = Js.later(() -> info.onInfo(this, MEDIA_RECORDER_INFO_MAX_DURATION_REACHED, 0), most);
     }
 

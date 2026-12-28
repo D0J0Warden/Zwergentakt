@@ -50,13 +50,13 @@ public class MainActivity extends Activity {
     /** Unterseiten von Tagebuch und Mehr, ab RITUAL von Heute. */
     static final int CATCH_UP = 10, TIPS = 11, CHECKUPS = 12, VACCINES = 13, GROWTH = 14, FOODS = 15, SITTER = 16, SHIFT = 17,
             STOCK = 18, TEETH = 19, ALBUM = 20, HANDOVER = 21, WEEK = 22, SOURCES = 23, SETTINGS = 24, RITUAL = 25, CALM = 26, DUTY = 27,
-            HABITS = 28, PUMP = 29, POTTY = 30, CARDS = 31, WORDS = 32, DAYCARE = 33, SCHOOL = 34, TASKS = 35, CHORES = 36, MONEY = 37, MEDIA = 38, EMERGENCY = 39, SAND = 40, START = 41, WISHES = 42, WHY = 43, GRAND = 44, HOBBIES = 45, ME = 46, PASS = 47, WEEKS = 48, MIDWIFE = 49, WHERE = 50, MENUS = 51, TRACK = 52, TILES = 53, FAMILIES = 54, BOARD = 55, JOBS = 56, POLLS = 57, MEALS = 58, HOLIDAYS = 59, EXAMS = 60, ROLES = 61, SHOP = 62, EVENINGS = 63, CARE = 64;
+            HABITS = 28, PUMP = 29, POTTY = 30, CARDS = 31, WORDS = 32, DAYCARE = 33, SCHOOL = 34, TASKS = 35, CHORES = 36, MONEY = 37, MEDIA = 38, EMERGENCY = 39, SAND = 40, START = 41, WISHES = 42, WHY = 43, GRAND = 44, HOBBIES = 45, ME = 46, PASS = 47, WEEKS = 48, MIDWIFE = 49, WHERE = 50, MENUS = 51, TRACK = 52, TILES = 53, FAMILIES = 54, BOARD = 55, JOBS = 56, POLLS = 57, MEALS = 58, HOLIDAYS = 59, EXAMS = 60, ROLES = 61, SHOP = 62, EVENINGS = 63, CARE = 64, NEED = 65;
     /** Angabe im Intent: Diese Seite öffnen. */
     static final String OPEN = "open", CHILD = "child";
     private static final int SAVE_BACKUP = 10, OPEN_BACKUP = 11, SAVE_CSV = 12, FOLDER = 13, MUSIC = 14;
     static final int NEW_FAMILY = 15, OPEN_FAMILY = 16;
     private static final int REPORT = 17, CAMERA = 18, GALLERY = 19, SCAN = 20, SAVE_MEDIA = 21, OPEN_MEDIA = 22;
-    static final int FORGOT = 23;
+    static final int FORGOT = 23, SPEECH = 24;
     private static final int SAVE_RECOVERY = 24, PHOTOS = 25, SAVE_BOOK = 26;
 
     interface TimeCallback {
@@ -71,6 +71,7 @@ public class MainActivity extends Activity {
     private CatchUpPage catchUp;
     DiaryPage diary;
     MorePage more;
+    SettingsPage settings;
     FamiliesPage families;
     /** Ob die Seite gerade alle Kinder zusammen zeigt, siehe AllPage. */
     boolean all;
@@ -173,6 +174,7 @@ public class MainActivity extends Activity {
         catchUp = new CatchUpPage(this);
         diary = new DiaryPage(this);
         more = new MorePage(this);
+        settings = new SettingsPage(this);
         menus = new MenuPage(this);
         care = new CarePage(this);
         stock = new StockPage(this);
@@ -354,9 +356,10 @@ public class MainActivity extends Activity {
         else if (tab == HANDOVER) keep.handover(page);
         else if (tab == WEEK) keep.week(page);
         else if (tab == SOURCES) sources.draw(page);
-        else if (tab == SETTINGS) new SettingsPage(this).draw(page);
+        else if (tab == SETTINGS) settings.draw(page);
         else if (tab == MENUS) menus.draw(page);
         else if (tab == TRACK) new TrackPage(this).draw(page);
+        else if (tab == NEED) new NeedPage(this).draw(page);
         else if (tab == FAMILIES) families.draw(page);
         else if (tab == BOARD || tab == JOBS || tab == POLLS || tab == SHOP || tab == ROLES) team.draw(page, tab);
         else if (tab == MEALS || tab == HOLIDAYS || tab == EXAMS) school.draw(page, tab);
@@ -417,6 +420,7 @@ public class MainActivity extends Activity {
             case SETTINGS:
             case MENUS:
             case TRACK:
+            case NEED:
             case FAMILIES:
             case ROLES:
                 return MORE;
@@ -1362,9 +1366,9 @@ public class MainActivity extends Activity {
         return Rights.team(name) ? team.shows(name) : store.rights == null || store.rights.shows(name);
     }
 
-    /** Ob ein Punkt zu dem gehört, was festgehalten wird. */
+    /** Ob ein Punkt zu dem gehört, was festgehalten und gebraucht wird. */
     boolean tracked(String name) {
-        return sees(name) && Track.has(name, store.track, store.months());
+        return sees(name) && Track.has(name, store.track, store.months()) && Need.has(name, store.need, store.months());
     }
 
     /** Ob ein Punkt festgehalten wird und zum Alter passt. Ohne Geburtstag passt alles. */
@@ -1724,6 +1728,10 @@ public class MainActivity extends Activity {
         }
         if (request == FORGOT) {
             if (result == RESULT_OK) ParentLock.confirmed(this);
+            return;
+        }
+        if (request == SPEECH) {
+            Speech.result(result, data);
             return;
         }
         if (result != RESULT_OK || data == null) return;

@@ -34,6 +34,10 @@
         <package android:name="com.google.android.apps.youtube.music" />
         <package android:name="com.spotify.music" />
         <package android:name="com.amazon.mp3" />
+        <!-- Sprechen statt tippen, nur wenn das Handy eine Spracheingabe hat. -->
+        <intent>
+            <action android:name="android.speech.action.RECOGNIZE_SPEECH" />
+        </intent>
     </queries>
 
     <application

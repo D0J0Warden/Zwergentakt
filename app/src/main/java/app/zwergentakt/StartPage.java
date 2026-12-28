@@ -12,8 +12,8 @@ import java.time.LocalDate;
 
 /** Guide beim ersten Start: ein Thema je Seite, alles lässt sich überspringen und später ändern. Erst das Einrichten, dann die Themen aus Tour. */
 final class StartPage {
-    static final int WELCOME = 0, WHO = 1, CHILD = 2, KEEP = 3, BACKUP = 4, REMIND = 5, HOW = 6, TOUR = 7, CARER = 8, TOPIC = 10;
-    private static final int STEPS = 7;
+    static final int WELCOME = 0, WHO = 1, CHILD = 2, KEEP = 3, BACKUP = 4, REMIND = 5, HOW = 6, TOUR = 7, CARER = 8, NEED = 9, TOPIC = 10;
+    private static final int STEPS = 8;
     private final MainActivity a;
     final Tour tour;
     /** Angaben zum Kind, solange sie noch nicht gespeichert sind. */
@@ -80,7 +80,7 @@ final class StartPage {
     /** Nach dem Einlesen einer Sicherung oder dem Öffnen eines gemeinsamen Profils. */
     void loaded() {
         int step = prefs(a).getInt("step", 0);
-        go(step >= TOUR ? step : BACKUP);
+        go(step >= TOUR && step != NEED ? step : BACKUP);
     }
 
     void askBackup() {
@@ -107,6 +107,8 @@ final class StartPage {
         else if (step == TOUR && prefs(a).getBoolean("done", false)) a.open(MainActivity.MORE);
         else if (step == TOPIC) go(TOUR);
         else if (step == CARER) go(WHO);
+        else if (step == NEED) go(KEEP);
+        else if (step == BACKUP) go(NEED);
         // Ohne Schlaf gibt es die Frage nach der Erinnerung nicht.
         else go(step == HOW && !a.store.tracks(Track.SLEEP) ? BACKUP : step - 1);
     }
@@ -122,11 +124,11 @@ final class StartPage {
             carer(page);
             return;
         }
-        if (step >= TOUR) {
+        if (step >= TOUR && step != NEED) {
             tour.overview(page);
             return;
         }
-        if (!only) dots(page, step, STEPS);
+        if (!only) dots(page, step == NEED ? KEEP + 1 : step > KEEP ? step + 1 : step, STEPS);
         switch (step) {
             case WHO:
                 who(page);
@@ -137,6 +139,11 @@ final class StartPage {
             case KEEP:
                 head(page, "✏️", T.t("Was möchtet ihr festhalten?"), T.t("Tippe an, was ihr eintragen möchtet. Den Rest blendet die App aus. In den Einstellungen könnt ihr das jederzeit ändern."));
                 new TrackPage(a).rows(page);
+                button(page, T.t("Weiter"), true, () -> go(NEED));
+                break;
+            case NEED:
+                head(page, "🧭", T.t("Welche Bereiche braucht ihr?"), T.t("Tippe an, was ihr nutzen möchtet. Den Rest blendet die App aus, und sie bleibt übersichtlich. In den Einstellungen könnt ihr das jederzeit ändern."));
+                new NeedPage(a).rows(page);
                 button(page, T.t("Weiter"), true, () -> go(BACKUP));
                 break;
             case BACKUP:
@@ -392,7 +399,7 @@ final class StartPage {
         }
         String others = Sync.backups(a, a.store.id);
         if (!others.isEmpty()) point(page, "👨‍👩‍👧", T.t("In eurer Familie"), others);
-        point(page, "☁️", T.t("Für den Fall, dass das Handy verloren geht"), T.t("Speichere ab und zu eine Sicherung auf Google Drive. Das geht unter Mehr, Sicherung speichern."));
+        point(page, "☁️", T.t("Für den Fall, dass das Handy verloren geht"), T.t("Speichere ab und zu eine Sicherung auf Google Drive. Das geht in den Einstellungen unter „Daten und Sicherung“."));
         if (!on) quiet(page, T.t("Ohne Sicherung weiter"), () -> {
             prefs(a).edit().putBoolean("noBackup", true).apply();
             afterBackup();

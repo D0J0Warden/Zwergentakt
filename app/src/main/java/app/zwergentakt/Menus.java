@@ -26,11 +26,11 @@ final class Menus {
             "Weinen", "Abpumpen", "Töpfchen", "Wörter und Sprüche", "Hobbys", "Hausaufgaben und Arbeiten", "Medienzeit", "Taschengeld"};
 
     /** Alles im Reiter Orga. */
-    static final String[] ORGA = {"Die ersten Wochen", "Hebamme", "Notfallkarte", "Termine und U-Untersuchungen", "Impfkalender", "Impfausweis", "Zahnkalender", "Wachstumskurven", "Beikost-Liste",
-            "Bericht für die Kinderarztpraxis", "To-do-Liste", "Eigene Kacheln", "Abpumpen", "Vorrat und Inventar", "Musik und Geräusche", "Abendritual", "Zeitumstellung und Reise", "Töpfchen", "Bildkarten", "Sanduhr", "Hobbys",
-            "Wörter und Sprüche", "Stundenplan", "Hausaufgaben und Arbeiten", "Klassenarbeiten und Prüfungen", "Schulferien", "Speiseplan", "Elternabende und Fristen", "Aufgaben und Sterne", "Taschengeld", "Medienzeit",
-            "Betreuung", "Familienpinnwand", "Aufgabenverteilung", "Einkaufslisten", "Abstimmungen", "Kita", "Wunschliste", "Nachtdienst", "Übergabe", "Babysitter-Ansicht", "Album",
-            "Wochenrückblick"};
+    static final String[] ORGA = {"Die ersten Wochen", "Hebamme", "Notfallkarte", "Termine und U-Untersuchungen", "Impfkalender", "Impfausweis", "Zahnkalender", "Wachstumskurven",
+            "Beikost-Liste", "Bericht für die Kinderarztpraxis", "Einkaufslisten", "To-do-Liste", "Vorrat und Inventar", "Eigene Kacheln", "Abpumpen", "Zeitumstellung und Reise",
+            "Familienpinnwand", "Aufgabenverteilung", "Abstimmungen", "Nachtdienst", "Übergabe", "Kita", "Betreuung", "Babysitter-Ansicht", "Musik und Geräusche", "Abendritual",
+            "Bildkarten", "Sanduhr", "Hobbys", "Töpfchen", "Wörter und Sprüche", "Stundenplan", "Hausaufgaben und Arbeiten", "Klassenarbeiten und Prüfungen", "Schulferien", "Speiseplan",
+            "Elternabende und Fristen", "Aufgaben und Sterne", "Taschengeld", "Medienzeit", "Album", "Wunschliste", "Wochenrückblick"};
 
     private static final String[][] TODAY_FOR = {
             {"Flasche", "Stillen", "Windel", "Windel nass", "Windel voll", "Essen", "Mehr eintragen", "Hinweise", "Nachtdienst", "Ablauf", "Tipp des Tages"},

@@ -28,6 +28,11 @@ public class Intent implements Parcelable {
 
     public Intent() {}
 
+    /** Texte aus der Spracheingabe gibt es nur auf dem Handy. */
+    public java.util.ArrayList<String> getStringArrayListExtra(String name) {
+        return null;
+    }
+
     public Intent(String action) {
         this.action = action;
     }

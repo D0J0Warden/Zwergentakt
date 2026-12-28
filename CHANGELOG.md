@@ -2,6 +2,16 @@
 
 Alle Versionen von Zwergentakt, die neueste zuerst. Ab 2.0 installiert sich jede Version als Update über die alte, die Einträge bleiben erhalten.
 
+## 5.2 (28.12.2026)
+
+- **Einstellungen an einem Ort**: Alles zum Einrichten steht jetzt unter „Einstellungen“, nach sieben Themen zum Aufklappen, auch Elternsperre, Rollen, Benachrichtigungen, Sicherung, Widget und Smartwatch. „Mehr“ ist dadurch kürzer, die Suche dort findet weiterhin jeden einzelnen Punkt.
+- **„Orga“ nach Themen**: Die Themen lassen sich auf- und zuklappen, darunter steht, was darin steckt. Favoriten bleiben oben.
+- **„Welche Bereiche braucht ihr?“**: Bei der Einrichtung und später in den Einstellungen tippst du an, was ihr nutzt, zum Beispiel Haushalt, Kita oder Schule. Den Rest blendet die App aus, Einträge gehen dabei nicht verloren. Die Notfallkarte bleibt immer sichtbar.
+- **Sprechen statt tippen**: Ein Mikrofon steht neben dem Textfeld bei Pinnwand, Aufgabenverteilung, Einkaufslisten, Abstimmungen und Notizen für die Hebamme. Aus „Milch und Brot und Butter“ werden drei Einträge. Das Zuhören übernimmt die Spracheingabe des Handys, meist die von Google. Hat ein Gerät keine, fehlt der Knopf, zum Beispiel in der Windows-App.
+- **Sprachnachrichten an der Pinnwand**: bis zu 20 Sekunden, alle in der Familie können sie abspielen. Nach einer Woche werden sie gelöscht, höchstens fünf hängen gleichzeitig.
+- **Verlauf beim Einkaufen**: Ist alles abgehakt, wandert der Einkauf in den Verlauf mit Liste, Datum, den abgehakten Dingen und wer sie abgehakt hat. Nach 14 Tagen wird er gelöscht. Einzelne Dinge lassen sich von dort wieder auf die Liste setzen.
+- Handys mit einer älteren Version zeigen eine Sprachnachricht nur als Text und tragen beim Abhaken keinen Namen ein.
+
 ## 5.1 (28.12.2026)
 
 - **Guide zeigt dir die App**: Ein Rundgang führt dich durch alle fünf Reiter, dunkelt den Rest ab, rahmt die wichtige Stelle ein und erklärt sie. Auch die anderen Themen im Guide zeigen erst auf der echten Seite, wo etwas steht, danach probierst du es selbst aus.

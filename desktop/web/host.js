@@ -264,12 +264,26 @@ var host = (function() {
       done(true);
     }, function() { done(false); });
   };
-  h.record = function() {
+  var Ear = window.SpeechRecognition || window.webkitSpeechRecognition;
+  /** In der Windows-App gibt es die Schnittstelle zwar, aber keinen Dienst dahinter. */
+  h.hears = function() { return !!Ear && !window.__TAURI_INTERNALS__; };
+  h.listen = function(lang, heard) {
+    var r = new Ear(), out = '', over = false;
+    function end(s) { if (!over) { over = true; heard(s); } }
+    r.lang = lang;
+    r.interimResults = false;
+    r.onresult = function(e) { for (var i = e.resultIndex; i < e.results.length; i++) if (e.results[i].isFinal) out += (out ? ' ' : '') + e.results[i][0].transcript.trim(); };
+    r.onerror = function(e) { end(e.error === 'no-speech' || e.error === 'aborted' ? '' : null); };
+    r.onend = function() { end(out); };
+    try { r.start(); } catch (e) { setTimeout(function() { end(null); }); }
+    return r;
+  };
+  h.record = function(bits) {
     var chunks = [], stream, r;
     navigator.mediaDevices.getUserMedia({audio: true}).then(function(s) {
       stream = s;
       if (chunks === null) return s.getTracks().forEach(function(t) { t.stop(); });
-      r = new MediaRecorder(s, {mimeType: ['audio/webm;codecs=opus', 'audio/mp4'].find(function(t) { return MediaRecorder.isTypeSupported(t); }) || ''});
+      r = new MediaRecorder(s, {audioBitsPerSecond: bits, mimeType: ['audio/webm;codecs=opus', 'audio/mp4'].find(function(t) { return MediaRecorder.isTypeSupported(t); }) || ''});
       r.ondataavailable = async function(e) { var l = chunks; if (l) l.push(new Int8Array(await e.data.arrayBuffer())); };
       r.start(200);
     }, function() {});
