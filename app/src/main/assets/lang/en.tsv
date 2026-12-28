@@ -3124,3 +3124,25 @@ Welche Bereiche braucht ihr?	Which areas do you need?
 Zum Schreiben keine Hand frei? Nimm bis zu 20 Sekunden auf, alle in der Familie können es abspielen.	No hand free for writing? Record up to 20 seconds, and everyone in the family can play it.
 Über die App	About the app
 Termine mit Erinnerung und die ersten Wochen	Appointments with reminders and the first weeks
+Abgeglichen	Synced
+Abgleich im Mobilfunk	Syncing over mobile data
+Abgleichen	Sync
+Auf diesem Handy ist der Datensparmodus an. Erlaube beiden Apps die uneingeschränkte Datennutzung:	Data Saver is on for this phone. Allow unrestricted data usage for both apps:
+Das lässt sich hier nicht öffnen.	This can’t be opened here.
+Der Abgleich steht	Syncing has stopped
+Die Uhrzeit in der Leiste zeigt, wann dieses Handy die Datei zuletzt gelesen und geschrieben hat. Ob Google Drive sie schon hochgeladen hat, erfährt Zwergentakt nicht.	The time in the bar shows when this phone last read and wrote the file. Zwergentakt can’t tell whether Google Drive has already uploaded it.
+Die gemeinsame Datei ist gerade nicht erreichbar. Hat das Handy Internet?	The shared file can’t be reached right now. Is the phone online?
+Du bist gerade ohne WLAN unterwegs. Tippe, damit eure Handys sich auch so abgleichen.	You are currently without Wi-Fi. Tap here so your phones sync this way too.
+Google Drive öffnen	Open Google Drive
+Google Drive öffnen, oben links auf die drei Striche tippen, dann „Einstellungen“. Unter „Datenverbrauch“ den Punkt „Dateien nur über WLAN übertragen“ ausschalten.	Open Google Drive, tap the three lines at the top left, then “Settings”. Under “Data usage”, turn off “Transfer files only over Wi-Fi”.
+Hier siehst du auf jeder Seite, wann eure Handys zuletzt abgeglichen haben. Ein Tipp gleicht sofort ab.	On every page you can see here when your phones last synced. One tap syncs right away.
+Keine Verbindung	No connection
+Wird abgeglichen …	Syncing …
+Zuletzt abgeglichen am {0} Uhr	Last synced on {0}
+Zwergentakt gleicht im WLAN und im Mobilfunk ab. Die Datei überträgt aber Google Drive, und das wartet oft auf WLAN. Stellt das bitte auf jedem Handy der Familie um:	Zwergentakt syncs over Wi-Fi and mobile data. But Google Drive transfers the file, and it often waits for Wi-Fi. Please change this on every phone in the family:
+Bei geschlossener App wird etwa alle 15 Minuten abgeglichen, im Mobilfunk etwa alle 30 Minuten, im Stromsparmodus seltener.	While the app is closed it syncs about every 15 minutes, over mobile data about every 30 minutes, less often in battery saver mode.
+Im Mobilfunk spart Zwergentakt Daten: Eigene Einträge gehen gebündelt raus, höchstens einmal pro Minute. Neues von den anderen holt die App alle 5 Minuten, bei geschlossener App etwa alle 30 Minuten. Ein Tipp auf die Leiste gleicht sofort ab.	Over mobile data Zwergentakt saves data: your own entries are sent in bundles, at most once a minute. The app fetches news from the others every 5 minutes, and about every 30 minutes while it is closed. A tap on the bar syncs right away.
+Pinnwand, Abstimmungen, Einkaufslisten, Übergaben und Abgleich	Board, polls, shopping lists, handovers and syncing
+Wenn der Abgleich nicht klappt	When syncing fails
+Hinweis schließen	Close hint
+Seit {0} nicht abgeglichen	Not synced for {0}

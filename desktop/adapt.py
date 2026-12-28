@@ -69,6 +69,10 @@ body('Labels.java', 'static void print(Context c) {', '''
         web.Js.download("Zwergentakt Etiketten.pdf", "application/pdf", out.toByteArray());
     ''')
 body('MainActivity.java', '    void watchBack() {', '')
+# Am Computer gibt es weder Mobilfunk noch die Drive-App.
+body('MobileForm.java', 'static boolean here() {', 'return false;')
+body('MobileForm.java', 'static boolean metered(Context c) {', 'return false;')
+body('MobileForm.java', 'static void show(MainActivity a) {', '')
 body('Speech.java', 'static boolean here(Context c) {', 'return web.Js.hears();')
 body('Speech.java', 'private static void listen(MainActivity a, Consumer<String> done) {', '''
         boolean[] over = {false};

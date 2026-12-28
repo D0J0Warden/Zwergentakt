@@ -59,9 +59,13 @@ final class Ui {
         return d.format(T.date("d.M."));
     }
 
+    static boolean today(long t) {
+        return date(t).equals(java.time.LocalDate.now());
+    }
+
     /** Uhrzeit, bei einem anderen Tag als heute mit Datum: „25.12., 20:10“. */
     static String since(long t) {
-        return date(t).equals(java.time.LocalDate.now()) ? clock(t) : day(date(t)) + ", " + clock(t);
+        return today(t) ? clock(t) : day(date(t)) + ", " + clock(t);
     }
 
     /** Das Ende eines Schlafs, über Mitternacht hinweg mit Datum. */

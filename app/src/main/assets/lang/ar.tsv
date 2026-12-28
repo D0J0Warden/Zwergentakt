@@ -3127,3 +3127,25 @@ Welche Bereiche braucht ihr?	ما الأقسام التي تحتاجونها؟
 Zum Schreiben keine Hand frei? Nimm bis zu 20 Sekunden auf, alle in der Familie können es abspielen.	يداك مشغولتان؟ سجّل حتى 20 ثانية، ويمكن لكل العائلة الاستماع إليها.
 Über die App	حول التطبيق
 Termine mit Erinnerung und die ersten Wochen	المواعيد مع التذكير والأسابيع الأولى
+Abgeglichen	تمت المزامنة
+Abgleich im Mobilfunk	المزامنة عبر بيانات الجوال
+Abgleichen	مزامنة
+Auf diesem Handy ist der Datensparmodus an. Erlaube beiden Apps die uneingeschränkte Datennutzung:	توفير البيانات مفعّل على هذا الهاتف. اسمح للتطبيقين باستخدام البيانات بلا قيود:
+Das lässt sich hier nicht öffnen.	لا يمكن فتح ذلك هنا.
+Der Abgleich steht	المزامنة متوقفة
+Die Uhrzeit in der Leiste zeigt, wann dieses Handy die Datei zuletzt gelesen und geschrieben hat. Ob Google Drive sie schon hochgeladen hat, erfährt Zwergentakt nicht.	يوضح الوقت في الشريط متى قرأ هذا الهاتف الملف وكتبه آخر مرة. لا يعرف Zwergentakt هل رفعه Google Drive بعد.
+Die gemeinsame Datei ist gerade nicht erreichbar. Hat das Handy Internet?	لا يمكن الوصول إلى الملف المشترك الآن. هل الهاتف متصل بالإنترنت؟
+Du bist gerade ohne WLAN unterwegs. Tippe, damit eure Handys sich auch so abgleichen.	أنت الآن بلا Wi-Fi. اضغط هنا كي تتزامن هواتفكم بهذه الطريقة أيضًا.
+Google Drive öffnen	فتح Google Drive
+Google Drive öffnen, oben links auf die drei Striche tippen, dann „Einstellungen“. Unter „Datenverbrauch“ den Punkt „Dateien nur über WLAN übertragen“ ausschalten.	افتح Google Drive واضغط على الخطوط الثلاثة في الأعلى ثم «الإعدادات». ضمن «استخدام البيانات» أوقف «نقل الملفات عبر Wi-Fi فقط».
+Hier siehst du auf jeder Seite, wann eure Handys zuletzt abgeglichen haben. Ein Tipp gleicht sofort ab.	ترى هنا في كل صفحة متى تزامنت هواتفكم آخر مرة. ضغطة واحدة تزامن فورًا.
+Keine Verbindung	لا يوجد اتصال
+Wird abgeglichen …	تجري المزامنة …
+Zuletzt abgeglichen am {0} Uhr	آخر مزامنة: {0}
+Zwergentakt gleicht im WLAN und im Mobilfunk ab. Die Datei überträgt aber Google Drive, und das wartet oft auf WLAN. Stellt das bitte auf jedem Handy der Familie um:	يزامن Zwergentakt عبر Wi-Fi وبيانات الجوال. لكن Google Drive هو من ينقل الملف، وغالبًا ما ينتظر Wi-Fi. يُرجى تغيير ذلك على كل هاتف في العائلة:
+Bei geschlossener App wird etwa alle 15 Minuten abgeglichen, im Mobilfunk etwa alle 30 Minuten, im Stromsparmodus seltener.	عندما يكون التطبيق مغلقًا تتم المزامنة كل 15 دقيقة تقريبًا، وعبر بيانات الجوال كل 30 دقيقة تقريبًا، وأقل في وضع توفير الطاقة.
+Im Mobilfunk spart Zwergentakt Daten: Eigene Einträge gehen gebündelt raus, höchstens einmal pro Minute. Neues von den anderen holt die App alle 5 Minuten, bei geschlossener App etwa alle 30 Minuten. Ein Tipp auf die Leiste gleicht sofort ab.	عبر بيانات الجوال يوفّر Zwergentakt البيانات: تُرسل إدخالاتك مجمّعة، مرة واحدة في الدقيقة على الأكثر. ويجلب التطبيق جديد الآخرين كل 5 دقائق، وعندما يكون مغلقًا كل 30 دقيقة تقريبًا. ضغطة على الشريط تزامن فورًا.
+Pinnwand, Abstimmungen, Einkaufslisten, Übergaben und Abgleich	اللوحة والتصويت وقوائم التسوق والتسليم والمزامنة
+Wenn der Abgleich nicht klappt	عندما تفشل المزامنة
+Hinweis schließen	إغلاق التنبيه
+Seit {0} nicht abgeglichen	لم تتم المزامنة منذ {0}

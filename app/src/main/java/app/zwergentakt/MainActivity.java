@@ -105,6 +105,7 @@ public class MainActivity extends Activity {
     private java.util.function.Consumer<String> onCode;
     private ScrollView scroll;
     private LinearLayout page, tabs, guide;
+    SyncBar syncBar;
     int tab;
     private int from;
     /** Als Object, weil es die Klasse erst ab Android 13 gibt. */
@@ -125,7 +126,8 @@ public class MainActivity extends Activity {
         public void run() {
             handler.removeCallbacks(this);
             refresh();
-            if (Sync.due(MainActivity.this)) Sync.run(MainActivity.this, host);
+            if (Sync.due(MainActivity.this)) syncNow();
+            else syncBar.show();
             boolean nursing = tab == 0 && store.nurseStart != 0;
             if (tab == 0 && (!nursing || SystemClock.elapsedRealtime() - drawn > 20_000)) render();
             else if (nursing) showNurse();
@@ -147,6 +149,7 @@ public class MainActivity extends Activity {
 
         @Override
         public void synced(boolean changed) {
+            syncBar.show();
             if (askCode && Sync.locked(MainActivity.this) >= 0 && hasWindowFocus()) {
                 askCode = false;
                 int home = Sync.locked(MainActivity.this);
@@ -215,6 +218,8 @@ public class MainActivity extends Activity {
         root.addView(scroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
         guide = Ui.column(this);
         root.addView(guide);
+        syncBar = new SyncBar(this);
+        root.addView(syncBar.view);
         tabs = Ui.row(this);
         tabs.setBackgroundColor(Ui.SURFACE);
         root.addView(tabs);
@@ -251,7 +256,7 @@ public class MainActivity extends Activity {
         ShortcutActivity.offer(this, store);
         // Widget oder Sticker können inzwischen etwas eingetragen haben.
         if (store.seen != Store.revision) store = new Store(this);
-        if (Sync.any(this)) Sync.run(this, host);
+        if (Sync.any(this)) syncNow();
         AutoBackup.run(this, store);
         Media.tidy(this, store);
         SleepWidget.update(this);
@@ -272,7 +277,7 @@ public class MainActivity extends Activity {
             if (!more.typing()) render();
         } else if (focus && store != null) shopping.redrawn();
         // Beim Start und nach jedem Dialog: vorher war der Abgleich zurückgestellt.
-        if (focus && store != null && Sync.due(this)) Sync.run(this, host);
+        if (focus && store != null && Sync.due(this)) syncNow();
     }
 
     @Override
@@ -282,7 +287,7 @@ public class MainActivity extends Activity {
         Voice.leave();
         handler.removeCallbacks(tick);
         visible = false;
-        if (Sync.due(this)) Sync.run(this, null);
+        if (Sync.leaving(this)) Sync.run(this, null);
         super.onStop();
     }
 
@@ -392,6 +397,7 @@ public class MainActivity extends Activity {
         else catchUp.draw(page);
         if (!child && !all && spots.can(tab)) page.addView(Ui.button(this, "❓  " + T.t("Diese Seite erklären"), false, v -> spots.page(tab, null)), Ui.full(this, 24));
         start.tour.bar(guide);
+        syncBar.show();
         tabs.removeAllViews();
         // Im Guide lenkt nichts ab.
         tabs.setVisibility(tab == START || child ? android.view.View.GONE : android.view.View.VISIBLE);
@@ -496,7 +502,17 @@ public class MainActivity extends Activity {
     }
 
     void syncNow() {
-        Sync.run(this, host);
+        syncNow(() -> {});
+    }
+
+    /** false, wenn schon ein Abgleich läuft. Danach läuft end. */
+    boolean syncNow(Runnable end) {
+        boolean started = Sync.run(this, host, () -> {
+            syncBar.show();
+            end.run();
+        });
+        syncBar.show();
+        return started;
     }
 
     void toast(String s) {

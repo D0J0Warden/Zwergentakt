@@ -3124,3 +3124,25 @@ Welche Bereiche braucht ihr?	Které oblasti potřebujete?
 Zum Schreiben keine Hand frei? Nimm bis zu 20 Sekunden auf, alle in der Familie können es abspielen.	Nemáš volnou ruku na psaní? Nahraj až 20 sekund a celá rodina si to může přehrát.
 Über die App	O aplikaci
 Termine mit Erinnerung und die ersten Wochen	Termíny s připomínkou a první týdny
+Abgeglichen	Synchronizováno
+Abgleich im Mobilfunk	Synchronizace přes mobilní data
+Abgleichen	Synchronizovat
+Auf diesem Handy ist der Datensparmodus an. Erlaube beiden Apps die uneingeschränkte Datennutzung:	V tomto telefonu je zapnutý spořič dat. Povol oběma aplikacím neomezené využití dat:
+Das lässt sich hier nicht öffnen.	Tady to nejde otevřít.
+Der Abgleich steht	Synchronizace stojí
+Die Uhrzeit in der Leiste zeigt, wann dieses Handy die Datei zuletzt gelesen und geschrieben hat. Ob Google Drive sie schon hochgeladen hat, erfährt Zwergentakt nicht.	Čas na liště ukazuje, kdy tento telefon soubor naposledy přečetl a zapsal. Zwergentakt neví, jestli ho Disk Google už nahrál.
+Die gemeinsame Datei ist gerade nicht erreichbar. Hat das Handy Internet?	Společný soubor teď není dostupný. Má telefon internet?
+Du bist gerade ohne WLAN unterwegs. Tippe, damit eure Handys sich auch so abgleichen.	Právě jsi bez Wi-Fi. Klepni, aby se vaše telefony synchronizovaly i takto.
+Google Drive öffnen	Otevřít Disk Google
+Google Drive öffnen, oben links auf die drei Striche tippen, dann „Einstellungen“. Unter „Datenverbrauch“ den Punkt „Dateien nur über WLAN übertragen“ ausschalten.	Otevři Disk Google, klepni vlevo nahoře na tři čárky a pak na „Nastavení“. V části „Využití dat“ vypni „Přenášet soubory jen přes Wi-Fi“.
+Hier siehst du auf jeder Seite, wann eure Handys zuletzt abgeglichen haben. Ein Tipp gleicht sofort ab.	Tady na každé stránce vidíš, kdy se vaše telefony naposledy synchronizovaly. Jedno klepnutí synchronizuje hned.
+Keine Verbindung	Bez připojení
+Wird abgeglichen …	Synchronizuje se …
+Zuletzt abgeglichen am {0} Uhr	Naposledy synchronizováno {0}
+Zwergentakt gleicht im WLAN und im Mobilfunk ab. Die Datei überträgt aber Google Drive, und das wartet oft auf WLAN. Stellt das bitte auf jedem Handy der Familie um:	Zwergentakt synchronizuje přes Wi-Fi i mobilní data. Soubor ale přenáší Disk Google a ten často čeká na Wi-Fi. Změňte to prosím na každém telefonu v rodině:
+Bei geschlossener App wird etwa alle 15 Minuten abgeglichen, im Mobilfunk etwa alle 30 Minuten, im Stromsparmodus seltener.	Při zavřené aplikaci se synchronizuje asi každých 15 minut, přes mobilní data asi každých 30 minut, v úsporném režimu méně často.
+Im Mobilfunk spart Zwergentakt Daten: Eigene Einträge gehen gebündelt raus, höchstens einmal pro Minute. Neues von den anderen holt die App alle 5 Minuten, bei geschlossener App etwa alle 30 Minuten. Ein Tipp auf die Leiste gleicht sofort ab.	Na mobilních datech Zwergentakt šetří: tvoje záznamy odcházejí najednou, nejvýš jednou za minutu. Novinky od ostatních aplikace stahuje každých 5 minut, zavřená asi každých 30 minut. Klepnutí na lištu synchronizuje hned.
+Pinnwand, Abstimmungen, Einkaufslisten, Übergaben und Abgleich	Nástěnka, hlasování, nákupní seznamy, předání a synchronizace
+Wenn der Abgleich nicht klappt	Když se synchronizace nedaří
+Hinweis schließen	Zavřít upozornění
+Seit {0} nicht abgeglichen	Bez synchronizace už {0}

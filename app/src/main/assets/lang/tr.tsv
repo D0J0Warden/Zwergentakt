@@ -3127,3 +3127,25 @@ Welche Bereiche braucht ihr?	Hangi alanlara ihtiyacınız var?
 Zum Schreiben keine Hand frei? Nimm bis zu 20 Sekunden auf, alle in der Familie können es abspielen.	Yazmak için elin boş değil mi? 20 saniyeye kadar kayıt yap, ailedeki herkes dinleyebilir.
 Über die App	Uygulama hakkında
 Termine mit Erinnerung und die ersten Wochen	Hatırlatmalı randevular ve ilk haftalar
+Abgeglichen	Eşitlendi
+Abgleich im Mobilfunk	Mobil veriyle eşitleme
+Abgleichen	Eşitle
+Auf diesem Handy ist der Datensparmodus an. Erlaube beiden Apps die uneingeschränkte Datennutzung:	Bu telefonda veri tasarrufu açık. İki uygulamaya da sınırsız veri kullanımı izni ver:
+Das lässt sich hier nicht öffnen.	Bu burada açılamıyor.
+Der Abgleich steht	Eşitleme durdu
+Die Uhrzeit in der Leiste zeigt, wann dieses Handy die Datei zuletzt gelesen und geschrieben hat. Ob Google Drive sie schon hochgeladen hat, erfährt Zwergentakt nicht.	Çubuktaki saat, bu telefonun dosyayı en son ne zaman okuyup yazdığını gösterir. Google Drive’ın dosyayı yükleyip yüklemediğini Zwergentakt bilemez.
+Die gemeinsame Datei ist gerade nicht erreichbar. Hat das Handy Internet?	Ortak dosyaya şu anda ulaşılamıyor. Telefonun interneti var mı?
+Du bist gerade ohne WLAN unterwegs. Tippe, damit eure Handys sich auch so abgleichen.	Şu anda Wi-Fi bağlantın yok. Telefonlarınız böyleyken de eşitlensin diye dokun.
+Google Drive öffnen	Google Drive’ı aç
+Google Drive öffnen, oben links auf die drei Striche tippen, dann „Einstellungen“. Unter „Datenverbrauch“ den Punkt „Dateien nur über WLAN übertragen“ ausschalten.	Google Drive’ı aç, sol üstteki üç çizgiye, sonra “Ayarlar”a dokun. “Veri kullanımı” altında “Dosyaları yalnızca kablosuz ağ üzerinden aktar” seçeneğini kapat.
+Hier siehst du auf jeder Seite, wann eure Handys zuletzt abgeglichen haben. Ein Tipp gleicht sofort ab.	Telefonlarınızın en son ne zaman eşitlendiğini her sayfada burada görürsün. Bir dokunuş hemen eşitler.
+Keine Verbindung	Bağlantı yok
+Wird abgeglichen …	Eşitleniyor …
+Zuletzt abgeglichen am {0} Uhr	Son eşitleme: {0}
+Zwergentakt gleicht im WLAN und im Mobilfunk ab. Die Datei überträgt aber Google Drive, und das wartet oft auf WLAN. Stellt das bitte auf jedem Handy der Familie um:	Zwergentakt hem Wi-Fi hem mobil veriyle eşitler. Ama dosyayı Google Drive aktarır ve o çoğu zaman Wi-Fi bekler. Lütfen bunu ailedeki her telefonda değiştirin:
+Bei geschlossener App wird etwa alle 15 Minuten abgeglichen, im Mobilfunk etwa alle 30 Minuten, im Stromsparmodus seltener.	Uygulama kapalıyken yaklaşık her 15 dakikada bir, mobil veride yaklaşık her 30 dakikada bir eşitlenir, güç tasarrufunda daha seyrek.
+Im Mobilfunk spart Zwergentakt Daten: Eigene Einträge gehen gebündelt raus, höchstens einmal pro Minute. Neues von den anderen holt die App alle 5 Minuten, bei geschlossener App etwa alle 30 Minuten. Ein Tipp auf die Leiste gleicht sofort ab.	Mobil veride Zwergentakt tasarruf eder: kendi kayıtların toplu olarak, en fazla dakikada bir gönderilir. Uygulama diğerlerinden gelen yenilikleri 5 dakikada bir, kapalıyken yaklaşık 30 dakikada bir alır. Çubuğa bir dokunuş hemen eşitler.
+Pinnwand, Abstimmungen, Einkaufslisten, Übergaben und Abgleich	Pano, oylamalar, alışveriş listeleri, teslimler ve eşitleme
+Wenn der Abgleich nicht klappt	Eşitleme başarısız olduğunda
+Hinweis schließen	İpucunu kapat
+Seit {0} nicht abgeglichen	{0} süredir eşitlenmedi

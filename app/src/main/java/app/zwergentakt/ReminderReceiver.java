@@ -22,7 +22,7 @@ public class ReminderReceiver extends BroadcastReceiver {
         SleepNote.update(c, store);
         SleepTile.refresh(c);
         // Nach einem Eintrag über Widget, Sticker oder Benachrichtigung.
-        if (!MainActivity.visible && Sync.any(c) && Sync.due(c)) SyncJob.soon(c);
+        if (!MainActivity.visible && Sync.leaving(c)) SyncJob.soon(c);
         AlarmManager am = c.getSystemService(AlarmManager.class);
         PendingIntent pi = PendingIntent.getBroadcast(c, FIRST * store.id,
                 new Intent(c, ReminderReceiver.class).setAction(ACTION).putExtra("child", store.id),
