@@ -242,6 +242,14 @@ public class Teams {
         }
         java.util.Map<String, List<Thing>> g = Team.goods(l, 100);
         check(g.size() == 1 && g.get("Supermarkt").get(0).title.equals("Brot") && g.get("Supermarkt").get(1).title.equals("Milch"), "eben Gekauftes steht unten, Altes fehlt");
+        Thing late = make(Thing.SHOP, "Dübel", "Papa");
+        late.log = "Baumarkt";
+        l.add(late);
+        l.get(2).state = 1;
+        l.get(2).at = 500;
+        check(new ArrayList<>(Team.goods(l, 100).keySet()).equals(java.util.Arrays.asList("Supermarkt", "Baumarkt")), "fertige Liste rutscht nicht nach unten");
+        l.get(2).state = 0;
+        l.remove(late);
         java.util.Set<String> seen = new java.util.HashSet<>();
         check(Team.newGoods(l, seen, "Mama") && !Team.newGoods(l, seen, "Papa"), "nur Neues von anderen öffnet das Fenster");
         seen.add("id-Brot");

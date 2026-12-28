@@ -139,9 +139,9 @@ final class Team {
     /** Je Liste, was offen ist, dahinter was seit since gekauft wurde. Leere Listen fehlen. */
     static Map<String, List<Thing>> goods(List<Thing> all, long since) {
         Map<String, List<Thing>> out = new LinkedHashMap<>();
-        for (int state = 0; state < 2; state++) {
-            for (Thing t : Life.of(all, Thing.SHOP)) if (t.state == state && (state == 0 || t.at >= since)) out.computeIfAbsent(t.log, x -> new ArrayList<>()).add(t);
-        }
+        // Die Listen behalten ihren Platz, auch wenn auf einer gerade das Letzte abgehakt wurde.
+        for (Thing t : Life.of(all, Thing.SHOP)) if (t.state == 0 || t.at >= since) out.computeIfAbsent(t.log, x -> new ArrayList<>()).add(t);
+        for (List<Thing> l : out.values()) l.sort((x, y) -> x.state - y.state);
         return out;
     }
 
