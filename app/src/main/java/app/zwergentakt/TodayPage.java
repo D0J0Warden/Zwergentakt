@@ -357,6 +357,14 @@ final class TodayPage {
         l.add(page("Taschengeld", "Bekommen, ausgegeben und was übrig ist", MainActivity.MONEY));
         l.add(page("Hobbys", "Kalender, Erinnerungen und was ihr dafür braucht", MainActivity.HOBBIES));
         l.add(page("Kita", "Mitbringliste, Schließtage und wer abholen darf", MainActivity.DAYCARE));
+        l.add(page("Klassenarbeiten und Prüfungen", "Mit Lernplan, Countdown und Noten", MainActivity.EXAMS));
+        l.add(page("Speiseplan", "Was es in Kita oder Schule zu essen gibt", MainActivity.MEALS));
+        l.add(page("Schulferien", "Ferien eures Bundeslandes, für jedes Kind eigene", MainActivity.HOLIDAYS));
+        l.add(page("Elternabende und Fristen", "Elternabende, Zettel, Geld und Anmeldungen im Blick", MainActivity.EVENINGS));
+        l.add(page("Familienpinnwand", "Kurze Nachrichten für die ganze Familie", MainActivity.BOARD));
+        l.add(page("Aufgabenverteilung", "Wer macht was, auf Wunsch immer abwechselnd", MainActivity.JOBS));
+        l.add(page("Einkaufslisten", "Gemeinsam einkaufen, je Geschäft eine Liste", MainActivity.SHOP));
+        l.add(page("Abstimmungen", "Gemeinsam entscheiden, zum Beispiel über den Ausflug", MainActivity.POLLS));
         l.add(page("Wörter und Sprüche", "Erste Wörter und lustige Sätze mit Datum", MainActivity.WORDS));
         l.add(page("Termine und U-Untersuchungen", "Mit Erinnerung oder Wecker", MainActivity.CHECKUPS));
         l.add(page("Notfallkarte", "Allergien, Medikamente, Krankenkasse und Kontakte zum Vorzeigen", MainActivity.EMERGENCY));
@@ -439,6 +447,13 @@ final class TodayPage {
         String other = Sync.versions(a);
         if (!other.isEmpty()) hint(texts, actions, T.t("Verschiedene App-Versionen"), other, a::family);
         hint(texts, actions, T.t("Neu vom anderen Elternteil"), a.keep.news(), () -> a.open(MainActivity.HANDOVER));
+        hint(texts, actions, T.t("Familienpinnwand"), a.team.news(), () -> a.open(MainActivity.BOARD));
+        hint(texts, actions, T.t("Du bist dran"), a.team.myJobs(), () -> a.open(MainActivity.JOBS));
+        hint(texts, actions, T.t("Abstimmungen"), a.team.openVotes(), () -> a.open(MainActivity.POLLS));
+        hint(texts, actions, T.t("Heute lernen"), a.school.learning(), () -> a.open(MainActivity.EXAMS));
+        hint(texts, actions, T.t("Schulferien"), a.school.holidaySoon(), () -> a.open(MainActivity.HOLIDAYS));
+        hint(texts, actions, T.t("Elternabende und Fristen"), a.parents.soon(), () -> a.open(MainActivity.EVENINGS));
+        hint(texts, actions, T.t("Heute gibt es"), a.school.mealToday(), () -> a.open(MainActivity.MEALS));
         hint(texts, actions, T.t("Hausaufgaben und Arbeiten"), a.life.tasksDue(), () -> a.open(MainActivity.TASKS));
         hint(texts, actions, T.t("Stundenplan"), a.life.schoolBag(), () -> a.open(MainActivity.SCHOOL));
         hint(texts, actions, T.t("Kita"), a.life.daycareSoon(), () -> a.open(MainActivity.DAYCARE));
@@ -456,7 +471,8 @@ final class TodayPage {
         hint(texts, actions, T.t("Bettzeit verschieben"), sleep ? a.care.shiftToday() : null, () -> a.open(MainActivity.SHIFT));
         int fewer = Insights.fewerNaps(store.sleeps, store.settings, now, z);
         if (sleep && fewer >= 0) hint(texts, actions, T.t("Weniger Schläfchen?"), T.t("Dein Baby kommt an manchen Tagen schon mit {0} aus, an anderen noch nicht. Das passt zum Alter. Lass es wechseln, wie es kommt, und zieh an kurzen Tagen die Bettzeit etwas vor.", fewer == 0 ? T.t("keinem Schläfchen") : fewer == 1 ? T.t("einem Schläfchen") : T.t("{0} Schläfchen", fewer)), () -> a.open(3));
-        if (texts.size() < 2 || hints) {
+        // Ohne Bogen ist Platz für alle.
+        if (texts.size() < 2 || hints || !sleep) {
             for (int i = 0; i < texts.size(); i++) a.card(texts.get(i)[0], texts.get(i)[1], actions.get(i));
             return;
         }

@@ -218,11 +218,19 @@ final class MorePage {
         new Group(page, "Schule und Taschengeld", kind);
         entry("Stundenplan", "Mit Packliste für den nächsten Tag", () -> a.open(MainActivity.SCHOOL));
         entry("Hausaufgaben und Arbeiten", "Mit Erinnerung am Tag davor", () -> a.open(MainActivity.TASKS));
+        entry("Klassenarbeiten und Prüfungen", "Mit Lernplan, Countdown und Noten", () -> a.open(MainActivity.EXAMS));
+        entry("Schulferien", "Ferien eures Bundeslandes, für jedes Kind eigene", () -> a.open(MainActivity.HOLIDAYS));
+        entry("Speiseplan", "Was es in Kita oder Schule zu essen gibt", () -> a.open(MainActivity.MEALS));
+        entry("Elternabende und Fristen", "Elternabende, Zettel, Geld und Anmeldungen im Blick", () -> a.open(MainActivity.EVENINGS));
         entry("Aufgaben und Sterne", "Mithelfen und Belohnungen sammeln", () -> a.open(MainActivity.CHORES));
         entry("Taschengeld", "Bekommen, ausgegeben und was übrig ist", () -> a.open(MainActivity.MONEY));
         entry("Medienzeit", "Fernsehen, Tablet und Spiele am Tag", () -> a.open(MainActivity.MEDIA));
 
         new Group(page, "Familie und Betreuung", kind);
+        entry("Familienpinnwand", "Kurze Nachrichten für die ganze Familie", () -> a.open(MainActivity.BOARD));
+        entry("Aufgabenverteilung", "Wer macht was, auf Wunsch immer abwechselnd", () -> a.open(MainActivity.JOBS));
+        entry("Einkaufslisten", "Gemeinsam einkaufen, je Geschäft eine Liste", () -> a.open(MainActivity.SHOP));
+        entry("Abstimmungen", "Gemeinsam entscheiden, zum Beispiel über den Ausflug", () -> a.open(MainActivity.POLLS));
         entry("Kita", "Mitbringliste, Schließtage und wer abholen darf", () -> a.open(MainActivity.DAYCARE));
         entry("Wunschliste", "Bis zu drei Wünsche je Anlass, auch zum Teilen mit den Großeltern", () -> a.open(MainActivity.WISHES));
         entry("Nachtdienst", a.store.duty.on() ? DutyPage.tonight(a.store, a.zone) : "Planen, wer nachts aufsteht", () -> a.open(MainActivity.DUTY));
@@ -340,6 +348,7 @@ final class MorePage {
 
         new Group(page, "Familie", FOLD);
         entry("Gemeinsames Profil", Sync.state(a) + (Sync.versions(a).isEmpty() ? "" : "\n" + Sync.versions(a)), () -> a.open(MainActivity.FAMILIES));
+        entry("Rollen", "Eltern, Großeltern oder Kind: Wer darf was ändern?", () -> ParentLock.guard(a, ParentLock.FAMILY, () -> a.open(MainActivity.ROLES)));
         entry("Kinder", "Hinzufügen, teilen, einladen oder eine Einladung annehmen", () -> a.open(MainActivity.FAMILIES));
 
         new Group(page, "Nacht und Sticker", FOLD);
@@ -455,7 +464,7 @@ final class MorePage {
                 else VaultForm.encrypt(a, id);
             }), Ui.full(a, 8));
         }
-        if (!Sync.others(a, id).isEmpty()) box.addView(Ui.button(a, T.t("Handys entfernen"), false, v -> {
+        if (Sync.role(a, id) == Role.PARENT && !Sync.others(a, id).isEmpty()) box.addView(Ui.button(a, T.t("Handys entfernen"), false, v -> {
             keep.run();
             shown[0].dismiss();
             forget(id);
@@ -530,6 +539,7 @@ final class MorePage {
         int pad = Ui.dp(a, 20);
         box.setPadding(pad, pad / 2, pad, 0);
         box.addView(Ui.text(a, T.t("1. Öffne Google Drive und suche „{0}“.\n2. Tippe auf Teilen, gib die Adresse der anderen Person ein und wähle „Mitbearbeiter“.\n3. Auf dem anderen Handy Zwergentakt installieren, dann Mehr, Kinder, Einladung annehmen. Die Datei liegt in Drive unter „Für mich freigegeben“.\n\nTeile die Datei nur mit einzelnen Personen und nicht über einen offenen Link.", Sync.fileName(a, id)), 15, Ui.TEXT));
+        a.team.invite(box, id);
         String code = Sync.code(a, id);
         if (!code.isEmpty()) {
             box.addView(Ui.text(a, T.t("4. Die App fragt dort nach dem Einladungscode. Am einfachsten scannt ihr ihn hier ab."), 15, Ui.TEXT), Ui.full(a, 8));

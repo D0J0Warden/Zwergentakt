@@ -16,7 +16,7 @@ Diese Datenschutzerklärung gilt für die Android-App **Zwergentakt** (`app.zwer
 
 Nur das, was du selbst einträgst oder aufnimmst, und nur für die Funktion, die du gerade nutzt:
 
-- **Angaben zum Kind und zur Familie**, zum Beispiel Name, Geburtstag, Kontakte auf der Notfallkarte und Termine
+- **Angaben zum Kind und zur Familie**, zum Beispiel Name, Geburtstag, Kontakte auf der Notfallkarte, Termine, Schulnoten, Nachrichten auf der Pinnwand und Abstimmungen
 - **Gesundheitsangaben**, zum Beispiel Schlaf, Mahlzeiten, Windeln, Krankheit, Temperatur, Medikamente, Impfungen, Gewicht und Größe. In der Fassung für Google Play kannst du keine Krankheiten, Temperaturen, Medikamente und Impfungen eintragen. Stehen solche Einträge in einer Sicherung oder im gemeinsamen Profil, bleiben sie gespeichert, werden dort aber nicht angezeigt.
 - **Fotos und Sprachnotizen**, die du aufnimmst oder auswählst
 - **Einstellungen** der App
@@ -27,7 +27,7 @@ Daraus berechnet die App auf dem Handy zum Beispiel Schlafzeiten, Erinnerungen u
 
 Ohne dein Zutun überträgt die App keine Einträge. Diese Verbindungen gibt es:
 
-- **Gemeinsames Profil** (freiwillig): Die App liest und schreibt eine Datei an dem Ort, den du auswählst, zum Beispiel Google Drive. Empfänger sind der Anbieter dieses Orts und die Personen, denen du die Datei freigibst. Für den Ort gelten die Bedingungen des Anbieters. In der Datei stehen auch Name, App-Version, letzter Abgleich und Tag der letzten Sicherung jedes Handys.
+- **Gemeinsames Profil** (freiwillig): Die App liest und schreibt eine Datei an dem Ort, den du auswählst, zum Beispiel Google Drive. Empfänger sind der Anbieter dieses Orts und die Personen, denen du die Datei freigibst. Für den Ort gelten die Bedingungen des Anbieters. In der Datei stehen auch Name, App-Version, letzter Abgleich, Tag der letzten Sicherung und Rolle jedes Handys. Nachrichten auf der Pinnwand und Abstimmungen sehen alle, mit denen du das Profil teilst. „Melden“ blendet einen Beitrag nur für eure Familie aus, wir erhalten davon nichts.
 - **Smartwatch** (freiwillig): Schaltest du die Mitteilung dafür ein, steht darin der Name des Kindes und seit wann es schläft oder wach ist. Zeigt deine Uhr Mitteilungen vom Handy an, überträgt sie die App des Uhrenherstellers. Dafür gelten dessen Bedingungen.
 - **Sicherungen, Berichte, Tabellen und Karten** gehen nur dorthin, wo du sie speicherst, oder an die, denen du sie schickst.
 - **YouTube** (freiwillig): Die App nutzt die YouTube API Services von Google. Beim Suchen des Titels, beim Abspielen und beim Verknüpfen verbindet sich das Handy mit Google. Es gelten die [Datenschutzerklärung von Google](https://policies.google.com/privacy) und die [Nutzungsbedingungen von YouTube](https://www.youtube.com/t/terms). Verknüpfst du ein Konto, liest die App nur deine Playlists. Der Zugriffsschlüssel dafür bleibt auf dem Handy. Den Zugriff beendest du in der App oder unter https://myaccount.google.com/permissions.
@@ -56,7 +56,7 @@ Ohne dein Zutun überträgt die App keine Einträge. Diese Verbindungen gibt es:
 
 ## Kinder
 
-Die App richtet sich an Eltern und andere Erwachsene, nicht an Kinder.
+Die App richtet sich an Eltern und andere Erwachsene, nicht an Kinder. In der Fassung von GitHub können Eltern einem Handy die Rolle „Kind“ geben. Es zeigt dann nur eine einfache Ansicht. Auch dort erhalten wir keine Daten, die Eltern entscheiden über Rolle und gemeinsame Datei. In der Fassung für Google Play gibt es diese Rolle nicht.
 
 ## Hinweis zur Gesundheit
 

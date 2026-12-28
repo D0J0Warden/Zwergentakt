@@ -17,6 +17,7 @@ final class Menus {
     /** Alles, was auf „Heute“ stehen kann, in der üblichen Reihenfolge. */
     static final String[] TODAY = {"Flasche", "Stillen", "Windel", "Windel nass", "Windel voll", "Essen", "Medikament", "Krankheit", "Gewicht", "Größe", "Mehr eintragen", "Weinen", "Notiz", "Scannen", "Musik", "Licht", "Nachtmodus",
             "Abpumpen", "Töpfchen", "Bildkarten", "Sanduhr", "Stundenplan", "Hausaufgaben und Arbeiten", "Aufgaben und Sterne", "Medienzeit", "Taschengeld", "Hobbys", "Kita",
+            "Klassenarbeiten und Prüfungen", "Speiseplan", "Schulferien", "Elternabende und Fristen", "Familienpinnwand", "Aufgabenverteilung", "Einkaufslisten", "Abstimmungen",
             "Wörter und Sprüche", "Termine und U-Untersuchungen", "Notfallkarte", "Album",
             "Stimmung", "Hinweise", "Nachtdienst", "Abendritual", "Trinken", "Ablauf", "Tipp des Tages"};
 
@@ -27,14 +28,15 @@ final class Menus {
     /** Alles im Reiter Orga. */
     static final String[] ORGA = {"Die ersten Wochen", "Hebamme", "Notfallkarte", "Termine und U-Untersuchungen", "Impfkalender", "Impfausweis", "Zahnkalender", "Wachstumskurven", "Beikost-Liste",
             "Bericht für die Kinderarztpraxis", "To-do-Liste", "Eigene Kacheln", "Abpumpen", "Vorrat und Inventar", "Musik und Geräusche", "Abendritual", "Zeitumstellung und Reise", "Töpfchen", "Bildkarten", "Sanduhr", "Hobbys",
-            "Wörter und Sprüche", "Stundenplan", "Hausaufgaben und Arbeiten", "Aufgaben und Sterne", "Taschengeld", "Medienzeit", "Kita", "Wunschliste", "Nachtdienst", "Übergabe", "Babysitter-Ansicht", "Album",
+            "Wörter und Sprüche", "Stundenplan", "Hausaufgaben und Arbeiten", "Klassenarbeiten und Prüfungen", "Schulferien", "Speiseplan", "Elternabende und Fristen", "Aufgaben und Sterne", "Taschengeld", "Medienzeit",
+            "Familienpinnwand", "Aufgabenverteilung", "Einkaufslisten", "Abstimmungen", "Kita", "Wunschliste", "Nachtdienst", "Übergabe", "Babysitter-Ansicht", "Album",
             "Wochenrückblick"};
 
     private static final String[][] TODAY_FOR = {
             {"Flasche", "Stillen", "Windel", "Windel nass", "Windel voll", "Essen", "Mehr eintragen", "Hinweise", "Nachtdienst", "Ablauf", "Tipp des Tages"},
             {"Essen", "Windel", "Windel nass", "Windel voll", "Töpfchen", "Bildkarten", "Mehr eintragen", "Hinweise", "Nachtdienst", "Ablauf", "Tipp des Tages"},
             {"Bildkarten", "Sanduhr", "Aufgaben und Sterne", "Medienzeit", "Hobbys", "Mehr eintragen", "Hinweise", "Tipp des Tages"},
-            {"Stundenplan", "Hausaufgaben und Arbeiten", "Aufgaben und Sterne", "Medienzeit", "Taschengeld", "Hobbys", "Mehr eintragen", "Hinweise"}};
+            {"Stundenplan", "Hausaufgaben und Arbeiten", "Klassenarbeiten und Prüfungen", "Aufgaben und Sterne", "Medienzeit", "Taschengeld", "Hobbys", "Mehr eintragen", "Hinweise"}};
 
     private static final String[][] DIARY_FOR = {
             {"Flasche", "Stillen", "Windel", "Beikost", "Krankheit", "Notiz"},

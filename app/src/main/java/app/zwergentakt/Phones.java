@@ -133,6 +133,13 @@ final class Phones {
         return out;
     }
 
+    /** Kennung und Name der anderen Handys, für die Rollen. */
+    Map<String, String> names(String id) {
+        Map<String, String> out = new TreeMap<>();
+        for (Map.Entry<String, Phone> e : all.entrySet()) if (!e.getKey().equals(id) && e.getValue().code != 0) out.put(e.getKey(), e.getValue().name.isEmpty() ? T.t("Anderes Handy") : e.getValue().name);
+        return out;
+    }
+
     /** Namen der Personen an den anderen Handys. */
     List<String> people(String id) {
         List<String> out = new ArrayList<>();

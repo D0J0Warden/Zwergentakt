@@ -2,6 +2,22 @@
 
 Alle Versionen von Zwergentakt, die neueste zuerst. Ab 2.0 installiert sich jede Version als Update über die alte, die Einträge bleiben erhalten.
 
+## 4.0 (28.12.2026)
+
+- **Familienpinnwand**: Kurze Nachrichten für alle, die sich die Kinder teilen. Wichtiges lässt sich oben anheften, auf Wunsch verschwindet eine Nachricht nach einem Tag, einer Woche oder einem Monat.
+- **Aufgabenverteilung**: Wer macht was? Mehrere Personen wechseln sich ab, nach dem Abhaken ist die nächste dran. Mit „Diesmal tauschen“ und einer Erinnerung nur auf dem Handy der Person, die dran ist.
+- **Abstimmungen**: Frage und Möglichkeiten eintragen, jede Person hat eine Stimme. Eltern tippen auch für alle ohne eigenes Handy.
+- **Rollen im gemeinsamen Profil**: Eltern verwalten, Großeltern und Betreuung tragen ein, was im Alltag passiert, „Nur ansehen“ ändert nichts. Beim Einladen wählst du die Rolle gleich mit aus. Rollen verhindern versehentliche Änderungen, sie sind keine Verschlüsselung.
+- **Rolle „Kind“** (nur in der Fassung von GitHub): einfache Ansicht für das eigene Handy oder Tablet mit Aufgaben, Schule, Pinnwand und Abstimmungen. Google Play ordnet Apps mit solchen Ansichten als Apps für Kinder ein, für die eigene Regeln gelten.
+- **Speiseplan** für Kita und Schule: eine Woche auf einen Blick, das Gericht von heute steht auf „Heute“.
+- **Schulferien** je Kind und Bundesland bis Sommer 2028, dazu eigene freie Tage. In den Ferien erinnert der Stundenplan nicht ans Packen. Quelle ist die Kultusministerkonferenz.
+- **Klassenarbeiten und Prüfungen**: eigene Seite mit Countdown, Lernthemen, die sich auf die Tage davor verteilen, und Noten. Bisherige Arbeiten sind übernommen.
+- **Elternabende und Fristen**: Elternabende mit Ort, wer hingeht, Fragen und Notizen, dazu alles, was bis zu einem Tag unterschrieben, bezahlt oder angemeldet sein muss, mit Erinnerung. Nur Eltern können es ändern.
+- **Einkaufslisten**: eine Liste je Geschäft, gemeinsam mit allen im Profil. Was laut Inventar knapp wird, kommt mit einem Tipp dazu.
+- **Alle Kinder auf einen Blick**: Bei mehreren Kindern steht oben neben den Namen „Alle“, bei Terminen, Wunschliste, Kita, Hausaufgaben, Speiseplan, Schulferien (mit gemeinsamen freien Tagen), Elternabenden und Fristen sowie Klassenarbeiten und Prüfungen. Ein Tipp auf einen Eintrag öffnet ihn beim Kind.
+- **Heute für größere Kinder**: Ab 3 Jahren blendet ein Tipp unten auf „Heute“ Bogen und Schlafknöpfe aus und wieder ein, für jedes Kind einzeln. Ab 6 Jahren fehlen sie von selbst, wenn zwei Wochen lang kein Schlaf eingetragen wurde. Dafür stehen Hausaufgaben, Schule und Termine direkt da. Einträge bleiben erhalten.
+- Rollen wirken nur auf Handys ab Version 4.0. Ältere Versionen zeigen die neuen Bereiche nicht, löschen aber nichts.
+
 ## 3.15 (28.12.2026)
 
 - **Kinder teilen, einfacher**: Unter „Mehr“, „Kinder“, tippst du bei einem Kind auf „Teilen“ und lädst die Personen ein, die sich darum kümmern. Eine Einladung reicht für mehrere Kinder, auch für später hinzugefügte.

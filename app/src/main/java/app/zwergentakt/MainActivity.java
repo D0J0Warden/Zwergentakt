@@ -50,7 +50,7 @@ public class MainActivity extends Activity {
     /** Unterseiten von Tagebuch und Mehr, ab RITUAL von Heute. */
     static final int CATCH_UP = 10, TIPS = 11, CHECKUPS = 12, VACCINES = 13, GROWTH = 14, FOODS = 15, SITTER = 16, SHIFT = 17,
             STOCK = 18, TEETH = 19, ALBUM = 20, HANDOVER = 21, WEEK = 22, SOURCES = 23, SETTINGS = 24, RITUAL = 25, CALM = 26, DUTY = 27,
-            HABITS = 28, PUMP = 29, POTTY = 30, CARDS = 31, WORDS = 32, DAYCARE = 33, SCHOOL = 34, TASKS = 35, CHORES = 36, MONEY = 37, MEDIA = 38, EMERGENCY = 39, SAND = 40, START = 41, WISHES = 42, WHY = 43, GRAND = 44, HOBBIES = 45, ME = 46, PASS = 47, WEEKS = 48, MIDWIFE = 49, WHERE = 50, MENUS = 51, TRACK = 52, TILES = 53, FAMILIES = 54;
+            HABITS = 28, PUMP = 29, POTTY = 30, CARDS = 31, WORDS = 32, DAYCARE = 33, SCHOOL = 34, TASKS = 35, CHORES = 36, MONEY = 37, MEDIA = 38, EMERGENCY = 39, SAND = 40, START = 41, WISHES = 42, WHY = 43, GRAND = 44, HOBBIES = 45, ME = 46, PASS = 47, WEEKS = 48, MIDWIFE = 49, WHERE = 50, MENUS = 51, TRACK = 52, TILES = 53, FAMILIES = 54, BOARD = 55, JOBS = 56, POLLS = 57, MEALS = 58, HOLIDAYS = 59, EXAMS = 60, ROLES = 61, SHOP = 62, EVENINGS = 63;
     /** Angabe im Intent: Diese Seite öffnen. */
     static final String OPEN = "open", CHILD = "child";
     private static final int SAVE_BACKUP = 10, OPEN_BACKUP = 11, SAVE_CSV = 12, FOLDER = 13, MUSIC = 14;
@@ -72,6 +72,11 @@ public class MainActivity extends Activity {
     DiaryPage diary;
     MorePage more;
     FamiliesPage families;
+    /** Ob die Seite gerade alle Kinder zusammen zeigt, siehe AllPage. */
+    boolean all;
+    ParentPage parents;
+    TeamPage team;
+    SchoolPage school;
     private MenuPage menus;
     /** Nach dem Öffnen eines gemeinsamen Profils: gleich nach dem Einladungscode fragen, falls er fehlt. */
     boolean askCode;
@@ -175,6 +180,9 @@ public class MainActivity extends Activity {
         me = new MePage(this);
         pass = new PassPage(this);
         families = new FamiliesPage(this);
+        team = new TeamPage(this);
+        school = new SchoolPage(this);
+        parents = new ParentPage(this);
         start = new StartPage(this);
         if (state == null && StartPage.wanted(this, store)) tab = START;
         if (state != null) {
@@ -276,6 +284,7 @@ public class MainActivity extends Activity {
 
     void open(int t) {
         if (gone(t)) t = ORGA;
+        if (Sync.child(this) && !KidPage.open(t)) t = 0;
         show(t);
     }
 
@@ -285,6 +294,7 @@ public class MainActivity extends Activity {
             return;
         }
         if (sub(t) && !sub(tab)) from = tab;
+        if (t != tab) all = false;
         more.close();
         refresh();
         tab = t;
@@ -302,8 +312,13 @@ public class MainActivity extends Activity {
         nurseStatus = null;
         drawn = SystemClock.elapsedRealtime();
         stuck = Sync.blocked(this);
-        if (kids()) KidsBar.draw(this, page, tab == 0);
-        if (tab == 0) sleepPage();
+        all &= AllPage.has(tab) && Children.several(this) && !Sync.child(this);
+        if (kids()) KidsBar.draw(this, page, tab == 0, AllPage.has(tab) && !Sync.child(this));
+        boolean child = Sync.child(this);
+        if (child && !KidPage.open(tab)) tab = 0;
+        if (child && tab == 0) KidPage.draw(this, page);
+        else if (all) AllPage.draw(this, page, tab);
+        else if (tab == 0) sleepPage();
         else if (tab == 1) musicPage();
         else if (tab == DIARY) diary.draw(page);
         else if (tab == 3) stats.draw(page);
@@ -329,6 +344,9 @@ public class MainActivity extends Activity {
         else if (tab == MENUS) menus.draw(page);
         else if (tab == TRACK) new TrackPage(this).draw(page);
         else if (tab == FAMILIES) families.draw(page);
+        else if (tab == BOARD || tab == JOBS || tab == POLLS || tab == SHOP || tab == ROLES) team.draw(page, tab);
+        else if (tab == MEALS || tab == HOLIDAYS || tab == EXAMS) school.draw(page, tab);
+        else if (tab == EVENINGS) parents.draw(page);
         else if (tab == TILES) tiles.draw(page);
         else if (tab == RITUAL) new Ritual(this).draw(page);
         else if (tab == CALM) new CalmPage(this).draw(page);
@@ -357,7 +375,7 @@ public class MainActivity extends Activity {
         start.tour.bar(guide);
         tabs.removeAllViews();
         // Im Guide lenkt nichts ab.
-        tabs.setVisibility(tab == START ? android.view.View.GONE : android.view.View.VISIBLE);
+        tabs.setVisibility(tab == START || child ? android.view.View.GONE : android.view.View.VISIBLE);
         addTab(0, T.t("Heute"), R.drawable.ic_day);
         addTab(DIARY, T.t("Tagebuch"), R.drawable.ic_book);
         addTab(ORGA, T.t("Orga"), R.drawable.ic_plan);
@@ -382,6 +400,7 @@ public class MainActivity extends Activity {
             case MENUS:
             case TRACK:
             case FAMILIES:
+            case ROLES:
                 return MORE;
             default:
                 return sub(tab) ? ORGA : tab;
@@ -462,16 +481,31 @@ public class MainActivity extends Activity {
 
     /** Nach jeder Änderung am Schlaf: speichern, Wecker neu stellen, anzeigen. */
     void changed() {
-        store.save();
-        ReminderReceiver.schedule(this, store);
+        changed(store);
+    }
+
+    /** Dasselbe für ein anderes Kind, etwa wenn dort die Einträge der ganzen Familie liegen. */
+    void changed(Store s) {
+        s.save();
+        ReminderReceiver.schedule(this, s);
         SleepWidget.update(this);
         render();
+        if (Store.denied) toast(T.t("Das können in eurem gemeinsamen Profil nur Eltern ändern."));
+        Store.denied = false;
     }
 
     // ---------------------------------------------------------------- Schlaf
 
     /** Wechselt zu einem anderen Kind auf diesem Handy. */
+    /** Zeigt die Seite für alle Kinder zusammen. */
+    void everyone() {
+        all = true;
+        render();
+        scroll.scrollTo(0, 0);
+    }
+
     void choose(int child) {
+        all = false;
         Children.select(this, child);
         store = new Store(this);
         undo = null;
@@ -543,6 +577,7 @@ public class MainActivity extends Activity {
         if (!store.tracks(Track.SLEEP)) {
             page.addView(Ui.title(this, T.t("Heute, {0}", Ui.day(java.time.LocalDate.now(zone)))));
             today.draw(page, f);
+            TrackPage.offer(this, page);
             return;
         }
         if (!today.arrows(page)) return;
@@ -601,6 +636,7 @@ public class MainActivity extends Activity {
 
         AskCard.draw(this, page);
         today.draw(page, f);
+        TrackPage.offer(this, page);
     }
 
     /** Geschätzter Leicht- und Tiefschlaf unter dem Bogen. */

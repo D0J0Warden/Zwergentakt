@@ -26,7 +26,7 @@ final class Track {
             {"Windel", "Windel nass", "Windel voll", "Töpfchen"},
             {"Krankheit", "Medikament", "Temperatur"},
             {"Gewicht", "Größe", "Kopfumfang", "Wachstumskurven", "Zahn", "Zahnkalender", "Meilenstein", "Wörter und Sprüche"},
-            {"Stundenplan", "Hausaufgaben und Arbeiten", "Aufgaben und Sterne", "Taschengeld", "Medienzeit"}};
+            {"Stundenplan", "Hausaufgaben und Arbeiten", "Klassenarbeiten und Prüfungen", "Aufgaben und Sterne", "Taschengeld", "Medienzeit"}};
 
     /** Kommt bei einer Auswahl von selbst als Knopf dazu, wenn die Empfehlung zum Alter ihn nicht hat. */
     private static final String[][] BUTTONS = {{}, {"Flasche"}, {"Essen", "Beikost"}, {}, {"Medikament", "Krankheit"}, {"Gewicht", "Größe"}, {}};
@@ -56,6 +56,17 @@ final class Track {
     static boolean on(String area, Collection<String> all, double months) {
         List<String> chosen = chosen(all, months);
         return chosen.isEmpty() || chosen.contains(area);
+    }
+
+    /** Schlaf je Kind: nach Alter, an oder aus. */
+    static final int BY_AGE = 0, SLEEP_ON = 1, SLEEP_OFF = 2;
+    /** Ab wann „Heute“ anbietet, den Schlaf auszublenden, und ab wann er ohne Einträge von selbst fehlt. Eigene Annahmen. */
+    static final int OFFER = 36, SCHOOLCHILD = 72;
+
+    /** @param last Beginn des letzten Schlafs, 0 = keiner */
+    static boolean sleeps(int mode, double months, long last, long now) {
+        if (mode != BY_AGE) return mode == SLEEP_ON;
+        return months < SCHOOLCHILD || last > 0 && now - last < 14 * SleepMath.DAY;
     }
 
     /** Ob ein Punkt zur Auswahl gehört. */

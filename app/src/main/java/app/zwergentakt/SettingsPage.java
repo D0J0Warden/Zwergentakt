@@ -105,6 +105,7 @@ final class SettingsPage {
         int kept = Track.chosen(store.track, store.months()).size();
         line(page, T.t("Was ihr festhaltet"), kept == 0 ? T.t("Alles") : T.t("{0} von {1}", kept, Track.areas(store.months()).size()), () -> a.open(MainActivity.TRACK));
         hint(page, T.t("Zum Beispiel nur Schlaf, oder nur Essen und Medikamente."));
+        if (Track.on(Track.SLEEP, store.track, store.months())) TrackPage.sleep(a, page);
         line(page, T.t("Menüs anpassen"), store.autoMenu && store.hasBirthDay ? T.t("Nach Alter") : T.t("Selbst gewählt"), () -> a.open(MainActivity.MENUS));
         hint(page, T.t("Was auf Heute, im Tagebuch und im Reiter Orga steht, mit Empfehlungen vom Baby bis zum Schulkind."));
 

@@ -37,17 +37,29 @@ final class KidsBar {
         return state > 0 ? T.t("schläft seit {0}", Ui.clock(state)) : T.t("wach seit {0}", Ui.clock(-state));
     }
 
-    /** Nur bei mehreren Kindern. */
-    static void draw(MainActivity a, LinearLayout page, boolean today) {
+    /** Nur bei mehreren Kindern. Mit every steht vorn „Alle“. */
+    static void draw(MainActivity a, LinearLayout page, boolean today, boolean every) {
         int[] ids = Children.ids(a);
         if (ids.length < 2) return;
         LinearLayout row = Ui.row(a);
         row.setGravity(Gravity.FILL_VERTICAL);
         long now = System.currentTimeMillis();
         View chosen = null;
+        boolean fit = ids.length <= FIT;
+        if (every) {
+            TextView all = line(a, T.t("Alle"), 15, a.all ? Ui.ON_ACCENT : Ui.TEXT);
+            all.setTypeface(Ui.STRONG);
+            all.setMinimumHeight(Ui.dp(a, 48));
+            all.setBackground(Ui.box(a, a.all ? Ui.ACCENT : Ui.RAISED, Ui.ROUND));
+            all.setSelected(a.all);
+            all.setContentDescription(T.t("Alle Kinder"));
+            if (!a.all) all.setOnClickListener(v -> a.everyone());
+            row.addView(all, fit ? new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 0.7f) : new LinearLayout.LayoutParams(Ui.dp(a, 84), LinearLayout.LayoutParams.MATCH_PARENT));
+            if (a.all) chosen = all;
+        }
         for (int i = 0; i < ids.length; i++) {
             int id = ids[i];
-            boolean on = id == a.store.id;
+            boolean on = !a.all && id == a.store.id;
             String name = Children.name(a, id), group = Children.group(a, id), state = today ? words(state(a, id), now) : "";
             boolean asleep = !state.isEmpty() && state(a, id) > 0, stuck = !Sync.blocked(a, id).isEmpty();
             LinearLayout box = Ui.column(a);
@@ -66,15 +78,15 @@ final class KidsBar {
             box.setContentDescription(name + (state.isEmpty() ? "" : ", " + state) + (group.isEmpty() ? "" : ", " + group) + (stuck ? ", " + Sync.blocked(a, id) : ""));
             box.setSelected(on);
             if (!on) box.setOnClickListener(v -> a.choose(id));
-            LinearLayout.LayoutParams p = ids.length <= FIT ? new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1)
+            LinearLayout.LayoutParams p = fit ? new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1)
                     : new LinearLayout.LayoutParams(Ui.dp(a, 124), LinearLayout.LayoutParams.MATCH_PARENT);
-            p.setMarginStart(Ui.dp(a, i == 0 ? 0 : 8));
+            p.setMarginStart(Ui.dp(a, i == 0 && !every ? 0 : 8));
             row.addView(box, p);
             if (on) chosen = box;
         }
         LinearLayout.LayoutParams below = Ui.full(a, 0);
         below.bottomMargin = Ui.dp(a, 14);
-        if (ids.length <= FIT) {
+        if (fit) {
             page.addView(row, below);
             return;
         }

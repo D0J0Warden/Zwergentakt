@@ -1,0 +1,260 @@
+package app.zwergentakt;
+
+import android.content.Context;
+import android.content.SharedPreferences;
+
+import java.time.LocalDate;
+import java.time.ZoneId;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+import java.util.Map;
+
+/** Rollen, Pinnwand, Aufgabenverteilung, Abstimmungen, Schulferien und Klassenarbeiten. */
+public class Teams {
+    static int bad;
+
+    static void check(boolean ok, String name) {
+        if (!ok) bad++;
+        System.out.println((ok ? "ok " : "FEHLER ") + name);
+    }
+
+    static long day(String s) {
+        return LocalDate.parse(s).toEpochDay();
+    }
+
+    static Thing make(String kind, String title, String by) {
+        Thing t = new Thing();
+        t.id = kind + "-" + title;
+        t.kind = kind;
+        t.title = title;
+        t.by = by;
+        return t;
+    }
+
+    static Thing copy(Thing t) throws Exception {
+        return Thing.read(Thing.json(Collections.singletonList(t))).get(0);
+    }
+
+    static Thing find(Store s, String title) {
+        for (Thing t : s.things) if (t.title.equals(title)) return t;
+        return null;
+    }
+
+    public static void main(String[] a) throws Exception {
+        holidays();
+        exams();
+        jobs();
+        polls();
+        roles();
+        limit();
+        sleep();
+        parents();
+        System.out.println("Fehler: " + bad);
+    }
+
+    static void holidays() {
+        check(Holidays.CODES.length == 16 && Holidays.NAMES.length == 16, "16 Länder");
+        for (String code : Holidays.CODES) {
+            List<Holidays.Span> l = Holidays.official(code);
+            boolean ok = l.size() >= 8;
+            for (int i = 0; i < l.size(); i++) ok &= l.get(i).to >= l.get(i).from && l.get(i).to - l.get(i).from < 50 && (i == 0 || l.get(i).from > l.get(i - 1).to);
+            int summers = 0;
+            for (Holidays.Span s : l) if (s.title.equals("Sommerferien")) summers++;
+            check(ok && summers == 2, "Ferien " + code);
+        }
+        // Stichproben von Hand aus den Veröffentlichungen der KMK.
+        List<Thing> things = new ArrayList<>();
+        check(Holidays.from(things, day("2026-12-28")).isEmpty(), "ohne Bundesland keine Ferien");
+        Thing land = make(Thing.LAND, "", "");
+        land.text = "BY";
+        things.add(land);
+        check(Holidays.on(things, day("2026-12-28")).title.equals("Weihnachtsferien") && Holidays.on(things, day("2027-08-10")).title.equals("Sommerferien"), "Bayern: Weihnachten und August frei");
+        check(Holidays.on(things, day("2027-03-01")) == null, "Bayern: 1. März Schule");
+        land.text = "NW";
+        check(Holidays.on(things, day("2027-08-10")).title.equals("Sommerferien") && Holidays.on(things, day("2027-09-10")) == null, "NRW: anderer Sommer");
+        Thing other = make(Thing.LAND, "", "");
+        other.text = "BY";
+        List<long[]> free = Holidays.common(Arrays.asList(Holidays.from(things, day("2027-07-01")), Holidays.from(Collections.singletonList(other), day("2027-07-01"))));
+        check(free.get(0)[0] == day("2027-08-02") && free.get(0)[1] == day("2027-08-31"), "gemeinsame Sommerferien Bayern und NRW");
+        Thing off = make(Thing.OFF, "Beweglicher Ferientag", "");
+        off.at = day("2027-03-01");
+        off.count = 2;
+        things.add(off);
+        check(Holidays.on(things, day("2027-03-02")).own == off && Holidays.on(things, day("2027-03-03")) == null, "eigene freie Tage");
+        List<Alarm> l = Life.alarms(things, "", Role.PARENT, day("2026-12-28") * 86400_000L, ZoneId.of("Europe/Berlin"));
+        int back = 0;
+        for (Alarm x : l) if (x.title.equals("Morgen ist wieder Schule")) back++;
+        check(back == 1, "eine Erinnerung ans Ferienende");
+    }
+
+    static void exams() throws Exception {
+        Thing t = make(Thing.TASK, "Mathe", "");
+        t.state = 1;
+        t.at = 110;
+        Exams.topics(t, Arrays.asList("Brüche", "Dezimalzahlen", "Kreise", "Winkel", "Brüche"));
+        check(Exams.topics(t).size() == 4, "doppelte Themen fallen weg");
+        check(Exams.today(t, 106).equals(Collections.singletonList("Brüche")), "vier Themen, vier Tage: eines je Tag");
+        check(Exams.today(t, 108).size() == 2, "zwei Tage: zwei je Tag");
+        Exams.toggle(t, "Brüche", 106);
+        check(Exams.today(t, 106).isEmpty() && Exams.today(t, 107).equals(Collections.singletonList("Dezimalzahlen")), "gelernt: heute fertig, morgen das nächste");
+        check(Exams.today(t, 110).isEmpty(), "am Tag der Arbeit nichts mehr");
+        Exams.topics(t, Arrays.asList("Kreise", "Brüche"));
+        check(Exams.topics(t).get(1).done == 106 && Exams.topics(copy(t)).get(1).done == 106, "Haken bleibt beim Ändern und Speichern");
+        Exams.toggle(t, "Brüche", 107);
+        check(Exams.topics(t).get(1).done == 0, "Haken zurück");
+        Thing old = make(Thing.TASK, "Aufgabe", "");
+        check(!Exams.is(old) && Exams.open(Arrays.asList(old, t)).equals(Collections.singletonList(t)), "Hausaufgaben getrennt");
+        check(Exams.grade("2-") == 23 && Exams.grade("2+") == 17 && Exams.grade("2,5") == 25 && Exams.grade("15") == 150 && Exams.grade("") == 0 && Exams.grade("sehr gut") == -1 && Exams.grade("16") == -1, "Noten");
+    }
+
+    static void jobs() throws Exception {
+        long d = 20000;
+        Thing t = make(Thing.JOB, "Müll", "Mama");
+        check(Team.turn(t, d).isEmpty() && !Team.mine(t, "", d), "ohne Person: wer Zeit hat");
+        t.text = "Mama\nPapa\nMia";
+        Life.rhythm(t, Life.DAILY, 0);
+        check(Team.turn(t, d).equals("Mama"), "die erste Person fängt an");
+        Life.check(t, d);
+        check(Team.turn(t, d).equals("Mama") && Team.turn(t, d + 1).equals("Papa"), "abgehakt: morgen die nächste");
+        Life.check(t, d);
+        check(Team.turn(t, d).equals("Mama") && Team.turn(t, d + 1).equals("Mama"), "Haken zurück");
+        Team.skip(t, d);
+        check(Team.turn(t, d).equals("Papa"), "getauscht");
+        Life.check(t, d);
+        check(Team.turn(t, d + 1).equals("Mama") && Team.mine(copy(t), "mama", d + 1), "danach die getauschte Person");
+        Life.check(t, d + 1);
+        check(Team.turn(t, d + 2).equals("Mia"), "dann geht es normal weiter");
+        long noon = d * 86400_000L + 43200_000L;
+        Thing u = make(Thing.JOB, "Einkaufen", "");
+        u.text = "Papa";
+        Life.rhythm(u, Life.DAILY, 0);
+        List<Thing> l = Collections.singletonList(u);
+        ZoneId z = ZoneId.of("UTC");
+        check(Life.alarms(l, "Papa", Role.PARENT, noon, z).size() == 1 && Life.alarms(l, "Mama", Role.PARENT, noon, z).isEmpty() && Life.alarms(l, "", Role.PARENT, noon, z).isEmpty(), "nur die Person, die dran ist, wird erinnert");
+    }
+
+    static void polls() {
+        List<Thing> all = new ArrayList<>();
+        Thing p = make(Thing.POLL, "Essen?", "Mama");
+        p.text = "Pizza\nNudeln\nSuppe";
+        all.add(p);
+        check(Team.winners(Team.result(all, p)).isEmpty(), "ohne Stimmen gewinnt niemand");
+        String[] who = {"Mama", "Papa", "Mia"};
+        int[] what = {0, 1, 1};
+        for (int i = 0; i < 3; i++) {
+            Thing v = make(Thing.VOTE, p.id, who[i]);
+            v.id = Team.voteId(p, who[i]);
+            v.text = who[i];
+            v.state = what[i];
+            all.add(v);
+        }
+        Map<String, List<String>> r = Team.result(all, p);
+        check(Team.winners(r).equals(Collections.singletonList("Nudeln")) && r.get("Pizza").equals(Collections.singletonList("Mama")), "Ergebnis");
+        check(Team.vote(all, p, " MIA ") != null && Team.vote(all, p, "Opa") == null, "eine Stimme je Person");
+        Team.vote(all, p, "Mia").state = 0;
+        Team.vote(all, p, "Papa").state = 2;
+        check(Team.winners(Team.result(all, p)).equals(Collections.singletonList("Pizza")), "Stimme geändert");
+        Team.vote(all, p, "Mama").state = 1;
+        check(Team.winners(Team.result(all, p)).size() == 3, "Gleichstand");
+        p.at = 100;
+        check(!Team.closed(p, 100) && Team.closed(p, 101), "letzter Tag zählt noch");
+        Team.drop(all, p.id);
+        check(all.isEmpty(), "löschen nimmt die Stimmen mit");
+        Thing x = make(Thing.PIN, "alt", ""), y = make(Thing.PIN, "neu", ""), z = make(Thing.PIN, "oben", ""), o = make(Thing.PIN, "abgelaufen", "");
+        x.at = 1;
+        y.at = 2;
+        z.state = 1;
+        o.value = 99;
+        List<Thing> pins = Team.pins(Arrays.asList(x, y, z, o), 100);
+        check(pins.equals(Arrays.asList(z, y, x)), "Pinnwand: oben, neu, alt, ohne abgelaufene");
+    }
+
+    static void roles() throws Exception {
+        Thing job = make(Thing.JOB, "Müll", "Mama"), ticked = copy(job), renamed = copy(job);
+        ticked.count++;
+        ticked.log = "20000";
+        renamed.title = "Nichts";
+        check(Role.may(Role.CHILD, "Mia", job, ticked) && !Role.may(Role.CHILD, "Mia", job, renamed) && !Role.may(Role.CHILD, "Mia", job, null) && !Role.may(Role.CHILD, "Mia", null, job), "Kind hakt nur ab");
+        check(Role.may(Role.CARER, "Oma", null, job) && !Role.may(Role.VIEWER, "Oma", job, ticked), "Betreuung trägt ein, Nur ansehen nicht");
+        Thing pin = make(Thing.PIN, "Hallo", "Mama"), told = copy(pin), gone = copy(pin);
+        told.count = 1;
+        gone.title = "";
+        check(Role.may(Role.CHILD, "Mia", pin, told) && !Role.may(Role.CHILD, "Mia", pin, gone) && !Role.may(Role.CARER, "Oma", pin, null) && !Role.may(Role.CHILD, "Mia", told, pin), "fremde Nachricht: melden ja, ändern und Meldung aufheben nein");
+        check(Role.may(Role.CHILD, "Mama", pin, null), "eigene Nachricht löschen");
+        Thing vote = make(Thing.VOTE, "x", "");
+        vote.text = "Papa";
+        check(!Role.may(Role.CHILD, "Mia", null, vote) && Role.may(Role.CHILD, "Papa", null, vote), "Kind stimmt nur für sich ab");
+        for (int r = Role.CARER; r <= Role.VIEWER; r++) check(!Role.may(r, "x", null, make(Thing.ROLE, "x", "x")) && !Role.may(r, "x", null, make(Thing.MONEY, "x", "x")), "Rollen und Taschengeld nur Eltern, Rolle " + r);
+        check(!Role.rings(Role.CHILD, Thing.MONEY) && Role.rings(Role.CHILD, Thing.JOB) && Role.rings(Role.CARER, Thing.MONEY), "Erinnerungen am Kinderhandy");
+    }
+
+    static void parents() {
+        ZoneId z = ZoneId.of("UTC");
+        long noon = 20000 * SleepMath.DAY + 12 * 60 * SleepMath.MIN;
+        Thing e = make(Thing.EVENING, "Elternabend", ""), d = make(Thing.DUE, "Ausflug bezahlen", "");
+        e.at = noon + SleepMath.DAY + 7 * 60 * SleepMath.MIN;
+        d.at = 20002;
+        List<Alarm> l = Life.alarms(Arrays.asList(e, d), "", Role.PARENT, noon, z);
+        check(l.size() == 2 && l.get(0).at == noon + 5 * 60 * SleepMath.MIN, "Elternabend: am Abend vorher, Frist: einen Tag vorher");
+        check(Life.alarms(Collections.singletonList(e), "", Role.PARENT, noon + 6 * 60 * SleepMath.MIN, z).get(0).at == e.at - 120 * SleepMath.MIN, "danach zwei Stunden vorher");
+        check(Life.alarms(Arrays.asList(e, d), "", Role.CARER, noon, z).isEmpty() && !Role.may(Role.CARER, "Oma", null, d) && !Role.may(Role.CHILD, "Mia", null, e), "Elternabende und Fristen nur für Eltern");
+        d.count = 1;
+        check(Life.alarms(Collections.singletonList(d), "", Role.PARENT, noon, z).isEmpty(), "erledigt: keine Erinnerung");
+    }
+
+    static void sleep() {
+        long now = 100 * SleepMath.DAY;
+        check(Track.sleeps(Track.BY_AGE, 5, 0, now) && Track.sleeps(Track.BY_AGE, -1, 0, now), "Baby und ohne Geburtstag: Schlaf an");
+        check(!Track.sleeps(Track.BY_AGE, 100, 0, now) && !Track.sleeps(Track.BY_AGE, 100, now - 15 * SleepMath.DAY, now) && Track.sleeps(Track.BY_AGE, 100, now - 3 * SleepMath.DAY, now), "Schulkind: Schlaf nur mit neueren Einträgen");
+        check(!Track.sleeps(Track.SLEEP_OFF, 40, now, now) && Track.sleeps(Track.SLEEP_ON, 100, 0, now), "Auswahl gilt immer");
+        Context c = new Context(new SharedPreferences());
+        Families.child(c, 0, "Mia");
+        Families.child(c, Children.append(c), "Ben");
+        Store s = new Store(c, 1);
+        s.sleepMode = Track.SLEEP_OFF;
+        s.save();
+        check(!new Store(c, 1).tracks(Track.SLEEP) && new Store(c, 0).tracks(Track.SLEEP), "Schlaf aus gilt nur für ein Kind");
+    }
+
+    /** Store.save nimmt zurück, was die Rolle nicht darf. */
+    static void limit() {
+        Context c = new Context(new SharedPreferences());
+        Families.child(c, 0, "Mia");
+        Store s = new Store(c, 0);
+        s.things.add(make(Thing.JOB, "Müll", "Mama"));
+        s.things.add(make(Thing.MONEY, "Taschengeld", "Mama"));
+        s.sleeps.add(new SleepMath.Sleep(1_000_000, 4_600_000));
+        s.save();
+        c.getSharedPreferences("family", 0);
+        s = new Store(c, 0);
+        s.role = Role.CHILD;
+        s.me = "Mia";
+        Store.denied = false;
+        find(s, "Müll").count++;
+        s.save();
+        check(!Store.denied && find(new Store(c, 0), "Müll").count == 1, "Abhaken wird gespeichert");
+        s.things.removeIf(t -> t.kind.equals(Thing.MONEY));
+        s.sleeps.clear();
+        s.name = "Max";
+        s.save();
+        Store back = new Store(c, 0);
+        check(Store.denied && find(back, "Taschengeld") != null && back.sleeps.size() == 1 && back.name.equals("Mia"), "Verbotenes wird zurückgenommen");
+        Store.denied = false;
+        s.role = Role.CARER;
+        s.sleeps.add(new SleepMath.Sleep(10_000_000, 14_600_000));
+        s.save();
+        check(!Store.denied && new Store(c, 0).sleeps.size() == 2, "Betreuung trägt Schlaf ein");
+        s.role = Role.VIEWER;
+        s.sleeps.remove(0);
+        s.things.add(make(Thing.PIN, "x", "Mia"));
+        s.save();
+        back = new Store(c, 0);
+        check(Store.denied && back.sleeps.size() == 2 && find(back, "x") == null, "Nur ansehen ändert nichts");
+        s.role = Role.PARENT;
+        s.things.removeIf(t -> t.kind.equals(Thing.MONEY));
+        s.save();
+        check(find(new Store(c, 0), "Taschengeld") == null, "Eltern dürfen alles");
+    }
+}

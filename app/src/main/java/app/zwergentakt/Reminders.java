@@ -85,7 +85,7 @@ final class Reminders {
         boolean several = Children.several(c);
         for (int id : Children.ids(c)) {
             Store x = id == s.id ? s : new Store(c, id);
-            List<Alarm> mine = Alarm.upcoming(x.appointments, x.events, x.things, t, ZoneId.systemDefault());
+            List<Alarm> mine = x.role == Role.CHILD ? new ArrayList<>() : Alarm.upcoming(x.appointments, x.events, x.things, t, ZoneId.systemDefault());
             mine.addAll(planned(x, t));
             for (Alarm a : mine) {
                 Alarm b = several ? new Alarm(a.at, Children.name(c, id) + ": " + T.t(a.title), a.text, a.loud, a.medicine) : a;
@@ -107,12 +107,12 @@ final class Reminders {
     /** Was sich aus den Einträgen ergibt: Milch vor dem Ablauf, zu lange Schläfchen und der Rückblick am Sonntag. */
     private static List<Alarm> planned(Store s, long t) {
         ZoneId z = ZoneId.systemDefault();
-        List<Alarm> l = new ArrayList<>();
+        List<Alarm> l = new ArrayList<>(Life.alarms(s.things, s.me, s.role, t, z));
+        if (s.role == Role.CHILD) return l;
         for (Alarm a : Pantry.alarms(s.stock, t, z)) {
             a.open = MainActivity.STOCK;
             l.add(a);
         }
-        l.addAll(Life.alarms(s.things, t, z));
         if (!s.hasBirthDay) return l;
         boolean sleep = s.tracks(Track.SLEEP);
         if (sleep && s.phases && s.deepNote && s.asleep()) {
@@ -239,6 +239,10 @@ final class Reminders {
             long today = java.time.LocalDate.now().toEpochDay();
             // Bei mehreren Kindern steht der Name vor dem Titel.
             for (Thing t : s.things) if (t.kind.equals(Thing.HABIT) && title.endsWith(T.t(t.title)) && !Life.due(t, today)) return true;
+        }
+        if (open == MainActivity.JOBS) {
+            long today = java.time.LocalDate.now().toEpochDay();
+            for (Thing t : s.things) if (t.kind.equals(Thing.JOB) && title.endsWith(t.title) && !Life.due(t, today)) return true;
         }
         if (medicine.isEmpty()) return false;
         for (Event e : s.events) {

@@ -85,6 +85,7 @@ public class Sources extends JobService {
             new Source("burn", "Verbrennungen (BIÖG)", CHILD + "sicher-aufwachsen/alltagstipps/sicher-im-alltag/thermische-verletzungen/", MainActivity.WHERE),
             new Source("poison", "Vergiftungen (BIÖG)", CHILD + "sicher-aufwachsen/alltagstipps/sicher-im-alltag/im-vergiftungsfall/", MainActivity.WHERE),
             new Source("fit", "Fieberkrampf (gesundheitsinformation.de)", "https://www.gesundheitsinformation.de/was-ist-ein-fieberkrampf.html", MainActivity.WHERE),
+            new Source("holidays", "Schulferien (Kultusministerkonferenz)", Holidays.URL, MainActivity.HOLIDAYS, "FER[0-9A-Za-z_-]+\\.pdf"),
             new Source("honey", "Honig und Babys (BfR)", "https://www.bfr.bund.de/de/faq/botulism-128993.html", MainActivity.GRAND),
             new Source("shake", "Schütteltrauma (LGL Bayern)", "https://www.lgl.bayern.de/gesundheit/praevention/kindergesundheit/schuetteltrauma/index.htm", MainActivity.GRAND),
             new Source("blues", "Wochenbettdepression (gesund.bund.de)", "https://gesund.bund.de/wochenbettdepression", MainActivity.ME),

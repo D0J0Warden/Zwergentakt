@@ -5,7 +5,7 @@ Grenzen: Name 30 Zeichen, Kurzbeschreibung 80, Beschreibung 4000.
 Die Texte gelten für die Fassung bei Google Play, also ohne medizinische Teile.
 
 ## Deutsch
-Name: Zwergentakt: Babytagebuch
+Name: Zwergentakt - die Familienapp
 Kurz: Babyschlaf berechnen, Tagebuch, Geräusche und Termine. Ohne Werbung und Konto.
 
 Wann wird dein Baby wieder müde? Zwergentakt rechnet mit dem Alter und euren eigenen Einträgen und zeigt das nächste Schlaffenster und die ungefähre Aufwachzeit.
@@ -17,13 +17,15 @@ Wann wird dein Baby wieder müde? Zwergentakt rechnet mit dem Alter und euren ei
 - Gemeinsames Profil für mehrere Handys über eine Datei, die ihr selbst teilt
 - Inventar für Windeln und Muttermilch, Wachstumskurven, Album und Nachtmodus
 - Für größere Kinder: Töpfchen, Bildkarten, Kita, Stundenplan, Aufgaben mit Sternen, Taschengeld und Medienzeit
+- Für die ganze Familie: Pinnwand, Aufgabenverteilung, Einkaufslisten, Abstimmungen und Rollen im gemeinsamen Profil
+- Kita und Schule: Speiseplan, Elternabende und Fristen, Klassenarbeiten mit Lernplan, Schulferien je Bundesland (Quelle: Kultusministerkonferenz, kmk.org; die App gehört zu keiner Behörde)
 
 Keine Werbung, kein Konto, freie Software (GPL 3). Eure Daten bleiben auf dem Handy, außer ihr teilt sie selbst.
 
 Alle Zeiten sind Schätzungen. Die App ist kein Medizinprodukt. Sie diagnostiziert, behandelt, heilt und verhindert keine Krankheiten und ersetzt keine ärztliche Beratung. Bitte fragt bei gesundheitlichen Fragen immer eine Ärztin oder einen Arzt.
 
 ## English
-Name: Zwergentakt: Baby Tracker
+Name: Zwergentakt - the Family App
 Kurz: Predict baby sleep, keep a diary, play sounds. No ads, no account.
 
 When will your baby be tired again? Zwergentakt uses the age and your own entries to show the next sleep window and the likely wake-up time.
@@ -35,13 +37,15 @@ When will your baby be tired again? Zwergentakt uses the age and your own entrie
 - Shared profile for several phones through a file you share yourselves
 - Inventory for nappies and breast milk, growth charts, album and night mode
 - For older children: potty, picture cards, nursery, timetable, chores with stars, pocket money and screen time
+- For the whole family: board, task sharing, shopping lists, polls and roles in the shared profile
+- Nursery and school: meal plan, parents’ evenings and deadlines, exams with study plan, German school holidays (source: Kultusministerkonferenz, kmk.org; the app does not belong to any authority)
 
 No ads, no account, free software (GPL 3). Your data stays on the phone unless you share it.
 
 All times are estimates. The app is not a medical device and does not diagnose, treat, cure or prevent any medical condition. It does not replace medical advice. Please always ask a doctor about health questions.
 
 ## Français
-Name: Zwergentakt : suivi de bébé
+Name: Zwergentakt - appli familiale
 Kurz: Prévoir le sommeil de bébé, journal et sons. Sans publicité ni compte.
 
 Quand ton bébé sera-t-il de nouveau fatigué ? Zwergentakt utilise l’âge et tes propres entrées pour montrer le prochain moment de sommeil et l’heure de réveil probable.
@@ -53,13 +57,15 @@ Quand ton bébé sera-t-il de nouveau fatigué ? Zwergentakt utilise l’âge et
 - Profil partagé entre plusieurs téléphones par un fichier que vous partagez
 - Inventaire, courbes de croissance, album et mode nuit
 - Pour les plus grands : pot, cartes en images, crèche, emploi du temps, tâches avec étoiles, argent de poche et temps d’écran
+- Pour toute la famille : tableau, répartition des tâches, listes de courses, votes et rôles
+- Crèche et école : menus, réunions et échéances, contrôles avec plan de révision, vacances scolaires allemandes (source : Kultusministerkonferenz, kmk.org ; l’appli ne dépend d’aucune autorité)
 
 Sans publicité, sans compte, logiciel libre (GPL 3). Les données restent sur le téléphone, sauf si tu les partages.
 
 Toutes les heures sont des estimations. L’appli n’est pas un dispositif médical : elle ne diagnostique, ne traite, ne guérit et ne prévient aucune maladie et ne remplace pas un avis médical. Pour toute question de santé, consulte toujours un médecin.
 
 ## Español
-Name: Zwergentakt: diario del bebé
+Name: Zwergentakt - app familiar
 Kurz: Calcula el sueño del bebé, diario y sonidos. Sin anuncios ni cuenta.
 
 ¿Cuándo volverá a tener sueño tu bebé? Zwergentakt usa la edad y tus propias entradas para mostrar el próximo momento de sueño y la hora probable de despertar.
@@ -71,13 +77,15 @@ Kurz: Calcula el sueño del bebé, diario y sonidos. Sin anuncios ni cuenta.
 - Perfil compartido entre varios móviles mediante un archivo que compartís
 - Inventario, curvas de crecimiento, álbum y modo noche
 - Para niños mayores: orinal, tarjetas con dibujos, guardería, horario, tareas con estrellas, paga y tiempo de pantalla
+- Para toda la familia: tablón, reparto de tareas, listas de la compra, votaciones y roles
+- Guardería y escuela: menú, reuniones y plazos, exámenes con plan de estudio, vacaciones escolares alemanas (fuente: Kultusministerkonferenz, kmk.org; la app no pertenece a ninguna autoridad)
 
 Sin anuncios, sin cuenta, software libre (GPL 3). Los datos se quedan en el móvil salvo que los compartas.
 
 Todas las horas son estimaciones. La app no es un producto sanitario: no diagnostica, trata, cura ni previene ninguna enfermedad y no sustituye el consejo médico. Para cuestiones de salud, consulta siempre a un médico.
 
 ## Polski
-Name: Zwergentakt: dziennik dziecka
+Name: Zwergentakt - rodzinna apka
 Kurz: Przewiduj sen dziecka, prowadź dziennik, włączaj dźwięki. Bez reklam i konta.
 
 Kiedy dziecko znów będzie zmęczone? Zwergentakt liczy z wieku i własnych wpisów i pokazuje następną porę snu oraz przybliżoną godzinę pobudki.
@@ -89,13 +97,15 @@ Kiedy dziecko znów będzie zmęczone? Zwergentakt liczy z wieku i własnych wpi
 - Wspólny profil na kilku telefonach przez plik, który sami udostępniacie
 - Inwentarz, siatki centylowe, album i tryb nocny
 - Dla starszych dzieci: nocnik, karty obrazkowe, żłobek, plan lekcji, zadania z gwiazdkami, kieszonkowe i czas przed ekranem
+- Dla całej rodziny: tablica, podział zadań, listy zakupów, głosowania i role
+- Żłobek i szkoła: jadłospis, zebrania i terminy, sprawdziany z planem nauki, niemieckie ferie szkolne (źródło: Kultusministerkonferenz, kmk.org; aplikacja nie należy do żadnego urzędu)
 
 Bez reklam, bez konta, wolne oprogramowanie (GPL 3). Dane zostają na telefonie, chyba że je udostępnisz.
 
 Wszystkie godziny są szacunkowe. Aplikacja nie jest wyrobem medycznym: nie diagnozuje, nie leczy ani nie zapobiega chorobom i nie zastępuje porady lekarza. W sprawach zdrowia zawsze pytaj lekarza.
 
 ## Čeština
-Name: Zwergentakt: deník miminka
+Name: Zwergentakt - rodinná appka
 Kurz: Odhad spánku miminka, deník a zvuky. Bez reklam a bez účtu.
 
 Kdy bude miminko zase unavené? Zwergentakt počítá s věkem a vlastními záznamy a ukáže další čas spánku a přibližný čas probuzení.
@@ -107,13 +117,15 @@ Kdy bude miminko zase unavené? Zwergentakt počítá s věkem a vlastními záz
 - Společný profil pro více telefonů přes soubor, který si sami sdílíte
 - Inventář, růstové grafy, album a noční režim
 - Pro větší děti: nočník, obrázkové karty, jesle, rozvrh, úkoly s hvězdičkami, kapesné a čas u obrazovky
+- Pro celou rodinu: nástěnka, rozdělení úkolů, nákupní seznamy, hlasování a role
+- Školka a škola: jídelníček, schůzky a termíny, písemky s plánem učení, německé školní prázdniny (zdroj: Kultusministerkonferenz, kmk.org; aplikace nepatří žádnému úřadu)
 
 Bez reklam, bez účtu, svobodný software (GPL 3). Data zůstávají v telefonu, pokud je sami nesdílíte.
 
 Všechny časy jsou odhad. Aplikace není zdravotnický prostředek: nemoci nediagnostikuje, neléčí ani jim nepředchází a nenahrazuje radu lékaře. Se zdravotními otázkami se vždy obrať na lékaře.
 
 ## Italiano
-Name: Zwergentakt: diario del bimbo
+Name: Zwergentakt - app di famiglia
 Kurz: Prevedi il sonno del bimbo, diario e suoni. Senza pubblicità né account.
 
 Quando avrà di nuovo sonno il tuo bimbo? Zwergentakt usa l’età e le tue registrazioni per mostrare il prossimo momento di sonno e l’ora probabile del risveglio.
@@ -125,13 +137,15 @@ Quando avrà di nuovo sonno il tuo bimbo? Zwergentakt usa l’età e le tue regi
 - Profilo condiviso tra più telefoni tramite un file che condividete voi
 - Inventario, curve di crescita, album e modalità notte
 - Per i più grandi: vasino, carte illustrate, asilo, orario scolastico, compiti con stelle, paghetta e tempo davanti allo schermo
+- Per tutta la famiglia: bacheca, divisione dei compiti, liste della spesa, votazioni e ruoli
+- Asilo e scuola: menu, riunioni e scadenze, verifiche con piano di studio, vacanze scolastiche tedesche (fonte: Kultusministerkonferenz, kmk.org; l’app non appartiene ad alcuna autorità)
 
 Niente pubblicità, niente account, software libero (GPL 3). I dati restano sul telefono, a meno che non li condivida tu.
 
 Tutti gli orari sono stime. L’app non è un dispositivo medico: non diagnostica, tratta, cura né previene alcuna malattia e non sostituisce il parere del medico. Per domande sulla salute chiedi sempre a un medico.
 
 ## Nederlands
-Name: Zwergentakt: babydagboek
+Name: Zwergentakt - de familie-app
 Kurz: Voorspel babyslaap, dagboek en geluiden. Zonder reclame en account.
 
 Wanneer is je baby weer moe? Zwergentakt rekent met de leeftijd en je eigen notities en toont het volgende slaapmoment en de vermoedelijke wektijd.
@@ -143,13 +157,15 @@ Wanneer is je baby weer moe? Zwergentakt rekent met de leeftijd en je eigen noti
 - Gedeeld profiel voor meerdere telefoons via een bestand dat jullie zelf delen
 - Voorraad, groeicurven, album en nachtmodus
 - Voor grotere kinderen: potje, plaatjeskaarten, opvang, lesrooster, taken met sterren, zakgeld en schermtijd
+- Voor het hele gezin: prikbord, taakverdeling, boodschappenlijsten, stemmingen en rollen
+- Opvang en school: menu, ouderavonden en deadlines, toetsen met leerplan, Duitse schoolvakanties (bron: Kultusministerkonferenz, kmk.org; de app hoort bij geen enkele overheid)
 
 Geen reclame, geen account, vrije software (GPL 3). Je gegevens blijven op de telefoon, tenzij je ze zelf deelt.
 
 Alle tijden zijn schattingen. De app is geen medisch hulpmiddel: ze diagnosticeert, behandelt, geneest en voorkomt geen ziekten en vervangt geen medisch advies. Vraag bij vragen over gezondheid altijd een arts.
 
 ## Português
-Name: Zwergentakt: diário do bebé
+Name: Zwergentakt - app da família
 Kurz: Prevê o sono do bebé, diário e sons. Sem anúncios e sem conta.
 
 Quando é que o teu bebé volta a ter sono? O Zwergentakt usa a idade e os teus próprios registos para mostrar o próximo momento de sono e a hora provável de acordar.
@@ -161,13 +177,15 @@ Quando é que o teu bebé volta a ter sono? O Zwergentakt usa a idade e os teus 
 - Perfil partilhado entre vários telemóveis através de um ficheiro que vocês partilham
 - Inventário, curvas de crescimento, álbum e modo noturno
 - Para crianças maiores: bacio, cartões com imagens, creche, horário escolar, tarefas com estrelas, mesada e tempo de ecrã
+- Para toda a família: quadro, divisão de tarefas, listas de compras, votações e funções
+- Creche e escola: ementa, reuniões e prazos, testes com plano de estudo, férias escolares alemãs (fonte: Kultusministerkonferenz, kmk.org; a app não pertence a nenhuma autoridade)
 
 Sem anúncios, sem conta, software livre (GPL 3). Os dados ficam no telemóvel, a não ser que os partilhes.
 
 Todas as horas são estimativas. A app não é um dispositivo médico: não diagnostica, trata, cura nem previne qualquer doença e não substitui o conselho médico. Em questões de saúde, consulta sempre um médico.
 
 ## Türkçe
-Name: Zwergentakt: bebek günlüğü
+Name: Zwergentakt - aile uygulaması
 Kurz: Bebek uykusunu tahmin et, günlük tut, ses çal. Reklamsız ve hesapsız.
 
 Bebeğin ne zaman yine yorulacak? Zwergentakt, yaşı ve kendi kayıtlarını kullanarak bir sonraki uyku zamanını ve olası uyanma saatini gösterir.
@@ -179,13 +197,15 @@ Bebeğin ne zaman yine yorulacak? Zwergentakt, yaşı ve kendi kayıtlarını ku
 - Kendi paylaştığınız bir dosya üzerinden birden çok telefon için ortak profil
 - Envanter, büyüme eğrileri, albüm ve gece modu
 - Büyük çocuklar için: lazımlık, resimli kartlar, kreş, ders programı, yıldızlı görevler, harçlık ve ekran süresi
+- Bütün aile için: pano, görev dağılımı, alışveriş listeleri, oylamalar ve roller
+- Kreş ve okul: yemek listesi, veli toplantıları ve son tarihler, çalışma planlı sınavlar, Almanya okul tatilleri (kaynak: Kultusministerkonferenz, kmk.org; uygulama hiçbir resmi kuruma bağlı değildir)
 
 Reklam yok, hesap yok, özgür yazılım (GPL 3). Sen paylaşmadıkça veriler telefonda kalır.
 
 Tüm saatler tahmindir. Uygulama tıbbi cihaz değildir: hiçbir hastalığı teşhis etmez, tedavi etmez, iyileştirmez ya da önlemez ve doktor tavsiyesinin yerini tutmaz. Sağlıkla ilgili sorularda her zaman bir doktora danış.
 
 ## Українська
-Name: Zwergentakt: щоденник малюка
+Name: Zwergentakt - для всієї сім’ї
 Kurz: Прогноз сну дитини, щоденник і звуки. Без реклами й акаунта.
 
 Коли дитина знову втомиться? Zwergentakt рахує за віком і вашими записами та показує наступний час сну й приблизний час пробудження.
@@ -197,13 +217,15 @@ Kurz: Прогноз сну дитини, щоденник і звуки. Без
 - Спільний профіль для кількох телефонів через файл, яким ви ділитеся самі
 - Інвентар, криві росту, альбом і нічний режим
 - Для старших дітей: горщик, картки з малюнками, садок, розклад уроків, завдання із зірочками, кишенькові гроші й екранний час
+- Для всієї сім’ї: дошка, розподіл обов’язків, списки покупок, голосування та ролі
+- Садок і школа: меню, збори й терміни, контрольні з планом навчання, шкільні канікули Німеччини (джерело: Kultusministerkonferenz, kmk.org; застосунок не належить до жодної установи)
 
 Без реклами, без акаунта, вільне програмне забезпечення (GPL 3). Дані лишаються на телефоні, якщо ти ними не ділишся.
 
 Увесь час є приблизним. Застосунок не є медичним виробом: він не діагностує, не лікує та не запобігає хворобам і не замінює консультації лікаря. З питаннями про здоров’я завжди звертайся до лікаря.
 
 ## Русский
-Name: Zwergentakt: дневник малыша
+Name: Zwergentakt - для всей семьи
 Kurz: Прогноз сна малыша, дневник и звуки. Без рекламы и аккаунта.
 
 Когда малыш снова устанет? Zwergentakt считает по возрасту и вашим записям и показывает следующее время сна и примерное время пробуждения.
@@ -215,13 +237,15 @@ Kurz: Прогноз сна малыша, дневник и звуки. Без �
 - Общий профиль для нескольких телефонов через файл, которым вы делитесь сами
 - Инвентарь, кривые роста, альбом и ночной режим
 - Для детей постарше: горшок, карточки с картинками, детский сад, расписание уроков, задания со звёздочками, карманные деньги и экранное время
+- Для всей семьи: доска, распределение дел, списки покупок, голосования и роли
+- Детский сад и школа: меню, собрания и сроки, контрольные с планом учёбы, школьные каникулы Германии (источник: Kultusministerkonferenz, kmk.org; приложение не относится ни к какому ведомству)
 
 Без рекламы, без аккаунта, свободная программа (GPL 3). Данные остаются на телефоне, если ты ими не делишься.
 
 Всё время приблизительное. Приложение не является медицинским изделием: оно не диагностирует, не лечит и не предотвращает болезни и не заменяет консультацию врача. С вопросами о здоровье всегда обращайся к врачу.
 
 ## العربية
-Name: Zwergentakt: يوميات الطفل
+Name: Zwergentakt - تطبيق العائلة
 Kurz: توقّع نوم طفلك مع يوميات وأصوات. بلا إعلانات وبلا حساب.
 
 متى سيتعب طفلك مجددًا؟ يحسب Zwergentakt حسب العمر وإدخالاتك الخاصة ويعرض وقت النوم القادم ووقت الاستيقاظ التقريبي.
@@ -233,6 +257,8 @@ Kurz: توقّع نوم طفلك مع يوميات وأصوات. بلا إعلا
 - ملف عائلي مشترك لعدة هواتف عبر ملف تشاركونه بأنفسكم
 - الجرد ومنحنيات النمو والألبوم والوضع الليلي
 - للأطفال الأكبر: النونية والبطاقات المصوّرة والحضانة وجدول الحصص والمهام مع النجوم والمصروف ووقت الشاشة
+- لكل العائلة: لوحة وتوزيع المهام وقوائم التسوق والتصويت والأدوار
+- الحضانة والمدرسة: قائمة الطعام والاجتماعات والمواعيد النهائية والاختبارات مع خطة دراسة والعطل المدرسية في ألمانيا (المصدر: Kultusministerkonferenz، kmk.org؛ لا يتبع التطبيق أي جهة رسمية)
 
 بلا إعلانات وبلا حساب، برنامج حر (GPL 3). تبقى البيانات على الهاتف ما لم تشاركها بنفسك.
 

@@ -37,6 +37,8 @@ final class Sync {
     private static final String OFFLINE = "Die gemeinsame Datei ist gerade nicht erreichbar.";
     /** Ab dieser Version verstehen Handys mehrere Kinder in einer Datei. */
     private static final int SEVERAL = 45;
+    /** Ab dieser Version halten sich Handys an ihre Rolle. */
+    private static final int ROLES = 46;
     private static boolean running;
     private static long lastRun;
     private static int lastRevision = -1;
@@ -124,6 +126,32 @@ final class Sync {
     /** Ob ein anderes Handy mit mehreren Kindern in einer Datei noch nichts anfangen kann. */
     static boolean older(Context c, int id) {
         return phones(c, id).older(self(c), SEVERAL);
+    }
+
+    /** Handys, die ihre Rolle noch nicht beachten. */
+    static boolean unruly(Context c, int id) {
+        return phones(c, id).older(self(c), ROLES);
+    }
+
+    /** Kennung und Name der anderen Handys. */
+    static java.util.Map<String, String> names(Context c, int id) {
+        return phones(c, id).names(self(c));
+    }
+
+    /** Rolle dieses Handys bei diesem Kind. */
+    static int role(Context c, int id) {
+        return prefs(c, id).getInt("role", Role.PARENT);
+    }
+
+    /** Ein Kinderhandy zeigt nur die einfache Ansicht, sobald es bei einem Kind diese Rolle hat. */
+    static boolean child(Context c) {
+        for (int id : Children.ids(c)) if (role(c, id) == Role.CHILD) return true;
+        return false;
+    }
+
+    /** Dieses Handy ist gerade erst der Einladung gefolgt und übernimmt die dafür vorgesehene Rolle. */
+    static void fresh(Context c, int id) {
+        prefs(c, id).edit().putBoolean("fresh", true).apply();
     }
 
     static String state(Context c) {
@@ -267,16 +295,23 @@ final class Sync {
     }
 
     /** Bis Version 3.14 gab es nur ein Kind je Datei und deshalb keinen Platz. */
-    private static String slot(Context c, int id) {
+    static String slot(Context c, int id) {
         return prefs(c, id).getString("slot", Circle.FIRST);
     }
 
     /** Verbindet ein Kind mit einem Platz in der Datei. */
     static void connect(Context c, int id, Uri file, String slot, String code) {
         List<Integer> others = members(c, file.toString());
-        if (others.isEmpty()) c.getContentResolver().takePersistableUriPermission(file, FLAGS);
+        if (others.isEmpty()) {
+            try {
+                c.getContentResolver().takePersistableUriPermission(file, FLAGS);
+            } catch (SecurityException e) {
+                // In Google Drive nur als Betrachter freigegeben: Lesen genügt.
+                c.getContentResolver().takePersistableUriPermission(file, Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            }
+        }
         SharedPreferences.Editor e = prefs(c, id).edit().clear().putString("file", file.toString()).putString("slot", slot).putString("code", code);
-        if (!others.isEmpty()) e.putString("phones", prefs(c, others.get(0)).getString("phones", "")).putLong("last", prefs(c, others.get(0)).getLong("last", 0));
+        if (!others.isEmpty()) e.putString("phones", prefs(c, others.get(0)).getString("phones", "")).putLong("last", prefs(c, others.get(0)).getLong("last", 0)).putInt("role", role(c, others.get(0)));
         e.apply();
         if (!code.isEmpty()) Keys.remember(c, code);
         if (!others.isEmpty()) Children.group(c, id, Children.group(c, others.get(0)));
@@ -424,6 +459,7 @@ final class Sync {
                     ids.add(fresh);
                     changed = true;
                 }
+                List<Store> stores = new ArrayList<>();
                 for (int x : ids) {
                     Store store = shown != null && x == chosen ? shown : new Store(c, x);
                     String theirs = kids.get(slot(c, x));
@@ -431,9 +467,11 @@ final class Sync {
                         changed = true;
                         ReminderReceiver.schedule(c, store);
                     }
-                    kids.put(slot(c, x), store.share());
+                    stores.add(store);
                     me = store.me;
                 }
+                changed |= roles(stores);
+                for (Store s : stores) kids.put(slot(c, s.id), s.share());
             } catch (Vault.Locked e) {
                 note(x -> x.putBoolean("locked", true));
                 done(T.t("Das gemeinsame Profil ist verschlüsselt. Bitte gib den Einladungscode ein."), false);
@@ -466,11 +504,41 @@ final class Sync {
                 try (OutputStream o = c.getContentResolver().openOutputStream(file, "wt")) {
                     o.write(safe.getBytes("UTF-8"));
                 } catch (IOException | RuntimeException e) {
-                    problem = T.t("In die gemeinsame Datei lässt sich nicht schreiben. Braucht dein Konto das Recht zum Bearbeiten?");
+                    // Wer nur ansehen darf, muss nicht schreiben können.
+                    if (role(c, id) != Role.VIEWER) problem = T.t("In die gemeinsame Datei lässt sich nicht schreiben. Braucht dein Konto das Recht zum Bearbeiten?");
                 }
                 String result = problem;
                 MAIN.post(() -> done(result, news));
             }).start();
+        }
+
+        /** Übernimmt die Rolle dieses Handys. true, wenn sich etwas geändert hat. */
+        private boolean roles(List<Store> stores) {
+            String phone = self(c);
+            Thing mine = null, next = null;
+            for (Store s : stores) {
+                Thing m = Role.of(s.things, phone), n = Role.of(s.things, Role.NEXT);
+                if (m != null && (mine == null || m.mod > mine.mod)) mine = m;
+                if (n != null && (next == null || n.mod > next.mod)) next = n;
+            }
+            Store first = stores.get(0);
+            if (prefs(c, first.id).getBoolean("fresh", false) && mine == null && next != null && next.state != Role.PARENT) {
+                mine = new Thing();
+                mine.kind = Thing.ROLE;
+                mine.id = Role.id(phone);
+                mine.title = first.me;
+                mine.state = next.state;
+                first.things.add(mine);
+                first.write();
+            }
+            int role = mine == null ? Role.PARENT : mine.state;
+            boolean news = false;
+            for (Store s : stores) {
+                news |= s.role != role;
+                s.role = role;
+            }
+            note(e -> e.putInt("role", role).remove("fresh"));
+            return news;
         }
 
         private void done(String problem, boolean changed) {
