@@ -56,6 +56,8 @@ final class Store {
     private String savedProfile = "";
     /** Rolle dieses Handys im gemeinsamen Profil dieses Kindes, siehe Role. */
     int role;
+    /** Rechte dazu, nur bei Role.OWN. */
+    Rights rights;
     /** Eine Änderung wurde zurückgenommen, weil sie nur Eltern zusteht. Die Oberfläche sagt es einmal. */
     static boolean denied;
     /** Name der Person an diesem Handy, für das gemeinsame Profil. */
@@ -156,7 +158,9 @@ final class Store {
         this.id = id;
         device = c.getSharedPreferences(Children.file("zwergentakt", 0), Context.MODE_PRIVATE);
         prefs = c.getSharedPreferences(Children.file("zwergentakt", id), Context.MODE_PRIVATE);
-        role = c.getSharedPreferences(Children.file("family", id), Context.MODE_PRIVATE).getInt("role", Role.PARENT);
+        SharedPreferences family = c.getSharedPreferences(Children.file("family", id), Context.MODE_PRIVATE);
+        role = family.getInt("role", Role.PARENT);
+        if (role == Role.OWN) rights = Rights.read(family.getString("rights", ""));
         name = prefs.getString("name", "");
         hasBirthDay = prefs.contains("birthDay");
         settings.birthDay = prefs.getLong("birthDay", 0);
@@ -784,7 +788,7 @@ final class Store {
             old.read(new JSONArray(prefs.getString("sleeps", "[]")), new JSONArray());
             old.readMore(new JSONObject(prefs.getString("more", "{}")));
             boolean hit = limit(sleeps, old.sleeps) | limit(events, old.events) | limit(appointments, old.appointments) | limit(stock, old.stock) | limit(things, old.things);
-            if (!checkups.equals(savedCheckups)) {
+            if (!checkups.equals(savedCheckups) && !dates()) {
                 checkups.clear();
                 checkups.addAll(savedCheckups);
                 hit = true;
@@ -831,7 +835,23 @@ final class Store {
 
     private boolean may(Item before, Item after) {
         Item x = after == null ? before : after;
-        return x instanceof Thing ? Role.may(role, me, (Thing) before, (Thing) after) : !(x instanceof Appointment) && Role.diary(role);
+        if (x instanceof Thing) return Role.may(role, rights, me, (Thing) before, (Thing) after);
+        return x instanceof Appointment ? dates() : Role.diary(role, rights);
+    }
+
+    /** Termine ändern Eltern und Rollen, denen sie es erlaubt haben. */
+    private boolean dates() {
+        return role == Role.OWN && rights != null && rights.levels[Rights.DATES] == Rights.EDIT;
+    }
+
+    /** Ob dieses Handy neue Einträge dieser Art anlegen darf. */
+    boolean can(String kind) {
+        return Role.level(role, rights, kind) == Rights.EDIT;
+    }
+
+    /** Ob es auf diesem Handy keinen Schlaf und kein Tagebuch gibt. */
+    boolean awake() {
+        return role == Role.CHILD || role == Role.OWN && rights != null && rights.levels[Rights.SLEEP] == Rights.HIDE;
     }
 
     /** Speichert ohne Prüfung der Rolle, für alles, was aus der gemeinsamen Datei kommt. */
@@ -911,7 +931,7 @@ final class Store {
     /** Ob ein Bereich aus Track festgehalten wird. */
     boolean tracks(String area) {
         // Ein Kinderhandy erinnert nicht an Schlaf und zeigt kein Tagebuch.
-        if (role == Role.CHILD) return area.equals(Track.SCHOOL);
+        if (awake()) return area.equals(Track.SCHOOL);
         return Track.on(area, track, months()) && (!area.equals(Track.SLEEP) || Track.sleeps(sleepMode, months(), sleeps.isEmpty() ? 0 : last().start, System.currentTimeMillis()));
     }
 

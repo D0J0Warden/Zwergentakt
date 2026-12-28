@@ -56,7 +56,7 @@ The app sends no entries unless you act. These connections exist:
 
 ## Children
 
-The app is meant for parents and other adults, not for children. In the GitHub edition parents can give a phone the role “Child”. It then only shows a simple view. We receive no data there either, parents decide about the role and the shared file. The Google Play edition does not have this role.
+The app is meant for parents and other adults, not for children. In the GitHub edition parents can give a phone the role “Child”. It then only shows a simple view. Parents can also create their own roles, whose name and permissions are stored only in the shared file. We receive no data there either, parents decide about the role and the shared file. The Google Play edition does not have this role.
 
 ## Health note
 

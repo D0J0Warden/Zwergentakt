@@ -253,10 +253,14 @@ final class Life {
 
     /** me und role: An Aufgaben der Familie erinnert nur das Handy der Person, die dran ist, und ein Kinderhandy nur an das, was es angeht. */
     static List<Alarm> alarms(List<Thing> all, String me, int role, long t, ZoneId z) {
+        return alarms(all, me, role, null, t, z);
+    }
+
+    static List<Alarm> alarms(List<Thing> all, String me, int role, Rights own, long t, ZoneId z) {
         List<Alarm> out = new ArrayList<>();
         long today = Instant.ofEpochMilli(t).atZone(z).toLocalDate().toEpochDay();
         for (Thing x : all) {
-            if (!Role.rings(role, x.kind)) continue;
+            if (!Role.rings(role, own, x.kind)) continue;
             switch (x.kind) {
                 case Thing.JOB:
                     for (long d = today, end = Math.max(today + 7, rhythm(x) == ONCE ? x.at : 0); d <= end; d++) {

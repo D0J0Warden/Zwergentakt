@@ -425,16 +425,25 @@ final class TodayPage {
                 : T.t("Die Aufwachzeit ist noch ein Richtwert. Ab vier eigenen Einträgen rechnet die App mit euren Zeiten."));
     }
 
+    /** Ob die Rolle dieses Handys zu einer Seite gehört, siehe Rights. */
+    private boolean sees(int tab) {
+        return a.store.rights == null || a.store.rights.opens(tab);
+    }
+
+    private void hint(List<String[]> texts, List<Runnable> actions, String title, String text, int tab) {
+        if (sees(tab)) hint(texts, actions, title, text, () -> a.open(tab));
+    }
+
     /** Ein Hinweis steht direkt da, mehrere sind zu einer Karte zusammengefasst. */
     private void hints(LinearLayout page, SleepMath.Forecast f, long now, ZoneId z) {
         Store store = a.store;
         List<String[]> texts = new ArrayList<>();
         List<Runnable> actions = new ArrayList<>();
         Event sick = store.sickNow();
-        if (sick != null) hint(texts, actions, T.t("Krank, {0}. Tag", sick.days(now, z)), T.t("{0}Tippe, um etwas zu ergänzen oder wenn es wieder gut ist.", sick.detail().isEmpty() ? "" : sick.detail() + ". "), () -> a.diary.edit(Event.SICK, sick));
+        if (sick != null && sees(MainActivity.CHECKUPS)) hint(texts, actions, T.t("Krank, {0}. Tag", sick.days(now, z)), T.t("{0}Tippe, um etwas zu ergänzen oder wenn es wieder gut ist.", sick.detail().isEmpty() ? "" : sick.detail() + ". "), () -> a.diary.edit(Event.SICK, sick));
         boolean sleep = store.tracks(Track.SLEEP);
         if (sleep && f.wakeBy > 0 && f.wakeAt + f.wakeSpread > f.wakeBy - 15 * SleepMath.MIN) {
-            hint(texts, actions, T.t("Gewünschte Schlafenszeit {0}", Ui.clockOf(store.settings.bed)), T.t("Dafür wäre Aufwachen bis {0} Uhr günstig. Das ist kein Muss: Schläft dein Baby länger, wird es abends einfach später müde.", Ui.clock(f.wakeBy)), () -> a.open(MainActivity.SETTINGS));
+            hint(texts, actions, T.t("Gewünschte Schlafenszeit {0}", Ui.clockOf(store.settings.bed)), T.t("Dafür wäre Aufwachen bis {0} Uhr günstig. Das ist kein Muss: Schläft dein Baby länger, wird es abends einfach später müde.", Ui.clock(f.wakeBy)), MainActivity.SETTINGS);
         }
         if (StartPage.backupOpen(a, store)) {
             long saved = AutoBackup.saved(a);
@@ -443,32 +452,32 @@ final class TodayPage {
                     others.isEmpty() ? T.t("Eure Einträge liegen nur auf diesem Handy. Tippe, um sie jeden Tag automatisch zu sichern.") : others + " " + T.t("Tippe, um auch dieses Handy jeden Tag automatisch zu sichern."), a.start::askBackup);
         }
         List<Sources.Source> fresh = Sources.news(a);
-        if (!fresh.isEmpty()) hint(texts, actions, T.t("Quelle geändert"), T.t("{0}. Tippe für Einzelheiten.", fresh.get(0).name + (fresh.size() == 1 ? "" : T.t(" und {0} weitere", fresh.size() - 1))), () -> a.open(MainActivity.SOURCES));
+        if (!fresh.isEmpty()) hint(texts, actions, T.t("Quelle geändert"), T.t("{0}. Tippe für Einzelheiten.", fresh.get(0).name + (fresh.size() == 1 ? "" : T.t(" und {0} weitere", fresh.size() - 1))), MainActivity.SOURCES);
         String other = Sync.versions(a);
         if (!other.isEmpty()) hint(texts, actions, T.t("Verschiedene App-Versionen"), other, a::family);
-        hint(texts, actions, T.t("Neu vom anderen Elternteil"), a.keep.news(), () -> a.open(MainActivity.HANDOVER));
-        hint(texts, actions, T.t("Familienpinnwand"), a.team.news(), () -> a.open(MainActivity.BOARD));
-        hint(texts, actions, T.t("Du bist dran"), a.team.myJobs(), () -> a.open(MainActivity.JOBS));
-        hint(texts, actions, T.t("Abstimmungen"), a.team.openVotes(), () -> a.open(MainActivity.POLLS));
-        hint(texts, actions, T.t("Heute lernen"), a.school.learning(), () -> a.open(MainActivity.EXAMS));
-        hint(texts, actions, T.t("Schulferien"), a.school.holidaySoon(), () -> a.open(MainActivity.HOLIDAYS));
-        hint(texts, actions, T.t("Elternabende und Fristen"), a.parents.soon(), () -> a.open(MainActivity.EVENINGS));
-        hint(texts, actions, T.t("Heute gibt es"), a.school.mealToday(), () -> a.open(MainActivity.MEALS));
-        hint(texts, actions, T.t("Hausaufgaben und Arbeiten"), a.life.tasksDue(), () -> a.open(MainActivity.TASKS));
-        hint(texts, actions, T.t("Stundenplan"), a.life.schoolBag(), () -> a.open(MainActivity.SCHOOL));
-        hint(texts, actions, T.t("Kita"), a.life.daycareSoon(), () -> a.open(MainActivity.DAYCARE));
-        hint(texts, actions, T.t("Hobbys"), a.hobbies.soon(), () -> a.open(MainActivity.HOBBIES));
-        hint(texts, actions, T.t("Taschengeld"), a.life.allowanceDue(), () -> a.open(MainActivity.MONEY));
+        hint(texts, actions, T.t("Neu vom anderen Elternteil"), a.keep.news(), MainActivity.HANDOVER);
+        hint(texts, actions, T.t("Familienpinnwand"), a.team.news(), MainActivity.BOARD);
+        hint(texts, actions, T.t("Du bist dran"), a.team.myJobs(), MainActivity.JOBS);
+        hint(texts, actions, T.t("Abstimmungen"), a.team.openVotes(), MainActivity.POLLS);
+        hint(texts, actions, T.t("Heute lernen"), a.school.learning(), MainActivity.EXAMS);
+        hint(texts, actions, T.t("Schulferien"), a.school.holidaySoon(), MainActivity.HOLIDAYS);
+        hint(texts, actions, T.t("Elternabende und Fristen"), a.parents.soon(), MainActivity.EVENINGS);
+        hint(texts, actions, T.t("Heute gibt es"), a.school.mealToday(), MainActivity.MEALS);
+        hint(texts, actions, T.t("Hausaufgaben und Arbeiten"), a.life.tasksDue(), MainActivity.TASKS);
+        hint(texts, actions, T.t("Stundenplan"), a.life.schoolBag(), MainActivity.SCHOOL);
+        hint(texts, actions, T.t("Kita"), a.life.daycareSoon(), MainActivity.DAYCARE);
+        hint(texts, actions, T.t("Hobbys"), a.hobbies.soon(), MainActivity.HOBBIES);
+        hint(texts, actions, T.t("Taschengeld"), a.life.allowanceDue(), MainActivity.MONEY);
         Appointment visit = store.hasBirthDay ? a.more.toTick() : null;
-        if (visit != null) hint(texts, actions, T.t("Termin war da"), T.t("{0}. Tippe, um alles abzuhaken.", Visit.label(visit.title)), () -> a.more.askTick(visit));
-        hint(texts, actions, T.t("Nächster Termin"), a.more.nextAppointment(), () -> a.open(MainActivity.CHECKUPS));
-        hint(texts, actions, T.t("U-Untersuchung"), a.more.checkupDue(), () -> a.open(MainActivity.CHECKUPS));
+        if (visit != null && sees(MainActivity.CHECKUPS)) hint(texts, actions, T.t("Termin war da"), T.t("{0}. Tippe, um alles abzuhaken.", Visit.label(visit.title)), () -> a.more.askTick(visit));
+        hint(texts, actions, T.t("Nächster Termin"), a.more.nextAppointment(), MainActivity.CHECKUPS);
+        hint(texts, actions, T.t("U-Untersuchung"), a.more.checkupDue(), MainActivity.CHECKUPS);
         Weeks.Task first = store.hasBirthDay ? Weeks.urgent(store.things, LocalDate.ofEpochDay(store.settings.birthDay), LocalDate.now(z)) : null;
-        hint(texts, actions, T.t("Die ersten Wochen"), first == null ? null : T.t("{0} bis {1}", T.t(first.name), first.due(LocalDate.ofEpochDay(store.settings.birthDay)).format(MorePage.DATE)), () -> a.open(MainActivity.WEEKS));
-        hint(texts, actions, T.t("Impfungen"), a.care.vaccineDue(), () -> a.open(MainActivity.VACCINES));
-        hint(texts, actions, T.t("Muttermilch"), a.stock.milkDue(), () -> a.stock.show(1));
-        hint(texts, actions, T.t("Einkaufen"), a.stock.shopping(), () -> a.stock.show(2));
-        hint(texts, actions, T.t("Bettzeit verschieben"), sleep ? a.care.shiftToday() : null, () -> a.open(MainActivity.SHIFT));
+        hint(texts, actions, T.t("Die ersten Wochen"), first == null ? null : T.t("{0} bis {1}", T.t(first.name), first.due(LocalDate.ofEpochDay(store.settings.birthDay)).format(MorePage.DATE)), MainActivity.WEEKS);
+        hint(texts, actions, T.t("Impfungen"), a.care.vaccineDue(), MainActivity.VACCINES);
+        hint(texts, actions, T.t("Muttermilch"), !sees(MainActivity.DIARY) ? null : a.stock.milkDue(), () -> a.stock.show(1));
+        hint(texts, actions, T.t("Einkaufen"), !sees(MainActivity.DIARY) ? null : a.stock.shopping(), () -> a.stock.show(2));
+        hint(texts, actions, T.t("Bettzeit verschieben"), sleep ? a.care.shiftToday() : null, MainActivity.SHIFT);
         int fewer = Insights.fewerNaps(store.sleeps, store.settings, now, z);
         if (sleep && fewer >= 0) hint(texts, actions, T.t("Weniger Schläfchen?"), T.t("Dein Baby kommt an manchen Tagen schon mit {0} aus, an anderen noch nicht. Das passt zum Alter. Lass es wechseln, wie es kommt, und zieh an kurzen Tagen die Bettzeit etwas vor.", fewer == 0 ? T.t("keinem Schläfchen") : fewer == 1 ? T.t("einem Schläfchen") : T.t("{0} Schläfchen", fewer)), () -> a.open(3));
         // Ohne Bogen ist Platz für alle.

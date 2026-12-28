@@ -48,6 +48,7 @@ public class Teams {
         jobs();
         polls();
         roles();
+        own();
         limit();
         sleep();
         parents();
@@ -188,6 +189,48 @@ public class Teams {
         check(!Role.may(Role.CHILD, "Mia", null, vote) && Role.may(Role.CHILD, "Papa", null, vote), "Kind stimmt nur für sich ab");
         for (int r = Role.CARER; r <= Role.VIEWER; r++) check(!Role.may(r, "x", null, make(Thing.ROLE, "x", "x")) && !Role.may(r, "x", null, make(Thing.MONEY, "x", "x")), "Rollen und Taschengeld nur Eltern, Rolle " + r);
         check(!Role.rings(Role.CHILD, Thing.MONEY) && Role.rings(Role.CHILD, Thing.JOB) && Role.rings(Role.CARER, Thing.MONEY), "Erinnerungen am Kinderhandy");
+    }
+
+    /** Selbst angelegte Rollen. */
+    static void own() throws Exception {
+        Rights r = Rights.read("plain=1\nsleep=0\ndates=9\nchores=2\nfamily=1\nshop=3\nneu=3");
+        check(r.plain && r.levels[Rights.SLEEP] == Rights.HIDE && r.levels[Rights.DATES] == Rights.SEE && r.levels[Rights.SHOP] == Rights.EDIT && r.levels[Rights.MONEY] == Rights.SEE, "Rechte lesen, Unbekanntes bleibt Ansehen");
+        check(Rights.read(r.text()).text().equals(r.text()), "Rechte bleiben beim Speichern gleich");
+        Thing job = make(Thing.JOB, "Müll", "Mama"), ticked = copy(job), pin = make(Thing.PIN, "Hallo", "Mama"), told = copy(pin);
+        ticked.count++;
+        told.count = 1;
+        check(Role.may(Role.OWN, r, "Tim", job, ticked) && !Role.may(Role.OWN, r, "Tim", job, null) && !Role.may(Role.OWN, r, "Tim", null, job), "Abhaken heißt nur abhaken");
+        check(Role.may(Role.OWN, r, "Tim", null, make(Thing.SHOP, "Milch", "")) && !Role.may(Role.OWN, r, "Tim", null, make(Thing.TASK, "x", "")), "Einkauf ändern, Schule nur ansehen");
+        check(!Role.may(Role.OWN, r, "Mama", null, pin) && !Role.may(Role.OWN, r, "Mama", pin, null) && Role.may(Role.OWN, r, "Tim", pin, told), "Pinnwand nur ansehen: melden geht trotzdem");
+        java.util.Arrays.fill(r.levels, Rights.EDIT);
+        for (String kind : new String[] {Thing.ROLE, Thing.RIGHTS, Thing.EVENING, Thing.DUE}) check(!Role.may(Role.OWN, r, "Tim", null, make(kind, "x", "")), "auch mit allen Rechten nur Eltern: " + kind);
+        check(!Role.may(Role.OWN, null, "Tim", null, job), "ohne Rechte nur ansehen");
+        check(Role.rings(Role.OWN, r, Thing.JOB) && !Role.rings(Role.OWN, Rights.read("chores=1"), Thing.JOB), "Erinnerung nur, wer etwas tun kann");
+        for (String name : Menus.ORGA) if (!name.equals("Notfallkarte") && !name.equals("Musik und Geräusche")) {
+            Rights none = new Rights();
+            java.util.Arrays.fill(none.levels, Rights.HIDE);
+            check(!none.shows(name), "gehört zu einem Bereich: " + name);
+        }
+        Context c = new Context(new SharedPreferences());
+        Families.child(c, 0, "Mia");
+        Store s = new Store(c, 0);
+        s.sleeps.add(new SleepMath.Sleep(1_000_000, 4_600_000));
+        s.save();
+        s = new Store(c, 0);
+        s.role = Role.OWN;
+        s.rights = Rights.read("sleep=1\ndates=3");
+        s.sleeps.clear();
+        s.name = "Max";
+        Appointment x = new Appointment();
+        x.at = 5_000_000;
+        s.appointments.add(x);
+        Store.denied = false;
+        s.save();
+        Store back = new Store(c, 0);
+        check(Store.denied && back.sleeps.size() == 1 && back.name.equals("Mia") && back.appointments.size() == 1, "Eigene Rolle: Termin ja, Schlaf und Name nein");
+        s.rights = Rights.read("sleep=0");
+        check(!s.tracks(Track.SLEEP) && s.tracks(Track.SCHOOL), "Schlaf nicht zeigen");
+        Store.denied = false;
     }
 
     static void parents() {

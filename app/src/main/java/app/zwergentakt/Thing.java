@@ -66,6 +66,8 @@ final class Thing extends Item {
     static final String SHOP = "shop";
     /** Rolle eines Handys, siehe Role: title = Name der Person, state = Rolle. */
     static final String ROLE = "role";
+    /** Selbst angelegte Rolle, siehe Rights: title = Name, log = Bereiche mit Stufe. Bei ROLE mit state Role.OWN steht ihre Kennung in text. */
+    static final String RIGHTS = "rights";
     /** Essen in Kita oder Schule: at = Tag, title = Gericht, text = Notiz. */
     static final String MEAL = "meal";
     /** Schulferien: Bundesland, je Kind eines, text = Kürzel aus Holidays. Eigene freie Tage: title, at = erster Tag, count = Anzahl. */

@@ -49,11 +49,11 @@ final class FamiliesPage {
         box.addView(Ui.text(a, stuck.isEmpty() ? Sync.state(a, id) : stuck, 14, stuck.isEmpty() ? Ui.DIM : Ui.ACCENT), Ui.full(a, 4));
         if (!wait.isEmpty()) box.addView(Ui.button(a, T.t("Neu geteilt: {0}. Hinzufügen", wait), true, v -> accept(android.net.Uri.parse(Sync.file(a, id)))), Ui.full(a, 10));
         int role = Sync.role(a, id);
-        if (role != Role.PARENT) box.addView(Ui.text(a, T.t("Deine Rolle: {0}", T.t(Role.NAMES[role])), 14, Ui.DIM), Ui.full(a, 4));
+        if (role != Role.PARENT) box.addView(Ui.text(a, T.t("Deine Rolle: {0}", Sync.roleName(a, id)), 14, Ui.DIM), Ui.full(a, 4));
         else if (!Sync.locked(a, id)) buttons.addView(Ui.button(a, T.t("Einladen"), false, v -> ParentLock.guard(a, ParentLock.FAMILY, () -> a.more.familyCreated(id))), Ui.share(a, 0));
         buttons.addView(Ui.button(a, T.t("Verwalten"), false, v -> ParentLock.guard(a, ParentLock.FAMILY, () -> a.more.manage(id))), Ui.share(a, buttons.getChildCount() == 0 ? 0 : 8));
         box.addView(buttons, Ui.full(a, 10));
-        if (role == Role.PARENT && !people.isEmpty()) box.addView(Ui.button(a, Look.mark("Rollen") + T.t("Rollen"), false, v -> ParentLock.guard(a, ParentLock.FAMILY, () -> a.team.openRoles(id))), Ui.full(a, 8));
+        if (role == Role.PARENT) box.addView(Ui.button(a, Look.mark("Rollen") + T.t("Rollen"), false, v -> ParentLock.guard(a, ParentLock.FAMILY, () -> a.team.openRoles(id))), Ui.full(a, 8));
     }
 
     private void alone(LinearLayout page, int id) {

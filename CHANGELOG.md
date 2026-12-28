@@ -8,6 +8,7 @@ Alle Versionen von Zwergentakt, die neueste zuerst. Ab 2.0 installiert sich jede
 - **Aufgabenverteilung**: Wer macht was? Mehrere Personen wechseln sich ab, nach dem Abhaken ist die nächste dran. Mit „Diesmal tauschen“ und einer Erinnerung nur auf dem Handy der Person, die dran ist.
 - **Abstimmungen**: Frage und Möglichkeiten eintragen, jede Person hat eine Stimme. Eltern tippen auch für alle ohne eigenes Handy.
 - **Rollen im gemeinsamen Profil**: Eltern verwalten, Großeltern und Betreuung tragen ein, was im Alltag passiert, „Nur ansehen“ ändert nichts. Beim Einladen wählst du die Rolle gleich mit aus. Rollen verhindern versehentliche Änderungen, sie sind keine Verschlüsselung.
+- **Eigene Rollen**: Eltern legen selbst Rollen mit Namen an und bestimmen für acht Bereiche, ob sie nicht gezeigt, nur angesehen, abgehakt oder geändert werden. Auf Wunsch zeigt die Rolle nur eine einfache Ansicht mit Kacheln. Änderst du eine Rolle, gilt das für alle Handys, die sie haben.
 - **Rolle „Kind“** (nur in der Fassung von GitHub): einfache Ansicht für das eigene Handy oder Tablet mit Aufgaben, Schule, Pinnwand und Abstimmungen. Google Play ordnet Apps mit solchen Ansichten als Apps für Kinder ein, für die eigene Regeln gelten.
 - **Speiseplan** für Kita und Schule: eine Woche auf einen Blick, das Gericht von heute steht auf „Heute“.
 - **Schulferien** je Kind und Bundesland bis Sommer 2028, dazu eigene freie Tage. In den Ferien erinnert der Stundenplan nicht ans Packen. Quelle ist die Kultusministerkonferenz.

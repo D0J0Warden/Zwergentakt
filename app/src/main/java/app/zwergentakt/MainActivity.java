@@ -284,8 +284,13 @@ public class MainActivity extends Activity {
 
     void open(int t) {
         if (gone(t)) t = ORGA;
-        if (Sync.child(this) && !KidPage.open(t)) t = 0;
+        if (!allowed(t)) t = 0;
         show(t);
+    }
+
+    /** Ob die Rolle dieses Handys die Seite zeigt. */
+    private boolean allowed(int t) {
+        return (store.rights == null || store.rights.opens(t)) && (!Sync.child(this) || KidPage.open(t, store.role));
     }
 
     private void show(int t) {
@@ -315,7 +320,7 @@ public class MainActivity extends Activity {
         all &= AllPage.has(tab) && Children.several(this) && !Sync.child(this);
         if (kids()) KidsBar.draw(this, page, tab == 0, AllPage.has(tab) && !Sync.child(this));
         boolean child = Sync.child(this);
-        if (child && !KidPage.open(tab)) tab = 0;
+        if (!allowed(tab)) tab = 0;
         if (child && tab == 0) KidPage.draw(this, page);
         else if (all) AllPage.draw(this, page, tab);
         else if (tab == 0) sleepPage();
@@ -377,9 +382,9 @@ public class MainActivity extends Activity {
         // Im Guide lenkt nichts ab.
         tabs.setVisibility(tab == START || child ? android.view.View.GONE : android.view.View.VISIBLE);
         addTab(0, T.t("Heute"), R.drawable.ic_day);
-        addTab(DIARY, T.t("Tagebuch"), R.drawable.ic_book);
+        if (allowed(DIARY)) addTab(DIARY, T.t("Tagebuch"), R.drawable.ic_book);
         addTab(ORGA, T.t("Orga"), R.drawable.ic_plan);
-        addTab(3, T.t("Statistik"), R.drawable.ic_chart);
+        if (allowed(3)) addTab(3, T.t("Statistik"), R.drawable.ic_chart);
         addTab(MORE, T.t("Mehr"), R.drawable.ic_more);
     }
 
@@ -1327,7 +1332,7 @@ public class MainActivity extends Activity {
 
     /** Ob ein Punkt zu dem gehört, was festgehalten wird. */
     boolean tracked(String name) {
-        return Track.has(name, store.track, store.months());
+        return (store.rights == null || store.rights.shows(name)) && Track.has(name, store.track, store.months());
     }
 
     /** Ob ein Punkt festgehalten wird und zum Alter passt. Ohne Geburtstag passt alles. */

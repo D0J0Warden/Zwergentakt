@@ -85,7 +85,7 @@ final class Reminders {
         boolean several = Children.several(c);
         for (int id : Children.ids(c)) {
             Store x = id == s.id ? s : new Store(c, id);
-            List<Alarm> mine = x.role == Role.CHILD ? new ArrayList<>() : Alarm.upcoming(x.appointments, x.events, x.things, t, ZoneId.systemDefault());
+            List<Alarm> mine = x.role == Role.CHILD || x.role == Role.OWN && x.rights.levels[Rights.DATES] == Rights.HIDE ? new ArrayList<>() : Alarm.upcoming(x.appointments, x.events, x.things, t, ZoneId.systemDefault());
             mine.addAll(planned(x, t));
             for (Alarm a : mine) {
                 Alarm b = several ? new Alarm(a.at, Children.name(c, id) + ": " + T.t(a.title), a.text, a.loud, a.medicine) : a;
@@ -107,8 +107,8 @@ final class Reminders {
     /** Was sich aus den Einträgen ergibt: Milch vor dem Ablauf, zu lange Schläfchen und der Rückblick am Sonntag. */
     private static List<Alarm> planned(Store s, long t) {
         ZoneId z = ZoneId.systemDefault();
-        List<Alarm> l = new ArrayList<>(Life.alarms(s.things, s.me, s.role, t, z));
-        if (s.role == Role.CHILD) return l;
+        List<Alarm> l = new ArrayList<>(Life.alarms(s.things, s.me, s.role, s.rights, t, z));
+        if (s.awake()) return l;
         for (Alarm a : Pantry.alarms(s.stock, t, z)) {
             a.open = MainActivity.STOCK;
             l.add(a);

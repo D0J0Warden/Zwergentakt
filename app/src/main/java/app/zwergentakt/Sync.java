@@ -143,9 +143,15 @@ final class Sync {
         return prefs(c, id).getInt("role", Role.PARENT);
     }
 
-    /** Ein Kinderhandy zeigt nur die einfache Ansicht, sobald es bei einem Kind diese Rolle hat. */
+    /** Name der eigenen Rolle, bei selbst angelegten so, wie er eingegeben wurde. */
+    static String roleName(Context c, int id) {
+        int role = role(c, id);
+        return role == Role.OWN ? prefs(c, id).getString("roleName", "") : T.t(Role.NAMES[role]);
+    }
+
+    /** Ein Kinderhandy zeigt nur die einfache Ansicht, sobald es bei einem Kind diese Rolle hat. Selbst angelegte Rollen können das auch. */
     static boolean child(Context c) {
-        for (int id : Children.ids(c)) if (role(c, id) == Role.CHILD) return true;
+        for (int id : Children.ids(c)) if (role(c, id) == Role.CHILD || role(c, id) == Role.OWN && Rights.read(prefs(c, id).getString("rights", "")).plain) return true;
         return false;
     }
 
@@ -311,7 +317,7 @@ final class Sync {
             }
         }
         SharedPreferences.Editor e = prefs(c, id).edit().clear().putString("file", file.toString()).putString("slot", slot).putString("code", code);
-        if (!others.isEmpty()) e.putString("phones", prefs(c, others.get(0)).getString("phones", "")).putLong("last", prefs(c, others.get(0)).getLong("last", 0)).putInt("role", role(c, others.get(0)));
+        if (!others.isEmpty()) e.putString("phones", prefs(c, others.get(0)).getString("phones", "")).putLong("last", prefs(c, others.get(0)).getLong("last", 0)).putInt("role", role(c, others.get(0))).putString("rights", prefs(c, others.get(0)).getString("rights", "")).putString("roleName", prefs(c, others.get(0)).getString("roleName", ""));
         e.apply();
         if (!code.isEmpty()) Keys.remember(c, code);
         if (!others.isEmpty()) Children.group(c, id, Children.group(c, others.get(0)));
@@ -505,7 +511,7 @@ final class Sync {
                     o.write(safe.getBytes("UTF-8"));
                 } catch (IOException | RuntimeException e) {
                     // Wer nur ansehen darf, muss nicht schreiben können.
-                    if (role(c, id) != Role.VIEWER) problem = T.t("In die gemeinsame Datei lässt sich nicht schreiben. Braucht dein Konto das Recht zum Bearbeiten?");
+                    if (role(c, id) == Role.PARENT || role(c, id) == Role.CARER) problem = T.t("In die gemeinsame Datei lässt sich nicht schreiben. Braucht dein Konto das Recht zum Bearbeiten?");
                 }
                 String result = problem;
                 MAIN.post(() -> done(result, news));
@@ -528,16 +534,22 @@ final class Sync {
                 mine.id = Role.id(phone);
                 mine.title = first.me;
                 mine.state = next.state;
+                mine.text = next.text;
                 first.things.add(mine);
                 first.write();
             }
-            int role = mine == null ? Role.PARENT : mine.state;
+            Thing own = null;
+            if (mine != null && mine.state == Role.OWN) for (Store s : stores) if (own == null) own = Rights.of(s.things, mine.text);
+            // Wurde die selbst angelegte Rolle gelöscht, bleibt das Ansehen.
+            int role = mine == null ? Role.PARENT : mine.state == Role.OWN && own == null ? Role.VIEWER : mine.state;
+            String name = own == null ? "" : own.title, rights = own == null ? "" : Rights.read(own.log).text();
             boolean news = false;
             for (Store s : stores) {
-                news |= s.role != role;
+                news |= s.role != role || own != null && (s.rights == null || !s.rights.text().equals(rights));
                 s.role = role;
+                s.rights = own == null ? null : Rights.read(rights);
             }
-            note(e -> e.putInt("role", role).remove("fresh"));
+            note(e -> e.putInt("role", role).putString("rights", rights).putString("roleName", name).remove("fresh"));
             return news;
         }
 

@@ -56,7 +56,7 @@ Ohne dein Zutun überträgt die App keine Einträge. Diese Verbindungen gibt es:
 
 ## Kinder
 
-Die App richtet sich an Eltern und andere Erwachsene, nicht an Kinder. In der Fassung von GitHub können Eltern einem Handy die Rolle „Kind“ geben. Es zeigt dann nur eine einfache Ansicht. Auch dort erhalten wir keine Daten, die Eltern entscheiden über Rolle und gemeinsame Datei. In der Fassung für Google Play gibt es diese Rolle nicht.
+Die App richtet sich an Eltern und andere Erwachsene, nicht an Kinder. In der Fassung von GitHub können Eltern einem Handy die Rolle „Kind“ geben. Es zeigt dann nur eine einfache Ansicht. Eltern können auch selbst Rollen anlegen, ihr Name und ihre Rechte stehen nur in der gemeinsamen Datei. Auch dort erhalten wir keine Daten, die Eltern entscheiden über Rolle und gemeinsame Datei. In der Fassung für Google Play gibt es diese Rolle nicht.
 
 ## Hinweis zur Gesundheit
 

@@ -40,7 +40,7 @@ final class SchoolPage {
 
     /** Ob dieses Handy hier etwas eintragen darf. */
     private boolean writes() {
-        return Role.diary(a.store.role);
+        return a.store.can(Thing.MEAL);
     }
 
     private static String days(long n) {
@@ -210,7 +210,7 @@ final class SchoolPage {
 
     private void exams(LinearLayout page) {
         a.life.head(page, "Klassenarbeiten und Prüfungen", T.t("Trage ein, was gelernt werden soll. Die App verteilt die Themen auf die Tage davor. Was liegen bleibt, rückt weiter."));
-        boolean may = a.store.role != Role.VIEWER;
+        boolean may = a.store.can(Thing.TASK);
         if (may) page.addView(Ui.button(a, T.t("Neue Arbeit oder Prüfung"), true, v -> exam(null)), Ui.full(a, 14));
         List<Thing> open = Exams.open(a.store.things), done = Life.of(a.store.things, Thing.TASK);
         if (open.isEmpty()) a.life.hint(page, T.t("Nichts offen."));
