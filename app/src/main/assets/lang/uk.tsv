@@ -2496,3 +2496,56 @@ Kinder und Profile	Діти та профілі
 Verwalten	Керувати
 Gemeinsam nutzen	Поділитися
 Wechseln, Profile verwalten, hinzufügen oder entfernen	Перемкнути, керувати профілями, додати або прибрати
+1. Öffne Google Drive und suche „{0}“.\n2. Tippe auf Teilen, gib die Adresse der anderen Person ein und wähle „Mitbearbeiter“.\n3. Auf dem anderen Handy Zwergentakt installieren, dann Mehr, Kinder, Einladung annehmen. Die Datei liegt in Drive unter „Für mich freigegeben“.\n\nTeile die Datei nur mit einzelnen Personen und nicht über einen offenen Link.	1. Відкрий Google Диск і знайди «{0}».\n2. Торкнись «Поділитися», введи адресу іншої людини і вибери «Редактор».\n3. На іншому телефоні встанови Zwergentakt, потім Більше, Діти, Прийняти запрошення. Файл лежить на Диску в «Спільні зі мною».\n\nДілися файлом лише з окремими людьми, а не через відкрите посилання.
+1. Öffne die Datei, die für dich freigegeben wurde. In Google Drive liegt sie unter „Für mich freigegeben“.\n2. Scanne den Einladungscode vom anderen Handy oder tippe ihn ein.\n\nDeine bisherigen Einträge bleiben erhalten.	1. Відкрий файл, яким з тобою поділилися. На Google Диску він у «Спільні зі мною».\n2. Відскануй код запрошення з іншого телефону або введи його.\n\nТвої попередні записи залишаться.
+Alle Kinder und Einstellungen	Усі діти та налаштування
+Alle anderen Kinder auf diesem Handy bleiben, wie sie sind.	Усі інші діти на цьому телефоні залишаються без змін.
+Auf diesem Handy gibt es schon {0}. Bei demselben Kind werden die Einträge zusammengeführt. Das lässt sich nicht rückgängig machen.	На цьому телефоні вже є {0}. Якщо це та сама дитина, записи буде об’єднано. Це не можна скасувати.
+Auf einem anderen Handy läuft noch eine ältere Version. Es gleicht erst wieder ab, wenn Zwergentakt dort mindestens Version 3.15 hat. Einträge gehen dabei nicht verloren.	На іншому телефоні ще старіша версія. Він синхронізується знову, коли Zwergentakt там матиме щонайменше версію 3.15. Записи не загубляться.
+Bei geteilten Kindern gleichen sich die Einträge danach mit den anderen Handys ab.	У спільних дітей записи потім синхронізуються з іншими телефонами.
+Bei mehreren Kindern bekommt jedes seine eigene Mitteilung, solange ihr den Schlaf eintragt. Wischst du sie weg, kommt sie beim nächsten Eintrag oder beim Öffnen der App wieder.	Якщо дітей кілька, кожна має власне сповіщення, доки ви записуєте сон. Якщо його змахнути, воно повернеться з наступним записом або після відкриття застосунку.
+Das geht mit Uhren, die Mitteilungen vom Handy mit Tasten anzeigen, zum Beispiel mit Wear OS. Erlaube in der App deiner Uhr Mitteilungen von Zwergentakt. Auf der Uhr selbst musst du nichts installieren, das Handy muss aber verbunden sein.	Це працює з годинниками, які показують сповіщення телефону з кнопками, наприклад із Wear OS. Дозволь сповіщення Zwergentakt у застосунку годинника. На годинник нічого встановлювати не треба, але телефон має бути підключений.
+Datei öffnen	Відкрити файл
+Dein Name	Твоє ім’я
+Den Einladungscode zeigt das andere Handy unter Mehr, Kinder, Einladen.	Інший телефон показує код запрошення в Більше, Діти, Запросити.
+Die Datei ist noch leer. Öffne die App zuerst auf dem anderen Handy und warte kurz.	Файл ще порожній. Спершу відкрий застосунок на іншому телефоні й трохи зачекай.
+Die Einträge von {0} auf diesem Handy werden durch die Sicherung ersetzt.	Записи на цьому телефоні ({0}) буде замінено резервною копією.
+Diese Datei wird schon benutzt.	Цей файл уже використовується.
+Diese Sicherung ist nur für dich. Lege sie nicht in einen Ordner, den andere sehen.	Ця резервна копія лише для тебе. Не клади її в папку, яку бачать інші.
+Dieses gemeinsame Profil ist hier schon eingerichtet.	Цей спільний профіль тут уже налаштовано.
+Du siehst vorher, was ersetzt wird und was dazukommt	Спершу побачиш, що буде замінено, а що додано
+Eine Mitteilung zeigt, ob dein Kind schläft oder wach ist. Auf der Uhr tippst du darin auf „Eingeschlafen“ oder „Aufgewacht“. „Vor 10 Min“ hilft, wenn du später daran denkst.	Сповіщення показує, чи дитина спить. На годиннику торкнись у ньому «Заснула» або «Прокинулася». «10 хв тому» допоможе, якщо згадаєш пізніше.
+Einladen: {0}	Запросити: {0}
+Einladung annehmen	Прийняти запрошення
+Einschalten	Увімкнути
+Erst alle Handys aktualisieren	Спершу онови всі телефони
+Gemeinsam mit {0}	Разом: {0}
+Gleich mit teilen:	Поділитися також:
+Hat jemand ein Kind mit dir geteilt? Dann nimm hier die Einladung an.	Хтось поділився з тобою дитиною? Прийми запрошення тут.
+Hinzufügen, teilen, einladen oder eine Einladung annehmen	Додати, поділитися, запросити або прийняти запрошення
+Ist {0} dasselbe Kind?	{0} — це та сама дитина?
+Ja, zusammenführen	Так, об’єднати
+Kind	Дитина
+Kurzer Name für dieses Profil, nur auf diesem Handy	Коротка назва цього профілю, лише на цьому телефоні
+Mit denselben Personen wie bei:	З тими самими людьми, що й:
+Nein, anderes Kind	Ні, інша дитина
+Neu geteilt: {0}. Hinzufügen	Нове: {0}. Додати
+Noch niemand dabei. Tippe auf „Einladen“.	Ще ніхто не приєднався. Торкнись «Запросити».
+Nur {0}	Лише {0}
+Oder mit anderen Personen:	Або з іншими людьми:
+Oder nur ein Kind, zum Beispiel zum Weitergeben:	Або лише одна дитина, наприклад щоб передати:
+Ohne eigenes Passwort öffnet sie jeder eurer Einladungscodes.	Без власного пароля її відкриє кожен із ваших кодів запрошення.
+Smartwatch	Смартгодинник
+So geht es: Du legst eine Datei in Google Drive an und lädst die andere Person ein. Danach gleichen sich eure Handys von selbst ab.	Як це працює: ти створюєш файл на Google Диску і запрошуєш іншу людину. Далі ваші телефони синхронізуються самі.
+Teile ein Kind mit den Personen, die sich darum kümmern. Alle sehen dieselben Einträge, andere Kinder bleiben für sie unsichtbar.	Поділися дитиною з людьми, які про неї дбають. Усі бачать ті самі записи, інші діти для них залишаються невидимими.
+Trotzdem teilen	Усе одно поділитися
+Vor 10 Min	10 хв тому
+Was möchtest du sichern?	Що ти хочеш зберегти?
+kommt dazu	буде додано
+wird ersetzt	буде замінено
+{0} erscheint bald auch bei: {1}	{0} скоро з’явиться також у: {1}
+{0} kommt auf dieses Handy.	Буде додано на цей телефон: {0}.
+{0} teilen	Поділитися: {0}
+{0} wird jetzt mit geteilt.	Тепер спільна також: {0}.
+Eingeschlafen und Aufgewacht auf der Uhr antippen	Торкатися Заснула і Прокинулася на годиннику
+Alle Kinder oder nur eines, auch auf Google Drive möglich	Усі діти або лише одна, також на Google Диск

@@ -321,42 +321,75 @@ final class VaultForm {
     }
 
     /** Verschlüsselt eine gemeinsame Datei aus der Zeit vor Version 3.2. */
-    static void encrypt(MainActivity a) {
+    static void encrypt(MainActivity a, int id) {
         new AlertDialog.Builder(a).setTitle(T.t("Gemeinsames Profil verschlüsseln?"))
                 .setMessage(T.t("Danach steht in der Datei nichts mehr lesbar.\n\n1. Bringe zuerst die App auf allen Handys mindestens auf Version 3.2.\n2. Verschlüssle hier.\n3. Gib auf jedem anderen Handy einmal den neuen Einladungscode ein.\n\nBis dahin tragen die anderen einfach weiter ein. Danach wird alles zusammengeführt."))
                 .setNegativeButton(T.t("Abbrechen"), null).setPositiveButton(T.t("Verschlüsseln"), (d, w) -> {
-                    Sync.code(a, a.store.id, Vault.newCode());
+                    Sync.code(a, id, Vault.newCode());
                     a.render();
-                    a.more.familyCreated();
+                    a.more.familyCreated(id);
                     a.syncNow();
                 }).show();
     }
 
-    static void enterCode(MainActivity a) {
+    /** Fragt nach dem Code, wenn sich eine schon verbundene Datei nicht mehr öffnen lässt. */
+    static void enterCode(MainActivity a, int id) {
+        askCode(a, code -> {
+            Sync.code(a, id, code);
+            a.askCode = true;
+            a.handler.postDelayed(a::syncNow, 300);
+        });
+    }
+
+    /** Öffnet eine gemeinsame Datei und fragt nur, wenn dieses Handy den Code nicht kennt. done bekommt Inhalt und Code. */
+    static void openFamily(MainActivity a, String text, java.util.function.BiConsumer<String, String> done) {
+        if (!Vault.sealed(text)) {
+            done.accept(text, "");
+            return;
+        }
+        String known = Sync.known(a, text);
+        if (known != null) open(a, text, known, done);
+        else askCode(a, code -> open(a, text, code, done));
+    }
+
+    private static void open(MainActivity a, String text, String code, java.util.function.BiConsumer<String, String> done) {
+        String plain;
+        try {
+            plain = Vault.open(text, java.util.Collections.singleton(code), null);
+        } catch (Vault.Locked e) {
+            a.toast(T.t("Der Code stimmt nicht."));
+            askCode(a, again -> open(a, text, again, done));
+            return;
+        } catch (org.json.JSONException e) {
+            a.toast("Neuere Version".equals(e.getMessage()) ? T.t("Bitte aktualisiere Zwergentakt auf diesem Handy.") : T.t("Die gewählte Datei ist kein gemeinsames Profil."));
+            return;
+        }
+        done.accept(plain, code);
+    }
+
+    private static void askCode(MainActivity a, Consumer<String> done) {
         LinearLayout box = box(a);
-        box.addView(Ui.text(a, T.t("Das gemeinsame Profil ist verschlüsselt. Den Code zeigt das andere Handy unter Mehr, Gemeinsames Profil, Einladen."), 15, Ui.DIM));
+        box.addView(Ui.text(a, T.t("Den Einladungscode zeigt das andere Handy unter Mehr, Kinder, Einladen."), 15, Ui.DIM));
         EditText field = a.field(T.t("Einladungscode"), "");
         letters(field);
         box.addView(field, Ui.full(a, 10));
         AlertDialog d = new AlertDialog.Builder(a).setTitle(T.t("Einladungscode")).setView(scroll(a, box))
-                .setNegativeButton(T.t("Später"), (x, w) -> a.render()).setPositiveButton(T.t("Öffnen"), null)
+                .setNegativeButton(T.t("Abbrechen"), (x, w) -> a.render()).setPositiveButton(T.t("Öffnen"), null)
                 .setNeutralButton(T.t("Code scannen"), (x, w) -> a.scan(c -> {
-                    if (!use(a, c)) enterCode(a);
+                    if (!use(a, c, done)) askCode(a, done);
                 })).show();
         d.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
-            if (use(a, field.getText().toString())) d.dismiss();
+            if (use(a, field.getText().toString(), done)) d.dismiss();
         });
     }
 
-    private static boolean use(MainActivity a, String typed) {
+    private static boolean use(MainActivity a, String typed, Consumer<String> done) {
         String code = Vault.readCode(typed);
         if (code == null) {
             a.toast(T.t("Der Code besteht aus fünf Gruppen mit je vier Zeichen."));
             return false;
         }
-        Sync.code(a, a.store.id, code);
-        a.askCode = true;
-        a.handler.postDelayed(a::syncNow, 300);
+        done.accept(code);
         return true;
     }
 }

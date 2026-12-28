@@ -2496,3 +2496,56 @@ Kinder und Profile	Bambini e profili
 Verwalten	Gestisci
 Gemeinsam nutzen	Condividi
 Wechseln, Profile verwalten, hinzufügen oder entfernen	Cambiare, gestire i profili, aggiungere o rimuovere
+1. Öffne Google Drive und suche „{0}“.\n2. Tippe auf Teilen, gib die Adresse der anderen Person ein und wähle „Mitbearbeiter“.\n3. Auf dem anderen Handy Zwergentakt installieren, dann Mehr, Kinder, Einladung annehmen. Die Datei liegt in Drive unter „Für mich freigegeben“.\n\nTeile die Datei nur mit einzelnen Personen und nicht über einen offenen Link.	1. Apri Google Drive e cerca «{0}».\n2. Tocca Condividi, inserisci l’indirizzo dell’altra persona e scegli «Editor».\n3. Installa Zwergentakt sull’altro telefono, poi Altro, Bambini, Accetta invito. In Drive il file si trova in «Condivisi con me».\n\nCondividi il file solo con singole persone e non tramite un link aperto.
+1. Öffne die Datei, die für dich freigegeben wurde. In Google Drive liegt sie unter „Für mich freigegeben“.\n2. Scanne den Einladungscode vom anderen Handy oder tippe ihn ein.\n\nDeine bisherigen Einträge bleiben erhalten.	1. Apri il file condiviso con te. In Google Drive si trova in «Condivisi con me».\n2. Scansiona il codice d’invito dall’altro telefono o digitalo.\n\nLe tue voci attuali restano.
+Alle Kinder und Einstellungen	Tutti i bambini e le impostazioni
+Alle anderen Kinder auf diesem Handy bleiben, wie sie sind.	Tutti gli altri bambini su questo telefono restano come sono.
+Auf diesem Handy gibt es schon {0}. Bei demselben Kind werden die Einträge zusammengeführt. Das lässt sich nicht rückgängig machen.	Su questo telefono c’è già {0}. Se è lo stesso bambino, le voci vengono unite. Non si può annullare.
+Auf einem anderen Handy läuft noch eine ältere Version. Es gleicht erst wieder ab, wenn Zwergentakt dort mindestens Version 3.15 hat. Einträge gehen dabei nicht verloren.	Un altro telefono usa ancora una versione precedente. Si sincronizzerà di nuovo solo quando Zwergentakt lì avrà almeno la versione 3.15. Nessuna voce va persa.
+Bei geteilten Kindern gleichen sich die Einträge danach mit den anderen Handys ab.	Per i bambini condivisi, le voci si sincronizzano poi con gli altri telefoni.
+Bei mehreren Kindern bekommt jedes seine eigene Mitteilung, solange ihr den Schlaf eintragt. Wischst du sie weg, kommt sie beim nächsten Eintrag oder beim Öffnen der App wieder.	Con più bambini, ognuno ha la propria notifica finché registrate il sonno. Se la rimuovi, torna con la voce successiva o all’apertura dell’app.
+Das geht mit Uhren, die Mitteilungen vom Handy mit Tasten anzeigen, zum Beispiel mit Wear OS. Erlaube in der App deiner Uhr Mitteilungen von Zwergentakt. Auf der Uhr selbst musst du nichts installieren, das Handy muss aber verbunden sein.	Funziona con gli orologi che mostrano le notifiche del telefono con pulsanti, ad esempio con Wear OS. Consenti le notifiche di Zwergentakt nell’app dell’orologio. Sull’orologio non devi installare nulla, ma il telefono deve essere collegato.
+Datei öffnen	Apri file
+Dein Name	Il tuo nome
+Den Einladungscode zeigt das andere Handy unter Mehr, Kinder, Einladen.	L’altro telefono mostra il codice d’invito in Altro, Bambini, Invita.
+Die Datei ist noch leer. Öffne die App zuerst auf dem anderen Handy und warte kurz.	Il file è ancora vuoto. Apri prima l’app sull’altro telefono e attendi un momento.
+Die Einträge von {0} auf diesem Handy werden durch die Sicherung ersetzt.	Le voci di {0} su questo telefono verranno sostituite dal backup.
+Diese Datei wird schon benutzt.	Questo file è già in uso.
+Diese Sicherung ist nur für dich. Lege sie nicht in einen Ordner, den andere sehen.	Questo backup è solo per te. Non metterlo in una cartella visibile ad altri.
+Dieses gemeinsame Profil ist hier schon eingerichtet.	Questo profilo condiviso è già configurato qui.
+Du siehst vorher, was ersetzt wird und was dazukommt	Prima vedi cosa viene sostituito e cosa viene aggiunto
+Eine Mitteilung zeigt, ob dein Kind schläft oder wach ist. Auf der Uhr tippst du darin auf „Eingeschlafen“ oder „Aufgewacht“. „Vor 10 Min“ hilft, wenn du später daran denkst.	Una notifica mostra se il tuo bambino dorme o è sveglio. Sull’orologio tocca «Addormentato» o «Sveglio». «10 min fa» aiuta se te ne ricordi più tardi.
+Einladen: {0}	Invita: {0}
+Einladung annehmen	Accetta invito
+Einschalten	Attiva
+Erst alle Handys aktualisieren	Aggiornare prima tutti i telefoni
+Gemeinsam mit {0}	Insieme a {0}
+Gleich mit teilen:	Condividi anche:
+Hat jemand ein Kind mit dir geteilt? Dann nimm hier die Einladung an.	Qualcuno ha condiviso un bambino con te? Accetta qui l’invito.
+Hinzufügen, teilen, einladen oder eine Einladung annehmen	Aggiungere, condividere, invitare o accettare un invito
+Ist {0} dasselbe Kind?	{0} è lo stesso bambino?
+Ja, zusammenführen	Sì, unisci
+Kind	Bambino
+Kurzer Name für dieses Profil, nur auf diesem Handy	Nome breve per questo profilo, solo su questo telefono
+Mit denselben Personen wie bei:	Con le stesse persone di:
+Nein, anderes Kind	No, un altro bambino
+Neu geteilt: {0}. Hinzufügen	Nuova condivisione: {0}. Aggiungi
+Noch niemand dabei. Tippe auf „Einladen“.	Ancora nessuno. Tocca «Invita».
+Nur {0}	Solo {0}
+Oder mit anderen Personen:	O con altre persone:
+Oder nur ein Kind, zum Beispiel zum Weitergeben:	O solo un bambino, ad esempio da passare ad altri:
+Ohne eigenes Passwort öffnet sie jeder eurer Einladungscodes.	Senza una password tua, lo apre ognuno dei vostri codici d’invito.
+Smartwatch	Smartwatch
+So geht es: Du legst eine Datei in Google Drive an und lädst die andere Person ein. Danach gleichen sich eure Handys von selbst ab.	Funziona così: crei un file in Google Drive e inviti l’altra persona. Poi i vostri telefoni si sincronizzano da soli.
+Teile ein Kind mit den Personen, die sich darum kümmern. Alle sehen dieselben Einträge, andere Kinder bleiben für sie unsichtbar.	Condividi un bambino con le persone che se ne occupano. Tutti vedono le stesse voci, gli altri bambini restano invisibili per loro.
+Trotzdem teilen	Condividi comunque
+Vor 10 Min	10 min fa
+Was möchtest du sichern?	Cosa vuoi salvare?
+kommt dazu	viene aggiunto
+wird ersetzt	viene sostituito
+{0} erscheint bald auch bei: {1}	{0} apparirà presto anche da: {1}
+{0} kommt auf dieses Handy.	{0} verrà aggiunto a questo telefono.
+{0} teilen	Condividi {0}
+{0} wird jetzt mit geteilt.	Ora è condiviso anche: {0}.
+Eingeschlafen und Aufgewacht auf der Uhr antippen	Toccare Addormentato e Sveglio sull’orologio
+Alle Kinder oder nur eines, auch auf Google Drive möglich	Tutti i bambini o solo uno, anche su Google Drive

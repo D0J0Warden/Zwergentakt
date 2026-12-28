@@ -2496,3 +2496,56 @@ Kinder und Profile	Dzieci i profile
 Verwalten	Zarządzaj
 Gemeinsam nutzen	Udostępnij
 Wechseln, Profile verwalten, hinzufügen oder entfernen	Przełącz, zarządzaj profilami, dodaj lub usuń
+1. Öffne Google Drive und suche „{0}“.\n2. Tippe auf Teilen, gib die Adresse der anderen Person ein und wähle „Mitbearbeiter“.\n3. Auf dem anderen Handy Zwergentakt installieren, dann Mehr, Kinder, Einladung annehmen. Die Datei liegt in Drive unter „Für mich freigegeben“.\n\nTeile die Datei nur mit einzelnen Personen und nicht über einen offenen Link.	1. Otwórz Dysk Google i wyszukaj „{0}”.\n2. Dotknij Udostępnij, wpisz adres drugiej osoby i wybierz „Edytujący”.\n3. Na drugim telefonie zainstaluj Zwergentakt, potem Więcej, Dzieci, Przyjmij zaproszenie. Na Dysku plik jest w „Udostępnione dla mnie”.\n\nUdostępniaj plik tylko konkretnym osobom, nie przez otwarty link.
+1. Öffne die Datei, die für dich freigegeben wurde. In Google Drive liegt sie unter „Für mich freigegeben“.\n2. Scanne den Einladungscode vom anderen Handy oder tippe ihn ein.\n\nDeine bisherigen Einträge bleiben erhalten.	1. Otwórz plik, który ci udostępniono. Na Dysku Google jest w „Udostępnione dla mnie”.\n2. Zeskanuj kod zaproszenia z drugiego telefonu albo go wpisz.\n\nTwoje dotychczasowe wpisy zostają.
+Alle Kinder und Einstellungen	Wszystkie dzieci i ustawienia
+Alle anderen Kinder auf diesem Handy bleiben, wie sie sind.	Wszystkie inne dzieci na tym telefonie pozostają bez zmian.
+Auf diesem Handy gibt es schon {0}. Bei demselben Kind werden die Einträge zusammengeführt. Das lässt sich nicht rückgängig machen.	Na tym telefonie jest już {0}. Jeśli to to samo dziecko, wpisy zostaną połączone. Tego nie można cofnąć.
+Auf einem anderen Handy läuft noch eine ältere Version. Es gleicht erst wieder ab, wenn Zwergentakt dort mindestens Version 3.15 hat. Einträge gehen dabei nicht verloren.	Na innym telefonie działa jeszcze starsza wersja. Zsynchronizuje się znowu dopiero, gdy Zwergentakt będzie tam mieć co najmniej wersję 3.15. Żadne wpisy nie przepadną.
+Bei geteilten Kindern gleichen sich die Einträge danach mit den anderen Handys ab.	U udostępnionych dzieci wpisy zsynchronizują się potem z innymi telefonami.
+Bei mehreren Kindern bekommt jedes seine eigene Mitteilung, solange ihr den Schlaf eintragt. Wischst du sie weg, kommt sie beim nächsten Eintrag oder beim Öffnen der App wieder.	Przy kilkorgu dzieciach każde ma własne powiadomienie, dopóki zapisujecie sen. Jeśli je odrzucisz, wróci przy następnym wpisie lub po otwarciu aplikacji.
+Das geht mit Uhren, die Mitteilungen vom Handy mit Tasten anzeigen, zum Beispiel mit Wear OS. Erlaube in der App deiner Uhr Mitteilungen von Zwergentakt. Auf der Uhr selbst musst du nichts installieren, das Handy muss aber verbunden sein.	Działa to z zegarkami, które pokazują powiadomienia z telefonu z przyciskami, na przykład z Wear OS. Zezwól na powiadomienia Zwergentakt w aplikacji zegarka. Na zegarku nic nie trzeba instalować, ale telefon musi być połączony.
+Datei öffnen	Otwórz plik
+Dein Name	Twoje imię
+Den Einladungscode zeigt das andere Handy unter Mehr, Kinder, Einladen.	Drugi telefon pokazuje kod zaproszenia w Więcej, Dzieci, Zaproś.
+Die Datei ist noch leer. Öffne die App zuerst auf dem anderen Handy und warte kurz.	Plik jest jeszcze pusty. Najpierw otwórz aplikację na drugim telefonie i chwilę poczekaj.
+Die Einträge von {0} auf diesem Handy werden durch die Sicherung ersetzt.	Wpisy na tym telefonie ({0}) zostaną zastąpione kopią zapasową.
+Diese Datei wird schon benutzt.	Ten plik jest już używany.
+Diese Sicherung ist nur für dich. Lege sie nicht in einen Ordner, den andere sehen.	Ta kopia zapasowa jest tylko dla ciebie. Nie umieszczaj jej w folderze, który widzą inni.
+Dieses gemeinsame Profil ist hier schon eingerichtet.	Ten wspólny profil jest tu już skonfigurowany.
+Du siehst vorher, was ersetzt wird und was dazukommt	Najpierw zobaczysz, co zostanie zastąpione, a co dodane
+Eine Mitteilung zeigt, ob dein Kind schläft oder wach ist. Auf der Uhr tippst du darin auf „Eingeschlafen“ oder „Aufgewacht“. „Vor 10 Min“ hilft, wenn du später daran denkst.	Powiadomienie pokazuje, czy dziecko śpi, czy nie. Na zegarku dotknij w nim „Zasnęło” lub „Obudziło się”. „10 min temu” pomaga, gdy przypomnisz sobie później.
+Einladen: {0}	Zaproś: {0}
+Einladung annehmen	Przyjmij zaproszenie
+Einschalten	Włącz
+Erst alle Handys aktualisieren	Najpierw zaktualizuj wszystkie telefony
+Gemeinsam mit {0}	Razem z: {0}
+Gleich mit teilen:	Udostępnij od razu także:
+Hat jemand ein Kind mit dir geteilt? Dann nimm hier die Einladung an.	Ktoś udostępnił ci dziecko? Przyjmij tutaj zaproszenie.
+Hinzufügen, teilen, einladen oder eine Einladung annehmen	Dodaj, udostępnij, zaproś lub przyjmij zaproszenie
+Ist {0} dasselbe Kind?	Czy {0} to to samo dziecko?
+Ja, zusammenführen	Tak, połącz
+Kind	Dziecko
+Kurzer Name für dieses Profil, nur auf diesem Handy	Krótka nazwa tego profilu, tylko na tym telefonie
+Mit denselben Personen wie bei:	Z tymi samymi osobami co:
+Nein, anderes Kind	Nie, inne dziecko
+Neu geteilt: {0}. Hinzufügen	Nowe: {0}. Dodaj
+Noch niemand dabei. Tippe auf „Einladen“.	Nikt jeszcze nie dołączył. Dotknij „Zaproś”.
+Nur {0}	Tylko {0}
+Oder mit anderen Personen:	Lub z innymi osobami:
+Oder nur ein Kind, zum Beispiel zum Weitergeben:	Lub tylko jedno dziecko, na przykład do przekazania:
+Ohne eigenes Passwort öffnet sie jeder eurer Einladungscodes.	Bez własnego hasła otworzy ją każdy z waszych kodów zaproszenia.
+Smartwatch	Smartwatch
+So geht es: Du legst eine Datei in Google Drive an und lädst die andere Person ein. Danach gleichen sich eure Handys von selbst ab.	Jak to działa: tworzysz plik na Dysku Google i zapraszasz drugą osobę. Potem wasze telefony synchronizują się same.
+Teile ein Kind mit den Personen, die sich darum kümmern. Alle sehen dieselben Einträge, andere Kinder bleiben für sie unsichtbar.	Udostępnij dziecko osobom, które się nim opiekują. Wszyscy widzą te same wpisy, inne dzieci pozostają dla nich niewidoczne.
+Trotzdem teilen	Mimo to udostępnij
+Vor 10 Min	10 min temu
+Was möchtest du sichern?	Co chcesz zapisać?
+kommt dazu	zostanie dodane
+wird ersetzt	zostanie zastąpione
+{0} erscheint bald auch bei: {1}	{0} pojawi się wkrótce także u: {1}
+{0} kommt auf dieses Handy.	{0} zostanie dodane na tym telefonie.
+{0} teilen	Udostępnij: {0}
+{0} wird jetzt mit geteilt.	{0} jest teraz też udostępniane.
+Eingeschlafen und Aufgewacht auf der Uhr antippen	Dotknij Zasnęło i Obudziło się na zegarku
+Alle Kinder oder nur eines, auch auf Google Drive möglich	Wszystkie dzieci lub tylko jedno, także na Dysku Google

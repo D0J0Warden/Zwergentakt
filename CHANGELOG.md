@@ -4,10 +4,13 @@ Alle Versionen von Zwergentakt, die neueste zuerst. Ab 2.0 installiert sich jede
 
 ## 3.15 (28.12.2026)
 
-- **Mehrere gemeinsame Profile**: Unter „Mehr“, „Kinder“, stehen jetzt alle Kinder mit ihrem gemeinsamen Profil und den Handys, die mitmachen. Jedes Kind kann eigene Personen haben, zum Beispiel in Patchwork-Familien. Wer bei einem Kind mitmacht, sieht die anderen nicht.
-- **Weiteres gemeinsames Profil öffnen**: Die App legt dafür ein neues Kind an. Vor dem Zusammenführen mit einem vorhandenen Kind fragt sie nach, und dieselbe Datei lässt sich nicht zweimal verbinden.
-- **Profilname**: Ein eigener Name wie „Bei Papa“ mit Farbe, nur auf diesem Handy. Kinder mit demselben Profilnamen bekommen denselben Einladungscode. Bekannte Codes probiert die App beim Öffnen selbst.
+- **Kinder teilen, einfacher**: Unter „Mehr“, „Kinder“, tippst du bei einem Kind auf „Teilen“ und lädst die Personen ein, die sich darum kümmern. Eine Einladung reicht für mehrere Kinder, auch für später hinzugefügte.
+- **Patchwork-Familien**: Verschiedene Kinder können mit verschiedenen Personen geteilt sein. Andere Kinder bleiben für sie unsichtbar. Ein kurzer Name wie „Bei Papa“ mit eigener Farbe hilft beim Unterscheiden, nur auf diesem Handy.
+- **Einladung annehmen**: Datei öffnen, Code scannen, fertig. Gibt es das Kind hier schon, fragt die App, ob sie die Einträge zusammenführen soll.
 - **Kinder oben**: Bei mehreren Kindern steht die Auswahl auf allen Seiten, die zu einem Kind gehören, auf „Heute“ auch mit „schläft seit“ oder „wach seit“. Steht ein Abgleich, zeigt das Kind ein Warnzeichen.
+- **Sicherungen für mehrere Kinder**: Beim Speichern wählst du alle Kinder oder nur eines, zum Beispiel zum Weitergeben. Beim Einlesen siehst du, wer ersetzt wird und wer dazukommt. Andere Kinder auf dem Handy bleiben jetzt erhalten.
+- **Smartwatch**: Auf Wunsch zeigt eine Mitteilung, ob dein Kind schläft oder wach ist, mit den Tasten „Eingeschlafen“, „Aufgewacht“ und „Vor 10 Min“. Uhren, die Mitteilungen mit Tasten vom Handy übernehmen, brauchen dafür keine eigene App.
+- Teilt ihr mehrere Kinder zusammen, brauchen alle Handys dafür mindestens Version 3.15. Ältere warten mit dem Abgleich bis zur Aktualisierung.
 
 ## 3.14 (27.12.2026)
 

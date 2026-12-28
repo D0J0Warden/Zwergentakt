@@ -12,14 +12,15 @@ import android.widget.RemoteViews;
 public class SleepWidget extends AppWidgetProvider {
     private static final String TOGGLE = "app.zwergentakt.TOGGLE", LOG = "app.zwergentakt.LOG.";
     /** Taste an der Anzeige des laufenden Schlafs, mit dem Kind als „child“. */
-    static final String WAKE = "app.zwergentakt.WAKE";
+    static final String WAKE = "app.zwergentakt.WAKE", SLEEP = "app.zwergentakt.SLEEP";
 
     /** Wechselt zwischen schläft und wach. Liefert eine kurze Meldung. */
     static String toggle(Context c) {
-        return toggle(c, new Store(c));
+        return toggle(c, new Store(c), 0);
     }
 
-    private static String toggle(Context c, Store s) {
+    /** ago = so viele Millisekunden früher eintragen. */
+    private static String toggle(Context c, Store s, long ago) {
         long now = System.currentTimeMillis();
         String message;
         if (s.asleep()) {
@@ -27,14 +28,16 @@ public class SleepWidget extends AppWidgetProvider {
             if (now - last.start > SleepMath.DAY) return T.t("Der Schlaf läuft seit über 24 Stunden. Bitte in der App ändern.");
             // Unter einer Minute war es ein versehentlicher Tipp.
             if (now - last.start < SleepMath.MIN) s.sleeps.remove(last);
-            else last.end = now;
+            else last.end = Math.max(now - ago, last.start + SleepMath.MIN);
             Sounds.woke();
-            message = T.t("Aufgewacht um {0}", Ui.clock(now));
+            message = T.t("Aufgewacht um {0}", Ui.clock(Math.max(now - ago, last.start)));
         } else {
-            String problem = s.check(null, now, 0);
+            SleepMath.Sleep last = s.last();
+            long from = last == null ? now - ago : Math.min(now, Math.max(now - ago, last.end + SleepMath.MIN));
+            String problem = s.check(null, from, 0);
             if (problem != null) return problem;
-            s.sleeps.add(Quick.sleep(now));
-            message = T.t("Eingeschlafen um {0}", Ui.clock(now));
+            s.sleeps.add(Quick.sleep(from));
+            message = T.t("Eingeschlafen um {0}", Ui.clock(from));
         }
         s.save();
         ReminderReceiver.schedule(c, s);
@@ -130,12 +133,12 @@ public class SleepWidget extends AppWidgetProvider {
         super.onReceive(c, i);
         String action = i.getAction();
         if (TOGGLE.equals(action)) toggle(c);
-        else if (WAKE.equals(action)) {
+        else if (WAKE.equals(action) || SLEEP.equals(action)) {
             int child = i.getIntExtra("child", 0);
             for (int id : Children.ids(c)) {
                 Store s = id == child ? new Store(c, id) : null;
                 // Inzwischen kann es schon anderswo eingetragen sein.
-                if (s != null && s.asleep()) toggle(c, s);
+                if (s != null && s.asleep() == WAKE.equals(action)) android.widget.Toast.makeText(c, toggle(c, s, i.getLongExtra("ago", 0)), android.widget.Toast.LENGTH_SHORT).show();
                 else if (s != null) SleepNote.update(c, s);
             }
         }

@@ -2496,3 +2496,56 @@ Kinder und Profile	Niños y perfiles
 Verwalten	Gestionar
 Gemeinsam nutzen	Compartir
 Wechseln, Profile verwalten, hinzufügen oder entfernen	Cambiar, gestionar perfiles, añadir o quitar
+1. Öffne Google Drive und suche „{0}“.\n2. Tippe auf Teilen, gib die Adresse der anderen Person ein und wähle „Mitbearbeiter“.\n3. Auf dem anderen Handy Zwergentakt installieren, dann Mehr, Kinder, Einladung annehmen. Die Datei liegt in Drive unter „Für mich freigegeben“.\n\nTeile die Datei nur mit einzelnen Personen und nicht über einen offenen Link.	1. Abre Google Drive y busca «{0}».\n2. Toca Compartir, escribe la dirección de la otra persona y elige «Editor».\n3. Instala Zwergentakt en el otro móvil y luego Más, Hijos, Aceptar invitación. En Drive, el archivo está en «Compartido conmigo».\n\nComparte el archivo solo con personas concretas y no con un enlace abierto.
+1. Öffne die Datei, die für dich freigegeben wurde. In Google Drive liegt sie unter „Für mich freigegeben“.\n2. Scanne den Einladungscode vom anderen Handy oder tippe ihn ein.\n\nDeine bisherigen Einträge bleiben erhalten.	1. Abre el archivo que han compartido contigo. En Google Drive está en «Compartido conmigo».\n2. Escanea el código de invitación del otro móvil o escríbelo.\n\nTus entradas actuales se conservan.
+Alle Kinder und Einstellungen	Todos los niños y los ajustes
+Alle anderen Kinder auf diesem Handy bleiben, wie sie sind.	Todos los demás niños de este móvil se quedan como están.
+Auf diesem Handy gibt es schon {0}. Bei demselben Kind werden die Einträge zusammengeführt. Das lässt sich nicht rückgängig machen.	En este móvil ya está {0}. Si es el mismo niño, las entradas se unen. No se puede deshacer.
+Auf einem anderen Handy läuft noch eine ältere Version. Es gleicht erst wieder ab, wenn Zwergentakt dort mindestens Version 3.15 hat. Einträge gehen dabei nicht verloren.	Otro móvil usa todavía una versión anterior. No volverá a sincronizar hasta que Zwergentakt tenga allí al menos la versión 3.15. No se pierde ninguna entrada.
+Bei geteilten Kindern gleichen sich die Einträge danach mit den anderen Handys ab.	En los niños compartidos, las entradas se sincronizan después con los otros móviles.
+Bei mehreren Kindern bekommt jedes seine eigene Mitteilung, solange ihr den Schlaf eintragt. Wischst du sie weg, kommt sie beim nächsten Eintrag oder beim Öffnen der App wieder.	Con varios niños, cada uno tiene su propia notificación mientras anotéis el sueño. Si la descartas, vuelve con la siguiente entrada o al abrir la aplicación.
+Das geht mit Uhren, die Mitteilungen vom Handy mit Tasten anzeigen, zum Beispiel mit Wear OS. Erlaube in der App deiner Uhr Mitteilungen von Zwergentakt. Auf der Uhr selbst musst du nichts installieren, das Handy muss aber verbunden sein.	Funciona con relojes que muestran las notificaciones del móvil con botones, por ejemplo con Wear OS. Permite las notificaciones de Zwergentakt en la aplicación de tu reloj. No hay que instalar nada en el reloj, pero el móvil debe estar conectado.
+Datei öffnen	Abrir archivo
+Dein Name	Tu nombre
+Den Einladungscode zeigt das andere Handy unter Mehr, Kinder, Einladen.	El otro móvil muestra el código de invitación en Más, Hijos, Invitar.
+Die Datei ist noch leer. Öffne die App zuerst auf dem anderen Handy und warte kurz.	El archivo aún está vacío. Abre primero la aplicación en el otro móvil y espera un momento.
+Die Einträge von {0} auf diesem Handy werden durch die Sicherung ersetzt.	Las entradas de {0} en este móvil se sustituirán por la copia de seguridad.
+Diese Datei wird schon benutzt.	Este archivo ya se está usando.
+Diese Sicherung ist nur für dich. Lege sie nicht in einen Ordner, den andere sehen.	Esta copia de seguridad es solo para ti. No la pongas en una carpeta que vean otros.
+Dieses gemeinsame Profil ist hier schon eingerichtet.	Este perfil compartido ya está configurado aquí.
+Du siehst vorher, was ersetzt wird und was dazukommt	Antes ves qué se sustituye y qué se añade
+Eine Mitteilung zeigt, ob dein Kind schläft oder wach ist. Auf der Uhr tippst du darin auf „Eingeschlafen“ oder „Aufgewacht“. „Vor 10 Min“ hilft, wenn du später daran denkst.	Una notificación muestra si tu hijo duerme o está despierto. En el reloj, toca en ella «Se durmió» o «Se despertó». «Hace 10 min» ayuda si te acuerdas más tarde.
+Einladen: {0}	Invitar: {0}
+Einladung annehmen	Aceptar invitación
+Einschalten	Activar
+Erst alle Handys aktualisieren	Actualizar primero todos los móviles
+Gemeinsam mit {0}	Junto con {0}
+Gleich mit teilen:	Compartir también:
+Hat jemand ein Kind mit dir geteilt? Dann nimm hier die Einladung an.	¿Alguien ha compartido un niño contigo? Acepta aquí la invitación.
+Hinzufügen, teilen, einladen oder eine Einladung annehmen	Añadir, compartir, invitar o aceptar una invitación
+Ist {0} dasselbe Kind?	¿{0} es el mismo niño?
+Ja, zusammenführen	Sí, unir
+Kind	Niño
+Kurzer Name für dieses Profil, nur auf diesem Handy	Nombre corto para este perfil, solo en este móvil
+Mit denselben Personen wie bei:	Con las mismas personas que en:
+Nein, anderes Kind	No, es otro niño
+Neu geteilt: {0}. Hinzufügen	Nuevo compartido: {0}. Añadir
+Noch niemand dabei. Tippe auf „Einladen“.	Todavía no hay nadie. Toca «Invitar».
+Nur {0}	Solo {0}
+Oder mit anderen Personen:	O con otras personas:
+Oder nur ein Kind, zum Beispiel zum Weitergeben:	O solo un niño, por ejemplo para pasarlo a otra persona:
+Ohne eigenes Passwort öffnet sie jeder eurer Einladungscodes.	Sin contraseña propia, la abre cualquiera de vuestros códigos de invitación.
+Smartwatch	Reloj inteligente
+So geht es: Du legst eine Datei in Google Drive an und lädst die andere Person ein. Danach gleichen sich eure Handys von selbst ab.	Así funciona: creas un archivo en Google Drive e invitas a la otra persona. Después, vuestros móviles se sincronizan solos.
+Teile ein Kind mit den Personen, die sich darum kümmern. Alle sehen dieselben Einträge, andere Kinder bleiben für sie unsichtbar.	Comparte un niño con las personas que lo cuidan. Todos ven las mismas entradas, los demás niños siguen siendo invisibles para ellos.
+Trotzdem teilen	Compartir de todos modos
+Vor 10 Min	Hace 10 min
+Was möchtest du sichern?	¿Qué quieres guardar?
+kommt dazu	se añade
+wird ersetzt	se sustituye
+{0} erscheint bald auch bei: {1}	{0} aparecerá pronto también para: {1}
+{0} kommt auf dieses Handy.	{0} se añadirá a este móvil.
+{0} teilen	Compartir: {0}
+{0} wird jetzt mit geteilt.	{0} ahora también se comparte.
+Eingeschlafen und Aufgewacht auf der Uhr antippen	Tocar Se durmió y Se despertó en el reloj
+Alle Kinder oder nur eines, auch auf Google Drive möglich	Todos los niños o solo uno, también en Google Drive

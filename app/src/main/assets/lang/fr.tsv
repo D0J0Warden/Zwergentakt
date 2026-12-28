@@ -2496,3 +2496,56 @@ Kinder und Profile	Enfants et profils
 Verwalten	Gérer
 Gemeinsam nutzen	Partager
 Wechseln, Profile verwalten, hinzufügen oder entfernen	Changer, gérer les profils, ajouter ou retirer
+1. Öffne Google Drive und suche „{0}“.\n2. Tippe auf Teilen, gib die Adresse der anderen Person ein und wähle „Mitbearbeiter“.\n3. Auf dem anderen Handy Zwergentakt installieren, dann Mehr, Kinder, Einladung annehmen. Die Datei liegt in Drive unter „Für mich freigegeben“.\n\nTeile die Datei nur mit einzelnen Personen und nicht über einen offenen Link.	1. Ouvre Google Drive et cherche « {0} ».\n2. Appuie sur Partager, saisis l’adresse de l’autre personne et choisis « Éditeur ».\n3. Installe Zwergentakt sur l’autre téléphone, puis Plus, Enfants, Accepter l’invitation. Dans Drive, le fichier se trouve sous « Partagés avec moi ».\n\nNe partage le fichier qu’avec des personnes précises et pas par un lien ouvert.
+1. Öffne die Datei, die für dich freigegeben wurde. In Google Drive liegt sie unter „Für mich freigegeben“.\n2. Scanne den Einladungscode vom anderen Handy oder tippe ihn ein.\n\nDeine bisherigen Einträge bleiben erhalten.	1. Ouvre le fichier qui t’a été partagé. Dans Google Drive, il se trouve sous « Partagés avec moi ».\n2. Scanne le code d’invitation de l’autre téléphone ou saisis-le.\n\nTes entrées actuelles sont conservées.
+Alle Kinder und Einstellungen	Tous les enfants et les réglages
+Alle anderen Kinder auf diesem Handy bleiben, wie sie sind.	Tous les autres enfants sur ce téléphone restent inchangés.
+Auf diesem Handy gibt es schon {0}. Bei demselben Kind werden die Einträge zusammengeführt. Das lässt sich nicht rückgängig machen.	{0} existe déjà sur ce téléphone. S’il s’agit du même enfant, les entrées seront fusionnées. C’est irréversible.
+Auf einem anderen Handy läuft noch eine ältere Version. Es gleicht erst wieder ab, wenn Zwergentakt dort mindestens Version 3.15 hat. Einträge gehen dabei nicht verloren.	Un autre téléphone utilise encore une version plus ancienne. Il ne se synchronisera à nouveau que lorsque Zwergentakt y aura au moins la version 3.15. Aucune entrée n’est perdue.
+Bei geteilten Kindern gleichen sich die Einträge danach mit den anderen Handys ab.	Pour les enfants partagés, les entrées se synchronisent ensuite avec les autres téléphones.
+Bei mehreren Kindern bekommt jedes seine eigene Mitteilung, solange ihr den Schlaf eintragt. Wischst du sie weg, kommt sie beim nächsten Eintrag oder beim Öffnen der App wieder.	Avec plusieurs enfants, chacun a sa propre notification tant que vous notez le sommeil. Si tu la balaies, elle revient à la prochaine entrée ou à l’ouverture de l’application.
+Das geht mit Uhren, die Mitteilungen vom Handy mit Tasten anzeigen, zum Beispiel mit Wear OS. Erlaube in der App deiner Uhr Mitteilungen von Zwergentakt. Auf der Uhr selbst musst du nichts installieren, das Handy muss aber verbunden sein.	Cela fonctionne avec les montres qui affichent les notifications du téléphone avec des boutons, par exemple sous Wear OS. Autorise les notifications de Zwergentakt dans l’application de ta montre. Rien à installer sur la montre, mais le téléphone doit être connecté.
+Datei öffnen	Ouvrir le fichier
+Dein Name	Ton nom
+Den Einladungscode zeigt das andere Handy unter Mehr, Kinder, Einladen.	L’autre téléphone affiche le code d’invitation sous Plus, Enfants, Inviter.
+Die Datei ist noch leer. Öffne die App zuerst auf dem anderen Handy und warte kurz.	Le fichier est encore vide. Ouvre d’abord l’application sur l’autre téléphone et attends un instant.
+Die Einträge von {0} auf diesem Handy werden durch die Sicherung ersetzt.	Les entrées de {0} sur ce téléphone seront remplacées par la sauvegarde.
+Diese Datei wird schon benutzt.	Ce fichier est déjà utilisé.
+Diese Sicherung ist nur für dich. Lege sie nicht in einen Ordner, den andere sehen.	Cette sauvegarde est seulement pour toi. Ne la place pas dans un dossier visible par d’autres.
+Dieses gemeinsame Profil ist hier schon eingerichtet.	Ce profil partagé est déjà configuré ici.
+Du siehst vorher, was ersetzt wird und was dazukommt	Tu vois avant ce qui est remplacé et ce qui est ajouté
+Eine Mitteilung zeigt, ob dein Kind schläft oder wach ist. Auf der Uhr tippst du darin auf „Eingeschlafen“ oder „Aufgewacht“. „Vor 10 Min“ hilft, wenn du später daran denkst.	Une notification indique si ton enfant dort ou est réveillé. Sur la montre, appuie dessus sur « Endormi » ou « Réveillé ». « Il y a 10 min » aide si tu y penses plus tard.
+Einladen: {0}	Inviter : {0}
+Einladung annehmen	Accepter l’invitation
+Einschalten	Activer
+Erst alle Handys aktualisieren	Mettre d’abord à jour tous les téléphones
+Gemeinsam mit {0}	Avec {0}
+Gleich mit teilen:	Partager en même temps :
+Hat jemand ein Kind mit dir geteilt? Dann nimm hier die Einladung an.	Quelqu’un a partagé un enfant avec toi ? Accepte ici l’invitation.
+Hinzufügen, teilen, einladen oder eine Einladung annehmen	Ajouter, partager, inviter ou accepter une invitation
+Ist {0} dasselbe Kind?	{0} est-il le même enfant ?
+Ja, zusammenführen	Oui, fusionner
+Kind	Enfant
+Kurzer Name für dieses Profil, nur auf diesem Handy	Nom court de ce profil, seulement sur ce téléphone
+Mit denselben Personen wie bei:	Avec les mêmes personnes que pour :
+Nein, anderes Kind	Non, un autre enfant
+Neu geteilt: {0}. Hinzufügen	Nouveau partage : {0}. Ajouter
+Noch niemand dabei. Tippe auf „Einladen“.	Personne pour l’instant. Appuie sur « Inviter ».
+Nur {0}	Seulement {0}
+Oder mit anderen Personen:	Ou avec d’autres personnes :
+Oder nur ein Kind, zum Beispiel zum Weitergeben:	Ou un seul enfant, par exemple pour le transmettre :
+Ohne eigenes Passwort öffnet sie jeder eurer Einladungscodes.	Sans mot de passe personnel, chacun de vos codes d’invitation l’ouvre.
+Smartwatch	Montre connectée
+So geht es: Du legst eine Datei in Google Drive an und lädst die andere Person ein. Danach gleichen sich eure Handys von selbst ab.	Comment ça marche : tu crées un fichier dans Google Drive et tu invites l’autre personne. Ensuite, vos téléphones se synchronisent tout seuls.
+Teile ein Kind mit den Personen, die sich darum kümmern. Alle sehen dieselben Einträge, andere Kinder bleiben für sie unsichtbar.	Partage un enfant avec les personnes qui s’en occupent. Tous voient les mêmes entrées, les autres enfants restent invisibles pour eux.
+Trotzdem teilen	Partager quand même
+Vor 10 Min	Il y a 10 min
+Was möchtest du sichern?	Que veux-tu sauvegarder ?
+kommt dazu	sera ajouté
+wird ersetzt	sera remplacé
+{0} erscheint bald auch bei: {1}	{0} apparaîtra bientôt aussi chez : {1}
+{0} kommt auf dieses Handy.	{0} sera ajouté à ce téléphone.
+{0} teilen	Partager {0}
+{0} wird jetzt mit geteilt.	{0} est maintenant aussi partagé.
+Eingeschlafen und Aufgewacht auf der Uhr antippen	Appuyer sur Endormi et Réveillé sur la montre
+Alle Kinder oder nur eines, auch auf Google Drive möglich	Tous les enfants ou un seul, aussi sur Google Drive

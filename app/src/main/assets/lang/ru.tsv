@@ -2496,3 +2496,56 @@ Kinder und Profile	Дети и профили
 Verwalten	Управлять
 Gemeinsam nutzen	Поделиться
 Wechseln, Profile verwalten, hinzufügen oder entfernen	Переключить, управлять профилями, добавить или убрать
+1. Öffne Google Drive und suche „{0}“.\n2. Tippe auf Teilen, gib die Adresse der anderen Person ein und wähle „Mitbearbeiter“.\n3. Auf dem anderen Handy Zwergentakt installieren, dann Mehr, Kinder, Einladung annehmen. Die Datei liegt in Drive unter „Für mich freigegeben“.\n\nTeile die Datei nur mit einzelnen Personen und nicht über einen offenen Link.	1. Открой Google Диск и найди «{0}».\n2. Нажми «Поделиться», введи адрес другого человека и выбери «Редактор».\n3. На другом телефоне установи Zwergentakt, затем «Ещё», «Дети», «Принять приглашение». Файл лежит на Диске в разделе «Доступные мне».\n\nДелись файлом только с отдельными людьми, а не по открытой ссылке.
+1. Öffne die Datei, die für dich freigegeben wurde. In Google Drive liegt sie unter „Für mich freigegeben“.\n2. Scanne den Einladungscode vom anderen Handy oder tippe ihn ein.\n\nDeine bisherigen Einträge bleiben erhalten.	1. Открой файл, которым с тобой поделились. На Google Диске он в разделе «Доступные мне».\n2. Отсканируй код приглашения с другого телефона или введи его.\n\nТвои прежние записи останутся.
+Alle Kinder und Einstellungen	Все дети и настройки
+Alle anderen Kinder auf diesem Handy bleiben, wie sie sind.	Все остальные дети на этом телефоне останутся без изменений.
+Auf diesem Handy gibt es schon {0}. Bei demselben Kind werden die Einträge zusammengeführt. Das lässt sich nicht rückgängig machen.	На этом телефоне уже есть {0}. Если это тот же ребёнок, записи будут объединены. Это нельзя отменить.
+Auf einem anderen Handy läuft noch eine ältere Version. Es gleicht erst wieder ab, wenn Zwergentakt dort mindestens Version 3.15 hat. Einträge gehen dabei nicht verloren.	На другом телефоне ещё старая версия. Он снова синхронизируется, когда у Zwergentakt там будет версия не ниже 3.15. Записи не потеряются.
+Bei geteilten Kindern gleichen sich die Einträge danach mit den anderen Handys ab.	У общих детей записи затем синхронизируются с другими телефонами.
+Bei mehreren Kindern bekommt jedes seine eigene Mitteilung, solange ihr den Schlaf eintragt. Wischst du sie weg, kommt sie beim nächsten Eintrag oder beim Öffnen der App wieder.	Если детей несколько, у каждого своё уведомление, пока вы записываете сон. Если его смахнуть, оно вернётся со следующей записью или при открытии приложения.
+Das geht mit Uhren, die Mitteilungen vom Handy mit Tasten anzeigen, zum Beispiel mit Wear OS. Erlaube in der App deiner Uhr Mitteilungen von Zwergentakt. Auf der Uhr selbst musst du nichts installieren, das Handy muss aber verbunden sein.	Это работает с часами, которые показывают уведомления телефона с кнопками, например с Wear OS. Разреши уведомления Zwergentakt в приложении часов. На часы ничего устанавливать не нужно, но телефон должен быть подключён.
+Datei öffnen	Открыть файл
+Dein Name	Твоё имя
+Den Einladungscode zeigt das andere Handy unter Mehr, Kinder, Einladen.	Другой телефон показывает код приглашения в разделе «Ещё», «Дети», «Пригласить».
+Die Datei ist noch leer. Öffne die App zuerst auf dem anderen Handy und warte kurz.	Файл ещё пуст. Сначала открой приложение на другом телефоне и немного подожди.
+Die Einträge von {0} auf diesem Handy werden durch die Sicherung ersetzt.	Записи на этом телефоне ({0}) будут заменены резервной копией.
+Diese Datei wird schon benutzt.	Этот файл уже используется.
+Diese Sicherung ist nur für dich. Lege sie nicht in einen Ordner, den andere sehen.	Эта резервная копия только для тебя. Не клади её в папку, которую видят другие.
+Dieses gemeinsame Profil ist hier schon eingerichtet.	Этот общий профиль здесь уже настроен.
+Du siehst vorher, was ersetzt wird und was dazukommt	Сначала видно, что будет заменено, а что добавлено
+Eine Mitteilung zeigt, ob dein Kind schläft oder wach ist. Auf der Uhr tippst du darin auf „Eingeschlafen“ oder „Aufgewacht“. „Vor 10 Min“ hilft, wenn du später daran denkst.	Уведомление показывает, спит ли ребёнок. На часах нажми в нём «Уснул» или «Проснулся». «10 мин назад» поможет, если вспомнишь позже.
+Einladen: {0}	Пригласить: {0}
+Einladung annehmen	Принять приглашение
+Einschalten	Включить
+Erst alle Handys aktualisieren	Сначала обнови все телефоны
+Gemeinsam mit {0}	Вместе: {0}
+Gleich mit teilen:	Поделиться также:
+Hat jemand ein Kind mit dir geteilt? Dann nimm hier die Einladung an.	С тобой поделились ребёнком? Прими приглашение здесь.
+Hinzufügen, teilen, einladen oder eine Einladung annehmen	Добавить, поделиться, пригласить или принять приглашение
+Ist {0} dasselbe Kind?	{0} — это тот же ребёнок?
+Ja, zusammenführen	Да, объединить
+Kind	Ребёнок
+Kurzer Name für dieses Profil, nur auf diesem Handy	Короткое название этого профиля, только на этом телефоне
+Mit denselben Personen wie bei:	С теми же людьми, что и:
+Nein, anderes Kind	Нет, другой ребёнок
+Neu geteilt: {0}. Hinzufügen	Новое: {0}. Добавить
+Noch niemand dabei. Tippe auf „Einladen“.	Пока никто не присоединился. Нажми «Пригласить».
+Nur {0}	Только {0}
+Oder mit anderen Personen:	Или с другими людьми:
+Oder nur ein Kind, zum Beispiel zum Weitergeben:	Или только один ребёнок, например чтобы передать:
+Ohne eigenes Passwort öffnet sie jeder eurer Einladungscodes.	Без своего пароля её откроет любой из ваших кодов приглашения.
+Smartwatch	Смарт-часы
+So geht es: Du legst eine Datei in Google Drive an und lädst die andere Person ein. Danach gleichen sich eure Handys von selbst ab.	Как это работает: ты создаёшь файл на Google Диске и приглашаешь другого человека. Дальше ваши телефоны синхронизируются сами.
+Teile ein Kind mit den Personen, die sich darum kümmern. Alle sehen dieselben Einträge, andere Kinder bleiben für sie unsichtbar.	Поделись ребёнком с людьми, которые о нём заботятся. Все видят одни и те же записи, остальные дети для них невидимы.
+Trotzdem teilen	Всё равно поделиться
+Vor 10 Min	10 мин назад
+Was möchtest du sichern?	Что ты хочешь сохранить?
+kommt dazu	будет добавлен
+wird ersetzt	будет заменён
+{0} erscheint bald auch bei: {1}	{0} скоро появится также у: {1}
+{0} kommt auf dieses Handy.	Будет добавлено на этот телефон: {0}.
+{0} teilen	Поделиться: {0}
+{0} wird jetzt mit geteilt.	Теперь общий доступ есть и к: {0}.
+Eingeschlafen und Aufgewacht auf der Uhr antippen	Нажимать Уснул и Проснулся на часах
+Alle Kinder oder nur eines, auch auf Google Drive möglich	Все дети или только один, также на Google Диск

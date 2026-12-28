@@ -85,13 +85,14 @@ final class Keys {
 
     /** Ohne Passwort öffnet jeder der verschiedenen Einladungscodes die Sicherung mit allen Kindern. */
     static boolean mixed(Context c) {
-        return !password(c) && new LinkedHashSet<>(codes(c)).size() > 1;
+        return !password(c) && codes(c).size() > 1;
     }
 
     private static List<String> codes(Context c) {
-        List<String> l = new ArrayList<>();
+        // Kinder in derselben Datei haben denselben Code.
+        Set<String> l = new LinkedHashSet<>();
         for (int id : Children.ids(c)) if (!Sync.code(c, id).isEmpty() && !Sync.locked(c, id)) l.add(Sync.code(c, id));
-        return l;
+        return new ArrayList<>(l);
     }
 
     /** Sicherungen öffnet dann der Einladungscode statt eines Passworts. */
@@ -100,19 +101,26 @@ final class Keys {
     }
 
     /** Ein Passwort geht vor. Ohne Passwort zählt der Einladungscode, ohne beides bleibt die Sicherung für jede App lesbar. */
-    private static List<Vault.Lock> locks(Context c) {
+    private static List<Vault.Lock> locks(Context c, List<String> codes) {
         List<Vault.Lock> l = new ArrayList<>();
         if (password(c)) {
             // Dieselbe Art Schloss wie bei der Einladung, damit auch Version 3.2 den Code annimmt. Steht vorn, weil es schneller geprüft ist.
             if (!recovery(c).isEmpty()) l.add(Vault.code(recovery(c)));
             l.add(lock(c));
-        } else for (String code : codes(c)) l.add(Vault.code(code));
+        } else for (String code : codes) l.add(Vault.code(code));
         if (l.isEmpty()) l.add(Vault.open());
         return l;
     }
 
     static String seal(Context c, String backup) {
-        return Vault.seal(Store.APP, backup, locks(c));
+        return Vault.seal(Store.APP, backup, locks(c, codes(c)));
+    }
+
+    /** Sicherung mit nur einem Kind: Codes anderer Kinder öffnen sie nicht. */
+    static String seal(Context c, String backup, int child) {
+        List<String> codes = new ArrayList<>();
+        if (!Sync.code(c, child).isEmpty() && !Sync.locked(c, child)) codes.add(Sync.code(c, child));
+        return Vault.seal(Store.APP, backup, locks(c, codes));
     }
 
     static String open(Context c, String text) throws org.json.JSONException, Vault.Locked {

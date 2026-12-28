@@ -2496,3 +2496,56 @@ Kinder und Profile	Çocuklar ve profiller
 Verwalten	Yönet
 Gemeinsam nutzen	Paylaş
 Wechseln, Profile verwalten, hinzufügen oder entfernen	Değiştir, profilleri yönet, ekle veya kaldır
+1. Öffne Google Drive und suche „{0}“.\n2. Tippe auf Teilen, gib die Adresse der anderen Person ein und wähle „Mitbearbeiter“.\n3. Auf dem anderen Handy Zwergentakt installieren, dann Mehr, Kinder, Einladung annehmen. Die Datei liegt in Drive unter „Für mich freigegeben“.\n\nTeile die Datei nur mit einzelnen Personen und nicht über einen offenen Link.	1. Google Drive’ı aç ve “{0}” dosyasını ara.\n2. Paylaş’a dokun, diğer kişinin adresini gir ve “Düzenleyici”yi seç.\n3. Diğer telefona Zwergentakt’ı yükle, sonra Daha fazla, Çocuklar, Daveti kabul et. Dosya Drive’da “Benimle paylaşılanlar” altındadır.\n\nDosyayı sadece belirli kişilerle paylaş, açık bağlantıyla değil.
+1. Öffne die Datei, die für dich freigegeben wurde. In Google Drive liegt sie unter „Für mich freigegeben“.\n2. Scanne den Einladungscode vom anderen Handy oder tippe ihn ein.\n\nDeine bisherigen Einträge bleiben erhalten.	1. Seninle paylaşılan dosyayı aç. Google Drive’da “Benimle paylaşılanlar” altındadır.\n2. Diğer telefondaki davet kodunu tara veya yaz.\n\nMevcut kayıtların korunur.
+Alle Kinder und Einstellungen	Tüm çocuklar ve ayarlar
+Alle anderen Kinder auf diesem Handy bleiben, wie sie sind.	Bu telefondaki diğer tüm çocuklar olduğu gibi kalır.
+Auf diesem Handy gibt es schon {0}. Bei demselben Kind werden die Einträge zusammengeführt. Das lässt sich nicht rückgängig machen.	Bu telefonda zaten {0} var. Aynı çocuksa kayıtlar birleştirilir. Bu geri alınamaz.
+Auf einem anderen Handy läuft noch eine ältere Version. Es gleicht erst wieder ab, wenn Zwergentakt dort mindestens Version 3.15 hat. Einträge gehen dabei nicht verloren.	Başka bir telefonda hâlâ eski bir sürüm var. Oradaki Zwergentakt en az 3.15 sürümüne gelince yeniden eşitlenir. Hiçbir kayıt kaybolmaz.
+Bei geteilten Kindern gleichen sich die Einträge danach mit den anderen Handys ab.	Paylaşılan çocuklarda kayıtlar daha sonra diğer telefonlarla eşitlenir.
+Bei mehreren Kindern bekommt jedes seine eigene Mitteilung, solange ihr den Schlaf eintragt. Wischst du sie weg, kommt sie beim nächsten Eintrag oder beim Öffnen der App wieder.	Birden fazla çocukta, uykuyu kaydettiğiniz sürece her birinin kendi bildirimi olur. Kaydırıp kapatırsan bir sonraki kayıtta veya uygulamayı açınca geri gelir.
+Das geht mit Uhren, die Mitteilungen vom Handy mit Tasten anzeigen, zum Beispiel mit Wear OS. Erlaube in der App deiner Uhr Mitteilungen von Zwergentakt. Auf der Uhr selbst musst du nichts installieren, das Handy muss aber verbunden sein.	Bu, telefon bildirimlerini düğmelerle gösteren saatlerle çalışır, örneğin Wear OS ile. Saatinin uygulamasında Zwergentakt bildirimlerine izin ver. Saate bir şey yüklemen gerekmez, ama telefon bağlı olmalı.
+Datei öffnen	Dosyayı aç
+Dein Name	Adın
+Den Einladungscode zeigt das andere Handy unter Mehr, Kinder, Einladen.	Diğer telefon davet kodunu Daha fazla, Çocuklar, Davet et altında gösterir.
+Die Datei ist noch leer. Öffne die App zuerst auf dem anderen Handy und warte kurz.	Dosya henüz boş. Önce diğer telefonda uygulamayı aç ve biraz bekle.
+Die Einträge von {0} auf diesem Handy werden durch die Sicherung ersetzt.	Bu telefondaki kayıtlar ({0}) yedekle değiştirilir.
+Diese Datei wird schon benutzt.	Bu dosya zaten kullanılıyor.
+Diese Sicherung ist nur für dich. Lege sie nicht in einen Ordner, den andere sehen.	Bu yedek yalnızca senin için. Onu başkalarının gördüğü bir klasöre koyma.
+Dieses gemeinsame Profil ist hier schon eingerichtet.	Bu ortak profil burada zaten kurulu.
+Du siehst vorher, was ersetzt wird und was dazukommt	Neyin değişeceğini ve neyin ekleneceğini önceden görürsün
+Eine Mitteilung zeigt, ob dein Kind schläft oder wach ist. Auf der Uhr tippst du darin auf „Eingeschlafen“ oder „Aufgewacht“. „Vor 10 Min“ hilft, wenn du später daran denkst.	Bir bildirim çocuğunun uyuduğunu mu yoksa uyanık mı olduğunu gösterir. Saatte bildirimde “Uyudu” veya “Uyandı” düğmesine dokun. Sonradan aklına gelirse “10 dk önce” yardımcı olur.
+Einladen: {0}	Davet et: {0}
+Einladung annehmen	Daveti kabul et
+Einschalten	Aç
+Erst alle Handys aktualisieren	Önce tüm telefonları güncelle
+Gemeinsam mit {0}	Birlikte: {0}
+Gleich mit teilen:	Aynı anda paylaş:
+Hat jemand ein Kind mit dir geteilt? Dann nimm hier die Einladung an.	Biri seninle bir çocuk mu paylaştı? Daveti buradan kabul et.
+Hinzufügen, teilen, einladen oder eine Einladung annehmen	Ekle, paylaş, davet et veya bir daveti kabul et
+Ist {0} dasselbe Kind?	{0} aynı çocuk mu?
+Ja, zusammenführen	Evet, birleştir
+Kind	Çocuk
+Kurzer Name für dieses Profil, nur auf diesem Handy	Bu profil için kısa ad, yalnızca bu telefonda
+Mit denselben Personen wie bei:	Şununla aynı kişilerle:
+Nein, anderes Kind	Hayır, başka bir çocuk
+Neu geteilt: {0}. Hinzufügen	Yeni paylaşıldı: {0}. Ekle
+Noch niemand dabei. Tippe auf „Einladen“.	Henüz kimse katılmadı. “Davet et” düğmesine dokun.
+Nur {0}	Yalnızca {0}
+Oder mit anderen Personen:	Veya başka kişilerle:
+Oder nur ein Kind, zum Beispiel zum Weitergeben:	Veya tek bir çocuk, örneğin başkasına vermek için:
+Ohne eigenes Passwort öffnet sie jeder eurer Einladungscodes.	Kendi parolan yoksa davet kodlarınızın her biri onu açar.
+Smartwatch	Akıllı saat
+So geht es: Du legst eine Datei in Google Drive an und lädst die andere Person ein. Danach gleichen sich eure Handys von selbst ab.	Şöyle olur: Google Drive’da bir dosya oluşturur ve diğer kişiyi davet edersin. Ardından telefonlarınız kendiliğinden eşitlenir.
+Teile ein Kind mit den Personen, die sich darum kümmern. Alle sehen dieselben Einträge, andere Kinder bleiben für sie unsichtbar.	Bir çocuğu ona bakan kişilerle paylaş. Herkes aynı kayıtları görür, diğer çocuklar onlara görünmez.
+Trotzdem teilen	Yine de paylaş
+Vor 10 Min	10 dk önce
+Was möchtest du sichern?	Neyi yedeklemek istiyorsun?
+kommt dazu	eklenecek
+wird ersetzt	değiştirilecek
+{0} erscheint bald auch bei: {1}	{0} yakında şurada da görünecek: {1}
+{0} kommt auf dieses Handy.	{0} bu telefona eklenir.
+{0} teilen	Paylaş: {0}
+{0} wird jetzt mit geteilt.	{0} artık da paylaşılıyor.
+Eingeschlafen und Aufgewacht auf der Uhr antippen	Saatte Uyudu ve Uyandı düğmelerine dokun
+Alle Kinder oder nur eines, auch auf Google Drive möglich	Tüm çocuklar veya yalnızca biri, Google Drive’a da

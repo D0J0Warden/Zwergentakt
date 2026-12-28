@@ -2496,3 +2496,56 @@ Kinder und Profile	Children and profiles
 Verwalten	Manage
 Gemeinsam nutzen	Share
 Wechseln, Profile verwalten, hinzufügen oder entfernen	Switch, manage profiles, add or remove
+1. Öffne Google Drive und suche „{0}“.\n2. Tippe auf Teilen, gib die Adresse der anderen Person ein und wähle „Mitbearbeiter“.\n3. Auf dem anderen Handy Zwergentakt installieren, dann Mehr, Kinder, Einladung annehmen. Die Datei liegt in Drive unter „Für mich freigegeben“.\n\nTeile die Datei nur mit einzelnen Personen und nicht über einen offenen Link.	1. Open Google Drive and search for “{0}”.\n2. Tap Share, enter the other person’s address and choose “Editor”.\n3. Install Zwergentakt on the other phone, then More, Children, Accept invitation. In Drive the file is under “Shared with me”.\n\nShare the file only with individual people and not through an open link.
+1. Öffne die Datei, die für dich freigegeben wurde. In Google Drive liegt sie unter „Für mich freigegeben“.\n2. Scanne den Einladungscode vom anderen Handy oder tippe ihn ein.\n\nDeine bisherigen Einträge bleiben erhalten.	1. Open the file that was shared with you. In Google Drive it is under “Shared with me”.\n2. Scan the invitation code from the other phone or type it in.\n\nYour existing entries are kept.
+Alle Kinder und Einstellungen	All children and settings
+Alle anderen Kinder auf diesem Handy bleiben, wie sie sind.	All other children on this phone stay as they are.
+Auf diesem Handy gibt es schon {0}. Bei demselben Kind werden die Einträge zusammengeführt. Das lässt sich nicht rückgängig machen.	This phone already has {0}. If it is the same child, the entries are merged. This cannot be undone.
+Auf einem anderen Handy läuft noch eine ältere Version. Es gleicht erst wieder ab, wenn Zwergentakt dort mindestens Version 3.15 hat. Einträge gehen dabei nicht verloren.	Another phone still runs an older version. It will only sync again once Zwergentakt there has at least version 3.15. No entries are lost.
+Bei geteilten Kindern gleichen sich die Einträge danach mit den anderen Handys ab.	For shared children, the entries then sync with the other phones.
+Bei mehreren Kindern bekommt jedes seine eigene Mitteilung, solange ihr den Schlaf eintragt. Wischst du sie weg, kommt sie beim nächsten Eintrag oder beim Öffnen der App wieder.	With several children, each gets its own notification as long as you log sleep. If you swipe it away, it returns with the next entry or when you open the app.
+Das geht mit Uhren, die Mitteilungen vom Handy mit Tasten anzeigen, zum Beispiel mit Wear OS. Erlaube in der App deiner Uhr Mitteilungen von Zwergentakt. Auf der Uhr selbst musst du nichts installieren, das Handy muss aber verbunden sein.	This works with watches that show phone notifications with buttons, for example with Wear OS. Allow notifications from Zwergentakt in your watch’s app. You do not need to install anything on the watch, but the phone must be connected.
+Datei öffnen	Open file
+Dein Name	Your name
+Den Einladungscode zeigt das andere Handy unter Mehr, Kinder, Einladen.	The other phone shows the invitation code under More, Children, Invite.
+Die Datei ist noch leer. Öffne die App zuerst auf dem anderen Handy und warte kurz.	The file is still empty. First open the app on the other phone and wait a moment.
+Die Einträge von {0} auf diesem Handy werden durch die Sicherung ersetzt.	The entries of {0} on this phone will be replaced by the backup.
+Diese Datei wird schon benutzt.	This file is already in use.
+Diese Sicherung ist nur für dich. Lege sie nicht in einen Ordner, den andere sehen.	This backup is only for you. Do not put it in a folder that others can see.
+Dieses gemeinsame Profil ist hier schon eingerichtet.	This shared profile is already set up here.
+Du siehst vorher, was ersetzt wird und was dazukommt	You see beforehand what is replaced and what is added
+Eine Mitteilung zeigt, ob dein Kind schläft oder wach ist. Auf der Uhr tippst du darin auf „Eingeschlafen“ oder „Aufgewacht“. „Vor 10 Min“ hilft, wenn du später daran denkst.	A notification shows whether your child is asleep or awake. On the watch, tap “Fell asleep” or “Woke up” in it. “10 min ago” helps when you remember later.
+Einladen: {0}	Invite: {0}
+Einladung annehmen	Accept invitation
+Einschalten	Turn on
+Erst alle Handys aktualisieren	Update all phones first
+Gemeinsam mit {0}	Together with {0}
+Gleich mit teilen:	Share at the same time:
+Hat jemand ein Kind mit dir geteilt? Dann nimm hier die Einladung an.	Has someone shared a child with you? Then accept the invitation here.
+Hinzufügen, teilen, einladen oder eine Einladung annehmen	Add, share, invite or accept an invitation
+Ist {0} dasselbe Kind?	Is {0} the same child?
+Ja, zusammenführen	Yes, merge
+Kind	Child
+Kurzer Name für dieses Profil, nur auf diesem Handy	Short name for this profile, on this phone only
+Mit denselben Personen wie bei:	With the same people as for:
+Nein, anderes Kind	No, another child
+Neu geteilt: {0}. Hinzufügen	Newly shared: {0}. Add
+Noch niemand dabei. Tippe auf „Einladen“.	Nobody has joined yet. Tap “Invite”.
+Nur {0}	Only {0}
+Oder mit anderen Personen:	Or with other people:
+Oder nur ein Kind, zum Beispiel zum Weitergeben:	Or just one child, for example to pass on:
+Ohne eigenes Passwort öffnet sie jeder eurer Einladungscodes.	Without your own password, any of your invitation codes opens it.
+Smartwatch	Smartwatch
+So geht es: Du legst eine Datei in Google Drive an und lädst die andere Person ein. Danach gleichen sich eure Handys von selbst ab.	How it works: You create a file in Google Drive and invite the other person. After that, your phones sync by themselves.
+Teile ein Kind mit den Personen, die sich darum kümmern. Alle sehen dieselben Einträge, andere Kinder bleiben für sie unsichtbar.	Share a child with the people who look after them. Everyone sees the same entries, other children stay invisible to them.
+Trotzdem teilen	Share anyway
+Vor 10 Min	10 min ago
+Was möchtest du sichern?	What would you like to back up?
+kommt dazu	will be added
+wird ersetzt	will be replaced
+{0} erscheint bald auch bei: {1}	{0} will soon also appear for: {1}
+{0} kommt auf dieses Handy.	{0} will be added to this phone.
+{0} teilen	Share {0}
+{0} wird jetzt mit geteilt.	{0} is now shared too.
+Eingeschlafen und Aufgewacht auf der Uhr antippen	Tap Fell asleep and Woke up on your watch
+Alle Kinder oder nur eines, auch auf Google Drive möglich	All children or just one, also possible on Google Drive

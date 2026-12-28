@@ -2496,3 +2496,56 @@ Kinder und Profile	الأطفال والملفات
 Verwalten	إدارة
 Gemeinsam nutzen	مشاركة
 Wechseln, Profile verwalten, hinzufügen oder entfernen	تبديل أو إدارة الملفات أو إضافة أو إزالة
+1. Öffne Google Drive und suche „{0}“.\n2. Tippe auf Teilen, gib die Adresse der anderen Person ein und wähle „Mitbearbeiter“.\n3. Auf dem anderen Handy Zwergentakt installieren, dann Mehr, Kinder, Einladung annehmen. Die Datei liegt in Drive unter „Für mich freigegeben“.\n\nTeile die Datei nur mit einzelnen Personen und nicht über einen offenen Link.	1. افتح Google Drive وابحث عن «{0}».\n2. اضغط على «مشاركة»، وأدخل عنوان الشخص الآخر واختر «محرِّر».\n3. ثبّت Zwergentakt على الهاتف الآخر، ثم «المزيد»، «الأطفال»، «قبول الدعوة». يوجد الملف في Drive ضمن «تمت مشاركته معي».\n\nشارك الملف مع أشخاص محددين فقط وليس عبر رابط مفتوح.
+1. Öffne die Datei, die für dich freigegeben wurde. In Google Drive liegt sie unter „Für mich freigegeben“.\n2. Scanne den Einladungscode vom anderen Handy oder tippe ihn ein.\n\nDeine bisherigen Einträge bleiben erhalten.	1. افتح الملف الذي تمت مشاركته معك. يوجد في Google Drive ضمن «تمت مشاركته معي».\n2. امسح رمز الدعوة من الهاتف الآخر أو اكتبه.\n\nتبقى إدخالاتك الحالية محفوظة.
+Alle Kinder und Einstellungen	جميع الأطفال والإعدادات
+Alle anderen Kinder auf diesem Handy bleiben, wie sie sind.	يبقى جميع الأطفال الآخرين على هذا الهاتف كما هم.
+Auf diesem Handy gibt es schon {0}. Bei demselben Kind werden die Einträge zusammengeführt. Das lässt sich nicht rückgängig machen.	يوجد {0} بالفعل على هذا الهاتف. إذا كان الطفل نفسه فستُدمج الإدخالات. لا يمكن التراجع عن ذلك.
+Auf einem anderen Handy läuft noch eine ältere Version. Es gleicht erst wieder ab, wenn Zwergentakt dort mindestens Version 3.15 hat. Einträge gehen dabei nicht verloren.	لا يزال هاتف آخر يعمل بإصدار أقدم. لن تتم مزامنته مجددًا إلا عندما يصبح إصدار Zwergentakt هناك 3.15 على الأقل. لن تضيع أي إدخالات.
+Bei geteilten Kindern gleichen sich die Einträge danach mit den anderen Handys ab.	بالنسبة إلى الأطفال المشتركين، تتم بعد ذلك مزامنة الإدخالات مع الهواتف الأخرى.
+Bei mehreren Kindern bekommt jedes seine eigene Mitteilung, solange ihr den Schlaf eintragt. Wischst du sie weg, kommt sie beim nächsten Eintrag oder beim Öffnen der App wieder.	مع عدة أطفال يحصل كل طفل على إشعار خاص به ما دمتم تسجلون النوم. إذا أزلته فسيعود مع الإدخال التالي أو عند فتح التطبيق.
+Das geht mit Uhren, die Mitteilungen vom Handy mit Tasten anzeigen, zum Beispiel mit Wear OS. Erlaube in der App deiner Uhr Mitteilungen von Zwergentakt. Auf der Uhr selbst musst du nichts installieren, das Handy muss aber verbunden sein.	يعمل ذلك مع الساعات التي تعرض إشعارات الهاتف مع أزرار، مثل Wear OS. اسمح بإشعارات Zwergentakt في تطبيق ساعتك. لا حاجة إلى تثبيت أي شيء على الساعة، لكن يجب أن يكون الهاتف متصلًا.
+Datei öffnen	فتح الملف
+Dein Name	اسمك
+Den Einladungscode zeigt das andere Handy unter Mehr, Kinder, Einladen.	يعرض الهاتف الآخر رمز الدعوة ضمن «المزيد»، «الأطفال»، «دعوة».
+Die Datei ist noch leer. Öffne die App zuerst auf dem anderen Handy und warte kurz.	الملف لا يزال فارغًا. افتح التطبيق أولًا على الهاتف الآخر وانتظر قليلًا.
+Die Einträge von {0} auf diesem Handy werden durch die Sicherung ersetzt.	ستُستبدل إدخالات {0} على هذا الهاتف بالنسخة الاحتياطية.
+Diese Datei wird schon benutzt.	هذا الملف مستخدم بالفعل.
+Diese Sicherung ist nur für dich. Lege sie nicht in einen Ordner, den andere sehen.	هذه النسخة الاحتياطية لك وحدك. لا تضعها في مجلد يراه الآخرون.
+Dieses gemeinsame Profil ist hier schon eingerichtet.	هذا الملف المشترك معدّ هنا بالفعل.
+Du siehst vorher, was ersetzt wird und was dazukommt	ترى مسبقًا ما سيُستبدل وما سيُضاف
+Eine Mitteilung zeigt, ob dein Kind schläft oder wach ist. Auf der Uhr tippst du darin auf „Eingeschlafen“ oder „Aufgewacht“. „Vor 10 Min“ hilft, wenn du später daran denkst.	يعرض إشعار ما إذا كان طفلك نائمًا أم مستيقظًا. على الساعة اضغط فيه على «نام» أو «استيقظ». يفيد «قبل 10 دقائق» إذا تذكرت لاحقًا.
+Einladen: {0}	دعوة: {0}
+Einladung annehmen	قبول الدعوة
+Einschalten	تشغيل
+Erst alle Handys aktualisieren	حدّث جميع الهواتف أولًا
+Gemeinsam mit {0}	بالاشتراك مع {0}
+Gleich mit teilen:	مشاركة في الوقت نفسه:
+Hat jemand ein Kind mit dir geteilt? Dann nimm hier die Einladung an.	هل شارك أحد طفلًا معك؟ اقبل الدعوة هنا.
+Hinzufügen, teilen, einladen oder eine Einladung annehmen	إضافة أو مشاركة أو دعوة أو قبول دعوة
+Ist {0} dasselbe Kind?	هل {0} هو الطفل نفسه؟
+Ja, zusammenführen	نعم، دمج
+Kind	طفل
+Kurzer Name für dieses Profil, nur auf diesem Handy	اسم قصير لهذا الملف، على هذا الهاتف فقط
+Mit denselben Personen wie bei:	مع الأشخاص أنفسهم كما في:
+Nein, anderes Kind	لا، طفل آخر
+Neu geteilt: {0}. Hinzufügen	مشاركة جديدة: {0}. إضافة
+Noch niemand dabei. Tippe auf „Einladen“.	لم ينضم أحد بعد. اضغط على «دعوة».
+Nur {0}	{0} فقط
+Oder mit anderen Personen:	أو مع أشخاص آخرين:
+Oder nur ein Kind, zum Beispiel zum Weitergeben:	أو طفل واحد فقط، مثلًا لإعطائه لشخص آخر:
+Ohne eigenes Passwort öffnet sie jeder eurer Einladungscodes.	من دون كلمة مرور خاصة يفتحها أي من رموز الدعوة لديكم.
+Smartwatch	الساعة الذكية
+So geht es: Du legst eine Datei in Google Drive an und lädst die andere Person ein. Danach gleichen sich eure Handys von selbst ab.	هكذا يعمل: تنشئ ملفًا في Google Drive وتدعو الشخص الآخر. بعد ذلك تتزامن هواتفكم من تلقاء نفسها.
+Teile ein Kind mit den Personen, die sich darum kümmern. Alle sehen dieselben Einträge, andere Kinder bleiben für sie unsichtbar.	شارك طفلًا مع الأشخاص الذين يعتنون به. يرى الجميع الإدخالات نفسها، ويبقى الأطفال الآخرون غير مرئيين لهم.
+Trotzdem teilen	المشاركة رغم ذلك
+Vor 10 Min	قبل 10 دقائق
+Was möchtest du sichern?	ماذا تريد أن تحفظ؟
+kommt dazu	سيُضاف
+wird ersetzt	سيُستبدل
+{0} erscheint bald auch bei: {1}	سيظهر {0} قريبًا أيضًا لدى: {1}
+{0} kommt auf dieses Handy.	سيُضاف {0} إلى هذا الهاتف.
+{0} teilen	مشاركة {0}
+{0} wird jetzt mit geteilt.	تتم الآن مشاركة {0} أيضًا.
+Eingeschlafen und Aufgewacht auf der Uhr antippen	الضغط على نام واستيقظ على الساعة
+Alle Kinder oder nur eines, auch auf Google Drive möglich	جميع الأطفال أو طفل واحد فقط، أيضًا على Google Drive

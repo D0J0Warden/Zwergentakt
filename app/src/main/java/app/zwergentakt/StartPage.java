@@ -266,7 +266,7 @@ final class StartPage {
         button(page, T.t("Nein, ohne Guide starten"), false, this::end);
         page.addView(new View(a), new LinearLayout.LayoutParams(1, Ui.dp(a, 18)));
         button(page, T.t("Ich habe eine Sicherung"), false, a::openBackup);
-        button(page, T.t("Der andere Elternteil nutzt die App schon"), false, a::family);
+        button(page, T.t("Der andere Elternteil nutzt die App schon"), false, a.families::invited);
         button(page, "🌐  " + T.t("Sprache"), false, () -> new SettingsPage(a).language());
     }
 

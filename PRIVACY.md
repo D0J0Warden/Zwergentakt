@@ -1,6 +1,6 @@
 # Datenschutzerklärung für die App Zwergentakt
 
-Stand: 27. Dezember 2026
+Stand: 28. Dezember 2026
 
 Diese Datenschutzerklärung gilt für die Android-App **Zwergentakt** (`app.zwergentakt`). Anbieter ist der Entwickler der App, [D0J0Warden auf GitHub](https://github.com/D0J0Warden/Zwergentakt).
 
@@ -28,6 +28,7 @@ Daraus berechnet die App auf dem Handy zum Beispiel Schlafzeiten, Erinnerungen u
 Ohne dein Zutun überträgt die App keine Einträge. Diese Verbindungen gibt es:
 
 - **Gemeinsames Profil** (freiwillig): Die App liest und schreibt eine Datei an dem Ort, den du auswählst, zum Beispiel Google Drive. Empfänger sind der Anbieter dieses Orts und die Personen, denen du die Datei freigibst. Für den Ort gelten die Bedingungen des Anbieters. In der Datei stehen auch Name, App-Version, letzter Abgleich und Tag der letzten Sicherung jedes Handys.
+- **Smartwatch** (freiwillig): Schaltest du die Mitteilung dafür ein, steht darin der Name des Kindes und seit wann es schläft oder wach ist. Zeigt deine Uhr Mitteilungen vom Handy an, überträgt sie die App des Uhrenherstellers. Dafür gelten dessen Bedingungen.
 - **Sicherungen, Berichte, Tabellen und Karten** gehen nur dorthin, wo du sie speicherst, oder an die, denen du sie schickst.
 - **YouTube** (freiwillig): Die App nutzt die YouTube API Services von Google. Beim Suchen des Titels, beim Abspielen und beim Verknüpfen verbindet sich das Handy mit Google. Es gelten die [Datenschutzerklärung von Google](https://policies.google.com/privacy) und die [Nutzungsbedingungen von YouTube](https://www.youtube.com/t/terms). Verknüpfst du ein Konto, liest die App nur deine Playlists. Der Zugriffsschlüssel dafür bleibt auf dem Handy. Den Zugriff beendest du in der App oder unter https://myaccount.google.com/permissions.
 - **Spotify und Amazon Music** (freiwillig): Die App öffnet nur gespeicherte Links in der jeweiligen App. Beim Hinzufügen eines Spotify-Links fragt sie bei Spotify einmal den Titel ab. Es gelten die Datenschutzerklärungen von [Spotify](https://www.spotify.com/legal/privacy-policy/) und [Amazon](https://www.amazon.de/privacy).

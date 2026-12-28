@@ -23,7 +23,7 @@ final class Look {
         put(CORAL, "Flasche", "🍼", "Trinken", "🍼", "Stillen", "🤱", "Essen", "🥣", "Beikost-Liste", "🥕", "Baby weint", "🤗", "Weinen", "🤗", "Familie", "👨‍👩‍👧", "Album", "📷",
                 "Familie und Betreuung", "👨‍👩‍👧", "Hilfe und Tipps", "💡", "Stimmung", "😊", "Beikost", "🥣", "Krankheit", "🤒", "Temperatur", "🌡️");
         put(SKY, "Windel", "🧷", "Windel nass", "💧", "Windel voll", "💩", "Sicherung speichern", "💾", "Sicherung einlesen", "📂", "Automatische Sicherung", "🔄", "Daten und Sicherung", "💾",
-                "Fotos und Sprachnotizen speichern", "🖼️", "Als Tabelle exportieren (CSV)", "📊", "Kachel in den Schnelleinstellungen", "📱", "Widget auf den Startbildschirm", "📱", "App-Symbol auf den Startbildschirm", "📱",
+                "Fotos und Sprachnotizen speichern", "🖼️", "Als Tabelle exportieren (CSV)", "📊", "Kachel in den Schnelleinstellungen", "📱", "Smartwatch", "⌚", "Widget auf den Startbildschirm", "📱", "App-Symbol auf den Startbildschirm", "📱",
                 "Gemeinsames Profil", "🔗", "Passwort für Sicherungen", "🔑", "Wiederherstellungscode", "🛟", "Elternsperre", "🔒", "Arbeitsmodus", "💼", "Scannen", "🔍");
         put(MINT, "Termine und U-Untersuchungen", Edition.medical ? "🩺" : "📅", "Impfkalender", "💉", "Impfausweis", "📒", "Zahnkalender", "🦷", "Wachstumskurven", "📏", "Bericht für die Kinderarztpraxis", "📋", "Vorrat und Inventar", "🧺", "Einstellungen", "⚙️", "Menüs anpassen", "🎛️", "Medikament", "💊", "Größe", "📏", "Gewicht", "📏", "Kopfumfang", "📏", "Zahn", "🦷", "Meilenstein", "🎉",
                 "App und Einstellungen", "⚙️", "Quellen", "📚", "Tipps", "💡", "Für Oma und Opa", "👵", "Zeit für mich", "🛋️", "Tipp des Tages", "💡", "Mehr eintragen", "✏️", "Notiz", "🎙️", "Hinweise", "🔔", "Ablauf", "🕒");

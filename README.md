@@ -58,7 +58,8 @@ Die Bilder zeigen erfundene Einträge und die vollständige Fassung von GitHub. 
 - **Infos zu Krankheit und Unfall** (`Where`, `WherePage`): reine Informationssammlung zum Nachlesen, für alle gleich. Die Seite nutzt weder Alter noch Einträge und bewertet nichts. Eigene Zusammenfassung von kindergesundheit-info.de, gesund.bund.de und gesundheitsinformation.de, bei Verbrennungen zusätzlich gesundheit.gv.at.
 - **Album und Fotobuch** (`AlbumPage`, `AlbumBook`, `Album`, `PdfBook`): Fotos mit Ereignis, Geschichte und Aufnahmetag, mehrere auf einmal. Das Fotobuch entsteht auf dem Handy als PDF in A4, quadratisch oder als Heft zum Falten auf A4. `PdfBook` schreibt die Datei selbst, weil `PdfDocument` Fotos unkomprimiert ablegt.
 - **Hobbys** (`Hobby`, `HobbyPage`): Monatskalender, Termine mit Wiederholung und Erinnerung, je Hobby eine Packliste. Die Haken gelten bis zum nächsten Termin, was noch fehlt, steht auf „Heute“ und in der Erinnerung. Ein Termin gehört zum Hobby, wenn er genauso heißt.
-- **Mehrere gemeinsame Profile** (`FamiliesPage`, `KidsBar`): jedes Kind hat seine eigene gemeinsame Datei mit eigenen Personen, einen freiwilligen Profilnamen mit Farbe und steht zum Wechseln oben auf den Seiten.
+- **Kinder teilen** (`FamiliesPage`, `Circle`, `Sync`): Kinder mit denselben Personen liegen zusammen in einer gemeinsamen Datei, eine Einladung reicht für alle. Andere Kinder können mit anderen Personen geteilt sein, zum Beispiel in Patchwork-Familien. Mit einem Kind sieht die Datei aus wie bis Version 3.14, ab dem zweiten brauchen alle Handys Version 3.15. Alle Kinder stehen zum Wechseln oben auf den Seiten (`KidsBar`).
+- **Smartwatch** (`WatchForm`, `SleepNote`): auf Wunsch eine Mitteilung je Kind mit „Eingeschlafen“, „Aufgewacht“ und „Vor 10 Min“. Uhren, die Mitteilungen mit Tasten übernehmen, brauchen keine eigene App. Ohne Google-Bausteine.
 - **Eigene Kacheln** (`Tile`, `TilePage`): selbst benannte Knöpfe mit Bild und Text, die einen Eintrag ins Tagebuch schreiben. Gespeichert als Notiz, damit ältere Versionen sie lesen.
 - **To-do-Liste** (früher tägliche Häkchen, `Life.rhythm`): täglich, an Wochentagen, 1- bis 6-mal pro Woche oder einmalig, je To-do bis zu fünf Uhrzeiten für die Erinnerung. Mehrmals pro Woche verteilt die App selbst. Ältere Apps im gemeinsamen Profil zeigen alle To-dos täglich.
 - **Medikamente**: Erinnerung im selbst eingetragenen Abstand, mit „Gegeben“ wieder eintragen. Dosen berechnet die App nicht.
@@ -100,7 +101,7 @@ Die Bilder zeigen erfundene Einträge und die vollständige Fassung von GitHub. 
 - **Abendritual**: eigene Schritte zum Abhaken, abends auf „Heute“ (mit Stern).
 - **Nachtschlaf**: freiwillige Dauer, bestimmt zur Hälfte das errechnete Aufwachen am Morgen.
 - **Tage durchblättern**: Pfeile über dem Bogen zeigen sieben vergangene und sieben berechnete kommende Tage.
-- **Mehrere Kinder**: jedes mit eigenen Einträgen, Erinnerungen und eigener gemeinsamer Datei. Musik, Timer und Sticker gelten für das ganze Handy.
+- **Mehrere Kinder**: jedes mit eigenen Einträgen, Erinnerungen und eigenen Personen. Sicherungen enthalten alle Kinder oder nur eines, beim Einlesen bleiben andere Kinder erhalten (`BackupForm`). Musik, Timer und Sticker gelten für das ganze Handy.
 - **Impfkalender**: STIKO 2026 ([Quelle](https://shop.bioeg.de/pdf/11128029.pdf)), zum Abhaken und mit Terminen.
 - **Wachstum**: Gewicht, Größe und Kopfumfang mit Perzentilen nach den WHO Child Growth Standards (LMS-Werte, 0 bis 60 Monate).
 - **Was beim Schlafen hilft**: vergleicht ab 14 Nächten Wachzeit, Bettzeit, Tagschlaf und Musik mit dem längsten Schlaf am Stück. Gezeigt werden nur deutliche Unterschiede.
@@ -117,7 +118,7 @@ Die Texterkennung baut `native/build.sh` beim ersten Mal selbst, dafür `ANDROID
 Bauen: `ANDROID_HOME=… KEYSTORE=… KEYSTORE_PASS=… ./build.sh`. Es entstehen zwei Fassungen: `build/Zwergentakt.apk` ist vollständig, `build/Zwergentakt-Play.apk` kommt für Google Play ohne medizinische Teile aus (`Edition`). Mit `BUNDLETOOL=…/bundletool.jar` entsteht daraus zusätzlich das Bundle, siehe `playstore/ANLEITUNG.md`. Für ein Update `CODE` in `build.sh` erhöhen und denselben Schlüssel verwenden.
 
 Releases: Liegt eine neue, fertig signierte `Zwergentakt-<Version>.apk` im Ordner `release`, legt GitHub nach dem Übernehmen des Pull Requests das Release mit dem passenden Abschnitt aus `CHANGELOG.md` selbst an (`.github/workflows/release.yml`). Der Signaturschlüssel liegt nicht auf GitHub.
-Rechentests: `test/V.java`, `S.java`, `Y.java`, `D.java`, `M.java`, `N.java`, `G.java`, `W.java`, `K.java`, `A.java`, `I.java`, `H.java`, `Q.java`, `R.java`, `Family.java`, `Safe.java`, `P.java`, `E.java`, `Visits.java` und `L.java` (Sprachen) (org.json nötig), zusammen mit SleepMath, Synth, Stats, YouTube und YouTubeApi übersetzen.
+Rechentests: `test/V.java`, `S.java`, `Y.java`, `D.java`, `M.java`, `N.java`, `G.java`, `W.java`, `K.java`, `A.java`, `I.java`, `H.java`, `Q.java`, `R.java`, `Family.java`, `Safe.java`, `P.java`, `E.java`, `Visits.java`, `Families.java`, `Circles.java` und `L.java` (Sprachen) (org.json nötig), zusammen mit SleepMath, Synth, Stats, YouTube und YouTubeApi übersetzen.
 
 ## Fremde Software
 

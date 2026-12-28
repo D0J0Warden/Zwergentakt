@@ -2496,3 +2496,56 @@ Kinder und Profile	Kinderen en profielen
 Verwalten	Beheren
 Gemeinsam nutzen	Delen
 Wechseln, Profile verwalten, hinzufügen oder entfernen	Wisselen, profielen beheren, toevoegen of verwijderen
+1. Öffne Google Drive und suche „{0}“.\n2. Tippe auf Teilen, gib die Adresse der anderen Person ein und wähle „Mitbearbeiter“.\n3. Auf dem anderen Handy Zwergentakt installieren, dann Mehr, Kinder, Einladung annehmen. Die Datei liegt in Drive unter „Für mich freigegeben“.\n\nTeile die Datei nur mit einzelnen Personen und nicht über einen offenen Link.	1. Open Google Drive en zoek „{0}”.\n2. Tik op Delen, vul het adres van de andere persoon in en kies „Bewerker”.\n3. Installeer Zwergentakt op de andere telefoon, daarna Meer, Kinderen, Uitnodiging accepteren. Het bestand staat in Drive onder „Gedeeld met mij”.\n\nDeel het bestand alleen met afzonderlijke personen en niet via een open link.
+1. Öffne die Datei, die für dich freigegeben wurde. In Google Drive liegt sie unter „Für mich freigegeben“.\n2. Scanne den Einladungscode vom anderen Handy oder tippe ihn ein.\n\nDeine bisherigen Einträge bleiben erhalten.	1. Open het bestand dat met je is gedeeld. In Google Drive staat het onder „Gedeeld met mij”.\n2. Scan de uitnodigingscode van de andere telefoon of typ hem in.\n\nJe huidige notities blijven bewaard.
+Alle Kinder und Einstellungen	Alle kinderen en instellingen
+Alle anderen Kinder auf diesem Handy bleiben, wie sie sind.	Alle andere kinderen op deze telefoon blijven zoals ze zijn.
+Auf diesem Handy gibt es schon {0}. Bei demselben Kind werden die Einträge zusammengeführt. Das lässt sich nicht rückgängig machen.	Op deze telefoon staat al {0}. Is het hetzelfde kind, dan worden de notities samengevoegd. Dat kan niet ongedaan worden gemaakt.
+Auf einem anderen Handy läuft noch eine ältere Version. Es gleicht erst wieder ab, wenn Zwergentakt dort mindestens Version 3.15 hat. Einträge gehen dabei nicht verloren.	Op een andere telefoon draait nog een oudere versie. Die synchroniseert pas weer als Zwergentakt daar minstens versie 3.15 heeft. Er gaan geen notities verloren.
+Bei geteilten Kindern gleichen sich die Einträge danach mit den anderen Handys ab.	Bij gedeelde kinderen worden de notities daarna met de andere telefoons gesynchroniseerd.
+Bei mehreren Kindern bekommt jedes seine eigene Mitteilung, solange ihr den Schlaf eintragt. Wischst du sie weg, kommt sie beim nächsten Eintrag oder beim Öffnen der App wieder.	Bij meerdere kinderen krijgt elk kind een eigen melding, zolang jullie de slaap bijhouden. Veeg je hem weg, dan komt hij terug bij de volgende notitie of als je de app opent.
+Das geht mit Uhren, die Mitteilungen vom Handy mit Tasten anzeigen, zum Beispiel mit Wear OS. Erlaube in der App deiner Uhr Mitteilungen von Zwergentakt. Auf der Uhr selbst musst du nichts installieren, das Handy muss aber verbunden sein.	Dit werkt met horloges die meldingen van de telefoon met knoppen tonen, bijvoorbeeld met Wear OS. Sta in de app van je horloge meldingen van Zwergentakt toe. Op het horloge hoef je niets te installeren, maar de telefoon moet verbonden zijn.
+Datei öffnen	Bestand openen
+Dein Name	Jouw naam
+Den Einladungscode zeigt das andere Handy unter Mehr, Kinder, Einladen.	De andere telefoon toont de uitnodigingscode onder Meer, Kinderen, Uitnodigen.
+Die Datei ist noch leer. Öffne die App zuerst auf dem anderen Handy und warte kurz.	Het bestand is nog leeg. Open de app eerst op de andere telefoon en wacht even.
+Die Einträge von {0} auf diesem Handy werden durch die Sicherung ersetzt.	De notities van {0} op deze telefoon worden vervangen door de back-up.
+Diese Datei wird schon benutzt.	Dit bestand wordt al gebruikt.
+Diese Sicherung ist nur für dich. Lege sie nicht in einen Ordner, den andere sehen.	Deze back-up is alleen voor jou. Zet hem niet in een map die anderen zien.
+Dieses gemeinsame Profil ist hier schon eingerichtet.	Dit gedeelde profiel is hier al ingesteld.
+Du siehst vorher, was ersetzt wird und was dazukommt	Je ziet vooraf wat wordt vervangen en wat erbij komt
+Eine Mitteilung zeigt, ob dein Kind schläft oder wach ist. Auf der Uhr tippst du darin auf „Eingeschlafen“ oder „Aufgewacht“. „Vor 10 Min“ hilft, wenn du später daran denkst.	Een melding toont of je kind slaapt of wakker is. Op het horloge tik je daarin op „In slaap” of „Wakker”. „10 min geleden” helpt als je er later aan denkt.
+Einladen: {0}	Uitnodigen: {0}
+Einladung annehmen	Uitnodiging accepteren
+Einschalten	Inschakelen
+Erst alle Handys aktualisieren	Eerst alle telefoons bijwerken
+Gemeinsam mit {0}	Samen met {0}
+Gleich mit teilen:	Meteen ook delen:
+Hat jemand ein Kind mit dir geteilt? Dann nimm hier die Einladung an.	Heeft iemand een kind met je gedeeld? Accepteer dan hier de uitnodiging.
+Hinzufügen, teilen, einladen oder eine Einladung annehmen	Toevoegen, delen, uitnodigen of een uitnodiging accepteren
+Ist {0} dasselbe Kind?	Is {0} hetzelfde kind?
+Ja, zusammenführen	Ja, samenvoegen
+Kind	Kind
+Kurzer Name für dieses Profil, nur auf diesem Handy	Korte naam voor dit profiel, alleen op deze telefoon
+Mit denselben Personen wie bei:	Met dezelfde personen als bij:
+Nein, anderes Kind	Nee, een ander kind
+Neu geteilt: {0}. Hinzufügen	Nieuw gedeeld: {0}. Toevoegen
+Noch niemand dabei. Tippe auf „Einladen“.	Nog niemand doet mee. Tik op „Uitnodigen”.
+Nur {0}	Alleen {0}
+Oder mit anderen Personen:	Of met andere personen:
+Oder nur ein Kind, zum Beispiel zum Weitergeben:	Of maar één kind, bijvoorbeeld om door te geven:
+Ohne eigenes Passwort öffnet sie jeder eurer Einladungscodes.	Zonder eigen wachtwoord opent elke uitnodigingscode van jullie hem.
+Smartwatch	Smartwatch
+So geht es: Du legst eine Datei in Google Drive an und lädst die andere Person ein. Danach gleichen sich eure Handys von selbst ab.	Zo werkt het: je maakt een bestand aan in Google Drive en nodigt de andere persoon uit. Daarna synchroniseren jullie telefoons vanzelf.
+Teile ein Kind mit den Personen, die sich darum kümmern. Alle sehen dieselben Einträge, andere Kinder bleiben für sie unsichtbar.	Deel een kind met de personen die ervoor zorgen. Iedereen ziet dezelfde notities, andere kinderen blijven voor hen onzichtbaar.
+Trotzdem teilen	Toch delen
+Vor 10 Min	10 min geleden
+Was möchtest du sichern?	Wat wil je opslaan?
+kommt dazu	komt erbij
+wird ersetzt	wordt vervangen
+{0} erscheint bald auch bei: {1}	{0} verschijnt binnenkort ook bij: {1}
+{0} kommt auf dieses Handy.	{0} komt op deze telefoon.
+{0} teilen	{0} delen
+{0} wird jetzt mit geteilt.	{0} wordt nu ook gedeeld.
+Eingeschlafen und Aufgewacht auf der Uhr antippen	In slaap en Wakker op het horloge aantikken
+Alle Kinder oder nur eines, auch auf Google Drive möglich	Alle kinderen of maar één, ook op Google Drive

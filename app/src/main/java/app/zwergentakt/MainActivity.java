@@ -57,7 +57,7 @@ public class MainActivity extends Activity {
     static final int NEW_FAMILY = 15, OPEN_FAMILY = 16;
     private static final int REPORT = 17, CAMERA = 18, GALLERY = 19, SCAN = 20, SAVE_MEDIA = 21, OPEN_MEDIA = 22;
     static final int FORGOT = 23;
-    private static final int SAVE_RECOVERY = 24, PHOTOS = 25, SAVE_BOOK = 26, JOIN_FAMILY = 27;
+    private static final int SAVE_RECOVERY = 24, PHOTOS = 25, SAVE_BOOK = 26;
 
     interface TimeCallback {
         void set(long millis);
@@ -71,6 +71,7 @@ public class MainActivity extends Activity {
     private CatchUpPage catchUp;
     DiaryPage diary;
     MorePage more;
+    FamiliesPage families;
     private MenuPage menus;
     /** Nach dem Öffnen eines gemeinsamen Profils: gleich nach dem Einladungscode fragen, falls er fehlt. */
     boolean askCode;
@@ -95,8 +96,11 @@ public class MainActivity extends Activity {
     private java.util.function.Consumer<String> onCode;
     private ScrollView scroll;
     private LinearLayout page, tabs, guide;
-    private int tab, from;
+    int tab;
+    private int from;
     /** Als Object, weil es die Klasse erst ab Android 13 gibt. */
+    /** Kind für die Sicherung, die gerade gespeichert wird, -1 = alle. */
+    private int backupOf = -1;
     private Object backCall;
     private boolean backWatched;
     private TextView soundStatus, nurseStatus;
@@ -137,7 +141,7 @@ public class MainActivity extends Activity {
             if (askCode && Sync.locked(MainActivity.this, store.id) && hasWindowFocus()) {
                 askCode = false;
                 if (!Sync.code(MainActivity.this, store.id).isEmpty()) toast(T.t("Der Code stimmt nicht."));
-                VaultForm.enterCode(MainActivity.this);
+                VaultForm.enterCode(MainActivity.this, store.id);
             }
             if (changed && hasWindowFocus() && !more.typing() || (tab == MORE || tab == ORGA) && !more.typing() || (tab == STOCK || tab == 0 && !Sync.blocked(MainActivity.this).equals(stuck)) && hasWindowFocus()) render();
         }
@@ -170,6 +174,7 @@ public class MainActivity extends Activity {
         album = new AlbumPage(this);
         me = new MePage(this);
         pass = new PassPage(this);
+        families = new FamiliesPage(this);
         start = new StartPage(this);
         if (state == null && StartPage.wanted(this, store)) tab = START;
         if (state != null) {
@@ -231,6 +236,7 @@ public class MainActivity extends Activity {
         AutoBackup.run(this, store);
         Media.tidy(this, store);
         SleepWidget.update(this);
+        if (store.watch) SleepNote.all(this);
         Sounds.listener = () -> {
             if (tab <= 1 || tab == RITUAL) render();
         };
@@ -322,7 +328,7 @@ public class MainActivity extends Activity {
         else if (tab == SETTINGS) new SettingsPage(this).draw(page);
         else if (tab == MENUS) menus.draw(page);
         else if (tab == TRACK) new TrackPage(this).draw(page);
-        else if (tab == FAMILIES) new FamiliesPage(this).draw(page);
+        else if (tab == FAMILIES) families.draw(page);
         else if (tab == TILES) tiles.draw(page);
         else if (tab == RITUAL) new Ritual(this).draw(page);
         else if (tab == CALM) new CalmPage(this).draw(page);
@@ -426,6 +432,22 @@ public class MainActivity extends Activity {
         if (store.seen != Store.revision && hasWindowFocus()) store = new Store(this);
     }
 
+    /** Nach dem Teilen oder Annehmen: neu laden, anzeigen und gleich abgleichen. */
+    void familyReady() {
+        store = new Store(this);
+        undo = null;
+        // Im Guide geht es danach mit dem nächsten Schritt weiter.
+        if (tab == START) start.loaded();
+        else tab = FAMILIES;
+        render();
+        handler.postDelayed(this::syncNow, 500);
+    }
+
+    /** Für Dateinamen, bei nur einem Kind leer. */
+    private String kid() {
+        return Children.several(this) ? Children.name(this, store.id).replaceAll("[\\\\/:*?\"<>|]", " ") + " " : "";
+    }
+
     void syncNow() {
         Sync.run(this, host);
     }
@@ -463,15 +485,6 @@ public class MainActivity extends Activity {
         undo = null;
         open(0);
         editProfile();
-    }
-
-    void openFamily() {
-        pickFile(new Intent(Intent.ACTION_OPEN_DOCUMENT).setType("*/*"), OPEN_FAMILY);
-    }
-
-    /** Öffnet ein gemeinsames Profil als weiteres Kind. Angelegt wird es erst, wenn eine Datei gewählt ist. */
-    void join() {
-        pickFile(new Intent(Intent.ACTION_OPEN_DOCUMENT).setType("*/*"), JOIN_FAMILY);
     }
 
     private void sleepPage() {
@@ -521,7 +534,7 @@ public class MainActivity extends Activity {
             page.addView(Ui.button(this, T.t("Geburtstag eintragen"), true, v -> editProfile()), Ui.full(this, 20));
             // Wer umzieht oder ein zweites Handy einrichtet, muss nichts eintippen.
             if (!Children.several(this)) page.addView(Ui.button(this, T.t("Sicherung einlesen"), false, v -> openBackup()), Ui.full(this, 8));
-            page.addView(Ui.button(this, T.t("Profil übernehmen"), false, v -> more.family()), Ui.full(this, 8));
+            page.addView(Ui.button(this, T.t("Einladung annehmen"), false, v -> families.invited()), Ui.full(this, 8));
             return;
         }
 
@@ -1542,7 +1555,7 @@ public class MainActivity extends Activity {
         AlertDialog.Builder b = new AlertDialog.Builder(this).setTitle(T.t("Dein Baby")).setView(s)
                 .setNegativeButton(T.t("Abbrechen"), null).setPositiveButton(T.t("Speichern"), null);
         // Der zweite Elternteil braucht nichts einzutippen.
-        if (!store.hasBirthDay) b.setNeutralButton(T.t("Profil übernehmen"), (d, w) -> more.family());
+        if (!store.hasBirthDay) b.setNeutralButton(T.t("Einladung annehmen"), (d, w) -> families.invited());
         AlertDialog dialog = b.show();
         dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
             if (birth[0] == SleepMath.NO_DAY) {
@@ -1576,8 +1589,14 @@ public class MainActivity extends Activity {
     // ---------------------------------------------------------------- Dateien
 
     void saveBackup() {
-        ParentLock.guard(this, ParentLock.DATA, () -> VaultForm.before(this, () -> pickFile(new Intent(Intent.ACTION_CREATE_DOCUMENT).setType("application/json")
-                .putExtra(Intent.EXTRA_TITLE, "Zwergentakt " + LocalDate.now(zone) + ".json"), SAVE_BACKUP)));
+        ParentLock.guard(this, ParentLock.DATA, () -> VaultForm.before(this, () -> BackupForm.save(this)));
+    }
+
+    /** child < 0 = alle Kinder und die Einstellungen. */
+    void saveBackup(int child) {
+        backupOf = child;
+        String who = child < 0 ? "" : " " + Children.name(this, child).replaceAll("[\\\\/:*?\"<>|]", " ");
+        pickFile(new Intent(Intent.ACTION_CREATE_DOCUMENT).setType("application/json").putExtra(Intent.EXTRA_TITLE, "Zwergentakt" + who + " " + LocalDate.now(zone) + ".json"), SAVE_BACKUP);
     }
 
     void saveRecovery() {
@@ -1593,13 +1612,13 @@ public class MainActivity extends Activity {
         new AlertDialog.Builder(this).setTitle(T.t("Zeitraum für den Bericht")).setItems(new String[] {T.t("7 Tage"), T.t("14 Tage"), T.t("30 Tage")}, (d, i) -> {
             reportDays = days[i];
             pickFile(new Intent(Intent.ACTION_CREATE_DOCUMENT).setType("application/pdf")
-                    .putExtra(Intent.EXTRA_TITLE, "Zwergentakt Bericht " + LocalDate.now(zone) + ".pdf"), REPORT);
+                    .putExtra(Intent.EXTRA_TITLE, "Zwergentakt Bericht " + kid() + LocalDate.now(zone) + ".pdf"), REPORT);
         }).show();
     }
 
     void saveCsv() {
         ParentLock.guard(this, ParentLock.DATA, () -> pickFile(new Intent(Intent.ACTION_CREATE_DOCUMENT).setType("text/csv")
-                .putExtra(Intent.EXTRA_TITLE, "Zwergentakt " + LocalDate.now(zone) + ".csv"), SAVE_CSV));
+                .putExtra(Intent.EXTRA_TITLE, "Zwergentakt " + kid() + LocalDate.now(zone) + ".csv"), SAVE_CSV));
     }
 
     void chooseBackupFolder() {
@@ -1664,9 +1683,9 @@ public class MainActivity extends Activity {
         try {
             if (request == SAVE_BACKUP) {
                 try (java.io.OutputStream out = getContentResolver().openOutputStream(uri, "wt")) {
-                    out.write(Keys.seal(this, Children.backup(this)).getBytes("UTF-8"));
+                    out.write((backupOf < 0 ? Keys.seal(this, Children.backup(this)) : Keys.seal(this, Children.single(this, backupOf), backupOf)).getBytes("UTF-8"));
                 }
-                AutoBackup.savedByHand(this);
+                if (backupOf < 0 || !Children.several(this)) AutoBackup.savedByHand(this);
                 toast(T.t("Sicherung gespeichert"));
             } else if (request == SAVE_RECOVERY) {
                 try (java.io.OutputStream out = getContentResolver().openOutputStream(uri, "wt")) {
@@ -1687,50 +1706,16 @@ public class MainActivity extends Activity {
                 AutoBackup.start(this, uri, store);
                 render();
                 toast(T.t("Automatische Sicherung ist eingeschaltet"));
-            } else if (request == NEW_FAMILY || request == OPEN_FAMILY || request == JOIN_FAMILY) {
-                int holder = Sync.holder(this, uri);
-                if (holder >= 0) {
-                    toast(T.t("Diese Datei ist schon mit {0} verbunden.", Children.name(this, holder)));
-                    return;
-                }
-                if (request == JOIN_FAMILY) {
-                    Children.add(this);
-                    store = new Store(this);
-                    undo = null;
-                }
-                if (request != NEW_FAMILY) store.yieldProfile();
-                Sync.start(this, uri);
-                askCode = request != NEW_FAMILY;
-                if (request == NEW_FAMILY) Sync.code(this, store.id, Sync.newCode(this, store.id));
-                // Im Guide geht es nach dem Übernehmen mit dem nächsten Schritt weiter.
-                if (tab == START) start.loaded();
-                else tab = Children.several(this) ? FAMILIES : MORE;
-                render();
-                handler.postDelayed(this::syncNow, 500);
-                if (request == NEW_FAMILY) more.familyCreated();
-                else toast(T.t("Das gemeinsame Profil wird geladen."));
+            } else if (request == NEW_FAMILY || request == OPEN_FAMILY) {
+                if (request == NEW_FAMILY) families.created(uri);
+                else families.accept(uri);
             } else if (request == OPEN_BACKUP) {
                 String file;
                 try (InputStream in = getContentResolver().openInputStream(uri)) {
                     java.util.Scanner s = new java.util.Scanner(in, "UTF-8").useDelimiter("\\A");
                     file = s.hasNext() ? s.next() : "";
                 }
-                VaultForm.unlock(this, file, text -> new AlertDialog.Builder(this).setTitle(T.t("Sicherung einlesen?"))
-                        .setMessage(T.t("Die Einträge auf diesem Handy werden dadurch ersetzt.{0}", Sync.active(this) ? T.t(" Das gilt auch für alle Handys mit dem gemeinsamen Profil.") : ""))
-                        .setNegativeButton(T.t("Abbrechen"), null)
-                        .setPositiveButton(T.t("Ersetzen"), (d, w) -> {
-                            try {
-                                Children.restore(this, text);
-                                store = new Store(this);
-                                changed();
-                                if (tab == START) start.loaded();
-                                toast(T.t("{0} Schlafzeiten und {1} Einträge eingelesen", store.sleeps.size(), store.events.size()));
-                                VaultForm.restored();
-                                App.refresh(this);
-                            } catch (org.json.JSONException e) {
-                                toast(T.t("Das ist keine gültige Sicherung. Es wurde nichts geändert."));
-                            }
-                        }).show());
+                VaultForm.unlock(this, file, text -> BackupForm.open(this, text));
             }
         } catch (java.io.IOException | RuntimeException e) {
             toast(T.t("Die Datei konnte nicht gelesen oder geschrieben werden."));

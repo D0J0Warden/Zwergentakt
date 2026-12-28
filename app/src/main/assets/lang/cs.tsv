@@ -2496,3 +2496,56 @@ Kinder und Profile	Děti a profily
 Verwalten	Spravovat
 Gemeinsam nutzen	Sdílet
 Wechseln, Profile verwalten, hinzufügen oder entfernen	Přepnout, spravovat profily, přidat nebo odebrat
+1. Öffne Google Drive und suche „{0}“.\n2. Tippe auf Teilen, gib die Adresse der anderen Person ein und wähle „Mitbearbeiter“.\n3. Auf dem anderen Handy Zwergentakt installieren, dann Mehr, Kinder, Einladung annehmen. Die Datei liegt in Drive unter „Für mich freigegeben“.\n\nTeile die Datei nur mit einzelnen Personen und nicht über einen offenen Link.	1. Otevři Disk Google a vyhledej „{0}“.\n2. Klepni na Sdílet, zadej adresu druhé osoby a vyber „Editor“.\n3. Na druhém telefonu nainstaluj Zwergentakt, pak Více, Děti, Přijmout pozvánku. Na Disku je soubor v části „Sdíleno se mnou“.\n\nSdílej soubor jen s konkrétními lidmi, ne přes otevřený odkaz.
+1. Öffne die Datei, die für dich freigegeben wurde. In Google Drive liegt sie unter „Für mich freigegeben“.\n2. Scanne den Einladungscode vom anderen Handy oder tippe ihn ein.\n\nDeine bisherigen Einträge bleiben erhalten.	1. Otevři soubor, který s tebou někdo sdílí. Na Disku Google je v části „Sdíleno se mnou“.\n2. Naskenuj kód pozvánky z druhého telefonu nebo ho napiš.\n\nTvoje dosavadní záznamy zůstanou.
+Alle Kinder und Einstellungen	Všechny děti a nastavení
+Alle anderen Kinder auf diesem Handy bleiben, wie sie sind.	Všechny ostatní děti v tomto telefonu zůstanou beze změny.
+Auf diesem Handy gibt es schon {0}. Bei demselben Kind werden die Einträge zusammengeführt. Das lässt sich nicht rückgängig machen.	V tomto telefonu už je {0}. Pokud jde o stejné dítě, záznamy se sloučí. Nelze to vrátit zpět.
+Auf einem anderen Handy läuft noch eine ältere Version. Es gleicht erst wieder ab, wenn Zwergentakt dort mindestens Version 3.15 hat. Einträge gehen dabei nicht verloren.	Na jiném telefonu běží ještě starší verze. Znovu se synchronizuje, až tam bude mít Zwergentakt aspoň verzi 3.15. Žádné záznamy se neztratí.
+Bei geteilten Kindern gleichen sich die Einträge danach mit den anderen Handys ab.	U sdílených dětí se pak záznamy synchronizují s ostatními telefony.
+Bei mehreren Kindern bekommt jedes seine eigene Mitteilung, solange ihr den Schlaf eintragt. Wischst du sie weg, kommt sie beim nächsten Eintrag oder beim Öffnen der App wieder.	Při více dětech má každé své oznámení, dokud zapisujete spánek. Když ho odstraníš, vrátí se s dalším záznamem nebo po otevření aplikace.
+Das geht mit Uhren, die Mitteilungen vom Handy mit Tasten anzeigen, zum Beispiel mit Wear OS. Erlaube in der App deiner Uhr Mitteilungen von Zwergentakt. Auf der Uhr selbst musst du nichts installieren, das Handy muss aber verbunden sein.	Funguje to s hodinkami, které zobrazují oznámení z telefonu s tlačítky, například s Wear OS. V aplikaci hodinek povol oznámení od Zwergentakt. Na hodinky nemusíš nic instalovat, telefon ale musí být připojený.
+Datei öffnen	Otevřít soubor
+Dein Name	Tvoje jméno
+Den Einladungscode zeigt das andere Handy unter Mehr, Kinder, Einladen.	Druhý telefon ukazuje kód pozvánky v části Více, Děti, Pozvat.
+Die Datei ist noch leer. Öffne die App zuerst auf dem anderen Handy und warte kurz.	Soubor je zatím prázdný. Nejdřív otevři aplikaci na druhém telefonu a chvíli počkej.
+Die Einträge von {0} auf diesem Handy werden durch die Sicherung ersetzt.	Záznamy v tomto telefonu ({0}) se nahradí zálohou.
+Diese Datei wird schon benutzt.	Tento soubor se už používá.
+Diese Sicherung ist nur für dich. Lege sie nicht in einen Ordner, den andere sehen.	Tato záloha je jen pro tebe. Neukládej ji do složky, kterou vidí ostatní.
+Dieses gemeinsame Profil ist hier schon eingerichtet.	Tento společný profil je tu už nastavený.
+Du siehst vorher, was ersetzt wird und was dazukommt	Předem uvidíš, co se nahradí a co přibude
+Eine Mitteilung zeigt, ob dein Kind schläft oder wach ist. Auf der Uhr tippst du darin auf „Eingeschlafen“ oder „Aufgewacht“. „Vor 10 Min“ hilft, wenn du später daran denkst.	Oznámení ukazuje, jestli dítě spí, nebo je vzhůru. Na hodinkách v něm klepni na „Usnulo“ nebo „Vzbudilo se“. „Před 10 min“ pomůže, když si vzpomeneš později.
+Einladen: {0}	Pozvat: {0}
+Einladung annehmen	Přijmout pozvánku
+Einschalten	Zapnout
+Erst alle Handys aktualisieren	Nejdřív aktualizuj všechny telefony
+Gemeinsam mit {0}	Společně: {0}
+Gleich mit teilen:	Sdílet zároveň:
+Hat jemand ein Kind mit dir geteilt? Dann nimm hier die Einladung an.	Sdílí s tebou někdo dítě? Přijmi pozvánku tady.
+Hinzufügen, teilen, einladen oder eine Einladung annehmen	Přidat, sdílet, pozvat nebo přijmout pozvánku
+Ist {0} dasselbe Kind?	Je {0} stejné dítě?
+Ja, zusammenführen	Ano, sloučit
+Kind	Dítě
+Kurzer Name für dieses Profil, nur auf diesem Handy	Krátký název tohoto profilu, jen v tomto telefonu
+Mit denselben Personen wie bei:	Se stejnými lidmi jako:
+Nein, anderes Kind	Ne, jiné dítě
+Neu geteilt: {0}. Hinzufügen	Nově sdíleno: {0}. Přidat
+Noch niemand dabei. Tippe auf „Einladen“.	Zatím se nikdo nepřipojil. Klepni na „Pozvat“.
+Nur {0}	Jen {0}
+Oder mit anderen Personen:	Nebo s jinými lidmi:
+Oder nur ein Kind, zum Beispiel zum Weitergeben:	Nebo jen jedno dítě, například k předání:
+Ohne eigenes Passwort öffnet sie jeder eurer Einladungscodes.	Bez vlastního hesla ji otevře každý z vašich kódů pozvánky.
+Smartwatch	Chytré hodinky
+So geht es: Du legst eine Datei in Google Drive an und lädst die andere Person ein. Danach gleichen sich eure Handys von selbst ab.	Jak to funguje: vytvoříš soubor na Disku Google a pozveš druhou osobu. Potom se vaše telefony synchronizují samy.
+Teile ein Kind mit den Personen, die sich darum kümmern. Alle sehen dieselben Einträge, andere Kinder bleiben für sie unsichtbar.	Sdílej dítě s lidmi, kteří se o ně starají. Všichni vidí stejné záznamy, ostatní děti pro ně zůstanou neviditelné.
+Trotzdem teilen	Přesto sdílet
+Vor 10 Min	Před 10 min
+Was möchtest du sichern?	Co chceš zálohovat?
+kommt dazu	přibude
+wird ersetzt	nahradí se
+{0} erscheint bald auch bei: {1}	{0} se brzy objeví také u: {1}
+{0} kommt auf dieses Handy.	{0} přibude v tomto telefonu.
+{0} teilen	Sdílet: {0}
+{0} wird jetzt mit geteilt.	{0} se teď sdílí také.
+Eingeschlafen und Aufgewacht auf der Uhr antippen	Klepnout na Usnulo a Vzbudilo se na hodinkách
+Alle Kinder oder nur eines, auch auf Google Drive möglich	Všechny děti nebo jen jedno, i na Disk Google

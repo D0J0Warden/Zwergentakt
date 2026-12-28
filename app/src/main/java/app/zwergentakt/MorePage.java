@@ -339,8 +339,8 @@ final class MorePage {
         entry("Für Oma und Opa", "Tricks fürs Enkelkind mit einem Augenzwinkern, auch zum Verschicken", () -> a.open(MainActivity.GRAND));
 
         new Group(page, "Familie", FOLD);
-        entry("Gemeinsames Profil", Sync.state(a) + (Sync.versions(a).isEmpty() ? "" : "\n" + Sync.versions(a)), this::family);
-        entry("Kinder", Children.several(a) ? "Wechseln, Profile verwalten, hinzufügen oder entfernen" : "Geschwister oder Zwillinge hinzufügen", () -> a.open(MainActivity.FAMILIES));
+        entry("Gemeinsames Profil", Sync.state(a) + (Sync.versions(a).isEmpty() ? "" : "\n" + Sync.versions(a)), () -> a.open(MainActivity.FAMILIES));
+        entry("Kinder", "Hinzufügen, teilen, einladen oder eine Einladung annehmen", () -> a.open(MainActivity.FAMILIES));
 
         new Group(page, "Nacht und Sticker", FOLD);
         entry("Nachtmodus", "Fast schwarz, mit bis zu fünf großen Feldern", () -> a.startActivity(new Intent(a, NightActivity.class)));
@@ -354,6 +354,7 @@ final class MorePage {
         entry("Arbeitsmodus", WorkMode.state(a), () -> WorkMode.show(a));
         entry("Elternsperre", ParentLock.state(a), () -> ParentLock.show(a));
         entry("Kachel in den Schnelleinstellungen", "Schlaf eintragen, wenn du vom oberen Rand wischst", this::tile);
+        entry("Smartwatch", a.store.watch ? "Eingeschaltet" : "Eingeschlafen und Aufgewacht auf der Uhr antippen", () -> WatchForm.show(a));
         entry("Widget auf den Startbildschirm", "Einschlafen und Aufwachen ohne die App zu öffnen", this::widget);
         entry("App-Symbol auf den Startbildschirm", "Falls du die App nur über die Suche findest", this::icon);
         List<Sources.Source> fresh = Sources.news(a);
@@ -363,8 +364,8 @@ final class MorePage {
         if (a.account.connected()) entry("YouTube-Konto trennen", "Übernommene Playlists bleiben erhalten", a.account::disconnect);
 
         new Group(page, "Daten und Sicherung", FOLD);
-        entry("Sicherung speichern", "Alles in einer Datei, auch auf Google Drive möglich", a::saveBackup);
-        entry("Sicherung einlesen", "Ersetzt die Daten auf diesem Handy", a::openBackup);
+        entry("Sicherung speichern", Children.several(a) ? "Alle Kinder oder nur eines, auch auf Google Drive möglich" : "Alles in einer Datei, auch auf Google Drive möglich", a::saveBackup);
+        entry("Sicherung einlesen", "Du siehst vorher, was ersetzt wird und was dazukommt", a::openBackup);
         String auto = AutoBackup.state(a);
         entry("Passwort für Sicherungen", VaultForm.state(a), () -> ParentLock.guard(a, ParentLock.DATA, () -> VaultForm.password(a)));
         if (Keys.password(a)) entry("Wiederherstellungscode", VaultForm.recoveryState(a), () -> ParentLock.guard(a, ParentLock.DATA, () -> VaultForm.recovery(a)));
@@ -421,88 +422,74 @@ final class MorePage {
 
     // ---------------------------------------------------------------- Gemeinsames Profil
 
+    /** Eingerichtet: verwalten. Sonst teilen oder eine Einladung annehmen. */
     void family() {
-        ParentLock.guard(a, ParentLock.FAMILY, this::familyForm);
+        int id = a.store.id;
+        if (Sync.active(a, id)) ParentLock.guard(a, ParentLock.FAMILY, () -> manage(id));
+        else if (a.store.hasBirthDay) a.families.share(id);
+        else a.families.invited();
     }
 
-    private void familyForm() {
+    void manage(int id) {
         LinearLayout box = Ui.column(a);
         int pad = Ui.dp(a, 20);
         box.setPadding(pad, pad / 2, pad, 0);
-        EditText me = field(T.t("Dein Name, zum Beispiel Mama"), a.store.me);
-        AlertDialog.Builder b = new AlertDialog.Builder(a).setTitle(T.t("Gemeinsames Profil") + (Children.several(a) ? ": " + Children.name(a, a.store.id) : "")).setView(box);
         AlertDialog[] shown = new AlertDialog[1];
-        if (Sync.active(a)) {
-            box.addView(Ui.text(a, Sync.state(a), 15, Ui.DIM));
-            String wrong = Sync.versions(a), list = Sync.list(a);
-            if (!list.isEmpty()) box.addView(Ui.text(a, list, 15, Ui.TEXT), Ui.full(a, 8));
-            if (!wrong.isEmpty()) box.addView(Ui.text(a, wrong, 15, Ui.ACCENT), Ui.full(a, 8));
-            if (!Sync.others(a).isEmpty()) box.addView(Ui.button(a, T.t("Handys entfernen"), false, v -> {
-                rename(me);
+        EditText me = field(T.t("Dein Name, zum Beispiel Mama"), a.store.me), label = field(T.t("Zum Beispiel: Bei Papa"), Children.group(a, id));
+        label.setFilters(new android.text.InputFilter[] {new android.text.InputFilter.LengthFilter(Children.LENGTH)});
+        Runnable keep = () -> {
+            rename(me);
+            for (int x : Sync.circle(a, id)) Children.group(a, x, LifePage.get(label));
+        };
+        boolean locked = Sync.locked(a, id), sealed = !Sync.code(a, id).isEmpty();
+        box.addView(Ui.text(a, Sync.state(a, id), 15, Ui.DIM));
+        String wrong = Sync.versions(a, id), list = Sync.list(a, id);
+        if (!list.isEmpty()) box.addView(Ui.text(a, list, 15, Ui.TEXT), Ui.full(a, 8));
+        if (!wrong.isEmpty()) box.addView(Ui.text(a, wrong, 15, Ui.ACCENT), Ui.full(a, 8));
+        if (locked || !sealed) {
+            if (!locked) box.addView(Ui.text(a, T.t("Eure gemeinsame Datei ist noch nicht verschlüsselt."), 15, Ui.TEXT), Ui.full(a, 8));
+            box.addView(Ui.button(a, locked ? T.t("Einladungscode eingeben") : T.t("Verschlüsseln"), true, v -> {
+                keep.run();
                 shown[0].dismiss();
-                forget();
+                if (locked) VaultForm.enterCode(a, id);
+                else VaultForm.encrypt(a, id);
             }), Ui.full(a, 8));
-            boolean locked = Sync.locked(a, a.store.id), sealed = !Sync.code(a, a.store.id).isEmpty();
-            if (locked || !sealed) {
-                if (!locked) box.addView(Ui.text(a, T.t("Eure gemeinsame Datei ist noch nicht verschlüsselt."), 15, Ui.TEXT), Ui.full(a, 8));
-                box.addView(Ui.button(a, locked ? T.t("Einladungscode eingeben") : T.t("Verschlüsseln"), true, v -> {
+        }
+        if (!Sync.others(a, id).isEmpty()) box.addView(Ui.button(a, T.t("Handys entfernen"), false, v -> {
+            keep.run();
+            shown[0].dismiss();
+            forget(id);
+        }), Ui.full(a, 8));
+        box.addView(Ui.text(a, T.t("Dein Name"), 14, Ui.DIM), Ui.full(a, 14));
+        box.addView(me);
+        box.addView(Ui.text(a, T.t("Kurzer Name für dieses Profil, nur auf diesem Handy"), 14, Ui.DIM), Ui.full(a, 14));
+        box.addView(label);
+        box.addView(Ui.text(a, T.t("Bei geschlossener App wird etwa alle 15 Minuten abgeglichen, im Stromsparmodus seltener."), 14, Ui.DIM), Ui.full(a, 12));
+        android.widget.ScrollView scroll = new android.widget.ScrollView(a);
+        scroll.addView(box);
+        shown[0] = new AlertDialog.Builder(a).setTitle(T.t("Gemeinsames Profil") + ": " + a.families.names(Sync.circle(a, id))).setView(scroll)
+                .setPositiveButton(T.t("Speichern"), (d, w) -> {
+                    keep.run();
+                    a.render();
+                    a.handler.postDelayed(a::syncNow, 300);
+                }).setNegativeButton(T.t("Trennen"), (d, w) -> {
                     rename(me);
-                    shown[0].dismiss();
-                    if (locked) VaultForm.enterCode(a);
-                    else VaultForm.encrypt(a);
-                }), Ui.full(a, 8));
-            }
-            box.addView(Ui.text(a, T.t("Bei geschlossener App wird etwa alle 15 Minuten abgeglichen, im Stromsparmodus seltener."), 14, Ui.DIM), Ui.full(a, 8));
-            box.addView(me, Ui.full(a, 8));
-            b.setPositiveButton(T.t("Jetzt abgleichen"), (d, w) -> {
-                rename(me);
-                a.handler.postDelayed(a::syncNow, 300);
-            }).setNegativeButton(T.t("Trennen"), (d, w) -> {
-                rename(me);
-                Sync.stop(a, a.store.id);
-                a.render();
-                a.toast(T.t("Getrennt. Deine Einträge bleiben auf diesem Handy."));
-            });
-            if (!locked) b.setNeutralButton(T.t("Einladen"), (d, w) -> familyCreated());
-        } else {
-            box.addView(Ui.text(a, T.t("Mehrere Handys gleichen sich über eine Datei ab, die ihr euch in Google Drive teilt. Der erste Elternteil legt sie an, die anderen öffnen sie. Geteilt werden Schlaf, Tagebuch, Termine und die Angaben zum Kind. Musik und Sticker bleiben auf jedem Handy eigene. Bei mehreren Kindern bekommt jedes seine eigene Datei.\n\nGibt es auf beiden Handys schon Einträge, werden sie zusammengeführt."), 15, Ui.DIM));
-            box.addView(me, Ui.full(a, 8));
-            b.setNegativeButton(T.t("Abbrechen"), null).setNeutralButton(T.t("Öffnen"), (d, w) -> {
-                rename(me);
-                openFamily();
-            });
-            if (a.store.hasBirthDay) b.setPositiveButton(T.t("Anlegen"), (d, w) -> {
-                rename(me);
-                a.pickFile(new Intent(Intent.ACTION_CREATE_DOCUMENT).setType("application/json")
-                        .putExtra(Intent.EXTRA_TITLE, familyFile()), MainActivity.NEW_FAMILY);
-            });
-        }
-        shown[0] = b.show();
-    }
-
-    /** Hat das Kind schon Einträge, könnte die Datei zu einem anderen gehören. Zusammengeführtes lässt sich nicht mehr trennen. */
-    private void openFamily() {
-        if (!a.store.hasBirthDay) {
-            a.openFamily();
-            return;
-        }
-        String name = Children.name(a, a.store.id);
-        new AlertDialog.Builder(a).setTitle(T.t("Geht es um {0}?", name))
-                .setMessage(T.t("Die Einträge aus der Datei werden mit denen von {0} zusammengeführt. Gehört die Datei zu einem anderen Kind, legt die App dafür einen eigenen Bereich an.", name))
-                .setNeutralButton(T.t("Abbrechen"), null).setNegativeButton(T.t("Anderes Kind"), (d, w) -> a.join())
-                .setPositiveButton(T.t("Ja, {0}", name), (d, w) -> a.openFamily()).show();
+                    Sync.leave(a, id);
+                    a.render();
+                    a.toast(T.t("Getrennt. Deine Einträge bleiben auf diesem Handy."));
+                }).setNeutralButton(T.t("Abbrechen"), null).show();
     }
 
     /** Alte Handys und deinstallierte Apps aus der Liste nehmen. */
-    private void forget() {
-        java.util.Map<String, String> others = Sync.others(a);
+    private void forget(int id) {
+        java.util.Map<String, String> others = Sync.others(a, id);
         List<String> ids = new ArrayList<>(others.keySet()), gone = new ArrayList<>();
         new AlertDialog.Builder(a).setTitle(T.t("Handys entfernen"))
                 .setMultiChoiceItems(others.values().toArray(new String[0]), null, (d, i, on) -> {
                     if (on) gone.add(ids.get(i));
                     else gone.remove(ids.get(i));
                 })
-                .setNegativeButton(T.t("Abbrechen"), (d, w) -> family())
+                .setNegativeButton(T.t("Abbrechen"), (d, w) -> manage(id))
                 .setPositiveButton(T.t("Entfernen"), (d, w) -> {
                     if (gone.isEmpty()) return;
                     Sync.forget(a, gone);
@@ -532,28 +519,25 @@ final class MorePage {
         }).setPositiveButton(T.t("Schließen"), null).show();
     }
 
-    private void rename(EditText me) {
+    void rename(EditText me) {
         a.store.me = me.getText().toString().trim();
         a.store.save();
     }
 
-    private String familyFile() {
-        return "Zwergentakt " + (Children.several(a) ? Children.name(a, a.store.id) : T.t("Familie")) + ".json";
-    }
-
-    void familyCreated() {
+    /** Die Einladung gilt für alle Kinder in derselben Datei. */
+    void familyCreated(int id) {
         LinearLayout box = Ui.column(a);
         int pad = Ui.dp(a, 20);
         box.setPadding(pad, pad / 2, pad, 0);
-        box.addView(Ui.text(a, T.t("1. Öffne Google Drive und suche „{0}“.\n2. Tippe auf Teilen, gib die Adresse des anderen Elternteils ein und wähle „Mitbearbeiter“.\n3. Auf dem anderen Handy Zwergentakt installieren, dann Mehr, Gemeinsames Profil, Öffnen. Die Datei liegt in Drive unter „Für mich freigegeben“.\n\nTeile die Datei nur mit einzelnen Personen und nicht über einen offenen Link. Abgeglichen wird, wenn die App geöffnet ist und Internet hat.", familyFile()), 15, Ui.TEXT));
-        String code = Sync.code(a, a.store.id);
+        box.addView(Ui.text(a, T.t("1. Öffne Google Drive und suche „{0}“.\n2. Tippe auf Teilen, gib die Adresse der anderen Person ein und wähle „Mitbearbeiter“.\n3. Auf dem anderen Handy Zwergentakt installieren, dann Mehr, Kinder, Einladung annehmen. Die Datei liegt in Drive unter „Für mich freigegeben“.\n\nTeile die Datei nur mit einzelnen Personen und nicht über einen offenen Link.", Sync.fileName(a, id)), 15, Ui.TEXT));
+        String code = Sync.code(a, id);
         if (!code.isEmpty()) {
             box.addView(Ui.text(a, T.t("4. Die App fragt dort nach dem Einladungscode. Am einfachsten scannt ihr ihn hier ab."), 15, Ui.TEXT), Ui.full(a, 8));
             VaultForm.invitation(a, box, code);
         }
         android.widget.ScrollView scroll = new android.widget.ScrollView(a);
         scroll.addView(box);
-        new AlertDialog.Builder(a).setTitle(T.t("Anderen Elternteil einladen")).setView(scroll)
+        new AlertDialog.Builder(a).setTitle(T.t("Einladen: {0}", a.families.names(Sync.circle(a, id)))).setView(scroll)
                 .setPositiveButton(T.t("Verstanden"), null).show();
     }
 
