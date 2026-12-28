@@ -26,7 +26,7 @@ final class Menus {
 
     /** Alles im Reiter Orga. */
     static final String[] ORGA = {"Die ersten Wochen", "Hebamme", "Notfallkarte", "Termine und U-Untersuchungen", "Impfkalender", "Impfausweis", "Zahnkalender", "Wachstumskurven", "Beikost-Liste",
-            "Bericht für die Kinderarztpraxis", "To-do-Liste", "Abpumpen", "Vorrat und Inventar", "Musik und Geräusche", "Abendritual", "Zeitumstellung und Reise", "Töpfchen", "Bildkarten", "Sanduhr", "Hobbys",
+            "Bericht für die Kinderarztpraxis", "To-do-Liste", "Eigene Kacheln", "Abpumpen", "Vorrat und Inventar", "Musik und Geräusche", "Abendritual", "Zeitumstellung und Reise", "Töpfchen", "Bildkarten", "Sanduhr", "Hobbys",
             "Wörter und Sprüche", "Stundenplan", "Hausaufgaben und Arbeiten", "Aufgaben und Sterne", "Taschengeld", "Medienzeit", "Kita", "Wunschliste", "Nachtdienst", "Übergabe", "Babysitter-Ansicht", "Album",
             "Wochenrückblick"};
 

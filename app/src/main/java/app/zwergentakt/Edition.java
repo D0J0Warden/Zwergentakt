@@ -20,6 +20,11 @@ final class Edition {
     private static final Set<String> NAMES = new HashSet<>(Arrays.asList("Krankheit", "Medikament", "Temperatur", "Hebamme", "Impfkalender", "Impfausweis",
             "Bericht für die Kinderarztpraxis", "Infos zu Krankheit und Unfall"));
 
+    /** Was die Fassung für Google Play nur dem Namen nach zeigt, mit Verweis auf das Projekt. */
+    static final String[] FULL = {"Krankheit", "Medikament", "Temperatur", "Impfkalender", "Impfausweis", "U-Untersuchungen", "Hebamme", "Infos zu Krankheit und Unfall"};
+    /** Die Projektseite, nicht die APK: Google Play verbietet Apps, Programme von anderswo zu laden. */
+    static final String URL = "https://github.com/D0J0Warden/Zwergentakt";
+
     /** Texte, in denen sonst Medizinisches vorkäme: immer der ganze Text und dahinter sein Ersatz. */
     private static final String[] TEXTS = {
             "Termine und U-Untersuchungen", "Termine",

@@ -39,6 +39,14 @@ final class DiaryPage {
             }
             line.addView(quick(name), Ui.share(a, left ? 0 : 8));
         }
+        for (Thing t : Tile.all(a.store.things)) {
+            boolean left = line == null || line.getChildCount() == 2;
+            if (left) {
+                line = Ui.row(a);
+                page.addView(line, Ui.full(a, 8));
+            }
+            line.addView(a.tiles.button(t), Ui.share(a, left ? 0 : 8));
+        }
         if (a.store.simple) page.addView(Ui.text(a, T.t("Ein Tipp trägt sofort ein. Lange drücken öffnet die genauen Angaben."), 14, Ui.DIM), Ui.full(a, 8));
         a.logged(page);
         LinearLayout row = Ui.row(a);
@@ -192,7 +200,20 @@ final class DiaryPage {
             kinds.add(i);
             names.add(name);
         }
-        new AlertDialog.Builder(a).setTitle(T.t("Was möchtest du eintragen?")).setItems(T.all(names.toArray(new String[0])), (d, at) -> {
+        // Eigene Kacheln heißen, wie die Familie sie nennt, und werden nicht übersetzt.
+        List<Thing> tiles = Tile.all(a.store.things);
+        List<String> items = new ArrayList<>(Arrays.asList(T.all(names.toArray(new String[0]))));
+        for (Thing t : tiles) items.add(t.title);
+        items.add(T.t("Neue Kachel"));
+        new AlertDialog.Builder(a).setTitle(T.t("Was möchtest du eintragen?")).setItems(items.toArray(new String[0]), (d, at) -> {
+            if (at == items.size() - 1) {
+                a.tiles.form(null);
+                return;
+            }
+            if (at >= kinds.size()) {
+                a.tiles.tap(tiles.get(at - kinds.size()));
+                return;
+            }
             int i = kinds.get(at);
             if (i == Event.NAMES.length) a.openMilk();
             else if (i == Event.NAMES.length + 1) a.speak();
@@ -210,6 +231,10 @@ final class DiaryPage {
     void edit(int type, Event old) {
         if (type == Event.TOOTH) {
             a.open(MainActivity.TEETH);
+            return;
+        }
+        if (old != null && Tile.is(old)) {
+            a.tiles.edit(old, false);
             return;
         }
         if (old != null && Calm.is(old)) {

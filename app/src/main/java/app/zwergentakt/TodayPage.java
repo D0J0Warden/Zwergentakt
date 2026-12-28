@@ -225,6 +225,14 @@ final class TodayPage {
             b.setMinHeight(Ui.dp(a, 56));
             row.addView(b, Ui.share(a, left ? 0 : 8));
         }
+        for (Thing t : Tile.home(store.things)) {
+            boolean left = row == null || row.getChildCount() == 2;
+            if (left) {
+                row = Ui.row(a);
+                page.addView(row, Ui.full(a, 8));
+            }
+            row.addView(a.tiles.button(t), Ui.share(a, left ? 0 : 8));
+        }
         for (Entry e : own) if (e.show != null) e.show.run();
 
         if (all) {

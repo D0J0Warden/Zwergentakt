@@ -201,6 +201,7 @@ final class MorePage {
 
         new Group(page, "Haushalt und Alltag", kind);
         entry("To-do-Liste", "Täglich, an festen Tagen oder mehrmals pro Woche, mit Erinnerung", () -> a.open(MainActivity.HABITS));
+        entry("Eigene Kacheln", "Selbst gemachte Knöpfe für alles, was noch fehlt", () -> a.open(MainActivity.TILES));
         entry("Abpumpen", "Stoppuhr, danach geht die Menge in den Vorrat", () -> a.open(MainActivity.PUMP));
         entry("Vorrat und Inventar", "Windeln, Muttermilch und mehr, mit Verbrauch und Einkaufsliste", a::openStock);
         entry("Musik und Geräusche", "YouTube, Spotify, Amazon Music und Rauschen, mit Timer", () -> a.open(MainActivity.MUSIC_PAGE));
@@ -254,7 +255,32 @@ final class MorePage {
             page.addView(Ui.text(a, T.t("Haltet ihr gerade nicht fest: {0}", String.join(", ", T.all(skipped.toArray(new String[0])))), 14, Ui.DIM), Ui.full(a, 12));
             page.addView(Ui.button(a, T.t("Was möchtet ihr festhalten?"), false, v -> a.open(MainActivity.TRACK)), Ui.full(a, 8));
         }
-        if (hidden.isEmpty() && !a.store.allAges) return;
+        if (!hidden.isEmpty() || a.store.allAges) ages(page);
+        if (!Edition.medical) full(page);
+    }
+
+    /** Was es nur in der vollständigen Fassung gibt: Namen ohne Funktion und der Weg dorthin. */
+    private void full(LinearLayout page) {
+        page.addView(Ui.title(a, T.t("Nur in der vollständigen Fassung")));
+        page.addView(Ui.text(a, T.t("Diese Bereiche gibt es hier nicht. Die vollständige Fassung ist ebenfalls kostenlos und steht auf GitHub."), 14, Ui.DIM));
+        LinearLayout row = null;
+        for (int i = 0; i < Edition.FULL.length; i++) {
+            String name = Edition.FULL[i];
+            if (i % 2 == 0) {
+                row = Ui.row(a);
+                page.addView(row, Ui.full(a, 8));
+            }
+            TextView b = Ui.button(a, T.t(name), false, v -> new AlertDialog.Builder(a).setTitle(T.t(name))
+                    .setMessage(T.t("Diesen Bereich gibt es nur in der vollständigen Fassung auf GitHub. Sie ersetzt diese App. Speichere deshalb zuerst eine Sicherung und deine Fotos, lösche dann diese App und lies beides in der neuen wieder ein."))
+                    .setNegativeButton(T.t("Abbrechen"), null).setPositiveButton(T.t("GitHub öffnen"), (d, w) -> browse(Edition.URL)).show());
+            b.setTextColor(Ui.DIM);
+            b.setBackground(Ui.box(a, Ui.SURFACE, Ui.ROUND));
+            row.addView(b, Ui.share(a, i % 2 == 0 ? 0 : 8));
+        }
+        if (Edition.FULL.length % 2 != 0) row.addView(new View(a), Ui.share(a, 8));
+    }
+
+    private void ages(LinearLayout page) {
         page.addView(Ui.text(a, hidden.isEmpty() ? T.t("Du siehst alles, unabhängig vom Alter.") : T.t("Passt gerade nicht zum Alter: {0}", String.join(", ", T.all(hidden.toArray(new String[0])))), 14, Ui.DIM), Ui.full(a, 20));
         page.addView(Ui.button(a, hidden.isEmpty() ? T.t("Nur Passendes anzeigen") : T.t("Alles anzeigen"), false, v -> {
             a.store.allAges = !a.store.allAges;

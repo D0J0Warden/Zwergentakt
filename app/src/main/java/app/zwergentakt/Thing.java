@@ -49,6 +49,8 @@ final class Thing extends Item {
     /** Hebamme: title = Name, text = Telefon. Frage an sie: title, count = 1 geklärt. Notiz zum Besuch: title, at = Zeit.
      * Eine Aufnahme zu Frage oder Notiz liegt nur auf dem Handy, siehe Media. */
     static final String MIDWIFE = "midwife", QUESTION = "question", ADVICE = "advice";
+    /** Eigene Kachel, siehe Tile: title = Name, text = steht jedes Mal dabei, log = Emoji, count = 1 fragt vorher nach dem Text, state = 1 nur im Tagebuch. */
+    static final String TILE = "tile";
     /** Zeile der Notfallkarte: text. */
     static final String INFO = "info";
 

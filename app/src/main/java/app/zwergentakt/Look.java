@@ -31,7 +31,7 @@ final class Look {
                 "Schläfchen", "🧸", "Nachtschlaf", "💤", "Nacht", "💤");
         put(CORAL, "Die ersten Wochen", "🐣", "Hebamme", "🤲", "Infos zu Krankheit und Unfall", "📖", "Guide", "👋", "Wunschliste", "🎁", "Wieso kostet die App nichts?", "💛", "Datenschutzerklärung", "🔐", "Nur eine Unterstützung", "🤍", "Notfallkarte", "🆘", "Kita", "🧸", "Aufgaben und Sterne", "⭐", "Schule und Taschengeld", "🎒");
         put(SKY, "Abpumpen", "🍼", "Töpfchen", "🚽", "Hausaufgaben und Arbeiten", "📝", "Medienzeit", "📺");
-        put(MINT, "To-do-Liste", "✅", "Stundenplan", "🎒", "Hobbys", "⚽", "Taschengeld", "💰");
+        put(MINT, "Eigene Kacheln", "🧩", "To-do-Liste", "✅", "Stundenplan", "🎒", "Hobbys", "⚽", "Taschengeld", "💰");
         put(LILAC, "Wörter und Sprüche", "💬", "Bildkarten", "🖼️", "Sanduhr", "⏳");
         put(SUN, "Nachtlicht", "💡", "Licht", "💡", "Aufwachen", "🌞", "Zeitumstellung und Reise", "✈️", "Übergabe", "🤝", "Babysitter-Ansicht", "🧑‍🍼", "Wochenrückblick", "🗓️", "Kinder", "🧒", "Rückmeldung zum Testen", "💌");
     }
@@ -58,6 +58,7 @@ final class Look {
     /** Bild zu einem Eintrag im Tagebuch. */
     static View badge(Context c, Event e) {
         if (Calm.is(e)) return badge(c, "Weinen", 36);
+        if (Tile.is(e)) return circle(c, Tile.emoji(e), SUN, 36);
         switch (e.type) {
             case Event.BOTTLE:
                 return badge(c, "Flasche", 36);
@@ -84,6 +85,11 @@ final class Look {
             default:
                 return circle(c, "✏️", SKY, 36);
         }
+    }
+
+    /** Bild einer eigenen Kachel. */
+    static View badge(Context c, Thing tile) {
+        return circle(c, Tile.emoji(tile), SUN, 36);
     }
 
     private static View circle(Context c, String emoji, int color, int dp) {
