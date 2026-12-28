@@ -248,7 +248,7 @@ final class StartPage {
         page.addView(new View(a), new LinearLayout.LayoutParams(1, Ui.dp(a, 10)));
         point(page, "🎁", T.t("Keine Werbung und kein Abo"), T.t("Alle Funktionen sind von Anfang an dabei."));
         point(page, "🔒", T.t("Deine Daten gehören dir"), T.t("Du bezahlst auch nicht mit Daten. Alles bleibt auf deinem Handy, außer du teilst es selbst."));
-        point(page, "🌍", T.t("Freie Software"), T.t("Die App steht unter der GNU GPL. Jeder darf sie nutzen, weitergeben und verbessern."));
+        point(page, "🌍", T.t("Quellcode für alle einsehbar"), T.t("Der Quellcode steht auf GitHub. Die App darfst du kostenlos nutzen und unverändert weitergeben."));
         point(page, "🍏", T.t("Und fürs iPhone?"), T.t("Eine Version für iOS ist aktuell nicht geplant. Apple verlangt dafür jedes Jahr eine Gebühr, und die müsste ich bei einer kostenlosen App selbst tragen."));
         point(page, "💡", T.t("Fehlt dir etwas?"), T.t("Zwergentakt wächst mit den Ideen aus dem Familienalltag. Schreib mir gern, was dir helfen würde."));
         button(page, T.t("Rückmeldung zum Testen"), false, () -> FeedbackForm.show(a));

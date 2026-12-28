@@ -33,6 +33,7 @@ The app sends no entries unless you act. These connections exist:
 - **YouTube** (optional): the app uses Google's YouTube API Services. Looking up a title, playing videos or linking an account connects the phone to Google. [Google's privacy policy](https://policies.google.com/privacy) and the [YouTube Terms of Service](https://www.youtube.com/t/terms) apply. If you link an account, the app only reads your playlists. The access key for this stays on the phone. You can end access in the app or at https://myaccount.google.com/permissions.
 - **Spotify and Amazon Music** (optional): the app only opens saved links in the respective app. When you add a Spotify link, it asks Spotify once for the title. The privacy policies of [Spotify](https://www.spotify.com/legal/privacy-policy/) and [Amazon](https://www.amazon.com/privacy) apply.
 - **Source check**: once a week the app opens the public pages of the listed sources, for example of public authorities. As with any visit, these pages see the IP address. No entries are sent.
+- **Send an idea** (optional): opens an empty email draft to the developer. Nothing is attached automatically except the app version in the subject.
 - **Feedback** (optional): the app creates an email draft to the developer with visible statistics. Only you can send it. We use the email only to improve the app and to answer you, and delete it on request.
 
 ## Permissions
@@ -65,3 +66,5 @@ The app is not a medical device. It does not diagnose, treat, cure or prevent an
 ## Changes
 
 If something changes, the new version appears on this page with its date. Earlier versions can be seen in the history on GitHub.
+
+On a computer (browser and Windows) the app stores everything only in the browser storage of that computer. The same rules apply as on the phone, nothing is sent to us.

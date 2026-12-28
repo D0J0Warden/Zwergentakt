@@ -72,7 +72,7 @@ final class Thing extends Item {
     static final String MEAL = "meal";
     /** Schulferien: Bundesland, je Kind eines, text = Kürzel aus Holidays. Eigene freie Tage: title, at = erster Tag, count = Anzahl. */
     static final String LAND = "land", OFF = "off";
-    /** Zeile der Notfallkarte: text. */
+    /** Zeile der Notfallkarte: text. Selbst angelegte haben title, at = angelegt, state = 1 für die Rückseite. */
     static final String INFO = "info";
 
     String kind = "", title = "", text = "", log = "";

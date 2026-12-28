@@ -33,6 +33,7 @@ Ohne dein Zutun überträgt die App keine Einträge. Diese Verbindungen gibt es:
 - **YouTube** (freiwillig): Die App nutzt die YouTube API Services von Google. Beim Suchen des Titels, beim Abspielen und beim Verknüpfen verbindet sich das Handy mit Google. Es gelten die [Datenschutzerklärung von Google](https://policies.google.com/privacy) und die [Nutzungsbedingungen von YouTube](https://www.youtube.com/t/terms). Verknüpfst du ein Konto, liest die App nur deine Playlists. Der Zugriffsschlüssel dafür bleibt auf dem Handy. Den Zugriff beendest du in der App oder unter https://myaccount.google.com/permissions.
 - **Spotify und Amazon Music** (freiwillig): Die App öffnet nur gespeicherte Links in der jeweiligen App. Beim Hinzufügen eines Spotify-Links fragt sie bei Spotify einmal den Titel ab. Es gelten die Datenschutzerklärungen von [Spotify](https://www.spotify.com/legal/privacy-policy/) und [Amazon](https://www.amazon.de/privacy).
 - **Quellenprüfung**: Einmal pro Woche ruft die App die öffentlichen Seiten der genannten Quellen ab, zum Beispiel von Behörden. Dabei sehen diese Seiten wie bei jedem Aufruf die IP-Adresse. Einträge werden nicht übertragen.
+- **Idee senden** (freiwillig): Öffnet einen leeren Mail-Entwurf an den Entwickler. Es wird nichts von selbst beigefügt außer der Versionsnummer der App im Betreff.
 - **Rückmeldung** (freiwillig): Die App erstellt einen Mail-Entwurf mit einer sichtbaren Statistik an den Entwickler. Abgeschickt wird er nur von dir. Die Mail nutzen wir nur, um die App zu verbessern und dir zu antworten. Auf Wunsch löschen wir sie.
 
 ## Berechtigungen
@@ -65,3 +66,5 @@ Die App ist kein Medizinprodukt. Sie diagnostiziert, behandelt, heilt und verhin
 ## Änderungen
 
 Ändert sich etwas, steht die neue Fassung mit Datum auf dieser Seite. Frühere Fassungen sind auf GitHub im Verlauf zu sehen.
+
+Am Computer (Browser und Windows) speichert die App alles nur im Browser-Speicher dieses Computers. Es gelten dieselben Regeln wie auf dem Handy, nichts geht an uns.

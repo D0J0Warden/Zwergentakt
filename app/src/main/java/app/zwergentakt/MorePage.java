@@ -315,6 +315,7 @@ final class MorePage {
         call(page, T.t("Elterntelefon"), "0800 111 0 550", T.t("Kostenlos. Mo bis Fr 9 bis 17 Uhr, Di und Do bis 19 Uhr"));
         page.addView(Ui.button(a, Look.mark("Guide") + T.t("Guide: die App kennenlernen"), false, v -> a.start.again()), Ui.full(a, 14));
         if (Edition.medical) page.addView(Ui.button(a, Look.mark("Infos zu Krankheit und Unfall") + T.t("Infos zu Krankheit und Unfall"), false, v -> a.open(MainActivity.WHERE)), Ui.full(a, 8));
+        IdeaForm.add(a, page);
         search = new EditText(a);
         search.setHint(T.t("Suchen, zum Beispiel Zahn"));
         search.setSingleLine();
@@ -413,7 +414,7 @@ final class MorePage {
 
         orga(page, HIDDEN);
         favorites(top, T.t("Tippe bei einem Eintrag auf den Stern, auch im Reiter Orga. Dann steht er hier oben."));
-        page.addView(Ui.text(a, T.t("Version {0}. Alle Daten bleiben auf diesem Handy, außer du teilst oder exportierst sie selbst. Die App ist freie Software unter der GNU GPL ab Version 3. Welche freien Bausteine darin stecken, steht unter „Lizenzen“. Die App ist kein Medizinprodukt und ersetzt keine ärztliche Beratung.", a.version()), 14, Ui.DIM), Ui.full(a, 14));
+        page.addView(Ui.text(a, T.t("Version {0}. Alle Daten bleiben auf diesem Handy, außer du teilst oder exportierst sie selbst. Der Quellcode ist für alle einsehbar, Änderungen sind nicht erlaubt. Welche freien Bausteine darin stecken, steht unter „Lizenzen“. Die App ist kein Medizinprodukt und ersetzt keine ärztliche Beratung.", a.version()), 14, Ui.DIM), Ui.full(a, 14));
         if (!Edition.medical) page.addView(Ui.text(a, T.t("Fassung für Google Play, ohne medizinische Funktionen. Bereits gespeicherte Einträge dazu bleiben erhalten."), 14, Ui.DIM), Ui.full(a, 8));
         filter();
     }
@@ -509,7 +510,7 @@ final class MorePage {
     }
 
     /** Name, Verwendung und Lizenztext der fremden Bestandteile, siehe NOTICE.md. */
-    private static final String[][] PARTS = {{"Zwergentakt", "GPL-3.0.txt"}, {"ZXing", "Apache-2.0.txt"}, {"Tesseract OCR, tessdata_fast", "Apache-2.0.txt"}, {"Leptonica", "BSD-2-Clause-Leptonica.txt"}, {"Nunito", "OFL-1.1-Nunito.txt"}};
+    private static final String[][] PARTS = {{"Zwergentakt", "Zwergentakt-Lizenz.txt"}, {"ZXing", "Apache-2.0.txt"}, {"Tesseract OCR, tessdata_fast", "Apache-2.0.txt"}, {"Leptonica", "BSD-2-Clause-Leptonica.txt"}, {"Nunito", "OFL-1.1-Nunito.txt"}, {"pygrowup", "BSD-3-Clause-pygrowup.txt"}};
 
     private void licenses() {
         List<String[]> parts = new ArrayList<>(Arrays.asList(PARTS));

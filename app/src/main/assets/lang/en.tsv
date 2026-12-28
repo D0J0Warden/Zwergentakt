@@ -1099,7 +1099,6 @@ Verbrauch eintragen	Record usage
 Verbraucht in {0}	Used, in {0}
 Verfügbar: {0} {1}{2}	Available: {0} {1}{2}
 Verglichen werden die letzten {0} Tage ohne Krankheit. Das ist ein Zusammenhang und kein Beweis, probiert es einfach aus.	This compares the last {0} days without illness. It is a correlation and not proof, just try it out.
-Version {0}. Alle Daten bleiben auf diesem Handy, außer du teilst oder exportierst sie selbst. Die App ist freie Software unter der GNU GPL ab Version 3. Welche freien Bausteine darin stecken, steht unter „Lizenzen“. Die App ist kein Medizinprodukt und ersetzt keine ärztliche Beratung.	Version {0}. All data stays on this phone unless you share or export it yourself. The app is free software under the GNU GPL version 3 or later. The free components it contains are listed under “Licences”. The app is not a medical device and does not replace medical advice. The translation was made by machine; please tell us about mistakes.
 Versuch eintragen	Record an attempt
 Vertragen	Tolerated
 Verwerfen	Discard
@@ -1691,8 +1690,6 @@ Keine Werbung und kein Abo	No ads and no subscription
 Alle Funktionen sind von Anfang an dabei.	All features are included from the start.
 Deine Daten gehören dir	Your data belongs to you
 Du bezahlst auch nicht mit Daten. Alles bleibt auf deinem Handy, außer du teilst es selbst.	You don’t pay with your data either. Everything stays on your phone unless you share it yourself.
-Freie Software	Free software
-Die App steht unter der GNU GPL. Jeder darf sie nutzen, weitergeben und verbessern.	The app is licensed under the GNU GPL. Anyone may use it, pass it on and improve it.
 Fehlt dir etwas?	Is something missing?
 Zwergentakt wächst mit den Ideen aus dem Familienalltag. Schreib mir gern, was dir helfen würde.	Zwergentakt grows with ideas from everyday family life. Feel free to write to me about what would help you.
 Als Datei speichern	Save as a file
@@ -2790,3 +2787,28 @@ Passt keine der Rollen unten? Lege selbst eine an und bestimme je Bereich, was s
 Angaben zum Kind, Elternabende und Rollen ändern immer nur Eltern.	Only parents can ever change the child’s details, parents’ evenings and roles.
 Nicht gezeigte Bereiche sind nur ausgeblendet, ihre Einträge liegen trotzdem auf dem Handy.	Hidden areas are only not shown, their entries are still stored on the phone.
 Handys mit dieser Rolle können danach nur noch ansehen, bis du ihnen eine andere gibst.	Phones with this role can then only view until you give them another one.
+Idee senden	Send an idea
+Nächste Idee ab {0}	Next idea from {0}
+Meine Idee	My idea
+Was fehlt dir in der App, was könnte einfacher sein? Dein Mailprogramm öffnet sich, du schreibst deine Idee und schickst sie selbst ab. Der Empfänger sieht dabei deine Mailadresse. Danach geht es in 14 Tagen wieder.	What is missing in the app, what could be easier? Your email program opens, you write your idea and send it yourself. The recipient will see your email address. After that you can send another one in 14 days.
+Zwergentakt braucht wieder Zugriff auf deine Dateien, für Sicherung und gemeinsames Profil.	Zwergentakt needs access to your files again, for backups and the shared profile.
+Zugriff erlauben	Allow access
+Dieser Browser kann keine Ordner merken. Nimm am Computer Chrome oder Edge.	This browser cannot remember folders. On a computer, use Chrome or Edge.
+Dieser Browser kann keine gemeinsame Datei nutzen. Nimm am Computer Chrome oder Edge.	This browser cannot use a shared file. On a computer, use Chrome or Edge.
+In die Zwischenablage kopiert	Copied to the clipboard
+„{0}“ liegt jetzt bei deinen Downloads. Öffne die mytonies-App oder die Webseite, wähle deinen Kreativ-Tonie und lade die Datei hoch.	“{0}” is now in your downloads. Open the mytonies app or website, choose your Creative Tonie and upload the file.
+Eigenes Feld	Your own field
+Name des Feldes, zum Beispiel Nachbarin	Name of the field, for example neighbour
+Angabe	Details
+Auf der Scheckkarte	On the wallet card
+Vorderseite	Front
+Rückseite	Back
+Bitte Name und Angabe ausfüllen.	Please fill in the name and the details.
+Hilfsmittel, zum Beispiel Brille	Aids, for example glasses
+Das beruhigt mich	What calms me down
+Sprachen zu Hause	Languages at home
+Adresse	Address
+Darf mich abholen	Allowed to pick me up
+Version {0}. Alle Daten bleiben auf diesem Handy, außer du teilst oder exportierst sie selbst. Der Quellcode ist für alle einsehbar, Änderungen sind nicht erlaubt. Welche freien Bausteine darin stecken, steht unter „Lizenzen“. Die App ist kein Medizinprodukt und ersetzt keine ärztliche Beratung.	Version {0}. All data stays on this phone unless you share or export it yourself. Everyone can view the source code, changes are not allowed. The free components it contains are listed under “Licences”. The app is not a medical device and does not replace medical advice. The translation was made by machine; please tell us about mistakes.
+Quellcode für alle einsehbar	Source code open to view
+Der Quellcode steht auf GitHub. Die App darfst du kostenlos nutzen und unverändert weitergeben.	The source code is on GitHub. You may use the app free of charge and pass it on unmodified.
