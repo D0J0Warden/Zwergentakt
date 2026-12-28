@@ -5,6 +5,7 @@ import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.graphics.Bitmap;
 import android.graphics.Color;
+import android.net.Uri;
 import android.os.PersistableBundle;
 import android.text.InputType;
 import android.view.Gravity;
@@ -17,6 +18,8 @@ import android.widget.TextView;
 
 import com.google.zxing.common.BitMatrix;
 
+import java.util.function.BiConsumer;
+import java.util.function.BiPredicate;
 import java.util.function.Consumer;
 
 /** Alle Fragen rund um Passwort und Einladungscode. */
@@ -329,35 +332,85 @@ final class VaultForm {
         });
     }
 
-    /** Öffnet eine gemeinsame Datei und fragt nur, wenn dieses Handy den Code nicht kennt. done bekommt Inhalt und Code. */
-    static void openFamily(MainActivity a, String text, java.util.function.BiConsumer<String, String> done) {
+    /** Öffnet eine gemeinsame Datei und fragt nur, wenn dieses Handy keinen gültigen Code kennt. done bekommt Inhalt und Code. */
+    static void openFamily(MainActivity a, Uri file, String text, BiPredicate<String, String> valid, BiConsumer<String, String> done) {
         if (!Vault.sealed(text)) {
             done.accept(text, "");
             return;
         }
         String known = Sync.known(a, text);
-        if (known != null) open(a, text, known, done);
-        else askCode(a, code -> open(a, text, code, done));
+        if (known != null) {
+            String plain = plain(a, text, known);
+            if (plain == null) return;
+            if (valid.test(plain, known)) {
+                done.accept(plain, known);
+                return;
+            }
+        }
+        askCode(a, code -> open(a, file, code, valid, done));
     }
 
-    private static void open(MainActivity a, String text, String code, java.util.function.BiConsumer<String, String> done) {
-        String plain;
+    /** null, wenn der Code nicht passt oder die Datei unbrauchbar ist. Letzteres steht dann schon da. */
+    private static String plain(MainActivity a, String text, String code) {
         try {
-            plain = Vault.open(text, java.util.Collections.singleton(code), null);
+            return Vault.open(text, java.util.Collections.singleton(code), null);
         } catch (Vault.Locked e) {
-            a.toast(T.t("Der Code stimmt nicht."));
-            askCode(a, again -> open(a, text, again, done));
-            return;
+            return null;
         } catch (org.json.JSONException e) {
             a.toast("Neuere Version".equals(e.getMessage()) ? T.t("Bitte aktualisiere Zwergentakt auf diesem Handy.") : T.t("Die gewählte Datei gehört zu keiner Familie."));
+            return null;
+        }
+    }
+
+    /**
+     * Ein frischer Code steht oft noch nicht in der Datei, die dieses Handy hat: Erst muss das andere abgleichen und Google Drive übertragen.
+     * Deshalb holt die App sie so lange neu, bis der Code passt oder jemand abbricht.
+     */
+    private static void open(MainActivity a, Uri file, String code, BiPredicate<String, String> valid, BiConsumer<String, String> done) {
+        AlertDialog d = new AlertDialog.Builder(a).setTitle(T.t("Warte auf die Einladung …"))
+                .setMessage(T.t("Dieser Code steht noch nicht in der Datei auf diesem Handy. Lass auf dem anderen Handy das Fenster mit dem Code offen. Zwergentakt holt die Datei alle 10 Sekunden neu und macht von selbst weiter.\n\nDauert es länger, öffne Google Drive und zieh die Liste nach unten. Prüfe auch, ob es die richtige Datei und der neueste Code ist."))
+                .setCancelable(false).setNegativeButton(T.t("Abbrechen"), (x, w) -> a.render())
+                .setPositiveButton(T.t("Anderer Code"), (x, w) -> askCode(a, again -> open(a, file, again, valid, done))).create();
+        look(a, file, code, valid, done, d, true);
+    }
+
+    private static void look(MainActivity a, Uri file, String code, BiPredicate<String, String> valid, BiConsumer<String, String> done, AlertDialog d, boolean first) {
+        if (a.isDestroyed() || !first && !d.isShowing()) return;
+        Runnable next = () -> {
+            if (a.isDestroyed()) return;
+            if (first) d.show();
+            a.handler.postDelayed(() -> look(a, file, code, valid, done, d, false), 10_000);
+        };
+        // Im Hintergrund wird nichts übertragen.
+        if (!first && !MainActivity.visible) {
+            next.run();
             return;
         }
-        done.accept(plain, code);
+        new Thread(() -> {
+            String text = null;
+            try {
+                text = Sync.fresh(a, file);
+            } catch (java.io.IOException | RuntimeException e) {
+                // Gerade nicht erreichbar, gleich noch einmal.
+            }
+            String now = text;
+            a.handler.post(() -> {
+                if (a.isDestroyed() || !first && !d.isShowing()) return;
+                // Während Google Drive schreibt, ist die Datei kurz leer oder unvollständig.
+                String plain = now == null || !Vault.sealed(now) ? null : plain(a, now, code);
+                if (plain == null || !valid.test(plain, code)) {
+                    next.run();
+                    return;
+                }
+                if (!first) d.dismiss();
+                done.accept(plain, code);
+            });
+        }).start();
     }
 
     private static void askCode(MainActivity a, Consumer<String> done) {
         LinearLayout box = box(a);
-        box.addView(Ui.text(a, T.t("Den Einladungscode zeigt das andere Handy unter Mehr, Familie bei deinem Namen."), 15, Ui.DIM));
+        box.addView(Ui.text(a, T.t("Den Einladungscode zeigt das andere Handy unter „Mehr“, „Familie“: dort auf deinen Namen tippen, dann auf „Einladung zeigen“. Nach einer Neuinstallation heißt es „Auf ein neues Handy einladen“."), 15, Ui.DIM));
         EditText field = a.field(T.t("Einladungscode"), "");
         letters(field);
         box.addView(field, Ui.full(a, 10));

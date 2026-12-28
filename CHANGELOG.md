@@ -2,6 +2,13 @@
 
 Alle Versionen von Zwergentakt, die neueste zuerst. Ab 2.0 installiert sich jede Version als Update über die alte, die Einträge bleiben erhalten.
 
+## 5.6 (28.12.2026)
+
+- **Einladung annehmen klappt zuverlässig**, auch nach einer Neuinstallation: Der Einladungscode steht jetzt sofort in der gemeinsamen Datei. Bisher kam er erst hinein, wenn das Fenster mit dem QR-Code geschlossen war, und das andere Handy meldete so lange „Der Code stimmt nicht“.
+- **Das neue Handy wartet von selbst**: Ist der Code noch nicht angekommen, holt die App die Datei alle 10 Sekunden neu und macht weiter, sobald er da ist. Datei und Code müssen nicht mehr mehrmals ausgewählt werden.
+- **Das einladende Handy zeigt, wie weit es ist**: ob der Code schon in der gemeinsamen Datei steht und wann die Person dabei ist. Dann schließt sich das Fenster von selbst.
+- Die Hinweise sagen genauer, wo der Code steht und wo die Datei in Google Drive liegt, auch wenn es deine eigene ist.
+
 ## 5.5 (28.12.2026)
 
 - **Der letzte Eintrag bleibt nicht mehr liegen**: Wer etwas einträgt und die App gleich schließt, dessen Eintrag geht jetzt auch dann sofort in die gemeinsame Datei, wenn gerade noch ein Abgleich läuft. Beendet das Handy die App zu früh, holt ein kurzer Lauf im Hintergrund das nach. Das gilt auch für Widget, Kachel und Benachrichtigungen.

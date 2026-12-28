@@ -6,6 +6,7 @@ import android.net.Uri;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
+import android.widget.TextView;
 
 import org.json.JSONException;
 
@@ -492,11 +493,41 @@ final class FamiliesPage {
         LinearLayout box = a.life.form();
         box.addView(Ui.text(a, Homes.care(a, f) ? T.t("Dieser Code gilt nur für {0} und für ein Handy. Nach dem Annehmen verfällt er. Danach tippst du auf „Jetzt übergeben“.", called(t)) : T.t("Dieser Code gilt nur für {0}, für ein Handy und mit der Rolle „{1}“. Nach dem Annehmen verfällt er.", called(t), Role.name(s.things, t)), 15, Ui.TEXT));
         box.addView(Ui.text(a, Homes.care(a, f) ? T.t("1. Öffne Google Drive und suche „{0}“.\n2. Tippe auf Teilen, gib die Adresse der Person ein und wähle „Mitbearbeiter“.\n3. Auf dem anderen Handy Zwergentakt installieren und „Ich betreue Kinder“ wählen, sonst Orga, Betreuung, Einladung annehmen. Die Datei liegt in Drive unter „Für mich freigegeben“.\n4. Dort den Code scannen oder eintippen.\n\nTeile die Datei nur mit einzelnen Personen und nicht über einen offenen Link.", Sync.fileName(a, f)) : T.t("1. Öffne Google Drive und suche „{0}“.\n2. Tippe auf Teilen, gib die Adresse der Person ein und wähle „Mitbearbeiter“.\n3. Auf dem anderen Handy Zwergentakt installieren, dann Mehr, Familie, Einladung annehmen. Die Datei liegt in Drive unter „Für mich freigegeben“.\n4. Dort den Code scannen oder eintippen.\n\nTeile die Datei nur mit einzelnen Personen und nicht über einen offenen Link.", Sync.fileName(a, f)), 15, Ui.DIM), Ui.full(a, 10));
+        TextView state = Ui.text(a, "", 15, Ui.ACCENT);
+        box.addView(state, Ui.full(a, 10));
         VaultForm.invitation(a, box, Person.code(t));
         if (Sync.older(a, f)) box.addView(Ui.text(a, T.t("Ein Handy in eurer Familie hat noch eine ältere Version. Es gleicht erst wieder ab, wenn dort mindestens Version 5.0 läuft."), 14, Ui.ACCENT), Ui.full(a, 10));
         ScrollView scroll = new ScrollView(a);
         scroll.addView(box);
-        new AlertDialog.Builder(a).setTitle(T.t("Einladen: {0}", called(t))).setView(scroll).setPositiveButton(T.t("Fertig"), null).show();
+        deliver(f, person, Person.code(t), state, new AlertDialog.Builder(a).setTitle(T.t("Einladen: {0}", called(t))).setView(scroll).setPositiveButton(T.t("Fertig"), null).show());
+    }
+
+    /** Solange ein Fenster offen ist, ruht der Abgleich der Seite dahinter. Die Einladung muss trotzdem gleich in die Datei, deshalb gleicht das Fenster selbst ab, bis die Person dabei ist. */
+    private void deliver(int f, String person, String code, TextView state, AlertDialog d) {
+        Runnable[] step = new Runnable[1];
+        long[] last = {0};
+        step[0] = () -> {
+            if (a.isDestroyed() || !d.isShowing()) return;
+            Thing now = null;
+            for (Thing t : new Store(a, f).things) if (t.id.equals(person)) now = t;
+            if (now != null && now.count == Person.JOINED) {
+                d.dismiss();
+                a.toast(T.t("{0} ist jetzt dabei.", called(now)));
+                return;
+            }
+            boolean there = Sync.holds(a, f, code);
+            String problem = Sync.problem(a, f);
+            state.setText(!problem.isEmpty() ? T.t(problem) : there ? T.t("✓ Der Code steht in der gemeinsamen Datei. Bis er auf dem anderen Handy ankommt, kann es etwas dauern. Lass dieses Fenster so lange offen.") : T.t("Der Code wird in die gemeinsame Datei geschrieben …"));
+            state.setTextColor(problem.isEmpty() && there ? Ui.TEXT : Ui.ACCENT);
+            long time = android.os.SystemClock.elapsedRealtime();
+            if (MainActivity.visible && !Sync.running() && (last[0] == 0 || time - last[0] > (there && MobileForm.metered(a) ? 60_000 : 10_000))) {
+                last[0] = time;
+                if (there) Sync.hurry(a);
+                Sync.run(a, null);
+            }
+            a.handler.postDelayed(step[0], 1000);
+        };
+        step[0].run();
     }
 
     // ---------------------------------------------------------------- Einladung annehmen
@@ -504,7 +535,7 @@ final class FamiliesPage {
     void invited() {
         guard(() -> {
             LinearLayout box = a.life.form();
-            box.addView(Ui.text(a, T.t("1. Öffne die Datei, die für dich freigegeben wurde. In Google Drive liegt sie unter „Für mich freigegeben“.\n2. Scanne den Einladungscode vom anderen Handy oder tippe ihn ein.\n\nDeine bisherigen Einträge bleiben erhalten."), 15, Ui.DIM));
+            box.addView(Ui.text(a, T.t("1. Öffne die Datei, die für dich freigegeben wurde. In Google Drive liegt sie unter „Für mich freigegeben“, deine eigene unter „Meine Ablage“.\n2. Scanne den Einladungscode vom anderen Handy oder tippe ihn ein.\n\nDeine bisherigen Einträge bleiben erhalten."), 15, Ui.DIM));
             new AlertDialog.Builder(a).setTitle(T.t("Einladung annehmen")).setView(box).setNegativeButton(T.t("Abbrechen"), null)
                     .setPositiveButton(T.t("Datei öffnen"), (d, w) -> a.pickFile(new Intent(Intent.ACTION_OPEN_DOCUMENT).setType("*/*"), MainActivity.OPEN_FAMILY)).show();
         });
@@ -516,7 +547,7 @@ final class FamiliesPage {
         new Thread(() -> {
             String text;
             try {
-                text = Sync.read(a, uri);
+                text = Sync.fresh(a, uri);
             } catch (java.io.IOException | RuntimeException e) {
                 text = null;
             }
@@ -524,9 +555,24 @@ final class FamiliesPage {
             a.handler.post(() -> {
                 if (a.isDestroyed()) return;
                 if (file == null) a.toast(T.t("Die Datei konnte nicht gelesen oder geschrieben werden."));
-                else VaultForm.openFamily(a, file, (plain, code) -> kids(uri, plain, code));
+                else VaultForm.openFamily(a, uri, file, (plain, code) -> admits(uri, plain, code), (plain, code) -> kids(uri, plain, code));
             });
         }).start();
+    }
+
+    /** Ob der Code hier noch gilt. Kaputte und fremde Dateien meldet kids. */
+    private boolean admits(Uri uri, String plain, String code) {
+        try {
+            String home = Circle.read(plain).home;
+            return home.isEmpty() || admits(uri, Thing.read(new org.json.JSONObject(home).optJSONArray("things")), code);
+        } catch (JSONException e) {
+            return true;
+        }
+    }
+
+    private boolean admits(Uri uri, List<Thing> home, String code) {
+        Thing key = Person.key(home), asked = Person.byCode(home, code);
+        return home.isEmpty() || Person.mine(home, Sync.self(a)) != null || Sync.home(a, uri.toString()) >= 0 || asked != null && asked.count == Person.INVITED || key != null && key.title.equals(code);
     }
 
     private void kids(Uri uri, String plain, String code) {
@@ -546,9 +592,7 @@ final class FamiliesPage {
             a.toast(T.t("Die Datei ist noch leer. Öffne die App zuerst auf dem anderen Handy und warte kurz."));
             return;
         }
-        Thing key = Person.key(home), asked = Person.byCode(home, code);
-        boolean mine = Person.mine(home, Sync.self(a)) != null || Sync.home(a, uri.toString()) >= 0;
-        if (!home.isEmpty() && !mine && !(asked != null && asked.count == Person.INVITED) && !(key != null && key.title.equals(code))) {
+        if (!admits(uri, home, code)) {
             a.toast(T.t("Dieser Einladungscode gilt nicht mehr. Bitte lass dir eine neue Einladung geben."));
             return;
         }

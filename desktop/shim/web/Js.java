@@ -194,6 +194,9 @@ public final class Js {
     public static native String fileName(String uri);
 
     /** Was beim Auswählen schon gelesen wurde, sonst null. */
+    @JSBody(params = "uri", script = "host.fresh(uri);")
+    public static native void fresh(String uri);
+
     @JSBody(params = "uri", script = "return host.ready(uri);")
     private static native Int8Array ready(String uri);
 
