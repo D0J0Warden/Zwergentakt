@@ -39,10 +39,11 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 import java.security.GeneralSecurityException;
 import java.security.MessageDigest;
+import java.time.ZoneId;
 import java.util.Arrays;
 
 /**
- * Nur in der Fassung von GitHub: sieht einmal am Tag nach einer neuen Version, auch im Mobilfunk. Von selbst lädt sie nur im WLAN, installiert wird auf einen Tipp.
+ * Nur in der Fassung von GitHub: sieht zu den Zeiten aus Checks nach einer neuen Version, auch im Mobilfunk. Von selbst lädt sie nur im WLAN, installiert wird auf einen Tipp.
  * Android nimmt ein Update nur an, wenn es mit demselben Schlüssel signiert ist wie die installierte App.
  */
 public class Updates extends JobService {
@@ -52,7 +53,10 @@ public class Updates extends JobService {
     private static final String LATEST = "https://api.github.com/repos/D0J0Warden/Zwergentakt/releases/latest";
     static final String FROM = "https://github.com/D0J0Warden/Zwergentakt/releases/download/";
     /** Nummern gelten für die ganze App, siehe SyncJob und Sources. */
-    private static final int JOB = 7, LOAD = 10;
+    private static final int JOB = 7, NEXT = 8, LOAD = 10;
+    /** Bis zu zehn Minuten später, damit nicht alle Handys im selben Moment bei GitHub anfragen. */
+    private static final int SPREAD = 600_000;
+    private static final String HINT = "Höchstens zweimal am Tag, für Updates und Notfall-Patch. Es kann einige Minuten später werden. Hatte das Handy da kein Internet oder schlief die App, holt sie es nach.";
     private static final String ABOUT = "Unterwegs braucht das Nachsehen nur wenige Kilobyte. Eine neue Version lädt die App von selbst nur im WLAN, und zwar langsam, damit das Internet für alle frei bleibt. Installiert wird erst, wenn du es antippst. GitHub sieht dabei wie bei jedem Aufruf die IP-Adresse, Einträge werden nicht übertragen.";
     private static final int LIMIT = 100_000_000;
     /** Höchstens so viele Bytes in der Sekunde. Eine Version ist damit in etwa 12 Sekunden da. */
@@ -97,16 +101,46 @@ public class Updates extends JobService {
     }
 
     static void plan(Context c) {
-        JobScheduler s = c.getSystemService(JobScheduler.class);
         Rescue.plan(c);
-        JobInfo old = s.getPendingJob(JOB);
-        if (!on(c)) {
-            s.cancel(JOB);
-            s.cancel(LOAD);
-        } else if (old == null || old.getNetworkType() != JobInfo.NETWORK_TYPE_NOT_ROAMING) {
-            // Bis 5.7 sah die App nur im WLAN nach.
-            s.schedule(new JobInfo.Builder(JOB, new ComponentName(c, Updates.class)).setPeriodic(SleepMath.DAY).setRequiredNetworkType(JobInfo.NETWORK_TYPE_NOT_ROAMING).setPersisted(true).build());
+        schedule(c, false);
+        // Manche Handys halten Aufgaben im Hintergrund an, dann holt das Öffnen der App es nach. Ist GitHub gestört, höchstens einmal in der Stunde.
+        long now = System.currentTimeMillis();
+        if (!due(c) || Math.abs(now - prefs(c).getLong("tried", 0)) < SleepMath.DAY / 24) return;
+        prefs(c).edit().putLong("tried", now).apply();
+        check(c, false, result -> {
+            if ((result == READY || result == WAITS) && c instanceof MainActivity && MainActivity.visible) ((MainActivity) c).render();
+        });
+    }
+
+    private static boolean due(Context c) {
+        return on(c) && ChecksForm.due(c, prefs(c).getLong("looked", 0));
+    }
+
+    /** Eine Aufgabe für die nächste Uhrzeit, gemeinsam für Updates und Notfall-Patch. */
+    private static void schedule(Context c, boolean changed) {
+        JobScheduler s = c.getSystemService(JobScheduler.class);
+        if (!on(c)) s.cancel(LOAD);
+        boolean waits = false;
+        for (int id : new int[] {JOB, NEXT}) {
+            JobInfo old = s.getPendingJob(id);
+            // Bis 5.7 lief die Prüfung alle 24 Stunden ohne feste Uhrzeit.
+            if (old != null && (changed || old.isPeriodic() || !on(c) && !Rescue.on(c))) s.cancel(id);
+            else waits |= old != null;
         }
+        if (!on(c) && !Rescue.on(c)) return;
+        long now = System.currentTimeMillis(), slot = Checks.next(now, ChecksForm.times(c), ZoneId.systemDefault()), planned = prefs(c).getLong("slot", 0);
+        // Eine verstrichene Aufgabe wartet noch auf Internet. Eine andere Zeit heißt, dass sich die Zeitzone geändert hat.
+        if (!waits || planned > now && planned != slot) {
+            s.cancel(NEXT);
+            schedule(c, JOB);
+        }
+    }
+
+    private static void schedule(Context c, int id) {
+        long now = System.currentTimeMillis(), slot = Checks.next(now, ChecksForm.times(c), ZoneId.systemDefault());
+        prefs(c).edit().putLong("slot", slot).apply();
+        c.getSystemService(JobScheduler.class).schedule(new JobInfo.Builder(id, new ComponentName(c, Updates.class)).setMinimumLatency(slot - now + (long) (Math.random() * SPREAD))
+                .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY).setPersisted(true).build());
     }
 
     /** Eine neuere Version, die noch nicht geladen ist, sonst leer. */
@@ -168,7 +202,7 @@ public class Updates extends JobService {
     static void settings(MainActivity a, LinearLayout box) {
         Rescue.settings(a, box);
         box.addView(Ui.text(a, T.t("Updates von GitHub"), 16, Ui.TEXT), Ui.full(a, 14));
-        box.addView(Ui.choice(a, new String[] {T.t("Täglich nachsehen"), T.t("Aus")}, on(a) ? 0 : 1, i -> turn(a, i == 0)), Ui.full(a, 6));
+        box.addView(Ui.choice(a, new String[] {T.t("Täglich nachsehen"), T.t("Aus")}, on(a) ? 0 : 1, i -> answer(a, i == 0)), Ui.full(a, 6));
         box.addView(Ui.text(a, T.t(ABOUT), 14, Ui.DIM), Ui.full(a, 6));
         if (ready(a)) box.addView(Ui.button(a, T.t("Version {0} installieren", prefs(a).getString("version", "")), true, v -> install(a)), Ui.full(a, 8));
         else if (!waiting(a).isEmpty()) box.addView(Ui.button(a, T.t("Version {0} jetzt laden ({1} MB)", waiting(a), megabytes(a)), true, v -> fetch(a)), Ui.full(a, 8));
@@ -180,6 +214,7 @@ public class Updates extends JobService {
                 a.render();
             });
         }), Ui.full(a, 8));
+        if (on(a) || Rescue.on(a)) ChecksForm.show(a, box, HINT, () -> schedule(a, true));
     }
 
     // ---------------------------------------------------------------- Laden
@@ -242,6 +277,7 @@ public class Updates extends JobService {
 
     private static int look(Context c, boolean always) throws IOException, JSONException {
         JSONObject o = latest();
+        prefs(c).edit().putLong("looked", System.currentTimeMillis()).apply();
         if (o == null) return NONE;
         String version = Version.of(o.getString("version")), sum = o.getString("sha256");
         if (!sum.matches("[0-9a-f]{64}")) throw new IOException("Prüfsumme fehlt");
@@ -331,7 +367,19 @@ public class Updates extends JobService {
 
     @Override
     public boolean onStartJob(JobParameters p) {
-        if (p.getJobId() == Rescue.DAILY || p.getJobId() == Rescue.LOAD) {
+        int id = p.getJobId();
+        if (id == JOB || id == NEXT) {
+            // Eine laufende Aufgabe kann sich nicht selbst neu ansetzen, deshalb wechseln sich zwei Nummern ab.
+            schedule(this, id == JOB ? NEXT : JOB);
+            Runnable updates = () -> {
+                if (due(this) && !running) check(this, false, result -> jobFinished(p, false));
+                else jobFinished(p, false);
+            };
+            if (Rescue.due(this)) Rescue.check(this, updates);
+            else updates.run();
+            return true;
+        }
+        if (id == Rescue.LOAD) {
             Rescue.check(this, () -> jobFinished(p, false));
             return true;
         }

@@ -37,6 +37,18 @@ public class Circles {
 
     /** Updates der Fassung von GitHub. */
     static void versions() {
+        {
+            java.time.ZoneId z = java.time.ZoneId.of("Europe/Berlin");
+            java.util.function.ToLongFunction<String> at = x -> java.time.LocalDateTime.parse(x).atZone(z).toInstant().toEpochMilli();
+            int[] one = Checks.of(""), two = Checks.of("1200,480");
+            check(one.length == 1 && one[0] == 1200 && Checks.text(two).equals("480,1200") && Checks.of("1200,1200,x,5000").length == 1 && Checks.of("1,2,3").length == 2, "Uhrzeiten: ohne Angabe 20 Uhr, höchstens zwei");
+            check(Checks.with(one, 1, 480).equals("480,1200") && Checks.with(two, 0, -1).equals("1200") && Checks.with(two, 1, 480).equals("480") && Checks.with(two, 1, 600).equals("480,600"), "Uhrzeiten: hinzufügen, ändern, entfernen");
+            check(Checks.next(at.applyAsLong("2026-12-28T19:59"), one, z) == at.applyAsLong("2026-12-28T20:00") && Checks.next(at.applyAsLong("2026-12-28T20:00"), one, z) == at.applyAsLong("2026-12-29T20:00")
+                    && Checks.next(at.applyAsLong("2026-12-28T20:00"), two, z) == at.applyAsLong("2026-12-29T08:00"), "Uhrzeiten: die nächste");
+            check(Checks.next(at.applyAsLong("2026-10-24T21:00"), one, z) - at.applyAsLong("2026-10-24T20:00") == 25 * 3_600_000L, "Uhrzeiten: auch nach der Zeitumstellung 20 Uhr");
+            long eight = at.applyAsLong("2026-12-28T20:03");
+            check(!Checks.due(eight, at.applyAsLong("2026-12-29T19:59"), one, z) && Checks.due(eight, at.applyAsLong("2026-12-29T20:01"), one, z) && Checks.due(eight, at.applyAsLong("2026-12-29T08:00"), two, z) && Checks.due(0, eight, one, z), "Uhrzeiten: je Zeit nur einmal, Versäumtes nachholen");
+        }
         check(Version.compare("V5.10", "5.9") > 0 && Version.compare("5.5", "V5.5.0") == 0 && Version.compare("5.5", "5.5.1") < 0 && Version.compare("6.0", "5.99") > 0, "Update: Versionen vergleichen");
         boolean odd = false;
         try {

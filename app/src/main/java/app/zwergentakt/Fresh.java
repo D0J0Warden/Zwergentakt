@@ -25,6 +25,7 @@ final class Fresh {
             {"5.8", "", "📌", "Pinnwand und Aufgaben fallen auf", "Neue Nachrichten stehen auf „Heute“ als Notizzettel. Deine Aufgaben haben eine eigene Karte, dort hakst du sie direkt ab."},
             {"5.8", "", "✈️", "An andere Familien senden", "Der kleine Pfeil neben Terminen und Nachrichten der Pinnwand schickt sie an eine andere Familie. Einen Termin übernimmt dort ein Tipp in den Kalender."},
             {"5.8", "A", "📝", "Aufnahmen mitschreiben", "Ab Android 13 kann der Text von Sprachnotizen und Sprachnachrichten schon beim Sprechen erscheinen. Einschalten kannst du das unter „Einstellungen“, „Bedienung und Sprache“."},
+            {"5.8", "F", "🕗", "Uhrzeit für Updates wählen", "Unter „Einstellungen“, „Handy und Geräte“ stellst du ein, wann Zwergentakt nach Updates sieht, höchstens zweimal am Tag. Voreingestellt ist 20 Uhr."},
             {"5.8", "", "🔄", "Selbst abgleichen holt Neues sofort", "Nach dem Herunterziehen wartet die App kurz auf den neuesten Stand und sagt, ob etwas Neues von den anderen dabei war."},
             {"5.7", "", "✅", "Ehrlicher Abgleich", "„Abgeglichen“ steht nur noch da, wenn wirklich Internet da war. Die anderen Handys bestätigen, was angekommen ist."},
             {"5.7", "G", "🚑", "Notfall-Patch", "Bei schweren Fehlern lädt die App die Reparatur selbst und sichert vorher alle Einträge."},

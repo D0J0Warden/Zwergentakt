@@ -4,7 +4,7 @@
 
 **Vorabversion**: Steht in der Überschrift im CHANGELOG `Vorabversion`, etwa `## 5.7 (28.12.2026, Vorabversion)`, entsteht ein Pre-Release. Updates in der App und der Link `releases/latest` bleiben dann bei der letzten normalen Version. Sobald das Wort per Pull Request verschwindet, wird daraus das normale Release.
 
-**Notfall-Patch**: Nur für schwere Fehler, etwa wenn Einträge verloren gehen können oder die App nicht mehr startet. Die Fassung von GitHub liest `notfall.json` einmal am Tag. Normal steht darin `{}`. Im Notfall:
+**Notfall-Patch**: Nur für schwere Fehler, etwa wenn Einträge verloren gehen können oder die App nicht mehr startet. Die Fassung von GitHub liest `notfall.json` ein- oder zweimal am Tag, sonst um 20 Uhr. Normal steht darin `{}`. Im Notfall:
 
 ```json
 {

@@ -30,15 +30,15 @@ import java.time.ZoneId;
 
 /**
  * Notfall-Patch, nur in der Fassung von GitHub: Für schwere Fehler steht in release/notfall.json, welche Version hilft.
- * Die App liest diese kleine Datei einmal am Tag, lädt die Version im WLAN und installiert sie, sobald niemand die App benutzt
+ * Die App liest diese kleine Datei zu den Zeiten aus Checks, lädt die Version im WLAN und installiert sie, sobald niemand die App benutzt
  * und Android das ohne Rückfrage erlaubt. Sonst genügt ein Tipp. Gewöhnliche Updates bleiben davon unberührt und freiwillig.
  */
 final class Rescue {
     private static final String NOTICE = "https://raw.githubusercontent.com/D0J0Warden/Zwergentakt/main/release/notfall.json", CHANNEL = "rescue";
     /** Nummern gelten für die ganze App, siehe SyncJob und Sources. */
-    static final int DAILY = 8, LOAD = 9;
+    static final int LOAD = 9;
     private static final int NOTE = 90_000, RED = 0xFF7A1F2B;
-    private static final String ABOUT = "Nur für schwere Fehler: Zwergentakt liest einmal am Tag bei GitHub eine winzige Datei, auch im Mobilfunk. Steht dort ein Notfall-Patch, lädt die App ihn im WLAN, sichert vorher alle Einträge und installiert ihn von selbst, wenn Android das erlaubt. GitHub sieht dabei die IP-Adresse, Einträge werden nicht übertragen.";
+    private static final String ABOUT = "Nur für schwere Fehler: Zwergentakt liest jeden Tag bei GitHub eine winzige Datei, auch im Mobilfunk. Steht dort ein Notfall-Patch, lädt die App ihn im WLAN, sichert vorher alle Einträge und installiert ihn von selbst, wenn Android das erlaubt. GitHub sieht dabei die IP-Adresse, Einträge werden nicht übertragen.";
     private static final Handler MAIN = new Handler(Looper.getMainLooper());
     private static boolean running;
 
@@ -48,7 +48,7 @@ final class Rescue {
         return c.getSharedPreferences("rescue", Context.MODE_PRIVATE);
     }
 
-    private static boolean on(Context c) {
+    static boolean on(Context c) {
         return prefs(c).getBoolean("on", true);
     }
 
@@ -78,18 +78,20 @@ final class Rescue {
         return n.version.equals(prefs(c).getString("loaded", "")) && file(c).exists();
     }
 
+    static boolean due(Context c) {
+        return on(c) && ChecksForm.due(c, prefs(c).getLong("checked", 0));
+    }
+
     static void plan(Context c) {
         JobScheduler s = c.getSystemService(JobScheduler.class);
         if (!on(c)) {
-            s.cancel(DAILY);
             s.cancel(LOAD);
             c.getSystemService(NotificationManager.class).cancel(NOTE);
             return;
         }
-        if (s.getPendingJob(DAILY) == null) s.schedule(job(c, DAILY).setPeriodic(SleepMath.DAY).setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY).build());
         if (open(c) == null) c.getSystemService(NotificationManager.class).cancel(NOTE);
         // Manche Handys halten Aufgaben im Hintergrund an, dann holt das Öffnen der App es nach.
-        if (Math.abs(System.currentTimeMillis() - prefs(c).getLong("checked", 0)) > SleepMath.DAY && Math.abs(System.currentTimeMillis() - prefs(c).getLong("tried", 0)) > SleepMath.DAY / 24) {
+        if (due(c) && Math.abs(System.currentTimeMillis() - prefs(c).getLong("tried", 0)) > SleepMath.DAY / 24) {
             // Ist GitHub gestört, soll nicht jedes Öffnen eine neue Anfrage schicken.
             prefs(c).edit().putLong("tried", System.currentTimeMillis()).apply();
             Notice before = open(c);
@@ -130,7 +132,8 @@ final class Rescue {
         box.addView(Ui.text(a, T.t("Notfall-Patch"), 16, Ui.TEXT), Ui.full(a, 14));
         box.addView(Ui.choice(a, new String[] {T.t("An"), T.t("Aus")}, on(a) ? 0 : 1, i -> {
             prefs(a).edit().putBoolean("on", i == 0).apply();
-            plan(a);
+            Updates.plan(a);
+            a.render();
         }), Ui.full(a, 6));
         box.addView(Ui.text(a, T.t(ABOUT), 14, Ui.DIM), Ui.full(a, 6));
         File old = backup(a);

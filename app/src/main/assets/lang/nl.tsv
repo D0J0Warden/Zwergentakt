@@ -3375,3 +3375,13 @@ Steht im Kalender	Staat in de agenda
 Termin für {0} eingetragen	Afspraak toegevoegd voor {0}
 Termin senden	Afspraak sturen
 Zum Schreiben keine Hand frei? Nimm bis zu 20 Sekunden auf, alle in der Familie können es abspielen. Auf Wunsch schreibt die App gleich mit.	Geen hand vrij om te typen? Neem tot 20 seconden op, iedereen in het gezin kan het afspelen. Als je wilt, schrijft de app het meteen uit.
+Wann nachsehen?	Wanneer kijken?
+Täglich um {0} Uhr	Dagelijks om {0} uur
+Uhrzeit entfernen	Tijd verwijderen
+Zweite Uhrzeit hinzufügen	Tweede tijd toevoegen
+Höchstens zweimal am Tag, für Updates und Notfall-Patch. Es kann einige Minuten später werden. Hatte das Handy da kein Internet oder schlief die App, holt sie es nach.	Hooguit twee keer per dag, voor updates en de noodpatch. Het kan een paar minuten later worden. Had de telefoon geen internet of sliep de app, dan haalt de app het in.
+Höchstens zweimal am Tag. Ist Zwergentakt dann nicht offen, sieht es beim nächsten Öffnen nach.	Hooguit twee keer per dag. Is Zwergentakt dan niet open, dan kijkt het de volgende keer dat je het opent.
+Uhrzeit für Updates wählen	Tijd voor updates kiezen
+Unter „Einstellungen“, „Handy und Geräte“ stellst du ein, wann Zwergentakt nach Updates sieht, höchstens zweimal am Tag. Voreingestellt ist 20 Uhr.	Onder ‘Instellingen’, ‘Telefoon en apparaten’ stel je in wanneer Zwergentakt naar updates kijkt, hooguit twee keer per dag. Standaard is dat 20 uur.
+Nur für schwere Fehler: Zwergentakt liest jeden Tag bei GitHub eine winzige Datei, auch im Mobilfunk. Steht dort ein Notfall-Patch, lädt die App ihn im WLAN, sichert vorher alle Einträge und installiert ihn von selbst, wenn Android das erlaubt. GitHub sieht dabei die IP-Adresse, Einträge werden nicht übertragen.	Alleen bij ernstige fouten: Zwergentakt leest elke dag een piepklein bestand op GitHub, ook via mobiele data. Staat daar een noodpatch in, dan downloadt de app die via wifi, maakt eerst een back-up van alle notities en installeert hem vanzelf als Android dat toestaat. GitHub ziet daarbij het IP-adres; notities worden niet verstuurd.
+Eine neue Version lädt Zwergentakt erst, wenn du es antippst. GitHub sieht dabei wie bei jedem Aufruf die IP-Adresse, Einträge werden nicht übertragen.	Zwergentakt downloadt een nieuwe versie pas als je erop tikt. Zoals bij elk verzoek ziet GitHub het IP-adres, gegevens worden niet verstuurd.

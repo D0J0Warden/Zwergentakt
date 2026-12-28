@@ -6,11 +6,12 @@ import android.content.SharedPreferences;
 import android.widget.LinearLayout;
 
 /**
- * Browser und Windows: sieht auf Wunsch einmal am Tag bei GitHub nach einer neuen Version und holt sie auf einen Tipp.
+ * Browser und Windows: sieht auf Wunsch zu den Zeiten aus Checks bei GitHub nach einer neuen Version und holt sie auf einen Tipp.
  * Laden und Prüfen übernimmt host.js, unter Windows zusammen mit windows/src/update.rs.
  */
 final class Updates {
-    private static final String ABOUT = "Zwergentakt sieht höchstens einmal am Tag nach und lädt eine neue Version erst, wenn du es antippst. GitHub sieht dabei wie bei jedem Aufruf die IP-Adresse, Einträge werden nicht übertragen.";
+    private static final String ABOUT = "Eine neue Version lädt Zwergentakt erst, wenn du es antippst. GitHub sieht dabei wie bei jedem Aufruf die IP-Adresse, Einträge werden nicht übertragen.";
+    private static final String HINT = "Höchstens zweimal am Tag. Ist Zwergentakt dann nicht offen, sieht es beim nächsten Öffnen nach.";
     private static boolean running;
 
     private Updates() {}
@@ -51,7 +52,7 @@ final class Updates {
         String v = found(a);
         if (!v.isEmpty()) a.card(T.t("Zwergentakt {0} ist da", v), T.t("Tippe, um das Update zu installieren. Eure Einträge bleiben erhalten."), () -> install(a));
         else if (!prefs(a).getBoolean("asked", false)) a.card(T.t("Nach neuen Versionen sehen?"), T.t("Tippe, um zu wählen, ob Zwergentakt selbst nach neuen Versionen sieht."), () -> offer(a));
-        if (on(a) && Math.abs(System.currentTimeMillis() - prefs(a).getLong("looked", 0)) > SleepMath.DAY) check(a, false);
+        if (on(a) && ChecksForm.due(a, prefs(a).getLong("looked", 0))) check(a, false);
     }
 
     /** Von selbst sucht die App erst, wenn jemand Ja gesagt hat. Gefragt wird einmal. */
@@ -73,6 +74,7 @@ final class Updates {
             a.toast(T.t("Sieht bei GitHub nach …"));
             check(a, true);
         }), Ui.full(a, 8));
+        if (on(a)) ChecksForm.show(a, box, HINT, () -> {});
     }
 
     private static void check(MainActivity a, boolean tell) {

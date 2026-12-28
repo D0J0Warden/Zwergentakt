@@ -3375,3 +3375,13 @@ Steht im Kalender	موجود في التقويم
 Termin für {0} eingetragen	تمت إضافة موعد لـ {0}
 Termin senden	إرسال الموعد
 Zum Schreiben keine Hand frei? Nimm bis zu 20 Sekunden auf, alle in der Familie können es abspielen. Auf Wunsch schreibt die App gleich mit.	لا يد حرة للكتابة؟ سجّل حتى 20 ثانية، ويمكن للجميع في العائلة تشغيله. وإذا أردت، يكتبه التطبيق فورًا كنص.
+Wann nachsehen?	متى يتم البحث؟
+Täglich um {0} Uhr	يوميًا في الساعة {0}
+Uhrzeit entfernen	إزالة الوقت
+Zweite Uhrzeit hinzufügen	إضافة وقت ثانٍ
+Höchstens zweimal am Tag, für Updates und Notfall-Patch. Es kann einige Minuten später werden. Hatte das Handy da kein Internet oder schlief die App, holt sie es nach.	مرتان في اليوم على الأكثر، للتحديثات والإصلاح الطارئ. قد يتأخر ذلك بضع دقائق. إذا كان الهاتف دون إنترنت أو كان التطبيق خاملًا، فسيبحث لاحقًا.
+Höchstens zweimal am Tag. Ist Zwergentakt dann nicht offen, sieht es beim nächsten Öffnen nach.	مرتان في اليوم على الأكثر. إذا لم يكن Zwergentakt مفتوحًا حينها، فسيبحث عند فتحه في المرة التالية.
+Uhrzeit für Updates wählen	اختيار وقت التحديثات
+Unter „Einstellungen“, „Handy und Geräte“ stellst du ein, wann Zwergentakt nach Updates sieht, höchstens zweimal am Tag. Voreingestellt ist 20 Uhr.	ضمن «الإعدادات»، «الهاتف والأجهزة» تحدد متى يبحث Zwergentakt عن التحديثات، مرتان في اليوم على الأكثر. الوقت الافتراضي هو الثامنة مساءً.
+Nur für schwere Fehler: Zwergentakt liest jeden Tag bei GitHub eine winzige Datei, auch im Mobilfunk. Steht dort ein Notfall-Patch, lädt die App ihn im WLAN, sichert vorher alle Einträge und installiert ihn von selbst, wenn Android das erlaubt. GitHub sieht dabei die IP-Adresse, Einträge werden nicht übertragen.	للأخطاء الخطيرة فقط: يقرأ Zwergentakt كل يوم ملفًا صغيرًا جدًا على GitHub، حتى عبر بيانات الهاتف. إذا أعلن الملف عن إصلاح طارئ، ينزّله التطبيق عبر Wi-Fi، ويحفظ أولًا نسخة من كل الإدخالات، ثم يثبّته تلقائيًا إذا سمح Android بذلك. يرى GitHub عنوان IP، ولا تُنقل أي إدخالات.
+Eine neue Version lädt Zwergentakt erst, wenn du es antippst. GitHub sieht dabei wie bei jedem Aufruf die IP-Adresse, Einträge werden nicht übertragen.	لا ينزّل Zwergentakt إصدارًا جديدًا إلا عندما تنقر عليه. كما في كل طلب يرى GitHub عنوان IP، ولا تُنقل أي إدخالات.

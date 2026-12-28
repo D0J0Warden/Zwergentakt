@@ -3373,3 +3373,13 @@ Steht im Kalender	In the calendar
 Termin für {0} eingetragen	Appointment added for {0}
 Termin senden	Send appointment
 Zum Schreiben keine Hand frei? Nimm bis zu 20 Sekunden auf, alle in der Familie können es abspielen. Auf Wunsch schreibt die App gleich mit.	No hand free for typing? Record up to 20 seconds, everyone in the family can play it. If you like, the app transcribes it right away.
+Wann nachsehen?	When to check?
+Täglich um {0} Uhr	Daily at {0}
+Uhrzeit entfernen	Remove time
+Zweite Uhrzeit hinzufügen	Add a second time
+Höchstens zweimal am Tag, für Updates und Notfall-Patch. Es kann einige Minuten später werden. Hatte das Handy da kein Internet oder schlief die App, holt sie es nach.	At most twice a day, for updates and the emergency patch. It may be a few minutes later. If the phone was offline or the app was asleep, it catches up later.
+Höchstens zweimal am Tag. Ist Zwergentakt dann nicht offen, sieht es beim nächsten Öffnen nach.	At most twice a day. If Zwergentakt is not open then, it checks the next time you open it.
+Uhrzeit für Updates wählen	Choose the time for updates
+Unter „Einstellungen“, „Handy und Geräte“ stellst du ein, wann Zwergentakt nach Updates sieht, höchstens zweimal am Tag. Voreingestellt ist 20 Uhr.	Under “Settings”, “Phone and devices” you set when Zwergentakt checks for updates, at most twice a day. The default is 8 pm.
+Nur für schwere Fehler: Zwergentakt liest jeden Tag bei GitHub eine winzige Datei, auch im Mobilfunk. Steht dort ein Notfall-Patch, lädt die App ihn im WLAN, sichert vorher alle Einträge und installiert ihn von selbst, wenn Android das erlaubt. GitHub sieht dabei die IP-Adresse, Einträge werden nicht übertragen.	Only for serious errors: every day Zwergentakt reads a tiny file on GitHub, also on mobile data. If it announces an emergency patch, the app downloads it on Wi-Fi, backs up all entries first and installs it by itself if Android allows it. GitHub sees the IP address; no entries are sent.
+Eine neue Version lädt Zwergentakt erst, wenn du es antippst. GitHub sieht dabei wie bei jedem Aufruf die IP-Adresse, Einträge werden nicht übertragen.	Zwergentakt only downloads a new version when you tap it. As with any request, GitHub sees the IP address, no entries are transferred.

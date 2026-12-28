@@ -3375,3 +3375,13 @@ Steht im Kalender	Está no calendário
 Termin für {0} eingetragen	Compromisso adicionado para {0}
 Termin senden	Enviar compromisso
 Zum Schreiben keine Hand frei? Nimm bis zu 20 Sekunden auf, alle in der Familie können es abspielen. Auf Wunsch schreibt die App gleich mit.	Sem mãos livres para escrever? Grava até 20 segundos, todos na família podem ouvir. Se quiseres, a app transcreve logo.
+Wann nachsehen?	Quando verificar?
+Täglich um {0} Uhr	Todos os dias às {0}
+Uhrzeit entfernen	Remover hora
+Zweite Uhrzeit hinzufügen	Adicionar segunda hora
+Höchstens zweimal am Tag, für Updates und Notfall-Patch. Es kann einige Minuten später werden. Hatte das Handy da kein Internet oder schlief die App, holt sie es nach.	No máximo duas vezes por dia, para atualizações e a correção de emergência. Pode ser alguns minutos mais tarde. Se o telemóvel estava sem internet ou a app adormecida, ela verifica depois.
+Höchstens zweimal am Tag. Ist Zwergentakt dann nicht offen, sieht es beim nächsten Öffnen nach.	No máximo duas vezes por dia. Se o Zwergentakt não estiver aberto nessa altura, verifica na próxima vez que o abrires.
+Uhrzeit für Updates wählen	Escolher a hora das atualizações
+Unter „Einstellungen“, „Handy und Geräte“ stellst du ein, wann Zwergentakt nach Updates sieht, höchstens zweimal am Tag. Voreingestellt ist 20 Uhr.	Em «Definições», «Telemóvel e dispositivos» escolhes quando o Zwergentakt procura atualizações, no máximo duas vezes por dia. Por defeito, são as 20 horas.
+Nur für schwere Fehler: Zwergentakt liest jeden Tag bei GitHub eine winzige Datei, auch im Mobilfunk. Steht dort ein Notfall-Patch, lädt die App ihn im WLAN, sichert vorher alle Einträge und installiert ihn von selbst, wenn Android das erlaubt. GitHub sieht dabei die IP-Adresse, Einträge werden nicht übertragen.	Só para erros graves: todos os dias, o Zwergentakt lê um ficheiro minúsculo no GitHub, também com dados móveis. Se anunciar uma correção de emergência, a app descarrega-a por Wi-Fi, guarda primeiro uma cópia de todos os registos e instala-a sozinha, se o Android o permitir. O GitHub vê o endereço IP; nenhum registo é enviado.
+Eine neue Version lädt Zwergentakt erst, wenn du es antippst. GitHub sieht dabei wie bei jedem Aufruf die IP-Adresse, Einträge werden nicht übertragen.	O Zwergentakt só descarrega uma nova versão quando tocas nela. Como em qualquer pedido, o GitHub vê o endereço IP, os registos não são transmitidos.
