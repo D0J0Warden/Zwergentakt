@@ -2791,7 +2791,7 @@ Idee senden	Envoyer une idée
 Nächste Idee ab {0}	Prochaine idée à partir du {0}
 Meine Idee	Mon idée
 Was fehlt dir in der App, was könnte einfacher sein? Dein Mailprogramm öffnet sich, du schreibst deine Idee und schickst sie selbst ab. Der Empfänger sieht dabei deine Mailadresse. Danach geht es in 14 Tagen wieder.	Que manque-t-il dans l’appli, qu’est-ce qui pourrait être plus simple ? Ton programme de messagerie s’ouvre, tu écris ton idée et tu l’envoies toi-même. Le destinataire voit alors ton adresse e-mail. Tu pourras en envoyer une autre dans 14 jours.
-Zwergentakt braucht wieder Zugriff auf deine Dateien, für Sicherung und gemeinsames Profil.	Zwergentakt a de nouveau besoin d’accéder à tes fichiers, pour la sauvegarde et le profil partagé.
+Zwergentakt braucht wieder Zugriff auf deine Dateien, für Sicherung und Familie.	Zwergentakt a de nouveau besoin d’accéder à tes fichiers, pour la sauvegarde et la famille.
 Zugriff erlauben	Autoriser l’accès
 Dieser Browser kann keine Ordner merken. Nimm am Computer Chrome oder Edge.	Ce navigateur ne peut pas mémoriser de dossiers. Sur ordinateur, utilise Chrome ou Edge.
 Dieser Browser kann keine gemeinsame Datei nutzen. Nimm am Computer Chrome oder Edge.	Ce navigateur ne peut pas utiliser de fichier partagé. Sur ordinateur, utilise Chrome ou Edge.
@@ -2812,3 +2812,214 @@ Darf mich abholen	Peut venir me chercher
 Version {0}. Alle Daten bleiben auf diesem Handy, außer du teilst oder exportierst sie selbst. Der Quellcode ist für alle einsehbar, Änderungen sind nicht erlaubt. Welche freien Bausteine darin stecken, steht unter „Lizenzen“. Die App ist kein Medizinprodukt und ersetzt keine ärztliche Beratung.	Version {0}. Toutes les données restent sur ce téléphone, sauf si tu les partages ou exportes. Le code source est consultable par tous, les modifications ne sont pas autorisées. Les composants libres utilisés figurent sous « Licences ». L’appli n’est pas un dispositif médical et ne remplace pas un avis médical. La traduction est automatique, signale-nous les erreurs.
 Quellcode für alle einsehbar	Code source consultable par tous
 Der Quellcode steht auf GitHub. Die App darfst du kostenlos nutzen und unverändert weitergeben.	Le code source est sur GitHub. Tu peux utiliser l’appli gratuitement et la transmettre sans modification.
+Teilt die Nächte auf, damit alle einmal durchschlafen. Der Plan erscheint auf „Heute“, im Nachtmodus und auf den Handys eurer Familie.	Répartit les nuits pour que chacun puisse dormir d’une traite de temps en temps. Le planning apparaît sur « Aujourd’hui », en mode nuit et sur les téléphones de votre famille.
+Alle Familien	Toutes les familles
+Jede Familie hat eigene Personen, eine eigene Pinnwand und eigene Listen. Ein Kind kann in mehreren Familien sein, zum Beispiel bei Mama und bei Papa.	Chaque famille a ses propres personnes, son propre tableau et ses propres listes. Un enfant peut être dans plusieurs familles, par exemple chez maman et chez papa.
+Weitere Familie anlegen	Créer une autre famille
+Weitere Familie	Autre famille
+Eine weitere Familie brauchst du nur, wenn verschiedene Menschen Verschiedenes sehen sollen, etwa in Patchwork-Familien oder als Tagesmutter.	Une autre famille n’est utile que si différentes personnes doivent voir des choses différentes, par exemple dans une famille recomposée ou pour la garde d’enfants à domicile.
+noch keine	aucune pour l’instant
+Personen	Personnes
+Du	Toi
+Person ohne Namen	Personne sans nom
+Hier legst du fest, wer zur Familie gehört. Pinnwand, Aufgaben, Einkauf und Abstimmungen sieht nur diese Familie.	Ici, tu définis qui fait partie de la famille. Seule cette famille voit son tableau, ses tâches, ses courses et ses votes.
+Name der Familie	Nom de la famille
+Zum Beispiel: Familie Sommer	Par exemple : famille Dupont
+Auch in: {0}	Aussi dans : {0}
+In dieser Familie ist noch kein Kind.	Il n’y a pas encore d’enfant dans cette famille.
+Kind hinzufügen	Ajouter un enfant
+Dabei mit eigenem Handy	Participe avec son propre téléphone
+Eingeladen, noch nicht dabei	Invitation envoyée, pas encore acceptée
+Ohne eigenes Handy	Sans téléphone personnel
+Hat noch eine ältere Version. Ab 5.0 gleicht das Handy wieder ab und bekommt einen eigenen Code.	A encore une ancienne version. À partir de la 5.0, le téléphone se synchronise à nouveau et reçoit son propre code.
+Person hinzufügen	Ajouter une personne
+Eine Person braucht kein Handy, um Aufgaben zu bekommen oder abzustimmen. Mit einer Einladung ist sie auf dem eigenen Handy dabei.	Une personne n’a pas besoin de téléphone pour recevoir des tâches ou voter. Avec une invitation, elle participe sur son propre téléphone.
+Rollen und Berechtigungen	Rôles et autorisations
+Noch liegt alles nur auf diesem Handy. Bei der ersten Einladung legst du eine Datei in Google Drive an, danach gleichen sich eure Handys von selbst ab.	Pour l’instant, tout est seulement sur ce téléphone. À la première invitation, tu crées un fichier dans Google Drive, ensuite vos téléphones se synchronisent tout seuls.
+Familie von diesem Handy entfernen	Retirer la famille de ce téléphone
+Abgleich	Synchronisation
+Nicht mehr gemeinsam nutzen	Ne plus partager
+Nicht mehr gemeinsam nutzen?	Ne plus partager ?
+Alle Einträge bleiben auf diesem Handy, gleichen sich aber nicht mehr ab. Die anderen machen ohne dich weiter.	Toutes les entrées restent sur ce téléphone, mais ne se synchronisent plus. Les autres continuent sans toi.
+Pinnwand, Aufgaben, Listen und Personen dieser Familie werden auf diesem Handy gelöscht. Die Kinder und ihre Einträge bleiben. Auf anderen Handys ändert sich nichts.	Le tableau, les tâches, les listes et les personnes de cette famille sont supprimés de ce téléphone. Les enfants et leurs entrées restent. Rien ne change sur les autres téléphones.
+Anzeigen	Afficher
+Name, Geburtstag und Schlaf	Nom, anniversaire et sommeil
+Aus dieser Familie nehmen	Retirer de cette famille
+Von diesem Handy entfernen	Retirer de ce téléphone
+Neues Kind	Nouvel enfant
+{0} teilen?	Partager {0} ?
+Danach sehen alle in dieser Familie die Einträge von {0}: {1}	Ensuite, toutes les personnes de cette famille voient les entrées de {0} : {1}
+Zu welcher Familie gehört das Kind?	À quelle famille appartient l’enfant ?
+Name, zum Beispiel Oma Inge	Nom, par exemple Mamie Inge
+Rolle	Rôle
+Bitte gib der Person einen Namen.	Donne un nom à la personne.
+Einladung zeigen	Afficher l’invitation
+Auf ein neues Handy einladen	Inviter sur un nouveau téléphone
+Aufs eigene Handy einladen	Inviter sur son propre téléphone
+Einladung zurücknehmen	Annuler l’invitation
+Der Code gilt nicht mehr.	Le code n’est plus valable.
+Code für die Sicherungen dieser Person	Code pour les sauvegardes de cette personne
+Ohne eigenes Passwort öffnet dieser Code die Sicherungen vom Handy dieser Person, falls es verloren geht:\n\n{0}\n\nEinladen kann man damit niemanden.	Sans mot de passe personnel, ce code ouvre les sauvegardes du téléphone de cette personne en cas de perte :\n\n{0}\n\nIl ne permet d’inviter personne.
+Neue Person	Nouvelle personne
+Das Handy dieser Person gleicht danach nicht mehr ab. Was schon darauf ist, bleibt dort. Nimm der Person in Google Drive auch den Zugriff auf „{0}“.	Le téléphone de cette personne ne se synchronisera plus. Ce qui s’y trouve déjà y reste. Retire aussi à la personne l’accès à « {0} » dans Google Drive.
+Aufgaben und Stimmen dieser Person bleiben erhalten.	Les tâches et les votes de cette personne sont conservés.
+Einmal vorbereiten	Préparer une seule fois
+Dieser Code gilt nur für {0} und für ein Handy. Nach dem Annehmen verfällt er. Danach tippst du auf „Jetzt übergeben“.	Ce code n’est valable que pour {0} et pour un seul téléphone. Il expire une fois accepté. Touche ensuite « Confier maintenant ».
+Dieser Code gilt nur für {0}, für ein Handy und mit der Rolle „{1}“. Nach dem Annehmen verfällt er.	Ce code n’est valable que pour {0}, pour un seul téléphone et avec le rôle « {1} ». Il expire une fois accepté.
+1. Öffne Google Drive und suche „{0}“.\n2. Tippe auf Teilen, gib die Adresse der Person ein und wähle „Mitbearbeiter“.\n3. Auf dem anderen Handy Zwergentakt installieren und „Ich betreue Kinder“ wählen, sonst Orga, Betreuung, Einladung annehmen. Die Datei liegt in Drive unter „Für mich freigegeben“.\n4. Dort den Code scannen oder eintippen.\n\nTeile die Datei nur mit einzelnen Personen und nicht über einen offenen Link.	1. Ouvre Google Drive et cherche « {0} ».\n2. Touche Partager, saisis l’adresse de la personne et choisis « Éditeur ».\n3. Installe Zwergentakt sur l’autre téléphone et choisis « Je garde des enfants », sinon Orga, Garde, Accepter l’invitation. Dans Drive, le fichier se trouve sous « Partagés avec moi ».\n4. Scanne ou saisis le code là-bas.\n\nNe partage le fichier qu’avec des personnes précises et pas par un lien ouvert.
+1. Öffne Google Drive und suche „{0}“.\n2. Tippe auf Teilen, gib die Adresse der Person ein und wähle „Mitbearbeiter“.\n3. Auf dem anderen Handy Zwergentakt installieren, dann Mehr, Familie, Einladung annehmen. Die Datei liegt in Drive unter „Für mich freigegeben“.\n4. Dort den Code scannen oder eintippen.\n\nTeile die Datei nur mit einzelnen Personen und nicht über einen offenen Link.	1. Ouvre Google Drive et cherche « {0} ».\n2. Touche Partager, saisis l’adresse de la personne et choisis « Éditeur ».\n3. Installe Zwergentakt sur l’autre téléphone, puis Plus, Famille, Accepter l’invitation. Dans Drive, le fichier se trouve sous « Partagés avec moi ».\n4. Scanne ou saisis le code là-bas.\n\nNe partage le fichier qu’avec des personnes précises et pas par un lien ouvert.
+Ein Handy in eurer Familie hat noch eine ältere Version. Es gleicht erst wieder ab, wenn dort mindestens Version 5.0 läuft.	Un téléphone de votre famille a encore une ancienne version. Il ne se synchronisera à nouveau qu’avec la version 5.0 ou plus récente.
+Die Familie wird geladen.	La famille est en cours de chargement.
+Die gewählte Datei gehört zu keiner Familie.	Le fichier choisi n’appartient à aucune famille.
+Dieser Einladungscode gilt nicht mehr. Bitte lass dir eine neue Einladung geben.	Ce code d’invitation n’est plus valable. Demande une nouvelle invitation.
+Diese Betreuung ist hier schon eingerichtet.	Cette garde est déjà configurée ici.
+Diese Familie ist hier schon eingerichtet.	Cette famille est déjà configurée ici.
+Betreuung	Garde
+Übergib Kinder an Babysitter, Tagesmutter oder Großeltern, für ein paar Stunden oder jeden Tag. Ihr bestätigt beide, und du kannst sie jederzeit zurücknehmen.	Confie les enfants à une baby-sitter, une assistante maternelle ou aux grands-parents, pour quelques heures ou chaque jour. Vous confirmez tous les deux, et tu peux les reprendre à tout moment.
+Kinder, die du betreust	Enfants que tu gardes
+Wer deine Kinder betreut	Qui garde tes enfants
+Betreuung einrichten	Configurer une garde
+Ich betreue Kinder: Einladung annehmen	Je garde des enfants : accepter l’invitation
+Benachrichtigungen	Notifications
+Die Betreuung sieht nur, was du auswählst. Nach der Rückgabe verschwinden die Kinder von ihrem Handy.	La personne qui garde ne voit que ce que tu choisis. Après le retour, les enfants disparaissent de son téléphone.
+Sieht: {0}	Voit : {0}
+Eingerichtet von {0}. Was du hier änderst, geht über das Handy, auf dem die Betreuung eingerichtet ist.	Configurée par {0}. Tes changements passent par le téléphone sur lequel la garde a été configurée.
+dem anderen Elternteil	l’autre parent
+Jetzt übergeben	Confier maintenant
+Übergabe abbrechen	Annuler la remise
+Bestätigen: wieder bei uns	Confirmer : de retour chez nous
+Zurücknehmen	Reprendre
+Wird gerade geladen.	Chargement en cours.
+Eltern: {0}	Parents : {0}
+Du siehst: {0}	Tu vois : {0}
+Ja, ich übernehme	Oui, je prends le relais
+Ablehnen	Refuser
+Die Angaben kommen gleich an.	Les informations arrivent tout de suite.
+{0} öffnen	Ouvrir {0}
+Zurückgeben	Rendre
+Doch noch behalten	Garder encore finalement
+Diese Betreuung beenden	Mettre fin à cette garde
+Diese Betreuung beenden?	Mettre fin à cette garde ?
+Danach können dir die Eltern die Kinder nur mit einer neuen Einladung übergeben.	Ensuite, les parents ne pourront te confier les enfants qu’avec une nouvelle invitation.
+Angeboten seit {0}, wartet auf die Bestätigung	Proposé depuis {0}, en attente de confirmation
+Möchtest du übernehmen?	Veux-tu prendre le relais ?
+Dort seit {0}	Là-bas depuis {0}
+Bei dir seit {0}	Chez toi depuis {0}
+Soll zurück, seit {0}	Retour demandé, depuis {0}
+Zurückgegeben, wartet auf die Bestätigung der Eltern	Rendu, en attente de la confirmation des parents
+Gerade bei euch	Actuellement chez vous
+Gerade bei den Eltern	Actuellement chez les parents
+Notfallkarte und Nummern	Fiche d’urgence et numéros
+Du sollst übernehmen: {0}. Bitte bestätigen.	On te demande de prendre le relais : {0}. Merci de confirmer.
+Tagesplan	Programme du jour
+Sobald dir ein Kind übergeben ist, erscheint es hier mit Notfallkarte und Tagesplan.	Dès qu’un enfant t’est confié, il apparaît ici avec sa fiche d’urgence et son programme du jour.
+Eigenes Kind eintragen	Ajouter ton propre enfant
+Angeboten. {0} bekommt eine Nachricht und bestätigt in der App.	Proposé. {0} reçoit un message et confirme dans l’application.
+Wieder bei euch. Auf dem anderen Handy verschwinden die Einträge beim nächsten Abgleich.	De retour chez vous. Les entrées disparaissent de l’autre téléphone à la prochaine synchronisation.
+Übernommen. Die Eltern sehen es beim nächsten Abgleich.	Relais pris. Les parents le verront à la prochaine synchronisation.
+Zurückgegeben. Die Eltern bestätigen noch.	Rendu. Les parents doivent encore confirmer.
+Abgelehnt. Die Eltern sehen es beim nächsten Abgleich.	Refusé. Les parents le verront à la prochaine synchronisation.
+Wer betreut?	Qui garde ?
+Name, zum Beispiel Tanja	Nom, par exemple Tanja
+Welche Kinder?	Quels enfants ?
+Was soll die Betreuung sehen?	Que doit voir la personne qui garde ?
+Vom Tagebuch sind es nur die letzten sieben Tage. Familienpinnwand, Einkauf, Taschengeld und Album bleiben immer bei euch.	Du journal, seuls les sept derniers jours sont transmis. Tableau familial, courses, argent de poche et album restent toujours chez vous.
+Bitte wähle mindestens ein Kind.	Choisis au moins un enfant.
+Betreuung {0}	Garde {0}
+Die Kinder sind gerade dort. Nimm sie besser erst zurück, sonst gehen Einträge verloren, die noch nicht abgeglichen sind.	Les enfants sont justement là-bas. Mieux vaut d’abord les reprendre, sinon les entrées pas encore synchronisées seront perdues.
+Danach braucht {0} eine neue Einladung, um eure Kinder wieder zu übernehmen.	Ensuite, {0} aura besoin d’une nouvelle invitation pour garder à nouveau vos enfants.
+Unsere Familie	Notre famille
+Familie {0}	Famille {0}
+Familie von {0}	Famille de {0}
+In Betreuung	En garde
+Dafür müssen beide Handys in derselben Familie sein. Die Stunden daneben gehen auch ohne.	Pour cela, les deux téléphones doivent être dans la même famille. Les heures à côté fonctionnent aussi sans.
+Dieses Handy hat in der Familie die Rolle „Kind“. Diese Ansicht gibt es nur in der vollständigen Fassung. Eltern können die Rolle auf ihrem Handy ändern.	Ce téléphone a le rôle « Enfant » dans la famille. Cette vue n’existe que dans la version complète. Les parents peuvent changer le rôle sur leur téléphone.
+Die Angaben stehen in deiner Sicherung und bei allen, mit denen du dieses Kind teilst.	Les informations sont dans ta sauvegarde et chez toutes les personnes avec qui tu partages cet enfant.
+Das können in eurer Familie nur Eltern ändern.	Dans votre famille, seuls les parents peuvent modifier cela.
+Kein Wettbewerb, nur eine Erinnerung, dass alle mal dran sind. Seid ihr in derselben Familie, seht ihr beide dieselbe Liste.	Pas une compétition, juste un rappel que chacun a son tour. Si vous êtes dans la même famille, vous voyez tous les deux la même liste.
+Kinder an Babysitter oder Tagesmutter übergeben und zurücknehmen	Confier les enfants à une baby-sitter ou une assistante maternelle et les reprendre
+{0} Familien mit Kindern, Personen und Einladungen	{0} familles avec enfants, personnes et invitations
+Kinder, Personen und Einladungen	Enfants, personnes et invitations
+Wer darf was sehen und ändern?	Qui peut voir et modifier quoi ?
+In eine Familie oder als Betreuung	Dans une famille ou pour garder des enfants
+Ausgeschaltet	Désactivé
+Pinnwand, Abstimmungen, Einkaufslisten und Übergaben	Tableau, votes, listes de courses et remises
+Worüber möchtest du benachrichtigt werden?	Quelles notifications veux-tu recevoir ?
+Familie, Betreuung und Kinder	Famille, garde et enfants
+Pinnwand, Abstimmungen, Aufgaben und Einkauf	Tableau, votes, tâches et courses
+Kita, Schule und Elternabende	Crèche, école et réunions de parents
+Termine, Vorsorge und Entwicklung	Rendez-vous, prévention et développement
+Vorrat, Übergabe und Nachtdienst	Réserves, passage de relais et garde de nuit
+Album, Hobbys, Wörter und To-do-Liste	Album, loisirs, mots et liste de tâches
+Auch die anderen Handys in eurer Familie haben noch keine Sicherung.	Les autres téléphones de votre famille n’ont pas encore de sauvegarde non plus.
+Höchstens zwei am Tag, auf der Seite Heute. Die Antworten machen eure eigenen Vorhersagen genauer und werden nicht verschickt, nur in eurer Familie abgeglichen.	Deux par jour au maximum, sur la page Aujourd’hui. Les réponses rendent vos propres prévisions plus précises et ne sont pas envoyées, seulement synchronisées dans votre famille.
+Ich habe eine Einladung	J’ai une invitation
+Wer nutzt die App hier?	Qui utilise l’application ici ?
+Danach richtet sich, was du als Nächstes siehst. Später geht auch alles andere.	Cela détermine ce que tu vois ensuite. Tout le reste est possible plus tard.
+Eltern: Wir richten unsere Familie ein	Parents : nous créons notre famille
+Ich gehöre zu einer Familie, die Zwergentakt schon nutzt	Je fais partie d’une famille qui utilise déjà Zwergentakt
+Ich betreue Kinder, zum Beispiel als Babysitter oder Tagesmutter	Je garde des enfants, par exemple en baby-sitting ou à domicile
+Hast du eigene Kinder und betreust auch andere, beginne mit deiner Familie. Die Betreuung kommt danach dazu, beides bleibt getrennt.	Si tu as tes propres enfants et que tu en gardes aussi d’autres, commence par ta famille. La garde s’ajoute ensuite, les deux restent séparées.
+Kinder betreuen	Garder des enfants
+Eltern übergeben dir ihre Kinder in der App. Du kannst mehrere Familien gleichzeitig betreuen.	Les parents te confient leurs enfants dans l’application. Tu peux garder les enfants de plusieurs familles en même temps.
+Einmal einladen lassen	Recevoir une invitation une seule fois
+Die Eltern öffnen Orga, Betreuung und richten dich ein. Du bekommst eine Datei und einen Code.	Les parents ouvrent Orga, Garde et t’enregistrent. Tu reçois un fichier et un code.
+Übernehmen und bestätigen	Prendre le relais et confirmer
+Übergeben dir die Eltern ein Kind, tippst du auf „Ja, ich übernehme“. Dann siehst du Notfallkarte, Tagebuch und was die Eltern sonst freigeben.	Quand les parents te confient un enfant, touche « Oui, je prends le relais ». Tu vois alors la fiche d’urgence, le journal et ce que les parents partagent en plus.
+Am Ende tippst du auf „Zurückgeben“, und die Eltern bestätigen. Danach verschwinden die Einträge von deinem Handy.	À la fin, touche « Rendre » et les parents confirment. Ensuite, les entrées disparaissent de ton téléphone.
+Ich habe noch keine Einladung	Je n’ai pas encore d’invitation
+In eurer Familie	Dans votre famille
+{0} ist auf diesem Handy mit niemandem geteilt, deshalb bleibt alles nur hier.	{0} n’est partagé avec personne sur ce téléphone, tout reste donc seulement ici.
+Jemanden einladen	Inviter quelqu’un
+Dieses Handy hat keinen Zugang mehr zu dieser Familie. Mit einer neuen Einladung geht es weiter.	Ce téléphone n’a plus accès à cette famille. Une nouvelle invitation permet de continuer.
+Die gemeinsame Datei ist verschlüsselt. Bitte gib den Einladungscode ein.	Le fichier commun est chiffré. Saisis le code d’invitation.
+{0} hat übernommen: {1}	{0} a pris le relais : {1}
+{0} möchte zurückgeben: {1}	{0} souhaite rendre : {1}
+{0} hat abgelehnt: {1}	{0} a refusé : {1}
+Wieder bei den Eltern: {0}	De retour chez les parents : {0}
+Diese Seite ist in dieser Familie für dich ausgeblendet.	Cette page est masquée pour toi dans cette famille.
+Was du hier schreibst, sehen alle in dieser Familie.\n\nNicht erlaubt sind Beleidigungen, Drohungen, Hass, Gewalt, sexuelle Inhalte und private Angaben über andere.\n\nStört dich ein Beitrag, tippe auf die drei Punkte und dann auf „Melden“. Er ist dann ausgeblendet, bis Eltern entscheiden. Eltern können Beiträge löschen und Personen aus der Familie nehmen.\n\nDie Beiträge liegen nur auf euren Handys und in eurer gemeinsamen Datei. Der Entwickler der App kann sie nicht sehen.	Ce que tu écris ici est visible par toutes les personnes de cette famille.\n\nLes insultes, menaces, propos haineux, la violence, les contenus sexuels et les informations privées sur d’autres personnes sont interdits.\n\nSi un message te dérange, touche les trois points puis « Signaler ». Il est alors masqué jusqu’à la décision des parents. Les parents peuvent supprimer des messages et retirer des personnes de la famille.\n\nLes messages se trouvent uniquement sur vos téléphones et dans votre fichier commun. Le développeur de l’application ne peut pas les voir.
+Kurze Nachrichten für alle in dieser Familie. Andere Familien sehen sie nicht.	Messages courts pour toutes les personnes de cette famille. Les autres familles ne les voient pas.
+Eine Liste je Geschäft, für alle in dieser Familie. Im Laden antippen, was im Wagen liegt.	Une liste par magasin, pour toutes les personnes de cette famille. Au magasin, touche ce qui est dans le chariot.
+Jede Person hat eine Rolle. Sie bestimmt, was die Person sieht und ändern darf. Eltern sind die Verwalter.	Chaque personne a un rôle. Il détermine ce qu’elle voit et peut modifier. Les parents sont les administrateurs.
+Wer hat welche Rolle?	Qui a quel rôle ?
+Personen verwalten	Gérer les personnes
+Was die Rollen sehen und dürfen	Ce que les rôles voient et peuvent faire
+Sollen Großeltern zum Beispiel die Einkaufsliste nicht sehen, tippe auf die Rolle und wähle dort „Nicht zeigen“. Für einzelne Personen legst du eine eigene Rolle an.	Si les grands-parents ne doivent pas voir la liste de courses, par exemple, touche le rôle et choisis « Masquer ». Pour certaines personnes, crée un rôle personnalisé.
+Die Rollen verhindern versehentliche Änderungen in der App, sie sind keine Verschlüsselung. Wer einen Einladungscode hat, könnte die Datei auch anders öffnen. Soll jemand sicher nichts ändern können, gib die Datei in Google Drive nur zum Ansehen frei.	Les rôles évitent les modifications accidentelles dans l’application, ils ne sont pas un chiffrement. Une personne qui a un code d’invitation pourrait aussi ouvrir le fichier autrement. Si quelqu’un ne doit vraiment rien pouvoir modifier, partage le fichier dans Google Drive en lecture seule.
+Zurücksetzen	Réinitialiser
+Personen mit dieser Rolle können danach nur noch ansehen, bis du ihnen eine andere gibst.	Les personnes ayant ce rôle ne pourront ensuite que consulter, jusqu’à ce que tu leur en donnes un autre.
+Baut euch Knöpfe für alles, was in der App noch fehlt. Ein Tipp darauf schreibt den Eintrag ins Tagebuch. In der Familie sehen alle dieselben Kacheln.	Créez des boutons pour tout ce qui manque encore dans l’application. Un appui écrit l’entrée dans le journal. Dans la famille, tout le monde voit les mêmes tuiles.
+Der Abgleich mit der Familie steht	La synchronisation avec la famille est arrêtée
+Familie und Einladungen	Famille et invitations
+Hier legst du fest, wer zu eurer Familie gehört, auch ohne eigenes Handy. Mit einer Einladung sind andere auf ihrem Handy dabei. Jede Person bekommt dafür einen eigenen Code, den du jederzeit zurücknehmen kannst. Ihr braucht nur eine gemeinsame Datei in Google Drive, kein Konto bei der App.	Ici, tu définis qui fait partie de votre famille, même sans téléphone personnel. Avec une invitation, les autres participent sur leur téléphone. Chaque personne reçoit pour cela son propre code, que tu peux annuler à tout moment. Il vous faut seulement un fichier commun dans Google Drive, pas de compte dans l’application.
+Tippe auf „Person hinzufügen“, zum Beispiel für den anderen Elternteil. Nutzt du die App allein, geh einfach weiter.	Touche « Ajouter une personne », par exemple pour l’autre parent. Si personne d’autre n’utilise l’application, continue simplement.
+Eltern verwalten alles. Bei allen anderen bestimmst du je Bereich, was sie sehen und ändern dürfen. So sehen Großeltern zum Beispiel das Tagebuch, aber nicht die Einkaufsliste.	Les parents gèrent tout. Pour les autres, tu décides par domaine ce qu’ils peuvent voir et modifier. Les grands-parents voient par exemple le journal, mais pas la liste de courses.
+Tippe unten auf „Großeltern und Betreuung“ und sieh dir an, was sie dürfen.	Touche en bas « Grands-parents et garde » et regarde ce qu’ils peuvent faire.
+Pinnwand, Einkauf und Abstimmungen	Tableau, courses et votes
+Was die ganze Familie angeht, steht an einem Ort und nicht bei einem einzelnen Kind. Lebt ein Kind in zwei Familien, bleiben beide getrennt. Welche Neuigkeiten dein Handy meldet, stellst du unter Mehr, Benachrichtigungen ein.	Ce qui concerne toute la famille se trouve à un seul endroit et non chez un enfant en particulier. Si un enfant vit dans deux familles, les deux restent séparées. Tu choisis les nouveautés signalées par ton téléphone sous Plus, Notifications.
+Pinne eine kurze Nachricht an. Einkaufslisten, Aufgaben und Abstimmungen findest du im Reiter Orga.	Épingle un court message. Tu trouves les listes de courses, les tâches et les votes dans l’onglet Orga.
+Babysitter und Betreuung	Baby-sitter et garde
+Übergib Kinder für ein paar Stunden an Babysitter, Tagesmutter oder Großeltern. Du bestimmst, was sie sehen. Sie bestätigen die Übernahme, du bestätigst die Rückgabe. Betreust du selbst Kinder, nimmst du hier die Einladung der Eltern an.	Confie les enfants quelques heures à une baby-sitter, une assistante maternelle ou aux grands-parents. Tu décides ce qu’ils voient. Ils confirment la prise en charge, tu confirmes le retour. Si tu gardes toi-même des enfants, accepte ici l’invitation des parents.
+Tippe auf „Betreuung einrichten“. Braucht ihr das gerade nicht, geh einfach weiter.	Touche « Configurer une garde ». Si vous n’en avez pas besoin pour l’instant, continue simplement.
+Nicht nötig. Sicherungen öffnen die Codes eurer Familie.	Pas nécessaire. Les codes de votre famille ouvrent les sauvegardes.
+Diese Sicherung öffnet ein Code aus eurer Familie. Er steht auf dem Handy eines anderen Elternteils unter Mehr, Familie bei deinem Namen.	Un code de votre famille ouvre cette sauvegarde. Il se trouve sur le téléphone d’un autre parent sous Plus, Famille, à côté de ton nom.
+Gib den Code nur dieser Person und nicht zusammen mit der Datei weiter.	Ne donne le code qu’à cette personne et pas en même temps que le fichier.
+Den Einladungscode zeigt das andere Handy unter Mehr, Familie bei deinem Namen.	L’autre téléphone affiche le code d’invitation sous Plus, Famille, à côté de ton nom.
+Schlaf, Essen und Tagebuch	Sommeil, repas et journal
+Kita, Schule und Hausaufgaben	Crèche, école et devoirs
+Termine, Krankheit und Medikamente	Rendez-vous, maladies et médicaments
+Neue Nachrichten an der Pinnwand	Nouveaux messages sur le tableau
+Neue Abstimmungen	Nouveaux votes
+Neues auf Einkaufslisten	Nouveautés sur les listes de courses
+Übergaben an Betreuer	Remises aux personnes qui gardent
+Neu an der Pinnwand	Nouveau sur le tableau
+Neu auf der Einkaufsliste	Nouveau sur la liste de courses
+Alle Kategorien auf einmal	Toutes les catégories à la fois
+Eltern verwalten alles. Bei allen anderen stellst du jede Kategorie einzeln ein: nicht zeigen, ansehen oder ändern. Großeltern sehen am Anfang alles und ändern nur den Schlaf.	Les parents gèrent tout. Pour les autres, tu règles chaque catégorie séparément : masquer, voir ou modifier. Au départ, les grands-parents voient tout et ne modifient que le sommeil.
+Freizeit	Loisirs
+Sehen alles und ändern nur den Schlaf	Voient tout et ne modifient que le sommeil
+Tippe auf eine Kategorie, um sie einzeln einzustellen.	Touche une catégorie pour la régler séparément.
+Wachstum	Croissance
+alle Kategorien	toutes les catégories
+{0} Kategorien	{0} catégories

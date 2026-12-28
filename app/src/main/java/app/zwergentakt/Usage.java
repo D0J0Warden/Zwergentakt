@@ -37,7 +37,7 @@ final class Usage {
         }
         b.append("Letzte ").append(DAYS).append(" Tage: an ").append(Math.min(DAYS, days.size())).append(" Tagen benutzt, ").append(slept).append(" Schlafzeiten, ")
                 .append(milk).append(" Mahlzeiten, ").append(diapers).append(" Windeln\n");
-        b.append("Inventar: ").append(stock == 0 ? "nicht benutzt" : "benutzt").append(", gemeinsames Profil: ").append(shared ? "an" : "aus").append('\n');
+        b.append("Inventar: ").append(stock == 0 ? "nicht benutzt" : "benutzt").append(", mit anderen geteilt: ").append(shared ? "an" : "aus").append('\n');
         List<Double> off = s == null ? new ArrayList<>() : misses(sleeps, s, from, z);
         if (off.size() < 5) return b.append("Genauigkeit: noch zu wenig Schlafzeiten").toString();
         int near = 0;

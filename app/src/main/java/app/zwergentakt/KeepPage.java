@@ -42,8 +42,8 @@ final class KeepPage {
     private List<String> unseen() {
         List<SleepMath.Sleep> sleeps = new ArrayList<>();
         List<Event> events = new ArrayList<>();
-        for (SleepMath.Sleep s : a.store.sleeps) if (a.store.unseen.contains(s.id)) sleeps.add(s);
-        for (Event e : Edition.visible(a.store.events)) if (a.store.unseen.contains(e.id)) events.add(e);
+        for (SleepMath.Sleep s : a.store.seenSleeps()) if (a.store.unseen.contains(s.id)) sleeps.add(s);
+        for (Event e : a.store.seenEvents()) if (a.store.unseen.contains(e.id)) events.add(e);
         return Digest.handover(sleeps, events, a.zone);
     }
 
@@ -51,8 +51,8 @@ final class KeepPage {
         long from = System.currentTimeMillis() - hours * 60 * SleepMath.MIN;
         List<SleepMath.Sleep> sleeps = new ArrayList<>();
         List<Event> events = new ArrayList<>();
-        for (SleepMath.Sleep s : a.store.sleeps) if (s.end == 0 || s.end > from) sleeps.add(s);
-        for (Event e : Edition.visible(a.store.events)) if (e.at > from) events.add(e);
+        for (SleepMath.Sleep s : a.store.seenSleeps()) if (s.end == 0 || s.end > from) sleeps.add(s);
+        for (Event e : a.store.seenEvents()) if (e.at > from) events.add(e);
         return Digest.handover(sleeps, events, a.zone);
     }
 
@@ -76,8 +76,8 @@ final class KeepPage {
             a.render();
         }), Ui.full(a, 14));
         List<String> lines = now == 0 ? news : since(HOURS[now]);
-        lines(page, lines, now == 0 ? Sync.active(a) ? T.t("Nichts Neues vom anderen Elternteil.") : T.t("Dafür braucht es das gemeinsame Profil auf beiden Handys. Die Stunden daneben gehen auch ohne.") : T.t("In dieser Zeit wurde nichts eingetragen."));
-        SleepMath.Forecast f = a.store.hasBirthDay ? a.store.forecast() : null;
+        lines(page, lines, now == 0 ? Sync.active(a, a.store.id) ? T.t("Nichts Neues vom anderen Elternteil.") : T.t("Dafür müssen beide Handys in derselben Familie sein. Die Stunden daneben gehen auch ohne.") : T.t("In dieser Zeit wurde nichts eingetragen."));
+        SleepMath.Forecast f = a.store.hasBirthDay && a.store.sees(Rights.SLEEP) ? a.store.forecast() : null;
         if (f != null && f.wakeAt > 0) page.addView(Ui.text(a, T.t("Wacht wohl gegen {0} Uhr auf.", Ui.clock(f.wakeAt)), 15, Ui.DIM), Ui.full(a, 10));
         else if (f != null && !f.plan.isEmpty()) page.addView(Ui.text(a, T.t("{0} bis {1} Uhr.", (f.plan.get(0).night ? T.t("Müde für die Nacht etwa ") : T.t("Müde etwa ")) + Ui.clock(f.plan.get(0).from), Ui.clock(f.plan.get(0).to)), 15, Ui.DIM), Ui.full(a, 10));
         if (!lines.isEmpty()) page.addView(Ui.button(a, T.t("Als Nachricht teilen"), true, v -> a.share((now == 0 ? T.t("Neu bei {0}", a.babyName()) : T.t("Die letzten {0} Stunden mit {1}", HOURS[now], a.babyName()))
@@ -93,11 +93,11 @@ final class KeepPage {
     void week(LinearLayout page) {
         LocalDate last = LocalDate.now(a.zone).minusWeeks(weeksBack);
         top(page, T.t("Wochenrückblick"), T.t("Vom {0} bis {1}", last.minusDays(6).format(DATE), last.format(DATE)));
-        List<String> lines = Digest.week(a.store.sleeps, a.store.events, a.store.stock, a.store.settings, last, System.currentTimeMillis(), a.zone);
+        List<String> lines = Digest.week(a.store.seenSleeps(), a.store.seenEvents(), a.store.seenStock(), a.store.settings, last, System.currentTimeMillis(), a.zone);
         lines(page, lines, T.t("In dieser Woche wurde nichts eingetragen."));
         long from = last.minusDays(6).atStartOfDay(a.zone).toInstant().toEpochMilli(), to = last.plusDays(1).atStartOfDay(a.zone).toInstant().toEpochMilli();
         List<Event> shots = new ArrayList<>();
-        for (Event e : Edition.visible(a.store.events)) if (e.at >= from && e.at < to && Media.has(Media.photo(a, a.store.id, e))) shots.add(e);
+        for (Event e : a.store.seenEvents()) if (e.at >= from && e.at < to && Media.has(Media.photo(a, a.store.id, e))) shots.add(e);
         for (Event e : shots) a.album.picture(page, e);
         LinearLayout row = Ui.row(a);
         row.addView(Ui.button(a, T.t("Woche davor"), false, v -> go(1)), Ui.share(a, 0));

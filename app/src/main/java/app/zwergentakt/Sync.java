@@ -19,7 +19,7 @@ import java.util.List;
 
 /**
  * Gleicht mit einer Datei ab, die sich mehrere Eltern teilen, etwa in Google Drive. Ohne eigenen Server.
- * Eine Datei fasst alle Kinder, die sich dieselben Personen teilen, siehe Circle. Jedes Handy behält alle Daten. Überschreiben sich zwei Handys, gleicht der nächste Lauf das aus.
+ * Eine Datei gehört zu einer Familie mit ihren Kindern, siehe Homes und Circle. Jedes Handy behält alle Daten. Überschreiben sich zwei Handys, gleicht der nächste Lauf das aus.
  */
 final class Sync {
     private static final int FLAGS = Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION;
@@ -35,160 +35,195 @@ final class Sync {
     }
 
     private static final String OFFLINE = "Die gemeinsame Datei ist gerade nicht erreichbar.";
-    /** Ab dieser Version verstehen Handys mehrere Kinder in einer Datei. */
-    private static final int SEVERAL = 45;
-    /** Ab dieser Version halten sich Handys an ihre Rolle. */
-    private static final int ROLES = 46;
+    /** Ab dieser Version gibt es Familien mit eigenen Codes je Person. */
+    private static final int HOMES = 48;
     private static boolean running;
     private static long lastRun;
     private static int lastRevision = -1;
 
     private Sync() {}
 
-    private static SharedPreferences prefs(Context c, int id) {
-        return c.getSharedPreferences(Children.file("family", id), Context.MODE_PRIVATE);
+    /** Ablage einer Familie zu ihrer gemeinsamen Datei. */
+    private static SharedPreferences prefs(Context c, int home) {
+        return c.getSharedPreferences(Children.file("family", home), Context.MODE_PRIVATE);
     }
 
-    /** Das gewählte Kind. */
-    private static SharedPreferences prefs(Context c) {
-        return prefs(c, Children.active(c));
+    /** id ist eine Familie oder ein Kind. Beim Kind zählen alle Familien, die eine gemeinsame Datei haben. */
+    private static List<Integer> homes(Context c, int id) {
+        List<Integer> l = new ArrayList<>();
+        if (Homes.is(id)) l.add(id);
+        else l.addAll(Homes.all(c, id));
+        l.removeIf(f -> file(c, f).isEmpty());
+        return l;
     }
 
-    /** Einladungscode des gemeinsamen Profils, leer = Datei aus der Zeit vor der Verschlüsselung. */
-    static String code(Context c, int id) {
-        return prefs(c, id).getString("code", "");
+    /** Eigener Code dieses Handys in der Familie, leer ohne gemeinsame Datei. */
+    static String code(Context c, int home) {
+        return prefs(c, home).getString("code", "");
     }
 
-    static void code(Context c, int id, String code) {
+    static void code(Context c, int home, String code) {
         Keys.remember(c, code);
-        for (int x : circle(c, id)) prefs(c, x).edit().putString("code", code).remove("locked").putString("problem", "").apply();
+        prefs(c, home).edit().putString("code", code).remove("locked").putString("problem", "").apply();
         lastRevision = -1;
     }
 
     /** Die Datei ist verschlüsselt und der passende Code fehlt. */
-    static boolean locked(Context c, int id) {
-        return prefs(c, id).getBoolean("locked", false);
+    static boolean locked(Context c, int home) {
+        return prefs(c, home).getBoolean("locked", false);
+    }
+
+    /** Die erste Familie, deren Code fehlt, sonst -1. */
+    static int locked(Context c) {
+        for (int f : active(c)) if (!Homes.care(c, f) && locked(c, f)) return f;
+        return -1;
     }
 
     static boolean active(Context c, int id) {
-        return !prefs(c, id).getString("file", "").isEmpty();
+        return !homes(c, id).isEmpty();
     }
 
-    static boolean active(Context c) {
-        return active(c, Children.active(c));
+    /** Alle Familien und Betreuungen mit gemeinsamer Datei. Betreuungen kommen zuerst dran, weil ihr Stand auch in der Familie steht. */
+    static List<Integer> active(Context c) {
+        List<Integer> l = Homes.cares(c);
+        for (int f : Homes.ids(c)) l.add(f);
+        l.removeIf(f -> file(c, f).isEmpty());
+        return l;
     }
 
     static boolean any(Context c) {
-        for (int id : Children.ids(c)) if (active(c, id)) return true;
-        return false;
+        return !active(c).isEmpty();
     }
 
-    static String file(Context c, int id) {
-        return prefs(c, id).getString("file", "");
+    static String file(Context c, int home) {
+        return prefs(c, home).getString("file", "");
     }
 
     /** Name der Datei zum Wiederfinden in Google Drive. */
-    static String fileName(Context c, int id) {
-        try (android.database.Cursor q = c.getContentResolver().query(Uri.parse(file(c, id)), new String[] {android.provider.OpenableColumns.DISPLAY_NAME}, null, null, null)) {
+    static String fileName(Context c, int home) {
+        try (android.database.Cursor q = c.getContentResolver().query(Uri.parse(file(c, home)), new String[] {android.provider.OpenableColumns.DISPLAY_NAME}, null, null, null)) {
             if (q != null && q.moveToFirst() && q.getString(0) != null) return q.getString(0);
         } catch (RuntimeException e) {
             // Gerade nicht erreichbar.
         }
-        return "Zwergentakt " + Children.name(c, id) + ".json";
+        return "Zwergentakt " + Homes.name(c, home) + ".json";
     }
 
-    /** Alle Kinder in derselben gemeinsamen Datei, ohne gemeinsames Profil nur dieses. */
-    static List<Integer> circle(Context c, int id) {
-        String file = file(c, id);
-        if (file.isEmpty()) return new ArrayList<>(java.util.Collections.singletonList(id));
-        return members(c, file);
+    /** Die Familie zu einer Datei, sonst -1. */
+    static int home(Context c, String file) {
+        for (int f : Homes.every(c)) if (file(c, f).equals(file)) return f;
+        return -1;
     }
 
-    static List<Integer> members(Context c, String file) {
-        List<Integer> l = new ArrayList<>();
-        for (int x : Children.ids(c)) if (file.equals(file(c, x))) l.add(x);
-        return l;
-    }
-
-    /** Je gemeinsamer Datei das erste Kind. */
-    static List<Integer> circles(Context c) {
-        List<Integer> l = new ArrayList<>();
-        java.util.Set<String> seen = new java.util.HashSet<>();
-        for (int x : Children.ids(c)) if (active(c, x) && seen.add(file(c, x))) l.add(x);
-        return l;
-    }
-
-    /** Namen der anderen Personen, leer = noch niemand dabei. */
-    static String people(Context c, int id) {
-        return String.join(", ", phones(c, id).people(self(c)));
-    }
-
-    /** Ob ein anderes Handy mit mehreren Kindern in einer Datei noch nichts anfangen kann. */
-    static boolean older(Context c, int id) {
-        return phones(c, id).older(self(c), SEVERAL);
-    }
-
-    /** Handys, die ihre Rolle noch nicht beachten. */
-    static boolean unruly(Context c, int id) {
-        return phones(c, id).older(self(c), ROLES);
+    /** Ob noch ein Handy mit einer Version vor 5.0 dabei ist. */
+    static boolean older(Context c, int home) {
+        return phones(c, home).older(self(c), HOMES);
     }
 
     /** Kennung und Name der anderen Handys. */
-    static java.util.Map<String, String> names(Context c, int id) {
-        return phones(c, id).names(self(c));
+    static java.util.Map<String, String> names(Context c, int home) {
+        return phones(c, home).names(self(c));
     }
 
-    /** Rolle dieses Handys bei diesem Kind. */
+    /** Die Familie, deren Rolle bei diesem Kind gilt, -1 = nicht geteilt. */
+    private static int strongest(Context c, int id) {
+        int best = -1;
+        for (int f : homes(c, id)) if (best < 0 || Role.rank(prefs(c, f).getInt("role", Role.PARENT)) < Role.rank(prefs(c, best).getInt("role", Role.PARENT))) best = f;
+        return best;
+    }
+
+    /** Rolle dieses Handys in einer Familie oder bei einem Kind. */
     static int role(Context c, int id) {
-        return prefs(c, id).getInt("role", Role.PARENT);
+        int f = strongest(c, id);
+        return f < 0 ? Role.PARENT : prefs(c, f).getInt("role", Role.PARENT);
+    }
+
+    /** Rechte dazu, nur bei Role.OWN. */
+    static String rights(Context c, int id) {
+        int f = strongest(c, id);
+        return f < 0 ? "" : prefs(c, f).getString("rights", "");
     }
 
     /** Name der eigenen Rolle, bei selbst angelegten so, wie er eingegeben wurde. */
     static String roleName(Context c, int id) {
-        int role = role(c, id);
-        return role == Role.OWN ? prefs(c, id).getString("roleName", "") : T.t(Role.NAMES[role]);
+        int f = strongest(c, id);
+        String name = f < 0 ? "" : prefs(c, f).getString("roleName", "");
+        return name.isEmpty() ? T.t(Role.NAMES[Math.min(role(c, id), Role.VIEWER)]) : name;
     }
 
-    /** Ein Kinderhandy zeigt nur die einfache Ansicht, sobald es bei einem Kind diese Rolle hat. Selbst angelegte Rollen können das auch. */
+    /** Ein Kinderhandy zeigt nur die einfache Ansicht, sobald es in einer Familie diese Rolle hat. Selbst angelegte Rollen können das auch. */
     static boolean child(Context c) {
-        for (int id : Children.ids(c)) if (role(c, id) == Role.CHILD || role(c, id) == Role.OWN && Rights.read(prefs(c, id).getString("rights", "")).plain) return true;
+        for (int f : active(c)) if (role(c, f) == Role.CHILD || role(c, f) == Role.OWN && Rights.read(rights(c, f)).plain) return true;
         return false;
     }
 
-    /** Dieses Handy ist gerade erst der Einladung gefolgt und übernimmt die dafür vorgesehene Rolle. */
-    static void fresh(Context c, int id) {
-        prefs(c, id).edit().putBoolean("fresh", true).apply();
+    /** Der Stand der Übergabe in allen Familien der Kinder. Der andere Elternteil kann ihn dort umstellen, dann ändert sich auch hand. */
+    static boolean mirror(Context c, int home, Thing hand) {
+        java.util.Set<Integer> families = new java.util.LinkedHashSet<>();
+        for (int x : Homes.kids(c, home)) families.addAll(Homes.of(c, x));
+        boolean changed = false;
+        for (int f : families) {
+            Store s = new Store(c, f);
+            if (role(c, f) != Role.PARENT || !Hand.mirror(hand, s.things)) continue;
+            s.write();
+            changed = true;
+        }
+        return changed;
     }
 
-    static String state(Context c) {
-        return state(c, Children.active(c));
+    /** Bis zum ersten Abgleich steht fest, dass hier jemand betreut und nicht zu den Eltern gehört. */
+    static void carer(Context c, int home) {
+        prefs(c, home).edit().putInt("role", Role.VIEWER).apply();
+    }
+
+    /** Eltern beenden eine Betreuung: Der letzte Abgleich leert die Datei und nimmt der Person das Schloss, dann verschwindet die Betreuung hier. */
+    static void end(Context c, int home) {
+        if (!active(c, home)) {
+            Homes.remove(c, home);
+            return;
+        }
+        Store s = new Store(c, home);
+        Thing hand = Hand.of(s.things);
+        if (hand != null) Hand.step(hand, Hand.HOME);
+        s.things.removeIf(t -> t.kind.equals(Thing.PERSON) && t.state != Role.PARENT);
+        s.write();
+        prefs(c, home).edit().putBoolean("ending", true).apply();
+    }
+
+    static boolean ending(Context c, int home) {
+        return prefs(c, home).getBoolean("ending", false);
+    }
+
+    /** Dieses Handy ist gerade erst der Einladung gefolgt und übernimmt die dafür vorgesehene Rolle. */
+    static void fresh(Context c, int home) {
+        prefs(c, home).edit().putBoolean("fresh", true).apply();
     }
 
     static String state(Context c, int id) {
-        if (!active(c, id)) return T.t("Mehrere Eltern tragen in dasselbe Profil ein");
-        String problem = prefs(c, id).getString("problem", "");
-        if (!problem.isEmpty()) return problem;
-        long last = prefs(c, id).getLong("last", 0);
+        List<Integer> l = homes(c, id);
+        if (l.isEmpty()) return T.t("Nur auf diesem Handy");
+        for (int f : l) if (!prefs(c, f).getString("problem", "").isEmpty()) return prefs(c, f).getString("problem", "");
+        long last = prefs(c, l.get(0)).getLong("last", 0);
         return last == 0 ? T.t("Eingeschaltet, noch nicht abgeglichen") : T.t("Zuletzt abgeglichen um {0} Uhr", Ui.clock(last));
     }
 
     /** Was den Abgleich gerade verhindert, sonst leer. */
-    static String problem(Context c) {
-        return active(c) ? prefs(c).getString("problem", "") : "";
+    static String problem(Context c, int id) {
+        for (int f : homes(c, id)) if (!prefs(c, f).getString("problem", "").isEmpty()) return prefs(c, f).getString("problem", "");
+        return "";
     }
 
     /** Dasselbe für die Startseite: Kurz ohne Internet zu sein, ist dort noch keinen Hinweis wert. */
-    static String blocked(Context c) {
-        return blocked(c, Children.active(c));
-    }
-
     static String blocked(Context c, int id) {
-        String p = active(c, id) ? prefs(c, id).getString("problem", "") : "";
-        return p.equals(OFFLINE) && System.currentTimeMillis() - prefs(c, id).getLong("last", 0) < SleepMath.DAY ? "" : p;
+        for (int f : homes(c, id)) {
+            String p = prefs(c, f).getString("problem", "");
+            if (!p.isEmpty() && !(p.equals(OFFLINE) && System.currentTimeMillis() - prefs(c, f).getLong("last", 0) < SleepMath.DAY)) return p;
+        }
+        return "";
     }
 
     /** Kennung dieses Handys für die Liste der Versionen, zufällig und ohne Bezug zum Gerät. */
-    private static String self(Context c) {
+    static String self(Context c) {
         SharedPreferences p = c.getSharedPreferences("phone", Context.MODE_PRIVATE);
         String id = p.getString("id", "");
         if (id.isEmpty()) {
@@ -198,8 +233,8 @@ final class Sync {
         return id;
     }
 
-    private static Phones phones(Context c, int id) {
-        return Phones.load(prefs(c, id).getString("phones", ""));
+    private static Phones phones(Context c, int home) {
+        return Phones.load(prefs(c, home).getString("phones", ""));
     }
 
     private static android.content.pm.PackageInfo app(Context c) {
@@ -211,43 +246,52 @@ final class Sync {
     }
 
     /** Hinweise zu Handys mit anderer Version, leer = keine. */
-    static String versions(Context c) {
-        return versions(c, Children.active(c));
-    }
-
     static String versions(Context c, int id) {
-        if (!active(c, id)) return "";
+        java.util.Set<String> l = new java.util.LinkedHashSet<>();
         android.content.pm.PackageInfo me = app(c);
-        return String.join("\n", phones(c, id).different(self(c), me.versionCode, me.versionName, System.currentTimeMillis()));
+        for (int f : homes(c, id)) l.addAll(phones(c, f).different(self(c), me.versionCode, me.versionName, System.currentTimeMillis()));
+        return String.join("\n", l);
     }
 
-    static String list(Context c, int id) {
-        return String.join("\n", phones(c, id).list(self(c)));
+    static String list(Context c, int home) {
+        return String.join("\n", phones(c, home).list(self(c)));
     }
 
-    /** Kennung und Text der anderen Handys bei diesem Kind. */
-    static java.util.Map<String, String> others(Context c, int id) {
-        return phones(c, id).others(self(c), System.currentTimeMillis());
+    /** Kennung und Text der anderen Handys einer Familie. */
+    static java.util.Map<String, String> others(Context c, int home) {
+        return phones(c, home).others(self(c), System.currentTimeMillis());
     }
 
-    /** Ob andere Handys eine Sicherung haben, leer ohne gemeinsames Profil. */
-    static String backups(Context c) {
-        return active(c) ? phones(c, Children.active(c)).backups(self(c)) : "";
+    /** Ob andere Handys eine Sicherung haben, leer ohne gemeinsame Datei. */
+    static String backups(Context c, int id) {
+        List<Integer> l = homes(c, id);
+        return l.isEmpty() ? "" : phones(c, l.get(0)).backups(self(c));
     }
 
-    /** Entfernt Handys bei allen Kindern. Der nächste Abgleich gibt das weiter. */
+    /** Entfernt Handys in allen Familien. Der nächste Abgleich gibt das weiter. */
     static void forget(Context c, List<String> ids) {
-        for (int id : Children.ids(c)) {
-            if (!active(c, id)) continue;
-            Phones p = phones(c, id);
+        for (int f : active(c)) {
+            Phones p = phones(c, f);
             p.remove(ids);
-            prefs(c, id).edit().putString("phones", p.save()).apply();
+            prefs(c, f).edit().putString("phones", p.save()).apply();
         }
     }
 
-    /** Öffnet mit einem Code, den dieses Handy schon kennt, sonst null. */
-    static String known(Context c, String text) {
-        for (String code : Keys.known(c)) {
+    /** Entfernt das Handy einer Person aus einer Familie. */
+    static void forget(Context c, int home, String phone) {
+        Phones p = phones(c, home);
+        p.remove(java.util.Collections.singletonList(phone));
+        prefs(c, home).edit().putString("phones", p.save()).apply();
+    }
+
+    /** Öffnet mit einem Code, den dieses Handy schon kennt, sonst null. first wird zuerst probiert. */
+    private static String known(Context c, String text, String first) {
+        java.util.Set<String> all = new java.util.LinkedHashSet<>();
+        if (!first.isEmpty()) all.add(first);
+        all.addAll(Keys.known(c));
+        // Der leere Code passt zum offenen Schloss.
+        all.add("");
+        for (String code : all) {
             try {
                 Vault.open(text, java.util.Collections.singleton(code), null);
                 return code;
@@ -256,6 +300,10 @@ final class Sync {
             }
         }
         return null;
+    }
+
+    static String known(Context c, String text) {
+        return known(c, text, "");
     }
 
     // ---------------------------------------------------------------- Verbinden und Trennen
@@ -295,65 +343,62 @@ final class Sync {
     }
 
     /** Ob dieser Platz der Datei hier schon ein Kind hat. */
-    static boolean taken(Context c, String file, String slot) {
-        for (int x : members(c, file)) if (slot(c, x).equals(slot)) return true;
+    static boolean taken(Context c, int home, String slot) {
+        for (int x : Homes.kids(c, home)) if (Homes.slot(c, home, x).equals(slot)) return true;
         return false;
     }
 
-    /** Bis Version 3.14 gab es nur ein Kind je Datei und deshalb keinen Platz. */
-    static String slot(Context c, int id) {
-        return prefs(c, id).getString("slot", Circle.FIRST);
-    }
-
-    /** Verbindet ein Kind mit einem Platz in der Datei. */
-    static void connect(Context c, int id, Uri file, String slot, String code) {
-        List<Integer> others = members(c, file.toString());
-        if (others.isEmpty()) {
-            try {
-                c.getContentResolver().takePersistableUriPermission(file, FLAGS);
-            } catch (SecurityException e) {
-                // In Google Drive nur als Betrachter freigegeben: Lesen genügt.
-                c.getContentResolver().takePersistableUriPermission(file, Intent.FLAG_GRANT_READ_URI_PERMISSION);
-            }
+    /** Verbindet eine Familie mit ihrer Datei. */
+    static void connect(Context c, int home, Uri file, String code) {
+        try {
+            c.getContentResolver().takePersistableUriPermission(file, FLAGS);
+        } catch (SecurityException e) {
+            // In Google Drive nur als Betrachter freigegeben: Lesen genügt.
+            c.getContentResolver().takePersistableUriPermission(file, Intent.FLAG_GRANT_READ_URI_PERMISSION);
         }
-        SharedPreferences.Editor e = prefs(c, id).edit().clear().putString("file", file.toString()).putString("slot", slot).putString("code", code);
-        if (!others.isEmpty()) e.putString("phones", prefs(c, others.get(0)).getString("phones", "")).putLong("last", prefs(c, others.get(0)).getLong("last", 0)).putInt("role", role(c, others.get(0))).putString("rights", prefs(c, others.get(0)).getString("rights", "")).putString("roleName", prefs(c, others.get(0)).getString("roleName", ""));
-        e.apply();
+        prefs(c, home).edit().clear().putString("file", file.toString()).putString("code", code).apply();
         if (!code.isEmpty()) Keys.remember(c, code);
-        if (!others.isEmpty()) Children.group(c, id, Children.group(c, others.get(0)));
         lastRevision = -1;
         SyncJob.plan(c);
     }
 
-    /** Teilt ein weiteres Kind mit denselben Personen wie with. */
-    static void add(Context c, int id, int with) {
-        connect(c, id, Uri.parse(file(c, with)), Circle.newSlot(), code(c, with));
+    /** Legt die Datei einer Familie an. Dieses Handy bekommt gleich seinen eigenen Code. */
+    static void create(Context c, int home, Uri file) {
+        Store s = new Store(c, home);
+        Thing me = Homes.self(c, s);
+        Person.join(me, self(c));
+        s.write();
+        connect(c, home, file, Person.code(me));
     }
 
-    /** Trennt alle Kinder dieser Datei. Die Einträge bleiben. */
-    static void leave(Context c, int id) {
-        for (int x : circle(c, id)) stop(c, x);
-    }
-
-    /** Trennt ein Kind auf diesem Handy, die anderen in der Datei bleiben verbunden. */
-    static void stop(Context c, int id) {
-        String file = file(c, id);
+    /** Trennt eine Familie von ihrer Datei. Kinder und Einträge bleiben. */
+    static void leave(Context c, int home) {
+        String file = file(c, home);
         if (file.isEmpty()) return;
-        java.util.Set<String> gone = ignored(c);
-        gone.add(file + "\n" + slot(c, id));
-        prefs(c, id).edit().clear().apply();
-        Children.group(c, id, "");
-        if (!members(c, file).isEmpty()) {
-            ignored(c, gone);
-            return;
-        }
+        prefs(c, home).edit().clear().apply();
         welcome(c, file);
         SyncJob.plan(c);
+        Store s = new Store(c, home);
+        // Die Codes und Handys der anderen gelten nur mit der Datei.
+        s.things.removeIf(t -> t.kind.equals(Thing.KEY) || t.kind.equals(Thing.ROLE));
+        for (Thing t : s.things) if (t.kind.equals(Thing.PERSON)) Person.alone(t);
+        s.write();
         try {
             c.getContentResolver().releasePersistableUriPermission(Uri.parse(file), FLAGS);
-        } catch (SecurityException ignored) {
+        } catch (SecurityException e) {
             // Das Recht war schon entzogen.
         }
+    }
+
+    /** Nimmt ein Kind auf diesem Handy aus einer Familie. In der gemeinsamen Datei bleibt es. */
+    static void stop(Context c, int home, int child) {
+        String file = file(c, home), slot = Homes.slot(c, home, child);
+        Homes.part(c, home, child);
+        if (file.isEmpty() || slot.isEmpty()) return;
+        java.util.Set<String> gone = ignored(c);
+        gone.add(file + "\n" + slot);
+        ignored(c, gone);
+        lastRevision = -1;
     }
 
     /** Nach eigenen Änderungen gleich, sonst einmal in der Minute. */
@@ -372,37 +417,43 @@ final class Sync {
         if (running || !any(c)) return false;
         lastRun = SystemClock.elapsedRealtime();
         lastRevision = Store.revision;
-        next(c, circles(c), host, end);
+        next(c, active(c), host, end);
         return true;
     }
 
     /** Eine Datei nach der anderen. */
-    private static void next(Context c, List<Integer> ids, Host host, Runnable end) {
-        running = !ids.isEmpty();
+    private static void next(Context c, List<Integer> homes, Host host, Runnable end) {
+        running = !homes.isEmpty();
         if (!running) {
             end.run();
             return;
         }
-        new Run(c, file(c, ids.remove(0)), host, () -> next(c, ids, host, end)).start();
+        new Run(c, homes.remove(0), host, () -> next(c, homes, host, end)).start();
     }
 
-    /** Abgleich einer Datei mit allen ihren Kindern. */
+    /** Abgleich einer Familie mit allen ihren Kindern. */
     private static final class Run {
         final Context c;
         final Host host;
+        final int home;
         final String name;
         final Uri file;
         final Runnable after;
 
-        Run(Context c, String name, Host host, Runnable after) {
+        Run(Context c, int home, Host host, Runnable after) {
             this.c = c;
             this.host = host;
             this.after = after;
-            this.name = name;
+            this.home = home;
+            name = file(c, home);
             file = Uri.parse(name);
         }
 
         void start() {
+            if (name.isEmpty()) {
+                after.run();
+                return;
+            }
             new Thread(() -> {
                 try {
                     String text = read(c, file);
@@ -414,21 +465,19 @@ final class Sync {
         }
 
         private void note(java.util.function.Consumer<SharedPreferences.Editor> change) {
-            for (int x : members(c, name)) {
-                SharedPreferences.Editor e = prefs(c, x).edit();
-                change.accept(e);
-                e.apply();
-            }
+            SharedPreferences.Editor e = prefs(c, home).edit();
+            change.accept(e);
+            e.apply();
         }
 
         private void merge(String text) {
-            List<Integer> ids = members(c, name);
             // Inzwischen getrennt.
-            if (ids.isEmpty()) {
+            if (!file(c, home).equals(name)) {
                 after.run();
                 return;
             }
-            int chosen = Children.active(c), id = ids.get(0);
+            List<Integer> ids = Homes.kids(c, home);
+            int chosen = Children.active(c);
             // Die Oberfläche zeigt nur das gewählte Kind.
             Store shown = host != null && ids.contains(chosen) ? host.store() : null;
             // Dialog offen oder inzwischen ein anderes Kind gewählt: beim nächsten Durchgang gleich noch einmal versuchen.
@@ -438,118 +487,257 @@ final class Sync {
                 return;
             }
             long now = System.currentTimeMillis();
-            Phones phones = phones(c, id);
+            Phones phones = phones(c, home);
             boolean sealed = Vault.sealed(text), changed = false;
-            if (code(c, id).isEmpty() && sealed) {
-                String other = known(c, text);
-                if (other != null) code(c, id, other);
-            }
-            String key = code(c, id), plain, me = "";
-            java.util.TreeMap<String, String> kids;
+            String plain;
+            Store family = new Store(c, home);
+            Circle circle;
             StringBuilder wait = new StringBuilder();
+            boolean care = Homes.care(c, home), giver = false;
+            Runnable leave = null;
+            String step = "";
+            Thing hand = null;
+            java.util.Set<String> known = new java.util.HashSet<>();
+            for (Thing t : family.things) known.add(t.id);
             try {
-                plain = sealed ? Vault.open(text, java.util.Collections.singleton(key), null) : text;
+                String used = sealed ? known(c, text, code(c, home)) : "";
+                if (used == null) {
+                    // Wirft, was fehlt: der Code oder eine neuere App.
+                    Vault.open(text, java.util.Collections.emptyList(), null);
+                    throw new JSONException("Beschädigt");
+                }
+                plain = sealed ? Vault.open(text, java.util.Collections.singleton(used), null) : text;
                 phones.read(plain, now);
-                kids = Circle.read(plain);
-                for (java.util.Map.Entry<String, String> k : kids.entrySet()) {
-                    if (taken(c, name, k.getKey()) || ignored(c).contains(name + "\n" + k.getKey())) continue;
-                    if (Circle.match(c, k.getValue()) >= 0) {
+                circle = Circle.read(plain);
+                boolean legacy = circle.home.isEmpty() && !circle.kids.isEmpty();
+                if (!circle.home.isEmpty()) changed = family.merge(circle.home);
+                String before = sum(family);
+                if (care) {
+                    // Eine Betreuung gleicht nur den Auszug ab, den die Eltern festgelegt haben.
+                    hand = Hand.of(family.things);
+                    Thing own = Person.mine(family.things, self(c));
+                    giver = own != null && own.state == Role.PARENT;
+                    if (hand != null && giver && !ending(c, home)) changed |= Sync.mirror(c, home, hand);
+                    if (hand != null) step = note(hand, giver, ids);
+                }
+                boolean open = !care || !giver && Hand.there(hand);
+                java.util.Set<String> areas = hand == null ? java.util.Collections.emptySet() : Hand.areas(hand);
+                List<Integer> added = new ArrayList<>();
+                if (open) for (java.util.Map.Entry<String, String> k : circle.kids.entrySet()) {
+                    if (taken(c, home, k.getKey()) || ignored(c).contains(name + "\n" + k.getKey())) continue;
+                    if (!care && Circle.match(c, home, k.getValue()) >= 0) {
                         // Zusammenführen lässt sich nicht zurücknehmen, das entscheidet ein Mensch.
                         String who = Circle.name(k.getValue());
                         wait.append(wait.length() == 0 ? "" : ", ").append(who.isEmpty() ? T.t("Kind") : who);
                         continue;
                     }
                     int fresh = Children.append(c);
-                    connect(c, fresh, file, k.getKey(), key);
+                    Homes.join(c, home, fresh, k.getKey());
                     new Store(c, fresh).yieldProfile();
                     ids.add(fresh);
+                    added.add(fresh);
                     changed = true;
                 }
                 List<Store> stores = new ArrayList<>();
                 for (int x : ids) {
                     Store store = shown != null && x == chosen ? shown : new Store(c, x);
-                    String theirs = kids.get(slot(c, x));
+                    String theirs = circle.kids.get(Homes.slot(c, home, x));
+                    if (theirs != null && giver) theirs = Store.returned(theirs, areas);
                     if (theirs != null && store.merge(theirs)) {
                         changed = true;
                         ReminderReceiver.schedule(c, store);
                     }
+                    // Bis Version 4.1 lagen Pinnwand und Co. beim ersten Kind.
+                    if (!care && Homes.collect(store, family)) {
+                        store.write();
+                        changed = true;
+                    }
                     stores.add(store);
-                    me = store.me;
                 }
-                changed |= roles(stores);
-                for (Store s : stores) kids.put(slot(c, s.id), s.share());
+                Thing me = seat(family, used, legacy, phones);
+                if (me == null) {
+                    note(x -> x.putBoolean("locked", true));
+                    done(T.t("Dieser Einladungscode gilt nicht mehr. Bitte lass dir eine neue Einladung geben."), changed);
+                    return;
+                }
+                changed |= role(family, me);
+                java.util.Map<String, String> sent = new java.util.TreeMap<>();
+                for (Store s : stores) {
+                    changed |= role(s);
+                    sent.put(Homes.slot(c, home, s.id), care ? s.share(areas) : s.share());
+                }
+                if (!care) circle.kids.putAll(sent);
+                else if (giver) {
+                    // Bei den Eltern steht von den Kindern nichts in der Datei.
+                    circle.kids.clear();
+                    if (ending(c, home)) leave = () -> Homes.remove(c, home);
+                    if (hand != null && hand.state != Hand.HOME) circle.kids.putAll(sent);
+                } else {
+                    boolean there = Hand.there(hand);
+                    for (java.util.Map.Entry<String, String> k : sent.entrySet()) {
+                        String at = "sent_" + k.getKey(), sum = k.getValue().hashCode() + "";
+                        boolean here = there && circle.kids.containsKey(k.getKey());
+                        // Zurückgenommen: Was noch nicht abgeglichen war, geht einmal mit, dann verschwindet das Kind hier.
+                        if (here || !prefs(c, home).getString(at, "").equals(sum)) circle.kids.put(k.getKey(), k.getValue());
+                        if (here) note(x -> x.putString(at, sum));
+                        else {
+                            int gone = child(k.getKey());
+                            Runnable last = leave;
+                            leave = () -> {
+                                if (last != null) last.run();
+                                note(x -> x.remove(at));
+                                Children.leave(c, gone);
+                                SleepNote.cancel(c, gone);
+                            };
+                        }
+                    }
+                    if (!added.isEmpty()) {
+                        // Der leere Platz eines neuen Handys wird nicht mehr gebraucht.
+                        int blank = Children.blank(c);
+                        if (blank >= 0) Children.remove(c, blank);
+                        Children.select(c, added.get(0));
+                    }
+                }
+                if (!sum(family).equals(before)) {
+                    family.write();
+                    changed = true;
+                }
+                circle.home = family.share();
             } catch (Vault.Locked e) {
+                // Die Eltern haben die Betreuung beendet, dann bleibt auch kein Kind hier.
+                if (care && prefs(c, home).getBoolean("seated", false) && Person.mine(family.things, self(c)) != null && Person.mine(family.things, self(c)).state != Role.PARENT) {
+                    for (int x : ids) {
+                        Children.leave(c, x);
+                        SleepNote.cancel(c, x);
+                    }
+                    changed = !ids.isEmpty();
+                }
                 note(x -> x.putBoolean("locked", true));
-                done(T.t("Das gemeinsame Profil ist verschlüsselt. Bitte gib den Einladungscode ein."), false);
+                done(prefs(c, home).getBoolean("seated", false) ? T.t("Dieses Handy hat keinen Zugang mehr zu dieser Familie. Mit einer neuen Einladung geht es weiter.")
+                        : T.t("Die gemeinsame Datei ist verschlüsselt. Bitte gib den Einladungscode ein."), changed);
                 return;
             } catch (JSONException e) {
                 note(x -> x.putString("phones", phones.save()));
                 // Nicht überschreiben: Es könnte eine fremde Datei oder der Stand einer neueren App sein.
                 done("Neuere Version".equals(e.getMessage()) ? T.t("Bitte aktualisiere Zwergentakt auf diesem Handy.")
-                        : T.t("Die gewählte Datei ist kein gemeinsames Profil."), false);
+                        : T.t("Die gewählte Datei gehört zu keiner Familie."), false);
                 return;
             }
             waiting(c, name, wait.toString());
             if (changed) {
                 SleepWidget.update(c);
-                // Diese Änderung kam aus der Datei und muss nicht gleich wieder hin.
+                // Diese Änderung kam aus der Datei oder geht gleich hinein und muss nicht noch einmal hin.
                 lastRevision = Store.revision;
             }
             android.content.pm.PackageInfo app = app(c);
-            phones.me(self(c), me, app.versionCode, app.versionName, now / SleepMath.DAY * SleepMath.DAY, AutoBackup.saved(c));
-            String share = Circle.write(kids), out = phones.attach(share);
-            boolean same = phones.same(self(c), share, plain) && sealed == !key.isEmpty(), news = changed;
+            phones.me(self(c), family.me, app.versionCode, app.versionName, now / SleepMath.DAY * SleepMath.DAY, AutoBackup.saved(c));
+            String share = circle.write(), out = phones.attach(share);
+            boolean same = phones.same(self(c), share, plain) && sealed, news = changed;
+            if (!step.isEmpty()) Notes.show(c, Notes.CARE, home, java.util.Collections.singletonList(step));
+            if (!care) Notes.show(c, home, Team.fresh(family.things, known, family.me, family.rights, now));
             if (!same) phones.wrote = now;
             note(x -> x.putString("phones", phones.save()).remove("locked"));
+            Runnable end = leave;
             if (same) {
+                if (end != null) end.run();
                 done("", news);
                 return;
             }
+            List<Vault.Lock> locks = Person.locks(family.things);
             new Thread(() -> {
-                String problem = "", safe = key.isEmpty() ? out : Vault.seal(Store.APP + Store.FAMILY, out, java.util.Collections.singletonList(Vault.code(key)));
+                String problem = "", safe = Vault.seal(Store.APP + Store.FAMILY, out, locks, 2);
                 try (OutputStream o = c.getContentResolver().openOutputStream(file, "wt")) {
                     o.write(safe.getBytes("UTF-8"));
                 } catch (IOException | RuntimeException e) {
                     // Wer nur ansehen darf, muss nicht schreiben können.
-                    if (role(c, id) == Role.PARENT || role(c, id) == Role.CARER) problem = T.t("In die gemeinsame Datei lässt sich nicht schreiben. Braucht dein Konto das Recht zum Bearbeiten?");
+                    if (Role.rank(prefs(c, home).getInt("role", Role.PARENT)) < Role.rank(Role.OWN)) problem = T.t("In die gemeinsame Datei lässt sich nicht schreiben. Braucht dein Konto das Recht zum Bearbeiten?");
                 }
                 String result = problem;
-                MAIN.post(() -> done(result, news));
+                MAIN.post(() -> {
+                    if (end != null && result.isEmpty()) end.run();
+                    done(result, news || end != null);
+                });
             }).start();
         }
 
-        /** Übernimmt die Rolle dieses Handys. true, wenn sich etwas geändert hat. */
-        private boolean roles(List<Store> stores) {
+        private int child(String slot) {
+            for (int x : Homes.kids(c, home)) if (Homes.slot(c, home, x).equals(slot)) return x;
+            return -1;
+        }
+
+        /** Was sich seit dem letzten Abgleich an der Übergabe geändert hat, leer = nichts Neues von der anderen Seite. */
+        private String note(Thing hand, boolean giver, List<Integer> here) {
+            String now = hand.state + "/" + hand.at, before = prefs(c, home).getString("step", "");
+            if (now.equals(before)) return "";
+            note(x -> x.putString("step", now));
+            if (Hand.moved(c, hand)) return "";
+            String kids = Hand.kids(hand);
+            if (giver) {
+                return hand.state == Hand.WITH ? T.t("{0} hat übernommen: {1}", hand.title, kids) : hand.state == Hand.RETURNING ? T.t("{0} möchte zurückgeben: {1}", hand.title, kids)
+                        : hand.state == Hand.HOME && !before.isEmpty() ? T.t("{0} hat abgelehnt: {1}", hand.title, kids) : "";
+            }
+            return hand.state == Hand.OFFERED ? T.t("Du sollst übernehmen: {0}. Bitte bestätigen.", kids) : hand.state == Hand.HOME && !here.isEmpty() ? T.t("Wieder bei den Eltern: {0}", kids) : "";
+        }
+
+        private String sum(Store s) {
+            StringBuilder b = new StringBuilder();
+            for (Thing t : s.things) b.append(t.id).append(t.content()).append('\n');
+            return b.toString();
+        }
+
+        /** Der Platz dieses Handys in der Familie. null, wenn die Einladung schon benutzt oder zurückgenommen ist. */
+        private Thing seat(Store family, String used, boolean legacy, Phones phones) {
             String phone = self(c);
-            Thing mine = null, next = null;
-            for (Store s : stores) {
-                Thing m = Role.of(s.things, phone), n = Role.of(s.things, Role.NEXT);
-                if (m != null && (mine == null || m.mod > mine.mod)) mine = m;
-                if (n != null && (next == null || n.mod > next.mod)) next = n;
+            Thing mine = Person.mine(family.things, phone), key = Person.key(family.things);
+            if (legacy && key == null) family.things.add(key = Person.key(used, Math.max(phones.names(phone).size() + 1, 1)));
+            if (mine == null) {
+                Thing asked = Person.byCode(family.things, used);
+                boolean shared = key != null && key.title.equals(used), empty = family.things.isEmpty();
+                if (asked != null && asked.count == Person.INVITED) mine = asked;
+                else if ((shared || empty) && !prefs(c, home).getBoolean("seated", false)) mine = former(family, phone);
+                if (mine == null) return null;
+                Person.join(mine, phone);
+            } else if (Person.code(mine).isEmpty()) Person.join(mine, phone);
+            if (mine.title.isEmpty()) mine.title = family.me;
+            else family.me = mine.title;
+            // Den Namen hat vielleicht schon die einladende Person eingetragen.
+            SharedPreferences device = c.getSharedPreferences(Children.file("zwergentakt", 0), Context.MODE_PRIVATE);
+            if (device.getString("me", "").isEmpty() && !mine.title.isEmpty()) {
+                device.edit().putString("me", mine.title).apply();
+                Store.revision++;
             }
-            Store first = stores.get(0);
-            if (prefs(c, first.id).getBoolean("fresh", false) && mine == null && next != null && next.state != Role.PARENT) {
-                mine = new Thing();
-                mine.kind = Thing.ROLE;
-                mine.id = Role.id(phone);
-                mine.title = first.me;
-                mine.state = next.state;
-                mine.text = next.text;
-                first.things.add(mine);
-                first.write();
-            }
-            Thing own = null;
-            if (mine != null && mine.state == Role.OWN) for (Store s : stores) if (own == null) own = Rights.of(s.things, mine.text);
-            // Wurde die selbst angelegte Rolle gelöscht, bleibt das Ansehen.
-            int role = mine == null ? Role.PARENT : mine.state == Role.OWN && own == null ? Role.VIEWER : mine.state;
-            String name = own == null ? "" : own.title, rights = own == null ? "" : Rights.read(own.log).text();
-            boolean news = false;
-            for (Store s : stores) {
-                news |= s.role != role || own != null && (s.rights == null || !s.rights.text().equals(rights));
-                s.role = role;
-                s.rights = own == null ? null : Rights.read(rights);
-            }
-            note(e -> e.putInt("role", role).putString("rights", rights).putString("roleName", name).remove("fresh"));
+            Person.retire(family.things, System.currentTimeMillis());
+            String code = Person.code(mine);
+            Keys.remember(c, code);
+            note(e -> e.putString("code", code).putBoolean("seated", true).remove("fresh"));
+            return mine;
+        }
+
+        /** Dieses Handy war schon mit dem gemeinsamen Code dabei und behält seine Rolle. */
+        private Thing former(Store family, String phone) {
+            Thing old = Role.of(family.things, phone), next = Role.of(family.things, Role.NEXT);
+            if (old == null && next != null && prefs(c, home).getBoolean("fresh", false)) old = next;
+            Thing mine = Person.make(family.me, old == null ? Role.PARENT : old.state, old == null ? "" : old.text);
+            if (old != null && old != next) family.things.remove(old);
+            family.things.add(mine);
+            return mine;
+        }
+
+        /** Übernimmt die Rolle dieses Handys. true, wenn sich etwas geändert hat. */
+        private boolean role(Store family, Thing me) {
+            Thing own = Role.rights(family.things, me);
+            int role = Role.effective(family.things, me);
+            String rights = own == null ? "" : Rights.read(own.log).text(), name = Role.name(family.things, me);
+            note(e -> e.putInt("role", role).putString("rights", rights).putString("roleName", name));
+            return role(family);
+        }
+
+        private boolean role(Store s) {
+            int role = Sync.role(c, s.id);
+            String rights = role == Role.OWN ? Rights.read(rights(c, s.id)).text() : "";
+            boolean news = s.role != role || !rights.equals(s.rights == null ? "" : s.rights.text());
+            s.role = role;
+            s.rights = role == Role.OWN ? Rights.read(rights) : null;
             return news;
         }
 

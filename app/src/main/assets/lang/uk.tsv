@@ -2794,7 +2794,7 @@ Idee senden	Надіслати ідею
 Nächste Idee ab {0}	Наступна ідея з {0}
 Meine Idee	Моя ідея
 Was fehlt dir in der App, was könnte einfacher sein? Dein Mailprogramm öffnet sich, du schreibst deine Idee und schickst sie selbst ab. Der Empfänger sieht dabei deine Mailadresse. Danach geht es in 14 Tagen wieder.	Чого бракує в застосунку, що могло б бути простішим? Відкриється твоя поштова програма, ти напишеш ідею і надішлеш її самостійно. Одержувач побачить твою електронну адресу. Наступну можна буде надіслати через 14 днів.
-Zwergentakt braucht wieder Zugriff auf deine Dateien, für Sicherung und gemeinsames Profil.	Zwergentakt знову потрібен доступ до твоїх файлів, для резервної копії та спільного профілю.
+Zwergentakt braucht wieder Zugriff auf deine Dateien, für Sicherung und Familie.	Zwergentakt знову потрібен доступ до твоїх файлів, для резервної копії та сім’ї.
 Zugriff erlauben	Дозволити доступ
 Dieser Browser kann keine Ordner merken. Nimm am Computer Chrome oder Edge.	Цей браузер не може запам’ятовувати папки. На комп’ютері використовуй Chrome або Edge.
 Dieser Browser kann keine gemeinsame Datei nutzen. Nimm am Computer Chrome oder Edge.	Цей браузер не може використовувати спільний файл. На комп’ютері використовуй Chrome або Edge.
@@ -2815,3 +2815,214 @@ Darf mich abholen	Може мене забрати
 Version {0}. Alle Daten bleiben auf diesem Handy, außer du teilst oder exportierst sie selbst. Der Quellcode ist für alle einsehbar, Änderungen sind nicht erlaubt. Welche freien Bausteine darin stecken, steht unter „Lizenzen“. Die App ist kein Medizinprodukt und ersetzt keine ärztliche Beratung.	Версія {0}. Усі дані лишаються на цьому телефоні, якщо ти не ділишся ними й не експортуєш їх. Вихідний код може переглянути кожен, зміни не дозволено. Які вільні компоненти в ньому є, написано в «Ліцензіях». Застосунок не є медичним виробом і не замінює консультації лікаря.
 Quellcode für alle einsehbar	Вихідний код відкритий для перегляду
 Der Quellcode steht auf GitHub. Die App darfst du kostenlos nutzen und unverändert weitergeben.	Вихідний код є на GitHub. Ти можеш безкоштовно користуватися застосунком і передавати його далі без змін.
+Teilt die Nächte auf, damit alle einmal durchschlafen. Der Plan erscheint auf „Heute“, im Nachtmodus und auf den Handys eurer Familie.	Розподіляє ночі так, щоб кожен час від часу міг виспатися. План з’являється на сторінці «Сьогодні», у нічному режимі та на телефонах вашої сім’ї.
+Alle Familien	Усі сім’ї
+Jede Familie hat eigene Personen, eine eigene Pinnwand und eigene Listen. Ein Kind kann in mehreren Familien sein, zum Beispiel bei Mama und bei Papa.	У кожної сім’ї свої люди, своя дошка і свої списки. Дитина може бути в кількох сім’ях, наприклад у мами й у тата.
+Weitere Familie anlegen	Створити ще одну сім’ю
+Weitere Familie	Ще одна сім’я
+Eine weitere Familie brauchst du nur, wenn verschiedene Menschen Verschiedenes sehen sollen, etwa in Patchwork-Familien oder als Tagesmutter.	Ще одна сім’я потрібна лише тоді, коли різні люди мають бачити різне, наприклад у змішаних сім’ях або якщо ти працюєш нянею.
+noch keine	поки немає
+Personen	Люди
+Du	Ти
+Person ohne Namen	Людина без імені
+Hier legst du fest, wer zur Familie gehört. Pinnwand, Aufgaben, Einkauf und Abstimmungen sieht nur diese Familie.	Тут ти визначаєш, хто належить до сім’ї. Дошку, обов’язки, покупки й голосування бачить лише ця сім’я.
+Name der Familie	Назва сім’ї
+Zum Beispiel: Familie Sommer	Наприклад: Сім’я Шевченків
+Auch in: {0}	Також у: {0}
+In dieser Familie ist noch kein Kind.	У цій сім’ї ще немає дитини.
+Kind hinzufügen	Додати дитину
+Dabei mit eigenem Handy	Користується зі свого телефона
+Eingeladen, noch nicht dabei	Запрошення надіслано, ще не прийнято
+Ohne eigenes Handy	Без власного телефона
+Hat noch eine ältere Version. Ab 5.0 gleicht das Handy wieder ab und bekommt einen eigenen Code.	Ще має старішу версію. Починаючи з 5.0, телефон знову синхронізується й отримає власний код.
+Person hinzufügen	Додати людину
+Eine Person braucht kein Handy, um Aufgaben zu bekommen oder abzustimmen. Mit einer Einladung ist sie auf dem eigenen Handy dabei.	Людині не потрібен телефон, щоб отримувати обов’язки чи голосувати. За запрошенням вона приєднується зі свого телефона.
+Rollen und Berechtigungen	Ролі та дозволи
+Noch liegt alles nur auf diesem Handy. Bei der ersten Einladung legst du eine Datei in Google Drive an, danach gleichen sich eure Handys von selbst ab.	Поки що все є лише на цьому телефоні. Під час першого запрошення ти створюєш файл на Google Диску, після цього ваші телефони синхронізуються самі.
+Familie von diesem Handy entfernen	Прибрати сім’ю з цього телефона
+Abgleich	Синхронізація
+Nicht mehr gemeinsam nutzen	Більше не ділитися
+Nicht mehr gemeinsam nutzen?	Більше не ділитися?
+Alle Einträge bleiben auf diesem Handy, gleichen sich aber nicht mehr ab. Die anderen machen ohne dich weiter.	Усі записи залишаться на цьому телефоні, але більше не синхронізуватимуться. Інші продовжать без тебе.
+Pinnwand, Aufgaben, Listen und Personen dieser Familie werden auf diesem Handy gelöscht. Die Kinder und ihre Einträge bleiben. Auf anderen Handys ändert sich nichts.	Дошку, обов’язки, списки й людей цієї сім’ї буде видалено з цього телефона. Діти та їхні записи залишаться. На інших телефонах нічого не зміниться.
+Anzeigen	Показати
+Name, Geburtstag und Schlaf	Ім’я, день народження і сон
+Aus dieser Familie nehmen	Вилучити з цієї сім’ї
+Von diesem Handy entfernen	Прибрати з цього телефона
+Neues Kind	Нова дитина
+{0} teilen?	Поділитися: {0}?
+Danach sehen alle in dieser Familie die Einträge von {0}: {1}	Після цього всі в цій сім’ї бачитимуть записи дитини {0}: {1}
+Zu welcher Familie gehört das Kind?	До якої сім’ї належить дитина?
+Name, zum Beispiel Oma Inge	Ім’я, наприклад Бабуся Інге
+Rolle	Роль
+Bitte gib der Person einen Namen.	Дай, будь ласка, людині ім’я.
+Einladung zeigen	Показати запрошення
+Auf ein neues Handy einladen	Запросити на новий телефон
+Aufs eigene Handy einladen	Запросити на власний телефон
+Einladung zurücknehmen	Відкликати запрошення
+Der Code gilt nicht mehr.	Код більше не діє.
+Code für die Sicherungen dieser Person	Код для резервних копій цієї людини
+Ohne eigenes Passwort öffnet dieser Code die Sicherungen vom Handy dieser Person, falls es verloren geht:\n\n{0}\n\nEinladen kann man damit niemanden.	Без власного пароля цей код відкриває резервні копії з телефона цієї людини, якщо він загубиться:\n\n{0}\n\nЗапросити когось за ним не можна.
+Neue Person	Нова людина
+Das Handy dieser Person gleicht danach nicht mehr ab. Was schon darauf ist, bleibt dort. Nimm der Person in Google Drive auch den Zugriff auf „{0}“.	Телефон цієї людини більше не синхронізуватиметься. Те, що на ньому вже є, там і залишиться. Забери в людини також доступ до «{0}» на Google Диску.
+Aufgaben und Stimmen dieser Person bleiben erhalten.	Обов’язки й голоси цієї людини збережуться.
+Einmal vorbereiten	Підготувати один раз
+Dieser Code gilt nur für {0} und für ein Handy. Nach dem Annehmen verfällt er. Danach tippst du auf „Jetzt übergeben“.	Цей код діє лише для: {0} і для одного телефона. Після прийняття він втрачає чинність. Потім торкнися «Передати зараз».
+Dieser Code gilt nur für {0}, für ein Handy und mit der Rolle „{1}“. Nach dem Annehmen verfällt er.	Цей код діє лише для: {0}, для одного телефона і з роллю «{1}». Після прийняття він втрачає чинність.
+1. Öffne Google Drive und suche „{0}“.\n2. Tippe auf Teilen, gib die Adresse der Person ein und wähle „Mitbearbeiter“.\n3. Auf dem anderen Handy Zwergentakt installieren und „Ich betreue Kinder“ wählen, sonst Orga, Betreuung, Einladung annehmen. Die Datei liegt in Drive unter „Für mich freigegeben“.\n4. Dort den Code scannen oder eintippen.\n\nTeile die Datei nur mit einzelnen Personen und nicht über einen offenen Link.	1. Відкрий Google Диск і знайди «{0}».\n2. Торкнися «Поділитися», введи адресу людини й вибери «Редактор».\n3. На іншому телефоні встанови Zwergentakt і вибери «Я доглядаю дітей», інакше Orga, Догляд, Прийняти запрошення. На Диску файл лежить у розділі «Спільні зі мною».\n4. Там відскануй або введи код.\n\nДілися файлом лише з окремими людьми, а не за відкритим посиланням.
+1. Öffne Google Drive und suche „{0}“.\n2. Tippe auf Teilen, gib die Adresse der Person ein und wähle „Mitbearbeiter“.\n3. Auf dem anderen Handy Zwergentakt installieren, dann Mehr, Familie, Einladung annehmen. Die Datei liegt in Drive unter „Für mich freigegeben“.\n4. Dort den Code scannen oder eintippen.\n\nTeile die Datei nur mit einzelnen Personen und nicht über einen offenen Link.	1. Відкрий Google Диск і знайди «{0}».\n2. Торкнися «Поділитися», введи адресу людини й вибери «Редактор».\n3. На іншому телефоні встанови Zwergentakt, потім Більше, Сім’я, Прийняти запрошення. На Диску файл лежить у розділі «Спільні зі мною».\n4. Там відскануй або введи код.\n\nДілися файлом лише з окремими людьми, а не за відкритим посиланням.
+Ein Handy in eurer Familie hat noch eine ältere Version. Es gleicht erst wieder ab, wenn dort mindestens Version 5.0 läuft.	Один телефон у вашій сім’ї ще має старішу версію. Він знову синхронізуватиметься лише з версією 5.0 або новішою.
+Die Familie wird geladen.	Сім’я завантажується.
+Die gewählte Datei gehört zu keiner Familie.	Вибраний файл не належить жодній сім’ї.
+Dieser Einladungscode gilt nicht mehr. Bitte lass dir eine neue Einladung geben.	Цей код запрошення більше не діє. Попроси нове запрошення.
+Diese Betreuung ist hier schon eingerichtet.	Цей догляд тут уже налаштовано.
+Diese Familie ist hier schon eingerichtet.	Цю сім’ю тут уже налаштовано.
+Betreuung	Догляд
+Übergib Kinder an Babysitter, Tagesmutter oder Großeltern, für ein paar Stunden oder jeden Tag. Ihr bestätigt beide, und du kannst sie jederzeit zurücknehmen.	Передавай дітей няні, вихователю чи бабусі з дідусем на кілька годин або щодня. Підтверджуєте обидві сторони, і ти будь-коли можеш забрати дітей.
+Kinder, die du betreust	Діти, яких ти доглядаєш
+Wer deine Kinder betreut	Хто доглядає твоїх дітей
+Betreuung einrichten	Налаштувати догляд
+Ich betreue Kinder: Einladung annehmen	Я доглядаю дітей: прийняти запрошення
+Benachrichtigungen	Сповіщення
+Die Betreuung sieht nur, was du auswählst. Nach der Rückgabe verschwinden die Kinder von ihrem Handy.	Той, хто доглядає, бачить лише те, що ти вибереш. Після повернення діти зникають з його телефона.
+Sieht: {0}	Бачить: {0}
+Eingerichtet von {0}. Was du hier änderst, geht über das Handy, auf dem die Betreuung eingerichtet ist.	Хто налаштував: {0}. Твої зміни тут проходять через телефон, на якому налаштовано догляд.
+dem anderen Elternteil	інший з батьків
+Jetzt übergeben	Передати зараз
+Übergabe abbrechen	Скасувати передачу
+Bestätigen: wieder bei uns	Підтвердити: знову в нас
+Zurücknehmen	Забрати
+Wird gerade geladen.	Завантажується.
+Eltern: {0}	Батьки: {0}
+Du siehst: {0}	Ти бачиш: {0}
+Ja, ich übernehme	Так, беру на себе
+Ablehnen	Відмовитися
+Die Angaben kommen gleich an.	Дані зараз надійдуть.
+{0} öffnen	Відкрити: {0}
+Zurückgeben	Повернути
+Doch noch behalten	Ще трохи залишити
+Diese Betreuung beenden	Завершити цей догляд
+Diese Betreuung beenden?	Завершити цей догляд?
+Danach können dir die Eltern die Kinder nur mit einer neuen Einladung übergeben.	Після цього батьки зможуть передати тобі дітей лише за новим запрошенням.
+Angeboten seit {0}, wartet auf die Bestätigung	Запропоновано з {0}, очікує підтвердження
+Möchtest du übernehmen?	Береш дітей на себе?
+Dort seit {0}	Там з {0}
+Bei dir seit {0}	У тебе з {0}
+Soll zurück, seit {0}	Час повертати, з {0}
+Zurückgegeben, wartet auf die Bestätigung der Eltern	Повернуто, очікує підтвердження батьків
+Gerade bei euch	Зараз у вас
+Gerade bei den Eltern	Зараз у батьків
+Notfallkarte und Nummern	Картка екстреної допомоги та номери
+Du sollst übernehmen: {0}. Bitte bestätigen.	Тебе просять узяти на себе: {0}. Підтверди, будь ласка.
+Tagesplan	План дня
+Sobald dir ein Kind übergeben ist, erscheint es hier mit Notfallkarte und Tagesplan.	Щойно тобі передадуть дитину, вона з’явиться тут із карткою екстреної допомоги та планом дня.
+Eigenes Kind eintragen	Додати власну дитину
+Angeboten. {0} bekommt eine Nachricht und bestätigt in der App.	Запропоновано. {0} отримає повідомлення і підтвердить у застосунку.
+Wieder bei euch. Auf dem anderen Handy verschwinden die Einträge beim nächsten Abgleich.	Знову у вас. На іншому телефоні записи зникнуть під час наступної синхронізації.
+Übernommen. Die Eltern sehen es beim nächsten Abgleich.	Прийнято. Батьки побачать це під час наступної синхронізації.
+Zurückgegeben. Die Eltern bestätigen noch.	Повернуто. Батьки ще мають підтвердити.
+Abgelehnt. Die Eltern sehen es beim nächsten Abgleich.	Відхилено. Батьки побачать це під час наступної синхронізації.
+Wer betreut?	Хто доглядає?
+Name, zum Beispiel Tanja	Ім’я, наприклад Таня
+Welche Kinder?	Яких дітей?
+Was soll die Betreuung sehen?	Що має бачити той, хто доглядає?
+Vom Tagebuch sind es nur die letzten sieben Tage. Familienpinnwand, Einkauf, Taschengeld und Album bleiben immer bei euch.	Зі щоденника це лише останні сім днів. Сімейна дошка, покупки, кишенькові гроші та альбом завжди залишаються у вас.
+Bitte wähle mindestens ein Kind.	Вибери, будь ласка, принаймні одну дитину.
+Betreuung {0}	Догляд {0}
+Die Kinder sind gerade dort. Nimm sie besser erst zurück, sonst gehen Einträge verloren, die noch nicht abgeglichen sind.	Діти зараз саме там. Краще спочатку забери їх, інакше пропадуть записи, які ще не синхронізовано.
+Danach braucht {0} eine neue Einladung, um eure Kinder wieder zu übernehmen.	Після цього {0} потребуватиме нового запрошення, щоб знову взяти ваших дітей.
+Unsere Familie	Наша сім’я
+Familie {0}	Сім’я {0}
+Familie von {0}	Сім’я: {0}
+In Betreuung	Під доглядом
+Dafür müssen beide Handys in derselben Familie sein. Die Stunden daneben gehen auch ohne.	Для цього обидва телефони мають бути в одній сім’ї. Години поруч працюють і без цього.
+Dieses Handy hat in der Familie die Rolle „Kind“. Diese Ansicht gibt es nur in der vollständigen Fassung. Eltern können die Rolle auf ihrem Handy ändern.	Цей телефон має в сім’ї роль «Дитина». Цей вигляд є лише в повній версії. Батьки можуть змінити роль на своєму телефоні.
+Die Angaben stehen in deiner Sicherung und bei allen, mit denen du dieses Kind teilst.	Дані є у твоїй резервній копії та в усіх, з ким ти ділишся цією дитиною.
+Das können in eurer Familie nur Eltern ändern.	У вашій сім’ї це можуть змінювати лише батьки.
+Kein Wettbewerb, nur eine Erinnerung, dass alle mal dran sind. Seid ihr in derselben Familie, seht ihr beide dieselbe Liste.	Це не змагання, а лише нагадування, що кожен має свою чергу. Якщо ви в одній сім’ї, обоє бачите той самий список.
+Kinder an Babysitter oder Tagesmutter übergeben und zurücknehmen	Передавати дітей няні чи вихователю й забирати їх
+{0} Familien mit Kindern, Personen und Einladungen	Сім’ї з дітьми, людьми та запрошеннями: {0}
+Kinder, Personen und Einladungen	Діти, люди та запрошення
+Wer darf was sehen und ändern?	Хто що може бачити й змінювати?
+In eine Familie oder als Betreuung	До сім’ї або для догляду за дітьми
+Ausgeschaltet	Вимкнено
+Pinnwand, Abstimmungen, Einkaufslisten und Übergaben	Дошка, голосування, списки покупок і передачі
+Worüber möchtest du benachrichtigt werden?	Про що тебе сповіщати?
+Familie, Betreuung und Kinder	Сім’я, догляд і діти
+Pinnwand, Abstimmungen, Aufgaben und Einkauf	Дошка, голосування, обов’язки й покупки
+Kita, Schule und Elternabende	Садок, школа та батьківські збори
+Termine, Vorsorge und Entwicklung	Зустрічі, огляди та розвиток
+Vorrat, Übergabe und Nachtdienst	Запаси, передача та нічне чергування
+Album, Hobbys, Wörter und To-do-Liste	Альбом, хобі, слова та список справ
+Auch die anderen Handys in eurer Familie haben noch keine Sicherung.	На інших телефонах вашої сім’ї теж ще немає резервної копії.
+Höchstens zwei am Tag, auf der Seite Heute. Die Antworten machen eure eigenen Vorhersagen genauer und werden nicht verschickt, nur in eurer Familie abgeglichen.	Щонайбільше дві на день, на сторінці «Сьогодні». Відповіді роблять ваші власні прогнози точнішими й нікуди не надсилаються, а лише синхронізуються у вашій сім’ї.
+Ich habe eine Einladung	У мене є запрошення
+Wer nutzt die App hier?	Хто тут користується застосунком?
+Danach richtet sich, was du als Nächstes siehst. Später geht auch alles andere.	Від цього залежить, що ти побачиш далі. Усе інше буде доступне й пізніше.
+Eltern: Wir richten unsere Familie ein	Батьки: ми налаштовуємо свою сім’ю
+Ich gehöre zu einer Familie, die Zwergentakt schon nutzt	Я належу до сім’ї, яка вже користується Zwergentakt
+Ich betreue Kinder, zum Beispiel als Babysitter oder Tagesmutter	Я доглядаю дітей, наприклад як няня чи вихователь
+Hast du eigene Kinder und betreust auch andere, beginne mit deiner Familie. Die Betreuung kommt danach dazu, beides bleibt getrennt.	Якщо маєш своїх дітей і доглядаєш також інших, почни зі своєї сім’ї. Догляд додається потім, і все залишається окремо.
+Kinder betreuen	Доглядати дітей
+Eltern übergeben dir ihre Kinder in der App. Du kannst mehrere Familien gleichzeitig betreuen.	Батьки передають тобі дітей у застосунку. Ти можеш доглядати дітей із кількох сімей одночасно.
+Einmal einladen lassen	Отримати запрошення один раз
+Die Eltern öffnen Orga, Betreuung und richten dich ein. Du bekommst eine Datei und einen Code.	Батьки відкривають Orga, Догляд і додають тебе. Ти отримуєш файл і код.
+Übernehmen und bestätigen	Прийняти й підтвердити
+Übergeben dir die Eltern ein Kind, tippst du auf „Ja, ich übernehme“. Dann siehst du Notfallkarte, Tagebuch und was die Eltern sonst freigeben.	Коли батьки передадуть тобі дитину, торкнися «Так, беру на себе». Тоді побачиш картку екстреної допомоги, щоденник і те, чим іще поділяться батьки.
+Am Ende tippst du auf „Zurückgeben“, und die Eltern bestätigen. Danach verschwinden die Einträge von deinem Handy.	Наприкінці ти торкаєшся «Повернути», а батьки підтверджують. Після цього записи зникають із твого телефона.
+Ich habe noch keine Einladung	У мене ще немає запрошення
+In eurer Familie	У вашій сім’ї
+{0} ist auf diesem Handy mit niemandem geteilt, deshalb bleibt alles nur hier.	{0}: на цьому телефоні ні з ким не поділено, тому все залишається лише тут.
+Jemanden einladen	Запросити когось
+Dieses Handy hat keinen Zugang mehr zu dieser Familie. Mit einer neuen Einladung geht es weiter.	Цей телефон більше не має доступу до цієї сім’ї. Продовжити можна за новим запрошенням.
+Die gemeinsame Datei ist verschlüsselt. Bitte gib den Einladungscode ein.	Спільний файл зашифровано. Введи, будь ласка, код запрошення.
+{0} hat übernommen: {1}	{0} бере на себе: {1}
+{0} möchte zurückgeben: {1}	{0} хоче повернути: {1}
+{0} hat abgelehnt: {1}	{0} відмовляється: {1}
+Wieder bei den Eltern: {0}	Знову в батьків: {0}
+Diese Seite ist in dieser Familie für dich ausgeblendet.	Ця сторінка в цій сім’ї для тебе прихована.
+Was du hier schreibst, sehen alle in dieser Familie.\n\nNicht erlaubt sind Beleidigungen, Drohungen, Hass, Gewalt, sexuelle Inhalte und private Angaben über andere.\n\nStört dich ein Beitrag, tippe auf die drei Punkte und dann auf „Melden“. Er ist dann ausgeblendet, bis Eltern entscheiden. Eltern können Beiträge löschen und Personen aus der Familie nehmen.\n\nDie Beiträge liegen nur auf euren Handys und in eurer gemeinsamen Datei. Der Entwickler der App kann sie nicht sehen.	Те, що ти тут пишеш, бачать усі в цій сім’ї.\n\nЗаборонені образи, погрози, ненависть, насильство, сексуальний вміст і приватні дані про інших.\n\nЯкщо допис тебе турбує, торкнися трьох крапок, а потім «Поскаржитися». Його буде приховано, доки батьки не вирішать. Батьки можуть видаляти дописи й вилучати людей із сім’ї.\n\nДописи є лише на ваших телефонах і у вашому спільному файлі. Розробник застосунку не може їх бачити.
+Kurze Nachrichten für alle in dieser Familie. Andere Familien sehen sie nicht.	Короткі повідомлення для всіх у цій сім’ї. Інші сім’ї їх не бачать.
+Eine Liste je Geschäft, für alle in dieser Familie. Im Laden antippen, was im Wagen liegt.	Один список на магазин, для всіх у цій сім’ї. У магазині торкнися того, що вже у візку.
+Jede Person hat eine Rolle. Sie bestimmt, was die Person sieht und ändern darf. Eltern sind die Verwalter.	Кожна людина має роль. Вона визначає, що людина бачить і може змінювати. Батьки є адміністраторами.
+Wer hat welche Rolle?	У кого яка роль?
+Personen verwalten	Керувати людьми
+Was die Rollen sehen und dürfen	Що ролі бачать і можуть
+Sollen Großeltern zum Beispiel die Einkaufsliste nicht sehen, tippe auf die Rolle und wähle dort „Nicht zeigen“. Für einzelne Personen legst du eine eigene Rolle an.	Якщо, наприклад, бабуся з дідусем не мають бачити список покупок, торкнися ролі й вибери там «Не показувати». Для окремих людей створи власну роль.
+Die Rollen verhindern versehentliche Änderungen in der App, sie sind keine Verschlüsselung. Wer einen Einladungscode hat, könnte die Datei auch anders öffnen. Soll jemand sicher nichts ändern können, gib die Datei in Google Drive nur zum Ansehen frei.	Ролі запобігають випадковим змінам у застосунку, це не шифрування. Той, хто має код запрошення, міг би відкрити файл і в інший спосіб. Якщо хтось точно не має нічого змінювати, відкрий йому файл на Google Диску лише для перегляду.
+Zurücksetzen	Скинути
+Personen mit dieser Rolle können danach nur noch ansehen, bis du ihnen eine andere gibst.	Люди з цією роллю зможуть лише переглядати, доки ти не даси їм іншу.
+Baut euch Knöpfe für alles, was in der App noch fehlt. Ein Tipp darauf schreibt den Eintrag ins Tagebuch. In der Familie sehen alle dieselben Kacheln.	Створюйте кнопки для всього, чого ще бракує в застосунку. Один дотик додає запис у щоденник. У сім’ї всі бачать однакові плитки.
+Der Abgleich mit der Familie steht	Синхронізація із сім’єю не працює
+Familie und Einladungen	Сім’я та запрошення
+Hier legst du fest, wer zu eurer Familie gehört, auch ohne eigenes Handy. Mit einer Einladung sind andere auf ihrem Handy dabei. Jede Person bekommt dafür einen eigenen Code, den du jederzeit zurücknehmen kannst. Ihr braucht nur eine gemeinsame Datei in Google Drive, kein Konto bei der App.	Тут ти визначаєш, хто належить до вашої сім’ї, навіть без власного телефона. За запрошенням інші приєднуються зі свого телефона. Кожна людина отримує для цього власний код, який ти можеш будь-коли відкликати. Вам потрібен лише спільний файл на Google Диску, обліковий запис у застосунку не потрібен.
+Tippe auf „Person hinzufügen“, zum Beispiel für den anderen Elternteil. Nutzt du die App allein, geh einfach weiter.	Торкнися «Додати людину», наприклад для другого з батьків. Якщо застосунком користуєшся лише ти, просто йди далі.
+Eltern verwalten alles. Bei allen anderen bestimmst du je Bereich, was sie sehen und ändern dürfen. So sehen Großeltern zum Beispiel das Tagebuch, aber nicht die Einkaufsliste.	Батьки керують усім. Для інших ти визначаєш у кожному розділі, що вони можуть бачити й змінювати. Наприклад, бабуся з дідусем бачать щоденник, але не список покупок.
+Tippe unten auf „Großeltern und Betreuung“ und sieh dir an, was sie dürfen.	Торкнися внизу «Бабусі, дідусі та няні» й подивися, що їм дозволено.
+Pinnwand, Einkauf und Abstimmungen	Дошка, покупки та голосування
+Was die ganze Familie angeht, steht an einem Ort und nicht bei einem einzelnen Kind. Lebt ein Kind in zwei Familien, bleiben beide getrennt. Welche Neuigkeiten dein Handy meldet, stellst du unter Mehr, Benachrichtigungen ein.	Те, що стосується всієї сім’ї, зібрано в одному місці, а не в окремої дитини. Якщо дитина живе у двох сім’ях, вони залишаються окремими. Про які новини повідомляє твій телефон, налаштуй у розділі Більше, Сповіщення.
+Pinne eine kurze Nachricht an. Einkaufslisten, Aufgaben und Abstimmungen findest du im Reiter Orga.	Прикріпи коротке повідомлення. Списки покупок, обов’язки й голосування є у вкладці Orga.
+Babysitter und Betreuung	Няня та догляд
+Übergib Kinder für ein paar Stunden an Babysitter, Tagesmutter oder Großeltern. Du bestimmst, was sie sehen. Sie bestätigen die Übernahme, du bestätigst die Rückgabe. Betreust du selbst Kinder, nimmst du hier die Einladung der Eltern an.	Передавай дітей на кілька годин няні, вихователю чи бабусі з дідусем. Ти визначаєш, що вони бачать. Вони підтверджують, що взяли дітей, а ти повернення. Якщо ти доглядаєш дітей, тут можна прийняти запрошення батьків.
+Tippe auf „Betreuung einrichten“. Braucht ihr das gerade nicht, geh einfach weiter.	Торкнися «Налаштувати догляд». Якщо це зараз не потрібно, просто йди далі.
+Nicht nötig. Sicherungen öffnen die Codes eurer Familie.	Не потрібно. Резервні копії відкривають коди вашої сім’ї.
+Diese Sicherung öffnet ein Code aus eurer Familie. Er steht auf dem Handy eines anderen Elternteils unter Mehr, Familie bei deinem Namen.	Цю резервну копію відкриває код вашої сім’ї. Він є на телефоні іншого з батьків у розділі Більше, Сім’я біля твого імені.
+Gib den Code nur dieser Person und nicht zusammen mit der Datei weiter.	Давай код лише цій людині й не разом із файлом.
+Den Einladungscode zeigt das andere Handy unter Mehr, Familie bei deinem Namen.	Інший телефон показує код запрошення в розділі Більше, Сім’я біля твого імені.
+Schlaf, Essen und Tagebuch	Сон, їжа та щоденник
+Kita, Schule und Hausaufgaben	Садок, школа та домашні завдання
+Termine, Krankheit und Medikamente	Зустрічі, хвороби та ліки
+Neue Nachrichten an der Pinnwand	Нові повідомлення на дошці
+Neue Abstimmungen	Нові голосування
+Neues auf Einkaufslisten	Нове у списках покупок
+Übergaben an Betreuer	Передачі тим, хто доглядає
+Neu an der Pinnwand	Нове на дошці
+Neu auf der Einkaufsliste	Нове у списку покупок
+Alle Kategorien auf einmal	Усі категорії одразу
+Eltern verwalten alles. Bei allen anderen stellst du jede Kategorie einzeln ein: nicht zeigen, ansehen oder ändern. Großeltern sehen am Anfang alles und ändern nur den Schlaf.	Батьки керують усім. Для всіх інших ти налаштовуєш кожну категорію окремо: не показувати, переглядати чи змінювати. Спочатку бабусі й дідусі бачать усе, а змінюють лише сон.
+Freizeit	Дозвілля
+Sehen alles und ändern nur den Schlaf	Бачать усе, а змінюють лише сон
+Tippe auf eine Kategorie, um sie einzeln einzustellen.	Торкнися категорії, щоб налаштувати її окремо.
+Wachstum	Зростання
+alle Kategorien	усі категорії
+{0} Kategorien	категорій: {0}

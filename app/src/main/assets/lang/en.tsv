@@ -2791,7 +2791,7 @@ Idee senden	Send an idea
 Nächste Idee ab {0}	Next idea from {0}
 Meine Idee	My idea
 Was fehlt dir in der App, was könnte einfacher sein? Dein Mailprogramm öffnet sich, du schreibst deine Idee und schickst sie selbst ab. Der Empfänger sieht dabei deine Mailadresse. Danach geht es in 14 Tagen wieder.	What is missing in the app, what could be easier? Your email program opens, you write your idea and send it yourself. The recipient will see your email address. After that you can send another one in 14 days.
-Zwergentakt braucht wieder Zugriff auf deine Dateien, für Sicherung und gemeinsames Profil.	Zwergentakt needs access to your files again, for backups and the shared profile.
+Zwergentakt braucht wieder Zugriff auf deine Dateien, für Sicherung und Familie.	Zwergentakt needs access to your files again, for backups and the family.
 Zugriff erlauben	Allow access
 Dieser Browser kann keine Ordner merken. Nimm am Computer Chrome oder Edge.	This browser cannot remember folders. On a computer, use Chrome or Edge.
 Dieser Browser kann keine gemeinsame Datei nutzen. Nimm am Computer Chrome oder Edge.	This browser cannot use a shared file. On a computer, use Chrome or Edge.
@@ -2812,3 +2812,214 @@ Darf mich abholen	Allowed to pick me up
 Version {0}. Alle Daten bleiben auf diesem Handy, außer du teilst oder exportierst sie selbst. Der Quellcode ist für alle einsehbar, Änderungen sind nicht erlaubt. Welche freien Bausteine darin stecken, steht unter „Lizenzen“. Die App ist kein Medizinprodukt und ersetzt keine ärztliche Beratung.	Version {0}. All data stays on this phone unless you share or export it yourself. Everyone can view the source code, changes are not allowed. The free components it contains are listed under “Licences”. The app is not a medical device and does not replace medical advice. The translation was made by machine; please tell us about mistakes.
 Quellcode für alle einsehbar	Source code open to view
 Der Quellcode steht auf GitHub. Die App darfst du kostenlos nutzen und unverändert weitergeben.	The source code is on GitHub. You may use the app free of charge and pass it on unmodified.
+Teilt die Nächte auf, damit alle einmal durchschlafen. Der Plan erscheint auf „Heute“, im Nachtmodus und auf den Handys eurer Familie.	Splits up the nights so that everyone gets a full night’s sleep once in a while. The plan appears on “Today”, in night mode and on your family’s phones.
+Alle Familien	All families
+Jede Familie hat eigene Personen, eine eigene Pinnwand und eigene Listen. Ein Kind kann in mehreren Familien sein, zum Beispiel bei Mama und bei Papa.	Each family has its own people, its own board and its own lists. A child can be in several families, for example with mum and with dad.
+Weitere Familie anlegen	Create another family
+Weitere Familie	Another family
+Eine weitere Familie brauchst du nur, wenn verschiedene Menschen Verschiedenes sehen sollen, etwa in Patchwork-Familien oder als Tagesmutter.	You only need another family if different people should see different things, for example in blended families or as a childminder.
+noch keine	none yet
+Personen	People
+Du	You
+Person ohne Namen	Person without a name
+Hier legst du fest, wer zur Familie gehört. Pinnwand, Aufgaben, Einkauf und Abstimmungen sieht nur diese Familie.	Here you decide who belongs to the family. Only this family sees its board, chores, shopping and polls.
+Name der Familie	Name of the family
+Zum Beispiel: Familie Sommer	For example: The Summers
+Auch in: {0}	Also in: {0}
+In dieser Familie ist noch kein Kind.	There is no child in this family yet.
+Kind hinzufügen	Add child
+Dabei mit eigenem Handy	Joined with their own phone
+Eingeladen, noch nicht dabei	Invited, not joined yet
+Ohne eigenes Handy	Without their own phone
+Hat noch eine ältere Version. Ab 5.0 gleicht das Handy wieder ab und bekommt einen eigenen Code.	Still has an older version. From 5.0 on, the phone syncs again and gets its own code.
+Person hinzufügen	Add person
+Eine Person braucht kein Handy, um Aufgaben zu bekommen oder abzustimmen. Mit einer Einladung ist sie auf dem eigenen Handy dabei.	A person doesn’t need a phone to be given chores or to vote. With an invitation they join on their own phone.
+Rollen und Berechtigungen	Roles and permissions
+Noch liegt alles nur auf diesem Handy. Bei der ersten Einladung legst du eine Datei in Google Drive an, danach gleichen sich eure Handys von selbst ab.	Everything is still only on this phone. With the first invitation you create a file in Google Drive, after that your phones sync by themselves.
+Familie von diesem Handy entfernen	Remove family from this phone
+Abgleich	Sync
+Nicht mehr gemeinsam nutzen	Stop sharing
+Nicht mehr gemeinsam nutzen?	Stop sharing?
+Alle Einträge bleiben auf diesem Handy, gleichen sich aber nicht mehr ab. Die anderen machen ohne dich weiter.	All entries stay on this phone but no longer sync. The others carry on without you.
+Pinnwand, Aufgaben, Listen und Personen dieser Familie werden auf diesem Handy gelöscht. Die Kinder und ihre Einträge bleiben. Auf anderen Handys ändert sich nichts.	This family’s board, chores, lists and people are deleted from this phone. The children and their entries stay. Nothing changes on other phones.
+Anzeigen	Show
+Name, Geburtstag und Schlaf	Name, birthday and sleep
+Aus dieser Familie nehmen	Remove from this family
+Von diesem Handy entfernen	Remove from this phone
+Neues Kind	New child
+{0} teilen?	Share {0}?
+Danach sehen alle in dieser Familie die Einträge von {0}: {1}	After that, everyone in this family sees the entries of {0}: {1}
+Zu welcher Familie gehört das Kind?	Which family does the child belong to?
+Name, zum Beispiel Oma Inge	Name, for example Grandma Inge
+Rolle	Role
+Bitte gib der Person einen Namen.	Please give the person a name.
+Einladung zeigen	Show invitation
+Auf ein neues Handy einladen	Invite to a new phone
+Aufs eigene Handy einladen	Invite to their own phone
+Einladung zurücknehmen	Withdraw invitation
+Der Code gilt nicht mehr.	The code is no longer valid.
+Code für die Sicherungen dieser Person	Code for this person’s backups
+Ohne eigenes Passwort öffnet dieser Code die Sicherungen vom Handy dieser Person, falls es verloren geht:\n\n{0}\n\nEinladen kann man damit niemanden.	Without a password of their own, this code opens the backups from this person’s phone if it gets lost:\n\n{0}\n\nIt can’t be used to invite anyone.
+Neue Person	New person
+Das Handy dieser Person gleicht danach nicht mehr ab. Was schon darauf ist, bleibt dort. Nimm der Person in Google Drive auch den Zugriff auf „{0}“.	This person’s phone will no longer sync. What is already on it stays there. Also remove the person’s access to “{0}” in Google Drive.
+Aufgaben und Stimmen dieser Person bleiben erhalten.	This person’s chores and votes are kept.
+Einmal vorbereiten	Prepare once
+Dieser Code gilt nur für {0} und für ein Handy. Nach dem Annehmen verfällt er. Danach tippst du auf „Jetzt übergeben“.	This code is only valid for {0} and for one phone. It expires once accepted. Then tap “Hand over now”.
+Dieser Code gilt nur für {0}, für ein Handy und mit der Rolle „{1}“. Nach dem Annehmen verfällt er.	This code is only valid for {0}, for one phone and with the role “{1}”. It expires once accepted.
+1. Öffne Google Drive und suche „{0}“.\n2. Tippe auf Teilen, gib die Adresse der Person ein und wähle „Mitbearbeiter“.\n3. Auf dem anderen Handy Zwergentakt installieren und „Ich betreue Kinder“ wählen, sonst Orga, Betreuung, Einladung annehmen. Die Datei liegt in Drive unter „Für mich freigegeben“.\n4. Dort den Code scannen oder eintippen.\n\nTeile die Datei nur mit einzelnen Personen und nicht über einen offenen Link.	1. Open Google Drive and search for “{0}”.\n2. Tap Share, enter the person’s address and choose “Editor”.\n3. Install Zwergentakt on the other phone and choose “I look after children”, otherwise Plan, Care, Accept invitation. In Drive, the file is under “Shared with me”.\n4. Scan or type in the code there.\n\nOnly share the file with individual people and not through an open link.
+1. Öffne Google Drive und suche „{0}“.\n2. Tippe auf Teilen, gib die Adresse der Person ein und wähle „Mitbearbeiter“.\n3. Auf dem anderen Handy Zwergentakt installieren, dann Mehr, Familie, Einladung annehmen. Die Datei liegt in Drive unter „Für mich freigegeben“.\n4. Dort den Code scannen oder eintippen.\n\nTeile die Datei nur mit einzelnen Personen und nicht über einen offenen Link.	1. Open Google Drive and search for “{0}”.\n2. Tap Share, enter the person’s address and choose “Editor”.\n3. Install Zwergentakt on the other phone, then More, Family, Accept invitation. In Drive, the file is under “Shared with me”.\n4. Scan or type in the code there.\n\nOnly share the file with individual people and not through an open link.
+Ein Handy in eurer Familie hat noch eine ältere Version. Es gleicht erst wieder ab, wenn dort mindestens Version 5.0 läuft.	A phone in your family still has an older version. It will only sync again once it runs at least version 5.0.
+Die Familie wird geladen.	Loading the family.
+Die gewählte Datei gehört zu keiner Familie.	The selected file doesn’t belong to a family.
+Dieser Einladungscode gilt nicht mehr. Bitte lass dir eine neue Einladung geben.	This invitation code is no longer valid. Please ask for a new invitation.
+Diese Betreuung ist hier schon eingerichtet.	This care arrangement is already set up here.
+Diese Familie ist hier schon eingerichtet.	This family is already set up here.
+Betreuung	Care
+Übergib Kinder an Babysitter, Tagesmutter oder Großeltern, für ein paar Stunden oder jeden Tag. Ihr bestätigt beide, und du kannst sie jederzeit zurücknehmen.	Hand children over to a babysitter, childminder or grandparents, for a few hours or every day. You both confirm, and you can take them back at any time.
+Kinder, die du betreust	Children you look after
+Wer deine Kinder betreut	Who looks after your children
+Betreuung einrichten	Set up care
+Ich betreue Kinder: Einladung annehmen	I look after children: accept invitation
+Benachrichtigungen	Notifications
+Die Betreuung sieht nur, was du auswählst. Nach der Rückgabe verschwinden die Kinder von ihrem Handy.	The carer only sees what you choose. After the return, the children disappear from their phone.
+Sieht: {0}	Sees: {0}
+Eingerichtet von {0}. Was du hier änderst, geht über das Handy, auf dem die Betreuung eingerichtet ist.	Set up by {0}. What you change here goes through the phone on which the care was set up.
+dem anderen Elternteil	the other parent
+Jetzt übergeben	Hand over now
+Übergabe abbrechen	Cancel handover
+Bestätigen: wieder bei uns	Confirm: back with us
+Zurücknehmen	Take back
+Wird gerade geladen.	Loading.
+Eltern: {0}	Parents: {0}
+Du siehst: {0}	You see: {0}
+Ja, ich übernehme	Yes, I’ll take over
+Ablehnen	Decline
+Die Angaben kommen gleich an.	The details will arrive in a moment.
+{0} öffnen	Open {0}
+Zurückgeben	Give back
+Doch noch behalten	Keep for now after all
+Diese Betreuung beenden	End this care arrangement
+Diese Betreuung beenden?	End this care arrangement?
+Danach können dir die Eltern die Kinder nur mit einer neuen Einladung übergeben.	After that, the parents can only hand the children over to you with a new invitation.
+Angeboten seit {0}, wartet auf die Bestätigung	Offered since {0}, waiting for confirmation
+Möchtest du übernehmen?	Would you like to take over?
+Dort seit {0}	There since {0}
+Bei dir seit {0}	With you since {0}
+Soll zurück, seit {0}	To be returned, since {0}
+Zurückgegeben, wartet auf die Bestätigung der Eltern	Given back, waiting for the parents to confirm
+Gerade bei euch	Currently with you
+Gerade bei den Eltern	Currently with the parents
+Notfallkarte und Nummern	Emergency card and numbers
+Du sollst übernehmen: {0}. Bitte bestätigen.	You are asked to take over: {0}. Please confirm.
+Tagesplan	Day plan
+Sobald dir ein Kind übergeben ist, erscheint es hier mit Notfallkarte und Tagesplan.	As soon as a child is handed over to you, it appears here with emergency card and day plan.
+Eigenes Kind eintragen	Add your own child
+Angeboten. {0} bekommt eine Nachricht und bestätigt in der App.	Offered. {0} gets a message and confirms in the app.
+Wieder bei euch. Auf dem anderen Handy verschwinden die Einträge beim nächsten Abgleich.	Back with you. The entries disappear from the other phone at the next sync.
+Übernommen. Die Eltern sehen es beim nächsten Abgleich.	Taken over. The parents will see it at the next sync.
+Zurückgegeben. Die Eltern bestätigen noch.	Given back. The parents still have to confirm.
+Abgelehnt. Die Eltern sehen es beim nächsten Abgleich.	Declined. The parents will see it at the next sync.
+Wer betreut?	Who is the carer?
+Name, zum Beispiel Tanja	Name, for example Tanja
+Welche Kinder?	Which children?
+Was soll die Betreuung sehen?	What should the carer see?
+Vom Tagebuch sind es nur die letzten sieben Tage. Familienpinnwand, Einkauf, Taschengeld und Album bleiben immer bei euch.	From the diary, it’s only the last seven days. Family board, shopping, pocket money and album always stay with you.
+Bitte wähle mindestens ein Kind.	Please choose at least one child.
+Betreuung {0}	Care {0}
+Die Kinder sind gerade dort. Nimm sie besser erst zurück, sonst gehen Einträge verloren, die noch nicht abgeglichen sind.	The children are there right now. It’s better to take them back first, otherwise entries that haven’t synced yet will be lost.
+Danach braucht {0} eine neue Einladung, um eure Kinder wieder zu übernehmen.	After that, {0} needs a new invitation to take over your children again.
+Unsere Familie	Our family
+Familie {0}	Family {0}
+Familie von {0}	{0}’s family
+In Betreuung	In care
+Dafür müssen beide Handys in derselben Familie sein. Die Stunden daneben gehen auch ohne.	Both phones have to be in the same family for this. The hours next to it work without that.
+Dieses Handy hat in der Familie die Rolle „Kind“. Diese Ansicht gibt es nur in der vollständigen Fassung. Eltern können die Rolle auf ihrem Handy ändern.	This phone has the role “Child” in the family. This view is only available in the full version. Parents can change the role on their phone.
+Die Angaben stehen in deiner Sicherung und bei allen, mit denen du dieses Kind teilst.	The details are in your backup and with everyone you share this child with.
+Das können in eurer Familie nur Eltern ändern.	Only parents can change this in your family.
+Kein Wettbewerb, nur eine Erinnerung, dass alle mal dran sind. Seid ihr in derselben Familie, seht ihr beide dieselbe Liste.	Not a competition, just a reminder that everyone gets a turn. If you are in the same family, you both see the same list.
+Kinder an Babysitter oder Tagesmutter übergeben und zurücknehmen	Hand children over to a babysitter or childminder and take them back
+{0} Familien mit Kindern, Personen und Einladungen	{0} families with children, people and invitations
+Kinder, Personen und Einladungen	Children, people and invitations
+Wer darf was sehen und ändern?	Who may see and change what?
+In eine Familie oder als Betreuung	Into a family or as a carer
+Ausgeschaltet	Switched off
+Pinnwand, Abstimmungen, Einkaufslisten und Übergaben	Board, polls, shopping lists and handovers
+Worüber möchtest du benachrichtigt werden?	What would you like to be notified about?
+Familie, Betreuung und Kinder	Family, care and children
+Pinnwand, Abstimmungen, Aufgaben und Einkauf	Board, polls, chores and shopping
+Kita, Schule und Elternabende	Nursery, school and parents’ evenings
+Termine, Vorsorge und Entwicklung	Appointments, check-ups and development
+Vorrat, Übergabe und Nachtdienst	Supplies, handover and night duty
+Album, Hobbys, Wörter und To-do-Liste	Album, hobbies, words and to-do list
+Auch die anderen Handys in eurer Familie haben noch keine Sicherung.	The other phones in your family don’t have a backup yet either.
+Höchstens zwei am Tag, auf der Seite Heute. Die Antworten machen eure eigenen Vorhersagen genauer und werden nicht verschickt, nur in eurer Familie abgeglichen.	Two a day at most, on the Today page. The answers make your own predictions more accurate and aren’t sent anywhere, only synced within your family.
+Ich habe eine Einladung	I have an invitation
+Wer nutzt die App hier?	Who is using the app here?
+Danach richtet sich, was du als Nächstes siehst. Später geht auch alles andere.	This decides what you see next. Everything else is still possible later.
+Eltern: Wir richten unsere Familie ein	Parents: we’re setting up our family
+Ich gehöre zu einer Familie, die Zwergentakt schon nutzt	I belong to a family that already uses Zwergentakt
+Ich betreue Kinder, zum Beispiel als Babysitter oder Tagesmutter	I look after children, for example as a babysitter or childminder
+Hast du eigene Kinder und betreust auch andere, beginne mit deiner Familie. Die Betreuung kommt danach dazu, beides bleibt getrennt.	If you have children of your own and also look after others, start with your family. Care is added afterwards, and the two stay separate.
+Kinder betreuen	Looking after children
+Eltern übergeben dir ihre Kinder in der App. Du kannst mehrere Familien gleichzeitig betreuen.	Parents hand their children over to you in the app. You can look after several families at the same time.
+Einmal einladen lassen	Get invited once
+Die Eltern öffnen Orga, Betreuung und richten dich ein. Du bekommst eine Datei und einen Code.	The parents open Plan, Care and set you up. You receive a file and a code.
+Übernehmen und bestätigen	Take over and confirm
+Übergeben dir die Eltern ein Kind, tippst du auf „Ja, ich übernehme“. Dann siehst du Notfallkarte, Tagebuch und was die Eltern sonst freigeben.	When the parents hand a child over to you, tap “Yes, I’ll take over”. Then you see the emergency card, the diary and whatever else the parents share.
+Am Ende tippst du auf „Zurückgeben“, und die Eltern bestätigen. Danach verschwinden die Einträge von deinem Handy.	At the end you tap “Give back” and the parents confirm. After that, the entries disappear from your phone.
+Ich habe noch keine Einladung	I don’t have an invitation yet
+In eurer Familie	In your family
+{0} ist auf diesem Handy mit niemandem geteilt, deshalb bleibt alles nur hier.	{0} isn’t shared with anyone on this phone, so everything stays here only.
+Jemanden einladen	Invite someone
+Dieses Handy hat keinen Zugang mehr zu dieser Familie. Mit einer neuen Einladung geht es weiter.	This phone no longer has access to this family. A new invitation lets you continue.
+Die gemeinsame Datei ist verschlüsselt. Bitte gib den Einladungscode ein.	The shared file is encrypted. Please enter the invitation code.
+{0} hat übernommen: {1}	{0} has taken over: {1}
+{0} möchte zurückgeben: {1}	{0} would like to give back: {1}
+{0} hat abgelehnt: {1}	{0} declined: {1}
+Wieder bei den Eltern: {0}	Back with the parents: {0}
+Diese Seite ist in dieser Familie für dich ausgeblendet.	This page is hidden for you in this family.
+Was du hier schreibst, sehen alle in dieser Familie.\n\nNicht erlaubt sind Beleidigungen, Drohungen, Hass, Gewalt, sexuelle Inhalte und private Angaben über andere.\n\nStört dich ein Beitrag, tippe auf die drei Punkte und dann auf „Melden“. Er ist dann ausgeblendet, bis Eltern entscheiden. Eltern können Beiträge löschen und Personen aus der Familie nehmen.\n\nDie Beiträge liegen nur auf euren Handys und in eurer gemeinsamen Datei. Der Entwickler der App kann sie nicht sehen.	What you write here is seen by everyone in this family.\n\nInsults, threats, hate, violence, sexual content and private details about others are not allowed.\n\nIf a post bothers you, tap the three dots and then “Report”. It is then hidden until parents decide. Parents can delete posts and remove people from the family.\n\nThe posts are only on your phones and in your shared file. The developer of the app can’t see them.
+Kurze Nachrichten für alle in dieser Familie. Andere Familien sehen sie nicht.	Short messages for everyone in this family. Other families don’t see them.
+Eine Liste je Geschäft, für alle in dieser Familie. Im Laden antippen, was im Wagen liegt.	One list per shop, for everyone in this family. In the shop, tap what’s in the trolley.
+Jede Person hat eine Rolle. Sie bestimmt, was die Person sieht und ändern darf. Eltern sind die Verwalter.	Every person has a role. It decides what the person sees and may change. Parents are the administrators.
+Wer hat welche Rolle?	Who has which role?
+Personen verwalten	Manage people
+Was die Rollen sehen und dürfen	What the roles see and may do
+Sollen Großeltern zum Beispiel die Einkaufsliste nicht sehen, tippe auf die Rolle und wähle dort „Nicht zeigen“. Für einzelne Personen legst du eine eigene Rolle an.	If grandparents shouldn’t see the shopping list, for example, tap the role and choose “Hide” there. For individual people, create a custom role.
+Die Rollen verhindern versehentliche Änderungen in der App, sie sind keine Verschlüsselung. Wer einen Einladungscode hat, könnte die Datei auch anders öffnen. Soll jemand sicher nichts ändern können, gib die Datei in Google Drive nur zum Ansehen frei.	The roles prevent accidental changes in the app, they are not encryption. Anyone with an invitation code could also open the file in other ways. If someone definitely shouldn’t be able to change anything, share the file in Google Drive as view only.
+Zurücksetzen	Reset
+Personen mit dieser Rolle können danach nur noch ansehen, bis du ihnen eine andere gibst.	People with this role can then only view until you give them another one.
+Baut euch Knöpfe für alles, was in der App noch fehlt. Ein Tipp darauf schreibt den Eintrag ins Tagebuch. In der Familie sehen alle dieselben Kacheln.	Build buttons for everything the app is still missing. One tap writes the entry to the diary. Everyone in the family sees the same tiles.
+Der Abgleich mit der Familie steht	Sync with the family has stopped
+Familie und Einladungen	Family and invitations
+Hier legst du fest, wer zu eurer Familie gehört, auch ohne eigenes Handy. Mit einer Einladung sind andere auf ihrem Handy dabei. Jede Person bekommt dafür einen eigenen Code, den du jederzeit zurücknehmen kannst. Ihr braucht nur eine gemeinsame Datei in Google Drive, kein Konto bei der App.	Here you decide who belongs to your family, even without a phone of their own. With an invitation, others join on their phone. Each person gets their own code for this, which you can withdraw at any time. You only need one shared file in Google Drive, no account with the app.
+Tippe auf „Person hinzufügen“, zum Beispiel für den anderen Elternteil. Nutzt du die App allein, geh einfach weiter.	Tap “Add person”, for example for the other parent. If you use the app alone, just move on.
+Eltern verwalten alles. Bei allen anderen bestimmst du je Bereich, was sie sehen und ändern dürfen. So sehen Großeltern zum Beispiel das Tagebuch, aber nicht die Einkaufsliste.	Parents manage everything. For everyone else, you decide per area what they may see and change. Grandparents, for example, see the diary but not the shopping list.
+Tippe unten auf „Großeltern und Betreuung“ und sieh dir an, was sie dürfen.	Tap “Grandparents and carers” below and see what they may do.
+Pinnwand, Einkauf und Abstimmungen	Board, shopping and polls
+Was die ganze Familie angeht, steht an einem Ort und nicht bei einem einzelnen Kind. Lebt ein Kind in zwei Familien, bleiben beide getrennt. Welche Neuigkeiten dein Handy meldet, stellst du unter Mehr, Benachrichtigungen ein.	What concerns the whole family is in one place and not with a single child. If a child lives in two families, both stay separate. You choose which news your phone reports under More, Notifications.
+Pinne eine kurze Nachricht an. Einkaufslisten, Aufgaben und Abstimmungen findest du im Reiter Orga.	Pin a short message. You’ll find shopping lists, chores and polls in the Plan tab.
+Babysitter und Betreuung	Babysitter and care
+Übergib Kinder für ein paar Stunden an Babysitter, Tagesmutter oder Großeltern. Du bestimmst, was sie sehen. Sie bestätigen die Übernahme, du bestätigst die Rückgabe. Betreust du selbst Kinder, nimmst du hier die Einladung der Eltern an.	Hand children over to a babysitter, childminder or grandparents for a few hours. You decide what they see. They confirm taking over, you confirm the return. If you look after children yourself, accept the parents’ invitation here.
+Tippe auf „Betreuung einrichten“. Braucht ihr das gerade nicht, geh einfach weiter.	Tap “Set up care”. If you don’t need it right now, just move on.
+Nicht nötig. Sicherungen öffnen die Codes eurer Familie.	Not needed. Your family’s codes open the backups.
+Diese Sicherung öffnet ein Code aus eurer Familie. Er steht auf dem Handy eines anderen Elternteils unter Mehr, Familie bei deinem Namen.	A code from your family opens this backup. It is on another parent’s phone under More, Family next to your name.
+Gib den Code nur dieser Person und nicht zusammen mit der Datei weiter.	Only give the code to this person and not together with the file.
+Den Einladungscode zeigt das andere Handy unter Mehr, Familie bei deinem Namen.	The other phone shows the invitation code under More, Family next to your name.
+Schlaf, Essen und Tagebuch	Sleep, meals and diary
+Kita, Schule und Hausaufgaben	Nursery, school and homework
+Termine, Krankheit und Medikamente	Appointments, illness and medicines
+Neue Nachrichten an der Pinnwand	New messages on the board
+Neue Abstimmungen	New polls
+Neues auf Einkaufslisten	New items on shopping lists
+Übergaben an Betreuer	Handovers to carers
+Neu an der Pinnwand	New on the board
+Neu auf der Einkaufsliste	New on the shopping list
+Alle Kategorien auf einmal	All categories at once
+Eltern verwalten alles. Bei allen anderen stellst du jede Kategorie einzeln ein: nicht zeigen, ansehen oder ändern. Großeltern sehen am Anfang alles und ändern nur den Schlaf.	Parents manage everything. For everyone else you set each category separately: hide, view or change. At first, grandparents see everything and only change sleep.
+Freizeit	Leisure
+Sehen alles und ändern nur den Schlaf	See everything and only change sleep
+Tippe auf eine Kategorie, um sie einzeln einzustellen.	Tap a category to set it separately.
+Wachstum	Growth
+alle Kategorien	all categories
+{0} Kategorien	{0} categories

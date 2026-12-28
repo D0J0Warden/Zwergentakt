@@ -3,6 +3,7 @@ package app.zwergentakt;
 import android.app.AlertDialog;
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.view.Gravity;
 import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.LinearLayout;
@@ -20,8 +21,7 @@ import java.util.Set;
 import java.util.function.Consumer;
 
 /**
- * Pinnwand, Aufgabenverteilung, Einkaufslisten, Abstimmungen und Rollen. Sie gelten für alle, die sich dieselben Kinder teilen.
- * Gespeichert sind sie beim ersten Kind der gemeinsamen Datei, gelesen werden alle Kinder darin.
+ * Pinnwand, Aufgabenverteilung, Einkaufslisten, Abstimmungen und Rollen. Sie gehören zu einer Familie, siehe Homes.
  */
 final class TeamPage {
     private static final String[] JOBS = {"Müll rausbringen", "Spülmaschine ausräumen", "Einkaufen", "Wäsche", "Kochen", "Staubsaugen", "Kind hinbringen", "Kind abholen"};
@@ -30,15 +30,13 @@ final class TeamPage {
     private final MainActivity a;
     /** Gewählte Einkaufsliste. */
     private String shop = LISTS[0];
-    /** Andere Kinder, gültig bis zum nächsten Speichern. */
-    private final Map<Integer, Store> others = new HashMap<>();
+    /** Familien, gültig bis zum nächsten Speichern. */
+    private final Map<Integer, Store> homes = new HashMap<>();
     private int revision = -1;
     /** Für wen gerade abgestimmt wird, leer = der eigene Name. */
     private String voter = "";
     /** Zeigt auch beendete Abstimmungen. */
     private boolean past;
-    /** Kind, dessen gemeinsame Datei die Seite Rollen zeigt, -1 = das gewählte. */
-    private int rolesOf = -1;
 
     TeamPage(MainActivity a) {
         this.a = a;
@@ -46,6 +44,11 @@ final class TeamPage {
 
     void draw(LinearLayout page, int tab) {
         page.addView(Ui.button(a, T.t("Zurück"), false, v -> a.back()));
+        switcher(page);
+        if (home().rights != null && !home().rights.opens(tab)) {
+            a.life.hint(page, T.t("Diese Seite ist in dieser Familie für dich ausgeblendet."));
+            return;
+        }
         if (tab == MainActivity.JOBS) jobs(page);
         else if (tab == MainActivity.POLLS) polls(page);
         else if (tab == MainActivity.SHOP) shop(page);
@@ -55,55 +58,76 @@ final class TeamPage {
 
     // ---------------------------------------------------------------- Einträge der ganzen Familie
 
-    /** Bei gemeinsamem Profil alle Kinder der Datei, sonst alle ungeteilten auf diesem Handy. Das erste nimmt Neues auf. */
-    private List<Integer> kids() {
-        List<Integer> ids = new ArrayList<>();
-        if (Sync.active(a)) {
-            ids.addAll(Sync.circle(a, a.store.id));
-            ids.sort((x, y) -> Sync.slot(a, x).compareTo(Sync.slot(a, y)));
-        } else for (int id : Children.ids(a)) if (!Sync.active(a, id)) ids.add(id);
-        return ids;
+    /** Die gewählte Familie mit ihren Einträgen, gültig bis zum nächsten Speichern. */
+    Store home() {
+        return store(Homes.current(a));
     }
 
     private Store store(int id) {
-        if (id == a.store.id) return a.store;
-        if (revision != Store.revision) others.clear();
+        if (revision != Store.revision) homes.clear();
         revision = Store.revision;
-        return others.computeIfAbsent(id, x -> new Store(a, x));
+        return homes.computeIfAbsent(id, x -> new Store(a, x));
     }
 
     private List<Thing> all() {
-        List<Thing> l = new ArrayList<>();
-        for (int id : kids()) l.addAll(store(id).things);
-        return l;
+        return home().things;
+    }
+
+    private String me() {
+        return home().me;
     }
 
     private void add(Thing t) {
-        Store s = store(kids().get(0));
+        Store s = home();
+        t.by = s.me;
         s.things.add(t);
         a.changed(s);
     }
 
-    /** Ändert einen Eintrag dort, wo er gerade liegt. Der Abgleich kann ihn seit dem Zeichnen ersetzt haben. */
+    /** Ändert einen Eintrag. Der Abgleich kann ihn seit dem Zeichnen ersetzt haben. */
     private void edit(Thing t, Consumer<Thing> change) {
-        for (int id : kids()) {
-            Store s = store(id);
-            for (Thing x : s.things) {
-                if (!x.id.equals(t.id)) continue;
-                change.accept(x);
-                a.changed(s);
-                return;
-            }
+        Store s = home();
+        for (Thing x : s.things) {
+            if (!x.id.equals(t.id)) continue;
+            change.accept(x);
+            a.changed(s);
+            return;
         }
     }
 
     private void drop(Thing t) {
-        for (int id : kids()) {
-            Store s = store(id);
-            int n = s.things.size();
-            Team.drop(s.things, t.id);
-            if (s.things.size() != n) a.changed(s);
+        Store s = home();
+        int n = s.things.size();
+        Team.drop(s.things, t.id);
+        if (s.things.size() != n) a.changed(s);
+    }
+
+    /** Ob wenigstens eine Familie die Seite zeigt. */
+    boolean opens(int tab) {
+        for (int f : Homes.ids(a)) if (store(f).rights == null || store(f).rights.opens(tab)) return true;
+        return false;
+    }
+
+    boolean shows(String name) {
+        for (int f : Homes.ids(a)) if (store(f).rights == null || store(f).rights.shows(name)) return true;
+        return false;
+    }
+
+    /** Bei mehreren Familien oben zum Wechseln. */
+    private void switcher(LinearLayout page) {
+        int[] ids = Homes.ids(a);
+        if (ids.length < 2) return;
+        String[] names = new String[ids.length];
+        int now = 0;
+        for (int i = 0; i < ids.length; i++) {
+            names[i] = Homes.name(a, ids[i]);
+            if (ids[i] == Homes.current(a)) now = i;
         }
+        page.addView(Ui.grid(a, names, now, i -> {
+            Homes.select(a, ids[i]);
+            voter = "";
+            a.render();
+        }), Ui.full(a, 12));
     }
 
     private void ask(Thing t, String name) {
@@ -111,23 +135,23 @@ final class TeamPage {
     }
 
     private boolean parent() {
-        return a.store.role == Role.PARENT;
+        return home().role == Role.PARENT;
     }
 
     private boolean own(Thing t) {
-        return parent() || !a.store.me.isEmpty() && t.by.equals(a.store.me);
+        return parent() || !me().isEmpty() && t.by.equals(me());
     }
 
     private long today() {
         return LocalDate.now(a.zone).toEpochDay();
     }
 
-    /** Alle, die mitmachen: dieses Handy, die anderen Handys, die Kinder und wer schon irgendwo eingetragen ist. */
+    /** Alle Personen und Kinder der Familie und wer schon irgendwo eingetragen ist. */
     private List<String> people() {
         Set<String> l = new LinkedHashSet<>();
-        if (!a.store.me.isEmpty()) l.add(a.store.me);
-        if (Sync.active(a)) l.addAll(Sync.names(a, a.store.id).values());
-        for (int id : kids()) l.add(Children.name(a, id));
+        if (!me().isEmpty()) l.add(me());
+        for (Thing t : Person.all(all())) l.add(t.title);
+        for (int id : Homes.kids(a, Homes.current(a))) l.add(Children.name(a, id));
         for (Thing t : all()) {
             if (t.kind.equals(Thing.JOB)) l.addAll(Team.people(t));
             if (t.kind.equals(Thing.VOTE)) l.add(t.text);
@@ -160,7 +184,7 @@ final class TeamPage {
             return;
         }
         new AlertDialog.Builder(a).setTitle(T.t("Unsere Regeln"))
-                .setMessage(T.t("Was du hier schreibst, sehen alle in eurem gemeinsamen Profil.\n\nNicht erlaubt sind Beleidigungen, Drohungen, Hass, Gewalt, sexuelle Inhalte und private Angaben über andere.\n\nStört dich ein Beitrag, tippe auf die drei Punkte und dann auf „Melden“. Er ist dann ausgeblendet, bis Eltern entscheiden. Eltern können Beiträge löschen und Handys aus dem gemeinsamen Profil entfernen.\n\nDie Beiträge liegen nur auf euren Handys und in eurer gemeinsamen Datei. Der Entwickler der App kann sie nicht sehen."))
+                .setMessage(T.t("Was du hier schreibst, sehen alle in dieser Familie.\n\nNicht erlaubt sind Beleidigungen, Drohungen, Hass, Gewalt, sexuelle Inhalte und private Angaben über andere.\n\nStört dich ein Beitrag, tippe auf die drei Punkte und dann auf „Melden“. Er ist dann ausgeblendet, bis Eltern entscheiden. Eltern können Beiträge löschen und Personen aus der Familie nehmen.\n\nDie Beiträge liegen nur auf euren Handys und in eurer gemeinsamen Datei. Der Entwickler der App kann sie nicht sehen."))
                 .setNegativeButton(T.t("Abbrechen"), null).setPositiveButton(T.t("Einverstanden"), (d, w) -> {
                     prefs().edit().putBoolean("rules", true).apply();
                     then.run();
@@ -171,7 +195,7 @@ final class TeamPage {
         new AlertDialog.Builder(a).setTitle(T.t("Beitrag melden?")).setMessage(T.t("Er wird ausgeblendet, bis Eltern entscheiden, ob er bleibt."))
                 .setNegativeButton(T.t("Abbrechen"), null).setPositiveButton(T.t("Melden"), (d, w) -> edit(t, x -> {
                     x.count = 1;
-                    x.log = a.store.me;
+                    x.log = me();
                 })).show();
     }
 
@@ -194,12 +218,12 @@ final class TeamPage {
     // ---------------------------------------------------------------- Pinnwand
 
     private void board(LinearLayout page) {
-        a.life.head(page, "Familienpinnwand", Sync.active(a) ? T.t("Kurze Nachrichten für alle, die sich diese Kinder teilen.") : T.t("Kurze Notizen für die Familie. Teilst du ein Kind, sehen sie auch die anderen."));
-        if (a.store.can(Thing.PIN)) page.addView(Ui.button(a, T.t("Nachricht anpinnen"), true, v -> rules(() -> pin(null))), Ui.full(a, 14));
+        a.life.head(page, "Familienpinnwand", T.t("Kurze Nachrichten für alle in dieser Familie. Andere Familien sehen sie nicht."));
+        if (home().can(Thing.PIN)) page.addView(Ui.button(a, T.t("Nachricht anpinnen"), true, v -> rules(() -> pin(null))), Ui.full(a, 14));
         List<Thing> pins = Team.pins(all(), today());
         if (pins.isEmpty()) a.life.hint(page, T.t("Noch nichts angepinnt."));
         for (Thing t : pins) if (!reported(page, t)) pin(page, t);
-        prefs().edit().putLong("board", System.currentTimeMillis()).apply();
+        prefs().edit().putLong("board_" + Homes.current(a), System.currentTimeMillis()).apply();
     }
 
     private void pin(LinearLayout page, Thing t) {
@@ -211,7 +235,7 @@ final class TeamPage {
         String when = a.life.day(Instant.ofEpochMilli(t.at).atZone(a.zone).toLocalDate().toEpochDay()) + ", " + Ui.clock(t.at);
         text.addView(Ui.text(a, (t.by.isEmpty() ? "" : t.by + ", ") + when + (t.value > 0 ? ", " + T.t("bis {0}", a.life.day((long) t.value)) : ""), 13, Ui.DIM), Ui.full(a, 4));
         row.addView(text, Ui.share(a, 0));
-        if (a.store.role != Role.VIEWER) row.addView(Ui.icon(a, R.drawable.ic_more, "Ändern", () -> pinMenu(t)), new LinearLayout.LayoutParams(Ui.dp(a, 48), Ui.dp(a, 48)));
+        if (home().role != Role.VIEWER) row.addView(Ui.icon(a, R.drawable.ic_more, "Ändern", () -> pinMenu(t)), new LinearLayout.LayoutParams(Ui.dp(a, 48), Ui.dp(a, 48)));
         page.addView(row, Ui.full(a, 8));
     }
 
@@ -226,7 +250,7 @@ final class TeamPage {
             names.add(T.t("Löschen"));
             does.add(() -> ask(t, T.t("Nachricht")));
         }
-        if (!t.by.equals(a.store.me)) {
+        if (!t.by.equals(me())) {
             names.add(T.t("Melden"));
             does.add(() -> report(t));
         }
@@ -258,12 +282,40 @@ final class TeamPage {
         }, null);
     }
 
-    /** Neue Nachrichten von anderen, null = keine. */
+    /** Neue Nachrichten von anderen in allen Familien, null = keine. */
     String news() {
-        long seen = prefs().getLong("board", 0);
         List<String> l = new ArrayList<>();
-        for (Thing t : Team.pins(all(), today())) if (t.count == 0 && t.at > seen && !t.by.equals(a.store.me)) l.add((t.by.isEmpty() ? "" : t.by + ": ") + t.title);
+        for (int f : Homes.ids(a)) {
+            Store s = store(f);
+            if (s.rights != null && !s.rights.opens(MainActivity.BOARD)) continue;
+            long seen = prefs().getLong("board_" + f, prefs().getLong("board", 0));
+            for (Thing t : Team.pins(s.things, today())) if (t.count == 0 && t.at > seen && !t.by.equals(s.me)) l.add(from(f) + (t.by.isEmpty() ? "" : t.by + ": ") + t.title);
+        }
         return l.isEmpty() ? null : String.join("\n", l.subList(0, Math.min(3, l.size())));
+    }
+
+    /** Bei mehreren Familien steht dabei, aus welcher etwas kommt. */
+    private String from(int home) {
+        return Homes.several(a) ? Homes.name(a, home) + ", " : "";
+    }
+
+    /** Die Familie, zu der es auf einer Seite gerade etwas gibt, sonst bleibt die gewählte. */
+    void show(int tab) {
+        for (int f : Homes.ids(a)) {
+            Store s = store(f);
+            boolean here = false;
+            if (tab == MainActivity.BOARD) for (Thing t : Team.pins(s.things, today())) here |= t.count == 0 && t.at > prefs().getLong("board_" + f, prefs().getLong("board", 0)) && !t.by.equals(s.me);
+            if (tab == MainActivity.JOBS) for (Thing t : Life.of(s.things, Thing.JOB)) here |= Life.due(t, today()) && Team.mine(t, s.me, today());
+            if (tab == MainActivity.POLLS) for (Thing t : Life.of(s.things, Thing.POLL)) here |= open(s, t);
+            if (!here) continue;
+            Homes.select(a, f);
+            break;
+        }
+        a.open(tab);
+    }
+
+    private boolean open(Store s, Thing poll) {
+        return !s.me.isEmpty() && s.can(Thing.VOTE) && poll.count == 0 && !Team.closed(poll, today()) && Team.vote(s.things, poll, s.me) == null;
     }
 
     // ---------------------------------------------------------------- Aufgabenverteilung
@@ -275,14 +327,11 @@ final class TeamPage {
         jobs(page, T.t("Heute dran"), now);
         jobs(page, T.t("Später dran"), later);
         jobs(page, T.t("Erledigt"), done);
-        if (!a.store.can(Thing.JOB)) return;
+        if (!home().can(Thing.JOB)) return;
         String[] ideas = T.all(JOBS);
         a.life.suggest(page, ideas, list, s -> job(null, s), () -> job(null, ""));
         a.life.hint(page, T.t("Am Tag selbst erinnert die App um {0} Uhr das Handy der Person, die dran ist. Dafür muss dort derselbe Name eingetragen sein.", Life.EVENING));
-        if (a.store.me.isEmpty()) page.addView(Ui.button(a, T.t("Deinen Namen eintragen"), false, v -> name(T.t("Dein Name"), T.t("Dein Name, zum Beispiel Mama"), s -> {
-            a.store.me = s;
-            a.changed();
-        })), Ui.full(a, 8));
+        if (me().isEmpty()) page.addView(Ui.button(a, T.t("Deinen Namen eintragen"), false, v -> name(T.t("Dein Name"), T.t("Dein Name, zum Beispiel Mama"), a.families::me)), Ui.full(a, 8));
     }
 
     private void jobs(LinearLayout page, String title, List<Thing> list) {
@@ -290,7 +339,7 @@ final class TeamPage {
         page.addView(Ui.title(a, title));
         for (Thing t : list) {
             String who = Team.turn(t, today()), below = (who.isEmpty() ? T.t("Wer Zeit hat") : "👤 " + who) + "\n" + a.life.rhythm(t);
-            a.life.tick(page, t.title, below, Life.ticked(t, today()), () -> edit(t, x -> Life.check(x, today())), !a.store.can(Thing.JOB) ? null : () -> jobMenu(t));
+            a.life.tick(page, t.title, below, Life.ticked(t, today()), () -> edit(t, x -> Life.check(x, today())), !home().can(Thing.JOB) ? null : () -> jobMenu(t));
         }
     }
 
@@ -361,14 +410,17 @@ final class TeamPage {
     /** Was heute für mich ansteht, null = nichts. */
     String myJobs() {
         List<String> l = new ArrayList<>();
-        for (Thing t : Life.of(all(), Thing.JOB)) if (Life.due(t, today()) && Team.mine(t, a.store.me, today())) l.add(t.title);
-        return l.isEmpty() ? null : String.join(", ", l);
+        for (int f : Homes.ids(a)) {
+            Store s = store(f);
+            for (Thing t : Life.of(s.things, Thing.JOB)) if (Life.due(t, today()) && Team.mine(t, s.me, today())) l.add(from(f) + t.title);
+        }
+        return l.isEmpty() ? null : String.join(Homes.several(a) ? "\n" : ", ", l);
     }
 
     // ---------------------------------------------------------------- Einkaufslisten
 
     private void shop(LinearLayout page) {
-        a.life.head(page, "Einkaufslisten", T.t("Eine Liste je Geschäft, für alle, die sich die Kinder teilen. Im Laden antippen, was im Wagen liegt."));
+        a.life.head(page, "Einkaufslisten", T.t("Eine Liste je Geschäft, für alle in dieser Familie. Im Laden antippen, was im Wagen liegt."));
         List<Thing> all = Life.of(all(), Thing.SHOP);
         Set<String> lists = new LinkedHashSet<>(Arrays.asList(LISTS));
         for (Thing t : all) lists.add(t.log);
@@ -388,7 +440,7 @@ final class TeamPage {
             });
             a.render();
         }), Ui.full(a, 14));
-        boolean may = a.store.can(Thing.SHOP);
+        boolean may = home().can(Thing.SHOP);
         if (may) page.addView(Ui.button(a, T.t("Eintragen"), true, v -> goods()), Ui.full(a, 12));
 
         List<Thing> open = new ArrayList<>(), done = new ArrayList<>();
@@ -417,10 +469,16 @@ final class TeamPage {
         }), may ? () -> ask(t, t.title) : null);
     }
 
+    private List<Store> kids() {
+        List<Store> l = new ArrayList<>();
+        for (int id : Homes.kids(a, Homes.current(a))) l.add(id == a.store.id ? a.store : new Store(a, id));
+        return l;
+    }
+
     /** Was laut Inventar zur Neige geht, kommt mit einem Tipp auf die Liste. */
     private void stock(LinearLayout page, List<Thing> all) {
         Set<String> low = new LinkedHashSet<>();
-        for (int id : kids()) for (String s : Pantry.missing(store(id).stock, store(id).events, System.currentTimeMillis(), a.zone)) low.add(T.t(s));
+        for (Store k : kids()) for (String s : Pantry.missing(k.stock, k.events, System.currentTimeMillis(), a.zone)) low.add(T.t(s));
         for (Thing t : all) if (t.state == 0) low.remove(t.title);
         for (String s : low) a.life.line(page, s, T.t("Wird laut Inventar knapp"), "+", () -> good(s));
     }
@@ -436,10 +494,11 @@ final class TeamPage {
         EditText e = a.life.lines(T.t("Je Zeile etwas, zum Beispiel 2 Milch"), "");
         box.addView(e);
         a.life.show(T.t(shop), box, () -> {
-            Store s = store(kids().get(0));
+            Store s = home();
             for (String x : Life.lines(LifePage.get(e))) {
                 Thing t = a.life.make(Thing.SHOP, x);
                 t.log = shop;
+                t.by = s.me;
                 s.things.add(t);
             }
             a.changed(s);
@@ -447,26 +506,22 @@ final class TeamPage {
     }
 
     private void bought(String list) {
-        for (int id : kids()) {
-            Store s = store(id);
-            if (s.things.removeIf(t -> t.kind.equals(Thing.SHOP) && t.state == 1 && t.log.equals(list))) a.changed(s);
-        }
+        Store s = home();
+        if (s.things.removeIf(t -> t.kind.equals(Thing.SHOP) && t.state == 1 && t.log.equals(list))) a.changed(s);
     }
-
-    // ---------------------------------------------------------------- Abstimmungen
 
     /** Auf Kinderhandys stimmt nur das Kind selbst ab. */
     private String voter() {
-        return voter.isEmpty() || a.store.role != Role.PARENT ? a.store.me : voter;
+        return voter.isEmpty() || !parent() ? me() : voter;
     }
 
     private void polls(LinearLayout page) {
         a.life.head(page, "Abstimmungen", T.t("Was essen wir, wohin geht der Ausflug? Jede Person hat eine Stimme und kann sie bis zum Ende ändern."));
-        if (a.store.can(Thing.VOTE)) page.addView(Ui.button(a, T.t("Neue Abstimmung"), true, v -> rules(this::poll)), Ui.full(a, 14));
+        if (home().can(Thing.VOTE)) page.addView(Ui.button(a, T.t("Neue Abstimmung"), true, v -> rules(this::poll)), Ui.full(a, 14));
         List<Thing> all = all(), open = Life.of(all, Thing.POLL), done = new ArrayList<>();
         for (Thing t : open) if (Team.closed(t, today())) done.add(t);
         open.removeAll(done);
-        if (!open.isEmpty() && a.store.can(Thing.VOTE)) voters(page);
+        if (!open.isEmpty() && home().can(Thing.VOTE)) voters(page);
         if (open.isEmpty()) a.life.hint(page, T.t("Gerade läuft keine Abstimmung."));
         for (Thing t : open) poll(page, all, t, true);
         if (done.isEmpty()) return;
@@ -480,7 +535,7 @@ final class TeamPage {
 
     /** Eltern tippen auch für alle, die kein eigenes Handy haben. */
     private void voters(LinearLayout page) {
-        if (a.store.me.isEmpty() || parent()) {
+        if (me().isEmpty() || parent()) {
             LinearLayout row = Ui.row(a);
             row.addView(Ui.text(a, voter().isEmpty() ? T.t("Wer stimmt ab?") : T.t("Es stimmt ab: {0}", voter()), 15, Ui.TEXT), Ui.share(a, 0));
             row.addView(Ui.button(a, voter().isEmpty() ? T.t("Auswählen") : T.t("Wechseln"), false, v -> who(() -> {})));
@@ -498,10 +553,7 @@ final class TeamPage {
                 then.run();
             } else name(T.t("Wer stimmt ab?"), T.t("Name"), s -> {
                 voter = s;
-                if (a.store.me.isEmpty() && !parent()) {
-                    a.store.me = s;
-                    a.store.save();
-                }
+                if (me().isEmpty() && !parent()) a.families.me(s);
                 a.render();
                 then.run();
             });
@@ -514,7 +566,7 @@ final class TeamPage {
         box.setPadding(Ui.dp(a, 16), Ui.dp(a, 12), Ui.dp(a, 10), Ui.dp(a, 14));
         box.setBackground(Ui.box(a, Ui.SURFACE, Ui.ROUND));
         top.addView(Ui.head(a, t.title, 18), Ui.share(a, 0));
-        if (a.store.can(Thing.VOTE)) top.addView(Ui.icon(a, R.drawable.ic_more, "Ändern", () -> pollMenu(t, open)), new LinearLayout.LayoutParams(Ui.dp(a, 48), Ui.dp(a, 48)));
+        if (home().can(Thing.VOTE)) top.addView(Ui.icon(a, R.drawable.ic_more, "Ändern", () -> pollMenu(t, open)), new LinearLayout.LayoutParams(Ui.dp(a, 48), Ui.dp(a, 48)));
         box.addView(top);
         Map<String, List<String>> result = Team.result(all, t);
         List<String> best = Team.winners(result);
@@ -532,7 +584,7 @@ final class TeamPage {
             row.addView(Ui.text(a, (on ? open ? "✓ " : "🏆 " : "") + e.getKey() + (who.isEmpty() ? "" : "  ·  " + who.size()), 16, on ? Ui.ON_ACCENT : Ui.TEXT));
             if (!who.isEmpty()) row.addView(Ui.text(a, String.join(", ", who), 13, on ? Ui.ON_ACCENT : Ui.DIM));
             row.setSelected(on);
-            if (open && a.store.can(Thing.VOTE)) row.setOnClickListener(v -> {
+            if (open && home().can(Thing.VOTE)) row.setOnClickListener(v -> {
                 if (voter().isEmpty()) who(() -> vote(t, option));
                 else vote(t, option);
             });
@@ -547,27 +599,20 @@ final class TeamPage {
     private void vote(Thing poll, int option) {
         String who = voter();
         if (who.isEmpty()) return;
-        // Die Stimme liegt beim selben Kind wie die Abstimmung.
-        for (int id : kids()) {
-            Store s = store(id);
-            boolean here = false;
-            for (Thing t : s.things) here |= t.id.equals(poll.id);
-            if (!here) continue;
-            Thing t = Team.vote(s.things, poll, who);
-            if (t != null && t.state == option) s.things.remove(t);
-            else {
-                if (t == null) {
-                    t = a.life.make(Thing.VOTE, poll.id);
-                    t.id = Team.voteId(poll, who);
-                    t.text = who;
-                    t.by = a.store.me;
-                    s.things.add(t);
-                }
-                t.state = option;
+        Store s = home();
+        Thing t = Team.vote(s.things, poll, who);
+        if (t != null && t.state == option) s.things.remove(t);
+        else {
+            if (t == null) {
+                t = a.life.make(Thing.VOTE, poll.id);
+                t.id = Team.voteId(poll, who);
+                t.text = who;
+                t.by = s.me;
+                s.things.add(t);
             }
-            a.changed(s);
-            return;
+            t.state = option;
         }
+        a.changed(s);
     }
 
     private void pollMenu(Thing t, boolean open) {
@@ -585,7 +630,7 @@ final class TeamPage {
             names.add(T.t("Löschen"));
             does.add(() -> ask(t, T.t("Abstimmung")));
         }
-        if (!t.by.equals(a.store.me)) {
+        if (!t.by.equals(me())) {
             names.add(T.t("Melden"));
             does.add(() -> report(t));
         }
@@ -617,19 +662,12 @@ final class TeamPage {
 
     /** Offene Abstimmungen ohne eigene Stimme, null = keine. */
     String openVotes() {
-        if (a.store.me.isEmpty() || !a.store.can(Thing.VOTE)) return null;
-        List<Thing> all = all();
         List<String> l = new ArrayList<>();
-        for (Thing t : Life.of(all, Thing.POLL)) if (t.count == 0 && !Team.closed(t, today()) && Team.vote(all, t, a.store.me) == null) l.add(t.title);
+        for (int f : Homes.ids(a)) for (Thing t : Life.of(store(f).things, Thing.POLL)) if (open(store(f), t)) l.add(from(f) + t.title);
         return l.isEmpty() ? null : String.join("\n", l);
     }
 
     // ---------------------------------------------------------------- Rollen
-
-    void openRoles(int id) {
-        rolesOf = id;
-        a.open(MainActivity.ROLES);
-    }
 
     /** Rollen, die sich in dieser Fassung vergeben lassen. Die Google-Play-Fassung richtet sich nur an Erwachsene. */
     private static List<Integer> choices() {
@@ -639,104 +677,124 @@ final class TeamPage {
     }
 
     private void roles(LinearLayout page) {
-        a.life.head(page, "Rollen", T.t("Lege fest, wer in eurem gemeinsamen Profil was ändern darf. Eltern sind die Verwalter."));
-        int id = rolesOf >= 0 && Sync.active(a, rolesOf) ? rolesOf : a.store.id;
-        rolesOf = -1;
-        // Ist das gewählte Kind nicht geteilt, geht es um das erste geteilte.
-        if (!Sync.active(a, id)) for (int x : Children.ids(a)) if (!Sync.active(a, id) && Sync.active(a, x)) id = x;
-        roles(page, id);
+        a.life.head(page, "Rollen", T.t("Jede Person hat eine Rolle. Sie bestimmt, was die Person sieht und ändern darf. Eltern sind die Verwalter."));
+        boolean may = parent();
+        page.addView(Ui.title(a, T.t("Wer hat welche Rolle?")));
+        for (Thing t : Person.all(all())) a.life.line(page, t.title.isEmpty() ? T.t("Dieses Handy") : t.title, may ? T.t("Tippe, um die Rolle zu ändern") : "", Role.name(all(), t), !may ? null : () -> a.families.person(Homes.current(a), t));
+        if (may) page.addView(Ui.button(a, T.t("Personen verwalten"), false, v -> a.families.open(Homes.current(a))), Ui.full(a, 10));
+        page.addView(Ui.title(a, T.t("Was die Rollen sehen und dürfen")));
+        a.life.line(page, T.t(Role.NAMES[Role.PARENT]), T.t(Role.TEXTS[Role.PARENT]), "", null);
+        for (int r : choices()) {
+            if (r == Role.PARENT) continue;
+            Thing own = Rights.of(all(), Role.standard(r));
+            a.life.line(page, T.t(Role.NAMES[r]), own == null ? T.t(Role.TEXTS[r]) : summary(Rights.read(own.log)), may ? T.t("Anpassen") : "", !may ? null : () -> edit(own, r));
+        }
+        for (Thing t : own()) a.life.line(page, t.title, summary(Rights.read(t.log)), may ? T.t("Ändern") : "", !may ? null : () -> edit(t, Role.OWN));
+        if (may) {
+            a.life.hint(page, T.t("Sollen Großeltern zum Beispiel die Einkaufsliste nicht sehen, tippe auf die Rolle und wähle dort „Nicht zeigen“. Für einzelne Personen legst du eine eigene Rolle an."));
+            page.addView(Ui.button(a, T.t("Eigene Rolle anlegen"), false, v -> edit(null, Role.OWN)), Ui.full(a, 10));
+        }
+        a.life.hint(page, T.t("Die Rollen verhindern versehentliche Änderungen in der App, sie sind keine Verschlüsselung. Wer einen Einladungscode hat, könnte die Datei auch anders öffnen. Soll jemand sicher nichts ändern können, gib die Datei in Google Drive nur zum Ansehen frei."));
     }
 
-    private void roles(LinearLayout page, int id) {
-        if (!Sync.active(a, id)) {
-            a.life.hint(page, T.t("Rollen gibt es, sobald du ein Kind mit anderen Personen teilst."));
-            page.addView(Ui.button(a, T.t("Kinder und Profile"), true, v -> a.open(MainActivity.FAMILIES)), Ui.full(a, 12));
-            return;
+    /** Selbst angelegte Rollen, ohne angepasste feste. */
+    private List<Thing> own() {
+        List<Thing> l = Life.of(all(), Thing.RIGHTS);
+        for (int r = 0; r < Role.NAMES.length; r++) {
+            String fixed = Role.standard(r);
+            l.removeIf(t -> t.id.equals(fixed));
         }
-        int me = Sync.role(a, id);
-        page.addView(Ui.title(a, a.families.names(Sync.circle(a, id))));
-        a.life.line(page, a.store.me.isEmpty() ? T.t("Dieses Handy") : a.store.me, T.t("Dieses Handy"), Sync.roleName(a, id), null);
-        Map<String, String> phones = Sync.names(a, id);
-        for (Map.Entry<String, String> p : phones.entrySet()) {
-            Thing t = role(id, p.getKey());
-            Thing own = t == null || t.state != Role.OWN ? null : rights(id, t.text);
-            String role = t == null ? T.t(Role.NAMES[Role.PARENT]) : t.state != Role.OWN ? T.t(Role.NAMES[t.state]) : own == null ? T.t(Role.NAMES[Role.VIEWER]) : own.title;
-            a.life.line(page, p.getValue(), me == Role.PARENT ? T.t("Tippe, um die Rolle zu ändern") : "", role, me != Role.PARENT ? null : () -> pick(id, p.getValue(), t, (r, x) -> role(id, p.getKey(), p.getValue(), r, x)));
-        }
-        if (phones.isEmpty()) a.life.hint(page, T.t("Noch niemand dabei. Beim Einladen wählst du die Rolle gleich mit aus."));
-        if (me == Role.PARENT && !Sync.locked(a, id)) page.addView(Ui.button(a, T.t("Einladen"), true, v -> a.more.familyCreated(id)), Ui.full(a, 14));
-        if (Sync.unruly(a, id)) page.addView(Ui.text(a, T.t("Mindestens ein Handy hat noch eine ältere Version. Rollen wirken dort erst ab Version 4.0."), 14, Ui.ACCENT), Ui.full(a, 12));
-        if (me == Role.PARENT) {
-            page.addView(Ui.title(a, T.t("Eigene Rollen")));
-            List<Thing> own = rights(id);
-            if (own.isEmpty()) a.life.hint(page, T.t("Passt keine der Rollen unten? Lege selbst eine an und bestimme je Bereich, was sie sieht und ändern darf."));
-            for (Thing t : own) a.life.line(page, t.title, summary(Rights.read(t.log)), T.t("Ändern"), () -> edit(id, t));
-            page.addView(Ui.button(a, T.t("Eigene Rolle anlegen"), false, v -> edit(id, (Thing) null)), Ui.full(a, 10));
-        }
-        page.addView(Ui.title(a, T.t("Was die Rollen bedeuten")));
-        for (int r : choices()) a.life.hint(page, T.t(Role.NAMES[r]) + ": " + T.t(Role.TEXTS[r]) + ".");
-        a.life.hint(page, T.t("Die Rollen verhindern versehentliche Änderungen in der App, sie sind keine Verschlüsselung. Wer den Einladungscode hat, könnte die Datei auch anders öffnen. Soll jemand sicher nichts ändern können, gib die Datei in Google Drive nur als „Betrachter“ frei."));
-    }
-
-    private Thing role(int id, String phone) {
-        Thing best = null;
-        for (int x : Sync.circle(a, id)) {
-            Thing t = Role.of(store(x).things, phone);
-            if (t != null && (best == null || t.mod > best.mod)) best = t;
-        }
-        return best;
-    }
-
-    /** own ist die Kennung einer selbst angelegten Rolle, sonst leer. */
-    private void role(int id, String phone, String name, int role, String own) {
-        List<Integer> ids = new ArrayList<>(Sync.circle(a, id));
-        ids.sort((x, y) -> Sync.slot(a, x).compareTo(Sync.slot(a, y)));
-        Store s = store(ids.get(0));
-        // Lag die Rolle bei einem anderen Kind, zählt danach die neuere.
-        Thing t = Role.of(s.things, phone);
-        if (t == null) {
-            t = a.life.make(Thing.ROLE, name);
-            t.id = Role.id(phone);
-            s.things.add(t);
-        }
-        t.title = name;
-        t.state = role;
-        t.text = own;
-        t.at = System.currentTimeMillis();
-        rolesOf = id;
-        a.changed(s);
-        a.handler.postDelayed(a::syncNow, 300);
-    }
-
-    /** Alle selbst angelegten Rollen eines gemeinsamen Profils. */
-    private List<Thing> rights(int id) {
-        List<Thing> l = new ArrayList<>();
-        for (int x : Sync.circle(a, id)) l.addAll(Life.of(store(x).things, Thing.RIGHTS));
         l.sort((x, y) -> x.title.compareToIgnoreCase(y.title));
         return l;
     }
 
-    private Thing rights(int id, String own) {
-        return Rights.of(rights(id), own);
-    }
-
     private static final String[] LEVELS = {"Nicht zeigen", "Ansehen", "Abhaken", "Ändern"};
 
-    /** Je Stufe die Bereiche, etwa „Ändern: Einkaufslisten“. */
+    /** So viele Kategorien nennt die Übersicht mit Namen, sonst nur ihre Zahl. */
+    private static final int NAMED = 5;
+
+    /** Kategorien dieser Fassung, Nummern wie in Rights. */
+    private static List<Integer> areas() {
+        List<Integer> l = new ArrayList<>();
+        for (int i = 0; i < Rights.AREAS.size(); i++) if (Edition.has(Rights.AREAS.get(i).name) && (Edition.medical || i != Rights.CHECKUPS)) l.add(i);
+        return l;
+    }
+
+    /** Je Stufe die Kategorien, etwa „Ändern: Einkaufslisten“. */
     private static String summary(Rights r) {
         List<String> lines = new ArrayList<>();
-        for (int level = Rights.EDIT; level > Rights.HIDE; level--) {
+        List<Integer> areas = areas();
+        for (int level = Rights.EDIT; level >= Rights.HIDE; level--) {
             List<String> names = new ArrayList<>();
-            for (int i = 0; i < Rights.AREAS.length; i++) if (r.levels[i] == level) names.add(T.t(Rights.AREAS[i]));
-            if (!names.isEmpty()) lines.add(T.t(LEVELS[level]) + ": " + String.join("; ", names));
+            for (int i : areas) if (r.levels[i] == level) names.add(T.t(Rights.AREAS.get(i).name));
+            if (names.isEmpty()) continue;
+            lines.add(T.t(LEVELS[level]) + ": " + (names.size() == areas.size() ? T.t("alle Kategorien") : names.size() <= NAMED ? String.join("; ", names) : T.t("{0} Kategorien", names.size())));
         }
         if (r.plain) lines.add(T.t("Einfache Ansicht mit Kacheln"));
         return String.join("\n", lines);
     }
 
-    /** Legt eine eigene Rolle an oder ändert sie. t == null legt an. */
-    private void edit(int id, Thing t) {
-        Rights r = t == null ? new Rights() : Rights.read(t.log);
+    /** Eine Zeile je Kategorie, rechts die Stufe. Über den Gruppen lassen sich mehrere auf einmal stellen. */
+    private void levels(LinearLayout box, Rights r) {
+        List<Runnable> fresh = new ArrayList<>();
+        box.addView(Ui.text(a, T.t("Tippe auf eine Kategorie, um sie einzeln einzustellen."), 14, Ui.DIM), Ui.full(a, 14));
+        List<Integer> areas = areas(), every = new ArrayList<>();
+        for (int i = 0; i < Rights.AREAS.size(); i++) every.add(i);
+        box.addView(Ui.button(a, T.t("Alle Kategorien auf einmal"), false, v -> several(T.t("Alle Kategorien auf einmal"), r, every, fresh)), Ui.full(a, 10));
+        String group = "";
+        for (int i : areas) {
+            Rights.Area x = Rights.AREAS.get(i);
+            if (!x.group.equals(group)) {
+                group = x.group;
+                List<Integer> same = new ArrayList<>(every);
+                same.removeIf(k -> !Rights.AREAS.get(k).group.equals(x.group));
+                LinearLayout head = Ui.row(a);
+                head.setGravity(Gravity.CENTER_VERTICAL);
+                head.addView(Ui.head(a, T.t(group), 17), Ui.share(a, 0));
+                TextView all = Ui.button(a, T.t("Alle"), false, v -> several(T.t(x.group), r, same, fresh));
+                all.setContentDescription(T.t(x.group) + ": " + T.t("Alle"));
+                head.addView(all);
+                box.addView(head, Ui.full(a, 18));
+            }
+            LinearLayout row = Ui.row(a);
+            row.setGravity(Gravity.CENTER_VERTICAL);
+            row.setMinimumHeight(Ui.dp(a, 48));
+            row.setPadding(Ui.dp(a, 12), Ui.dp(a, 8), Ui.dp(a, 12), Ui.dp(a, 8));
+            row.setBackground(Ui.box(a, Ui.SURFACE, Ui.ROUND));
+            row.addView(Ui.text(a, T.t(x.name), 15, Ui.TEXT), Ui.share(a, 0));
+            TextView level = Ui.text(a, "", 15, Ui.DIM);
+            row.addView(level, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT));
+            Runnable show = () -> {
+                level.setText(T.t(LEVELS[r.levels[i]]));
+                level.setTextColor(r.levels[i] >= Rights.TICK ? Ui.ACCENT : r.levels[i] == Rights.SEE ? Ui.TEXT : Ui.DIM);
+            };
+            show.run();
+            fresh.add(show);
+            row.setOnClickListener(v -> level(T.t(x.name), x.choices, r.levels[i], l -> {
+                r.levels[i] = l;
+                show.run();
+            }));
+            box.addView(row, Ui.full(a, 6));
+        }
+    }
+
+    private void several(String title, Rights r, List<Integer> areas, List<Runnable> fresh) {
+        level(title, new int[] {Rights.HIDE, Rights.SEE, Rights.EDIT}, -1, l -> {
+            for (int i : areas) r.set(i, l);
+            for (Runnable f : fresh) f.run();
+        });
+    }
+
+    private void level(String title, int[] choices, int now, java.util.function.IntConsumer done) {
+        String[] names = new String[choices.length];
+        for (int k = 0; k < names.length; k++) names[k] = (choices[k] == now ? "✓ " : "") + T.t(LEVELS[choices[k]]);
+        new AlertDialog.Builder(a).setTitle(title).setItems(names, (d, k) -> done.accept(choices[k])).setNegativeButton(T.t("Abbrechen"), null).show();
+    }
+
+    /** Legt eine eigene Rolle an, ändert sie oder passt eine feste an. t == null legt an. */
+    private void edit(Thing t, int role) {
+        boolean fixed = role != Role.OWN;
+        Rights r = t != null ? Rights.read(t.log) : fixed ? Rights.standard(role) : new Rights();
         LinearLayout box = Ui.column(a);
         int pad = Ui.dp(a, 20);
         box.setPadding(pad, Ui.dp(a, 8), pad, Ui.dp(a, 8));
@@ -746,105 +804,69 @@ final class TeamPage {
         name.setSingleLine();
         name.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
         if (t != null) name.setText(t.title);
-        box.addView(name);
-        for (int i = 0; i < Rights.AREAS.length; i++) {
-            int area = i, now = 0;
-            int[] all = Rights.choices(i);
-            String[] names = new String[all.length];
-            for (int k = 0; k < all.length; k++) {
-                names[k] = T.t(LEVELS[all[k]]);
-                if (all[k] == r.levels[i]) now = k;
-            }
-            box.addView(Ui.text(a, T.t(Rights.AREAS[i]), 15, Ui.TEXT), Ui.full(a, 16));
-            box.addView(all.length > 3 ? Ui.grid(a, names, now, k -> r.levels[area] = all[k]) : Ui.choice(a, names, now, k -> r.levels[area] = all[k]), Ui.full(a, 6));
-        }
+        if (!fixed) box.addView(name);
         box.addView(Ui.text(a, T.t("Aussehen"), 15, Ui.TEXT), Ui.full(a, 16));
         box.addView(Ui.choice(a, new String[] {T.t("Alle Seiten"), T.t("Nur Kacheln")}, r.plain ? 1 : 0, k -> r.plain = k == 1), Ui.full(a, 6));
         box.addView(Ui.text(a, T.t("Angaben zum Kind, Elternabende und Rollen ändern immer nur Eltern.") + " " + T.t("Nicht gezeigte Bereiche sind nur ausgeblendet, ihre Einträge liegen trotzdem auf dem Handy."), 13, Ui.DIM), Ui.full(a, 12));
+        levels(box, r);
         android.widget.ScrollView scroll = new android.widget.ScrollView(a);
         scroll.addView(box);
-        AlertDialog.Builder b = new AlertDialog.Builder(a).setTitle(t == null ? T.t("Eigene Rolle") : t.title).setView(scroll).setNegativeButton(T.t("Abbrechen"), null)
+        AlertDialog.Builder b = new AlertDialog.Builder(a).setTitle(fixed ? T.t(Role.NAMES[role]) : t == null ? T.t("Eigene Rolle") : t.title).setView(scroll).setNegativeButton(T.t("Abbrechen"), null)
                 .setPositiveButton(T.t("Speichern"), (d, w) -> {
-                    String s = name.getText().toString().trim();
+                    String s = fixed ? T.t(Role.NAMES[role]) : name.getText().toString().trim();
                     if (s.isEmpty()) {
                         a.toast(T.t("Bitte gib der Rolle einen Namen."));
                         return;
                     }
-                    change(id, t == null ? null : t.id, x -> {
+                    change(t == null ? null : t.id, fixed ? Role.standard(role) : "", x -> {
                         x.title = s;
                         x.log = r.text();
                     });
                 });
-        if (t != null) b.setNeutralButton(T.t("Löschen"), (d, w) -> new AlertDialog.Builder(a).setTitle(T.t("{0} löschen?", t.title)).setMessage(T.t("Handys mit dieser Rolle können danach nur noch ansehen, bis du ihnen eine andere gibst."))
-                .setNegativeButton(T.t("Abbrechen"), null).setPositiveButton(T.t("Löschen"), (e, v) -> change(id, t.id, null)).show());
+        if (t != null && fixed) b.setNeutralButton(T.t("Zurücksetzen"), (d, w) -> change(t.id, "", null));
+        else if (t != null) b.setNeutralButton(T.t("Löschen"), (d, w) -> new AlertDialog.Builder(a).setTitle(T.t("{0} löschen?", t.title)).setMessage(T.t("Personen mit dieser Rolle können danach nur noch ansehen, bis du ihnen eine andere gibst."))
+                .setNegativeButton(T.t("Abbrechen"), null).setPositiveButton(T.t("Löschen"), (e, v) -> change(t.id, "", null)).show());
         b.show();
     }
 
-    /** Ändert eine eigene Rolle dort, wo sie liegt. own == null legt sie an, change == null löscht sie. */
-    private void change(int id, String own, Consumer<Thing> change) {
-        List<Integer> ids = new ArrayList<>(Sync.circle(a, id));
-        ids.sort((x, y) -> Sync.slot(a, x).compareTo(Sync.slot(a, y)));
-        for (int x : ids) {
-            Store s = store(x);
-            Thing t = own == null ? a.life.make(Thing.RIGHTS, "") : Rights.of(s.things, own);
-            if (t == null) continue;
-            if (own == null) s.things.add(t);
-            if (change == null) s.things.remove(t);
-            else change.accept(t);
-            rolesOf = id;
-            a.changed(s);
-            a.handler.postDelayed(a::syncNow, 300);
-            return;
+    /** own == null legt mit der Kennung id an, change == null löscht. */
+    private void change(String own, String id, Consumer<Thing> change) {
+        Store s = home();
+        Thing t = own == null ? a.life.make(Thing.RIGHTS, "") : Rights.of(s.things, own);
+        if (t == null) return;
+        if (own == null) {
+            t.id = id;
+            s.things.add(t);
         }
+        if (change == null) s.things.remove(t);
+        else change.accept(t);
+        a.changed(s);
+        a.handler.postDelayed(a::syncNow, 300);
     }
 
-    private interface Picked {
+    /** Zum Auswählen der Rolle einer Person. */
+    interface Picked {
         void set(int role, String own);
     }
 
-    private void pick(int id, String name, Thing now, Picked done) {
+    void pick(LinearLayout box, Store s, Thing now, Picked done) {
         List<Integer> l = choices();
-        List<Thing> own = rights(id);
-        String[] names = new String[l.size() + own.size()];
-        for (int i = 0; i < l.size(); i++) names[i] = T.t(Role.NAMES[l.get(i)]) + "\n" + T.t(Role.TEXTS[l.get(i)]);
-        for (int i = 0; i < own.size(); i++) names[l.size() + i] = own.get(i).title;
-        new AlertDialog.Builder(a).setTitle(T.t("Rolle für {0}", name)).setSingleChoiceItems(names, index(l, own, now), (d, i) -> {
-            d.dismiss();
-            choose(l, own, i, done);
-        }).setNegativeButton(T.t("Abbrechen"), null).show();
-    }
-
-    private static int index(List<Integer> l, List<Thing> own, Thing now) {
-        if (now == null) return l.indexOf(Role.PARENT);
-        for (int i = 0; now.state == Role.OWN && i < own.size(); i++) if (own.get(i).id.equals(now.text)) return l.size() + i;
-        return l.indexOf(now.state);
-    }
-
-    private static void choose(List<Integer> l, List<Thing> own, int i, Picked done) {
-        if (i < l.size()) done.set(l.get(i), "");
-        else done.set(Role.OWN, own.get(i - l.size()).id);
-    }
-
-    private static String explain(List<Integer> l, List<Thing> own, int i) {
-        return i < l.size() ? T.t(Role.TEXTS[l.get(i)]) + "." : summary(Rights.read(own.get(i - l.size()).log));
-    }
-
-    /** Im Einladen-Dialog: die Rolle für das nächste neue Handy. */
-    void invite(LinearLayout box, int id) {
-        if (Sync.role(a, id) != Role.PARENT) return;
-        List<Integer> l = choices();
-        List<Thing> own = rights(id);
+        List<Thing> own = own();
         String[] names = new String[l.size() + own.size()];
         for (int i = 0; i < names.length; i++) names[i] = i < l.size() ? T.t(Role.NAMES[l.get(i)]) : own.get(i - l.size()).title;
-        TextView text = Ui.text(a, "", 14, Ui.DIM);
-        int now = Math.max(0, index(l, own, role(id, Role.NEXT)));
-        text.setText(explain(l, own, now));
-        box.addView(Ui.text(a, T.t("Wen lädst du ein?"), 15, Ui.TEXT), 0);
-        box.addView(Ui.grid(a, names, now, i -> {
-            text.setText(explain(l, own, i));
-            choose(l, own, i, (r, x) -> role(id, Role.NEXT, "", r, x));
-        }), 1, Ui.full(a, 6));
-        box.addView(text, 2, Ui.full(a, 6));
-        ((LinearLayout.LayoutParams) text.getLayoutParams()).bottomMargin = Ui.dp(a, 16);
+        int at = l.indexOf(now.state);
+        for (int i = 0; now.state == Role.OWN && i < own.size(); i++) if (own.get(i).id.equals(now.text)) at = l.size() + i;
+        TextView text = Ui.text(a, at < 0 ? "" : explain(s, l, own, at), 14, Ui.DIM);
+        box.addView(Ui.text(a, T.t("Rolle"), 14, Ui.DIM), Ui.full(a, 14));
+        box.addView(Ui.grid(a, names, at, i -> {
+            text.setText(explain(s, l, own, i));
+            done.set(i < l.size() ? l.get(i) : Role.OWN, i < l.size() ? "" : own.get(i - l.size()).id);
+        }), Ui.full(a, 6));
+        box.addView(text, Ui.full(a, 6));
+    }
+
+    private static String explain(Store s, List<Integer> l, List<Thing> own, int i) {
+        Thing r = i < l.size() ? Rights.of(s.things, Role.standard(l.get(i))) : own.get(i - l.size());
+        return r == null ? T.t(Role.TEXTS[l.get(i)]) + "." : summary(Rights.read(r.log));
     }
 }

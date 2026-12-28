@@ -12,8 +12,8 @@ import java.time.LocalDate;
 
 /** Guide beim ersten Start: ein Thema je Seite, alles lässt sich überspringen und später ändern. Erst das Einrichten, dann die Themen aus Tour. */
 final class StartPage {
-    static final int WELCOME = 0, CHILD = 1, KEEP = 2, BACKUP = 3, REMIND = 4, HOW = 5, TOUR = 6, TOPIC = 10;
-    private static final int STEPS = 6;
+    static final int WELCOME = 0, WHO = 1, CHILD = 2, KEEP = 3, BACKUP = 4, REMIND = 5, HOW = 6, TOUR = 7, CARER = 8, TOPIC = 10;
+    private static final int STEPS = 7;
     private final MainActivity a;
     final Tour tour;
     /** Angaben zum Kind, solange sie noch nicht gespeichert sind. */
@@ -106,6 +106,7 @@ final class StartPage {
         else if (step == WELCOME) a.open(0);
         else if (step == TOUR && prefs(a).getBoolean("done", false)) a.open(MainActivity.MORE);
         else if (step == TOPIC) go(TOUR);
+        else if (step == CARER) go(WHO);
         // Ohne Schlaf gibt es die Frage nach der Erinnerung nicht.
         else go(step == HOW && !a.store.tracks(Track.SLEEP) ? BACKUP : step - 1);
     }
@@ -117,12 +118,19 @@ final class StartPage {
             tour.topic(page, step - TOPIC);
             return;
         }
+        if (step == CARER) {
+            carer(page);
+            return;
+        }
         if (step >= TOUR) {
             tour.overview(page);
             return;
         }
         if (!only) dots(page, step, STEPS);
         switch (step) {
+            case WHO:
+                who(page);
+                break;
             case CHILD:
                 child(page);
                 break;
@@ -262,12 +270,46 @@ final class StartPage {
         p.topMargin = Ui.dp(a, 12);
         page.addView(Look.baby(a, false), p);
         words(page, T.t("Willkommen bei Zwergentakt"), T.t("Möchtest du den Guide nutzen? Er richtet die App mit dir ein und zeigt dir die wichtigsten Seiten zum Ausprobieren. Du kannst jederzeit aufhören und später weitermachen."));
-        button(page, T.t("Ja, Guide starten"), true, () -> go(CHILD));
+        button(page, T.t("Ja, Guide starten"), true, () -> go(WHO));
         button(page, T.t("Nein, ohne Guide starten"), false, this::end);
         page.addView(new View(a), new LinearLayout.LayoutParams(1, Ui.dp(a, 18)));
         button(page, T.t("Ich habe eine Sicherung"), false, a::openBackup);
-        button(page, T.t("Der andere Elternteil nutzt die App schon"), false, a.families::invited);
+        button(page, T.t("Ich habe eine Einladung"), false, a.families::invited);
         button(page, "🌐  " + T.t("Sprache"), false, () -> new SettingsPage(a).language());
+    }
+
+    private void who(LinearLayout page) {
+        head(page, "👨‍👩‍👧", T.t("Wer nutzt die App hier?"), T.t("Danach richtet sich, was du als Nächstes siehst. Später geht auch alles andere."));
+        button(page, T.t("Eltern: Wir richten unsere Familie ein"), true, () -> {
+            carer(a, false);
+            go(CHILD);
+        });
+        button(page, T.t("Ich gehöre zu einer Familie, die Zwergentakt schon nutzt"), false, a.families::invited);
+        button(page, T.t("Ich betreue Kinder, zum Beispiel als Babysitter oder Tagesmutter"), false, () -> {
+            carer(a, true);
+            go(CARER);
+        });
+        page.addView(Ui.text(a, T.t("Hast du eigene Kinder und betreust auch andere, beginne mit deiner Familie. Die Betreuung kommt danach dazu, beides bleibt getrennt."), 15, Ui.DIM), Ui.full(a, 14));
+    }
+
+    private void carer(LinearLayout page) {
+        head(page, "🧸", T.t("Kinder betreuen"), T.t("Eltern übergeben dir ihre Kinder in der App. Du kannst mehrere Familien gleichzeitig betreuen."));
+        page.addView(new View(a), new LinearLayout.LayoutParams(1, Ui.dp(a, 8)));
+        point(page, "✉️", T.t("Einmal einladen lassen"), T.t("Die Eltern öffnen Orga, Betreuung und richten dich ein. Du bekommst eine Datei und einen Code."));
+        point(page, "🤝", T.t("Übernehmen und bestätigen"), T.t("Übergeben dir die Eltern ein Kind, tippst du auf „Ja, ich übernehme“. Dann siehst du Notfallkarte, Tagebuch und was die Eltern sonst freigeben."));
+        point(page, "🏠", T.t("Zurückgeben"), T.t("Am Ende tippst du auf „Zurückgeben“, und die Eltern bestätigen. Danach verschwinden die Einträge von deinem Handy."));
+        button(page, T.t("Einladung annehmen"), true, a.families::invited);
+        button(page, T.t("Ich habe noch keine Einladung"), false, this::end);
+        quiet(page, T.t("Zurück"), () -> go(WHO));
+    }
+
+    private static void carer(Context c, boolean on) {
+        prefs(c).edit().putBoolean("carer", on).apply();
+    }
+
+    /** Wer bei der Einrichtung gesagt hat, dass hier betreut wird. */
+    static boolean carer(Context c) {
+        return prefs(c).getBoolean("carer", false);
     }
 
     private void child(LinearLayout page) {
@@ -348,8 +390,8 @@ final class StartPage {
             button(page, T.t("Ja, jeden Tag automatisch"), true, a::chooseBackupFolder);
             page.addView(Ui.text(a, T.t("Es öffnet sich eine Ordnerauswahl. Tippe dort unten auf „Diesen Ordner verwenden“ und danach auf „Zulassen“."), 15, Ui.DIM), Ui.full(a, 10));
         }
-        String others = Sync.backups(a);
-        if (!others.isEmpty()) point(page, "👨‍👩‍👧", T.t("Im gemeinsamen Profil"), others);
+        String others = Sync.backups(a, a.store.id);
+        if (!others.isEmpty()) point(page, "👨‍👩‍👧", T.t("In eurer Familie"), others);
         point(page, "☁️", T.t("Für den Fall, dass das Handy verloren geht"), T.t("Speichere ab und zu eine Sicherung auf Google Drive. Das geht unter Mehr, Sicherung speichern."));
         if (!on) quiet(page, T.t("Ohne Sicherung weiter"), () -> {
             prefs(a).edit().putBoolean("noBackup", true).apply();

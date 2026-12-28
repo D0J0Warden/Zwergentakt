@@ -17,7 +17,7 @@ Diese Datenschutzerklärung gilt für die Android-App **Zwergentakt** (`app.zwer
 Nur das, was du selbst einträgst oder aufnimmst, und nur für die Funktion, die du gerade nutzt:
 
 - **Angaben zum Kind und zur Familie**, zum Beispiel Name, Geburtstag, Kontakte auf der Notfallkarte, Termine, Schulnoten, Nachrichten auf der Pinnwand und Abstimmungen
-- **Gesundheitsangaben**, zum Beispiel Schlaf, Mahlzeiten, Windeln, Krankheit, Temperatur, Medikamente, Impfungen, Gewicht und Größe. In der Fassung für Google Play kannst du keine Krankheiten, Temperaturen, Medikamente und Impfungen eintragen. Stehen solche Einträge in einer Sicherung oder im gemeinsamen Profil, bleiben sie gespeichert, werden dort aber nicht angezeigt.
+- **Gesundheitsangaben**, zum Beispiel Schlaf, Mahlzeiten, Windeln, Krankheit, Temperatur, Medikamente, Impfungen, Gewicht und Größe. In der Fassung für Google Play kannst du keine Krankheiten, Temperaturen, Medikamente und Impfungen eintragen. Stehen solche Einträge in einer Sicherung oder in einer gemeinsamen Datei, bleiben sie gespeichert, werden dort aber nicht angezeigt.
 - **Fotos und Sprachnotizen**, die du aufnimmst oder auswählst
 - **Einstellungen** der App
 
@@ -27,7 +27,9 @@ Daraus berechnet die App auf dem Handy zum Beispiel Schlafzeiten, Erinnerungen u
 
 Ohne dein Zutun überträgt die App keine Einträge. Diese Verbindungen gibt es:
 
-- **Gemeinsames Profil** (freiwillig): Die App liest und schreibt eine Datei an dem Ort, den du auswählst, zum Beispiel Google Drive. Empfänger sind der Anbieter dieses Orts und die Personen, denen du die Datei freigibst. Für den Ort gelten die Bedingungen des Anbieters. In der Datei stehen auch Name, App-Version, letzter Abgleich, Tag der letzten Sicherung und Rolle jedes Handys. Nachrichten auf der Pinnwand und Abstimmungen sehen alle, mit denen du das Profil teilst. „Melden“ blendet einen Beitrag nur für eure Familie aus, wir erhalten davon nichts.
+- **Familie** (freiwillig): Lädst du jemanden ein, liest und schreibt die App eine Datei an dem Ort, den du auswählst, zum Beispiel Google Drive. Empfänger sind der Anbieter dieses Orts und die Personen, denen du die Datei freigibst. Für den Ort gelten die Bedingungen des Anbieters. In der Datei stehen auch Name, App-Version, letzter Abgleich, Tag der letzten Sicherung und Rolle jedes Handys sowie die Personen, die du in der Familie anlegst. Nachrichten auf der Pinnwand und Abstimmungen sehen alle in dieser Familie, sofern du sie für ihre Rolle nicht ausblendest. „Melden“ blendet einen Beitrag nur für eure Familie aus, wir erhalten davon nichts.
+- **Betreuung** (freiwillig): Übergibst du Kinder an Babysitter, Tagesmutter oder Großeltern, schreibt die App einen Auszug in eine eigene Datei an dem Ort, den du auswählst. Er enthält Name, Geburtstag und Notfallkarte der Kinder und die Bereiche, die du auswählst, aus dem Tagebuch höchstens die letzten sieben Tage. Empfänger sind auch hier der Anbieter des Orts und die Person, der du die Datei freigibst. Nach der Rückgabe entfernt die App den Auszug beim nächsten Abgleich aus der Datei und vom Handy der Betreuung. Was jemand vorher abfotografiert oder kopiert hat, kann sie nicht löschen.
+- **Benachrichtigungen aus der Familie** entstehen auf dem Handy selbst, nachdem es die gemeinsame Datei gelesen hat. Ein Dienst dafür ist nicht beteiligt. Je nach Einstellung des Handys ist ihr Text auf dem Sperrbildschirm zu sehen.
 - **Smartwatch** (freiwillig): Schaltest du die Mitteilung dafür ein, steht darin der Name des Kindes und seit wann es schläft oder wach ist. Zeigt deine Uhr Mitteilungen vom Handy an, überträgt sie die App des Uhrenherstellers. Dafür gelten dessen Bedingungen.
 - **Sicherungen, Berichte, Tabellen und Karten** gehen nur dorthin, wo du sie speicherst, oder an die, denen du sie schickst.
 - **YouTube** (freiwillig): Die App nutzt die YouTube API Services von Google. Beim Suchen des Titels, beim Abspielen und beim Verknüpfen verbindet sich das Handy mit Google. Es gelten die [Datenschutzerklärung von Google](https://policies.google.com/privacy) und die [Nutzungsbedingungen von YouTube](https://www.youtube.com/t/terms). Verknüpfst du ein Konto, liest die App nur deine Playlists. Der Zugriffsschlüssel dafür bleibt auf dem Handy. Den Zugriff beendest du in der App oder unter https://myaccount.google.com/permissions.
@@ -45,7 +47,7 @@ Ohne dein Zutun überträgt die App keine Einträge. Diese Verbindungen gibt es:
 
 - Einträge liegen im geschützten Speicher der App, auf den andere Apps keinen Zugriff haben. Sie sind von der Cloud-Sicherung durch Android ausgenommen.
 - Verbindungen ins Internet sind verschlüsselt (HTTPS).
-- Sicherungen und neu angelegte gemeinsame Dateien sind verschlüsselt (AES-256). Gemeinsame Dateien öffnet der Einladungscode, Sicherungen dein Passwort, dein Wiederherstellungscode oder der Einladungscode. Ohne beides verhindert die Verschlüsselung nur, dass der Inhalt lesbar in der Datei steht, denn jede Zwergentakt-App kann sie öffnen.
+- Sicherungen und neu angelegte gemeinsame Dateien sind verschlüsselt (AES-256). Gemeinsame Dateien öffnet nur der eigene Code jeder Person, Sicherungen dein Passwort, dein Wiederherstellungscode oder ein Code aus eurer Familie. Nimmst du einen Code zurück, öffnet er spätere Fassungen der Datei nicht mehr. Ohne beides verhindert die Verschlüsselung nur, dass der Inhalt lesbar in der Datei steht, denn jede Zwergentakt-App kann sie öffnen.
 - Berichte, Tabellen, Notfallkarte, Kita-Karte, Fotobuch und die Datei mit Fotos sind nicht verschlüsselt.
 
 ## Speicherdauer und Löschen

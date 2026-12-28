@@ -18,7 +18,7 @@ final class TilePage {
 
     void draw(LinearLayout page) {
         page.addView(Ui.button(a, T.t("Zurück"), false, v -> a.back()));
-        a.life.head(page, "Eigene Kacheln", T.t("Baut euch Knöpfe für alles, was in der App noch fehlt. Ein Tipp darauf schreibt den Eintrag ins Tagebuch. Im gemeinsamen Profil sehen alle dieselben Kacheln."));
+        a.life.head(page, "Eigene Kacheln", T.t("Baut euch Knöpfe für alles, was in der App noch fehlt. Ein Tipp darauf schreibt den Eintrag ins Tagebuch. In der Familie sehen alle dieselben Kacheln."));
         List<Thing> all = Tile.all(a.store.things);
         for (Thing t : all) {
             LinearLayout row = Ui.row(a), text = Ui.column(a);

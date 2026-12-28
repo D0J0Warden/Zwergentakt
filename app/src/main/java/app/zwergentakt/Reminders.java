@@ -85,7 +85,7 @@ final class Reminders {
         boolean several = Children.several(c);
         for (int id : Children.ids(c)) {
             Store x = id == s.id ? s : new Store(c, id);
-            List<Alarm> mine = x.role == Role.CHILD || x.role == Role.OWN && x.rights.levels[Rights.DATES] == Rights.HIDE ? new ArrayList<>() : Alarm.upcoming(x.appointments, x.events, x.things, t, ZoneId.systemDefault());
+            List<Alarm> mine = x.role == Role.CHILD ? new ArrayList<>() : Alarm.upcoming(x.seenAppointments(), x.seenEvents(), x.things, t, ZoneId.systemDefault());
             mine.addAll(planned(x, t));
             for (Alarm a : mine) {
                 Alarm b = several ? new Alarm(a.at, Children.name(c, id) + ": " + T.t(a.title), a.text, a.loud, a.medicine) : a;
@@ -93,6 +93,16 @@ final class Reminders {
                 b.glance = a.glance;
                 b.child = id;
                 l.add(b);
+            }
+        }
+        // Aufgaben gehören zu einer Familie, nicht zu einem Kind.
+        for (int f : Homes.ids(c)) {
+            Store x = new Store(c, f);
+            for (Alarm b : Life.alarms(x.things, x.me, x.role, x.rights, t, ZoneId.systemDefault())) {
+                Alarm n = Homes.several(c) ? new Alarm(b.at, Homes.name(c, f) + ": " + b.title, b.text, b.loud, b.medicine) : b;
+                n.open = b.open;
+                n.child = f;
+                l.add(n);
             }
         }
         // Eigene Wecker werden beim Auslösen gelöscht, ein verpasster zählt deshalb noch.
@@ -108,8 +118,8 @@ final class Reminders {
     private static List<Alarm> planned(Store s, long t) {
         ZoneId z = ZoneId.systemDefault();
         List<Alarm> l = new ArrayList<>(Life.alarms(s.things, s.me, s.role, s.rights, t, z));
-        if (s.awake()) return l;
-        for (Alarm a : Pantry.alarms(s.stock, t, z)) {
+        if (s.role == Role.CHILD) return l;
+        for (Alarm a : Pantry.alarms(s.seenStock(), t, z)) {
             a.open = MainActivity.STOCK;
             l.add(a);
         }
@@ -127,7 +137,7 @@ final class Reminders {
             long by = s.forecast().wakeBy;
             if (by > t) l.add(new Alarm(by, T.t("Langes Schläfchen"), T.t("Soll es mit dem Schlafen gegen {0} Uhr klappen, wäre jetzt sanftes Wecken gut. Kein Muss.", Ui.clockOf(s.settings.bed)), s.wakeHint == 2, ""));
         }
-        if (s.weekly && !s.sleeps.isEmpty()) {
+        if (s.weekly && !s.seenSleeps().isEmpty() && s.sees(Rights.WEEK)) {
             Alarm a = new Alarm(Digest.next(t, z), T.t("Euer Wochenrückblick"), T.t("Schlaf, Mahlzeiten und besondere Momente der letzten sieben Tage"), false, "");
             a.open = MainActivity.WEEK;
             l.add(a);
@@ -233,6 +243,7 @@ final class Reminders {
     private static boolean settled(Context c, int child, String title, String medicine, int open) {
         boolean known = false;
         for (int id : Children.ids(c)) known |= id == child;
+        for (int f : Homes.ids(c)) known |= f == child;
         if (!known) return true;
         Store s = new Store(c, child);
         if (open == MainActivity.HABITS) {

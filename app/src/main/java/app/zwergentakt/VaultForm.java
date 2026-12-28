@@ -32,7 +32,7 @@ final class VaultForm {
 
     static String state(MainActivity a) {
         if (Keys.password(a)) return T.t("Eingeschaltet. Neue Sicherungen sind mit deinem Passwort geschützt.");
-        if (Keys.invited(a)) return T.t("Nicht nötig. Sicherungen öffnet der Einladungscode eures gemeinsamen Profils.");
+        if (Keys.invited(a)) return T.t("Nicht nötig. Sicherungen öffnen die Codes eurer Familie.");
         return T.t("Freiwillig. Ohne Passwort kann jeder mit dieser App deine Sicherung öffnen.");
     }
 
@@ -226,7 +226,7 @@ final class VaultForm {
         boolean password = need.password && !forgot;
         box.addView(Ui.text(a, forgot ? T.t("Gib den Wiederherstellungscode ein, den du beim Festlegen des Passworts gespeichert hast. Danach kannst du ein neues Passwort wählen.")
                 : password ? T.t("Gib das Passwort ein, mit dem du diese Sicherung geschützt hast.")
-                : T.t("Diese Sicherung öffnet der Einladungscode eures gemeinsamen Profils. Er steht auf dem anderen Handy unter Mehr, Gemeinsames Profil, Einladen."), 15, Ui.DIM));
+                : T.t("Diese Sicherung öffnet ein Code aus eurer Familie. Er steht auf dem Handy eines anderen Elternteils unter Mehr, Familie bei deinem Namen."), 15, Ui.DIM));
         EditText field = a.field(password ? T.t("Passwort") : forgot ? T.t("Wiederherstellungscode") : T.t("Einladungscode"), "");
         box.addView(field, Ui.full(a, 10));
         if (password) reveal(a, box, field);
@@ -317,19 +317,7 @@ final class VaultForm {
         t.setTextIsSelectable(true);
         box.addView(t, Ui.full(a, 10));
         box.addView(Ui.button(a, T.t("Code senden"), false, v -> a.share(T.t("Einladungscode für Zwergentakt: {0}", code), T.t("Code senden"))), Ui.full(a, 10));
-        box.addView(Ui.text(a, T.t("Gib den Code nur dem anderen Elternteil. Hast du kein eigenes Passwort festgelegt, öffnet er auch deine Sicherungen. Bewahre ihn deshalb außerhalb des Handys auf."), 14, Ui.DIM), Ui.full(a, 10));
-    }
-
-    /** Verschlüsselt eine gemeinsame Datei aus der Zeit vor Version 3.2. */
-    static void encrypt(MainActivity a, int id) {
-        new AlertDialog.Builder(a).setTitle(T.t("Gemeinsames Profil verschlüsseln?"))
-                .setMessage(T.t("Danach steht in der Datei nichts mehr lesbar.\n\n1. Bringe zuerst die App auf allen Handys mindestens auf Version 3.2.\n2. Verschlüssle hier.\n3. Gib auf jedem anderen Handy einmal den neuen Einladungscode ein.\n\nBis dahin tragen die anderen einfach weiter ein. Danach wird alles zusammengeführt."))
-                .setNegativeButton(T.t("Abbrechen"), null).setPositiveButton(T.t("Verschlüsseln"), (d, w) -> {
-                    Sync.code(a, id, Vault.newCode());
-                    a.render();
-                    a.more.familyCreated(id);
-                    a.syncNow();
-                }).show();
+        box.addView(Ui.text(a, T.t("Gib den Code nur dieser Person und nicht zusammen mit der Datei weiter."), 14, Ui.DIM), Ui.full(a, 10));
     }
 
     /** Fragt nach dem Code, wenn sich eine schon verbundene Datei nicht mehr öffnen lässt. */
@@ -361,7 +349,7 @@ final class VaultForm {
             askCode(a, again -> open(a, text, again, done));
             return;
         } catch (org.json.JSONException e) {
-            a.toast("Neuere Version".equals(e.getMessage()) ? T.t("Bitte aktualisiere Zwergentakt auf diesem Handy.") : T.t("Die gewählte Datei ist kein gemeinsames Profil."));
+            a.toast("Neuere Version".equals(e.getMessage()) ? T.t("Bitte aktualisiere Zwergentakt auf diesem Handy.") : T.t("Die gewählte Datei gehört zu keiner Familie."));
             return;
         }
         done.accept(plain, code);
@@ -369,7 +357,7 @@ final class VaultForm {
 
     private static void askCode(MainActivity a, Consumer<String> done) {
         LinearLayout box = box(a);
-        box.addView(Ui.text(a, T.t("Den Einladungscode zeigt das andere Handy unter Mehr, Kinder, Einladen."), 15, Ui.DIM));
+        box.addView(Ui.text(a, T.t("Den Einladungscode zeigt das andere Handy unter Mehr, Familie bei deinem Namen."), 15, Ui.DIM));
         EditText field = a.field(T.t("Einladungscode"), "");
         letters(field);
         box.addView(field, Ui.full(a, 10));

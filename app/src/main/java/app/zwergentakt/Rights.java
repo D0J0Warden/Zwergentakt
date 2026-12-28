@@ -1,22 +1,109 @@
 package app.zwergentakt;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
-/** Was eine selbst angelegte Rolle sieht und ändern darf, je Bereich eine Stufe. Steht als Thing.RIGHTS in der gemeinsamen Datei. */
+/** Was eine Rolle sieht und ändern darf, je Kategorie eine eigene Stufe. Steht als Thing.RIGHTS in der gemeinsamen Datei. */
 final class Rights {
     static final int HIDE = 0, SEE = 1, TICK = 2, EDIT = 3;
-    static final int SLEEP = 0, DATES = 1, SCHOOL = 2, CHORES = 3, FAMILY = 4, SHOP = 5, FREE = 6, MONEY = 7;
-    /** Die Reihenfolge ist die der Bereiche oben. */
-    static final String[] AREAS = {"Schlaf, Tagebuch und Vorrat", "Termine und Entwicklung", "Kita und Schule", "Aufgaben und To-dos", "Pinnwand und Abstimmungen", "Einkaufslisten", "Hobbys, Album und Wünsche", "Taschengeld und Medienzeit"};
-    /** So stehen die Bereiche in der Datei. */
-    private static final String[] KEYS = {"sleep", "dates", "school", "chores", "family", "shop", "free", "money"};
-    /** Übliche Stufen für eine neue Rolle. */
-    private static final int[] USUAL = {SEE, SEE, SEE, TICK, EDIT, EDIT, SEE, HIDE};
 
+    /** Eine Kategorie: für sich allein einstellbar, die Gruppe ordnet nur die Anzeige. */
+    static final class Area {
+        /** So steht sie in der Datei. */
+        final String key;
+        final String name, group;
+        /** Bereich, zu dem sie in den Versionen 4.0 und 4.1 gehörte. */
+        final String old;
+        final int[] choices;
+
+        Area(String key, String name, String group, String old, int[] choices) {
+            this.key = key;
+            this.name = name;
+            this.group = group;
+            this.old = old;
+            this.choices = choices;
+        }
+    }
+
+    static final List<Area> AREAS = new ArrayList<>();
     private static final Map<String, Integer> KINDS = new HashMap<>(), NAMES = new HashMap<>();
-    private static final Map<Integer, Integer> TABS = new HashMap<>();
+    /** Eine Seite kann zu mehreren Kategorien gehören, etwa das Tagebuch. Sie öffnet sich, wenn eine davon zu sehen ist. */
+    private static final Map<Integer, List<Integer>> TABS = new HashMap<>();
+
+    private static final int[] FULL = {HIDE, SEE, EDIT}, TICKS = {HIDE, SEE, TICK, EDIT}, VIEW = {HIDE, SEE}, ALWAYS = {SEE, EDIT};
+    private static final String DAILY = "Tagebuch", HOME = "Alltag", HEALTH = "Termine und Gesundheit", CLASS = "Kita und Schule", TODO = "Aufgaben und To-dos", TEAM = "Familie", LEISURE = "Freizeit";
+
+    // Die Nummern der Seiten stehen in MainActivity.
+    static final int SLEEP = area("sleep", "Schlaf", DAILY, "sleep", FULL, 2, 3, 10);
+    static final int DRINK = area("drink", "Trinken", DAILY, "sleep", FULL, 2, 3);
+    static final int PUMP = area("pump", "Abpumpen", DAILY, "sleep", FULL, 29);
+    static final int FOOD = area("food", "Essen", DAILY, "sleep", FULL, 2, 3, 15);
+    static final int DIAPER = area("diaper", "Windeln", DAILY, "sleep", FULL, 2, 3);
+    static final int POTTY = area("potty", "Töpfchen", DAILY, "sleep", FULL, 30);
+    static final int NOTE = area("note", "Notiz", DAILY, "sleep", FULL, 2);
+    static final int CRY = area("cry", "Weinen", DAILY, "sleep", FULL, 2, 26);
+    static final int TILE = area("tile", "Eigene Kacheln", DAILY, "sleep", FULL, 2, 53);
+
+    static final int STOCK = area("stock", "Vorrat und Inventar", HOME, "sleep", FULL, 18);
+    static final int RITUAL = area("ritual", "Abendritual", HOME, "sleep", VIEW, 25);
+    static final int SHIFT = area("shift", "Zeitumstellung und Reise", HOME, "sleep", VIEW, 17);
+    static final int DUTY = area("duty", "Nachtdienst", HOME, "sleep", VIEW, 27);
+    static final int HANDOVER = area("handover", "Übergabe", HOME, "sleep", VIEW, 21);
+    static final int SITTER = area("sitter", "Babysitter-Ansicht", HOME, "sleep", VIEW, 16);
+    static final int WEEK = area("week", "Wochenrückblick", HOME, "sleep", VIEW, 22);
+    static final int PAUSE = area("pause", "Auszeit", HOME, "sleep", FULL, 46);
+
+    static final int INFO = area("info", "Notfallkarte", HEALTH, "dates", ALWAYS);
+    static final int DATES = area("visits", "Termine", HEALTH, "dates", FULL, 12);
+    static final int CHECKUPS = area("checkups", "U-Untersuchungen", HEALTH, "dates", FULL, 12);
+    static final int VACCINES = area("vaccines", "Impfkalender", HEALTH, "dates", FULL, 13);
+    static final int PASS = area("pass", "Impfausweis", HEALTH, "dates", FULL, 47);
+    static final int SICK = area("sick", "Krankheit", HEALTH, "dates", FULL, 2);
+    static final int TEMPERATURE = area("temperature", "Temperatur", HEALTH, "dates", FULL, 2);
+    static final int MEDICINE = area("medicine", "Medikament", HEALTH, "dates", FULL, 2, 3);
+    static final int GROWTH = area("growth", "Wachstum", HEALTH, "dates", FULL, 2, 14);
+    static final int TEETH = area("teeth", "Zahnkalender", HEALTH, "dates", FULL, 2, 19);
+    static final int MILESTONE = area("milestone", "Meilenstein", HEALTH, "dates", FULL, 2);
+    static final int MIDWIFE = area("midwife", "Hebamme", HEALTH, "dates", FULL, 49);
+    static final int FIRST = area("first", "Die ersten Wochen", HEALTH, "dates", FULL, 48);
+    static final int REPORT = area("report", "Bericht für die Kinderarztpraxis", HEALTH, "dates", VIEW);
+
+    static final int DAYCARE = area("daycare", "Kita", CLASS, "school", FULL, 33);
+    static final int TIMETABLE = area("timetable", "Stundenplan", CLASS, "school", FULL, 34);
+    static final int HOMEWORK = area("homework", "Hausaufgaben", CLASS, "school", FULL, 35);
+    static final int EXAMS = area("exams", "Klassenarbeiten und Prüfungen", CLASS, "school", FULL, 60);
+    static final int MEALS = area("meals", "Speiseplan", CLASS, "school", FULL, 58);
+    static final int HOLIDAYS = area("holidays", "Schulferien", CLASS, "school", FULL, 59);
+    static final int EVENINGS = area("evenings", "Elternabende und Fristen", CLASS, "school", VIEW, 63);
+
+    static final int HABITS = area("habits", "To-do-Liste", TODO, "chores", TICKS, 28);
+    static final int CHORES = area("stars", "Aufgaben und Sterne", TODO, "chores", TICKS, 36);
+    static final int JOBS = area("jobs", "Aufgabenverteilung", TODO, "chores", TICKS, 56);
+    static final int CARDS = area("cards", "Bildkarten", TODO, "chores", FULL, 31);
+    static final int SAND = area("sand", "Sanduhr", TODO, "chores", VIEW, 40);
+
+    static final int BOARD = area("board", "Familienpinnwand", TEAM, "family", FULL, 55);
+    static final int POLLS = area("polls", "Abstimmungen", TEAM, "family", FULL, 57);
+    static final int SHOP = area("shop", "Einkaufslisten", TEAM, "shop", FULL, 62);
+
+    static final int HOBBIES = area("hobbies", "Hobbys", LEISURE, "free", TICKS, 45);
+    static final int ALBUM = area("album", "Album", LEISURE, "free", FULL, 20);
+    static final int WISHES = area("wishes", "Wunschliste", LEISURE, "free", FULL, 42);
+    static final int WORDS = area("words", "Wörter und Sprüche", LEISURE, "free", FULL, 32);
+    static final int MONEY = area("pocket", "Taschengeld", LEISURE, "money", FULL, 37);
+    static final int MEDIA = area("media", "Medienzeit", LEISURE, "money", FULL, 38);
+
+    private static int area(String key, String name, String group, String old, int[] choices, int... tabs) {
+        int n = AREAS.size();
+        AREAS.add(new Area(key, name, group, old, choices));
+        NAMES.put(name, n);
+        for (int t : tabs) TABS.computeIfAbsent(t, k -> new ArrayList<>()).add(n);
+        return n;
+    }
 
     private static void kinds(int area, String... all) {
         for (String s : all) KINDS.put(s, area);
@@ -26,87 +113,203 @@ final class Rights {
         for (String s : all) NAMES.put(s, area);
     }
 
-    private static void tabs(int area, int... all) {
-        for (int t : all) TABS.put(t, area);
-    }
-
     static {
-        // Alles andere gehört zum Tagebuch.
-        kinds(DATES, Thing.INFO, Thing.SHOT, Thing.PASS, Thing.MIDWIFE, Thing.QUESTION, Thing.ADVICE, Thing.FIRST);
-        kinds(SCHOOL, Thing.PACK, Thing.CLOSED, Thing.PICKUP, Thing.PAPER, Thing.SCHOOL, Thing.TASK, Thing.MEAL, Thing.LAND, Thing.OFF, Thing.EVENING, Thing.DUE);
-        kinds(CHORES, Thing.JOB, Thing.CHORE, Thing.REWARD, Thing.HABIT, Thing.ROUTINE);
-        kinds(FAMILY, Thing.PIN, Thing.POLL, Thing.VOTE);
+        kinds(SLEEP, Thing.CHECK);
+        kinds(POTTY, Thing.POTTY);
+        kinds(TILE, Thing.TILE);
+        kinds(PAUSE, Thing.TREAT, Thing.PAUSE);
+        kinds(INFO, Thing.INFO);
+        kinds(PASS, Thing.SHOT, Thing.PASS);
+        kinds(MIDWIFE, Thing.MIDWIFE, Thing.QUESTION, Thing.ADVICE);
+        kinds(FIRST, Thing.FIRST);
+        kinds(DAYCARE, Thing.PACK, Thing.CLOSED, Thing.PICKUP, Thing.PAPER);
+        kinds(TIMETABLE, Thing.SCHOOL);
+        // Arbeiten und Prüfungen sind dieselbe Art, siehe area(Thing).
+        kinds(HOMEWORK, Thing.TASK);
+        kinds(MEALS, Thing.MEAL);
+        kinds(HOLIDAYS, Thing.LAND, Thing.OFF);
+        kinds(EVENINGS, Thing.EVENING, Thing.DUE);
+        kinds(HABITS, Thing.HABIT);
+        kinds(CHORES, Thing.CHORE, Thing.REWARD);
+        kinds(JOBS, Thing.JOB);
+        kinds(CARDS, Thing.ROUTINE);
+        kinds(BOARD, Thing.PIN);
+        kinds(POLLS, Thing.POLL, Thing.VOTE);
         kinds(SHOP, Thing.SHOP);
-        kinds(FREE, Thing.HOBBY, Thing.MEMORY, Thing.WISH, Thing.WORD, Thing.QUOTE);
-        kinds(MONEY, Thing.MONEY, Thing.ALLOWANCE, Thing.MEDIA, Thing.LIMIT);
+        kinds(HOBBIES, Thing.HOBBY);
+        kinds(ALBUM, Thing.MEMORY);
+        kinds(WISHES, Thing.WISH);
+        kinds(WORDS, Thing.WORD, Thing.QUOTE);
+        kinds(MONEY, Thing.MONEY, Thing.ALLOWANCE);
+        kinds(MEDIA, Thing.MEDIA, Thing.LIMIT);
 
-        names(SLEEP, "Flasche", "Stillen", "Windel", "Windel nass", "Windel voll", "Essen", "Beikost", "Trinken", "Mehr eintragen", "Weinen", "Notiz", "Stimmung", "Ablauf", "Abpumpen", "Töpfchen", "Beikost-Liste",
-                "Vorrat und Inventar", "Nachtdienst", "Übergabe", "Babysitter-Ansicht", "Wochenrückblick", "Zeitumstellung und Reise", "Abendritual", "Eigene Kacheln");
-        names(DATES, "Medikament", "Krankheit", "Temperatur", "Gewicht", "Größe", "Kopfumfang", "Zahn", "Meilenstein", "Die ersten Wochen", "Hebamme", "Termine und U-Untersuchungen", "Impfkalender", "Impfausweis", "Zahnkalender",
-                "Wachstumskurven", "Bericht für die Kinderarztpraxis");
-        names(SCHOOL, "Stundenplan", "Hausaufgaben und Arbeiten", "Klassenarbeiten und Prüfungen", "Schulferien", "Speiseplan", "Elternabende und Fristen", "Kita");
-        names(CHORES, "To-do-Liste", "Aufgaben und Sterne", "Aufgabenverteilung", "Bildkarten", "Sanduhr");
-        names(FAMILY, "Familienpinnwand", "Abstimmungen");
-        names(SHOP, "Einkaufslisten");
-        names(FREE, "Hobbys", "Album", "Wunschliste", "Wörter und Sprüche");
-        names(MONEY, "Taschengeld", "Medienzeit");
-
-        // Die Nummern der Seiten stehen in MainActivity.
-        tabs(SLEEP, 2, 3, 10, 15, 16, 17, 18, 21, 22, 25, 27, 29, 30, 53);
-        tabs(DATES, 12, 13, 14, 19, 47, 48, 49);
-        tabs(SCHOOL, 33, 34, 35, 58, 59, 60, 63);
-        tabs(CHORES, 28, 31, 36, 40, 56);
-        tabs(FAMILY, 55, 57);
-        tabs(SHOP, 62);
-        tabs(FREE, 20, 32, 42, 45);
-        tabs(MONEY, 37, 38);
+        // Weitere Menüpunkte, Namen wie in Menus und Event.
+        names(SLEEP, "Stimmung", "Ablauf");
+        names(DRINK, "Flasche", "Stillen");
+        names(FOOD, "Beikost", "Beikost-Liste");
+        names(DIAPER, "Windel", "Windel nass", "Windel voll");
+        names(DATES, "Termine und U-Untersuchungen");
+        names(GROWTH, "Gewicht", "Größe", "Kopfumfang", "Wachstumskurven");
+        names(TEETH, "Zahn");
+        names(HOMEWORK, "Hausaufgaben und Arbeiten");
     }
 
-    final int[] levels = USUAL.clone();
+    /** Alle beginnen beim Ansehen, das passt auch für eine neue Rolle. */
+    final int[] levels = new int[AREAS.size()];
     /** Statt der üblichen Seiten nur Kacheln mit dem, was die Rolle sehen darf. */
     boolean plain;
 
-    /** Aus dem Text der Datei. Fehlt ein Bereich, bleibt er zum Ansehen. */
+    Rights() {
+        java.util.Arrays.fill(levels, SEE);
+    }
+
+    /** Womit das Anpassen einer festen Rolle beginnt: mit dem, was sie auch ohne Anpassung darf. */
+    static Rights standard(int role) {
+        Rights r = new Rights();
+        if (role == Role.CARER) r.levels[SLEEP] = EDIT;
+        if (role == Role.CHILD) {
+            for (int i = 0; i < r.levels.length; i++) r.set(i, HIDE);
+            for (int i : new int[] {TIMETABLE, MEALS, HOLIDAYS}) r.levels[i] = SEE;
+            for (int i : new int[] {HABITS, CHORES, JOBS, HOBBIES}) r.levels[i] = TICK;
+            for (int i : new int[] {HOMEWORK, EXAMS, BOARD, POLLS, WISHES}) r.levels[i] = EDIT;
+            r.plain = true;
+        }
+        return r;
+    }
+
+    /** Setzt eine Stufe. Gibt es sie bei dieser Kategorie nicht, gilt die nächste darunter, sonst die kleinste. */
+    void set(int area, int level) {
+        int[] all = AREAS.get(area).choices;
+        int best = all[0];
+        for (int c : all) if (c <= level) best = c;
+        levels[area] = best;
+    }
+
+    /**
+     * Aus dem Text der Datei. Fehlt eine Kategorie, gilt der frühere gemeinsame Bereich der Versionen 4.0 und 4.1, sonst das Ansehen.
+     */
     static Rights read(String text) {
         Rights r = new Rights();
-        java.util.Arrays.fill(r.levels, SEE);
+        Map<String, Integer> all = new HashMap<>();
         for (String line : text.split("\n")) {
             int at = line.indexOf('=');
             if (at < 0) continue;
             String key = line.substring(0, at), value = line.substring(at + 1);
-            if (!value.matches("[0-3]")) continue;
-            if (key.equals("plain")) r.plain = !value.equals("0");
-            for (int i = 0; i < KEYS.length; i++) if (KEYS[i].equals(key)) r.levels[i] = Integer.parseInt(value);
+            if (value.matches("[0-3]")) all.put(key, Integer.parseInt(value));
+        }
+        r.plain = all.getOrDefault("plain", 0) != 0;
+        for (int i = 0; i < r.levels.length; i++) {
+            Area a = AREAS.get(i);
+            int before = all.getOrDefault(a.old, SEE);
+            // Diese Einträge zeigte früher der eine Bereich, ändern ließ sie der andere.
+            if (i >= SICK && i <= MILESTONE && before > HIDE) before = all.getOrDefault("sleep", SEE) == EDIT ? EDIT : SEE;
+            r.set(i, all.getOrDefault(a.key, before));
         }
         return r;
     }
 
     String text() {
         StringBuilder b = new StringBuilder("plain=" + (plain ? 1 : 0));
-        for (int i = 0; i < KEYS.length; i++) b.append('\n').append(KEYS[i]).append('=').append(levels[i]);
+        for (int i = 0; i < levels.length; i++) b.append('\n').append(AREAS.get(i).key).append('=').append(levels[i]);
         return b.toString();
     }
 
+    /** Die Kategorie einer Art von Einträgen. */
+    static int area(String kind) {
+        return KINDS.getOrDefault(kind, NOTE);
+    }
+
+    static int area(Thing t) {
+        return Exams.is(t) ? EXAMS : area(t.kind);
+    }
+
+    static int area(Event e) {
+        if (Tile.is(e)) return TILE;
+        if (Calm.is(e)) return CRY;
+        switch (e.type) {
+            case Event.BOTTLE:
+            case Event.NURSING:
+                return DRINK;
+            case Event.DIAPER:
+                return DIAPER;
+            case Event.FOOD:
+                return FOOD;
+            case Event.TEMPERATURE:
+                return TEMPERATURE;
+            case Event.MEDICINE:
+                return MEDICINE;
+            case Event.SICK:
+                return SICK;
+            case Event.WEIGHT:
+            case Event.HEIGHT:
+            case Event.HEAD:
+                return GROWTH;
+            case Event.MILESTONE:
+                return MILESTONE;
+            case Event.TOOTH:
+                return TEETH;
+            default:
+                return NOTE;
+        }
+    }
+
+    /** Wozu ein Termin gehört. U-Untersuchung und Impfungen können zusammenliegen. */
+    static Set<Integer> areas(Appointment a, List<Thing> things) {
+        Set<Integer> all = new HashSet<>();
+        if (Hobby.of(things, a.title) != null) all.add(HOBBIES);
+        else for (String part : Visit.parts(a.title)) all.add(Visit.checkup(part) >= 0 ? CHECKUPS : part.startsWith(Visit.VACCINE) ? VACCINES : DATES);
+        if (all.isEmpty()) all.add(DATES);
+        return all;
+    }
+
+    /** Diese Angaben verwalten nur Eltern, und jeder darf sie lesen, denn die App braucht sie. */
+    private static boolean system(String kind) {
+        return kind.equals(Thing.ROLE) || kind.equals(Thing.RIGHTS) || kind.equals(Thing.HOME) || kind.equals(Thing.PERSON) || kind.equals(Thing.KEY);
+    }
+
     int level(String kind) {
-        // Diese Angaben verwalten nur Eltern.
-        if (kind.equals(Thing.ROLE) || kind.equals(Thing.RIGHTS) || kind.equals(Thing.EVENING) || kind.equals(Thing.DUE)) return Math.min(SEE, levels[SCHOOL]);
-        return levels[KINDS.getOrDefault(kind, SLEEP)];
+        int area = area(kind);
+        return system(kind) ? SEE : area == EVENINGS ? Math.min(SEE, levels[area]) : levels[area];
+    }
+
+    int level(Thing t) {
+        return Exams.is(t) ? levels[EXAMS] : level(t.kind);
     }
 
     /** Ob ein Menüpunkt zu sehen ist. */
     boolean shows(String name) {
+        // Die Seite zeigt beides, je nachdem was erlaubt ist.
+        if (name.equals("Termine und U-Untersuchungen")) return opens(12);
+        // Dahinter steht die Auswahl aus dem Tagebuch.
+        if (name.equals("Mehr eintragen")) return opens(2);
         Integer area = NAMES.get(name);
         return area == null || levels[area] > HIDE;
     }
 
-    boolean opens(int tab) {
-        Integer area = TABS.get(tab);
-        return area == null || levels[area] > HIDE;
+    /** Ob sich über einen Menüpunkt etwas eintragen lässt. */
+    boolean enters(String name) {
+        if (name.equals("Mehr eintragen")) {
+            for (int i : TABS.get(2)) if (i != SLEEP && levels[i] == EDIT) return true;
+            return false;
+        }
+        Integer area = NAMES.get(name);
+        return area == null || levels[area] == EDIT;
     }
 
-    /** Abhaken gibt es nur bei Aufgaben. */
-    static int[] choices(int area) {
-        return area == CHORES ? new int[] {HIDE, SEE, TICK, EDIT} : new int[] {HIDE, SEE, EDIT};
+    boolean opens(int tab) {
+        List<Integer> all = TABS.get(tab);
+        if (all == null) return true;
+        for (int i : all) if (levels[i] > HIDE) return true;
+        return false;
+    }
+
+    /** Diese Seiten und Menüpunkte gehören zu einer Familie, alle anderen zu einem Kind. */
+    static boolean team(int tab) {
+        return tab == 55 || tab == 56 || tab == 57 || tab == 62;
+    }
+
+    static boolean team(String name) {
+        return name.equals("Familienpinnwand") || name.equals("Aufgabenverteilung") || name.equals("Abstimmungen") || name.equals("Einkaufslisten");
     }
 
     /** Die Beschreibung einer selbst angelegten Rolle, null = gelöscht. */

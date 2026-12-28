@@ -2791,7 +2791,7 @@ Idee senden	Enviar una idea
 Nächste Idee ab {0}	Próxima idea a partir del {0}
 Meine Idee	Mi idea
 Was fehlt dir in der App, was könnte einfacher sein? Dein Mailprogramm öffnet sich, du schreibst deine Idee und schickst sie selbst ab. Der Empfänger sieht dabei deine Mailadresse. Danach geht es in 14 Tagen wieder.	¿Qué te falta en la app, qué podría ser más fácil? Se abre tu programa de correo, escribes tu idea y la envías tú. El destinatario verá tu dirección de correo. Después podrás enviar otra en 14 días.
-Zwergentakt braucht wieder Zugriff auf deine Dateien, für Sicherung und gemeinsames Profil.	Zwergentakt necesita de nuevo acceso a tus archivos, para la copia de seguridad y el perfil compartido.
+Zwergentakt braucht wieder Zugriff auf deine Dateien, für Sicherung und Familie.	Zwergentakt necesita de nuevo acceso a tus archivos, para la copia de seguridad y la familia.
 Zugriff erlauben	Permitir acceso
 Dieser Browser kann keine Ordner merken. Nimm am Computer Chrome oder Edge.	Este navegador no puede recordar carpetas. En el ordenador, usa Chrome o Edge.
 Dieser Browser kann keine gemeinsame Datei nutzen. Nimm am Computer Chrome oder Edge.	Este navegador no puede usar un archivo compartido. En el ordenador, usa Chrome o Edge.
@@ -2812,3 +2812,214 @@ Darf mich abholen	Puede venir a recogerme
 Version {0}. Alle Daten bleiben auf diesem Handy, außer du teilst oder exportierst sie selbst. Der Quellcode ist für alle einsehbar, Änderungen sind nicht erlaubt. Welche freien Bausteine darin stecken, steht unter „Lizenzen“. Die App ist kein Medizinprodukt und ersetzt keine ärztliche Beratung.	Versión {0}. Todos los datos se quedan en este móvil salvo que los compartas o exportes tú. Cualquiera puede ver el código fuente, no se permiten cambios. Los componentes libres que contiene figuran en «Licencias». La app no es un producto sanitario y no sustituye el consejo médico. La traducción es automática; avísanos de los errores.
 Quellcode für alle einsehbar	Código fuente a la vista de todos
 Der Quellcode steht auf GitHub. Die App darfst du kostenlos nutzen und unverändert weitergeben.	El código fuente está en GitHub. Puedes usar la app gratis y pasarla a otros sin modificarla.
+Teilt die Nächte auf, damit alle einmal durchschlafen. Der Plan erscheint auf „Heute“, im Nachtmodus und auf den Handys eurer Familie.	Reparte las noches para que todos puedan dormir de un tirón de vez en cuando. El plan aparece en «Hoy», en el modo nocturno y en los móviles de vuestra familia.
+Alle Familien	Todas las familias
+Jede Familie hat eigene Personen, eine eigene Pinnwand und eigene Listen. Ein Kind kann in mehreren Familien sein, zum Beispiel bei Mama und bei Papa.	Cada familia tiene sus propias personas, su propio tablón y sus propias listas. Un niño puede estar en varias familias, por ejemplo con mamá y con papá.
+Weitere Familie anlegen	Crear otra familia
+Weitere Familie	Otra familia
+Eine weitere Familie brauchst du nur, wenn verschiedene Menschen Verschiedenes sehen sollen, etwa in Patchwork-Familien oder als Tagesmutter.	Solo necesitas otra familia si distintas personas deben ver cosas distintas, por ejemplo en familias reconstituidas o como madre de día.
+noch keine	ninguna todavía
+Personen	Personas
+Du	Tú
+Person ohne Namen	Persona sin nombre
+Hier legst du fest, wer zur Familie gehört. Pinnwand, Aufgaben, Einkauf und Abstimmungen sieht nur diese Familie.	Aquí decides quién forma parte de la familia. Solo esta familia ve su tablón, sus tareas, sus compras y sus votaciones.
+Name der Familie	Nombre de la familia
+Zum Beispiel: Familie Sommer	Por ejemplo: Familia García
+Auch in: {0}	También en: {0}
+In dieser Familie ist noch kein Kind.	Todavía no hay ningún niño en esta familia.
+Kind hinzufügen	Añadir niño
+Dabei mit eigenem Handy	Participa con su propio móvil
+Eingeladen, noch nicht dabei	Con invitación, todavía sin unirse
+Ohne eigenes Handy	Sin móvil propio
+Hat noch eine ältere Version. Ab 5.0 gleicht das Handy wieder ab und bekommt einen eigenen Code.	Todavía tiene una versión anterior. A partir de la 5.0, el móvil vuelve a sincronizar y recibe su propio código.
+Person hinzufügen	Añadir persona
+Eine Person braucht kein Handy, um Aufgaben zu bekommen oder abzustimmen. Mit einer Einladung ist sie auf dem eigenen Handy dabei.	Una persona no necesita móvil para recibir tareas o votar. Con una invitación participa desde su propio móvil.
+Rollen und Berechtigungen	Roles y permisos
+Noch liegt alles nur auf diesem Handy. Bei der ersten Einladung legst du eine Datei in Google Drive an, danach gleichen sich eure Handys von selbst ab.	Todo está todavía solo en este móvil. Con la primera invitación creas un archivo en Google Drive y después vuestros móviles se sincronizan solos.
+Familie von diesem Handy entfernen	Quitar la familia de este móvil
+Abgleich	Sincronización
+Nicht mehr gemeinsam nutzen	Dejar de compartir
+Nicht mehr gemeinsam nutzen?	¿Dejar de compartir?
+Alle Einträge bleiben auf diesem Handy, gleichen sich aber nicht mehr ab. Die anderen machen ohne dich weiter.	Todas las entradas se quedan en este móvil, pero ya no se sincronizan. Los demás siguen sin ti.
+Pinnwand, Aufgaben, Listen und Personen dieser Familie werden auf diesem Handy gelöscht. Die Kinder und ihre Einträge bleiben. Auf anderen Handys ändert sich nichts.	El tablón, las tareas, las listas y las personas de esta familia se borran de este móvil. Los niños y sus entradas se quedan. En los demás móviles no cambia nada.
+Anzeigen	Mostrar
+Name, Geburtstag und Schlaf	Nombre, cumpleaños y sueño
+Aus dieser Familie nehmen	Quitar de esta familia
+Von diesem Handy entfernen	Quitar de este móvil
+Neues Kind	Nuevo niño
+{0} teilen?	¿Compartir {0}?
+Danach sehen alle in dieser Familie die Einträge von {0}: {1}	Después, todos en esta familia verán las entradas de {0}: {1}
+Zu welcher Familie gehört das Kind?	¿A qué familia pertenece el niño?
+Name, zum Beispiel Oma Inge	Nombre, por ejemplo Abuela Inge
+Rolle	Rol
+Bitte gib der Person einen Namen.	Ponle un nombre a la persona.
+Einladung zeigen	Mostrar invitación
+Auf ein neues Handy einladen	Invitar a un móvil nuevo
+Aufs eigene Handy einladen	Invitar a su propio móvil
+Einladung zurücknehmen	Retirar invitación
+Der Code gilt nicht mehr.	El código ya no es válido.
+Code für die Sicherungen dieser Person	Código para las copias de seguridad de esta persona
+Ohne eigenes Passwort öffnet dieser Code die Sicherungen vom Handy dieser Person, falls es verloren geht:\n\n{0}\n\nEinladen kann man damit niemanden.	Sin contraseña propia, este código abre las copias de seguridad del móvil de esta persona si se pierde:\n\n{0}\n\nCon él no se puede invitar a nadie.
+Neue Person	Nueva persona
+Das Handy dieser Person gleicht danach nicht mehr ab. Was schon darauf ist, bleibt dort. Nimm der Person in Google Drive auch den Zugriff auf „{0}“.	El móvil de esta persona dejará de sincronizar. Lo que ya está en él se queda allí. Quítale también a la persona el acceso a «{0}» en Google Drive.
+Aufgaben und Stimmen dieser Person bleiben erhalten.	Las tareas y los votos de esta persona se conservan.
+Einmal vorbereiten	Preparar una sola vez
+Dieser Code gilt nur für {0} und für ein Handy. Nach dem Annehmen verfällt er. Danach tippst du auf „Jetzt übergeben“.	Este código solo vale para {0} y para un móvil. Caduca al aceptarlo. Después toca «Entregar ahora».
+Dieser Code gilt nur für {0}, für ein Handy und mit der Rolle „{1}“. Nach dem Annehmen verfällt er.	Este código solo vale para {0}, para un móvil y con el rol «{1}». Caduca al aceptarlo.
+1. Öffne Google Drive und suche „{0}“.\n2. Tippe auf Teilen, gib die Adresse der Person ein und wähle „Mitbearbeiter“.\n3. Auf dem anderen Handy Zwergentakt installieren und „Ich betreue Kinder“ wählen, sonst Orga, Betreuung, Einladung annehmen. Die Datei liegt in Drive unter „Für mich freigegeben“.\n4. Dort den Code scannen oder eintippen.\n\nTeile die Datei nur mit einzelnen Personen und nicht über einen offenen Link.	1. Abre Google Drive y busca «{0}».\n2. Toca Compartir, escribe la dirección de la persona y elige «Editor».\n3. Instala Zwergentakt en el otro móvil y elige «Cuido niños»; si no, Orga, Cuidado, Aceptar invitación. En Drive, el archivo está en «Compartido conmigo».\n4. Escanea o escribe allí el código.\n\nComparte el archivo solo con personas concretas y no mediante un enlace abierto.
+1. Öffne Google Drive und suche „{0}“.\n2. Tippe auf Teilen, gib die Adresse der Person ein und wähle „Mitbearbeiter“.\n3. Auf dem anderen Handy Zwergentakt installieren, dann Mehr, Familie, Einladung annehmen. Die Datei liegt in Drive unter „Für mich freigegeben“.\n4. Dort den Code scannen oder eintippen.\n\nTeile die Datei nur mit einzelnen Personen und nicht über einen offenen Link.	1. Abre Google Drive y busca «{0}».\n2. Toca Compartir, escribe la dirección de la persona y elige «Editor».\n3. Instala Zwergentakt en el otro móvil y ve a Más, Familia, Aceptar invitación. En Drive, el archivo está en «Compartido conmigo».\n4. Escanea o escribe allí el código.\n\nComparte el archivo solo con personas concretas y no mediante un enlace abierto.
+Ein Handy in eurer Familie hat noch eine ältere Version. Es gleicht erst wieder ab, wenn dort mindestens Version 5.0 läuft.	Un móvil de vuestra familia todavía tiene una versión anterior. No volverá a sincronizar hasta que tenga al menos la versión 5.0.
+Die Familie wird geladen.	Cargando la familia.
+Die gewählte Datei gehört zu keiner Familie.	El archivo elegido no pertenece a ninguna familia.
+Dieser Einladungscode gilt nicht mehr. Bitte lass dir eine neue Einladung geben.	Este código de invitación ya no es válido. Pide una invitación nueva.
+Diese Betreuung ist hier schon eingerichtet.	Este cuidado ya está configurado aquí.
+Diese Familie ist hier schon eingerichtet.	Esta familia ya está configurada aquí.
+Betreuung	Cuidado
+Übergib Kinder an Babysitter, Tagesmutter oder Großeltern, für ein paar Stunden oder jeden Tag. Ihr bestätigt beide, und du kannst sie jederzeit zurücknehmen.	Entrega los niños a una canguro, una madre de día o los abuelos, por unas horas o todos los días. Confirmáis ambas partes y puedes recogerlos cuando quieras.
+Kinder, die du betreust	Niños que cuidas
+Wer deine Kinder betreut	Quién cuida a tus hijos
+Betreuung einrichten	Configurar cuidado
+Ich betreue Kinder: Einladung annehmen	Cuido niños: aceptar invitación
+Benachrichtigungen	Notificaciones
+Die Betreuung sieht nur, was du auswählst. Nach der Rückgabe verschwinden die Kinder von ihrem Handy.	Quien cuida solo ve lo que tú eliges. Tras la devolución, los niños desaparecen de su móvil.
+Sieht: {0}	Ve: {0}
+Eingerichtet von {0}. Was du hier änderst, geht über das Handy, auf dem die Betreuung eingerichtet ist.	Configurado por {0}. Lo que cambies aquí pasa por el móvil en el que se configuró el cuidado.
+dem anderen Elternteil	el otro progenitor
+Jetzt übergeben	Entregar ahora
+Übergabe abbrechen	Cancelar entrega
+Bestätigen: wieder bei uns	Confirmar: de vuelta con nosotros
+Zurücknehmen	Recoger
+Wird gerade geladen.	Cargando.
+Eltern: {0}	Padres: {0}
+Du siehst: {0}	Tú ves: {0}
+Ja, ich übernehme	Sí, me encargo
+Ablehnen	Rechazar
+Die Angaben kommen gleich an.	Los datos llegarán enseguida.
+{0} öffnen	Abrir {0}
+Zurückgeben	Devolver
+Doch noch behalten	Cuidar un rato más
+Diese Betreuung beenden	Terminar este cuidado
+Diese Betreuung beenden?	¿Terminar este cuidado?
+Danach können dir die Eltern die Kinder nur mit einer neuen Einladung übergeben.	Después, los padres solo podrán entregarte a los niños con una invitación nueva.
+Angeboten seit {0}, wartet auf die Bestätigung	Ofrecido desde {0}, a la espera de confirmación
+Möchtest du übernehmen?	¿Quieres encargarte?
+Dort seit {0}	Allí desde {0}
+Bei dir seit {0}	Contigo desde {0}
+Soll zurück, seit {0}	Debe volver, desde {0}
+Zurückgegeben, wartet auf die Bestätigung der Eltern	Devuelto, a la espera de que los padres confirmen
+Gerade bei euch	Ahora con vosotros
+Gerade bei den Eltern	Ahora con los padres
+Notfallkarte und Nummern	Ficha de emergencia y números
+Du sollst übernehmen: {0}. Bitte bestätigen.	Te piden que te encargues de: {0}. Confirma, por favor.
+Tagesplan	Plan del día
+Sobald dir ein Kind übergeben ist, erscheint es hier mit Notfallkarte und Tagesplan.	En cuanto te entreguen un niño, aparecerá aquí con su ficha de emergencia y su plan del día.
+Eigenes Kind eintragen	Añadir un hijo propio
+Angeboten. {0} bekommt eine Nachricht und bestätigt in der App.	Ofrecido. {0} recibe un aviso y confirma en la app.
+Wieder bei euch. Auf dem anderen Handy verschwinden die Einträge beim nächsten Abgleich.	De vuelta con vosotros. Las entradas desaparecen del otro móvil en la próxima sincronización.
+Übernommen. Die Eltern sehen es beim nächsten Abgleich.	Aceptado. Los padres lo verán en la próxima sincronización.
+Zurückgegeben. Die Eltern bestätigen noch.	Devuelto. Falta que los padres confirmen.
+Abgelehnt. Die Eltern sehen es beim nächsten Abgleich.	Rechazado. Los padres lo verán en la próxima sincronización.
+Wer betreut?	¿Quién cuida?
+Name, zum Beispiel Tanja	Nombre, por ejemplo Tanja
+Welche Kinder?	¿Qué niños?
+Was soll die Betreuung sehen?	¿Qué debe ver quien cuida?
+Vom Tagebuch sind es nur die letzten sieben Tage. Familienpinnwand, Einkauf, Taschengeld und Album bleiben immer bei euch.	Del diario solo se comparten los últimos siete días. El tablón familiar, la compra, la paga y el álbum siempre se quedan con vosotros.
+Bitte wähle mindestens ein Kind.	Elige al menos un niño.
+Betreuung {0}	Cuidado {0}
+Die Kinder sind gerade dort. Nimm sie besser erst zurück, sonst gehen Einträge verloren, die noch nicht abgeglichen sind.	Los niños están allí ahora mismo. Es mejor recogerlos primero; si no, se pierden las entradas que aún no se han sincronizado.
+Danach braucht {0} eine neue Einladung, um eure Kinder wieder zu übernehmen.	Después, {0} necesitará una invitación nueva para volver a cuidar a vuestros hijos.
+Unsere Familie	Nuestra familia
+Familie {0}	Familia {0}
+Familie von {0}	Familia de {0}
+In Betreuung	Al cuidado
+Dafür müssen beide Handys in derselben Familie sein. Die Stunden daneben gehen auch ohne.	Para esto, los dos móviles tienen que estar en la misma familia. Las horas de al lado funcionan también sin ello.
+Dieses Handy hat in der Familie die Rolle „Kind“. Diese Ansicht gibt es nur in der vollständigen Fassung. Eltern können die Rolle auf ihrem Handy ändern.	Este móvil tiene el rol «Niño» en la familia. Esta vista solo existe en la versión completa. Los padres pueden cambiar el rol en su móvil.
+Die Angaben stehen in deiner Sicherung und bei allen, mit denen du dieses Kind teilst.	Los datos están en tu copia de seguridad y en los móviles de todos con quienes compartes este niño.
+Das können in eurer Familie nur Eltern ändern.	En vuestra familia, esto solo lo pueden cambiar los padres.
+Kein Wettbewerb, nur eine Erinnerung, dass alle mal dran sind. Seid ihr in derselben Familie, seht ihr beide dieselbe Liste.	No es una competición, solo un recordatorio de que a todos les toca alguna vez. Si estáis en la misma familia, ambos veis la misma lista.
+Kinder an Babysitter oder Tagesmutter übergeben und zurücknehmen	Entregar niños a una canguro o madre de día y recogerlos
+{0} Familien mit Kindern, Personen und Einladungen	{0} familias con niños, personas e invitaciones
+Kinder, Personen und Einladungen	Niños, personas e invitaciones
+Wer darf was sehen und ändern?	¿Quién puede ver y cambiar qué?
+In eine Familie oder als Betreuung	A una familia o para cuidar niños
+Ausgeschaltet	Desactivado
+Pinnwand, Abstimmungen, Einkaufslisten und Übergaben	Tablón, votaciones, listas de la compra y entregas
+Worüber möchtest du benachrichtigt werden?	¿Sobre qué quieres recibir avisos?
+Familie, Betreuung und Kinder	Familia, cuidado y niños
+Pinnwand, Abstimmungen, Aufgaben und Einkauf	Tablón, votaciones, tareas y compra
+Kita, Schule und Elternabende	Guardería, colegio y reuniones de padres
+Termine, Vorsorge und Entwicklung	Citas, revisiones y desarrollo
+Vorrat, Übergabe und Nachtdienst	Provisiones, relevo y turno de noche
+Album, Hobbys, Wörter und To-do-Liste	Álbum, aficiones, palabras y lista de tareas
+Auch die anderen Handys in eurer Familie haben noch keine Sicherung.	Los otros móviles de vuestra familia tampoco tienen todavía una copia de seguridad.
+Höchstens zwei am Tag, auf der Seite Heute. Die Antworten machen eure eigenen Vorhersagen genauer und werden nicht verschickt, nur in eurer Familie abgeglichen.	Como máximo dos al día, en la página Hoy. Las respuestas hacen más precisas vuestras propias previsiones y no se envían, solo se sincronizan dentro de vuestra familia.
+Ich habe eine Einladung	Tengo una invitación
+Wer nutzt die App hier?	¿Quién usa la app aquí?
+Danach richtet sich, was du als Nächstes siehst. Später geht auch alles andere.	De ello depende lo que verás a continuación. Todo lo demás también es posible más adelante.
+Eltern: Wir richten unsere Familie ein	Padres: configuramos nuestra familia
+Ich gehöre zu einer Familie, die Zwergentakt schon nutzt	Pertenezco a una familia que ya usa Zwergentakt
+Ich betreue Kinder, zum Beispiel als Babysitter oder Tagesmutter	Cuido niños, por ejemplo como canguro o madre de día
+Hast du eigene Kinder und betreust auch andere, beginne mit deiner Familie. Die Betreuung kommt danach dazu, beides bleibt getrennt.	Si tienes hijos propios y también cuidas a otros, empieza por tu familia. El cuidado se añade después y ambos quedan separados.
+Kinder betreuen	Cuidar niños
+Eltern übergeben dir ihre Kinder in der App. Du kannst mehrere Familien gleichzeitig betreuen.	Los padres te entregan a sus hijos en la app. Puedes cuidar a niños de varias familias a la vez.
+Einmal einladen lassen	Recibir una invitación
+Die Eltern öffnen Orga, Betreuung und richten dich ein. Du bekommst eine Datei und einen Code.	Los padres abren Orga, Cuidado y te dan de alta. Recibes un archivo y un código.
+Übernehmen und bestätigen	Hacerse cargo y confirmar
+Übergeben dir die Eltern ein Kind, tippst du auf „Ja, ich übernehme“. Dann siehst du Notfallkarte, Tagebuch und was die Eltern sonst freigeben.	Cuando los padres te entreguen un niño, toca «Sí, me encargo». Entonces verás la ficha de emergencia, el diario y lo que los padres compartan además.
+Am Ende tippst du auf „Zurückgeben“, und die Eltern bestätigen. Danach verschwinden die Einträge von deinem Handy.	Al final tocas «Devolver» y los padres confirman. Después, las entradas desaparecen de tu móvil.
+Ich habe noch keine Einladung	Todavía no tengo invitación
+In eurer Familie	En vuestra familia
+{0} ist auf diesem Handy mit niemandem geteilt, deshalb bleibt alles nur hier.	{0} no está compartido con nadie en este móvil, por eso todo se queda solo aquí.
+Jemanden einladen	Invitar a alguien
+Dieses Handy hat keinen Zugang mehr zu dieser Familie. Mit einer neuen Einladung geht es weiter.	Este móvil ya no tiene acceso a esta familia. Con una invitación nueva se puede continuar.
+Die gemeinsame Datei ist verschlüsselt. Bitte gib den Einladungscode ein.	El archivo compartido está cifrado. Introduce el código de invitación.
+{0} hat übernommen: {1}	{0} se ha hecho cargo: {1}
+{0} möchte zurückgeben: {1}	{0} quiere devolver: {1}
+{0} hat abgelehnt: {1}	{0} ha rechazado: {1}
+Wieder bei den Eltern: {0}	De vuelta con los padres: {0}
+Diese Seite ist in dieser Familie für dich ausgeblendet.	Esta página está oculta para ti en esta familia.
+Was du hier schreibst, sehen alle in dieser Familie.\n\nNicht erlaubt sind Beleidigungen, Drohungen, Hass, Gewalt, sexuelle Inhalte und private Angaben über andere.\n\nStört dich ein Beitrag, tippe auf die drei Punkte und dann auf „Melden“. Er ist dann ausgeblendet, bis Eltern entscheiden. Eltern können Beiträge löschen und Personen aus der Familie nehmen.\n\nDie Beiträge liegen nur auf euren Handys und in eurer gemeinsamen Datei. Der Entwickler der App kann sie nicht sehen.	Lo que escribas aquí lo ven todos en esta familia.\n\nNo se permiten insultos, amenazas, odio, violencia, contenidos sexuales ni datos privados de otras personas.\n\nSi te molesta un mensaje, toca los tres puntos y luego «Denunciar». Quedará oculto hasta que los padres decidan. Los padres pueden borrar mensajes y quitar personas de la familia.\n\nLos mensajes solo están en vuestros móviles y en vuestro archivo compartido. El desarrollador de la app no puede verlos.
+Kurze Nachrichten für alle in dieser Familie. Andere Familien sehen sie nicht.	Mensajes cortos para todos en esta familia. Las demás familias no los ven.
+Eine Liste je Geschäft, für alle in dieser Familie. Im Laden antippen, was im Wagen liegt.	Una lista por tienda, para todos en esta familia. En la tienda, toca lo que ya está en el carro.
+Jede Person hat eine Rolle. Sie bestimmt, was die Person sieht und ändern darf. Eltern sind die Verwalter.	Cada persona tiene un rol. Determina lo que la persona ve y puede cambiar. Los padres son los administradores.
+Wer hat welche Rolle?	¿Quién tiene qué rol?
+Personen verwalten	Gestionar personas
+Was die Rollen sehen und dürfen	Lo que los roles ven y pueden hacer
+Sollen Großeltern zum Beispiel die Einkaufsliste nicht sehen, tippe auf die Rolle und wähle dort „Nicht zeigen“. Für einzelne Personen legst du eine eigene Rolle an.	Si, por ejemplo, los abuelos no deben ver la lista de la compra, toca el rol y elige «Ocultar». Para personas concretas, crea un rol propio.
+Die Rollen verhindern versehentliche Änderungen in der App, sie sind keine Verschlüsselung. Wer einen Einladungscode hat, könnte die Datei auch anders öffnen. Soll jemand sicher nichts ändern können, gib die Datei in Google Drive nur zum Ansehen frei.	Los roles evitan cambios accidentales en la app, no son un cifrado. Quien tenga un código de invitación también podría abrir el archivo de otra manera. Si alguien no debe poder cambiar nada con seguridad, comparte el archivo en Google Drive solo para ver.
+Zurücksetzen	Restablecer
+Personen mit dieser Rolle können danach nur noch ansehen, bis du ihnen eine andere gibst.	Las personas con este rol solo podrán ver hasta que les des otro.
+Baut euch Knöpfe für alles, was in der App noch fehlt. Ein Tipp darauf schreibt den Eintrag ins Tagebuch. In der Familie sehen alle dieselben Kacheln.	Cread botones para todo lo que aún falta en la app. Un toque escribe la entrada en el diario. En la familia, todos ven los mismos botones.
+Der Abgleich mit der Familie steht	La sincronización con la familia se ha detenido
+Familie und Einladungen	Familia e invitaciones
+Hier legst du fest, wer zu eurer Familie gehört, auch ohne eigenes Handy. Mit einer Einladung sind andere auf ihrem Handy dabei. Jede Person bekommt dafür einen eigenen Code, den du jederzeit zurücknehmen kannst. Ihr braucht nur eine gemeinsame Datei in Google Drive, kein Konto bei der App.	Aquí decides quién forma parte de vuestra familia, incluso sin móvil propio. Con una invitación, los demás participan desde su móvil. Cada persona recibe para ello su propio código, que puedes retirar en cualquier momento. Solo necesitáis un archivo compartido en Google Drive, ninguna cuenta en la app.
+Tippe auf „Person hinzufügen“, zum Beispiel für den anderen Elternteil. Nutzt du die App allein, geh einfach weiter.	Toca «Añadir persona», por ejemplo para el otro progenitor. Si nadie más usa la app, sigue adelante.
+Eltern verwalten alles. Bei allen anderen bestimmst du je Bereich, was sie sehen und ändern dürfen. So sehen Großeltern zum Beispiel das Tagebuch, aber nicht die Einkaufsliste.	Los padres gestionan todo. Para los demás, decides por área qué pueden ver y cambiar. Los abuelos, por ejemplo, ven el diario, pero no la lista de la compra.
+Tippe unten auf „Großeltern und Betreuung“ und sieh dir an, was sie dürfen.	Toca abajo «Abuelos y cuidadores» y mira qué pueden hacer.
+Pinnwand, Einkauf und Abstimmungen	Tablón, compra y votaciones
+Was die ganze Familie angeht, steht an einem Ort und nicht bei einem einzelnen Kind. Lebt ein Kind in zwei Familien, bleiben beide getrennt. Welche Neuigkeiten dein Handy meldet, stellst du unter Mehr, Benachrichtigungen ein.	Lo que afecta a toda la familia está en un solo lugar y no en un niño concreto. Si un niño vive en dos familias, ambas quedan separadas. En Más, Notificaciones eliges qué novedades avisa tu móvil.
+Pinne eine kurze Nachricht an. Einkaufslisten, Aufgaben und Abstimmungen findest du im Reiter Orga.	Cuelga un mensaje corto. Las listas de la compra, las tareas y las votaciones están en la pestaña Orga.
+Babysitter und Betreuung	Canguro y cuidado
+Übergib Kinder für ein paar Stunden an Babysitter, Tagesmutter oder Großeltern. Du bestimmst, was sie sehen. Sie bestätigen die Übernahme, du bestätigst die Rückgabe. Betreust du selbst Kinder, nimmst du hier die Einladung der Eltern an.	Entrega los niños por unas horas a una canguro, una madre de día o los abuelos. Tú decides qué ven. Ellos confirman que se hacen cargo y tú confirmas la devolución. Si tú cuidas niños, acepta aquí la invitación de los padres.
+Tippe auf „Betreuung einrichten“. Braucht ihr das gerade nicht, geh einfach weiter.	Toca «Configurar cuidado». Si ahora no lo necesitáis, sigue adelante.
+Nicht nötig. Sicherungen öffnen die Codes eurer Familie.	No hace falta. Los códigos de vuestra familia abren las copias de seguridad.
+Diese Sicherung öffnet ein Code aus eurer Familie. Er steht auf dem Handy eines anderen Elternteils unter Mehr, Familie bei deinem Namen.	Un código de vuestra familia abre esta copia de seguridad. Está en el móvil de otro progenitor, en Más, Familia, junto a tu nombre.
+Gib den Code nur dieser Person und nicht zusammen mit der Datei weiter.	Da el código solo a esta persona y no junto con el archivo.
+Den Einladungscode zeigt das andere Handy unter Mehr, Familie bei deinem Namen.	El otro móvil muestra el código de invitación en Más, Familia, junto a tu nombre.
+Schlaf, Essen und Tagebuch	Sueño, comidas y diario
+Kita, Schule und Hausaufgaben	Guardería, colegio y deberes
+Termine, Krankheit und Medikamente	Citas, enfermedades y medicamentos
+Neue Nachrichten an der Pinnwand	Nuevos mensajes en el tablón
+Neue Abstimmungen	Nuevas votaciones
+Neues auf Einkaufslisten	Novedades en las listas de la compra
+Übergaben an Betreuer	Entregas a cuidadores
+Neu an der Pinnwand	Nuevo en el tablón
+Neu auf der Einkaufsliste	Nuevo en la lista de la compra
+Alle Kategorien auf einmal	Todas las categorías a la vez
+Eltern verwalten alles. Bei allen anderen stellst du jede Kategorie einzeln ein: nicht zeigen, ansehen oder ändern. Großeltern sehen am Anfang alles und ändern nur den Schlaf.	Los padres lo gestionan todo. Para los demás ajustas cada categoría por separado: ocultar, ver o cambiar. Al principio, los abuelos lo ven todo y solo cambian el sueño.
+Freizeit	Tiempo libre
+Sehen alles und ändern nur den Schlaf	Lo ven todo y solo cambian el sueño
+Tippe auf eine Kategorie, um sie einzeln einzustellen.	Toca una categoría para ajustarla por separado.
+Wachstum	Crecimiento
+alle Kategorien	todas las categorías
+{0} Kategorien	{0} categorías

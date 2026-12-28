@@ -2,6 +2,19 @@
 
 Alle Versionen von Zwergentakt, die neueste zuerst. Ab 2.0 installiert sich jede Version als Update über die alte, die Einträge bleiben erhalten.
 
+## 5.0 (28.12.2026)
+
+- **Familie als eigener Bereich**: Unter „Mehr“, „Familie“ legst du fest, wer dazugehört: Kinder, Eltern, Großeltern und andere, auch ohne eigenes Handy. Pinnwand, Aufgabenverteilung, Einkaufslisten, Abstimmungen und Rollen gehören jetzt zur Familie und nicht mehr zu einem einzelnen Kind.
+- **Patchwork-Familien**: Lebt ein Kind in zwei Familien, sehen beide seine Einträge, aber nicht die Pinnwand und Listen der anderen.
+- **Eigener Einladungscode je Person**: Jeder Code gilt für eine Person, eine Rolle und ein Handy und verfällt nach dem Annehmen. Du kannst ihn jederzeit zurücknehmen, danach gleicht dieses Handy nicht mehr ab.
+- **Rollen genauer einstellen**: Jede Kategorie hat jetzt ihre eigene Einstellung, zum Beispiel Windeln, Impfkalender, Hausaufgaben oder Abstimmungen, und nichts ist mehr zusammengefasst. Das gilt für „Großeltern und Betreuung“, „Kind“, „Nur ansehen“ und eigene Rollen. Mehrere Kategorien lassen sich auch auf einmal umstellen. Bisherige eigene Rollen behalten ihre Einstellungen.
+- **Großeltern und Betreuung** sehen ohne Anpassung alles und ändern nur den Schlaf. Bisher durften sie auch andere Einträge ändern. Sollen sie mehr dürfen, stellst du das unter „Rollen“ ein.
+- **Babysitter und Betreuung**: Unter „Orga“, „Betreuung“, übergibst du ein oder mehrere Kinder an Babysitter, Tagesmutter oder Großeltern. Sie bestätigen die Übernahme, du bestätigst die Rückgabe und kannst die Kinder jederzeit zurücknehmen. Sichtbar ist nur, was du auswählst, zum Beispiel Notfallkarte, Tagebuch der letzten sieben Tage oder Hausaufgaben. Nach der Rückgabe verschwinden die Einträge vom anderen Handy. Wer betreut, kann das neben der eigenen Familie und für mehrere Familien tun.
+- **Benachrichtigungen aus der Familie**: bei neuen Nachrichten an der Pinnwand, Abstimmungen, Einkaufslisten und Übergaben. Jede Person stellt das für ihr Handy selbst ein. Ist die App zu, können sie eine Viertelstunde oder länger dauern, weil Android den Abgleich nur in Abständen erlaubt.
+- **Elternsperre** auch für Familie, Betreuung und die neueren Bereiche. Eine schon eingerichtete Sperre erweitert sich nicht von selbst, die neuen Bereiche hakst du dort einmal an.
+- **Guide und Einrichtung überarbeitet**: Am Anfang wählst du, ob ihr eure Familie einrichtet, zu einer Familie dazukommt oder Kinder betreust. Neue Themen zu Familie, Rollen, Pinnwand und Betreuung.
+- Bisherige gemeinsame Profile werden von selbst zu Familien, alle Einträge bleiben erhalten. **Alle Handys einer Familie brauchen dafür Version 5.0**, ältere warten mit dem Abgleich bis zur Aktualisierung.
+
 ## 4.1 (28.12.2026)
 
 - **Zwergentakt am Computer** (Testversion): dieselbe App im Browser und als Windows-Programm. Ein gemeinsames Profil funktioniert auch zwischen Handy und Computer, im Browser mit Chrome oder Edge.

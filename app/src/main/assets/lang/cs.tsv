@@ -2791,7 +2791,7 @@ Idee senden	Poslat nápad
 Nächste Idee ab {0}	Další nápad od {0}
 Meine Idee	Můj nápad
 Was fehlt dir in der App, was könnte einfacher sein? Dein Mailprogramm öffnet sich, du schreibst deine Idee und schickst sie selbst ab. Der Empfänger sieht dabei deine Mailadresse. Danach geht es in 14 Tagen wieder.	Co ti v aplikaci chybí, co by mohlo být jednodušší? Otevře se tvůj e-mailový program, napíšeš svůj nápad a sám nebo sama ho odešleš. Příjemce přitom uvidí tvou e-mailovou adresu. Další nápad můžeš poslat za 14 dní.
-Zwergentakt braucht wieder Zugriff auf deine Dateien, für Sicherung und gemeinsames Profil.	Zwergentakt znovu potřebuje přístup k tvým souborům, pro zálohu a společný profil.
+Zwergentakt braucht wieder Zugriff auf deine Dateien, für Sicherung und Familie.	Zwergentakt znovu potřebuje přístup k tvým souborům, pro zálohu a rodinu.
 Zugriff erlauben	Povolit přístup
 Dieser Browser kann keine Ordner merken. Nimm am Computer Chrome oder Edge.	Tento prohlížeč si neumí zapamatovat složky. Na počítači použij Chrome nebo Edge.
 Dieser Browser kann keine gemeinsame Datei nutzen. Nimm am Computer Chrome oder Edge.	Tento prohlížeč neumí používat společný soubor. Na počítači použij Chrome nebo Edge.
@@ -2812,3 +2812,214 @@ Darf mich abholen	Smí mě vyzvednout
 Version {0}. Alle Daten bleiben auf diesem Handy, außer du teilst oder exportierst sie selbst. Der Quellcode ist für alle einsehbar, Änderungen sind nicht erlaubt. Welche freien Bausteine darin stecken, steht unter „Lizenzen“. Die App ist kein Medizinprodukt und ersetzt keine ärztliche Beratung.	Verze {0}. Všechna data zůstávají v tomto telefonu, pokud je nesdílíš nebo neexportuješ. Zdrojový kód si může prohlédnout každý, změny nejsou dovoleny. Jaké svobodné součásti obsahuje, najdeš v části „Licence“. Aplikace není zdravotnický prostředek a nenahrazuje radu lékaře. Překlad je strojový, dej nám vědět o chybách.
 Quellcode für alle einsehbar	Zdrojový kód k nahlédnutí pro všechny
 Der Quellcode steht auf GitHub. Die App darfst du kostenlos nutzen und unverändert weitergeben.	Zdrojový kód je na GitHubu. Aplikaci smíš zdarma používat a předávat dál beze změn.
+Teilt die Nächte auf, damit alle einmal durchschlafen. Der Plan erscheint auf „Heute“, im Nachtmodus und auf den Handys eurer Familie.	Rozdělí noci tak, aby se každý občas vyspal. Plán se ukáže na stránce „Dnes“, v nočním režimu a na telefonech vaší rodiny.
+Alle Familien	Všechny rodiny
+Jede Familie hat eigene Personen, eine eigene Pinnwand und eigene Listen. Ein Kind kann in mehreren Familien sein, zum Beispiel bei Mama und bei Papa.	Každá rodina má vlastní osoby, vlastní nástěnku a vlastní seznamy. Dítě může být ve více rodinách, například u mámy a u táty.
+Weitere Familie anlegen	Vytvořit další rodinu
+Weitere Familie	Další rodina
+Eine weitere Familie brauchst du nur, wenn verschiedene Menschen Verschiedenes sehen sollen, etwa in Patchwork-Familien oder als Tagesmutter.	Další rodinu potřebuješ jen tehdy, když mají různí lidé vidět různé věci, třeba v patchworkových rodinách nebo při hlídání cizích dětí.
+noch keine	zatím žádné
+Personen	Osoby
+Du	Ty
+Person ohne Namen	Osoba beze jména
+Hier legst du fest, wer zur Familie gehört. Pinnwand, Aufgaben, Einkauf und Abstimmungen sieht nur diese Familie.	Tady určíš, kdo patří do rodiny. Nástěnku, úkoly, nákupy a hlasování vidí jen tato rodina.
+Name der Familie	Název rodiny
+Zum Beispiel: Familie Sommer	Například: Rodina Novákových
+Auch in: {0}	Také v: {0}
+In dieser Familie ist noch kein Kind.	V této rodině zatím není žádné dítě.
+Kind hinzufügen	Přidat dítě
+Dabei mit eigenem Handy	Zapojená osoba s vlastním telefonem
+Eingeladen, noch nicht dabei	Pozvánka odeslaná, zatím nepřijatá
+Ohne eigenes Handy	Bez vlastního telefonu
+Hat noch eine ältere Version. Ab 5.0 gleicht das Handy wieder ab und bekommt einen eigenen Code.	Má ještě starší verzi. Od verze 5.0 se telefon znovu synchronizuje a dostane vlastní kód.
+Person hinzufügen	Přidat osobu
+Eine Person braucht kein Handy, um Aufgaben zu bekommen oder abzustimmen. Mit einer Einladung ist sie auf dem eigenen Handy dabei.	Osoba nepotřebuje telefon, aby dostávala úkoly nebo hlasovala. S pozvánkou se zapojí na vlastním telefonu.
+Rollen und Berechtigungen	Role a oprávnění
+Noch liegt alles nur auf diesem Handy. Bei der ersten Einladung legst du eine Datei in Google Drive an, danach gleichen sich eure Handys von selbst ab.	Zatím je všechno jen v tomto telefonu. Při první pozvánce vytvoříš soubor na Google Disku, pak se vaše telefony synchronizují samy.
+Familie von diesem Handy entfernen	Odebrat rodinu z tohoto telefonu
+Abgleich	Synchronizace
+Nicht mehr gemeinsam nutzen	Přestat sdílet
+Nicht mehr gemeinsam nutzen?	Přestat sdílet?
+Alle Einträge bleiben auf diesem Handy, gleichen sich aber nicht mehr ab. Die anderen machen ohne dich weiter.	Všechny záznamy zůstanou v tomto telefonu, ale už se nesynchronizují. Ostatní pokračují bez tebe.
+Pinnwand, Aufgaben, Listen und Personen dieser Familie werden auf diesem Handy gelöscht. Die Kinder und ihre Einträge bleiben. Auf anderen Handys ändert sich nichts.	Nástěnka, úkoly, seznamy a osoby této rodiny se z tohoto telefonu smažou. Děti a jejich záznamy zůstanou. Na ostatních telefonech se nic nezmění.
+Anzeigen	Zobrazit
+Name, Geburtstag und Schlaf	Jméno, narozeniny a spánek
+Aus dieser Familie nehmen	Odebrat z této rodiny
+Von diesem Handy entfernen	Odebrat z tohoto telefonu
+Neues Kind	Nové dítě
+{0} teilen?	Sdílet: {0}?
+Danach sehen alle in dieser Familie die Einträge von {0}: {1}	Potom všichni v této rodině uvidí záznamy dítěte {0}: {1}
+Zu welcher Familie gehört das Kind?	Do které rodiny dítě patří?
+Name, zum Beispiel Oma Inge	Jméno, například babička Inge
+Rolle	Role
+Bitte gib der Person einen Namen.	Zadej prosím jméno osoby.
+Einladung zeigen	Zobrazit pozvánku
+Auf ein neues Handy einladen	Pozvat na nový telefon
+Aufs eigene Handy einladen	Pozvat na vlastní telefon
+Einladung zurücknehmen	Zrušit pozvánku
+Der Code gilt nicht mehr.	Kód už neplatí.
+Code für die Sicherungen dieser Person	Kód k zálohám této osoby
+Ohne eigenes Passwort öffnet dieser Code die Sicherungen vom Handy dieser Person, falls es verloren geht:\n\n{0}\n\nEinladen kann man damit niemanden.	Bez vlastního hesla otevře tento kód zálohy z telefonu této osoby, pokud se ztratí:\n\n{0}\n\nPozvat s ním nikoho nejde.
+Neue Person	Nová osoba
+Das Handy dieser Person gleicht danach nicht mehr ab. Was schon darauf ist, bleibt dort. Nimm der Person in Google Drive auch den Zugriff auf „{0}“.	Telefon této osoby se už nebude synchronizovat. Co v něm už je, tam zůstane. Odeber osobě i přístup k souboru „{0}“ na Google Disku.
+Aufgaben und Stimmen dieser Person bleiben erhalten.	Úkoly a hlasy této osoby zůstanou zachované.
+Einmal vorbereiten	Připravit jen jednou
+Dieser Code gilt nur für {0} und für ein Handy. Nach dem Annehmen verfällt er. Danach tippst du auf „Jetzt übergeben“.	Tento kód platí jen pro: {0} a pro jeden telefon. Po přijetí přestane platit. Potom klepni na „Předat teď“.
+Dieser Code gilt nur für {0}, für ein Handy und mit der Rolle „{1}“. Nach dem Annehmen verfällt er.	Tento kód platí jen pro: {0}, pro jeden telefon a s rolí „{1}“. Po přijetí přestane platit.
+1. Öffne Google Drive und suche „{0}“.\n2. Tippe auf Teilen, gib die Adresse der Person ein und wähle „Mitbearbeiter“.\n3. Auf dem anderen Handy Zwergentakt installieren und „Ich betreue Kinder“ wählen, sonst Orga, Betreuung, Einladung annehmen. Die Datei liegt in Drive unter „Für mich freigegeben“.\n4. Dort den Code scannen oder eintippen.\n\nTeile die Datei nur mit einzelnen Personen und nicht über einen offenen Link.	1. Otevři Google Disk a vyhledej „{0}“.\n2. Klepni na Sdílet, zadej adresu osoby a vyber „Editor“.\n3. Na druhém telefonu nainstaluj Zwergentakt a vyber „Hlídám děti“, jinak Orga, Hlídání, Přijmout pozvánku. Na Disku je soubor v části „Sdíleno se mnou“.\n4. Tam kód naskenuj nebo napiš.\n\nSdílej soubor jen s konkrétními osobami, ne přes otevřený odkaz.
+1. Öffne Google Drive und suche „{0}“.\n2. Tippe auf Teilen, gib die Adresse der Person ein und wähle „Mitbearbeiter“.\n3. Auf dem anderen Handy Zwergentakt installieren, dann Mehr, Familie, Einladung annehmen. Die Datei liegt in Drive unter „Für mich freigegeben“.\n4. Dort den Code scannen oder eintippen.\n\nTeile die Datei nur mit einzelnen Personen und nicht über einen offenen Link.	1. Otevři Google Disk a vyhledej „{0}“.\n2. Klepni na Sdílet, zadej adresu osoby a vyber „Editor“.\n3. Na druhém telefonu nainstaluj Zwergentakt, pak Více, Rodina, Přijmout pozvánku. Na Disku je soubor v části „Sdíleno se mnou“.\n4. Tam kód naskenuj nebo napiš.\n\nSdílej soubor jen s konkrétními osobami, ne přes otevřený odkaz.
+Ein Handy in eurer Familie hat noch eine ältere Version. Es gleicht erst wieder ab, wenn dort mindestens Version 5.0 läuft.	Jeden telefon ve vaší rodině má ještě starší verzi. Znovu se začne synchronizovat až od verze 5.0.
+Die Familie wird geladen.	Rodina se načítá.
+Die gewählte Datei gehört zu keiner Familie.	Vybraný soubor nepatří k žádné rodině.
+Dieser Einladungscode gilt nicht mehr. Bitte lass dir eine neue Einladung geben.	Tento kód pozvánky už neplatí. Požádej o novou pozvánku.
+Diese Betreuung ist hier schon eingerichtet.	Toto hlídání je tu už nastavené.
+Diese Familie ist hier schon eingerichtet.	Tato rodina je tu už nastavená.
+Betreuung	Hlídání
+Übergib Kinder an Babysitter, Tagesmutter oder Großeltern, für ein paar Stunden oder jeden Tag. Ihr bestätigt beide, und du kannst sie jederzeit zurücknehmen.	Předej děti chůvě, pečující osobě nebo prarodičům, na pár hodin nebo každý den. Potvrzujete obě strany a kdykoli si je můžeš vzít zpět.
+Kinder, die du betreust	Děti, které hlídáš
+Wer deine Kinder betreut	Kdo hlídá tvoje děti
+Betreuung einrichten	Nastavit hlídání
+Ich betreue Kinder: Einladung annehmen	Hlídám děti: přijmout pozvánku
+Benachrichtigungen	Oznámení
+Die Betreuung sieht nur, was du auswählst. Nach der Rückgabe verschwinden die Kinder von ihrem Handy.	Hlídající osoba vidí jen to, co vybereš. Po vrácení děti z jejího telefonu zmizí.
+Sieht: {0}	Vidí: {0}
+Eingerichtet von {0}. Was du hier änderst, geht über das Handy, auf dem die Betreuung eingerichtet ist.	Hlídání má nastavené: {0}. Změny odsud jdou přes telefon, na kterém bylo hlídání nastaveno.
+dem anderen Elternteil	druhý rodič
+Jetzt übergeben	Předat teď
+Übergabe abbrechen	Zrušit předání
+Bestätigen: wieder bei uns	Potvrdit: zase u nás
+Zurücknehmen	Vzít zpět
+Wird gerade geladen.	Právě se načítá.
+Eltern: {0}	Rodiče: {0}
+Du siehst: {0}	Vidíš: {0}
+Ja, ich übernehme	Ano, přebírám
+Ablehnen	Odmítnout
+Die Angaben kommen gleich an.	Údaje za chvíli dorazí.
+{0} öffnen	Otevřít: {0}
+Zurückgeben	Vrátit
+Doch noch behalten	Přece jen ještě nechat
+Diese Betreuung beenden	Ukončit toto hlídání
+Diese Betreuung beenden?	Ukončit toto hlídání?
+Danach können dir die Eltern die Kinder nur mit einer neuen Einladung übergeben.	Potom ti rodiče mohou děti předat jen s novou pozvánkou.
+Angeboten seit {0}, wartet auf die Bestätigung	Nabídnuto od {0}, čeká na potvrzení
+Möchtest du übernehmen?	Chceš děti převzít?
+Dort seit {0}	Tam od {0}
+Bei dir seit {0}	U tebe od {0}
+Soll zurück, seit {0}	Má se vrátit, od {0}
+Zurückgegeben, wartet auf die Bestätigung der Eltern	Vráceno, čeká na potvrzení rodičů
+Gerade bei euch	Právě u vás
+Gerade bei den Eltern	Právě u rodičů
+Notfallkarte und Nummern	Karta pro nouzi a čísla
+Du sollst übernehmen: {0}. Bitte bestätigen.	Máš převzít: {0}. Potvrď to prosím.
+Tagesplan	Denní plán
+Sobald dir ein Kind übergeben ist, erscheint es hier mit Notfallkarte und Tagesplan.	Jakmile ti někdo předá dítě, objeví se tady s kartou pro nouzi a denním plánem.
+Eigenes Kind eintragen	Přidat vlastní dítě
+Angeboten. {0} bekommt eine Nachricht und bestätigt in der App.	Nabídnuto. {0} dostane zprávu a potvrdí to v aplikaci.
+Wieder bei euch. Auf dem anderen Handy verschwinden die Einträge beim nächsten Abgleich.	Zase u vás. Na druhém telefonu záznamy zmizí při příští synchronizaci.
+Übernommen. Die Eltern sehen es beim nächsten Abgleich.	Převzato. Rodiče to uvidí při příští synchronizaci.
+Zurückgegeben. Die Eltern bestätigen noch.	Vráceno. Rodiče to ještě potvrdí.
+Abgelehnt. Die Eltern sehen es beim nächsten Abgleich.	Odmítnuto. Rodiče to uvidí při příští synchronizaci.
+Wer betreut?	Kdo hlídá?
+Name, zum Beispiel Tanja	Jméno, například Tanja
+Welche Kinder?	Které děti?
+Was soll die Betreuung sehen?	Co má hlídající osoba vidět?
+Vom Tagebuch sind es nur die letzten sieben Tage. Familienpinnwand, Einkauf, Taschengeld und Album bleiben immer bei euch.	Z deníku je to jen posledních sedm dní. Rodinná nástěnka, nákupy, kapesné a album zůstávají vždy u vás.
+Bitte wähle mindestens ein Kind.	Vyber prosím aspoň jedno dítě.
+Betreuung {0}	Hlídání {0}
+Die Kinder sind gerade dort. Nimm sie besser erst zurück, sonst gehen Einträge verloren, die noch nicht abgeglichen sind.	Děti jsou právě tam. Raději si je nejdřív vezmi zpět, jinak se ztratí záznamy, které ještě nejsou synchronizované.
+Danach braucht {0} eine neue Einladung, um eure Kinder wieder zu übernehmen.	Potom bude {0} k převzetí vašich dětí potřebovat novou pozvánku.
+Unsere Familie	Naše rodina
+Familie {0}	Rodina {0}
+Familie von {0}	Rodina: {0}
+In Betreuung	Na hlídání
+Dafür müssen beide Handys in derselben Familie sein. Die Stunden daneben gehen auch ohne.	K tomu musí být oba telefony ve stejné rodině. Hodiny vedle fungují i bez toho.
+Dieses Handy hat in der Familie die Rolle „Kind“. Diese Ansicht gibt es nur in der vollständigen Fassung. Eltern können die Rolle auf ihrem Handy ändern.	Tento telefon má v rodině roli „Dítě“. Toto zobrazení je jen v plné verzi. Rodiče mohou roli změnit na svém telefonu.
+Die Angaben stehen in deiner Sicherung und bei allen, mit denen du dieses Kind teilst.	Údaje jsou ve tvé záloze a u všech, se kterými toto dítě sdílíš.
+Das können in eurer Familie nur Eltern ändern.	Ve vaší rodině to mohou měnit jen rodiče.
+Kein Wettbewerb, nur eine Erinnerung, dass alle mal dran sind. Seid ihr in derselben Familie, seht ihr beide dieselbe Liste.	Žádná soutěž, jen připomínka, že na každého jednou přijde řada. Když jste ve stejné rodině, vidíte oba stejný seznam.
+Kinder an Babysitter oder Tagesmutter übergeben und zurücknehmen	Předat děti chůvě nebo pečující osobě a vzít je zpět
+{0} Familien mit Kindern, Personen und Einladungen	Rodiny s dětmi, osobami a pozvánkami: {0}
+Kinder, Personen und Einladungen	Děti, osoby a pozvánky
+Wer darf was sehen und ändern?	Kdo smí co vidět a měnit?
+In eine Familie oder als Betreuung	Do rodiny nebo k hlídání
+Ausgeschaltet	Vypnuto
+Pinnwand, Abstimmungen, Einkaufslisten und Übergaben	Nástěnka, hlasování, nákupní seznamy a předání
+Worüber möchtest du benachrichtigt werden?	O čem chceš dostávat oznámení?
+Familie, Betreuung und Kinder	Rodina, hlídání a děti
+Pinnwand, Abstimmungen, Aufgaben und Einkauf	Nástěnka, hlasování, úkoly a nákupy
+Kita, Schule und Elternabende	Školka, škola a rodičovské schůzky
+Termine, Vorsorge und Entwicklung	Termíny, prohlídky a vývoj
+Vorrat, Übergabe und Nachtdienst	Zásoby, předání a noční služba
+Album, Hobbys, Wörter und To-do-Liste	Album, koníčky, slova a seznam úkolů
+Auch die anderen Handys in eurer Familie haben noch keine Sicherung.	Ani ostatní telefony ve vaší rodině ještě nemají zálohu.
+Höchstens zwei am Tag, auf der Seite Heute. Die Antworten machen eure eigenen Vorhersagen genauer und werden nicht verschickt, nur in eurer Familie abgeglichen.	Nejvýš dvě denně, na stránce Dnes. Odpovědi zpřesňují vaše vlastní předpovědi a nikam se neposílají, jen se synchronizují ve vaší rodině.
+Ich habe eine Einladung	Mám pozvánku
+Wer nutzt die App hier?	Kdo tu aplikaci používá?
+Danach richtet sich, was du als Nächstes siehst. Später geht auch alles andere.	Podle toho uvidíš další kroky. Všechno ostatní půjde i později.
+Eltern: Wir richten unsere Familie ein	Rodiče: nastavujeme svou rodinu
+Ich gehöre zu einer Familie, die Zwergentakt schon nutzt	Patřím do rodiny, která už Zwergentakt používá
+Ich betreue Kinder, zum Beispiel als Babysitter oder Tagesmutter	Hlídám děti, například jako chůva
+Hast du eigene Kinder und betreust auch andere, beginne mit deiner Familie. Die Betreuung kommt danach dazu, beides bleibt getrennt.	Pokud máš vlastní děti a hlídáš i jiné, začni svou rodinou. Hlídání se přidá potom, obojí zůstane oddělené.
+Kinder betreuen	Hlídání dětí
+Eltern übergeben dir ihre Kinder in der App. Du kannst mehrere Familien gleichzeitig betreuen.	Rodiče ti předají děti v aplikaci. Můžeš hlídat pro více rodin zároveň.
+Einmal einladen lassen	Jedna pozvánka stačí
+Die Eltern öffnen Orga, Betreuung und richten dich ein. Du bekommst eine Datei und einen Code.	Rodiče otevřou Orga, Hlídání a přidají tě. Dostaneš soubor a kód.
+Übernehmen und bestätigen	Převzít a potvrdit
+Übergeben dir die Eltern ein Kind, tippst du auf „Ja, ich übernehme“. Dann siehst du Notfallkarte, Tagebuch und was die Eltern sonst freigeben.	Když ti rodiče předají dítě, klepni na „Ano, přebírám“. Potom uvidíš kartu pro nouzi, deník a co dalšího rodiče zpřístupní.
+Am Ende tippst du auf „Zurückgeben“, und die Eltern bestätigen. Danach verschwinden die Einträge von deinem Handy.	Nakonec klepneš na „Vrátit“ a rodiče to potvrdí. Potom záznamy z tvého telefonu zmizí.
+Ich habe noch keine Einladung	Ještě nemám pozvánku
+In eurer Familie	Ve vaší rodině
+{0} ist auf diesem Handy mit niemandem geteilt, deshalb bleibt alles nur hier.	{0}: v tomto telefonu to s nikým nesdílíš, proto všechno zůstává jen tady.
+Jemanden einladen	Někoho pozvat
+Dieses Handy hat keinen Zugang mehr zu dieser Familie. Mit einer neuen Einladung geht es weiter.	Tento telefon už nemá přístup k této rodině. S novou pozvánkou můžeš pokračovat.
+Die gemeinsame Datei ist verschlüsselt. Bitte gib den Einladungscode ein.	Společný soubor je zašifrovaný. Zadej prosím kód pozvánky.
+{0} hat übernommen: {1}	{0} přebírá: {1}
+{0} möchte zurückgeben: {1}	{0} chce vrátit: {1}
+{0} hat abgelehnt: {1}	{0} odmítá: {1}
+Wieder bei den Eltern: {0}	Zase u rodičů: {0}
+Diese Seite ist in dieser Familie für dich ausgeblendet.	Tato stránka je pro tebe v této rodině skrytá.
+Was du hier schreibst, sehen alle in dieser Familie.\n\nNicht erlaubt sind Beleidigungen, Drohungen, Hass, Gewalt, sexuelle Inhalte und private Angaben über andere.\n\nStört dich ein Beitrag, tippe auf die drei Punkte und dann auf „Melden“. Er ist dann ausgeblendet, bis Eltern entscheiden. Eltern können Beiträge löschen und Personen aus der Familie nehmen.\n\nDie Beiträge liegen nur auf euren Handys und in eurer gemeinsamen Datei. Der Entwickler der App kann sie nicht sehen.	Co sem napíšeš, vidí všichni v této rodině.\n\nZakázané jsou urážky, výhrůžky, nenávist, násilí, sexuální obsah a soukromé údaje o druhých.\n\nPokud ti nějaký příspěvek vadí, klepni na tři tečky a pak na „Nahlásit“. Bude skrytý, dokud rodiče nerozhodnou. Rodiče mohou mazat příspěvky a odebírat osoby z rodiny.\n\nPříspěvky jsou jen ve vašich telefonech a ve vašem společném souboru. Vývojář aplikace je nevidí.
+Kurze Nachrichten für alle in dieser Familie. Andere Familien sehen sie nicht.	Krátké zprávy pro všechny v této rodině. Ostatní rodiny je nevidí.
+Eine Liste je Geschäft, für alle in dieser Familie. Im Laden antippen, was im Wagen liegt.	Jeden seznam na obchod, pro všechny v této rodině. V obchodě klepni na to, co už je v košíku.
+Jede Person hat eine Rolle. Sie bestimmt, was die Person sieht und ändern darf. Eltern sind die Verwalter.	Každá osoba má roli. Ta určuje, co osoba vidí a smí měnit. Správci jsou rodiče.
+Wer hat welche Rolle?	Kdo má jakou roli?
+Personen verwalten	Spravovat osoby
+Was die Rollen sehen und dürfen	Co role vidí a smějí
+Sollen Großeltern zum Beispiel die Einkaufsliste nicht sehen, tippe auf die Rolle und wähle dort „Nicht zeigen“. Für einzelne Personen legst du eine eigene Rolle an.	Pokud například prarodiče nemají vidět nákupní seznam, klepni na roli a vyber „Nezobrazovat“. Pro jednotlivé osoby vytvoř vlastní roli.
+Die Rollen verhindern versehentliche Änderungen in der App, sie sind keine Verschlüsselung. Wer einen Einladungscode hat, könnte die Datei auch anders öffnen. Soll jemand sicher nichts ändern können, gib die Datei in Google Drive nur zum Ansehen frei.	Role brání nechtěným změnám v aplikaci, nejsou to šifry. Kdo má kód pozvánky, mohl by soubor otevřít i jinak. Pokud někdo opravdu nemá nic měnit, sdílej soubor na Google Disku jen k prohlížení.
+Zurücksetzen	Obnovit výchozí
+Personen mit dieser Rolle können danach nur noch ansehen, bis du ihnen eine andere gibst.	Osoby s touto rolí budou moci jen prohlížet, dokud jim nedáš jinou.
+Baut euch Knöpfe für alles, was in der App noch fehlt. Ein Tipp darauf schreibt den Eintrag ins Tagebuch. In der Familie sehen alle dieselben Kacheln.	Vytvořte si tlačítka na všechno, co v aplikaci ještě chybí. Jedno klepnutí zapíše záznam do deníku. V rodině vidí všichni stejné dlaždice.
+Der Abgleich mit der Familie steht	Synchronizace s rodinou stojí
+Familie und Einladungen	Rodina a pozvánky
+Hier legst du fest, wer zu eurer Familie gehört, auch ohne eigenes Handy. Mit einer Einladung sind andere auf ihrem Handy dabei. Jede Person bekommt dafür einen eigenen Code, den du jederzeit zurücknehmen kannst. Ihr braucht nur eine gemeinsame Datei in Google Drive, kein Konto bei der App.	Tady určíš, kdo patří do vaší rodiny, i bez vlastního telefonu. S pozvánkou se ostatní zapojí na svém telefonu. Každá osoba k tomu dostane vlastní kód, který můžeš kdykoli zrušit. Potřebujete jen společný soubor na Google Disku, žádný účet v aplikaci.
+Tippe auf „Person hinzufügen“, zum Beispiel für den anderen Elternteil. Nutzt du die App allein, geh einfach weiter.	Klepni na „Přidat osobu“, například pro druhého rodiče. Pokud aplikaci nikdo další nepoužívá, prostě pokračuj.
+Eltern verwalten alles. Bei allen anderen bestimmst du je Bereich, was sie sehen und ändern dürfen. So sehen Großeltern zum Beispiel das Tagebuch, aber nicht die Einkaufsliste.	Rodiče spravují všechno. U ostatních určíš pro každou oblast, co smějí vidět a měnit. Prarodiče tak třeba vidí deník, ale ne nákupní seznam.
+Tippe unten auf „Großeltern und Betreuung“ und sieh dir an, was sie dürfen.	Klepni dole na „Prarodiče a hlídání“ a podívej se, co smějí.
+Pinnwand, Einkauf und Abstimmungen	Nástěnka, nákupy a hlasování
+Was die ganze Familie angeht, steht an einem Ort und nicht bei einem einzelnen Kind. Lebt ein Kind in zwei Familien, bleiben beide getrennt. Welche Neuigkeiten dein Handy meldet, stellst du unter Mehr, Benachrichtigungen ein.	Co se týká celé rodiny, je na jednom místě, a ne u jednotlivého dítěte. Když dítě žije ve dvou rodinách, zůstávají obě oddělené. Které novinky má telefon hlásit, nastavíš v části Více, Oznámení.
+Pinne eine kurze Nachricht an. Einkaufslisten, Aufgaben und Abstimmungen findest du im Reiter Orga.	Připni krátkou zprávu. Nákupní seznamy, úkoly a hlasování najdeš na kartě Orga.
+Babysitter und Betreuung	Chůva a hlídání
+Übergib Kinder für ein paar Stunden an Babysitter, Tagesmutter oder Großeltern. Du bestimmst, was sie sehen. Sie bestätigen die Übernahme, du bestätigst die Rückgabe. Betreust du selbst Kinder, nimmst du hier die Einladung der Eltern an.	Předej děti na pár hodin chůvě, pečující osobě nebo prarodičům. Ty určíš, co uvidí. Oni potvrdí převzetí, ty potvrdíš vrácení. Pokud hlídáš děti ty, přijmi tady pozvánku od rodičů.
+Tippe auf „Betreuung einrichten“. Braucht ihr das gerade nicht, geh einfach weiter.	Klepni na „Nastavit hlídání“. Pokud to teď nepotřebujete, prostě pokračuj.
+Nicht nötig. Sicherungen öffnen die Codes eurer Familie.	Není potřeba. Zálohy otevřou kódy vaší rodiny.
+Diese Sicherung öffnet ein Code aus eurer Familie. Er steht auf dem Handy eines anderen Elternteils unter Mehr, Familie bei deinem Namen.	Tuto zálohu otevře kód z vaší rodiny. Je na telefonu jiného rodiče v části Více, Rodina u tvého jména.
+Gib den Code nur dieser Person und nicht zusammen mit der Datei weiter.	Dej kód jen této osobě a ne společně se souborem.
+Den Einladungscode zeigt das andere Handy unter Mehr, Familie bei deinem Namen.	Kód pozvánky ukazuje druhý telefon v části Více, Rodina u tvého jména.
+Schlaf, Essen und Tagebuch	Spánek, jídlo a deník
+Kita, Schule und Hausaufgaben	Školka, škola a domácí úkoly
+Termine, Krankheit und Medikamente	Termíny, nemoci a léky
+Neue Nachrichten an der Pinnwand	Nové zprávy na nástěnce
+Neue Abstimmungen	Nová hlasování
+Neues auf Einkaufslisten	Novinky v nákupních seznamech
+Übergaben an Betreuer	Předání hlídajícím osobám
+Neu an der Pinnwand	Nové na nástěnce
+Neu auf der Einkaufsliste	Nové v nákupním seznamu
+Alle Kategorien auf einmal	Všechny kategorie najednou
+Eltern verwalten alles. Bei allen anderen stellst du jede Kategorie einzeln ein: nicht zeigen, ansehen oder ändern. Großeltern sehen am Anfang alles und ändern nur den Schlaf.	Rodiče spravují vše. U ostatních nastavíš každou kategorii zvlášť: nezobrazovat, zobrazit nebo změnit. Prarodiče zpočátku vidí všechno a mění jen spánek.
+Freizeit	Volný čas
+Sehen alles und ändern nur den Schlaf	Vidí všechno a mění jen spánek
+Tippe auf eine Kategorie, um sie einzeln einzustellen.	Klepni na kategorii a nastav ji zvlášť.
+Wachstum	Růst
+alle Kategorien	všechny kategorie
+{0} Kategorien	kategorie: {0}

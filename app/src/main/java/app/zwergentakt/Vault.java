@@ -142,6 +142,11 @@ final class Vault {
 
     /** app ist die Kennung der Datei, damit ältere Apps sie erkennen. */
     static String seal(String app, String text, List<Lock> locks) {
+        return seal(app, text, locks, 1);
+    }
+
+    /** kind 2: gemeinsame Datei ab Version 5.0. Ältere Apps bitten dann um ein Update, statt nach einem Code zu fragen. */
+    static String seal(String app, String text, List<Lock> locks, int kind) {
         if (locks.isEmpty()) throw new IllegalArgumentException("Kein Schloss");
         try {
             byte[] key = random(32), iv = random(12);
@@ -151,7 +156,7 @@ final class Vault {
                 l.put(new JSONObject().put("type", x.type).put("salt", text(x.salt)).put("rounds", x.rounds).put("iv", text(v))
                         .put("key", text(crypt(Cipher.ENCRYPT_MODE, x.key, v, key))));
             }
-            return new JSONObject().put("app", app).put("version", VERSION).put("vault", 1).put("locks", l).put("iv", text(iv))
+            return new JSONObject().put("app", app).put("version", VERSION).put("vault", kind).put("locks", l).put("iv", text(iv))
                     .put("data", text(crypt(Cipher.ENCRYPT_MODE, key, iv, zip(text)))).toString();
         } catch (JSONException | GeneralSecurityException | IOException e) {
             throw new IllegalStateException(e);
@@ -172,7 +177,7 @@ final class Vault {
     private static String open(String text, Collection<String> codes, Lock password, String typed) throws JSONException, Locked {
         JSONObject o = new JSONObject(text);
         if (!o.has("vault")) return text;
-        if (o.getInt("vault") > 1) throw new JSONException("Neuere Version");
+        if (o.getInt("vault") > 2) throw new JSONException("Neuere Version");
         boolean askPassword = false, askCode = false;
         try {
             JSONArray locks = o.getJSONArray("locks");

@@ -152,7 +152,8 @@ final class MorePage {
         boolean on = a.store.favorites.contains(name);
         Group g = groups.get(groups.size() - 1);
         if (g.kind == OPEN && !on && !a.inOrga(name)) {
-            (!a.tracked(name) ? skipped : a.store.hidden.contains(name) ? off : hidden).add(name);
+            // Was die Rolle dieses Handys nicht zeigt, wird auch hier nicht genannt.
+            if (a.sees(name)) (!a.tracked(name) ? skipped : a.store.hidden.contains(name) ? off : hidden).add(name);
             return;
         }
         LinearLayout row = Ui.starred(a, name, text, on, () -> {
@@ -227,6 +228,7 @@ final class MorePage {
         entry("Medienzeit", "Fernsehen, Tablet und Spiele am Tag", () -> a.open(MainActivity.MEDIA));
 
         new Group(page, "Familie und Betreuung", kind);
+        if (a.store.role == Role.PARENT || !Homes.cares(a).isEmpty()) entry("Betreuung", "Kinder an Babysitter oder Tagesmutter übergeben und zurücknehmen", () -> a.open(MainActivity.CARE));
         entry("Familienpinnwand", "Kurze Nachrichten für die ganze Familie", () -> a.open(MainActivity.BOARD));
         entry("Aufgabenverteilung", "Wer macht was, auf Wunsch immer abwechselnd", () -> a.open(MainActivity.JOBS));
         entry("Einkaufslisten", "Gemeinsam einkaufen, je Geschäft eine Liste", () -> a.open(MainActivity.SHOP));
@@ -348,9 +350,10 @@ final class MorePage {
         entry("Für Oma und Opa", "Tricks fürs Enkelkind mit einem Augenzwinkern, auch zum Verschicken", () -> a.open(MainActivity.GRAND));
 
         new Group(page, "Familie", FOLD);
-        entry("Gemeinsames Profil", Sync.state(a) + (Sync.versions(a).isEmpty() ? "" : "\n" + Sync.versions(a)), () -> a.open(MainActivity.FAMILIES));
-        entry("Rollen", "Eltern, Großeltern oder Kind: Wer darf was ändern?", () -> ParentLock.guard(a, ParentLock.FAMILY, () -> a.open(MainActivity.ROLES)));
-        entry("Kinder", "Hinzufügen, teilen, einladen oder eine Einladung annehmen", () -> a.open(MainActivity.FAMILIES));
+        entry("Familie", Homes.several(a) ? T.t("{0} Familien mit Kindern, Personen und Einladungen", Homes.ids(a).length) : T.t("Kinder, Personen und Einladungen") + ". " + Sync.state(a, a.store.id) + (Sync.versions(a, a.store.id).isEmpty() ? "" : "\n" + Sync.versions(a, a.store.id)), () -> a.open(MainActivity.FAMILIES));
+        entry("Benachrichtigungen", Notes.state(a), () -> Notes.choose(a));
+        entry("Rollen", "Wer darf was sehen und ändern?", () -> ParentLock.guard(a, ParentLock.FAMILY, () -> a.open(MainActivity.ROLES)));
+        entry("Einladung annehmen", "In eine Familie oder als Betreuung", () -> a.families.invited());
 
         new Group(page, "Nacht und Sticker", FOLD);
         entry("Nachtmodus", "Fast schwarz, mit bis zu fünf großen Feldern", () -> a.startActivity(new Intent(a, NightActivity.class)));
@@ -432,81 +435,9 @@ final class MorePage {
 
     // ---------------------------------------------------------------- Gemeinsames Profil
 
-    /** Eingerichtet: verwalten. Sonst teilen oder eine Einladung annehmen. */
+    /** Aus dem Guide: Familie, Personen und Einladungen. */
     void family() {
-        int id = a.store.id;
-        if (Sync.active(a, id)) ParentLock.guard(a, ParentLock.FAMILY, () -> manage(id));
-        else if (a.store.hasBirthDay) a.families.share(id);
-        else a.families.invited();
-    }
-
-    void manage(int id) {
-        LinearLayout box = Ui.column(a);
-        int pad = Ui.dp(a, 20);
-        box.setPadding(pad, pad / 2, pad, 0);
-        AlertDialog[] shown = new AlertDialog[1];
-        EditText me = field(T.t("Dein Name, zum Beispiel Mama"), a.store.me), label = field(T.t("Zum Beispiel: Bei Papa"), Children.group(a, id));
-        label.setFilters(new android.text.InputFilter[] {new android.text.InputFilter.LengthFilter(Children.LENGTH)});
-        Runnable keep = () -> {
-            rename(me);
-            for (int x : Sync.circle(a, id)) Children.group(a, x, LifePage.get(label));
-        };
-        boolean locked = Sync.locked(a, id), sealed = !Sync.code(a, id).isEmpty();
-        box.addView(Ui.text(a, Sync.state(a, id), 15, Ui.DIM));
-        String wrong = Sync.versions(a, id), list = Sync.list(a, id);
-        if (!list.isEmpty()) box.addView(Ui.text(a, list, 15, Ui.TEXT), Ui.full(a, 8));
-        if (!wrong.isEmpty()) box.addView(Ui.text(a, wrong, 15, Ui.ACCENT), Ui.full(a, 8));
-        if (locked || !sealed) {
-            if (!locked) box.addView(Ui.text(a, T.t("Eure gemeinsame Datei ist noch nicht verschlüsselt."), 15, Ui.TEXT), Ui.full(a, 8));
-            box.addView(Ui.button(a, locked ? T.t("Einladungscode eingeben") : T.t("Verschlüsseln"), true, v -> {
-                keep.run();
-                shown[0].dismiss();
-                if (locked) VaultForm.enterCode(a, id);
-                else VaultForm.encrypt(a, id);
-            }), Ui.full(a, 8));
-        }
-        if (Sync.role(a, id) == Role.PARENT && !Sync.others(a, id).isEmpty()) box.addView(Ui.button(a, T.t("Handys entfernen"), false, v -> {
-            keep.run();
-            shown[0].dismiss();
-            forget(id);
-        }), Ui.full(a, 8));
-        box.addView(Ui.text(a, T.t("Dein Name"), 14, Ui.DIM), Ui.full(a, 14));
-        box.addView(me);
-        box.addView(Ui.text(a, T.t("Kurzer Name für dieses Profil, nur auf diesem Handy"), 14, Ui.DIM), Ui.full(a, 14));
-        box.addView(label);
-        box.addView(Ui.text(a, T.t("Bei geschlossener App wird etwa alle 15 Minuten abgeglichen, im Stromsparmodus seltener."), 14, Ui.DIM), Ui.full(a, 12));
-        android.widget.ScrollView scroll = new android.widget.ScrollView(a);
-        scroll.addView(box);
-        shown[0] = new AlertDialog.Builder(a).setTitle(T.t("Gemeinsames Profil") + ": " + a.families.names(Sync.circle(a, id))).setView(scroll)
-                .setPositiveButton(T.t("Speichern"), (d, w) -> {
-                    keep.run();
-                    a.render();
-                    a.handler.postDelayed(a::syncNow, 300);
-                }).setNegativeButton(T.t("Trennen"), (d, w) -> {
-                    rename(me);
-                    Sync.leave(a, id);
-                    a.render();
-                    a.toast(T.t("Getrennt. Deine Einträge bleiben auf diesem Handy."));
-                }).setNeutralButton(T.t("Abbrechen"), null).show();
-    }
-
-    /** Alte Handys und deinstallierte Apps aus der Liste nehmen. */
-    private void forget(int id) {
-        java.util.Map<String, String> others = Sync.others(a, id);
-        List<String> ids = new ArrayList<>(others.keySet()), gone = new ArrayList<>();
-        new AlertDialog.Builder(a).setTitle(T.t("Handys entfernen"))
-                .setMultiChoiceItems(others.values().toArray(new String[0]), null, (d, i, on) -> {
-                    if (on) gone.add(ids.get(i));
-                    else gone.remove(ids.get(i));
-                })
-                .setNegativeButton(T.t("Abbrechen"), (d, w) -> manage(id))
-                .setPositiveButton(T.t("Entfernen"), (d, w) -> {
-                    if (gone.isEmpty()) return;
-                    Sync.forget(a, gone);
-                    a.syncNow();
-                    a.render();
-                    a.toast(T.t("Entfernt. Einträge bleiben erhalten. Benutzt jemand die App dort weiter, erscheint das Handy wieder."));
-                }).show();
+        a.open(MainActivity.FAMILIES);
     }
 
     /** Name, Verwendung und Lizenztext der fremden Bestandteile, siehe NOTICE.md. */
@@ -530,26 +461,7 @@ final class MorePage {
     }
 
     void rename(EditText me) {
-        a.store.me = me.getText().toString().trim();
-        a.store.save();
-    }
-
-    /** Die Einladung gilt für alle Kinder in derselben Datei. */
-    void familyCreated(int id) {
-        LinearLayout box = Ui.column(a);
-        int pad = Ui.dp(a, 20);
-        box.setPadding(pad, pad / 2, pad, 0);
-        box.addView(Ui.text(a, T.t("1. Öffne Google Drive und suche „{0}“.\n2. Tippe auf Teilen, gib die Adresse der anderen Person ein und wähle „Mitbearbeiter“.\n3. Auf dem anderen Handy Zwergentakt installieren, dann Mehr, Kinder, Einladung annehmen. Die Datei liegt in Drive unter „Für mich freigegeben“.\n\nTeile die Datei nur mit einzelnen Personen und nicht über einen offenen Link.", Sync.fileName(a, id)), 15, Ui.TEXT));
-        a.team.invite(box, id);
-        String code = Sync.code(a, id);
-        if (!code.isEmpty()) {
-            box.addView(Ui.text(a, T.t("4. Die App fragt dort nach dem Einladungscode. Am einfachsten scannt ihr ihn hier ab."), 15, Ui.TEXT), Ui.full(a, 8));
-            VaultForm.invitation(a, box, code);
-        }
-        android.widget.ScrollView scroll = new android.widget.ScrollView(a);
-        scroll.addView(box);
-        new AlertDialog.Builder(a).setTitle(T.t("Einladen: {0}", a.families.names(Sync.circle(a, id)))).setView(scroll)
-                .setPositiveButton(T.t("Verstanden"), null).show();
+        a.families.me(me.getText().toString().trim());
     }
 
     void dial(String number) {
@@ -704,7 +616,7 @@ final class MorePage {
         long now = System.currentTimeMillis();
         Appointment best = null;
         long at = now + 14 * SleepMath.DAY;
-        for (Appointment t : a.store.appointments) {
+        for (Appointment t : a.store.seenAppointments()) {
             long next = Alarm.next(t, now, a.zone);
             // Hobbys heute und morgen haben einen eigenen Hinweis.
             if (t.cancelled != 0 || next <= now || next >= at || Hobby.of(a.store.things, t.title) != null && Hobby.day(next, a.zone) <= LocalDate.now(a.zone).toEpochDay() + 1) continue;
@@ -722,7 +634,7 @@ final class MorePage {
         page.addView(Ui.button(a, T.t("Zurück"), false, v -> a.back()));
         page.addView(Ui.head(a, T.t("Termine"), 26), Ui.full(a, 16));
         a.sources.warn(page, MainActivity.CHECKUPS);
-        page.addView(Ui.button(a, T.t("Termin eintragen"), true, v -> editAppointment("", null)), Ui.full(a, 12));
+        if (a.store.can(Rights.DATES) || a.store.can(Rights.CHECKUPS)) page.addView(Ui.button(a, T.t("Termin eintragen"), true, v -> editAppointment("", null)), Ui.full(a, 12));
         page.addView(Ui.button(a, T.t("Wecker stellen"), false, v -> setAlarm()), Ui.full(a, 8));
         for (Alarm x : Reminders.own(a)) {
             LinearLayout row = Ui.row(a);
@@ -741,7 +653,7 @@ final class MorePage {
         List<String> checkups = Arrays.asList(Guide.CHECKUPS);
         long current = System.currentTimeMillis();
         List<Appointment> coming = new ArrayList<>(), past = new ArrayList<>();
-        for (Appointment t : a.store.appointments) {
+        for (Appointment t : a.store.seenAppointments()) {
             if (Edition.medical && checkups.contains(t.title) && a.store.hasBirthDay) continue;
             if (Alarm.next(t, current, a.zone) > current) coming.add(t);
             else past.add(0, t);
@@ -749,7 +661,7 @@ final class MorePage {
         coming.sort((x, y) -> Long.compare(Alarm.next(x, current, a.zone), Alarm.next(y, current, a.zone)));
         for (Appointment t : coming) page.addView(appointmentRow(t, true), Ui.full(a, 8));
 
-        if (!Edition.medical) {
+        if (!Edition.medical || !a.store.sees(Rights.CHECKUPS)) {
             past(page, past);
             return;
         }
@@ -778,7 +690,7 @@ final class MorePage {
             row.addView(Ui.text(a, done ? T.t("Erledigt") : planned(name) ? T.t("Geplant") : new String[] {"", T.t("Schon möglich"), T.t("Jetzt"), T.t("Bald vorbei"), T.t("Vorbei")}[phase],
                     15, now && !done ? Ui.ACCENT : Ui.DIM));
             box.addView(row);
-            for (Appointment t : a.store.appointments) if (Visit.has(t.title, name)) box.addView(appointmentRow(t, false), Ui.full(a, 10));
+            for (Appointment t : a.store.seenAppointments()) if (Visit.has(t.title, name)) box.addView(appointmentRow(t, false), Ui.full(a, 10));
             box.setOnClickListener(v -> new AlertDialog.Builder(a).setTitle(name)
                     .setItems(new String[] {T.t("Termin eintragen"), done ? T.t("Doch nicht erledigt") : T.t("Als erledigt markieren")}, (d, k) -> {
                         if (k == 0) {

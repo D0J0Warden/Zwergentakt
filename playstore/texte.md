@@ -14,10 +14,11 @@ Wann wird dein Baby wieder müde? Zwergentakt rechnet mit dem Alter und euren ei
 - Tagebuch für Mahlzeiten, Windeln und Stimmung
 - Geräusche und Spieluhren ohne Internet, Timer auch für andere Musik-Apps
 - Termine mit Erinnerung oder Wecker, To-do-Liste und Notfallkarte mit euren Kontakten
-- Gemeinsames Profil für mehrere Handys über eine Datei, die ihr selbst teilt
+- Familie auf mehreren Handys über eine Datei, die ihr selbst teilt, mit eigenem Code je Person
+- Kinder für ein paar Stunden an Babysitter oder Großeltern übergeben, beide bestätigen
 - Inventar für Windeln und Muttermilch, Wachstumskurven, Album und Nachtmodus
 - Für größere Kinder: Töpfchen, Bildkarten, Kita, Stundenplan, Aufgaben mit Sternen, Taschengeld und Medienzeit
-- Für die ganze Familie: Pinnwand, Aufgabenverteilung, Einkaufslisten, Abstimmungen und Rollen im gemeinsamen Profil
+- Für die ganze Familie: Pinnwand, Aufgabenverteilung, Einkaufslisten, Abstimmungen und Rollen, auch für Patchwork-Familien
 - Kita und Schule: Speiseplan, Elternabende und Fristen, Klassenarbeiten mit Lernplan, Schulferien je Bundesland (Quelle: Kultusministerkonferenz, kmk.org; die App gehört zu keiner Behörde)
 
 Keine Werbung, kein Konto, Quellcode für alle einsehbar. Eure Daten bleiben auf dem Handy, außer ihr teilt sie selbst.
@@ -34,10 +35,11 @@ When will your baby be tired again? Zwergentakt uses the age and your own entrie
 - Diary for meals, nappies and mood
 - Sounds and music boxes without internet, timer for other music apps too
 - Appointments with reminder or alarm, to-do list and emergency card with your contacts
-- Shared profile for several phones through a file you share yourselves
+- Family on several phones through a file you share yourselves, with a separate code for each person
+- Hand children over to a babysitter or grandparents for a few hours, both confirm
 - Inventory for nappies and breast milk, growth charts, album and night mode
 - For older children: potty, picture cards, nursery, timetable, chores with stars, pocket money and screen time
-- For the whole family: board, task sharing, shopping lists, polls and roles in the shared profile
+- For the whole family: board, task sharing, shopping lists, polls and roles, also for blended families
 - Nursery and school: meal plan, parents’ evenings and deadlines, exams with study plan, German school holidays (source: Kultusministerkonferenz, kmk.org; the app does not belong to any authority)
 
 No ads, no account, source code open to view. Your data stays on the phone unless you share it.
@@ -54,7 +56,8 @@ Quand ton bébé sera-t-il de nouveau fatigué ? Zwergentakt utilise l’âge et
 - Journal des repas, couches et humeurs
 - Sons et boîtes à musique sans internet, minuteur aussi pour d’autres applis
 - Rendez-vous avec rappel ou alarme, liste de tâches et fiche d’urgence avec vos contacts
-- Profil partagé entre plusieurs téléphones par un fichier que vous partagez
+- Famille sur plusieurs téléphones par un fichier que vous partagez, avec un code par personne
+- Confier les enfants quelques heures à une baby-sitter ou aux grands-parents, les deux confirment
 - Inventaire, courbes de croissance, album et mode nuit
 - Pour les plus grands : pot, cartes en images, crèche, emploi du temps, tâches avec étoiles, argent de poche et temps d’écran
 - Pour toute la famille : tableau, répartition des tâches, listes de courses, votes et rôles
@@ -74,7 +77,8 @@ Kurz: Calcula el sueño del bebé, diario y sonidos. Sin anuncios ni cuenta.
 - Diario de comidas, pañales y ánimo
 - Sonidos y cajas de música sin internet, temporizador también para otras apps
 - Citas con recordatorio o alarma, lista de tareas y ficha de emergencia con vuestros contactos
-- Perfil compartido entre varios móviles mediante un archivo que compartís
+- Familia en varios móviles mediante un archivo que compartís, con un código por persona
+- Entregar los niños unas horas a una canguro o a los abuelos, con confirmación de ambos
 - Inventario, curvas de crecimiento, álbum y modo noche
 - Para niños mayores: orinal, tarjetas con dibujos, guardería, horario, tareas con estrellas, paga y tiempo de pantalla
 - Para toda la familia: tablón, reparto de tareas, listas de la compra, votaciones y roles
@@ -94,7 +98,8 @@ Kiedy dziecko znów będzie zmęczone? Zwergentakt liczy z wieku i własnych wpi
 - Dziennik posiłków, pieluszek i nastroju
 - Dźwięki i pozytywki bez internetu, minutnik także dla innych aplikacji
 - Terminy z przypomnieniem lub budzikiem, lista zadań i karta alarmowa z waszymi kontaktami
-- Wspólny profil na kilku telefonach przez plik, który sami udostępniacie
+- Rodzina na kilku telefonach przez plik, który sami udostępniacie, z osobnym kodem dla każdej osoby
+- Przekazanie dzieci na kilka godzin niani lub dziadkom, z potwierdzeniem obu stron
 - Inwentarz, siatki centylowe, album i tryb nocny
 - Dla starszych dzieci: nocnik, karty obrazkowe, żłobek, plan lekcji, zadania z gwiazdkami, kieszonkowe i czas przed ekranem
 - Dla całej rodziny: tablica, podział zadań, listy zakupów, głosowania i role
@@ -114,7 +119,8 @@ Kdy bude miminko zase unavené? Zwergentakt počítá s věkem a vlastními záz
 - Deník jídel, plenek a nálady
 - Zvuky a hrací skříňky bez internetu, časovač i pro jiné aplikace
 - Termíny s připomenutím nebo budíkem, seznam úkolů a karta pro nouzi s vašimi kontakty
-- Společný profil pro více telefonů přes soubor, který si sami sdílíte
+- Rodina na více telefonech přes soubor, který si sami sdílíte, s vlastním kódem pro každého
+- Předání dětí na pár hodin chůvě nebo prarodičům, potvrdí obě strany
 - Inventář, růstové grafy, album a noční režim
 - Pro větší děti: nočník, obrázkové karty, jesle, rozvrh, úkoly s hvězdičkami, kapesné a čas u obrazovky
 - Pro celou rodinu: nástěnka, rozdělení úkolů, nákupní seznamy, hlasování a role
@@ -134,7 +140,8 @@ Quando avrà di nuovo sonno il tuo bimbo? Zwergentakt usa l’età e le tue regi
 - Diario di pasti, pannolini e umore
 - Suoni e carillon senza internet, timer anche per altre app musicali
 - Appuntamenti con promemoria o sveglia, lista di cose da fare e scheda di emergenza con i vostri contatti
-- Profilo condiviso tra più telefoni tramite un file che condividete voi
+- Famiglia su più telefoni tramite un file che condividete voi, con un codice per ogni persona
+- Affidare i bambini per qualche ora a babysitter o nonni, con conferma di entrambi
 - Inventario, curve di crescita, album e modalità notte
 - Per i più grandi: vasino, carte illustrate, asilo, orario scolastico, compiti con stelle, paghetta e tempo davanti allo schermo
 - Per tutta la famiglia: bacheca, divisione dei compiti, liste della spesa, votazioni e ruoli
@@ -154,7 +161,8 @@ Wanneer is je baby weer moe? Zwergentakt rekent met de leeftijd en je eigen noti
 - Dagboek voor voeding, luiers en stemming
 - Geluiden en muziekdoosjes zonder internet, timer ook voor andere muziekapps
 - Afspraken met herinnering of wekker, takenlijst en noodkaart met jullie contacten
-- Gedeeld profiel voor meerdere telefoons via een bestand dat jullie zelf delen
+- Gezin op meerdere telefoons via een bestand dat jullie zelf delen, met een eigen code per persoon
+- Kinderen een paar uur overdragen aan oppas of grootouders, beiden bevestigen
 - Voorraad, groeicurven, album en nachtmodus
 - Voor grotere kinderen: potje, plaatjeskaarten, opvang, lesrooster, taken met sterren, zakgeld en schermtijd
 - Voor het hele gezin: prikbord, taakverdeling, boodschappenlijsten, stemmingen en rollen
@@ -174,7 +182,8 @@ Quando é que o teu bebé volta a ter sono? O Zwergentakt usa a idade e os teus 
 - Diário de refeições, fraldas e humor
 - Sons e caixas de música sem internet, temporizador também para outras apps
 - Consultas com lembrete ou alarme, lista de tarefas e cartão de emergência com os vossos contactos
-- Perfil partilhado entre vários telemóveis através de um ficheiro que vocês partilham
+- Família em vários telemóveis através de um ficheiro que vocês partilham, com um código por pessoa
+- Entregar as crianças por algumas horas a uma babysitter ou aos avós, ambos confirmam
 - Inventário, curvas de crescimento, álbum e modo noturno
 - Para crianças maiores: bacio, cartões com imagens, creche, horário escolar, tarefas com estrelas, mesada e tempo de ecrã
 - Para toda a família: quadro, divisão de tarefas, listas de compras, votações e funções
@@ -194,7 +203,8 @@ Bebeğin ne zaman yine yorulacak? Zwergentakt, yaşı ve kendi kayıtlarını ku
 - Öğün, bez ve ruh hali günlüğü
 - İnternetsiz sesler ve müzik kutuları, diğer müzik uygulamaları için de zamanlayıcı
 - Hatırlatmalı veya alarmlı randevular, yapılacaklar listesi ve kişilerinizle acil durum kartı
-- Kendi paylaştığınız bir dosya üzerinden birden çok telefon için ortak profil
+- Kendi paylaştığınız bir dosya üzerinden birden çok telefonda aile, her kişiye ayrı kod
+- Çocukları birkaç saatliğine bakıcıya veya büyükanne ve büyükbabaya teslim etme, iki taraf da onaylar
 - Envanter, büyüme eğrileri, albüm ve gece modu
 - Büyük çocuklar için: lazımlık, resimli kartlar, kreş, ders programı, yıldızlı görevler, harçlık ve ekran süresi
 - Bütün aile için: pano, görev dağılımı, alışveriş listeleri, oylamalar ve roller
@@ -214,7 +224,8 @@ Kurz: Прогноз сну дитини, щоденник і звуки. Без
 - Щоденник їжі, підгузків і настрою
 - Звуки й музичні скриньки без інтернету, таймер і для інших застосунків
 - Візити з нагадуванням або будильником, список справ і картка екстреної допомоги з вашими контактами
-- Спільний профіль для кількох телефонів через файл, яким ви ділитеся самі
+- Сім’я на кількох телефонах через файл, яким ви ділитеся самі, з окремим кодом для кожної людини
+- Передати дітей на кілька годин няні чи бабусі з дідусем, підтверджують обидві сторони
 - Інвентар, криві росту, альбом і нічний режим
 - Для старших дітей: горщик, картки з малюнками, садок, розклад уроків, завдання із зірочками, кишенькові гроші й екранний час
 - Для всієї сім’ї: дошка, розподіл обов’язків, списки покупок, голосування та ролі
@@ -234,7 +245,8 @@ Kurz: Прогноз сна малыша, дневник и звуки. Без �
 - Дневник еды, подгузников и настроения
 - Звуки и музыкальные шкатулки без интернета, таймер и для других приложений
 - Приёмы с напоминанием или будильником, список дел и карточка экстренной помощи с вашими контактами
-- Общий профиль для нескольких телефонов через файл, которым вы делитесь сами
+- Семья на нескольких телефонах через файл, которым вы делитесь сами, с отдельным кодом для каждого
+- Передать детей на несколько часов няне или бабушке с дедушкой, подтверждают обе стороны
 - Инвентарь, кривые роста, альбом и ночной режим
 - Для детей постарше: горшок, карточки с картинками, детский сад, расписание уроков, задания со звёздочками, карманные деньги и экранное время
 - Для всей семьи: доска, распределение дел, списки покупок, голосования и роли
@@ -254,7 +266,8 @@ Kurz: توقّع نوم طفلك مع يوميات وأصوات. بلا إعلا
 - يوميات للوجبات والحفاضات والمزاج
 - أصوات وصناديق موسيقى دون إنترنت، ومؤقت لتطبيقات الموسيقى الأخرى أيضًا
 - مواعيد مع تذكير أو منبّه، وقائمة مهام وبطاقة طوارئ مع جهات اتصالكم
-- ملف عائلي مشترك لعدة هواتف عبر ملف تشاركونه بأنفسكم
+- العائلة على عدة هواتف عبر ملف تشاركونه بأنفسكم، مع رمز خاص لكل شخص
+- تسليم الأطفال لبضع ساعات إلى جليسة أو إلى الأجداد بتأكيد الطرفين
 - الجرد ومنحنيات النمو والألبوم والوضع الليلي
 - للأطفال الأكبر: النونية والبطاقات المصوّرة والحضانة وجدول الحصص والمهام مع النجوم والمصروف ووقت الشاشة
 - لكل العائلة: لوحة وتوزيع المهام وقوائم التسوق والتصويت والأدوار

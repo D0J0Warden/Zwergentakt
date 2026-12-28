@@ -2794,7 +2794,7 @@ Idee senden	Invia un’idea
 Nächste Idee ab {0}	Prossima idea dal {0}
 Meine Idee	La mia idea
 Was fehlt dir in der App, was könnte einfacher sein? Dein Mailprogramm öffnet sich, du schreibst deine Idee und schickst sie selbst ab. Der Empfänger sieht dabei deine Mailadresse. Danach geht es in 14 Tagen wieder.	Cosa manca nell’app, cosa potrebbe essere più semplice? Si apre il tuo programma di posta, scrivi la tua idea e la invii tu. Il destinatario vedrà il tuo indirizzo e-mail. Dopo potrai inviarne un’altra tra 14 giorni.
-Zwergentakt braucht wieder Zugriff auf deine Dateien, für Sicherung und gemeinsames Profil.	Zwergentakt ha di nuovo bisogno di accedere ai tuoi file, per il backup e il profilo condiviso.
+Zwergentakt braucht wieder Zugriff auf deine Dateien, für Sicherung und Familie.	Zwergentakt ha di nuovo bisogno di accedere ai tuoi file, per il backup e la famiglia.
 Zugriff erlauben	Consenti accesso
 Dieser Browser kann keine Ordner merken. Nimm am Computer Chrome oder Edge.	Questo browser non può ricordare le cartelle. Al computer usa Chrome o Edge.
 Dieser Browser kann keine gemeinsame Datei nutzen. Nimm am Computer Chrome oder Edge.	Questo browser non può usare un file condiviso. Al computer usa Chrome o Edge.
@@ -2815,3 +2815,214 @@ Darf mich abholen	Può venire a prendermi
 Version {0}. Alle Daten bleiben auf diesem Handy, außer du teilst oder exportierst sie selbst. Der Quellcode ist für alle einsehbar, Änderungen sind nicht erlaubt. Welche freien Bausteine darin stecken, steht unter „Lizenzen“. Die App ist kein Medizinprodukt und ersetzt keine ärztliche Beratung.	Versione {0}. Tutti i dati restano su questo telefono, a meno che tu non li condivida o esporti. Tutti possono vedere il codice sorgente, le modifiche non sono consentite. I componenti liberi che contiene sono elencati in «Licenze». L’app non è un dispositivo medico e non sostituisce il parere di un medico.
 Quellcode für alle einsehbar	Codice sorgente visibile a tutti
 Der Quellcode steht auf GitHub. Die App darfst du kostenlos nutzen und unverändert weitergeben.	Il codice sorgente è su GitHub. Puoi usare l’app gratis e condividerla senza modifiche.
+Teilt die Nächte auf, damit alle einmal durchschlafen. Der Plan erscheint auf „Heute“, im Nachtmodus und auf den Handys eurer Familie.	Suddivide le notti, così ogni tanto tutti possono dormire senza interruzioni. Il piano appare su «Oggi», in modalità notte e sui telefoni della vostra famiglia.
+Alle Familien	Tutte le famiglie
+Jede Familie hat eigene Personen, eine eigene Pinnwand und eigene Listen. Ein Kind kann in mehreren Familien sein, zum Beispiel bei Mama und bei Papa.	Ogni famiglia ha le proprie persone, la propria bacheca e le proprie liste. Un bambino può essere in più famiglie, per esempio dalla mamma e dal papà.
+Weitere Familie anlegen	Crea un’altra famiglia
+Weitere Familie	Altra famiglia
+Eine weitere Familie brauchst du nur, wenn verschiedene Menschen Verschiedenes sehen sollen, etwa in Patchwork-Familien oder als Tagesmutter.	Un’altra famiglia serve solo se persone diverse devono vedere cose diverse, per esempio nelle famiglie allargate o come tagesmutter.
+noch keine	ancora nessuna
+Personen	Persone
+Du	Tu
+Person ohne Namen	Persona senza nome
+Hier legst du fest, wer zur Familie gehört. Pinnwand, Aufgaben, Einkauf und Abstimmungen sieht nur diese Familie.	Qui stabilisci chi fa parte della famiglia. Bacheca, faccende, spesa e votazioni li vede solo questa famiglia.
+Name der Familie	Nome della famiglia
+Zum Beispiel: Familie Sommer	Per esempio: Famiglia Rossi
+Auch in: {0}	Anche in: {0}
+In dieser Familie ist noch kein Kind.	In questa famiglia non c’è ancora nessun bambino.
+Kind hinzufügen	Aggiungi bambino
+Dabei mit eigenem Handy	Partecipa con il proprio telefono
+Eingeladen, noch nicht dabei	Invito inviato, non ancora accettato
+Ohne eigenes Handy	Senza telefono proprio
+Hat noch eine ältere Version. Ab 5.0 gleicht das Handy wieder ab und bekommt einen eigenen Code.	Ha ancora una versione precedente. Dalla 5.0 il telefono torna a sincronizzarsi e riceve un codice proprio.
+Person hinzufügen	Aggiungi persona
+Eine Person braucht kein Handy, um Aufgaben zu bekommen oder abzustimmen. Mit einer Einladung ist sie auf dem eigenen Handy dabei.	Una persona non ha bisogno di un telefono per ricevere faccende o votare. Con un invito partecipa dal proprio telefono.
+Rollen und Berechtigungen	Ruoli e autorizzazioni
+Noch liegt alles nur auf diesem Handy. Bei der ersten Einladung legst du eine Datei in Google Drive an, danach gleichen sich eure Handys von selbst ab.	Per ora tutto è solo su questo telefono. Con il primo invito crei un file in Google Drive, poi i vostri telefoni si sincronizzano da soli.
+Familie von diesem Handy entfernen	Rimuovi la famiglia da questo telefono
+Abgleich	Sincronizzazione
+Nicht mehr gemeinsam nutzen	Non condividere più
+Nicht mehr gemeinsam nutzen?	Non condividere più?
+Alle Einträge bleiben auf diesem Handy, gleichen sich aber nicht mehr ab. Die anderen machen ohne dich weiter.	Tutte le voci restano su questo telefono, ma non si sincronizzano più. Gli altri continuano senza di te.
+Pinnwand, Aufgaben, Listen und Personen dieser Familie werden auf diesem Handy gelöscht. Die Kinder und ihre Einträge bleiben. Auf anderen Handys ändert sich nichts.	Bacheca, faccende, liste e persone di questa famiglia vengono eliminate da questo telefono. I bambini e le loro voci restano. Sugli altri telefoni non cambia nulla.
+Anzeigen	Mostra
+Name, Geburtstag und Schlaf	Nome, compleanno e sonno
+Aus dieser Familie nehmen	Togli da questa famiglia
+Von diesem Handy entfernen	Rimuovi da questo telefono
+Neues Kind	Nuovo bambino
+{0} teilen?	Condividere {0}?
+Danach sehen alle in dieser Familie die Einträge von {0}: {1}	Dopo, tutti in questa famiglia vedono le voci di {0}: {1}
+Zu welcher Familie gehört das Kind?	A quale famiglia appartiene il bambino?
+Name, zum Beispiel Oma Inge	Nome, per esempio Nonna Inge
+Rolle	Ruolo
+Bitte gib der Person einen Namen.	Dai un nome alla persona.
+Einladung zeigen	Mostra invito
+Auf ein neues Handy einladen	Invita su un nuovo telefono
+Aufs eigene Handy einladen	Invita sul proprio telefono
+Einladung zurücknehmen	Ritira invito
+Der Code gilt nicht mehr.	Il codice non è più valido.
+Code für die Sicherungen dieser Person	Codice per i backup di questa persona
+Ohne eigenes Passwort öffnet dieser Code die Sicherungen vom Handy dieser Person, falls es verloren geht:\n\n{0}\n\nEinladen kann man damit niemanden.	Senza una password propria, questo codice apre i backup del telefono di questa persona se va perso:\n\n{0}\n\nNon serve per invitare nessuno.
+Neue Person	Nuova persona
+Das Handy dieser Person gleicht danach nicht mehr ab. Was schon darauf ist, bleibt dort. Nimm der Person in Google Drive auch den Zugriff auf „{0}“.	Il telefono di questa persona non si sincronizzerà più. Ciò che c’è già sopra resta lì. Togli alla persona anche l’accesso a «{0}» in Google Drive.
+Aufgaben und Stimmen dieser Person bleiben erhalten.	Le faccende e i voti di questa persona vengono conservati.
+Einmal vorbereiten	Preparare una sola volta
+Dieser Code gilt nur für {0} und für ein Handy. Nach dem Annehmen verfällt er. Danach tippst du auf „Jetzt übergeben“.	Questo codice vale solo per {0} e per un telefono. Scade dopo l’accettazione. Poi tocca «Affida ora».
+Dieser Code gilt nur für {0}, für ein Handy und mit der Rolle „{1}“. Nach dem Annehmen verfällt er.	Questo codice vale solo per {0}, per un telefono e con il ruolo «{1}». Scade dopo l’accettazione.
+1. Öffne Google Drive und suche „{0}“.\n2. Tippe auf Teilen, gib die Adresse der Person ein und wähle „Mitbearbeiter“.\n3. Auf dem anderen Handy Zwergentakt installieren und „Ich betreue Kinder“ wählen, sonst Orga, Betreuung, Einladung annehmen. Die Datei liegt in Drive unter „Für mich freigegeben“.\n4. Dort den Code scannen oder eintippen.\n\nTeile die Datei nur mit einzelnen Personen und nicht über einen offenen Link.	1. Apri Google Drive e cerca «{0}».\n2. Tocca Condividi, inserisci l’indirizzo della persona e scegli «Editor».\n3. Installa Zwergentakt sull’altro telefono e scegli «Mi occupo di bambini», altrimenti Orga, Assistenza, Accetta invito. In Drive il file si trova in «Condivisi con me».\n4. Scansiona o digita lì il codice.\n\nCondividi il file solo con singole persone e non tramite un link aperto.
+1. Öffne Google Drive und suche „{0}“.\n2. Tippe auf Teilen, gib die Adresse der Person ein und wähle „Mitbearbeiter“.\n3. Auf dem anderen Handy Zwergentakt installieren, dann Mehr, Familie, Einladung annehmen. Die Datei liegt in Drive unter „Für mich freigegeben“.\n4. Dort den Code scannen oder eintippen.\n\nTeile die Datei nur mit einzelnen Personen und nicht über einen offenen Link.	1. Apri Google Drive e cerca «{0}».\n2. Tocca Condividi, inserisci l’indirizzo della persona e scegli «Editor».\n3. Installa Zwergentakt sull’altro telefono, poi Altro, Famiglia, Accetta invito. In Drive il file si trova in «Condivisi con me».\n4. Scansiona o digita lì il codice.\n\nCondividi il file solo con singole persone e non tramite un link aperto.
+Ein Handy in eurer Familie hat noch eine ältere Version. Es gleicht erst wieder ab, wenn dort mindestens Version 5.0 läuft.	Un telefono della vostra famiglia ha ancora una versione precedente. Tornerà a sincronizzarsi solo con almeno la versione 5.0.
+Die Familie wird geladen.	Caricamento della famiglia.
+Die gewählte Datei gehört zu keiner Familie.	Il file scelto non appartiene a nessuna famiglia.
+Dieser Einladungscode gilt nicht mehr. Bitte lass dir eine neue Einladung geben.	Questo codice d’invito non è più valido. Fatti dare un nuovo invito.
+Diese Betreuung ist hier schon eingerichtet.	Questa assistenza è già configurata qui.
+Diese Familie ist hier schon eingerichtet.	Questa famiglia è già configurata qui.
+Betreuung	Assistenza
+Übergib Kinder an Babysitter, Tagesmutter oder Großeltern, für ein paar Stunden oder jeden Tag. Ihr bestätigt beide, und du kannst sie jederzeit zurücknehmen.	Affida i bambini a babysitter, tagesmutter o nonni, per qualche ora o ogni giorno. Confermate entrambi e puoi riprenderli in qualsiasi momento.
+Kinder, die du betreust	Bambini di cui ti occupi
+Wer deine Kinder betreut	Chi si occupa dei tuoi bambini
+Betreuung einrichten	Configura assistenza
+Ich betreue Kinder: Einladung annehmen	Mi occupo di bambini: accetta invito
+Benachrichtigungen	Notifiche
+Die Betreuung sieht nur, was du auswählst. Nach der Rückgabe verschwinden die Kinder von ihrem Handy.	Chi se ne occupa vede solo ciò che scegli tu. Dopo la restituzione i bambini scompaiono dal suo telefono.
+Sieht: {0}	Vede: {0}
+Eingerichtet von {0}. Was du hier änderst, geht über das Handy, auf dem die Betreuung eingerichtet ist.	Configurata da {0}. Ciò che cambi qui passa dal telefono su cui è stata configurata l’assistenza.
+dem anderen Elternteil	l’altro genitore
+Jetzt übergeben	Affida ora
+Übergabe abbrechen	Annulla affidamento
+Bestätigen: wieder bei uns	Conferma: di nuovo da noi
+Zurücknehmen	Riprendi
+Wird gerade geladen.	Caricamento in corso.
+Eltern: {0}	Genitori: {0}
+Du siehst: {0}	Tu vedi: {0}
+Ja, ich übernehme	Sì, me ne occupo io
+Ablehnen	Rifiuta
+Die Angaben kommen gleich an.	I dati arrivano a momenti.
+{0} öffnen	Apri {0}
+Zurückgeben	Restituisci
+Doch noch behalten	Tieni ancora per un po’
+Diese Betreuung beenden	Termina questa assistenza
+Diese Betreuung beenden?	Terminare questa assistenza?
+Danach können dir die Eltern die Kinder nur mit einer neuen Einladung übergeben.	Dopo, i genitori potranno affidarti i bambini solo con un nuovo invito.
+Angeboten seit {0}, wartet auf die Bestätigung	Proposto, inizio: {0}, in attesa di conferma
+Möchtest du übernehmen?	Vuoi occupartene tu?
+Dort seit {0}	Lì, inizio: {0}
+Bei dir seit {0}	Da te, inizio: {0}
+Soll zurück, seit {0}	Deve tornare, richiesto: {0}
+Zurückgegeben, wartet auf die Bestätigung der Eltern	Restituito, in attesa della conferma dei genitori
+Gerade bei euch	Ora da voi
+Gerade bei den Eltern	Ora dai genitori
+Notfallkarte und Nummern	Scheda di emergenza e numeri
+Du sollst übernehmen: {0}. Bitte bestätigen.	Ti chiedono di occuparti di: {0}. Conferma, per favore.
+Tagesplan	Programma del giorno
+Sobald dir ein Kind übergeben ist, erscheint es hier mit Notfallkarte und Tagesplan.	Appena ti viene affidato un bambino, appare qui con scheda di emergenza e programma del giorno.
+Eigenes Kind eintragen	Aggiungi un figlio tuo
+Angeboten. {0} bekommt eine Nachricht und bestätigt in der App.	Proposto. {0} riceve un messaggio e conferma nell’app.
+Wieder bei euch. Auf dem anderen Handy verschwinden die Einträge beim nächsten Abgleich.	Di nuovo da voi. Sull’altro telefono le voci scompaiono alla prossima sincronizzazione.
+Übernommen. Die Eltern sehen es beim nächsten Abgleich.	Accettato. I genitori lo vedranno alla prossima sincronizzazione.
+Zurückgegeben. Die Eltern bestätigen noch.	Restituito. I genitori devono ancora confermare.
+Abgelehnt. Die Eltern sehen es beim nächsten Abgleich.	Rifiutato. I genitori lo vedranno alla prossima sincronizzazione.
+Wer betreut?	Chi se ne occupa?
+Name, zum Beispiel Tanja	Nome, per esempio Tanja
+Welche Kinder?	Quali bambini?
+Was soll die Betreuung sehen?	Che cosa deve vedere chi se ne occupa?
+Vom Tagebuch sind es nur die letzten sieben Tage. Familienpinnwand, Einkauf, Taschengeld und Album bleiben immer bei euch.	Del diario si vedono solo gli ultimi sette giorni. Bacheca di famiglia, spesa, paghetta e album restano sempre da voi.
+Bitte wähle mindestens ein Kind.	Scegli almeno un bambino.
+Betreuung {0}	Assistenza {0}
+Die Kinder sind gerade dort. Nimm sie besser erst zurück, sonst gehen Einträge verloren, die noch nicht abgeglichen sind.	I bambini sono lì proprio ora. Meglio riprenderli prima, altrimenti si perdono le voci non ancora sincronizzate.
+Danach braucht {0} eine neue Einladung, um eure Kinder wieder zu übernehmen.	Dopo, a {0} servirà un nuovo invito per occuparsi di nuovo dei vostri bambini.
+Unsere Familie	La nostra famiglia
+Familie {0}	Famiglia {0}
+Familie von {0}	Famiglia di {0}
+In Betreuung	In assistenza
+Dafür müssen beide Handys in derselben Familie sein. Die Stunden daneben gehen auch ohne.	Per questo i due telefoni devono essere nella stessa famiglia. Le ore accanto funzionano anche senza.
+Dieses Handy hat in der Familie die Rolle „Kind“. Diese Ansicht gibt es nur in der vollständigen Fassung. Eltern können die Rolle auf ihrem Handy ändern.	Questo telefono ha il ruolo «Bambino» nella famiglia. Questa vista esiste solo nella versione completa. I genitori possono cambiare il ruolo sul loro telefono.
+Die Angaben stehen in deiner Sicherung und bei allen, mit denen du dieses Kind teilst.	I dati sono nel tuo backup e da tutti quelli con cui condividi questo bambino.
+Das können in eurer Familie nur Eltern ändern.	Nella vostra famiglia solo i genitori possono modificarlo.
+Kein Wettbewerb, nur eine Erinnerung, dass alle mal dran sind. Seid ihr in derselben Familie, seht ihr beide dieselbe Liste.	Nessuna gara, solo un promemoria che prima o poi tocca a tutti. Se siete nella stessa famiglia, vedete entrambi la stessa lista.
+Kinder an Babysitter oder Tagesmutter übergeben und zurücknehmen	Affidare i bambini a babysitter o tagesmutter e riprenderli
+{0} Familien mit Kindern, Personen und Einladungen	{0} famiglie con bambini, persone e inviti
+Kinder, Personen und Einladungen	Bambini, persone e inviti
+Wer darf was sehen und ändern?	Chi può vedere e modificare cosa?
+In eine Familie oder als Betreuung	In una famiglia o per occuparti di bambini
+Ausgeschaltet	Disattivato
+Pinnwand, Abstimmungen, Einkaufslisten und Übergaben	Bacheca, votazioni, liste della spesa e affidamenti
+Worüber möchtest du benachrichtigt werden?	Per che cosa vuoi ricevere notifiche?
+Familie, Betreuung und Kinder	Famiglia, assistenza e bambini
+Pinnwand, Abstimmungen, Aufgaben und Einkauf	Bacheca, votazioni, faccende e spesa
+Kita, Schule und Elternabende	Asilo, scuola e riunioni dei genitori
+Termine, Vorsorge und Entwicklung	Appuntamenti, controlli e sviluppo
+Vorrat, Übergabe und Nachtdienst	Scorte, passaggio di consegne e turno di notte
+Album, Hobbys, Wörter und To-do-Liste	Album, hobby, parole e lista delle cose da fare
+Auch die anderen Handys in eurer Familie haben noch keine Sicherung.	Nemmeno gli altri telefoni della vostra famiglia hanno ancora un backup.
+Höchstens zwei am Tag, auf der Seite Heute. Die Antworten machen eure eigenen Vorhersagen genauer und werden nicht verschickt, nur in eurer Familie abgeglichen.	Al massimo due al giorno, nella pagina Oggi. Le risposte rendono più precise le vostre previsioni e non vengono inviate, solo sincronizzate nella vostra famiglia.
+Ich habe eine Einladung	Ho un invito
+Wer nutzt die App hier?	Chi usa l’app qui?
+Danach richtet sich, was du als Nächstes siehst. Später geht auch alles andere.	Da questo dipende ciò che vedi dopo. Tutto il resto è possibile anche più avanti.
+Eltern: Wir richten unsere Familie ein	Genitori: configuriamo la nostra famiglia
+Ich gehöre zu einer Familie, die Zwergentakt schon nutzt	Faccio parte di una famiglia che usa già Zwergentakt
+Ich betreue Kinder, zum Beispiel als Babysitter oder Tagesmutter	Mi occupo di bambini, per esempio come babysitter o tagesmutter
+Hast du eigene Kinder und betreust auch andere, beginne mit deiner Familie. Die Betreuung kommt danach dazu, beides bleibt getrennt.	Se hai figli tuoi e ti occupi anche di altri bambini, comincia dalla tua famiglia. L’assistenza si aggiunge dopo, le due cose restano separate.
+Kinder betreuen	Occuparsi di bambini
+Eltern übergeben dir ihre Kinder in der App. Du kannst mehrere Familien gleichzeitig betreuen.	I genitori ti affidano i loro bambini nell’app. Puoi seguire più famiglie contemporaneamente.
+Einmal einladen lassen	Ricevere un invito una volta
+Die Eltern öffnen Orga, Betreuung und richten dich ein. Du bekommst eine Datei und einen Code.	I genitori aprono Orga, Assistenza e ti inseriscono. Ricevi un file e un codice.
+Übernehmen und bestätigen	Prendere in carico e confermare
+Übergeben dir die Eltern ein Kind, tippst du auf „Ja, ich übernehme“. Dann siehst du Notfallkarte, Tagebuch und was die Eltern sonst freigeben.	Quando i genitori ti affidano un bambino, tocca «Sì, me ne occupo io». Poi vedi la scheda di emergenza, il diario e ciò che i genitori condividono in più.
+Am Ende tippst du auf „Zurückgeben“, und die Eltern bestätigen. Danach verschwinden die Einträge von deinem Handy.	Alla fine tocchi «Restituisci» e i genitori confermano. Dopo, le voci scompaiono dal tuo telefono.
+Ich habe noch keine Einladung	Non ho ancora un invito
+In eurer Familie	Nella vostra famiglia
+{0} ist auf diesem Handy mit niemandem geteilt, deshalb bleibt alles nur hier.	{0} non è condiviso con nessuno su questo telefono, quindi tutto resta solo qui.
+Jemanden einladen	Invita qualcuno
+Dieses Handy hat keinen Zugang mehr zu dieser Familie. Mit einer neuen Einladung geht es weiter.	Questo telefono non ha più accesso a questa famiglia. Con un nuovo invito si può continuare.
+Die gemeinsame Datei ist verschlüsselt. Bitte gib den Einladungscode ein.	Il file condiviso è cifrato. Inserisci il codice d’invito.
+{0} hat übernommen: {1}	{0} ha accettato: {1}
+{0} möchte zurückgeben: {1}	{0} vorrebbe restituire: {1}
+{0} hat abgelehnt: {1}	{0} ha rifiutato: {1}
+Wieder bei den Eltern: {0}	Di nuovo dai genitori: {0}
+Diese Seite ist in dieser Familie für dich ausgeblendet.	Questa pagina è nascosta per te in questa famiglia.
+Was du hier schreibst, sehen alle in dieser Familie.\n\nNicht erlaubt sind Beleidigungen, Drohungen, Hass, Gewalt, sexuelle Inhalte und private Angaben über andere.\n\nStört dich ein Beitrag, tippe auf die drei Punkte und dann auf „Melden“. Er ist dann ausgeblendet, bis Eltern entscheiden. Eltern können Beiträge löschen und Personen aus der Familie nehmen.\n\nDie Beiträge liegen nur auf euren Handys und in eurer gemeinsamen Datei. Der Entwickler der App kann sie nicht sehen.	Ciò che scrivi qui lo vedono tutti in questa famiglia.\n\nNon sono ammessi insulti, minacce, odio, violenza, contenuti sessuali e dati privati di altre persone.\n\nSe un messaggio ti disturba, tocca i tre puntini e poi «Segnala». Resta nascosto finché i genitori non decidono. I genitori possono eliminare messaggi e togliere persone dalla famiglia.\n\nI messaggi si trovano solo sui vostri telefoni e nel vostro file condiviso. Lo sviluppatore dell’app non può vederli.
+Kurze Nachrichten für alle in dieser Familie. Andere Familien sehen sie nicht.	Brevi messaggi per tutti in questa famiglia. Le altre famiglie non li vedono.
+Eine Liste je Geschäft, für alle in dieser Familie. Im Laden antippen, was im Wagen liegt.	Una lista per negozio, per tutti in questa famiglia. In negozio tocca ciò che è nel carrello.
+Jede Person hat eine Rolle. Sie bestimmt, was die Person sieht und ändern darf. Eltern sind die Verwalter.	Ogni persona ha un ruolo. Stabilisce che cosa vede e può modificare. I genitori sono gli amministratori.
+Wer hat welche Rolle?	Chi ha quale ruolo?
+Personen verwalten	Gestisci persone
+Was die Rollen sehen und dürfen	Che cosa vedono e possono fare i ruoli
+Sollen Großeltern zum Beispiel die Einkaufsliste nicht sehen, tippe auf die Rolle und wähle dort „Nicht zeigen“. Für einzelne Personen legst du eine eigene Rolle an.	Se per esempio i nonni non devono vedere la lista della spesa, tocca il ruolo e scegli «Nascondi». Per singole persone crea un ruolo personalizzato.
+Die Rollen verhindern versehentliche Änderungen in der App, sie sind keine Verschlüsselung. Wer einen Einladungscode hat, könnte die Datei auch anders öffnen. Soll jemand sicher nichts ändern können, gib die Datei in Google Drive nur zum Ansehen frei.	I ruoli evitano modifiche accidentali nell’app, non sono una cifratura. Chi ha un codice d’invito potrebbe aprire il file anche in altro modo. Se qualcuno non deve assolutamente poter modificare nulla, condividi il file in Google Drive in sola visualizzazione.
+Zurücksetzen	Ripristina
+Personen mit dieser Rolle können danach nur noch ansehen, bis du ihnen eine andere gibst.	Le persone con questo ruolo potranno solo guardare finché non ne assegni loro un altro.
+Baut euch Knöpfe für alles, was in der App noch fehlt. Ein Tipp darauf schreibt den Eintrag ins Tagebuch. In der Familie sehen alle dieselben Kacheln.	Create pulsanti per tutto ciò che manca ancora nell’app. Un tocco scrive la voce nel diario. In famiglia tutti vedono gli stessi riquadri.
+Der Abgleich mit der Familie steht	La sincronizzazione con la famiglia è ferma
+Familie und Einladungen	Famiglia e inviti
+Hier legst du fest, wer zu eurer Familie gehört, auch ohne eigenes Handy. Mit einer Einladung sind andere auf ihrem Handy dabei. Jede Person bekommt dafür einen eigenen Code, den du jederzeit zurücknehmen kannst. Ihr braucht nur eine gemeinsame Datei in Google Drive, kein Konto bei der App.	Qui stabilisci chi fa parte della vostra famiglia, anche senza telefono proprio. Con un invito gli altri partecipano dal loro telefono. Ogni persona riceve un codice proprio, che puoi ritirare in qualsiasi momento. Vi serve solo un file condiviso in Google Drive, nessun account nell’app.
+Tippe auf „Person hinzufügen“, zum Beispiel für den anderen Elternteil. Nutzt du die App allein, geh einfach weiter.	Tocca «Aggiungi persona», per esempio per l’altro genitore. Se nessun altro usa l’app, vai semplicemente avanti.
+Eltern verwalten alles. Bei allen anderen bestimmst du je Bereich, was sie sehen und ändern dürfen. So sehen Großeltern zum Beispiel das Tagebuch, aber nicht die Einkaufsliste.	I genitori gestiscono tutto. Per gli altri decidi area per area che cosa possono vedere e modificare. I nonni, per esempio, vedono il diario ma non la lista della spesa.
+Tippe unten auf „Großeltern und Betreuung“ und sieh dir an, was sie dürfen.	Tocca in basso «Nonni e babysitter» e guarda che cosa possono fare.
+Pinnwand, Einkauf und Abstimmungen	Bacheca, spesa e votazioni
+Was die ganze Familie angeht, steht an einem Ort und nicht bei einem einzelnen Kind. Lebt ein Kind in zwei Familien, bleiben beide getrennt. Welche Neuigkeiten dein Handy meldet, stellst du unter Mehr, Benachrichtigungen ein.	Ciò che riguarda tutta la famiglia sta in un unico posto e non in un singolo bambino. Se un bambino vive in due famiglie, restano separate. In Altro, Notifiche scegli quali novità segnala il tuo telefono.
+Pinne eine kurze Nachricht an. Einkaufslisten, Aufgaben und Abstimmungen findest du im Reiter Orga.	Appendi un breve messaggio. Liste della spesa, faccende e votazioni si trovano nella scheda Orga.
+Babysitter und Betreuung	Babysitter e assistenza
+Übergib Kinder für ein paar Stunden an Babysitter, Tagesmutter oder Großeltern. Du bestimmst, was sie sehen. Sie bestätigen die Übernahme, du bestätigst die Rückgabe. Betreust du selbst Kinder, nimmst du hier die Einladung der Eltern an.	Affida i bambini per qualche ora a babysitter, tagesmutter o nonni. Decidi tu che cosa vedono. Loro confermano la presa in carico, tu confermi la restituzione. Se ti occupi tu di bambini, accetta qui l’invito dei genitori.
+Tippe auf „Betreuung einrichten“. Braucht ihr das gerade nicht, geh einfach weiter.	Tocca «Configura assistenza». Se ora non vi serve, vai semplicemente avanti.
+Nicht nötig. Sicherungen öffnen die Codes eurer Familie.	Non necessario. I codici della vostra famiglia aprono i backup.
+Diese Sicherung öffnet ein Code aus eurer Familie. Er steht auf dem Handy eines anderen Elternteils unter Mehr, Familie bei deinem Namen.	Un codice della vostra famiglia apre questo backup. Si trova sul telefono di un altro genitore in Altro, Famiglia, accanto al tuo nome.
+Gib den Code nur dieser Person und nicht zusammen mit der Datei weiter.	Dai il codice solo a questa persona e non insieme al file.
+Den Einladungscode zeigt das andere Handy unter Mehr, Familie bei deinem Namen.	L’altro telefono mostra il codice d’invito in Altro, Famiglia, accanto al tuo nome.
+Schlaf, Essen und Tagebuch	Sonno, pasti e diario
+Kita, Schule und Hausaufgaben	Asilo, scuola e compiti
+Termine, Krankheit und Medikamente	Appuntamenti, malattie e farmaci
+Neue Nachrichten an der Pinnwand	Nuovi messaggi in bacheca
+Neue Abstimmungen	Nuove votazioni
+Neues auf Einkaufslisten	Novità nelle liste della spesa
+Übergaben an Betreuer	Affidamenti a chi si occupa dei bambini
+Neu an der Pinnwand	Novità in bacheca
+Neu auf der Einkaufsliste	Novità nella lista della spesa
+Alle Kategorien auf einmal	Tutte le categorie insieme
+Eltern verwalten alles. Bei allen anderen stellst du jede Kategorie einzeln ein: nicht zeigen, ansehen oder ändern. Großeltern sehen am Anfang alles und ändern nur den Schlaf.	I genitori gestiscono tutto. Per gli altri imposti ogni categoria separatamente: nascondere, vedere o modificare. All’inizio i nonni vedono tutto e modificano solo il sonno.
+Freizeit	Tempo libero
+Sehen alles und ändern nur den Schlaf	Vedono tutto e modificano solo il sonno
+Tippe auf eine Kategorie, um sie einzeln einzustellen.	Tocca una categoria per impostarla separatamente.
+Wachstum	Crescita
+alle Kategorien	tutte le categorie
+{0} Kategorien	{0} categorie

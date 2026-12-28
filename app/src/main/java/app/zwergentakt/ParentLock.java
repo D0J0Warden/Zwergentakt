@@ -31,9 +31,11 @@ import java.util.Set;
  * Sie hält Kinder fern und verschlüsselt nichts. Notfallkarte und Rufnummern sind nie gesperrt.
  */
 final class ParentLock {
-    static final String SETTINGS = "settings", DATA = "data", FAMILY = "family", DIARY = "diary", REWARDS = "rewards", WISHES = "wishes";
-    private static final String[] AREAS = {SETTINGS, DATA, FAMILY, DIARY, REWARDS, WISHES};
-    private static final String[] NAMES = {"Einstellungen und Angaben zum Kind", "Daten und Sicherung", "Gemeinsames Profil und Kinder", "Tagebuch", "Sterne, Taschengeld und Medienzeit", "Wunschliste"};
+    static final String SETTINGS = "settings", DATA = "data", FAMILY = "family", DIARY = "diary", REWARDS = "rewards", WISHES = "wishes",
+            TEAM = "team", SCHOOL = "school", HEALTH = "health", STOCK = "stock", FREE = "free";
+    private static final String[] AREAS = {SETTINGS, DATA, FAMILY, DIARY, REWARDS, WISHES, TEAM, SCHOOL, HEALTH, STOCK, FREE};
+    private static final String[] NAMES = {"Einstellungen und Angaben zum Kind", "Daten und Sicherung", "Familie, Betreuung und Kinder", "Tagebuch", "Sterne, Taschengeld und Medienzeit", "Wunschliste",
+            "Pinnwand, Abstimmungen, Aufgaben und Einkauf", "Kita, Schule und Elternabende", "Termine, Vorsorge und Entwicklung", "Vorrat, Übergabe und Nachtdienst", "Album, Hobbys, Wörter und To-do-Liste"};
     /** So lange bleibt nach dem Entsperren alles offen. */
     private static final long GRACE = 60_000;
     private static final int ROUNDS = 10_000, SHORTEST = 4, LONGEST = 8, TRIES = 5;
@@ -77,12 +79,49 @@ final class ParentLock {
                 return REWARDS;
             case MainActivity.FAMILIES:
             case MainActivity.ROLES:
+            case MainActivity.CARE:
                 return FAMILY;
             case MainActivity.WISHES:
                 return WISHES;
+            case MainActivity.BOARD:
+            case MainActivity.JOBS:
+            case MainActivity.POLLS:
+            case MainActivity.SHOP:
+                return TEAM;
+            case MainActivity.DAYCARE:
+            case MainActivity.SCHOOL:
+            case MainActivity.TASKS:
+            case MainActivity.MEALS:
+            case MainActivity.HOLIDAYS:
+            case MainActivity.EXAMS:
+            case MainActivity.EVENINGS:
+                return SCHOOL;
+            case MainActivity.CHECKUPS:
+            case MainActivity.VACCINES:
+            case MainActivity.PASS:
+            case MainActivity.GROWTH:
+            case MainActivity.TEETH:
+            case MainActivity.WEEKS:
+            case MainActivity.MIDWIFE:
+                return HEALTH;
+            case MainActivity.STOCK:
+            case MainActivity.PUMP:
+            case MainActivity.HANDOVER:
+            case MainActivity.DUTY:
+                return STOCK;
+            case MainActivity.ALBUM:
+            case MainActivity.HOBBIES:
+            case MainActivity.WORDS:
+            case MainActivity.HABITS:
+                return FREE;
             default:
                 return null;
         }
+    }
+
+    /** Was eine Karte auf „Heute“ über eine Seite verrät. Ist die Seite gesperrt, steht dort nur, dass es etwas gibt. */
+    static String veil(Context c, int tab, String text) {
+        return text != null && closed(c, area(tab)) ? T.t("Nur für Eltern") : text;
     }
 
     /** Ob dieser Bereich gerade eine PIN braucht. */

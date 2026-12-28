@@ -2794,7 +2794,7 @@ Idee senden	إرسال فكرة
 Nächste Idee ab {0}	الفكرة التالية ابتداءً من {0}
 Meine Idee	فكرتي
 Was fehlt dir in der App, was könnte einfacher sein? Dein Mailprogramm öffnet sich, du schreibst deine Idee und schickst sie selbst ab. Der Empfänger sieht dabei deine Mailadresse. Danach geht es in 14 Tagen wieder.	ما الذي ينقصك في التطبيق، وما الذي يمكن أن يكون أسهل؟ يُفتح برنامج البريد لديك، فتكتب فكرتك وترسلها بنفسك. سيرى المستلم عنوان بريدك الإلكتروني. بعد ذلك يمكنك إرسال فكرة أخرى بعد 14 يومًا.
-Zwergentakt braucht wieder Zugriff auf deine Dateien, für Sicherung und gemeinsames Profil.	يحتاج Zwergentakt مجددًا إلى الوصول إلى ملفاتك، من أجل النسخة الاحتياطية والملف المشترك.
+Zwergentakt braucht wieder Zugriff auf deine Dateien, für Sicherung und Familie.	يحتاج Zwergentakt مجددًا إلى الوصول إلى ملفاتك، من أجل النسخة الاحتياطية والعائلة.
 Zugriff erlauben	السماح بالوصول
 Dieser Browser kann keine Ordner merken. Nimm am Computer Chrome oder Edge.	لا يستطيع هذا المتصفح تذكّر المجلدات. استخدم Chrome أو Edge على الكمبيوتر.
 Dieser Browser kann keine gemeinsame Datei nutzen. Nimm am Computer Chrome oder Edge.	لا يستطيع هذا المتصفح استخدام ملف مشترك. استخدم Chrome أو Edge على الكمبيوتر.
@@ -2815,3 +2815,214 @@ Darf mich abholen	يُسمح له باصطحابي
 Version {0}. Alle Daten bleiben auf diesem Handy, außer du teilst oder exportierst sie selbst. Der Quellcode ist für alle einsehbar, Änderungen sind nicht erlaubt. Welche freien Bausteine darin stecken, steht unter „Lizenzen“. Die App ist kein Medizinprodukt und ersetzt keine ärztliche Beratung.	الإصدار {0}. تبقى كل البيانات على هذا الهاتف ما لم تشاركها أو تصدّرها بنفسك. يمكن للجميع الاطلاع على الشيفرة المصدرية، ولا يُسمح بتعديلها. المكونات الحرة المستخدمة مذكورة ضمن «التراخيص». التطبيق ليس جهازًا طبيًا ولا يغني عن الاستشارة الطبية.
 Quellcode für alle einsehbar	الشيفرة المصدرية متاحة للاطلاع
 Der Quellcode steht auf GitHub. Die App darfst du kostenlos nutzen und unverändert weitergeben.	الشيفرة المصدرية على GitHub. يمكنك استخدام التطبيق مجانًا ومشاركته دون تعديل.
+Teilt die Nächte auf, damit alle einmal durchschlafen. Der Plan erscheint auf „Heute“, im Nachtmodus und auf den Handys eurer Familie.	يوزّع الليالي بحيث يتمكن الجميع من النوم ليلة كاملة بين الحين والآخر. تظهر الخطة في «اليوم» وفي الوضع الليلي وعلى هواتف عائلتكم.
+Alle Familien	كل العائلات
+Jede Familie hat eigene Personen, eine eigene Pinnwand und eigene Listen. Ein Kind kann in mehreren Familien sein, zum Beispiel bei Mama und bei Papa.	لكل عائلة أشخاصها ولوحتها وقوائمها الخاصة. يمكن أن يكون الطفل في أكثر من عائلة، مثلاً عند الأم وعند الأب.
+Weitere Familie anlegen	إنشاء عائلة أخرى
+Weitere Familie	عائلة أخرى
+Eine weitere Familie brauchst du nur, wenn verschiedene Menschen Verschiedenes sehen sollen, etwa in Patchwork-Familien oder als Tagesmutter.	لا تحتاج إلى عائلة أخرى إلا إذا كان على أشخاص مختلفين رؤية أشياء مختلفة، مثلاً في العائلات المركّبة أو عند العمل في رعاية الأطفال.
+noch keine	لا شيء بعد
+Personen	الأشخاص
+Du	أنت
+Person ohne Namen	شخص بلا اسم
+Hier legst du fest, wer zur Familie gehört. Pinnwand, Aufgaben, Einkauf und Abstimmungen sieht nur diese Familie.	هنا تحدد من ينتمي إلى العائلة. لا يرى اللوحة والمهام والمشتريات والتصويت إلا هذه العائلة.
+Name der Familie	اسم العائلة
+Zum Beispiel: Familie Sommer	مثلاً: عائلة أحمد
+Auch in: {0}	أيضاً في: {0}
+In dieser Familie ist noch kein Kind.	لا يوجد طفل في هذه العائلة بعد.
+Kind hinzufügen	إضافة طفل
+Dabei mit eigenem Handy	مشارك بهاتفه الخاص
+Eingeladen, noch nicht dabei	تمت دعوته ولم ينضم بعد
+Ohne eigenes Handy	من دون هاتف خاص
+Hat noch eine ältere Version. Ab 5.0 gleicht das Handy wieder ab und bekommt einen eigenen Code.	ما زال لديه إصدار أقدم. ابتداءً من 5.0 يعود الهاتف إلى المزامنة ويحصل على رمز خاص به.
+Person hinzufügen	إضافة شخص
+Eine Person braucht kein Handy, um Aufgaben zu bekommen oder abzustimmen. Mit einer Einladung ist sie auf dem eigenen Handy dabei.	لا يحتاج الشخص إلى هاتف ليحصل على مهام أو ليصوّت. بالدعوة يشارك من هاتفه الخاص.
+Rollen und Berechtigungen	الأدوار والأذونات
+Noch liegt alles nur auf diesem Handy. Bei der ersten Einladung legst du eine Datei in Google Drive an, danach gleichen sich eure Handys von selbst ab.	كل شيء ما زال على هذا الهاتف فقط. عند أول دعوة تنشئ ملفاً في Google Drive، وبعدها تتزامن هواتفكم تلقائياً.
+Familie von diesem Handy entfernen	إزالة العائلة من هذا الهاتف
+Abgleich	المزامنة
+Nicht mehr gemeinsam nutzen	إيقاف المشاركة
+Nicht mehr gemeinsam nutzen?	إيقاف المشاركة؟
+Alle Einträge bleiben auf diesem Handy, gleichen sich aber nicht mehr ab. Die anderen machen ohne dich weiter.	تبقى كل الإدخالات على هذا الهاتف لكنها لا تتزامن بعد ذلك. ويواصل الآخرون من دونك.
+Pinnwand, Aufgaben, Listen und Personen dieser Familie werden auf diesem Handy gelöscht. Die Kinder und ihre Einträge bleiben. Auf anderen Handys ändert sich nichts.	تُحذف لوحة هذه العائلة ومهامها وقوائمها وأشخاصها من هذا الهاتف. يبقى الأطفال وإدخالاتهم. ولا يتغير شيء على الهواتف الأخرى.
+Anzeigen	عرض
+Name, Geburtstag und Schlaf	الاسم وتاريخ الميلاد والنوم
+Aus dieser Familie nehmen	إزالة من هذه العائلة
+Von diesem Handy entfernen	إزالة من هذا الهاتف
+Neues Kind	طفل جديد
+{0} teilen?	مشاركة {0}؟
+Danach sehen alle in dieser Familie die Einträge von {0}: {1}	بعد ذلك يرى كل من في هذه العائلة إدخالات {0}: {1}
+Zu welcher Familie gehört das Kind?	إلى أي عائلة ينتمي الطفل؟
+Name, zum Beispiel Oma Inge	الاسم، مثلاً الجدة إنغه
+Rolle	الدور
+Bitte gib der Person einen Namen.	يرجى إدخال اسم للشخص.
+Einladung zeigen	عرض الدعوة
+Auf ein neues Handy einladen	الدعوة إلى هاتف جديد
+Aufs eigene Handy einladen	الدعوة إلى الهاتف الخاص
+Einladung zurücknehmen	سحب الدعوة
+Der Code gilt nicht mehr.	لم يعد الرمز صالحاً.
+Code für die Sicherungen dieser Person	رمز النسخ الاحتياطية لهذا الشخص
+Ohne eigenes Passwort öffnet dieser Code die Sicherungen vom Handy dieser Person, falls es verloren geht:\n\n{0}\n\nEinladen kann man damit niemanden.	من دون كلمة مرور خاصة، يفتح هذا الرمز النسخ الاحتياطية من هاتف هذا الشخص إذا ضاع:\n\n{0}\n\nولا يمكن استخدامه لدعوة أحد.
+Neue Person	شخص جديد
+Das Handy dieser Person gleicht danach nicht mehr ab. Was schon darauf ist, bleibt dort. Nimm der Person in Google Drive auch den Zugriff auf „{0}“.	لن يتزامن هاتف هذا الشخص بعد ذلك. ما هو موجود عليه يبقى هناك. أزل أيضاً وصول الشخص إلى «{0}» في Google Drive.
+Aufgaben und Stimmen dieser Person bleiben erhalten.	تبقى مهام هذا الشخص وأصواته محفوظة.
+Einmal vorbereiten	التحضير مرة واحدة
+Dieser Code gilt nur für {0} und für ein Handy. Nach dem Annehmen verfällt er. Danach tippst du auf „Jetzt übergeben“.	هذا الرمز صالح فقط لـ {0} ولهاتف واحد. تنتهي صلاحيته بعد القبول. بعد ذلك اضغط على «التسليم الآن».
+Dieser Code gilt nur für {0}, für ein Handy und mit der Rolle „{1}“. Nach dem Annehmen verfällt er.	هذا الرمز صالح فقط لـ {0} ولهاتف واحد وبالدور «{1}». تنتهي صلاحيته بعد القبول.
+1. Öffne Google Drive und suche „{0}“.\n2. Tippe auf Teilen, gib die Adresse der Person ein und wähle „Mitbearbeiter“.\n3. Auf dem anderen Handy Zwergentakt installieren und „Ich betreue Kinder“ wählen, sonst Orga, Betreuung, Einladung annehmen. Die Datei liegt in Drive unter „Für mich freigegeben“.\n4. Dort den Code scannen oder eintippen.\n\nTeile die Datei nur mit einzelnen Personen und nicht über einen offenen Link.	1. افتح Google Drive وابحث عن «{0}».\n2. اضغط على مشاركة، وأدخل عنوان الشخص واختر «محرِّر».\n3. ثبّت Zwergentakt على الهاتف الآخر واختر «أرعى أطفالاً»، أو افتح Orga ثم الرعاية ثم قبول الدعوة. الملف في Drive تحت «تمت مشاركتها معي».\n4. امسح الرمز هناك أو اكتبه.\n\nشارك الملف مع أشخاص محددين فقط وليس عبر رابط مفتوح.
+1. Öffne Google Drive und suche „{0}“.\n2. Tippe auf Teilen, gib die Adresse der Person ein und wähle „Mitbearbeiter“.\n3. Auf dem anderen Handy Zwergentakt installieren, dann Mehr, Familie, Einladung annehmen. Die Datei liegt in Drive unter „Für mich freigegeben“.\n4. Dort den Code scannen oder eintippen.\n\nTeile die Datei nur mit einzelnen Personen und nicht über einen offenen Link.	1. افتح Google Drive وابحث عن «{0}».\n2. اضغط على مشاركة، وأدخل عنوان الشخص واختر «محرِّر».\n3. ثبّت Zwergentakt على الهاتف الآخر، ثم المزيد، العائلة، قبول الدعوة. الملف في Drive تحت «تمت مشاركتها معي».\n4. امسح الرمز هناك أو اكتبه.\n\nشارك الملف مع أشخاص محددين فقط وليس عبر رابط مفتوح.
+Ein Handy in eurer Familie hat noch eine ältere Version. Es gleicht erst wieder ab, wenn dort mindestens Version 5.0 läuft.	ما زال أحد هواتف عائلتكم يستخدم إصداراً أقدم. لن يتزامن من جديد إلا مع الإصدار 5.0 أو أحدث.
+Die Familie wird geladen.	جارٍ تحميل العائلة.
+Die gewählte Datei gehört zu keiner Familie.	الملف المختار لا ينتمي إلى أي عائلة.
+Dieser Einladungscode gilt nicht mehr. Bitte lass dir eine neue Einladung geben.	لم يعد رمز الدعوة هذا صالحاً. اطلب دعوة جديدة من فضلك.
+Diese Betreuung ist hier schon eingerichtet.	هذه الرعاية مُعدّة هنا بالفعل.
+Diese Familie ist hier schon eingerichtet.	هذه العائلة مُعدّة هنا بالفعل.
+Betreuung	الرعاية
+Übergib Kinder an Babysitter, Tagesmutter oder Großeltern, für ein paar Stunden oder jeden Tag. Ihr bestätigt beide, und du kannst sie jederzeit zurücknehmen.	سلّم الأطفال إلى جليسة أطفال أو مربية أو إلى الأجداد، لبضع ساعات أو كل يوم. يؤكد الطرفان، ويمكنك استعادتهم في أي وقت.
+Kinder, die du betreust	الأطفال الذين ترعاهم
+Wer deine Kinder betreut	من يرعى أطفالك
+Betreuung einrichten	إعداد الرعاية
+Ich betreue Kinder: Einladung annehmen	أرعى أطفالاً: قبول الدعوة
+Benachrichtigungen	الإشعارات
+Die Betreuung sieht nur, was du auswählst. Nach der Rückgabe verschwinden die Kinder von ihrem Handy.	لا يرى مقدّم الرعاية إلا ما تختاره أنت. وبعد الإعادة يختفي الأطفال من هاتفه.
+Sieht: {0}	يرى: {0}
+Eingerichtet von {0}. Was du hier änderst, geht über das Handy, auf dem die Betreuung eingerichtet ist.	أعدّها {0}. ما تغيّره هنا يمر عبر الهاتف الذي أُعدّت عليه الرعاية.
+dem anderen Elternteil	الوالد الآخر
+Jetzt übergeben	التسليم الآن
+Übergabe abbrechen	إلغاء التسليم
+Bestätigen: wieder bei uns	تأكيد: عادوا إلينا
+Zurücknehmen	استعادة
+Wird gerade geladen.	جارٍ التحميل.
+Eltern: {0}	الوالدان: {0}
+Du siehst: {0}	ترى: {0}
+Ja, ich übernehme	نعم، أستلمهم
+Ablehnen	رفض
+Die Angaben kommen gleich an.	ستصل البيانات بعد قليل.
+{0} öffnen	فتح {0}
+Zurückgeben	إعادة
+Doch noch behalten	الاحتفاظ بهم الآن
+Diese Betreuung beenden	إنهاء هذه الرعاية
+Diese Betreuung beenden?	إنهاء هذه الرعاية؟
+Danach können dir die Eltern die Kinder nur mit einer neuen Einladung übergeben.	بعد ذلك لا يمكن للوالدين تسليمك الأطفال إلا بدعوة جديدة.
+Angeboten seit {0}, wartet auf die Bestätigung	عُرض منذ {0}، بانتظار التأكيد
+Möchtest du übernehmen?	هل تريد الاستلام؟
+Dort seit {0}	هناك منذ {0}
+Bei dir seit {0}	لديك منذ {0}
+Soll zurück, seit {0}	مطلوب إعادتهم، منذ {0}
+Zurückgegeben, wartet auf die Bestätigung der Eltern	أُعيدوا، بانتظار تأكيد الوالدين
+Gerade bei euch	لديكم الآن
+Gerade bei den Eltern	لدى الوالدين الآن
+Notfallkarte und Nummern	بطاقة الطوارئ والأرقام
+Du sollst übernehmen: {0}. Bitte bestätigen.	مطلوب منك استلام: {0}. يرجى التأكيد.
+Tagesplan	خطة اليوم
+Sobald dir ein Kind übergeben ist, erscheint es hier mit Notfallkarte und Tagesplan.	بمجرد تسليمك طفلاً، يظهر هنا مع بطاقة الطوارئ وخطة اليوم.
+Eigenes Kind eintragen	إضافة طفل لك
+Angeboten. {0} bekommt eine Nachricht und bestätigt in der App.	تم العرض. تصل رسالة إلى {0} ثم يأتي التأكيد في التطبيق.
+Wieder bei euch. Auf dem anderen Handy verschwinden die Einträge beim nächsten Abgleich.	عادوا إليكم. تختفي الإدخالات من الهاتف الآخر عند المزامنة التالية.
+Übernommen. Die Eltern sehen es beim nächsten Abgleich.	تم الاستلام. سيرى الوالدان ذلك عند المزامنة التالية.
+Zurückgegeben. Die Eltern bestätigen noch.	تمت الإعادة. بقي تأكيد الوالدين.
+Abgelehnt. Die Eltern sehen es beim nächsten Abgleich.	تم الرفض. سيرى الوالدان ذلك عند المزامنة التالية.
+Wer betreut?	من يقدّم الرعاية؟
+Name, zum Beispiel Tanja	الاسم، مثلاً تانيا
+Welche Kinder?	أي أطفال؟
+Was soll die Betreuung sehen?	ماذا يرى مقدّم الرعاية؟
+Vom Tagebuch sind es nur die letzten sieben Tage. Familienpinnwand, Einkauf, Taschengeld und Album bleiben immer bei euch.	من اليوميات آخر سبعة أيام فقط. أما لوحة العائلة والمشتريات والمصروف والألبوم فتبقى لديكم دائماً.
+Bitte wähle mindestens ein Kind.	يرجى اختيار طفل واحد على الأقل.
+Betreuung {0}	رعاية {0}
+Die Kinder sind gerade dort. Nimm sie besser erst zurück, sonst gehen Einträge verloren, die noch nicht abgeglichen sind.	الأطفال هناك الآن. من الأفضل استعادتهم أولاً، وإلا ضاعت إدخالات لم تتزامن بعد.
+Danach braucht {0} eine neue Einladung, um eure Kinder wieder zu übernehmen.	بعد ذلك يحتاج {0} إلى دعوة جديدة لاستلام أطفالكم من جديد.
+Unsere Familie	عائلتنا
+Familie {0}	عائلة {0}
+Familie von {0}	عائلة {0}
+In Betreuung	في الرعاية
+Dafür müssen beide Handys in derselben Familie sein. Die Stunden daneben gehen auch ohne.	لهذا يجب أن يكون الهاتفان في العائلة نفسها. أما الساعات بجانبه فتعمل من دون ذلك.
+Dieses Handy hat in der Familie die Rolle „Kind“. Diese Ansicht gibt es nur in der vollständigen Fassung. Eltern können die Rolle auf ihrem Handy ändern.	دور هذا الهاتف في العائلة هو «طفل». هذا العرض متوفر فقط في النسخة الكاملة. يمكن للوالدين تغيير الدور على هاتفهما.
+Die Angaben stehen in deiner Sicherung und bei allen, mit denen du dieses Kind teilst.	البيانات موجودة في نسختك الاحتياطية ولدى كل من تشاركه هذا الطفل.
+Das können in eurer Familie nur Eltern ändern.	في عائلتكم يمكن للوالدين فقط تغيير ذلك.
+Kein Wettbewerb, nur eine Erinnerung, dass alle mal dran sind. Seid ihr in derselben Familie, seht ihr beide dieselbe Liste.	ليست منافسة، بل مجرد تذكير بأن الدور يأتي على الجميع. إذا كنتما في العائلة نفسها، ترى أنت والطرف الآخر القائمة نفسها.
+Kinder an Babysitter oder Tagesmutter übergeben und zurücknehmen	تسليم الأطفال إلى جليسة أطفال أو مربية واستعادتهم
+{0} Familien mit Kindern, Personen und Einladungen	{0} عائلات مع الأطفال والأشخاص والدعوات
+Kinder, Personen und Einladungen	الأطفال والأشخاص والدعوات
+Wer darf was sehen und ändern?	من يمكنه رؤية ماذا وتغييره؟
+In eine Familie oder als Betreuung	إلى عائلة أو لرعاية الأطفال
+Ausgeschaltet	متوقف
+Pinnwand, Abstimmungen, Einkaufslisten und Übergaben	اللوحة والتصويت وقوائم التسوق والتسليم
+Worüber möchtest du benachrichtigt werden?	ما الذي تريد تلقي إشعارات عنه؟
+Familie, Betreuung und Kinder	العائلة والرعاية والأطفال
+Pinnwand, Abstimmungen, Aufgaben und Einkauf	اللوحة والتصويت والمهام والمشتريات
+Kita, Schule und Elternabende	الروضة والمدرسة واجتماعات الأهل
+Termine, Vorsorge und Entwicklung	المواعيد والفحوصات والنمو
+Vorrat, Übergabe und Nachtdienst	المخزون والتسليم والمناوبة الليلية
+Album, Hobbys, Wörter und To-do-Liste	الألبوم والهوايات والكلمات وقائمة المهام
+Auch die anderen Handys in eurer Familie haben noch keine Sicherung.	الهواتف الأخرى في عائلتكم ليس لديها نسخة احتياطية بعد أيضاً.
+Höchstens zwei am Tag, auf der Seite Heute. Die Antworten machen eure eigenen Vorhersagen genauer und werden nicht verschickt, nur in eurer Familie abgeglichen.	سؤالان في اليوم كحد أقصى، في صفحة اليوم. الإجابات تجعل توقعاتكم الخاصة أدق ولا تُرسل إلى أي مكان، بل تتزامن داخل عائلتكم فقط.
+Ich habe eine Einladung	لدي دعوة
+Wer nutzt die App hier?	من يستخدم التطبيق هنا؟
+Danach richtet sich, was du als Nächstes siehst. Später geht auch alles andere.	على هذا يعتمد ما ستراه بعد ذلك. وكل شيء آخر ممكن لاحقاً أيضاً.
+Eltern: Wir richten unsere Familie ein	الوالدان: نُعدّ عائلتنا
+Ich gehöre zu einer Familie, die Zwergentakt schon nutzt	أنتمي إلى عائلة تستخدم Zwergentakt بالفعل
+Ich betreue Kinder, zum Beispiel als Babysitter oder Tagesmutter	أرعى أطفالاً، مثلاً كجليسة أطفال أو مربية
+Hast du eigene Kinder und betreust auch andere, beginne mit deiner Familie. Die Betreuung kommt danach dazu, beides bleibt getrennt.	إذا كان لديك أطفال وترعى أطفالاً آخرين أيضاً، فابدأ بعائلتك. تُضاف الرعاية بعد ذلك، ويبقى الاثنان منفصلين.
+Kinder betreuen	رعاية الأطفال
+Eltern übergeben dir ihre Kinder in der App. Du kannst mehrere Familien gleichzeitig betreuen.	يسلّمك الوالدان أطفالهما في التطبيق. يمكنك رعاية أطفال من عدة عائلات في الوقت نفسه.
+Einmal einladen lassen	الحصول على دعوة مرة واحدة
+Die Eltern öffnen Orga, Betreuung und richten dich ein. Du bekommst eine Datei und einen Code.	يفتح الوالدان Orga ثم الرعاية ويضيفانك. تحصل على ملف ورمز.
+Übernehmen und bestätigen	الاستلام والتأكيد
+Übergeben dir die Eltern ein Kind, tippst du auf „Ja, ich übernehme“. Dann siehst du Notfallkarte, Tagebuch und was die Eltern sonst freigeben.	عندما يسلّمك الوالدان طفلاً، اضغط على «نعم، أستلمهم». بعدها ترى بطاقة الطوارئ واليوميات وما يشاركه الوالدان غير ذلك.
+Am Ende tippst du auf „Zurückgeben“, und die Eltern bestätigen. Danach verschwinden die Einträge von deinem Handy.	في النهاية تضغط على «إعادة» ويؤكد الوالدان. بعد ذلك تختفي الإدخالات من هاتفك.
+Ich habe noch keine Einladung	ليست لدي دعوة بعد
+In eurer Familie	في عائلتكم
+{0} ist auf diesem Handy mit niemandem geteilt, deshalb bleibt alles nur hier.	{0} غير مشترك مع أحد على هذا الهاتف، لذلك يبقى كل شيء هنا فقط.
+Jemanden einladen	دعوة شخص
+Dieses Handy hat keinen Zugang mehr zu dieser Familie. Mit einer neuen Einladung geht es weiter.	لم يعد لهذا الهاتف وصول إلى هذه العائلة. يمكن المتابعة بدعوة جديدة.
+Die gemeinsame Datei ist verschlüsselt. Bitte gib den Einladungscode ein.	الملف المشترك مشفّر. يرجى إدخال رمز الدعوة.
+{0} hat übernommen: {1}	{0}: تم الاستلام: {1}
+{0} möchte zurückgeben: {1}	{0}: طلب إعادة: {1}
+{0} hat abgelehnt: {1}	{0}: تم الرفض: {1}
+Wieder bei den Eltern: {0}	عادوا إلى الوالدين: {0}
+Diese Seite ist in dieser Familie für dich ausgeblendet.	هذه الصفحة مخفية عنك في هذه العائلة.
+Was du hier schreibst, sehen alle in dieser Familie.\n\nNicht erlaubt sind Beleidigungen, Drohungen, Hass, Gewalt, sexuelle Inhalte und private Angaben über andere.\n\nStört dich ein Beitrag, tippe auf die drei Punkte und dann auf „Melden“. Er ist dann ausgeblendet, bis Eltern entscheiden. Eltern können Beiträge löschen und Personen aus der Familie nehmen.\n\nDie Beiträge liegen nur auf euren Handys und in eurer gemeinsamen Datei. Der Entwickler der App kann sie nicht sehen.	ما تكتبه هنا يراه كل من في هذه العائلة.\n\nيُمنع السب والتهديد والكراهية والعنف والمحتوى الجنسي والبيانات الخاصة عن الآخرين.\n\nإذا أزعجتك مشاركة، فاضغط على النقاط الثلاث ثم على «إبلاغ». تُخفى المشاركة إلى أن يقرر الوالدان. يمكن للوالدين حذف المشاركات وإزالة أشخاص من العائلة.\n\nالمشاركات موجودة فقط على هواتفكم وفي ملفكم المشترك. ولا يستطيع مطوّر التطبيق رؤيتها.
+Kurze Nachrichten für alle in dieser Familie. Andere Familien sehen sie nicht.	رسائل قصيرة لكل من في هذه العائلة. العائلات الأخرى لا تراها.
+Eine Liste je Geschäft, für alle in dieser Familie. Im Laden antippen, was im Wagen liegt.	قائمة لكل متجر، لكل من في هذه العائلة. في المتجر اضغط على ما أصبح في العربة.
+Jede Person hat eine Rolle. Sie bestimmt, was die Person sieht und ändern darf. Eltern sind die Verwalter.	لكل شخص دور. يحدد الدور ما يراه الشخص وما يمكنه تغييره. الوالدان هما المشرفان.
+Wer hat welche Rolle?	من لديه أي دور؟
+Personen verwalten	إدارة الأشخاص
+Was die Rollen sehen und dürfen	ما الذي تراه الأدوار وما المسموح لها
+Sollen Großeltern zum Beispiel die Einkaufsliste nicht sehen, tippe auf die Rolle und wähle dort „Nicht zeigen“. Für einzelne Personen legst du eine eigene Rolle an.	إذا كان على الأجداد مثلاً ألا يروا قائمة التسوق، فاضغط على الدور واختر «إخفاء». ولأشخاص محددين أنشئ دوراً مخصصاً.
+Die Rollen verhindern versehentliche Änderungen in der App, sie sind keine Verschlüsselung. Wer einen Einladungscode hat, könnte die Datei auch anders öffnen. Soll jemand sicher nichts ändern können, gib die Datei in Google Drive nur zum Ansehen frei.	تمنع الأدوار التغييرات غير المقصودة في التطبيق، لكنها ليست تشفيراً. من لديه رمز دعوة قد يستطيع فتح الملف بطريقة أخرى أيضاً. إذا كان يجب ألا يغيّر شخص ما شيئاً بالتأكيد، فشارك الملف في Google Drive للعرض فقط.
+Zurücksetzen	إعادة الضبط
+Personen mit dieser Rolle können danach nur noch ansehen, bis du ihnen eine andere gibst.	بعد ذلك لا يستطيع الأشخاص بهذا الدور إلا المشاهدة، إلى أن تعطيهم دوراً آخر.
+Baut euch Knöpfe für alles, was in der App noch fehlt. Ein Tipp darauf schreibt den Eintrag ins Tagebuch. In der Familie sehen alle dieselben Kacheln.	أنشئوا أزراراً لكل ما ينقص التطبيق بعد. ضغطة واحدة تكتب الإدخال في اليوميات. في العائلة يرى الجميع المربعات نفسها.
+Der Abgleich mit der Familie steht	المزامنة مع العائلة متوقفة
+Familie und Einladungen	العائلة والدعوات
+Hier legst du fest, wer zu eurer Familie gehört, auch ohne eigenes Handy. Mit einer Einladung sind andere auf ihrem Handy dabei. Jede Person bekommt dafür einen eigenen Code, den du jederzeit zurücknehmen kannst. Ihr braucht nur eine gemeinsame Datei in Google Drive, kein Konto bei der App.	هنا تحدد من ينتمي إلى عائلتكم، حتى من دون هاتف خاص. بالدعوة يشارك الآخرون من هواتفهم. يحصل كل شخص على رمز خاص به يمكنك سحبه في أي وقت. تحتاجون فقط إلى ملف مشترك في Google Drive، ولا حاجة إلى حساب في التطبيق.
+Tippe auf „Person hinzufügen“, zum Beispiel für den anderen Elternteil. Nutzt du die App allein, geh einfach weiter.	اضغط على «إضافة شخص»، مثلاً للوالد الآخر. إذا كنت تستخدم التطبيق وحدك، فتابع ببساطة.
+Eltern verwalten alles. Bei allen anderen bestimmst du je Bereich, was sie sehen und ändern dürfen. So sehen Großeltern zum Beispiel das Tagebuch, aber nicht die Einkaufsliste.	يدير الوالدان كل شيء. أما الآخرون فتحدد لكل قسم ما يمكنهم رؤيته وتغييره. فالأجداد مثلاً يرون اليوميات لكن لا يرون قائمة التسوق.
+Tippe unten auf „Großeltern und Betreuung“ und sieh dir an, was sie dürfen.	اضغط في الأسفل على «الأجداد ومقدمو الرعاية» واطّلع على ما هو مسموح لهم.
+Pinnwand, Einkauf und Abstimmungen	اللوحة والمشتريات والتصويت
+Was die ganze Familie angeht, steht an einem Ort und nicht bei einem einzelnen Kind. Lebt ein Kind in zwei Familien, bleiben beide getrennt. Welche Neuigkeiten dein Handy meldet, stellst du unter Mehr, Benachrichtigungen ein.	ما يخص العائلة كلها موجود في مكان واحد وليس عند طفل بعينه. إذا كان الطفل يعيش في عائلتين، تبقى كل منهما منفصلة. ما يبلّغك به هاتفك من جديد تضبطه في المزيد، الإشعارات.
+Pinne eine kurze Nachricht an. Einkaufslisten, Aufgaben und Abstimmungen findest du im Reiter Orga.	ثبّت رسالة قصيرة. تجد قوائم التسوق والمهام والتصويت في علامة التبويب Orga.
+Babysitter und Betreuung	جليسة الأطفال والرعاية
+Übergib Kinder für ein paar Stunden an Babysitter, Tagesmutter oder Großeltern. Du bestimmst, was sie sehen. Sie bestätigen die Übernahme, du bestätigst die Rückgabe. Betreust du selbst Kinder, nimmst du hier die Einladung der Eltern an.	سلّم الأطفال لبضع ساعات إلى جليسة أطفال أو مربية أو إلى الأجداد. أنت تحدد ما يرونه. هم يؤكدون الاستلام وأنت تؤكد الإعادة. إذا كنت أنت من يرعى أطفالاً، فاقبل هنا دعوة الوالدين.
+Tippe auf „Betreuung einrichten“. Braucht ihr das gerade nicht, geh einfach weiter.	اضغط على «إعداد الرعاية». إذا لم تحتاجوا إلى ذلك الآن، فتابع ببساطة.
+Nicht nötig. Sicherungen öffnen die Codes eurer Familie.	غير ضروري. رموز عائلتكم تفتح النسخ الاحتياطية.
+Diese Sicherung öffnet ein Code aus eurer Familie. Er steht auf dem Handy eines anderen Elternteils unter Mehr, Familie bei deinem Namen.	يفتح هذه النسخة الاحتياطية رمز من عائلتكم. تجده على هاتف والد آخر في المزيد، العائلة، بجانب اسمك.
+Gib den Code nur dieser Person und nicht zusammen mit der Datei weiter.	أعطِ الرمز لهذا الشخص فقط وليس مع الملف.
+Den Einladungscode zeigt das andere Handy unter Mehr, Familie bei deinem Namen.	يعرض الهاتف الآخر رمز الدعوة في المزيد، العائلة، بجانب اسمك.
+Schlaf, Essen und Tagebuch	النوم والطعام واليوميات
+Kita, Schule und Hausaufgaben	الروضة والمدرسة والواجبات المنزلية
+Termine, Krankheit und Medikamente	المواعيد والمرض والأدوية
+Neue Nachrichten an der Pinnwand	رسائل جديدة على اللوحة
+Neue Abstimmungen	عمليات تصويت جديدة
+Neues auf Einkaufslisten	الجديد في قوائم التسوق
+Übergaben an Betreuer	تسليم الأطفال لمقدمي الرعاية
+Neu an der Pinnwand	جديد على اللوحة
+Neu auf der Einkaufsliste	جديد في قائمة التسوق
+Alle Kategorien auf einmal	كل الفئات دفعة واحدة
+Eltern verwalten alles. Bei allen anderen stellst du jede Kategorie einzeln ein: nicht zeigen, ansehen oder ändern. Großeltern sehen am Anfang alles und ändern nur den Schlaf.	الوالدان يديران كل شيء. أما الآخرون فتضبط لهم كل فئة على حدة: إخفاء أو عرض أو تعديل. في البداية يرى الأجداد كل شيء ولا يعدّلون إلا النوم.
+Freizeit	وقت الفراغ
+Sehen alles und ändern nur den Schlaf	يرون كل شيء ولا يعدّلون إلا النوم
+Tippe auf eine Kategorie, um sie einzeln einzustellen.	المس فئة لضبطها على حدة.
+Wachstum	النمو
+alle Kategorien	كل الفئات
+{0} Kategorien	عدد الفئات: {0}

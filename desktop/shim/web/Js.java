@@ -357,6 +357,10 @@ public final class Js {
     @JSBody(params = "p", script = "host.page = p;")
     public static native void pages(Page p);
 
+    /** Meldet 1, wenn das Fenster verdeckt oder im Hintergrund ist, sonst 0. */
+    @JSBody(params = "p", script = "document.addEventListener('visibilitychange', function() { p(document.hidden ? 1 : 0); });")
+    public static native void hidden(Page p);
+
     @JSBody(params = {"on", "r"}, script = "host.window = r;")
     public static native void focus(boolean on, Call r);
 

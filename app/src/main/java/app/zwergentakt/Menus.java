@@ -29,7 +29,7 @@ final class Menus {
     static final String[] ORGA = {"Die ersten Wochen", "Hebamme", "Notfallkarte", "Termine und U-Untersuchungen", "Impfkalender", "Impfausweis", "Zahnkalender", "Wachstumskurven", "Beikost-Liste",
             "Bericht für die Kinderarztpraxis", "To-do-Liste", "Eigene Kacheln", "Abpumpen", "Vorrat und Inventar", "Musik und Geräusche", "Abendritual", "Zeitumstellung und Reise", "Töpfchen", "Bildkarten", "Sanduhr", "Hobbys",
             "Wörter und Sprüche", "Stundenplan", "Hausaufgaben und Arbeiten", "Klassenarbeiten und Prüfungen", "Schulferien", "Speiseplan", "Elternabende und Fristen", "Aufgaben und Sterne", "Taschengeld", "Medienzeit",
-            "Familienpinnwand", "Aufgabenverteilung", "Einkaufslisten", "Abstimmungen", "Kita", "Wunschliste", "Nachtdienst", "Übergabe", "Babysitter-Ansicht", "Album",
+            "Betreuung", "Familienpinnwand", "Aufgabenverteilung", "Einkaufslisten", "Abstimmungen", "Kita", "Wunschliste", "Nachtdienst", "Übergabe", "Babysitter-Ansicht", "Album",
             "Wochenrückblick"};
 
     private static final String[][] TODAY_FOR = {

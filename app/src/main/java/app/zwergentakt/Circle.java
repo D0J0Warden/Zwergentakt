@@ -8,45 +8,47 @@ import java.util.Map;
 import java.util.TreeMap;
 
 /**
- * Inhalt einer gemeinsamen Datei: ein oder mehrere Kinder, die sich dieselben Personen teilen.
- * Mit einem Kind sieht sie aus wie bis Version 3.14. Erst ab dem zweiten bekommt sie eine höhere Nummer,
- * dann warten ältere Handys, statt das zweite Kind zu überschreiben.
+ * Inhalt einer gemeinsamen Datei: eine Familie mit ihren Kindern.
+ * Bis Version 4.1 standen darin nur die Kinder, was zur Familie gehört, lag beim ersten. Ältere Handys lassen die neue Datei in Ruhe und bitten um ein Update.
  */
 final class Circle {
-    /** Platz des Kindes, mit dem die Datei angelegt wurde. */
+    /** Platz des Kindes, mit dem die Datei früher angelegt wurde. */
     static final String FIRST = "0";
-    private static final int VERSION = 6;
+    private static final int VERSION = 7;
 
-    private Circle() {}
+    /** Platz und Stand je Kind. */
+    final TreeMap<String, String> kids = new TreeMap<>();
+    /** Pinnwand, Personen und alles andere der Familie, leer in Dateien bis Version 4.1. */
+    String home = "";
 
     static String newSlot() {
         return Long.toHexString(new java.security.SecureRandom().nextLong());
     }
 
-    /** Platz und Stand je Kind, leer bei einer gerade erst angelegten Datei. */
-    static TreeMap<String, String> read(String text) throws JSONException {
-        TreeMap<String, String> out = new TreeMap<>();
+    /** Leer bei einer gerade erst angelegten Datei. */
+    static Circle read(String text) throws JSONException {
+        Circle out = new Circle();
         if (text.trim().isEmpty()) return out;
         JSONObject o = new JSONObject(text);
-        JSONObject kids = o.optJSONObject("kids");
+        JSONObject kids = o.optJSONObject("kids"), home = o.optJSONObject("home");
         if (kids == null) {
             // Die Liste der Handys gehört zur Datei, nicht zum Kind.
             o.remove("phones");
-            out.put(FIRST, o.toString());
+            out.kids.put(FIRST, o.toString());
             return out;
         }
         if (!o.optString("app").equals(Store.APP + Store.FAMILY)) throw new JSONException("Fremde Datei");
         if (o.getInt("version") > VERSION) throw new JSONException("Neuere Version");
         for (Iterator<String> i = kids.keys(); i.hasNext(); ) {
             String slot = i.next();
-            out.put(slot, kids.getJSONObject(slot).toString());
+            out.kids.put(slot, kids.getJSONObject(slot).toString());
         }
+        if (home != null) out.home = home.toString();
         return out;
     }
 
-    static String write(TreeMap<String, String> kids) {
-        if (kids.size() == 1 && kids.containsKey(FIRST)) return kids.get(FIRST);
-        StringBuilder b = new StringBuilder("{\"app\":\"" + Store.APP + Store.FAMILY + "\",\"version\":" + VERSION + ",\"kids\":{");
+    String write() {
+        StringBuilder b = new StringBuilder("{\"app\":\"" + Store.APP + Store.FAMILY + "\",\"version\":" + VERSION + ",\"home\":" + home + ",\"kids\":{");
         String comma = "";
         for (Map.Entry<String, String> k : kids.entrySet()) {
             b.append(comma).append(JSONObject.quote(k.getKey())).append(':').append(k.getValue());
@@ -68,13 +70,13 @@ final class Circle {
         }
     }
 
-    /** Ein Kind auf diesem Handy ohne gemeinsames Profil, das wohl dasselbe ist, sonst -1. Der gleiche Name zählt vor dem Geburtstag. */
-    static int match(android.content.Context c, String kid) {
+    /** Ein Kind auf diesem Handy, das nicht zu dieser Familie gehört und wohl dasselbe ist, sonst -1. Der gleiche Name zählt vor dem Geburtstag. */
+    static int match(android.content.Context c, int home, String kid) {
         JSONObject p = profile(kid);
         if (p == null) return -1;
         int birthday = -1;
         for (int id : Children.ids(c)) {
-            if (Sync.active(c, id)) continue;
+            if (!Homes.slot(c, home, id).isEmpty()) continue;
             Store s = new Store(c, id);
             if (!s.hasBirthDay) continue;
             if (!s.name.trim().isEmpty() && s.name.trim().equalsIgnoreCase(p.optString("name").trim())) return id;

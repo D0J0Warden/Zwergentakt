@@ -17,7 +17,7 @@ This privacy policy applies to the Android app **Zwergentakt** (`app.zwergentakt
 Only what you enter or record yourself, and only for the feature you are using:
 
 - **Details about the child and family**, such as name, birthday, contacts on the emergency card, appointments, school grades, messages on the family board and polls
-- **Health details**, such as sleep, meals, nappies, illness, temperature, medicine, vaccinations, weight and height. In the Google Play edition you cannot enter illnesses, temperatures, medicine or vaccinations. If a backup or the shared profile contains such entries, they are kept but not shown there.
+- **Health details**, such as sleep, meals, nappies, illness, temperature, medicine, vaccinations, weight and height. In the Google Play edition you cannot enter illnesses, temperatures, medicine or vaccinations. If a backup or a shared file contains such entries, they are kept but not shown there.
 - **Photos and voice notes** that you record or choose
 - **Settings** of the app
 
@@ -27,7 +27,9 @@ From these the app works out things like sleep times, reminders and statistics o
 
 The app sends no entries unless you act. These connections exist:
 
-- **Shared profile** (optional): the app reads and writes one file in the place you choose, for example Google Drive. Recipients are the provider of that place and the people you give access to the file. The provider's terms apply there. The file also holds the name, app version, last sync, day of the last backup and role of each phone. Messages on the family board and polls are visible to everyone you share the profile with. “Report” only hides a post within your family, we receive nothing.
+- **Family** (optional): if you invite someone, the app reads and writes a file in the place you choose, for example Google Drive. Recipients are the provider of that place and the people you give access to the file. The provider's terms apply there. The file also holds the name, app version, last sync, day of the last backup and role of each phone, as well as the people you add to the family. Messages on the family board and polls are visible to everyone in this family, unless you hide them for their role. “Report” only hides a post within your family, we receive nothing.
+- **Care** (optional): if you hand children over to a babysitter, childminder or grandparents, the app writes an extract to a separate file in the place you choose. It contains the children's name, birthday and emergency card and the areas you select, from the diary at most the last seven days. Here too, recipients are the provider of that place and the person you give access to the file. After the return the app removes the extract from the file and from the carer's phone at the next sync. It cannot delete what someone photographed or copied before.
+- **Notifications from the family** are created on the phone itself after it has read the shared file. No service is involved. Depending on the phone's settings, their text is visible on the lock screen.
 - **Smartwatch** (optional): if you turn on this notification, it contains the child's name and since when the child has been asleep or awake. If your watch shows notifications from the phone, the watch maker's app transfers them. Its terms apply.
 - **Backups, reports, tables and cards** go only where you save them, or to the people you send them to.
 - **YouTube** (optional): the app uses Google's YouTube API Services. Looking up a title, playing videos or linking an account connects the phone to Google. [Google's privacy policy](https://policies.google.com/privacy) and the [YouTube Terms of Service](https://www.youtube.com/t/terms) apply. If you link an account, the app only reads your playlists. The access key for this stays on the phone. You can end access in the app or at https://myaccount.google.com/permissions.
@@ -45,7 +47,7 @@ The app sends no entries unless you act. These connections exist:
 
 - Entries are kept in the app's protected storage, which other apps cannot access. They are excluded from Android's cloud backup.
 - Internet connections are encrypted (HTTPS).
-- Backups and newly created shared files are encrypted (AES-256). Shared files open with the invitation code, backups with your password, your recovery code or the invitation code. Without either, encryption only keeps the content from being readable in the file, because any Zwergentakt app can open it.
+- Backups and newly created shared files are encrypted (AES-256). Shared files open only with each person's own code, backups with your password, your recovery code or a code from your family. Once you withdraw a code, it no longer opens later versions of the file. Without either, encryption only keeps the content from being readable in the file, because any Zwergentakt app can open it.
 - Reports, tables, the emergency and daycare card, photo books and the file with photos are not encrypted.
 
 ## Retention and deletion

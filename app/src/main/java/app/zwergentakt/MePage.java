@@ -54,7 +54,7 @@ final class MePage {
         Map<String, Integer> week = Me.week(a.store.things, LocalDate.now(a.zone).toEpochDay());
         page.addView(Ui.title(a, T.t("Auszeiten in dieser Woche")));
         for (Map.Entry<String, Integer> e : week.entrySet()) a.life.line(page, e.getKey().isEmpty() ? T.t("Ich") : e.getKey(), "", Ui.span(e.getValue() * SleepMath.MIN), null);
-        a.life.hint(page, week.isEmpty() ? T.t("Noch keine. Starte oben eine, sie zählt dann hier mit.") : T.t("Kein Wettbewerb, nur eine Erinnerung, dass alle mal dran sind. Mit dem gemeinsamen Profil seht ihr beide dieselbe Liste."));
+        a.life.hint(page, week.isEmpty() ? T.t("Noch keine. Starte oben eine, sie zählt dann hier mit.") : T.t("Kein Wettbewerb, nur eine Erinnerung, dass alle mal dran sind. Seid ihr in derselben Familie, seht ihr beide dieselbe Liste."));
 
         page.addView(Ui.title(a, T.t("Was mir guttut")));
         for (Thing t : Life.of(a.store.things, Thing.TREAT)) a.life.line(page, t.title, t.count == 0 ? T.t("Passt immer") : T.t("{0} Min", t.count), "", () -> treat(t));

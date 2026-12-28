@@ -21,7 +21,7 @@ import java.util.Set;
 final class Tour {
     private static final class Topic {
         final String key, emoji, name, why, task;
-        /** Die echte Seite, 0 = Dialog. */
+        /** Die echte Seite. */
         final int tab;
         final boolean birthDay;
 
@@ -67,9 +67,18 @@ final class Tour {
                 new Topic("habits", "✅", T.t("To-do-Liste"), MainActivity.HABITS, false,
                         T.t("Vitamin D jeden Tag, Baden zweimal pro Woche, Müll immer am Dienstag: Du bestimmst den Rhythmus und die Erinnerung. Was heute dran ist, steht auch auf der Seite „Heute“ und lässt sich mit einem Tipp abhaken."),
                         T.t("Tippe auf „Baden“. Über die drei Punkte stellst du danach ein, wie oft es dran ist.")),
-                new Topic("family", "🔗", T.t("Gemeinsames Profil"), 0, false,
-                        T.t("So sehen beide Eltern dieselben Einträge. Ihr braucht dafür nur eine gemeinsame Datei in Google Drive, kein Konto bei der App. Der erste Elternteil legt sie an, der andere öffnet sie."),
-                        T.t("Tippe auf „Jetzt einrichten“. Nutzt du die App allein, geh einfach weiter."))));
+                new Topic("family", "👨‍👩‍👧", T.t("Familie und Einladungen"), MainActivity.FAMILIES, false,
+                        T.t("Hier legst du fest, wer zu eurer Familie gehört, auch ohne eigenes Handy. Mit einer Einladung sind andere auf ihrem Handy dabei. Jede Person bekommt dafür einen eigenen Code, den du jederzeit zurücknehmen kannst. Ihr braucht nur eine gemeinsame Datei in Google Drive, kein Konto bei der App."),
+                        T.t("Tippe auf „Person hinzufügen“, zum Beispiel für den anderen Elternteil. Nutzt du die App allein, geh einfach weiter.")),
+                new Topic("roles", "👥", T.t("Rollen und Berechtigungen"), MainActivity.ROLES, false,
+                        T.t("Eltern verwalten alles. Bei allen anderen stellst du jede Kategorie einzeln ein: nicht zeigen, ansehen oder ändern. Großeltern sehen am Anfang alles und ändern nur den Schlaf."),
+                        T.t("Tippe unten auf „Großeltern und Betreuung“ und sieh dir an, was sie dürfen.")),
+                new Topic("team", "📌", T.t("Pinnwand, Einkauf und Abstimmungen"), MainActivity.BOARD, false,
+                        T.t("Was die ganze Familie angeht, steht an einem Ort und nicht bei einem einzelnen Kind. Lebt ein Kind in zwei Familien, bleiben beide getrennt. Welche Neuigkeiten dein Handy meldet, stellst du unter Mehr, Benachrichtigungen ein."),
+                        T.t("Pinne eine kurze Nachricht an. Einkaufslisten, Aufgaben und Abstimmungen findest du im Reiter Orga.")),
+                new Topic("care", "🧸", T.t("Babysitter und Betreuung"), MainActivity.CARE, false,
+                        T.t("Übergib Kinder für ein paar Stunden an Babysitter, Tagesmutter oder Großeltern. Du bestimmst, was sie sehen. Sie bestätigen die Übernahme, du bestätigst die Rückgabe. Betreust du selbst Kinder, nimmst du hier die Einladung der Eltern an."),
+                        T.t("Tippe auf „Betreuung einrichten“. Braucht ihr das gerade nicht, geh einfach weiter."))));
         if (!Edition.medical) all.removeIf(t -> t.key.equals("checkups") || t.tab == MainActivity.VACCINES || t.tab == MainActivity.PASS);
         topics = all.toArray(new Topic[0]);
     }
@@ -118,7 +127,13 @@ final class Tour {
             case "habits":
                 return !Life.of(s.things, Thing.HABIT).isEmpty();
             case "family":
-                return Sync.active(a);
+                for (int f : Homes.ids(a)) if (Person.all(new Store(a, f).things).size() > 1) return true;
+                return false;
+            case "team":
+                for (int f : Homes.ids(a)) if (!Life.of(new Store(a, f).things, Thing.PIN).isEmpty()) return true;
+                return false;
+            case "care":
+                return !Homes.cares(a).isEmpty();
             default:
                 return false;
         }
@@ -185,7 +200,7 @@ final class Tour {
         if (blocked) start.point(page, "🎂", T.t("Zuerst der Geburtstag"), T.t("Damit rechnet die App alle Zeiträume für euer Kind aus."));
         else if (done) start.point(page, "🎉", T.t("Schon erledigt"), T.t("Hier ist bereits etwas eingetragen. Du kannst es dir trotzdem ansehen."));
         else start.point(page, "👉", T.t("Probier es aus"), t.task);
-        String action = blocked ? T.t("Geburtstag eintragen") : done ? T.t("Ansehen") : t.tab == 0 ? T.t("Jetzt einrichten") : T.t("Jetzt ausprobieren");
+        String action = blocked ? T.t("Geburtstag eintragen") : done ? T.t("Ansehen") : T.t("Jetzt ausprobieren");
         Runnable run = blocked ? a::editProfile : () -> visit(i);
         if (done) start.button(page, T.t("Weiter"), true, () -> next(i));
         start.button(page, action, !done, run);
@@ -221,10 +236,6 @@ final class Tour {
 
     private void visit(int i) {
         see(i);
-        if (topics[i].tab == 0) {
-            a.more.family();
-            return;
-        }
         trying = i;
         a.open(topics[i].tab);
     }

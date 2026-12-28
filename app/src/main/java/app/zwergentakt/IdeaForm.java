@@ -48,7 +48,7 @@ final class IdeaForm {
     static void add(MainActivity a, LinearLayout page) {
         long today = LocalDate.now(a.zone).toEpochDay(), next = IdeaTime.next(prefs(a).getLong(LAST, 0), today);
         if (!IdeaTime.known(installed(a), today, configured(a))) return;
-        TextView b = Ui.button(a, Look.mark("Idee senden") + (next > today ? T.t("Nächste Idee ab {0}", MainActivity.DAY.format(LocalDate.ofEpochDay(next))) : T.t("Idee senden")), false, v -> show(a));
+        TextView b = Ui.button(a, Look.mark("Idee senden") + (next > today ? T.t("Nächste Idee ab {0}", MainActivity.DAY.format(LocalDate.ofEpochDay(next))) : T.t("Idee senden")), false, v -> ParentLock.guard(a, ParentLock.SETTINGS, () -> show(a)));
         b.setEnabled(next <= today);
         b.setAlpha(next <= today ? 1 : 0.5f);
         page.addView(b, Ui.full(a, 8));
