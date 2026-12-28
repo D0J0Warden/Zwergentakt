@@ -2,6 +2,16 @@
 
 Alle Versionen von Zwergentakt, die neueste zuerst. Ab 2.0 installiert sich jede Version als Update über die alte, die Einträge bleiben erhalten.
 
+## 5.3 (28.12.2026)
+
+- **Abgleichen von jeder Seite aus**: Über den Reitern steht jetzt immer dieselbe Leiste. Sie zeigt, wann dieses Handy zuletzt abgeglichen hat, und ein Tipp gleicht sofort ab. Klappt etwas nicht, steht es dort. Ohne gemeinsame Familie bleibt die Leiste weg.
+- **Abgleich im Mobilfunk**: Zwergentakt gleicht im WLAN und im Mobilfunk ab. Übertragen wird die Datei aber von Google Drive, und das wartet oft auf WLAN. Die App weist im Mobilfunk einmal darauf hin, erklärt den Schalter in Google Drive und öffnet die passenden Seiten. Später steht das unter „Familie“, „Abgleich im Mobilfunk“.
+- **Sparsam mit Daten**: Im Mobilfunk gehen eigene Einträge gebündelt raus, höchstens einmal pro Minute und beim Verlassen der App. Neues von den anderen holt die App alle 5 statt jede Minute, bei geschlossener App etwa alle 30 statt 15 Minuten. Solange ein Fenster offen ist, wird nichts geladen.
+- **Bescheid, wenn der Abgleich steht**: Klappt er einen Tag lang nicht oder fehlt der Zugang, meldet sich das Handy einmal, auch bei geschlossener App. Das lässt sich unter „Benachrichtigungen“ abschalten.
+- **Nach einem Funkloch** gleicht das Handy ab, sobald es wieder Internet hat, auch bei geschlossener App.
+- Lag der letzte Abgleich an einem anderen Tag, steht jetzt auch das Datum dabei. Bei mehreren Familien zählt die, die am längsten wartet.
+- Behoben: Eine Nachricht der Familie konnte auf dem Handy den Hinweis zu verpassten Erinnerungen oder zum Tiefschlaf ersetzen.
+
 ## 5.2 (28.12.2026)
 
 - **Einstellungen an einem Ort**: Alles zum Einrichten steht jetzt unter „Einstellungen“, nach sieben Themen zum Aufklappen, auch Elternsperre, Rollen, Benachrichtigungen, Sicherung, Widget und Smartwatch. „Mehr“ ist dadurch kürzer, die Suche dort findet weiterhin jeden einzelnen Punkt.

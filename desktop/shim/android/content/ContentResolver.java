@@ -94,6 +94,10 @@ public class ContentResolver {
         };
     }
 
+    public boolean refresh(Uri u, android.os.Bundle args, Object cancel) {
+        return false;
+    }
+
     public Uri insert(Uri u, ContentValues v) {
         return null;
     }

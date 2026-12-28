@@ -3124,3 +3124,23 @@ Welche Bereiche braucht ihr?	De quelles rubriques avez-vous besoin ?
 Zum Schreiben keine Hand frei? Nimm bis zu 20 Sekunden auf, alle in der Familie können es abspielen.	Pas de main libre pour écrire ? Enregistre jusqu’à 20 secondes, toute la famille peut l’écouter.
 Über die App	À propos de l’app
 Termine mit Erinnerung und die ersten Wochen	Rendez-vous avec rappel et premières semaines
+Abgeglichen	Synchronisé
+Abgleich im Mobilfunk	Synchronisation en données mobiles
+Abgleichen	Synchroniser
+Auf diesem Handy ist der Datensparmodus an. Erlaube beiden Apps die uneingeschränkte Datennutzung:	L’économiseur de données est activé sur ce téléphone. Autorise l’utilisation des données sans restriction pour les deux applis :
+Das lässt sich hier nicht öffnen.	Impossible d’ouvrir cela ici.
+Der Abgleich steht	La synchronisation est bloquée
+Die Uhrzeit in der Leiste zeigt, wann dieses Handy die Datei zuletzt gelesen und geschrieben hat. Ob Google Drive sie schon hochgeladen hat, erfährt Zwergentakt nicht.	L’heure dans la barre indique quand ce téléphone a lu et écrit le fichier pour la dernière fois. Zwergentakt ne sait pas si Google Drive l’a déjà envoyé.
+Die gemeinsame Datei ist gerade nicht erreichbar. Hat das Handy Internet?	Le fichier commun n’est pas accessible pour le moment. Le téléphone a-t-il Internet ?
+Du bist gerade ohne WLAN unterwegs. Tippe, damit eure Handys sich auch so abgleichen.	Tu es actuellement sans Wi-Fi. Touche ici pour que vos téléphones se synchronisent aussi de cette façon.
+Google Drive öffnen	Ouvrir Google Drive
+Google Drive öffnen, oben links auf die drei Striche tippen, dann „Einstellungen“. Unter „Datenverbrauch“ den Punkt „Dateien nur über WLAN übertragen“ ausschalten.	Ouvre Google Drive, touche les trois traits en haut à gauche, puis « Paramètres ». Sous « Consommation des données », désactive « Transférer les fichiers uniquement via Wi-Fi ».
+Hier siehst du auf jeder Seite, wann eure Handys zuletzt abgeglichen haben. Ein Tipp gleicht sofort ab.	Ici, tu vois sur chaque page quand vos téléphones se sont synchronisés pour la dernière fois. Un appui synchronise tout de suite.
+Keine Verbindung	Pas de connexion
+Wird abgeglichen …	Synchronisation …
+Zuletzt abgeglichen am {0} Uhr	Dernière synchronisation le {0}
+Zwergentakt gleicht im WLAN und im Mobilfunk ab. Die Datei überträgt aber Google Drive, und das wartet oft auf WLAN. Stellt das bitte auf jedem Handy der Familie um:	Zwergentakt se synchronise en Wi-Fi et en données mobiles. Mais c’est Google Drive qui transfère le fichier, et il attend souvent le Wi-Fi. Changez cela sur chaque téléphone de la famille :
+Bei geschlossener App wird etwa alle 15 Minuten abgeglichen, im Mobilfunk etwa alle 30 Minuten, im Stromsparmodus seltener.	Appli fermée, la synchronisation a lieu toutes les 15 minutes environ, en données mobiles toutes les 30 minutes environ, moins souvent en économie d’énergie.
+Im Mobilfunk spart Zwergentakt Daten: Eigene Einträge gehen gebündelt raus, höchstens einmal pro Minute. Neues von den anderen holt die App alle 5 Minuten, bei geschlossener App etwa alle 30 Minuten. Ein Tipp auf die Leiste gleicht sofort ab.	En données mobiles, Zwergentakt économise les données : tes entrées partent groupées, au plus une fois par minute. L’appli récupère les nouveautés des autres toutes les 5 minutes, et toutes les 30 minutes environ quand elle est fermée. Un appui sur la barre synchronise tout de suite.
+Pinnwand, Abstimmungen, Einkaufslisten, Übergaben und Abgleich	Tableau, votes, listes de courses, remises et synchronisation
+Wenn der Abgleich nicht klappt	Quand la synchronisation échoue

@@ -16,12 +16,13 @@ import java.util.Map;
 
 /** Benachrichtigungen über Neues von anderen aus der Familie. Jede Person stellt für ihr Handy selbst ein, worüber. */
 final class Notes {
-    static final String PIN = Thing.PIN, POLL = Thing.POLL, SHOP = Thing.SHOP, CARE = Thing.CARE;
-    static final String[] KINDS = {PIN, POLL, SHOP, CARE};
-    static final String[] NAMES = {"Neue Nachrichten an der Pinnwand", "Neue Abstimmungen", "Neues auf Einkaufslisten", "Übergaben an Betreuer"};
-    private static final String[] TITLES = {"Neu an der Pinnwand", "Neue Abstimmung", "Neu auf der Einkaufsliste", "Betreuung"};
-    private static final int[] PAGES = {MainActivity.BOARD, MainActivity.POLLS, MainActivity.SHOP, MainActivity.CARE};
-    private static final int ID = 900, LINES = 6;
+    static final String PIN = Thing.PIN, POLL = Thing.POLL, SHOP = Thing.SHOP, CARE = Thing.CARE, SYNC = "sync";
+    static final String[] KINDS = {PIN, POLL, SHOP, CARE, SYNC};
+    static final String[] NAMES = {"Neue Nachrichten an der Pinnwand", "Neue Abstimmungen", "Neues auf Einkaufslisten", "Übergaben an Betreuer", "Wenn der Abgleich nicht klappt"};
+    private static final String[] TITLES = {"Neu an der Pinnwand", "Neue Abstimmung", "Neu auf der Einkaufsliste", "Betreuung", "Der Abgleich mit der Familie steht"};
+    private static final int[] PAGES = {MainActivity.BOARD, MainActivity.POLLS, MainActivity.SHOP, MainActivity.CARE, MainActivity.FAMILIES};
+    /** Weit weg von den Nummern der anderen Benachrichtigungen, sonst ersetzt eine die andere. */
+    private static final int ID = 100_000, LINES = 6;
 
     private Notes() {}
 
@@ -40,7 +41,7 @@ final class Notes {
     static String state(Context c) {
         List<String> l = new ArrayList<>();
         for (int i = 0; i < KINDS.length; i++) if (on(c, KINDS[i])) l.add(T.t(NAMES[i]));
-        return l.isEmpty() ? T.t("Ausgeschaltet") : l.size() == KINDS.length ? T.t("Pinnwand, Abstimmungen, Einkaufslisten und Übergaben") : String.join(", ", l);
+        return l.isEmpty() ? T.t("Ausgeschaltet") : l.size() == KINDS.length ? T.t("Pinnwand, Abstimmungen, Einkaufslisten, Übergaben und Abgleich") : String.join(", ", l);
     }
 
     /** Auswahl für dieses Handy. */
@@ -67,10 +68,10 @@ final class Notes {
         for (Map.Entry<String, List<String>> n : news.entrySet()) show(c, n.getKey(), home, n.getValue());
     }
 
-    /** Fasst alles zusammen, was seit dem letzten Öffnen der App kam. */
-    static void show(Context c, String kind, int home, List<String> lines) {
+    /** Fasst alles zusammen, was seit dem letzten Öffnen der App kam. false, wenn nichts gezeigt wurde. */
+    static boolean show(Context c, String kind, int home, List<String> lines) {
         // Wer die App gerade offen hat, sieht es dort. Im Arbeitsmodus bleibt das Handy still, auf „Heute“ steht es trotzdem.
-        if (lines.isEmpty() || !on(c, kind) || MainActivity.visible || WorkMode.quiet(c) > 0) return;
+        if (lines.isEmpty() || !on(c, kind) || MainActivity.visible || WorkMode.quiet(c) > 0) return false;
         int i = Arrays.asList(KINDS).indexOf(kind);
         String key = "open_" + kind + "_" + home, old = prefs(c).getString(key, "");
         List<String> all = new ArrayList<>();
@@ -87,6 +88,7 @@ final class Notes {
         nm.notify(id, new Notification.Builder(c, channel).setSmallIcon(R.drawable.ic_day).setContentTitle(title).setContentText(String.join(", ", shown))
                 .setStyle(new Notification.BigTextStyle().bigText(String.join("\n", shown))).setAutoCancel(true)
                 .setContentIntent(PendingIntent.getActivity(c, id, open, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT)).build());
+        return true;
     }
 
     /** Die App ist offen, die Benachrichtigungen haben ihren Zweck erfüllt. */

@@ -24,6 +24,8 @@ import java.util.List;
 final class Sync {
     private static final int FLAGS = Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION;
     private static final long EVERY = 60_000;
+    /** Im Mobilfunk seltener nach Neuem sehen, bei offener App und im Hintergrund. */
+    private static final long THRIFTY = 5 * EVERY, BACKGROUND = 28 * EVERY;
     private static final Handler MAIN = new Handler(Looper.getMainLooper());
 
     /** Die sichtbare Oberfläche, damit sie mit demselben Stand weiterarbeitet. */
@@ -203,8 +205,52 @@ final class Sync {
         List<Integer> l = homes(c, id);
         if (l.isEmpty()) return T.t("Nur auf diesem Handy");
         for (int f : l) if (!prefs(c, f).getString("problem", "").isEmpty()) return prefs(c, f).getString("problem", "");
-        long last = prefs(c, l.get(0)).getLong("last", 0);
-        return last == 0 ? T.t("Eingeschaltet, noch nicht abgeglichen") : T.t("Zuletzt abgeglichen um {0} Uhr", Ui.clock(last));
+        return words(last(c, l));
+    }
+
+    /** Der älteste Stand zählt, damit niemand glaubt, alles sei frisch. 0 = eine Familie war noch nie dran. */
+    private static long last(Context c, List<Integer> homes) {
+        long last = Long.MAX_VALUE;
+        for (int f : homes) last = Math.min(last, prefs(c, f).getLong("last", 0));
+        return last;
+    }
+
+    private static String words(long last) {
+        return last == 0 ? T.t("Eingeschaltet, noch nicht abgeglichen") : Ui.today(last) ? T.t("Zuletzt abgeglichen um {0} Uhr", Ui.clock(last)) : T.t("Zuletzt abgeglichen am {0} Uhr", Ui.since(last));
+    }
+
+    /** Für die Leiste unten: der letzte Abgleich aller Familien. */
+    static String last(Context c) {
+        return words(last(c, active(c)));
+    }
+
+    /** Was gerade irgendeine Familie aufhält, sonst leer. */
+    static String problem(Context c) {
+        for (int f : active(c)) if (!prefs(c, f).getString("problem", "").isEmpty()) return prefs(c, f).getString("problem", "");
+        return "";
+    }
+
+    static boolean offline(Context c) {
+        return problem(c).equals(OFFLINE);
+    }
+
+    static boolean running() {
+        return running;
+    }
+
+    /** Bittet die Speicher-App, sich die Dateien jetzt neu zu holen. Nicht jede kann das, dann gilt ihr eigener Rhythmus. */
+    static void hurry(Context context) {
+        Context c = context.getApplicationContext();
+        List<Integer> all = active(c);
+        new Thread(() -> {
+            for (int f : all) {
+                try {
+                    c.getContentResolver().refresh(Uri.parse(file(c, f)), null, null);
+                } catch (RuntimeException e) {
+                    // Dann eben ohne.
+                }
+            }
+        }).start();
     }
 
     /** Was den Abgleich gerade verhindert, sonst leer. */
@@ -401,9 +447,22 @@ final class Sync {
         lastRevision = -1;
     }
 
-    /** Nach eigenen Änderungen gleich, sonst einmal in der Minute. */
+    /** Nach eigenen Änderungen gleich, sonst einmal in der Minute. Im Mobilfunk gebündelt und seltener, um Daten zu sparen. */
     static boolean due(Context c) {
-        return any(c) && (lastRevision != Store.revision || SystemClock.elapsedRealtime() - lastRun > EVERY);
+        if (!any(c)) return false;
+        long since = SystemClock.elapsedRealtime() - lastRun;
+        boolean thrifty = MobileForm.metered(c);
+        return lastRevision == -1 || lastRevision != Store.revision && (!thrifty || since > EVERY) || since > (thrifty ? THRIFTY : EVERY);
+    }
+
+    /** Beim Verlassen der App: Eigenes geht auch im Mobilfunk sofort raus. */
+    static boolean leaving(Context c) {
+        return any(c) && lastRevision != Store.revision || due(c);
+    }
+
+    /** Der regelmäßige Lauf im Hintergrund darf im Mobilfunk jedes zweite Mal ausfallen. */
+    static boolean spare(Context c) {
+        return MobileForm.metered(c) && problem(c).isEmpty() && System.currentTimeMillis() - last(c, active(c)) < BACKGROUND;
     }
 
     /** Auf dem Hauptthread aufrufen. host == null arbeitet mit dem gespeicherten Stand. */
@@ -415,6 +474,11 @@ final class Sync {
     static boolean run(Context context, Host host, Runnable end) {
         Context c = context.getApplicationContext();
         if (running || !any(c)) return false;
+        if (host != null && host.store() == null) {
+            // Ein Dialog ist offen. Erst danach lohnt es sich, die Datei zu holen.
+            lastRevision = -1;
+            return false;
+        }
         lastRun = SystemClock.elapsedRealtime();
         lastRevision = Store.revision;
         next(c, active(c), host, end);
@@ -741,11 +805,20 @@ final class Sync {
             return news;
         }
 
+        /** Geht es länger nicht weiter, sagt das Handy einmal Bescheid, bis es wieder klappt. */
+        private void warn() {
+            String stuck = blocked(c, home);
+            boolean told = prefs(c, home).getBoolean("told", false);
+            if (stuck.isEmpty() && told) note(e -> e.remove("told"));
+            else if (!stuck.isEmpty() && !told && Notes.show(c, Notes.SYNC, home, java.util.Collections.singletonList(T.t(stuck) + " " + words(prefs(c, home).getLong("last", 0))))) note(e -> e.putBoolean("told", true));
+        }
+
         private void done(String problem, boolean changed) {
             note(e -> {
                 e.putString("problem", problem);
                 if (problem.isEmpty()) e.putLong("last", System.currentTimeMillis());
             });
+            warn();
             after.run();
             if (host != null) host.synced(changed);
         }

@@ -3127,3 +3127,23 @@ Welche Bereiche braucht ihr?	Какие разделы вам нужны?
 Zum Schreiben keine Hand frei? Nimm bis zu 20 Sekunden auf, alle in der Familie können es abspielen.	Нет свободной руки, чтобы писать? Запиши до 20 секунд, и вся семья сможет прослушать.
 Über die App	О приложении
 Termine mit Erinnerung und die ersten Wochen	События с напоминанием и первые недели
+Abgeglichen	Синхронизировано
+Abgleich im Mobilfunk	Синхронизация через мобильный интернет
+Abgleichen	Синхронизировать
+Auf diesem Handy ist der Datensparmodus an. Erlaube beiden Apps die uneingeschränkte Datennutzung:	На этом телефоне включена экономия трафика. Разреши обоим приложениям неограниченное использование данных:
+Das lässt sich hier nicht öffnen.	Здесь это не открывается.
+Der Abgleich steht	Синхронизация стоит
+Die Uhrzeit in der Leiste zeigt, wann dieses Handy die Datei zuletzt gelesen und geschrieben hat. Ob Google Drive sie schon hochgeladen hat, erfährt Zwergentakt nicht.	Время на панели показывает, когда этот телефон в последний раз прочитал и записал файл. Загрузил ли его уже Google Диск, Zwergentakt не знает.
+Die gemeinsame Datei ist gerade nicht erreichbar. Hat das Handy Internet?	Общий файл сейчас недоступен. Есть ли на телефоне интернет?
+Du bist gerade ohne WLAN unterwegs. Tippe, damit eure Handys sich auch so abgleichen.	Ты сейчас без Wi-Fi. Нажми, чтобы ваши телефоны синхронизировались и так.
+Google Drive öffnen	Открыть Google Диск
+Google Drive öffnen, oben links auf die drei Striche tippen, dann „Einstellungen“. Unter „Datenverbrauch“ den Punkt „Dateien nur über WLAN übertragen“ ausschalten.	Открой Google Диск, нажми на три полоски вверху слева, затем «Настройки». В разделе «Использование трафика» выключи «Передавать файлы только по Wi-Fi».
+Hier siehst du auf jeder Seite, wann eure Handys zuletzt abgeglichen haben. Ein Tipp gleicht sofort ab.	Здесь на каждой странице видно, когда ваши телефоны синхронизировались в последний раз. Одно нажатие синхронизирует сразу.
+Keine Verbindung	Нет соединения
+Wird abgeglichen …	Синхронизация …
+Zuletzt abgeglichen am {0} Uhr	Последняя синхронизация: {0}
+Zwergentakt gleicht im WLAN und im Mobilfunk ab. Die Datei überträgt aber Google Drive, und das wartet oft auf WLAN. Stellt das bitte auf jedem Handy der Familie um:	Zwergentakt синхронизирует через Wi-Fi и мобильный интернет. Но файл передаёт Google Диск, а он часто ждёт Wi-Fi. Измените это на каждом телефоне семьи:
+Bei geschlossener App wird etwa alle 15 Minuten abgeglichen, im Mobilfunk etwa alle 30 Minuten, im Stromsparmodus seltener.	Когда приложение закрыто, синхронизация идёт примерно каждые 15 минут, через мобильный интернет примерно каждые 30 минут, в режиме экономии реже.
+Im Mobilfunk spart Zwergentakt Daten: Eigene Einträge gehen gebündelt raus, höchstens einmal pro Minute. Neues von den anderen holt die App alle 5 Minuten, bei geschlossener App etwa alle 30 Minuten. Ein Tipp auf die Leiste gleicht sofort ab.	В мобильном интернете Zwergentakt экономит трафик: твои записи отправляются вместе, не чаще раза в минуту. Новости от других приложение получает каждые 5 минут, а в закрытом виде примерно каждые 30 минут. Нажатие на панель синхронизирует сразу.
+Pinnwand, Abstimmungen, Einkaufslisten, Übergaben und Abgleich	Доска, голосования, списки покупок, передачи и синхронизация
+Wenn der Abgleich nicht klappt	Когда синхронизация не удаётся

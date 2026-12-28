@@ -34,6 +34,8 @@
         <package android:name="com.google.android.apps.youtube.music" />
         <package android:name="com.spotify.music" />
         <package android:name="com.amazon.mp3" />
+        <!-- Für den Weg zu den Einstellungen von Google Drive, wenn der Abgleich nur im WLAN klappt. -->
+        <package android:name="com.google.android.apps.docs" />
         <!-- Sprechen statt tippen, nur wenn das Handy eine Spracheingabe hat. -->
         <intent>
             <action android:name="android.speech.action.RECOGNIZE_SPEECH" />
