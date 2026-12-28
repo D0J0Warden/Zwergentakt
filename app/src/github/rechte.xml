@@ -1,0 +1,3 @@
+    <!-- Updates von GitHub, siehe Updates.java. Die Fassung für Google Play hat das nicht. -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <uses-permission android:name="android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION" />

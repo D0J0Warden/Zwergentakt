@@ -41,8 +41,8 @@ final class Sync {
     private static final String OFFLINE = "Die gemeinsame Datei ist gerade nicht erreichbar.";
     /** Ab dieser Version gibt es Familien mit eigenen Codes je Person. */
     private static final int HOMES = 48;
-    private static boolean running;
-    private static long lastRun, eager;
+    private static boolean running, again;
+    private static long lastRun, eager, hurried;
     private static int lastRevision = -1;
 
     private Sync() {}
@@ -224,6 +224,11 @@ final class Sync {
     /** Für die Leiste unten: der letzte Abgleich aller Familien. */
     static String last(Context c) {
         return words(last(c, active(c)));
+    }
+
+    /** Wann in der Datei einer Familie zuletzt etwas Neues von den anderen lag, 0 = noch nie. */
+    static long got(Context c, int home) {
+        return prefs(c, home).getLong("got", 0);
     }
 
     /** Zeitpunkt des letzten Abgleichs, 0 = noch nie. */
@@ -513,6 +518,30 @@ final class Sync {
         return lastRevision == -1 || lastRevision != Store.revision && (!thrifty || since > EVERY) || since > (thrifty ? OFTEN : EVERY);
     }
 
+    /** Auf diesem Handy ist etwas eingetragen, das noch in keinem Abgleich war. */
+    private static boolean pending() {
+        return lastRevision == -1 ? Store.revision > 0 : lastRevision != Store.revision;
+    }
+
+    /** Ein Eintrag wartet noch auf den Abgleich. Gilt auch, nachdem Android die App beendet hat. */
+    static boolean unsent(Context c) {
+        return any(c) && (pending() || phone(c).getBoolean("unsent", false));
+    }
+
+    private static SharedPreferences phone(Context c) {
+        return c.getSharedPreferences("phone", Context.MODE_PRIVATE);
+    }
+
+    /**
+     * Bei geschlossener App friert Android sie womöglich ein, bevor der Abgleich fertig ist, oder es läuft gerade noch einer ohne den letzten Eintrag.
+     * Der Auftrag holt das nach und tut nichts, wenn inzwischen alles draußen ist.
+     */
+    static void secure(Context c) {
+        if (!any(c) || !running && !pending()) return;
+        phone(c).edit().putBoolean("unsent", true).apply();
+        SyncJob.soon(c);
+    }
+
     /** Beim Verlassen der App: Eigenes geht auch im Mobilfunk sofort raus. */
     static boolean leaving(Context c) {
         return any(c) && lastRevision != Store.revision || due(c);
@@ -520,12 +549,12 @@ final class Sync {
 
     /** Gerade erst abgeglichen, der Lauf im Hintergrund kann ausfallen. */
     static boolean recent(Context c) {
-        return problem(c).isEmpty() && System.currentTimeMillis() - lastAt(c) < OFTEN - EVERY;
+        return !unsent(c) && problem(c).isEmpty() && System.currentTimeMillis() - lastAt(c) < OFTEN - EVERY;
     }
 
     /** Im Hintergrund lohnt sich das Übertragen im Mobilfunk nur, wenn sich eine Datei geändert hat. Nicht auf dem Hauptthread. */
     static boolean spare(Context c) {
-        if (!problem(c).isEmpty() || System.currentTimeMillis() - lastAt(c) > BACKGROUND) return false;
+        if (unsent(c) || !problem(c).isEmpty() || System.currentTimeMillis() - lastAt(c) > BACKGROUND) return false;
         for (int f : active(c)) if (stamp(c, Uri.parse(file(c, f))) != prefs(c, f).getLong("stamp", 0)) return false;
         return true;
     }
@@ -547,7 +576,11 @@ final class Sync {
     /** false, wenn nichts zu tun ist; sonst läuft danach end. */
     static boolean run(Context context, Host host, Runnable end) {
         Context c = context.getApplicationContext();
-        if (running || !any(c)) return false;
+        if (host == null) secure(c);
+        if (running || !any(c)) {
+            again |= running && host == null;
+            return false;
+        }
         if (host != null && host.store() == null) {
             // Ein Dialog ist offen. Erst danach lohnt es sich, die Datei zu holen.
             lastRevision = -1;
@@ -555,6 +588,11 @@ final class Sync {
         }
         lastRun = SystemClock.elapsedRealtime();
         lastRevision = Store.revision;
+        // Im WLAN darf die Speicher-App gleich nachsehen, ob es Neues gibt. Das hilft spätestens dem nächsten Lauf.
+        if (!MobileForm.metered(c) && (hurried == 0 || lastRun - hurried > OFTEN - EVERY)) {
+            hurried = lastRun;
+            hurry(c);
+        }
         next(c, active(c), host, end);
         return true;
     }
@@ -563,6 +601,11 @@ final class Sync {
     private static void next(Context c, List<Integer> homes, Host host, Runnable end) {
         running = !homes.isEmpty();
         if (!running) {
+            if (lastRevision == Store.revision && problem(c).isEmpty()) phone(c).edit().remove("unsent").apply();
+            boolean more = again;
+            again = false;
+            // Während des Laufs kam noch ein Eintrag dazu. Das Ende gehört dann zum zweiten Lauf, damit Android so lange wartet.
+            if (more && pending() && run(c, null, end)) return;
             end.run();
             return;
         }
@@ -628,8 +671,9 @@ final class Sync {
                 return;
             }
             long now = System.currentTimeMillis();
+            int revision = Store.revision;
             Phones phones = phones(c, home);
-            boolean sealed = Vault.sealed(text), changed = false;
+            boolean sealed = Vault.sealed(text), changed = false, got = false;
             String plain;
             Store family = new Store(c, home);
             Circle circle;
@@ -651,7 +695,9 @@ final class Sync {
                 phones.read(plain, now);
                 circle = Circle.read(plain);
                 boolean legacy = circle.home.isEmpty() && !circle.kids.isEmpty();
+                String had = entries(family);
                 if (!circle.home.isEmpty()) changed = family.merge(circle.home);
+                got = !entries(family).equals(had);
                 String before = sum(family);
                 if (care) {
                     // Eine Betreuung gleicht nur den Auszug ab, den die Eltern festgelegt haben.
@@ -685,7 +731,7 @@ final class Sync {
                     String theirs = circle.kids.get(Homes.slot(c, home, x));
                     if (theirs != null && giver) theirs = Store.returned(theirs, areas);
                     if (theirs != null && store.merge(theirs)) {
-                        changed = true;
+                        changed = got = true;
                         ReminderReceiver.schedule(c, store);
                     }
                     // Bis Version 4.1 lagen Pinnwand und Co. beim ersten Kind.
@@ -771,8 +817,8 @@ final class Sync {
             waiting(c, name, wait.toString());
             if (changed) {
                 SleepWidget.update(c);
-                // Diese Änderung kam aus der Datei oder geht gleich hinein und muss nicht noch einmal hin.
-                lastRevision = Store.revision;
+                // Diese Änderung kam aus der Datei oder geht gleich hinein und muss nicht noch einmal hin. Was seit dem Beginn des Laufs eingetragen wurde, schon.
+                if (lastRevision == revision) lastRevision = Store.revision;
             }
             android.content.pm.PackageInfo app = app(c);
             phones.me(self(c), family.me, app.versionCode, app.versionName, now / SleepMath.DAY * SleepMath.DAY, AutoBackup.saved(c));
@@ -782,6 +828,7 @@ final class Sync {
             if (!care) Notes.show(c, home, Team.fresh(family.things, known, family.me, family.rights, now));
             if (!same) phones.wrote = now;
             note(x -> x.putString("phones", phones.save()).remove("locked"));
+            if (got) note(x -> x.putLong("got", now));
             Runnable end = leave;
             if (same) {
                 if (end != null) end.run();
@@ -822,6 +869,13 @@ final class Sync {
                         : hand.state == Hand.HOME && !before.isEmpty() ? T.t("{0} hat abgelehnt: {1}", hand.title, kids) : "";
             }
             return hand.state == Hand.OFFERED ? T.t("Du sollst übernehmen: {0}. Bitte bestätigen.", kids) : hand.state == Hand.HOME && !here.isEmpty() ? T.t("Wieder bei den Eltern: {0}", kids) : "";
+        }
+
+        /** Einträge der Familie ohne die Fragen und Antworten der Prüfung. */
+        private String entries(Store s) {
+            StringBuilder b = new StringBuilder();
+            for (Thing t : s.things) if (!t.kind.equals(Thing.ECHO)) b.append(t.id).append(t.content()).append('\n');
+            return b.toString();
         }
 
         private String sum(Store s) {

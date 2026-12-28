@@ -3192,3 +3192,32 @@ Warum warnt Windows bei der Installation?	Perché Windows mostra un avviso duran
 Windows vertraut neuen Programmen erst mit einer bezahlten Signatur. Die habe ich nicht. Lade die Windows-App deshalb nur von der Projektseite auf GitHub.	Windows si fida dei programmi nuovi solo con una firma a pagamento. Io non ce l’ho. Scarica quindi l’app per Windows solo dalla pagina del progetto su GitHub.
 Warum klingen manche Übersetzungen holprig?	Perché alcune traduzioni suonano strane?
 Geschrieben ist die App auf Deutsch. Die anderen Sprachen sind maschinell übersetzt und noch nicht von Menschen geprüft, die damit aufgewachsen sind. Über Hinweise freue ich mich.	L’app è scritta in tedesco. Le altre lingue sono tradotte automaticamente e non sono ancora state controllate da madrelingua. Ogni segnalazione è gradita.
+Abgleich im Hintergrund	Sincronizzazione in background
+Akku: Öffne beide Apps hier, tippe auf „Akku“ und wähle „Keine Einschränkungen“ oder „Uneingeschränkt“. Je nach Handy heißt es etwas anders.	Batteria: apri qui entrambe le app, tocca «Batteria» e scegli «Nessuna restrizione» o «Senza limitazioni». Il nome cambia da telefono a telefono.
+Autostart öffnen	Apri avvio automatico
+Autostart: Schalte in der Liste Zwergentakt und Google Drive ein.	Avvio automatico: attiva Zwergentakt e Google Drive nell’elenco.
+Das ist freiwillig und kann etwas mehr Akku brauchen. Am besten stellt ihr es auf allen Handys der Familie um.	È facoltativo e può consumare un po’ più di batteria. L’ideale è cambiarlo su tutti i telefoni della famiglia.
+Dieses Handy bremst Apps, die nicht offen sind. Tippe, damit Einträge schneller bei allen ankommen.	Questo telefono frena le app non aperte. Tocca per far arrivare prima le voci a tutti.
+Dieses Handy lässt Zwergentakt gerade nicht im Hintergrund arbeiten.	Al momento questo telefono non lascia lavorare Zwergentakt in background.
+Dieses Handy lässt Zwergentakt im Hintergrund nicht arbeiten. Was hilft, steht unter „Abgleich im Hintergrund“.	Questo telefono non lascia lavorare Zwergentakt in background. Cosa aiuta lo trovi in «Sincronizzazione in background».
+Ein Eintrag von diesem Handy wartet noch auf den Abgleich.	Una voce di questo telefono aspetta ancora la sincronizzazione.
+Zuletzt Neues von den anderen: {0}	Ultime novità dagli altri: {0}
+Zwergentakt gleicht auch ab, wenn die App zu ist. Manche Handys bremsen das, um Strom zu sparen. Dann kommen Einträge erst an, wenn jemand die App öffnet. Das betrifft auch Google Drive, das die Datei überträgt.	Zwergentakt sincronizza anche ad app chiusa. Alcuni telefoni frenano questa funzione per risparmiare energia. Allora le voci arrivano solo quando qualcuno apre l’app. Vale anche per Google Drive, che trasferisce il file.
+Android fragt, ob Zwergentakt Apps installieren darf. Das braucht die App nur für ihre eigenen Updates von GitHub. Schalte es auf der nächsten Seite ein, geh zurück und tippe noch einmal auf das Update.	Android chiede se Zwergentakt può installare app. L’app ne ha bisogno solo per i propri aggiornamenti da GitHub. Attivalo nella pagina successiva, torna indietro e tocca di nuovo l’aggiornamento.
+Das Update ließ sich nicht installieren. Du kannst die Datei auch auf GitHub laden.	Non è stato possibile installare l’aggiornamento. Puoi scaricare il file anche da GitHub.
+Das Update wird installiert. Öffne Zwergentakt danach wieder.	L’aggiornamento viene installato. Poi riapri Zwergentakt.
+Das hat nicht geklappt. Versuche es später noch einmal.	Non ha funzionato. Riprova più tardi.
+Du hast schon die neueste Version.	Hai già l’ultima versione.
+Eine neue Version ist geladen.	È stata scaricata una nuova versione.
+Einmal erlauben	Consenti una volta
+Jetzt nach Updates sehen	Cerca aggiornamenti ora
+Sieht bei GitHub nach …	Ricerca su GitHub …
+Tippe, um das Update zu installieren. Eure Einträge bleiben erhalten.	Tocca per installare l’aggiornamento. Le vostre voci restano.
+Täglich nachsehen	Controlla ogni giorno
+Updates von GitHub	Aggiornamenti da GitHub
+Version {0} installieren	Installa la versione {0}
+Zwergentakt lädt eine neue Version nur im WLAN und installiert sie erst, wenn du es antippst. GitHub sieht dabei wie bei jedem Aufruf die IP-Adresse, Einträge werden nicht übertragen.	Zwergentakt scarica una nuova versione solo con il Wi-Fi e la installa solo quando la tocchi. Come a ogni visita, GitHub vede l’indirizzo IP; nessuna voce viene trasmessa.
+Zwergentakt {0} ist da	È arrivato Zwergentakt {0}
+Soll Zwergentakt einmal am Tag nach einer neuen Version sehen? {0} Ändern kannst du das jederzeit unter „Einstellungen“, „Handy und Geräte“.	Zwergentakt deve cercare una nuova versione una volta al giorno? {0} Puoi cambiarlo in ogni momento in «Impostazioni», «Telefono e dispositivi».
+Tippe, um zu wählen, ob Zwergentakt neue Versionen selbst von GitHub holt.	Tocca per scegliere se Zwergentakt scarica da solo le nuove versioni da GitHub.
+Updates automatisch laden?	Scaricare gli aggiornamenti in automatico?

@@ -4721,7 +4721,7 @@ dependencies = [
 
 [[package]]
 name = "zwergentakt"
-version = "5.4.0"
+version = "5.5.0"
 dependencies = [
  "percent-encoding",
  "serde",

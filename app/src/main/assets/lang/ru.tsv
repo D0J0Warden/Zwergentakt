@@ -3192,3 +3192,32 @@ Warum warnt Windows bei der Installation?	Почему Windows предупре�
 Windows vertraut neuen Programmen erst mit einer bezahlten Signatur. Die habe ich nicht. Lade die Windows-App deshalb nur von der Projektseite auf GitHub.	Windows доверяет новым программам только с платной подписью. У меня её нет. Поэтому скачивай приложение для Windows только со страницы проекта на GitHub.
 Warum klingen manche Übersetzungen holprig?	Почему некоторые переводы звучат неуклюже?
 Geschrieben ist die App auf Deutsch. Die anderen Sprachen sind maschinell übersetzt und noch nicht von Menschen geprüft, die damit aufgewachsen sind. Über Hinweise freue ich mich.	Приложение написано на немецком. Остальные языки переведены машинно, и носители языка их ещё не проверяли. Буду рад любой подсказке.
+Abgleich im Hintergrund	Синхронизация в фоне
+Akku: Öffne beide Apps hier, tippe auf „Akku“ und wähle „Keine Einschränkungen“ oder „Uneingeschränkt“. Je nach Handy heißt es etwas anders.	Батарея: открой здесь оба приложения, нажми «Батарея» и выбери «Нет ограничений» или «Без ограничений». Название зависит от телефона.
+Autostart öffnen	Открыть автозапуск
+Autostart: Schalte in der Liste Zwergentakt und Google Drive ein.	Автозапуск: включи в списке Zwergentakt и Google Drive.
+Das ist freiwillig und kann etwas mehr Akku brauchen. Am besten stellt ihr es auf allen Handys der Familie um.	Это по желанию и может расходовать чуть больше заряда. Лучше всего изменить это на всех телефонах семьи.
+Dieses Handy bremst Apps, die nicht offen sind. Tippe, damit Einträge schneller bei allen ankommen.	Этот телефон замедляет приложения, которые не открыты. Нажми, чтобы записи быстрее доходили до всех.
+Dieses Handy lässt Zwergentakt gerade nicht im Hintergrund arbeiten.	Сейчас этот телефон не даёт Zwergentakt работать в фоне.
+Dieses Handy lässt Zwergentakt im Hintergrund nicht arbeiten. Was hilft, steht unter „Abgleich im Hintergrund“.	Этот телефон не даёт Zwergentakt работать в фоне. Что поможет, смотри в разделе «Синхронизация в фоне».
+Ein Eintrag von diesem Handy wartet noch auf den Abgleich.	Запись с этого телефона ещё ждёт синхронизации.
+Zuletzt Neues von den anderen: {0}	Последние новости от других: {0}
+Zwergentakt gleicht auch ab, wenn die App zu ist. Manche Handys bremsen das, um Strom zu sparen. Dann kommen Einträge erst an, wenn jemand die App öffnet. Das betrifft auch Google Drive, das die Datei überträgt.	Zwergentakt синхронизирует и тогда, когда приложение закрыто. Некоторые телефоны замедляют это, чтобы экономить заряд. Тогда записи приходят, только когда кто-то откроет приложение. Это касается и Google Drive, который передаёт файл.
+Android fragt, ob Zwergentakt Apps installieren darf. Das braucht die App nur für ihre eigenen Updates von GitHub. Schalte es auf der nächsten Seite ein, geh zurück und tippe noch einmal auf das Update.	Android спрашивает, можно ли Zwergentakt устанавливать приложения. Это нужно только для собственных обновлений с GitHub. Включи это на следующей странице, вернись и нажми на обновление ещё раз.
+Das Update ließ sich nicht installieren. Du kannst die Datei auch auf GitHub laden.	Не удалось установить обновление. Файл можно скачать и с GitHub.
+Das Update wird installiert. Öffne Zwergentakt danach wieder.	Обновление устанавливается. Потом снова открой Zwergentakt.
+Das hat nicht geklappt. Versuche es später noch einmal.	Не получилось. Попробуй позже ещё раз.
+Du hast schon die neueste Version.	У тебя уже самая новая версия.
+Eine neue Version ist geladen.	Новая версия загружена.
+Einmal erlauben	Разрешить один раз
+Jetzt nach Updates sehen	Искать обновления сейчас
+Sieht bei GitHub nach …	Проверка на GitHub …
+Tippe, um das Update zu installieren. Eure Einträge bleiben erhalten.	Нажми, чтобы установить обновление. Ваши записи сохранятся.
+Täglich nachsehen	Проверять ежедневно
+Updates von GitHub	Обновления с GitHub
+Version {0} installieren	Установить версию {0}
+Zwergentakt lädt eine neue Version nur im WLAN und installiert sie erst, wenn du es antippst. GitHub sieht dabei wie bei jedem Aufruf die IP-Adresse, Einträge werden nicht übertragen.	Zwergentakt загружает новую версию только по Wi-Fi и устанавливает её, только когда ты нажмёшь. GitHub, как и при любом посещении, видит IP-адрес; записи не передаются.
+Zwergentakt {0} ist da	Вышел Zwergentakt {0}
+Soll Zwergentakt einmal am Tag nach einer neuen Version sehen? {0} Ändern kannst du das jederzeit unter „Einstellungen“, „Handy und Geräte“.	Должен ли Zwergentakt раз в день проверять, есть ли новая версия? {0} Это можно в любой момент изменить в разделе «Настройки», «Телефон и устройства».
+Tippe, um zu wählen, ob Zwergentakt neue Versionen selbst von GitHub holt.	Нажми, чтобы выбрать, должен ли Zwergentakt сам загружать новые версии с GitHub.
+Updates automatisch laden?	Загружать обновления автоматически?

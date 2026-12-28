@@ -170,6 +170,9 @@ final class FamiliesPage {
         page.addView(Ui.title(a, T.t("Abgleich")));
         String wrong = Sync.versions(a, f), list = Sync.list(a, f);
         page.addView(Ui.text(a, Sync.state(a, f), 15, Sync.problem(a, f).isEmpty() ? Ui.DIM : Ui.ACCENT), Ui.full(a, 6));
+        long got = Sync.got(a, f);
+        if (got != 0) page.addView(Ui.text(a, T.t("Zuletzt Neues von den anderen: {0}", Ui.since(got)), 15, Ui.DIM), Ui.full(a, 4));
+        if (Sync.unsent(a)) page.addView(Ui.text(a, T.t("Ein Eintrag von diesem Handy wartet noch auf den Abgleich."), 15, Ui.ACCENT), Ui.full(a, 4));
         page.addView(Ui.button(a, T.t("Jetzt abgleichen"), false, v -> a.syncBar.sync()), Ui.full(a, 8));
         a.life.hint(page, T.t("Das geht auch auf jeder Seite: oben mit dem Finger nach unten wischen."));
         if (Sync.locked(a, f)) page.addView(Ui.button(a, T.t("Einladungscode eingeben"), true, v -> VaultForm.enterCode(a, f)), Ui.full(a, 8));
@@ -177,6 +180,7 @@ final class FamiliesPage {
         if (!list.isEmpty()) page.addView(Ui.text(a, list, 14, Ui.DIM), Ui.full(a, 6));
         if (!wrong.isEmpty()) page.addView(Ui.text(a, wrong, 14, Ui.ACCENT), Ui.full(a, 6));
         a.life.hint(page, T.t("Bei geschlossener App wird etwa alle 5 Minuten abgeglichen. Ruht das Handy länger oder spart es Strom, macht Android das seltener."));
+        if (AwakeForm.here()) page.addView(Ui.button(a, T.t("Abgleich im Hintergrund"), false, v -> AwakeForm.show(a)), Ui.full(a, 8));
         if (MobileForm.here()) page.addView(Ui.button(a, T.t("Abgleich im Mobilfunk"), false, v -> MobileForm.show(a)), Ui.full(a, 8));
         if (parent && !Sync.others(a, f).isEmpty()) page.addView(Ui.button(a, T.t("Handys entfernen"), false, v -> guard(() -> forget(f))), Ui.full(a, 8));
         page.addView(Ui.button(a, T.t("Nicht mehr gemeinsam nutzen"), false, v -> guard(() -> new AlertDialog.Builder(a).setTitle(T.t("Nicht mehr gemeinsam nutzen?"))
@@ -198,6 +202,7 @@ final class FamiliesPage {
         String net = MobileForm.net(a), problem = Sync.problem(a, f);
         Map<String, Boolean> reach = Sync.reach(a, f);
         if (!net.isEmpty()) mark(page, net, false);
+        if (AwakeForm.limited(a)) mark(page, T.t("Dieses Handy lässt Zwergentakt im Hintergrund nicht arbeiten. Was hilft, steht unter „Abgleich im Hintergrund“."), false);
         if (problem.isEmpty() && net.isEmpty()) mark(page, T.t("Dieses Handy erreicht die gemeinsame Datei."), true);
         for (Map.Entry<String, Boolean> r : reach.entrySet()) mark(page, r.getKey(), r.getValue());
         if (reach.isEmpty()) a.life.hint(page, T.t("Noch hat sich kein anderes Handy gemeldet."));

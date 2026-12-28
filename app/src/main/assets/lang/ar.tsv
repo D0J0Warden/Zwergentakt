@@ -3192,3 +3192,32 @@ Warum warnt Windows bei der Installation?	لماذا يعرض Windows تحذير
 Windows vertraut neuen Programmen erst mit einer bezahlten Signatur. Die habe ich nicht. Lade die Windows-App deshalb nur von der Projektseite auf GitHub.	لا يثق Windows بالبرامج الجديدة إلا بتوقيع مدفوع. وليس لديّ هذا التوقيع. لذلك نزّل تطبيق Windows من صفحة المشروع على GitHub فقط.
 Warum klingen manche Übersetzungen holprig?	لماذا تبدو بعض الترجمات ركيكة؟
 Geschrieben ist die App auf Deutsch. Die anderen Sprachen sind maschinell übersetzt und noch nicht von Menschen geprüft, die damit aufgewachsen sind. Über Hinweise freue ich mich.	كُتب التطبيق بالألمانية. أما اللغات الأخرى فترجمت آليًا ولم يراجعها بعد متحدثون أصليون. يسعدني أي تنبيه.
+Abgleich im Hintergrund	المزامنة في الخلفية
+Akku: Öffne beide Apps hier, tippe auf „Akku“ und wähle „Keine Einschränkungen“ oder „Uneingeschränkt“. Je nach Handy heißt es etwas anders.	البطارية: افتح التطبيقين من هنا، واضغط على «البطارية» واختر «بلا قيود» أو «غير مقيّد». تختلف التسمية من هاتف إلى آخر.
+Autostart öffnen	فتح التشغيل التلقائي
+Autostart: Schalte in der Liste Zwergentakt und Google Drive ein.	التشغيل التلقائي: فعّل Zwergentakt وGoogle Drive في القائمة.
+Das ist freiwillig und kann etwas mehr Akku brauchen. Am besten stellt ihr es auf allen Handys der Familie um.	هذا اختياري وقد يستهلك بطارية أكثر قليلًا. الأفضل تغييره على كل هواتف العائلة.
+Dieses Handy bremst Apps, die nicht offen sind. Tippe, damit Einträge schneller bei allen ankommen.	هذا الهاتف يبطّئ التطبيقات غير المفتوحة. اضغط لتصل الإدخالات إلى الجميع أسرع.
+Dieses Handy lässt Zwergentakt gerade nicht im Hintergrund arbeiten.	هذا الهاتف لا يسمح حاليًا لتطبيق Zwergentakt بالعمل في الخلفية.
+Dieses Handy lässt Zwergentakt im Hintergrund nicht arbeiten. Was hilft, steht unter „Abgleich im Hintergrund“.	هذا الهاتف لا يسمح لتطبيق Zwergentakt بالعمل في الخلفية. تجد ما يساعد ضمن «المزامنة في الخلفية».
+Ein Eintrag von diesem Handy wartet noch auf den Abgleich.	إدخال من هذا الهاتف ما زال ينتظر المزامنة.
+Zuletzt Neues von den anderen: {0}	آخر جديد من الآخرين: {0}
+Zwergentakt gleicht auch ab, wenn die App zu ist. Manche Handys bremsen das, um Strom zu sparen. Dann kommen Einträge erst an, wenn jemand die App öffnet. Das betrifft auch Google Drive, das die Datei überträgt.	يزامن Zwergentakt أيضًا والتطبيق مغلق. بعض الهواتف تبطّئ ذلك لتوفير الطاقة، فلا تصل الإدخالات إلا عندما يفتح أحدهم التطبيق. وينطبق ذلك أيضًا على Google Drive الذي ينقل الملف.
+Android fragt, ob Zwergentakt Apps installieren darf. Das braucht die App nur für ihre eigenen Updates von GitHub. Schalte es auf der nächsten Seite ein, geh zurück und tippe noch einmal auf das Update.	يسأل أندرويد هل يُسمح لتطبيق Zwergentakt بتثبيت التطبيقات. يحتاج التطبيق ذلك فقط لتحديثاته الخاصة من GitHub. فعّله في الصفحة التالية، ثم ارجع واضغط على التحديث مرة أخرى.
+Das Update ließ sich nicht installieren. Du kannst die Datei auch auf GitHub laden.	تعذّر تثبيت التحديث. يمكنك أيضًا تنزيل الملف من GitHub.
+Das Update wird installiert. Öffne Zwergentakt danach wieder.	يجري تثبيت التحديث. افتح Zwergentakt بعد ذلك من جديد.
+Das hat nicht geklappt. Versuche es später noch einmal.	لم ينجح ذلك. حاول مرة أخرى لاحقًا.
+Du hast schon die neueste Version.	لديك أحدث إصدار بالفعل.
+Eine neue Version ist geladen.	تم تنزيل إصدار جديد.
+Einmal erlauben	السماح مرة واحدة
+Jetzt nach Updates sehen	البحث عن تحديثات الآن
+Sieht bei GitHub nach …	جارٍ البحث في GitHub …
+Tippe, um das Update zu installieren. Eure Einträge bleiben erhalten.	اضغط لتثبيت التحديث. تبقى إدخالاتكم محفوظة.
+Täglich nachsehen	التحقق يوميًا
+Updates von GitHub	التحديثات من GitHub
+Version {0} installieren	تثبيت الإصدار {0}
+Zwergentakt lädt eine neue Version nur im WLAN und installiert sie erst, wenn du es antippst. GitHub sieht dabei wie bei jedem Aufruf die IP-Adresse, Einträge werden nicht übertragen.	ينزّل Zwergentakt الإصدار الجديد عبر Wi-Fi فقط ولا يثبّته إلا عندما تضغط عليه. يرى GitHub عنوان IP كما في كل زيارة، ولا تُنقل أي إدخالات.
+Zwergentakt {0} ist da	وصل Zwergentakt {0}
+Soll Zwergentakt einmal am Tag nach einer neuen Version sehen? {0} Ändern kannst du das jederzeit unter „Einstellungen“, „Handy und Geräte“.	هل يبحث Zwergentakt مرة يوميًا عن إصدار جديد؟ {0} يمكنك تغيير ذلك في أي وقت ضمن «الإعدادات»، «الهاتف والأجهزة».
+Tippe, um zu wählen, ob Zwergentakt neue Versionen selbst von GitHub holt.	اضغط لتختار هل يجلب Zwergentakt الإصدارات الجديدة من GitHub بنفسه.
+Updates automatisch laden?	تنزيل التحديثات تلقائيًا؟

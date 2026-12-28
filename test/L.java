@@ -28,7 +28,7 @@ public class L {
         Path root = Paths.get(a.length > 0 ? a[0] : System.getProperty("user.home") + "/sz");
         Set<String> used = new TreeSet<>();
         Pattern call = Pattern.compile("(?:T\\.(?:t|date)\\(|Ui\\.icon\\(a, [\\w.]+, )\"((?:[^\"\\\\]|\\\\.)*)\"");
-        for (Path p : Files.walk(root.resolve("app/src/main/java")).filter(f -> f.toString().endsWith(".java")).collect(Collectors.toList())) {
+        for (Path p : java.util.stream.Stream.concat(Files.walk(root.resolve("app/src/main/java")), Files.walk(root.resolve("app/src/github/java"))).filter(f -> f.toString().endsWith(".java")).collect(Collectors.toList())) {
             Matcher m = call.matcher(new String(Files.readAllBytes(p), "UTF-8"));
             while (m.find()) used.add(m.group(1).replace("\\\"", "\"").replace("\\n", "\n"));
             // Namen und Beschreibungen von Zeilen übersetzt erst die Zeile selbst.
@@ -44,6 +44,10 @@ public class L {
             }
             if (p.endsWith("SettingsPage.java")) {
                 m = Pattern.compile("\"([^\"]*)\"").matcher(text.substring(text.indexOf("TOPICS = {"), text.indexOf("}};")));
+                while (m.find()) used.add(m.group(1));
+            }
+            if (p.endsWith("Updates.java")) {
+                m = Pattern.compile("ABOUT = \"([^\"]*)\"").matcher(text);
                 while (m.find()) used.add(m.group(1));
             }
             if (p.endsWith("Sources.java")) {

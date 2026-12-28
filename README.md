@@ -99,6 +99,8 @@ Die Bilder zeigen erfundene Einträge und die vollständige Fassung von GitHub. 
 - **Wieso kostet die App nichts?** (`StartPage.why`): die Geschichte hinter der App, unter Mehr.
 - **Fragen und Antworten** (`StartPage.faq`, [FAQ.md](FAQ.md)): warum manches so gelöst ist. Beide Stellen gemeinsam ändern.
 - **Abgleich prüfen** (`Echo`, `Sync.reach`): Ein Handy fragt über die gemeinsame Datei, die anderen antworten beim nächsten Abgleich. Von selbst höchstens einmal am Tag.
+- **Updates von GitHub** (`app/src/github`, `Updates`): nur in der Fassung von GitHub und erst nach einem Ja. Prüft Herkunft, Größe, Prüfsumme und Paketname, die Signatur prüft Android. In `app/src/play` steht dafür eine leere Klasse, Rechte und Programmteile fehlen dort ganz, denn Google Play erlaubt Updates nur über den Store.
+- **Abgleich im Hintergrund** (`SyncJob`, `Sync.secure`, `AwakeForm`): Beim Verlassen der App sichert ein kurzer Auftrag den letzten Eintrag, falls Android die App vorher anhält. Auf Handys, die Apps im Hintergrund bremsen, öffnet die App nur deren Einstellungen, ohne eigene Berechtigung dafür, wie es Google Play verlangt.
 - **Wunschliste** (`LifePage`, `Life.wishes`): bis zu drei Wünsche je Anlass, mit Lieblingswunsch und Teilen als Nachricht.
 - **Elternsperre** (`ParentLock`): freiwillig, PIN oder Fingerabdruck für ausgewählte Bereiche dieses Handys. Hält Kinder fern, verschlüsselt nichts. Eine vergessene PIN lässt sich mit der Bildschirmsperre des Handys ersetzen.
 - **Arbeitsmodus** (`Work`, `WorkMode`): ein Tipp oben auf „Heute“ hält dieses Handy still, auf Wunsch von selbst nach Arbeitstagen und Uhrzeit. Gilt nur lokal. Verpasstes kommt danach gesammelt.
