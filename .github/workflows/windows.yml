@@ -1,0 +1,75 @@
+# Baut aus der fertigen Browser-Datei im Ordner release das Windows-Programm (MSI) und probiert es aus.
+# Nach dem Übernehmen kommen MSI und HTML-Datei zum Release derselben Version dazu.
+name: Windows
+
+on:
+  push:
+    branches: [main, "claude/**"]
+    paths:
+      - "release/*.html"
+      - "desktop/windows/**"
+      - ".github/workflows/windows.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  msi:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+        working-directory: desktop/windows
+    steps:
+      - uses: actions/checkout@v4
+      - name: Browser-Datei übernehmen
+        run: |
+          version=$(node -p "require('./tauri.conf.json').version.replace(/\.0$/, '')")
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+          node vorbereiten.mjs "../../release/Zwergentakt-Browser-$version.html" dist/index.html
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            desktop/windows/target
+          key: windows-${{ hashFiles('desktop/windows/Cargo.lock') }}
+      - run: npm ci
+      - run: npx tauri build --bundles msi
+      - name: Installieren und ausprobieren
+        run: |
+          msi=$(ls target/release/bundle/msi/*.msi)
+          cp "$msi" "Zwergentakt-Windows-$VERSION.msi"
+          powershell -NoProfile -Command "exit (Start-Process msiexec -ArgumentList '/i','Zwergentakt-Windows-$VERSION.msi','/qn','/l*v','install.log' -Wait -PassThru).ExitCode"
+          exe=$(ls -d "/c/Program Files/Zwergentakt/"*.exe | head -1)
+          node pruefung.mjs "$(cygpath -w "$exe")" bilder
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: windows
+          path: |
+            desktop/windows/*.msi
+            desktop/windows/bilder
+            desktop/windows/install.log
+
+  release:
+    needs: msi
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows
+      - name: An das Release hängen
+        run: |
+          msi=$(ls Zwergentakt-Windows-*.msi)
+          version=${msi#Zwergentakt-Windows-}; version=${version%.msi}
+          for i in $(seq 20); do gh release view "V$version" > /dev/null 2>&1 && break; sleep 15; done
+          gh release upload "V$version" "$msi" "release/Zwergentakt-Browser-$version.html" --clobber

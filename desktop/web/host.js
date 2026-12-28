@@ -352,6 +352,8 @@ var host = (function() {
         kept = await all('prefs');
         files = await all('files');
         handles = await all('handles');
+        // Im Windows-Programm sind es eigene Dateien, siehe windows/windows.js.
+        if (window.revive) handles.forEach(function(x, k) { handles.set(k, revive(x)); });
         if (navigator.permissions) await navigator.permissions.query({name: 'microphone'}).then(function(p) { h.microphone = p.state === 'granted'; }, function() {});
         await Promise.all(['body', 'strong', 'head'].map(function(n) { return document.fonts.load('16px nunito-' + n); })).catch(function() {});
         document.getElementById('wait').remove();
@@ -365,5 +367,6 @@ var host = (function() {
     addEventListener('blur', function() { h.window(); });
     if (location.protocol === 'https:' && 'serviceWorker' in navigator && !window.embedded) navigator.serviceWorker.register('worker.js');
   };
+  if (window.desktop) desktop(h);
   return h;
 })();

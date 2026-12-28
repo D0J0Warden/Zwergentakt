@@ -124,6 +124,8 @@ Bauen: `ANDROID_HOME=… KEYSTORE=… KEYSTORE_PASS=… ./build.sh`. Es entstehe
 
 Browser-App (`desktop`): `desktop/build.sh` übersetzt denselben Java-Code mit [TeaVM](https://teavm.org) in JavaScript, die benutzten Android-Klassen sind in `desktop/shim` mit HTML nachgebaut. `desktop/single.py` packt alles in eine einzige HTML-Datei zum Doppelklicken. Vorher einmal `build.sh` ausführen, weil Texte und Symbole von dort kommen.
 
+Windows-Programm (`desktop/windows`): ein kleines Fenster mit [Tauri](https://tauri.app) um dieselbe Browser-App. Es liest und schreibt nur Dateien, die vorher im Dateidialog gewählt wurden. `.github/workflows/windows.yml` baut das MSI aus `release/Zwergentakt-Browser-<Version>.html`, installiert es auf einem Windows-Rechner von GitHub und probiert es aus. Das MSI ist nicht signiert, Windows warnt deshalb beim ersten Start der Installation.
+
 Releases: Liegt eine neue, fertig signierte `Zwergentakt-<Version>.apk` im Ordner `release`, legt GitHub nach dem Übernehmen des Pull Requests das Release mit dem passenden Abschnitt aus `CHANGELOG.md` selbst an (`.github/workflows/release.yml`). Der Signaturschlüssel liegt nicht auf GitHub.
 Rechentests: `test/V.java`, `S.java`, `Y.java`, `D.java`, `M.java`, `N.java`, `G.java`, `W.java`, `K.java`, `A.java`, `I.java`, `H.java`, `Q.java`, `R.java`, `Family.java`, `Safe.java`, `P.java`, `E.java`, `Visits.java`, `Families.java`, `Circles.java`, `Teams.java` und `L.java` (Sprachen) (org.json nötig), zusammen mit SleepMath, Synth, Stats, YouTube und YouTubeApi übersetzen.
 
