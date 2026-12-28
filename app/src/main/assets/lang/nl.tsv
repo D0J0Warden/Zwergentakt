@@ -3253,3 +3253,125 @@ Wichtig: Notfall-Patch {0}	Belangrijk: noodpatch {0}
 {0} Eure Einträge sind unverändert. Tippe, um diesen Hinweis zu schließen.	{0} Jullie notities zijn ongewijzigd. Tik om deze melding te sluiten.
 {0}: Der Notfall-Patch {1} fehlt noch. Bitte dort aktualisieren.	{0}: noodpatch {1} ontbreekt nog. Werk de app daar bij.
 Öffne Zwergentakt und tippe auf „Heute“ auf den roten Hinweis.	Open Zwergentakt en tik bij ‘Vandaag’ op de rode melding.
+Bei schweren Fehlern lädt die App die Reparatur selbst und sichert vorher alle Einträge.	Bij ernstige fouten downloadt de app de reparatie zelf en maakt eerst een back-up van alle notities.
+Der runde Knopf unten in der Ecke gleicht auf jeder Seite sofort ab.	De ronde knop onderin de hoek synchroniseert op elke pagina meteen.
+Ehrlicher Abgleich	Eerlijke synchronisatie
+Knopf zum Abgleichen	Knop om te synchroniseren
+Nach jedem Update zeigt dieses Fenster einmal, was sich geändert hat. Später findest du es unter „Mehr“.	Na elke update laat dit venster één keer zien wat er veranderd is. Later vind je het onder ‘Meer’.
+Neu in Zwergentakt	Nieuw in Zwergentakt
+Version {0}	Versie {0}
+Was sich in den letzten Versionen geändert hat	Wat er in de laatste versies veranderd is
+„Abgeglichen“ steht nur noch da, wenn wirklich Internet da war. Die anderen Handys bestätigen, was angekommen ist.	‘Gesynchroniseerd’ staat er alleen nog als er echt internet was. De andere telefoons bevestigen wat is aangekomen.
+Platz für die Android-Leiste	Ruimte voor de Android-balk
+Hat dein Handy unten eine Leiste mit drei Tasten, richtet sich die App danach. So wird nichts verdeckt.	Heeft je telefoon onderaan een balk met drie knoppen, dan past de app zich daaraan aan. Zo wordt niets bedekt.
+Neues von den anderen ist da.	Er is nieuws van de anderen.
+Nichts Neues von den anderen.	Niets nieuws van de anderen.
+Selbst abgleichen holt Neues sofort	Zelf synchroniseren haalt nieuws meteen op
+Nach dem Herunterziehen wartet die App kurz auf den neuesten Stand und sagt, ob etwas Neues von den anderen dabei war.	Na het omlaag trekken wacht de app even op de nieuwste stand en vertelt of er iets nieuws van de anderen bij was.
+Alles ist wieder wie vorher.	Alles is weer zoals eerst.
+Auf „Heute“ und im Tagebuch stehen unter den Kacheln „Hinzufügen“ und „Entfernen“, in Orga oben ein Knopf.	Op ‘Vandaag’ en in het dagboek staan onder de tegels ‘Toevoegen’ en ‘Verwijderen’, in Orga bovenaan een knop.
+Danach gilt deine Auswahl und nicht mehr die Empfehlung zum Alter.	Daarna geldt jouw keuze en niet meer het advies bij de leeftijd.
+Das Wichtigste zuerst: Zieh oben auf der Seite mit dem Finger nach unten und lass los. Dann holt die App sofort, was die anderen eingetragen haben. Das geht auf jeder Seite.	Het belangrijkste eerst: trek boven aan de pagina met je vinger omlaag en laat los. De app haalt dan meteen op wat de anderen hebben ingevuld. Dat werkt op elke pagina.
+Der runde Knopf unten in der Ecke gleicht sofort ab.	De ronde knop onderin de hoek synchroniseert meteen.
+Einrichtung von {0}	Indeling van {0}
+Gelesen	Gelezen
+Heute, Tagebuch und Orga sehen danach auf diesem Handy so aus wie bei {0}. Das gilt für alle Kinder auf diesem Handy. Einträge ändern sich nicht, und du kannst es wieder zurückholen.	Vandaag, Dagboek en Orga zien er daarna op deze telefoon uit zoals bij {0}. Dat geldt voor alle kinderen op deze telefoon. Notities veranderen niet en je kunt het terugdraaien.
+Hier holst du Kacheln auf die Seite oder nimmst sie wieder weg.	Hier zet je tegels op de pagina of haal je ze weer weg.
+Hinzufügen und entfernen	Toevoegen en verwijderen
+Kacheln direkt auf der Seite ändern	Tegels direct op de pagina aanpassen
+Kacheln von anderen übernehmen	Tegels van anderen overnemen
+Neue Nachrichten stehen auf „Heute“ als Notizzettel. Deine Aufgaben haben eine eigene Karte, dort hakst du sie direkt ab.	Nieuwe berichten staan op ‘Vandaag’ als een briefje. Jouw taken hebben een eigen kaart, waar je ze direct afvinkt.
+Neues von den anderen holen	Nieuws van de anderen ophalen
+Noch liegt keine Einrichtung von anderen vor. Dafür braucht das andere Handy mindestens Version 5.8 und muss einmal abgeglichen haben.	Er is nog geen indeling van anderen. De andere telefoon heeft minstens versie 5.8 nodig en moet één keer gesynchroniseerd hebben.
+Noch {0} weitere	Nog {0}
+Pinnwand und Aufgaben fallen auf	Prikbord en taken vallen op
+Tippe an, was weg soll. Einträge bleiben erhalten.	Tik aan wat weg mag. Notities blijven bewaard.
+Unter „Entfernen“ oder „Menüs anpassen“ übernimmst du mit einem Tipp, wie jemand aus der Familie Heute, Tagebuch und Orga eingerichtet hat.	Onder ‘Verwijderen’ of ‘Menu’s aanpassen’ neem je met één tik over hoe iemand in het gezin Vandaag, Dagboek en Orga heeft ingedeeld.
+Von jemand anderem übernehmen	Van iemand anders overnemen
+Von wem übernehmen?	Van wie overnemen?
+Vorherige Einrichtung zurückholen	Vorige indeling terughalen
+Zieh auf jeder Seite oben mit dem Finger nach unten. Dann ist sofort alles auf dem neuesten Stand.	Trek op elke pagina bovenaan met je vinger omlaag. Dan is alles meteen bijgewerkt.
+Hinweis bei ungewöhnlich viel Schlaf	Melding bij ongewoon veel slaap
+Schläft ein Kind deutlich mehr als sonst, erklärt die App mögliche Gründe und wann ihr Hilfe holen solltet.	Slaapt een kind duidelijk meer dan anders, dan legt de app mogelijke redenen uit en wanneer je hulp moet zoeken.
+Schläft mehr als sonst	Slaapt meer dan anders
+In den letzten 24 Stunden {0} mehr als an den Tagen davor.	In de laatste 24 uur {0} meer dan op de dagen ervoor.
+Schon {0} am Stück. Ist dein Kind längst wach, trage es nach.	Al {0} achter elkaar. Is je kind allang wakker, vul het dan aan.
+Tippe, um zu lesen, worauf du achten solltest.	Tik om te lezen waar je op moet letten.
+Lässt sich kaum oder gar nicht wecken, ist schlaff, atmet schwer oder sehr schnell, hat blaue, graue oder sehr blasse Haut. Auch wenn es nach einem Sturz auf den Kopf ungewöhnlich müde ist.	Is nauwelijks of niet wakker te krijgen, is slap, ademt moeilijk of heel snel, heeft een blauwe, grijze of heel bleke huid. Ook als je kind na een val op het hoofd ongewoon moe is.
+Wirkt auch wach teilnahmslos oder auffällig ruhig, trinkt nicht, hat kaum nasse Windeln oder Fieber dazu.	Lijkt ook wakker lusteloos of opvallend stil, drinkt niet, heeft nauwelijks natte luiers of ook koorts.
+Lässt es sich gut wecken, ist danach wach und trinkt normal, ist ein Tag mit mehr Schlaf oft harmlos. Nach einer Impfung ist Müdigkeit für ein bis drei Tage bekannt. Auch ein Wachstumsschub, ein Infekt oder eine kurze Nacht davor können dahinterstecken. Miss Fieber und sieh öfter nach deinem Kind.	Wordt je kind goed wakker, is het daarna alert en drinkt het normaal, dan is een dag met meer slaap vaak onschuldig. Na een vaccinatie is vermoeidheid gedurende één tot drie dagen bekend. Ook een groeispurt, een infectie of een korte nacht ervoor kan erachter zitten. Meet de temperatuur en kijk vaker bij je kind.
+Nur Richtwerte. Hast du ein ungutes Gefühl, hol dir Hilfe.	Alleen richtwaarden. Heb je er geen goed gevoel bij, zoek dan hulp.
+Reaktionen nach Impfungen (gesundheit.gv.at)	Reacties na vaccinaties (gesundheit.gv.at)
+Warnzeichen bei Kindern unter fünf (NHS)	Waarschuwingssignalen bij kinderen onder de vijf (NHS)
+Bei den Wachstumskurven siehst du in den ersten 18 Monaten Tage mit deutlich mehr Schlaf, die ein Schub gewesen sein könnten.	Bij de groeicurven zie je in de eerste 18 maanden dagen met duidelijk meer slaap, die een groeispurt geweest kunnen zijn.
+Bis zu {0} mehr Schlaf am Tag	Tot {0} meer slaap per dag
+Danach {0} cm mehr gemessen	Daarna {0} cm meer gemeten
+In den letzten 60 Tagen war nichts Auffälliges dabei.	In de laatste 60 dagen viel er niets op.
+Misst du die Größe vor und nach solchen Tagen, siehst du hier, ob dein Kind gewachsen ist.	Meet je de lengte voor en na zulke dagen, dan zie je hier of je kind gegroeid is.
+Mögliche Wachstumsschübe	Mogelijke groeispurten
+Rückblick auf Tage, an denen dein Kind deutlich mehr schlief als davor. In einer kleinen Studie mit 23 Babys fiel das oft mit einem Wachstumsschub zusammen, aber nicht immer. Vorhersagen lässt er sich nicht. Tage mit eingetragener Krankheit oder Impfung zählen nicht mit.	Terugblik op dagen waarop je kind duidelijk meer sliep dan ervoor. In een klein onderzoek met 23 baby’s viel dat vaak samen met een groeispurt, maar niet altijd. Voorspellen kan niet. Dagen met een genoteerde ziekte of vaccinatie tellen niet mee.
+Rückblick auf Wachstumsschübe	Terugblik op groeispurten
+Zwergentakt sieht höchstens einmal am Tag nach und lädt eine neue Version erst, wenn du es antippst. GitHub sieht dabei wie bei jedem Aufruf die IP-Adresse, Einträge werden nicht übertragen.	Zwergentakt kijkt hooguit één keer per dag en downloadt een nieuwe versie pas als je erop tikt. Zoals bij elk verzoek ziet GitHub het IP-adres, gegevens worden niet verstuurd.
+Nach neuen Versionen sehen?	Naar nieuwe versies kijken?
+Tippe, um zu wählen, ob Zwergentakt selbst nach neuen Versionen sieht.	Tik om te kiezen of Zwergentakt zelf naar nieuwe versies kijkt.
+Zwergentakt lädt das Update, schließt sich und öffnet sich danach wieder. Windows fragt dabei, ob Änderungen am Computer erlaubt sind. Eure Einträge bleiben erhalten.	Zwergentakt downloadt de update, sluit en opent daarna weer. Windows vraagt of wijzigingen aan de computer zijn toegestaan. Jullie gegevens blijven bewaard.
+Installieren	Installeren
+Wähle einmal die Datei „{0}“ aus, mit der du Zwergentakt öffnest. Zwergentakt ersetzt sie durch die neue Version und lädt sich neu. Beim nächsten Update reicht ein Tipp. Eure Einträge bleiben erhalten.	Kies één keer het bestand ‘{0}’ waarmee je Zwergentakt opent. Zwergentakt vervangt het door de nieuwe versie en laadt opnieuw. Bij de volgende update is één tik genoeg. Jullie gegevens blijven bewaard.
+Datei auswählen	Bestand kiezen
+Speichere die neue Datei im selben Ordner unter demselben Namen „{0}“ und ersetze die alte, sonst findet der Browser eure Einträge nicht. Erstelle vorher eine Sicherung.	Bewaar het nieuwe bestand in dezelfde map onder dezelfde naam ‘{0}’ en vervang het oude, anders vindt de browser jullie gegevens niet. Maak eerst een back-up.
+Herunterladen	Downloaden
+Das Update wird geladen …	De update wordt gedownload …
+Das ist nicht die Datei, mit der Zwergentakt gerade offen ist.	Dit is niet het bestand waarmee Zwergentakt nu geopend is.
+Auf Wunsch sieht Zwergentakt am Computer einmal am Tag nach einer neuen Version und holt sie auf einen Tipp.	Als je wilt, kijkt Zwergentakt op de computer één keer per dag naar een nieuwe versie en haalt die met één tik op.
+Hier geht nicht alles	Niet alles werkt hier
+Tippe, um zu sehen, mit welchem Browser alle Funktionen gehen.	Tik om te zien in welke browser alle functies werken.
+Browser für alle Funktionen	Browser voor alle functies
+In diesem Browser fehlen die gemeinsame Datei für die Familie und die automatische Sicherung in einen Ordner. Updates speicherst du von Hand.	In deze browser ontbreken het gedeelde bestand voor het gezin en de automatische back-up naar een map. Updates bewaar je met de hand.
+Brave kann das auch, wenn du es einmal einschaltest: Öffne {0} in einem neuen Tab, stelle „File System Access API“ auf „Enabled“ und starte Brave neu. Danach darf dich jede Webseite fragen, ob sie Dateien öffnen darf. Möchtest du das nicht, nimm Chrome oder Edge.	Brave kan dit ook als je het één keer aanzet: open {0} in een nieuw tabblad, zet ‘File System Access API’ op ‘Enabled’ en start Brave opnieuw. Daarna mag elke website je vragen of die bestanden mag openen. Wil je dat niet, gebruik dan Chrome of Edge.
+Adresse kopieren	Adres kopiëren
+Für den vollen Funktionsumfang öffne Zwergentakt am Computer mit Chrome oder Edge. Brave geht auch, dort ist einmal eine Einstellung nötig. Jeder Browser hat seine eigenen Einträge: Nimm sie mit „Sicherung speichern“ und „Sicherung einlesen“ mit.	Open Zwergentakt op de computer met Chrome of Edge voor alle functies. Brave werkt ook, daar is één keer een instelling nodig. Elke browser heeft eigen gegevens: neem ze mee met ‘Back-up opslaan’ en ‘Back-up inlezen’.
+Welchen Browser brauche ich am Computer?	Welke browser heb ik op de computer nodig?
+Für den vollen Funktionsumfang nimm Chrome oder Edge. Brave geht auch, wenn du dort einmal die Adresse brave://flags/#file-system-access-api öffnest, „File System Access API“ auf „Enabled“ stellst und Brave neu startest. In Firefox und Safari startet die App ebenfalls, dort fehlen aber die gemeinsame Datei für die Familie und die automatische Sicherung in einen Ordner. Die Windows-App braucht keinen Browser.	Gebruik Chrome of Edge voor alle functies. Brave werkt ook als je daar één keer het adres brave://flags/#file-system-access-api opent, ‘File System Access API’ op ‘Enabled’ zet en Brave opnieuw start. De app start ook in Firefox en Safari, maar daar ontbreken het gedeelde bestand voor het gezin en de automatische back-up naar een map. De Windows-app heeft geen browser nodig.
+Unterwegs braucht das Nachsehen nur wenige Kilobyte. Eine neue Version lädt die App von selbst nur im WLAN, und zwar langsam, damit das Internet für alle frei bleibt. Installiert wird erst, wenn du es antippst. GitHub sieht dabei wie bei jedem Aufruf die IP-Adresse, Einträge werden nicht übertragen.	Onderweg kost het kijken maar een paar kilobyte. De app downloadt een nieuwe versie uit zichzelf alleen via wifi, en langzaam, zodat het internet voor iedereen vrij blijft. Er wordt pas geïnstalleerd als je erop tikt. Zoals bij elk verzoek ziet GitHub het IP-adres, gegevens worden niet verstuurd.
+Die App lädt sie von selbst im WLAN. Tippe, um sie jetzt zu laden ({0} MB).	De app downloadt hem vanzelf via wifi. Tik om hem nu te downloaden ({0} MB).
+Version {0} jetzt laden ({1} MB)	Versie {0} nu downloaden ({1} MB)
+Mitschreiben geht hier gerade nicht. Die Aufnahme läuft trotzdem.	Uitschrijven lukt hier nu niet. De opname loopt gewoon door.
+Für deine Sprache fehlt noch ein Paket. Android lädt es jetzt, beim nächsten Mal geht das Mitschreiben. Die Aufnahme läuft trotzdem.	Voor jouw taal ontbreekt nog een pakket. Android downloadt het nu, de volgende keer lukt het uitschrijven. De opname loopt gewoon door.
+Diese Sprache kann das Handy nicht mitschreiben. Die Aufnahme läuft trotzdem.	Deze taal kan de telefoon niet uitschrijven. De opname loopt gewoon door.
+Hier erscheint gleich der Text.	Hier verschijnt zo de tekst.
+Der Text wird fertig …	De tekst wordt afgemaakt …
+Kein Text erkannt. Die Aufnahme ist gespeichert.	Geen tekst herkend. De opname is opgeslagen.
+Text übernehmen?	Tekst overnemen?
+Lies ihn kurz durch, du kannst ihn noch ändern. Die Aufnahme wird in jedem Fall gespeichert.	Lees hem even door, je kunt hem nog wijzigen. De opname wordt in elk geval opgeslagen.
+Nur die Aufnahme	Alleen de opname
+Auf dem Handy	Op de telefoon
+Auch über das Internet	Ook via internet
+Aufnahmen mitschreiben	Opnames uitschrijven
+Das Umwandeln übernimmt die Spracherkennung von Handy oder Browser, meist die von Google. Sie kann deine Aufnahme dafür über das Internet an ihren Anbieter senden. Nimm andere nur auf, wenn alle zugestimmt haben.	Het omzetten doet de spraakherkenning van je telefoon of browser, meestal die van Google. Die kan je opname daarvoor via internet naar de aanbieder sturen. Neem anderen alleen op als iedereen het goed vindt.
+Bei Sprachnotizen und Sprachnachrichten erscheint der Text schon beim Sprechen. Am Ende fragt die App, ob du ihn übernimmst.	Bij spraaknotities en spraakberichten verschijnt de tekst al tijdens het spreken. Aan het eind vraagt de app of je hem overneemt.
+„Auf dem Handy“ verschickt nichts.	‘Op de telefoon’ verstuurt niets.
+Ab Android 13 kann der Text von Sprachnotizen und Sprachnachrichten schon beim Sprechen erscheinen. Einschalten kannst du das unter „Einstellungen“, „Bedienung und Sprache“.	Vanaf Android 13 kan de tekst van spraaknotities en spraakberichten al tijdens het spreken verschijnen. Je zet dit aan onder ‘Instellingen’, ‘Bediening en taal’.
+An andere Familie senden	Naar een ander gezin sturen
+An andere Familien senden	Naar andere gezinnen sturen
+Auf diesem Handy gibt es keine andere Familie, in die du schreiben darfst.	Op deze telefoon is er geen ander gezin waarin je mag schrijven.
+Das Blatt neben „Abspielen“ schreibt eine Aufnahme als Text auf.	Het blad naast ‘Afspelen’ schrijft een opname uit als tekst.
+Als Text aufschreiben	Als tekst uitschrijven
+Das hat gerade nicht geklappt. Fehlt noch das Sprachpaket, lädt Android es jetzt. Versuche es später noch einmal.	Dat lukte nu niet. Ontbreekt het taalpakket nog, dan downloadt Android het nu. Probeer het later nog eens.
+Der kleine Pfeil neben Terminen und Nachrichten der Pinnwand schickt sie an eine andere Familie. Einen Termin übernimmt dort ein Tipp in den Kalender.	Het pijltje naast afspraken en berichten op het prikbord stuurt ze naar een ander gezin. Daar zet één tik de afspraak in de agenda.
+Der kleine Pfeil schickt den Termin an eine andere Familie, etwa an Papa oder Oma. Dort übernimmt ihn ein Tipp in den Kalender.	Het pijltje stuurt de afspraak naar een ander gezin, bijvoorbeeld naar papa of oma. Daar zet één tik hem in de agenda.
+Der kleine Pfeil schickt die Nachricht an eine andere Familie, in der du auch bist.	Het pijltje stuurt het bericht naar een ander gezin waar jij ook bij hoort.
+Es steht dann dort an der Familienpinnwand.	Het staat dan daar op het gezinsprikbord.
+Für wen?	Voor wie?
+Gesendet: {0}	Verstuurd: {0}
+Hier stellst du ein, ob die App Aufnahmen gleich als Text mitschreibt.	Hier stel je in of de app opnames meteen uitschrijft.
+In Termine übernehmen	Overnemen in afspraken
+Kein Text erkannt.	Geen tekst herkend.
+Mit einer anderen App senden	Met een andere app sturen
+Nachricht senden	Bericht sturen
+Notiz mitschicken	Notitie meesturen
+Pinne eine kurze Nachricht an, getippt, gesprochen oder als Aufnahme. Der kleine Pfeil daneben schickt sie an eine andere Familie. Einkaufslisten, Aufgaben und Abstimmungen findest du im Reiter Orga.	Prik een kort bericht op, getypt, ingesproken of als opname. Het pijltje ernaast stuurt het naar een ander gezin. Boodschappenlijsten, taken en stemmingen vind je op het tabblad Orga.
+Soll die App deine Aufnahmen auch als Text aufschreiben? Das kannst du jederzeit in den Einstellungen ändern.	Moet de app je opnames ook als tekst uitschrijven? Je kunt dit altijd wijzigen in de instellingen.
+Steht im Kalender	Staat in de agenda
+Termin für {0} eingetragen	Afspraak toegevoegd voor {0}
+Termin senden	Afspraak sturen
+Zum Schreiben keine Hand frei? Nimm bis zu 20 Sekunden auf, alle in der Familie können es abspielen. Auf Wunsch schreibt die App gleich mit.	Geen hand vrij om te typen? Neem tot 20 seconden op, iedereen in het gezin kan het afspelen. Als je wilt, schrijft de app het meteen uit.

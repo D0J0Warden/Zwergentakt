@@ -3251,3 +3251,125 @@ Wichtig: Notfall-Patch {0}	Important : correctif d’urgence {0}
 {0} Eure Einträge sind unverändert. Tippe, um diesen Hinweis zu schließen.	{0} Vos entrées sont inchangées. Touche ici pour fermer ce message.
 {0}: Der Notfall-Patch {1} fehlt noch. Bitte dort aktualisieren.	{0} : il manque encore le correctif d’urgence {1}. Fais la mise à jour sur ce téléphone.
 Öffne Zwergentakt und tippe auf „Heute“ auf den roten Hinweis.	Ouvre Zwergentakt et touche le message rouge sous « Aujourd’hui ».
+Bei schweren Fehlern lädt die App die Reparatur selbst und sichert vorher alle Einträge.	En cas d’erreur grave, l’appli télécharge elle-même la correction et sauvegarde d’abord toutes les entrées.
+Der runde Knopf unten in der Ecke gleicht auf jeder Seite sofort ab.	Le bouton rond dans le coin en bas synchronise tout de suite sur chaque page.
+Ehrlicher Abgleich	Synchronisation honnête
+Knopf zum Abgleichen	Bouton de synchronisation
+Nach jedem Update zeigt dieses Fenster einmal, was sich geändert hat. Später findest du es unter „Mehr“.	Après chaque mise à jour, cette fenêtre montre une fois ce qui a changé. Tu la retrouves ensuite sous « Plus ».
+Neu in Zwergentakt	Nouveau dans Zwergentakt
+Version {0}	Version {0}
+Was sich in den letzten Versionen geändert hat	Ce qui a changé dans les dernières versions
+„Abgeglichen“ steht nur noch da, wenn wirklich Internet da war. Die anderen Handys bestätigen, was angekommen ist.	« Synchronisé » ne s’affiche plus que s’il y avait vraiment internet. Les autres téléphones confirment ce qui est arrivé.
+Platz für die Android-Leiste	De la place pour la barre Android
+Hat dein Handy unten eine Leiste mit drei Tasten, richtet sich die App danach. So wird nichts verdeckt.	Si ton téléphone a une barre à trois boutons en bas, l’application s’y adapte. Ainsi, rien n’est caché.
+Neues von den anderen ist da.	Il y a du nouveau chez les autres.
+Nichts Neues von den anderen.	Rien de nouveau chez les autres.
+Selbst abgleichen holt Neues sofort	Synchroniser soi-même récupère tout de suite les nouveautés
+Nach dem Herunterziehen wartet die App kurz auf den neuesten Stand und sagt, ob etwas Neues von den anderen dabei war.	Après avoir tiré vers le bas, l’application attend un instant la dernière version et te dit s’il y avait du nouveau chez les autres.
+Alles ist wieder wie vorher.	Tout est de nouveau comme avant.
+Auf „Heute“ und im Tagebuch stehen unter den Kacheln „Hinzufügen“ und „Entfernen“, in Orga oben ein Knopf.	Sur « Aujourd’hui » et dans le journal, « Ajouter » et « Retirer » se trouvent sous les tuiles, dans Orga il y a un bouton en haut.
+Danach gilt deine Auswahl und nicht mehr die Empfehlung zum Alter.	Ensuite, ta sélection s’applique et non plus la recommandation selon l’âge.
+Das Wichtigste zuerst: Zieh oben auf der Seite mit dem Finger nach unten und lass los. Dann holt die App sofort, was die anderen eingetragen haben. Das geht auf jeder Seite.	Le plus important d’abord : tire la page vers le bas avec le doigt, depuis le haut, puis relâche. L’app récupère aussitôt ce que les autres ont noté. Cela marche sur chaque page.
+Der runde Knopf unten in der Ecke gleicht sofort ab.	Le bouton rond en bas dans le coin synchronise tout de suite.
+Einrichtung von {0}	Configuration de {0}
+Gelesen	Lu
+Heute, Tagebuch und Orga sehen danach auf diesem Handy so aus wie bei {0}. Das gilt für alle Kinder auf diesem Handy. Einträge ändern sich nicht, und du kannst es wieder zurückholen.	Aujourd’hui, Journal et Orga auront ensuite sur ce téléphone le même aspect que chez {0}. Cela vaut pour tous les enfants sur ce téléphone. Les entrées ne changent pas et tu peux revenir en arrière.
+Hier holst du Kacheln auf die Seite oder nimmst sie wieder weg.	Ici, tu ajoutes des tuiles à la page ou tu les retires.
+Hinzufügen und entfernen	Ajouter et retirer
+Kacheln direkt auf der Seite ändern	Modifier les tuiles directement sur la page
+Kacheln von anderen übernehmen	Reprendre les tuiles des autres
+Neue Nachrichten stehen auf „Heute“ als Notizzettel. Deine Aufgaben haben eine eigene Karte, dort hakst du sie direkt ab.	Les nouveaux messages apparaissent sur « Aujourd’hui » comme un petit mot. Tes tâches ont leur propre carte, où tu les coches directement.
+Neues von den anderen holen	Récupérer les nouveautés des autres
+Noch liegt keine Einrichtung von anderen vor. Dafür braucht das andere Handy mindestens Version 5.8 und muss einmal abgeglichen haben.	Il n’y a pas encore de configuration des autres. L’autre téléphone doit avoir au moins la version 5.8 et avoir synchronisé une fois.
+Noch {0} weitere	Encore {0}
+Pinnwand und Aufgaben fallen auf	Le tableau et les tâches se remarquent
+Tippe an, was weg soll. Einträge bleiben erhalten.	Touche ce qui doit partir. Les entrées sont conservées.
+Unter „Entfernen“ oder „Menüs anpassen“ übernimmst du mit einem Tipp, wie jemand aus der Familie Heute, Tagebuch und Orga eingerichtet hat.	Sous « Retirer » ou « Adapter les menus », tu reprends d’un geste la façon dont quelqu’un de la famille a organisé Aujourd’hui, Journal et Orga.
+Von jemand anderem übernehmen	Reprendre de quelqu’un d’autre
+Von wem übernehmen?	Reprendre de qui ?
+Vorherige Einrichtung zurückholen	Rétablir la configuration précédente
+Zieh auf jeder Seite oben mit dem Finger nach unten. Dann ist sofort alles auf dem neuesten Stand.	Sur chaque page, tire vers le bas avec le doigt depuis le haut. Tout est alors aussitôt à jour.
+Hinweis bei ungewöhnlich viel Schlaf	Indication en cas de sommeil inhabituellement long
+Schläft ein Kind deutlich mehr als sonst, erklärt die App mögliche Gründe und wann ihr Hilfe holen solltet.	Si un enfant dort nettement plus que d’habitude, l’app explique les raisons possibles et quand demander de l’aide.
+Schläft mehr als sonst	Dort plus que d’habitude
+In den letzten 24 Stunden {0} mehr als an den Tagen davor.	Ces dernières 24 heures, {0} de plus que les jours précédents.
+Schon {0} am Stück. Ist dein Kind längst wach, trage es nach.	Déjà {0} d’affilée. Si ton enfant est réveillé depuis longtemps, note-le.
+Tippe, um zu lesen, worauf du achten solltest.	Touche pour lire à quoi faire attention.
+Lässt sich kaum oder gar nicht wecken, ist schlaff, atmet schwer oder sehr schnell, hat blaue, graue oder sehr blasse Haut. Auch wenn es nach einem Sturz auf den Kopf ungewöhnlich müde ist.	Se réveille à peine ou pas du tout, est tout mou, respire difficilement ou très vite, a la peau bleue, grise ou très pâle. Aussi s’il est anormalement fatigué après une chute sur la tête.
+Wirkt auch wach teilnahmslos oder auffällig ruhig, trinkt nicht, hat kaum nasse Windeln oder Fieber dazu.	Semble apathique ou étonnamment calme même éveillé, ne boit pas, a très peu de couches mouillées ou aussi de la fièvre.
+Lässt es sich gut wecken, ist danach wach und trinkt normal, ist ein Tag mit mehr Schlaf oft harmlos. Nach einer Impfung ist Müdigkeit für ein bis drei Tage bekannt. Auch ein Wachstumsschub, ein Infekt oder eine kurze Nacht davor können dahinterstecken. Miss Fieber und sieh öfter nach deinem Kind.	S’il se réveille facilement, est bien éveillé ensuite et boit normalement, une journée avec plus de sommeil est souvent sans gravité. Après un vaccin, une fatigue d’un à trois jours est connue. Une poussée de croissance, une infection ou une courte nuit avant peuvent aussi en être la cause. Prends sa température et va voir ton enfant plus souvent.
+Nur Richtwerte. Hast du ein ungutes Gefühl, hol dir Hilfe.	Valeurs indicatives seulement. Si tu as un mauvais pressentiment, demande de l’aide.
+Reaktionen nach Impfungen (gesundheit.gv.at)	Réactions après les vaccins (gesundheit.gv.at)
+Warnzeichen bei Kindern unter fünf (NHS)	Signes d’alerte chez les moins de cinq ans (NHS)
+Bei den Wachstumskurven siehst du in den ersten 18 Monaten Tage mit deutlich mehr Schlaf, die ein Schub gewesen sein könnten.	Avec les courbes de croissance, tu vois pendant les 18 premiers mois les jours avec nettement plus de sommeil, qui ont pu être une poussée.
+Bis zu {0} mehr Schlaf am Tag	Jusqu’à {0} de sommeil en plus par jour
+Danach {0} cm mehr gemessen	Ensuite, {0} cm de plus mesurés
+In den letzten 60 Tagen war nichts Auffälliges dabei.	Rien de particulier ces 60 derniers jours.
+Misst du die Größe vor und nach solchen Tagen, siehst du hier, ob dein Kind gewachsen ist.	Si tu mesures la taille avant et après ces jours, tu vois ici si ton enfant a grandi.
+Mögliche Wachstumsschübe	Poussées de croissance possibles
+Rückblick auf Tage, an denen dein Kind deutlich mehr schlief als davor. In einer kleinen Studie mit 23 Babys fiel das oft mit einem Wachstumsschub zusammen, aber nicht immer. Vorhersagen lässt er sich nicht. Tage mit eingetragener Krankheit oder Impfung zählen nicht mit.	Retour sur les jours où ton enfant a dormi nettement plus qu’avant. Dans une petite étude avec 23 bébés, cela coïncidait souvent avec une poussée de croissance, mais pas toujours. Elle ne peut pas être prédite. Les jours avec une maladie ou un vaccin noté ne comptent pas.
+Rückblick auf Wachstumsschübe	Retour sur les poussées de croissance
+Zwergentakt sieht höchstens einmal am Tag nach und lädt eine neue Version erst, wenn du es antippst. GitHub sieht dabei wie bei jedem Aufruf die IP-Adresse, Einträge werden nicht übertragen.	Zwergentakt vérifie au plus une fois par jour et ne télécharge une nouvelle version que si tu appuies dessus. Comme pour toute requête, GitHub voit l’adresse IP, aucune saisie n’est transmise.
+Nach neuen Versionen sehen?	Chercher les nouvelles versions ?
+Tippe, um zu wählen, ob Zwergentakt selbst nach neuen Versionen sieht.	Appuie pour choisir si Zwergentakt cherche lui-même les nouvelles versions.
+Zwergentakt lädt das Update, schließt sich und öffnet sich danach wieder. Windows fragt dabei, ob Änderungen am Computer erlaubt sind. Eure Einträge bleiben erhalten.	Zwergentakt télécharge la mise à jour, se ferme puis s’ouvre à nouveau. Windows demande alors si les modifications de l’ordinateur sont autorisées. Vos saisies sont conservées.
+Installieren	Installer
+Wähle einmal die Datei „{0}“ aus, mit der du Zwergentakt öffnest. Zwergentakt ersetzt sie durch die neue Version und lädt sich neu. Beim nächsten Update reicht ein Tipp. Eure Einträge bleiben erhalten.	Choisis une seule fois le fichier « {0} » avec lequel tu ouvres Zwergentakt. Zwergentakt le remplace par la nouvelle version et se recharge. Pour la prochaine mise à jour, un appui suffit. Vos saisies sont conservées.
+Datei auswählen	Choisir le fichier
+Speichere die neue Datei im selben Ordner unter demselben Namen „{0}“ und ersetze die alte, sonst findet der Browser eure Einträge nicht. Erstelle vorher eine Sicherung.	Enregistre le nouveau fichier dans le même dossier sous le même nom « {0} » et remplace l’ancien, sinon le navigateur ne trouve pas vos saisies. Crée d’abord une sauvegarde.
+Herunterladen	Télécharger
+Das Update wird geladen …	Téléchargement de la mise à jour …
+Das ist nicht die Datei, mit der Zwergentakt gerade offen ist.	Ce n’est pas le fichier avec lequel Zwergentakt est ouvert en ce moment.
+Auf Wunsch sieht Zwergentakt am Computer einmal am Tag nach einer neuen Version und holt sie auf einen Tipp.	Si tu le souhaites, Zwergentakt cherche une nouvelle version une fois par jour sur l’ordinateur et la récupère d’un appui.
+Hier geht nicht alles	Tout ne fonctionne pas ici
+Tippe, um zu sehen, mit welchem Browser alle Funktionen gehen.	Appuie pour voir quel navigateur prend en charge toutes les fonctions.
+Browser für alle Funktionen	Navigateur pour toutes les fonctions
+In diesem Browser fehlen die gemeinsame Datei für die Familie und die automatische Sicherung in einen Ordner. Updates speicherst du von Hand.	Dans ce navigateur, il manque le fichier partagé pour la famille et la sauvegarde automatique dans un dossier. Tu enregistres les mises à jour à la main.
+Brave kann das auch, wenn du es einmal einschaltest: Öffne {0} in einem neuen Tab, stelle „File System Access API“ auf „Enabled“ und starte Brave neu. Danach darf dich jede Webseite fragen, ob sie Dateien öffnen darf. Möchtest du das nicht, nimm Chrome oder Edge.	Brave en est aussi capable si tu l’actives une fois : ouvre {0} dans un nouvel onglet, règle « File System Access API » sur « Enabled » et redémarre Brave. Ensuite, chaque site peut te demander s’il peut ouvrir des fichiers. Si tu ne le veux pas, utilise Chrome ou Edge.
+Adresse kopieren	Copier l’adresse
+Für den vollen Funktionsumfang öffne Zwergentakt am Computer mit Chrome oder Edge. Brave geht auch, dort ist einmal eine Einstellung nötig. Jeder Browser hat seine eigenen Einträge: Nimm sie mit „Sicherung speichern“ und „Sicherung einlesen“ mit.	Pour toutes les fonctions, ouvre Zwergentakt sur ordinateur avec Chrome ou Edge. Brave convient aussi, après un seul réglage. Chaque navigateur a ses propres saisies : emporte-les avec « Enregistrer une sauvegarde » et « Charger une sauvegarde ».
+Welchen Browser brauche ich am Computer?	De quel navigateur ai-je besoin sur l’ordinateur ?
+Für den vollen Funktionsumfang nimm Chrome oder Edge. Brave geht auch, wenn du dort einmal die Adresse brave://flags/#file-system-access-api öffnest, „File System Access API“ auf „Enabled“ stellst und Brave neu startest. In Firefox und Safari startet die App ebenfalls, dort fehlen aber die gemeinsame Datei für die Familie und die automatische Sicherung in einen Ordner. Die Windows-App braucht keinen Browser.	Pour toutes les fonctions, utilise Chrome ou Edge. Brave convient aussi si tu y ouvres une fois l’adresse brave://flags/#file-system-access-api, règles « File System Access API » sur « Enabled » et redémarres Brave. L’appli s’ouvre aussi dans Firefox et Safari, mais il y manque le fichier partagé pour la famille et la sauvegarde automatique dans un dossier. L’appli Windows n’a pas besoin de navigateur.
+Unterwegs braucht das Nachsehen nur wenige Kilobyte. Eine neue Version lädt die App von selbst nur im WLAN, und zwar langsam, damit das Internet für alle frei bleibt. Installiert wird erst, wenn du es antippst. GitHub sieht dabei wie bei jedem Aufruf die IP-Adresse, Einträge werden nicht übertragen.	En déplacement, la vérification ne demande que quelques kilooctets. L’appli ne télécharge d’elle-même une nouvelle version qu’en Wi-Fi, et lentement, pour que l’internet reste libre pour tous. Rien n’est installé avant que tu appuies. Comme pour toute requête, GitHub voit l’adresse IP, aucune saisie n’est transmise.
+Die App lädt sie von selbst im WLAN. Tippe, um sie jetzt zu laden ({0} MB).	L’appli la télécharge d’elle-même en Wi-Fi. Appuie pour la télécharger maintenant ({0} Mo).
+Version {0} jetzt laden ({1} MB)	Télécharger la version {0} maintenant ({1} Mo)
+Mitschreiben geht hier gerade nicht. Die Aufnahme läuft trotzdem.	La transcription ne marche pas ici pour le moment. L'enregistrement continue quand même.
+Für deine Sprache fehlt noch ein Paket. Android lädt es jetzt, beim nächsten Mal geht das Mitschreiben. Die Aufnahme läuft trotzdem.	Il manque encore un pack pour ta langue. Android le télécharge maintenant, la transcription marchera la prochaine fois. L'enregistrement continue quand même.
+Diese Sprache kann das Handy nicht mitschreiben. Die Aufnahme läuft trotzdem.	Le téléphone ne sait pas transcrire cette langue. L'enregistrement continue quand même.
+Hier erscheint gleich der Text.	Le texte va apparaître ici.
+Der Text wird fertig …	Le texte se termine …
+Kein Text erkannt. Die Aufnahme ist gespeichert.	Aucun texte reconnu. L'enregistrement est sauvegardé.
+Text übernehmen?	Reprendre le texte ?
+Lies ihn kurz durch, du kannst ihn noch ändern. Die Aufnahme wird in jedem Fall gespeichert.	Relis-le rapidement, tu peux encore le modifier. L'enregistrement est sauvegardé dans tous les cas.
+Nur die Aufnahme	Seulement l'enregistrement
+Auf dem Handy	Sur le téléphone
+Auch über das Internet	Aussi par Internet
+Aufnahmen mitschreiben	Transcrire les enregistrements
+Das Umwandeln übernimmt die Spracherkennung von Handy oder Browser, meist die von Google. Sie kann deine Aufnahme dafür über das Internet an ihren Anbieter senden. Nimm andere nur auf, wenn alle zugestimmt haben.	La conversion est faite par la reconnaissance vocale du téléphone ou du navigateur, le plus souvent celle de Google. Pour cela, elle peut envoyer ton enregistrement par Internet à son fournisseur. N'enregistre d'autres personnes que si toutes sont d'accord.
+Bei Sprachnotizen und Sprachnachrichten erscheint der Text schon beim Sprechen. Am Ende fragt die App, ob du ihn übernimmst.	Pour les notes vocales et les messages vocaux, le texte apparaît pendant que tu parles. À la fin, l'appli demande si tu veux le reprendre.
+„Auf dem Handy“ verschickt nichts.	« Sur le téléphone » n'envoie rien.
+Ab Android 13 kann der Text von Sprachnotizen und Sprachnachrichten schon beim Sprechen erscheinen. Einschalten kannst du das unter „Einstellungen“, „Bedienung und Sprache“.	À partir d'Android 13, le texte des notes vocales et des messages vocaux peut apparaître pendant que tu parles. Tu actives cela sous « Réglages », « Utilisation et langue ».
+An andere Familie senden	Envoyer à une autre famille
+An andere Familien senden	Envoyer à d'autres familles
+Auf diesem Handy gibt es keine andere Familie, in die du schreiben darfst.	Sur ce téléphone, il n'y a pas d'autre famille où tu peux écrire.
+Das Blatt neben „Abspielen“ schreibt eine Aufnahme als Text auf.	La feuille à côté de « Lire » transcrit un enregistrement en texte.
+Als Text aufschreiben	Transcrire en texte
+Das hat gerade nicht geklappt. Fehlt noch das Sprachpaket, lädt Android es jetzt. Versuche es später noch einmal.	Ça n'a pas marché pour l'instant. S'il manque encore le pack de langue, Android le télécharge maintenant. Réessaie plus tard.
+Der kleine Pfeil neben Terminen und Nachrichten der Pinnwand schickt sie an eine andere Familie. Einen Termin übernimmt dort ein Tipp in den Kalender.	La petite flèche à côté des rendez-vous et des messages du tableau les envoie à une autre famille. Là-bas, un appui ajoute un rendez-vous au calendrier.
+Der kleine Pfeil schickt den Termin an eine andere Familie, etwa an Papa oder Oma. Dort übernimmt ihn ein Tipp in den Kalender.	La petite flèche envoie le rendez-vous à une autre famille, par exemple à papa ou à mamie. Là-bas, un appui l'ajoute au calendrier.
+Der kleine Pfeil schickt die Nachricht an eine andere Familie, in der du auch bist.	La petite flèche envoie le message à une autre famille dont tu fais aussi partie.
+Es steht dann dort an der Familienpinnwand.	Il sera alors là-bas sur le tableau familial.
+Für wen?	Pour qui ?
+Gesendet: {0}	Envoyé : {0}
+Hier stellst du ein, ob die App Aufnahmen gleich als Text mitschreibt.	Ici, tu choisis si l'appli transcrit tout de suite les enregistrements.
+In Termine übernehmen	Ajouter aux rendez-vous
+Kein Text erkannt.	Aucun texte reconnu.
+Mit einer anderen App senden	Envoyer avec une autre appli
+Nachricht senden	Envoyer le message
+Notiz mitschicken	Joindre la note
+Pinne eine kurze Nachricht an, getippt, gesprochen oder als Aufnahme. Der kleine Pfeil daneben schickt sie an eine andere Familie. Einkaufslisten, Aufgaben und Abstimmungen findest du im Reiter Orga.	Épingle un court message, tapé, dicté ou enregistré. La petite flèche à côté l'envoie à une autre famille. Tu trouves les listes de courses, les tâches et les sondages dans l'onglet Orga.
+Soll die App deine Aufnahmen auch als Text aufschreiben? Das kannst du jederzeit in den Einstellungen ändern.	L'appli doit-elle aussi transcrire tes enregistrements en texte ? Tu peux changer cela à tout moment dans les réglages.
+Steht im Kalender	Dans le calendrier
+Termin für {0} eingetragen	Rendez-vous ajouté pour {0}
+Termin senden	Envoyer le rendez-vous
+Zum Schreiben keine Hand frei? Nimm bis zu 20 Sekunden auf, alle in der Familie können es abspielen. Auf Wunsch schreibt die App gleich mit.	Pas de main libre pour écrire ? Enregistre jusqu'à 20 secondes, toute la famille peut l'écouter. Si tu veux, l'appli transcrit tout de suite.

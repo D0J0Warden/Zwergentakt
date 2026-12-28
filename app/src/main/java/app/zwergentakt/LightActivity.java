@@ -65,6 +65,7 @@ public class LightActivity extends Activity {
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
 
         root = new FrameLayout(this);
+        Ui.edges(this);
         root.setOnApplyWindowInsetsListener((v, in) -> {
             v.setPadding(in.getSystemWindowInsetLeft(), in.getSystemWindowInsetTop(),
                     in.getSystemWindowInsetRight(), in.getSystemWindowInsetBottom());

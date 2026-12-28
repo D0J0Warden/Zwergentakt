@@ -3,6 +3,7 @@ package app.zwergentakt;
 import android.app.AlertDialog;
 import android.text.InputType;
 import android.widget.EditText;
+import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
@@ -37,7 +38,7 @@ final class DiaryPage {
                 line = Ui.row(a);
                 page.addView(line, Ui.full(a, gap));
             }
-            line.addView(quick(name), Ui.share(a, left ? 0 : 8));
+            line.addView(a.edit.on() ? a.edit.remove(name, T.t(label(name, a.store)), false) : quick(name), Ui.share(a, left ? 0 : 8));
         }
         if (a.store.can(Rights.TILE)) for (Thing t : Tile.all(a.store.things)) {
             boolean left = line == null || line.getChildCount() == 2;
@@ -45,9 +46,10 @@ final class DiaryPage {
                 line = Ui.row(a);
                 page.addView(line, Ui.full(a, 8));
             }
-            line.addView(a.tiles.button(t), Ui.share(a, left ? 0 : 8));
+            line.addView(a.edit.on() ? a.edit.own(t) : a.tiles.button(t), Ui.share(a, left ? 0 : 8));
         }
-        if (a.store.simple) page.addView(Ui.text(a, T.t("Ein Tipp trägt sofort ein. Lange drücken öffnet die genauen Angaben."), 14, Ui.DIM), Ui.full(a, 8));
+        a.edit.bar(page, 1);
+        if (a.store.simple && !a.edit.on()) page.addView(Ui.text(a, T.t("Ein Tipp trägt sofort ein. Lange drücken öffnet die genauen Angaben."), 14, Ui.DIM), Ui.full(a, 8));
         a.logged(page);
         LinearLayout row = Ui.row(a);
         if (a.store.enters("Mehr eintragen")) row.addView(Ui.button(a, T.t("Mehr eintragen"), false, v -> menu()), Ui.share(a, 0));
@@ -159,14 +161,35 @@ final class DiaryPage {
         if (!detail.isEmpty()) text.addView(Ui.text(a, detail, 15, Ui.DIM));
         row.addView(text, Ui.share(a, 0));
         File voice = Media.voice(a, a.store.id, e), photo = Media.photo(a, a.store.id, e);
-        if (Media.has(voice)) row.addView(play(a, voice));
+        if (Media.has(voice)) row.addView(play(a, voice, e.text.equals(Voice.NAME), a.store.can(Rights.area(e)) ? s -> {
+            // Ein Abgleich kann die Einträge inzwischen ersetzt haben.
+            for (Event x : a.store.events) if (x.id.equals(e.id)) x.text = s;
+            a.changed();
+        } : null));
         if (Media.has(photo)) row.addView(PhotoField.image(a, photo, 52, () -> PhotoField.show(a, photo)), new LinearLayout.LayoutParams(Ui.dp(a, 52), Ui.dp(a, 52)));
         row.setOnClickListener(v -> edit(e.type, e));
         return row;
     }
 
+    /** Beschreibt das Symbol, der Guide sucht danach. */
+    static final String WRITE = "Als Text aufschreiben";
+
+    /**
+     * Abspielen und, solange noch kein Text dabei steht, ein Knopf zum Aufschreiben.
+     * @param keep bekommt den Text, null = nur zeigen
+     */
+    static View play(MainActivity a, File f, boolean bare, java.util.function.Consumer<String> keep) {
+        if (!bare || !Voice.reads(a)) return play(a, f);
+        LinearLayout row = Ui.row(a);
+        row.addView(play(a, f));
+        LinearLayout.LayoutParams p = SendForm.size(a);
+        p.setMarginStart(Ui.dp(a, 6));
+        row.addView(Ui.icon(a, R.drawable.ic_text, WRITE, () -> Voice.read(a, f, keep)), p);
+        return row;
+    }
+
     /** Ein Knopf, der die Aufnahme abspielt und wieder stoppt. */
-    static TextView play(MainActivity a, File f) {
+    private static TextView play(MainActivity a, File f) {
         TextView b = Ui.button(a, T.t("Abspielen"), false, null);
         b.setOnClickListener(v -> Voice.play(f, () -> b.setText(Voice.playing(f) ? T.t("Stopp") : T.t("Abspielen"))));
         return b;
@@ -297,7 +320,7 @@ final class DiaryPage {
             text.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES | InputType.TYPE_TEXT_FLAG_MULTI_LINE);
             if (type == Event.NOTE) text.setMinLines(4);
             text.setText(old != null ? old.text : type == Event.MEDICINE && before != null ? before.text : "");
-            box.addView(text, Ui.full(a, 6));
+            box.addView(Speech.field(a, text, false), Ui.full(a, 6));
         }
         int[] fits = {old != null && type == Event.FOOD ? (int) old.value : 0};
         if (type == Event.FOOD) {

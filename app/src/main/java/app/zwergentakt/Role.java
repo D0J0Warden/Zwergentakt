@@ -96,8 +96,8 @@ final class Role {
         if (role == PARENT) return true;
         Thing x = after == null ? before : after;
         String kind = x.kind;
-        // Ob der Abgleich ankommt, meldet jedes Handy.
-        if (kind.equals(Thing.ECHO)) return true;
+        // Ob der Abgleich ankommt und wie es eingerichtet ist, meldet jedes Handy.
+        if (x.own()) return true;
         if (role == VIEWER) return false;
         if (kind.equals(Thing.CARE)) return Hand.may(before, after);
         int level = allowed(role, own).level(x);

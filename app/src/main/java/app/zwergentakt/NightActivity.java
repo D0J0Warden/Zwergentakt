@@ -42,6 +42,7 @@ public class NightActivity extends Activity {
         root.setBackgroundColor(Color.BLACK);
         int side = Ui.dp(this, 20);
         root.setPadding(side, side, side, side);
+        Ui.edges(this);
         root.setOnApplyWindowInsetsListener((v, in) -> {
             int pad = Ui.dp(this, 20);
             v.setPadding(pad + in.getSystemWindowInsetLeft(), pad + in.getSystemWindowInsetTop(), pad + in.getSystemWindowInsetRight(), pad + in.getSystemWindowInsetBottom());

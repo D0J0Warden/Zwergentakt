@@ -22,7 +22,7 @@ import java.util.List;
  */
 final class Spots {
     /** Besondere Stellen, die keinen festen Text haben. */
-    private static final String ARC = "@arc", STAR = "@star", SEARCH = "@search", CHECKUP = "@checkup", DOSE = "@dose", TOPIC = "@topic";
+    private static final String ARC = "@arc", STAR = "@star", SEARCH = "@search", CHECKUP = "@checkup", DOSE = "@dose", TOPIC = "@topic", PULL = "@pull", SEND = "@send", WRITE = "@write";
 
     private static final class Spot {
         final int tab;
@@ -44,10 +44,11 @@ final class Spots {
     }
 
     private static final Spot[] ALL = {
+            look(0, "Das Wichtigste zuerst: Zieh oben auf der Seite mit dem Finger nach unten und lass los. Dann holt die App sofort, was die anderen eingetragen haben. Das geht auf jeder Seite.", PULL),
             look(0, "Der Bogen zeigt, wie lange dein Kind wach ist oder schläft und wann es wohl müde wird. Alle Zeiten sind Schätzungen.", ARC),
             look(0, "Damit trägst du Schlaf ein: ein Tipp beim Einschlafen, einer beim Aufwachen.", "Eingeschlafen", "Aufgewacht"),
             look(0, "Ein Tipp auf so einen Knopf trägt etwas ein. Hältst du ihn gedrückt, kannst du genauere Angaben machen.", "Trinken", "Essen", "Windel", "Windel nass", "Mehr eintragen"),
-            look(0, "Hier wählst du mit Sternen aus, was auf „Heute“ stehen soll.", "Alle Punkte und Sterne"),
+            look(0, "Hier holst du Kacheln auf die Seite oder nimmst sie wieder weg.", "Hinzufügen"),
             go(0, "Weiter geht es im Tagebuch. Tippe auf den Reiter.", "Tagebuch"),
             look(MainActivity.DIARY, "Mit diesem Knopf trägst du alles Weitere ein. Ein Tipp auf einen Eintrag darunter ändert oder löscht ihn.", "Mehr eintragen"),
             look(MainActivity.DIARY, "Hast du etwas vergessen? Schlaf lässt sich auch für mehrere Tage nachtragen.", "Schlaf nachtragen"),
@@ -68,8 +69,10 @@ final class Spots {
             look(MainActivity.SETTINGS, "Alles ist nach Themen sortiert. Ein Tipp klappt ein Thema auf oder zu.", TOPIC),
             look(MainActivity.SETTINGS, "Hier blendest du aus, was ihr nicht braucht.", "Welche Bereiche braucht ihr?"),
             look(MainActivity.SETTINGS, "Ist dir die Schrift zu klein, stellst du sie hier größer.", "Schriftgröße"),
+            look(MainActivity.SETTINGS, "Hier stellst du ein, ob die App Aufnahmen gleich als Text mitschreibt.", "Aufnahmen mitschreiben"),
             act(MainActivity.SETTINGS, "Tippe auf „Morgens wach gegen“ und stelle ein, wann ihr meistens aufsteht.", "Morgens wach gegen"),
             look(MainActivity.CHECKUPS, "Hier trägst du einen Termin ein, auf Wunsch mit Erinnerung oder Wecker.", "Termin eintragen"),
+            look(MainActivity.CHECKUPS, "Der kleine Pfeil schickt den Termin an eine andere Familie, etwa an Papa oder Oma. Dort übernimmt ihn ein Tipp in den Kalender.", SEND),
             act(MainActivity.CHECKUPS, "Tippe auf eine Untersuchung. Hake sie ab, wenn sie schon war, oder trage den Termin ein.", CHECKUP),
             act(MainActivity.VACCINES, "Tippe auf eine Impfung. Hake sie ab, wenn euer Kind sie schon hat, oder trage einen Termin ein.", DOSE),
             look(MainActivity.PASS, "Fotografiere eine Seite, dann schlägt die App die Angaben vor. Prüfe sie, bevor du speicherst.", "Impfausweis fotografieren"),
@@ -84,7 +87,9 @@ final class Spots {
             look(MainActivity.ROLES, "Soll jemand eigene Rechte haben, legst du dafür eine eigene Rolle an.", "Eigene Rolle anlegen"),
             act(MainActivity.ROLES, "Tippe hier. Jede Kategorie stellst du einzeln ein: nicht zeigen, ansehen oder ändern.", "Großeltern und Betreuung"),
             act(MainActivity.BOARD, "Hier schreibst du eine kurze Nachricht, die alle in der Familie sehen.", "Nachricht anpinnen"),
-            look(MainActivity.BOARD, "Zum Schreiben keine Hand frei? Nimm bis zu 20 Sekunden auf, alle in der Familie können es abspielen.", "Sprachnachricht aufnehmen"),
+            look(MainActivity.BOARD, "Zum Schreiben keine Hand frei? Nimm bis zu 20 Sekunden auf, alle in der Familie können es abspielen. Auf Wunsch schreibt die App gleich mit.", "Sprachnachricht aufnehmen"),
+            look(MainActivity.BOARD, "Der kleine Pfeil schickt die Nachricht an eine andere Familie, in der du auch bist.", SEND),
+            look(MainActivity.BOARD, "Das Blatt neben „Abspielen“ schreibt eine Aufnahme als Text auf.", WRITE),
             act(MainActivity.SHOP, "Hier kommt etwas auf die Liste. Wer einkauft, hakt es ab, und alle sehen es.", "Eintragen"),
             act(MainActivity.POLLS, "Stelle eine Frage mit mehreren Antworten. Jede Person hat eine Stimme.", "Neue Abstimmung"),
             look(MainActivity.CARE, "Betreust du selbst Kinder, nimmst du hier die Einladung der Eltern an.", "Ich betreue Kinder: Einladung annehmen"),
@@ -238,7 +243,7 @@ final class Spots {
     private void show(Spot s) {
         int[] v = place(target), o = place(shade);
         int y = v[1] - o[1];
-        front.setPadding(root.getPaddingLeft(), root.getPaddingTop(), root.getPaddingRight(), root.getPaddingBottom());
+        front.setPadding(root.getPaddingLeft(), root.getPaddingTop(), root.getPaddingRight(), root.getPaddingBottom() + a.below);
         shade.setVisibility(View.VISIBLE);
         front.setVisibility(View.VISIBLE);
         a.watchBack();
@@ -321,6 +326,8 @@ final class Spots {
     }
 
     private View target(Spot s) {
+        // Am Computer gleicht der Knopf in der Ecke ab, dort gibt es nichts zu ziehen.
+        if (s.names[0].equals(PULL)) return SyncCorner.here() || page.getChildCount() == 0 ? null : page.getChildAt(0);
         for (String name : names(s)) {
             View v = search(s.bottom ? tabs : page, name);
             if (v != null) return whole(v);
@@ -344,7 +351,7 @@ final class Spots {
 
     private static View search(View v, String name) {
         if (v.getVisibility() != View.VISIBLE) return null;
-        if (name.equals(ARC) ? v instanceof ArcView : name.equals(SEARCH) ? v instanceof EditText : name.equals(STAR) ? star(v) : name.equals(TOPIC) ? v.getTag() == Fold.HEAD : v instanceof TextView && !(v instanceof EditText) && says((TextView) v, T.t(name))) return v;
+        if (name.equals(ARC) ? v instanceof ArcView : name.equals(SEARCH) ? v instanceof EditText : name.equals(STAR) ? star(v) : name.equals(SEND) ? sign(v, SendForm.NAME) : name.equals(WRITE) ? sign(v, DiaryPage.WRITE) : name.equals(TOPIC) ? v.getTag() == Fold.HEAD : v instanceof TextView && !(v instanceof EditText) && says((TextView) v, T.t(name))) return v;
         if (!(v instanceof ViewGroup)) return null;
         ViewGroup g = (ViewGroup) v;
         for (int i = 0; i < g.getChildCount(); i++) {
@@ -352,6 +359,10 @@ final class Spots {
             if (found != null) return found;
         }
         return null;
+    }
+
+    private static boolean sign(View v, String name) {
+        return v instanceof android.widget.ImageView && T.t(name).contentEquals(v.getContentDescription() == null ? "" : v.getContentDescription());
     }
 
     private static boolean star(View v) {

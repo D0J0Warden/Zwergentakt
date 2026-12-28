@@ -3251,3 +3251,125 @@ Wichtig: Notfall-Patch {0}	Důležité: nouzová oprava {0}
 {0} Eure Einträge sind unverändert. Tippe, um diesen Hinweis zu schließen.	{0} Vaše záznamy jsou beze změny. Klepnutím toto upozornění zavřeš.
 {0}: Der Notfall-Patch {1} fehlt noch. Bitte dort aktualisieren.	{0}: nouzová oprava {1} ještě chybí. Aktualizuj tam prosím aplikaci.
 Öffne Zwergentakt und tippe auf „Heute“ auf den roten Hinweis.	Otevři Zwergentakt a klepni na červené upozornění na stránce „Dnes“.
+Bei schweren Fehlern lädt die App die Reparatur selbst und sichert vorher alle Einträge.	Při závažných chybách si aplikace sama stáhne opravu a nejdřív zálohuje všechny záznamy.
+Der runde Knopf unten in der Ecke gleicht auf jeder Seite sofort ab.	Kulaté tlačítko v dolním rohu na každé stránce hned synchronizuje.
+Ehrlicher Abgleich	Poctivá synchronizace
+Knopf zum Abgleichen	Tlačítko synchronizace
+Nach jedem Update zeigt dieses Fenster einmal, was sich geändert hat. Später findest du es unter „Mehr“.	Po každé aktualizaci toto okno jednou ukáže, co se změnilo. Později ho najdeš pod „Více“.
+Neu in Zwergentakt	Novinky v Zwergentaktu
+Version {0}	Verze {0}
+Was sich in den letzten Versionen geändert hat	Co se změnilo v posledních verzích
+„Abgeglichen“ steht nur noch da, wenn wirklich Internet da war. Die anderen Handys bestätigen, was angekommen ist.	„Synchronizováno“ se zobrazí jen tehdy, když byl opravdu internet. Ostatní telefony potvrdí, co dorazilo.
+Platz für die Android-Leiste	Místo pro lištu Androidu
+Hat dein Handy unten eine Leiste mit drei Tasten, richtet sich die App danach. So wird nichts verdeckt.	Pokud má tvůj telefon dole lištu se třemi tlačítky, aplikace se jí přizpůsobí. Nic tak není zakryté.
+Neues von den anderen ist da.	Od ostatních je tu něco nového.
+Nichts Neues von den anderen.	Od ostatních nic nového.
+Selbst abgleichen holt Neues sofort	Ruční synchronizace hned načte novinky
+Nach dem Herunterziehen wartet die App kurz auf den neuesten Stand und sagt, ob etwas Neues von den anderen dabei war.	Po stažení dolů aplikace chvíli počká na nejnovější stav a řekne ti, jestli bylo od ostatních něco nového.
+Alles ist wieder wie vorher.	Všechno je zase jako předtím.
+Auf „Heute“ und im Tagebuch stehen unter den Kacheln „Hinzufügen“ und „Entfernen“, in Orga oben ein Knopf.	Na stránce „Dnes“ a v deníku jsou pod dlaždicemi „Přidat“ a „Odebrat“, v Orga je tlačítko nahoře.
+Danach gilt deine Auswahl und nicht mehr die Empfehlung zum Alter.	Potom platí tvůj výběr, ne doporučení podle věku.
+Das Wichtigste zuerst: Zieh oben auf der Seite mit dem Finger nach unten und lass los. Dann holt die App sofort, was die anderen eingetragen haben. Das geht auf jeder Seite.	To nejdůležitější na začátek: potáhni prstem od horního okraje stránky dolů a pusť. Aplikace hned načte, co zapsali ostatní. Funguje to na každé stránce.
+Der runde Knopf unten in der Ecke gleicht sofort ab.	Kulaté tlačítko dole v rohu synchronizuje hned.
+Einrichtung von {0}	Nastavení: {0}
+Gelesen	Přečteno
+Heute, Tagebuch und Orga sehen danach auf diesem Handy so aus wie bei {0}. Das gilt für alle Kinder auf diesem Handy. Einträge ändern sich nicht, und du kannst es wieder zurückholen.	Dnes, Deník a Orga pak budou v tomto telefonu vypadat stejně jako tady: {0}. Platí to pro všechny děti v tomto telefonu. Záznamy se nemění a můžeš to vrátit.
+Hier holst du Kacheln auf die Seite oder nimmst sie wieder weg.	Tady si dlaždice na stránku přidáš, nebo je zase odebereš.
+Hinzufügen und entfernen	Přidat a odebrat
+Kacheln direkt auf der Seite ändern	Úprava dlaždic přímo na stránce
+Kacheln von anderen übernehmen	Převzetí dlaždic od ostatních
+Neue Nachrichten stehen auf „Heute“ als Notizzettel. Deine Aufgaben haben eine eigene Karte, dort hakst du sie direkt ab.	Nové zprávy jsou na stránce „Dnes“ jako lístek. Tvoje úkoly mají vlastní kartu, kde je rovnou odškrtneš.
+Neues von den anderen holen	Načtení novinek od ostatních
+Noch liegt keine Einrichtung von anderen vor. Dafür braucht das andere Handy mindestens Version 5.8 und muss einmal abgeglichen haben.	Zatím tu není žádné nastavení od ostatních. Druhý telefon potřebuje aspoň verzi 5.8 a musí se jednou synchronizovat.
+Noch {0} weitere	Ještě {0}
+Pinnwand und Aufgaben fallen auf	Nástěnka a úkoly jsou víc vidět
+Tippe an, was weg soll. Einträge bleiben erhalten.	Klepni na to, co má pryč. Záznamy zůstanou.
+Unter „Entfernen“ oder „Menüs anpassen“ übernimmst du mit einem Tipp, wie jemand aus der Familie Heute, Tagebuch und Orga eingerichtet hat.	V „Odebrat“ nebo „Upravit nabídky“ jedním klepnutím převezmeš, jak má někdo z rodiny nastavené Dnes, Deník a Orga.
+Von jemand anderem übernehmen	Převzít od někoho jiného
+Von wem übernehmen?	Od koho převzít?
+Vorherige Einrichtung zurückholen	Vrátit předchozí nastavení
+Zieh auf jeder Seite oben mit dem Finger nach unten. Dann ist sofort alles auf dem neuesten Stand.	Na každé stránce potáhni prstem shora dolů. Všechno je pak hned aktuální.
+Hinweis bei ungewöhnlich viel Schlaf	Upozornění při neobvykle dlouhém spánku
+Schläft ein Kind deutlich mehr als sonst, erklärt die App mögliche Gründe und wann ihr Hilfe holen solltet.	Spí-li dítě výrazně víc než obvykle, aplikace vysvětlí možné důvody a kdy vyhledat pomoc.
+Schläft mehr als sonst	Spí víc než obvykle
+In den letzten 24 Stunden {0} mehr als an den Tagen davor.	Za posledních 24 hodin o {0} víc než v předchozích dnech.
+Schon {0} am Stück. Ist dein Kind längst wach, trage es nach.	Už {0} v kuse. Je-li dítě dávno vzhůru, doplň to.
+Tippe, um zu lesen, worauf du achten solltest.	Klepni a přečti si, na co dávat pozor.
+Lässt sich kaum oder gar nicht wecken, ist schlaff, atmet schwer oder sehr schnell, hat blaue, graue oder sehr blasse Haut. Auch wenn es nach einem Sturz auf den Kopf ungewöhnlich müde ist.	Dá se jen těžko nebo vůbec probudit, je ochablé, dýchá těžce nebo velmi rychle, má modrou, šedou nebo velmi bledou kůži. Také když je po pádu na hlavu neobvykle unavené.
+Wirkt auch wach teilnahmslos oder auffällig ruhig, trinkt nicht, hat kaum nasse Windeln oder Fieber dazu.	I vzhůru působí netečně nebo nápadně klidně, nepije, má jen málo mokrých plen nebo k tomu horečku.
+Lässt es sich gut wecken, ist danach wach und trinkt normal, ist ein Tag mit mehr Schlaf oft harmlos. Nach einer Impfung ist Müdigkeit für ein bis drei Tage bekannt. Auch ein Wachstumsschub, ein Infekt oder eine kurze Nacht davor können dahinterstecken. Miss Fieber und sieh öfter nach deinem Kind.	Pokud se dá dobře probudit, pak je čilé a pije normálně, den s delším spánkem bývá často neškodný. Po očkování je známá únava jeden až tři dny. Důvodem může být i růstový skok, infekce nebo krátká předchozí noc. Změř teplotu a choď se na dítě dívat častěji.
+Nur Richtwerte. Hast du ein ungutes Gefühl, hol dir Hilfe.	Jen orientační hodnoty. Máš-li špatný pocit, vyhledej pomoc.
+Reaktionen nach Impfungen (gesundheit.gv.at)	Reakce po očkování (gesundheit.gv.at)
+Warnzeichen bei Kindern unter fünf (NHS)	Varovné příznaky u dětí do pěti let (NHS)
+Bei den Wachstumskurven siehst du in den ersten 18 Monaten Tage mit deutlich mehr Schlaf, die ein Schub gewesen sein könnten.	U růstových křivek vidíš v prvních 18 měsících dny s výrazně delším spánkem, které mohly být růstovým skokem.
+Bis zu {0} mehr Schlaf am Tag	Až o {0} víc spánku denně
+Danach {0} cm mehr gemessen	Potom naměřeno o {0} cm víc
+In den letzten 60 Tagen war nichts Auffälliges dabei.	Za posledních 60 dní nebylo nic nápadného.
+Misst du die Größe vor und nach solchen Tagen, siehst du hier, ob dein Kind gewachsen ist.	Když změříš výšku před takovými dny a po nich, uvidíš tu, jestli dítě vyrostlo.
+Mögliche Wachstumsschübe	Možné růstové skoky
+Rückblick auf Tage, an denen dein Kind deutlich mehr schlief als davor. In einer kleinen Studie mit 23 Babys fiel das oft mit einem Wachstumsschub zusammen, aber nicht immer. Vorhersagen lässt er sich nicht. Tage mit eingetragener Krankheit oder Impfung zählen nicht mit.	Ohlédnutí za dny, kdy dítě spalo výrazně víc než předtím. V malé studii s 23 miminky se to často shodovalo s růstovým skokem, ale ne vždy. Předpovědět se nedá. Dny se zapsanou nemocí nebo očkováním se nepočítají.
+Rückblick auf Wachstumsschübe	Ohlédnutí za růstovými skoky
+Zwergentakt sieht höchstens einmal am Tag nach und lädt eine neue Version erst, wenn du es antippst. GitHub sieht dabei wie bei jedem Aufruf die IP-Adresse, Einträge werden nicht übertragen.	Zwergentakt kontroluje nejvýše jednou denně a novou verzi stáhne až po klepnutí. Jako při každém dotazu vidí GitHub IP adresu, záznamy se nepřenášejí.
+Nach neuen Versionen sehen?	Hledat nové verze?
+Tippe, um zu wählen, ob Zwergentakt selbst nach neuen Versionen sieht.	Klepnutím vyber, jestli má Zwergentakt sám hledat nové verze.
+Zwergentakt lädt das Update, schließt sich und öffnet sich danach wieder. Windows fragt dabei, ob Änderungen am Computer erlaubt sind. Eure Einträge bleiben erhalten.	Zwergentakt stáhne aktualizaci, zavře se a znovu se otevře. Windows se zeptá, zda jsou změny v počítači povoleny. Vaše záznamy zůstanou.
+Installieren	Nainstalovat
+Wähle einmal die Datei „{0}“ aus, mit der du Zwergentakt öffnest. Zwergentakt ersetzt sie durch die neue Version und lädt sich neu. Beim nächsten Update reicht ein Tipp. Eure Einträge bleiben erhalten.	Vyber jednou soubor „{0}“, kterým Zwergentakt otevíráš. Zwergentakt ho nahradí novou verzí a znovu se načte. Při příští aktualizaci stačí jedno klepnutí. Vaše záznamy zůstanou.
+Datei auswählen	Vybrat soubor
+Speichere die neue Datei im selben Ordner unter demselben Namen „{0}“ und ersetze die alte, sonst findet der Browser eure Einträge nicht. Erstelle vorher eine Sicherung.	Ulož nový soubor do stejné složky pod stejným názvem „{0}“ a nahraď starý, jinak prohlížeč vaše záznamy nenajde. Nejdřív vytvoř zálohu.
+Herunterladen	Stáhnout
+Das Update wird geladen …	Aktualizace se stahuje …
+Das ist nicht die Datei, mit der Zwergentakt gerade offen ist.	Tohle není soubor, ze kterého je Zwergentakt právě otevřený.
+Auf Wunsch sieht Zwergentakt am Computer einmal am Tag nach einer neuen Version und holt sie auf einen Tipp.	Na přání Zwergentakt na počítači jednou denně hledá novou verzi a stáhne ji jedním klepnutím.
+Hier geht nicht alles	Tady nefunguje všechno
+Tippe, um zu sehen, mit welchem Browser alle Funktionen gehen.	Klepni a uvidíš, ve kterém prohlížeči funguje všechno.
+Browser für alle Funktionen	Prohlížeč pro všechny funkce
+In diesem Browser fehlen die gemeinsame Datei für die Familie und die automatische Sicherung in einen Ordner. Updates speicherst du von Hand.	V tomto prohlížeči chybí společný soubor pro rodinu a automatická záloha do složky. Aktualizace ukládáš ručně.
+Brave kann das auch, wenn du es einmal einschaltest: Öffne {0} in einem neuen Tab, stelle „File System Access API“ auf „Enabled“ und starte Brave neu. Danach darf dich jede Webseite fragen, ob sie Dateien öffnen darf. Möchtest du das nicht, nimm Chrome oder Edge.	Brave to umí také, když to jednou zapneš: otevři {0} na nové kartě, nastav „File System Access API“ na „Enabled“ a restartuj Brave. Potom se tě může každá stránka zeptat, jestli smí otevírat soubory. Pokud to nechceš, použij Chrome nebo Edge.
+Adresse kopieren	Kopírovat adresu
+Für den vollen Funktionsumfang öffne Zwergentakt am Computer mit Chrome oder Edge. Brave geht auch, dort ist einmal eine Einstellung nötig. Jeder Browser hat seine eigenen Einträge: Nimm sie mit „Sicherung speichern“ und „Sicherung einlesen“ mit.	Pro všechny funkce otevři Zwergentakt na počítači v Chrome nebo Edge. Brave funguje také, potřebuje jednou změnit nastavení. Každý prohlížeč má vlastní záznamy: přenes je pomocí „Uložit zálohu“ a „Načíst zálohu“.
+Welchen Browser brauche ich am Computer?	Jaký prohlížeč potřebuji na počítači?
+Für den vollen Funktionsumfang nimm Chrome oder Edge. Brave geht auch, wenn du dort einmal die Adresse brave://flags/#file-system-access-api öffnest, „File System Access API“ auf „Enabled“ stellst und Brave neu startest. In Firefox und Safari startet die App ebenfalls, dort fehlen aber die gemeinsame Datei für die Familie und die automatische Sicherung in einen Ordner. Die Windows-App braucht keinen Browser.	Pro všechny funkce použij Chrome nebo Edge. Brave funguje také, když v něm jednou otevřeš adresu brave://flags/#file-system-access-api, nastavíš „File System Access API“ na „Enabled“ a restartuješ Brave. Aplikace se otevře i ve Firefoxu a Safari, ale chybí tam společný soubor pro rodinu a automatická záloha do složky. Aplikace pro Windows žádný prohlížeč nepotřebuje.
+Unterwegs braucht das Nachsehen nur wenige Kilobyte. Eine neue Version lädt die App von selbst nur im WLAN, und zwar langsam, damit das Internet für alle frei bleibt. Installiert wird erst, wenn du es antippst. GitHub sieht dabei wie bei jedem Aufruf die IP-Adresse, Einträge werden nicht übertragen.	Na cestách stojí kontrola jen pár kilobajtů. Novou verzi aplikace sama stahuje jen přes Wi-Fi, a to pomalu, aby internet zůstal volný pro všechny. Instaluje se až po klepnutí. Jako při každém dotazu vidí GitHub IP adresu, záznamy se nepřenášejí.
+Die App lädt sie von selbst im WLAN. Tippe, um sie jetzt zu laden ({0} MB).	Aplikace ji sama stáhne přes Wi-Fi. Klepnutím ji stáhneš hned ({0} MB).
+Version {0} jetzt laden ({1} MB)	Stáhnout verzi {0} hned ({1} MB)
+Mitschreiben geht hier gerade nicht. Die Aufnahme läuft trotzdem.	Přepis tu teď nefunguje. Nahrávání přesto běží dál.
+Für deine Sprache fehlt noch ein Paket. Android lädt es jetzt, beim nächsten Mal geht das Mitschreiben. Die Aufnahme läuft trotzdem.	Pro tvůj jazyk ještě chybí balíček. Android ho teď stahuje, příště už bude přepis fungovat. Nahrávání přesto běží dál.
+Diese Sprache kann das Handy nicht mitschreiben. Die Aufnahme läuft trotzdem.	Tento jazyk telefon přepisovat neumí. Nahrávání přesto běží dál.
+Hier erscheint gleich der Text.	Tady se za chvíli objeví text.
+Der Text wird fertig …	Text se dokončuje …
+Kein Text erkannt. Die Aufnahme ist gespeichert.	Žádný text nebyl rozpoznán. Nahrávka je uložená.
+Text übernehmen?	Převzít text?
+Lies ihn kurz durch, du kannst ihn noch ändern. Die Aufnahme wird in jedem Fall gespeichert.	Krátce si ho přečti, ještě ho můžeš změnit. Nahrávka se uloží v každém případě.
+Nur die Aufnahme	Jen nahrávku
+Auf dem Handy	V telefonu
+Auch über das Internet	I přes internet
+Aufnahmen mitschreiben	Přepisovat nahrávky
+Das Umwandeln übernimmt die Spracherkennung von Handy oder Browser, meist die von Google. Sie kann deine Aufnahme dafür über das Internet an ihren Anbieter senden. Nimm andere nur auf, wenn alle zugestimmt haben.	Převod zajišťuje rozpoznávání řeči telefonu nebo prohlížeče, většinou od Googlu. Může přitom poslat tvou nahrávku přes internet svému poskytovateli. Ostatní nahrávej jen tehdy, když všichni souhlasí.
+Bei Sprachnotizen und Sprachnachrichten erscheint der Text schon beim Sprechen. Am Ende fragt die App, ob du ihn übernimmst.	U hlasových poznámek a hlasových zpráv se text objevuje už při mluvení. Na konci se aplikace zeptá, jestli ho chceš převzít.
+„Auf dem Handy“ verschickt nichts.	„V telefonu“ nic neodesílá.
+Ab Android 13 kann der Text von Sprachnotizen und Sprachnachrichten schon beim Sprechen erscheinen. Einschalten kannst du das unter „Einstellungen“, „Bedienung und Sprache“.	Od Androidu 13 se text hlasových poznámek a hlasových zpráv může objevovat už při mluvení. Zapneš to v „Nastavení“, „Ovládání a jazyk“.
+An andere Familie senden	Poslat jiné rodině
+An andere Familien senden	Posílání jiným rodinám
+Auf diesem Handy gibt es keine andere Familie, in die du schreiben darfst.	V tomto telefonu není jiná rodina, do které smíš psát.
+Das Blatt neben „Abspielen“ schreibt eine Aufnahme als Text auf.	List vedle „Přehrát“ přepíše nahrávku na text.
+Als Text aufschreiben	Přepsat na text
+Das hat gerade nicht geklappt. Fehlt noch das Sprachpaket, lädt Android es jetzt. Versuche es später noch einmal.	Teď se to nepovedlo. Pokud ještě chybí jazykový balíček, Android ho právě stahuje. Zkus to později znovu.
+Der kleine Pfeil neben Terminen und Nachrichten der Pinnwand schickt sie an eine andere Familie. Einen Termin übernimmt dort ein Tipp in den Kalender.	Malá šipka vedle termínů a zpráv na nástěnce je pošle jiné rodině. Tam jedno klepnutí přidá termín do kalendáře.
+Der kleine Pfeil schickt den Termin an eine andere Familie, etwa an Papa oder Oma. Dort übernimmt ihn ein Tipp in den Kalender.	Malá šipka pošle termín jiné rodině, třeba tátovi nebo babičce. Tam ho jedno klepnutí přidá do kalendáře.
+Der kleine Pfeil schickt die Nachricht an eine andere Familie, in der du auch bist.	Malá šipka pošle zprávu jiné rodině, do které také patříš.
+Es steht dann dort an der Familienpinnwand.	Objeví se tam na rodinné nástěnce.
+Für wen?	Pro koho?
+Gesendet: {0}	Odesláno: {0}
+Hier stellst du ein, ob die App Aufnahmen gleich als Text mitschreibt.	Tady nastavíš, jestli aplikace nahrávky rovnou přepisuje.
+In Termine übernehmen	Přidat do termínů
+Kein Text erkannt.	Žádný text nebyl rozpoznán.
+Mit einer anderen App senden	Poslat jinou aplikací
+Nachricht senden	Poslat zprávu
+Notiz mitschicken	Připojit poznámku
+Pinne eine kurze Nachricht an, getippt, gesprochen oder als Aufnahme. Der kleine Pfeil daneben schickt sie an eine andere Familie. Einkaufslisten, Aufgaben und Abstimmungen findest du im Reiter Orga.	Připni krátkou zprávu, napsanou, nadiktovanou nebo nahranou. Malá šipka vedle ji pošle jiné rodině. Nákupní seznamy, úkoly a hlasování najdeš na kartě Orga.
+Soll die App deine Aufnahmen auch als Text aufschreiben? Das kannst du jederzeit in den Einstellungen ändern.	Má aplikace tvé nahrávky také přepisovat na text? Kdykoli to můžeš změnit v nastavení.
+Steht im Kalender	Je v kalendáři
+Termin für {0} eingetragen	Termín přidán: {0}
+Termin senden	Poslat termín
+Zum Schreiben keine Hand frei? Nimm bis zu 20 Sekunden auf, alle in der Familie können es abspielen. Auf Wunsch schreibt die App gleich mit.	Nemáš volnou ruku na psaní? Nahraj až 20 sekund, přehrát si to může celá rodina. Když chceš, aplikace to rovnou přepíše.

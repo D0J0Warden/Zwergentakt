@@ -53,6 +53,11 @@ public class AlarmActivity extends Activity {
         if (medicine) box.addView(Ui.button(this, T.t("Gegeben und eintragen"), true, v -> answer(i, Reminders.GIVEN)), Ui.full(this, 48));
         box.addView(Ui.button(this, T.t("Aus"), !medicine, v -> answer(i, Reminders.DONE)), Ui.full(this, medicine ? 12 : 48));
         box.addView(Ui.button(this, T.t("In 10 Minuten noch einmal"), false, v -> answer(i, Reminders.LATER)), Ui.full(this, 12));
+        Ui.edges(this);
+        box.setOnApplyWindowInsetsListener((v, in) -> {
+            v.setPadding(pad + in.getSystemWindowInsetLeft(), pad + in.getSystemWindowInsetTop(), pad + in.getSystemWindowInsetRight(), pad + in.getSystemWindowInsetBottom());
+            return in;
+        });
         setContentView(box);
     }
 

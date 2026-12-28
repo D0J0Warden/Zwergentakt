@@ -4721,11 +4721,12 @@ dependencies = [
 
 [[package]]
 name = "zwergentakt"
-version = "5.7.0"
+version = "5.8.0"
 dependencies = [
  "percent-encoding",
  "serde",
  "serde_json",
+ "sha2",
  "tauri",
  "tauri-build",
  "tauri-plugin-dialog",

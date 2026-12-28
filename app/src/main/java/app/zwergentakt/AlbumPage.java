@@ -243,7 +243,7 @@ final class AlbumPage {
             for (String s : offer) names[n++] = T.t(s);
             box.addView(Ui.button(a, T.t("Ereignis auswählen"), false, v -> new AlertDialog.Builder(a).setTitle(T.t("Ereignis")).setItems(names, (d, i) -> event.setText(names[i])).show()), Ui.full(a, 6));
             box.addView(name, Ui.full(a, 8));
-            box.addView(story, Ui.full(a, 8));
+            box.addView(Speech.field(a, story, false), Ui.full(a, 8));
             TextView date = Ui.button(a, when, false, null);
             date.setOnClickListener(v -> a.pickDay(start, System.currentTimeMillis(), d -> {
                 day[0] = d;
@@ -272,7 +272,7 @@ final class AlbumPage {
         EditText name = a.field(T.t("Titel"), title != null ? title : who.isEmpty() ? T.t("Unser Fotobuch") : T.t("Das Buch von {0}", who)),
                 words = a.life.lines(T.t("Widmung auf der ersten Seite (optional)"), wish);
         box.addView(name);
-        box.addView(words, Ui.full(a, 8));
+        box.addView(Speech.field(a, words, false), Ui.full(a, 8));
         label(box, T.t("Format"));
         box.addView(Ui.choice(a, new String[] {T.t("A4"), T.t("Quadrat"), T.t("Faltheft")}, format, i -> format = i), Ui.full(a, 6));
         box.addView(Ui.text(a, T.t("Das Faltheft liegt auf A4-Bögen: beidseitig drucken, über die kurze Kante wenden, falten und in der Mitte heften."), 13, Ui.DIM), Ui.full(a, 4));

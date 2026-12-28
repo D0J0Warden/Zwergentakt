@@ -71,6 +71,8 @@ public class Sources extends JobService {
             new Source("milk", "Umgang mit Muttermilch (Stillkommission)", StockPage.SOURCE, MainActivity.STOCK),
             new Source("who", "Wachstumskurven (WHO)", Growth.URL, MainActivity.GROWTH),
             new Source("ill", "Wann zum Arzt (BIÖG)", Where.MUST, MainActivity.WHERE),
+            new Source("tired", "Warnzeichen bei Kindern unter fünf (NHS)", Where.TIRED, MainActivity.WHERE),
+            new Source("reaction", "Reaktionen nach Impfungen (gesundheit.gv.at)", Where.VACCINATED, MainActivity.WHERE),
             new Source("where", "Anlaufstellen bei Krankheit (gesund.bund.de)", Where.URL, MainActivity.WHERE),
             new Source("weeks", "Hilfe nach der Geburt (gesund.bund.de)", Weeks.MIDWIFE_URL, MainActivity.WEEKS),
             new Source("office", "Checkliste nach der Geburt (familienportal.de)", Weeks.OFFICE_URL, MainActivity.WEEKS),

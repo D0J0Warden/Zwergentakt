@@ -3253,3 +3253,125 @@ Wichtig: Notfall-Patch {0}	Важливо: аварійне виправленн
 {0} Eure Einträge sind unverändert. Tippe, um diesen Hinweis zu schließen.	{0} Ваші записи не змінилися. Торкнися, щоб закрити це повідомлення.
 {0}: Der Notfall-Patch {1} fehlt noch. Bitte dort aktualisieren.	{0}: ще бракує аварійного виправлення {1}. Онови там застосунок.
 Öffne Zwergentakt und tippe auf „Heute“ auf den roten Hinweis.	Відкрий Zwergentakt і торкнися червоного повідомлення на сторінці «Сьогодні».
+Bei schweren Fehlern lädt die App die Reparatur selbst und sichert vorher alle Einträge.	У разі серйозних помилок застосунок сам завантажує виправлення і спершу зберігає копію всіх записів.
+Der runde Knopf unten in der Ecke gleicht auf jeder Seite sofort ab.	Кругла кнопка в нижньому куті одразу синхронізує на кожній сторінці.
+Ehrlicher Abgleich	Чесна синхронізація
+Knopf zum Abgleichen	Кнопка синхронізації
+Nach jedem Update zeigt dieses Fenster einmal, was sich geändert hat. Später findest du es unter „Mehr“.	Після кожного оновлення це вікно один раз показує, що змінилося. Пізніше ти знайдеш його в розділі «Більше».
+Neu in Zwergentakt	Нове в Zwergentakt
+Version {0}	Версія {0}
+Was sich in den letzten Versionen geändert hat	Що змінилося в останніх версіях
+„Abgeglichen“ steht nur noch da, wenn wirklich Internet da war. Die anderen Handys bestätigen, was angekommen ist.	«Синхронізовано» з’являється лише тоді, коли справді був інтернет. Інші телефони підтверджують, що надійшло.
+Platz für die Android-Leiste	Місце для панелі Android
+Hat dein Handy unten eine Leiste mit drei Tasten, richtet sich die App danach. So wird nichts verdeckt.	Якщо на твоєму телефоні внизу є панель із трьома кнопками, застосунок підлаштовується під неї. Так нічого не закривається.
+Neues von den anderen ist da.	Є нове від інших.
+Nichts Neues von den anderen.	Нічого нового від інших.
+Selbst abgleichen holt Neues sofort	Ручна синхронізація одразу отримує нове
+Nach dem Herunterziehen wartet die App kurz auf den neuesten Stand und sagt, ob etwas Neues von den anderen dabei war.	Після потягування вниз застосунок трохи чекає на найновіший стан і повідомляє, чи було щось нове від інших.
+Alles ist wieder wie vorher.	Усе знову як раніше.
+Auf „Heute“ und im Tagebuch stehen unter den Kacheln „Hinzufügen“ und „Entfernen“, in Orga oben ein Knopf.	На сторінці «Сьогодні» та в щоденнику під плитками є «Додати» і «Прибрати», в Orga — кнопка вгорі.
+Danach gilt deine Auswahl und nicht mehr die Empfehlung zum Alter.	Після цього діє твій вибір, а не рекомендація за віком.
+Das Wichtigste zuerst: Zieh oben auf der Seite mit dem Finger nach unten und lass los. Dann holt die App sofort, was die anderen eingetragen haben. Das geht auf jeder Seite.	Найважливіше спочатку: потягни пальцем униз від верху сторінки й відпусти. Застосунок одразу отримає те, що записали інші. Це працює на кожній сторінці.
+Der runde Knopf unten in der Ecke gleicht sofort ab.	Кругла кнопка внизу в кутку синхронізує одразу.
+Einrichtung von {0}	Налаштування: {0}
+Gelesen	Прочитано
+Heute, Tagebuch und Orga sehen danach auf diesem Handy so aus wie bei {0}. Das gilt für alle Kinder auf diesem Handy. Einträge ändern sich nicht, und du kannst es wieder zurückholen.	Після цього «Сьогодні», «Щоденник» і Orga виглядатимуть на цьому телефоні так, як тут: {0}. Це стосується всіх дітей на цьому телефоні. Записи не зміняться, і все можна повернути.
+Hier holst du Kacheln auf die Seite oder nimmst sie wieder weg.	Тут ти додаєш плитки на сторінку або прибираєш їх.
+Hinzufügen und entfernen	Додати й прибрати
+Kacheln direkt auf der Seite ändern	Зміна плиток просто на сторінці
+Kacheln von anderen übernehmen	Плитки як в інших
+Neue Nachrichten stehen auf „Heute“ als Notizzettel. Deine Aufgaben haben eine eigene Karte, dort hakst du sie direkt ab.	Нові повідомлення з’являються на сторінці «Сьогодні» як записка. Твої завдання мають власну картку, де їх можна одразу позначити.
+Neues von den anderen holen	Отримати нове від інших
+Noch liegt keine Einrichtung von anderen vor. Dafür braucht das andere Handy mindestens Version 5.8 und muss einmal abgeglichen haben.	Налаштувань від інших ще немає. На іншому телефоні має бути щонайменше версія 5.8 і хоча б одна синхронізація.
+Noch {0} weitere	Ще {0}
+Pinnwand und Aufgaben fallen auf	Дошка й завдання помітніші
+Tippe an, was weg soll. Einträge bleiben erhalten.	Торкнися того, що треба прибрати. Записи збережуться.
+Unter „Entfernen“ oder „Menüs anpassen“ übernimmst du mit einem Tipp, wie jemand aus der Familie Heute, Tagebuch und Orga eingerichtet hat.	У «Прибрати» або «Налаштувати меню» одним дотиком береш те, як хтось із родини налаштував «Сьогодні», «Щоденник» і Orga.
+Von jemand anderem übernehmen	Взяти від когось іншого
+Von wem übernehmen?	Від кого взяти?
+Vorherige Einrichtung zurückholen	Повернути попереднє налаштування
+Zieh auf jeder Seite oben mit dem Finger nach unten. Dann ist sofort alles auf dem neuesten Stand.	На кожній сторінці потягни пальцем униз від верху. Тоді все одразу актуальне.
+Hinweis bei ungewöhnlich viel Schlaf	Підказка за незвично довгого сну
+Schläft ein Kind deutlich mehr als sonst, erklärt die App mögliche Gründe und wann ihr Hilfe holen solltet.	Якщо дитина спить значно більше, ніж зазвичай, застосунок пояснює можливі причини й коли звертатися по допомогу.
+Schläft mehr als sonst	Спить більше, ніж зазвичай
+In den letzten 24 Stunden {0} mehr als an den Tagen davor.	За останні 24 години на {0} більше, ніж у попередні дні.
+Schon {0} am Stück. Ist dein Kind längst wach, trage es nach.	Уже {0} поспіль. Якщо дитина давно не спить, допиши це.
+Tippe, um zu lesen, worauf du achten solltest.	Торкнися, щоб прочитати, на що звертати увагу.
+Lässt sich kaum oder gar nicht wecken, ist schlaff, atmet schwer oder sehr schnell, hat blaue, graue oder sehr blasse Haut. Auch wenn es nach einem Sturz auf den Kopf ungewöhnlich müde ist.	Дитину важко або неможливо розбудити, вона млява, дихає важко чи дуже швидко, має синю, сіру або дуже бліду шкіру. Також якщо після падіння на голову вона незвично втомлена.
+Wirkt auch wach teilnahmslos oder auffällig ruhig, trinkt nicht, hat kaum nasse Windeln oder Fieber dazu.	Навіть коли не спить, здається байдужою чи надто тихою, не п’є, майже немає мокрих підгузків або є ще й температура.
+Lässt es sich gut wecken, ist danach wach und trinkt normal, ist ein Tag mit mehr Schlaf oft harmlos. Nach einer Impfung ist Müdigkeit für ein bis drei Tage bekannt. Auch ein Wachstumsschub, ein Infekt oder eine kurze Nacht davor können dahinterstecken. Miss Fieber und sieh öfter nach deinem Kind.	Якщо дитину легко розбудити, потім вона бадьора й нормально п’є, день із довшим сном часто безпечний. Після щеплення відома втома протягом одного-трьох днів. Причиною можуть бути й стрибок росту, інфекція або коротка ніч перед цим. Виміряй температуру й частіше заглядай до дитини.
+Nur Richtwerte. Hast du ein ungutes Gefühl, hol dir Hilfe.	Лише орієнтовні значення. Якщо щось тривожить, звернися по допомогу.
+Reaktionen nach Impfungen (gesundheit.gv.at)	Реакції після щеплень (gesundheit.gv.at)
+Warnzeichen bei Kindern unter fünf (NHS)	Тривожні ознаки в дітей до п’яти років (NHS)
+Bei den Wachstumskurven siehst du in den ersten 18 Monaten Tage mit deutlich mehr Schlaf, die ein Schub gewesen sein könnten.	У кривих росту протягом перших 18 місяців видно дні зі значно довшим сном, які могли бути стрибком росту.
+Bis zu {0} mehr Schlaf am Tag	До {0} більше сну на день
+Danach {0} cm mehr gemessen	Після цього виміряно на {0} см більше
+In den letzten 60 Tagen war nichts Auffälliges dabei.	За останні 60 днів нічого помітного не було.
+Misst du die Größe vor und nach solchen Tagen, siehst du hier, ob dein Kind gewachsen ist.	Якщо вимірюєш зріст до й після таких днів, тут видно, чи виросла дитина.
+Mögliche Wachstumsschübe	Можливі стрибки росту
+Rückblick auf Tage, an denen dein Kind deutlich mehr schlief als davor. In einer kleinen Studie mit 23 Babys fiel das oft mit einem Wachstumsschub zusammen, aber nicht immer. Vorhersagen lässt er sich nicht. Tage mit eingetragener Krankheit oder Impfung zählen nicht mit.	Погляд назад на дні, коли дитина спала значно більше, ніж раніше. У невеликому дослідженні з 23 немовлятами це часто збігалося зі стрибком росту, але не завжди. Передбачити його неможливо. Дні із записаною хворобою чи щепленням не враховуються.
+Rückblick auf Wachstumsschübe	Погляд назад на стрибки росту
+Zwergentakt sieht höchstens einmal am Tag nach und lädt eine neue Version erst, wenn du es antippst. GitHub sieht dabei wie bei jedem Aufruf die IP-Adresse, Einträge werden nicht übertragen.	Zwergentakt перевіряє не частіше ніж раз на день і завантажує нову версію лише після дотику. Як і при кожному запиті, GitHub бачить IP-адресу, записи не передаються.
+Nach neuen Versionen sehen?	Перевіряти нові версії?
+Tippe, um zu wählen, ob Zwergentakt selbst nach neuen Versionen sieht.	Торкнися, щоб вибрати, чи має Zwergentakt сам перевіряти нові версії.
+Zwergentakt lädt das Update, schließt sich und öffnet sich danach wieder. Windows fragt dabei, ob Änderungen am Computer erlaubt sind. Eure Einträge bleiben erhalten.	Zwergentakt завантажить оновлення, закриється і потім знову відкриється. Windows запитає, чи дозволені зміни на комп’ютері. Ваші записи збережуться.
+Installieren	Встановити
+Wähle einmal die Datei „{0}“ aus, mit der du Zwergentakt öffnest. Zwergentakt ersetzt sie durch die neue Version und lädt sich neu. Beim nächsten Update reicht ein Tipp. Eure Einträge bleiben erhalten.	Вибери один раз файл «{0}», яким ти відкриваєш Zwergentakt. Zwergentakt замінить його новою версією і перезавантажиться. Для наступного оновлення вистачить одного дотику. Ваші записи збережуться.
+Datei auswählen	Вибрати файл
+Speichere die neue Datei im selben Ordner unter demselben Namen „{0}“ und ersetze die alte, sonst findet der Browser eure Einträge nicht. Erstelle vorher eine Sicherung.	Збережи новий файл у тій самій папці під тією самою назвою «{0}» і заміни старий, інакше браузер не знайде ваших записів. Спершу створи резервну копію.
+Herunterladen	Завантажити
+Das Update wird geladen …	Оновлення завантажується …
+Das ist nicht die Datei, mit der Zwergentakt gerade offen ist.	Це не той файл, з якого зараз відкрито Zwergentakt.
+Auf Wunsch sieht Zwergentakt am Computer einmal am Tag nach einer neuen Version und holt sie auf einen Tipp.	За бажанням Zwergentakt на комп’ютері раз на день перевіряє, чи є нова версія, і завантажує її одним дотиком.
+Hier geht nicht alles	Тут працює не все
+Tippe, um zu sehen, mit welchem Browser alle Funktionen gehen.	Торкнися, щоб побачити, у якому браузері працюють усі функції.
+Browser für alle Funktionen	Браузер для всіх функцій
+In diesem Browser fehlen die gemeinsame Datei für die Familie und die automatische Sicherung in einen Ordner. Updates speicherst du von Hand.	У цьому браузері немає спільного файлу для родини й автоматичної резервної копії в папку. Оновлення ти зберігаєш вручну.
+Brave kann das auch, wenn du es einmal einschaltest: Öffne {0} in einem neuen Tab, stelle „File System Access API“ auf „Enabled“ und starte Brave neu. Danach darf dich jede Webseite fragen, ob sie Dateien öffnen darf. Möchtest du das nicht, nimm Chrome oder Edge.	Brave теж це вміє, якщо один раз увімкнути: відкрий {0} у новій вкладці, постав «File System Access API» на «Enabled» і перезапусти Brave. Після цього будь-який сайт зможе запитати тебе, чи можна йому відкривати файли. Якщо не хочеш цього, використовуй Chrome або Edge.
+Adresse kopieren	Копіювати адресу
+Für den vollen Funktionsumfang öffne Zwergentakt am Computer mit Chrome oder Edge. Brave geht auch, dort ist einmal eine Einstellung nötig. Jeder Browser hat seine eigenen Einträge: Nimm sie mit „Sicherung speichern“ und „Sicherung einlesen“ mit.	Щоб працювали всі функції, відкрий Zwergentakt на комп’ютері в Chrome або Edge. Brave теж підходить, там треба один раз змінити налаштування. У кожного браузера свої записи: перенеси їх через «Зберегти резервну копію» і «Завантажити резервну копію».
+Welchen Browser brauche ich am Computer?	Який браузер потрібен на комп’ютері?
+Für den vollen Funktionsumfang nimm Chrome oder Edge. Brave geht auch, wenn du dort einmal die Adresse brave://flags/#file-system-access-api öffnest, „File System Access API“ auf „Enabled“ stellst und Brave neu startest. In Firefox und Safari startet die App ebenfalls, dort fehlen aber die gemeinsame Datei für die Familie und die automatische Sicherung in einen Ordner. Die Windows-App braucht keinen Browser.	Для всіх функцій використовуй Chrome або Edge. Brave теж підходить, якщо один раз відкрити в ньому адресу brave://flags/#file-system-access-api, поставити «File System Access API» на «Enabled» і перезапустити Brave. У Firefox і Safari застосунок теж відкривається, але там немає спільного файлу для родини й автоматичної резервної копії в папку. Застосунку для Windows браузер не потрібен.
+Unterwegs braucht das Nachsehen nur wenige Kilobyte. Eine neue Version lädt die App von selbst nur im WLAN, und zwar langsam, damit das Internet für alle frei bleibt. Installiert wird erst, wenn du es antippst. GitHub sieht dabei wie bei jedem Aufruf die IP-Adresse, Einträge werden nicht übertragen.	У дорозі перевірка потребує лише кількох кілобайтів. Нову версію застосунок сам завантажує тільки через Wi-Fi, і то повільно, щоб інтернет лишався вільним для всіх. Встановлення починається лише після дотику. Як і при кожному запиті, GitHub бачить IP-адресу, записи не передаються.
+Die App lädt sie von selbst im WLAN. Tippe, um sie jetzt zu laden ({0} MB).	Застосунок сам завантажить її через Wi-Fi. Торкнися, щоб завантажити зараз ({0} МБ).
+Version {0} jetzt laden ({1} MB)	Завантажити версію {0} зараз ({1} МБ)
+Mitschreiben geht hier gerade nicht. Die Aufnahme läuft trotzdem.	Записати текст зараз тут не вдається. Запис звуку все одно триває.
+Für deine Sprache fehlt noch ein Paket. Android lädt es jetzt, beim nächsten Mal geht das Mitschreiben. Die Aufnahme läuft trotzdem.	Для твоєї мови ще бракує пакета. Android саме завантажує його, наступного разу текст записуватиметься. Запис звуку все одно триває.
+Diese Sprache kann das Handy nicht mitschreiben. Die Aufnahme läuft trotzdem.	Телефон не вміє записувати текст цією мовою. Запис звуку все одно триває.
+Hier erscheint gleich der Text.	Тут зараз з’явиться текст.
+Der Text wird fertig …	Текст завершується …
+Kein Text erkannt. Die Aufnahme ist gespeichert.	Текст не розпізнано. Запис збережено.
+Text übernehmen?	Використати текст?
+Lies ihn kurz durch, du kannst ihn noch ändern. Die Aufnahme wird in jedem Fall gespeichert.	Швидко прочитай його, ще можна щось змінити. Запис збережеться в будь-якому разі.
+Nur die Aufnahme	Лише запис
+Auf dem Handy	На телефоні
+Auch über das Internet	Також через інтернет
+Aufnahmen mitschreiben	Перетворювати записи на текст
+Das Umwandeln übernimmt die Spracherkennung von Handy oder Browser, meist die von Google. Sie kann deine Aufnahme dafür über das Internet an ihren Anbieter senden. Nimm andere nur auf, wenn alle zugestimmt haben.	Перетворює розпізнавання мовлення телефону або браузера, зазвичай від Google. Для цього воно може надіслати твій запис через інтернет своєму постачальнику. Записуй інших, лише якщо всі погодилися.
+Bei Sprachnotizen und Sprachnachrichten erscheint der Text schon beim Sprechen. Am Ende fragt die App, ob du ihn übernimmst.	У голосових нотатках і голосових повідомленнях текст з’являється вже під час мовлення. Наприкінці застосунок запитує, чи використати його.
+„Auf dem Handy“ verschickt nichts.	«На телефоні» нічого не надсилає.
+Ab Android 13 kann der Text von Sprachnotizen und Sprachnachrichten schon beim Sprechen erscheinen. Einschalten kannst du das unter „Einstellungen“, „Bedienung und Sprache“.	Від Android 13 текст голосових нотаток і голосових повідомлень може з’являтися вже під час мовлення. Увімкнути це можна в «Налаштування», «Користування та мова».
+An andere Familie senden	Надіслати іншій родині
+An andere Familien senden	Надсилання іншим родинам
+Auf diesem Handy gibt es keine andere Familie, in die du schreiben darfst.	На цьому телефоні немає іншої родини, у якій ти можеш писати.
+Das Blatt neben „Abspielen“ schreibt eine Aufnahme als Text auf.	Аркуш поруч із «Відтворити» записує звук як текст.
+Als Text aufschreiben	Записати як текст
+Das hat gerade nicht geklappt. Fehlt noch das Sprachpaket, lädt Android es jetzt. Versuche es später noch einmal.	Зараз не вийшло. Якщо ще бракує мовного пакета, Android саме завантажує його. Спробуй пізніше ще раз.
+Der kleine Pfeil neben Terminen und Nachrichten der Pinnwand schickt sie an eine andere Familie. Einen Termin übernimmt dort ein Tipp in den Kalender.	Маленька стрілка поруч із прийомами та повідомленнями на дошці надсилає їх іншій родині. Там один дотик додає прийом до календаря.
+Der kleine Pfeil schickt den Termin an eine andere Familie, etwa an Papa oder Oma. Dort übernimmt ihn ein Tipp in den Kalender.	Маленька стрілка надсилає прийом іншій родині, наприклад татові чи бабусі. Там один дотик додає його до календаря.
+Der kleine Pfeil schickt die Nachricht an eine andere Familie, in der du auch bist.	Маленька стрілка надсилає повідомлення іншій родині, до якої ти теж належиш.
+Es steht dann dort an der Familienpinnwand.	Воно з’явиться там на сімейній дошці.
+Für wen?	Для кого?
+Gesendet: {0}	Надіслано: {0}
+Hier stellst du ein, ob die App Aufnahmen gleich als Text mitschreibt.	Тут ти вибираєш, чи застосунок одразу перетворює записи на текст.
+In Termine übernehmen	Додати до прийомів
+Kein Text erkannt.	Текст не розпізнано.
+Mit einer anderen App senden	Надіслати іншим застосунком
+Nachricht senden	Надіслати повідомлення
+Notiz mitschicken	Додати нотатку
+Pinne eine kurze Nachricht an, getippt, gesprochen oder als Aufnahme. Der kleine Pfeil daneben schickt sie an eine andere Familie. Einkaufslisten, Aufgaben und Abstimmungen findest du im Reiter Orga.	Прикріпи коротке повідомлення, набране, надиктоване або записане. Маленька стрілка поруч надсилає його іншій родині. Списки покупок, завдання та голосування є на вкладці Orga.
+Soll die App deine Aufnahmen auch als Text aufschreiben? Das kannst du jederzeit in den Einstellungen ändern.	Чи має застосунок також перетворювати твої записи на текст? Це завжди можна змінити в налаштуваннях.
+Steht im Kalender	Є в календарі
+Termin für {0} eingetragen	Прийом додано: {0}
+Termin senden	Надіслати прийом
+Zum Schreiben keine Hand frei? Nimm bis zu 20 Sekunden auf, alle in der Familie können es abspielen. Auf Wunsch schreibt die App gleich mit.	Немає вільної руки, щоб писати? Запиши до 20 секунд, усі в родині зможуть це прослухати. За бажання застосунок одразу запише текст.

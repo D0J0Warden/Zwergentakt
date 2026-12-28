@@ -17,6 +17,42 @@ import java.util.Set;
 public class Teams {
     static int bad;
 
+    /** Von einer Familie an die andere. */
+    static void sent() throws Exception {
+        Thing t = Team.invite("📅 Zahnarzt\nMorgen", 1767603600000L, "Zahn\tarzt\n+ U5", day("2026-01-05"));
+        t.id = "x";
+        t = copy(t);
+        check(Team.date(t) == 1767603600000L && Team.dateTitle(t).equals("Zahn arzt + U5") && Team.reporter(t).isEmpty() && !Team.voice(t), "Termin in einer Nachricht");
+        Team.reporter(t, "Oma");
+        check(Team.reporter(t).equals("Oma") && Team.date(t) > 0, "Melden behält den Termin");
+        Thing f = Team.forward(t);
+        check(f.id.isEmpty() && f.by.isEmpty() && f.count == 0 && Team.reporter(f).isEmpty() && Team.date(f) == Team.date(t) && f.title.equals(t.title), "Weitergeben ohne Meldung");
+        Team.reporter(t, "");
+        check(Team.dateTitle(t).equals("Zahn arzt + U5"), "Behalten lässt den Termin stehen");
+        Thing n = make(Thing.PIN, "Hallo", "Mama");
+        n.text = "abc";
+        Team.reporter(n, "@Papa");
+        check(Team.date(n) == 0 && Team.reporter(n).equals("@Papa") && Team.voice(Team.forward(n)) && Team.forward(n).log.isEmpty(), "Nachricht ohne Termin");
+        n.log = "@abc\tx";
+        check(Team.date(n) == 0, "Unlesbare Zeit zählt nicht");
+    }
+
+    /** Die Spracherkennung bekommt aus jeder Aufnahme gleich viele Töne je Sekunde. */
+    static void slower() {
+        for (int[] x : new int[][] {{44100, 1}, {48000, 2}, {16000, 1}, {8000, 1}}) {
+            Slower s = new Slower(x[0], x[1]);
+            int n = 0, top = 0;
+            for (int part = 0; part < 100; part++) {
+                short[] in = new short[x[0] / 100 * x[1]];
+                for (int i = 0; i < in.length; i++) in[i] = (short) (10000 * Math.sin(2 * Math.PI * 300 * (part * (x[0] / 100) + i / x[1]) / x[0]));
+                short[] out = s.next(in);
+                n += out.length;
+                for (short v : out) top = Math.max(top, v);
+            }
+            check(Math.abs(n - 16000) <= 1 && top > 9500 && top <= 10000, "Umrechnen von " + x[0] + ": " + n + " Töne, laut " + top);
+        }
+    }
+
     static void check(boolean ok, String name) {
         if (!ok) bad++;
         System.out.println((ok ? "ok " : "FEHLER ") + name);
@@ -55,6 +91,8 @@ public class Teams {
         limit();
         sleep();
         parents();
+        sent();
+        slower();
         System.out.println("Fehler: " + bad);
     }
 

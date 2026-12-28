@@ -300,6 +300,10 @@ public final class Js {
         void text(String s);
     }
 
+    /** Schreibt mit, bis deaf es beendet. */
+    @JSBody(params = {"lang", "live", "over"}, script = "return host.scribe(lang, live, over);")
+    public static native JSObject scribe(String lang, Text live, Call over);
+
     /** heard bekommt den Text, leer = nichts gehört, null = geht hier nicht. */
     @JSBody(params = {"lang", "heard"}, script = "return host.listen(lang, heard);")
     public static native JSObject listen(String lang, Heard heard);
@@ -384,11 +388,35 @@ public final class Js {
     @JSBody(params = "r", script = "host.back = r;")
     public static native void back(Call r);
 
-    /** Texte für host.js in der Sprache der App. */
-    @JSBody(params = {"allow", "yes", "folder", "copied"}, script = "host.words = {allow: allow, yes: yes, folder: folder, copied: copied};")
-    public static native void words(String allow, String yes, String folder, String copied);
+    /** Meldet, dass etwas in diesem Browser nicht geht, siehe BrowserForm. */
+    @JSBody(params = "r", script = "host.limits = r;")
+    public static native void limits(Call r);
 
-    /** Ob sich gewählte Dateien merken und wieder beschreiben lassen. */
+    @JSBody(script = "return !!navigator.brave;")
+    public static native boolean brave();
+
+    /** Texte für host.js in der Sprache der App. */
+    @JSBody(params = {"allow", "yes", "copied"}, script = "host.words = {allow: allow, yes: yes, copied: copied};")
+    public static native void words(String allow, String yes, String copied);
+
+    /** Wie ein Update hier ankommt: gar nicht, als Windows-Programm, über die gemerkte oder erst noch gewählte eigene Datei, als Download. */
+    public static final int NEVER = 0, WINDOWS = 1, KNOWN = 2, CHOOSE = 3, DOWNLOAD = 4;
+
+    @JSBody(script = "return host.updates();")
+    public static native int updates();
+
+    /** Der Name der Datei, mit der die App offen ist. */
+    @JSBody(script = "return host.self();")
+    public static native String self();
+
+    /** Meldet den Namen des neuesten Releases, ohne Antwort leer. */
+    @JSBody(params = "done", script = "host.latest(done);")
+    public static native void latest(Text done);
+
+    /** Meldet „load“, sobald das Laden beginnt, danach „done“, „stopped“, „other“ oder „failed“. */
+    @JSBody(params = "done", script = "host.update(done);")
+    public static native void update(Text done);
+
     @JSBody(script = "return host.place();")
     public static native int place();
 
@@ -401,6 +429,7 @@ public final class Js {
     @JSBody(script = "return navigator.onLine !== false;")
     public static native boolean online();
 
+    /** Ob sich gewählte Dateien merken und wieder beschreiben lassen. */
     @JSBody(script = "return host.real;")
     public static native boolean keeps();
 

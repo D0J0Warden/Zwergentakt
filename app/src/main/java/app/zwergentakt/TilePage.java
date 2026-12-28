@@ -74,7 +74,7 @@ final class TilePage {
     void edit(Event e, boolean fresh) {
         LinearLayout box = a.life.form();
         EditText text = a.life.lines(T.t("Text (optional)"), Tile.words(e));
-        box.addView(text, Ui.full(a, 6));
+        box.addView(Speech.field(a, text, false), Ui.full(a, 6));
         long[] at = {e.at};
         TextView time = Ui.button(a, T.t("Zeit: {0}", a.stamp(at[0])), false, null);
         time.setOnClickListener(v -> a.pickTime(at[0], x -> {

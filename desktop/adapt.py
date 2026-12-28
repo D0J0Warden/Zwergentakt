@@ -19,8 +19,8 @@ ONLY = {'T.java': [(r's == null \|\| words\.isEmpty\(\) \? s :', 's == null || w
     (r'\n +r\.add\("(Kachel in den Schnelleinstellungen|Smartwatch|Widget auf den Startbildschirm|App-Symbol auf den Startbildschirm|NFC-Sticker[^"]*)".*', ''),
 ], 'FamiliesPage.java': [
     # Eine gemeinsame Datei geht nur in Browsern, die sich Dateien merken.
-    (r'void invited\(\) \{', 'void invited() {\n        if (!web.Js.keeps()) {\n            a.toast(T.t("Dieser Browser kann keine gemeinsame Datei nutzen. Nimm am Computer Chrome oder Edge."));\n            return;\n        }'),
-    (r'a\.more\.rename\(me\);\n(\s+chosen = ids;)', 'a.more.rename(me);\n                    if (!web.Js.keeps()) {\n                        a.toast(T.t("Dieser Browser kann keine gemeinsame Datei nutzen. Nimm am Computer Chrome oder Edge."));\n                        return;\n                    }\n\\1'),
+    (r'void invited\(\) \{', 'void invited() {\n        if (!web.Js.keeps()) {\n            BrowserForm.show(a);\n            return;\n        }'),
+    (r'a\.more\.rename\(me\);\n(\s+chosen = ids;)', 'a.more.rename(me);\n                    if (!web.Js.keeps()) {\n                        BrowserForm.show(a);\n                        return;\n                    }\n\\1'),
 ], 'PassPage.java': [
     (r'java\.nio\.file\.Files\.copy\(f\.toPath\(\), copy\.toPath\(\), java\.nio\.file\.StandardCopyOption\.REPLACE_EXISTING\);', 'web.Js.save(copy.getPath(), web.Js.load(f.getPath()));'),
 ], 'PullSync.java': [
@@ -33,7 +33,7 @@ ONLY = {'T.java': [(r's == null \|\| words\.isEmpty\(\) \? s :', 's == null || w
     (r'(?s)web\.getSettings\(\)\.\w+\([^;]*;\n\s*', ''),
     (r'(?s)web\.setWebViewClient\(.*?\n        \}\);', ''),
 ], 'SettingsPage.java': [
-    (r'"Kachel in den Schnelleinstellungen", "Widget auf den Startbildschirm", "Smartwatch", "NFC-Sticker", "Updates von GitHub"', '"YouTube-Konto trennen"'),
+    (r'"Kachel in den Schnelleinstellungen", "Widget auf den Startbildschirm", "Smartwatch", "NFC-Sticker", "Updates von GitHub"', '"YouTube-Konto trennen", "Updates von GitHub"'),
 ]}
 for p in pathlib.Path(sys.argv[1]).rglob('*.java'):
     s = old = p.read_text()
@@ -83,6 +83,7 @@ body('MobileForm.java', 'static void show(MainActivity a) {', '')
 # Mit der Maus wischt niemand, dafür gibt es einen Knopf in der Ecke.
 body('SyncCorner.java', 'static boolean here() {', 'return true;')
 body('SyncCorner.java', 'private static void tip(ViewGroup v, String s) {', 'v.setContentDescription(s);\n        web.Js.attr(v.el, "title", s);')
+body('Fresh.java', 'private static boolean computer() {', 'return true;')
 body('HomeForm.java', 'static int place() {', 'return web.Js.place();')
 body('HomeForm.java', 'static boolean apple() {', 'return web.Js.apple();')
 body('HomeForm.java', 'private static void install() {', 'web.Js.install();')

@@ -16,4 +16,8 @@ public final class WindowInsets {
     public int getSystemWindowInsetBottom() {
         return 0;
     }
+
+    public int getStableInsetBottom() {
+        return 0;
+    }
 }

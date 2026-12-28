@@ -3253,3 +3253,125 @@ Wichtig: Notfall-Patch {0}	Önemli: acil durum yaması {0}
 {0} Eure Einträge sind unverändert. Tippe, um diesen Hinweis zu schließen.	{0} Kayıtlarınız değişmedi. Bu bildirimi kapatmak için dokun.
 {0}: Der Notfall-Patch {1} fehlt noch. Bitte dort aktualisieren.	{0}: acil durum yaması {1} henüz eksik. Lütfen orada güncelle.
 Öffne Zwergentakt und tippe auf „Heute“ auf den roten Hinweis.	Zwergentakt’ı aç ve “Bugün” sayfasındaki kırmızı bildirime dokun.
+Bei schweren Fehlern lädt die App die Reparatur selbst und sichert vorher alle Einträge.	Ciddi hatalarda uygulama düzeltmeyi kendisi indirir ve önce tüm kayıtları yedekler.
+Der runde Knopf unten in der Ecke gleicht auf jeder Seite sofort ab.	Alt köşedeki yuvarlak düğme her sayfada hemen eşitler.
+Ehrlicher Abgleich	Dürüst eşitleme
+Knopf zum Abgleichen	Eşitleme düğmesi
+Nach jedem Update zeigt dieses Fenster einmal, was sich geändert hat. Später findest du es unter „Mehr“.	Bu pencere her güncellemeden sonra nelerin değiştiğini bir kez gösterir. Daha sonra “Daha fazla” altında bulursun.
+Neu in Zwergentakt	Zwergentakt’ta yenilikler
+Version {0}	Sürüm {0}
+Was sich in den letzten Versionen geändert hat	Son sürümlerde neler değişti
+„Abgeglichen“ steht nur noch da, wenn wirklich Internet da war. Die anderen Handys bestätigen, was angekommen ist.	“Eşitlendi” artık yalnızca gerçekten internet varsa görünür. Diğer telefonlar neyin ulaştığını onaylar.
+Platz für die Android-Leiste	Android çubuğu için yer
+Hat dein Handy unten eine Leiste mit drei Tasten, richtet sich die App danach. So wird nichts verdeckt.	Telefonunun altında üç düğmeli bir çubuk varsa uygulama buna uyum sağlar. Böylece hiçbir şey kapanmaz.
+Neues von den anderen ist da.	Diğerlerinden yeni kayıtlar var.
+Nichts Neues von den anderen.	Diğerlerinden yeni bir şey yok.
+Selbst abgleichen holt Neues sofort	Elle eşitlemek yenilikleri hemen getirir
+Nach dem Herunterziehen wartet die App kurz auf den neuesten Stand und sagt, ob etwas Neues von den anderen dabei war.	Aşağı çektikten sonra uygulama kısa bir süre en güncel durumu bekler ve diğerlerinden yeni bir şey olup olmadığını söyler.
+Alles ist wieder wie vorher.	Her şey yine eskisi gibi.
+Auf „Heute“ und im Tagebuch stehen unter den Kacheln „Hinzufügen“ und „Entfernen“, in Orga oben ein Knopf.	“Bugün” sayfasında ve günlükte kutucukların altında “Ekle” ve “Kaldır” var, Orga’da ise üstte bir düğme.
+Danach gilt deine Auswahl und nicht mehr die Empfehlung zum Alter.	Bundan sonra yaş önerisi değil, senin seçimin geçerli olur.
+Das Wichtigste zuerst: Zieh oben auf der Seite mit dem Finger nach unten und lass los. Dann holt die App sofort, was die anderen eingetragen haben. Das geht auf jeder Seite.	Önce en önemlisi: Sayfanın üstünden parmağınla aşağı çek ve bırak. Uygulama diğerlerinin yazdıklarını hemen getirir. Bu her sayfada çalışır.
+Der runde Knopf unten in der Ecke gleicht sofort ab.	Alt köşedeki yuvarlak düğme hemen eşitler.
+Einrichtung von {0}	{0} düzeni
+Gelesen	Okundu
+Heute, Tagebuch und Orga sehen danach auf diesem Handy so aus wie bei {0}. Das gilt für alle Kinder auf diesem Handy. Einträge ändern sich nicht, und du kannst es wieder zurückholen.	Bugün, Günlük ve Orga bundan sonra bu telefonda şu kişideki gibi görünür: {0}. Bu telefondaki tüm çocuklar için geçerlidir. Kayıtlar değişmez, istersen geri alabilirsin.
+Hier holst du Kacheln auf die Seite oder nimmst sie wieder weg.	Burada sayfaya kutucuk ekler ya da kaldırırsın.
+Hinzufügen und entfernen	Ekle ve kaldır
+Kacheln direkt auf der Seite ändern	Kutucukları doğrudan sayfada değiştirme
+Kacheln von anderen übernehmen	Başkalarının kutucuklarını alma
+Neue Nachrichten stehen auf „Heute“ als Notizzettel. Deine Aufgaben haben eine eigene Karte, dort hakst du sie direkt ab.	Yeni mesajlar “Bugün” sayfasında not kâğıdı olarak durur. Görevlerinin kendi kartı var, orada hemen işaretlersin.
+Neues von den anderen holen	Diğerlerinden yenilikleri alma
+Noch liegt keine Einrichtung von anderen vor. Dafür braucht das andere Handy mindestens Version 5.8 und muss einmal abgeglichen haben.	Henüz başkasının düzeni yok. Diğer telefonda en az 5.8 sürümü olmalı ve bir kez eşitlenmiş olmalı.
+Noch {0} weitere	{0} tane daha
+Pinnwand und Aufgaben fallen auf	Pano ve görevler göze çarpıyor
+Tippe an, was weg soll. Einträge bleiben erhalten.	Gitmesini istediğine dokun. Kayıtlar korunur.
+Unter „Entfernen“ oder „Menüs anpassen“ übernimmst du mit einem Tipp, wie jemand aus der Familie Heute, Tagebuch und Orga eingerichtet hat.	“Kaldır” ya da “Menüleri uyarla” altında, aileden birinin Bugün, Günlük ve Orga düzenini tek dokunuşla alırsın.
+Von jemand anderem übernehmen	Başka birinden al
+Von wem übernehmen?	Kimden alınsın?
+Vorherige Einrichtung zurückholen	Önceki düzeni geri getir
+Zieh auf jeder Seite oben mit dem Finger nach unten. Dann ist sofort alles auf dem neuesten Stand.	Her sayfada üstten parmağınla aşağı çek. Böylece her şey hemen güncel olur.
+Hinweis bei ungewöhnlich viel Schlaf	Alışılmadık uzun uykuda bilgi
+Schläft ein Kind deutlich mehr als sonst, erklärt die App mögliche Gründe und wann ihr Hilfe holen solltet.	Bir çocuk her zamankinden belirgin şekilde fazla uyursa uygulama olası nedenleri ve ne zaman yardım almanız gerektiğini açıklar.
+Schläft mehr als sonst	Her zamankinden fazla uyuyor
+In den letzten 24 Stunden {0} mehr als an den Tagen davor.	Son 24 saatte önceki günlerden {0} daha fazla.
+Schon {0} am Stück. Ist dein Kind längst wach, trage es nach.	Aralıksız {0} oldu. Çocuğun çoktan uyandıysa bunu ekle.
+Tippe, um zu lesen, worauf du achten solltest.	Nelere dikkat etmen gerektiğini okumak için dokun.
+Lässt sich kaum oder gar nicht wecken, ist schlaff, atmet schwer oder sehr schnell, hat blaue, graue oder sehr blasse Haut. Auch wenn es nach einem Sturz auf den Kopf ungewöhnlich müde ist.	Zor uyanıyor ya da hiç uyanmıyor, gevşek, zor ya da çok hızlı nefes alıyor, cildi mavi, gri ya da çok solgun. Başının üstüne düştükten sonra alışılmadık derecede yorgunsa da.
+Wirkt auch wach teilnahmslos oder auffällig ruhig, trinkt nicht, hat kaum nasse Windeln oder Fieber dazu.	Uyanıkken de ilgisiz ya da dikkat çekecek kadar sessiz, içmiyor, neredeyse hiç ıslak bezi yok ya da ayrıca ateşi var.
+Lässt es sich gut wecken, ist danach wach und trinkt normal, ist ein Tag mit mehr Schlaf oft harmlos. Nach einer Impfung ist Müdigkeit für ein bis drei Tage bekannt. Auch ein Wachstumsschub, ein Infekt oder eine kurze Nacht davor können dahinterstecken. Miss Fieber und sieh öfter nach deinem Kind.	Kolay uyanıyor, sonra canlı oluyor ve normal içiyorsa daha çok uyunan bir gün çoğu zaman zararsızdır. Aşıdan sonra bir ila üç gün yorgunluk bilinen bir durumdur. Büyüme atağı, enfeksiyon ya da önceki kısa bir gece de neden olabilir. Ateşini ölç ve çocuğuna daha sık bak.
+Nur Richtwerte. Hast du ein ungutes Gefühl, hol dir Hilfe.	Yalnızca yaklaşık değerler. İçin rahat değilse yardım al.
+Reaktionen nach Impfungen (gesundheit.gv.at)	Aşı sonrası tepkiler (gesundheit.gv.at)
+Warnzeichen bei Kindern unter fünf (NHS)	Beş yaş altı çocuklarda uyarı işaretleri (NHS)
+Bei den Wachstumskurven siehst du in den ersten 18 Monaten Tage mit deutlich mehr Schlaf, die ein Schub gewesen sein könnten.	Büyüme eğrilerinde ilk 18 ayda belirgin şekilde daha çok uyunan ve büyüme atağı olmuş olabilecek günleri görürsün.
+Bis zu {0} mehr Schlaf am Tag	Günde {0} kadar daha fazla uyku
+Danach {0} cm mehr gemessen	Sonrasında {0} cm fazla ölçüldü
+In den letzten 60 Tagen war nichts Auffälliges dabei.	Son 60 günde dikkat çeken bir şey yoktu.
+Misst du die Größe vor und nach solchen Tagen, siehst du hier, ob dein Kind gewachsen ist.	Böyle günlerden önce ve sonra boyunu ölçersen çocuğunun büyüyüp büyümediğini burada görürsün.
+Mögliche Wachstumsschübe	Olası büyüme atakları
+Rückblick auf Tage, an denen dein Kind deutlich mehr schlief als davor. In einer kleinen Studie mit 23 Babys fiel das oft mit einem Wachstumsschub zusammen, aber nicht immer. Vorhersagen lässt er sich nicht. Tage mit eingetragener Krankheit oder Impfung zählen nicht mit.	Çocuğunun öncesine göre belirgin şekilde fazla uyuduğu günlere bakış. 23 bebekle yapılan küçük bir çalışmada bu çoğu zaman büyüme atağıyla aynı zamana denk geldi, ama her zaman değil. Önceden tahmin edilemez. Hastalık ya da aşı kaydedilen günler sayılmaz.
+Rückblick auf Wachstumsschübe	Büyüme ataklarına geri bakış
+Zwergentakt sieht höchstens einmal am Tag nach und lädt eine neue Version erst, wenn du es antippst. GitHub sieht dabei wie bei jedem Aufruf die IP-Adresse, Einträge werden nicht übertragen.	Zwergentakt günde en fazla bir kez bakar ve yeni sürümü ancak dokunduğunda indirir. Her istekte olduğu gibi GitHub IP adresini görür, kayıtlar aktarılmaz.
+Nach neuen Versionen sehen?	Yeni sürümlere bakılsın mı?
+Tippe, um zu wählen, ob Zwergentakt selbst nach neuen Versionen sieht.	Zwergentakt’ın yeni sürümlere kendisinin bakıp bakmayacağını seçmek için dokun.
+Zwergentakt lädt das Update, schließt sich und öffnet sich danach wieder. Windows fragt dabei, ob Änderungen am Computer erlaubt sind. Eure Einträge bleiben erhalten.	Zwergentakt güncellemeyi indirir, kapanır ve ardından yeniden açılır. Windows bu sırada bilgisayarda değişikliğe izin verilip verilmediğini sorar. Kayıtlarınız korunur.
+Installieren	Yükle
+Wähle einmal die Datei „{0}“ aus, mit der du Zwergentakt öffnest. Zwergentakt ersetzt sie durch die neue Version und lädt sich neu. Beim nächsten Update reicht ein Tipp. Eure Einträge bleiben erhalten.	Zwergentakt’ı açtığın “{0}” dosyasını bir kez seç. Zwergentakt onu yeni sürümle değiştirir ve yeniden yüklenir. Bir sonraki güncellemede tek dokunuş yeter. Kayıtlarınız korunur.
+Datei auswählen	Dosya seç
+Speichere die neue Datei im selben Ordner unter demselben Namen „{0}“ und ersetze die alte, sonst findet der Browser eure Einträge nicht. Erstelle vorher eine Sicherung.	Yeni dosyayı aynı klasöre aynı “{0}” adıyla kaydet ve eskisinin yerine koy, yoksa tarayıcı kayıtlarınızı bulamaz. Önce bir yedek oluştur.
+Herunterladen	İndir
+Das Update wird geladen …	Güncelleme indiriliyor …
+Das ist nicht die Datei, mit der Zwergentakt gerade offen ist.	Bu, Zwergentakt’ın şu anda açık olduğu dosya değil.
+Auf Wunsch sieht Zwergentakt am Computer einmal am Tag nach einer neuen Version und holt sie auf einen Tipp.	İstersen Zwergentakt bilgisayarda günde bir kez yeni sürüme bakar ve tek dokunuşla indirir.
+Hier geht nicht alles	Burada her şey çalışmıyor
+Tippe, um zu sehen, mit welchem Browser alle Funktionen gehen.	Tüm işlevlerin hangi tarayıcıda çalıştığını görmek için dokun.
+Browser für alle Funktionen	Tüm işlevler için tarayıcı
+In diesem Browser fehlen die gemeinsame Datei für die Familie und die automatische Sicherung in einen Ordner. Updates speicherst du von Hand.	Bu tarayıcıda aile için ortak dosya ve klasöre otomatik yedekleme yok. Güncellemeleri elle kaydedersin.
+Brave kann das auch, wenn du es einmal einschaltest: Öffne {0} in einem neuen Tab, stelle „File System Access API“ auf „Enabled“ und starte Brave neu. Danach darf dich jede Webseite fragen, ob sie Dateien öffnen darf. Möchtest du das nicht, nimm Chrome oder Edge.	Bir kez açarsan Brave de bunu yapabilir: {0} adresini yeni sekmede aç, “File System Access API” ayarını “Enabled” yap ve Brave’i yeniden başlat. Sonrasında her web sitesi dosya açıp açamayacağını sana sorabilir. Bunu istemiyorsan Chrome veya Edge kullan.
+Adresse kopieren	Adresi kopyala
+Für den vollen Funktionsumfang öffne Zwergentakt am Computer mit Chrome oder Edge. Brave geht auch, dort ist einmal eine Einstellung nötig. Jeder Browser hat seine eigenen Einträge: Nimm sie mit „Sicherung speichern“ und „Sicherung einlesen“ mit.	Tüm işlevler için Zwergentakt’ı bilgisayarda Chrome veya Edge ile aç. Brave de olur, orada bir kez ayar yapmak gerekir. Her tarayıcının kendi kayıtları vardır: Onları “Yedek kaydet” ve “Yedeği yükle” ile taşı.
+Welchen Browser brauche ich am Computer?	Bilgisayarda hangi tarayıcı gerekli?
+Für den vollen Funktionsumfang nimm Chrome oder Edge. Brave geht auch, wenn du dort einmal die Adresse brave://flags/#file-system-access-api öffnest, „File System Access API“ auf „Enabled“ stellst und Brave neu startest. In Firefox und Safari startet die App ebenfalls, dort fehlen aber die gemeinsame Datei für die Familie und die automatische Sicherung in einen Ordner. Die Windows-App braucht keinen Browser.	Tüm işlevler için Chrome veya Edge kullan. Brave’de bir kez brave://flags/#file-system-access-api adresini açar, “File System Access API” ayarını “Enabled” yapar ve Brave’i yeniden başlatırsan o da olur. Uygulama Firefox ve Safari’de de açılır, ama orada aile için ortak dosya ve klasöre otomatik yedekleme yoktur. Windows uygulaması tarayıcı gerektirmez.
+Unterwegs braucht das Nachsehen nur wenige Kilobyte. Eine neue Version lädt die App von selbst nur im WLAN, und zwar langsam, damit das Internet für alle frei bleibt. Installiert wird erst, wenn du es antippst. GitHub sieht dabei wie bei jedem Aufruf die IP-Adresse, Einträge werden nicht übertragen.	Dışarıdayken kontrol yalnızca birkaç kilobayt harcar. Uygulama yeni sürümü kendiliğinden yalnızca Wi-Fi’da ve yavaşça indirir, böylece internet herkes için boş kalır. Sen dokunmadan hiçbir şey yüklenmez. Her istekte olduğu gibi GitHub IP adresini görür, kayıtlar aktarılmaz.
+Die App lädt sie von selbst im WLAN. Tippe, um sie jetzt zu laden ({0} MB).	Uygulama onu Wi-Fi’da kendiliğinden indirir. Şimdi indirmek için dokun ({0} MB).
+Version {0} jetzt laden ({1} MB)	Sürüm {0} şimdi indir ({1} MB)
+Mitschreiben geht hier gerade nicht. Die Aufnahme läuft trotzdem.	Yazıya dökme şu anda burada çalışmıyor. Kayıt yine de sürüyor.
+Für deine Sprache fehlt noch ein Paket. Android lädt es jetzt, beim nächsten Mal geht das Mitschreiben. Die Aufnahme läuft trotzdem.	Dilin için henüz bir paket eksik. Android onu şimdi indiriyor, bir dahaki sefere yazıya dökme çalışacak. Kayıt yine de sürüyor.
+Diese Sprache kann das Handy nicht mitschreiben. Die Aufnahme läuft trotzdem.	Telefon bu dili yazıya dökemiyor. Kayıt yine de sürüyor.
+Hier erscheint gleich der Text.	Metin birazdan burada görünecek.
+Der Text wird fertig …	Metin tamamlanıyor …
+Kein Text erkannt. Die Aufnahme ist gespeichert.	Metin algılanmadı. Kayıt saklandı.
+Text übernehmen?	Metin kullanılsın mı?
+Lies ihn kurz durch, du kannst ihn noch ändern. Die Aufnahme wird in jedem Fall gespeichert.	Kısaca oku, hâlâ değiştirebilirsin. Kayıt her durumda saklanır.
+Nur die Aufnahme	Yalnızca kayıt
+Auf dem Handy	Telefonda
+Auch über das Internet	İnternet üzerinden de
+Aufnahmen mitschreiben	Kayıtları yazıya dök
+Das Umwandeln übernimmt die Spracherkennung von Handy oder Browser, meist die von Google. Sie kann deine Aufnahme dafür über das Internet an ihren Anbieter senden. Nimm andere nur auf, wenn alle zugestimmt haben.	Dönüştürmeyi telefonun ya da tarayıcının konuşma tanıması yapar, çoğunlukla Google'ınki. Bunun için kaydını internet üzerinden sağlayıcısına gönderebilir. Başkalarını yalnızca herkes kabul ettiyse kaydet.
+Bei Sprachnotizen und Sprachnachrichten erscheint der Text schon beim Sprechen. Am Ende fragt die App, ob du ihn übernimmst.	Sesli notlarda ve sesli mesajlarda metin sen konuşurken görünür. Sonunda uygulama, metni kullanmak isteyip istemediğini sorar.
+„Auf dem Handy“ verschickt nichts.	“Telefonda” hiçbir şey göndermez.
+Ab Android 13 kann der Text von Sprachnotizen und Sprachnachrichten schon beim Sprechen erscheinen. Einschalten kannst du das unter „Einstellungen“, „Bedienung und Sprache“.	Android 13'ten itibaren sesli notların ve sesli mesajların metni sen konuşurken görünebilir. Bunu “Ayarlar”, “Kullanım ve dil” altında açabilirsin.
+An andere Familie senden	Başka bir aileye gönder
+An andere Familien senden	Başka ailelere gönderme
+Auf diesem Handy gibt es keine andere Familie, in die du schreiben darfst.	Bu telefonda yazabileceğin başka bir aile yok.
+Das Blatt neben „Abspielen“ schreibt eine Aufnahme als Text auf.	“Oynat” yanındaki sayfa bir kaydı metin olarak yazar.
+Als Text aufschreiben	Metin olarak yaz
+Das hat gerade nicht geklappt. Fehlt noch das Sprachpaket, lädt Android es jetzt. Versuche es später noch einmal.	Şu anda olmadı. Dil paketi henüz eksikse Android onu şimdi indiriyor. Daha sonra tekrar dene.
+Der kleine Pfeil neben Terminen und Nachrichten der Pinnwand schickt sie an eine andere Familie. Einen Termin übernimmt dort ein Tipp in den Kalender.	Randevuların ve panodaki mesajların yanındaki küçük ok onları başka bir aileye gönderir. Orada tek dokunuş randevuyu takvime ekler.
+Der kleine Pfeil schickt den Termin an eine andere Familie, etwa an Papa oder Oma. Dort übernimmt ihn ein Tipp in den Kalender.	Küçük ok randevuyu başka bir aileye gönderir, örneğin babaya ya da büyükanneye. Orada tek dokunuş onu takvime ekler.
+Der kleine Pfeil schickt die Nachricht an eine andere Familie, in der du auch bist.	Küçük ok mesajı senin de üyesi olduğun başka bir aileye gönderir.
+Es steht dann dort an der Familienpinnwand.	Orada aile panosunda görünür.
+Für wen?	Kimin için?
+Gesendet: {0}	Gönderildi: {0}
+Hier stellst du ein, ob die App Aufnahmen gleich als Text mitschreibt.	Uygulamanın kayıtları hemen yazıya döküp dökmeyeceğini burada ayarlarsın.
+In Termine übernehmen	Randevulara ekle
+Kein Text erkannt.	Metin algılanmadı.
+Mit einer anderen App senden	Başka bir uygulamayla gönder
+Nachricht senden	Mesajı gönder
+Notiz mitschicken	Notu da gönder
+Pinne eine kurze Nachricht an, getippt, gesprochen oder als Aufnahme. Der kleine Pfeil daneben schickt sie an eine andere Familie. Einkaufslisten, Aufgaben und Abstimmungen findest du im Reiter Orga.	Kısa bir mesaj as, yazarak, söyleyerek ya da kaydederek. Yanındaki küçük ok onu başka bir aileye gönderir. Alışveriş listelerini, görevleri ve oylamaları Orga sekmesinde bulursun.
+Soll die App deine Aufnahmen auch als Text aufschreiben? Das kannst du jederzeit in den Einstellungen ändern.	Uygulama kayıtlarını metin olarak da yazsın mı? Bunu istediğin zaman ayarlardan değiştirebilirsin.
+Steht im Kalender	Takvimde
+Termin für {0} eingetragen	{0} için randevu eklendi
+Termin senden	Randevuyu gönder
+Zum Schreiben keine Hand frei? Nimm bis zu 20 Sekunden auf, alle in der Familie können es abspielen. Auf Wunsch schreibt die App gleich mit.	Yazmak için elin boş değil mi? 20 saniyeye kadar kaydet, ailedeki herkes dinleyebilir. İstersen uygulama hemen yazıya döker.

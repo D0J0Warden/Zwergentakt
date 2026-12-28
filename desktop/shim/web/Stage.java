@@ -50,7 +50,7 @@ public final class Stage {
         Js.later(() -> send(new Intent(Intent.ACTION_BOOT_COMPLETED, null, a, Names.boot())), 500);
     }
 
-    private static Activity top() {
+    public static Activity top() {
         return pages.isEmpty() ? null : pages.get(pages.size() - 1);
     }
 

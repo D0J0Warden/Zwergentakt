@@ -176,15 +176,18 @@ final class WeeksPage {
     }
 
     private void play(LinearLayout page, Thing t) {
-        if (here(t)) page.addView(DiaryPage.play(a, Media.voice(a, a.store.id, t)), Ui.full(a, 6));
+        if (here(t)) page.addView(DiaryPage.play(a, Media.voice(a, a.store.id, t), t.title.equals(Voice.NAME), a.store.can(t.kind) ? s -> {
+            for (Thing x : a.store.things) if (x.id.equals(t.id)) x.title = s;
+            a.changed();
+        } : null), Ui.full(a, 6));
     }
 
     /** Schreiben oder Aufnehmen nebeneinander. */
     private void both(LinearLayout page, String kind, String name, String title, boolean primary) {
         LinearLayout row = Ui.row(a);
         row.addView(Ui.button(a, name, primary, v -> write(kind, title, null)), Ui.share(a, 0));
-        row.addView(Ui.button(a, "🎙️  " + T.t("Aufnehmen"), false, v -> Voice.record(a, () -> {
-            Thing t = a.life.make(kind, Voice.NAME);
+        row.addView(Ui.button(a, "🎙️  " + T.t("Aufnehmen"), false, v -> Voice.record(a, text -> {
+            Thing t = a.life.make(kind, text);
             t.at = System.currentTimeMillis();
             a.store.things.add(t);
             // Erst das Speichern vergibt die Kennung, nach der die Datei heißt.

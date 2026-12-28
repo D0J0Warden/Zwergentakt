@@ -6,6 +6,8 @@ import android.widget.LinearLayout;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
 
 /** Menüs anpassen: nach Alter empfohlen oder selbst gewählt, für Heute, Tagebuch und Orga. */
 final class MenuPage {
@@ -34,6 +36,13 @@ final class MenuPage {
         page.addView(Ui.button(a, T.t("Welche Bereiche braucht ihr?"), false, v -> a.open(MainActivity.NEED)), Ui.full(a, 10));
         page.addView(Ui.button(a, T.t("Eigene Kacheln"), false, v -> a.open(MainActivity.TILES)), Ui.full(a, 10));
         page.addView(Ui.button(a, T.t("Empfehlung für ein Alter übernehmen"), false, v -> recommend()), Ui.full(a, 10));
+        if (Sync.any(a)) page.addView(Ui.button(a, T.t("Von jemand anderem übernehmen"), false, v -> adopt()), Ui.full(a, 10));
+        if (!before().isEmpty()) page.addView(Ui.button(a, T.t("Vorherige Einrichtung zurückholen"), false, v -> {
+            String log = before();
+            keep("");
+            take(log);
+            a.toast(T.t("Alles ist wieder wie vorher."));
+        }), Ui.full(a, 10));
 
         page.addView(Ui.choice(a, new String[] {T.t("Heute"), T.t("Tagebuch"), T.t("Orga")}, part, i -> {
             part = i;
@@ -65,6 +74,54 @@ final class MenuPage {
         }).setNegativeButton(T.t("Abbrechen"), null).show();
     }
 
+    private String before() {
+        return a.getSharedPreferences("phone", android.content.Context.MODE_PRIVATE).getString("setupBefore", "");
+    }
+
+    private void keep(String log) {
+        a.getSharedPreferences("phone", android.content.Context.MODE_PRIVATE).edit().putString("setupBefore", log).apply();
+    }
+
+    /** So eingerichtet wie das Handy von jemandem aus der Familie. */
+    void adopt() {
+        Map<String, String> all = Sync.setups(a);
+        if (all.isEmpty()) {
+            new AlertDialog.Builder(a).setTitle(T.t("Von jemand anderem übernehmen"))
+                    .setMessage(T.t("Noch liegt keine Einrichtung von anderen vor. Dafür braucht das andere Handy mindestens Version 5.8 und muss einmal abgeglichen haben."))
+                    .setPositiveButton(T.t("Verstanden"), null).show();
+            return;
+        }
+        String[] names = all.keySet().toArray(new String[0]);
+        new AlertDialog.Builder(a).setTitle(T.t("Von wem übernehmen?")).setItems(names, (d, i) -> confirm(names[i], all.get(names[i]))).setNegativeButton(T.t("Abbrechen"), null).show();
+    }
+
+    private void confirm(String name, String log) {
+        new AlertDialog.Builder(a).setTitle(T.t("Einrichtung von {0}", name))
+                .setMessage(T.t("Heute, Tagebuch und Orga sehen danach auf diesem Handy so aus wie bei {0}. Das gilt für alle Kinder auf diesem Handy. Einträge ändern sich nicht, und du kannst es wieder zurückholen.", name))
+                .setNegativeButton(T.t("Abbrechen"), null).setPositiveButton(T.t("Übernehmen"), (d, w) -> {
+                    Map<String, Integer> sleep = new TreeMap<>();
+                    for (int f : Homes.ids(a)) for (int k : Homes.kids(a, f)) sleep.put(Homes.slot(a, f, k), k == a.store.id ? a.store.sleepMode : new Store(a, k).sleepMode);
+                    keep(Setup.pack(a.store, sleep));
+                    take(log);
+                    a.toast(T.t("Übernommen. Du kannst alles weiter anpassen."));
+                }).show();
+    }
+
+    private void take(String log) {
+        if (!Setup.apply(a.store, log)) return;
+        a.store.save();
+        for (int f : Homes.ids(a)) for (int k : Homes.kids(a, f)) {
+            int mode = Setup.sleep(log, Homes.slot(a, f, k));
+            if (mode < 0) continue;
+            Store s = k == a.store.id ? a.store : new Store(a, k);
+            if (s.sleepMode == mode) continue;
+            s.sleepMode = mode;
+            s.save();
+        }
+        a.reload();
+        a.render();
+    }
+
     private void save() {
         a.store.save();
         a.render();
@@ -74,7 +131,7 @@ final class MenuPage {
     private void list(LinearLayout page, List<String> all, String[] known) {
         Store store = a.store;
         List<String> items = new ArrayList<>(), rest = new ArrayList<>();
-        for (String name : all) (Arrays.asList(known).contains(name) && !idle(name) && a.fits(name) ? items : rest).add(name);
+        for (String name : all) (Arrays.asList(known).contains(name) && !idle(part, name) && a.fits(name) ? items : rest).add(name);
         if (part == 0) a.life.hint(page, T.t("Knöpfe stehen oben, Karten wie Hinweise und Ablauf darunter."));
         OrderForm.rows(a, page, items, name -> Look.mark(name) + T.t(part == 0 ? name : label(name)), 1, () -> {
             boolean today = part == 0;
@@ -85,14 +142,13 @@ final class MenuPage {
             own.addAll(rest);
             save();
         });
-        List<String> more = new ArrayList<>();
-        for (String name : known) if (!items.contains(name) && !idle(name) && a.tracked(name)) more.add(name);
-        if (!more.isEmpty()) page.addView(Ui.button(a, T.t("Hinzufügen"), true, v -> add(more)), Ui.full(a, 14));
+        page.addView(Ui.button(a, T.t("Hinzufügen"), true, v -> add(part)), Ui.full(a, 14));
     }
 
-    /** Was nicht zum Alter passt, steht hinten und ist gekennzeichnet. */
-    private void add(List<String> more) {
-        List<String> names = new ArrayList<>(more);
+    /** Fenster zum Hinzufügen, part = 0 für Heute, 1 für das Tagebuch. Was nicht zum Alter passt, steht hinten und ist gekennzeichnet. */
+    void add(int part) {
+        List<String> there = part == 0 ? a.store.today() : a.store.diary(), names = new ArrayList<>();
+        for (String name : part == 0 ? Menus.TODAY : Menus.DIARY) if (!(there.contains(name) && a.fits(name)) && !idle(part, name) && a.tracked(name)) names.add(name);
         names.sort((x, y) -> Boolean.compare(!a.fits(x), !a.fits(y)));
         String[] text = new String[names.size()];
         for (int i = 0; i < text.length; i++) {
@@ -100,7 +156,9 @@ final class MenuPage {
             text[i] = a.fits(names.get(i)) ? name : T.t("{0} (eher für ein anderes Alter)", name);
         }
         boolean[] on = new boolean[text.length];
-        new AlertDialog.Builder(a).setTitle(T.t("Hinzufügen")).setMultiChoiceItems(text, on, (d, i, set) -> on[i] = set).setNegativeButton(T.t("Abbrechen"), null)
+        AlertDialog.Builder b = new AlertDialog.Builder(a);
+        if (a.store.can(Rights.TILE)) b.setNeutralButton(T.t("Neue Kachel"), (d, w) -> a.tiles.form(null));
+        b.setTitle(T.t("Hinzufügen")).setMultiChoiceItems(text, on, (d, i, set) -> on[i] = set).setNegativeButton(T.t("Abbrechen"), null)
                 .setPositiveButton(T.t("Speichern"), (d, w) -> {
                     Store store = a.store;
                     store.ownMenu();
@@ -110,7 +168,8 @@ final class MenuPage {
                 }).show();
     }
 
-    private void orga(LinearLayout page) {
+    /** Ein- und Ausblenden, auch direkt im Reiter Orga. */
+    void orga(LinearLayout page) {
         a.life.hint(page, T.t("Tippe an, was du sehen möchtest. Ausgeblendetes findet die Suche unter „Mehr“ weiterhin."));
         for (String name : Menus.ORGA) {
             if (!a.tracked(name)) continue;
@@ -127,7 +186,7 @@ final class MenuPage {
         }
     }
 
-    private boolean idle(String name) {
+    private boolean idle(int part, String name) {
         return part == 0 && Menus.dormant(name, a.store.simple);
     }
 

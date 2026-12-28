@@ -291,7 +291,7 @@ final class SchoolPage {
             date.setText(T.t("Am {0}", a.life.day(d)));
         }));
         box.addView(date, Ui.full(a, 12));
-        box.addView(topics, Ui.full(a, 12));
+        box.addView(Speech.field(a, topics, true), Ui.full(a, 12));
         box.addView(text, Ui.full(a, 8));
         box.addView(Ui.text(a, T.t("Erinnert wird drei Tage und einen Tag vorher um {0} Uhr, ans Lernen an jedem Tag mit einem Thema um {1} Uhr.", Life.EVENING, Life.EVENING - 1), 14, Ui.DIM), Ui.full(a, 10));
         a.life.show(T.t("Arbeit oder Prüfung"), box, () -> {

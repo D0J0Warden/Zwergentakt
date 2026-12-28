@@ -9,6 +9,7 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.Arrays;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 /** Alles zum Einstellen auf einer Seite, nach Themen. Jede Änderung gilt sofort. */
@@ -25,7 +26,7 @@ final class SettingsPage {
     static final String[][] TOPICS = {
             {"Kind und Schlaf", "Geburtstag", "Morgens wach gegen", "Gewünschte Schlafenszeit", "Nachtschlaf insgesamt", "Leicht- und Tiefschlaf schätzen", "Kurze Fragen zum Schlaf"},
             {"Was ihr seht", "Welche Bereiche braucht ihr?", "Was möchtet ihr festhalten?", "Menüs anpassen", "Nachtmodus anpassen"},
-            {"Bedienung und Sprache", "Sprache", "Schriftgröße", "Mahlzeiten und Windeln eintragen"},
+            {"Bedienung und Sprache", "Sprache", "Schriftgröße", "Aufnahmen mitschreiben", "Mahlzeiten und Windeln eintragen"},
             {"Benachrichtigungen und Erinnerungen", "Arbeitsmodus", "Benachrichtigungen", "Einkaufslisten", "Wochenrückblick am Sonntag"},
             {"Familie und Elternsperre", "Familie", "Rollen", "Elternsperre"},
             {"Daten und Sicherung", "Sicherung speichern", "Sicherung einlesen", "Automatische Sicherung", "Passwort für Sicherungen"},
@@ -34,7 +35,7 @@ final class SettingsPage {
     private final Fold[] folds = new Fold[TOPICS.length];
 
     static String inside(String[] topic) {
-        return String.join(", ", T.all(Arrays.stream(topic, 1, topic.length).filter(n -> Updates.here() || !n.equals("Updates von GitHub")).toArray(String[]::new)));
+        return String.join(", ", T.all(Arrays.stream(topic, 1, topic.length).filter(n -> (!n.equals("Updates von GitHub") || Updates.here()) && (!n.equals("Aufnahmen mitschreiben") || Scribe.here())).toArray(String[]::new)));
     }
 
     /** Öffnet die Einstellungen mit nur diesem Thema aufgeklappt. */
@@ -143,7 +144,8 @@ final class SettingsPage {
             a.recreate();
         });
 
-        box.addView(Ui.text(a, T.t("Mahlzeiten und Windeln eintragen"), 16, Ui.TEXT));
+        scribe(box);
+        box.addView(Ui.text(a, T.t("Mahlzeiten und Windeln eintragen"), 16, Ui.TEXT), Ui.full(a, 14));
         box.addView(Ui.choice(a, new String[] {T.t("Mit Angaben"), T.t("Nur ein Tipp")}, store.simple ? 1 : 0, i -> {
             a.store.simple(i == 1);
             a.changed();
@@ -201,6 +203,23 @@ final class SettingsPage {
             page.removeViewAt(page.getChildCount() - 1);
             page.removeViewAt(page.getChildCount() - 1);
         }
+    }
+
+    /** Nur wo das Handy es kann. Den Weg über das Internet bestätigt man eigens. */
+    private void scribe(LinearLayout box) {
+        List<Integer> modes = Scribe.modes(a);
+        if (modes.isEmpty()) return;
+        String[] names = {"Aus", "Auf dem Handy", "Auch über das Internet"};
+        choice(box, T.t("Aufnahmen mitschreiben"), T.all(modes.stream().map(m -> names[m]).toArray(String[]::new)), modes.indexOf(Scribe.mode(a)), i -> {
+            if (modes.get(i) != Scribe.NET) {
+                Scribe.mode(a, modes.get(i));
+                return;
+            }
+            new AlertDialog.Builder(a).setTitle(T.t("Aufnahmen mitschreiben"))
+                    .setMessage(T.t("Das Umwandeln übernimmt die Spracherkennung von Handy oder Browser, meist die von Google. Sie kann deine Aufnahme dafür über das Internet an ihren Anbieter senden. Nimm andere nur auf, wenn alle zugestimmt haben."))
+                    .setNegativeButton(T.t("Abbrechen"), null).setPositiveButton(T.t("Einverstanden"), (d, w) -> Scribe.mode(a, Scribe.NET)).setOnDismissListener(d -> a.render()).show();
+        });
+        hint(box, T.t("Bei Sprachnotizen und Sprachnachrichten erscheint der Text schon beim Sprechen. Am Ende fragt die App, ob du ihn übernimmst.") + (modes.contains(Scribe.PHONE) ? " " + T.t("„Auf dem Handy“ verschickt nichts.") : ""));
     }
 
     void language() {

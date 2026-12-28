@@ -56,9 +56,20 @@ for apk in release/Zwergentakt-*.apk; do
     echo
     echo "Installieren: Die APK unten herunterladen und auf dem Handy öffnen. Ab 2.0 bleibt beim Aktualisieren alles erhalten."
     echo
+    echo "Am Computer: Für den vollen Funktionsumfang die Browser-Datei mit Chrome oder Edge öffnen. Brave geht auch, dort einmal \`brave://flags/#file-system-access-api\` einschalten."
+    echo
     echo "SHA-256 der APK: \`$(sha256sum "$apk" | cut -d' ' -f1)\`"
   } >> "$notes"
 
-  gh release create "$tag" "$apk" --prerelease="$early" --repo "$GH_REPO" --target "$COMMIT" --title "Zwergentakt $version" --notes-file "$notes"
+  # Gehört eine Browser-Fassung dazu, bleibt das Release ein Entwurf, bis windows.yml auch das MSI angehängt hat.
+  files=("$apk") draft=false html="release/Zwergentakt-Browser-$version.html"
+  if [ -f "$html" ]; then files+=("$html") draft=true; fi
+
+  # Hier sehen die Handys nach, was neu ist: eine winzige Datei, für die GitHub weder Zahl noch Menge der Downloads begrenzt.
+  stand=$(mktemp -d)/stand.json
+  jq -n --arg version "$version" --argjson size "$(stat -c %s "$apk")" --arg sum "$(sha256sum "$apk" | cut -d' ' -f1)" '{version: $version, size: $size, sha256: $sum}' > "$stand"
+  files+=("$stand")
+
+  gh release create "$tag" "${files[@]}" --draft="$draft" --prerelease="$early" --repo "$GH_REPO" --target "$COMMIT" --title "Zwergentakt $version" --notes-file "$notes"
   echo "$tag angelegt."
 done

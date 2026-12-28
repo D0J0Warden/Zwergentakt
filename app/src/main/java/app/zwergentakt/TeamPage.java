@@ -27,6 +27,8 @@ final class TeamPage {
     private static final String[] JOBS = {"Müll rausbringen", "Spülmaschine ausräumen", "Einkaufen", "Wäsche", "Kochen", "Staubsaugen", "Kind hinbringen", "Kind abholen"};
     private static final String[] LISTS = {"Supermarkt", "Drogerie", "Baumarkt"};
     private static final String[] GOODS = {"Milch", "Brot", "Eier", "Obst", "Gemüse", "Feuchttücher", "Waschmittel"};
+    /** So viele Zeilen zeigt eine Karte auf „Heute“. */
+    private static final int CARD = 4;
     private final MainActivity a;
     /** Gewählte Einkaufsliste. */
     private String shop = LISTS[0];
@@ -178,7 +180,7 @@ final class TeamPage {
     }
 
     /** Vor dem ersten eigenen Beitrag. Google Play verlangt das für alles, was andere Personen in einer App lesen. */
-    private void rules(Runnable then) {
+    void rules(Runnable then) {
         if (prefs().getBoolean("rules", false)) {
             then.run();
             return;
@@ -195,7 +197,7 @@ final class TeamPage {
         new AlertDialog.Builder(a).setTitle(T.t("Beitrag melden?")).setMessage(T.t("Er wird ausgeblendet, bis Eltern entscheiden, ob er bleibt."))
                 .setNegativeButton(T.t("Abbrechen"), null).setPositiveButton(T.t("Melden"), (d, w) -> edit(t, x -> {
                     x.count = 1;
-                    x.log = me();
+                    Team.reporter(x, me());
                 })).show();
     }
 
@@ -206,11 +208,11 @@ final class TeamPage {
             a.life.hint(page, T.t("Ein Beitrag wurde gemeldet. Eltern schauen ihn sich an."));
             return true;
         }
-        a.life.line(page, t.title, (t.log.isEmpty() ? T.t("Gemeldet") : T.t("Gemeldet von {0}", t.log)) + (t.by.isEmpty() ? "" : "\n" + T.t("Geschrieben von {0}", t.by)), T.t("Entscheiden"),
+        a.life.line(page, t.title, (Team.reporter(t).isEmpty() ? T.t("Gemeldet") : T.t("Gemeldet von {0}", Team.reporter(t))) + (t.by.isEmpty() ? "" : "\n" + T.t("Geschrieben von {0}", t.by)), T.t("Entscheiden"),
                 () -> new AlertDialog.Builder(a).setTitle(T.t("Gemeldeter Beitrag")).setMessage(t.title).setNeutralButton(T.t("Abbrechen"), null)
                         .setNegativeButton(T.t("Behalten"), (d, w) -> edit(t, x -> {
                             x.count = 0;
-                            x.log = "";
+                            Team.reporter(x, "");
                         })).setPositiveButton(T.t("Löschen"), (d, w) -> drop(t)).show());
         return true;
     }
@@ -239,9 +241,14 @@ final class TeamPage {
         text.addView(Ui.text(a, (t.by.isEmpty() ? "" : t.by + ", ") + when + (t.value > 0 ? ", " + T.t("bis {0}", a.life.day((long) t.value)) : ""), 13, Ui.DIM), Ui.full(a, 4));
         if (Team.voice(t)) {
             java.io.File sound = sound(t);
-            if (sound != null) text.addView(DiaryPage.play(a, sound), Ui.full(a, 8));
+            if (sound != null) {
+                boolean mine = own(t) && t.title.equals(T.t("Sprachnachricht"));
+                text.addView(DiaryPage.play(a, sound, t.title.equals(T.t("Sprachnachricht")), mine ? s -> edit(t, x -> x.title = s) : null), Ui.full(a, 8));
+            }
         }
+        SendForm.offer(a, text, t, Homes.current(a));
         row.addView(text, Ui.share(a, 0));
+        if (SendForm.here(home())) row.addView(SendForm.icon(a, () -> SendForm.pin(a, t, Homes.current(a))), SendForm.size(a));
         if (home().role != Role.VIEWER) row.addView(Ui.icon(a, R.drawable.ic_more, "Ändern", () -> pinMenu(t)), new LinearLayout.LayoutParams(Ui.dp(a, 48), Ui.dp(a, 48)));
         page.addView(row, Ui.full(a, 8));
     }
@@ -258,6 +265,22 @@ final class TeamPage {
         }
     }
 
+    /** Kommt aus einer anderen Familie auf diesem Handy, siehe SendForm. */
+    void receive(int home, Thing t) {
+        Store s = store(home);
+        int n = 0;
+        for (Thing x : Team.pins(s.things, today())) if (Team.voice(x)) n++;
+        if (Team.voice(t) && n >= Team.VOICES) {
+            a.toast(T.t("Es hängen schon {0} Sprachnachrichten. Lösche zuerst eine alte.", n));
+            return;
+        }
+        t.at = System.currentTimeMillis();
+        t.by = s.me;
+        s.things.add(t);
+        a.changed(s);
+        a.toast(T.t("Gesendet: {0}", Homes.name(a, home)));
+    }
+
     /** Eine kurze Aufnahme, die alle in der Familie abspielen können. Sie hängt eine Woche. */
     private void speak() {
         int n = 0;
@@ -269,7 +292,7 @@ final class TeamPage {
         int home = Homes.current(a);
         java.io.File f = Media.shared(a, "Aufnahme.m4a");
         f.delete();
-        Voice.message(a, f, () -> {
+        Voice.message(a, f, words -> {
             String text;
             try (java.io.InputStream in = new java.io.FileInputStream(f)) {
                 java.io.ByteArrayOutputStream all = new java.io.ByteArrayOutputStream();
@@ -285,7 +308,7 @@ final class TeamPage {
                 return;
             }
             Store s = store(home);
-            Thing t = a.life.make(Thing.PIN, T.t("Sprachnachricht"));
+            Thing t = a.life.make(Thing.PIN, words.equals(Voice.NAME) ? T.t("Sprachnachricht") : words);
             t.text = text;
             t.at = System.currentTimeMillis();
             t.value = today() + 7;
@@ -350,15 +373,134 @@ final class TeamPage {
         }
     }
 
+    /** Neue Nachrichten von anderen in einer Familie. */
+    private List<Thing> unread(int home) {
+        Store s = store(home);
+        if (s.rights != null && !s.rights.opens(MainActivity.BOARD)) return new ArrayList<>();
+        long seen = prefs().getLong("board_" + home, prefs().getLong("board", 0));
+        List<Thing> l = Team.pins(s.things, today());
+        l.removeIf(t -> t.count != 0 || t.at <= seen || t.by.equals(s.me));
+        return l;
+    }
+
+    /** Ob „Heute“ dafür eine eigene Karte hat. Sonst steht es bei den Hinweisen. */
+    boolean card(int tab) {
+        return !ParentLock.closed(a, ParentLock.area(tab)) && a.fits(tab == MainActivity.BOARD ? "Familienpinnwand" : "Aufgabenverteilung");
+    }
+
+    /** Neue Nachrichten auf „Heute“ als Notizzettel. */
+    void notes(LinearLayout page) {
+        if (!card(MainActivity.BOARD)) return;
+        LinearLayout note = Ui.column(a);
+        int n = 0;
+        for (int f : Homes.ids(a)) for (Thing t : unread(f)) {
+            if (++n > CARD) continue;
+            TextView text = Ui.text(a, (Team.voice(t) ? "🎙️ " : "") + t.title, 17, Ui.TEXT);
+            text.setMaxLines(4);
+            text.setEllipsize(android.text.TextUtils.TruncateAt.END);
+            note.addView(text, Ui.full(a, n == 1 ? 6 : 12));
+            note.addView(Ui.text(a, from(f) + (t.by.isEmpty() ? "" : t.by + ", ") + a.life.day(Instant.ofEpochMilli(t.at).atZone(a.zone).toLocalDate().toEpochDay()) + ", " + Ui.clock(t.at), 13, Ui.DIM), Ui.full(a, 2));
+        }
+        if (n == 0) return;
+        more(note, n);
+        LinearLayout head = Ui.row(a);
+        TextView title = Ui.text(a, "📌  " + T.t("Familienpinnwand"), 15, Ui.NOTE_TITLE);
+        title.setTypeface(Ui.STRONG);
+        head.addView(title, Ui.share(a, 0));
+        TextView read = Ui.text(a, T.t("Gelesen"), 15, Ui.NOTE_TITLE);
+        read.setTypeface(Ui.STRONG);
+        read.setGravity(Gravity.CENTER);
+        read.setMinHeight(Ui.dp(a, 48));
+        read.setPaddingRelative(Ui.dp(a, 16), 0, Ui.dp(a, 16), 0);
+        read.setOnClickListener(v -> {
+            SharedPreferences.Editor e = prefs().edit();
+            for (int f : Homes.ids(a)) e.putLong("board_" + f, System.currentTimeMillis());
+            e.apply();
+            a.render();
+        });
+        head.addView(read);
+        note.addView(head, 0);
+        note.setPaddingRelative(Ui.dp(a, 16), Ui.dp(a, 2), 0, Ui.dp(a, 14));
+        // Fast eckig wie ein Zettel, damit er zwischen den runden Karten auffällt.
+        note.setBackground(Ui.box(a, Ui.NOTE, 5));
+        note.setOnClickListener(v -> show(MainActivity.BOARD));
+        page.addView(note, Ui.full(a, 8));
+    }
+
+    /** Was heute für mich ansteht, auf „Heute“ zum Abhaken. */
+    void turns(LinearLayout page) {
+        if (!card(MainActivity.JOBS)) return;
+        LinearLayout list = Ui.column(a);
+        int n = 0;
+        for (int f : Homes.ids(a)) {
+            Store s = store(f);
+            for (Thing t : turns(s)) {
+                if (++n > CARD) continue;
+                LinearLayout row = Ui.row(a), text = Ui.column(a);
+                row.setMinimumHeight(Ui.dp(a, 48));
+                boolean may = s.can(Thing.JOB);
+                TextView mark = Ui.text(a, may ? "○" : "•", 24, Ui.LIGHT_SLEEP);
+                mark.setImportantForAccessibility(android.view.View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+                row.addView(mark, new LinearLayout.LayoutParams(Ui.dp(a, 36), LinearLayout.LayoutParams.WRAP_CONTENT));
+                text.addView(Ui.text(a, t.title, 17, Ui.TEXT));
+                List<String> turn = Team.turn(t, today());
+                String below = from(f) + (turn.size() > 1 ? T.t("Wer Zeit hat: {0}", String.join(", ", turn)) : "");
+                if (!below.isEmpty()) text.addView(Ui.text(a, turn.size() > 1 ? below : Homes.name(a, f), 13, Ui.DIM));
+                row.addView(text, Ui.share(a, 0));
+                row.setContentDescription(t.title + T.t(", offen"));
+                row.setOnClickListener(v -> {
+                    if (may) done(f, t.id);
+                    else show(MainActivity.JOBS);
+                });
+                list.addView(row);
+            }
+        }
+        if (n == 0) return;
+        more(list, n);
+        TextView title = Ui.text(a, "🧹  " + T.t("Du bist dran") + " (" + n + ")", 15, Ui.LIGHT_SLEEP);
+        title.setTypeface(Ui.STRONG);
+        title.setGravity(Gravity.CENTER_VERTICAL);
+        title.setMinHeight(Ui.dp(a, 48));
+        list.addView(title, 0);
+        list.setPaddingRelative(Ui.dp(a, 14), 0, Ui.dp(a, 12), Ui.dp(a, 8));
+        LinearLayout card = Ui.row(a);
+        // Der grüne Streifen am Rand unterscheidet die Karte von Einkauf und Pinnwand.
+        android.view.View stripe = new android.view.View(a);
+        stripe.setBackground(Ui.box(a, Ui.SLEEP, 3));
+        card.addView(stripe, new LinearLayout.LayoutParams(Ui.dp(a, 6), LinearLayout.LayoutParams.MATCH_PARENT));
+        card.addView(list, Ui.share(a, 0));
+        card.setPaddingRelative(Ui.dp(a, 8), Ui.dp(a, 8), 0, Ui.dp(a, 8));
+        card.setBackground(Ui.box(a, Ui.SURFACE, Ui.ROUND));
+        card.setOnClickListener(v -> show(MainActivity.JOBS));
+        page.addView(card, Ui.full(a, 8));
+    }
+
+    private void more(LinearLayout box, int n) {
+        if (n > CARD) box.addView(Ui.text(a, T.t("Noch {0} weitere", n - CARD), 14, Ui.DIM), Ui.full(a, 8));
+    }
+
+    private List<Thing> turns(Store s) {
+        List<Thing> l = Life.of(s.things, Thing.JOB);
+        l.removeIf(t -> !Life.due(t, today()) || !Team.mine(t, s.me, today()));
+        return l;
+    }
+
+    /** Der Abgleich kann den Eintrag seit dem Zeichnen ersetzt haben. */
+    private void done(int home, String id) {
+        Store s = store(home);
+        for (Thing t : s.things) {
+            if (!t.id.equals(id)) continue;
+            if (Life.due(t, today())) Life.check(t, today());
+            a.toast(t.title + T.t(", erledigt"));
+            a.changed(s);
+            return;
+        }
+    }
+
     /** Neue Nachrichten von anderen in allen Familien, null = keine. */
     String news() {
         List<String> l = new ArrayList<>();
-        for (int f : Homes.ids(a)) {
-            Store s = store(f);
-            if (s.rights != null && !s.rights.opens(MainActivity.BOARD)) continue;
-            long seen = prefs().getLong("board_" + f, prefs().getLong("board", 0));
-            for (Thing t : Team.pins(s.things, today())) if (t.count == 0 && t.at > seen && !t.by.equals(s.me)) l.add(from(f) + (t.by.isEmpty() ? "" : t.by + ": ") + t.title);
-        }
+        for (int f : Homes.ids(a)) for (Thing t : unread(f)) l.add(from(f) + (t.by.isEmpty() ? "" : t.by + ": ") + t.title);
         return l.isEmpty() ? null : String.join("\n", l.subList(0, Math.min(3, l.size())));
     }
 
@@ -371,9 +513,7 @@ final class TeamPage {
     void show(int tab) {
         for (int f : Homes.ids(a)) {
             Store s = store(f);
-            boolean here = false;
-            if (tab == MainActivity.BOARD) for (Thing t : Team.pins(s.things, today())) here |= t.count == 0 && t.at > prefs().getLong("board_" + f, prefs().getLong("board", 0)) && !t.by.equals(s.me);
-            if (tab == MainActivity.JOBS) for (Thing t : Life.of(s.things, Thing.JOB)) here |= Life.due(t, today()) && Team.mine(t, s.me, today());
+            boolean here = tab == MainActivity.BOARD && !unread(f).isEmpty() || tab == MainActivity.JOBS && !turns(s).isEmpty();
             if (tab == MainActivity.POLLS) for (Thing t : Life.of(s.things, Thing.POLL)) here |= open(s, t);
             if (!here) continue;
             Homes.select(a, f);
@@ -531,8 +671,7 @@ final class TeamPage {
     String myJobs() {
         List<String> l = new ArrayList<>();
         for (int f : Homes.ids(a)) {
-            Store s = store(f);
-            for (Thing t : Life.of(s.things, Thing.JOB)) if (Life.due(t, today()) && Team.mine(t, s.me, today())) l.add(from(f) + t.title);
+            for (Thing t : turns(store(f))) l.add(from(f) + t.title);
         }
         return l.isEmpty() ? null : String.join(Homes.several(a) ? "\n" : ", ", l);
     }

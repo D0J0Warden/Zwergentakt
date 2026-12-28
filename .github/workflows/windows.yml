@@ -75,3 +75,5 @@ jobs:
           version=${msi#Zwergentakt-Windows-}; version=${version%.msi}
           for i in $(seq 20); do gh release view "V$version" > /dev/null 2>&1 && break; sleep 15; done
           gh release upload "V$version" "$msi" "release/Zwergentakt-Browser-$version.html" --clobber
+          # Jetzt ist alles dabei, das Release wird sichtbar.
+          gh release edit "V$version" --draft=false

@@ -12,6 +12,7 @@ import web.Js;
 
 /** Eine Ansicht ist hier ein HTML-Element. Eigene Ansichten der App zeichnen in ein canvas darin. */
 public class View {
+    public static final int FOCUS_DOWN = 130;
     public static final int VISIBLE = 0, INVISIBLE = 4, GONE = 8, NO_ID = -1;
     public static final int IMPORTANT_FOR_ACCESSIBILITY_NO = 2, OVER_SCROLL_NEVER = 2, ACCESSIBILITY_LIVE_REGION_POLITE = 1;
     public static final int IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS = 4, IMPORTANT_FOR_ACCESSIBILITY_YES = 1;
@@ -322,7 +323,14 @@ public class View {
 
     // ---------------------------------------------------------------- Vorlesen
 
+    private CharSequence description;
+
+    public CharSequence getContentDescription() {
+        return description;
+    }
+
     public void setContentDescription(CharSequence s) {
+        description = s;
         Js.attr(el, "aria-label", s == null ? null : s.toString());
     }
 

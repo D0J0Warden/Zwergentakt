@@ -23,7 +23,7 @@ final class Homes {
     static final int BASE = 1_000_000;
     static final int LENGTH = 24;
     /** Diese Arten gehören der Familie. Bis Version 4.1 lagen sie beim ersten Kind. */
-    static final Set<String> KINDS = new HashSet<>(Arrays.asList(Thing.PIN, Thing.POLL, Thing.VOTE, Thing.JOB, Thing.SHOP, Thing.ROLE, Thing.RIGHTS, Thing.PERSON, Thing.HOME, Thing.KEY, Thing.CARE, Thing.ECHO));
+    static final Set<String> KINDS = new HashSet<>(Arrays.asList(Thing.PIN, Thing.POLL, Thing.VOTE, Thing.JOB, Thing.SHOP, Thing.ROLE, Thing.RIGHTS, Thing.PERSON, Thing.HOME, Thing.KEY, Thing.CARE, Thing.ECHO, Thing.SETUP));
     private static final int[] COLORS = {0xFF5CCFB8, 0xFF7DB8FF, 0xFFFFD166, 0xFFC9B3FF, 0xFFFF9EC4};
 
     private Homes() {}
@@ -366,7 +366,7 @@ final class Homes {
             JSONArray kids = new JSONArray();
             for (int i = 0; i < all.size(); i++) if (slots(c, f).has(all.get(i) + "")) kids.put(i);
             List<Thing> l = new ArrayList<>();
-            for (Thing t : new Store(c, f).things) if (!t.kind.equals(Thing.KEY) && !t.kind.equals(Thing.CARE) && !t.kind.equals(Thing.ECHO)) l.add(t.kind.equals(Thing.PERSON) ? Person.bare(t) : t);
+            for (Thing t : new Store(c, f).things) if (!t.kind.equals(Thing.KEY) && !t.kind.equals(Thing.CARE) && !t.own()) l.add(t.kind.equals(Thing.PERSON) ? Person.bare(t) : t);
             a.put(new JSONObject().put("kids", kids).put("things", Thing.json(l)));
         }
         return a;
@@ -415,7 +415,7 @@ final class Homes {
     static void tidy(Context c) {
         for (int f : ids(c)) {
             boolean used = Sync.active(c, f) || !called(c, f).isEmpty();
-            for (Thing t : new Store(c, f).things) used |= !t.kind.equals(Thing.PERSON) && !t.kind.equals(Thing.ECHO);
+            for (Thing t : new Store(c, f).things) used |= !t.kind.equals(Thing.PERSON) && !t.own();
             // Alle Kinder stehen auch in einer anderen Familie.
             for (int k : kids(c, f)) used |= of(c, k).size() < 2;
             if (!used) remove(c, f);

@@ -7,6 +7,7 @@ TV=${TV:-/tmp/tv} SZ=${SZ:-/root/sz} ANDROID_JAR=${ANDROID_JAR:-/tmp/tv/android-
 [ -f "$ANDROID_JAR" ] || { mkdir -p /tmp/tv/stub; (cd /tmp/tv/stub && unzip -qo "$(ls /opt/sdk/platforms/*/android.jar | tail -1)" 'android/*' && jar cf ../android-stubs.jar android); }
 rm -rf $B/src $B/shim $B/app; mkdir -p $B/src $B/shim $B/app $B/web
 cp -r $SZ/app/src/main/java/. $SZ/app/src/play/java/. $B/src/
+cp $SZ/app/src/github/java/app/zwergentakt/Version.java $B/src/app/zwergentakt/
 cp $SZ/build/voll/gen/app/zwergentakt/*.java $B/src/app/zwergentakt/
 python3 adapt.py $B/src $SZ/app/src/main/AndroidManifest.xml $SZ/build.sh
 cp -r app/. $B/src/

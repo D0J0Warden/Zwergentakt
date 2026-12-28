@@ -154,7 +154,7 @@ final class HobbyPage {
         box.addView(name);
         box.addView(note, Ui.full(a, 8));
         box.addView(Ui.text(a, T.t("Was gebraucht wird, je Zeile eine Sache"), 14, Ui.DIM), Ui.full(a, 12));
-        box.addView(needs);
+        box.addView(Speech.field(a, needs, true));
         AlertDialog d = a.life.show(T.t("Hobby"), box, () -> {}, fresh ? null : () -> remove(t));
         d.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
             String s = Hobby.name(LifePage.get(name));

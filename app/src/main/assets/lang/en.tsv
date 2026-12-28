@@ -3251,3 +3251,125 @@ Wichtig: Notfall-Patch {0}	Important: emergency patch {0}
 {0} Eure Einträge sind unverändert. Tippe, um diesen Hinweis zu schließen.	{0} Your entries are unchanged. Tap to close this notice.
 {0}: Der Notfall-Patch {1} fehlt noch. Bitte dort aktualisieren.	{0}: emergency patch {1} is still missing. Please update there.
 Öffne Zwergentakt und tippe auf „Heute“ auf den roten Hinweis.	Open Zwergentakt and tap the red notice under “Today”.
+Bei schweren Fehlern lädt die App die Reparatur selbst und sichert vorher alle Einträge.	For serious errors, the app downloads the fix itself and backs up all entries first.
+Der runde Knopf unten in der Ecke gleicht auf jeder Seite sofort ab.	The round button in the bottom corner syncs right away on every page.
+Ehrlicher Abgleich	Honest sync
+Knopf zum Abgleichen	Sync button
+Nach jedem Update zeigt dieses Fenster einmal, was sich geändert hat. Später findest du es unter „Mehr“.	After every update, this window shows once what has changed. Later you’ll find it under “More”.
+Neu in Zwergentakt	New in Zwergentakt
+Version {0}	Version {0}
+Was sich in den letzten Versionen geändert hat	What has changed in recent versions
+„Abgeglichen“ steht nur noch da, wenn wirklich Internet da war. Die anderen Handys bestätigen, was angekommen ist.	“Synced” now only appears if there really was internet. The other phones confirm what has arrived.
+Platz für die Android-Leiste	Room for the Android bar
+Hat dein Handy unten eine Leiste mit drei Tasten, richtet sich die App danach. So wird nichts verdeckt.	If your phone has a bar with three buttons at the bottom, the app adapts to it. That way nothing is covered.
+Neues von den anderen ist da.	There’s news from the others.
+Nichts Neues von den anderen.	Nothing new from the others.
+Selbst abgleichen holt Neues sofort	Syncing yourself fetches news right away
+Nach dem Herunterziehen wartet die App kurz auf den neuesten Stand und sagt, ob etwas Neues von den anderen dabei war.	After you pull down, the app waits briefly for the latest state and tells you whether there was anything new from the others.
+Alles ist wieder wie vorher.	Everything is back to how it was.
+Auf „Heute“ und im Tagebuch stehen unter den Kacheln „Hinzufügen“ und „Entfernen“, in Orga oben ein Knopf.	On “Today” and in the diary you’ll find “Add” and “Remove” below the tiles, in Plan there’s a button at the top.
+Danach gilt deine Auswahl und nicht mehr die Empfehlung zum Alter.	After that your own selection applies and no longer the recommendation for the age.
+Das Wichtigste zuerst: Zieh oben auf der Seite mit dem Finger nach unten und lass los. Dann holt die App sofort, was die anderen eingetragen haben. Das geht auf jeder Seite.	Most important first: pull down at the top of the page with your finger and let go. The app then immediately fetches what the others have logged. This works on every page.
+Der runde Knopf unten in der Ecke gleicht sofort ab.	The round button in the bottom corner syncs right away.
+Einrichtung von {0}	{0}’s setup
+Gelesen	Read
+Heute, Tagebuch und Orga sehen danach auf diesem Handy so aus wie bei {0}. Das gilt für alle Kinder auf diesem Handy. Einträge ändern sich nicht, und du kannst es wieder zurückholen.	Today, Diary and Plan will then look on this phone the way they do for {0}. This applies to all children on this phone. Entries don’t change, and you can undo it.
+Hier holst du Kacheln auf die Seite oder nimmst sie wieder weg.	Here you bring tiles onto the page or take them off again.
+Hinzufügen und entfernen	Add and remove
+Kacheln direkt auf der Seite ändern	Change tiles right on the page
+Kacheln von anderen übernehmen	Take over tiles from others
+Neue Nachrichten stehen auf „Heute“ als Notizzettel. Deine Aufgaben haben eine eigene Karte, dort hakst du sie direkt ab.	New messages appear on “Today” as a sticky note. Your tasks have their own card where you can tick them off directly.
+Neues von den anderen holen	Get news from the others
+Noch liegt keine Einrichtung von anderen vor. Dafür braucht das andere Handy mindestens Version 5.8 und muss einmal abgeglichen haben.	There’s no setup from others yet. The other phone needs at least version 5.8 and must have synced once.
+Noch {0} weitere	{0} more
+Pinnwand und Aufgaben fallen auf	Board and tasks stand out
+Tippe an, was weg soll. Einträge bleiben erhalten.	Tap what should go. Entries are kept.
+Unter „Entfernen“ oder „Menüs anpassen“ übernimmst du mit einem Tipp, wie jemand aus der Familie Heute, Tagebuch und Orga eingerichtet hat.	Under “Remove” or “Customise menus” one tap takes over how someone in the family has set up Today, Diary and Plan.
+Von jemand anderem übernehmen	Take over from someone else
+Von wem übernehmen?	Take over from whom?
+Vorherige Einrichtung zurückholen	Bring back previous setup
+Zieh auf jeder Seite oben mit dem Finger nach unten. Dann ist sofort alles auf dem neuesten Stand.	Pull down at the top of any page with your finger. Then everything is up to date right away.
+Hinweis bei ungewöhnlich viel Schlaf	Note on unusually long sleep
+Schläft ein Kind deutlich mehr als sonst, erklärt die App mögliche Gründe und wann ihr Hilfe holen solltet.	If a child sleeps much more than usual, the app explains possible reasons and when to get help.
+Schläft mehr als sonst	Sleeping more than usual
+In den letzten 24 Stunden {0} mehr als an den Tagen davor.	{0} more in the last 24 hours than on the days before.
+Schon {0} am Stück. Ist dein Kind längst wach, trage es nach.	{0} in one go already. If your child has been awake for a while, add it.
+Tippe, um zu lesen, worauf du achten solltest.	Tap to read what to look out for.
+Lässt sich kaum oder gar nicht wecken, ist schlaff, atmet schwer oder sehr schnell, hat blaue, graue oder sehr blasse Haut. Auch wenn es nach einem Sturz auf den Kopf ungewöhnlich müde ist.	Can hardly be woken or not at all, is floppy, has trouble breathing or breathes very fast, has blue, grey or very pale skin. Also if your child is unusually tired after a fall on the head.
+Wirkt auch wach teilnahmslos oder auffällig ruhig, trinkt nicht, hat kaum nasse Windeln oder Fieber dazu.	Seems listless or strikingly quiet even when awake, doesn’t drink, has hardly any wet nappies or a fever as well.
+Lässt es sich gut wecken, ist danach wach und trinkt normal, ist ein Tag mit mehr Schlaf oft harmlos. Nach einer Impfung ist Müdigkeit für ein bis drei Tage bekannt. Auch ein Wachstumsschub, ein Infekt oder eine kurze Nacht davor können dahinterstecken. Miss Fieber und sieh öfter nach deinem Kind.	If your child wakes easily, is alert afterwards and drinks normally, a day with more sleep is often harmless. After a vaccination, tiredness for one to three days is known. A growth spurt, an infection or a short night before can also be the reason. Take their temperature and check on your child more often.
+Nur Richtwerte. Hast du ein ungutes Gefühl, hol dir Hilfe.	Guide values only. If something feels wrong, get help.
+Reaktionen nach Impfungen (gesundheit.gv.at)	Reactions after vaccinations (gesundheit.gv.at)
+Warnzeichen bei Kindern unter fünf (NHS)	Warning signs in children under five (NHS)
+Bei den Wachstumskurven siehst du in den ersten 18 Monaten Tage mit deutlich mehr Schlaf, die ein Schub gewesen sein könnten.	With the growth charts, in the first 18 months you can see days with much more sleep that may have been a growth spurt.
+Bis zu {0} mehr Schlaf am Tag	Up to {0} more sleep a day
+Danach {0} cm mehr gemessen	{0} cm more measured afterwards
+In den letzten 60 Tagen war nichts Auffälliges dabei.	Nothing stood out in the last 60 days.
+Misst du die Größe vor und nach solchen Tagen, siehst du hier, ob dein Kind gewachsen ist.	If you measure height before and after such days, you’ll see here whether your child has grown.
+Mögliche Wachstumsschübe	Possible growth spurts
+Rückblick auf Tage, an denen dein Kind deutlich mehr schlief als davor. In einer kleinen Studie mit 23 Babys fiel das oft mit einem Wachstumsschub zusammen, aber nicht immer. Vorhersagen lässt er sich nicht. Tage mit eingetragener Krankheit oder Impfung zählen nicht mit.	Looks back at days when your child slept much more than before. In a small study with 23 babies this often coincided with a growth spurt, but not always. It can’t be predicted. Days with a logged illness or vaccination don’t count.
+Rückblick auf Wachstumsschübe	Looking back at growth spurts
+Zwergentakt sieht höchstens einmal am Tag nach und lädt eine neue Version erst, wenn du es antippst. GitHub sieht dabei wie bei jedem Aufruf die IP-Adresse, Einträge werden nicht übertragen.	Zwergentakt checks at most once a day and only downloads a new version when you tap it. As with any request, GitHub sees the IP address, no entries are transferred.
+Nach neuen Versionen sehen?	Check for new versions?
+Tippe, um zu wählen, ob Zwergentakt selbst nach neuen Versionen sieht.	Tap to choose whether Zwergentakt checks for new versions by itself.
+Zwergentakt lädt das Update, schließt sich und öffnet sich danach wieder. Windows fragt dabei, ob Änderungen am Computer erlaubt sind. Eure Einträge bleiben erhalten.	Zwergentakt downloads the update, closes and then opens again. Windows will ask whether changes to the computer are allowed. Your entries are kept.
+Installieren	Install
+Wähle einmal die Datei „{0}“ aus, mit der du Zwergentakt öffnest. Zwergentakt ersetzt sie durch die neue Version und lädt sich neu. Beim nächsten Update reicht ein Tipp. Eure Einträge bleiben erhalten.	Select the file “{0}” that you open Zwergentakt with, just once. Zwergentakt replaces it with the new version and reloads. For the next update one tap is enough. Your entries are kept.
+Datei auswählen	Select file
+Speichere die neue Datei im selben Ordner unter demselben Namen „{0}“ und ersetze die alte, sonst findet der Browser eure Einträge nicht. Erstelle vorher eine Sicherung.	Save the new file in the same folder under the same name “{0}” and replace the old one, otherwise the browser will not find your entries. Create a backup first.
+Herunterladen	Download
+Das Update wird geladen …	Downloading the update …
+Das ist nicht die Datei, mit der Zwergentakt gerade offen ist.	This is not the file Zwergentakt is currently open with.
+Auf Wunsch sieht Zwergentakt am Computer einmal am Tag nach einer neuen Version und holt sie auf einen Tipp.	If you like, Zwergentakt on the computer checks for a new version once a day and gets it with one tap.
+Hier geht nicht alles	Not everything works here
+Tippe, um zu sehen, mit welchem Browser alle Funktionen gehen.	Tap to see which browser supports all features.
+Browser für alle Funktionen	Browser for all features
+In diesem Browser fehlen die gemeinsame Datei für die Familie und die automatische Sicherung in einen Ordner. Updates speicherst du von Hand.	This browser lacks the shared file for the family and the automatic backup to a folder. You save updates by hand.
+Brave kann das auch, wenn du es einmal einschaltest: Öffne {0} in einem neuen Tab, stelle „File System Access API“ auf „Enabled“ und starte Brave neu. Danach darf dich jede Webseite fragen, ob sie Dateien öffnen darf. Möchtest du das nicht, nimm Chrome oder Edge.	Brave can do this too once you switch it on: open {0} in a new tab, set “File System Access API” to “Enabled” and restart Brave. After that, any website may ask you whether it can open files. If you do not want that, use Chrome or Edge.
+Adresse kopieren	Copy address
+Für den vollen Funktionsumfang öffne Zwergentakt am Computer mit Chrome oder Edge. Brave geht auch, dort ist einmal eine Einstellung nötig. Jeder Browser hat seine eigenen Einträge: Nimm sie mit „Sicherung speichern“ und „Sicherung einlesen“ mit.	For all features, open Zwergentakt on the computer with Chrome or Edge. Brave works too, it needs one setting once. Each browser has its own entries: take them along with “Save backup” and “Load backup”.
+Welchen Browser brauche ich am Computer?	Which browser do I need on the computer?
+Für den vollen Funktionsumfang nimm Chrome oder Edge. Brave geht auch, wenn du dort einmal die Adresse brave://flags/#file-system-access-api öffnest, „File System Access API“ auf „Enabled“ stellst und Brave neu startest. In Firefox und Safari startet die App ebenfalls, dort fehlen aber die gemeinsame Datei für die Familie und die automatische Sicherung in einen Ordner. Die Windows-App braucht keinen Browser.	For all features use Chrome or Edge. Brave works too if you open the address brave://flags/#file-system-access-api there once, set “File System Access API” to “Enabled” and restart Brave. The app also starts in Firefox and Safari, but the shared file for the family and the automatic backup to a folder are missing there. The Windows app needs no browser.
+Unterwegs braucht das Nachsehen nur wenige Kilobyte. Eine neue Version lädt die App von selbst nur im WLAN, und zwar langsam, damit das Internet für alle frei bleibt. Installiert wird erst, wenn du es antippst. GitHub sieht dabei wie bei jedem Aufruf die IP-Adresse, Einträge werden nicht übertragen.	On the go, checking needs only a few kilobytes. The app downloads a new version by itself only on Wi-Fi, and slowly, so that the internet stays free for everyone. Nothing is installed until you tap it. As with any request, GitHub sees the IP address, no entries are transferred.
+Die App lädt sie von selbst im WLAN. Tippe, um sie jetzt zu laden ({0} MB).	The app downloads it by itself on Wi-Fi. Tap to download it now ({0} MB).
+Version {0} jetzt laden ({1} MB)	Download version {0} now ({1} MB)
+Mitschreiben geht hier gerade nicht. Die Aufnahme läuft trotzdem.	Transcribing isn't working here right now. The recording keeps running.
+Für deine Sprache fehlt noch ein Paket. Android lädt es jetzt, beim nächsten Mal geht das Mitschreiben. Die Aufnahme läuft trotzdem.	A language pack is still missing for your language. Android is downloading it now, and transcribing will work next time. The recording keeps running.
+Diese Sprache kann das Handy nicht mitschreiben. Die Aufnahme läuft trotzdem.	The phone can't transcribe this language. The recording keeps running.
+Hier erscheint gleich der Text.	The text will appear here in a moment.
+Der Text wird fertig …	Finishing the text …
+Kein Text erkannt. Die Aufnahme ist gespeichert.	No text recognized. The recording is saved.
+Text übernehmen?	Use the text?
+Lies ihn kurz durch, du kannst ihn noch ändern. Die Aufnahme wird in jedem Fall gespeichert.	Read it through quickly, you can still change it. The recording is saved either way.
+Nur die Aufnahme	Recording only
+Auf dem Handy	On the phone
+Auch über das Internet	Also over the internet
+Aufnahmen mitschreiben	Transcribe recordings
+Das Umwandeln übernimmt die Spracherkennung von Handy oder Browser, meist die von Google. Sie kann deine Aufnahme dafür über das Internet an ihren Anbieter senden. Nimm andere nur auf, wenn alle zugestimmt haben.	The speech recognition of your phone or browser does the converting, usually the one from Google. It may send your recording over the internet to its provider for this. Only record others if everyone has agreed.
+Bei Sprachnotizen und Sprachnachrichten erscheint der Text schon beim Sprechen. Am Ende fragt die App, ob du ihn übernimmst.	With voice notes and voice messages, the text appears while you speak. At the end the app asks whether you want to use it.
+„Auf dem Handy“ verschickt nichts.	“On the phone” sends nothing.
+Ab Android 13 kann der Text von Sprachnotizen und Sprachnachrichten schon beim Sprechen erscheinen. Einschalten kannst du das unter „Einstellungen“, „Bedienung und Sprache“.	From Android 13, the text of voice notes and voice messages can appear while you speak. You can turn this on under “Settings”, “Use and language”.
+An andere Familie senden	Send to another family
+An andere Familien senden	Send to other families
+Auf diesem Handy gibt es keine andere Familie, in die du schreiben darfst.	On this phone there is no other family you are allowed to write in.
+Das Blatt neben „Abspielen“ schreibt eine Aufnahme als Text auf.	The sheet next to “Play” writes a recording down as text.
+Als Text aufschreiben	Write down as text
+Das hat gerade nicht geklappt. Fehlt noch das Sprachpaket, lädt Android es jetzt. Versuche es später noch einmal.	That didn't work just now. If the language pack is still missing, Android is downloading it now. Try again later.
+Der kleine Pfeil neben Terminen und Nachrichten der Pinnwand schickt sie an eine andere Familie. Einen Termin übernimmt dort ein Tipp in den Kalender.	The small arrow next to appointments and board messages sends them to another family. There, one tap adds an appointment to the calendar.
+Der kleine Pfeil schickt den Termin an eine andere Familie, etwa an Papa oder Oma. Dort übernimmt ihn ein Tipp in den Kalender.	The small arrow sends the appointment to another family, for example to Dad or Grandma. There, one tap adds it to the calendar.
+Der kleine Pfeil schickt die Nachricht an eine andere Familie, in der du auch bist.	The small arrow sends the message to another family you also belong to.
+Es steht dann dort an der Familienpinnwand.	It will then be on the family board there.
+Für wen?	For whom?
+Gesendet: {0}	Sent: {0}
+Hier stellst du ein, ob die App Aufnahmen gleich als Text mitschreibt.	Here you choose whether the app transcribes recordings right away.
+In Termine übernehmen	Add to appointments
+Kein Text erkannt.	No text recognized.
+Mit einer anderen App senden	Send with another app
+Nachricht senden	Send message
+Notiz mitschicken	Include the note
+Pinne eine kurze Nachricht an, getippt, gesprochen oder als Aufnahme. Der kleine Pfeil daneben schickt sie an eine andere Familie. Einkaufslisten, Aufgaben und Abstimmungen findest du im Reiter Orga.	Pin a short message, typed, spoken or as a recording. The small arrow next to it sends it to another family. You'll find shopping lists, chores and polls in the Plan tab.
+Soll die App deine Aufnahmen auch als Text aufschreiben? Das kannst du jederzeit in den Einstellungen ändern.	Should the app also write down your recordings as text? You can change this in the settings at any time.
+Steht im Kalender	In the calendar
+Termin für {0} eingetragen	Appointment added for {0}
+Termin senden	Send appointment
+Zum Schreiben keine Hand frei? Nimm bis zu 20 Sekunden auf, alle in der Familie können es abspielen. Auf Wunsch schreibt die App gleich mit.	No hand free for typing? Record up to 20 seconds, everyone in the family can play it. If you like, the app transcribes it right away.
