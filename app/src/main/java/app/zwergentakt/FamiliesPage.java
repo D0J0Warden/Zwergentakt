@@ -198,7 +198,7 @@ final class FamiliesPage {
         String net = MobileForm.net(a), problem = Sync.problem(a, f);
         Map<String, Boolean> reach = Sync.reach(a, f);
         if (!net.isEmpty()) mark(page, net, false);
-        if (problem.isEmpty()) mark(page, T.t("Dieses Handy erreicht die gemeinsame Datei."), true);
+        if (problem.isEmpty() && net.isEmpty()) mark(page, T.t("Dieses Handy erreicht die gemeinsame Datei."), true);
         for (Map.Entry<String, Boolean> r : reach.entrySet()) mark(page, r.getKey(), r.getValue());
         if (reach.isEmpty()) a.life.hint(page, T.t("Noch hat sich kein anderes Handy gemeldet."));
         else if (reach.containsValue(false) || reach.containsValue(null)) a.life.hint(page, T.t("Ein Handy antwortet, sobald es abgleicht. Am schnellsten geht es, wenn dort Zwergentakt offen ist. Kommt nach 15 Minuten nichts, prüft auf beiden Handys, ob Google Drive Dateien nur über WLAN überträgt, und öffnet Google Drive dort einmal."));
