@@ -2,6 +2,13 @@
 
 Alle Versionen von Zwergentakt, die neueste zuerst. Ab 2.0 installiert sich jede Version als Update über die alte, die Einträge bleiben erhalten.
 
+## 4.1 (28.12.2026)
+
+- **Zwergentakt am Computer** (Testversion): dieselbe App im Browser und als Windows-Programm. Ein gemeinsames Profil funktioniert auch zwischen Handy und Computer, im Browser mit Chrome oder Edge.
+- **Eigene Felder in der Notfallkarte**: Name und Angabe frei wählbar, dazu Vorschläge wie „Das beruhigt mich“ oder „Darf mich abholen“. Du bestimmst, ob das Feld vorn oder hinten auf der Scheckkarte steht. Es erscheint auch im PDF und in der Nachricht.
+- **Idee senden**: Wer die App seit mindestens 14 Tagen nutzt und eingerichtet hat, findet unter „Mehr“ einen Knopf für Vorschläge per E-Mail. Er lässt sich alle 14 Tage einmal nutzen.
+- **Neue Lizenz**: Der Quellcode bleibt für alle einsehbar, und die App darf kostenlos genutzt und unverändert weitergegeben werden. Änderungen durch andere sind ab dieser Version nicht mehr erlaubt. Versionen bis 4.0 bleiben unter der GNU GPL 3.
+
 ## 4.0 (28.12.2026)
 
 - **Familienpinnwand**: Kurze Nachrichten für alle, die sich die Kinder teilen. Wichtiges lässt sich oben anheften, auf Wunsch verschwindet eine Nachricht nach einem Tag, einer Woche oder einem Monat.

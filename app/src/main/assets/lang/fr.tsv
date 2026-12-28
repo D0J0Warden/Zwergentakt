@@ -1099,7 +1099,6 @@ Verbrauch eintragen	Noter la consommation
 Verbraucht in {0}	Consommé, en {0}
 Verfügbar: {0} {1}{2}	Disponible : {0} {1}{2}
 Verglichen werden die letzten {0} Tage ohne Krankheit. Das ist ein Zusammenhang und kein Beweis, probiert es einfach aus.	La comparaison porte sur les {0} derniers jours sans maladie. C’est un lien, pas une preuve, essayez simplement.
-Version {0}. Alle Daten bleiben auf diesem Handy, außer du teilst oder exportierst sie selbst. Die App ist freie Software unter der GNU GPL ab Version 3. Welche freien Bausteine darin stecken, steht unter „Lizenzen“. Die App ist kein Medizinprodukt und ersetzt keine ärztliche Beratung.	Version {0}. Toutes les données restent sur ce téléphone, sauf si tu les partages ou exportes. L’appli est un logiciel libre sous GNU GPL version 3 ou ultérieure. Les composants libres utilisés figurent sous « Licences ». L’appli n’est pas un dispositif médical et ne remplace pas un avis médical. La traduction est automatique, signale-nous les erreurs.
 Versuch eintragen	Noter un essai
 Vertragen	Bien toléré
 Verwerfen	Ignorer
@@ -1691,8 +1690,6 @@ Keine Werbung und kein Abo	Ni publicité ni abonnement
 Alle Funktionen sind von Anfang an dabei.	Toutes les fonctions sont incluses dès le départ.
 Deine Daten gehören dir	Tes données t’appartiennent
 Du bezahlst auch nicht mit Daten. Alles bleibt auf deinem Handy, außer du teilst es selbst.	Tu ne paies pas non plus avec tes données. Tout reste sur ton téléphone, sauf si tu le partages toi-même.
-Freie Software	Logiciel libre
-Die App steht unter der GNU GPL. Jeder darf sie nutzen, weitergeben und verbessern.	L’application est sous licence GNU GPL. Chacun peut l’utiliser, la transmettre et l’améliorer.
 Fehlt dir etwas?	Il te manque quelque chose ?
 Zwergentakt wächst mit den Ideen aus dem Familienalltag. Schreib mir gern, was dir helfen würde.	Zwergentakt grandit avec les idées du quotidien en famille. Écris-moi volontiers ce qui t’aiderait.
 Als Datei speichern	Enregistrer dans un fichier
@@ -2790,3 +2787,28 @@ Passt keine der Rollen unten? Lege selbst eine an und bestimme je Bereich, was s
 Angaben zum Kind, Elternabende und Rollen ändern immer nur Eltern.	Seuls les parents peuvent modifier les données de l’enfant, les réunions de parents et les rôles.
 Nicht gezeigte Bereiche sind nur ausgeblendet, ihre Einträge liegen trotzdem auf dem Handy.	Les domaines masqués ne sont simplement pas affichés, leurs données restent sur le téléphone.
 Handys mit dieser Rolle können danach nur noch ansehen, bis du ihnen eine andere gibst.	Les téléphones ayant ce rôle ne pourront plus que consulter, jusqu’à ce que tu leur en donnes un autre.
+Idee senden	Envoyer une idée
+Nächste Idee ab {0}	Prochaine idée à partir du {0}
+Meine Idee	Mon idée
+Was fehlt dir in der App, was könnte einfacher sein? Dein Mailprogramm öffnet sich, du schreibst deine Idee und schickst sie selbst ab. Der Empfänger sieht dabei deine Mailadresse. Danach geht es in 14 Tagen wieder.	Que manque-t-il dans l’appli, qu’est-ce qui pourrait être plus simple ? Ton programme de messagerie s’ouvre, tu écris ton idée et tu l’envoies toi-même. Le destinataire voit alors ton adresse e-mail. Tu pourras en envoyer une autre dans 14 jours.
+Zwergentakt braucht wieder Zugriff auf deine Dateien, für Sicherung und gemeinsames Profil.	Zwergentakt a de nouveau besoin d’accéder à tes fichiers, pour la sauvegarde et le profil partagé.
+Zugriff erlauben	Autoriser l’accès
+Dieser Browser kann keine Ordner merken. Nimm am Computer Chrome oder Edge.	Ce navigateur ne peut pas mémoriser de dossiers. Sur ordinateur, utilise Chrome ou Edge.
+Dieser Browser kann keine gemeinsame Datei nutzen. Nimm am Computer Chrome oder Edge.	Ce navigateur ne peut pas utiliser de fichier partagé. Sur ordinateur, utilise Chrome ou Edge.
+In die Zwischenablage kopiert	Copié dans le presse-papiers
+„{0}“ liegt jetzt bei deinen Downloads. Öffne die mytonies-App oder die Webseite, wähle deinen Kreativ-Tonie und lade die Datei hoch.	« {0} » se trouve maintenant dans tes téléchargements. Ouvre l’appli ou le site mytonies, choisis ton Tonie créatif et envoie le fichier.
+Eigenes Feld	Champ personnalisé
+Name des Feldes, zum Beispiel Nachbarin	Nom du champ, par exemple voisine
+Angabe	Information
+Auf der Scheckkarte	Sur la carte format portefeuille
+Vorderseite	Recto
+Rückseite	Verso
+Bitte Name und Angabe ausfüllen.	Remplissez le nom et l’information.
+Hilfsmittel, zum Beispiel Brille	Aides, par exemple lunettes
+Das beruhigt mich	Ce qui me calme
+Sprachen zu Hause	Langues à la maison
+Adresse	Adresse
+Darf mich abholen	Peut venir me chercher
+Version {0}. Alle Daten bleiben auf diesem Handy, außer du teilst oder exportierst sie selbst. Der Quellcode ist für alle einsehbar, Änderungen sind nicht erlaubt. Welche freien Bausteine darin stecken, steht unter „Lizenzen“. Die App ist kein Medizinprodukt und ersetzt keine ärztliche Beratung.	Version {0}. Toutes les données restent sur ce téléphone, sauf si tu les partages ou exportes. Le code source est consultable par tous, les modifications ne sont pas autorisées. Les composants libres utilisés figurent sous « Licences ». L’appli n’est pas un dispositif médical et ne remplace pas un avis médical. La traduction est automatique, signale-nous les erreurs.
+Quellcode für alle einsehbar	Code source consultable par tous
+Der Quellcode steht auf GitHub. Die App darfst du kostenlos nutzen und unverändert weitergeben.	Le code source est sur GitHub. Tu peux utiliser l’appli gratuitement et la transmettre sans modification.

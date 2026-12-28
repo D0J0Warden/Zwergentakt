@@ -35,6 +35,8 @@ final class LifePage {
     private static final int[][] READY = {{0, 1, 2, 3, 4, 6}, {10, 11, 12, 4, 13, 14}};
     private static final String[] STICKERS = {"⭐", "🦄", "🐻", "🚀", "🌈", "🐱", "🌸", "🐸"};
     static final String[] OCCASIONS = {"Geburtstag", "Weihnachten", "Nikolaus", "Ostern", "Einschulung"};
+    /** Vorschläge für eigene Zeilen der Notfallkarte, der erste nur in der vollständigen Fassung. */
+    static final String[] FIELDS = {"Hilfsmittel, zum Beispiel Brille", "Das beruhigt mich", "Sprachen zu Hause", "Adresse", "Darf mich abholen"};
     static final String[] INFOS = {"Allergien und Unverträglichkeiten", "Erkrankungen", "Medikamente, die es regelmäßig nimmt", "Blutgruppe", "Krankenkasse und Versichertennummer", "Kinderarztpraxis mit Telefon", "Notfallkontakt 1 mit Telefon", "Notfallkontakt 2 mit Telefon"};
     private final MainActivity a;
 
@@ -1291,6 +1293,16 @@ final class LifePage {
             if (!t.text.isEmpty() || i < 3) card.add(new EmergencyCard.Line(name, t.text.isEmpty() ? T.t("nicht eingetragen") : t.text, i < 4));
             line(page, name, t.text.isEmpty() ? T.t("Antippen und eintragen") : t.text, "", () -> info(name, t));
         }
+        List<Thing> own = new ArrayList<>();
+        for (Thing t : Life.of(a.store.things, Thing.INFO)) if (!t.title.isEmpty()) own.add(t);
+        own.sort(java.util.Comparator.comparingLong((Thing t) -> t.at).thenComparing(t -> t.id));
+        for (Thing t : own) {
+            String name = T.t(t.title);
+            out.add(name + ": " + t.text);
+            card.add(new EmergencyCard.Line(name, t.text, t.state == 0));
+            line(page, name, t.text, "", () -> field(t.title, t));
+        }
+        suggest(page, Edition.medical ? FIELDS : Arrays.copyOfRange(FIELDS, 1, FIELDS.length), own, name -> field(name, null, T.t(name), "", 0), () -> field("", null));
         EmergencyCard c = new EmergencyCard(a.babyName(), a.store.hasBirthDay ? T.t("geboren am {0}", birth.format(T.date("d.M.yyyy"))) : "", card);
         page.addView(Ui.button(a, T.t("Als PDF teilen"), false, v -> c.share(a, true)), Ui.full(a, 14));
         page.addView(Ui.button(a, T.t("Als Scheckkarte teilen"), false, v -> c.share(a, false)), Ui.full(a, 8));
@@ -1299,16 +1311,52 @@ final class LifePage {
         hint(page, T.t("Die Angaben stehen in deiner Sicherung und, wenn eingeschaltet, im gemeinsamen Profil."));
     }
 
+    /** Eine selbst angelegte Zeile der Notfallkarte: title = Name, text = Angabe, state = 1 auf der Rückseite, at = angelegt. */
+    private void field(String title, Thing old) {
+        field(title, old, old == null ? "" : T.t(old.title), old == null ? "" : old.text, old == null ? 0 : old.state);
+    }
+
+    private void field(String title, Thing old, String called, String content, int side) {
+        EditText name = a.field(T.t("Name des Feldes, zum Beispiel Nachbarin"), called), text = lines(T.t("Angabe"), content);
+        LinearLayout box = form();
+        box.addView(name);
+        box.addView(text, Ui.full(a, 8));
+        int[] back = {side};
+        box.addView(Ui.text(a, T.t("Auf der Scheckkarte"), 14, Ui.DIM), Ui.full(a, 14));
+        box.addView(Ui.choice(a, new String[] {T.t("Vorderseite"), T.t("Rückseite")}, back[0], i -> back[0] = i), Ui.full(a, 6));
+        // Eigene Zeilen können auch Ausweisnummern sein, deshalb nur Nummern mit Vorwahl.
+        if (old != null) call(box, old.text, "(?<![0-9])(?:\\+|0)[0-9 /()-]{5,}[0-9]");
+        show(T.t("Eigenes Feld"), box, () -> {
+            String n = get(name), x = get(text);
+            if (n.isEmpty() || x.isEmpty()) {
+                a.toast(T.t("Bitte Name und Angabe ausfüllen."));
+                field(title, old, n, x, back[0]);
+                return;
+            }
+            Thing t = old == null ? make(Thing.INFO, "") : old;
+            // Unveränderte Vorschläge bleiben in jeder Sprache übersetzbar.
+            t.title = !title.isEmpty() && n.equals(T.t(title)) ? title : n;
+            t.text = x;
+            t.state = back[0];
+            if (old == null) t.at = System.currentTimeMillis();
+            Life.put(a.store, t);
+            a.changed();
+        }, old == null ? null : () -> remove(old, T.t(old.title)));
+    }
+
+    private void call(LinearLayout box, String text, String pattern) {
+        java.util.regex.Matcher m = java.util.regex.Pattern.compile(pattern).matcher(text);
+        if (!m.find()) return;
+        String number = m.group();
+        box.addView(Ui.button(a, T.t("{0} anrufen", number), true, v -> a.more.dial(number.replaceAll("[^+0-9]", ""))), Ui.full(a, 12));
+    }
+
     private void info(String name, Thing t) {
         LinearLayout box = form();
         EditText e = lines(name, t.text);
         box.addView(e);
-        java.util.regex.Matcher m = java.util.regex.Pattern.compile("\\+?[0-9][0-9 /()-]{4,}[0-9]").matcher(t.text);
         // In Kassennummern steckt keine Telefonnummer.
-        if (t.id.matches("info-[567]") && m.find()) {
-            String number = m.group();
-            box.addView(Ui.button(a, T.t("{0} anrufen", number), true, v -> a.more.dial(number.replaceAll("[^+0-9]", ""))), Ui.full(a, 12));
-        }
+        if (t.id.matches("info-[567]")) call(box, t.text, "\\+?[0-9][0-9 /()-]{4,}[0-9]");
         show(name, box, () -> {
             t.text = get(e);
             Life.put(a.store, t);

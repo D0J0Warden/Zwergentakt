@@ -2790,3 +2790,28 @@ Passt keine der Rollen unten? Lege selbst eine an und bestimme je Bereich, was s
 Angaben zum Kind, Elternabende und Rollen ändern immer nur Eltern.	Данные ребёнка, родительские собрания и роли всегда меняют только родители.
 Nicht gezeigte Bereiche sind nur ausgeblendet, ihre Einträge liegen trotzdem auf dem Handy.	Скрытые разделы просто не показываются, их записи всё равно хранятся на телефоне.
 Handys mit dieser Rolle können danach nur noch ansehen, bis du ihnen eine andere gibst.	Телефоны с этой ролью смогут только просматривать, пока ты не дашь им другую.
+Idee senden	Отправить идею
+Nächste Idee ab {0}	Следующая идея с {0}
+Meine Idee	Моя идея
+Was fehlt dir in der App, was könnte einfacher sein? Dein Mailprogramm öffnet sich, du schreibst deine Idee und schickst sie selbst ab. Der Empfänger sieht dabei deine Mailadresse. Danach geht es in 14 Tagen wieder.	Чего не хватает в приложении, что могло бы быть проще? Откроется твоя почтовая программа, ты напишешь идею и отправишь её самостоятельно. Получатель увидит твой адрес электронной почты. Следующую можно будет отправить через 14 дней.
+Zwergentakt braucht wieder Zugriff auf deine Dateien, für Sicherung und gemeinsames Profil.	Zwergentakt снова нужен доступ к твоим файлам, для резервной копии и общего профиля.
+Zugriff erlauben	Разрешить доступ
+Dieser Browser kann keine Ordner merken. Nimm am Computer Chrome oder Edge.	Этот браузер не может запоминать папки. На компьютере используй Chrome или Edge.
+Dieser Browser kann keine gemeinsame Datei nutzen. Nimm am Computer Chrome oder Edge.	Этот браузер не может использовать общий файл. На компьютере используй Chrome или Edge.
+In die Zwischenablage kopiert	Скопировано в буфер обмена
+„{0}“ liegt jetzt bei deinen Downloads. Öffne die mytonies-App oder die Webseite, wähle deinen Kreativ-Tonie und lade die Datei hoch.	«{0}» теперь в твоих загрузках. Открой приложение или сайт mytonies, выбери креативного Тони и загрузи файл.
+Eigenes Feld	Своё поле
+Name des Feldes, zum Beispiel Nachbarin	Название поля, например соседка
+Angabe	Данные
+Auf der Scheckkarte	На карточке для кошелька
+Vorderseite	Лицевая сторона
+Rückseite	Обратная сторона
+Bitte Name und Angabe ausfüllen.	Заполните название и данные.
+Hilfsmittel, zum Beispiel Brille	Вспомогательные средства, например очки
+Das beruhigt mich	Что меня успокаивает
+Sprachen zu Hause	Языки дома
+Adresse	Адрес
+Darf mich abholen	Может меня забрать
+Version {0}. Alle Daten bleiben auf diesem Handy, außer du teilst oder exportierst sie selbst. Der Quellcode ist für alle einsehbar, Änderungen sind nicht erlaubt. Welche freien Bausteine darin stecken, steht unter „Lizenzen“. Die App ist kein Medizinprodukt und ersetzt keine ärztliche Beratung.	Версия {0}. Все данные остаются на этом телефоне, если ты ими не поделишься и не экспортируешь их. Исходный код может посмотреть каждый, изменения не разрешены. Какие свободные компоненты в нём есть, написано в разделе «Лицензии». Приложение не является медицинским изделием и не заменяет консультацию врача.
+Quellcode für alle einsehbar	Исходный код открыт для просмотра
+Der Quellcode steht auf GitHub. Die App darfst du kostenlos nutzen und unverändert weitergeben.	Исходный код лежит на GitHub. Приложением можно бесплатно пользоваться и передавать его дальше без изменений.

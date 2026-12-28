@@ -1099,7 +1099,6 @@ Verbrauch eintragen	Wpisz zużycie
 Verbraucht in {0}	Zużyto ({0})
 Verfügbar: {0} {1}{2}	Dostępne: {0} {1}{2}
 Verglichen werden die letzten {0} Tage ohne Krankheit. Das ist ein Zusammenhang und kein Beweis, probiert es einfach aus.	Porównano ostatnie {0} dni bez choroby. To zależność, a nie dowód, po prostu wypróbujcie.
-Version {0}. Alle Daten bleiben auf diesem Handy, außer du teilst oder exportierst sie selbst. Die App ist freie Software unter der GNU GPL ab Version 3. Welche freien Bausteine darin stecken, steht unter „Lizenzen“. Die App ist kein Medizinprodukt und ersetzt keine ärztliche Beratung.	Wersja {0}. Wszystkie dane zostają na tym telefonie, chyba że je udostępnisz lub wyeksportujesz. Aplikacja jest wolnym oprogramowaniem na licencji GNU GPL w wersji 3 lub nowszej. Zawarte w niej wolne składniki opisuje pozycja „Licencje”. Aplikacja nie jest wyrobem medycznym i nie zastępuje porady lekarza. Tłumaczenie jest maszynowe, zgłaszaj błędy.
 Versuch eintragen	Zapisz próbę
 Vertragen	Dobrze
 Verwerfen	Odrzuć
@@ -1691,8 +1690,6 @@ Keine Werbung und kein Abo	Bez reklam i abonamentu
 Alle Funktionen sind von Anfang an dabei.	Wszystkie funkcje są dostępne od początku.
 Deine Daten gehören dir	Twoje dane należą do ciebie
 Du bezahlst auch nicht mit Daten. Alles bleibt auf deinem Handy, außer du teilst es selbst.	Nie płacisz też swoimi danymi. Wszystko zostaje w twoim telefonie, chyba że sam to udostępnisz.
-Freie Software	Wolne oprogramowanie
-Die App steht unter der GNU GPL. Jeder darf sie nutzen, weitergeben und verbessern.	Aplikacja jest na licencji GNU GPL. Każdy może jej używać, przekazywać ją dalej i ulepszać.
 Fehlt dir etwas?	Czegoś ci brakuje?
 Zwergentakt wächst mit den Ideen aus dem Familienalltag. Schreib mir gern, was dir helfen würde.	Zwergentakt rośnie dzięki pomysłom z życia rodzinnego. Napisz do mnie, co by ci pomogło.
 Als Datei speichern	Zapisz jako plik
@@ -2790,3 +2787,28 @@ Passt keine der Rollen unten? Lege selbst eine an und bestimme je Bereich, was s
 Angaben zum Kind, Elternabende und Rollen ändern immer nur Eltern.	Dane dziecka, zebrania i role zmieniają zawsze tylko rodzice.
 Nicht gezeigte Bereiche sind nur ausgeblendet, ihre Einträge liegen trotzdem auf dem Handy.	Ukryte obszary po prostu nie są pokazywane, ich wpisy nadal są zapisane w telefonie.
 Handys mit dieser Rolle können danach nur noch ansehen, bis du ihnen eine andere gibst.	Telefony z tą rolą będą mogły tylko przeglądać, dopóki nie nadasz im innej.
+Idee senden	Wyślij pomysł
+Nächste Idee ab {0}	Następny pomysł od {0}
+Meine Idee	Mój pomysł
+Was fehlt dir in der App, was könnte einfacher sein? Dein Mailprogramm öffnet sich, du schreibst deine Idee und schickst sie selbst ab. Der Empfänger sieht dabei deine Mailadresse. Danach geht es in 14 Tagen wieder.	Czego brakuje w aplikacji, co mogłoby być prostsze? Otworzy się program pocztowy, wpiszesz swój pomysł i samodzielnie go wyślesz. Odbiorca zobaczy twój adres e-mail. Kolejny pomysł można wysłać za 14 dni.
+Zwergentakt braucht wieder Zugriff auf deine Dateien, für Sicherung und gemeinsames Profil.	Zwergentakt znów potrzebuje dostępu do twoich plików, na potrzeby kopii zapasowej i wspólnego profilu.
+Zugriff erlauben	Zezwól na dostęp
+Dieser Browser kann keine Ordner merken. Nimm am Computer Chrome oder Edge.	Ta przeglądarka nie potrafi zapamiętać folderów. Na komputerze użyj Chrome lub Edge.
+Dieser Browser kann keine gemeinsame Datei nutzen. Nimm am Computer Chrome oder Edge.	Ta przeglądarka nie może używać wspólnego pliku. Na komputerze użyj Chrome lub Edge.
+In die Zwischenablage kopiert	Skopiowano do schowka
+„{0}“ liegt jetzt bei deinen Downloads. Öffne die mytonies-App oder die Webseite, wähle deinen Kreativ-Tonie und lade die Datei hoch.	„{0}” jest teraz w pobranych plikach. Otwórz aplikację lub stronę mytonies, wybierz kreatywną figurkę Tonie i prześlij plik.
+Eigenes Feld	Własne pole
+Name des Feldes, zum Beispiel Nachbarin	Nazwa pola, na przykład sąsiadka
+Angabe	Informacja
+Auf der Scheckkarte	Na karcie do portfela
+Vorderseite	Przód
+Rückseite	Tył
+Bitte Name und Angabe ausfüllen.	Uzupełnij nazwę i informację.
+Hilfsmittel, zum Beispiel Brille	Pomoce, na przykład okulary
+Das beruhigt mich	Co mnie uspokaja
+Sprachen zu Hause	Języki w domu
+Adresse	Adres
+Darf mich abholen	Może mnie odebrać
+Version {0}. Alle Daten bleiben auf diesem Handy, außer du teilst oder exportierst sie selbst. Der Quellcode ist für alle einsehbar, Änderungen sind nicht erlaubt. Welche freien Bausteine darin stecken, steht unter „Lizenzen“. Die App ist kein Medizinprodukt und ersetzt keine ärztliche Beratung.	Wersja {0}. Wszystkie dane zostają na tym telefonie, chyba że je udostępnisz lub wyeksportujesz. Kod źródłowy może obejrzeć każdy, zmiany nie są dozwolone. Zawarte w niej wolne składniki opisuje pozycja „Licencje”. Aplikacja nie jest wyrobem medycznym i nie zastępuje porady lekarza. Tłumaczenie jest maszynowe, zgłaszaj błędy.
+Quellcode für alle einsehbar	Kod źródłowy do wglądu dla każdego
+Der Quellcode steht auf GitHub. Die App darfst du kostenlos nutzen und unverändert weitergeben.	Kod źródłowy jest na GitHubie. Możesz bezpłatnie używać aplikacji i przekazywać ją dalej bez zmian.

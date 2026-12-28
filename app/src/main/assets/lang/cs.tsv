@@ -1099,7 +1099,6 @@ Verbrauch eintragen	Zapsat spotřebu
 Verbraucht in {0}	Spotřebováno ({0})
 Verfügbar: {0} {1}{2}	K dispozici: {0} {1}{2}
 Verglichen werden die letzten {0} Tage ohne Krankheit. Das ist ein Zusammenhang und kein Beweis, probiert es einfach aus.	Porovnává se posledních {0} dnů bez nemoci. Je to souvislost, ne důkaz, prostě to vyzkoušejte.
-Version {0}. Alle Daten bleiben auf diesem Handy, außer du teilst oder exportierst sie selbst. Die App ist freie Software unter der GNU GPL ab Version 3. Welche freien Bausteine darin stecken, steht unter „Lizenzen“. Die App ist kein Medizinprodukt und ersetzt keine ärztliche Beratung.	Verze {0}. Všechna data zůstávají v tomto telefonu, pokud je nesdílíš nebo neexportuješ. Aplikace je svobodný software pod GNU GPL verze 3 nebo novější. Jaké svobodné součásti obsahuje, najdeš v části „Licence“. Aplikace není zdravotnický prostředek a nenahrazuje radu lékaře. Překlad je strojový, dej nám vědět o chybách.
 Versuch eintragen	Zapsat pokus
 Vertragen	Snáší dobře
 Verwerfen	Zahodit
@@ -1691,8 +1690,6 @@ Keine Werbung und kein Abo	Žádné reklamy ani předplatné
 Alle Funktionen sind von Anfang an dabei.	Všechny funkce jsou k dispozici od začátku.
 Deine Daten gehören dir	Tvoje data patří tobě
 Du bezahlst auch nicht mit Daten. Alles bleibt auf deinem Handy, außer du teilst es selbst.	Neplatíš ani svými daty. Vše zůstává v tvém telefonu, pokud to sám nesdílíš.
-Freie Software	Svobodný software
-Die App steht unter der GNU GPL. Jeder darf sie nutzen, weitergeben und verbessern.	Aplikace je pod licencí GNU GPL. Každý ji smí používat, předávat dál a vylepšovat.
 Fehlt dir etwas?	Chybí ti něco?
 Zwergentakt wächst mit den Ideen aus dem Familienalltag. Schreib mir gern, was dir helfen würde.	Zwergentakt roste s nápady z rodinného života. Klidně mi napiš, co by ti pomohlo.
 Als Datei speichern	Uložit jako soubor
@@ -2790,3 +2787,28 @@ Passt keine der Rollen unten? Lege selbst eine an und bestimme je Bereich, was s
 Angaben zum Kind, Elternabende und Rollen ändern immer nur Eltern.	Údaje o dítěti, třídní schůzky a role mění vždy jen rodiče.
 Nicht gezeigte Bereiche sind nur ausgeblendet, ihre Einträge liegen trotzdem auf dem Handy.	Skryté oblasti se jen nezobrazují, jejich záznamy jsou v telefonu dál uložené.
 Handys mit dieser Rolle können danach nur noch ansehen, bis du ihnen eine andere gibst.	Telefony s touto rolí pak budou moci jen prohlížet, dokud jim nedáš jinou.
+Idee senden	Poslat nápad
+Nächste Idee ab {0}	Další nápad od {0}
+Meine Idee	Můj nápad
+Was fehlt dir in der App, was könnte einfacher sein? Dein Mailprogramm öffnet sich, du schreibst deine Idee und schickst sie selbst ab. Der Empfänger sieht dabei deine Mailadresse. Danach geht es in 14 Tagen wieder.	Co ti v aplikaci chybí, co by mohlo být jednodušší? Otevře se tvůj e-mailový program, napíšeš svůj nápad a sám nebo sama ho odešleš. Příjemce přitom uvidí tvou e-mailovou adresu. Další nápad můžeš poslat za 14 dní.
+Zwergentakt braucht wieder Zugriff auf deine Dateien, für Sicherung und gemeinsames Profil.	Zwergentakt znovu potřebuje přístup k tvým souborům, pro zálohu a společný profil.
+Zugriff erlauben	Povolit přístup
+Dieser Browser kann keine Ordner merken. Nimm am Computer Chrome oder Edge.	Tento prohlížeč si neumí zapamatovat složky. Na počítači použij Chrome nebo Edge.
+Dieser Browser kann keine gemeinsame Datei nutzen. Nimm am Computer Chrome oder Edge.	Tento prohlížeč neumí používat společný soubor. Na počítači použij Chrome nebo Edge.
+In die Zwischenablage kopiert	Zkopírováno do schránky
+„{0}“ liegt jetzt bei deinen Downloads. Öffne die mytonies-App oder die Webseite, wähle deinen Kreativ-Tonie und lade die Datei hoch.	„{0}“ je teď mezi staženými soubory. Otevři aplikaci nebo web mytonies, vyber kreativní figurku Tonie a nahraj soubor.
+Eigenes Feld	Vlastní pole
+Name des Feldes, zum Beispiel Nachbarin	Název pole, například sousedka
+Angabe	Údaj
+Auf der Scheckkarte	Na kartičce do peněženky
+Vorderseite	Přední strana
+Rückseite	Zadní strana
+Bitte Name und Angabe ausfüllen.	Vyplň název i údaj.
+Hilfsmittel, zum Beispiel Brille	Pomůcky, například brýle
+Das beruhigt mich	Co mě uklidní
+Sprachen zu Hause	Jazyky doma
+Adresse	Adresa
+Darf mich abholen	Smí mě vyzvednout
+Version {0}. Alle Daten bleiben auf diesem Handy, außer du teilst oder exportierst sie selbst. Der Quellcode ist für alle einsehbar, Änderungen sind nicht erlaubt. Welche freien Bausteine darin stecken, steht unter „Lizenzen“. Die App ist kein Medizinprodukt und ersetzt keine ärztliche Beratung.	Verze {0}. Všechna data zůstávají v tomto telefonu, pokud je nesdílíš nebo neexportuješ. Zdrojový kód si může prohlédnout každý, změny nejsou dovoleny. Jaké svobodné součásti obsahuje, najdeš v části „Licence“. Aplikace není zdravotnický prostředek a nenahrazuje radu lékaře. Překlad je strojový, dej nám vědět o chybách.
+Quellcode für alle einsehbar	Zdrojový kód k nahlédnutí pro všechny
+Der Quellcode steht auf GitHub. Die App darfst du kostenlos nutzen und unverändert weitergeben.	Zdrojový kód je na GitHubu. Aplikaci smíš zdarma používat a předávat dál beze změn.

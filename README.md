@@ -91,7 +91,7 @@ Die Bilder zeigen erfundene Einträge und die vollständige Fassung von GitHub. 
 - **Schlaf über Mitternacht**: Ein Tag endet mit der Nacht, nicht um 0 Uhr (`Stats.today`). Zeiten über Mitternacht stehen mit Datum.
 - **Sprachen** (`T`, `App`, `assets/lang`): Deutsch, Englisch, Französisch, Spanisch, Italienisch, Polnisch, Tschechisch, Niederländisch, Portugiesisch, Türkisch, Ukrainisch, Russisch und Arabisch (von rechts nach links), umstellbar in den Einstellungen. Der deutsche Text im Quelltext ist der Schlüssel. Gespeichert wird immer Deutsch, damit sich Handys mit verschiedenen Sprachen ein Profil teilen können. Die Übersetzungen sind maschinell entstanden und nicht von Muttersprachlern geprüft.
 - **Verschlüsselung** (`Vault`, `Keys`, `VaultForm`): Sicherungen und gemeinsame Dateien sind verschlüsselt (AES-256-GCM, zufälliger Schlüssel je Datei). Ihn öffnen „Schlösser“ in der Datei: Passwort (PBKDF2, 600.000 Runden) mit Wiederherstellungscode für den Fall, dass es vergessen wird, Einladungscode oder, ohne beides, ein offenes Schloss, das jede Zwergentakt-App kennt. Lesbare Dateien von früher lassen sich weiter einlesen. Gemeinsame Dateien von früher werden erst nach einem Tipp auf „Verschlüsseln“ umgestellt, weil dann alle Handys Version 3.2 brauchen.
-- **Notfallkarte teilen** (`EmergencyCard`): als PDF mit Karten zum Ausschneiden, als Bild im Scheckkartenformat oder als Nachricht.
+- **Notfallkarte teilen** (`EmergencyCard`): als PDF mit Karten zum Ausschneiden, als Bild im Scheckkartenformat oder als Nachricht. Eigene Felder mit Name und Angabe stehen wahlweise vorn oder hinten auf der Karte. Der Knopf „Idee senden“ (`IdeaForm`, `IdeaTime`) erscheint nach 14 Tagen Nutzung.
 - **Wieso kostet die App nichts?** (`StartPage.why`): die Geschichte hinter der App, unter Mehr.
 - **Wunschliste** (`LifePage`, `Life.wishes`): bis zu drei Wünsche je Anlass, mit Lieblingswunsch und Teilen als Nachricht.
 - **Elternsperre** (`ParentLock`): freiwillig, PIN oder Fingerabdruck für ausgewählte Bereiche dieses Handys. Hält Kinder fern, verschlüsselt nichts. Eine vergessene PIN lässt sich mit der Bildschirmsperre des Handys ersetzen.
@@ -122,6 +122,8 @@ Die Texterkennung baut `native/build.sh` beim ersten Mal selbst, dafür `ANDROID
 
 Bauen: `ANDROID_HOME=… KEYSTORE=… KEYSTORE_PASS=… ./build.sh`. Es entstehen zwei Fassungen: `build/Zwergentakt.apk` ist vollständig, `build/Zwergentakt-Play.apk` kommt für Google Play ohne medizinische Teile aus (`Edition`). Mit `BUNDLETOOL=…/bundletool.jar` entsteht daraus zusätzlich das Bundle, siehe `playstore/ANLEITUNG.md`. Für ein Update `CODE` in `build.sh` erhöhen und denselben Schlüssel verwenden.
 
+Browser-App (`desktop`): `desktop/build.sh` übersetzt denselben Java-Code mit [TeaVM](https://teavm.org) in JavaScript, die benutzten Android-Klassen sind in `desktop/shim` mit HTML nachgebaut. `desktop/single.py` packt alles in eine einzige HTML-Datei zum Doppelklicken. Vorher einmal `build.sh` ausführen, weil Texte und Symbole von dort kommen.
+
 Releases: Liegt eine neue, fertig signierte `Zwergentakt-<Version>.apk` im Ordner `release`, legt GitHub nach dem Übernehmen des Pull Requests das Release mit dem passenden Abschnitt aus `CHANGELOG.md` selbst an (`.github/workflows/release.yml`). Der Signaturschlüssel liegt nicht auf GitHub.
 Rechentests: `test/V.java`, `S.java`, `Y.java`, `D.java`, `M.java`, `N.java`, `G.java`, `W.java`, `K.java`, `A.java`, `I.java`, `H.java`, `Q.java`, `R.java`, `Family.java`, `Safe.java`, `P.java`, `E.java`, `Visits.java`, `Families.java`, `Circles.java`, `Teams.java` und `L.java` (Sprachen) (org.json nötig), zusammen mit SleepMath, Synth, Stats, YouTube und YouTubeApi übersetzen.
 
@@ -131,6 +133,6 @@ Rechentests: `test/V.java`, `S.java`, `Y.java`, `D.java`, `M.java`, `N.java`, `G
 
 ## Lizenz
 
-GNU General Public License, Version 3 oder neuer (`GPL-3.0-or-later`), siehe [LICENSE](LICENSE). Fremde Bestandteile stehen in [NOTICE.md](NOTICE.md), der Datenschutz in [PRIVACY.md](PRIVACY.md).
+Der Quellcode ist für alle einsehbar („source available“). Du darfst die App kostenlos nutzen und unverändert weitergeben. Änderungen, eigene Apps daraus und der Verkauf sind nicht erlaubt. Maßgeblich ist die [Zwergentakt-Lizenz](LICENSE), sie beruht auf der PolyForm Strict License 1.0.0. Versionen bis 4.0 bleiben unter der GNU GPL 3. Fremde Bestandteile stehen in [NOTICE.md](NOTICE.md), der Datenschutz in [PRIVACY.md](PRIVACY.md).
 
 Die App ist kein Medizinprodukt. Sie diagnostiziert, behandelt, heilt und verhindert keine Krankheiten und ersetzt keine ärztliche Beratung.

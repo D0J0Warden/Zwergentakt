@@ -20,7 +20,7 @@ Wann wird dein Baby wieder müde? Zwergentakt rechnet mit dem Alter und euren ei
 - Für die ganze Familie: Pinnwand, Aufgabenverteilung, Einkaufslisten, Abstimmungen und Rollen im gemeinsamen Profil
 - Kita und Schule: Speiseplan, Elternabende und Fristen, Klassenarbeiten mit Lernplan, Schulferien je Bundesland (Quelle: Kultusministerkonferenz, kmk.org; die App gehört zu keiner Behörde)
 
-Keine Werbung, kein Konto, freie Software (GPL 3). Eure Daten bleiben auf dem Handy, außer ihr teilt sie selbst.
+Keine Werbung, kein Konto, Quellcode für alle einsehbar. Eure Daten bleiben auf dem Handy, außer ihr teilt sie selbst.
 
 Alle Zeiten sind Schätzungen. Die App ist kein Medizinprodukt. Sie diagnostiziert, behandelt, heilt und verhindert keine Krankheiten und ersetzt keine ärztliche Beratung. Bitte fragt bei gesundheitlichen Fragen immer eine Ärztin oder einen Arzt.
 
@@ -40,7 +40,7 @@ When will your baby be tired again? Zwergentakt uses the age and your own entrie
 - For the whole family: board, task sharing, shopping lists, polls and roles in the shared profile
 - Nursery and school: meal plan, parents’ evenings and deadlines, exams with study plan, German school holidays (source: Kultusministerkonferenz, kmk.org; the app does not belong to any authority)
 
-No ads, no account, free software (GPL 3). Your data stays on the phone unless you share it.
+No ads, no account, source code open to view. Your data stays on the phone unless you share it.
 
 All times are estimates. The app is not a medical device and does not diagnose, treat, cure or prevent any medical condition. It does not replace medical advice. Please always ask a doctor about health questions.
 
@@ -60,7 +60,7 @@ Quand ton bébé sera-t-il de nouveau fatigué ? Zwergentakt utilise l’âge et
 - Pour toute la famille : tableau, répartition des tâches, listes de courses, votes et rôles
 - Crèche et école : menus, réunions et échéances, contrôles avec plan de révision, vacances scolaires allemandes (source : Kultusministerkonferenz, kmk.org ; l’appli ne dépend d’aucune autorité)
 
-Sans publicité, sans compte, logiciel libre (GPL 3). Les données restent sur le téléphone, sauf si tu les partages.
+Sans publicité, sans compte, code source consultable par tous. Les données restent sur le téléphone, sauf si tu les partages.
 
 Toutes les heures sont des estimations. L’appli n’est pas un dispositif médical : elle ne diagnostique, ne traite, ne guérit et ne prévient aucune maladie et ne remplace pas un avis médical. Pour toute question de santé, consulte toujours un médecin.
 
@@ -80,7 +80,7 @@ Kurz: Calcula el sueño del bebé, diario y sonidos. Sin anuncios ni cuenta.
 - Para toda la familia: tablón, reparto de tareas, listas de la compra, votaciones y roles
 - Guardería y escuela: menú, reuniones y plazos, exámenes con plan de estudio, vacaciones escolares alemanas (fuente: Kultusministerkonferenz, kmk.org; la app no pertenece a ninguna autoridad)
 
-Sin anuncios, sin cuenta, software libre (GPL 3). Los datos se quedan en el móvil salvo que los compartas.
+Sin anuncios, sin cuenta, código fuente a la vista de todos. Los datos se quedan en el móvil salvo que los compartas.
 
 Todas las horas son estimaciones. La app no es un producto sanitario: no diagnostica, trata, cura ni previene ninguna enfermedad y no sustituye el consejo médico. Para cuestiones de salud, consulta siempre a un médico.
 
@@ -100,7 +100,7 @@ Kiedy dziecko znów będzie zmęczone? Zwergentakt liczy z wieku i własnych wpi
 - Dla całej rodziny: tablica, podział zadań, listy zakupów, głosowania i role
 - Żłobek i szkoła: jadłospis, zebrania i terminy, sprawdziany z planem nauki, niemieckie ferie szkolne (źródło: Kultusministerkonferenz, kmk.org; aplikacja nie należy do żadnego urzędu)
 
-Bez reklam, bez konta, wolne oprogramowanie (GPL 3). Dane zostają na telefonie, chyba że je udostępnisz.
+Bez reklam, bez konta, kod źródłowy do wglądu dla każdego. Dane zostają na telefonie, chyba że je udostępnisz.
 
 Wszystkie godziny są szacunkowe. Aplikacja nie jest wyrobem medycznym: nie diagnozuje, nie leczy ani nie zapobiega chorobom i nie zastępuje porady lekarza. W sprawach zdrowia zawsze pytaj lekarza.
 
@@ -120,7 +120,7 @@ Kdy bude miminko zase unavené? Zwergentakt počítá s věkem a vlastními záz
 - Pro celou rodinu: nástěnka, rozdělení úkolů, nákupní seznamy, hlasování a role
 - Školka a škola: jídelníček, schůzky a termíny, písemky s plánem učení, německé školní prázdniny (zdroj: Kultusministerkonferenz, kmk.org; aplikace nepatří žádnému úřadu)
 
-Bez reklam, bez účtu, svobodný software (GPL 3). Data zůstávají v telefonu, pokud je sami nesdílíte.
+Bez reklam, bez účtu, zdrojový kód k nahlédnutí pro všechny. Data zůstávají v telefonu, pokud je sami nesdílíte.
 
 Všechny časy jsou odhad. Aplikace není zdravotnický prostředek: nemoci nediagnostikuje, neléčí ani jim nepředchází a nenahrazuje radu lékaře. Se zdravotními otázkami se vždy obrať na lékaře.
 
@@ -140,7 +140,7 @@ Quando avrà di nuovo sonno il tuo bimbo? Zwergentakt usa l’età e le tue regi
 - Per tutta la famiglia: bacheca, divisione dei compiti, liste della spesa, votazioni e ruoli
 - Asilo e scuola: menu, riunioni e scadenze, verifiche con piano di studio, vacanze scolastiche tedesche (fonte: Kultusministerkonferenz, kmk.org; l’app non appartiene ad alcuna autorità)
 
-Niente pubblicità, niente account, software libero (GPL 3). I dati restano sul telefono, a meno che non li condivida tu.
+Niente pubblicità, niente account, codice sorgente visibile a tutti. I dati restano sul telefono, a meno che non li condivida tu.
 
 Tutti gli orari sono stime. L’app non è un dispositivo medico: non diagnostica, tratta, cura né previene alcuna malattia e non sostituisce il parere del medico. Per domande sulla salute chiedi sempre a un medico.
 
@@ -160,7 +160,7 @@ Wanneer is je baby weer moe? Zwergentakt rekent met de leeftijd en je eigen noti
 - Voor het hele gezin: prikbord, taakverdeling, boodschappenlijsten, stemmingen en rollen
 - Opvang en school: menu, ouderavonden en deadlines, toetsen met leerplan, Duitse schoolvakanties (bron: Kultusministerkonferenz, kmk.org; de app hoort bij geen enkele overheid)
 
-Geen reclame, geen account, vrije software (GPL 3). Je gegevens blijven op de telefoon, tenzij je ze zelf deelt.
+Geen reclame, geen account, broncode voor iedereen in te zien. Je gegevens blijven op de telefoon, tenzij je ze zelf deelt.
 
 Alle tijden zijn schattingen. De app is geen medisch hulpmiddel: ze diagnosticeert, behandelt, geneest en voorkomt geen ziekten en vervangt geen medisch advies. Vraag bij vragen over gezondheid altijd een arts.
 
@@ -180,7 +180,7 @@ Quando é que o teu bebé volta a ter sono? O Zwergentakt usa a idade e os teus 
 - Para toda a família: quadro, divisão de tarefas, listas de compras, votações e funções
 - Creche e escola: ementa, reuniões e prazos, testes com plano de estudo, férias escolares alemãs (fonte: Kultusministerkonferenz, kmk.org; a app não pertence a nenhuma autoridade)
 
-Sem anúncios, sem conta, software livre (GPL 3). Os dados ficam no telemóvel, a não ser que os partilhes.
+Sem anúncios, sem conta, código-fonte à vista de todos. Os dados ficam no telemóvel, a não ser que os partilhes.
 
 Todas as horas são estimativas. A app não é um dispositivo médico: não diagnostica, trata, cura nem previne qualquer doença e não substitui o conselho médico. Em questões de saúde, consulta sempre um médico.
 
@@ -200,7 +200,7 @@ Bebeğin ne zaman yine yorulacak? Zwergentakt, yaşı ve kendi kayıtlarını ku
 - Bütün aile için: pano, görev dağılımı, alışveriş listeleri, oylamalar ve roller
 - Kreş ve okul: yemek listesi, veli toplantıları ve son tarihler, çalışma planlı sınavlar, Almanya okul tatilleri (kaynak: Kultusministerkonferenz, kmk.org; uygulama hiçbir resmi kuruma bağlı değildir)
 
-Reklam yok, hesap yok, özgür yazılım (GPL 3). Sen paylaşmadıkça veriler telefonda kalır.
+Reklam yok, hesap yok, kaynak kodu herkese açık. Sen paylaşmadıkça veriler telefonda kalır.
 
 Tüm saatler tahmindir. Uygulama tıbbi cihaz değildir: hiçbir hastalığı teşhis etmez, tedavi etmez, iyileştirmez ya da önlemez ve doktor tavsiyesinin yerini tutmaz. Sağlıkla ilgili sorularda her zaman bir doktora danış.
 
@@ -220,7 +220,7 @@ Kurz: Прогноз сну дитини, щоденник і звуки. Без
 - Для всієї сім’ї: дошка, розподіл обов’язків, списки покупок, голосування та ролі
 - Садок і школа: меню, збори й терміни, контрольні з планом навчання, шкільні канікули Німеччини (джерело: Kultusministerkonferenz, kmk.org; застосунок не належить до жодної установи)
 
-Без реклами, без акаунта, вільне програмне забезпечення (GPL 3). Дані лишаються на телефоні, якщо ти ними не ділишся.
+Без реклами, без акаунта, вихідний код відкритий для перегляду. Дані лишаються на телефоні, якщо ти ними не ділишся.
 
 Увесь час є приблизним. Застосунок не є медичним виробом: він не діагностує, не лікує та не запобігає хворобам і не замінює консультації лікаря. З питаннями про здоров’я завжди звертайся до лікаря.
 
@@ -240,7 +240,7 @@ Kurz: Прогноз сна малыша, дневник и звуки. Без �
 - Для всей семьи: доска, распределение дел, списки покупок, голосования и роли
 - Детский сад и школа: меню, собрания и сроки, контрольные с планом учёбы, школьные каникулы Германии (источник: Kultusministerkonferenz, kmk.org; приложение не относится ни к какому ведомству)
 
-Без рекламы, без аккаунта, свободная программа (GPL 3). Данные остаются на телефоне, если ты ими не делишься.
+Без рекламы, без аккаунта, исходный код открыт для просмотра. Данные остаются на телефоне, если ты ими не делишься.
 
 Всё время приблизительное. Приложение не является медицинским изделием: оно не диагностирует, не лечит и не предотвращает болезни и не заменяет консультацию врача. С вопросами о здоровье всегда обращайся к врачу.
 
@@ -260,6 +260,6 @@ Kurz: توقّع نوم طفلك مع يوميات وأصوات. بلا إعلا
 - لكل العائلة: لوحة وتوزيع المهام وقوائم التسوق والتصويت والأدوار
 - الحضانة والمدرسة: قائمة الطعام والاجتماعات والمواعيد النهائية والاختبارات مع خطة دراسة والعطل المدرسية في ألمانيا (المصدر: Kultusministerkonferenz، kmk.org؛ لا يتبع التطبيق أي جهة رسمية)
 
-بلا إعلانات وبلا حساب، برنامج حر (GPL 3). تبقى البيانات على الهاتف ما لم تشاركها بنفسك.
+بلا إعلانات وبلا حساب، الشيفرة المصدرية متاحة للاطلاع. تبقى البيانات على الهاتف ما لم تشاركها بنفسك.
 
 كل الأوقات تقديرية. التطبيق ليس جهازًا طبيًا: فهو لا يشخّص أي مرض ولا يعالجه ولا يشفيه ولا يمنعه، ولا يغني عن استشارة الطبيب. في الأسئلة الصحية استشر الطبيب دائمًا.

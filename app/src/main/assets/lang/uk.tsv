@@ -2790,3 +2790,28 @@ Passt keine der Rollen unten? Lege selbst eine an und bestimme je Bereich, was s
 Angaben zum Kind, Elternabende und Rollen ändern immer nur Eltern.	Дані дитини, батьківські збори та ролі завжди змінюють лише батьки.
 Nicht gezeigte Bereiche sind nur ausgeblendet, ihre Einträge liegen trotzdem auf dem Handy.	Приховані розділи лише не показуються, їхні записи все одно зберігаються на телефоні.
 Handys mit dieser Rolle können danach nur noch ansehen, bis du ihnen eine andere gibst.	Телефони з цією роллю зможуть лише переглядати, доки ти не даси їм іншу.
+Idee senden	Надіслати ідею
+Nächste Idee ab {0}	Наступна ідея з {0}
+Meine Idee	Моя ідея
+Was fehlt dir in der App, was könnte einfacher sein? Dein Mailprogramm öffnet sich, du schreibst deine Idee und schickst sie selbst ab. Der Empfänger sieht dabei deine Mailadresse. Danach geht es in 14 Tagen wieder.	Чого бракує в застосунку, що могло б бути простішим? Відкриється твоя поштова програма, ти напишеш ідею і надішлеш її самостійно. Одержувач побачить твою електронну адресу. Наступну можна буде надіслати через 14 днів.
+Zwergentakt braucht wieder Zugriff auf deine Dateien, für Sicherung und gemeinsames Profil.	Zwergentakt знову потрібен доступ до твоїх файлів, для резервної копії та спільного профілю.
+Zugriff erlauben	Дозволити доступ
+Dieser Browser kann keine Ordner merken. Nimm am Computer Chrome oder Edge.	Цей браузер не може запам’ятовувати папки. На комп’ютері використовуй Chrome або Edge.
+Dieser Browser kann keine gemeinsame Datei nutzen. Nimm am Computer Chrome oder Edge.	Цей браузер не може використовувати спільний файл. На комп’ютері використовуй Chrome або Edge.
+In die Zwischenablage kopiert	Скопійовано в буфер обміну
+„{0}“ liegt jetzt bei deinen Downloads. Öffne die mytonies-App oder die Webseite, wähle deinen Kreativ-Tonie und lade die Datei hoch.	«{0}» тепер у твоїх завантаженнях. Відкрий застосунок або сайт mytonies, вибери креативного Тоні та завантаж файл.
+Eigenes Feld	Власне поле
+Name des Feldes, zum Beispiel Nachbarin	Назва поля, наприклад сусідка
+Angabe	Дані
+Auf der Scheckkarte	На картці для гаманця
+Vorderseite	Лицьовий бік
+Rückseite	Зворотний бік
+Bitte Name und Angabe ausfüllen.	Заповніть назву та дані.
+Hilfsmittel, zum Beispiel Brille	Допоміжні засоби, наприклад окуляри
+Das beruhigt mich	Що мене заспокоює
+Sprachen zu Hause	Мови вдома
+Adresse	Адреса
+Darf mich abholen	Може мене забрати
+Version {0}. Alle Daten bleiben auf diesem Handy, außer du teilst oder exportierst sie selbst. Der Quellcode ist für alle einsehbar, Änderungen sind nicht erlaubt. Welche freien Bausteine darin stecken, steht unter „Lizenzen“. Die App ist kein Medizinprodukt und ersetzt keine ärztliche Beratung.	Версія {0}. Усі дані лишаються на цьому телефоні, якщо ти не ділишся ними й не експортуєш їх. Вихідний код може переглянути кожен, зміни не дозволено. Які вільні компоненти в ньому є, написано в «Ліцензіях». Застосунок не є медичним виробом і не замінює консультації лікаря.
+Quellcode für alle einsehbar	Вихідний код відкритий для перегляду
+Der Quellcode steht auf GitHub. Die App darfst du kostenlos nutzen und unverändert weitergeben.	Вихідний код є на GitHub. Ти можеш безкоштовно користуватися застосунком і передавати його далі без змін.

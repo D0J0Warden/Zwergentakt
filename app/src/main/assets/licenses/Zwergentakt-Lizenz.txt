@@ -1,0 +1,110 @@
+# Zwergentakt-Lizenz
+
+Copyright © 2026 D0J0Warden
+
+Diese Lizenz gilt für Zwergentakt ab Version 4.1. Sie besteht aus der unveränderten „PolyForm Strict License 1.0.0“ (unten) und den folgenden zusätzlichen Erlaubnissen.
+This licence applies to Zwergentakt from version 4.1. It consists of the unmodified “PolyForm Strict License 1.0.0” (below) and the following additional permissions.
+
+## Kurz gesagt
+
+- Der Quellcode ist für alle einsehbar.
+- Du darfst die App kostenlos nutzen und unverändert weitergeben.
+- Du darfst sie nicht verändern, keine eigene App daraus machen und sie nicht verkaufen.
+
+Diese Zusammenfassung dient nur der Übersicht. Es gelten die Texte darunter.
+
+## Zusätzliche Erlaubnisse
+
+Zusätzlich zur PolyForm Strict License 1.0.0 erlaubt der Rechteinhaber jeder Person kostenlos:
+
+1. die veröffentlichte, unveränderte App für jeden Zweck zu nutzen, auch beruflich, zum Beispiel in der Kita, als Tagespflegeperson oder als Hebamme,
+2. den Quellcode zu lesen und ihn unverändert zu übersetzen, um ihn zu prüfen,
+3. die App und den Quellcode vollständig, unverändert und kostenlos weiterzugeben, wenn diese Lizenz und die Hinweise in NOTICE.md dabei sind.
+
+Nicht erlaubt ist es, die App zu verkaufen, sie unter eigenem Namen anzubieten oder sie über ein eigenes Konto in einen App-Store zu stellen. Name, Symbol und Bilder von Zwergentakt dürfen nur zusammen mit der unveränderten App verwendet werden.
+
+Eine kostenlos veröffentlichte Version bleibt für alle kostenlos, die sie haben. Der Rechteinhaber darf spätere Versionen, Zusatzfunktionen oder Unterstützung gegen Bezahlung und unter anderen Bedingungen anbieten. Solche kostenpflichtigen Teile sind dann ausdrücklich gekennzeichnet und von den zusätzlichen Erlaubnissen ausgenommen.
+
+## Additional permissions
+
+In addition to the PolyForm Strict License 1.0.0, the licensor allows everyone, free of charge:
+
+1. to use the published, unmodified app for any purpose, including professionally, for example in daycare or as a midwife,
+2. to read the source code and to compile it unmodified in order to review it,
+3. to pass on the app and the source code completely, unmodified and free of charge, provided this licence and the notices in NOTICE.md are included.
+
+You may not sell the app, offer it under your own name or publish it in an app store through your own account. The name, icon and images of Zwergentakt may only be used together with the unmodified app.
+
+A version published free of charge remains free for everyone who has it. The licensor may offer later versions, extra features or support for a fee and under different terms. Such paid parts will be clearly marked and are excluded from the additional permissions.
+
+If the German and the English text of these additional permissions differ, the German text applies.
+
+## Fremde Bestandteile und ältere Versionen
+
+Bestandteile anderer Urheber stehen in NOTICE.md und behalten ihre eigenen Lizenzen. Diese Lizenz schränkt sie nicht ein.
+Alle Versionen bis einschließlich 4.0 wurden unter der GNU General Public License, Version 3 oder neuer, veröffentlicht. Für diese Versionen gilt sie weiter.
+
+Components by other authors are listed in NOTICE.md and keep their own licences; this licence does not restrict them.
+All versions up to and including 4.0 were published under the GNU General Public License, version 3 or later, which continues to apply to those versions.
+
+---
+
+# PolyForm Strict License 1.0.0
+
+<https://polyformproject.org/licenses/strict/1.0.0>
+
+## Acceptance
+
+In order to get any license under these terms, you must agree to them as both strict obligations and conditions to all your licenses.
+
+## Copyright License
+
+The licensor grants you a copyright license for the software to do everything you might do with the software that would otherwise infringe the licensor's copyright in it for any permitted purpose, other than distributing the software or making changes or new works based on the software.
+
+## Patent License
+
+The licensor grants you a patent license for the software that covers patent claims the licensor can license, or becomes able to license, that you would infringe by using the software.
+
+## Noncommercial Purposes
+
+Any noncommercial purpose is a permitted purpose.
+
+## Personal Uses
+
+Personal use for research, experiment, and testing for the benefit of public knowledge, personal study, private entertainment, hobby projects, amateur pursuits, or religious observance, without any anticipated commercial application, is use for a permitted purpose.
+
+## Noncommercial Organizations
+
+Use by any charitable organization, educational institution, public research organization, public safety or health organization, environmental protection organization, or government institution is use for a permitted purpose regardless of the source of funding or obligations resulting from the funding.
+
+## Fair Use
+
+You may have "fair use" rights for the software under the law. These terms do not limit them.
+
+## No Other Rights
+
+These terms do not allow you to sublicense or transfer any of your licenses to anyone else, or prevent the licensor from granting licenses to anyone else.  These terms do not imply any other licenses.
+
+## Patent Defense
+
+If you make any written claim that the software infringes or contributes to infringement of any patent, your patent license for the software granted under these terms ends immediately. If your company makes such a claim, your patent license ends immediately for work on behalf of your company.
+
+## Violations
+
+The first time you are notified in writing that you have violated any of these terms, or done anything with the software not covered by your licenses, your licenses can nonetheless continue if you come into full compliance with these terms, and take practical steps to correct past violations, within 32 days of receiving notice.  Otherwise, all your licenses end immediately.
+
+## No Liability
+
+***As far as the law allows, the software comes as is, without any warranty or condition, and the licensor will not be liable to you for any damages arising out of these terms or the use or nature of the software, under any kind of legal claim.***
+
+## Definitions
+
+The **licensor** is the individual or entity offering these terms, and the **software** is the software the licensor makes available under these terms.
+
+**You** refers to the individual or entity agreeing to these terms.
+
+**Your company** is any legal entity, sole proprietorship, or other kind of organization that you work for, plus all organizations that have control over, are under the control of, or are under common control with that organization.  **Control** means ownership of substantially all the assets of an entity, or the power to direct its management and policies by vote, contract, or otherwise.  Control can be direct or indirect.
+
+**Your licenses** are all the licenses granted to you for the software under these terms.
+
+**Use** means anything you do with the software requiring one of your licenses.

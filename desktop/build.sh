@@ -1,0 +1,25 @@
+#!/bin/bash
+# Baut die Browser-App aus denselben Quellen wie die Android-App.
+# Braucht: JDK 17+, TeaVM 0.14.1 (Ordner $TV), android.jar ($ANDROID_JAR), Ordner build/voll/gen und build/assets des Android-Baus.
+set -e
+cd "$(dirname "$0")"
+TV=${TV:-/tmp/tv} SZ=${SZ:-/root/sz} ANDROID_JAR=${ANDROID_JAR:-/tmp/tv/android-stubs.jar} B=${B:-/tmp/desk}
+[ -f "$ANDROID_JAR" ] || { mkdir -p /tmp/tv/stub; (cd /tmp/tv/stub && unzip -qo "$(ls /opt/sdk/platforms/*/android.jar | tail -1)" 'android/*' && jar cf ../android-stubs.jar android); }
+rm -rf $B/src $B/shim $B/app; mkdir -p $B/src $B/shim $B/app $B/web
+cp -r $SZ/app/src/main/java/. $B/src/
+cp $SZ/build/voll/gen/app/zwergentakt/*.java $B/src/app/zwergentakt/
+python3 adapt.py $B/src $SZ/app/src/main/AndroidManifest.xml $SZ/build.sh
+cp -r app/. $B/src/
+L="$TV/json-20240303.jar:$SZ/libs/core-3.6.0.jar:$(ls $TV/lib/teavm-{jso,jso-apis,interop,classlib,platform,core}-0*.jar | tr '\n' ':')"
+javac --release 17 -nowarn -Xmaxerrs 400 -encoding UTF-8 -cp "$L:$ANDROID_JAR" -d $B/app $(find shim $B/src -name '*.java') 2>&1 | grep -v "Picked up\|^Note" || true
+mkdir -p $B/lib && rm -f $B/lib/*
+cp $TV/lib/*.jar $TV/json-20240303.jar $SZ/libs/core-3.6.0.jar $ANDROID_JAR $B/lib/
+cp web/* $B/web/ && mkdir -p $B/web/ocr && cp ${OCR:-web-ocr}/* $B/web/ocr/
+mkdir -p $B/web/assets && cp -r $SZ/app/src/main/assets/. $B/web/assets/
+[ -d $SZ/build/assets ] && cp -r $SZ/build/assets/. $B/web/assets/
+cp licenses/* $B/web/assets/licenses/
+python3 icons.py $SZ/app/src/main/res $B/web
+# Eigene Klassen stehen vorn: eine Klasse aus ZXing ist hier ersetzt.
+java -Xmx3g -cp "$TV/lib/*" Build.java $B/web ${SMALL:-false} $B/app $(ls $B/lib/*.jar) 2>&1 | grep -v "Picked up"
+
+[ "${SMALL:-false}" = true ] && ${ESBUILD:-/tmp/esb/node_modules/.bin/esbuild} $B/web/app.js --minify-whitespace --minify-identifiers --target=chrome100,firefox100,safari15 --allow-overwrite --outfile=$B/web/app.js --log-level=warning || true

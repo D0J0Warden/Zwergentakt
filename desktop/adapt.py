@@ -1,0 +1,164 @@
+"""Ersetzt in den kopierten Quellen, was es im Browser nicht gibt."""
+import pathlib, re, sys
+
+RULES = [
+    (r'\bjavax\.crypto\.(spec\.)?', 'web.crypto.'),
+    (r'\bjava\.security\.(MessageDigest|GeneralSecurityException|NoSuchAlgorithmException)\b', r'web.crypto.\1'),
+    (r'\bjava\.text\.(Collator|Normalizer)\b', r'web.\1'),
+    (r'\bjava\.util\.Scanner\b', 'web.Scanner'),
+    (r'Runtime\.getRuntime\(\)\.exit\(0\)', 'web.Js.reload()'),
+]
+ONLY = {'T.java': [(r's == null \|\| words\.isEmpty\(\) \? s :', 's == null || words.isEmpty() ? web.Computer.text(s) :'), (r'Locale\.forLanguageTag\(lang\.equals\("ar"\) \? "ar-u-nu-latn" : lang\)', 'new Locale(lang)')], 'MainActivity.java': [
+    (r'if \(Build\.VERSION\.SDK_INT >= 33\s*&& checkSelf', 'if (checkSelf'),
+    (r'if \(Build\.VERSION\.SDK_INT < 29\) \{', 'if (false) {'),
+    (r'tabs = Ui\.row\(this\);', 'tabs = Ui.row(this);\n        web.Js.mark(tabs.el, "tabs", true);'),
+    (r'T\.t\("„\{0\}“ liegt jetzt im Ordner[^"]*"', 'T.t("„{0}“ liegt jetzt bei deinen Downloads. Öffne die mytonies-App oder die Webseite, wähle deinen Kreativ-Tonie und lade die Datei hoch."'),
+], 'MorePage.java': [
+    (r'\{"pygrowup", "BSD-3-Clause-pygrowup\.txt"\}\}', '{"pygrowup", "BSD-3-Clause-pygrowup.txt"}, {"TeaVM, tesseract.js, JSON-java", "Computer-Bausteine.txt"}}'),
+    # Gibt es nur auf dem Handy.
+    (r'\n +entry\("(Kachel in den Schnelleinstellungen|Smartwatch|Widget auf den Startbildschirm|App-Symbol auf den Startbildschirm|NFC-Sticker[^"]*)".*', ''),
+], 'FamiliesPage.java': [
+    # Eine gemeinsame Datei geht nur in Browsern, die sich Dateien merken.
+    (r'void invited\(\) \{', 'void invited() {\n        if (!web.Js.keeps()) {\n            a.toast(T.t("Dieser Browser kann keine gemeinsame Datei nutzen. Nimm am Computer Chrome oder Edge."));\n            return;\n        }'),
+    (r'a\.more\.rename\(me\);\n(\s+chosen = ids;)', 'a.more.rename(me);\n                    if (!web.Js.keeps()) {\n                        a.toast(T.t("Dieser Browser kann keine gemeinsame Datei nutzen. Nimm am Computer Chrome oder Edge."));\n                        return;\n                    }\n\\1'),
+], 'PassPage.java': [
+    (r'java\.nio\.file\.Files\.copy\(f\.toPath\(\), copy\.toPath\(\), java\.nio\.file\.StandardCopyOption\.REPLACE_EXISTING\);', 'web.Js.save(copy.getPath(), web.Js.load(f.getPath()));'),
+], 'PlayerActivity.java': [
+    (r'web\.addJavascriptInterface\(new Bridge\(\), "app"\);', 'Bridge b = new Bridge();\n        web.events(b::ready, b::state, b::error);'),
+    (r'(?s)web\.getSettings\(\)\.\w+\([^;]*;\n\s*', ''),
+    (r'(?s)web\.setWebViewClient\(.*?\n        \}\);', ''),
+]}
+for p in pathlib.Path(sys.argv[1]).rglob('*.java'):
+    s = old = p.read_text()
+    for a, b in RULES + ONLY.get(p.name, []):
+        s = re.sub(a, b, s)
+    if s != old:
+        p.write_text(s)
+
+ROOT = pathlib.Path(sys.argv[1]) / 'app/zwergentakt'
+
+
+def body(name, head, new):
+    """Tauscht den Inhalt einer Methode. head steht genau einmal in der Datei."""
+    p = ROOT / name
+    s = p.read_text()
+    assert s.count(head) == 1, (name, head)
+    i = s.index('{', s.index(head) + len(head) - 1)
+    k, depth = i, 0
+    while True:
+        depth += {'{': 1, '}': -1}.get(s[k], 0)
+        k += 1
+        if not depth:
+            break
+    p.write_text(s[:i] + '{' + new + '}' + s[k:])
+
+
+body('SleepWidget.java', 'private static void update(Context c, Store s) {', '')
+body('SleepTile.java', 'static void refresh(Context c) {', '')
+body('SleepNote.java', 'static void update(Context c, Store s) {', '')
+body('ShortcutActivity.java', 'static void offer(Context c, Store s) {', '')
+body('Labels.java', 'static void print(Context c) {', '''
+        java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream();
+        try {
+            write(out);
+        } catch (IOException e) {
+            throw new IllegalStateException(e);
+        }
+        web.Js.download("Zwergentakt Etiketten.pdf", "application/pdf", out.toByteArray());
+    ''')
+body('MainActivity.java', 'private void watchBack() {', '')
+body('TipStrip.java', 'private final class Strip extends HorizontalScrollView {', '''
+        Strip(Context c) {
+            super(c);
+            web.Js.mark(el, "snap", true);
+            web.Js.mark(el, "single", count < 2);
+            post(() -> scrollTo(now * step(), 0));
+            web.Js.on(el, "scroll", e -> {
+                int to = step() == 0 ? now : Math.max(0, Math.min(count - 1, Math.round(Math.abs(getScrollX()) / (float) step())));
+                if (to == now) return;
+                now = to;
+                mark();
+                moved.set(to);
+            });
+        }
+
+        private int step() {
+            return ((LinearLayout) getChildAt(0)).getChildAt(0).getWidth() + 8;
+        }
+    ''')
+body('AudioExport.java', 'static String save(Context c, int sound, int minutes, Progress progress) throws IOException {', '''
+        String name = Synth.NAMES[sound].replace(":", "") + " " + minutes + " Min.wav";
+        Synth synth = new Synth(sound);
+        int rate = Synth.RATE, total = minutes * 60;
+        java.nio.ByteBuffer head = java.nio.ByteBuffer.allocate(44).order(java.nio.ByteOrder.LITTLE_ENDIAN);
+        head.put("RIFF".getBytes()).putInt(36 + total * rate * 2).put("WAVEfmt ".getBytes()).putInt(16).putShort((short) 1).putShort((short) 1)
+                .putInt(rate).putInt(rate * 2).putShort((short) 2).putShort((short) 16).put("data".getBytes()).putInt(total * rate * 2);
+        web.Js.append(name, head.array());
+        long n = 0, all = (long) total * rate, fade = 5L * rate;
+        byte[] b = new byte[2 * rate];
+        for (int s = 0; s < total; s++) {
+            for (int i = 0; i < rate; i++, n++) {
+                double gain = 0.8 * Math.min(1, Math.min(n, all - n) / (double) fade);
+                short v = (short) (Math.max(-1, Math.min(1, synth.next() * gain)) * 32767);
+                b[2 * i] = (byte) v;
+                b[2 * i + 1] = (byte) (v >> 8);
+            }
+            web.Js.append(name, b);
+            if (s % 5 > 0) continue;
+            if (!progress.at((int) (100L * s / total))) {
+                web.Js.finish(name, "");
+                return null;
+            }
+            try {
+                Thread.sleep(1);
+            } catch (InterruptedException e) {
+                throw new IOException(e);
+            }
+        }
+        web.Js.finish(name, "audio/wav");
+        return name;
+    ''')
+body('AudioExport.java', 'private static boolean encode(ParcelFileDescriptor file, Synth synth, long total, Progress progress) throws IOException {', 'return false;')
+# Namen der Symbole, Seiten und Empfänger, denn im Browser gibt es weder Ressourcen noch Reflexion.
+r = (ROOT / 'R.java').read_text()
+block = re.search(r'class drawable \{(.*?)\n  \}', r, re.S).group(1)
+names = re.findall(r'int (\w+)=(0x\w+)', block) + [('ic_launcher', x) for x in re.findall(r'int ic_launcher=(0x\w+)', r)]
+man = pathlib.Path(sys.argv[2]).read_text()
+pages = re.findall(r'<activity\b[^>]*?android:name="\.(\w+)"', man)
+takers = [x for x in re.findall(r'<receiver\b[^>]*?android:name="\.(\w+)"', man) if x != 'SleepWidget']
+pages = [x for x in pages if x not in ('NfcActivity', 'ShortcutActivity')]
+ver = re.search(r'CODE=(\d+) NAME=(\S+)', pathlib.Path(sys.argv[3]).read_text())
+(ROOT / 'Names.java').write_text('''package app.zwergentakt;
+
+/** Beim Bauen erzeugt. */
+public final class Names {
+    public static final int CODE = %s;
+    public static final String VERSION = "%s";
+
+    private Names() {}
+
+    public static String drawable(int id) {
+        switch (id) {
+%s
+            default: throw new IllegalArgumentException();
+        }
+    }
+
+    public static Class<?> boot() {
+        return ReminderReceiver.class;
+    }
+
+    public static boolean single(Class<?> c) {
+        return c == MainActivity.class;
+    }
+
+    public static android.content.BroadcastReceiver receiver(Class<?> c) {
+        return %s : null;
+    }
+
+    public static android.app.Activity page(Class<?> c) {
+        return %s : null;
+    }
+}
+''' % (ver[1], ver[2], '\n'.join('            case %s: return "%s";' % (b, a) for a, b in names),
+       ' : '.join('c == %s.class ? new %s()' % (x, x) for x in takers), ' : '.join('c == %s.class ? new %s()' % (x, x) for x in pages)))

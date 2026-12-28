@@ -1099,7 +1099,6 @@ Verbrauch eintragen	Anotar consumo
 Verbraucht in {0}	Consumido, en {0}
 Verfügbar: {0} {1}{2}	Disponible: {0} {1}{2}
 Verglichen werden die letzten {0} Tage ohne Krankheit. Das ist ein Zusammenhang und kein Beweis, probiert es einfach aus.	Se comparan los últimos {0} días sin enfermedad. Es una relación, no una prueba; probadlo sin más.
-Version {0}. Alle Daten bleiben auf diesem Handy, außer du teilst oder exportierst sie selbst. Die App ist freie Software unter der GNU GPL ab Version 3. Welche freien Bausteine darin stecken, steht unter „Lizenzen“. Die App ist kein Medizinprodukt und ersetzt keine ärztliche Beratung.	Versión {0}. Todos los datos se quedan en este móvil salvo que los compartas o exportes tú. La app es software libre bajo la GNU GPL versión 3 o posterior. Los componentes libres que contiene figuran en «Licencias». La app no es un producto sanitario y no sustituye el consejo médico. La traducción es automática; avísanos de los errores.
 Versuch eintragen	Anotar un intento
 Vertragen	Le sentó bien
 Verwerfen	Descartar
@@ -1691,8 +1690,6 @@ Keine Werbung und kein Abo	Sin publicidad ni suscripción
 Alle Funktionen sind von Anfang an dabei.	Todas las funciones están incluidas desde el principio.
 Deine Daten gehören dir	Tus datos son tuyos
 Du bezahlst auch nicht mit Daten. Alles bleibt auf deinem Handy, außer du teilst es selbst.	Tampoco pagas con tus datos. Todo se queda en tu móvil, salvo que lo compartas tú.
-Freie Software	Software libre
-Die App steht unter der GNU GPL. Jeder darf sie nutzen, weitergeben und verbessern.	La aplicación tiene licencia GNU GPL. Cualquiera puede usarla, compartirla y mejorarla.
 Fehlt dir etwas?	¿Echas algo en falta?
 Zwergentakt wächst mit den Ideen aus dem Familienalltag. Schreib mir gern, was dir helfen würde.	Zwergentakt crece con ideas del día a día en familia. Escríbeme si algo te ayudaría.
 Als Datei speichern	Guardar como archivo
@@ -2790,3 +2787,28 @@ Passt keine der Rollen unten? Lege selbst eine an und bestimme je Bereich, was s
 Angaben zum Kind, Elternabende und Rollen ändern immer nur Eltern.	Los datos del niño, las reuniones de padres y los roles solo los cambian los padres.
 Nicht gezeigte Bereiche sind nur ausgeblendet, ihre Einträge liegen trotzdem auf dem Handy.	Las áreas ocultas solo dejan de mostrarse, sus entradas siguen guardadas en el móvil.
 Handys mit dieser Rolle können danach nur noch ansehen, bis du ihnen eine andere gibst.	Los móviles con este rol solo podrán ver hasta que les des otro.
+Idee senden	Enviar una idea
+Nächste Idee ab {0}	Próxima idea a partir del {0}
+Meine Idee	Mi idea
+Was fehlt dir in der App, was könnte einfacher sein? Dein Mailprogramm öffnet sich, du schreibst deine Idee und schickst sie selbst ab. Der Empfänger sieht dabei deine Mailadresse. Danach geht es in 14 Tagen wieder.	¿Qué te falta en la app, qué podría ser más fácil? Se abre tu programa de correo, escribes tu idea y la envías tú. El destinatario verá tu dirección de correo. Después podrás enviar otra en 14 días.
+Zwergentakt braucht wieder Zugriff auf deine Dateien, für Sicherung und gemeinsames Profil.	Zwergentakt necesita de nuevo acceso a tus archivos, para la copia de seguridad y el perfil compartido.
+Zugriff erlauben	Permitir acceso
+Dieser Browser kann keine Ordner merken. Nimm am Computer Chrome oder Edge.	Este navegador no puede recordar carpetas. En el ordenador, usa Chrome o Edge.
+Dieser Browser kann keine gemeinsame Datei nutzen. Nimm am Computer Chrome oder Edge.	Este navegador no puede usar un archivo compartido. En el ordenador, usa Chrome o Edge.
+In die Zwischenablage kopiert	Copiado al portapapeles
+„{0}“ liegt jetzt bei deinen Downloads. Öffne die mytonies-App oder die Webseite, wähle deinen Kreativ-Tonie und lade die Datei hoch.	«{0}» está ahora en tus descargas. Abre la app o la web de mytonies, elige tu Tonie creativo y sube el archivo.
+Eigenes Feld	Campo propio
+Name des Feldes, zum Beispiel Nachbarin	Nombre del campo, por ejemplo vecina
+Angabe	Dato
+Auf der Scheckkarte	En la tarjeta de bolsillo
+Vorderseite	Anverso
+Rückseite	Reverso
+Bitte Name und Angabe ausfüllen.	Rellena el nombre y el dato.
+Hilfsmittel, zum Beispiel Brille	Ayudas, por ejemplo gafas
+Das beruhigt mich	Lo que me calma
+Sprachen zu Hause	Idiomas en casa
+Adresse	Dirección
+Darf mich abholen	Puede venir a recogerme
+Version {0}. Alle Daten bleiben auf diesem Handy, außer du teilst oder exportierst sie selbst. Der Quellcode ist für alle einsehbar, Änderungen sind nicht erlaubt. Welche freien Bausteine darin stecken, steht unter „Lizenzen“. Die App ist kein Medizinprodukt und ersetzt keine ärztliche Beratung.	Versión {0}. Todos los datos se quedan en este móvil salvo que los compartas o exportes tú. Cualquiera puede ver el código fuente, no se permiten cambios. Los componentes libres que contiene figuran en «Licencias». La app no es un producto sanitario y no sustituye el consejo médico. La traducción es automática; avísanos de los errores.
+Quellcode für alle einsehbar	Código fuente a la vista de todos
+Der Quellcode steht auf GitHub. Die App darfst du kostenlos nutzen und unverändert weitergeben.	El código fuente está en GitHub. Puedes usar la app gratis y pasarla a otros sin modificarla.
