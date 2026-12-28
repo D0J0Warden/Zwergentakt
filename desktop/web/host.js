@@ -117,6 +117,7 @@ var host = (function() {
   };
   h.fileName = function(uri) { return decodeURIComponent(uri.split('/').pop()); };
   h.ready = function(uri) { return ready.get(uri) || null; };
+  h.fresh = function(uri) { if (handles.has(uri)) ready.delete(uri); };
 
   async function open(uri, write) {
     var x = handles.get(uri), name;

@@ -241,6 +241,17 @@ final class Sync {
         return lastRevision == -1;
     }
 
+    private static String codes(List<Thing> things) {
+        StringBuilder b = new StringBuilder();
+        for (Thing t : things) if (t.kind.equals(Thing.PERSON) && !Person.code(t).isEmpty()) b.append(Person.code(t)).append('\n');
+        return b.toString();
+    }
+
+    /** Ob die Datei, so wie dieses Handy sie zuletzt gelesen oder geschrieben hat, diesen Code schon annimmt. */
+    static boolean holds(Context c, int home, String code) {
+        return ("\n" + prefs(c, home).getString("codes", "")).contains("\n" + code + "\n");
+    }
+
     /** Was gerade irgendeine Familie aufhält, sonst leer. */
     static String problem(Context c) {
         for (int f : active(c)) if (!prefs(c, f).getString("problem", "").isEmpty()) return prefs(c, f).getString("problem", "");
@@ -253,6 +264,16 @@ final class Sync {
 
     static boolean running() {
         return running;
+    }
+
+    /** Holt eine Datei, die noch zu keiner Familie gehört, möglichst frisch. Nicht auf dem Hauptthread. */
+    static String fresh(Context c, Uri file) throws IOException {
+        try {
+            c.getContentResolver().refresh(file, null, null);
+        } catch (RuntimeException e) {
+            // Dann gilt der Rhythmus der Speicher-App.
+        }
+        return read(c, file);
     }
 
     /** Bittet die Speicher-App, sich die Dateien jetzt neu zu holen. Nicht jede kann das, dann gilt ihr eigener Rhythmus. */
@@ -830,22 +851,28 @@ final class Sync {
             note(x -> x.putString("phones", phones.save()).remove("locked"));
             if (got) note(x -> x.putLong("got", now));
             Runnable end = leave;
+            String codes = codes(family.things);
             if (same) {
+                note(x -> x.putString("codes", codes));
                 if (end != null) end.run();
                 done("", news);
                 return;
             }
             List<Vault.Lock> locks = Person.locks(family.things);
             new Thread(() -> {
+                boolean[] written = {false};
                 String problem = "", safe = Vault.seal(Store.APP + Store.FAMILY, out, locks, 2);
                 try (OutputStream o = c.getContentResolver().openOutputStream(file, "wt")) {
                     o.write(safe.getBytes("UTF-8"));
+                    o.close();
+                    written[0] = true;
                 } catch (IOException | RuntimeException e) {
                     // Wer nur ansehen darf, muss nicht schreiben können.
                     if (Role.rank(prefs(c, home).getInt("role", Role.PARENT)) < Role.rank(Role.OWN)) problem = T.t("In die gemeinsame Datei lässt sich nicht schreiben. Braucht dein Konto das Recht zum Bearbeiten?");
                 }
                 String result = problem;
                 MAIN.post(() -> {
+                    if (written[0]) note(x -> x.putString("codes", codes));
                     if (end != null && result.isEmpty()) end.run();
                     done(result, news || end != null);
                 });

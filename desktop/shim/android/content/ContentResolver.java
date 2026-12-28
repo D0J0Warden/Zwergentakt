@@ -94,8 +94,10 @@ public class ContentResolver {
         };
     }
 
+    /** Beim Auswählen gelesener Inhalt gilt nicht mehr, der nächste Zugriff liest die Datei neu. */
     public boolean refresh(Uri u, android.os.Bundle args, Object cancel) {
-        return false;
+        if (own(u) == null) Js.fresh(u.toString());
+        return true;
     }
 
     public Uri insert(Uri u, ContentValues v) {

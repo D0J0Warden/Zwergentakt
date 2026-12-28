@@ -3221,3 +3221,11 @@ Zwergentakt {0} ist da	وصل Zwergentakt {0}
 Soll Zwergentakt einmal am Tag nach einer neuen Version sehen? {0} Ändern kannst du das jederzeit unter „Einstellungen“, „Handy und Geräte“.	هل يبحث Zwergentakt مرة يوميًا عن إصدار جديد؟ {0} يمكنك تغيير ذلك في أي وقت ضمن «الإعدادات»، «الهاتف والأجهزة».
 Tippe, um zu wählen, ob Zwergentakt neue Versionen selbst von GitHub holt.	اضغط لتختار هل يجلب Zwergentakt الإصدارات الجديدة من GitHub بنفسه.
 Updates automatisch laden?	تنزيل التحديثات تلقائيًا؟
+1. Öffne die Datei, die für dich freigegeben wurde. In Google Drive liegt sie unter „Für mich freigegeben“, deine eigene unter „Meine Ablage“.\n2. Scanne den Einladungscode vom anderen Handy oder tippe ihn ein.\n\nDeine bisherigen Einträge bleiben erhalten.	1. افتح الملف الذي تمت مشاركته معك. يوجد في Google Drive ضمن «تمت مشاركته معي»، وملفك الخاص ضمن «ملفاتي».\n2. امسح رمز الدعوة من الهاتف الآخر أو اكتبه.\n\nتبقى إدخالاتك الحالية محفوظة.
+Anderer Code	رمز آخر
+Den Einladungscode zeigt das andere Handy unter „Mehr“, „Familie“: dort auf deinen Namen tippen, dann auf „Einladung zeigen“. Nach einer Neuinstallation heißt es „Auf ein neues Handy einladen“.	يعرض الهاتف الآخر رمز الدعوة ضمن «المزيد» ثم «العائلة»: اضغط هناك على اسمك ثم على «عرض الدعوة». بعد إعادة التثبيت يكون الاسم «الدعوة إلى هاتف جديد».
+Der Code wird in die gemeinsame Datei geschrieben …	تتم كتابة الرمز في الملف المشترك …
+Dieser Code steht noch nicht in der Datei auf diesem Handy. Lass auf dem anderen Handy das Fenster mit dem Code offen. Zwergentakt holt die Datei alle 10 Sekunden neu und macht von selbst weiter.\n\nDauert es länger, öffne Google Drive und zieh die Liste nach unten. Prüfe auch, ob es die richtige Datei und der neueste Code ist.	هذا الرمز غير موجود بعد في الملف على هذا الهاتف. اترك النافذة التي تعرض الرمز مفتوحة على الهاتف الآخر. يجلب Zwergentakt الملف من جديد كل 10 ثوانٍ ويتابع تلقائيًا.\n\nإذا طال الأمر، افتح Google Drive واسحب القائمة إلى الأسفل. تأكد أيضًا من أنه الملف الصحيح وأحدث رمز.
+Warte auf die Einladung …	في انتظار الدعوة …
+{0} ist jetzt dabei.	انضم {0} الآن.
+✓ Der Code steht in der gemeinsamen Datei. Bis er auf dem anderen Handy ankommt, kann es etwas dauern. Lass dieses Fenster so lange offen.	✓ الرمز موجود في الملف المشترك. قد يستغرق وصوله إلى الهاتف الآخر بعض الوقت. اترك هذه النافذة مفتوحة حتى ذلك الحين.
