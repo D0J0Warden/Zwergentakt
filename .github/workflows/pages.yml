@@ -22,7 +22,8 @@ concurrency: pages
 
 jobs:
   bauen:
-    runs-on: ubuntu-latest
+    # Playwright 1.58 kennt neuere Ubuntu-Versionen nicht.
+    runs-on: ubuntu-24.04
     outputs:
       an: ${{ steps.pages.outputs.an }}
     steps:
