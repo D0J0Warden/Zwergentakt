@@ -26,7 +26,7 @@ final class FeedbackForm {
         words.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES | InputType.TYPE_TEXT_FLAG_MULTI_LINE);
         words.setMinLines(2);
         box.addView(words, Ui.full(a, 8));
-        String numbers = T.t("App {0}, Android {1}, {2} {3}\n{4}", a.version(), Build.VERSION.RELEASE, Build.MANUFACTURER, Build.MODEL, Usage.text(a.store.sleeps, a.store.events, a.store.stock.size(), a.store.hasBirthDay ? a.store.settings : null, Sync.active(a), System.currentTimeMillis(), a.zone));
+        String numbers = T.t("App {0}, Android {1}, {2} {3}\n{4}", a.version(), Build.VERSION.RELEASE, Build.MANUFACTURER, Build.MODEL, Usage.text(a.store.sleeps, a.store.events, a.store.stock.size(), a.store.hasBirthDay ? a.store.settings : null, Sync.any(a), System.currentTimeMillis(), a.zone));
         box.addView(Ui.text(a, T.t("Diese Statistik kommt in die Mail"), 16, Ui.TEXT), Ui.full(a, 14));
         box.addView(Ui.text(a, numbers, 14, Ui.DIM), Ui.full(a, 4));
         box.addView(Ui.text(a, T.t("Nicht enthalten sind Namen, Geburtstag, Notizen, Krankheiten, Medikamente und Fotos."), 14, Ui.DIM), Ui.full(a, 10));

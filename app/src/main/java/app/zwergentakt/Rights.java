@@ -66,6 +66,16 @@ final class Rights {
     /** Statt der üblichen Seiten nur Kacheln mit dem, was die Rolle sehen darf. */
     boolean plain;
 
+    /** Womit das Anpassen einer festen Rolle beginnt: mit dem, was sie auch ohne Anpassung darf. */
+    static Rights standard(int role) {
+        Rights r = new Rights();
+        int[] l = role == Role.CARER ? new int[] {EDIT, SEE, EDIT, EDIT, EDIT, EDIT, EDIT, SEE}
+                : role == Role.CHILD ? new int[] {HIDE, HIDE, EDIT, TICK, EDIT, SEE, EDIT, SEE} : new int[] {SEE, SEE, SEE, SEE, SEE, SEE, SEE, SEE};
+        System.arraycopy(l, 0, r.levels, 0, l.length);
+        r.plain = role == Role.CHILD;
+        return r;
+    }
+
     /** Aus dem Text der Datei. Fehlt ein Bereich, bleibt er zum Ansehen. */
     static Rights read(String text) {
         Rights r = new Rights();
@@ -87,10 +97,15 @@ final class Rights {
         return b.toString();
     }
 
+    /** Der Bereich einer Art von Einträgen. */
+    static int area(String kind) {
+        return KINDS.getOrDefault(kind, SLEEP);
+    }
+
     int level(String kind) {
         // Diese Angaben verwalten nur Eltern.
-        if (kind.equals(Thing.ROLE) || kind.equals(Thing.RIGHTS) || kind.equals(Thing.EVENING) || kind.equals(Thing.DUE)) return Math.min(SEE, levels[SCHOOL]);
-        return levels[KINDS.getOrDefault(kind, SLEEP)];
+        if (kind.equals(Thing.ROLE) || kind.equals(Thing.RIGHTS) || kind.equals(Thing.HOME) || kind.equals(Thing.PERSON) || kind.equals(Thing.KEY) || kind.equals(Thing.EVENING) || kind.equals(Thing.DUE)) return Math.min(SEE, levels[SCHOOL]);
+        return levels[area(kind)];
     }
 
     /** Ob ein Menüpunkt zu sehen ist. */
@@ -102,6 +117,15 @@ final class Rights {
     boolean opens(int tab) {
         Integer area = TABS.get(tab);
         return area == null || levels[area] > HIDE;
+    }
+
+    /** Diese Seiten und Menüpunkte gehören zu einer Familie, alle anderen zu einem Kind. */
+    static boolean team(int tab) {
+        return tab == 55 || tab == 56 || tab == 57 || tab == 62;
+    }
+
+    static boolean team(String name) {
+        return name.equals("Familienpinnwand") || name.equals("Aufgabenverteilung") || name.equals("Abstimmungen") || name.equals("Einkaufslisten");
     }
 
     /** Abhaken gibt es nur bei Aufgaben. */

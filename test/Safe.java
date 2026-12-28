@@ -111,7 +111,7 @@ public class Safe {
         j.put("data", (d.charAt(0) == 'A' ? "B" : "A") + d.substring(1));
         ok(tries(j.toString(), "").startsWith("kaputt"), "Beschädigter Inhalt");
         ok(tries(a.substring(0, a.length() / 2), "x").startsWith("kaputt"), "Halbe Datei");
-        ok(tries(new org.json.JSONObject(o).put("vault", 2).toString(), "").equals("kaputt Neuere Version"), "Spätere Form");
+        ok(tries(new org.json.JSONObject(o).put("vault", 3).toString(), "").equals("kaputt Neuere Version"), "Spätere Form");
         java.time.LocalDate day = java.time.LocalDate.of(2026, 12, 26);
         List<String> files = new ArrayList<>();
         for (int i = 40; i >= 0; i--) files.add(BackupAge.entry("content://x/" + i, day.minusDays(i)));

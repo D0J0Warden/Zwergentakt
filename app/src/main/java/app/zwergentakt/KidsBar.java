@@ -60,14 +60,14 @@ final class KidsBar {
         for (int i = 0; i < ids.length; i++) {
             int id = ids[i];
             boolean on = !a.all && id == a.store.id;
-            String name = Children.name(a, id), group = Children.group(a, id), state = today ? words(state(a, id), now) : "";
+            String name = Children.name(a, id), group = Homes.label(a, id), state = today ? words(state(a, id), now) : "";
             boolean asleep = !state.isEmpty() && state(a, id) > 0, stuck = !Sync.blocked(a, id).isEmpty();
             LinearLayout box = Ui.column(a);
             box.setGravity(Gravity.CENTER);
             box.setMinimumHeight(Ui.dp(a, 48));
             box.setPadding(Ui.dp(a, 8), Ui.dp(a, 7), Ui.dp(a, 8), Ui.dp(a, 7));
             RippleDrawable back = Ui.box(a, on ? Ui.ACCENT : Ui.RAISED, Ui.ROUND);
-            int color = Children.color(a, id);
+            int color = Homes.tint(a, id);
             if (color != 0) ((GradientDrawable) back.getDrawable(0)).setStroke(Ui.dp(a, 2), color);
             box.setBackground(back);
             TextView head = line(a, (stuck ? "⚠️ " : asleep ? "😴 " : "") + name, 15, on ? Ui.ON_ACCENT : Ui.TEXT);

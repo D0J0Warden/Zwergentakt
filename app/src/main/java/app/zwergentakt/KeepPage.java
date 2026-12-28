@@ -76,7 +76,7 @@ final class KeepPage {
             a.render();
         }), Ui.full(a, 14));
         List<String> lines = now == 0 ? news : since(HOURS[now]);
-        lines(page, lines, now == 0 ? Sync.active(a) ? T.t("Nichts Neues vom anderen Elternteil.") : T.t("Dafür braucht es das gemeinsame Profil auf beiden Handys. Die Stunden daneben gehen auch ohne.") : T.t("In dieser Zeit wurde nichts eingetragen."));
+        lines(page, lines, now == 0 ? Sync.active(a, a.store.id) ? T.t("Nichts Neues vom anderen Elternteil.") : T.t("Dafür müssen beide Handys in derselben Familie sein. Die Stunden daneben gehen auch ohne.") : T.t("In dieser Zeit wurde nichts eingetragen."));
         SleepMath.Forecast f = a.store.hasBirthDay ? a.store.forecast() : null;
         if (f != null && f.wakeAt > 0) page.addView(Ui.text(a, T.t("Wacht wohl gegen {0} Uhr auf.", Ui.clock(f.wakeAt)), 15, Ui.DIM), Ui.full(a, 10));
         else if (f != null && !f.plan.isEmpty()) page.addView(Ui.text(a, T.t("{0} bis {1} Uhr.", (f.plan.get(0).night ? T.t("Müde für die Nacht etwa ") : T.t("Müde etwa ")) + Ui.clock(f.plan.get(0).from), Ui.clock(f.plan.get(0).to)), 15, Ui.DIM), Ui.full(a, 10));

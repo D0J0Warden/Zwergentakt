@@ -2,65 +2,93 @@ package app.zwergentakt;
 
 import android.app.AlertDialog;
 import android.content.Intent;
-import android.widget.CheckBox;
+import android.net.Uri;
 import android.widget.EditText;
 import android.widget.LinearLayout;
+import android.widget.ScrollView;
+
+import org.json.JSONException;
 
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.TreeMap;
 
-/** Alle Kinder und mit wem sie geteilt sind. Eine Einladung gilt für alle Kinder, die sich dieselben Personen teilen, etwa in Patchwork-Familien. */
+/** Familien mit ihren Kindern und Personen. Bei nur einer Familie steht sie gleich offen da. */
 final class FamiliesPage {
     private final MainActivity a;
-    /** Die Kinder für die Datei, die gerade ausgesucht wird. */
-    private List<Integer> chosen = new ArrayList<>();
+    /** Die geöffnete Familie, -1 = Übersicht. */
+    private int open = -1;
+    /** Wer eingeladen wird, sobald die Datei angelegt ist. */
+    private String waiting = "";
 
     FamiliesPage(MainActivity a) {
         this.a = a;
     }
 
     void draw(LinearLayout page) {
+        int[] ids = Homes.ids(a);
+        boolean known = false;
+        for (int f : ids) known |= f == open;
+        int home = ids.length == 1 ? ids[0] : known ? open : -1;
+        if (home >= 0) {
+            boolean inside = ids.length > 1;
+            page.addView(Ui.button(a, inside ? T.t("Alle Familien") : T.t("Zurück"), false, v -> {
+                if (!inside) {
+                    a.back();
+                    return;
+                }
+                open = -1;
+                a.render();
+            }));
+            family(page, home, inside);
+            return;
+        }
         page.addView(Ui.button(a, T.t("Zurück"), false, v -> a.back()));
-        a.life.head(page, "Kinder und Profile", T.t("Teile ein Kind mit den Personen, die sich darum kümmern. Alle sehen dieselben Einträge, andere Kinder bleiben für sie unsichtbar."));
-        for (int id : Sync.circles(a)) circle(page, id);
-        for (int id : Children.ids(a)) if (!Sync.active(a, id)) alone(page, id);
-        page.addView(Ui.button(a, T.t("Weiteres Kind hinzufügen"), true, v -> a.addChild()), Ui.full(a, 18));
-        page.addView(Ui.button(a, T.t("Einladung annehmen"), false, v -> invited()), Ui.full(a, 10));
-        a.life.hint(page, T.t("Hat jemand ein Kind mit dir geteilt? Dann nimm hier die Einladung an."));
-        if (Children.several(a)) page.addView(Ui.button(a, T.t("{0} von diesem Handy entfernen", Children.name(a, a.store.id)), false, v -> remove()), Ui.full(a, 18));
+        a.life.head(page, "Familie", T.t("Jede Familie hat eigene Personen, eine eigene Pinnwand und eigene Listen. Ein Kind kann in mehreren Familien sein, zum Beispiel bei Mama und bei Papa."));
+        for (int f : ids) card(page, f);
+        more(page);
     }
 
-    private LinearLayout card(LinearLayout page) {
+    void open(int home) {
+        open = home;
+        Homes.select(a, home);
+        a.open(MainActivity.FAMILIES);
+    }
+
+    private void more(LinearLayout page) {
+        page.addView(Ui.button(a, T.t("Einladung annehmen"), false, v -> invited()), Ui.full(a, 18));
+        page.addView(Ui.button(a, T.t("Weitere Familie anlegen"), false, v -> ParentLock.guard(a, ParentLock.FAMILY, () -> ask(T.t("Weitere Familie"), T.t("Zum Beispiel: Bei Papa"), "", s -> {
+            open(Homes.add(a, s));
+        }))), Ui.full(a, 8));
+        a.life.hint(page, T.t("Eine weitere Familie brauchst du nur, wenn verschiedene Menschen Verschiedenes sehen sollen, etwa in Patchwork-Familien oder als Tagesmutter."));
+    }
+
+    private void ask(String title, String hint, String now, java.util.function.Consumer<String> done) {
+        LinearLayout box = a.life.form();
+        EditText e = a.field(hint, now);
+        e.setFilters(new android.text.InputFilter[] {new android.text.InputFilter.LengthFilter(Homes.LENGTH)});
+        box.addView(e);
+        a.life.show(title, box, () -> {
+            String s = LifePage.get(e);
+            if (!s.isEmpty()) done.accept(s);
+        }, null);
+    }
+
+    /** Eine Familie in der Übersicht. */
+    private void card(LinearLayout page, int f) {
         LinearLayout box = Ui.column(a);
         box.setPadding(Ui.dp(a, 16), Ui.dp(a, 14), Ui.dp(a, 16), Ui.dp(a, 14));
         box.setBackground(Ui.box(a, Ui.SURFACE, Ui.ROUND));
+        String kids = names(Homes.kids(a, f)), people = people(f), stuck = Sync.blocked(a, f);
+        box.addView(Ui.text(a, "●", 14, Homes.color(a, f)));
+        box.addView(Ui.head(a, Homes.name(a, f), 19));
+        box.addView(Ui.text(a, T.t("Kinder") + ": " + (kids.isEmpty() ? T.t("noch keine") : kids), 15, Ui.TEXT), Ui.full(a, 4));
+        box.addView(Ui.text(a, T.t("Personen") + ": " + people, 15, Ui.TEXT), Ui.full(a, 2));
+        box.addView(Ui.text(a, stuck.isEmpty() ? Sync.state(a, f) : stuck, 14, stuck.isEmpty() ? Ui.DIM : Ui.ACCENT), Ui.full(a, 4));
+        box.addView(Ui.button(a, T.t("Öffnen"), false, v -> open(f)), Ui.full(a, 10));
         page.addView(box, Ui.full(a, 10));
-        return box;
-    }
-
-    /** Kinder mit denselben Personen. */
-    private void circle(LinearLayout page, int id) {
-        LinearLayout box = card(page), buttons = Ui.row(a);
-        String group = Children.group(a, id), people = Sync.people(a, id), wait = Sync.waiting(a, Sync.file(a, id)), stuck = Sync.blocked(a, id);
-        if (!group.isEmpty()) box.addView(Ui.text(a, group, 15, Children.color(a, id)));
-        box.addView(Ui.head(a, names(Sync.circle(a, id)), 19));
-        box.addView(Ui.text(a, people.isEmpty() ? T.t("Noch niemand dabei. Tippe auf „Einladen“.") : T.t("Gemeinsam mit {0}", people), 15, Ui.TEXT), Ui.full(a, 4));
-        box.addView(Ui.text(a, stuck.isEmpty() ? Sync.state(a, id) : stuck, 14, stuck.isEmpty() ? Ui.DIM : Ui.ACCENT), Ui.full(a, 4));
-        if (!wait.isEmpty()) box.addView(Ui.button(a, T.t("Neu geteilt: {0}. Hinzufügen", wait), true, v -> accept(android.net.Uri.parse(Sync.file(a, id)))), Ui.full(a, 10));
-        int role = Sync.role(a, id);
-        if (role != Role.PARENT) box.addView(Ui.text(a, T.t("Deine Rolle: {0}", Sync.roleName(a, id)), 14, Ui.DIM), Ui.full(a, 4));
-        else if (!Sync.locked(a, id)) buttons.addView(Ui.button(a, T.t("Einladen"), false, v -> ParentLock.guard(a, ParentLock.FAMILY, () -> a.more.familyCreated(id))), Ui.share(a, 0));
-        buttons.addView(Ui.button(a, T.t("Verwalten"), false, v -> ParentLock.guard(a, ParentLock.FAMILY, () -> a.more.manage(id))), Ui.share(a, buttons.getChildCount() == 0 ? 0 : 8));
-        box.addView(buttons, Ui.full(a, 10));
-        if (role == Role.PARENT) box.addView(Ui.button(a, Look.mark("Rollen") + T.t("Rollen"), false, v -> ParentLock.guard(a, ParentLock.FAMILY, () -> a.team.openRoles(id))), Ui.full(a, 8));
-    }
-
-    private void alone(LinearLayout page, int id) {
-        LinearLayout box = card(page);
-        box.addView(Ui.head(a, Children.name(a, id), 19));
-        box.addView(Ui.text(a, T.t("Nur auf diesem Handy"), 14, Ui.DIM), Ui.full(a, 4));
-        box.addView(Ui.button(a, T.t("Teilen"), false, v -> share(id)), Ui.full(a, 10));
     }
 
     String names(List<Integer> ids) {
@@ -69,113 +97,392 @@ final class FamiliesPage {
         return String.join(", ", l);
     }
 
-    // ---------------------------------------------------------------- Teilen
-
-    void share(int id) {
-        ParentLock.guard(a, ParentLock.FAMILY, () -> shareForm(id));
+    private String people(int f) {
+        Store s = new Store(a, f);
+        Homes.self(a, s);
+        List<String> l = new ArrayList<>();
+        for (Thing t : Person.all(s.things)) l.add(called(t));
+        return String.join(", ", l);
     }
 
-    private void shareForm(int id) {
-        if (!new Store(a, id).hasBirthDay) {
-            invited();
-            return;
+    private String called(Thing t) {
+        return !t.title.isEmpty() ? t.title : Person.phone(t).equals(Sync.self(a)) ? T.t("Du") : T.t("Person ohne Namen");
+    }
+
+    // ---------------------------------------------------------------- Eine Familie
+
+    private void family(LinearLayout page, int f, boolean several) {
+        Store s = new Store(a, f);
+        Thing self = Homes.self(a, s);
+        boolean parent = s.role == Role.PARENT, shared = Sync.active(a, f);
+        a.life.head(page, "Familie", T.t("Hier legst du fest, wer zur Familie gehört. Pinnwand, Aufgaben, Einkauf und Abstimmungen sieht nur diese Familie."));
+        a.life.line(page, Homes.name(a, f), T.t("Name der Familie"), parent ? T.t("Ändern") : "", !parent ? null : () -> guard(() -> ask(T.t("Name der Familie"), T.t("Zum Beispiel: Familie Sommer"), Homes.called(a, f), x -> {
+            Homes.name(a, f, x);
+            sync();
+        })));
+
+        page.addView(Ui.title(a, T.t("Kinder")));
+        for (int k : Homes.kids(a, f)) {
+            List<String> also = new ArrayList<>();
+            for (int o : Homes.of(a, k)) if (o != f) also.add(Homes.name(a, o));
+            a.life.line(page, Children.name(a, k), also.isEmpty() ? "" : T.t("Auch in: {0}", String.join(", ", also)), "", () -> kid(f, k));
         }
-        LinearLayout box = a.life.form();
-        AlertDialog[] shown = new AlertDialog[1];
-        boolean known = false;
-        for (int with : Sync.circles(a)) {
-            if (Sync.locked(a, with)) continue;
-            if (!known) box.addView(Ui.text(a, T.t("Mit denselben Personen wie bei:"), 15, Ui.TEXT));
-            known = true;
-            String people = Sync.people(a, with);
-            box.addView(Ui.button(a, names(Sync.circle(a, with)) + (people.isEmpty() ? "" : " (" + people + ")"), true, v -> {
-                shown[0].dismiss();
-                join(id, with);
-            }), Ui.full(a, 8));
+        if (Homes.kids(a, f).isEmpty()) a.life.hint(page, T.t("In dieser Familie ist noch kein Kind."));
+        String wait = Sync.waiting(a, Sync.file(a, f));
+        if (!wait.isEmpty()) page.addView(Ui.button(a, T.t("Neu geteilt: {0}. Hinzufügen", wait), true, v -> accept(Uri.parse(Sync.file(a, f)))), Ui.full(a, 10));
+        if (parent) page.addView(Ui.button(a, T.t("Kind hinzufügen"), false, v -> guard(() -> addKid(f))), Ui.full(a, 8));
+
+        page.addView(Ui.title(a, T.t("Personen")));
+        List<String> phones = new ArrayList<>();
+        for (Thing t : Person.all(s.things)) {
+            phones.add(Person.phone(t));
+            boolean me = self != null && t.id.equals(self.id);
+            String state = me ? T.t("Dieses Handy") : t.count == Person.JOINED ? T.t("Dabei mit eigenem Handy") : t.count == Person.INVITED ? T.t("Eingeladen, noch nicht dabei") : T.t("Ohne eigenes Handy");
+            a.life.line(page, called(t), Role.name(s.things, t) + "\n" + state, parent || me ? T.t("Ändern") : "", !parent && !me ? null : () -> person(f, t));
         }
-        box.addView(Ui.text(a, known ? T.t("Oder mit anderen Personen:") : T.t("So geht es: Du legst eine Datei in Google Drive an und lädst die andere Person ein. Danach gleichen sich eure Handys von selbst ab."), 15, known ? Ui.TEXT : Ui.DIM), Ui.full(a, known ? 18 : 0));
-        List<Integer> ids = new ArrayList<>();
-        ids.add(id);
-        boolean first = true;
-        for (int x : Children.ids(a)) {
-            if (x == id || Sync.active(a, x) || !new Store(a, x).hasBirthDay) continue;
-            if (first) box.addView(Ui.text(a, T.t("Gleich mit teilen:"), 15, Ui.TEXT), Ui.full(a, 12));
-            first = false;
-            CheckBox c = new CheckBox(a);
-            c.setText(Children.name(a, x));
-            c.setTextColor(Ui.TEXT);
-            c.setTextSize(16);
-            c.setMinHeight(Ui.dp(a, 48));
-            c.setOnCheckedChangeListener((v, on) -> {
-                if (on) ids.add(x);
-                else ids.remove((Integer) x);
-            });
-            box.addView(c);
+        if (shared) for (Map.Entry<String, String> p : Sync.names(a, f).entrySet()) {
+            if (!phones.contains(p.getKey())) a.life.line(page, p.getValue(), T.t("Hat noch eine ältere Version. Ab 5.0 gleicht das Handy wieder ab und bekommt einen eigenen Code."), "", null);
         }
-        EditText me = a.field(T.t("Dein Name, zum Beispiel Mama"), a.store.me);
-        box.addView(me, Ui.full(a, 12));
-        android.widget.ScrollView scroll = new android.widget.ScrollView(a);
-        scroll.addView(box);
-        shown[0] = new AlertDialog.Builder(a).setTitle(T.t("{0} teilen", Children.name(a, id))).setView(scroll)
-                .setNegativeButton(T.t("Abbrechen"), null).setPositiveButton(T.t("Weiter"), (d, w) -> {
-                    a.more.rename(me);
-                    chosen = ids;
-                    a.pickFile(new Intent(Intent.ACTION_CREATE_DOCUMENT).setType("application/json")
-                            .putExtra(Intent.EXTRA_TITLE, "Zwergentakt " + names(ids).replaceAll("[\\\\/:*?\"<>|]", " ") + ".json"), MainActivity.NEW_FAMILY);
+        if (parent) page.addView(Ui.button(a, T.t("Person hinzufügen"), true, v -> guard(() -> person(f, null))), Ui.full(a, 10));
+        a.life.hint(page, T.t("Eine Person braucht kein Handy, um Aufgaben zu bekommen oder abzustimmen. Mit einer Einladung ist sie auf dem eigenen Handy dabei."));
+        page.addView(Ui.button(a, Look.mark("Rollen") + T.t("Rollen und Berechtigungen"), false, v -> guard(() -> {
+            Homes.select(a, f);
+            a.open(MainActivity.ROLES);
+        })), Ui.full(a, 10));
+
+        if (shared) shared(page, f, parent);
+        else a.life.hint(page, T.t("Noch liegt alles nur auf diesem Handy. Bei der ersten Einladung legst du eine Datei in Google Drive an, danach gleichen sich eure Handys von selbst ab."));
+        if (several) page.addView(Ui.button(a, T.t("Familie von diesem Handy entfernen"), false, v -> guard(() -> remove(f))), Ui.full(a, 18));
+        else more(page);
+    }
+
+    private void guard(Runnable then) {
+        ParentLock.guard(a, ParentLock.FAMILY, then);
+    }
+
+    private void sync() {
+        a.render();
+        a.handler.postDelayed(a::syncNow, 300);
+    }
+
+    /** Abgleich über die gemeinsame Datei. */
+    private void shared(LinearLayout page, int f, boolean parent) {
+        page.addView(Ui.title(a, T.t("Abgleich")));
+        String wrong = Sync.versions(a, f), list = Sync.list(a, f);
+        page.addView(Ui.text(a, Sync.state(a, f), 15, Sync.problem(a, f).isEmpty() ? Ui.DIM : Ui.ACCENT), Ui.full(a, 6));
+        if (Sync.locked(a, f)) page.addView(Ui.button(a, T.t("Einladungscode eingeben"), true, v -> VaultForm.enterCode(a, f)), Ui.full(a, 8));
+        if (!list.isEmpty()) page.addView(Ui.text(a, list, 14, Ui.DIM), Ui.full(a, 6));
+        if (!wrong.isEmpty()) page.addView(Ui.text(a, wrong, 14, Ui.ACCENT), Ui.full(a, 6));
+        a.life.hint(page, T.t("Bei geschlossener App wird etwa alle 15 Minuten abgeglichen, im Stromsparmodus seltener."));
+        if (parent && !Sync.others(a, f).isEmpty()) page.addView(Ui.button(a, T.t("Handys entfernen"), false, v -> guard(() -> forget(f))), Ui.full(a, 8));
+        page.addView(Ui.button(a, T.t("Nicht mehr gemeinsam nutzen"), false, v -> guard(() -> new AlertDialog.Builder(a).setTitle(T.t("Nicht mehr gemeinsam nutzen?"))
+                .setMessage(T.t("Alle Einträge bleiben auf diesem Handy, gleichen sich aber nicht mehr ab. Die anderen machen ohne dich weiter."))
+                .setNegativeButton(T.t("Abbrechen"), null).setPositiveButton(T.t("Trennen"), (d, w) -> {
+                    Sync.leave(a, f);
+                    a.familyReady();
+                    a.toast(T.t("Getrennt. Deine Einträge bleiben auf diesem Handy."));
+                }).show())), Ui.full(a, 8));
+    }
+
+    /** Alte Handys und deinstallierte Apps aus der Liste nehmen. */
+    private void forget(int f) {
+        Map<String, String> others = Sync.others(a, f);
+        List<String> ids = new ArrayList<>(others.keySet()), gone = new ArrayList<>();
+        new AlertDialog.Builder(a).setTitle(T.t("Handys entfernen"))
+                .setMultiChoiceItems(others.values().toArray(new String[0]), null, (d, i, on) -> {
+                    if (on) gone.add(ids.get(i));
+                    else gone.remove(ids.get(i));
+                })
+                .setNegativeButton(T.t("Abbrechen"), null)
+                .setPositiveButton(T.t("Entfernen"), (d, w) -> {
+                    if (gone.isEmpty()) return;
+                    Sync.forget(a, gone);
+                    sync();
+                    a.toast(T.t("Entfernt. Einträge bleiben erhalten. Benutzt jemand die App dort weiter, erscheint das Handy wieder."));
                 }).show();
     }
 
-    /** Ein weiteres Kind in eine vorhandene Datei, ohne neue Einladung. */
-    private void join(int id, int with) {
-        Runnable add = () -> {
-            Sync.add(a, id, with);
-            a.render();
-            a.handler.postDelayed(a::syncNow, 300);
-            String people = Sync.people(a, with);
-            a.toast(people.isEmpty() ? T.t("{0} wird jetzt mit geteilt.", Children.name(a, id)) : T.t("{0} erscheint bald auch bei: {1}", Children.name(a, id), people));
-        };
-        if (!Sync.older(a, with)) {
-            add.run();
+    private void remove(int f) {
+        new AlertDialog.Builder(a).setTitle(T.t("{0} entfernen?", Homes.name(a, f)))
+                .setMessage(T.t("Pinnwand, Aufgaben, Listen und Personen dieser Familie werden auf diesem Handy gelöscht. Die Kinder und ihre Einträge bleiben. Auf anderen Handys ändert sich nichts."))
+                .setNegativeButton(T.t("Abbrechen"), null).setPositiveButton(T.t("Entfernen"), (d, w) -> {
+                    Homes.remove(a, f);
+                    open = -1;
+                    a.familyReady();
+                }).show();
+    }
+
+    // ---------------------------------------------------------------- Kinder
+
+    private void kid(int f, int k) {
+        List<String> names = new ArrayList<>();
+        List<Runnable> does = new ArrayList<>();
+        names.add(T.t("Anzeigen"));
+        does.add(() -> {
+            a.choose(k);
+            a.open(0);
+        });
+        boolean parent = Sync.role(a, k) == Role.PARENT;
+        if (parent) {
+            names.add(T.t("Name, Geburtstag und Schlaf"));
+            does.add(() -> {
+                a.choose(k);
+                a.editProfile();
+            });
+        }
+        if (Homes.of(a, k).size() > 1) {
+            names.add(T.t("Aus dieser Familie nehmen"));
+            does.add(() -> guard(() -> {
+                Sync.stop(a, f, k);
+                a.familyReady();
+            }));
+        }
+        if (Children.several(a)) {
+            names.add(T.t("Von diesem Handy entfernen"));
+            does.add(() -> guard(() -> removeKid(k)));
+        }
+        new AlertDialog.Builder(a).setTitle(Children.name(a, k)).setItems(names.toArray(new String[0]), (d, i) -> does.get(i).run()).show();
+    }
+
+    private void removeKid(int k) {
+        new AlertDialog.Builder(a).setTitle(T.t("{0} entfernen?", Children.name(a, k)))
+                .setMessage(T.t("Alle Einträge zu diesem Kind werden auf diesem Handy gelöscht. Speichere vorher eine Sicherung, falls du sie noch brauchst. Auf anderen Handys und in der gemeinsamen Datei bleiben sie."))
+                .setNegativeButton(T.t("Abbrechen"), null).setPositiveButton(T.t("Entfernen"), (e, w) -> {
+                    Children.remove(a, k);
+                    SleepNote.cancel(a, k);
+                    a.choose(Children.active(a));
+                    ReminderReceiver.schedule(a, a.store);
+                }).show();
+    }
+
+    /** Ein neues Kind oder eines, das schon in einer anderen Familie ist. */
+    private void addKid(int f) {
+        List<Integer> others = new ArrayList<>();
+        // Wer ein Kind nur ansehen oder betreuen darf, gibt es nicht weiter.
+        for (int k : Children.ids(a)) if (!Homes.of(a, k).contains(f) && new Store(a, k).hasBirthDay && Sync.role(a, k) == Role.PARENT) others.add(k);
+        if (others.isEmpty()) {
+            born(f);
             return;
         }
-        new AlertDialog.Builder(a).setTitle(T.t("Erst alle Handys aktualisieren"))
-                .setMessage(T.t("Auf einem anderen Handy läuft noch eine ältere Version. Es gleicht erst wieder ab, wenn Zwergentakt dort mindestens Version 3.15 hat. Einträge gehen dabei nicht verloren."))
-                .setNegativeButton(T.t("Abbrechen"), null).setPositiveButton(T.t("Trotzdem teilen"), (d, w) -> add.run()).show();
+        String[] names = new String[others.size() + 1];
+        for (int i = 0; i < others.size(); i++) names[i] = Children.name(a, others.get(i));
+        names[others.size()] = T.t("Neues Kind");
+        new AlertDialog.Builder(a).setTitle(T.t("Kind hinzufügen")).setItems(names, (d, i) -> {
+            if (i == others.size()) {
+                born(f);
+                return;
+            }
+            Runnable join = () -> {
+                Homes.join(a, f, others.get(i), Circle.newSlot());
+                a.familyReady();
+            };
+            if (!Sync.active(a, f)) join.run();
+            else new AlertDialog.Builder(a).setTitle(T.t("{0} teilen?", names[i])).setMessage(T.t("Danach sehen alle in dieser Familie die Einträge von {0}: {1}", names[i], people(f)))
+                    .setNegativeButton(T.t("Abbrechen"), null).setPositiveButton(T.t("Teilen"), (e, w) -> join.run()).show();
+        }).show();
+    }
+
+    private void born(int f) {
+        int k = Children.append(a);
+        Homes.join(a, f, k, Circle.newSlot());
+        Children.select(a, k);
+        a.born();
+    }
+
+    /** Aus dem Menü: Bei mehreren Familien ist erst zu klären, wohin das Kind gehört. */
+    void newKid() {
+        int[] ids = Homes.ids(a);
+        if (ids.length == 1) {
+            born(ids[0]);
+            return;
+        }
+        String[] names = new String[ids.length];
+        for (int i = 0; i < ids.length; i++) names[i] = Homes.name(a, ids[i]);
+        new AlertDialog.Builder(a).setTitle(T.t("Zu welcher Familie gehört das Kind?")).setItems(names, (d, i) -> born(ids[i])).show();
+    }
+
+    // ---------------------------------------------------------------- Personen
+
+    private void change(int f, String id, java.util.function.Consumer<Thing> change) {
+        Store s = new Store(a, f);
+        for (Thing t : new ArrayList<>(s.things)) if (t.id.equals(id)) change.accept(t);
+        a.changed(s);
+        a.handler.postDelayed(a::syncNow, 300);
+    }
+
+    /** Der Name der Person an diesem Handy, für alle Familien, in denen sie bisher so hieß. */
+    void me(String name) {
+        String before = a.store.me;
+        a.store.me = name;
+        a.store.save();
+        Homes.renamed(a, before, name);
+        a.render();
+    }
+
+    /** t == null legt eine Person an. */
+    void person(int f, Thing t) {
+        Homes.select(a, f);
+        Store s = new Store(a, f);
+        boolean parent = s.role == Role.PARENT, me = t != null && Person.phone(t).equals(Sync.self(a));
+        Thing now = t == null ? Person.make("", Role.CARER, "") : Person.bare(t);
+        LinearLayout box = a.life.form();
+        AlertDialog[] shown = new AlertDialog[1];
+        EditText name = a.field(T.t("Name, zum Beispiel Oma Inge"), now.title);
+        box.addView(Ui.text(a, T.t("Name"), 14, Ui.DIM));
+        box.addView(name, Ui.full(a, 4));
+        // Sich selbst nimmt niemand die Verwaltung weg, sonst bliebe vielleicht kein Elternteil übrig.
+        if (parent && !me) a.team.pick(box, s, now, (role, own) -> {
+            now.state = role;
+            now.text = own;
+        });
+        else box.addView(Ui.text(a, T.t("Rolle") + ": " + Role.name(s.things, now), 15, Ui.TEXT), Ui.full(a, 12));
+        java.util.function.Function<Boolean, String> save = quiet -> {
+            String called = LifePage.get(name);
+            if (called.isEmpty()) {
+                if (!quiet) a.toast(T.t("Bitte gib der Person einen Namen."));
+                return null;
+            }
+            if (t == null) {
+                now.title = called;
+                Store x = new Store(a, f);
+                x.things.add(now);
+                a.changed(x);
+                a.handler.postDelayed(a::syncNow, 300);
+                return now.id;
+            }
+            if (me) rename(f, t.id, called);
+            else change(f, t.id, x -> {
+                x.title = called;
+                x.state = now.state;
+                x.text = now.text;
+            });
+            return t.id;
+        };
+        if (parent && !me) {
+            int state = t == null ? Person.ALONE : t.count;
+            box.addView(Ui.button(a, state == Person.INVITED ? T.t("Einladung zeigen") : state == Person.JOINED ? T.t("Auf ein neues Handy einladen") : T.t("Aufs eigene Handy einladen"), state != Person.JOINED, v -> {
+                String id = save.apply(false);
+                if (id == null) return;
+                shown[0].dismiss();
+                invite(f, id, state == Person.JOINED);
+            }), Ui.full(a, 16));
+            if (state == Person.INVITED) box.addView(Ui.button(a, T.t("Einladung zurücknehmen"), false, v -> {
+                shown[0].dismiss();
+                change(f, t.id, Person::alone);
+                a.toast(T.t("Der Code gilt nicht mehr."));
+            }), Ui.full(a, 8));
+            if (state == Person.JOINED && !Person.code(t).isEmpty()) box.addView(Ui.button(a, T.t("Code für die Sicherungen dieser Person"), false, v -> new AlertDialog.Builder(a).setTitle(called(t))
+                    .setMessage(T.t("Ohne eigenes Passwort öffnet dieser Code die Sicherungen vom Handy dieser Person, falls es verloren geht:\n\n{0}\n\nEinladen kann man damit niemanden.", Person.code(t)))
+                    .setPositiveButton(T.t("Schließen"), null).show()), Ui.full(a, 8));
+        }
+        ScrollView scroll = new ScrollView(a);
+        scroll.addView(box);
+        AlertDialog.Builder b = new AlertDialog.Builder(a).setTitle(t == null ? T.t("Neue Person") : called(t)).setView(scroll)
+                .setNegativeButton(T.t("Abbrechen"), null).setPositiveButton(T.t("Speichern"), (d, w) -> save.apply(false));
+        if (t != null && parent && !me) b.setNeutralButton(T.t("Entfernen"), (d, w) -> dismiss(f, t));
+        shown[0] = b.show();
+    }
+
+    /** In der einzigen Familie heißt die Person überall so, sonst nur in dieser. */
+    private void rename(int f, String id, String name) {
+        if (!Homes.several(a) && !a.store.me.equals(name)) {
+            a.store.me = name;
+            a.store.save();
+        }
+        // Den eigenen Namen darf jede Rolle ändern.
+        Store s = new Store(a, f);
+        for (Thing t : s.things) if (t.id.equals(id)) t.title = name;
+        s.write();
+        sync();
+    }
+
+    private void dismiss(int f, Thing t) {
+        boolean joined = t.count == Person.JOINED;
+        new AlertDialog.Builder(a).setTitle(T.t("{0} entfernen?", called(t)))
+                .setMessage(joined ? T.t("Das Handy dieser Person gleicht danach nicht mehr ab. Was schon darauf ist, bleibt dort. Nimm der Person in Google Drive auch den Zugriff auf „{0}“.", Sync.fileName(a, f)) : T.t("Aufgaben und Stimmen dieser Person bleiben erhalten."))
+                .setNegativeButton(T.t("Abbrechen"), null).setPositiveButton(T.t("Entfernen"), (d, w) -> {
+                    Store s = new Store(a, f);
+                    // Den früheren gemeinsamen Code kennt die Person auch, er fällt deshalb mit weg.
+                    s.things.removeIf(x -> x.id.equals(t.id) || t.count != Person.ALONE && x.kind.equals(Thing.KEY));
+                    if (joined && Sync.active(a, f)) Sync.forget(a, f, Person.phone(t));
+                    a.changed(s);
+                    a.handler.postDelayed(a::syncNow, 300);
+                }).show();
+    }
+
+    // ---------------------------------------------------------------- Einladen
+
+    void invite(int f, String person, boolean again) {
+        if (!Sync.active(a, f)) {
+            LinearLayout box = a.life.form();
+            box.addView(Ui.text(a, T.t("So geht es: Du legst eine Datei in Google Drive an und lädst die andere Person ein. Danach gleichen sich eure Handys von selbst ab."), 15, Ui.DIM));
+            EditText me = a.field(T.t("Dein Name, zum Beispiel Mama"), new Store(a, f).me);
+            box.addView(me, Ui.full(a, 12));
+            new AlertDialog.Builder(a).setTitle(T.t("Einmal vorbereiten")).setView(box).setNegativeButton(T.t("Abbrechen"), null).setPositiveButton(T.t("Weiter"), (d, w) -> {
+                if (!LifePage.get(me).isEmpty()) me(LifePage.get(me));
+                waiting = f + "\n" + person;
+                a.pickFile(new Intent(Intent.ACTION_CREATE_DOCUMENT).setType("application/json")
+                        .putExtra(Intent.EXTRA_TITLE, "Zwergentakt " + Homes.name(a, f).replaceAll("[\\\\/:*?\"<>|]", " ") + ".json"), MainActivity.NEW_FAMILY);
+            }).show();
+            return;
+        }
+        change(f, person, t -> {
+            if (again || t.count != Person.INVITED || Person.code(t).isEmpty()) Person.invite(t);
+        });
+        invitation(f, person);
     }
 
     /** Die Datei ist ausgesucht. */
-    void created(android.net.Uri uri) {
-        if (!Sync.members(a, uri.toString()).isEmpty()) {
+    void created(Uri uri) {
+        if (Sync.home(a, uri.toString()) >= 0) {
             a.toast(T.t("Diese Datei wird schon benutzt."));
             return;
         }
-        List<Integer> ids = chosen.isEmpty() ? new ArrayList<>(java.util.Collections.singletonList(a.store.id)) : chosen;
-        chosen = new ArrayList<>();
-        String code = Vault.newCode();
-        for (int i = 0; i < ids.size(); i++) Sync.connect(a, ids.get(i), uri, i == 0 ? Circle.FIRST : Circle.newSlot(), code);
-        a.familyReady();
-        a.more.familyCreated(ids.get(0));
+        String[] w = waiting.split("\n");
+        waiting = "";
+        int f = w.length < 2 ? Homes.current(a) : Integer.parseInt(w[0]);
+        Sync.create(a, f, uri);
+        a.askNotifications();
+        if (Homes.care(a, f)) {
+            a.reload();
+            a.open(MainActivity.CARE);
+            a.handler.postDelayed(a::syncNow, 300);
+        } else {
+            open = f;
+            a.familyReady();
+        }
+        if (w.length == 2) invite(f, w[1], false);
+    }
+
+    private void invitation(int f, String person) {
+        Store s = new Store(a, f);
+        Thing t = null;
+        for (Thing x : s.things) if (x.id.equals(person)) t = x;
+        if (t == null) return;
+        LinearLayout box = a.life.form();
+        box.addView(Ui.text(a, Homes.care(a, f) ? T.t("Dieser Code gilt nur für {0} und für ein Handy. Nach dem Annehmen verfällt er. Danach tippst du auf „Jetzt übergeben“.", called(t)) : T.t("Dieser Code gilt nur für {0}, für ein Handy und mit der Rolle „{1}“. Nach dem Annehmen verfällt er.", called(t), Role.name(s.things, t)), 15, Ui.TEXT));
+        box.addView(Ui.text(a, Homes.care(a, f) ? T.t("1. Öffne Google Drive und suche „{0}“.\n2. Tippe auf Teilen, gib die Adresse der Person ein und wähle „Mitbearbeiter“.\n3. Auf dem anderen Handy Zwergentakt installieren und „Ich betreue Kinder“ wählen, sonst Orga, Betreuung, Einladung annehmen. Die Datei liegt in Drive unter „Für mich freigegeben“.\n4. Dort den Code scannen oder eintippen.\n\nTeile die Datei nur mit einzelnen Personen und nicht über einen offenen Link.", Sync.fileName(a, f)) : T.t("1. Öffne Google Drive und suche „{0}“.\n2. Tippe auf Teilen, gib die Adresse der Person ein und wähle „Mitbearbeiter“.\n3. Auf dem anderen Handy Zwergentakt installieren, dann Mehr, Familie, Einladung annehmen. Die Datei liegt in Drive unter „Für mich freigegeben“.\n4. Dort den Code scannen oder eintippen.\n\nTeile die Datei nur mit einzelnen Personen und nicht über einen offenen Link.", Sync.fileName(a, f)), 15, Ui.DIM), Ui.full(a, 10));
+        VaultForm.invitation(a, box, Person.code(t));
+        if (Sync.older(a, f)) box.addView(Ui.text(a, T.t("Ein Handy in eurer Familie hat noch eine ältere Version. Es gleicht erst wieder ab, wenn dort mindestens Version 5.0 läuft."), 14, Ui.ACCENT), Ui.full(a, 10));
+        ScrollView scroll = new ScrollView(a);
+        scroll.addView(box);
+        new AlertDialog.Builder(a).setTitle(T.t("Einladen: {0}", called(t))).setView(scroll).setPositiveButton(T.t("Fertig"), null).show();
     }
 
     // ---------------------------------------------------------------- Einladung annehmen
 
     void invited() {
-        ParentLock.guard(a, ParentLock.FAMILY, () -> {
+        guard(() -> {
             LinearLayout box = a.life.form();
             box.addView(Ui.text(a, T.t("1. Öffne die Datei, die für dich freigegeben wurde. In Google Drive liegt sie unter „Für mich freigegeben“.\n2. Scanne den Einladungscode vom anderen Handy oder tippe ihn ein.\n\nDeine bisherigen Einträge bleiben erhalten."), 15, Ui.DIM));
-            EditText me = a.field(T.t("Dein Name, zum Beispiel Mama"), a.store.me);
-            box.addView(me, Ui.full(a, 12));
             new AlertDialog.Builder(a).setTitle(T.t("Einladung annehmen")).setView(box).setNegativeButton(T.t("Abbrechen"), null)
-                    .setPositiveButton(T.t("Datei öffnen"), (d, w) -> {
-                        a.more.rename(me);
-                        a.pickFile(new Intent(Intent.ACTION_OPEN_DOCUMENT).setType("*/*"), MainActivity.OPEN_FAMILY);
-                    }).show();
+                    .setPositiveButton(T.t("Datei öffnen"), (d, w) -> a.pickFile(new Intent(Intent.ACTION_OPEN_DOCUMENT).setType("*/*"), MainActivity.OPEN_FAMILY)).show();
         });
     }
 
     /** Liest die Datei und fragt nur, was sich nicht von selbst ergibt. */
-    void accept(android.net.Uri uri) {
-        a.toast(T.t("Das gemeinsame Profil wird geladen."));
+    void accept(Uri uri) {
+        a.toast(T.t("Die Familie wird geladen."));
         new Thread(() -> {
             String text;
             try {
@@ -192,81 +499,99 @@ final class FamiliesPage {
         }).start();
     }
 
-    private void kids(android.net.Uri uri, String plain, String code) {
-        TreeMap<String, String> kids;
+    private void kids(Uri uri, String plain, String code) {
+        Circle circle;
+        List<Thing> home;
         try {
-            kids = Circle.read(plain);
+            circle = Circle.read(plain);
             // Prüft vorab, ob sich alles lesen lässt.
-            for (String k : kids.values()) Store.checkShared(k);
-        } catch (org.json.JSONException e) {
-            a.toast("Neuere Version".equals(e.getMessage()) ? T.t("Bitte aktualisiere Zwergentakt auf diesem Handy.") : T.t("Die gewählte Datei ist kein gemeinsames Profil."));
+            for (String k : circle.kids.values()) Store.checkShared(k);
+            if (!circle.home.isEmpty()) Store.checkShared(circle.home);
+            home = circle.home.isEmpty() ? new ArrayList<>() : Thing.read(new org.json.JSONObject(circle.home).optJSONArray("things"));
+        } catch (JSONException e) {
+            a.toast("Neuere Version".equals(e.getMessage()) ? T.t("Bitte aktualisiere Zwergentakt auf diesem Handy.") : T.t("Die gewählte Datei gehört zu keiner Familie."));
             return;
         }
-        if (kids.isEmpty()) {
+        if (circle.kids.isEmpty() && home.isEmpty()) {
             a.toast(T.t("Die Datei ist noch leer. Öffne die App zuerst auf dem anderen Handy und warte kurz."));
             return;
         }
-        String file = uri.toString();
-        kids.keySet().removeIf(slot -> Sync.taken(a, file, slot));
-        if (kids.isEmpty()) {
-            a.toast(T.t("Dieses gemeinsame Profil ist hier schon eingerichtet."));
+        Thing key = Person.key(home), asked = Person.byCode(home, code);
+        boolean mine = Person.mine(home, Sync.self(a)) != null || Sync.home(a, uri.toString()) >= 0;
+        if (!home.isEmpty() && !mine && !(asked != null && asked.count == Person.INVITED) && !(key != null && key.title.equals(code))) {
+            a.toast(T.t("Dieser Einladungscode gilt nicht mehr. Bitte lass dir eine neue Einladung geben."));
             return;
         }
-        next(uri, kids, code, new ArrayList<>());
+        if (Hand.of(home) != null) {
+            if (Sync.home(a, uri.toString()) >= 0) a.toast(T.t("Diese Betreuung ist hier schon eingerichtet."));
+            else a.hands.joined(uri, code);
+            return;
+        }
+        int f = Sync.home(a, uri.toString());
+        if (f >= 0) circle.kids.keySet().removeIf(slot -> Sync.taken(a, f, slot));
+        if (f >= 0 && circle.kids.isEmpty()) {
+            a.toast(T.t("Diese Familie ist hier schon eingerichtet."));
+            return;
+        }
+        next(uri, f, new TreeMap<>(circle.kids), code, new LinkedHashMap<>());
     }
 
-    /** Ein Kind nach dem anderen. */
-    private void next(android.net.Uri uri, TreeMap<String, String> kids, String code, List<Integer> done) {
+    /** Ein Kind nach dem anderen. done: je Platz das Kind auf diesem Handy, -1 = neu. */
+    private void next(Uri uri, int f, TreeMap<String, String> kids, String code, Map<String, Integer> done) {
         if (kids.isEmpty()) {
-            Sync.welcome(a, uri.toString());
-            Children.select(a, done.get(0));
-            a.familyReady();
+            connect(uri, f, code, done);
             return;
         }
         String slot = kids.firstKey(), kid = kids.remove(slot);
-        int same = Circle.match(a, kid);
-        if (same < 0) {
-            connect(uri, slot, code, blank(), kids, done);
+        int same = Circle.match(a, f, kid);
+        if (same < 0 || done.containsValue(same)) {
+            done.put(slot, -1);
+            next(uri, f, kids, code, done);
             return;
         }
         String name = Circle.name(kid), here = Children.name(a, same);
         new AlertDialog.Builder(a).setTitle(T.t("Ist {0} dasselbe Kind?", name.isEmpty() ? T.t("Kind") : name)).setCancelable(false)
                 .setMessage(T.t("Auf diesem Handy gibt es schon {0}. Bei demselben Kind werden die Einträge zusammengeführt. Das lässt sich nicht rückgängig machen.", here))
-                .setNegativeButton(T.t("Nein, anderes Kind"), (d, w) -> connect(uri, slot, code, -1, kids, done))
-                .setPositiveButton(T.t("Ja, zusammenführen"), (d, w) -> connect(uri, slot, code, same, kids, done)).show();
-    }
-
-    /** Ein leerer Platz, etwa auf einem neuen Handy, sonst -1. */
-    private int blank() {
-        for (int id : Children.ids(a)) if (!Sync.active(a, id) && !new Store(a, id).hasBirthDay) return id;
-        return -1;
-    }
-
-    private void connect(android.net.Uri uri, String slot, String code, int child, TreeMap<String, String> kids, List<Integer> done) {
-        int id = child < 0 ? Children.append(a) : child;
-        try {
-            Sync.connect(a, id, uri, slot, code);
-        } catch (SecurityException e) {
-            if (child < 0) Children.remove(a, id);
-            a.toast(T.t("Die Datei konnte nicht gelesen oder geschrieben werden."));
-            return;
-        }
-        Sync.fresh(a, id);
-        // Die Angaben zum Kind kommen aus der Datei.
-        new Store(a, id).yieldProfile();
-        done.add(id);
-        next(uri, kids, code, done);
-    }
-
-    private void remove() {
-        new AlertDialog.Builder(a).setTitle(T.t("{0} entfernen?", Children.name(a, a.store.id)))
-                .setMessage(T.t("Alle Einträge zu diesem Kind werden auf diesem Handy gelöscht. Speichere vorher eine Sicherung, falls du sie noch brauchst. Auf anderen Handys und in der gemeinsamen Datei bleiben sie."))
-                .setNegativeButton(T.t("Abbrechen"), null).setPositiveButton(T.t("Entfernen"), (e, w) -> {
-                    int gone = a.store.id;
-                    Children.remove(a, gone);
-                    SleepNote.cancel(a, gone);
-                    a.choose(Children.active(a));
-                    ReminderReceiver.schedule(a, a.store);
+                .setNegativeButton(T.t("Nein, anderes Kind"), (d, w) -> {
+                    done.put(slot, -1);
+                    next(uri, f, kids, code, done);
+                })
+                .setPositiveButton(T.t("Ja, zusammenführen"), (d, w) -> {
+                    done.put(slot, same);
+                    next(uri, f, kids, code, done);
                 }).show();
+    }
+
+    private void connect(Uri uri, int home, String code, Map<String, Integer> kids) {
+        int f = home >= 0 ? home : Homes.add(a, "");
+        if (home < 0) {
+            try {
+                Sync.connect(a, f, uri, code);
+            } catch (SecurityException e) {
+                Homes.remove(a, f);
+                a.toast(T.t("Die Datei konnte nicht gelesen oder geschrieben werden."));
+                return;
+            }
+            Sync.fresh(a, f);
+        }
+        int first = -1;
+        for (Map.Entry<String, Integer> k : kids.entrySet()) {
+            int id = k.getValue() < 0 ? Children.blank(a) : k.getValue();
+            if (id < 0) id = Children.append(a);
+            // Aus einer Familie nur auf diesem Handy zieht das Kind um, sonst stünde es doppelt da.
+            for (int o : Homes.of(a, id)) if (!Sync.active(a, o)) Homes.part(a, o, id);
+            Homes.join(a, f, id, k.getKey());
+            // Die Angaben zum Kind kommen aus der Datei.
+            new Store(a, id).yieldProfile();
+            if (first < 0) first = id;
+        }
+        Sync.welcome(a, uri.toString());
+        Homes.settle(a);
+        Homes.tidy(a);
+        if (first >= 0) Children.select(a, first);
+        Homes.select(a, f);
+        open = f;
+        a.askNotifications();
+        a.familyReady();
     }
 }

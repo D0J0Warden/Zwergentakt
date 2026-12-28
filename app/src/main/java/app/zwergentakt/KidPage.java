@@ -42,7 +42,7 @@ final class KidPage {
         page.addView(Ui.head(a, T.t("Hallo {0}!", me), 28));
         boolean kid = a.store.role == Role.CHILD;
         if (!Edition.medical && kid) {
-            a.note(T.t("Dieses Handy hat im gemeinsamen Profil die Rolle „Kind“. Diese Ansicht gibt es nur in der vollständigen Fassung. Eltern können die Rolle auf ihrem Handy ändern."));
+            a.note(T.t("Dieses Handy hat in der Familie die Rolle „Kind“. Diese Ansicht gibt es nur in der vollständigen Fassung. Eltern können die Rolle auf ihrem Handy ändern."));
             return;
         }
         int stars = Life.stars(a.store.things), open = homework(a), todos = a.life.openHabits().size();
@@ -74,6 +74,7 @@ final class KidPage {
 
     private static void tile(MainActivity a, LinearLayout page, String look, String name, String text, int tab) {
         if (a.store.rights != null && !a.store.rights.opens(tab)) return;
+        String below = ParentLock.veil(a, tab, text);
         LinearLayout row = Ui.row(a), words = Ui.column(a);
         row.setGravity(Gravity.CENTER_VERTICAL);
         row.setMinimumHeight(Ui.dp(a, 76));
@@ -81,8 +82,8 @@ final class KidPage {
         row.setBackground(Ui.box(a, Ui.RAISED, Ui.ROUND));
         Look.lead(row, Look.badge(a, look, 48));
         words.addView(Ui.head(a, T.t(name), 19));
-        if (text != null) {
-            TextView t = Ui.text(a, text, 15, Ui.DIM);
+        if (below != null) {
+            TextView t = Ui.text(a, below, 15, Ui.DIM);
             t.setMaxLines(3);
             words.addView(t, Ui.full(a, 2));
         }

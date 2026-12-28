@@ -50,7 +50,7 @@ public class MainActivity extends Activity {
     /** Unterseiten von Tagebuch und Mehr, ab RITUAL von Heute. */
     static final int CATCH_UP = 10, TIPS = 11, CHECKUPS = 12, VACCINES = 13, GROWTH = 14, FOODS = 15, SITTER = 16, SHIFT = 17,
             STOCK = 18, TEETH = 19, ALBUM = 20, HANDOVER = 21, WEEK = 22, SOURCES = 23, SETTINGS = 24, RITUAL = 25, CALM = 26, DUTY = 27,
-            HABITS = 28, PUMP = 29, POTTY = 30, CARDS = 31, WORDS = 32, DAYCARE = 33, SCHOOL = 34, TASKS = 35, CHORES = 36, MONEY = 37, MEDIA = 38, EMERGENCY = 39, SAND = 40, START = 41, WISHES = 42, WHY = 43, GRAND = 44, HOBBIES = 45, ME = 46, PASS = 47, WEEKS = 48, MIDWIFE = 49, WHERE = 50, MENUS = 51, TRACK = 52, TILES = 53, FAMILIES = 54, BOARD = 55, JOBS = 56, POLLS = 57, MEALS = 58, HOLIDAYS = 59, EXAMS = 60, ROLES = 61, SHOP = 62, EVENINGS = 63;
+            HABITS = 28, PUMP = 29, POTTY = 30, CARDS = 31, WORDS = 32, DAYCARE = 33, SCHOOL = 34, TASKS = 35, CHORES = 36, MONEY = 37, MEDIA = 38, EMERGENCY = 39, SAND = 40, START = 41, WISHES = 42, WHY = 43, GRAND = 44, HOBBIES = 45, ME = 46, PASS = 47, WEEKS = 48, MIDWIFE = 49, WHERE = 50, MENUS = 51, TRACK = 52, TILES = 53, FAMILIES = 54, BOARD = 55, JOBS = 56, POLLS = 57, MEALS = 58, HOLIDAYS = 59, EXAMS = 60, ROLES = 61, SHOP = 62, EVENINGS = 63, CARE = 64;
     /** Angabe im Intent: Diese Seite öffnen. */
     static final String OPEN = "open", CHILD = "child";
     private static final int SAVE_BACKUP = 10, OPEN_BACKUP = 11, SAVE_CSV = 12, FOLDER = 13, MUSIC = 14;
@@ -82,6 +82,7 @@ public class MainActivity extends Activity {
     boolean askCode;
     CarePage care;
     StockPage stock;
+    HandPage hands;
     KeepPage keep;
     LifePage life;
     TilePage tiles;
@@ -143,12 +144,14 @@ public class MainActivity extends Activity {
 
         @Override
         public void synced(boolean changed) {
-            if (askCode && Sync.locked(MainActivity.this, store.id) && hasWindowFocus()) {
+            if (askCode && Sync.locked(MainActivity.this) >= 0 && hasWindowFocus()) {
                 askCode = false;
-                if (!Sync.code(MainActivity.this, store.id).isEmpty()) toast(T.t("Der Code stimmt nicht."));
-                VaultForm.enterCode(MainActivity.this, store.id);
+                int home = Sync.locked(MainActivity.this);
+                if (!Sync.code(MainActivity.this, home).isEmpty()) toast(T.t("Der Code stimmt nicht."));
+                VaultForm.enterCode(MainActivity.this, home);
             }
-            if (changed && hasWindowFocus() && !more.typing() || (tab == MORE || tab == ORGA) && !more.typing() || (tab == STOCK || tab == 0 && !Sync.blocked(MainActivity.this).equals(stuck)) && hasWindowFocus()) render();
+            if (Children.active(MainActivity.this) != store.id) reload();
+            if (changed && hasWindowFocus() && !more.typing() || (tab == MORE || tab == ORGA) && !more.typing() || (tab == STOCK || tab == 0 && !Sync.blocked(MainActivity.this, store.id).equals(stuck)) && hasWindowFocus()) render();
         }
     };
 
@@ -171,6 +174,7 @@ public class MainActivity extends Activity {
         menus = new MenuPage(this);
         care = new CarePage(this);
         stock = new StockPage(this);
+        hands = new HandPage(this);
         keep = new KeepPage(this);
         life = new LifePage(this);
         tiles = new TilePage(this);
@@ -234,13 +238,14 @@ public class MainActivity extends Activity {
         super.onStart();
         VaultForm.renew(this);
         visible = true;
+        Notes.seen(this);
         if (ParentLock.closed(this, ParentLock.area(tab))) tab = 0;
         SyncJob.plan(this);
         Sources.plan(this);
         ShortcutActivity.offer(this, store);
         // Widget oder Sticker können inzwischen etwas eingetragen haben.
         if (store.seen != Store.revision) store = new Store(this);
-        if (Sync.active(this)) Sync.run(this, host);
+        if (Sync.any(this)) Sync.run(this, host);
         AutoBackup.run(this, store);
         Media.tidy(this, store);
         SleepWidget.update(this);
@@ -290,7 +295,7 @@ public class MainActivity extends Activity {
 
     /** Ob die Rolle dieses Handys die Seite zeigt. */
     private boolean allowed(int t) {
-        return (store.rights == null || store.rights.opens(t)) && (!Sync.child(this) || KidPage.open(t, store.role));
+        return (Rights.team(t) ? team.opens(t) : store.rights == null || store.rights.opens(t)) && (!Sync.child(this) || KidPage.open(t, store.role));
     }
 
     private void show(int t) {
@@ -316,7 +321,7 @@ public class MainActivity extends Activity {
         soundStatus = null;
         nurseStatus = null;
         drawn = SystemClock.elapsedRealtime();
-        stuck = Sync.blocked(this);
+        stuck = Sync.blocked(this, store.id);
         all &= AllPage.has(tab) && Children.several(this) && !Sync.child(this);
         if (kids()) KidsBar.draw(this, page, tab == 0, AllPage.has(tab) && !Sync.child(this));
         boolean child = Sync.child(this);
@@ -352,6 +357,7 @@ public class MainActivity extends Activity {
         else if (tab == BOARD || tab == JOBS || tab == POLLS || tab == SHOP || tab == ROLES) team.draw(page, tab);
         else if (tab == MEALS || tab == HOLIDAYS || tab == EXAMS) school.draw(page, tab);
         else if (tab == EVENINGS) parents.draw(page);
+        else if (tab == CARE) hands.draw(page);
         else if (tab == TILES) tiles.draw(page);
         else if (tab == RITUAL) new Ritual(this).draw(page);
         else if (tab == CALM) new CalmPage(this).draw(page);
@@ -414,7 +420,7 @@ public class MainActivity extends Activity {
 
     /** Auf diesen Seiten geht es um ein bestimmtes Kind. */
     private boolean kids() {
-        return tab != START && tab != MUSIC_PAGE && tab != RITUAL && (tab == MORE || section() != MORE);
+        return tab != START && tab != MUSIC_PAGE && tab != RITUAL && !Rights.team(tab) && (tab == MORE || section() != MORE);
     }
 
     private static boolean sub(int t) {
@@ -472,6 +478,12 @@ public class MainActivity extends Activity {
         return Children.several(this) ? Children.name(this, store.id).replaceAll("[\\\\/:*?\"<>|]", " ") + " " : "";
     }
 
+    /** Die Kinder auf diesem Handy haben sich geändert. */
+    void reload() {
+        store = new Store(this);
+        undo = null;
+    }
+
     void syncNow() {
         Sync.run(this, host);
     }
@@ -489,19 +501,18 @@ public class MainActivity extends Activity {
         changed(store);
     }
 
-    /** Dasselbe für ein anderes Kind, etwa wenn dort die Einträge der ganzen Familie liegen. */
+    /** Dasselbe für ein anderes Kind oder eine Familie. */
     void changed(Store s) {
         s.save();
-        ReminderReceiver.schedule(this, s);
+        ReminderReceiver.schedule(this, Homes.is(s.id) ? store : s);
         SleepWidget.update(this);
         render();
-        if (Store.denied) toast(T.t("Das können in eurem gemeinsamen Profil nur Eltern ändern."));
+        if (Store.denied) toast(T.t("Das können in eurer Familie nur Eltern ändern."));
         Store.denied = false;
     }
 
     // ---------------------------------------------------------------- Schlaf
 
-    /** Wechselt zu einem anderen Kind auf diesem Handy. */
     /** Zeigt die Seite für alle Kinder zusammen. */
     void everyone() {
         all = true;
@@ -509,6 +520,7 @@ public class MainActivity extends Activity {
         scroll.scrollTo(0, 0);
     }
 
+    /** Wechselt zu einem anderen Kind auf diesem Handy. */
     void choose(int child) {
         all = false;
         Children.select(this, child);
@@ -519,7 +531,12 @@ public class MainActivity extends Activity {
     }
 
     void addChild() {
-        Children.add(this);
+        families.newKid();
+    }
+
+    /** Das neue Kind ist angelegt und gewählt. */
+    void born() {
+        all = false;
         store = new Store(this);
         undo = null;
         open(0);
@@ -564,6 +581,7 @@ public class MainActivity extends Activity {
             page.addView(row, Ui.full(this, 10));
         }
 
+        if (!store.hasBirthDay && hands.only(page)) return;
         if (!store.hasBirthDay) {
             LinearLayout.LayoutParams big = new LinearLayout.LayoutParams(Ui.dp(this, 160), Ui.dp(this, 160));
             big.gravity = Gravity.CENTER_HORIZONTAL;
@@ -577,6 +595,7 @@ public class MainActivity extends Activity {
             return;
         }
 
+        hands.quick(page);
         SleepMath.Sleep last = store.last();
         SleepMath.Forecast f = store.forecast();
         if (!store.tracks(Track.SLEEP)) {
@@ -1100,6 +1119,7 @@ public class MainActivity extends Activity {
         if (to > 0) {
             int child = intent.getIntExtra(CHILD, store.id);
             for (int id : Children.ids(this)) if (id == child && id != store.id) choose(id);
+            for (int f : Homes.ids(this)) if (f == child) Homes.select(this, f);
             setIntent(new Intent(this, MainActivity.class));
             // Benachrichtigungen zum Vorrat betreffen immer die Milch.
             if (to == STOCK) stock.show(1);
@@ -1332,7 +1352,7 @@ public class MainActivity extends Activity {
 
     /** Ob ein Punkt zu dem gehört, was festgehalten wird. */
     boolean tracked(String name) {
-        return (store.rights == null || store.rights.shows(name)) && Track.has(name, store.track, store.months());
+        return (Rights.team(name) ? team.shows(name) : store.rights == null || store.rights.shows(name)) && Track.has(name, store.track, store.months());
     }
 
     /** Ob ein Punkt festgehalten wird und zum Alter passt. Ohne Geburtstag passt alles. */

@@ -79,13 +79,13 @@ final class StockPage {
         else if (part == 1) milk(page);
         else shopping(page);
         page.addView(Ui.title(a, T.t("Mit dem anderen Handy")));
-        boolean shared = Sync.active(a), stuck = !Sync.problem(a).isEmpty();
-        page.addView(Ui.text(a, shared ? Sync.state(a) : T.t("Das gemeinsame Profil ist für {0} auf diesem Handy nicht eingerichtet, deshalb bleibt alles nur hier.", a.babyName()), 15, stuck || !shared ? Ui.ACCENT : Ui.TEXT));
-        page.addView(Ui.button(a, shared ? T.t("Jetzt abgleichen") : T.t("Gemeinsames Profil einrichten"), false, v -> {
+        boolean shared = Sync.active(a, a.store.id), stuck = !Sync.problem(a, a.store.id).isEmpty();
+        page.addView(Ui.text(a, shared ? Sync.state(a, a.store.id) : T.t("{0} ist auf diesem Handy mit niemandem geteilt, deshalb bleibt alles nur hier.", a.babyName()), 15, stuck || !shared ? Ui.ACCENT : Ui.TEXT));
+        page.addView(Ui.button(a, shared ? T.t("Jetzt abgleichen") : T.t("Jemanden einladen"), false, v -> {
             if (shared) a.syncNow();
             else a.family();
         }), Ui.full(a, 8));
-        if (!Sync.versions(a).isEmpty()) page.addView(Ui.text(a, Sync.versions(a), 15, Ui.ACCENT), Ui.full(a, 8));
+        if (!Sync.versions(a, a.store.id).isEmpty()) page.addView(Ui.text(a, Sync.versions(a, a.store.id), 15, Ui.ACCENT), Ui.full(a, 8));
         page.addView(Ui.text(a, T.t("Bestand, Verbrauch, Muttermilch und Einkaufsliste werden abgeglichen. Beide Handys brauchen dafür die gleiche App-Version. Fotos bleiben auf diesem Handy."), 14, Ui.DIM), Ui.full(a, 8));
     }
 

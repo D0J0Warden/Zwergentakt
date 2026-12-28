@@ -2794,7 +2794,7 @@ Idee senden	Idee sturen
 Nächste Idee ab {0}	Volgend idee vanaf {0}
 Meine Idee	Mijn idee
 Was fehlt dir in der App, was könnte einfacher sein? Dein Mailprogramm öffnet sich, du schreibst deine Idee und schickst sie selbst ab. Der Empfänger sieht dabei deine Mailadresse. Danach geht es in 14 Tagen wieder.	Wat mis je in de app, wat kan eenvoudiger? Je mailprogramma opent, je schrijft je idee en verstuurt het zelf. De ontvanger ziet daarbij je e-mailadres. Daarna kan het over 14 dagen weer.
-Zwergentakt braucht wieder Zugriff auf deine Dateien, für Sicherung und gemeinsames Profil.	Zwergentakt heeft weer toegang tot je bestanden nodig, voor de back-up en het gedeelde profiel.
+Zwergentakt braucht wieder Zugriff auf deine Dateien, für Sicherung und Familie.	Zwergentakt heeft weer toegang tot je bestanden nodig, voor de back-up en het gezin.
 Zugriff erlauben	Toegang toestaan
 Dieser Browser kann keine Ordner merken. Nimm am Computer Chrome oder Edge.	Deze browser kan geen mappen onthouden. Gebruik op de computer Chrome of Edge.
 Dieser Browser kann keine gemeinsame Datei nutzen. Nimm am Computer Chrome oder Edge.	Deze browser kan geen gedeeld bestand gebruiken. Gebruik op de computer Chrome of Edge.
@@ -2815,3 +2815,206 @@ Darf mich abholen	Mag me ophalen
 Version {0}. Alle Daten bleiben auf diesem Handy, außer du teilst oder exportierst sie selbst. Der Quellcode ist für alle einsehbar, Änderungen sind nicht erlaubt. Welche freien Bausteine darin stecken, steht unter „Lizenzen“. Die App ist kein Medizinprodukt und ersetzt keine ärztliche Beratung.	Versie {0}. Alle gegevens blijven op deze telefoon, tenzij je ze zelf deelt of exporteert. Iedereen kan de broncode bekijken, wijzigingen zijn niet toegestaan. Welke vrije onderdelen erin zitten, staat onder ‘Licenties’. De app is geen medisch hulpmiddel en vervangt geen medisch advies.
 Quellcode für alle einsehbar	Broncode voor iedereen in te zien
 Der Quellcode steht auf GitHub. Die App darfst du kostenlos nutzen und unverändert weitergeben.	De broncode staat op GitHub. Je mag de app gratis gebruiken en ongewijzigd doorgeven.
+Teilt die Nächte auf, damit alle einmal durchschlafen. Der Plan erscheint auf „Heute“, im Nachtmodus und auf den Handys eurer Familie.	Verdeelt de nachten, zodat iedereen af en toe kan doorslapen. Het plan verschijnt op ‘Vandaag’, in de nachtmodus en op de telefoons van jullie gezin.
+Alle Familien	Alle gezinnen
+Jede Familie hat eigene Personen, eine eigene Pinnwand und eigene Listen. Ein Kind kann in mehreren Familien sein, zum Beispiel bei Mama und bei Papa.	Elk gezin heeft eigen personen, een eigen prikbord en eigen lijsten. Een kind kan in meerdere gezinnen zitten, bijvoorbeeld bij mama en bij papa.
+Weitere Familie anlegen	Nog een gezin aanmaken
+Weitere Familie	Nog een gezin
+Eine weitere Familie brauchst du nur, wenn verschiedene Menschen Verschiedenes sehen sollen, etwa in Patchwork-Familien oder als Tagesmutter.	Je hebt alleen een extra gezin nodig als verschillende mensen verschillende dingen moeten zien, bijvoorbeeld in samengestelde gezinnen of als gastouder.
+noch keine	nog geen
+Personen	Personen
+Du	Jij
+Person ohne Namen	Persoon zonder naam
+Hier legst du fest, wer zur Familie gehört. Pinnwand, Aufgaben, Einkauf und Abstimmungen sieht nur diese Familie.	Hier bepaal je wie bij het gezin hoort. Prikbord, taken, boodschappen en stemmingen ziet alleen dit gezin.
+Name der Familie	Naam van het gezin
+Zum Beispiel: Familie Sommer	Bijvoorbeeld: Gezin De Vries
+Auch in: {0}	Ook in: {0}
+In dieser Familie ist noch kein Kind.	In dit gezin zit nog geen kind.
+Kind hinzufügen	Kind toevoegen
+Dabei mit eigenem Handy	Doet mee met eigen telefoon
+Eingeladen, noch nicht dabei	Uitgenodigd, doet nog niet mee
+Ohne eigenes Handy	Zonder eigen telefoon
+Hat noch eine ältere Version. Ab 5.0 gleicht das Handy wieder ab und bekommt einen eigenen Code.	Heeft nog een oudere versie. Vanaf 5.0 synchroniseert de telefoon weer en krijgt hij een eigen code.
+Person hinzufügen	Persoon toevoegen
+Eine Person braucht kein Handy, um Aufgaben zu bekommen oder abzustimmen. Mit einer Einladung ist sie auf dem eigenen Handy dabei.	Een persoon heeft geen telefoon nodig om taken te krijgen of te stemmen. Met een uitnodiging doet die mee op de eigen telefoon.
+Rollen und Berechtigungen	Rollen en rechten
+Noch liegt alles nur auf diesem Handy. Bei der ersten Einladung legst du eine Datei in Google Drive an, danach gleichen sich eure Handys von selbst ab.	Alles staat nog alleen op deze telefoon. Bij de eerste uitnodiging maak je een bestand in Google Drive, daarna synchroniseren jullie telefoons vanzelf.
+Familie von diesem Handy entfernen	Gezin van deze telefoon verwijderen
+Abgleich	Synchronisatie
+Nicht mehr gemeinsam nutzen	Niet meer delen
+Nicht mehr gemeinsam nutzen?	Niet meer delen?
+Alle Einträge bleiben auf diesem Handy, gleichen sich aber nicht mehr ab. Die anderen machen ohne dich weiter.	Alles blijft op deze telefoon, maar wordt niet meer gesynchroniseerd. De anderen gaan zonder jou verder.
+Pinnwand, Aufgaben, Listen und Personen dieser Familie werden auf diesem Handy gelöscht. Die Kinder und ihre Einträge bleiben. Auf anderen Handys ändert sich nichts.	Prikbord, taken, lijsten en personen van dit gezin worden van deze telefoon verwijderd. De kinderen en hun gegevens blijven. Op andere telefoons verandert er niets.
+Anzeigen	Tonen
+Name, Geburtstag und Schlaf	Naam, verjaardag en slaap
+Aus dieser Familie nehmen	Uit dit gezin halen
+Von diesem Handy entfernen	Van deze telefoon verwijderen
+Neues Kind	Nieuw kind
+{0} teilen?	{0} delen?
+Danach sehen alle in dieser Familie die Einträge von {0}: {1}	Daarna ziet iedereen in dit gezin de gegevens van {0}: {1}
+Zu welcher Familie gehört das Kind?	Bij welk gezin hoort het kind?
+Name, zum Beispiel Oma Inge	Naam, bijvoorbeeld Oma Inge
+Rolle	Rol
+Bitte gib der Person einen Namen.	Geef de persoon een naam.
+Einladung zeigen	Uitnodiging tonen
+Auf ein neues Handy einladen	Uitnodigen op een nieuwe telefoon
+Aufs eigene Handy einladen	Uitnodigen op eigen telefoon
+Einladung zurücknehmen	Uitnodiging intrekken
+Der Code gilt nicht mehr.	De code is niet meer geldig.
+Code für die Sicherungen dieser Person	Code voor de back-ups van deze persoon
+Ohne eigenes Passwort öffnet dieser Code die Sicherungen vom Handy dieser Person, falls es verloren geht:\n\n{0}\n\nEinladen kann man damit niemanden.	Zonder eigen wachtwoord opent deze code de back-ups van de telefoon van deze persoon als die kwijtraakt:\n\n{0}\n\nJe kunt er niemand mee uitnodigen.
+Neue Person	Nieuwe persoon
+Das Handy dieser Person gleicht danach nicht mehr ab. Was schon darauf ist, bleibt dort. Nimm der Person in Google Drive auch den Zugriff auf „{0}“.	De telefoon van deze persoon synchroniseert daarna niet meer. Wat er al op staat, blijft daar. Neem de persoon in Google Drive ook de toegang tot ‘{0}’ af.
+Aufgaben und Stimmen dieser Person bleiben erhalten.	Taken en stemmen van deze persoon blijven bewaard.
+Einmal vorbereiten	Eén keer voorbereiden
+Dieser Code gilt nur für {0} und für ein Handy. Nach dem Annehmen verfällt er. Danach tippst du auf „Jetzt übergeben“.	Deze code geldt alleen voor {0} en voor één telefoon. Na het accepteren vervalt hij. Tik daarna op ‘Nu overdragen’.
+Dieser Code gilt nur für {0}, für ein Handy und mit der Rolle „{1}“. Nach dem Annehmen verfällt er.	Deze code geldt alleen voor {0}, voor één telefoon en met de rol ‘{1}’. Na het accepteren vervalt hij.
+1. Öffne Google Drive und suche „{0}“.\n2. Tippe auf Teilen, gib die Adresse der Person ein und wähle „Mitbearbeiter“.\n3. Auf dem anderen Handy Zwergentakt installieren und „Ich betreue Kinder“ wählen, sonst Orga, Betreuung, Einladung annehmen. Die Datei liegt in Drive unter „Für mich freigegeben“.\n4. Dort den Code scannen oder eintippen.\n\nTeile die Datei nur mit einzelnen Personen und nicht über einen offenen Link.	1. Open Google Drive en zoek ‘{0}’.\n2. Tik op Delen, vul het adres van de persoon in en kies ‘Bewerker’.\n3. Installeer Zwergentakt op de andere telefoon en kies ‘Ik pas op kinderen’, of anders Orga, Opvang, Uitnodiging accepteren. In Drive staat het bestand onder ‘Gedeeld met mij’.\n4. Scan of typ daar de code.\n\nDeel het bestand alleen met afzonderlijke personen en niet via een open link.
+1. Öffne Google Drive und suche „{0}“.\n2. Tippe auf Teilen, gib die Adresse der Person ein und wähle „Mitbearbeiter“.\n3. Auf dem anderen Handy Zwergentakt installieren, dann Mehr, Familie, Einladung annehmen. Die Datei liegt in Drive unter „Für mich freigegeben“.\n4. Dort den Code scannen oder eintippen.\n\nTeile die Datei nur mit einzelnen Personen und nicht über einen offenen Link.	1. Open Google Drive en zoek ‘{0}’.\n2. Tik op Delen, vul het adres van de persoon in en kies ‘Bewerker’.\n3. Installeer Zwergentakt op de andere telefoon en ga naar Meer, Familie, Uitnodiging accepteren. In Drive staat het bestand onder ‘Gedeeld met mij’.\n4. Scan of typ daar de code.\n\nDeel het bestand alleen met afzonderlijke personen en niet via een open link.
+Ein Handy in eurer Familie hat noch eine ältere Version. Es gleicht erst wieder ab, wenn dort mindestens Version 5.0 läuft.	Een telefoon in jullie gezin heeft nog een oudere versie. Die synchroniseert pas weer vanaf versie 5.0.
+Die Familie wird geladen.	Het gezin wordt geladen.
+Die gewählte Datei gehört zu keiner Familie.	Het gekozen bestand hoort bij geen enkel gezin.
+Dieser Einladungscode gilt nicht mehr. Bitte lass dir eine neue Einladung geben.	Deze uitnodigingscode is niet meer geldig. Vraag om een nieuwe uitnodiging.
+Diese Betreuung ist hier schon eingerichtet.	Deze opvang is hier al ingesteld.
+Diese Familie ist hier schon eingerichtet.	Dit gezin is hier al ingesteld.
+Betreuung	Opvang
+Übergib Kinder an Babysitter, Tagesmutter oder Großeltern, für ein paar Stunden oder jeden Tag. Ihr bestätigt beide, und du kannst sie jederzeit zurücknehmen.	Draag kinderen over aan een oppas, gastouder of grootouders, voor een paar uur of elke dag. Jullie bevestigen allebei en je kunt ze altijd terugnemen.
+Kinder, die du betreust	Kinderen op wie jij past
+Wer deine Kinder betreut	Wie op jouw kinderen past
+Betreuung einrichten	Opvang instellen
+Ich betreue Kinder: Einladung annehmen	Ik pas op kinderen: uitnodiging accepteren
+Benachrichtigungen	Meldingen
+Die Betreuung sieht nur, was du auswählst. Nach der Rückgabe verschwinden die Kinder von ihrem Handy.	De oppas ziet alleen wat jij kiest. Na het teruggeven verdwijnen de kinderen van die telefoon.
+Sieht: {0}	Ziet: {0}
+Eingerichtet von {0}. Was du hier änderst, geht über das Handy, auf dem die Betreuung eingerichtet ist.	Ingesteld door {0}. Wat je hier wijzigt, loopt via de telefoon waarop de opvang is ingesteld.
+dem anderen Elternteil	de andere ouder
+Jetzt übergeben	Nu overdragen
+Übergabe abbrechen	Overdracht annuleren
+Bestätigen: wieder bei uns	Bevestigen: weer bij ons
+Zurücknehmen	Terugnemen
+Wird gerade geladen.	Wordt geladen.
+Eltern: {0}	Ouders: {0}
+Du siehst: {0}	Jij ziet: {0}
+Ja, ich übernehme	Ja, ik neem het over
+Ablehnen	Weigeren
+Die Angaben kommen gleich an.	De gegevens komen er zo aan.
+{0} öffnen	{0} openen
+Zurückgeben	Teruggeven
+Doch noch behalten	Toch nog houden
+Diese Betreuung beenden	Deze opvang beëindigen
+Diese Betreuung beenden?	Deze opvang beëindigen?
+Danach können dir die Eltern die Kinder nur mit einer neuen Einladung übergeben.	Daarna kunnen de ouders de kinderen alleen met een nieuwe uitnodiging aan jou overdragen.
+Angeboten seit {0}, wartet auf die Bestätigung	Aangeboden sinds {0}, wacht op bevestiging
+Möchtest du übernehmen?	Wil je het overnemen?
+Dort seit {0}	Daar sinds {0}
+Bei dir seit {0}	Bij jou sinds {0}
+Soll zurück, seit {0}	Moet terug, sinds {0}
+Zurückgegeben, wartet auf die Bestätigung der Eltern	Teruggegeven, wacht op bevestiging van de ouders
+Gerade bei euch	Nu bij jullie
+Gerade bei den Eltern	Nu bij de ouders
+Notfallkarte und Nummern	Noodkaart en nummers
+Du sollst übernehmen: {0}. Bitte bestätigen.	Je wordt gevraagd over te nemen: {0}. Bevestig dit.
+Tagesplan	Dagplan
+Sobald dir ein Kind übergeben ist, erscheint es hier mit Notfallkarte und Tagesplan.	Zodra een kind aan jou is overgedragen, verschijnt het hier met noodkaart en dagplan.
+Eigenes Kind eintragen	Eigen kind toevoegen
+Angeboten. {0} bekommt eine Nachricht und bestätigt in der App.	Aangeboden. {0} krijgt een bericht en bevestigt in de app.
+Wieder bei euch. Auf dem anderen Handy verschwinden die Einträge beim nächsten Abgleich.	Weer bij jullie. Op de andere telefoon verdwijnen de gegevens bij de volgende synchronisatie.
+Übernommen. Die Eltern sehen es beim nächsten Abgleich.	Overgenomen. De ouders zien het bij de volgende synchronisatie.
+Zurückgegeben. Die Eltern bestätigen noch.	Teruggegeven. De ouders moeten nog bevestigen.
+Abgelehnt. Die Eltern sehen es beim nächsten Abgleich.	Geweigerd. De ouders zien het bij de volgende synchronisatie.
+Wer betreut?	Wie past er op?
+Name, zum Beispiel Tanja	Naam, bijvoorbeeld Tanja
+Welche Kinder?	Welke kinderen?
+Was soll die Betreuung sehen?	Wat mag de oppas zien?
+Vom Tagebuch sind es nur die letzten sieben Tage. Familienpinnwand, Einkauf, Taschengeld und Album bleiben immer bei euch.	Van het dagboek zijn het alleen de laatste zeven dagen. Prikbord, boodschappen, zakgeld en album blijven altijd bij jullie.
+Bitte wähle mindestens ein Kind.	Kies minstens één kind.
+Betreuung {0}	Opvang {0}
+Die Kinder sind gerade dort. Nimm sie besser erst zurück, sonst gehen Einträge verloren, die noch nicht abgeglichen sind.	De kinderen zijn daar nu. Neem ze liever eerst terug, anders gaan gegevens verloren die nog niet gesynchroniseerd zijn.
+Danach braucht {0} eine neue Einladung, um eure Kinder wieder zu übernehmen.	Daarna heeft {0} een nieuwe uitnodiging nodig om jullie kinderen weer over te nemen.
+Unsere Familie	Ons gezin
+Familie {0}	Gezin {0}
+Familie von {0}	Gezin van {0}
+In Betreuung	Bij de oppas
+Dafür müssen beide Handys in derselben Familie sein. Die Stunden daneben gehen auch ohne.	Hiervoor moeten beide telefoons in hetzelfde gezin zitten. De uren ernaast werken ook zonder.
+Dieses Handy hat in der Familie die Rolle „Kind“. Diese Ansicht gibt es nur in der vollständigen Fassung. Eltern können die Rolle auf ihrem Handy ändern.	Deze telefoon heeft in het gezin de rol ‘Kind’. Deze weergave is er alleen in de volledige versie. Ouders kunnen de rol op hun telefoon wijzigen.
+Die Angaben stehen in deiner Sicherung und bei allen, mit denen du dieses Kind teilst.	De gegevens staan in je back-up en bij iedereen met wie je dit kind deelt.
+Das können in eurer Familie nur Eltern ändern.	In jullie gezin kunnen alleen ouders dit wijzigen.
+Kein Wettbewerb, nur eine Erinnerung, dass alle mal dran sind. Seid ihr in derselben Familie, seht ihr beide dieselbe Liste.	Geen wedstrijd, alleen een herinnering dat iedereen eens aan de beurt is. Zitten jullie in hetzelfde gezin, dan zien jullie allebei dezelfde lijst.
+Kinder an Babysitter oder Tagesmutter übergeben und zurücknehmen	Kinderen overdragen aan een oppas of gastouder en terugnemen
+{0} Familien mit Kindern, Personen und Einladungen	{0} gezinnen met kinderen, personen en uitnodigingen
+Kinder, Personen und Einladungen	Kinderen, personen en uitnodigingen
+Wer darf was sehen und ändern?	Wie mag wat zien en wijzigen?
+In eine Familie oder als Betreuung	In een gezin of als oppas
+Ausgeschaltet	Uitgeschakeld
+Pinnwand, Abstimmungen, Einkaufslisten und Übergaben	Prikbord, stemmingen, boodschappenlijsten en overdrachten
+Worüber möchtest du benachrichtigt werden?	Waarover wil je meldingen krijgen?
+Familie, Betreuung und Kinder	Gezin, opvang en kinderen
+Pinnwand, Abstimmungen, Aufgaben und Einkauf	Prikbord, stemmingen, taken en boodschappen
+Kita, Schule und Elternabende	Kinderopvang, school en ouderavonden
+Termine, Vorsorge und Entwicklung	Afspraken, controles en ontwikkeling
+Vorrat, Übergabe und Nachtdienst	Voorraad, overdracht en nachtdienst
+Album, Hobbys, Wörter und To-do-Liste	Album, hobby’s, woorden en takenlijst
+Auch die anderen Handys in eurer Familie haben noch keine Sicherung.	Ook de andere telefoons in jullie gezin hebben nog geen back-up.
+Höchstens zwei am Tag, auf der Seite Heute. Die Antworten machen eure eigenen Vorhersagen genauer und werden nicht verschickt, nur in eurer Familie abgeglichen.	Hoogstens twee per dag, op de pagina Vandaag. De antwoorden maken jullie eigen voorspellingen nauwkeuriger en worden niet verstuurd, alleen binnen jullie gezin gesynchroniseerd.
+Ich habe eine Einladung	Ik heb een uitnodiging
+Wer nutzt die App hier?	Wie gebruikt de app hier?
+Danach richtet sich, was du als Nächstes siehst. Später geht auch alles andere.	Dit bepaalt wat je hierna ziet. Al het andere kan later ook nog.
+Eltern: Wir richten unsere Familie ein	Ouders: wij stellen ons gezin in
+Ich gehöre zu einer Familie, die Zwergentakt schon nutzt	Ik hoor bij een gezin dat Zwergentakt al gebruikt
+Ich betreue Kinder, zum Beispiel als Babysitter oder Tagesmutter	Ik pas op kinderen, bijvoorbeeld als oppas of gastouder
+Hast du eigene Kinder und betreust auch andere, beginne mit deiner Familie. Die Betreuung kommt danach dazu, beides bleibt getrennt.	Heb je zelf kinderen en pas je ook op andere, begin dan met je gezin. De opvang komt er daarna bij, beide blijven gescheiden.
+Kinder betreuen	Op kinderen passen
+Eltern übergeben dir ihre Kinder in der App. Du kannst mehrere Familien gleichzeitig betreuen.	Ouders dragen hun kinderen in de app aan jou over. Je kunt voor meerdere gezinnen tegelijk oppassen.
+Einmal einladen lassen	Eén keer laten uitnodigen
+Die Eltern öffnen Orga, Betreuung und richten dich ein. Du bekommst eine Datei und einen Code.	De ouders openen Orga, Opvang en voegen je toe. Je krijgt een bestand en een code.
+Übernehmen und bestätigen	Overnemen en bevestigen
+Übergeben dir die Eltern ein Kind, tippst du auf „Ja, ich übernehme“. Dann siehst du Notfallkarte, Tagebuch und was die Eltern sonst freigeben.	Dragen de ouders een kind aan jou over, tik dan op ‘Ja, ik neem het over’. Dan zie je de noodkaart, het dagboek en wat de ouders verder delen.
+Am Ende tippst du auf „Zurückgeben“, und die Eltern bestätigen. Danach verschwinden die Einträge von deinem Handy.	Aan het eind tik je op ‘Teruggeven’ en bevestigen de ouders. Daarna verdwijnen de gegevens van je telefoon.
+Ich habe noch keine Einladung	Ik heb nog geen uitnodiging
+In eurer Familie	In jullie gezin
+{0} ist auf diesem Handy mit niemandem geteilt, deshalb bleibt alles nur hier.	{0} is op deze telefoon met niemand gedeeld, daarom blijft alles alleen hier.
+Jemanden einladen	Iemand uitnodigen
+Dieses Handy hat keinen Zugang mehr zu dieser Familie. Mit einer neuen Einladung geht es weiter.	Deze telefoon heeft geen toegang meer tot dit gezin. Met een nieuwe uitnodiging kun je verder.
+Die gemeinsame Datei ist verschlüsselt. Bitte gib den Einladungscode ein.	Het gedeelde bestand is versleuteld. Voer de uitnodigingscode in.
+{0} hat übernommen: {1}	{0} heeft overgenomen: {1}
+{0} möchte zurückgeben: {1}	{0} wil teruggeven: {1}
+{0} hat abgelehnt: {1}	{0} heeft geweigerd: {1}
+Wieder bei den Eltern: {0}	Weer bij de ouders: {0}
+Diese Seite ist in dieser Familie für dich ausgeblendet.	Deze pagina is in dit gezin voor jou verborgen.
+Was du hier schreibst, sehen alle in dieser Familie.\n\nNicht erlaubt sind Beleidigungen, Drohungen, Hass, Gewalt, sexuelle Inhalte und private Angaben über andere.\n\nStört dich ein Beitrag, tippe auf die drei Punkte und dann auf „Melden“. Er ist dann ausgeblendet, bis Eltern entscheiden. Eltern können Beiträge löschen und Personen aus der Familie nehmen.\n\nDie Beiträge liegen nur auf euren Handys und in eurer gemeinsamen Datei. Der Entwickler der App kann sie nicht sehen.	Wat je hier schrijft, ziet iedereen in dit gezin.\n\nBeledigingen, bedreigingen, haat, geweld, seksuele inhoud en privégegevens over anderen zijn niet toegestaan.\n\nStoort een bericht je, tik dan op de drie puntjes en daarna op ‘Melden’. Het is dan verborgen tot de ouders beslissen. Ouders kunnen berichten verwijderen en personen uit het gezin halen.\n\nDe berichten staan alleen op jullie telefoons en in jullie gedeelde bestand. De ontwikkelaar van de app kan ze niet zien.
+Kurze Nachrichten für alle in dieser Familie. Andere Familien sehen sie nicht.	Korte berichten voor iedereen in dit gezin. Andere gezinnen zien ze niet.
+Eine Liste je Geschäft, für alle in dieser Familie. Im Laden antippen, was im Wagen liegt.	Eén lijst per winkel, voor iedereen in dit gezin. Tik in de winkel aan wat in de kar ligt.
+Jede Person hat eine Rolle. Sie bestimmt, was die Person sieht und ändern darf. Eltern sind die Verwalter.	Elke persoon heeft een rol. Die bepaalt wat de persoon ziet en mag wijzigen. Ouders zijn de beheerders.
+Wer hat welche Rolle?	Wie heeft welke rol?
+Personen verwalten	Personen beheren
+Was die Rollen sehen und dürfen	Wat de rollen zien en mogen
+Sollen Großeltern zum Beispiel die Einkaufsliste nicht sehen, tippe auf die Rolle und wähle dort „Nicht zeigen“. Für einzelne Personen legst du eine eigene Rolle an.	Mogen grootouders bijvoorbeeld de boodschappenlijst niet zien, tik dan op de rol en kies ‘Verbergen’. Voor afzonderlijke personen maak je een eigen rol.
+Die Rollen verhindern versehentliche Änderungen in der App, sie sind keine Verschlüsselung. Wer einen Einladungscode hat, könnte die Datei auch anders öffnen. Soll jemand sicher nichts ändern können, gib die Datei in Google Drive nur zum Ansehen frei.	De rollen voorkomen onbedoelde wijzigingen in de app, ze zijn geen versleuteling. Wie een uitnodigingscode heeft, zou het bestand ook anders kunnen openen. Mag iemand echt niets kunnen wijzigen, deel het bestand in Google Drive dan alleen om te bekijken.
+Zurücksetzen	Herstellen
+Personen mit dieser Rolle können danach nur noch ansehen, bis du ihnen eine andere gibst.	Personen met deze rol kunnen daarna alleen nog kijken, tot je ze een andere geeft.
+Baut euch Knöpfe für alles, was in der App noch fehlt. Ein Tipp darauf schreibt den Eintrag ins Tagebuch. In der Familie sehen alle dieselben Kacheln.	Maak knoppen voor alles wat nog in de app ontbreekt. Eén tik schrijft het in het dagboek. In het gezin ziet iedereen dezelfde tegels.
+Der Abgleich mit der Familie steht	De synchronisatie met het gezin staat stil
+Familie und Einladungen	Gezin en uitnodigingen
+Hier legst du fest, wer zu eurer Familie gehört, auch ohne eigenes Handy. Mit einer Einladung sind andere auf ihrem Handy dabei. Jede Person bekommt dafür einen eigenen Code, den du jederzeit zurücknehmen kannst. Ihr braucht nur eine gemeinsame Datei in Google Drive, kein Konto bei der App.	Hier bepaal je wie bij jullie gezin hoort, ook zonder eigen telefoon. Met een uitnodiging doen anderen mee op hun telefoon. Elke persoon krijgt daarvoor een eigen code, die je altijd kunt intrekken. Jullie hebben alleen een gedeeld bestand in Google Drive nodig, geen account bij de app.
+Tippe auf „Person hinzufügen“, zum Beispiel für den anderen Elternteil. Nutzt du die App allein, geh einfach weiter.	Tik op ‘Persoon toevoegen’, bijvoorbeeld voor de andere ouder. Gebruik je de app alleen, ga dan gewoon verder.
+Eltern verwalten alles. Bei allen anderen bestimmst du je Bereich, was sie sehen und ändern dürfen. So sehen Großeltern zum Beispiel das Tagebuch, aber nicht die Einkaufsliste.	Ouders beheren alles. Voor alle anderen bepaal je per onderdeel wat ze mogen zien en wijzigen. Zo zien grootouders bijvoorbeeld het dagboek, maar niet de boodschappenlijst.
+Tippe unten auf „Großeltern und Betreuung“ und sieh dir an, was sie dürfen.	Tik onderaan op ‘Grootouders en oppas’ en bekijk wat ze mogen.
+Pinnwand, Einkauf und Abstimmungen	Prikbord, boodschappen en stemmingen
+Was die ganze Familie angeht, steht an einem Ort und nicht bei einem einzelnen Kind. Lebt ein Kind in zwei Familien, bleiben beide getrennt. Welche Neuigkeiten dein Handy meldet, stellst du unter Mehr, Benachrichtigungen ein.	Wat het hele gezin aangaat, staat op één plek en niet bij één kind. Woont een kind in twee gezinnen, dan blijven beide gescheiden. Welk nieuws je telefoon meldt, stel je in onder Meer, Meldingen.
+Pinne eine kurze Nachricht an. Einkaufslisten, Aufgaben und Abstimmungen findest du im Reiter Orga.	Prik een kort bericht op. Boodschappenlijsten, taken en stemmingen vind je op het tabblad Orga.
+Babysitter und Betreuung	Oppas en opvang
+Übergib Kinder für ein paar Stunden an Babysitter, Tagesmutter oder Großeltern. Du bestimmst, was sie sehen. Sie bestätigen die Übernahme, du bestätigst die Rückgabe. Betreust du selbst Kinder, nimmst du hier die Einladung der Eltern an.	Draag kinderen voor een paar uur over aan een oppas, gastouder of grootouders. Jij bepaalt wat ze zien. Zij bevestigen de overname, jij bevestigt het teruggeven. Pas je zelf op kinderen, dan accepteer je hier de uitnodiging van de ouders.
+Tippe auf „Betreuung einrichten“. Braucht ihr das gerade nicht, geh einfach weiter.	Tik op ‘Opvang instellen’. Hebben jullie dat nu niet nodig, ga dan gewoon verder.
+Nicht nötig. Sicherungen öffnen die Codes eurer Familie.	Niet nodig. De codes van jullie gezin openen de back-ups.
+Diese Sicherung öffnet ein Code aus eurer Familie. Er steht auf dem Handy eines anderen Elternteils unter Mehr, Familie bei deinem Namen.	Een code van jullie gezin opent deze back-up. Die staat op de telefoon van een andere ouder onder Meer, Familie bij je naam.
+Gib den Code nur dieser Person und nicht zusammen mit der Datei weiter.	Geef de code alleen aan deze persoon en niet samen met het bestand.
+Den Einladungscode zeigt das andere Handy unter Mehr, Familie bei deinem Namen.	De andere telefoon toont de uitnodigingscode onder Meer, Familie bij je naam.
+Schlaf, Essen und Tagebuch	Slaap, eten en dagboek
+Kita, Schule und Hausaufgaben	Kinderopvang, school en huiswerk
+Termine, Krankheit und Medikamente	Afspraken, ziekte en medicijnen
+Neue Nachrichten an der Pinnwand	Nieuwe berichten op het prikbord
+Neue Abstimmungen	Nieuwe stemmingen
+Neues auf Einkaufslisten	Nieuws op boodschappenlijsten
+Übergaben an Betreuer	Overdrachten aan oppassers
+Neu an der Pinnwand	Nieuw op het prikbord
+Neu auf der Einkaufsliste	Nieuw op de boodschappenlijst

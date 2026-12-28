@@ -95,4 +95,16 @@ final class Team {
         l.sort((x, y) -> x.state != y.state ? y.state - x.state : Long.compare(y.at, x.at));
         return l;
     }
+
+    /** Was ein Abgleich neu gebracht hat, je Art die Zeilen für die Benachrichtigung. known: Kennungen von vorher. */
+    static java.util.Map<String, List<String>> fresh(List<Thing> things, java.util.Set<String> known, String me, Rights rights, long now) {
+        java.util.Map<String, List<String>> out = new java.util.HashMap<>();
+        for (Thing t : things) {
+            boolean kind = t.kind.equals(Thing.PIN) && t.count == 0 || t.kind.equals(Thing.POLL) && t.count == 0 && t.state == 0 || t.kind.equals(Thing.SHOP) && t.state == 0;
+            // Beim ersten Abgleich kommt vieles auf einmal, das nicht neu ist.
+            if (!kind || known.contains(t.id) || t.mod < now - 2 * SleepMath.DAY || !me.isEmpty() && t.by.equals(me) || rights != null && rights.level(t.kind) == Rights.HIDE) continue;
+            out.computeIfAbsent(t.kind, x -> new ArrayList<>()).add(t.kind.equals(Thing.SHOP) || t.by.isEmpty() ? t.title : t.by + ": " + t.title);
+        }
+        return out;
+    }
 }

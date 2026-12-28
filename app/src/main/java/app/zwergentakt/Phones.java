@@ -185,7 +185,7 @@ final class Phones {
         if (!any) return "";
         if (!have.isEmpty()) return String.join(" ", have);
         if (!unknown.isEmpty()) return T.t("Noch unbekannt, ob es dort eine Sicherung gibt: {0}. Dafür braucht das Handy dort Version 3.8.1 oder neuer.", String.join(", ", unknown));
-        return old != 0 ? T.t("Ob ein anderes Handy eine Sicherung hat, ist nicht bekannt.") : T.t("Auch die anderen Handys in eurem gemeinsamen Profil haben noch keine Sicherung.");
+        return old != 0 ? T.t("Ob ein anderes Handy eine Sicherung hat, ist nicht bekannt.") : T.t("Auch die anderen Handys in eurer Familie haben noch keine Sicherung.");
     }
 
     /**

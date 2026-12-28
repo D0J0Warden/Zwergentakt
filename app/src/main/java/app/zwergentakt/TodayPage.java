@@ -198,8 +198,8 @@ final class TodayPage {
         Store store = a.store;
         long now = System.currentTimeMillis();
         // Was sofort zählt, steht unabhängig von den Sternen hier.
-        String stuck = Sync.blocked(a);
-        if (!stuck.isEmpty()) a.card(T.t("Gemeinsames Profil: Abgleich steht"), stuck, a::family);
+        String stuck = Sync.blocked(a, store.id);
+        if (!stuck.isEmpty()) a.card(T.t("Der Abgleich mit der Familie steht"), stuck, a::family);
         if (StartPage.supportOpen(a)) a.card(T.t("Nur eine Unterstützung"), T.t("Alle Werte sind nur Richtwerte, nehmt sie nicht zu ernst. Tippe, um mehr zu lesen."), () -> StartPage.support(a));
         a.running();
         if (store.tracks(Track.SLEEP) && !store.sleeps.isEmpty()) total(page, f, now);
@@ -254,6 +254,7 @@ final class TodayPage {
     /** Was heute noch abzuhaken ist, ein Tipp genügt. */
     private void habits(LinearLayout page) {
         LinearLayout row = null;
+        if (ParentLock.closed(a, ParentLock.FREE)) return;
         for (Thing t : a.life.openHabits()) {
             boolean left = row == null || row.getChildCount() == 2;
             if (left) {
@@ -431,7 +432,7 @@ final class TodayPage {
     }
 
     private void hint(List<String[]> texts, List<Runnable> actions, String title, String text, int tab) {
-        if (sees(tab)) hint(texts, actions, title, text, () -> a.open(tab));
+        if (sees(tab)) hint(texts, actions, title, ParentLock.veil(a, tab, text), () -> a.open(tab));
     }
 
     /** Ein Hinweis steht direkt da, mehrere sind zu einer Karte zusammengefasst. */
@@ -447,18 +448,19 @@ final class TodayPage {
         }
         if (StartPage.backupOpen(a, store)) {
             long saved = AutoBackup.saved(a);
-            String others = Sync.backups(a);
+            String others = Sync.backups(a, store.id);
             hint(texts, actions, saved > 0 ? T.t("Letzte Sicherung am {0}", java.time.LocalDate.ofEpochDay(saved).format(MorePage.DATE)) : others.isEmpty() ? T.t("Noch keine Sicherung") : T.t("Auf diesem Handy noch keine Sicherung"),
                     others.isEmpty() ? T.t("Eure Einträge liegen nur auf diesem Handy. Tippe, um sie jeden Tag automatisch zu sichern.") : others + " " + T.t("Tippe, um auch dieses Handy jeden Tag automatisch zu sichern."), a.start::askBackup);
         }
         List<Sources.Source> fresh = Sources.news(a);
         if (!fresh.isEmpty()) hint(texts, actions, T.t("Quelle geändert"), T.t("{0}. Tippe für Einzelheiten.", fresh.get(0).name + (fresh.size() == 1 ? "" : T.t(" und {0} weitere", fresh.size() - 1))), MainActivity.SOURCES);
-        String other = Sync.versions(a);
+        String other = Sync.versions(a, store.id);
         if (!other.isEmpty()) hint(texts, actions, T.t("Verschiedene App-Versionen"), other, a::family);
         hint(texts, actions, T.t("Neu vom anderen Elternteil"), a.keep.news(), MainActivity.HANDOVER);
-        hint(texts, actions, T.t("Familienpinnwand"), a.team.news(), MainActivity.BOARD);
-        hint(texts, actions, T.t("Du bist dran"), a.team.myJobs(), MainActivity.JOBS);
-        hint(texts, actions, T.t("Abstimmungen"), a.team.openVotes(), MainActivity.POLLS);
+        hint(texts, actions, T.t("Betreuung"), a.hands.news(), MainActivity.CARE);
+        hint(texts, actions, T.t("Familienpinnwand"), ParentLock.veil(a, MainActivity.BOARD, a.team.news()), () -> a.team.show(MainActivity.BOARD));
+        hint(texts, actions, T.t("Du bist dran"), ParentLock.veil(a, MainActivity.JOBS, a.team.myJobs()), () -> a.team.show(MainActivity.JOBS));
+        hint(texts, actions, T.t("Abstimmungen"), ParentLock.veil(a, MainActivity.POLLS, a.team.openVotes()), () -> a.team.show(MainActivity.POLLS));
         hint(texts, actions, T.t("Heute lernen"), a.school.learning(), MainActivity.EXAMS);
         hint(texts, actions, T.t("Schulferien"), a.school.holidaySoon(), MainActivity.HOLIDAYS);
         hint(texts, actions, T.t("Elternabende und Fristen"), a.parents.soon(), MainActivity.EVENINGS);

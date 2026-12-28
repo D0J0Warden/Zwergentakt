@@ -2794,7 +2794,7 @@ Idee senden	Enviar uma ideia
 Nächste Idee ab {0}	Próxima ideia a partir de {0}
 Meine Idee	A minha ideia
 Was fehlt dir in der App, was könnte einfacher sein? Dein Mailprogramm öffnet sich, du schreibst deine Idee und schickst sie selbst ab. Der Empfänger sieht dabei deine Mailadresse. Danach geht es in 14 Tagen wieder.	O que falta na app, o que podia ser mais simples? O teu programa de e-mail abre-se, escreves a tua ideia e envias tu. O destinatário vê o teu endereço de e-mail. Depois podes enviar outra daqui a 14 dias.
-Zwergentakt braucht wieder Zugriff auf deine Dateien, für Sicherung und gemeinsames Profil.	O Zwergentakt precisa novamente de acesso aos teus ficheiros, para a cópia de segurança e o perfil partilhado.
+Zwergentakt braucht wieder Zugriff auf deine Dateien, für Sicherung und Familie.	O Zwergentakt precisa novamente de acesso aos teus ficheiros, para a cópia de segurança e a família.
 Zugriff erlauben	Permitir acesso
 Dieser Browser kann keine Ordner merken. Nimm am Computer Chrome oder Edge.	Este navegador não consegue memorizar pastas. No computador, usa o Chrome ou o Edge.
 Dieser Browser kann keine gemeinsame Datei nutzen. Nimm am Computer Chrome oder Edge.	Este navegador não consegue usar um ficheiro partilhado. No computador, usa o Chrome ou o Edge.
@@ -2815,3 +2815,206 @@ Darf mich abholen	Pode ir buscar-me
 Version {0}. Alle Daten bleiben auf diesem Handy, außer du teilst oder exportierst sie selbst. Der Quellcode ist für alle einsehbar, Änderungen sind nicht erlaubt. Welche freien Bausteine darin stecken, steht unter „Lizenzen“. Die App ist kein Medizinprodukt und ersetzt keine ärztliche Beratung.	Versão {0}. Todos os dados ficam neste telemóvel, a não ser que os partilhes ou exportes. Todos podem ver o código-fonte, não são permitidas alterações. Os componentes livres que contém estão em «Licenças». A app não é um dispositivo médico e não substitui o conselho de um médico.
 Quellcode für alle einsehbar	Código-fonte à vista de todos
 Der Quellcode steht auf GitHub. Die App darfst du kostenlos nutzen und unverändert weitergeben.	O código-fonte está no GitHub. Podes usar a app gratuitamente e partilhá-la sem alterações.
+Teilt die Nächte auf, damit alle einmal durchschlafen. Der Plan erscheint auf „Heute“, im Nachtmodus und auf den Handys eurer Familie.	Divide as noites para que todos possam dormir uma noite inteira de vez em quando. O plano aparece em «Hoje», no modo noturno e nos telemóveis da vossa família.
+Alle Familien	Todas as famílias
+Jede Familie hat eigene Personen, eine eigene Pinnwand und eigene Listen. Ein Kind kann in mehreren Familien sein, zum Beispiel bei Mama und bei Papa.	Cada família tem as suas próprias pessoas, o seu próprio quadro e as suas próprias listas. Uma criança pode estar em várias famílias, por exemplo com a mãe e com o pai.
+Weitere Familie anlegen	Criar outra família
+Weitere Familie	Outra família
+Eine weitere Familie brauchst du nur, wenn verschiedene Menschen Verschiedenes sehen sollen, etwa in Patchwork-Familien oder als Tagesmutter.	Só precisas de outra família se pessoas diferentes devem ver coisas diferentes, por exemplo em famílias reconstituídas ou como ama.
+noch keine	ainda nenhuma
+Personen	Pessoas
+Du	Tu
+Person ohne Namen	Pessoa sem nome
+Hier legst du fest, wer zur Familie gehört. Pinnwand, Aufgaben, Einkauf und Abstimmungen sieht nur diese Familie.	Aqui defines quem faz parte da família. O quadro, as tarefas, as compras e as votações só são vistos por esta família.
+Name der Familie	Nome da família
+Zum Beispiel: Familie Sommer	Por exemplo: Família Silva
+Auch in: {0}	Também em: {0}
+In dieser Familie ist noch kein Kind.	Ainda não há nenhuma criança nesta família.
+Kind hinzufügen	Adicionar criança
+Dabei mit eigenem Handy	Participa com o próprio telemóvel
+Eingeladen, noch nicht dabei	Com convite, ainda não entrou
+Ohne eigenes Handy	Sem telemóvel próprio
+Hat noch eine ältere Version. Ab 5.0 gleicht das Handy wieder ab und bekommt einen eigenen Code.	Ainda tem uma versão mais antiga. A partir da 5.0, o telemóvel volta a sincronizar e recebe um código próprio.
+Person hinzufügen	Adicionar pessoa
+Eine Person braucht kein Handy, um Aufgaben zu bekommen oder abzustimmen. Mit einer Einladung ist sie auf dem eigenen Handy dabei.	Uma pessoa não precisa de telemóvel para receber tarefas ou votar. Com um convite, participa no próprio telemóvel.
+Rollen und Berechtigungen	Funções e permissões
+Noch liegt alles nur auf diesem Handy. Bei der ersten Einladung legst du eine Datei in Google Drive an, danach gleichen sich eure Handys von selbst ab.	Por agora está tudo apenas neste telemóvel. No primeiro convite crias um ficheiro no Google Drive e depois os vossos telemóveis sincronizam sozinhos.
+Familie von diesem Handy entfernen	Remover a família deste telemóvel
+Abgleich	Sincronização
+Nicht mehr gemeinsam nutzen	Deixar de partilhar
+Nicht mehr gemeinsam nutzen?	Deixar de partilhar?
+Alle Einträge bleiben auf diesem Handy, gleichen sich aber nicht mehr ab. Die anderen machen ohne dich weiter.	Todos os registos ficam neste telemóvel, mas deixam de ser sincronizados. Os outros continuam sem ti.
+Pinnwand, Aufgaben, Listen und Personen dieser Familie werden auf diesem Handy gelöscht. Die Kinder und ihre Einträge bleiben. Auf anderen Handys ändert sich nichts.	O quadro, as tarefas, as listas e as pessoas desta família são apagados deste telemóvel. As crianças e os seus registos ficam. Nos outros telemóveis nada muda.
+Anzeigen	Mostrar
+Name, Geburtstag und Schlaf	Nome, aniversário e sono
+Aus dieser Familie nehmen	Retirar desta família
+Von diesem Handy entfernen	Remover deste telemóvel
+Neues Kind	Nova criança
+{0} teilen?	Partilhar {0}?
+Danach sehen alle in dieser Familie die Einträge von {0}: {1}	Depois, todos nesta família veem os registos de {0}: {1}
+Zu welcher Familie gehört das Kind?	A que família pertence a criança?
+Name, zum Beispiel Oma Inge	Nome, por exemplo Avó Inge
+Rolle	Função
+Bitte gib der Person einen Namen.	Dá um nome à pessoa.
+Einladung zeigen	Mostrar convite
+Auf ein neues Handy einladen	Convidar para um telemóvel novo
+Aufs eigene Handy einladen	Convidar para o próprio telemóvel
+Einladung zurücknehmen	Retirar convite
+Der Code gilt nicht mehr.	O código já não é válido.
+Code für die Sicherungen dieser Person	Código para as cópias de segurança desta pessoa
+Ohne eigenes Passwort öffnet dieser Code die Sicherungen vom Handy dieser Person, falls es verloren geht:\n\n{0}\n\nEinladen kann man damit niemanden.	Sem palavra-passe própria, este código abre as cópias de segurança do telemóvel desta pessoa se ele se perder:\n\n{0}\n\nNão serve para convidar ninguém.
+Neue Person	Nova pessoa
+Das Handy dieser Person gleicht danach nicht mehr ab. Was schon darauf ist, bleibt dort. Nimm der Person in Google Drive auch den Zugriff auf „{0}“.	O telemóvel desta pessoa deixa de sincronizar. O que já lá está, fica lá. Retira à pessoa também o acesso a «{0}» no Google Drive.
+Aufgaben und Stimmen dieser Person bleiben erhalten.	As tarefas e os votos desta pessoa mantêm-se.
+Einmal vorbereiten	Preparar uma só vez
+Dieser Code gilt nur für {0} und für ein Handy. Nach dem Annehmen verfällt er. Danach tippst du auf „Jetzt übergeben“.	Este código só é válido para {0} e para um telemóvel. Expira depois de aceite. A seguir toca em «Entregar agora».
+Dieser Code gilt nur für {0}, für ein Handy und mit der Rolle „{1}“. Nach dem Annehmen verfällt er.	Este código só é válido para {0}, para um telemóvel e com a função «{1}». Expira depois de aceite.
+1. Öffne Google Drive und suche „{0}“.\n2. Tippe auf Teilen, gib die Adresse der Person ein und wähle „Mitbearbeiter“.\n3. Auf dem anderen Handy Zwergentakt installieren und „Ich betreue Kinder“ wählen, sonst Orga, Betreuung, Einladung annehmen. Die Datei liegt in Drive unter „Für mich freigegeben“.\n4. Dort den Code scannen oder eintippen.\n\nTeile die Datei nur mit einzelnen Personen und nicht über einen offenen Link.	1. Abre o Google Drive e procura «{0}».\n2. Toca em Partilhar, escreve o endereço da pessoa e escolhe «Editor».\n3. Instala a Zwergentakt no outro telemóvel e escolhe «Cuido de crianças», ou então Orga, Guarda, Aceitar convite. No Drive, o ficheiro está em «Partilhado comigo».\n4. Lê ou escreve lá o código.\n\nPartilha o ficheiro apenas com pessoas específicas e não através de um link aberto.
+1. Öffne Google Drive und suche „{0}“.\n2. Tippe auf Teilen, gib die Adresse der Person ein und wähle „Mitbearbeiter“.\n3. Auf dem anderen Handy Zwergentakt installieren, dann Mehr, Familie, Einladung annehmen. Die Datei liegt in Drive unter „Für mich freigegeben“.\n4. Dort den Code scannen oder eintippen.\n\nTeile die Datei nur mit einzelnen Personen und nicht über einen offenen Link.	1. Abre o Google Drive e procura «{0}».\n2. Toca em Partilhar, escreve o endereço da pessoa e escolhe «Editor».\n3. Instala a Zwergentakt no outro telemóvel e vai a Mais, Família, Aceitar convite. No Drive, o ficheiro está em «Partilhado comigo».\n4. Lê ou escreve lá o código.\n\nPartilha o ficheiro apenas com pessoas específicas e não através de um link aberto.
+Ein Handy in eurer Familie hat noch eine ältere Version. Es gleicht erst wieder ab, wenn dort mindestens Version 5.0 läuft.	Um telemóvel da vossa família ainda tem uma versão mais antiga. Só volta a sincronizar com a versão 5.0 ou mais recente.
+Die Familie wird geladen.	A carregar a família.
+Die gewählte Datei gehört zu keiner Familie.	O ficheiro escolhido não pertence a nenhuma família.
+Dieser Einladungscode gilt nicht mehr. Bitte lass dir eine neue Einladung geben.	Este código de convite já não é válido. Pede um novo convite.
+Diese Betreuung ist hier schon eingerichtet.	Esta guarda já está configurada aqui.
+Diese Familie ist hier schon eingerichtet.	Esta família já está configurada aqui.
+Betreuung	Guarda
+Übergib Kinder an Babysitter, Tagesmutter oder Großeltern, für ein paar Stunden oder jeden Tag. Ihr bestätigt beide, und du kannst sie jederzeit zurücknehmen.	Entrega as crianças a uma babysitter, uma ama ou aos avós, por algumas horas ou todos os dias. Ambos confirmam e podes ir buscá-las a qualquer momento.
+Kinder, die du betreust	Crianças de quem cuidas
+Wer deine Kinder betreut	Quem cuida dos teus filhos
+Betreuung einrichten	Configurar guarda
+Ich betreue Kinder: Einladung annehmen	Cuido de crianças: aceitar convite
+Benachrichtigungen	Notificações
+Die Betreuung sieht nur, was du auswählst. Nach der Rückgabe verschwinden die Kinder von ihrem Handy.	Quem cuida só vê o que tu escolheres. Depois da devolução, as crianças desaparecem do telemóvel dessa pessoa.
+Sieht: {0}	Vê: {0}
+Eingerichtet von {0}. Was du hier änderst, geht über das Handy, auf dem die Betreuung eingerichtet ist.	Configurada por {0}. O que alterares aqui passa pelo telemóvel em que a guarda foi configurada.
+dem anderen Elternteil	o outro progenitor
+Jetzt übergeben	Entregar agora
+Übergabe abbrechen	Cancelar entrega
+Bestätigen: wieder bei uns	Confirmar: de volta connosco
+Zurücknehmen	Trazer de volta
+Wird gerade geladen.	A carregar.
+Eltern: {0}	Pais: {0}
+Du siehst: {0}	Tu vês: {0}
+Ja, ich übernehme	Sim, eu assumo
+Ablehnen	Recusar
+Die Angaben kommen gleich an.	Os dados chegam já a seguir.
+{0} öffnen	Abrir {0}
+Zurückgeben	Devolver
+Doch noch behalten	Afinal, ficar mais um pouco
+Diese Betreuung beenden	Terminar esta guarda
+Diese Betreuung beenden?	Terminar esta guarda?
+Danach können dir die Eltern die Kinder nur mit einer neuen Einladung übergeben.	Depois disso, os pais só te podem entregar as crianças com um novo convite.
+Angeboten seit {0}, wartet auf die Bestätigung	Proposto desde {0}, à espera de confirmação
+Möchtest du übernehmen?	Queres assumir?
+Dort seit {0}	Lá desde {0}
+Bei dir seit {0}	Contigo desde {0}
+Soll zurück, seit {0}	Deve voltar, desde {0}
+Zurückgegeben, wartet auf die Bestätigung der Eltern	Devolvido, à espera da confirmação dos pais
+Gerade bei euch	Agora convosco
+Gerade bei den Eltern	Agora com os pais
+Notfallkarte und Nummern	Cartão de emergência e números
+Du sollst übernehmen: {0}. Bitte bestätigen.	Pedem-te que assumas: {0}. Confirma, por favor.
+Tagesplan	Plano do dia
+Sobald dir ein Kind übergeben ist, erscheint es hier mit Notfallkarte und Tagesplan.	Assim que te entregarem uma criança, ela aparece aqui com o cartão de emergência e o plano do dia.
+Eigenes Kind eintragen	Adicionar um filho teu
+Angeboten. {0} bekommt eine Nachricht und bestätigt in der App.	Proposto. {0} recebe uma mensagem e confirma na app.
+Wieder bei euch. Auf dem anderen Handy verschwinden die Einträge beim nächsten Abgleich.	De volta convosco. No outro telemóvel, os registos desaparecem na próxima sincronização.
+Übernommen. Die Eltern sehen es beim nächsten Abgleich.	Assumido. Os pais veem isso na próxima sincronização.
+Zurückgegeben. Die Eltern bestätigen noch.	Devolvido. Os pais ainda têm de confirmar.
+Abgelehnt. Die Eltern sehen es beim nächsten Abgleich.	Recusado. Os pais veem isso na próxima sincronização.
+Wer betreut?	Quem cuida?
+Name, zum Beispiel Tanja	Nome, por exemplo Tanja
+Welche Kinder?	Que crianças?
+Was soll die Betreuung sehen?	O que deve ver quem cuida?
+Vom Tagebuch sind es nur die letzten sieben Tage. Familienpinnwand, Einkauf, Taschengeld und Album bleiben immer bei euch.	Do diário são apenas os últimos sete dias. O quadro da família, as compras, a mesada e o álbum ficam sempre convosco.
+Bitte wähle mindestens ein Kind.	Escolhe pelo menos uma criança.
+Betreuung {0}	Guarda {0}
+Die Kinder sind gerade dort. Nimm sie besser erst zurück, sonst gehen Einträge verloren, die noch nicht abgeglichen sind.	As crianças estão lá neste momento. É melhor trazê-las primeiro de volta, senão perdem-se registos ainda não sincronizados.
+Danach braucht {0} eine neue Einladung, um eure Kinder wieder zu übernehmen.	Depois, {0} precisa de um novo convite para voltar a cuidar dos vossos filhos.
+Unsere Familie	A nossa família
+Familie {0}	Família {0}
+Familie von {0}	Família de {0}
+In Betreuung	À guarda
+Dafür müssen beide Handys in derselben Familie sein. Die Stunden daneben gehen auch ohne.	Para isto, os dois telemóveis têm de estar na mesma família. As horas ao lado funcionam também sem isso.
+Dieses Handy hat in der Familie die Rolle „Kind“. Diese Ansicht gibt es nur in der vollständigen Fassung. Eltern können die Rolle auf ihrem Handy ändern.	Este telemóvel tem na família a função «Criança». Esta vista só existe na versão completa. Os pais podem alterar a função no telemóvel deles.
+Die Angaben stehen in deiner Sicherung und bei allen, mit denen du dieses Kind teilst.	Os dados estão na tua cópia de segurança e com todos com quem partilhas esta criança.
+Das können in eurer Familie nur Eltern ändern.	Na vossa família, só os pais podem alterar isto.
+Kein Wettbewerb, nur eine Erinnerung, dass alle mal dran sind. Seid ihr in derselben Familie, seht ihr beide dieselbe Liste.	Não é uma competição, só um lembrete de que toca a todos. Se estiverem na mesma família, ambos veem a mesma lista.
+Kinder an Babysitter oder Tagesmutter übergeben und zurücknehmen	Entregar crianças a uma babysitter ou ama e trazê-las de volta
+{0} Familien mit Kindern, Personen und Einladungen	{0} famílias com crianças, pessoas e convites
+Kinder, Personen und Einladungen	Crianças, pessoas e convites
+Wer darf was sehen und ändern?	Quem pode ver e alterar o quê?
+In eine Familie oder als Betreuung	Para uma família ou para cuidar de crianças
+Ausgeschaltet	Desligado
+Pinnwand, Abstimmungen, Einkaufslisten und Übergaben	Quadro, votações, listas de compras e entregas
+Worüber möchtest du benachrichtigt werden?	Sobre o que queres receber notificações?
+Familie, Betreuung und Kinder	Família, guarda e crianças
+Pinnwand, Abstimmungen, Aufgaben und Einkauf	Quadro, votações, tarefas e compras
+Kita, Schule und Elternabende	Creche, escola e reuniões de pais
+Termine, Vorsorge und Entwicklung	Consultas, vigilância e desenvolvimento
+Vorrat, Übergabe und Nachtdienst	Reservas, passagem de turno e turno da noite
+Album, Hobbys, Wörter und To-do-Liste	Álbum, passatempos, palavras e lista de tarefas
+Auch die anderen Handys in eurer Familie haben noch keine Sicherung.	Os outros telemóveis da vossa família também ainda não têm cópia de segurança.
+Höchstens zwei am Tag, auf der Seite Heute. Die Antworten machen eure eigenen Vorhersagen genauer und werden nicht verschickt, nur in eurer Familie abgeglichen.	No máximo duas por dia, na página Hoje. As respostas tornam as vossas previsões mais exatas e não são enviadas, apenas sincronizadas na vossa família.
+Ich habe eine Einladung	Tenho um convite
+Wer nutzt die App hier?	Quem usa a app aqui?
+Danach richtet sich, was du als Nächstes siehst. Später geht auch alles andere.	Disto depende o que vês a seguir. Tudo o resto também é possível mais tarde.
+Eltern: Wir richten unsere Familie ein	Pais: vamos configurar a nossa família
+Ich gehöre zu einer Familie, die Zwergentakt schon nutzt	Pertenço a uma família que já usa a Zwergentakt
+Ich betreue Kinder, zum Beispiel als Babysitter oder Tagesmutter	Cuido de crianças, por exemplo como babysitter ou ama
+Hast du eigene Kinder und betreust auch andere, beginne mit deiner Familie. Die Betreuung kommt danach dazu, beides bleibt getrennt.	Se tens filhos e também cuidas de outras crianças, começa pela tua família. A guarda junta-se depois e ficam ambas separadas.
+Kinder betreuen	Cuidar de crianças
+Eltern übergeben dir ihre Kinder in der App. Du kannst mehrere Familien gleichzeitig betreuen.	Os pais entregam-te os filhos na app. Podes cuidar de crianças de várias famílias ao mesmo tempo.
+Einmal einladen lassen	Receber um convite uma vez
+Die Eltern öffnen Orga, Betreuung und richten dich ein. Du bekommst eine Datei und einen Code.	Os pais abrem Orga, Guarda e adicionam-te. Recebes um ficheiro e um código.
+Übernehmen und bestätigen	Assumir e confirmar
+Übergeben dir die Eltern ein Kind, tippst du auf „Ja, ich übernehme“. Dann siehst du Notfallkarte, Tagebuch und was die Eltern sonst freigeben.	Quando os pais te entregarem uma criança, toca em «Sim, eu assumo». Depois vês o cartão de emergência, o diário e o que mais os pais partilharem.
+Am Ende tippst du auf „Zurückgeben“, und die Eltern bestätigen. Danach verschwinden die Einträge von deinem Handy.	No fim tocas em «Devolver» e os pais confirmam. Depois, os registos desaparecem do teu telemóvel.
+Ich habe noch keine Einladung	Ainda não tenho convite
+In eurer Familie	Na vossa família
+{0} ist auf diesem Handy mit niemandem geteilt, deshalb bleibt alles nur hier.	{0} não está a ser partilhado com ninguém neste telemóvel, por isso fica tudo só aqui.
+Jemanden einladen	Convidar alguém
+Dieses Handy hat keinen Zugang mehr zu dieser Familie. Mit einer neuen Einladung geht es weiter.	Este telemóvel já não tem acesso a esta família. Com um novo convite podes continuar.
+Die gemeinsame Datei ist verschlüsselt. Bitte gib den Einladungscode ein.	O ficheiro partilhado está encriptado. Introduz o código de convite.
+{0} hat übernommen: {1}	{0} assumiu: {1}
+{0} möchte zurückgeben: {1}	{0} quer devolver: {1}
+{0} hat abgelehnt: {1}	{0} recusou: {1}
+Wieder bei den Eltern: {0}	De volta com os pais: {0}
+Diese Seite ist in dieser Familie für dich ausgeblendet.	Esta página está oculta para ti nesta família.
+Was du hier schreibst, sehen alle in dieser Familie.\n\nNicht erlaubt sind Beleidigungen, Drohungen, Hass, Gewalt, sexuelle Inhalte und private Angaben über andere.\n\nStört dich ein Beitrag, tippe auf die drei Punkte und dann auf „Melden“. Er ist dann ausgeblendet, bis Eltern entscheiden. Eltern können Beiträge löschen und Personen aus der Familie nehmen.\n\nDie Beiträge liegen nur auf euren Handys und in eurer gemeinsamen Datei. Der Entwickler der App kann sie nicht sehen.	O que escreves aqui é visto por todos nesta família.\n\nNão são permitidos insultos, ameaças, ódio, violência, conteúdos sexuais nem dados privados sobre outras pessoas.\n\nSe uma mensagem te incomodar, toca nos três pontos e depois em «Denunciar». Fica oculta até os pais decidirem. Os pais podem apagar mensagens e retirar pessoas da família.\n\nAs mensagens estão apenas nos vossos telemóveis e no vosso ficheiro partilhado. O programador da app não as pode ver.
+Kurze Nachrichten für alle in dieser Familie. Andere Familien sehen sie nicht.	Mensagens curtas para todos nesta família. As outras famílias não as veem.
+Eine Liste je Geschäft, für alle in dieser Familie. Im Laden antippen, was im Wagen liegt.	Uma lista por loja, para todos nesta família. Na loja, toca no que já está no carrinho.
+Jede Person hat eine Rolle. Sie bestimmt, was die Person sieht und ändern darf. Eltern sind die Verwalter.	Cada pessoa tem uma função. Ela define o que a pessoa vê e pode alterar. Os pais são os administradores.
+Wer hat welche Rolle?	Quem tem que função?
+Personen verwalten	Gerir pessoas
+Was die Rollen sehen und dürfen	O que as funções veem e podem fazer
+Sollen Großeltern zum Beispiel die Einkaufsliste nicht sehen, tippe auf die Rolle und wähle dort „Nicht zeigen“. Für einzelne Personen legst du eine eigene Rolle an.	Se, por exemplo, os avós não devem ver a lista de compras, toca na função e escolhe «Ocultar». Para pessoas específicas, cria uma função própria.
+Die Rollen verhindern versehentliche Änderungen in der App, sie sind keine Verschlüsselung. Wer einen Einladungscode hat, könnte die Datei auch anders öffnen. Soll jemand sicher nichts ändern können, gib die Datei in Google Drive nur zum Ansehen frei.	As funções evitam alterações acidentais na app, não são uma encriptação. Quem tiver um código de convite também poderia abrir o ficheiro de outra forma. Se alguém não deve mesmo poder alterar nada, partilha o ficheiro no Google Drive só para ver.
+Zurücksetzen	Repor
+Personen mit dieser Rolle können danach nur noch ansehen, bis du ihnen eine andere gibst.	As pessoas com esta função só podem ver até lhes dares outra.
+Baut euch Knöpfe für alles, was in der App noch fehlt. Ein Tipp darauf schreibt den Eintrag ins Tagebuch. In der Familie sehen alle dieselben Kacheln.	Criem botões para tudo o que ainda falta na app. Um toque escreve o registo no diário. Na família, todos veem os mesmos mosaicos.
+Der Abgleich mit der Familie steht	A sincronização com a família parou
+Familie und Einladungen	Família e convites
+Hier legst du fest, wer zu eurer Familie gehört, auch ohne eigenes Handy. Mit einer Einladung sind andere auf ihrem Handy dabei. Jede Person bekommt dafür einen eigenen Code, den du jederzeit zurücknehmen kannst. Ihr braucht nur eine gemeinsame Datei in Google Drive, kein Konto bei der App.	Aqui defines quem faz parte da vossa família, mesmo sem telemóvel próprio. Com um convite, os outros participam no telemóvel deles. Cada pessoa recebe para isso um código próprio, que podes retirar a qualquer momento. Só precisam de um ficheiro partilhado no Google Drive, sem conta na app.
+Tippe auf „Person hinzufügen“, zum Beispiel für den anderen Elternteil. Nutzt du die App allein, geh einfach weiter.	Toca em «Adicionar pessoa», por exemplo para o outro progenitor. Se mais ninguém usa a app, continua simplesmente.
+Eltern verwalten alles. Bei allen anderen bestimmst du je Bereich, was sie sehen und ändern dürfen. So sehen Großeltern zum Beispiel das Tagebuch, aber nicht die Einkaufsliste.	Os pais gerem tudo. Para os outros, defines por área o que podem ver e alterar. Os avós, por exemplo, veem o diário, mas não a lista de compras.
+Tippe unten auf „Großeltern und Betreuung“ und sieh dir an, was sie dürfen.	Toca em baixo em «Avós e cuidadores» e vê o que podem fazer.
+Pinnwand, Einkauf und Abstimmungen	Quadro, compras e votações
+Was die ganze Familie angeht, steht an einem Ort und nicht bei einem einzelnen Kind. Lebt ein Kind in zwei Familien, bleiben beide getrennt. Welche Neuigkeiten dein Handy meldet, stellst du unter Mehr, Benachrichtigungen ein.	O que diz respeito a toda a família está num só lugar e não numa única criança. Se uma criança vive em duas famílias, ficam ambas separadas. Em Mais, Notificações escolhes que novidades o teu telemóvel avisa.
+Pinne eine kurze Nachricht an. Einkaufslisten, Aufgaben und Abstimmungen findest du im Reiter Orga.	Afixa uma mensagem curta. As listas de compras, as tarefas e as votações estão no separador Orga.
+Babysitter und Betreuung	Babysitter e guarda
+Übergib Kinder für ein paar Stunden an Babysitter, Tagesmutter oder Großeltern. Du bestimmst, was sie sehen. Sie bestätigen die Übernahme, du bestätigst die Rückgabe. Betreust du selbst Kinder, nimmst du hier die Einladung der Eltern an.	Entrega as crianças por algumas horas a uma babysitter, uma ama ou aos avós. Tu decides o que veem. Eles confirmam que assumem, tu confirmas a devolução. Se és tu que cuidas de crianças, aceita aqui o convite dos pais.
+Tippe auf „Betreuung einrichten“. Braucht ihr das gerade nicht, geh einfach weiter.	Toca em «Configurar guarda». Se não precisam disso agora, continua simplesmente.
+Nicht nötig. Sicherungen öffnen die Codes eurer Familie.	Não é necessário. Os códigos da vossa família abrem as cópias de segurança.
+Diese Sicherung öffnet ein Code aus eurer Familie. Er steht auf dem Handy eines anderen Elternteils unter Mehr, Familie bei deinem Namen.	Um código da vossa família abre esta cópia de segurança. Está no telemóvel de outro progenitor em Mais, Família, junto ao teu nome.
+Gib den Code nur dieser Person und nicht zusammen mit der Datei weiter.	Dá o código só a esta pessoa e não juntamente com o ficheiro.
+Den Einladungscode zeigt das andere Handy unter Mehr, Familie bei deinem Namen.	O outro telemóvel mostra o código de convite em Mais, Família, junto ao teu nome.
+Schlaf, Essen und Tagebuch	Sono, refeições e diário
+Kita, Schule und Hausaufgaben	Creche, escola e trabalhos de casa
+Termine, Krankheit und Medikamente	Consultas, doenças e medicamentos
+Neue Nachrichten an der Pinnwand	Novas mensagens no quadro
+Neue Abstimmungen	Novas votações
+Neues auf Einkaufslisten	Novidades nas listas de compras
+Übergaben an Betreuer	Entregas a quem cuida
+Neu an der Pinnwand	Novo no quadro
+Neu auf der Einkaufsliste	Novo na lista de compras

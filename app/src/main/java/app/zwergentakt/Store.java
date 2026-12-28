@@ -52,6 +52,7 @@ final class Store {
     private long profileMod;
     /** Zuletzt gespeicherter Stand. Der Vergleich damit zeigt beim Speichern, was sich geändert hat. */
     private final java.util.Map<String, String> saved = new java.util.HashMap<>();
+    private final java.util.Map<String, Long> savedMods = new java.util.HashMap<>();
     private java.util.Set<String> savedCheckups = new java.util.TreeSet<>();
     private String savedProfile = "";
     /** Rolle dieses Handys im gemeinsamen Profil dieses Kindes, siehe Role. */
@@ -139,11 +140,13 @@ final class Store {
     /** Angaben zum Kind und Angaben zum Handy. Beim ersten Kind liegen beide in derselben Datei. */
     private static final String HOME = "Flasche\nStillen\nWindel nass\nWindel voll\nMehr eintragen\nHinweise\nAblauf";
     private final SharedPreferences prefs, device;
+    private final Context context;
 
     /** Leere Ablage nur zum Prüfen beim Abgleich, wird nie gespeichert. */
     private Store() {
         prefs = null;
         device = null;
+        context = null;
         id = 0;
         name = "";
         me = "";
@@ -158,9 +161,9 @@ final class Store {
         this.id = id;
         device = c.getSharedPreferences(Children.file("zwergentakt", 0), Context.MODE_PRIVATE);
         prefs = c.getSharedPreferences(Children.file("zwergentakt", id), Context.MODE_PRIVATE);
-        SharedPreferences family = c.getSharedPreferences(Children.file("family", id), Context.MODE_PRIVATE);
-        role = family.getInt("role", Role.PARENT);
-        if (role == Role.OWN) rights = Rights.read(family.getString("rights", ""));
+        context = c;
+        role = Sync.role(c, id);
+        if (role == Role.OWN) rights = Rights.read(Sync.rights(c, id));
         name = prefs.getString("name", "");
         hasBirthDay = prefs.contains("birthDay");
         settings.birthDay = prefs.getLong("birthDay", 0);
@@ -223,6 +226,10 @@ final class Store {
             if (t != null) readTags(new JSONObject(t));
         } catch (JSONException e) {
             throw new IllegalStateException(e);
+        }
+        if (Homes.is(id)) {
+            Thing mine = Person.mine(things, Sync.self(c));
+            if (mine != null && !mine.title.isEmpty()) me = mine.title;
         }
         remember();
     }
@@ -536,6 +543,10 @@ final class Store {
     }
 
     private JSONArray sleepsJson() throws JSONException {
+        return sleepsJson(sleeps);
+    }
+
+    private static JSONArray sleepsJson(List<SleepMath.Sleep> sleeps) throws JSONException {
         JSONArray s = new JSONArray();
         for (SleepMath.Sleep x : sleeps) s.put(new JSONArray().put(x.start).put(x.end).put(x.mood).put(x.id).put(x.mod).put(x.by).put(x.sound));
         return s;
@@ -585,7 +596,11 @@ final class Store {
 
     private void remember() {
         saved.clear();
-        for (Item i : items()) saved.put(i.id, content(i));
+        savedMods.clear();
+        for (Item i : items()) {
+            saved.put(i.id, content(i));
+            savedMods.put(i.id, i.mod);
+        }
         savedCheckups = new java.util.TreeSet<>(checkups);
         savedProfile = profile();
     }
@@ -606,7 +621,8 @@ final class Store {
                 gone.remove(i.id);
             }
         }
-        for (String id : left) gone.put(id, now);
+        // Auch das Löschen muss neuer sein als der letzte Stand, selbst wenn das andere Handy vorgeht.
+        for (String id : left) gone.put(id, Math.max(now, savedMods.getOrDefault(id, 0L)));
         // Auch Impfungen stehen hier, mit ihren Kennungen aus Vaccines.
         java.util.Set<String> ticks = new java.util.TreeSet<>(checkups);
         ticks.addAll(savedCheckups);
@@ -623,15 +639,36 @@ final class Store {
 
     /** Der gemeinsame Stand für die geteilte Datei, ohne Musik, Sticker und Einstellungen dieses Handys. */
     String share() {
+        return share(null);
+    }
+
+    /** areas: nur der Auszug für eine Betreuung, siehe Hand. null = alles. */
+    String share(java.util.Set<String> areas) {
         try {
             JSONArray e = new JSONArray(), p = new JSONArray(), u = new JSONArray();
-            for (Event x : sorted(events)) e.put(json(x));
-            for (Appointment x : sorted(appointments)) p.put(json(x));
+            long today = java.time.LocalDate.now().atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli(), from = Hand.from(today);
+            List<Event> eventsOut = sorted(events);
+            List<Appointment> datesOut = sorted(appointments);
+            List<Stock> stockOut = sorted(stock);
+            List<Thing> thingsOut = sorted(things);
+            JSONArray sleepsOut = sleepsJson();
+            if (areas != null) {
+                eventsOut.removeIf(x -> !Hand.gives(areas, x, from));
+                datesOut.removeIf(x -> !Hand.gives(areas, x, today));
+                stockOut.clear();
+                thingsOut.removeIf(x -> !Hand.gives(areas, x));
+                List<SleepMath.Sleep> kept = new ArrayList<>(sleeps);
+                kept.removeIf(x -> !Hand.gives(areas, x, from));
+                sleepsOut = sleepsJson(kept);
+            }
+            for (Event x : eventsOut) e.put(json(x));
+            for (Appointment x : datesOut) p.put(json(x));
             java.util.Set<String> ticks = new java.util.TreeSet<>(checkups);
             ticks.addAll(checkupMods.keySet());
+            if (areas != null) ticks.clear();
             for (String c : ticks) u.put(new JSONArray().put(c).put(checkups.contains(c)).put((long) checkupMods.getOrDefault(c, 0L)));
             JSONObject o = new JSONObject().put("app", APP + FAMILY).put("version", SHARED)
-                    .put("sleeps", sleepsJson()).put("events", e).put("appointments", p).put("checkups", u).put("stock", json(sorted(stock))).put("things", Thing.json(sorted(things))).put("gone", json(gone));
+                    .put("sleeps", sleepsOut).put("events", e).put("appointments", p).put("checkups", u).put("stock", json(stockOut)).put("things", Thing.json(thingsOut)).put("gone", json(gone));
             if (hasBirthDay) {
                 o.put("profile", profileJson(new JSONObject()).put("name", name).put("birthDay", settings.birthDay).put("dueDay", settings.dueDay)
                         .put("bed", settings.bed).put("morning", settings.morning).put("mod", Math.max(0, profileMod)));
@@ -640,6 +677,15 @@ final class Store {
         } catch (JSONException e) {
             throw new IllegalStateException(e);
         }
+    }
+
+    /** Was eine Betreuung zurückschickt: nur, was sie auch ändern darf. Die Angaben zum Kind bleiben bei den Eltern. */
+    static String returned(String text, java.util.Set<String> areas) throws JSONException {
+        JSONObject o = new JSONObject(text);
+        o.remove("profile");
+        JSONArray all = o.optJSONArray("things"), things = new JSONArray();
+        for (int i = 0; all != null && i < all.length(); i++) if (Hand.takes(areas, all.getJSONObject(i).optString("kind"))) things.put(all.get(i));
+        return o.put("appointments", new JSONArray()).put("checkups", new JSONArray()).put("stock", new JSONArray()).put("things", things).toString();
     }
 
     private static <T extends Item> List<T> sorted(List<T> list) {
@@ -873,7 +919,7 @@ final class Store {
             throw new IllegalStateException(e);
         }
         // Beim ersten Kind ist das dieselbe Datei; der gleiche Schlüssel kommt nie doppelt vor.
-        device.edit().putInt("timer", timerMinutes).putInt("volume", volume).putBoolean("loop", loop).putBoolean("youTubeApp", youTubeApp).putBoolean("tubeMusic", tubeMusic).putBoolean("soundAgain", soundAgain).putString("home", String.join("\n", home)).putString("nightFields", String.join("\n", night)).putBoolean("simple", simple).putBoolean("autoMenu", autoMenu).putString("diary", String.join("\n", diary)).putString("shown", String.join("\n", shown)).putString("hidden", String.join("\n", hidden)).putBoolean("allAges", allAges).putString("track", String.join("\n", track)).putBoolean("sleepNote", sleepNote).putBoolean("watch", watch).putBoolean("phases", phases).putBoolean("deepNote", deepNote).putBoolean("asks", asks).putLong("asksOff", asksOff).putBoolean("moodAsks", moodAsks).putLong("moodOff", moodOff).putString("favorites", String.join("\n", favorites)).putInt("lastSound", lastSound)
+        if (!Homes.is(id)) device.edit().putInt("timer", timerMinutes).putInt("volume", volume).putBoolean("loop", loop).putBoolean("youTubeApp", youTubeApp).putBoolean("tubeMusic", tubeMusic).putBoolean("soundAgain", soundAgain).putString("home", String.join("\n", home)).putString("nightFields", String.join("\n", night)).putBoolean("simple", simple).putBoolean("autoMenu", autoMenu).putString("diary", String.join("\n", diary)).putString("shown", String.join("\n", shown)).putString("hidden", String.join("\n", hidden)).putBoolean("allAges", allAges).putString("track", String.join("\n", track)).putBoolean("sleepNote", sleepNote).putBoolean("watch", watch).putBoolean("phases", phases).putBoolean("deepNote", deepNote).putBoolean("asks", asks).putLong("asksOff", asksOff).putBoolean("moodAsks", moodAsks).putLong("moodOff", moodOff).putString("favorites", String.join("\n", favorites)).putInt("lastSound", lastSound)
                 .putString("videos", v).putString("tags", t).putString("me", me).apply();
         SharedPreferences.Editor e = prefs.edit()
                 .putString("name", name).putInt("bed", settings.bed).putBoolean("wish", settings.wish).putInt("night", settings.night).putInt("morning", settings.morning)
@@ -885,6 +931,7 @@ final class Store {
         if (hasBirthDay) e.putLong("birthDay", settings.birthDay);
         e.putLong("dueDay", settings.dueDay);
         e.apply();
+        if (Homes.is(id)) Homes.saved(context, this);
         seen = ++revision;
     }
 

@@ -12,7 +12,7 @@ export KEYSTORE_PASS
 ANDROID_JAR=$ANDROID_HOME/platforms/android-36/android.jar
 PATH=$ANDROID_HOME/build-tools/36.0.0:$PATH
 M=app/src/main
-CODE=47 NAME=4.1
+CODE=48 NAME=5.0
 rm -rf build && mkdir -p build
 aapt2 compile --dir $M/res -o build/res.zip
 # Die Texterkennung braucht nur der Impfausweis.

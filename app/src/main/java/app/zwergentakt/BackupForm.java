@@ -25,7 +25,7 @@ final class BackupForm {
         }));
         box.addView(Ui.text(a, T.t("Diese Sicherung ist nur für dich. Lege sie nicht in einen Ordner, den andere sehen.") + (Keys.mixed(a) ? " " + T.t("Ohne eigenes Passwort öffnet sie jeder eurer Einladungscodes.") : ""), 14, Ui.DIM), Ui.full(a, 6));
         box.addView(Ui.text(a, T.t("Oder nur ein Kind, zum Beispiel zum Weitergeben:"), 15, Ui.TEXT), Ui.full(a, 18));
-        for (int id : Children.ids(a)) {
+        for (int id : Children.own(a)) {
             if (new Store(a, id).hasBirthDay) box.addView(Ui.button(a, T.t("Nur {0}", Children.name(a, id)), false, v -> {
                 shown[0].dismiss();
                 a.saveBackup(id);

@@ -95,6 +95,16 @@ final class Reminders {
                 l.add(b);
             }
         }
+        // Aufgaben gehören zu einer Familie, nicht zu einem Kind.
+        for (int f : Homes.ids(c)) {
+            Store x = new Store(c, f);
+            for (Alarm b : Life.alarms(x.things, x.me, x.role, x.rights, t, ZoneId.systemDefault())) {
+                Alarm n = Homes.several(c) ? new Alarm(b.at, Homes.name(c, f) + ": " + b.title, b.text, b.loud, b.medicine) : b;
+                n.open = b.open;
+                n.child = f;
+                l.add(n);
+            }
+        }
         // Eigene Wecker werden beim Auslösen gelöscht, ein verpasster zählt deshalb noch.
         l.addAll(own(c));
         // Ohne Titel: weckt nur, damit sich zum Beginn und Ende des Arbeitsmodus alles umstellt.
@@ -233,6 +243,7 @@ final class Reminders {
     private static boolean settled(Context c, int child, String title, String medicine, int open) {
         boolean known = false;
         for (int id : Children.ids(c)) known |= id == child;
+        for (int f : Homes.ids(c)) known |= f == child;
         if (!known) return true;
         Store s = new Store(c, child);
         if (open == MainActivity.HABITS) {

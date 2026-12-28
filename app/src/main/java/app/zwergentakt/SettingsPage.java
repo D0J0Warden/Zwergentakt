@@ -82,7 +82,7 @@ final class SettingsPage {
             a.store.asksOff = 0;
             a.changed();
         });
-        hint(page, T.t("Höchstens zwei am Tag, auf der Seite Heute. Die Antworten machen eure eigenen Vorhersagen genauer und werden nicht verschickt, nur mit eurem gemeinsamen Profil abgeglichen."));
+        hint(page, T.t("Höchstens zwei am Tag, auf der Seite Heute. Die Antworten machen eure eigenen Vorhersagen genauer und werden nicht verschickt, nur in eurer Familie abgeglichen."));
 
         choice(page, T.t("Stimmung nach ungewöhnlichen Tagen"), new String[] {T.t("Aus"), T.t("An")}, store.moodAsks ? 1 : 0, i -> {
             a.store.moodAsks = i == 1;

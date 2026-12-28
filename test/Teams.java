@@ -206,7 +206,7 @@ public class Teams {
         for (String kind : new String[] {Thing.ROLE, Thing.RIGHTS, Thing.EVENING, Thing.DUE}) check(!Role.may(Role.OWN, r, "Tim", null, make(kind, "x", "")), "auch mit allen Rechten nur Eltern: " + kind);
         check(!Role.may(Role.OWN, null, "Tim", null, job), "ohne Rechte nur ansehen");
         check(Role.rings(Role.OWN, r, Thing.JOB) && !Role.rings(Role.OWN, Rights.read("chores=1"), Thing.JOB), "Erinnerung nur, wer etwas tun kann");
-        for (String name : Menus.ORGA) if (!name.equals("Notfallkarte") && !name.equals("Musik und Geräusche")) {
+        for (String name : Menus.ORGA) if (!name.equals("Notfallkarte") && !name.equals("Betreuung") && !name.equals("Musik und Geräusche")) {
             Rights none = new Rights();
             java.util.Arrays.fill(none.levels, Rights.HIDE);
             check(!none.shows(name), "gehört zu einem Bereich: " + name);

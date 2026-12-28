@@ -1291,7 +1291,7 @@ final class LifePage {
             if (!t.text.isEmpty()) out.add(name + ": " + t.text);
             // Fehlen Allergien, Erkrankungen oder Medikamente, darf das nicht wie „keine“ aussehen.
             if (!t.text.isEmpty() || i < 3) card.add(new EmergencyCard.Line(name, t.text.isEmpty() ? T.t("nicht eingetragen") : t.text, i < 4));
-            line(page, name, t.text.isEmpty() ? T.t("Antippen und eintragen") : t.text, "", () -> info(name, t));
+            line(page, name, t.text.isEmpty() ? T.t("Antippen und eintragen") : t.text, "", () -> ParentLock.guard(a, ParentLock.SETTINGS, () -> info(name, t)));
         }
         List<Thing> own = new ArrayList<>();
         for (Thing t : Life.of(a.store.things, Thing.INFO)) if (!t.title.isEmpty()) own.add(t);
@@ -1300,15 +1300,16 @@ final class LifePage {
             String name = T.t(t.title);
             out.add(name + ": " + t.text);
             card.add(new EmergencyCard.Line(name, t.text, t.state == 0));
-            line(page, name, t.text, "", () -> field(t.title, t));
+            line(page, name, t.text, "", () -> ParentLock.guard(a, ParentLock.SETTINGS, () -> field(t.title, t)));
         }
-        suggest(page, Edition.medical ? FIELDS : Arrays.copyOfRange(FIELDS, 1, FIELDS.length), own, name -> field(name, null, T.t(name), "", 0), () -> field("", null));
+        suggest(page, Edition.medical ? FIELDS : Arrays.copyOfRange(FIELDS, 1, FIELDS.length), own, name -> ParentLock.guard(a, ParentLock.SETTINGS, () -> field(name, null, T.t(name), "", 0)),
+                () -> ParentLock.guard(a, ParentLock.SETTINGS, () -> field("", null)));
         EmergencyCard c = new EmergencyCard(a.babyName(), a.store.hasBirthDay ? T.t("geboren am {0}", birth.format(T.date("d.M.yyyy"))) : "", card);
         page.addView(Ui.button(a, T.t("Als PDF teilen"), false, v -> c.share(a, true)), Ui.full(a, 14));
         page.addView(Ui.button(a, T.t("Als Scheckkarte teilen"), false, v -> c.share(a, false)), Ui.full(a, 8));
         page.addView(Ui.button(a, T.t("Als Nachricht teilen"), false, v -> a.share(String.join("\n", out), T.t("Notfallkarte"))), Ui.full(a, 8));
         hint(page, T.t("Das PDF passt zum Ausdrucken, die Scheckkarte als Bild in einen Passwortmanager oder ein digitales Postfach. Beide enthalten Gesundheitsdaten, gib sie nur an Menschen, denen du vertraust."));
-        hint(page, T.t("Die Angaben stehen in deiner Sicherung und, wenn eingeschaltet, im gemeinsamen Profil."));
+        hint(page, T.t("Die Angaben stehen in deiner Sicherung und bei allen, mit denen du dieses Kind teilst."));
     }
 
     /** Eine selbst angelegte Zeile der Notfallkarte: title = Name, text = Angabe, state = 1 auf der Rückseite, at = angelegt. */

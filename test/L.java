@@ -37,7 +37,7 @@ public class L {
                 m = Pattern.compile("new Source\\(\"\\w+\", \"([^\"]*)\"").matcher(text);
                 while (m.find()) used.add(m.group(1));
             }
-            if (p.endsWith("MorePage.java") || p.endsWith("TodayPage.java") || p.endsWith("LifePage.java") || p.endsWith("ParentLock.java") || p.endsWith("HobbyPage.java")) {
+            if (p.endsWith("MorePage.java") || p.endsWith("TodayPage.java") || p.endsWith("LifePage.java") || p.endsWith("ParentLock.java") || p.endsWith("Notes.java") || p.endsWith("HobbyPage.java")) {
                 m = Pattern.compile("(?:entry|Group|page|Entry|head|plain|event)\\((?:page, )?((?:\"[^\"]*\"(?:, )?)+)|String\\[\\](?: \\w+ =)? \\{([^}]*)\\}").matcher(text);
                 while (m.find()) {
                     Matcher q = Pattern.compile("\"([^\"]*)\"").matcher(m.group(1) != null ? m.group(1) : m.group(2));
@@ -52,6 +52,7 @@ public class L {
         for (String[] s : new String[][] {Event.NAMES, Event.SYMPTOMS, Event.MEASURES, Stock.KINDS, Stock.PLACES, Synth.NAMES, Alarm.REPEATS, Mood.NAMES})
             for (String x : s) if (!x.isEmpty()) used.add(x);
         Collections.addAll(used, Album.EVENTS);
+        Collections.addAll(used, Hand.NAMES);
         Collections.addAll(used, Menus.STAGES);
         Collections.addAll(used, Menus.TODAY);
         Collections.addAll(used, Track.NAMES);

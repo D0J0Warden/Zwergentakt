@@ -32,7 +32,7 @@ final class DutyPage {
         page.addView(Ui.button(a, T.t("Zurück"), false, v -> a.back()));
         page.addView(Ui.head(a, T.t("Nachtdienst"), 26), Ui.full(a, 16));
         if (!d.on()) {
-            page.addView(Ui.text(a, T.t("Teilt die Nächte auf, damit alle einmal durchschlafen. Der Plan erscheint auf „Heute“, im Nachtmodus und über das gemeinsame Profil auch auf den anderen Handys."), 15, Ui.DIM), Ui.full(a, 4));
+            page.addView(Ui.text(a, T.t("Teilt die Nächte auf, damit alle einmal durchschlafen. Der Plan erscheint auf „Heute“, im Nachtmodus und auf den Handys eurer Familie."), 15, Ui.DIM), Ui.full(a, 4));
             page.addView(Ui.button(a, T.t("Namen eintragen"), true, v -> names()), Ui.full(a, 16));
             return;
         }

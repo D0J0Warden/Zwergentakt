@@ -89,9 +89,8 @@ final class Keys {
     }
 
     private static List<String> codes(Context c) {
-        // Kinder in derselben Datei haben denselben Code.
         Set<String> l = new LinkedHashSet<>();
-        for (int id : Children.ids(c)) if (!Sync.code(c, id).isEmpty() && !Sync.locked(c, id)) l.add(Sync.code(c, id));
+        for (int f : Sync.active(c)) if (!Sync.code(c, f).isEmpty() && !Sync.locked(c, f)) l.add(Sync.code(c, f));
         return new ArrayList<>(l);
     }
 
@@ -119,7 +118,7 @@ final class Keys {
     /** Sicherung mit nur einem Kind: Codes anderer Kinder öffnen sie nicht. */
     static String seal(Context c, String backup, int child) {
         List<String> codes = new ArrayList<>();
-        if (!Sync.code(c, child).isEmpty() && !Sync.locked(c, child)) codes.add(Sync.code(c, child));
+        for (int f : Homes.of(c, child)) if (!Sync.code(c, f).isEmpty() && !Sync.locked(c, f)) codes.add(Sync.code(c, f));
         return Vault.seal(Store.APP, backup, locks(c, codes));
     }
 

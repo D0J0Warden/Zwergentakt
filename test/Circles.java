@@ -6,7 +6,6 @@ import android.content.SharedPreferences;
 import org.json.JSONException;
 
 import java.util.List;
-import java.util.TreeMap;
 
 /** Mehrere Kinder in einer gemeinsamen Datei und Sicherungen mit mehreren Kindern. */
 public class Circles {
@@ -45,35 +44,29 @@ public class Circles {
         sleep(c, 0, 1_000_000);
         sleep(c, 1, 2_000_000);
 
-        // Ein Kind: genau wie bisher, damit ältere Handys weiter mitmachen.
-        TreeMap<String, String> one = new TreeMap<>();
-        one.put(Circle.FIRST, share(c, 0));
-        String old = Circle.write(one);
-        check(old.equals(share(c, 0)), "ein Kind wie bis Version 3.14");
+        // Eine Datei aus der Zeit mit einem Kind.
         Phones phones = new Phones();
         phones.me("x", "Mama", 45, "3.15", 0);
-        String withPhones = phones.attach(old);
-        TreeMap<String, String> back = Circle.read(withPhones);
-        check(back.size() == 1 && !back.get(Circle.FIRST).contains("phones"), "alte Datei lesbar, Handys gehören zur Datei");
-        check(Circle.read("  ").isEmpty(), "leere Datei");
+        Circle old = Circle.read(phones.attach(share(c, 0)));
+        check(old.kids.size() == 1 && !old.kids.get(Circle.FIRST).contains("phones") && old.home.isEmpty(), "alte Datei lesbar, Handys gehören zur Datei");
+        check(Circle.read("  ").kids.isEmpty(), "leere Datei");
 
-        // Zwei Kinder.
-        TreeMap<String, String> two = new TreeMap<>(one);
-        two.put("ab", share(c, 1));
-        String file = phones.attach(Circle.write(two));
-        back = Circle.read(file);
-        check(back.size() == 2 && Circle.name(back.get(Circle.FIRST)).equals("Mia") && Circle.name(back.get("ab")).equals("Ben"), "zwei Kinder");
+        // Zwei Kinder und die Familie.
+        int f = Homes.add(c, "Sommer");
+        Circle two = new Circle();
+        two.home = new Store(c, f).share();
+        two.kids.put(Circle.FIRST, share(c, 0));
+        two.kids.put("ab", share(c, 1));
+        String file = phones.attach(two.write());
+        Circle back = Circle.read(file);
+        check(back.kids.size() == 2 && Circle.name(back.kids.get(Circle.FIRST)).equals("Mia") && Circle.name(back.kids.get("ab")).equals("Ben") && back.home.contains("Sommer"), "zwei Kinder und die Familie");
         check(!file.contains("Lea"), "nicht geteilte Kinder stehen nicht in der Datei");
+        check(Circle.read(file.replace("\"version\":7,\"home\"", "\"version\":6,\"egal\"")).home.isEmpty(), "Datei aus Version 4.1");
         Phones read = new Phones();
         read.read(file, 0);
         check(read.people("y").equals(java.util.Collections.singletonList("Mama")) && read.people("x").isEmpty() && !read.older("y", 45) && read.older("y", 46), "Personen und ältere Versionen");
-        try {
-            new Store(new Context(new SharedPreferences())).merge(file);
-            check(false, "ältere Handys überschreiben das zweite Kind nicht");
-        } catch (JSONException e) {
-            check("Neuere Version".equals(e.getMessage()), "ältere Handys überschreiben das zweite Kind nicht");
-        }
-        check(fails(file.replace("\"version\":6", "\"version\":7"), "Neuere Version") && fails(file.replace("Zwergentakt-Familie\",\"version\":6", "Fremd\",\"version\":6"), "Fremde Datei") && fails("kaputt", null), "fremde und neuere Dateien");
+        check(fails(file.replace("\"version\":7", "\"version\":8"), "Neuere Version") && fails(file.replace("Zwergentakt-Familie\",\"version\":7", "Fremd\",\"version\":7"), "Fremde Datei") && fails("kaputt", null), "neuere, fremde und kaputte Datei");
+        seats();
 
         // Zweites Handy übernimmt beide und ändert eines.
         Context d = new Context(new SharedPreferences());
@@ -81,38 +74,86 @@ public class Circles {
         new Store(d, mia).yieldProfile();
         new Store(d, ben).yieldProfile();
         Store m = new Store(d, mia), b = new Store(d, ben);
-        check(m.merge(back.get(Circle.FIRST)) && b.merge(back.get("ab")), "übernommen");
+        check(m.merge(back.kids.get(Circle.FIRST)) && b.merge(back.kids.get("ab")), "übernommen");
         check(new Store(d, mia).name.equals("Mia") && new Store(d, ben).name.equals("Ben") && new Store(d, mia).sleeps.size() == 1 && new Store(d, mia).sleeps.get(0).start == 1_000_000 && new Store(d, ben).sleeps.get(0).start == 2_000_000, "nichts vermischt");
         sleep(d, ben, 9_000_000);
-        TreeMap<String, String> theirs = new TreeMap<>();
-        theirs.put(Circle.FIRST, share(d, mia));
-        theirs.put("ab", share(d, ben));
-        back = Circle.read(Circle.write(theirs));
-        check(!new Store(c, 0).merge(back.get(Circle.FIRST)) && new Store(c, 1).merge(back.get("ab")) && new Store(c, 1).sleeps.size() == 2 && new Store(c, 0).sleeps.size() == 1, "Änderung kommt nur beim richtigen Kind an");
-        two.put(Circle.FIRST, share(c, 0));
-        two.put("ab", share(c, 1));
-        check(Circle.write(two).equals(Circle.write(theirs)), "danach haben beide dieselbe Datei");
-        TreeMap<String, String> kept = Circle.read(Circle.write(two));
-        check(Circle.write(Circle.read(Circle.write(kept))).equals(Circle.write(kept)), "Durchreichen ändert nichts");
+        Circle theirs = new Circle();
+        theirs.home = two.home;
+        theirs.kids.put(Circle.FIRST, share(d, mia));
+        theirs.kids.put("ab", share(d, ben));
+        back = Circle.read(theirs.write());
+        check(!new Store(c, 0).merge(back.kids.get(Circle.FIRST)) && new Store(c, 1).merge(back.kids.get("ab")) && new Store(c, 1).sleeps.size() == 2 && new Store(c, 0).sleeps.size() == 1, "Änderung kommt nur beim richtigen Kind an");
+        two.kids.put(Circle.FIRST, share(c, 0));
+        two.kids.put("ab", share(c, 1));
+        check(two.write().equals(theirs.write()), "danach haben beide dieselbe Datei");
+        Circle kept = Circle.read(two.write());
+        check(Circle.read(kept.write()).write().equals(kept.write()), "Durchreichen ändert nichts");
 
         // Dasselbe Kind erkennen.
         Context e = new Context(new SharedPreferences());
-        check(Circle.match(e, share(c, 0)) == -1, "leeres Handy");
+        check(Circle.match(e, Homes.ids(e)[0], share(c, 0)) == -1, "leeres Handy");
+        Homes.part(e, Homes.ids(e)[0], 0);
         Families.child(e, 0, "Emil");
-        check(Circle.match(e, share(c, 0)) == 0, "gleicher Geburtstag");
+        check(Circle.match(e, Homes.ids(e)[0], share(c, 0)) == 0, "gleicher Geburtstag");
         Families.child(e, Children.append(e), "mia ");
-        check(Circle.match(e, share(c, 0)) == 1, "gleicher Name zählt mehr");
-        Sync.on.add(1);
-        check(Circle.match(e, share(c, 0)) == 0, "geteilte Kinder zählen nicht");
-        Sync.on.clear();
-        check(Circle.match(e, share(c, 2)) == -1, "anderes Kind");
+        check(Circle.match(e, Homes.ids(e)[0], share(c, 0)) == 1, "gleicher Name zählt mehr");
+        Homes.join(e, Homes.ids(e)[0], 1, "x");
+        check(Circle.match(e, Homes.ids(e)[0], share(c, 0)) == 0, "Kinder dieser Familie zählen nicht");
+        check(Circle.match(e, Homes.ids(e)[0], share(c, 2)) == -1, "anderes Kind");
 
         backups(c);
         System.out.println("Fehler: " + bad);
     }
 
+    static boolean opens(String file, String code) throws JSONException {
+        try {
+            Vault.open(file, java.util.Collections.singleton(code), null);
+            return true;
+        } catch (Vault.Locked e) {
+            return false;
+        }
+    }
+
+    /** Je Person ein eigener Code. */
+    private static void seats() throws Exception {
+        List<Thing> l = new java.util.ArrayList<>();
+        Thing mama = Person.make("Mama", Role.PARENT, ""), oma = Person.make("Oma", Role.CARER, ""), kind = Person.make("Mia", Role.CHILD, "");
+        Person.join(mama, "h1");
+        Person.invite(oma);
+        l.add(mama);
+        l.add(oma);
+        l.add(kind);
+        String invited = Person.code(oma), file = Vault.seal("x", "Inhalt", Person.locks(l), 2);
+        check(opens(file, Person.code(mama)) && opens(file, invited) && !opens(file, Vault.newCode()) && Person.locks(l).size() == 2, "jeder Code öffnet, ohne Handy kein Schloss");
+        check(Person.byCode(l, invited) == oma && Person.mine(l, "h1") == mama && Person.mine(l, "h2") == null, "Platz gefunden");
+        Person.join(oma, "h2");
+        file = Vault.seal("x", "Inhalt", Person.locks(l), 2);
+        check(!opens(file, invited) && opens(file, Person.code(oma)) && Person.byCode(l, invited) == null && Person.mine(l, "h2") == oma, "Einladung gilt nur einmal");
+        String gone = Person.code(oma);
+        l.remove(oma);
+        check(!opens(Vault.seal("x", "Inhalt", Person.locks(l), 2), gone) && opens(Vault.seal("x", "Inhalt", Person.locks(l), 2), Person.code(mama)), "entfernt: nur dieser Code gilt nicht mehr");
+        // Der frühere gemeinsame Code bleibt, bis alle Handys von damals einen eigenen haben.
+        long now = System.currentTimeMillis();
+        String common = Vault.newCode();
+        l.add(Person.key(common, 2));
+        check(!Person.retire(l, now) && opens(Vault.seal("x", "Inhalt", Person.locks(l), 2), common), "früherer Code gilt noch");
+        check(!Person.retire(l, now + 50 * SleepMath.DAY) && Person.retire(new java.util.ArrayList<>(l), now + 61 * SleepMath.DAY), "höchstens 60 Tage");
+        l.add(oma);
+        check(Person.retire(l, now) && !opens(Vault.seal("x", "Inhalt", Person.locks(l), 2), common), "früherer Code fällt weg");
+        // Angepasste feste Rolle.
+        check(Role.effective(l, oma) == Role.CARER && Role.rights(l, oma) == null, "Großeltern wie vorgesehen");
+        Thing r = Teams.make(Thing.RIGHTS, "Großeltern", "");
+        Rights x = Rights.standard(Role.CARER);
+        for (String kinds : new String[] {Thing.SHOP, Thing.PIN, Thing.TASK, Thing.MONEY, Thing.CHORE, Thing.WISH, Thing.INFO}) check(x.level(kinds) == Role.level(Role.CARER, null, kinds), "Anpassen beginnt beim bisherigen Stand: " + kinds);
+        x.levels[Rights.SHOP] = Rights.HIDE;
+        r.id = Role.standard(Role.CARER);
+        r.log = x.text();
+        l.add(r);
+        check(Role.effective(l, oma) == Role.OWN && Rights.read(Role.rights(l, oma).log).level(Thing.SHOP) == Rights.HIDE && Role.effective(l, mama) == Role.PARENT, "Großeltern ohne Einkaufsliste");
+    }
+
     private static void backups(Context c) throws Exception {
-        Children.group(c, 1, "Bei Papa");
+        Homes.join(c, Homes.add(c, "Bei Papa"), 1, "p");
         c.getSharedPreferences("ritual", 0).edit().putString("steps", "Baden").apply();
         String all = Children.backup(c), ben = Children.single(c, 1);
         check(ben.contains("Ben") && !ben.contains("Mia") && !ben.contains("Lea") && !ben.contains("Bei Papa") && !ben.contains("Baden"), "ein Kind ohne Geschwister und Einstellungen");
@@ -120,7 +161,7 @@ public class Circles {
         // Neues Handy: der leere Platz wird benutzt.
         Context n = new Context(new SharedPreferences());
         Children.restore(n, all);
-        check(Children.ids(n).length == 3 && Children.name(n, 0).equals("Mia") && Children.active(n) == 0 && Children.group(n, 1).equals("Bei Papa"), "alle auf ein neues Handy");
+        check(Children.ids(n).length == 3 && Children.name(n, 0).equals("Mia") && Children.active(n) == 0 && Homes.label(n, 1).contains("Bei Papa"), "alle auf ein neues Handy");
 
         // Zweimal einlesen verdoppelt nichts.
         Children.restore(n, all);
