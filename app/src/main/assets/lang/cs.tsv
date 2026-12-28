@@ -3155,3 +3155,38 @@ Hier siehst du, wann zuletzt abgeglichen wurde, und gleichst sofort ab. Schnelle
 Loslassen zum Abgleichen	Pusť a synchronizuj
 Noch nie abgeglichen	Ještě nesynchronizováno
 Weiterziehen zum Abgleichen	Táhni dál pro synchronizaci
+Abgleich prüfen	Zkontrolovat synchronizaci
+Der Abgleich kommt nicht überall an	Synchronizace nedorazí všude
+Der Datensparmodus hält den Abgleich im Hintergrund auf. Was hilft, steht unter „Abgleich im Mobilfunk“.	Spořič dat brzdí synchronizaci na pozadí. Co pomůže, najdeš v části „Synchronizace přes mobilní data“.
+Die anderen Handys werden gefragt.	Ptám se ostatních telefonů.
+Dieses Handy erreicht die gemeinsame Datei.	Tento telefon má přístup ke společnému souboru.
+Dieses Handy hat gerade kein Internet.	Tento telefon teď nemá internet.
+Ein Handy antwortet, sobald es abgleicht. Am schnellsten geht es, wenn dort Zwergentakt offen ist. Kommt nach 15 Minuten nichts, prüft auf beiden Handys, ob Google Drive Dateien nur über WLAN überträgt, und öffnet Google Drive dort einmal.	Telefon odpoví, jakmile se synchronizuje. Nejrychlejší je to, když je tam Zwergentakt otevřený. Pokud po 15 minutách nic nepřijde, zkontrolujte na obou telefonech, zda Disk Google přenáší soubory jen přes Wi-Fi, a jednou tam Disk Google otevřete.
+Noch hat sich kein anderes Handy gemeldet.	Zatím se neozval žádný jiný telefon.
+Seit über einem Tag keine Antwort von: {0}. Tippe, um nachzusehen.	Už déle než den bez odpovědi: {0}. Klepni a podívej se.
+{0}: Dort läuft noch Version {1}. Diese Version kann die Datei nicht mehr lesen und bekommt nichts Neues.	{0}: stále tam běží verze {1}. Tato verze už soubor nepřečte a nedostává nic nového.
+{0}: Dort läuft noch Version {1}. Ob alles ankommt, lässt sich erst ab Version 5.4 prüfen.	{0}: stále tam běží verze {1}. Zkontrolovat, zda vše dorazí, jde až od verze 5.4.
+{0}: Hat am {1} Uhr geantwortet. Der Abgleich klappt in beide Richtungen.	{0}: odpověď dorazila ({1}). Synchronizace funguje oběma směry.
+{0}: Noch keine Antwort auf die Prüfung vom {1} Uhr.	{0}: zatím bez odpovědi na kontrolu ({1}).
+Fragen und Antworten	Otázky a odpovědi
+Warum manches in Zwergentakt so gelöst ist	Proč některé věci v Zwergentaktu fungují právě takhle
+Warum ist die App bei Google Play anders als auf GitHub?	Proč se aplikace na Google Play liší od té na GitHubu?
+Google nimmt Apps mit medizinischen Funktionen nur von Organisationen an. Ich veröffentliche als Privatperson und möchte dafür keine Firma und keinen Verein gründen. Deshalb fehlen dort zum Beispiel Krankheit, Medikamente, Impfkalender und U-Untersuchungen. Auf GitHub steht die vollständige App.	Google přijímá aplikace s lékařskými funkcemi jen od organizací. Publikuji jako soukromá osoba a nechci kvůli tomu zakládat firmu ani spolek. Proto tam chybí například nemoci, léky, očkovací kalendář a preventivní prohlídky. Kompletní aplikace je na GitHubu.
+Lassen sich diese Teile mit einem Code freischalten?	Dají se tyto části odemknout kódem?
+Nein. Versteckte Funktionen, die erst nach der Prüfung durch Google auftauchen, verstoßen gegen die Regeln von Google Play. Wer die App aus Google Play hat, sieht deshalb nur, was es in der vollständigen App noch gibt.	Ne. Skryté funkce, které se objeví až po kontrole Googlem, porušují pravidla Google Play. V aplikaci z Google Play proto vidíš jen to, co ještě nabízí kompletní aplikace.
+Warum läuft der Abgleich über Google Drive?	Proč synchronizace probíhá přes Disk Google?
+Ein eigener Server kostet jeden Monat Geld, und eure Einträge lägen dann bei mir. So liegen sie verschlüsselt in einer Datei, die euch gehört, und die App kann kostenlos bleiben.	Vlastní server stojí každý měsíc peníze a vaše záznamy by pak ležely u mě. Takhle jsou zašifrované v souboru, který patří vám, a aplikace může zůstat zdarma.
+Warum dauert der Abgleich manchmal länger?	Proč synchronizace někdy trvá déle?
+Zwergentakt schreibt eure Einträge in die gemeinsame Datei, aber hoch- und herunterladen muss sie Google Drive. Außerdem bremst Android Apps im Hintergrund, um Strom zu sparen. Unter „Familie“ zeigt „Abgleich prüfen“, ob alles ankommt.	Zwergentakt zapíše vaše záznamy do společného souboru, ale nahrát a stáhnout ho musí Disk Google. Android navíc brzdí aplikace na pozadí, aby šetřil baterii. V části „Rodina“ ukáže „Zkontrolovat synchronizaci“, zda vše dorazí.
+Warum brauchen alle Handys eine aktuelle Version?	Proč všechny telefony potřebují aktuální verzi?
+Neue Funktionen ändern manchmal den Aufbau der gemeinsamen Datei. Ein Handy mit alter Version lässt sie dann in Ruhe, damit nichts verloren geht, und bittet um eine Aktualisierung.	Nové funkce někdy mění stavbu společného souboru. Telefon se starou verzí ho pak nechá být, aby se nic neztratilo, a požádá o aktualizaci.
+Warum sind alle Werte nur Richtwerte?	Proč jsou všechny hodnoty jen orientační?
+Die App rechnet mit euren Einträgen und allgemeinen Empfehlungen. Jedes Kind hat aber seinen eigenen Takt. Fragt bei Sorgen immer ärztlich nach, das kann keine App ersetzen.	Aplikace počítá s vašimi záznamy a obecnými doporučeními. Každé dítě má ale svůj rytmus. Při obavách se vždy zeptejte lékaře, to žádná aplikace nenahradí.
+Warum ist der Quellcode offen, darf aber nicht verändert werden?	Proč je zdrojový kód otevřený, ale nesmí se měnit?
+Alle sollen nachsehen können, was die App mit ihren Daten macht. Veränderte Kopien erlaubt die Lizenz nicht. Unverändert und kostenlos weitergeben darfst du die App gern.	Každý má mít možnost vidět, co aplikace dělá s jeho daty. Licence nedovoluje upravené kopie. Nezměněnou aplikaci můžeš zdarma předávat dál.
+Warum kann ich YouTube-Musik nicht als Datei speichern?	Proč nemůžu uložit hudbu z YouTube jako soubor?
+Das erlauben die Regeln von YouTube nicht. Für die Toniebox kannst du die Geräusche der App als Datei speichern.	Pravidla YouTube to nedovolují. Pro Toniebox si můžeš uložit jako soubor zvuky z aplikace.
+Warum warnt Windows bei der Installation?	Proč Windows při instalaci varuje?
+Windows vertraut neuen Programmen erst mit einer bezahlten Signatur. Die habe ich nicht. Lade die Windows-App deshalb nur von der Projektseite auf GitHub.	Windows důvěřuje novým programům až s placeným podpisem. Ten nemám. Aplikaci pro Windows proto stahuj jen ze stránky projektu na GitHubu.
+Warum klingen manche Übersetzungen holprig?	Proč některé překlady znějí neobratně?
+Geschrieben ist die App auf Deutsch. Die anderen Sprachen sind maschinell übersetzt und noch nicht von Menschen geprüft, die damit aufgewachsen sind. Über Hinweise freue ich mich.	Aplikace je napsaná německy. Ostatní jazyky jsou přeložené strojově a rodilí mluvčí je zatím nekontrolovali. Každé upozornění mě potěší.

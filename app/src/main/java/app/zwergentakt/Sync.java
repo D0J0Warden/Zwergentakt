@@ -42,7 +42,7 @@ final class Sync {
     /** Ab dieser Version gibt es Familien mit eigenen Codes je Person. */
     private static final int HOMES = 48;
     private static boolean running;
-    private static long lastRun;
+    private static long lastRun, eager;
     private static int lastRevision = -1;
 
     private Sync() {}
@@ -326,6 +326,51 @@ final class Sync {
         return l.isEmpty() ? "" : phones(c, l.get(0)).backups(self(c));
     }
 
+    /** Fragt die anderen Handys einer Familie, ob der Abgleich bei ihnen ankommt. */
+    static void ask(Context c, int home) {
+        Store s = new Store(c, home);
+        Echo.ask(s.things, self(c), System.currentTimeMillis());
+        s.write();
+        eager = SystemClock.elapsedRealtime() + OFTEN;
+    }
+
+    /** Gerade wartet jemand vor dem Bildschirm auf eine Antwort. */
+    static boolean eager() {
+        return SystemClock.elapsedRealtime() < eager;
+    }
+
+    /** Ein Satz je anderem Handy, ob der Abgleich dort ankommt. Der Wert sagt, ob es klappt, null = noch offen. */
+    static java.util.Map<String, Boolean> reach(Context c, int home) {
+        java.util.Map<String, Boolean> out = new java.util.LinkedHashMap<>();
+        List<Thing> things = new Store(c, home).things;
+        long now = System.currentTimeMillis(), asked = Echo.asked(things, self(c));
+        for (java.util.Map.Entry<String, Phones.Phone> e : phones(c, home).all.entrySet()) {
+            Phones.Phone p = e.getValue();
+            if (e.getKey().equals(self(c)) || p.code == 0) continue;
+            String who = p.name.isEmpty() ? T.t("Anderes Handy") : p.name;
+            long back = Echo.answered(things, self(c), e.getKey());
+            if (p.code < HOMES) out.put(T.t("{0}: Dort läuft noch Version {1}. Diese Version kann die Datei nicht mehr lesen und bekommt nichts Neues.", who, p.version), false);
+            else if (p.code < Echo.FIRST) out.put(T.t("{0}: Dort läuft noch Version {1}. Ob alles ankommt, lässt sich erst ab Version 5.4 prüfen.", who, p.version), null);
+            else if (back != 0) out.put(T.t("{0}: Hat am {1} Uhr geantwortet. Der Abgleich klappt in beide Richtungen.", who, Ui.since(back)), true);
+            else if (asked != 0) out.put(T.t("{0}: Noch keine Antwort auf die Prüfung vom {1} Uhr.", who, Ui.since(asked)), now - asked < 15 * EVERY ? null : (Boolean) false);
+        }
+        return out;
+    }
+
+    /** Namen der Handys, die seit über einem Tag nicht antworten, leer = alles gut. */
+    static String silent(Context c, int id) {
+        java.util.Set<String> l = new java.util.LinkedHashSet<>();
+        for (int f : homes(c, id)) {
+            if (Homes.care(c, f)) continue;
+            List<Thing> things = new Store(c, f).things;
+            long asked = Echo.asked(things, self(c));
+            if (asked == 0 || System.currentTimeMillis() - asked < Echo.LATE) continue;
+            java.util.Map<String, Phones.Phone> all = phones(c, f).all;
+            for (String p : Echo.open(things, self(c), all)) l.add(all.get(p).name.isEmpty() ? T.t("Anderes Handy") : all.get(p).name);
+        }
+        return String.join(", ", l);
+    }
+
     /** Entfernt Handys in allen Familien. Der nächste Abgleich gibt das weiter. */
     static void forget(Context c, List<String> ids) {
         for (int f : active(c)) {
@@ -438,7 +483,7 @@ final class Sync {
         SyncJob.plan(c);
         Store s = new Store(c, home);
         // Die Codes und Handys der anderen gelten nur mit der Datei.
-        s.things.removeIf(t -> t.kind.equals(Thing.KEY) || t.kind.equals(Thing.ROLE));
+        s.things.removeIf(t -> t.kind.equals(Thing.KEY) || t.kind.equals(Thing.ROLE) || t.kind.equals(Thing.ECHO));
         for (Thing t : s.things) if (t.kind.equals(Thing.PERSON)) Person.alone(t);
         s.write();
         try {
@@ -463,6 +508,7 @@ final class Sync {
     static boolean due(Context c) {
         if (!any(c)) return false;
         long since = SystemClock.elapsedRealtime() - lastRun;
+        if (eager()) return since > EVERY / 4;
         boolean thrifty = MobileForm.metered(c);
         return lastRevision == -1 || lastRevision != Store.revision && (!thrifty || since > EVERY) || since > (thrifty ? OFTEN : EVERY);
     }
@@ -656,6 +702,10 @@ final class Sync {
                     return;
                 }
                 changed |= role(family, me);
+                if (!care) {
+                    Echo.answer(family.things, self(c), now);
+                    Echo.daily(family.things, self(c), phones.all, now);
+                }
                 java.util.Map<String, String> sent = new java.util.TreeMap<>();
                 for (Store s : stores) {
                     changed |= role(s);

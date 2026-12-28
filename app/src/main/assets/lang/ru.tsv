@@ -3157,3 +3157,38 @@ Hier siehst du, wann zuletzt abgeglichen wurde, und gleichst sofort ab. Schnelle
 Loslassen zum Abgleichen	Отпусти, чтобы синхронизировать
 Noch nie abgeglichen	Ещё не синхронизировано
 Weiterziehen zum Abgleichen	Тяни дальше, чтобы синхронизировать
+Abgleich prüfen	Проверить синхронизацию
+Der Abgleich kommt nicht überall an	Синхронизация доходит не везде
+Der Datensparmodus hält den Abgleich im Hintergrund auf. Was hilft, steht unter „Abgleich im Mobilfunk“.	Экономия трафика сдерживает синхронизацию в фоне. Что поможет, описано в разделе «Синхронизация через мобильный интернет».
+Die anderen Handys werden gefragt.	Спрашиваем другие телефоны.
+Dieses Handy erreicht die gemeinsame Datei.	Этот телефон имеет доступ к общему файлу.
+Dieses Handy hat gerade kein Internet.	На этом телефоне сейчас нет интернета.
+Ein Handy antwortet, sobald es abgleicht. Am schnellsten geht es, wenn dort Zwergentakt offen ist. Kommt nach 15 Minuten nichts, prüft auf beiden Handys, ob Google Drive Dateien nur über WLAN überträgt, und öffnet Google Drive dort einmal.	Телефон отвечает, как только синхронизируется. Быстрее всего, когда там открыт Zwergentakt. Если за 15 минут ничего не придёт, проверьте на обоих телефонах, не передаёт ли Google Drive файлы только по Wi-Fi, и один раз откройте там Google Drive.
+Noch hat sich kein anderes Handy gemeldet.	Ни один другой телефон ещё не отозвался.
+Seit über einem Tag keine Antwort von: {0}. Tippe, um nachzusehen.	Больше суток нет ответа от: {0}. Нажми, чтобы посмотреть.
+{0}: Dort läuft noch Version {1}. Diese Version kann die Datei nicht mehr lesen und bekommt nichts Neues.	{0}: там ещё версия {1}. Она уже не может прочитать файл и не получает ничего нового.
+{0}: Dort läuft noch Version {1}. Ob alles ankommt, lässt sich erst ab Version 5.4 prüfen.	{0}: там ещё версия {1}. Проверить, всё ли доходит, можно только с версии 5.4.
+{0}: Hat am {1} Uhr geantwortet. Der Abgleich klappt in beide Richtungen.	{0}: ответ получен ({1}). Синхронизация работает в обе стороны.
+{0}: Noch keine Antwort auf die Prüfung vom {1} Uhr.	{0}: ответа на проверку пока нет ({1}).
+Fragen und Antworten	Вопросы и ответы
+Warum manches in Zwergentakt so gelöst ist	Почему кое-что в Zwergentakt сделано именно так
+Warum ist die App bei Google Play anders als auf GitHub?	Почему приложение в Google Play отличается от того, что на GitHub?
+Google nimmt Apps mit medizinischen Funktionen nur von Organisationen an. Ich veröffentliche als Privatperson und möchte dafür keine Firma und keinen Verein gründen. Deshalb fehlen dort zum Beispiel Krankheit, Medikamente, Impfkalender und U-Untersuchungen. Auf GitHub steht die vollständige App.	Google принимает приложения с медицинскими функциями только от организаций. Я публикую как частное лицо и не хочу ради этого создавать фирму или общество. Поэтому там нет, например, болезней, лекарств, календаря прививок и профилактических осмотров. Полное приложение есть на GitHub.
+Lassen sich diese Teile mit einem Code freischalten?	Можно ли открыть эти части кодом?
+Nein. Versteckte Funktionen, die erst nach der Prüfung durch Google auftauchen, verstoßen gegen die Regeln von Google Play. Wer die App aus Google Play hat, sieht deshalb nur, was es in der vollständigen App noch gibt.	Нет. Скрытые функции, которые появляются только после проверки Google, нарушают правила Google Play. Поэтому в приложении из Google Play видно лишь то, что ещё есть в полной версии.
+Warum läuft der Abgleich über Google Drive?	Почему синхронизация идёт через Google Drive?
+Ein eigener Server kostet jeden Monat Geld, und eure Einträge lägen dann bei mir. So liegen sie verschlüsselt in einer Datei, die euch gehört, und die App kann kostenlos bleiben.	Собственный сервер стоит денег каждый месяц, и ваши записи лежали бы тогда у меня. А так они зашифрованы в файле, который принадлежит вам, и приложение может оставаться бесплатным.
+Warum dauert der Abgleich manchmal länger?	Почему синхронизация иногда длится дольше?
+Zwergentakt schreibt eure Einträge in die gemeinsame Datei, aber hoch- und herunterladen muss sie Google Drive. Außerdem bremst Android Apps im Hintergrund, um Strom zu sparen. Unter „Familie“ zeigt „Abgleich prüfen“, ob alles ankommt.	Zwergentakt записывает ваши данные в общий файл, но передавать его должен Google Drive. К тому же Android замедляет приложения в фоне, чтобы экономить заряд. В разделе «Семья» кнопка «Проверить синхронизацию» показывает, всё ли доходит.
+Warum brauchen alle Handys eine aktuelle Version?	Почему на всех телефонах нужна свежая версия?
+Neue Funktionen ändern manchmal den Aufbau der gemeinsamen Datei. Ein Handy mit alter Version lässt sie dann in Ruhe, damit nichts verloren geht, und bittet um eine Aktualisierung.	Новые функции иногда меняют устройство общего файла. Телефон со старой версией тогда не трогает его, чтобы ничего не потерялось, и просит обновления.
+Warum sind alle Werte nur Richtwerte?	Почему все значения только ориентировочные?
+Die App rechnet mit euren Einträgen und allgemeinen Empfehlungen. Jedes Kind hat aber seinen eigenen Takt. Fragt bei Sorgen immer ärztlich nach, das kann keine App ersetzen.	Приложение считает по вашим записям и общим рекомендациям. Но у каждого ребёнка свой ритм. Если что-то беспокоит, всегда спрашивайте врача, этого не заменит ни одно приложение.
+Warum ist der Quellcode offen, darf aber nicht verändert werden?	Почему исходный код открыт, но менять его нельзя?
+Alle sollen nachsehen können, was die App mit ihren Daten macht. Veränderte Kopien erlaubt die Lizenz nicht. Unverändert und kostenlos weitergeben darfst du die App gern.	Каждый должен иметь возможность увидеть, что приложение делает с его данными. Лицензия не разрешает изменённые копии. Передавать приложение дальше без изменений и бесплатно можно с удовольствием.
+Warum kann ich YouTube-Musik nicht als Datei speichern?	Почему нельзя сохранить музыку с YouTube как файл?
+Das erlauben die Regeln von YouTube nicht. Für die Toniebox kannst du die Geräusche der App als Datei speichern.	Этого не разрешают правила YouTube. Для Toniebox можно сохранить как файл звуки приложения.
+Warum warnt Windows bei der Installation?	Почему Windows предупреждает при установке?
+Windows vertraut neuen Programmen erst mit einer bezahlten Signatur. Die habe ich nicht. Lade die Windows-App deshalb nur von der Projektseite auf GitHub.	Windows доверяет новым программам только с платной подписью. У меня её нет. Поэтому скачивай приложение для Windows только со страницы проекта на GitHub.
+Warum klingen manche Übersetzungen holprig?	Почему некоторые переводы звучат неуклюже?
+Geschrieben ist die App auf Deutsch. Die anderen Sprachen sind maschinell übersetzt und noch nicht von Menschen geprüft, die damit aufgewachsen sind. Über Hinweise freue ich mich.	Приложение написано на немецком. Остальные языки переведены машинно, и носители языка их ещё не проверяли. Буду рад любой подсказке.

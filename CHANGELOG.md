@@ -8,6 +8,8 @@ Alle Versionen von Zwergentakt, die neueste zuerst. Ab 2.0 installiert sich jede
 - **Leiste nur noch, wenn sie gebraucht wird**: Sie erscheint erst, wenn der letzte Abgleich 10 Minuten her ist, und verschwindet nach dem Abgleichen oder mit ✕.
 - **Abgleich im Hintergrund etwa alle 5 Minuten** statt alle 15, auch im Mobilfunk. Liegt das Handy länger still oder spart es Strom, macht Android das seltener.
 - **Weiter datensparsam**: Im Mobilfunk fragt die App bei geschlossener App zuerst nur, ob sich die gemeinsame Datei geändert hat. Ohne Änderung überträgt sie die Datei höchstens alle 30 Minuten.
+- **„Abgleich prüfen“** unter „Familie“: Dein Handy fragt die anderen über die gemeinsame Datei, und sie antworten bei ihrem nächsten Abgleich. So siehst du, ob wirklich alles in beide Richtungen ankommt, und nicht nur, ob dein Handy die Datei öffnen kann. Fehlt Internet, bremst der Datensparmodus oder läuft anderswo eine zu alte Version, steht es dort. Das prüft die App auch von selbst einmal am Tag. Antwortet ein Handy länger als einen Tag nicht, steht es auf „Heute“. Alle Handys brauchen dafür 5.4.
+- **Fragen und Antworten**: Unter „Mehr“ steht jetzt, warum manches so gelöst ist, zum Beispiel warum sich die App bei Google Play von der auf GitHub unterscheidet. Auf GitHub gibt es dieselben Antworten in [FAQ.md](FAQ.md).
 
 ## 5.3 (28.12.2026)
 

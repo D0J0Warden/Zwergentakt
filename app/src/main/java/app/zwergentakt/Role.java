@@ -94,9 +94,11 @@ final class Role {
     /** own: die Rechte bei einer selbst angelegten Rolle. */
     static boolean may(int role, Rights own, String me, Thing before, Thing after) {
         if (role == PARENT) return true;
-        if (role == VIEWER) return false;
         Thing x = after == null ? before : after;
         String kind = x.kind;
+        // Ob der Abgleich ankommt, meldet jedes Handy.
+        if (kind.equals(Thing.ECHO)) return true;
+        if (role == VIEWER) return false;
         if (kind.equals(Thing.CARE)) return Hand.may(before, after);
         int level = allowed(role, own).level(x);
         if (level < Rights.TICK && !(level == Rights.SEE && kind.equals(Thing.PIN))) return false;

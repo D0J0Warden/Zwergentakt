@@ -9,7 +9,7 @@ https://chat.whatsapp.com/LJ0nBHMYDFqEvHVnyBLXYY?s=cl&p=a&iam=2
 
 **Zwergentakt – Die App von Klein bis Groß** ist eine Android-App für den Familienalltag ab Android 8, ohne Werbung der App selbst. Paketname `app.zwergentakt`. Bis Version 1.20 hieß sie Schlummerzeit und hatte einen anderen Paketnamen. Der Umzug geht über „Sicherung speichern“ in der alten und „Sicherung einlesen“ in der neuen App, Fotos und Sprachnotizen über ihre eigene Datei. NFC-Sticker müssen neu beschrieben werden.
 
-Was sich je Version geändert hat, steht in [CHANGELOG.md](CHANGELOG.md).
+Was sich je Version geändert hat, steht in [CHANGELOG.md](CHANGELOG.md). Warum manches so gelöst ist, zum Beispiel warum sich die App bei Google Play von der auf GitHub unterscheidet, steht in den [Fragen und Antworten](FAQ.md).
 
 **Baby**
 
@@ -97,6 +97,8 @@ Die Bilder zeigen erfundene Einträge und die vollständige Fassung von GitHub. 
 - **Verschlüsselung** (`Vault`, `Keys`, `VaultForm`): Sicherungen und gemeinsame Dateien sind verschlüsselt (AES-256-GCM, zufälliger Schlüssel je Datei). Ihn öffnen „Schlösser“ in der Datei: Passwort (PBKDF2, 600.000 Runden) mit Wiederherstellungscode für den Fall, dass es vergessen wird, die eigenen Codes der Personen oder, ohne beides, ein offenes Schloss, das jede Zwergentakt-App kennt. Lesbare Dateien von früher lassen sich weiter einlesen. Gemeinsame Dateien von früher werden erst nach einem Tipp auf „Verschlüsseln“ umgestellt, weil dann alle Handys Version 3.2 brauchen.
 - **Notfallkarte teilen** (`EmergencyCard`): als PDF mit Karten zum Ausschneiden, als Bild im Scheckkartenformat oder als Nachricht. Eigene Felder mit Name und Angabe stehen wahlweise vorn oder hinten auf der Karte. Der Knopf „Idee senden“ (`IdeaForm`, `IdeaTime`) erscheint nach 14 Tagen Nutzung.
 - **Wieso kostet die App nichts?** (`StartPage.why`): die Geschichte hinter der App, unter Mehr.
+- **Fragen und Antworten** (`StartPage.faq`, [FAQ.md](FAQ.md)): warum manches so gelöst ist. Beide Stellen gemeinsam ändern.
+- **Abgleich prüfen** (`Echo`, `Sync.reach`): Ein Handy fragt über die gemeinsame Datei, die anderen antworten beim nächsten Abgleich. Von selbst höchstens einmal am Tag.
 - **Wunschliste** (`LifePage`, `Life.wishes`): bis zu drei Wünsche je Anlass, mit Lieblingswunsch und Teilen als Nachricht.
 - **Elternsperre** (`ParentLock`): freiwillig, PIN oder Fingerabdruck für ausgewählte Bereiche dieses Handys. Hält Kinder fern, verschlüsselt nichts. Eine vergessene PIN lässt sich mit der Bildschirmsperre des Handys ersetzen.
 - **Arbeitsmodus** (`Work`, `WorkMode`): ein Tipp oben auf „Heute“ hält dieses Handy still, auf Wunsch von selbst nach Arbeitstagen und Uhrzeit. Gilt nur lokal. Verpasstes kommt danach gesammelt.

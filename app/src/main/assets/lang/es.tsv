@@ -3155,3 +3155,38 @@ Hier siehst du, wann zuletzt abgeglichen wurde, und gleichst sofort ab. Schnelle
 Loslassen zum Abgleichen	Suelta para sincronizar
 Noch nie abgeglichen	Aún sin sincronizar
 Weiterziehen zum Abgleichen	Sigue tirando para sincronizar
+Abgleich prüfen	Comprobar la sincronización
+Der Abgleich kommt nicht überall an	La sincronización no llega a todos
+Der Datensparmodus hält den Abgleich im Hintergrund auf. Was hilft, steht unter „Abgleich im Mobilfunk“.	El ahorro de datos frena la sincronización en segundo plano. En «Sincronizar con datos móviles» se explica qué ayuda.
+Die anderen Handys werden gefragt.	Preguntando a los otros móviles.
+Dieses Handy erreicht die gemeinsame Datei.	Este móvil accede al archivo compartido.
+Dieses Handy hat gerade kein Internet.	Este móvil no tiene Internet ahora mismo.
+Ein Handy antwortet, sobald es abgleicht. Am schnellsten geht es, wenn dort Zwergentakt offen ist. Kommt nach 15 Minuten nichts, prüft auf beiden Handys, ob Google Drive Dateien nur über WLAN überträgt, und öffnet Google Drive dort einmal.	Un móvil responde en cuanto se sincroniza. Es más rápido si Zwergentakt está abierto allí. Si no llega nada en 15 minutos, comprobad en los dos móviles si Google Drive solo transfiere archivos por wifi y abrid allí Google Drive una vez.
+Noch hat sich kein anderes Handy gemeldet.	Todavía no ha dado señales ningún otro móvil.
+Seit über einem Tag keine Antwort von: {0}. Tippe, um nachzusehen.	Sin respuesta desde hace más de un día de: {0}. Toca para mirarlo.
+{0}: Dort läuft noch Version {1}. Diese Version kann die Datei nicht mehr lesen und bekommt nichts Neues.	{0}: allí sigue la versión {1}. Esa versión ya no puede leer el archivo y no recibe nada nuevo.
+{0}: Dort läuft noch Version {1}. Ob alles ankommt, lässt sich erst ab Version 5.4 prüfen.	{0}: allí sigue la versión {1}. Solo desde la versión 5.4 se puede comprobar si llega todo.
+{0}: Hat am {1} Uhr geantwortet. Der Abgleich klappt in beide Richtungen.	{0}: ha respondido ({1}). La sincronización funciona en ambos sentidos.
+{0}: Noch keine Antwort auf die Prüfung vom {1} Uhr.	{0}: aún no hay respuesta a la comprobación ({1}).
+Fragen und Antworten	Preguntas y respuestas
+Warum manches in Zwergentakt so gelöst ist	Por qué algunas cosas funcionan así en Zwergentakt
+Warum ist die App bei Google Play anders als auf GitHub?	¿Por qué la app de Google Play es distinta de la de GitHub?
+Google nimmt Apps mit medizinischen Funktionen nur von Organisationen an. Ich veröffentliche als Privatperson und möchte dafür keine Firma und keinen Verein gründen. Deshalb fehlen dort zum Beispiel Krankheit, Medikamente, Impfkalender und U-Untersuchungen. Auf GitHub steht die vollständige App.	Google solo acepta apps con funciones médicas de organizaciones. Yo publico como particular y no quiero fundar una empresa ni una asociación para ello. Por eso allí faltan, por ejemplo, enfermedades, medicamentos, calendario de vacunas y revisiones. La app completa está en GitHub.
+Lassen sich diese Teile mit einem Code freischalten?	¿Se pueden desbloquear esas partes con un código?
+Nein. Versteckte Funktionen, die erst nach der Prüfung durch Google auftauchen, verstoßen gegen die Regeln von Google Play. Wer die App aus Google Play hat, sieht deshalb nur, was es in der vollständigen App noch gibt.	No. Las funciones ocultas que solo aparecen después de la revisión de Google infringen las normas de Google Play. Quien tiene la app de Google Play solo ve qué más ofrece la app completa.
+Warum läuft der Abgleich über Google Drive?	¿Por qué se sincroniza a través de Google Drive?
+Ein eigener Server kostet jeden Monat Geld, und eure Einträge lägen dann bei mir. So liegen sie verschlüsselt in einer Datei, die euch gehört, und die App kann kostenlos bleiben.	Un servidor propio cuesta dinero cada mes, y vuestros datos estarían entonces en mis manos. Así están cifrados en un archivo que os pertenece, y la app puede seguir siendo gratis.
+Warum dauert der Abgleich manchmal länger?	¿Por qué a veces tarda más la sincronización?
+Zwergentakt schreibt eure Einträge in die gemeinsame Datei, aber hoch- und herunterladen muss sie Google Drive. Außerdem bremst Android Apps im Hintergrund, um Strom zu sparen. Unter „Familie“ zeigt „Abgleich prüfen“, ob alles ankommt.	Zwergentakt escribe vuestros datos en el archivo compartido, pero es Google Drive quien debe subirlo y bajarlo. Además, Android frena las apps en segundo plano para ahorrar batería. En «Familia», «Comprobar la sincronización» muestra si llega todo.
+Warum brauchen alle Handys eine aktuelle Version?	¿Por qué todos los móviles necesitan una versión actual?
+Neue Funktionen ändern manchmal den Aufbau der gemeinsamen Datei. Ein Handy mit alter Version lässt sie dann in Ruhe, damit nichts verloren geht, und bittet um eine Aktualisierung.	Las funciones nuevas cambian a veces la estructura del archivo compartido. Un móvil con una versión antigua no lo toca, para que no se pierda nada, y pide una actualización.
+Warum sind alle Werte nur Richtwerte?	¿Por qué todos los valores son solo orientativos?
+Die App rechnet mit euren Einträgen und allgemeinen Empfehlungen. Jedes Kind hat aber seinen eigenen Takt. Fragt bei Sorgen immer ärztlich nach, das kann keine App ersetzen.	La app calcula con vuestros datos y recomendaciones generales. Pero cada niño tiene su propio ritmo. Si algo os preocupa, consultad siempre a un médico, ninguna app puede sustituirlo.
+Warum ist der Quellcode offen, darf aber nicht verändert werden?	¿Por qué el código fuente es abierto, pero no se puede modificar?
+Alle sollen nachsehen können, was die App mit ihren Daten macht. Veränderte Kopien erlaubt die Lizenz nicht. Unverändert und kostenlos weitergeben darfst du die App gern.	Todos deben poder ver qué hace la app con sus datos. La licencia no permite copias modificadas. Puedes compartir la app gratis y sin cambios cuando quieras.
+Warum kann ich YouTube-Musik nicht als Datei speichern?	¿Por qué no puedo guardar música de YouTube como archivo?
+Das erlauben die Regeln von YouTube nicht. Für die Toniebox kannst du die Geräusche der App als Datei speichern.	Las normas de YouTube no lo permiten. Para la Toniebox puedes guardar como archivo los sonidos de la app.
+Warum warnt Windows bei der Installation?	¿Por qué avisa Windows al instalar?
+Windows vertraut neuen Programmen erst mit einer bezahlten Signatur. Die habe ich nicht. Lade die Windows-App deshalb nur von der Projektseite auf GitHub.	Windows solo confía en programas nuevos con una firma de pago. Yo no la tengo. Descarga la app para Windows solo desde la página del proyecto en GitHub.
+Warum klingen manche Übersetzungen holprig?	¿Por qué algunas traducciones suenan raras?
+Geschrieben ist die App auf Deutsch. Die anderen Sprachen sind maschinell übersetzt und noch nicht von Menschen geprüft, die damit aufgewachsen sind. Über Hinweise freue ich mich.	La app está escrita en alemán. Los demás idiomas se han traducido automáticamente y aún no los ha revisado nadie nativo. Agradezco cualquier aviso.

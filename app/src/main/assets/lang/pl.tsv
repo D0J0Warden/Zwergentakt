@@ -3155,3 +3155,38 @@ Hier siehst du, wann zuletzt abgeglichen wurde, und gleichst sofort ab. Schnelle
 Loslassen zum Abgleichen	Puść, aby zsynchronizować
 Noch nie abgeglichen	Jeszcze nie zsynchronizowano
 Weiterziehen zum Abgleichen	Ciągnij dalej, aby zsynchronizować
+Abgleich prüfen	Sprawdź synchronizację
+Der Abgleich kommt nicht überall an	Synchronizacja nie wszędzie dociera
+Der Datensparmodus hält den Abgleich im Hintergrund auf. Was hilft, steht unter „Abgleich im Mobilfunk“.	Oszczędzanie danych wstrzymuje synchronizację w tle. Co pomaga, opisuje „Synchronizacja przez dane mobilne”.
+Die anderen Handys werden gefragt.	Pytam pozostałe telefony.
+Dieses Handy erreicht die gemeinsame Datei.	Ten telefon ma dostęp do wspólnego pliku.
+Dieses Handy hat gerade kein Internet.	Ten telefon nie ma teraz internetu.
+Ein Handy antwortet, sobald es abgleicht. Am schnellsten geht es, wenn dort Zwergentakt offen ist. Kommt nach 15 Minuten nichts, prüft auf beiden Handys, ob Google Drive Dateien nur über WLAN überträgt, und öffnet Google Drive dort einmal.	Telefon odpowiada, gdy tylko się zsynchronizuje. Najszybciej, gdy Zwergentakt jest tam otwarty. Jeśli po 15 minutach nic nie przyjdzie, sprawdźcie na obu telefonach, czy Dysk Google przesyła pliki tylko przez Wi-Fi, i otwórzcie tam raz Dysk Google.
+Noch hat sich kein anderes Handy gemeldet.	Żaden inny telefon jeszcze się nie zgłosił.
+Seit über einem Tag keine Antwort von: {0}. Tippe, um nachzusehen.	Od ponad doby brak odpowiedzi od: {0}. Dotknij, aby sprawdzić.
+{0}: Dort läuft noch Version {1}. Diese Version kann die Datei nicht mehr lesen und bekommt nichts Neues.	{0}: działa tam jeszcze wersja {1}. Ta wersja nie potrafi już odczytać pliku i nie dostaje nic nowego.
+{0}: Dort läuft noch Version {1}. Ob alles ankommt, lässt sich erst ab Version 5.4 prüfen.	{0}: działa tam jeszcze wersja {1}. Sprawdzenie, czy wszystko dociera, jest możliwe od wersji 5.4.
+{0}: Hat am {1} Uhr geantwortet. Der Abgleich klappt in beide Richtungen.	{0}: jest odpowiedź ({1}). Synchronizacja działa w obie strony.
+{0}: Noch keine Antwort auf die Prüfung vom {1} Uhr.	{0}: nie ma jeszcze odpowiedzi na sprawdzenie ({1}).
+Fragen und Antworten	Pytania i odpowiedzi
+Warum manches in Zwergentakt so gelöst ist	Dlaczego niektóre rzeczy w Zwergentakt działają właśnie tak
+Warum ist die App bei Google Play anders als auf GitHub?	Dlaczego aplikacja w Google Play różni się od tej na GitHubie?
+Google nimmt Apps mit medizinischen Funktionen nur von Organisationen an. Ich veröffentliche als Privatperson und möchte dafür keine Firma und keinen Verein gründen. Deshalb fehlen dort zum Beispiel Krankheit, Medikamente, Impfkalender und U-Untersuchungen. Auf GitHub steht die vollständige App.	Google przyjmuje aplikacje z funkcjami medycznymi tylko od organizacji. Publikuję prywatnie i nie chcę zakładać w tym celu firmy ani stowarzyszenia. Dlatego brakuje tam na przykład chorób, leków, kalendarza szczepień i badań kontrolnych. Pełna aplikacja jest na GitHubie.
+Lassen sich diese Teile mit einem Code freischalten?	Czy te części można odblokować kodem?
+Nein. Versteckte Funktionen, die erst nach der Prüfung durch Google auftauchen, verstoßen gegen die Regeln von Google Play. Wer die App aus Google Play hat, sieht deshalb nur, was es in der vollständigen App noch gibt.	Nie. Ukryte funkcje, które pojawiają się dopiero po kontroli Google, naruszają zasady Google Play. W aplikacji z Google Play widać więc tylko, co jeszcze oferuje pełna aplikacja.
+Warum läuft der Abgleich über Google Drive?	Dlaczego synchronizacja działa przez Dysk Google?
+Ein eigener Server kostet jeden Monat Geld, und eure Einträge lägen dann bei mir. So liegen sie verschlüsselt in einer Datei, die euch gehört, und die App kann kostenlos bleiben.	Własny serwer kosztuje co miesiąc, a wasze wpisy leżałyby wtedy u mnie. Tak są zaszyfrowane w pliku, który należy do was, a aplikacja może pozostać bezpłatna.
+Warum dauert der Abgleich manchmal länger?	Dlaczego synchronizacja czasem trwa dłużej?
+Zwergentakt schreibt eure Einträge in die gemeinsame Datei, aber hoch- und herunterladen muss sie Google Drive. Außerdem bremst Android Apps im Hintergrund, um Strom zu sparen. Unter „Familie“ zeigt „Abgleich prüfen“, ob alles ankommt.	Zwergentakt zapisuje wasze wpisy we wspólnym pliku, ale wysłać i pobrać musi go Dysk Google. Android dodatkowo spowalnia aplikacje w tle, żeby oszczędzać baterię. W części „Rodzina” przycisk „Sprawdź synchronizację” pokazuje, czy wszystko dociera.
+Warum brauchen alle Handys eine aktuelle Version?	Dlaczego wszystkie telefony potrzebują aktualnej wersji?
+Neue Funktionen ändern manchmal den Aufbau der gemeinsamen Datei. Ein Handy mit alter Version lässt sie dann in Ruhe, damit nichts verloren geht, und bittet um eine Aktualisierung.	Nowe funkcje czasem zmieniają budowę wspólnego pliku. Telefon ze starą wersją zostawia go wtedy w spokoju, żeby nic nie zginęło, i prosi o aktualizację.
+Warum sind alle Werte nur Richtwerte?	Dlaczego wszystkie wartości są tylko orientacyjne?
+Die App rechnet mit euren Einträgen und allgemeinen Empfehlungen. Jedes Kind hat aber seinen eigenen Takt. Fragt bei Sorgen immer ärztlich nach, das kann keine App ersetzen.	Aplikacja liczy na podstawie waszych wpisów i ogólnych zaleceń. Każde dziecko ma jednak swój rytm. W razie obaw zawsze pytajcie lekarza, żadna aplikacja go nie zastąpi.
+Warum ist der Quellcode offen, darf aber nicht verändert werden?	Dlaczego kod źródłowy jest otwarty, ale nie wolno go zmieniać?
+Alle sollen nachsehen können, was die App mit ihren Daten macht. Veränderte Kopien erlaubt die Lizenz nicht. Unverändert und kostenlos weitergeben darfst du die App gern.	Każdy ma móc sprawdzić, co aplikacja robi z jego danymi. Licencja nie pozwala na zmienione kopie. Niezmienioną aplikację możesz bezpłatnie przekazywać dalej.
+Warum kann ich YouTube-Musik nicht als Datei speichern?	Dlaczego nie mogę zapisać muzyki z YouTube jako pliku?
+Das erlauben die Regeln von YouTube nicht. Für die Toniebox kannst du die Geräusche der App als Datei speichern.	Nie pozwalają na to zasady YouTube. Dla Toniebox możesz zapisać jako plik dźwięki z aplikacji.
+Warum warnt Windows bei der Installation?	Dlaczego Windows ostrzega przy instalacji?
+Windows vertraut neuen Programmen erst mit einer bezahlten Signatur. Die habe ich nicht. Lade die Windows-App deshalb nur von der Projektseite auf GitHub.	Windows ufa nowym programom dopiero z płatnym podpisem. Ja go nie mam. Pobieraj więc aplikację dla Windows tylko ze strony projektu na GitHubie.
+Warum klingen manche Übersetzungen holprig?	Dlaczego niektóre tłumaczenia brzmią niezgrabnie?
+Geschrieben ist die App auf Deutsch. Die anderen Sprachen sind maschinell übersetzt und noch nicht von Menschen geprüft, die damit aufgewachsen sind. Über Hinweise freue ich mich.	Aplikacja jest napisana po niemiecku. Inne języki przetłumaczono maszynowo i nie sprawdził ich jeszcze nikt, dla kogo są ojczyste. Każda wskazówka mnie ucieszy.

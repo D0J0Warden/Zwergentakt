@@ -39,6 +39,15 @@ final class MobileForm {
         return m.getActiveNetwork() != null && m.isActiveNetworkMetered();
     }
 
+    /** Was Android gerade am Übertragen hindert, sonst leer. */
+    static String net(Context c) {
+        ConnectivityManager m = c.getSystemService(ConnectivityManager.class);
+        android.net.NetworkCapabilities n = m.getNetworkCapabilities(m.getActiveNetwork());
+        if (n == null || !n.hasCapability(android.net.NetworkCapabilities.NET_CAPABILITY_VALIDATED)) return T.t("Dieses Handy hat gerade kein Internet.");
+        if (metered(c) && m.getRestrictBackgroundStatus() == ConnectivityManager.RESTRICT_BACKGROUND_STATUS_ENABLED) return T.t("Der Datensparmodus hält den Abgleich im Hintergrund auf. Was hilft, steht unter „Abgleich im Mobilfunk“.");
+        return "";
+    }
+
     static void show(MainActivity a) {
         prefs(a).edit().putBoolean("mobile", true).apply();
         boolean saver = a.getSystemService(ConnectivityManager.class).getRestrictBackgroundStatus() == ConnectivityManager.RESTRICT_BACKGROUND_STATUS_ENABLED;

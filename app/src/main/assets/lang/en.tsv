@@ -3155,3 +3155,38 @@ Hier siehst du, wann zuletzt abgeglichen wurde, und gleichst sofort ab. Schnelle
 Loslassen zum Abgleichen	Release to sync
 Noch nie abgeglichen	Never synced yet
 Weiterziehen zum Abgleichen	Keep pulling to sync
+Abgleich prüfen	Check sync
+Der Abgleich kommt nicht überall an	Sync isn’t reaching everyone
+Der Datensparmodus hält den Abgleich im Hintergrund auf. Was hilft, steht unter „Abgleich im Mobilfunk“.	Data Saver is holding up sync in the background. “Syncing over mobile data” explains what helps.
+Die anderen Handys werden gefragt.	Asking the other phones.
+Dieses Handy erreicht die gemeinsame Datei.	This phone can reach the shared file.
+Dieses Handy hat gerade kein Internet.	This phone has no internet right now.
+Ein Handy antwortet, sobald es abgleicht. Am schnellsten geht es, wenn dort Zwergentakt offen ist. Kommt nach 15 Minuten nichts, prüft auf beiden Handys, ob Google Drive Dateien nur über WLAN überträgt, und öffnet Google Drive dort einmal.	A phone answers as soon as it syncs. It’s quickest if Zwergentakt is open there. If nothing comes after 15 minutes, check on both phones whether Google Drive transfers files only over Wi-Fi, and open Google Drive there once.
+Noch hat sich kein anderes Handy gemeldet.	No other phone has checked in yet.
+Seit über einem Tag keine Antwort von: {0}. Tippe, um nachzusehen.	No answer for over a day from: {0}. Tap to take a look.
+{0}: Dort läuft noch Version {1}. Diese Version kann die Datei nicht mehr lesen und bekommt nichts Neues.	{0}: Still running version {1}. That version can no longer read the file and gets nothing new.
+{0}: Dort läuft noch Version {1}. Ob alles ankommt, lässt sich erst ab Version 5.4 prüfen.	{0}: Still running version {1}. Checking whether everything arrives only works from version 5.4.
+{0}: Hat am {1} Uhr geantwortet. Der Abgleich klappt in beide Richtungen.	{0}: Answered at {1}. Sync works in both directions.
+{0}: Noch keine Antwort auf die Prüfung vom {1} Uhr.	{0}: No answer yet to the check from {1}.
+Fragen und Antworten	Questions and answers
+Warum manches in Zwergentakt so gelöst ist	Why some things in Zwergentakt work the way they do
+Warum ist die App bei Google Play anders als auf GitHub?	Why is the app on Google Play different from the one on GitHub?
+Google nimmt Apps mit medizinischen Funktionen nur von Organisationen an. Ich veröffentliche als Privatperson und möchte dafür keine Firma und keinen Verein gründen. Deshalb fehlen dort zum Beispiel Krankheit, Medikamente, Impfkalender und U-Untersuchungen. Auf GitHub steht die vollständige App.	Google only accepts apps with medical features from organisations. I publish as a private person and don’t want to set up a company or an association for it. That’s why illness, medicines, the vaccination calendar and check-ups are missing there, for example. The complete app is on GitHub.
+Lassen sich diese Teile mit einem Code freischalten?	Can these parts be unlocked with a code?
+Nein. Versteckte Funktionen, die erst nach der Prüfung durch Google auftauchen, verstoßen gegen die Regeln von Google Play. Wer die App aus Google Play hat, sieht deshalb nur, was es in der vollständigen App noch gibt.	No. Hidden features that only appear after Google’s review break the rules of Google Play. If you got the app from Google Play, you only see what else the complete app offers.
+Warum läuft der Abgleich über Google Drive?	Why does syncing go through Google Drive?
+Ein eigener Server kostet jeden Monat Geld, und eure Einträge lägen dann bei mir. So liegen sie verschlüsselt in einer Datei, die euch gehört, und die App kann kostenlos bleiben.	A server of my own costs money every month, and your entries would then be stored with me. This way they are encrypted in a file that belongs to you, and the app can stay free.
+Warum dauert der Abgleich manchmal länger?	Why does syncing sometimes take longer?
+Zwergentakt schreibt eure Einträge in die gemeinsame Datei, aber hoch- und herunterladen muss sie Google Drive. Außerdem bremst Android Apps im Hintergrund, um Strom zu sparen. Unter „Familie“ zeigt „Abgleich prüfen“, ob alles ankommt.	Zwergentakt writes your entries to the shared file, but Google Drive has to upload and download it. Android also slows down apps in the background to save power. Under “Family”, “Check sync” shows whether everything arrives.
+Warum brauchen alle Handys eine aktuelle Version?	Why do all phones need an up-to-date version?
+Neue Funktionen ändern manchmal den Aufbau der gemeinsamen Datei. Ein Handy mit alter Version lässt sie dann in Ruhe, damit nichts verloren geht, und bittet um eine Aktualisierung.	New features sometimes change how the shared file is built. A phone with an old version then leaves it alone so nothing gets lost, and asks for an update.
+Warum sind alle Werte nur Richtwerte?	Why are all values only a guide?
+Die App rechnet mit euren Einträgen und allgemeinen Empfehlungen. Jedes Kind hat aber seinen eigenen Takt. Fragt bei Sorgen immer ärztlich nach, das kann keine App ersetzen.	The app works with your entries and general recommendations. But every child has their own rhythm. If you’re worried, always ask a doctor, no app can replace that.
+Warum ist der Quellcode offen, darf aber nicht verändert werden?	Why is the source code open but not allowed to be changed?
+Alle sollen nachsehen können, was die App mit ihren Daten macht. Veränderte Kopien erlaubt die Lizenz nicht. Unverändert und kostenlos weitergeben darfst du die App gern.	Everyone should be able to see what the app does with their data. The licence doesn’t allow modified copies. You’re welcome to pass the app on unchanged and free of charge.
+Warum kann ich YouTube-Musik nicht als Datei speichern?	Why can’t I save YouTube music as a file?
+Das erlauben die Regeln von YouTube nicht. Für die Toniebox kannst du die Geräusche der App als Datei speichern.	YouTube’s rules don’t allow it. For the Toniebox you can save the app’s own sounds as a file.
+Warum warnt Windows bei der Installation?	Why does Windows show a warning during installation?
+Windows vertraut neuen Programmen erst mit einer bezahlten Signatur. Die habe ich nicht. Lade die Windows-App deshalb nur von der Projektseite auf GitHub.	Windows only trusts new programs with a paid signature. I don’t have one. So only download the Windows app from the project page on GitHub.
+Warum klingen manche Übersetzungen holprig?	Why do some translations sound clumsy?
+Geschrieben ist die App auf Deutsch. Die anderen Sprachen sind maschinell übersetzt und noch nicht von Menschen geprüft, die damit aufgewachsen sind. Über Hinweise freue ich mich.	The app is written in German. The other languages are machine-translated and haven’t been checked by native speakers yet. I’m happy about any hints.
