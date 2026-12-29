@@ -11,6 +11,12 @@ https://chat.whatsapp.com/LJ0nBHMYDFqEvHVnyBLXYY?s=cl&p=a&iam=2
 
 Was sich je Version geändert hat, steht in [CHANGELOG.md](CHANGELOG.md). Warum manches so gelöst ist, zum Beispiel warum sich die App bei Google Play von der auf GitHub unterscheidet, steht in den [Fragen und Antworten](FAQ.md).
 
+**Einführungsvideo** (knapp 3 Minuten, ohne Ton): die ersten Schritte, ein gemeinsames Profil über Google Drive, Sicherung, Smartwatch und Schule. Ein Tipp auf das Bild oder auf [Video herunterladen](https://github.com/D0J0Warden/Zwergentakt/raw/main/video/Zwergentakt-Einfuehrung.mp4) lädt es (3 MB), danach öffnen und ansehen.
+
+<a href="https://github.com/D0J0Warden/Zwergentakt/raw/main/video/Zwergentakt-Einfuehrung.mp4"><img src="video/vorschau.jpg" width="200" alt="Einführungsvideo herunterladen"></a>
+
+Das Video zeigt Version 5.8 in der vollständigen Fassung von GitHub mit erfundenen Einträgen. Google Drive und Uhr sind vereinfacht gezeichnet.
+
 **Am Computer:** Zwergentakt gibt es als Windows-App (MSI) und als Datei für den Browser, beide hängen am [neuesten Release](https://github.com/D0J0Warden/Zwergentakt/releases/latest). Für den vollen Funktionsumfang im Browser:
 
 | Browser | Was geht |
