@@ -2,7 +2,7 @@
 
 Alle Versionen von Zwergentakt, die neueste zuerst. Ab 2.0 installiert sich jede Version als Update über die alte, die Einträge bleiben erhalten.
 
-## 5.8 (29.12.2026, Vorabversion)
+## 5.8 (29.12.2026)
 
 - **Neu in Zwergentakt**: Nach einem Update zeigt ein Fenster einmal, was sich geändert hat, in allen Fassungen und Sprachen. Später steht es unter „Mehr“.
 - **Platz für die Android-Leiste**: Auf Handys mit den drei Tasten unten richtet sich die App nach der Leiste, auch im Guide, in Nachtansicht, Kinderansicht und Wecker.
