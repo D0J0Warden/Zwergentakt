@@ -3373,3 +3373,20 @@ Steht im Kalender	Dans le calendrier
 Termin für {0} eingetragen	Rendez-vous ajouté pour {0}
 Termin senden	Envoyer le rendez-vous
 Zum Schreiben keine Hand frei? Nimm bis zu 20 Sekunden auf, alle in der Familie können es abspielen. Auf Wunsch schreibt die App gleich mit.	Pas de main libre pour écrire ? Enregistre jusqu'à 20 secondes, toute la famille peut l'écouter. Si tu veux, l'appli transcrit tout de suite.
+Wann nachsehen?	Quand vérifier ?
+Täglich um {0} Uhr	Chaque jour à {0}
+Uhrzeit entfernen	Retirer l’heure
+Zweite Uhrzeit hinzufügen	Ajouter une deuxième heure
+Höchstens zweimal am Tag, für Updates und Notfall-Patch. Es kann einige Minuten später werden. Hatte das Handy da kein Internet oder schlief die App, holt sie es nach.	Deux fois par jour au maximum, pour les mises à jour et le correctif d’urgence. Cela peut être quelques minutes plus tard. Si le téléphone était hors ligne ou l’appli en veille, elle rattrape la vérification.
+Höchstens zweimal am Tag. Ist Zwergentakt dann nicht offen, sieht es beim nächsten Öffnen nach.	Deux fois par jour au maximum. Si Zwergentakt n’est pas ouvert à ce moment-là, il vérifie à la prochaine ouverture.
+Uhrzeit für Updates wählen	Choisir l’heure des mises à jour
+Unter „Einstellungen“, „Handy und Geräte“ stellst du ein, wann Zwergentakt nach Updates sieht, höchstens zweimal am Tag. Voreingestellt ist 20 Uhr.	Sous « Réglages », « Téléphone et appareils », tu choisis quand Zwergentakt cherche des mises à jour, deux fois par jour au maximum. Par défaut, c’est 20 h.
+Nur für schwere Fehler: Zwergentakt liest jeden Tag bei GitHub eine winzige Datei, auch im Mobilfunk. Steht dort ein Notfall-Patch, lädt die App ihn im WLAN, sichert vorher alle Einträge und installiert ihn von selbst, wenn Android das erlaubt. GitHub sieht dabei die IP-Adresse, Einträge werden nicht übertragen.	Seulement pour les erreurs graves : chaque jour, Zwergentakt lit un tout petit fichier sur GitHub, aussi en données mobiles. S’il annonce un correctif d’urgence, l’appli le télécharge en Wi-Fi, sauvegarde d’abord toutes les entrées et l’installe toute seule si Android le permet. GitHub voit l’adresse IP ; aucune entrée n’est transmise.
+Eine neue Version lädt Zwergentakt erst, wenn du es antippst. GitHub sieht dabei wie bei jedem Aufruf die IP-Adresse, Einträge werden nicht übertragen.	Zwergentakt ne télécharge une nouvelle version que si tu appuies dessus. Comme pour toute requête, GitHub voit l’adresse IP, aucune saisie n’est transmise.
+Aktuell ohne Kosten, Abo und Werbung	Actuellement sans frais, sans abonnement et sans publicité
+Ich versuche, dass es so bleibt, versprechen kann ich es nicht. Funktionen können sich später ändern oder Geld kosten. Was du bis dahin damit eingetragen oder erstellt hast, bleibt dir erhalten, das verspreche ich.	J’essaie que cela reste ainsi, mais je ne peux pas le promettre. Des fonctions peuvent changer plus tard ou devenir payantes. Ce que tu as saisi ou créé avec elles jusque-là te reste, ça, je le promets.
+Neues in: {0}	Du nouveau dans : {0}
+Jede Familie für sich	Chaque famille à part
+„Heute“ zeigt Aufgaben, Einkaufslisten, Pinnwand und Abstimmungen nur noch aus der Familie des gewählten Kindes. Kommt in einer anderen Familie etwas Neues, erscheint oben eine kleine Glocke.	« Aujourd’hui » n’affiche plus que les tâches, listes de courses, tableau et votes de la famille de l’enfant choisi. S’il y a du nouveau dans une autre famille, une petite cloche apparaît en haut.
+In Vorbereitung: Dateiformat .zwergenfile	En préparation : le format .zwergenfile
+Eine spätere Version speichert eure Daten sparsamer und gleicht schneller ab. Die Datei bekommt Fächer, je Kind und Jahr eines. Gelesen wird nur, was sich geändert hat. Die App übernimmt dann alle Einträge von selbst, jetzt müsst ihr nichts tun.	Une prochaine version enregistrera vos données de façon plus compacte et synchronisera plus vite. Le fichier aura des compartiments, un par enfant et par année. Seul ce qui a changé sera lu. L’appli reprendra alors toutes les entrées d’elle-même, rien à faire pour l’instant.

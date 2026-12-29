@@ -3375,3 +3375,20 @@ Steht im Kalender	È nel calendario
 Termin für {0} eingetragen	Appuntamento aggiunto per {0}
 Termin senden	Invia appuntamento
 Zum Schreiben keine Hand frei? Nimm bis zu 20 Sekunden auf, alle in der Familie können es abspielen. Auf Wunsch schreibt die App gleich mit.	Non hai una mano libera per scrivere? Registra fino a 20 secondi, tutta la famiglia può ascoltarlo. Se vuoi, l'app trascrive subito.
+Wann nachsehen?	Quando controllare?
+Täglich um {0} Uhr	Ogni giorno alle {0}
+Uhrzeit entfernen	Rimuovi orario
+Zweite Uhrzeit hinzufügen	Aggiungi un secondo orario
+Höchstens zweimal am Tag, für Updates und Notfall-Patch. Es kann einige Minuten später werden. Hatte das Handy da kein Internet oder schlief die App, holt sie es nach.	Al massimo due volte al giorno, per gli aggiornamenti e la correzione d’emergenza. Può avvenire qualche minuto dopo. Se il telefono era offline o l’app era in pausa, recupera più tardi.
+Höchstens zweimal am Tag. Ist Zwergentakt dann nicht offen, sieht es beim nächsten Öffnen nach.	Al massimo due volte al giorno. Se in quel momento Zwergentakt non è aperto, controlla alla prossima apertura.
+Uhrzeit für Updates wählen	Scegliere l’orario degli aggiornamenti
+Unter „Einstellungen“, „Handy und Geräte“ stellst du ein, wann Zwergentakt nach Updates sieht, höchstens zweimal am Tag. Voreingestellt ist 20 Uhr.	In «Impostazioni», «Telefono e dispositivi» scegli quando Zwergentakt cerca aggiornamenti, al massimo due volte al giorno. L’orario predefinito sono le 20.
+Nur für schwere Fehler: Zwergentakt liest jeden Tag bei GitHub eine winzige Datei, auch im Mobilfunk. Steht dort ein Notfall-Patch, lädt die App ihn im WLAN, sichert vorher alle Einträge und installiert ihn von selbst, wenn Android das erlaubt. GitHub sieht dabei die IP-Adresse, Einträge werden nicht übertragen.	Solo per errori gravi: ogni giorno Zwergentakt legge un file minuscolo su GitHub, anche con i dati mobili. Se annuncia una correzione d’emergenza, l’app la scarica con il Wi-Fi, prima salva una copia di tutte le voci e la installa da sola se Android lo permette. GitHub vede l’indirizzo IP; nessuna voce viene trasmessa.
+Eine neue Version lädt Zwergentakt erst, wenn du es antippst. GitHub sieht dabei wie bei jedem Aufruf die IP-Adresse, Einträge werden nicht übertragen.	Zwergentakt scarica una nuova versione solo quando la tocchi. Come per ogni richiesta, GitHub vede l’indirizzo IP, nessuna voce viene trasmessa.
+Aktuell ohne Kosten, Abo und Werbung	Al momento senza costi, abbonamento e pubblicità
+Ich versuche, dass es so bleibt, versprechen kann ich es nicht. Funktionen können sich später ändern oder Geld kosten. Was du bis dahin damit eingetragen oder erstellt hast, bleibt dir erhalten, das verspreche ich.	Cerco di mantenerla così, ma non posso prometterlo. In seguito alcune funzioni possono cambiare o costare qualcosa. Quello che hai inserito o creato fino ad allora ti resta, questo lo prometto.
+Jede Familie für sich	Ogni famiglia per sé
+Neues in: {0}	Novità in: {0}
+„Heute“ zeigt Aufgaben, Einkaufslisten, Pinnwand und Abstimmungen nur noch aus der Familie des gewählten Kindes. Kommt in einer anderen Familie etwas Neues, erscheint oben eine kleine Glocke.	«Oggi» mostra compiti, liste della spesa, bacheca e votazioni solo della famiglia di chi hai selezionato. Se arriva qualcosa di nuovo in un’altra famiglia, in alto compare una campanella.
+In Vorbereitung: Dateiformat .zwergenfile	In preparazione: il formato .zwergenfile
+Eine spätere Version speichert eure Daten sparsamer und gleicht schneller ab. Die Datei bekommt Fächer, je Kind und Jahr eines. Gelesen wird nur, was sich geändert hat. Die App übernimmt dann alle Einträge von selbst, jetzt müsst ihr nichts tun.	Una versione futura salverà i vostri dati in modo più compatto e sincronizzerà più in fretta. Il file avrà degli scomparti, uno per bambino e anno. Si leggerà solo ciò che è cambiato. L’app trasferirà allora tutte le annotazioni da sola, per ora non dovete fare nulla.

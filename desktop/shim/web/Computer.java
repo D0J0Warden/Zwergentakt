@@ -6,7 +6,7 @@ public final class Computer {
 
     public static String text(String s) {
         if (s == null || !s.contains("Handy")) return s;
-        return s.replaceAll("\\b((?:des|dieses|deines|eines(?: anderen)?) )Handys\\b", "$1Geräts")
+        return s.replace("Handy und Geräte", "Computer und Geräte").replaceAll("\\b((?:des|dieses|deines|eines(?: anderen)?) )Handys\\b", "$1Geräts")
                 .replaceAll("\\b((?:auf|zu|zwischen|von|mit)(?: \\p{L}+)? |den anderen |allen |beiden |mehreren )Handys\\b", "$1Geräten")
                 .replaceAll("\\bHandys\\b", "Geräte").replaceAll("\\bHandy\\b", "Gerät");
     }

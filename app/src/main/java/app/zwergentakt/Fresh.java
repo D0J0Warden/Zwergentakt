@@ -23,12 +23,15 @@ final class Fresh {
             {"5.8", "", "➕", "Kacheln direkt auf der Seite ändern", "Auf „Heute“ und im Tagebuch stehen unter den Kacheln „Hinzufügen“ und „Entfernen“, in Orga oben ein Knopf."},
             {"5.8", "", "🧩", "Kacheln von anderen übernehmen", "Unter „Entfernen“ oder „Menüs anpassen“ übernimmst du mit einem Tipp, wie jemand aus der Familie Heute, Tagebuch und Orga eingerichtet hat."},
             {"5.8", "", "📌", "Pinnwand und Aufgaben fallen auf", "Neue Nachrichten stehen auf „Heute“ als Notizzettel. Deine Aufgaben haben eine eigene Karte, dort hakst du sie direkt ab."},
+            {"5.8", "", "👨‍👩‍👧", "Jede Familie für sich", "„Heute“ zeigt Aufgaben, Einkaufslisten, Pinnwand und Abstimmungen nur noch aus der Familie des gewählten Kindes. Kommt in einer anderen Familie etwas Neues, erscheint oben eine kleine Glocke."},
             {"5.8", "", "✈️", "An andere Familien senden", "Der kleine Pfeil neben Terminen und Nachrichten der Pinnwand schickt sie an eine andere Familie. Einen Termin übernimmt dort ein Tipp in den Kalender."},
             {"5.8", "A", "📝", "Aufnahmen mitschreiben", "Ab Android 13 kann der Text von Sprachnotizen und Sprachnachrichten schon beim Sprechen erscheinen. Einschalten kannst du das unter „Einstellungen“, „Bedienung und Sprache“."},
+            {"5.8", "F", "🕗", "Uhrzeit für Updates wählen", "Unter „Einstellungen“, „Handy und Geräte“ stellst du ein, wann Zwergentakt nach Updates sieht, höchstens zweimal am Tag. Voreingestellt ist 20 Uhr."},
             {"5.8", "", "🔄", "Selbst abgleichen holt Neues sofort", "Nach dem Herunterziehen wartet die App kurz auf den neuesten Stand und sagt, ob etwas Neues von den anderen dabei war."},
-            {"5.7", "", "✅", "Ehrlicher Abgleich", "„Abgeglichen“ steht nur noch da, wenn wirklich Internet da war. Die anderen Handys bestätigen, was angekommen ist."},
-            {"5.7", "G", "🚑", "Notfall-Patch", "Bei schweren Fehlern lädt die App die Reparatur selbst und sichert vorher alle Einträge."},
-            {"5.7", "C", "🔄", "Knopf zum Abgleichen", "Der runde Knopf unten in der Ecke gleicht auf jeder Seite sofort ab."}};
+            {"5.8", "", "📦", "In Vorbereitung: Dateiformat .zwergenfile", "Eine spätere Version speichert eure Daten sparsamer und gleicht schneller ab. Die Datei bekommt Fächer, je Kind und Jahr eines. Gelesen wird nur, was sich geändert hat. Die App übernimmt dann alle Einträge von selbst, jetzt müsst ihr nichts tun."},
+            {"5.8", "", "✅", "Ehrlicher Abgleich", "„Abgeglichen“ steht nur noch da, wenn wirklich Internet da war. Die anderen Handys bestätigen, was angekommen ist."},
+            {"5.8", "G", "🚑", "Notfall-Patch", "Bei schweren Fehlern lädt die App die Reparatur selbst und sichert vorher alle Einträge."},
+            {"5.8", "C", "🔄", "Knopf zum Abgleichen", "Der runde Knopf unten in der Ecke gleicht auf jeder Seite sofort ab."}};
     /** Letzte Version ohne dieses Fenster, die für alle erschienen ist. */
     private static final String BEFORE = "5.6";
 

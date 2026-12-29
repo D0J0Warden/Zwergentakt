@@ -6,6 +6,7 @@ import android.content.SharedPreferences;
 import android.view.Gravity;
 import android.widget.CheckBox;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
@@ -14,6 +15,8 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
@@ -47,6 +50,7 @@ final class TeamPage {
     void draw(LinearLayout page, int tab) {
         page.addView(Ui.button(a, T.t("Zurück"), false, v -> a.back()));
         switcher(page);
+        seen(tab);
         if (home().rights != null && !home().rights.opens(tab)) {
             a.life.hint(page, T.t("Diese Seite ist in dieser Familie für dich ausgeblendet."));
             return;
@@ -122,8 +126,9 @@ final class TeamPage {
         String[] names = new String[ids.length];
         int now = 0;
         for (int i = 0; i < ids.length; i++) {
-            names[i] = Homes.name(a, ids[i]);
-            if (ids[i] == Homes.current(a)) now = i;
+            boolean on = ids[i] == Homes.current(a);
+            names[i] = Homes.name(a, ids[i]) + (on || waiting(ids[i]) < 0 ? "" : "  🔔");
+            if (on) now = i;
         }
         page.addView(Ui.grid(a, names, now, i -> {
             Homes.select(a, ids[i]);
@@ -393,7 +398,8 @@ final class TeamPage {
         if (!card(MainActivity.BOARD)) return;
         LinearLayout note = Ui.column(a);
         int n = 0;
-        for (int f : Homes.ids(a)) for (Thing t : unread(f)) {
+        int f = Homes.current(a);
+        for (Thing t : unread(f)) {
             if (++n > CARD) continue;
             TextView text = Ui.text(a, (Team.voice(t) ? "🎙️ " : "") + t.title, 17, Ui.TEXT);
             text.setMaxLines(4);
@@ -413,9 +419,7 @@ final class TeamPage {
         read.setMinHeight(Ui.dp(a, 48));
         read.setPaddingRelative(Ui.dp(a, 16), 0, Ui.dp(a, 16), 0);
         read.setOnClickListener(v -> {
-            SharedPreferences.Editor e = prefs().edit();
-            for (int f : Homes.ids(a)) e.putLong("board_" + f, System.currentTimeMillis());
-            e.apply();
+            prefs().edit().putLong("board_" + f, System.currentTimeMillis()).apply();
             a.render();
         });
         head.addView(read);
@@ -423,7 +427,7 @@ final class TeamPage {
         note.setPaddingRelative(Ui.dp(a, 16), Ui.dp(a, 2), 0, Ui.dp(a, 14));
         // Fast eckig wie ein Zettel, damit er zwischen den runden Karten auffällt.
         note.setBackground(Ui.box(a, Ui.NOTE, 5));
-        note.setOnClickListener(v -> show(MainActivity.BOARD));
+        note.setOnClickListener(v -> a.open(MainActivity.BOARD));
         page.addView(note, Ui.full(a, 8));
     }
 
@@ -432,28 +436,27 @@ final class TeamPage {
         if (!card(MainActivity.JOBS)) return;
         LinearLayout list = Ui.column(a);
         int n = 0;
-        for (int f : Homes.ids(a)) {
-            Store s = store(f);
-            for (Thing t : turns(s)) {
-                if (++n > CARD) continue;
-                LinearLayout row = Ui.row(a), text = Ui.column(a);
-                row.setMinimumHeight(Ui.dp(a, 48));
-                boolean may = s.can(Thing.JOB);
-                TextView mark = Ui.text(a, may ? "○" : "•", 24, Ui.LIGHT_SLEEP);
-                mark.setImportantForAccessibility(android.view.View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-                row.addView(mark, new LinearLayout.LayoutParams(Ui.dp(a, 36), LinearLayout.LayoutParams.WRAP_CONTENT));
-                text.addView(Ui.text(a, t.title, 17, Ui.TEXT));
-                List<String> turn = Team.turn(t, today());
-                String below = from(f) + (turn.size() > 1 ? T.t("Wer Zeit hat: {0}", String.join(", ", turn)) : "");
-                if (!below.isEmpty()) text.addView(Ui.text(a, turn.size() > 1 ? below : Homes.name(a, f), 13, Ui.DIM));
-                row.addView(text, Ui.share(a, 0));
-                row.setContentDescription(t.title + T.t(", offen"));
-                row.setOnClickListener(v -> {
-                    if (may) done(f, t.id);
-                    else show(MainActivity.JOBS);
-                });
-                list.addView(row);
-            }
+        int f = Homes.current(a);
+        Store s = store(f);
+        for (Thing t : turns(s)) {
+            if (++n > CARD) continue;
+            LinearLayout row = Ui.row(a), text = Ui.column(a);
+            row.setMinimumHeight(Ui.dp(a, 48));
+            boolean may = s.can(Thing.JOB);
+            TextView mark = Ui.text(a, may ? "○" : "•", 24, Ui.LIGHT_SLEEP);
+            mark.setImportantForAccessibility(android.view.View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+            row.addView(mark, new LinearLayout.LayoutParams(Ui.dp(a, 36), LinearLayout.LayoutParams.WRAP_CONTENT));
+            text.addView(Ui.text(a, t.title, 17, Ui.TEXT));
+            List<String> turn = Team.turn(t, today());
+            String below = from(f) + (turn.size() > 1 ? T.t("Wer Zeit hat: {0}", String.join(", ", turn)) : "");
+            if (!below.isEmpty()) text.addView(Ui.text(a, turn.size() > 1 ? below : Homes.name(a, f), 13, Ui.DIM));
+            row.addView(text, Ui.share(a, 0));
+            row.setContentDescription(t.title + T.t(", offen"));
+            row.setOnClickListener(v -> {
+                if (may) done(f, t.id);
+                else a.open(MainActivity.JOBS);
+            });
+            list.addView(row);
         }
         if (n == 0) return;
         more(list, n);
@@ -471,7 +474,7 @@ final class TeamPage {
         card.addView(list, Ui.share(a, 0));
         card.setPaddingRelative(Ui.dp(a, 8), Ui.dp(a, 8), 0, Ui.dp(a, 8));
         card.setBackground(Ui.box(a, Ui.SURFACE, Ui.ROUND));
-        card.setOnClickListener(v -> show(MainActivity.JOBS));
+        card.setOnClickListener(v -> a.open(MainActivity.JOBS));
         page.addView(card, Ui.full(a, 8));
     }
 
@@ -497,10 +500,11 @@ final class TeamPage {
         }
     }
 
-    /** Neue Nachrichten von anderen in allen Familien, null = keine. */
+    /** Neue Nachrichten von anderen in der gewählten Familie, null = keine. */
     String news() {
         List<String> l = new ArrayList<>();
-        for (int f : Homes.ids(a)) for (Thing t : unread(f)) l.add(from(f) + (t.by.isEmpty() ? "" : t.by + ": ") + t.title);
+        int f = Homes.current(a);
+        for (Thing t : unread(f)) l.add(from(f) + (t.by.isEmpty() ? "" : t.by + ": ") + t.title);
         return l.isEmpty() ? null : String.join("\n", l.subList(0, Math.min(3, l.size())));
     }
 
@@ -509,17 +513,63 @@ final class TeamPage {
         return Homes.several(a) ? Homes.name(a, home) + ", " : "";
     }
 
-    /** Die Familie, zu der es auf einer Seite gerade etwas gibt, sonst bleibt die gewählte. */
-    void show(int tab) {
+    /** Was andere in einer Familie Neues für mich haben, je Eintrag die Seite dazu. */
+    private Map<String, Integer> fresh(int home) {
+        Store s = store(home);
+        Map<String, Integer> m = new LinkedHashMap<>();
+        if (visible(s, MainActivity.BOARD, "Familienpinnwand")) for (Thing t : unread(home)) m.put(t.id, MainActivity.BOARD);
+        if (visible(s, MainActivity.JOBS, "Aufgabenverteilung")) for (Thing t : turns(s)) m.put(t.id, MainActivity.JOBS);
+        if (visible(s, MainActivity.POLLS, "Abstimmungen")) for (Thing t : Life.of(s.things, Thing.POLL)) if (open(s, t)) m.put(t.id, MainActivity.POLLS);
+        if (visible(s, MainActivity.SHOP, Shopping.NAME)) for (Thing t : Life.of(s.things, Thing.SHOP)) if (t.state == 0) m.put(t.id, MainActivity.SHOP);
+        for (Thing t : s.things) if (t.by.equals(s.me)) m.remove(t.id);
+        return m;
+    }
+
+    private boolean visible(Store s, int tab, String name) {
+        return (s.rights == null || s.rights.opens(tab)) && !ParentLock.closed(a, ParentLock.area(tab)) && a.fits(name);
+    }
+
+    /** Was auf der Seite steht, ist gesehen. „Heute“ (0) zeigt alles aus der gewählten Familie. */
+    private void seen(int tab) {
+        int f = Homes.current(a);
+        Set<String> before = prefs().getStringSet("seen_" + f, new HashSet<>()), now = new HashSet<>();
+        for (Map.Entry<String, Integer> e : fresh(f).entrySet()) if (tab == 0 || e.getValue() == tab || before.contains(e.getKey())) now.add(e.getKey());
+        if (!now.equals(before)) prefs().edit().putStringSet("seen_" + f, now).apply();
+    }
+
+    /** Die Seite mit dem ersten Neuen, das hier noch nicht zu sehen war, -1 = nichts. */
+    private int waiting(int home) {
+        Set<String> seen = prefs().getStringSet("seen_" + home, new HashSet<>());
+        for (Map.Entry<String, Integer> e : fresh(home).entrySet()) if (!seen.contains(e.getKey())) return e.getValue();
+        return -1;
+    }
+
+    /** Die kleine Glocke auf „Heute“: In einer anderen Familie gibt es Neues. null = keine Glocke. */
+    ImageView bell() {
+        seen(0);
+        List<Integer> homes = new ArrayList<>();
+        List<String> names = new ArrayList<>();
         for (int f : Homes.ids(a)) {
-            Store s = store(f);
-            boolean here = tab == MainActivity.BOARD && !unread(f).isEmpty() || tab == MainActivity.JOBS && !turns(s).isEmpty();
-            if (tab == MainActivity.POLLS) for (Thing t : Life.of(s.things, Thing.POLL)) here |= open(s, t);
-            if (!here) continue;
-            Homes.select(a, f);
-            break;
+            if (f == Homes.current(a) || waiting(f) < 0) continue;
+            homes.add(f);
+            names.add(Homes.name(a, f));
         }
-        a.open(tab);
+        if (homes.isEmpty()) return null;
+        String title = T.t("Neues in: {0}", String.join(", ", names));
+        ImageView i = Ui.icon(a, R.drawable.ic_bell, "Familie", () -> {
+            if (homes.size() == 1) visit(homes.get(0));
+            else new AlertDialog.Builder(a).setTitle(title).setItems(names.toArray(new String[0]), (d, n) -> visit(homes.get(n))).show();
+        });
+        i.setContentDescription(title);
+        i.setImageTintList(android.content.res.ColorStateList.valueOf(Homes.color(a, homes.get(0))));
+        i.setBackground(Ui.box(a, Ui.SURFACE, Ui.ROUND));
+        return i;
+    }
+
+    private void visit(int home) {
+        int tab = waiting(home);
+        Homes.select(a, home);
+        a.open(tab < 0 ? MainActivity.BOARD : tab);
     }
 
     private boolean open(Store s, Thing poll) {
@@ -670,15 +720,15 @@ final class TeamPage {
     /** Was heute für mich ansteht, null = nichts. */
     String myJobs() {
         List<String> l = new ArrayList<>();
-        for (int f : Homes.ids(a)) {
-            for (Thing t : turns(store(f))) l.add(from(f) + t.title);
-        }
+        int f = Homes.current(a);
+        for (Thing t : turns(store(f))) l.add(from(f) + t.title);
         return l.isEmpty() ? null : String.join(Homes.several(a) ? "\n" : ", ", l);
     }
 
     // ---------------------------------------------------------------- Einkaufslisten
 
     private void shop(LinearLayout page) {
+        a.shopping.remember();
         a.life.head(page, "Einkaufslisten", T.t("Eine Liste je Geschäft, für alle in dieser Familie. Im Laden antippen, was im Wagen liegt."));
         clean();
         List<Thing> all = Life.of(all(), Thing.SHOP);
@@ -967,7 +1017,8 @@ final class TeamPage {
     /** Offene Abstimmungen ohne eigene Stimme, null = keine. */
     String openVotes() {
         List<String> l = new ArrayList<>();
-        for (int f : Homes.ids(a)) for (Thing t : Life.of(store(f).things, Thing.POLL)) if (open(store(f), t)) l.add(from(f) + t.title);
+        int f = Homes.current(a);
+        for (Thing t : Life.of(store(f).things, Thing.POLL)) if (open(store(f), t)) l.add(from(f) + t.title);
         return l.isEmpty() ? null : String.join("\n", l);
     }
 

@@ -3373,3 +3373,20 @@ Steht im Kalender	In the calendar
 Termin für {0} eingetragen	Appointment added for {0}
 Termin senden	Send appointment
 Zum Schreiben keine Hand frei? Nimm bis zu 20 Sekunden auf, alle in der Familie können es abspielen. Auf Wunsch schreibt die App gleich mit.	No hand free for typing? Record up to 20 seconds, everyone in the family can play it. If you like, the app transcribes it right away.
+Wann nachsehen?	When to check?
+Täglich um {0} Uhr	Daily at {0}
+Uhrzeit entfernen	Remove time
+Zweite Uhrzeit hinzufügen	Add a second time
+Höchstens zweimal am Tag, für Updates und Notfall-Patch. Es kann einige Minuten später werden. Hatte das Handy da kein Internet oder schlief die App, holt sie es nach.	At most twice a day, for updates and the emergency patch. It may be a few minutes later. If the phone was offline or the app was asleep, it catches up later.
+Höchstens zweimal am Tag. Ist Zwergentakt dann nicht offen, sieht es beim nächsten Öffnen nach.	At most twice a day. If Zwergentakt is not open then, it checks the next time you open it.
+Uhrzeit für Updates wählen	Choose the time for updates
+Unter „Einstellungen“, „Handy und Geräte“ stellst du ein, wann Zwergentakt nach Updates sieht, höchstens zweimal am Tag. Voreingestellt ist 20 Uhr.	Under “Settings”, “Phone and devices” you set when Zwergentakt checks for updates, at most twice a day. The default is 8 pm.
+Nur für schwere Fehler: Zwergentakt liest jeden Tag bei GitHub eine winzige Datei, auch im Mobilfunk. Steht dort ein Notfall-Patch, lädt die App ihn im WLAN, sichert vorher alle Einträge und installiert ihn von selbst, wenn Android das erlaubt. GitHub sieht dabei die IP-Adresse, Einträge werden nicht übertragen.	Only for serious errors: every day Zwergentakt reads a tiny file on GitHub, also on mobile data. If it announces an emergency patch, the app downloads it on Wi-Fi, backs up all entries first and installs it by itself if Android allows it. GitHub sees the IP address; no entries are sent.
+Eine neue Version lädt Zwergentakt erst, wenn du es antippst. GitHub sieht dabei wie bei jedem Aufruf die IP-Adresse, Einträge werden nicht übertragen.	Zwergentakt only downloads a new version when you tap it. As with any request, GitHub sees the IP address, no entries are transferred.
+Aktuell ohne Kosten, Abo und Werbung	Currently without costs, subscription or ads
+Ich versuche, dass es so bleibt, versprechen kann ich es nicht. Funktionen können sich später ändern oder Geld kosten. Was du bis dahin damit eingetragen oder erstellt hast, bleibt dir erhalten, das verspreche ich.	I try to keep it that way, but I cannot promise it. Features may change later or cost money. What you have entered or created with them up to then stays yours, that I promise.
+Neues in: {0}	New in: {0}
+Jede Familie für sich	Each family on its own
+„Heute“ zeigt Aufgaben, Einkaufslisten, Pinnwand und Abstimmungen nur noch aus der Familie des gewählten Kindes. Kommt in einer anderen Familie etwas Neues, erscheint oben eine kleine Glocke.	“Today” now shows tasks, shopping lists, board and polls only from the family of the selected child. When something new arrives in another family, a small bell appears at the top.
+In Vorbereitung: Dateiformat .zwergenfile	In preparation: .zwergenfile format
+Eine spätere Version speichert eure Daten sparsamer und gleicht schneller ab. Die Datei bekommt Fächer, je Kind und Jahr eines. Gelesen wird nur, was sich geändert hat. Die App übernimmt dann alle Einträge von selbst, jetzt müsst ihr nichts tun.	A later version will store your data more compactly and sync faster. The file gets compartments, one per child and year. Only what has changed is read. The app will then carry over all entries by itself, there is nothing to do now.

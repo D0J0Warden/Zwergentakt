@@ -8,8 +8,9 @@ This licence applies to Zwergentakt from version 4.1. It consists of the unmodif
 ## Kurz gesagt
 
 - Der Quellcode ist für alle einsehbar.
-- Du darfst die App kostenlos nutzen und unverändert weitergeben.
+- Du darfst die App in der veröffentlichten Fassung kostenlos nutzen und unverändert weitergeben.
 - Du darfst sie nicht verändern, keine eigene App daraus machen und sie nicht verkaufen.
+- Funktionen können sich in späteren Versionen ändern oder etwas kosten. Was du bis dahin damit gemacht hast, bleibt dir erhalten.
 
 Diese Zusammenfassung dient nur der Übersicht. Es gelten die Texte darunter.
 
@@ -23,7 +24,13 @@ Zusätzlich zur PolyForm Strict License 1.0.0 erlaubt der Rechteinhaber jeder Pe
 
 Nicht erlaubt ist es, die App zu verkaufen, sie unter eigenem Namen anzubieten oder sie über ein eigenes Konto in einen App-Store zu stellen. Name, Symbol und Bilder von Zwergentakt dürfen nur zusammen mit der unveränderten App verwendet werden.
 
-Eine kostenlos veröffentlichte Version bleibt für alle kostenlos, die sie haben. Der Rechteinhaber darf spätere Versionen, Zusatzfunktionen oder Unterstützung gegen Bezahlung und unter anderen Bedingungen anbieten. Solche kostenpflichtigen Teile sind dann ausdrücklich gekennzeichnet und von den zusätzlichen Erlaubnissen ausgenommen.
+### Spätere Versionen und kostenpflichtige Funktionen
+
+Es gibt keine Zusage, dass Funktionen dauerhaft kostenlos bleiben. Der Rechteinhaber darf in späteren Versionen neue und auch bestehende Funktionen ändern, entfernen oder nur noch gegen Bezahlung und unter anderen Bedingungen anbieten. Kostenpflichtige Teile sind dann ausdrücklich gekennzeichnet und von den zusätzlichen Erlaubnissen ausgenommen.
+
+Zugesagt ist: Alles, was du bis dahin mit einer solchen Funktion eingetragen oder erstellt hast, bleibt dir erhalten.
+
+Für jede veröffentlichte Version gilt die Fassung dieser Lizenz, mit der sie erschienen ist. Dieser Abschnitt gilt ab Version 5.8.
 
 ## Additional permissions
 
@@ -35,7 +42,13 @@ In addition to the PolyForm Strict License 1.0.0, the licensor allows everyone, 
 
 You may not sell the app, offer it under your own name or publish it in an app store through your own account. The name, icon and images of Zwergentakt may only be used together with the unmodified app.
 
-A version published free of charge remains free for everyone who has it. The licensor may offer later versions, extra features or support for a fee and under different terms. Such paid parts will be clearly marked and are excluded from the additional permissions.
+### Later versions and paid features
+
+There is no promise that features will stay free of charge permanently. In later versions the licensor may change or remove new and existing features, or offer them only for a fee and under different terms. Paid parts will then be clearly marked and are excluded from the additional permissions.
+
+What is promised: everything you have entered or created with such a feature up to then remains yours and is kept.
+
+Each published version is covered by the wording of this licence it was released with. This section applies from version 5.8.
 
 If the German and the English text of these additional permissions differ, the German text applies.
 

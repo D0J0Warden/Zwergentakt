@@ -261,7 +261,7 @@ final class StartPage {
                 T.t("Also brauchte ich eine Alternative zu all den Apps da draußen. Weil ich in der IT arbeite, konnte ich den Grundstein selbst legen. So ist Zwergentakt entstanden."),
                 T.t("Andere Eltern haben dieselben kurzen Nächte. Deshalb gebe ich die App kostenlos weiter.")}) page.addView(Ui.text(a, s, 15, Ui.DIM), Ui.full(a, 8));
         page.addView(new View(a), new LinearLayout.LayoutParams(1, Ui.dp(a, 10)));
-        point(page, "🎁", T.t("Keine Werbung und kein Abo"), T.t("Alle Funktionen sind von Anfang an dabei."));
+        point(page, "🎁", T.t("Aktuell ohne Kosten, Abo und Werbung"), T.t("Ich versuche, dass es so bleibt, versprechen kann ich es nicht. Funktionen können sich später ändern oder Geld kosten. Was du bis dahin damit eingetragen oder erstellt hast, bleibt dir erhalten, das verspreche ich."));
         point(page, "🔒", T.t("Deine Daten gehören dir"), T.t("Du bezahlst auch nicht mit Daten. Alles bleibt auf deinem Handy, außer du teilst es selbst."));
         point(page, "🌍", T.t("Quellcode für alle einsehbar"), T.t("Der Quellcode steht auf GitHub. Die App darfst du kostenlos nutzen und unverändert weitergeben."));
         point(page, "🍏", T.t("Und fürs iPhone?"), T.t("Eine Version für iOS ist aktuell nicht geplant. Apple verlangt dafür jedes Jahr eine Gebühr, und die müsste ich bei einer kostenlosen App selbst tragen."));

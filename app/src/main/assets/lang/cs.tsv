@@ -3373,3 +3373,20 @@ Steht im Kalender	Je v kalendáři
 Termin für {0} eingetragen	Termín přidán: {0}
 Termin senden	Poslat termín
 Zum Schreiben keine Hand frei? Nimm bis zu 20 Sekunden auf, alle in der Familie können es abspielen. Auf Wunsch schreibt die App gleich mit.	Nemáš volnou ruku na psaní? Nahraj až 20 sekund, přehrát si to může celá rodina. Když chceš, aplikace to rovnou přepíše.
+Wann nachsehen?	Kdy kontrolovat?
+Täglich um {0} Uhr	Denně v {0}
+Uhrzeit entfernen	Odebrat čas
+Zweite Uhrzeit hinzufügen	Přidat druhý čas
+Höchstens zweimal am Tag, für Updates und Notfall-Patch. Es kann einige Minuten später werden. Hatte das Handy da kein Internet oder schlief die App, holt sie es nach.	Nejvýše dvakrát denně, pro aktualizace i nouzovou opravu. Může to být o pár minut později. Pokud byl telefon bez internetu nebo aplikace spala, kontrolu dožene.
+Höchstens zweimal am Tag. Ist Zwergentakt dann nicht offen, sieht es beim nächsten Öffnen nach.	Nejvýše dvakrát denně. Pokud Zwergentakt v tu chvíli není otevřený, zkontroluje to při dalším otevření.
+Uhrzeit für Updates wählen	Volba času aktualizací
+Unter „Einstellungen“, „Handy und Geräte“ stellst du ein, wann Zwergentakt nach Updates sieht, höchstens zweimal am Tag. Voreingestellt ist 20 Uhr.	V „Nastavení“, „Telefon a zařízení“ zvolíš, kdy Zwergentakt hledá aktualizace, nejvýše dvakrát denně. Výchozí čas je 20:00.
+Nur für schwere Fehler: Zwergentakt liest jeden Tag bei GitHub eine winzige Datei, auch im Mobilfunk. Steht dort ein Notfall-Patch, lädt die App ihn im WLAN, sichert vorher alle Einträge und installiert ihn von selbst, wenn Android das erlaubt. GitHub sieht dabei die IP-Adresse, Einträge werden nicht übertragen.	Jen pro závažné chyby: Zwergentakt si každý den přečte na GitHubu maličký soubor, i přes mobilní data. Pokud ohlásí nouzovou opravu, aplikace ji stáhne přes Wi-Fi, nejdřív zálohuje všechny záznamy a nainstaluje ji sama, pokud to Android dovolí. GitHub přitom vidí IP adresu, záznamy se nepřenášejí.
+Eine neue Version lädt Zwergentakt erst, wenn du es antippst. GitHub sieht dabei wie bei jedem Aufruf die IP-Adresse, Einträge werden nicht übertragen.	Novou verzi Zwergentakt stáhne až po klepnutí. Jako při každém dotazu vidí GitHub IP adresu, záznamy se nepřenášejí.
+Aktuell ohne Kosten, Abo und Werbung	Nyní bez poplatků, předplatného a reklam
+Ich versuche, dass es so bleibt, versprechen kann ich es nicht. Funktionen können sich später ändern oder Geld kosten. Was du bis dahin damit eingetragen oder erstellt hast, bleibt dir erhalten, das verspreche ich.	Snažím se, aby to tak zůstalo, ale slíbit to nemohu. Funkce se později mohou změnit nebo zpoplatnit. Co v nich do té doby zapíšeš nebo vytvoříš, ti zůstane, to slibuji.
+Neues in: {0}	Novinky v: {0}
+Jede Familie für sich	Každá rodina zvlášť
+„Heute“ zeigt Aufgaben, Einkaufslisten, Pinnwand und Abstimmungen nur noch aus der Familie des gewählten Kindes. Kommt in einer anderen Familie etwas Neues, erscheint oben eine kleine Glocke.	„Dnes“ ukazuje úkoly, nákupní seznamy, nástěnku a hlasování jen z rodiny vybraného dítěte. Když v jiné rodině přibude něco nového, objeví se nahoře malý zvonek.
+In Vorbereitung: Dateiformat .zwergenfile	Připravujeme: formát .zwergenfile
+Eine spätere Version speichert eure Daten sparsamer und gleicht schneller ab. Die Datei bekommt Fächer, je Kind und Jahr eines. Gelesen wird nur, was sich geändert hat. Die App übernimmt dann alle Einträge von selbst, jetzt müsst ihr nichts tun.	Pozdější verze bude vaše data ukládat úsporněji a synchronizovat rychleji. Soubor bude mít přihrádky, jednu pro každé dítě a rok. Číst se bude jen to, co se změnilo. Aplikace pak všechny záznamy převede sama, teď nemusíte nic dělat.

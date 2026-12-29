@@ -27,7 +27,7 @@ final class Shopping {
     private LinearLayout box;
     /** Was seit dem Öffnen gekauft wurde, bleibt zum Zurücknehmen stehen. */
     private long since;
-    private int checked = -1;
+    private String checked = "";
 
     Shopping(MainActivity a) {
         this.a = a;
@@ -41,13 +41,11 @@ final class Shopping {
         return ParentLock.closed(a, ParentLock.area(MainActivity.SHOP));
     }
 
-    /** Familien, deren Listen dieses Handy sehen darf. */
+    /** Die gewählte Familie, wenn dieses Handy ihre Listen sehen darf. */
     private List<Store> homes() {
         List<Store> l = new ArrayList<>();
-        for (int f : Homes.ids(a)) {
-            Store s = a.team.store(f);
-            if (s.rights == null || s.rights.opens(MainActivity.SHOP)) l.add(s);
-        }
+        Store s = a.team.store(Homes.current(a));
+        if (s.rights == null || s.rights.opens(MainActivity.SHOP)) l.add(s);
         return l;
     }
 
@@ -166,9 +164,11 @@ final class Shopping {
 
     /** Öffnet das Fenster auf „Heute“, wenn andere seit dem letzten Mal etwas aufgeschrieben haben. */
     void pop() {
-        if (a.tab != 0 || !a.hasWindowFocus() || a.spots.active() || closed() || !a.fits(NAME) || checked == Store.revision) return;
+        if (a.tab != 0 || !a.hasWindowFocus() || a.spots.active() || closed() || !a.fits(NAME)) return;
+        String now = Store.revision + " " + Homes.current(a);
+        if (checked.equals(now)) return;
         a.team.clean();
-        checked = Store.revision;
+        checked = Store.revision + " " + Homes.current(a);
         Set<String> seen = prefs().getStringSet(SEEN, null);
         boolean fresh = false;
         for (Store s : homes()) fresh |= seen != null && Team.newGoods(s.things, seen, s.me);
@@ -176,9 +176,12 @@ final class Shopping {
         else remember();
     }
 
-    private void remember() {
-        Set<String> ids = new HashSet<>();
-        for (Store s : homes()) for (Thing t : Life.of(s.things, Thing.SHOP)) ids.add(t.id);
-        if (!ids.equals(prefs().getStringSet(SEEN, null))) prefs().edit().putStringSet(SEEN, ids).apply();
+    /** Was in anderen Familien neu ist, bleibt neu, bis jemand dort nachsieht. */
+    void remember() {
+        Set<String> ids = new HashSet<>(), seen = prefs().getStringSet(SEEN, null);
+        for (int f : Homes.ids(a)) {
+            for (Thing t : Life.of(a.team.store(f).things, Thing.SHOP)) if (f == Homes.current(a) || seen == null || seen.contains(t.id)) ids.add(t.id);
+        }
+        if (!ids.equals(seen)) prefs().edit().putStringSet(SEEN, ids).apply();
     }
 }

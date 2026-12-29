@@ -373,6 +373,7 @@ public class MainActivity extends Activity {
         if (kids()) KidsBar.draw(this, page, tab == 0, AllPage.has(tab) && !Sync.child(this));
         boolean child = Sync.child(this);
         if (!allowed(tab)) tab = 0;
+        if (tab == 0 && !all) Homes.follow(this);
         if (child && tab == 0) KidPage.draw(this, page);
         else if (all) AllPage.draw(this, page, tab);
         else if (tab == 0) sleepPage();
@@ -590,6 +591,7 @@ public class MainActivity extends Activity {
     void choose(int child) {
         all = false;
         Children.select(this, child);
+        Homes.follow(this);
         store = new Store(this);
         undo = null;
         SleepWidget.update(this);
@@ -625,6 +627,12 @@ public class MainActivity extends Activity {
         names.addView(Ui.head(this, who, 26));
         if (store.hasBirthDay) names.addView(Ui.text(this, age(), 14, Ui.DIM));
         head.addView(names, Ui.share(this, 0));
+        ImageView bell = team.bell();
+        if (bell != null) {
+            LinearLayout.LayoutParams before = new LinearLayout.LayoutParams(Ui.dp(this, 48), Ui.dp(this, 48));
+            before.setMarginEnd(Ui.dp(this, 8));
+            head.addView(bell, before);
+        }
         long quiet = WorkMode.quiet(this);
         ImageView work = Ui.icon(this, R.drawable.ic_work, quiet > 0 ? "Arbeitsmodus ausschalten" : "Arbeitsmodus einschalten", () -> WorkMode.toggle(this));
         work.setBackground(Ui.box(this, quiet > 0 ? Ui.ACCENT : Ui.SURFACE, Ui.ROUND));

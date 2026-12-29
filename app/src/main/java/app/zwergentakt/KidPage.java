@@ -39,7 +39,11 @@ final class KidPage {
 
     static void draw(MainActivity a, LinearLayout page) {
         String me = a.store.me.isEmpty() ? a.babyName() : a.store.me;
-        page.addView(Ui.head(a, T.t("Hallo {0}!", me), 28));
+        LinearLayout head = Ui.row(a);
+        head.addView(Ui.head(a, T.t("Hallo {0}!", me), 28), Ui.share(a, 0));
+        android.widget.ImageView bell = a.team.bell();
+        if (bell != null) head.addView(bell, new LinearLayout.LayoutParams(Ui.dp(a, 48), Ui.dp(a, 48)));
+        page.addView(head);
         boolean kid = a.store.role == Role.CHILD;
         if (!Edition.medical && kid) {
             a.note(T.t("Dieses Handy hat in der Familie die Rolle „Kind“. Diese Ansicht gibt es nur in der vollständigen Fassung. Eltern können die Rolle auf ihrem Handy ändern."));

@@ -3375,3 +3375,20 @@ Steht im Kalender	Takvimde
 Termin für {0} eingetragen	{0} için randevu eklendi
 Termin senden	Randevuyu gönder
 Zum Schreiben keine Hand frei? Nimm bis zu 20 Sekunden auf, alle in der Familie können es abspielen. Auf Wunsch schreibt die App gleich mit.	Yazmak için elin boş değil mi? 20 saniyeye kadar kaydet, ailedeki herkes dinleyebilir. İstersen uygulama hemen yazıya döker.
+Wann nachsehen?	Ne zaman bakılsın?
+Täglich um {0} Uhr	Her gün saat {0}
+Uhrzeit entfernen	Saati kaldır
+Zweite Uhrzeit hinzufügen	İkinci saat ekle
+Höchstens zweimal am Tag, für Updates und Notfall-Patch. Es kann einige Minuten später werden. Hatte das Handy da kein Internet oder schlief die App, holt sie es nach.	Günde en fazla iki kez, güncellemeler ve acil durum yaması için. Birkaç dakika gecikebilir. Telefonda internet yoksa ya da uygulama uykudaysa daha sonra bakar.
+Höchstens zweimal am Tag. Ist Zwergentakt dann nicht offen, sieht es beim nächsten Öffnen nach.	Günde en fazla iki kez. O sırada Zwergentakt açık değilse bir sonraki açılışta bakar.
+Uhrzeit für Updates wählen	Güncelleme saatini seç
+Unter „Einstellungen“, „Handy und Geräte“ stellst du ein, wann Zwergentakt nach Updates sieht, höchstens zweimal am Tag. Voreingestellt ist 20 Uhr.	“Ayarlar”, “Telefon ve cihazlar” altında Zwergentakt’ın güncellemelere ne zaman bakacağını seçersin, günde en fazla iki kez. Varsayılan saat 20.00’dir.
+Nur für schwere Fehler: Zwergentakt liest jeden Tag bei GitHub eine winzige Datei, auch im Mobilfunk. Steht dort ein Notfall-Patch, lädt die App ihn im WLAN, sichert vorher alle Einträge und installiert ihn von selbst, wenn Android das erlaubt. GitHub sieht dabei die IP-Adresse, Einträge werden nicht übertragen.	Yalnızca ciddi hatalar için: Zwergentakt her gün GitHub’da küçücük bir dosyayı okur, mobil veride de. Dosya bir acil durum yaması bildiriyorsa uygulama onu Wi-Fi’de indirir, önce tüm kayıtları yedekler ve Android izin verirse kendiliğinden yükler. GitHub bu sırada IP adresini görür; kayıtlar aktarılmaz.
+Eine neue Version lädt Zwergentakt erst, wenn du es antippst. GitHub sieht dabei wie bei jedem Aufruf die IP-Adresse, Einträge werden nicht übertragen.	Zwergentakt yeni sürümü ancak dokunduğunda indirir. Her istekte olduğu gibi GitHub IP adresini görür, kayıtlar aktarılmaz.
+Aktuell ohne Kosten, Abo und Werbung	Şu anda ücretsiz, aboneliksiz ve reklamsız
+Ich versuche, dass es so bleibt, versprechen kann ich es nicht. Funktionen können sich später ändern oder Geld kosten. Was du bis dahin damit eingetragen oder erstellt hast, bleibt dir erhalten, das verspreche ich.	Böyle kalması için çabalıyorum ama söz veremem. İşlevler ileride değişebilir veya ücretli olabilir. O zamana kadar onlarla girdiğin ya da oluşturduğun her şey sende kalır, buna söz veriyorum.
+Jede Familie für sich	Her aile ayrı
+Neues in: {0}	Yenilik var: {0}
+„Heute“ zeigt Aufgaben, Einkaufslisten, Pinnwand und Abstimmungen nur noch aus der Familie des gewählten Kindes. Kommt in einer anderen Familie etwas Neues, erscheint oben eine kleine Glocke.	“Bugün” artık görevleri, alışveriş listelerini, panoyu ve oylamaları yalnızca seçili çocuğun ailesinden gösterir. Başka bir ailede yeni bir şey olursa üstte küçük bir zil görünür.
+In Vorbereitung: Dateiformat .zwergenfile	Hazırlanıyor: .zwergenfile dosya biçimi
+Eine spätere Version speichert eure Daten sparsamer und gleicht schneller ab. Die Datei bekommt Fächer, je Kind und Jahr eines. Gelesen wird nur, was sich geändert hat. Die App übernimmt dann alle Einträge von selbst, jetzt müsst ihr nichts tun.	Sonraki bir sürüm verilerinizi daha az yer kaplayacak şekilde kaydedecek ve daha hızlı eşitleyecek. Dosyada her çocuk ve yıl için ayrı bir bölme olacak. Yalnızca değişenler okunacak. Uygulama o zaman tüm kayıtları kendisi aktaracak, şimdi bir şey yapmanız gerekmiyor.

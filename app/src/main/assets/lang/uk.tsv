@@ -3375,3 +3375,20 @@ Steht im Kalender	Є в календарі
 Termin für {0} eingetragen	Прийом додано: {0}
 Termin senden	Надіслати прийом
 Zum Schreiben keine Hand frei? Nimm bis zu 20 Sekunden auf, alle in der Familie können es abspielen. Auf Wunsch schreibt die App gleich mit.	Немає вільної руки, щоб писати? Запиши до 20 секунд, усі в родині зможуть це прослухати. За бажання застосунок одразу запише текст.
+Wann nachsehen?	Коли перевіряти?
+Täglich um {0} Uhr	Щодня о {0}
+Uhrzeit entfernen	Прибрати час
+Zweite Uhrzeit hinzufügen	Додати другий час
+Höchstens zweimal am Tag, für Updates und Notfall-Patch. Es kann einige Minuten später werden. Hatte das Handy da kein Internet oder schlief die App, holt sie es nach.	Не частіше ніж двічі на день, для оновлень і аварійного виправлення. Може бути на кілька хвилин пізніше. Якщо телефон був без інтернету або застосунок спав, він перевірить згодом.
+Höchstens zweimal am Tag. Ist Zwergentakt dann nicht offen, sieht es beim nächsten Öffnen nach.	Не частіше ніж двічі на день. Якщо Zwergentakt тоді не відкритий, він перевірить під час наступного відкриття.
+Uhrzeit für Updates wählen	Вибір часу оновлень
+Unter „Einstellungen“, „Handy und Geräte“ stellst du ein, wann Zwergentakt nach Updates sieht, höchstens zweimal am Tag. Voreingestellt ist 20 Uhr.	У «Налаштування», «Телефон і пристрої» ти обираєш, коли Zwergentakt шукає оновлення, не частіше ніж двічі на день. Типово о 20:00.
+Nur für schwere Fehler: Zwergentakt liest jeden Tag bei GitHub eine winzige Datei, auch im Mobilfunk. Steht dort ein Notfall-Patch, lädt die App ihn im WLAN, sichert vorher alle Einträge und installiert ihn von selbst, wenn Android das erlaubt. GitHub sieht dabei die IP-Adresse, Einträge werden nicht übertragen.	Лише для серйозних помилок: щодня Zwergentakt читає на GitHub крихітний файл, також через мобільний інтернет. Якщо там оголошено аварійне виправлення, застосунок завантажує його через Wi-Fi, спершу зберігає копію всіх записів і встановлює його сам, якщо Android це дозволяє. GitHub при цьому бачить IP-адресу; записи не передаються.
+Eine neue Version lädt Zwergentakt erst, wenn du es antippst. GitHub sieht dabei wie bei jedem Aufruf die IP-Adresse, Einträge werden nicht übertragen.	Zwergentakt завантажує нову версію лише після дотику. Як і при кожному запиті, GitHub бачить IP-адресу, записи не передаються.
+Aktuell ohne Kosten, Abo und Werbung	Наразі без оплати, підписки та реклами
+Ich versuche, dass es so bleibt, versprechen kann ich es nicht. Funktionen können sich später ändern oder Geld kosten. Was du bis dahin damit eingetragen oder erstellt hast, bleibt dir erhalten, das verspreche ich.	Я намагаюся, щоб так і залишалося, але обіцяти не можу. Згодом функції можуть змінитися або стати платними. Усе, що до того часу внесено чи створено з ними, залишиться в тебе, це я обіцяю.
+Jede Familie für sich	Кожна родина окремо
+Neues in: {0}	Нове в: {0}
+„Heute“ zeigt Aufgaben, Einkaufslisten, Pinnwand und Abstimmungen nur noch aus der Familie des gewählten Kindes. Kommt in einer anderen Familie etwas Neues, erscheint oben eine kleine Glocke.	«Сьогодні» показує завдання, списки покупок, дошку й голосування лише з родини вибраної дитини. Якщо в іншій родині з’явиться щось нове, угорі буде маленький дзвіночок.
+In Vorbereitung: Dateiformat .zwergenfile	Готуємо: формат файлу .zwergenfile
+Eine spätere Version speichert eure Daten sparsamer und gleicht schneller ab. Die Datei bekommt Fächer, je Kind und Jahr eines. Gelesen wird nur, was sich geändert hat. Die App übernimmt dann alle Einträge von selbst, jetzt müsst ihr nichts tun.	Одна з наступних версій зберігатиме ваші дані ощадливіше й синхронізуватиме швидше. У файлі будуть відділення, по одному на дитину й рік. Читатиметься лише те, що змінилося. Застосунок тоді сам перенесе всі записи, зараз нічого робити не треба.

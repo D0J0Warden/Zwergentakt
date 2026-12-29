@@ -3373,3 +3373,20 @@ Steht im Kalender	Jest w kalendarzu
 Termin für {0} eingetragen	Dodano termin: {0}
 Termin senden	Wyślij termin
 Zum Schreiben keine Hand frei? Nimm bis zu 20 Sekunden auf, alle in der Familie können es abspielen. Auf Wunsch schreibt die App gleich mit.	Nie masz wolnej ręki do pisania? Nagraj do 20 sekund, każdy w rodzinie może to odtworzyć. Jeśli chcesz, aplikacja od razu zapisze tekst.
+Wann nachsehen?	Kiedy sprawdzać?
+Täglich um {0} Uhr	Codziennie o {0}
+Uhrzeit entfernen	Usuń godzinę
+Zweite Uhrzeit hinzufügen	Dodaj drugą godzinę
+Höchstens zweimal am Tag, für Updates und Notfall-Patch. Es kann einige Minuten später werden. Hatte das Handy da kein Internet oder schlief die App, holt sie es nach.	Najwyżej dwa razy dziennie, dla aktualizacji i poprawki awaryjnej. Może to być kilka minut później. Jeśli telefon nie miał internetu albo aplikacja była uśpiona, nadrobi to później.
+Höchstens zweimal am Tag. Ist Zwergentakt dann nicht offen, sieht es beim nächsten Öffnen nach.	Najwyżej dwa razy dziennie. Jeśli Zwergentakt nie jest wtedy otwarty, sprawdzi przy następnym otwarciu.
+Uhrzeit für Updates wählen	Wybór godziny aktualizacji
+Unter „Einstellungen“, „Handy und Geräte“ stellst du ein, wann Zwergentakt nach Updates sieht, höchstens zweimal am Tag. Voreingestellt ist 20 Uhr.	W „Ustawienia”, „Telefon i urządzenia” ustawisz, kiedy Zwergentakt szuka aktualizacji, najwyżej dwa razy dziennie. Domyślnie o 20:00.
+Nur für schwere Fehler: Zwergentakt liest jeden Tag bei GitHub eine winzige Datei, auch im Mobilfunk. Steht dort ein Notfall-Patch, lädt die App ihn im WLAN, sichert vorher alle Einträge und installiert ihn von selbst, wenn Android das erlaubt. GitHub sieht dabei die IP-Adresse, Einträge werden nicht übertragen.	Tylko przy poważnych błędach: codziennie Zwergentakt odczytuje z GitHuba maleńki plik, także przez dane komórkowe. Jeśli zapowiada on poprawkę awaryjną, aplikacja pobiera ją przez Wi-Fi, najpierw zapisuje kopię wszystkich wpisów i instaluje ją sama, jeśli Android na to pozwala. GitHub widzi przy tym adres IP; wpisy nie są przesyłane.
+Eine neue Version lädt Zwergentakt erst, wenn du es antippst. GitHub sieht dabei wie bei jedem Aufruf die IP-Adresse, Einträge werden nicht übertragen.	Zwergentakt pobiera nową wersję dopiero po dotknięciu. Jak przy każdym zapytaniu GitHub widzi adres IP, wpisy nie są przesyłane.
+Aktuell ohne Kosten, Abo und Werbung	Obecnie bez kosztów, abonamentu i reklam
+Ich versuche, dass es so bleibt, versprechen kann ich es nicht. Funktionen können sich später ändern oder Geld kosten. Was du bis dahin damit eingetragen oder erstellt hast, bleibt dir erhalten, das verspreche ich.	Staram się, żeby tak zostało, ale nie mogę tego obiecać. Funkcje mogą się później zmienić albo kosztować. To, co do tego czasu w nich zapiszesz lub stworzysz, zostanie zachowane, to obiecuję.
+Neues in: {0}	Nowości w: {0}
+Jede Familie für sich	Każda rodzina osobno
+„Heute“ zeigt Aufgaben, Einkaufslisten, Pinnwand und Abstimmungen nur noch aus der Familie des gewählten Kindes. Kommt in einer anderen Familie etwas Neues, erscheint oben eine kleine Glocke.	„Dziś” pokazuje zadania, listy zakupów, tablicę i głosowania tylko z rodziny wybranego dziecka. Gdy w innej rodzinie pojawi się coś nowego, u góry widać mały dzwonek.
+In Vorbereitung: Dateiformat .zwergenfile	W przygotowaniu: format .zwergenfile
+Eine spätere Version speichert eure Daten sparsamer und gleicht schneller ab. Die Datei bekommt Fächer, je Kind und Jahr eines. Gelesen wird nur, was sich geändert hat. Die App übernimmt dann alle Einträge von selbst, jetzt müsst ihr nichts tun.	Późniejsza wersja będzie zapisywać wasze dane oszczędniej i szybciej synchronizować. Plik będzie miał przegródki, po jednej na dziecko i rok. Czytane będzie tylko to, co się zmieniło. Aplikacja sama przeniesie wtedy wszystkie wpisy, teraz nie musicie nic robić.
