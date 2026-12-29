@@ -26,9 +26,6 @@ Alle Versionen von Zwergentakt, die neueste zuerst. Ab 2.0 installiert sich jede
 - **Herunterziehen steht am Anfang des Guides**, als erster Schritt im Rundgang und auf der Seite „So einfach geht es“.
 - **In Vorbereitung: sparsameres Dateiformat `.zwergenfile`**: Eine spätere Version legt die gemeinsame Datei kompakter ab, damit der Abgleich auch nach Jahren schnell bleibt und weniger Daten braucht. Der Aufbau in Kürze: vorne ein Verzeichnis, dahinter je Kind und Jahr ein eigenes Fach, einzeln komprimiert und verschlüsselt. Ein Handy öffnet nur die Fächer, die sich geändert haben. Innen steht das offene Format CBOR statt JSON, das Lesbare als JSON gibt es weiter als Sicherung. Die App übernimmt dann alle Einträge von selbst, vorher legt sie eine Kopie an. In 5.8 ändert sich an euren Dateien noch nichts, und ihr müsst nichts tun.
 - **Releases sind sofort vollständig**: Eine Version erscheint auf GitHub erst, wenn APK, Windows- und Browserversion dabei sind.
-
-## 5.7 (28.12.2026, Vorabversion)
-
 - **„Abgeglichen“ steht nur noch da, wenn es stimmt**: Google Drive gibt der App auch ohne Internet eine alte Kopie der gemeinsamen Datei. Bisher zählte das als Abgleich. Jetzt prüft die App vorher und nachher, ob das Handy wirklich Internet hat. Ohne Internet bleiben die Einträge auf dem Handy und gehen raus, sobald es wieder da ist.
 - **Die anderen Handys bestätigen, was angekommen ist**: Unter „Familie“ steht, welcher Stand bei allen anderen ist. Wer selbst abgleicht, bekommt Bescheid, sobald alle ihn haben. Um Daten zu sparen, fragt die App von selbst höchstens alle 30 Minuten nach, im Mobilfunk alle zwei Stunden, und nur nach eigenen Einträgen.
 - **Knopf zum Abgleichen in Browser und Windows-App**: Unten in der Ecke gleicht ein runder Knopf auf jeder Seite sofort ab. Er dreht sich dabei, wird farbig, wenn der letzte Abgleich 10 Minuten her ist oder etwas nicht klappt, und zeigt beim Darüberfahren, wann es zuletzt so weit war.
