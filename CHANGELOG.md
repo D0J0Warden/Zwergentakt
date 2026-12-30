@@ -27,7 +27,7 @@ Alle Versionen von Zwergentakt, die neueste zuerst. Ab 2.0 installiert sich jede
 - **„Keine Daten“ statt 0 Minuten**: Fehlt in der Statistik ein Eintrag zum Schlaf, steht das jetzt auch so da, statt null Minuten Schlaf zu behaupten.
 - **„Mehr“ aufgeräumt**: Guide, Einstellungen und die Infos zu Krankheit und Unfall stehen als Icons nebeneinander unten auf der Seite, der Text zur App ganz am Ende.
 - **„Neu in Zwergentakt“ kürzer**: Offen steht nur die eigene Version, ältere klappst du mit einem Tipp auf.
-- **Lizenzen am Computer**: In der Browser- und der Windows-Fassung öffneten sich die Lizenztexte leer. Jetzt sind alle zu lesen.
+- **Lizenzen am Computer**: In der Browser- und der Windows-Fassung öffneten sich die Lizenztexte leer. Jetzt sind alle zu lesen. Ganz unten auf „Mehr“ steht, wem die App gehört, ein Tipp darauf öffnet die Lizenz.
 - **Nachtlicht aufgeräumt**: Zu sehen ist nur noch das Licht. Farbe, Helligkeit, Timer und LED liegen hinter dem Zahnrad unten rechts.
 - **Schattentheater im Nachtlicht**: Hase, Katze, Igel, Elefant, Schnecke und Vögel ziehen als Schatten vorbei und hüpfen, wenn dein Kind sie antippt. Nichts davon steht still, damit sich kein Bild einbrennt.
 - **Nutzung und Quellcode klarer geregelt**: Private und geschäftliche Nutzung sind gleichgestellt, die aktuellen Versionen sind für beide kostenlos. Neu ab 6.0: Den Quellcode darfst du für dich privat verändern. Veränderte Fassungen zu veröffentlichen oder die App kommerziell anzubieten bleibt verboten. Es steht unter „Mehr“, bei den Fragen und Antworten, bei der Organisation und in der Lizenz. Die Lizenz in der App war noch der Stand vor 5.8 und ist jetzt dieselbe wie auf GitHub.

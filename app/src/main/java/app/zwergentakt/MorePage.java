@@ -558,6 +558,11 @@ final class MorePage {
         page.addView(Ui.text(a, T.t("Version {0}. Alle Daten bleiben auf diesem Handy, außer du teilst oder exportierst sie selbst. Welche freien Bausteine darin stecken, steht unter „Lizenzen“. Die App ist kein Medizinprodukt und ersetzt keine ärztliche Beratung.", a.version()), 14, Ui.DIM), Ui.full(a, 14));
         page.addView(Ui.text(a, T.t("Die aktuellen Versionen sind kostenlos, privat wie geschäftlich. Den Quellcode darf jeder ansehen und für sich privat verändern. Veränderte Fassungen zu veröffentlichen oder die App kommerziell anzubieten ist nicht erlaubt."), 14, Ui.DIM), Ui.full(a, 8));
         if (!Edition.medical) page.addView(Ui.text(a, T.t("Fassung für Google Play, ohne medizinische Funktionen. Bereits gespeicherte Einträge dazu bleiben erhalten."), 14, Ui.DIM), Ui.full(a, 8));
+        TextView own = Ui.text(a, "© 2026 D0J0Warden · " + PARTS[0][1].replace(".txt", ""), 13, Ui.DIM);
+        own.setGravity(Gravity.CENTER_VERTICAL);
+        own.setMinHeight(Ui.dp(a, 48));
+        own.setOnClickListener(v -> license(PARTS[0]));
+        page.addView(own, Ui.full(a, 4));
     }
 
     /** Ein Icon mit seinem Namen darunter, für die Reihe ganz unten. */
@@ -610,15 +615,17 @@ final class MorePage {
         List<String[]> parts = new ArrayList<>(Arrays.asList(PARTS));
         String[] names = new String[parts.size()];
         for (int i = 0; i < names.length; i++) names[i] = parts.get(i)[0] + "\n" + parts.get(i)[1].replace(".txt", "");
-        new Popup(a).setTitle(T.t("Lizenzen")).setItems(names, (d, i) -> {
-            String text;
-            try (java.io.InputStream in = a.getAssets().open("licenses/" + parts.get(i)[1]); java.util.Scanner s = new java.util.Scanner(in, "UTF-8").useDelimiter("\\A")) {
-                text = s.next();
-            } catch (java.io.IOException e) {
-                return;
-            }
-            new Popup(a).setTitle(parts.get(i)[0]).setMessage(text).setPositiveButton(T.t("Schließen"), null).show();
-        }).setPositiveButton(T.t("Schließen"), null).show();
+        new Popup(a).setTitle(T.t("Lizenzen")).setItems(names, (d, i) -> license(parts.get(i))).setPositiveButton(T.t("Schließen"), null).show();
+    }
+
+    private void license(String[] part) {
+        String text;
+        try (java.io.InputStream in = a.getAssets().open("licenses/" + part[1]); java.util.Scanner s = new java.util.Scanner(in, "UTF-8").useDelimiter("\\A")) {
+            text = s.next();
+        } catch (java.io.IOException e) {
+            return;
+        }
+        new Popup(a).setTitle(part[0]).setMessage(text).setPositiveButton(T.t("Schließen"), null).show();
     }
 
     void rename(EditText me) {
