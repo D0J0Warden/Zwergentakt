@@ -154,6 +154,12 @@ final class Almanac {
         }), Ui.full(a, 8));
     }
 
+    /** Der Monat mit diesem Tag, der Tag ist gewählt. */
+    void pick(LocalDate d) {
+        prefs().edit().putInt("view", MONTH).apply();
+        at = picked = d;
+    }
+
     private void go(LocalDate d) {
         at = d;
         a.render();

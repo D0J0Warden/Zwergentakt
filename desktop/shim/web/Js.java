@@ -188,6 +188,32 @@ public final class Js {
     @JSBody(params = "name", script = "var v = host.kept(name); return v === undefined ? null : v;")
     public static native String kept(String name);
 
+    /** Läuft nach dem gerade laufenden Schritt, noch vor allem anderen. */
+    @JSBody(params = "c", script = "Promise.resolve().then(c);")
+    public static native void after(Call c);
+
+    @JSBody(params = {"s", "what", "from"}, script = "return s.indexOf(what, from);")
+    public static native int find(String s, String what, int from);
+
+    @JSBody(params = "s", script = "return Number(s);")
+    public static native double number(String s);
+
+    /** Eine Einstellungsdatei lesen: je Wert Name, Art und Text. Eine Menge kommt als leerer Eintrag und danach Text für Text. */
+    @JSBody(params = {"s", "to"}, script = "var o = JSON.parse(s); for (var k in o) { var v = o[k]; if (v[0] !== 't') to(k, v[0], v[1]); else { to(k, 't', null); for (var i = 1; i < v.length; i++) to(k, 't', v[i]); } }")
+    static native void entries(String s, Entry to);
+
+    @JSBody(params = "s", script = "return JSON.stringify(s);")
+    static native String quote(String s);
+
+    @JSFunctor
+    interface Entry extends JSObject {
+        void on(String key, String kind, String value);
+    }
+
+    /** k mal der Punkt (x, y) auf P-256, alles hexadezimal. */
+    @JSBody(params = {"k", "x", "y"}, script = "return host.curve(k, x, y);")
+    public static native String curve(String k, String x, String y);
+
     @JSBody(params = {"name", "value"}, script = "host.keep(name, value);")
     public static native void keep(String name, String value);
 

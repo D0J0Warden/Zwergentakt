@@ -50,7 +50,25 @@ ONLY = {'T.java': [(r's == null \|\| words\.isEmpty\(\) \? s :', 's == null || w
 ], 'Switches.java': [
     # Teilen aus anderen Apps gibt es nur unter Android.
     (r', TAKE, CALENDAR, VIDEO\}', ', CALENDAR, VIDEO}'), (r'"Inhalte aus anderen Apps annehmen", ', ''),
-]}
+], 'SleepWidget.java': [
+    # Widgets gibt es hier nicht.
+    (r'        update\(c, new Store\(c\)\);\n', ''),
+],
+    # Stellen, die Einträge nur ansehen, siehe Shelf.
+    'KidsBar.java': [(r': new Store\(a, k\);', ': Shelf.at(a, k);')],
+    'After.java': [(r'Store s = store\((id|f)\);\n(?=            (?:for \(Appointment t : s\.seen|if \(!s\.can))', r'Store s = \1 == a.store.id ? a.store : Shelf.at(a, \1);\n')],
+    'DatesPage.java': [
+        (r'(?m)^(        for \(int \w+ : (?:Children|Homes)\.\w+\(a[^\n]*?)\bstore\((\w+)\)', r'\1look(\2)'),
+        (r'Store s = store\(home\);\n(?=        if \(!s\.me)', 'Store s = look(home);\n'),
+        (r'return store\(home\)\.can', 'return look(home).can'),
+        (r'    Store store\(int id\) \{', '    private Store look(int id) {\n        return id == a.store.id ? a.store : Shelf.at(a, id);\n    }\n\n    Store store(int id) {'),
+    ],
+    'Reminders.java': [(r': new Store\(c, id\);', ': Shelf.at(c, id);'), (r'new Store\(c, f\);', 'Shelf.at(c, f);')],
+    'ReminderReceiver.java': [(r'schedule\(c, new Store\(c, id\)\)', 'schedule(c, Shelf.at(c, id))')],
+    'SleepNote.java': [(r'update\(c, new Store\(c, id\)\)', 'update(c, Shelf.at(c, id))')],
+    'Sync.java': [(r'new Store\(c, (f|home)\)\.things', r'Shelf.at(c, \1).things')],
+    'HandPage.java': [(r'new Store\(a, (f|home)\)\.things', r'Shelf.at(a, \1).things'), (r'!new Store\(a, k\)\.hasBirthDay', '!Shelf.at(a, k).hasBirthDay')],
+}
 for p in pathlib.Path(sys.argv[1]).rglob('*.java'):
     s = old = p.read_text()
     for a, b in RULES:

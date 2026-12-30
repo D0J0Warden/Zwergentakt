@@ -90,6 +90,20 @@ final class DatesPage {
         a.open(MainActivity.DATES);
     }
 
+    /** Der Kalender an diesem Tag, ohne Filter, damit nichts verborgen bleibt. */
+    void show(LocalDate day) {
+        kind = ALL;
+        calendar.pick(day);
+        show("");
+    }
+
+    /** An welchem Tag ein Eintrag im Kalender steht, bei Wiederholung am nächsten. null = gehört nicht in den Kalender. */
+    LocalDate day(Find.Hit h) {
+        for (Dates.Row r : all()) if (r.item != null && r.item.id.equals(h.item.id)) return LocalDate.ofEpochDay(r.epoch(a.zone));
+        for (Dates.Row r : birthdays(today(), today() + 366)) if (r.item != null && r.item.id.equals(h.item.id)) return LocalDate.ofEpochDay(r.epoch(a.zone));
+        return h.item instanceof Appointment || ((h.item instanceof Thing) && ((Thing) h.item).kind.equals(Thing.DATE)) ? java.time.Instant.ofEpochMilli(h.at).atZone(a.zone).toLocalDate() : null;
+    }
+
     /** Jede Person behält ihre Farbe auf diesem Gerät, auch wenn jemand dazukommt. */
     int color(String name) {
         if (name.isEmpty()) return Tri.ALL;
@@ -476,7 +490,8 @@ final class DatesPage {
 
     /** Aus dem Papierkorb zurück, eine Minute lang direkt hier, danach über die Suche. */
     private void undo(LinearLayout page) {
-        if (gone == null || android.os.SystemClock.elapsedRealtime() - goneAt > 60_000) return;
+        // Liegt der Eintrag nicht mehr im Papierkorb, hat ihn schon jemand zurückgeholt.
+        if (gone == null || android.os.SystemClock.elapsedRealtime() - goneAt > 60_000 || !Trash.ids(a, gone.store.id).contains(gone.item.id)) return;
         Dates.Row r = gone;
         LinearLayout row = Ui.row(a);
         TextView text = Ui.text(a, T.t("Gelöscht: {0}", r.title), 15, Ui.DIM);

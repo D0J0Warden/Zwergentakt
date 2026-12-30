@@ -45,6 +45,34 @@ var host = (function() {
     put('prefs', name, value);
   };
 
+  /** k mal der Punkt (x, y) auf P-256, in Jacobi-Koordinaten nach SEC 1. Rechnet bei jedem Bit dieselben Schritte. */
+  h.curve = function(k, x, y) {
+    var B = BigInt, P = B('0xffffffff00000001000000000000000000000000ffffffffffffffffffffffff'), two = B(2), three = B(3), four = B(4), eight = B(8), nil = B(0), one = B(1), sum = null;
+    function mod(a) { a %= P; return a < nil ? a + P : a; }
+    function twice(p) {
+      var zz = mod(p[2] * p[2]), yy = mod(p[1] * p[1]), s = mod(four * p[0] * yy), m = mod(three * (p[0] - zz) * (p[0] + zz)), a = mod(m * m - two * s);
+      return [a, mod(m * (s - a) - eight * yy * yy), mod(two * p[1] * p[2])];
+    }
+    function plus(p, q) {
+      var zz = mod(p[2] * p[2]), e = mod(q[0] * zz - p[0]), r = mod(mod(q[1] * zz) * p[2] - p[1]), ee = mod(e * e), eee = mod(ee * e), v = mod(p[0] * ee), a = mod(r * r - eee - two * v);
+      return [a, mod(r * (v - a) - p[1] * eee), mod(p[2] * e)];
+    }
+    // Der Kehrwert nach Fermat, a hoch P - 2.
+    function inverse(a) {
+      for (var r = one, e = P - two; e > nil; e >>= one, a = mod(a * a)) if (e & one) r = mod(r * a);
+      return r;
+    }
+    k = B('0x' + k);
+    var q = [B('0x' + x), B('0x' + y), one];
+    for (var i = 255; i >= 0; i--) {
+      if (sum) sum = twice(sum);
+      var more = sum ? plus(sum, q) : q;
+      if (k >> B(i) & one) sum = more;
+    }
+    var z = inverse(sum[2]), zz = mod(z * z);
+    return mod(sum[0] * zz).toString(16) + ',' + mod(mod(sum[1] * zz) * z).toString(16);
+  };
+
   /** Texte und Lizenzen der Web-App, vor dem Start geladen: Ein wartender Abruf geht nicht in jedem Browser über worker.js und fehlte sonst ohne Internet. */
   var loaded = new Map();
   function load() {

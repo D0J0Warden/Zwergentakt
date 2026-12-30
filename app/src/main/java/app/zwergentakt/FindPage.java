@@ -107,9 +107,14 @@ final class FindPage {
     }
 
     private void row(LinearLayout list, Find.Hit h, Runnable tap) {
+        a.life.line(list, h.title, (h.below.isEmpty() ? "" : h.below + "\n") + where(h), "", tap);
+    }
+
+    /** Bereich, Kind oder Familie und Tag. */
+    private String where(Find.Hit h) {
         String who = Homes.is(h.store.id) ? Homes.several(a) ? Homes.name(a, h.store.id) : "" : Children.several(a) ? h.store.name : "";
-        String day = Find.day(h, a.zone), text = T.t(h.place) + (who.isEmpty() ? "" : ", " + who) + (day.isEmpty() ? "" : ", " + day);
-        a.life.line(list, h.title, (h.below.isEmpty() ? "" : h.below + "\n") + text, "", tap);
+        String day = Find.day(h, a.zone);
+        return T.t(h.place) + (who.isEmpty() ? "" : ", " + who) + (day.isEmpty() ? "" : ", " + day);
     }
 
     private void open(Find.Hit h) {
@@ -182,8 +187,18 @@ final class FindPage {
         a.changed(s);
         for (Item i : s.items()) if (i.id.equals(h.item.id)) {
             Trash.drop(a, s.id, h.item.id);
-            a.toast(T.t("Zurückgeholt"));
+            a.render();
+            // Oft liegt der Eintrag bei einem anderen Kind oder an einem späteren Tag. Ohne diese Angabe sieht er aus wie verschwunden.
+            new Popup(a).setTitle(T.t("Zurückgeholt")).setMessage(h.title + "\n" + where(h)).setPositiveButton(T.t("Anzeigen"), (d, w) -> show(h)).setNegativeButton(T.t("Fertig"), null).show();
+            return;
         }
         a.render();
+    }
+
+    /** Was im Kalender steht, zeigt der Kalender an seinem Tag. Alles andere öffnet sich wie aus der Suche. */
+    private void show(Find.Hit h) {
+        java.time.LocalDate day = a.dates.day(h);
+        if (day != null && a.dates.opens()) a.dates.show(day);
+        else open(h);
     }
 }

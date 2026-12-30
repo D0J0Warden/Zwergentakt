@@ -89,7 +89,8 @@ public class Context {
     }
 
     public boolean deleteSharedPreferences(String name) {
-        PREFS.remove(name);
+        SharedPreferences p = PREFS.remove(name);
+        if (p != null) ((web.Prefs) p).drop();
         web.Js.keep(name, null);
         return true;
     }
