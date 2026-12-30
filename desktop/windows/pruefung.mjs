@@ -59,6 +59,18 @@ check(/Mia/.test(await p.locator('body').innerText()), 'Einträge sind nach eine
 await wait(1500);
 screen('2-heute.png');
 
+const size = () => p.evaluate(() => [innerWidth, innerHeight, screen.width, screen.height]);
+const small = await size();
+await p.locator('.wide:visible').click();
+await wait(2500);
+const big = await size();
+screen('2-vollbild.png');
+check(big[0] === big[2] && big[1] === big[3] && big[1] > small[1], 'Vollbild füllt den Bildschirm: ' + small + ' wird ' + big);
+check(/beenden/.test(await p.locator('.wide').getAttribute('aria-label')), 'Knopf heißt jetzt „Vollbild beenden“');
+await p.keyboard.press('Escape');
+await wait(2500);
+check((await size())[1] === small[1], 'Escape beendet das Vollbild');
+
 const file = path.join(process.env.USERPROFILE, 'Documents', 'zwergentakt-probe.json');
 fs.rmSync(file, {force: true});
 await p.evaluate(() => { window.probe = new Promise(done => host.create('zwergentakt-probe.json', 'application/json', done)); });
