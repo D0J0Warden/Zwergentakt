@@ -1,12 +1,5 @@
 # Zwergentakt – Die App von Klein bis Groß
 
-Achtung!
-Ich suche zur Veröffentlichung auf dem Google Playstore noch Testkandidaten, hierfür benötige ich die Mailadressen der Testnutzer
-Mail an d0j0warden@gmail.com
-Genehmigungspflichtige Gruppe für Geschlossene Testphasen:
-
-https://chat.whatsapp.com/LJ0nBHMYDFqEvHVnyBLXYY?s=cl&p=a&iam=2
-
 **Zwergentakt – Die App von Klein bis Groß** ist eine Android-App für den Familienalltag ab Android 8, ohne Werbung der App selbst. Paketname `app.zwergentakt`. Bis Version 1.20 hieß sie Schlummerzeit und hatte einen anderen Paketnamen. Der Umzug geht über „Sicherung speichern“ in der alten und „Sicherung einlesen“ in der neuen App, Fotos und Sprachnotizen über ihre eigene Datei. NFC-Sticker müssen neu beschrieben werden.
 
 Was sich je Version geändert hat, steht in [CHANGELOG.md](CHANGELOG.md). Warum manches so gelöst ist, zum Beispiel warum sich die App bei Google Play von der auf GitHub unterscheidet, steht in den [Fragen und Antworten](FAQ.md).
