@@ -579,14 +579,33 @@ var host = (function() {
     });
   }
 
+  /** Eine Vorschau, etwa im Chat oder in der E-Mail, verbietet das Speichern ganz. */
+  function denied() {
+    message('Das ist nur eine Vorschau, hier kann Zwergentakt nichts speichern. Lade die Datei herunter und öffne sie mit Chrome, Edge oder Firefox.', 'This is only a preview, Zwergentakt cannot save anything here. Download the file and open it with Chrome, Edge or Firefox.');
+  }
+
+  async function launch() {
+    // Die eigene Datei gehört nicht zu denen, nach denen ask fragt.
+    mine = handles.get(SELF) || null;
+    handles.delete(SELF);
+    // Im Windows-Programm sind es eigene Dateien, siehe windows/windows.js.
+    if (window.revive) handles.forEach(function(x, k) { handles.set(k, revive(x)); });
+    if (navigator.permissions) await navigator.permissions.query({name: 'microphone'}).then(function(p) { h.microphone = p.state === 'granted'; }, function() {});
+    await Promise.all(['body', 'strong', 'head'].map(function(n) { return document.fonts.load('16px nunito-' + n); })).catch(function() {});
+    await load();
+    document.getElementById('wait').remove();
+    start();
+  }
+
   h.begin = function() {
     // Zwei offene Fenster würden sich gegenseitig alte Stände überschreiben.
     var lock = navigator.locks ? new Promise(function(done) {
-      navigator.locks.request('zwergentakt', {ifAvailable: true}, function(l) { done(!!l); return l ? new Promise(function() {}) : null; });
+      navigator.locks.request('zwergentakt', {ifAvailable: true}, function(l) { done(!!l); return l ? new Promise(function() {}) : null; }).catch(function() { done(true); });
     }) : Promise.resolve(true);
     lock.then(function(free) {
       if (!free) return message('Zwergentakt ist schon in einem anderen Fenster offen.', 'Zwergentakt is already open in another window.');
-      var r = indexedDB.open('zwergentakt', 1);
+      var r;
+      try { r = indexedDB.open('zwergentakt', 1); } catch (e) { return denied(); }
       r.onupgradeneeded = function() { ['prefs', 'files', 'handles'].forEach(function(n) { r.result.createObjectStore(n); }); };
       r.onerror = function() { message('Der Browser erlaubt hier kein Speichern, zum Beispiel im privaten Modus.', 'This browser does not allow saving here, for example in private mode.'); };
       r.onsuccess = async function() {
@@ -595,16 +614,7 @@ var host = (function() {
         kept = await all('prefs');
         files = await all('files');
         handles = await all('handles');
-        // Die eigene Datei gehört nicht zu denen, nach denen ask fragt.
-        mine = handles.get(SELF) || null;
-        handles.delete(SELF);
-        // Im Windows-Programm sind es eigene Dateien, siehe windows/windows.js.
-        if (window.revive) handles.forEach(function(x, k) { handles.set(k, revive(x)); });
-        if (navigator.permissions) await navigator.permissions.query({name: 'microphone'}).then(function(p) { h.microphone = p.state === 'granted'; }, function() {});
-        await Promise.all(['body', 'strong', 'head'].map(function(n) { return document.fonts.load('16px nunito-' + n); })).catch(function() {});
-        await load();
-        document.getElementById('wait').remove();
-        start();
+        launch();
       };
     });
     history.pushState(1, '');
