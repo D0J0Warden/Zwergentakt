@@ -1,6 +1,7 @@
 package app.zwergentakt;
 
 import java.nio.file.*;
+import java.nio.file.Files;
 import java.time.*;
 import java.util.*;
 import java.util.regex.*;
@@ -50,6 +51,15 @@ public class L {
                 m = Pattern.compile("ABOUT = \"([^\"]*)\"").matcher(text);
                 while (m.find()) used.add(m.group(1));
             }
+            // Hier steht vieles in Listen, die erst die Zeile oder das Fenster übersetzt.
+            if (Pattern.matches("(BuyPage|Budget|BudgetPage|Dates|DatesPage|Trip|TripPage|Take|Capture|Attach|Switches|FindPage|Film|Cal|Find|Place|PlacePage|LinkPage|Handover|ShieldPage)\\.java", p.getFileName().toString()) && !p.toString().contains("desktop")) {
+                m = Pattern.compile("(?<!T\\.t\\()\"((?=[A-ZÄÖÜ„])[^\"\\\\]*[a-zäöü][^\"\\\\]*)\"").matcher(text);
+                while (m.find()) if (!m.group(1).matches("PRODID.*|KEY.*")) used.add(m.group(1));
+            }
+            if (p.endsWith("StartPage.java")) {
+                m = Pattern.compile("String [A-Z]+ = \"([^\"]*)\"").matcher(text);
+                while (m.find()) used.add(m.group(1).replace("\\n", "\n"));
+            }
             if (p.endsWith("Fresh.java")) {
                 m = Pattern.compile("\\{\"[0-9.]+\", \"\\w?\", \"[^\"]+\", \"([^\"]*)\", \"([^\"]*)\"\\}").matcher(text);
                 int found = 0;
@@ -89,6 +99,9 @@ public class L {
         Collections.addAll(used, Track.TEXTS);
         Collections.addAll(used, Need.NAMES);
         Collections.addAll(used, Need.TEXTS);
+        for (Limits.Row r : Limits.ROWS) used.addAll(Arrays.asList(r.title, r.text));
+        used.addAll(Arrays.asList(Limits.GROUPS));
+        used.addAll(Arrays.asList("Idee", "Besorgt", "Verschenkt", "EEEE, d. MMMM yyyy"));
         for (String[] s : Album.IDEAS) used.add(s[0]);
         Collections.addAll(used, PassReader.OTHER);
         Collections.addAll(used, Learn.REASONS);
@@ -119,7 +132,7 @@ public class L {
                 check(p.length == 2, code + " Zeile " + line);
                 check(words.put(p[0].replace("\\n", "\n"), p[1].replace("\\n", "\n")) == null, code + " doppelt " + p[0]);
             }
-            for (String k : used) check(words.containsKey(k), code + " fehlt: " + k);
+            for (String k : used) check(words.containsKey(k), code + " fehlt: " + k.replace("\n", "\\n"));
             for (Map.Entry<String, String> e : words.entrySet())
                 for (String form : e.getValue().split("¦", -1)) check(marks(form).equals(marks(e.getKey())), code + " Platzhalter: " + e.getKey() + " = " + form);
             T.load(code, file);
@@ -131,7 +144,7 @@ public class L {
             check(!T.t("Impfung: Pneumokokken, 2. Dosis").contains("Dosis") || code.equals("x"), code + " Impfung");
             check(T.t("Anna").equals("Anna"), code + " fremder Text bleibt");
             for (String k : words.keySet()) if (!k.contains("{") && !k.contains("%")) check(T.t(T.t(k)).equals(T.t(k)), code + " doppelt übersetzt: " + k + " = " + T.t(k) + " = " + T.t(T.t(k)));
-            for (String k : words.keySet()) if (k.contains("%")) {
+            for (String k : words.keySet()) if (k.contains("%") && !k.contains("{")) {
                 List<Object> args = new ArrayList<>();
                 Matcher m = Pattern.compile("%[^ ]*?([dsf])").matcher(k);
                 while (m.find()) args.add(m.group(1).equals("d") ? (Object) 5 : m.group(1).equals("f") ? (Object) 1.5 : "x");

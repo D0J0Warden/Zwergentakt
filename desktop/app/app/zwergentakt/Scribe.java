@@ -21,7 +21,8 @@ final class Scribe {
     private String text = "";
     private Consumer<String> done;
     private JSObject ear;
-    private boolean over;
+    private boolean over, paused;
+    private int turns;
 
     private Scribe(Consumer<String> live) {
         this.live = live;
@@ -40,7 +41,7 @@ final class Scribe {
     }
 
     static int mode(Context c) {
-        return here() ? prefs(c).getInt("scribe", OFF) : OFF;
+        return here() && !Switches.off(c, Switches.MIC) ? prefs(c).getInt("scribe", OFF) : OFF;
     }
 
     static void mode(Context c, int mode) {
@@ -50,14 +51,29 @@ final class Scribe {
     static Scribe start(Activity a, Consumer<String> live) {
         if (mode(a) == OFF) return null;
         Scribe s = new Scribe(live);
-        s.ear = web.Js.scribe(Speech.tag(), t -> {
-            s.text = t;
-            if (!s.over) s.live.accept(s.text());
-        }, () -> {
-            s.over = true;
-            if (s.done != null) s.done.accept(s.text());
-        });
+        s.begin();
         return s;
+    }
+
+    private void begin() {
+        String before = text;
+        int turn = ++turns;
+        ear = web.Js.scribe(Speech.tag(), t -> {
+            text = Say.join(before, Say.parts(t, T.lang), T.lang);
+            if (!over) live.accept(text());
+        }, () -> {
+            // In der Pause hört nur dieser Abschnitt auf.
+            if (paused || turn != turns) return;
+            over = true;
+            if (done != null) done.accept(text());
+        });
+    }
+
+    void pause(boolean on) {
+        if (over || on == paused) return;
+        paused = on;
+        if (on) web.Js.deaf(ear);
+        else begin();
     }
 
     /** Nur auf dem Handy, siehe FED. */
@@ -72,7 +88,7 @@ final class Scribe {
     void hear(short[] s) {}
 
     void finish(Consumer<String> done) {
-        if (over) done.accept(text());
+        if (over || paused) done.accept(text());
         else {
             this.done = done;
             web.Js.deaf(ear);

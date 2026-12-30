@@ -12,7 +12,7 @@ import java.util.Map;
 
 /** Kleine Bilder zu Einträgen: ein Emoji in einem weichen, farbigen Kreis. Sie schmücken nur und werden nicht vorgelesen. */
 final class Look {
-    private static final int CORAL = 0x40FF9B7A, MINT = 0x403DB5A0, SKY = 0x405AA9FF, SUN = 0x40FFD166, LILAC = 0x40B79CFF;
+    static final int CORAL = 0x40FF9B7A, MINT = 0x403DB5A0, SKY = 0x405AA9FF, SUN = 0x40FFD166, LILAC = 0x40B79CFF;
     private static final Map<String, Object[]> ALL = new HashMap<>();
 
     private static void put(int color, String... pairs) {
@@ -25,14 +25,19 @@ final class Look {
         put(SKY, "Windel", "🧷", "Windel nass", "💧", "Windel voll", "💩", "Sicherung speichern", "💾", "Sicherung einlesen", "📂", "Automatische Sicherung", "🔄", "Daten und Sicherung", "💾",
                 "Fotos und Sprachnotizen speichern", "🖼️", "Als Tabelle exportieren (CSV)", "📊", "Kachel in den Schnelleinstellungen", "📱", "Smartwatch", "⌚", "Widget auf den Startbildschirm", "📱", "App-Symbol auf den Startbildschirm", "📱",
                 "Gemeinsames Profil", "🔗", "Passwort für Sicherungen", "🔑", "Wiederherstellungscode", "🛟", "Elternsperre", "🔒", "Arbeitsmodus", "💼", "Scannen", "🔍");
-        put(MINT, "Termine und Gesundheit", "📅", "Haushalt und Alltag", "🧺", "Termine und U-Untersuchungen", Edition.medical ? "🩺" : "📅", "Impfkalender", "💉", "Impfausweis", "📒", "Zahnkalender", "🦷", "Wachstumskurven", "📏", "Bericht für die Kinderarztpraxis", "📋", "Vorrat und Inventar", "🧺", "Einstellungen", "⚙️", "Menüs anpassen", "🎛️", "Medikament", "💊", "Größe", "📏", "Gewicht", "📏", "Kopfumfang", "📏", "Zahn", "🦷", "Meilenstein", "🎉",
+        put(MINT, "Termine und Gesundheit", "📅", "Haushalt und Alltag", "🧺", "Termine und U-Untersuchungen", Edition.medical ? "🩺" : "📅", "Impfkalender", "💉", "Impfausweis", "📒", "Zahnkalender", "🦷", "Wachstumskurven", "📏", "Bericht für die Kinderarztpraxis", "📋", "Vorrat und Inventar", "🧺", "Favoritenleiste", "⭐", "Einstellungen", "⚙️", "Menüs anpassen", "🎛️", "Medikament", "💊", "Größe", "📏", "Gewicht", "📏", "Kopfumfang", "📏", "Zahn", "🦷", "Meilenstein", "🎉",
                 "Über die App", "💛", "Bedienung und Sprache", "👆", "Was ihr seht", "👁️", "Quellen", "📚", "Tipps", "💡", "Für Oma und Opa", "👵", "Zeit für mich", "🛋️", "Tipp des Tages", "💡", "Mehr eintragen", "✏️", "Notiz", "🎙️", "Hinweise", "🔔", "Ablauf", "🕒");
         put(LILAC, "Musik und Geräusche", "🎵", "Musik", "🎵", "Musik für die Toniebox", "🎶", "Abendritual", "🛁", "Nachtdienst", "🦉", "Nachtmodus", "🦉", "Nachtmodus anpassen", "🎛️", "Nacht und Sticker", "🦉", "NFC-Sticker", "🏷️",
                 "Schläfchen", "🧸", "Nachtschlaf", "💤", "Nacht", "💤", "Kind und Schlaf", "👶", "Spielen und Rituale", "🎨", "Welche Bereiche braucht ihr?", "🧭", "Was möchtet ihr festhalten?", "✏️");
-        put(CORAL, "Die ersten Wochen", "🐣", "Hebamme", "🤲", "Infos zu Krankheit und Unfall", "📖", "Guide", "👋", "Neu in Zwergentakt", "📣", "Idee senden", "💡", "Wunschliste", "🎁", "Wieso kostet die App nichts?", "💛", "Fragen und Antworten", "💬", "Datenschutzerklärung", "🔐", "Nur eine Unterstützung", "🤍", "Notfallkarte", "🆘", "Kita", "🧸", "Aufgaben und Sterne", "⭐", "Schule und Taschengeld", "🎒");
+        put(CORAL, "Gibt es einen Haken?", "🤔", "Die ersten Wochen", "🐣", "Hebamme", "🤲", "Infos zu Krankheit und Unfall", "📖", "Guide", "👋", "Neu in Zwergentakt", "📣", "Idee senden", "💡", "Wunschliste", "🎁", "Geschenkliste", "🛍️", "Wieso kostet die App nichts?", "💛", "Fragen und Antworten", "💬", "Datenschutzerklärung", "🔐", "Nur eine Unterstützung", "🤍", "Notfallkarte", "🆘", "Kita", "🧸", "Aufgaben und Sterne", "⭐", "Schule und Taschengeld", "🎒");
         put(SKY, "Abpumpen", "🍼", "Töpfchen", "🚽", "Hausaufgaben und Arbeiten", "📝", "Medienzeit", "📺", "Klassenarbeiten und Prüfungen", "🎓", "Schulferien", "🏖️", "Elternabende und Fristen", "🗓️");
-        put(SUN, "Familienpinnwand", "📌", "Speiseplan", "🍝");
+        put(SUN, "Beta-Module", "🧪", "Familienpinnwand", "📌", "Speiseplan", "🍝");
         put(MINT, "Aufgabenverteilung", "🧹");
+        put(SKY, "Alle Termine", "🗓️", "Einträge durchsuchen", "🔎", "Papierkorb", "🗑️", "Reise-Packlisten", "🧳", "Budgetplaner", "💶", "Kaufratgeber", "🧐", "Energiesparen", "🔋", "Notschalter", "🧯", "Lesbare Kopie (JSON)", "🧾", "YouTube-Konto trennen", "🔌", "Lizenzen", "📄", Film.TITLE, "🎬");
+        put(CORAL, "Einladung annehmen", "💌", Place.FAMILY, "📲");
+        put(MINT, Place.NAME, "🏫", ShieldPage.NAME, "🛡️", LimitsPage.NAME, "🚦");
+        put(LILAC, "Morgens wach gegen", "🌞", "Gewünschte Schlafenszeit", "🛏️", "Leicht- und Tiefschlaf schätzen", "😴", "Kurze Fragen zum Schlaf", "❓", "Sprache", "🌍", "Schriftgröße", "🔠",
+                "App-Sperre", "🔐", "Aufnahmen mitschreiben", "📝", "Bei Stille aufhören", "🤫", "Mahlzeiten und Windeln eintragen", "🍼", "Wochenrückblick am Sonntag", "🗓️");
         put(LILAC, "Abstimmungen", "🗳️", "Einkaufslisten", "🛒", "Rollen", "👥");
         put(MINT, "Eigene Kacheln", "🧩", "To-do-Liste", "✅", "Stundenplan", "🎒", "Hobbys", "⚽", "Taschengeld", "💰");
         put(LILAC, "Wörter und Sprüche", "💬", "Bildkarten", "🖼️", "Sanduhr", "⏳");
@@ -40,6 +45,20 @@ final class Look {
     }
 
     private Look() {}
+
+    /** Ein Emoji im Kreis für Zeilen, die keinen eigenen Menüpunkt haben. Dasselbe Emoji bekommt immer dieselbe Farbe. */
+    static View sign(Context c, String emoji, int dp) {
+        int[] colors = {CORAL, MINT, SKY, SUN, LILAC};
+        return circle(c, emoji, colors[emoji.codePointAt(0) % colors.length], dp);
+    }
+
+    /** Überschrift einer Einstellung mit kleinem Bild davor. */
+    static LinearLayout heading(Context c, String emoji, String text) {
+        LinearLayout row = Ui.row(c);
+        lead(row, sign(c, emoji, 32));
+        row.addView(Ui.text(c, text, 16, Ui.TEXT), Ui.share(c, 0));
+        return row;
+    }
 
     /** Das Emoji mit Abstand vor einem Knopftext, leer ohne passendes Bild. */
     static String mark(String name) {
@@ -55,11 +74,14 @@ final class Look {
     /** null, wenn es kein passendes Bild gibt. Der deutsche Name ist der Schlüssel. */
     static View badge(Context c, String name, int dp) {
         Object[] o = ALL.get(name);
+        // Überall, wo die App zuhört, steht dasselbe farbige Mikrofon.
+        if (o != null && o[0].equals("🎙️")) return mic(c, dp);
         return o == null ? null : circle(c, (String) o[0], (Integer) o[1], dp);
     }
 
     /** Bild zu einem Eintrag im Tagebuch. */
     static View badge(Context c, Event e) {
+        if (Done.is(e)) return badge(c, Done.job(e) ? "Aufgabenverteilung" : "To-do-Liste", 36);
         if (Calm.is(e)) return badge(c, "Weinen", 36);
         if (Tile.is(e)) return circle(c, Tile.emoji(e), SUN, 36);
         switch (e.type) {
@@ -95,7 +117,22 @@ final class Look {
         return circle(c, Tile.emoji(tile), SUN, 36);
     }
 
-    private static View circle(Context c, String emoji, int color, int dp) {
+    private static View mic(Context c, int dp) {
+        ImageView v = new ImageView(c);
+        v.setImageResource(R.drawable.ic_mic);
+        v.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
+        int pad = Ui.dp(c, dp * 0.2f);
+        v.setPadding(pad, pad, pad, pad);
+        v.setImageTintList(android.content.res.ColorStateList.valueOf(Ui.ON_ACCENT));
+        v.setBackground(Ui.box(c, Ui.ACCENT, dp / 2f));
+        v.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(Ui.dp(c, dp), Ui.dp(c, dp));
+        p.setMarginEnd(Ui.dp(c, 12));
+        v.setLayoutParams(p);
+        return v;
+    }
+
+    static View circle(Context c, String emoji, int color, int dp) {
         if (!drawable(emoji)) return null;
         TextView v = new TextView(c);
         v.setText(emoji);

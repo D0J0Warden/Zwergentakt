@@ -49,6 +49,7 @@ public class Dialog implements DialogInterface {
     }
 
     public void setContentView(View v) {
+        veil.removeAllViews();
         veil.addView(v, new FrameLayout.LayoutParams(-1, -1));
     }
 

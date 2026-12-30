@@ -19,6 +19,19 @@ public class GradientDrawable extends Drawable {
         color = c;
     }
 
+    public enum Orientation {
+        LEFT_RIGHT
+    }
+
+    private int[] colors;
+
+    public void setOrientation(Orientation o) {}
+
+    /** Verlauf von links nach rechts. */
+    public void setColors(int[] c) {
+        colors = c;
+    }
+
     public void setCornerRadius(float r) {
         radius = r;
     }
@@ -38,7 +51,9 @@ public class GradientDrawable extends Drawable {
 
     @Override
     public void style(JSObject el) {
-        Js.css(el, "background", Css.color(color));
+        StringBuilder b = new StringBuilder();
+        if (colors != null) for (int c : colors) b.append(',').append(Css.color(c));
+        Js.css(el, "background", colors == null ? Css.color(color) : "linear-gradient(to right" + b + ")");
         Js.css(el, "border-radius", shape == OVAL ? "50%" : radii != null ? radii[0] + "px " + radii[2] + "px " + radii[4] + "px " + radii[6] + "px" : radius + "px");
         Js.css(el, "box-shadow", line == 0 ? "none" : "inset 0 0 0 " + line + "px " + Css.color(lineColor));
     }

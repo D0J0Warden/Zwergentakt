@@ -147,7 +147,7 @@ final class SickForm {
 
         ScrollView s = new ScrollView(a);
         s.addView(box);
-        AlertDialog.Builder b = new AlertDialog.Builder(a).setTitle(T.t("Krankheit")).setView(s).setNegativeButton(T.t("Abbrechen"), null).setPositiveButton(T.t("Speichern"), null);
+        AlertDialog.Builder b = new Popup(a).setTitle(T.t("Krankheit")).setView(s).setNegativeButton(T.t("Abbrechen"), null).setPositiveButton(T.t("Speichern"), null);
         if (old != null) b.setNeutralButton(T.t("Löschen"), (d, w) -> {
             a.store.events.remove(old);
             a.changed();

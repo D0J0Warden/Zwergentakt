@@ -1,6 +1,6 @@
 # Zwergentakt bei Google Play
 
-Stand: 27. Dezember 2026. Google ändert die Formulare gelegentlich, im Zweifel gilt der Text in der Play Console.
+Stand: 30. Dezember 2026, für Version 6.0. Google ändert die Formulare gelegentlich, im Zweifel gilt der Text in der Play Console.
 
 ## Zwei Fassungen
 
@@ -35,8 +35,35 @@ Was fehlt, steht in `Edition.java`. In der Play Console nur die `.aab` hochladen
 | Einstufung | Fragebogen „Dienstprogramme“: keine Gewalt, kein Kauf. Ab 4.0 bei Kontakt oder Austausch zwischen Nutzern „Ja“, weil es Pinnwand und Abstimmungen gibt. Zusatz: nur im selbst eingeladenen Kreis, mit Regeln, Melden und Löschen. |
 | Kategorie | Eltern (Parenting). Nicht „Medizin“. |
 | Gesundheits-Apps | „Schlafanalyse“, „Ernährungs- und Gewichtskontrolle“ (Mahlzeiten, Gewicht, Wachstumskurven) und „Stressmanagement, Entspannung“ (Zeit für mich). Unter „Medizin“ und „Forschung am Menschen“ nichts. Das gilt nur für die Fassung ab 3.13, bei 3.12 und älter wäre es falsch. |
-| Finanzen, Nachrichten, Behörden | Nein. Taschengeld ist nur eine Liste. Die App verlinkt öffentliche Quellen und steht in keiner Verbindung zu Behörden. Die Schulferien nennen auf ihrer Seite die Kultusministerkonferenz als Quelle mit Link. |
-| Datensicherheit | Der Entwickler erhebt und teilt nichts. Einträge bleiben auf dem Handy. Dateien und Mails gehen nur auf Wunsch des Nutzers hinaus. |
+| Finanzfunktionen | Pflicht für jede App, auch ohne solche Funktionen ([Quelle](https://support.google.com/googleplay/android-developer/answer/13849271)). Angabe: „Meine App bietet keine Finanzfunktionen“. Der Budgetplaner ab 6.0 rechnet nur mit eigenen Einträgen: keine Bank, keine Zahlung, kein Kredit, keine Beratung. Googles Liste nennt Haushaltsbücher nicht. Vorsichtiger Weg, falls Google nachfragt: „Sonstiges“ mit genau dieser Beschreibung. |
+| Nachrichten, Behörden | Nein. Taschengeld ist nur eine Liste. Die App verlinkt öffentliche Quellen und steht in keiner Verbindung zu Behörden. Die Schulferien nennen auf ihrer Seite die Kultusministerkonferenz als Quelle mit Link. |
+| Datensicherheit | Siehe eigener Abschnitt unten. Seit 6.0 nicht mehr einfach „erhebt nichts“ angeben. |
+| Händlerstatus | Für alle Konten Pflicht bis 1. Februar 2027, sonst drohen gesperrte Updates und die Entfernung aus dem Store ([Quelle](https://support.google.com/googleplay/android-developer/answer/17594752)). Ein Hobby ohne Einnahmen ist nach Googles Text eher „kein Händler“. Werden Teile der App kostenpflichtig, neu prüfen: Von privaten Händlern zeigt Google Anschrift und Telefonnummer. Entscheiden muss das der Inhaber des Kontos. |
+
+## Datensicherheit
+
+Google versteht unter „Erheben“ jede Übertragung vom Gerät, auch durch eingebaute Bausteine und durch einen Webview, dessen Inhalt die App bestimmt ([Quelle](https://support.google.com/googleplay/android-developer/answer/10787469)). Der Entwickler bekommt weiterhin nichts. Zwei freiwillige Funktionen übertragen trotzdem etwas an Google. Der vorsichtige Weg ist, sie anzugeben:
+
+| Datenart | Warum | Angaben |
+|---|---|---|
+| Audio: Sprach- oder Tonaufnahmen | Sprechen statt tippen und „Auch über das Internet“ beim Mitschreiben laufen über die Spracherkennung des Handys, meist die von Google | erhoben, freiwillig, Zweck „App-Funktionen“. Nicht als „geteilt“, denn es geschieht nur auf Tipp und nach einem eigenen Hinweis mit Zustimmung |
+| App-Aktivitäten, Geräte- oder andere IDs | Der eingebaute YouTube-Player überträgt sie an Google | erhoben, freiwillig, Zweck „App-Funktionen“ |
+
+Nicht anzugeben: Fotos und Text aus Bildern (bleiben auf dem Handy), Einträge, Sicherungen und gemeinsame Dateien (gehen nur auf Wunsch an einen Ort, den der Nutzer wählt), Einladungen über andere Apps. „Daten werden bei der Übertragung verschlüsselt“: Ja. „Löschen lassen“: Der Entwickler hat keine Daten, Konten gibt es nicht.
+
+## Neu in 6.0 und geprüft
+
+- **Neue Berechtigungen:** vier für die direkte Übertragung zwischen zwei Geräten im WLAN: `NEARBY_WIFI_DEVICES` (Geräte in der Nähe, fragt ab Android 13 erst bei der Übergabe, mit `neverForLocation`), `ACCESS_WIFI_STATE`, `CHANGE_WIFI_STATE` und `CHANGE_NETWORK_STATE` (alle drei ohne Nachfrage). Keine davon braucht eine Erklärung in der Play Console. Kamera und Mikrofon gab es schon. Kein Zugriff auf Kalender, Kontakte, Standort, alle Fotos oder alle Dateien.
+- **Text aus Fotos:** läuft auf dem Gerät. In der Fassung für Google Play gehört der Impfausweis nicht dazu.
+- **Einladung:** Die Nachricht nennt in der Fassung für Google Play den Store und die Projektseite, nie eine APK (`FamiliesPage.message`).
+- **Einführungsvideo:** Es lädt auf Tipp von GitHub. Das ist eine Datei zum Ansehen und kein Programmcode. Für Google Play gibt es einen Schnitt ohne medizinische Szenen.
+- **Notschalter:** Funktionen von außen anhalten kann nur die Fassung von GitHub. In der Fassung für Google Play schaltet allein der Nutzer.
+- **YouTube:** Links zu Nutzungsbedingungen und Datenschutz stehen unter dem Player, wie es die [Regeln für Entwickler](https://developers.google.com/youtube/terms/developer-policies) verlangen. Beim Verlassen der App pausiert der Player.
+- **Organisationen (Beta):** Angaben gehen nur auf Tipp des Nutzers und von sich aus nur als verschlüsselter QR-Code von Bildschirm zu Kamera, der Entwickler und Dritte können ihn nicht lesen. Nach Googles Text zur [Datensicherheit](https://support.google.com/googleplay/android-developer/answer/10787469) sind Ende-zu-Ende verschlüsselte und vom Nutzer ausgelöste Übertragungen nicht als „erhoben“ oder „geteilt“ anzugeben. In der Fassung für Google Play stehen keine Gesundheitsangaben zur Auswahl (`Edition.medical` in `LinkPage.facts`), empfangene werden dort nur als vorhanden gemeldet. Nutzer sind Eltern und Fachkräfte, die Zielgruppe bleibt ab 18 Jahren. Der Hinweis „Beta“ steht in Menü, Einrichtung und auf den Seiten.
+- **Post von zu Hause (Beta, ab Werk aus):** Schaltet die Organisation es ein und stimmt die Familie zu, gehen dieselben Ende-zu-Ende verschlüsselten Briefe über die Nextcloud, den Matrix-Server oder eine Tor-Verbindung zum Gerät der Organisation. Lesen können sie nur Absender und Empfänger, deshalb ändert sich an den Angaben zur Datensicherheit nichts. Die [Regel zu Proxys](https://support.google.com/googleplay/android-developer/answer/16559646) betrifft Apps, die anderen einen Proxy anbieten. Tor ist hier ohne das Modul zum Weiterleiten gebaut und dient nur der eigenen Verbindung. Einen Dienst im Vordergrund gibt es nicht: Der Briefkasten arbeitet nur, solange sein Fenster offen ist. Vor jeder Veröffentlichung die beiden Google-Seiten noch einmal lesen.
+- **Infoblatt:** „Zugriff und Übertragung“ steht in der App unter „Mehr“ und auf GitHub, der Store-Text nennt es.
+- **Lokales Netzwerk:** Die App zielt auf Android 16 (API 36), wie es Google Play seit 31. August 2026 verlangt. Erst mit API 37 braucht die direkte Übertragung im WLAN die [Berechtigung `ACCESS_LOCAL_NETWORK`](https://developer.android.com/privacy-and-security/local-network-permission) und eine [Erklärung in der Play Console](https://support.google.com/googleplay/android-developer/answer/18100766). Vor dem Wechsel auf API 37 prüfen.
+- **Fristen 2027, die nicht betreffen:** Kontakte, Standort, SMS, Abos und die Pflicht zur Verkleinerung ab 10 MB Programmcode (die App hat rund 2 MB). Ab 15. Februar 2027 gelten [Grenzen für den Speicherverbrauch](https://support.google.com/googleplay/android-developer/table/12921780), Warnungen dazu stehen in der Play Console.
 
 ## Begründung der Berechtigungen (englisch, zum Einfügen)
 
@@ -50,6 +77,7 @@ Was fehlt, steht in `Edition.java`. In der Play Console nur die `.aab` hochladen
 
 ## Offene Risiken
 
+- Die Wachstumskurven beruhen auf Tabellen der WHO. Deren Inhalte sind [ohne Rückfrage nur nicht kommerziell](https://www.who.int/about/policies/publishing/copyright) nutzbar. Bevor die App oder Teile davon Geld kosten, bei der WHO anfragen oder die Kurven herausnehmen.
 - Seit 3.14 nennt die Fassung für Google Play unten im Reiter Orga die Bereiche, die es nur auf GitHub gibt (`Edition.FULL`, `MorePage.full`). Der Link führt zur Projektseite und nicht zur APK, denn Apps aus dem Play Store [dürfen keine Programme von anderswo laden](https://support.google.com/googleplay/android-developer/answer/9888379). Stört sich Google daran, `MorePage.full` nicht mehr aufrufen.
 - Pinnwand und Abstimmungen sind [Inhalte von Nutzern](https://support.google.com/googleplay/android-developer/answer/9876937). Dafür gibt es Regeln vor dem ersten Beitrag, „Melden“, Löschen durch Eltern und das Entfernen von Handys.
 - Google entscheidet selbst, ob eine App als „Medical“ gilt. Die Fassung ohne medizinische Teile soll das vermeiden, eine Zusage gibt es dafür nicht.
@@ -59,6 +87,6 @@ Was fehlt, steht in `Edition.java`. In der Play Console nur die `.aab` hochladen
 
 ## Bilder
 
-`symbol-512.png` (weitere Größen in `symbol/`), `titelbild-1024x500.png` und die Bildschirmfotos in `bilder/`. Für Deutsch sind es 17, `de-1` bis `de-17`, alle mit erfundenen Einträgen.
+`symbol-512.png` (weitere Größen in `symbol/`), `titelbild-1024x500.png` und die Bildschirmfotos in `bilder/`. Für Deutsch sind es 19, `de-1` bis `de-19`, alle mit erfundenen Einträgen und aus der Fassung von GitHub.
 
-Google Play nimmt höchstens acht Bilder für Handys. Die acht im Ordner `google-play/` sind dafür fertig, im Format 9:16 und nummeriert in der vorgeschlagenen Reihenfolge.
+Google Play nimmt höchstens acht Bilder für Handys. Die acht im Ordner `google-play/` sind dafür fertig, im Format 9:16 und nummeriert in der vorgeschlagenen Reihenfolge. Sie zeigen die Fassung für Google Play ohne medizinische Teile. Dieselben Bildschirme einzeln liegen in `google-play/einzeln/`.

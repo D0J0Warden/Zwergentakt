@@ -25,11 +25,15 @@ import web.Js;
 /** Liest Bar- und QR-Codes mit der Kamera des Computers, aus einem Foto oder eingetippt. */
 public class ScanActivity extends Activity {
     static final String CODE = "code";
+    /** Mit diesem Zusatz sammelt die Seite mehrere Codes von Familie oder Organisation, siehe Frames. */
+    static final String PARTS = "parts";
     private static final int GALLERY = 1;
     private final Codes codes = new Codes();
     private JSObject camera;
     private TextView status;
     private boolean found;
+    /** null = ein einzelner Code genügt. */
+    private Frames frames;
 
     @JSFunctor
     interface Frame extends JSObject {
@@ -49,12 +53,13 @@ public class ScanActivity extends Activity {
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
+        if (getIntent().getBooleanExtra(PARTS, false)) frames = new Frames();
         LinearLayout root = Ui.column(this);
         root.setBackgroundColor(Ui.BG);
         FrameLayout frame = new FrameLayout(this);
         frame.setBackgroundColor(0xFF000000);
         root.addView(frame, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
-        status = Ui.text(this, T.t("Halte die Kamera auf den Bar- oder QR-Code."), 16, Ui.TEXT);
+        status = Ui.text(this, frames != null ? T.t("Halte die Kamera auf den QR-Code am anderen Gerät. Wechselt er dort, halte einfach weiter drauf.") : T.t("Halte die Kamera auf den Bar- oder QR-Code."), 16, Ui.TEXT);
         status.setGravity(Gravity.CENTER);
         int pad = Ui.dp(this, 16);
         LinearLayout bottom = Ui.column(this);
@@ -62,7 +67,7 @@ public class ScanActivity extends Activity {
         bottom.addView(status, Ui.full(this, 0));
         LinearLayout row = Ui.row(this);
         row.addView(Ui.button(this, T.t("Aus Foto"), false, v -> gallery()), Ui.share(this, 0));
-        row.addView(Ui.button(this, T.t("Eintippen"), false, v -> type()), Ui.share(this, 8));
+        if (frames == null) row.addView(Ui.button(this, T.t("Eintippen"), false, v -> type()), Ui.share(this, 8));
         bottom.addView(row, Ui.full(this, 12));
         bottom.addView(Ui.button(this, T.t("Abbrechen"), false, v -> finish()), Ui.full(this, 8));
         root.addView(bottom);
@@ -85,8 +90,27 @@ public class ScanActivity extends Activity {
         super.onDestroy();
     }
 
+    /** Sammelt einen Teil. null = es fehlt noch etwas. */
+    private String collect(String code) {
+        // Der direkte Weg im WLAN geht im Browser nicht, die anderen Codes folgen.
+        if (code.startsWith(Frames.START + Pact.NEAR)) return null;
+        if (!Frames.is(code)) {
+            status.setText(T.t("Das ist kein Code von Zwergentakt für Kita und Schule."));
+            return null;
+        }
+        if (!frames.add(code)) return null;
+        byte[] all = frames.bytes();
+        if (all != null) return Frames.pack(frames.type(), all);
+        status.setText(T.t("{0} von {1} Codes gelesen. Halte weiter drauf.", frames.have(), frames.total()));
+        return null;
+    }
+
     private void done(String code) {
         if (found || isFinishing()) return;
+        if (frames != null) {
+            code = collect(code);
+            if (code == null) return;
+        }
         found = true;
         setResult(RESULT_OK, new Intent().putExtra(CODE, code));
         finish();
@@ -126,7 +150,7 @@ public class ScanActivity extends Activity {
         int pad = Ui.dp(this, 20);
         box.setPadding(pad, pad / 2, pad, 0);
         box.addView(e);
-        new AlertDialog.Builder(this).setTitle(T.t("Code eintippen")).setView(box).setNegativeButton(T.t("Abbrechen"), null)
+        new Popup(this).setTitle(T.t("Code eintippen")).setView(box).setNegativeButton(T.t("Abbrechen"), null)
                 .setPositiveButton(T.t("Weiter"), (d, w) -> {
                     String t = e.getText().toString().trim();
                     if (!t.isEmpty() && t.length() <= 300) done(t);

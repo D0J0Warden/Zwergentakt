@@ -1,0 +1,97 @@
+package app.zwergentakt;
+
+import java.time.LocalDate;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.List;
+
+/** Der Kalender zum Mitnehmen: die Zeilen für die Tabelle und für das PDF (AgendaPdf). */
+final class Agenda {
+    static final int DATE = 0, SCHOOL = 1, CLOSED = 2, BIRTH = 3, FREE = 4;
+    private static final DateTimeFormatter DAY = DateTimeFormatter.ofPattern("dd.MM.yyyy"), TIME = DateTimeFormatter.ofPattern("HH:mm");
+
+    static final class Line {
+        final int type;
+        /** Der erste und der letzte Tag. */
+        final long from;
+        long to;
+        /** Bei ganzen Tagen leer. */
+        final String time;
+        final String title, kind, note;
+        String who;
+        private final Object item;
+
+        Line(int type, long from, long to, String time, String title, String kind, String who, String note, Object item) {
+            this.type = type;
+            this.from = from;
+            this.to = to;
+            this.time = time;
+            this.title = title;
+            this.kind = kind;
+            this.who = who;
+            this.note = note;
+            this.item = item;
+        }
+
+        boolean on(long day) {
+            return day >= from && day <= to;
+        }
+    }
+
+    private Agenda() {}
+
+    /**
+     * @param rows nach Tag geordnet, siehe DatesPage.span
+     * @param free Ferien und freie Tage je Kind, siehe DatesPage.free
+     * @param notes ob Orte und Notizen mitgehen. Sie können etwas verraten, etwa ein Geschenk
+     */
+    static List<Line> lines(List<Dates.Row> rows, List<Object[]> free, long from, long to, boolean notes, ZoneId z) {
+        List<Line> l = new ArrayList<>();
+        for (Object[] f : free) {
+            Holidays.Span s = (Holidays.Span) f[0];
+            String title = T.t(s.title), who = (String) f[1];
+            Line same = null;
+            for (Line x : l) if (x.title.equals(title) && x.from == Math.max(from, s.from) && x.to == Math.min(to, s.to)) same = x;
+            if (same != null) same.who += ", " + who;
+            else l.add(new Line(FREE, Math.max(from, s.from), Math.min(to, s.to), "", title, T.t("Schulferien"), who, "", null));
+        }
+        for (Dates.Row r : rows) {
+            long day = r.epoch(z);
+            if (r.kind.equals(Birthdays.NAME)) {
+                Thing t = (Thing) r.item;
+                String turns = t == null ? r.below : Birthdays.turns(t.at, Birthdays.year(t), day);
+                String note = !notes ? turns : r.below.replace("\n", ", ");
+                l.add(new Line(BIRTH, day, day, "", r.title, T.t(Birthdays.NAME), "", note, null));
+                continue;
+            }
+            // Was das Handy verlässt, verrät von einem privaten Termin nur die Zeit.
+            if (r.item != null && r.item.secret) {
+                l.add(new Line(DATE, day, day, java.time.Instant.ofEpochMilli(r.at).atZone(z).format(TIME), T.t(Dates.PRIVATE), T.t("Termin"), "", "", r.item));
+                continue;
+            }
+            int type = r.kind.equals("Schließtage") ? CLOSED : r.kind.isEmpty() ? DATE : SCHOOL;
+            // Mehrere Schließtage hintereinander sind ein Eintrag.
+            Line last = null;
+            if (type == CLOSED) for (Line x : l) if (x.item == r.item && x.to == day - 1) last = x;
+            if (last != null) {
+                last.to = day;
+                continue;
+            }
+            String who = r.who.isEmpty() ? T.t("Alle") : String.join(", ", r.who);
+            l.add(new Line(type, day, day, r.day ? "" : java.time.Instant.ofEpochMilli(r.at).atZone(z).format(TIME), r.title + (r.off ? " (" + T.t("Abgesagt") + ")" : ""), T.t(r.kind.isEmpty() ? "Termin" : r.kind), who, notes ? r.below.replace("\n", ", ") : "", r.item));
+        }
+        l.sort((x, y) -> x.from != y.from ? Long.compare(x.from, y.from) : x.time.compareTo(y.time));
+        return l;
+    }
+
+    static String csv(List<Line> l) {
+        StringBuilder b = new StringBuilder("\uFEFF" + T.t("Von;Bis;Uhrzeit;Titel;Art;Für;Notiz") + "\r\n");
+        for (Line x : l) {
+            b.append(LocalDate.ofEpochDay(x.from).format(DAY)).append(';').append(LocalDate.ofEpochDay(x.to).format(DAY)).append(';').append(x.time);
+            for (String s : new String[] {x.title, x.kind, x.who, x.note}) b.append(';').append(Csv.quote(s));
+            b.append("\r\n");
+        }
+        return b.toString();
+    }
+}

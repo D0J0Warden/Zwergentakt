@@ -20,7 +20,7 @@ files.set('index.html', `<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0D1932">
-<meta name="description" content="Zwergentakt, die App von Klein bis Groß: Schlaf, Alltag und Familie im Blick. Kostenlos und ohne Konto.">
+<meta name="description" content="Zwergentakt - die Familienapp. Die App von Klein bis Groß: Schlaf, Alltag und Familie im Blick. Kostenlos und ohne Konto.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Zwergentakt">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">

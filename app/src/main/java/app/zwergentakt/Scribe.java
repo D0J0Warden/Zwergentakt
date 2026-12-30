@@ -43,8 +43,7 @@ final class Scribe {
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final LinkedBlockingQueue<short[]> sound = new LinkedBlockingQueue<>();
     /** Fertige Abschnitte und der, an dem die Erkennung noch arbeitet. */
-    private final StringBuilder sure = new StringBuilder();
-    private String open = "", problem = "";
+    private String sure = "", open = "", problem = "";
     private boolean gone;
     private SpeechRecognizer ear;
     private ParcelFileDescriptor source;
@@ -78,7 +77,7 @@ final class Scribe {
 
     static int mode(Context c) {
         int m = prefs(c).getInt("scribe", OFF);
-        return m != OFF && modes(c).contains(m) ? m : OFF;
+        return m != OFF && !Switches.off(c, Switches.MIC) && modes(c).contains(m) ? m : OFF;
     }
 
     static void mode(Context c, int mode) {
@@ -160,6 +159,9 @@ final class Scribe {
         if (!over) sound.add(s);
     }
 
+    /** Hier pausiert schon der Ton, siehe Tape. */
+    void pause(boolean on) {}
+
     /** Die Aufnahme ist zu Ende. done bekommt den Text, leer = nichts verstanden. */
     void finish(Consumer<String> done) {
         this.done = done;
@@ -187,7 +189,7 @@ final class Scribe {
     }
 
     String text() {
-        return Team.upper((sure + " " + open).trim());
+        return Team.upper(Say.join(sure, open, T.lang));
     }
 
     private void close() {
@@ -236,7 +238,7 @@ final class Scribe {
             if (over) return;
             String s = first(b);
             // Manche Erkennungen liefern den Abschnitt am Ende leer nach.
-            sure.append(sure.length() == 0 ? "" : " ").append(s.isEmpty() ? open : s);
+            sure = Say.join(sure, s.isEmpty() ? open : s, T.lang);
             open = "";
             alive();
             live.accept(text());

@@ -56,6 +56,7 @@ final class Event extends Item {
 
     /** Eine Flasche ohne Menge steht für jedes Trinken. */
     String name() {
+        if (Done.is(this)) return Done.name(this);
         if (Tile.is(this)) return Tile.name(this);
         return T.t(Calm.is(this) ? Calm.NAME : type == BOTTLE && value == 0 ? "Trinken" : NAMES[type]);
     }
@@ -67,6 +68,7 @@ final class Event extends Item {
 
     /** Kurzfassung für Listen, ohne den Namen der Art. */
     String detail() {
+        if (Done.is(this)) return Done.detail(this);
         if (Tile.is(this)) return Tile.words(this);
         if (type == TOOTH) return Teeth.name(text);
         if (type == FOOD && !text.isEmpty() && value >= 1 && value < TOLERATED.length) return text + ", " + T.t(TOLERATED[(int) value]);

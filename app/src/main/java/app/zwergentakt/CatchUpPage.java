@@ -76,6 +76,7 @@ final class CatchUpPage {
         head.addView(name, Ui.share(a, 8));
         head.addView(next);
         page.addView(head, Ui.full(a, 16));
+        a.flip = Slide.flip(() -> go(day.minusDays(1)), day.isBefore(today) ? () -> go(day.plusDays(1)) : null);
 
         for (SleepMath.Sleep s : list) page.addView(a.sleepRow(s), Ui.full(a, 6));
         if (list.isEmpty()) page.addView(Ui.text(a, T.t("Für diesen Tag ist noch nichts eingetragen."), 15, Ui.DIM), Ui.full(a, 14));
@@ -92,6 +93,8 @@ final class CatchUpPage {
         page.addView(row);
         page.addView(Ui.button(a, T.t("Hinzufügen"), true, v -> add()), Ui.full(a, 8));
         page.addView(Ui.text(a, T.t("Die Nacht gehört zu dem Abend, an dem sie begann. Endet der Schlaf am nächsten Morgen, erkennt die App das selbst."), 14, Ui.DIM), Ui.full(a, 10));
+
+        page.addView(Ui.text(a, T.t("Schlaf unter 5 Minuten zählt nicht und wird nicht gespeichert."), 14, Ui.DIM), Ui.full(a, 8));
 
         page.addView(Ui.title(a, T.t("Tage übertragen")));
         page.addView(Ui.button(a, T.t("Vom Tag davor übernehmen"), false, v -> {
@@ -149,7 +152,7 @@ final class CatchUpPage {
 
     private void spread() {
         int[] spans = {3, 7, 14};
-        new AlertDialog.Builder(a).setTitle(T.t("Leere Tage füllen"))
+        new Popup(a).setTitle(T.t("Leere Tage füllen"))
                 .setItems(new String[] {T.t("Letzte 3 Tage"), T.t("Letzte 7 Tage"), T.t("Letzte 14 Tage")}, (d, i) -> {
                     LocalDate today = today();
                     int filled = 0;

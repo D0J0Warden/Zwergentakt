@@ -1,6 +1,7 @@
 package app.zwergentakt;
 
 import java.time.format.DateTimeFormatter;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
@@ -46,8 +47,25 @@ final class T {
         return lang.equals("ar");
     }
 
+    private static final String[] MONTHS = {
+            "styczeń luty marzec kwiecień maj czerwiec lipiec sierpień wrzesień październik listopad grudzień",
+            "leden únor březen duben květen červen červenec srpen září říjen listopad prosinec",
+            "январь февраль март апрель май июнь июль август сентябрь октябрь ноябрь декабрь",
+            "січень лютий березень квітень травень червень липень серпень вересень жовтень листопад грудень"};
+
     static DateTimeFormatter date(String pattern) {
-        return DateTimeFormatter.ofPattern(t(pattern), locale());
+        String p = t(pattern);
+        int at = p.indexOf("LLLL"), n = at < 0 ? -1 : Arrays.asList("pl", "cs", "ru", "uk").indexOf(lang);
+        if (n < 0) return DateTimeFormatter.ofPattern(p, locale());
+        // Der Monat ohne Tag steht hier im Nominativ, das kann nicht jeder Browser.
+        Map<Long, String> names = new HashMap<>();
+        String[] m = MONTHS[n].split(" ");
+        for (int i = 0; i < 12; i++) names.put(i + 1L, m[i]);
+        java.time.format.DateTimeFormatterBuilder b = new java.time.format.DateTimeFormatterBuilder();
+        if (at > 0) b.appendPattern(p.substring(0, at));
+        b.appendText(java.time.temporal.ChronoField.MONTH_OF_YEAR, names);
+        if (at + 4 < p.length()) b.appendPattern(p.substring(at + 4));
+        return b.toFormatter(locale());
     }
 
     static String t(String s) {

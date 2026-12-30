@@ -100,7 +100,7 @@ final class Report {
 
         List<Stats.Day> days = Stats.days(s.seenSleeps(), s.settings, now, z, today, count);
         Stats.Average a = Stats.average(days, z);
-        if (!s.seenSleeps().isEmpty()) line(T.t("Gesamtschlaf der letzten 24 Stunden: {0}", Ui.span(SleepMath.lastDay(s.seenSleeps(), now))));
+        if (!s.seenSleeps().isEmpty()) line(T.t("Gesamtschlaf der letzten 24 Stunden: {0}", Ui.slept(SleepMath.lastDay(s.seenSleeps(), now))));
         title(T.t("Im Durchschnitt"));
         if (a == null) line(T.t("Kein Tag mit vollständig eingetragener Nacht."));
         else {

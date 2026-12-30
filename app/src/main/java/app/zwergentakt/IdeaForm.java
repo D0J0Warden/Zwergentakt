@@ -55,7 +55,7 @@ final class IdeaForm {
     }
 
     private static void show(MainActivity a) {
-        new AlertDialog.Builder(a).setTitle(T.t("Idee senden"))
+        new Popup(a).setTitle(T.t("Idee senden"))
                 .setMessage(T.t("Was fehlt dir in der App, was könnte einfacher sein? Dein Mailprogramm öffnet sich, du schreibst deine Idee und schickst sie selbst ab. Der Empfänger sieht dabei deine Mailadresse. Danach geht es in 14 Tagen wieder."))
                 .setNegativeButton(T.t("Abbrechen"), null).setPositiveButton(T.t("Mail öffnen"), (d, w) -> {
                     try {

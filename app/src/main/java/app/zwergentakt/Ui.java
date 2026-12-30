@@ -92,6 +92,11 @@ final class Ui {
         return m < 60 ? T.t("{0} Min", m) : String.format(T.locale(), T.t("%d:%02d Std"), m / 60, m % 60);
     }
 
+    /** Geschlafene Zeit. Ohne Eintrag steht dort nicht 0, denn das hieße, das Kind hätte gar nicht geschlafen. */
+    static String slept(long ms) {
+        return ms < SleepMath.MIN ? T.t("Keine Daten") : span(ms);
+    }
+
     static String countdown(long ms) {
         long s = Math.max(0, (ms + 999) / 1000);
         return s >= 3600 ? String.format(T.locale(), "%d:%02d:%02d", s / 3600, s / 60 % 60, s % 60)
@@ -103,6 +108,22 @@ final class Ui {
         d.setColor(color);
         d.setCornerRadius(dp(c, radius));
         return new RippleDrawable(ColorStateList.valueOf(0x33FFFFFF), d, d);
+    }
+
+    /** Fläche mit Farbverlauf von links nach rechts, gleichmäßig verteilt. */
+    static RippleDrawable box(Context c, int[] colors, float radius) {
+        GradientDrawable d = new GradientDrawable();
+        d.setOrientation(GradientDrawable.Orientation.LEFT_RIGHT);
+        d.setColors(colors);
+        d.setCornerRadius(dp(c, radius));
+        return new RippleDrawable(ColorStateList.valueOf(0x33FFFFFF), d, d);
+    }
+
+    /** part = 0 nur a, 1 nur b. */
+    static int mix(int a, int b, float part) {
+        int out = 0xFF;
+        for (int s = 16; s >= 0; s -= 8) out = out << 8 | Math.round((a >> s & 255) + ((b >> s & 255) - (a >> s & 255)) * part);
+        return out;
     }
 
     /** Schriftgröße dieses Handys: 0 normal, 1 groß, 2 sehr groß. */
@@ -135,7 +156,10 @@ final class Ui {
     }
 
     static TextView text(Context c, String s, float size, int color) {
-        TextView v = new TextView(c);
+        return text(new TextView(c), c, s, size, color);
+    }
+
+    private static TextView text(TextView v, Context c, String s, float size, int color) {
         v.setText(T.t(s));
         v.setTextSize(size);
         v.setTextColor(color);
@@ -159,7 +183,7 @@ final class Ui {
     }
 
     static TextView button(Context c, String s, boolean primary, View.OnClickListener l) {
-        TextView v = text(c, s, primary ? 18 : 15, primary ? ON_ACCENT : TEXT);
+        TextView v = text(primary ? new TextView(c) : new Wide(c), c, s, primary ? 18 : 15, primary ? ON_ACCENT : TEXT);
         v.setTypeface(STRONG);
         v.setGravity(Gravity.CENTER);
         v.setMinHeight(dp(c, primary ? 64 : 48));
@@ -167,6 +191,61 @@ final class Ui {
         v.setBackground(box(c, primary ? ACCENT : RAISED, primary ? 28 : ROUND));
         v.setOnClickListener(l);
         return v;
+    }
+
+    /** So viele kleine Knöpfe stehen höchstens nebeneinander. */
+    private static final int TOOLS = 3;
+
+    /** Ein Knopf über die ganze Breite, kein farbiger. Nur an der Klasse zu erkennen. */
+    private static final class Wide extends TextView {
+        Wide(Context c) {
+            super(c);
+        }
+    }
+
+    private static boolean tool(View v) {
+        return v instanceof Wide && v.getVisibility() == View.VISIBLE;
+    }
+
+    /** Macht aus den großen Knöpfen, die ganz unten auf der Seite stehen, kleine nebeneinander. last kommt schmal ans Ende, null = ohne. */
+    static void tools(Context c, LinearLayout page, TextView last) {
+        int end = page.getChildCount(), from = end;
+        // Unter den Knöpfen steht manchmal noch eine Erklärung.
+        while (from > 0 && page.getChildAt(from - 1) instanceof TextView && !tool(page.getChildAt(from - 1))) from--;
+        boolean note = from < end;
+        end = from;
+        while (from > 0 && tool(page.getChildAt(from - 1))) from--;
+        java.util.List<TextView> all = new java.util.ArrayList<>();
+        // Ein einzelner mitten auf der Seite bleibt, wie er ist, und „Zurück“ ganz oben auch.
+        if (from > 0 && (!note || end - from > 1)) for (int i = from; i < end; i++) {
+            all.add((TextView) page.getChildAt(from));
+            page.removeViewAt(from);
+        }
+        if (note && last != null) {
+            line(c, page, from, all, null);
+            line(c, page, page.getChildCount(), java.util.Collections.singletonList(last), last);
+            return;
+        }
+        if (last != null) all.add(last);
+        line(c, page, from, all, last);
+    }
+
+    private static void line(Context c, LinearLayout page, int at, java.util.List<TextView> all, TextView last) {
+        LinearLayout row = null;
+        for (int k = 0; k < all.size(); k++) {
+            TextView v = all.get(k);
+            if (k % TOOLS == 0) {
+                row = row(c);
+                row.setGravity(Gravity.CENTER);
+                page.addView(row, at++, full(c, k == 0 ? 20 : 6));
+            }
+            v.setTextSize(13);
+            v.setMinHeight(dp(c, 44));
+            v.setPadding(dp(c, 8), dp(c, 6), dp(c, 8), dp(c, 6));
+            LinearLayout.LayoutParams p = v == last ? new LinearLayout.LayoutParams(dp(c, 56), LinearLayout.LayoutParams.WRAP_CONTENT) : share(c, 0);
+            if (k % TOOLS > 0) p.setMarginStart(dp(c, 6));
+            row.addView(v, p);
+        }
     }
 
     /** Eine Zeile mit Stern zum Merken. */
@@ -177,7 +256,7 @@ final class Ui {
         row.setPaddingRelative(dp(c, badge == null ? 16 : 12), 0, 0, 0);
         Look.lead(row, badge);
         box.setPadding(0, dp(c, 13), 0, dp(c, 13));
-        TextView title = text(c, name, 16, TEXT);
+        TextView title = text(c, Beta.name(name), 16, TEXT);
         title.setTypeface(STRONG);
         box.addView(title);
         if (!text.isEmpty()) box.addView(text(c, text, 14, DIM));
@@ -240,12 +319,16 @@ final class Ui {
                 for (int j = 0; j < all.length; j++) select(all[j], j == k);
                 done.set(k);
             });
-            all[i].setPadding(0, 0, 0, 0);
+            int side = dp(c, names.length == 4 ? 2 : 4);
+            all[i].setPadding(side, dp(c, 4), side, dp(c, 4));
             // Vier lange Wörter nebeneinander passen sonst nicht, etwa „Wöchentlich“.
-            all[i].setTextSize(names.length > 4 ? 13 : names.length == 4 && names[i].length() > 9 ? 12.5f : 14);
-            all[i].setMaxLines(1);
+            all[i].setTextSize(names.length > 4 ? 13 : names.length == 4 && names[i].length() > 9 ? 12 : 14);
+            // Was in eine Zeile nicht passt, bekommt eine zweite, und alle Felder werden gleich hoch.
+            all[i].setMaxLines(2);
             select(all[i], i == current);
-            row.addView(all[i], share(c, i == 0 ? 0 : 6));
+            LinearLayout.LayoutParams p = share(c, i == 0 ? 0 : 6);
+            p.height = ViewGroup.LayoutParams.MATCH_PARENT;
+            row.addView(all[i], p);
         }
         return row;
     }
@@ -330,7 +413,7 @@ final class Ui {
         box.addView(text(c, T.t("Std"), 16, DIM));
         box.addView(m);
         box.addView(text(c, T.t("Min"), 16, DIM));
-        new AlertDialog.Builder(c).setTitle(T.t("Ausschalten nach")).setView(box)
+        new Popup(c).setTitle(T.t("Ausschalten nach")).setView(box)
                 .setNegativeButton(T.t("Abbrechen"), null)
                 .setPositiveButton(T.t("Übernehmen"), (d, w) -> {
                     h.clearFocus();

@@ -13,6 +13,11 @@ final class Updates {
 
     static void plan(Context c) {}
 
+    /** Grund, wenn eine Funktion von außen angehalten ist, siehe Switches. Hier nie. */
+    static String paused(Context c, String key) {
+        return "";
+    }
+
     static void urgent(MainActivity a) {}
 
     static void card(MainActivity a) {}

@@ -8,8 +8,10 @@ This licence applies to Zwergentakt from version 4.1. It consists of the unmodif
 ## Kurz gesagt
 
 - Der Quellcode ist für alle einsehbar.
-- Du darfst die App kostenlos nutzen und unverändert weitergeben.
-- Du darfst sie nicht verändern, keine eigene App daraus machen und sie nicht verkaufen.
+- Du darfst die App in der veröffentlichten Fassung kostenlos nutzen und unverändert weitergeben. Private und geschäftliche Nutzung sind dabei gleichgestellt.
+- Den Quellcode darfst du nur für dich privat verändern. Veränderte Fassungen darfst du weder veröffentlichen noch weitergeben.
+- Du darfst weder die App noch veränderte Fassungen verkaufen oder auf andere Weise kommerziell anbieten.
+- Funktionen können sich in späteren Versionen ändern oder etwas kosten. Was du bis dahin damit gemacht hast, bleibt dir erhalten.
 
 Diese Zusammenfassung dient nur der Übersicht. Es gelten die Texte darunter.
 
@@ -17,25 +19,39 @@ Diese Zusammenfassung dient nur der Übersicht. Es gelten die Texte darunter.
 
 Zusätzlich zur PolyForm Strict License 1.0.0 erlaubt der Rechteinhaber jeder Person kostenlos:
 
-1. die veröffentlichte, unveränderte App für jeden Zweck zu nutzen, auch beruflich, zum Beispiel in der Kita, als Tagespflegeperson oder als Hebamme,
+1. die veröffentlichte, unveränderte App für jeden Zweck zu nutzen. Private, berufliche und geschäftliche Nutzung sind gleichgestellt, zum Beispiel in der Familie, in der Kita, in einem Unternehmen, als Tagespflegeperson oder als Hebamme,
 2. den Quellcode zu lesen und ihn unverändert zu übersetzen, um ihn zu prüfen,
-3. die App und den Quellcode vollständig, unverändert und kostenlos weiterzugeben, wenn diese Lizenz und die Hinweise in NOTICE.md dabei sind.
+3. die App und den Quellcode vollständig, unverändert und kostenlos weiterzugeben, wenn diese Lizenz und die Hinweise in NOTICE.md dabei sind,
+4. den Quellcode für den eigenen privaten Gebrauch zu verändern und die veränderte Fassung selbst privat zu nutzen. Diese Erlaubnis gilt ab Version 6.0.
 
-Nicht erlaubt ist es, die App zu verkaufen, sie unter eigenem Namen anzubieten oder sie über ein eigenes Konto in einen App-Store zu stellen. Name, Symbol und Bilder von Zwergentakt dürfen nur zusammen mit der unveränderten App verwendet werden.
+Nicht erlaubt ist es, veränderte Fassungen des Quellcodes oder der App zu veröffentlichen, weiterzugeben oder geschäftlich zu nutzen. Nicht erlaubt ist es außerdem, die App oder eine veränderte Fassung zu verkaufen, zu vermieten oder auf andere Weise kommerziell anzubieten, sie unter eigenem Namen anzubieten oder sie über ein eigenes Konto in einen App-Store zu stellen. Wer die unveränderte App bei der eigenen Arbeit nutzt, bietet sie damit nicht kommerziell an. Name, Symbol und Bilder von Zwergentakt dürfen nur zusammen mit der unveränderten App verwendet werden.
 
-Eine kostenlos veröffentlichte Version bleibt für alle kostenlos, die sie haben. Der Rechteinhaber darf spätere Versionen, Zusatzfunktionen oder Unterstützung gegen Bezahlung und unter anderen Bedingungen anbieten. Solche kostenpflichtigen Teile sind dann ausdrücklich gekennzeichnet und von den zusätzlichen Erlaubnissen ausgenommen.
+### Spätere Versionen und kostenpflichtige Funktionen
+
+Es gibt keine Zusage, dass Funktionen dauerhaft kostenlos bleiben. Der Rechteinhaber darf in späteren Versionen neue und auch bestehende Funktionen ändern, entfernen oder nur noch gegen Bezahlung und unter anderen Bedingungen anbieten. Kostenpflichtige Teile sind dann ausdrücklich gekennzeichnet und von den zusätzlichen Erlaubnissen ausgenommen.
+
+Zugesagt ist: Alles, was du bis dahin mit einer solchen Funktion eingetragen oder erstellt hast, bleibt dir erhalten.
+
+Für jede veröffentlichte Version gilt die Fassung dieser Lizenz, mit der sie erschienen ist. Dieser Abschnitt gilt ab Version 5.8.
 
 ## Additional permissions
 
 In addition to the PolyForm Strict License 1.0.0, the licensor allows everyone, free of charge:
 
-1. to use the published, unmodified app for any purpose, including professionally, for example in daycare or as a midwife,
+1. to use the published, unmodified app for any purpose. Private, professional and business use are treated equally, for example in a family, in daycare, in a company or as a midwife,
 2. to read the source code and to compile it unmodified in order to review it,
-3. to pass on the app and the source code completely, unmodified and free of charge, provided this licence and the notices in NOTICE.md are included.
+3. to pass on the app and the source code completely, unmodified and free of charge, provided this licence and the notices in NOTICE.md are included,
+4. to modify the source code for their own private use and to use the modified version privately themselves. This permission applies from version 6.0.
 
-You may not sell the app, offer it under your own name or publish it in an app store through your own account. The name, icon and images of Zwergentakt may only be used together with the unmodified app.
+You may not publish, pass on or use for business any modified version of the source code or the app. You also may not sell, rent out or otherwise commercially offer the app or a modified version, offer it under your own name or publish it in an app store through your own account. Using the unmodified app in your own work does not count as offering it commercially. The name, icon and images of Zwergentakt may only be used together with the unmodified app.
 
-A version published free of charge remains free for everyone who has it. The licensor may offer later versions, extra features or support for a fee and under different terms. Such paid parts will be clearly marked and are excluded from the additional permissions.
+### Later versions and paid features
+
+There is no promise that features will stay free of charge permanently. In later versions the licensor may change or remove new and existing features, or offer them only for a fee and under different terms. Paid parts will then be clearly marked and are excluded from the additional permissions.
+
+What is promised: everything you have entered or created with such a feature up to then remains yours and is kept.
+
+Each published version is covered by the wording of this licence it was released with. This section applies from version 5.8.
 
 If the German and the English text of these additional permissions differ, the German text applies.
 

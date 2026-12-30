@@ -32,13 +32,14 @@ import java.util.Set;
  */
 final class ParentLock {
     static final String SETTINGS = "settings", DATA = "data", FAMILY = "family", DIARY = "diary", REWARDS = "rewards", WISHES = "wishes",
-            TEAM = "team", SCHOOL = "school", HEALTH = "health", STOCK = "stock", FREE = "free";
-    private static final String[] AREAS = {SETTINGS, DATA, FAMILY, DIARY, REWARDS, WISHES, TEAM, SCHOOL, HEALTH, STOCK, FREE};
+            TEAM = "team", SCHOOL = "school", HEALTH = "health", STOCK = "stock", FREE = "free", BUDGET = "budget", GIFTS = "gifts";
+    private static final String[] AREAS = {SETTINGS, DATA, FAMILY, DIARY, REWARDS, WISHES, TEAM, SCHOOL, HEALTH, STOCK, FREE, BUDGET, GIFTS};
     private static final String[] NAMES = {"Einstellungen und Angaben zum Kind", "Daten und Sicherung", "Familie, Betreuung und Kinder", "Tagebuch", "Sterne, Taschengeld und Medienzeit", "Wunschliste",
-            "Pinnwand, Abstimmungen, Aufgaben und Einkauf", "Kita, Schule und Elternabende", "Termine, Vorsorge und Entwicklung", "Vorrat, Übergabe und Nachtdienst", "Album, Hobbys, Wörter und To-do-Liste"};
+            "Pinnwand, Abstimmungen, Aufgaben und Einkauf", "Kita, Schule und Elternabende", "Termine, Vorsorge und Entwicklung", "Vorrat, Übergabe und Nachtdienst", "Album, Hobbys, Wörter und To-do-Liste", "Budgetplaner", GiftPage.NAME};
     /** So lange bleibt nach dem Entsperren alles offen. */
     private static final long GRACE = 60_000;
-    private static final int ROUNDS = 10_000, SHORTEST = 4, LONGEST = 8, TRIES = 5;
+    private static final int ROUNDS = 10_000, SHORTEST = 4, TRIES = 5;
+    static final int LONGEST = 8;
     private static final long WAIT = 30_000;
 
     /** Zuletzt entsperrt oder gesperrte Seite zuletzt gesehen, seit dem Einschalten des Handys. */
@@ -61,7 +62,7 @@ final class ParentLock {
     }
 
     private static Set<String> areas(Context c) {
-        return prefs(c).getStringSet("areas", new HashSet<>(Arrays.asList(SETTINGS, DATA, FAMILY)));
+        return prefs(c).getStringSet("areas", new HashSet<>(Arrays.asList(SETTINGS, DATA, FAMILY, BUDGET, GIFTS)));
     }
 
     /** Der Bereich einer Seite, null = nie gesperrt. */
@@ -81,15 +82,23 @@ final class ParentLock {
             case MainActivity.FAMILIES:
             case MainActivity.ROLES:
             case MainActivity.CARE:
+            case MainActivity.ORG:
                 return FAMILY;
+            case MainActivity.BUDGET:
+                return BUDGET;
+            case MainActivity.GIFTS:
+                return GIFTS;
             case MainActivity.WISHES:
                 return WISHES;
             case MainActivity.BOARD:
             case MainActivity.JOBS:
             case MainActivity.POLLS:
             case MainActivity.SHOP:
+            case MainActivity.TRIP:
+            case MainActivity.DATES:
                 return TEAM;
             case MainActivity.DAYCARE:
+            case MainActivity.LINKS:
             case MainActivity.SCHOOL:
             case MainActivity.TASKS:
             case MainActivity.MEALS:
@@ -126,6 +135,11 @@ final class ParentLock {
     }
 
     /** Ob dieser Bereich gerade eine PIN braucht. */
+    /** Ob dieser Bereich überhaupt gesperrt ist, auch wenn gerade offen. */
+    static boolean guards(Context c, String area) {
+        return on(c) && areas(c).contains(area);
+    }
+
     static boolean closed(Context c, String area) {
         return area != null && on(c) && areas(c).contains(area) && SystemClock.elapsedRealtime() - opened > GRACE;
     }
@@ -149,17 +163,17 @@ final class ParentLock {
             prefs(a).edit().remove("tries").remove("until").apply();
             then.run();
         };
-        if (prefs(a).getBoolean("finger", false) && finger(a)) Finger.ask(a, ok, () -> pin(a, ok));
+        if (prefs(a).getBoolean("finger", false) && finger(a)) Finger.ask(a, T.t("Nur für Eltern"), T.t("PIN eingeben"), ok, () -> pin(a, ok));
         else pin(a, ok);
     }
 
-    private static boolean finger(Context c) {
+    static boolean finger(Context c) {
         return Build.VERSION.SDK_INT >= 28 && Finger.ready(c);
     }
 
     /** Eigene Klasse, weil Android 8 die Abfrage nicht kennt. */
     @TargetApi(28)
-    private static final class Finger {
+    static final class Finger {
         static boolean ready(Context c) {
             if (Build.VERSION.SDK_INT >= 29) {
                 BiometricManager m = c.getSystemService(BiometricManager.class);
@@ -169,8 +183,8 @@ final class ParentLock {
             return c.getPackageManager().hasSystemFeature(PackageManager.FEATURE_FINGERPRINT) && k != null && k.isDeviceSecure();
         }
 
-        static void ask(MainActivity a, Runnable ok, Runnable pin) {
-            new BiometricPrompt.Builder(a).setTitle(T.t("Nur für Eltern")).setNegativeButton(T.t("PIN eingeben"), a.getMainExecutor(), (d, w) -> pin.run()).build()
+        static void ask(android.app.Activity a, String title, String other, Runnable ok, Runnable pin) {
+            new BiometricPrompt.Builder(a).setTitle(title).setNegativeButton(other, a.getMainExecutor(), (d, w) -> pin.run()).build()
                     .authenticate(new CancellationSignal(), a.getMainExecutor(), new BiometricPrompt.AuthenticationCallback() {
                         @Override
                         public void onAuthenticationSucceeded(BiometricPrompt.AuthenticationResult r) {
@@ -205,40 +219,46 @@ final class ParentLock {
         LinearLayout box = box(a);
         EditText e = digits(a, T.t("PIN"));
         box.addView(e);
-        AlertDialog d = new AlertDialog.Builder(a).setTitle(T.t("Nur für Eltern")).setView(box).setNegativeButton(T.t("Abbrechen"), null)
+        AlertDialog d = new Popup(a).setTitle(T.t("Nur für Eltern")).setView(box).setNegativeButton(T.t("Abbrechen"), null)
                 .setPositiveButton(T.t("Öffnen"), null).setNeutralButton(T.t("PIN vergessen"), (x, w) -> forgotten(a)).create();
         d.getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE);
         d.show();
+        Popup.fit(d);
         e.requestFocus();
         TextView open = d.getButton(AlertDialog.BUTTON_POSITIVE);
         open.setOnClickListener(v -> {
-            SharedPreferences p = prefs(a);
-            long wait = p.getLong("until", 0) - System.currentTimeMillis();
-            // Eine verstellte Uhr darf nicht für immer aussperren.
-            if (wait > 0 && wait <= WAIT) {
-                a.toast(T.t("Zu viele Versuche. Bitte warte {0} Sekunden.", wait / 1000 + 1));
-                return;
-            }
-            String typed = e.getText().toString();
             open.setEnabled(false);
-            new Thread(() -> {
-                Base64.Decoder b = Base64.getDecoder();
-                boolean right = java.security.MessageDigest.isEqual(b.decode(p.getString("hash", "")), Vault.stretch(typed, b.decode(p.getString("salt", "")), p.getInt("rounds", ROUNDS)));
-                a.handler.post(() -> {
-                    if (a.isDestroyed()) return;
-                    open.setEnabled(true);
-                    if (right) {
-                        d.dismiss();
-                        ok.run();
-                        return;
-                    }
-                    int n = p.getInt("tries", 0) + 1;
-                    p.edit().putInt("tries", n % TRIES).putLong("until", n < TRIES ? 0 : System.currentTimeMillis() + WAIT).apply();
-                    e.setText("");
-                    a.toast(T.t("Die PIN stimmt nicht."));
-                });
-            }).start();
+            check(a, prefs(a), e.getText().toString(), a.handler, why -> {
+                if (a.isDestroyed()) return;
+                open.setEnabled(true);
+                if (why.isEmpty()) {
+                    d.dismiss();
+                    ok.run();
+                    return;
+                }
+                e.setText("");
+                a.toast(why);
+            });
         });
+    }
+
+    /** Prüft eine PIN, auch die der App-Sperre. done bekommt leer, wenn sie stimmt, sonst den Grund. */
+    static void check(Context c, SharedPreferences p, String typed, android.os.Handler handler, java.util.function.Consumer<String> done) {
+        long wait = p.getLong("until", 0) - System.currentTimeMillis();
+        // Eine verstellte Uhr darf nicht für immer aussperren.
+        if (wait > 0 && wait <= WAIT) {
+            done.accept(T.t("Zu viele Versuche. Bitte warte {0} Sekunden.", wait / 1000 + 1));
+            return;
+        }
+        new Thread(() -> {
+            Base64.Decoder b = Base64.getDecoder();
+            boolean right = java.security.MessageDigest.isEqual(b.decode(p.getString("hash", "")), Vault.stretch(typed, b.decode(p.getString("salt", "")), p.getInt("rounds", ROUNDS)));
+            handler.post(() -> {
+                int n = right ? 0 : p.getInt("tries", 0) + 1;
+                p.edit().putInt("tries", n % TRIES).putLong("until", n < TRIES ? 0 : System.currentTimeMillis() + WAIT).apply();
+                done.accept(right ? "" : T.t("Die PIN stimmt nicht."));
+            });
+        }).start();
     }
 
     /** Wer das Handy entsperren kann, darf eine neue PIN festlegen. */
@@ -263,7 +283,7 @@ final class ParentLock {
             ask(a, () -> settings(a));
             return;
         }
-        new AlertDialog.Builder(a).setTitle(T.t("Elternsperre"))
+        new Popup(a).setTitle(T.t("Elternsperre"))
                 .setMessage(T.t("Mit einer PIN bleiben ausgewählte Bereiche den Eltern vorbehalten, zum Beispiel wenn dein Kind mit der App spielt. Welche das sind, wählst du im nächsten Schritt. Notfallkarte und Rufnummern bleiben immer frei.\n\nDie Sperre gilt nur auf diesem Handy und ersetzt nicht seine Bildschirmsperre."))
                 .setNegativeButton(T.t("Abbrechen"), null).setPositiveButton(T.t("PIN festlegen"), (d, w) -> choose(a, () -> {
                     opened = SystemClock.elapsedRealtime();
@@ -272,11 +292,16 @@ final class ParentLock {
     }
 
     private static void choose(MainActivity a, Runnable then) {
+        choose(a, prefs(a), then);
+    }
+
+    /** Eine neue PIN für diese Sperre. */
+    static void choose(MainActivity a, SharedPreferences to, Runnable then) {
         LinearLayout box = box(a);
         EditText one = digits(a, T.t("PIN mit 4 bis 8 Ziffern")), two = digits(a, T.t("PIN wiederholen"));
         box.addView(one);
         box.addView(two, Ui.full(a, 8));
-        AlertDialog d = new AlertDialog.Builder(a).setTitle(T.t("PIN festlegen")).setView(box).setNegativeButton(T.t("Abbrechen"), null).setPositiveButton(T.t("Speichern"), null).show();
+        AlertDialog d = new Popup(a).setTitle(T.t("PIN festlegen")).setView(box).setNegativeButton(T.t("Abbrechen"), null).setPositiveButton(T.t("Speichern"), null).show();
         TextView save = d.getButton(AlertDialog.BUTTON_POSITIVE);
         save.setOnClickListener(v -> {
             String p = one.getText().toString();
@@ -293,7 +318,7 @@ final class ParentLock {
                 byte[] salt = Vault.random(16);
                 String hash = Vault.text(Vault.stretch(p, salt, ROUNDS));
                 a.handler.post(() -> {
-                    prefs(a).edit().putString("hash", hash).putString("salt", Vault.text(salt)).putInt("rounds", ROUNDS).remove("tries").remove("until").apply();
+                    to.edit().putString("hash", hash).putString("salt", Vault.text(salt)).putInt("rounds", ROUNDS).remove("tries").remove("until").apply();
                     if (a.isDestroyed()) return;
                     d.dismiss();
                     a.render();
@@ -336,7 +361,7 @@ final class ParentLock {
             choose(a, () -> settings(a));
         }), Ui.full(a, 12));
         box.addView(Ui.text(a, T.t("Nach dem Entsperren bleibt alles eine Minute offen."), 14, Ui.DIM), Ui.full(a, 10));
-        shown[0] = new AlertDialog.Builder(a).setTitle(T.t("Elternsperre")).setView(s).setNegativeButton(T.t("Abbrechen"), null)
+        shown[0] = new Popup(a).setTitle(T.t("Elternsperre")).setView(s).setNegativeButton(T.t("Abbrechen"), null)
                 .setPositiveButton(T.t("Speichern"), (d, w) -> {
                     Set<String> on = new HashSet<>();
                     for (int i = 0; i < AREAS.length; i++) if (all[i].isChecked()) on.add(AREAS[i]);

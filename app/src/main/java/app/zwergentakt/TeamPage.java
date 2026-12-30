@@ -51,7 +51,7 @@ final class TeamPage {
         page.addView(Ui.button(a, T.t("Zurück"), false, v -> a.back()));
         switcher(page);
         seen(tab);
-        if (home().rights != null && !home().rights.opens(tab)) {
+        if (!home().opens(tab)) {
             a.life.hint(page, T.t("Diese Seite ist in dieser Familie für dich ausgeblendet."));
             return;
         }
@@ -101,6 +101,11 @@ final class TeamPage {
         }
     }
 
+    /** Die zuletzt am Symbol gelöschte Nachricht. */
+    private Thing gone;
+    private int goneHome;
+    private long goneAt;
+
     private void drop(Thing t) {
         Store s = home();
         int n = s.things.size();
@@ -110,17 +115,17 @@ final class TeamPage {
 
     /** Ob wenigstens eine Familie die Seite zeigt. */
     boolean opens(int tab) {
-        for (int f : Homes.ids(a)) if (store(f).rights == null || store(f).rights.opens(tab)) return true;
+        for (int f : Homes.ids(a)) if (store(f).opens(tab)) return true;
         return false;
     }
 
     boolean shows(String name) {
-        for (int f : Homes.ids(a)) if (store(f).rights == null || store(f).rights.shows(name)) return true;
+        for (int f : Homes.ids(a)) if (store(f).shows(name)) return true;
         return false;
     }
 
     /** Bei mehreren Familien oben zum Wechseln. */
-    private void switcher(LinearLayout page) {
+    void switcher(LinearLayout page) {
         int[] ids = Homes.ids(a);
         if (ids.length < 2) return;
         String[] names = new String[ids.length];
@@ -138,7 +143,7 @@ final class TeamPage {
     }
 
     private void ask(Thing t, String name) {
-        new AlertDialog.Builder(a).setTitle(T.t("{0} löschen?", name)).setNegativeButton(T.t("Abbrechen"), null).setPositiveButton(T.t("Löschen"), (d, w) -> drop(t)).show();
+        new Popup(a).setTitle(T.t("{0} löschen?", name)).setNegativeButton(T.t("Abbrechen"), null).setPositiveButton(T.t("Löschen"), (d, w) -> drop(t)).show();
     }
 
     private boolean parent() {
@@ -161,6 +166,7 @@ final class TeamPage {
         for (int id : Homes.kids(a, Homes.current(a))) l.add(Children.name(a, id));
         for (Thing t : all()) {
             if (t.kind.equals(Thing.JOB)) l.addAll(Team.people(t));
+            if (t.kind.equals(Thing.DATE)) l.addAll(Dates.people(t));
             if (t.kind.equals(Thing.VOTE)) l.add(t.text);
         }
         l.remove("");
@@ -190,7 +196,7 @@ final class TeamPage {
             then.run();
             return;
         }
-        new AlertDialog.Builder(a).setTitle(T.t("Unsere Regeln"))
+        new Popup(a).setTitle(T.t("Unsere Regeln"))
                 .setMessage(T.t("Was du hier schreibst, sehen alle in dieser Familie.\n\nNicht erlaubt sind Beleidigungen, Drohungen, Hass, Gewalt, sexuelle Inhalte und private Angaben über andere.\n\nStört dich ein Beitrag, tippe auf die drei Punkte und dann auf „Melden“. Er ist dann ausgeblendet, bis Eltern entscheiden. Eltern können Beiträge löschen und Personen aus der Familie nehmen.\n\nDie Beiträge liegen nur auf euren Handys und in eurer gemeinsamen Datei. Der Entwickler der App kann sie nicht sehen."))
                 .setNegativeButton(T.t("Abbrechen"), null).setPositiveButton(T.t("Einverstanden"), (d, w) -> {
                     prefs().edit().putBoolean("rules", true).apply();
@@ -199,7 +205,7 @@ final class TeamPage {
     }
 
     private void report(Thing t) {
-        new AlertDialog.Builder(a).setTitle(T.t("Beitrag melden?")).setMessage(T.t("Er wird ausgeblendet, bis Eltern entscheiden, ob er bleibt."))
+        new Popup(a).setTitle(T.t("Beitrag melden?")).setMessage(T.t("Er wird ausgeblendet, bis Eltern entscheiden, ob er bleibt."))
                 .setNegativeButton(T.t("Abbrechen"), null).setPositiveButton(T.t("Melden"), (d, w) -> edit(t, x -> {
                     x.count = 1;
                     Team.reporter(x, me());
@@ -214,7 +220,7 @@ final class TeamPage {
             return true;
         }
         a.life.line(page, t.title, (Team.reporter(t).isEmpty() ? T.t("Gemeldet") : T.t("Gemeldet von {0}", Team.reporter(t))) + (t.by.isEmpty() ? "" : "\n" + T.t("Geschrieben von {0}", t.by)), T.t("Entscheiden"),
-                () -> new AlertDialog.Builder(a).setTitle(T.t("Gemeldeter Beitrag")).setMessage(t.title).setNeutralButton(T.t("Abbrechen"), null)
+                () -> new Popup(a).setTitle(T.t("Gemeldeter Beitrag")).setMessage(t.title).setNeutralButton(T.t("Abbrechen"), null)
                         .setNegativeButton(T.t("Behalten"), (d, w) -> edit(t, x -> {
                             x.count = 0;
                             Team.reporter(x, "");
@@ -224,17 +230,62 @@ final class TeamPage {
 
     // ---------------------------------------------------------------- Pinnwand
 
+    /** Ob die älteren Nachrichten aufgeklappt sind. */
+    private boolean aged;
+
     private void board(LinearLayout page) {
         a.life.head(page, "Familienpinnwand", T.t("Kurze Nachrichten für alle in dieser Familie. Andere Familien sehen sie nicht."));
-        if (home().can(Thing.PIN)) page.addView(Ui.button(a, T.t("Nachricht anpinnen"), true, v -> rules(() -> pin(null))), Ui.full(a, 14));
         if (home().can(Thing.PIN)) {
-            page.addView(Ui.button(a, "🎙️  " + T.t("Sprachnachricht aufnehmen"), false, v -> rules(this::speak)), Ui.full(a, 8));
+            LinearLayout row = Ui.row(a);
+            row.addView(Ui.button(a, T.t("Nachricht anpinnen"), true, v -> rules(() -> pin(null))), Ui.share(a, 0));
+            row.addView(new Mic(a, 52, "Sprachnachricht aufnehmen", () -> rules(this::speak)), Mic.beside(a, 52));
+            page.addView(row, Ui.full(a, 14));
         }
         clean();
+        undo(page);
         List<Thing> pins = Team.pins(all(), today());
         if (pins.isEmpty()) a.life.hint(page, T.t("Noch nichts angepinnt."));
+        long month = Instant.now().atZone(a.zone).minusMonths(1).toInstant().toEpochMilli();
+        List<Thing> old = new ArrayList<>(pins);
+        // Gemeldetes wartet auf eine Entscheidung und bleibt deshalb sichtbar.
+        old.removeIf(t -> t.at >= month || t.count == 1);
+        pins.removeAll(old);
         for (Thing t : pins) if (!reported(page, t)) pin(page, t);
+        if (!old.isEmpty()) {
+            page.addView(Ui.button(a, (aged ? "▾  " : "▸  ") + T.t("Älter als ein Monat ({0})", old.size()), false, v -> {
+                aged = !aged;
+                a.render();
+            }), Ui.full(a, 16));
+            if (aged) for (Thing t : old) pin(page, t);
+        }
         prefs().edit().putLong("board_" + Homes.current(a), System.currentTimeMillis()).apply();
+    }
+
+    /** Der Papierkorb an der Nachricht löscht ohne Rückfrage, dafür lässt es sich kurz zurücknehmen. */
+    private void undo(LinearLayout page) {
+        if (gone == null || goneHome != Homes.current(a) || android.os.SystemClock.elapsedRealtime() - goneAt > 60_000) return;
+        Thing t = gone;
+        LinearLayout row = Ui.row(a);
+        TextView text = Ui.text(a, T.t("Gelöscht: {0}", t.title), 15, Ui.DIM);
+        text.setMaxLines(2);
+        row.addView(text, Ui.share(a, 0));
+        TextView b = Ui.button(a, T.t("Rückgängig"), false, v -> {
+            gone = null;
+            Store s = home();
+            // Eine neue Kennung, denn die alte gilt auf den anderen Handys schon als gelöscht.
+            Thing x = a.life.make(Thing.PIN, t.title);
+            x.at = t.at;
+            x.by = t.by;
+            x.text = t.text;
+            x.log = t.log;
+            x.state = t.state;
+            x.value = t.value;
+            x.count = t.count;
+            s.things.add(x);
+            a.changed(s);
+        });
+        row.addView(b);
+        page.addView(row, Ui.full(a, 12));
     }
 
     private void pin(LinearLayout page, Thing t) {
@@ -254,6 +305,16 @@ final class TeamPage {
         SendForm.offer(a, text, t, Homes.current(a));
         row.addView(text, Ui.share(a, 0));
         if (SendForm.here(home())) row.addView(SendForm.icon(a, () -> SendForm.pin(a, t, Homes.current(a))), SendForm.size(a));
+        if (own(t) && home().can(Thing.PIN)) {
+            Runnable away = () -> {
+                gone = t;
+                goneHome = Homes.current(a);
+                goneAt = android.os.SystemClock.elapsedRealtime();
+                drop(t);
+            };
+            row.addView(Ui.icon(a, R.drawable.ic_trash, "Löschen", away), SendForm.size(a));
+            Slide.row(row, t.state == 1 ? Ui.RAISED : Ui.SURFACE, away, null, false);
+        }
         if (home().role != Role.VIEWER) row.addView(Ui.icon(a, R.drawable.ic_more, "Ändern", () -> pinMenu(t)), new LinearLayout.LayoutParams(Ui.dp(a, 48), Ui.dp(a, 48)));
         page.addView(row, Ui.full(a, 8));
     }
@@ -338,7 +399,7 @@ final class TeamPage {
             names.add(T.t("Melden"));
             does.add(() -> report(t));
         }
-        new AlertDialog.Builder(a).setItems(names.toArray(new String[0]), (d, i) -> does.get(i).run()).show();
+        new Popup(a).setItems(names.toArray(new String[0]), (d, i) -> does.get(i).run()).show();
     }
 
     private void pin(Thing old) {
@@ -488,12 +549,16 @@ final class TeamPage {
         return l;
     }
 
+    private void tick(Store s, Thing job) {
+        Done.check(job, s.events, a.store.doneLog, System.currentTimeMillis(), a.zone);
+    }
+
     /** Der Abgleich kann den Eintrag seit dem Zeichnen ersetzt haben. */
     private void done(int home, String id) {
         Store s = store(home);
         for (Thing t : s.things) {
             if (!t.id.equals(id)) continue;
-            if (Life.due(t, today())) Life.check(t, today());
+            if (Life.due(t, today())) tick(s, t);
             a.toast(t.title + T.t(", erledigt"));
             a.changed(s);
             return;
@@ -526,7 +591,7 @@ final class TeamPage {
     }
 
     private boolean visible(Store s, int tab, String name) {
-        return (s.rights == null || s.rights.opens(tab)) && !ParentLock.closed(a, ParentLock.area(tab)) && a.fits(name);
+        return s.opens(tab) && !ParentLock.closed(a, ParentLock.area(tab)) && a.fits(name);
     }
 
     /** Was auf der Seite steht, ist gesehen. „Heute“ (0) zeigt alles aus der gewählten Familie. */
@@ -558,7 +623,7 @@ final class TeamPage {
         String title = T.t("Neues in: {0}", String.join(", ", names));
         ImageView i = Ui.icon(a, R.drawable.ic_bell, "Familie", () -> {
             if (homes.size() == 1) visit(homes.get(0));
-            else new AlertDialog.Builder(a).setTitle(title).setItems(names.toArray(new String[0]), (d, n) -> visit(homes.get(n))).show();
+            else new Popup(a).setTitle(title).setItems(names.toArray(new String[0]), (d, n) -> visit(homes.get(n))).show();
         });
         i.setContentDescription(title);
         i.setImageTintList(android.content.res.ColorStateList.valueOf(Homes.color(a, homes.get(0))));
@@ -597,7 +662,7 @@ final class TeamPage {
         page.addView(Ui.title(a, title));
         for (Thing t : list) {
             String below = who(t) + (t.state == Team.FIXED ? "" : "\n" + a.life.rhythm(t));
-            a.life.tick(page, t.title, below, Life.ticked(t, today()), () -> edit(t, x -> Life.check(x, today())), !home().can(Thing.JOB) ? null : () -> jobMenu(t));
+            a.life.tick(page, t.title, below, Life.ticked(t, today()), () -> edit(t, x -> tick(home(), x)), !home().can(Thing.JOB) ? null : () -> jobMenu(t));
         }
     }
 
@@ -623,16 +688,15 @@ final class TeamPage {
             job(t, t.title);
             return;
         }
-        new AlertDialog.Builder(a).setTitle(t.title).setItems(new String[] {T.t("Diesmal tauschen"), T.t("Ändern")}, (d, i) -> {
+        new Popup(a).setTitle(t.title).setItems(new String[] {T.t("Diesmal tauschen"), T.t("Ändern")}, (d, i) -> {
             if (i == 0) edit(t, x -> Team.skip(x, today()));
             else job(t, t.title);
         }).show();
     }
 
-    private void job(Thing old, String title) {
+    void job(Thing old, String title) {
         LinearLayout box = a.life.form(), list = Ui.column(a);
-        EditText name = a.field(T.t("Was ist zu tun?"), title);
-        box.addView(Speech.field(a, name, false));
+        EditText name = a.life.names(box, T.t("Was ist zu tun?"), old, title);
         box.addView(Ui.text(a, T.t("Wer? Ohne Auswahl macht es, wer Zeit hat."), 14, Ui.DIM), Ui.full(a, 12));
         List<String> chosen = new ArrayList<>(old == null ? new ArrayList<>() : Team.people(old)), known = people();
         for (String s : chosen) if (!known.contains(s)) known.add(s);
@@ -689,7 +753,6 @@ final class TeamPage {
         a.life.show(T.t("Aufgabe"), box, () -> {
             if (LifePage.get(name).isEmpty()) return;
             Consumer<Thing> fill = t -> {
-                t.title = LifePage.get(name);
                 rhythm.save(t);
                 t.state = chosen.size() > 1 ? mode[0] : Team.TURNS;
                 t.text = String.join("\n", chosen);
@@ -699,10 +762,15 @@ final class TeamPage {
                 Team.fix(t, l);
             };
             if (old == null) {
-                Thing t = a.life.make(Thing.JOB, "");
+                for (String s : Life.lines(LifePage.get(name))) {
+                    Thing t = a.life.make(Thing.JOB, s);
+                    fill.accept(t);
+                    add(t);
+                }
+            } else edit(old, t -> {
+                t.title = LifePage.get(name);
                 fill.accept(t);
-                add(t);
-            } else edit(old, fill);
+            });
             a.askNotifications();
         }, old == null ? null : () -> ask(old, old.title));
     }
@@ -777,6 +845,7 @@ final class TeamPage {
 
     private void good(LinearLayout page, Thing t, boolean may) {
         a.life.tick(page, t.title, t.state == 1 && !t.text.isEmpty() ? T.t("Abgehakt von {0}", t.text) : "", t.state == 1, () -> edit(t, x -> Team.buy(home().things, x, me(), System.currentTimeMillis())), may ? () -> ask(t, t.title) : null);
+        if (may) Slide.row(page.getChildAt(page.getChildCount() - 1), t.state == 1 ? Ui.SURFACE : Ui.RAISED, () -> ask(t, t.title), () -> edit(t, x -> Team.buy(home().things, x, me(), System.currentTimeMillis())), t.state == 1);
     }
 
     private List<Store> kids() {
@@ -800,10 +869,19 @@ final class TeamPage {
     }
 
     void goods(Store to, String list) {
+        goods(to, list, "");
+    }
+
+    /** Ein Text aus einer Aufnahme oder einer anderen App, schon in Zeilen getrennt. */
+    void goods(String text) {
+        goods(home(), shop, String.join("\n", Say.things(text, T.lang)));
+    }
+
+    private void goods(Store to, String list, String text) {
         LinearLayout box = a.life.form();
-        EditText e = a.life.lines(T.t("Je Zeile etwas, zum Beispiel 2 Milch"), "");
+        EditText e = a.life.lines(T.t("Je Zeile etwas, zum Beispiel 2 Milch"), text);
         box.addView(Speech.field(a, e, true));
-        if (Speech.here(a)) a.life.hint(box, T.t("Beim Sprechen trennt „und“ die Einträge, zum Beispiel: Milch und Brot und Butter."));
+        if (Speech.here(a)) a.life.hint(box, T.t("Sag alles hintereinander, zum Beispiel: 2 Milch, Brot, Butter. Kurze Pausen, „und“ und Mengen trennen die Einträge von selbst."));
         a.life.show(T.t(list), box, () -> {
             Store s = store(to.id);
             for (String x : Life.lines(LifePage.get(e))) {
@@ -845,7 +923,7 @@ final class TeamPage {
         String[] names = new String[trip.size()];
         boolean[] on = new boolean[names.length];
         for (int i = 0; i < names.length; i++) names[i] = trip.get(i).title;
-        new AlertDialog.Builder(a).setTitle(T.t("Was soll wieder auf die Liste?")).setMultiChoiceItems(names, on, (d, i, now) -> on[i] = now)
+        new Popup(a).setTitle(T.t("Was soll wieder auf die Liste?")).setMultiChoiceItems(names, on, (d, i, now) -> on[i] = now)
                 .setNegativeButton(T.t("Abbrechen"), null).setNeutralButton(T.t("Löschen"), (d, w) -> {
                     Store s = home();
                     for (Thing t : trip) Team.drop(s.things, t.id);
@@ -899,7 +977,7 @@ final class TeamPage {
     private void who(Runnable then) {
         List<String> l = parent() ? people() : new ArrayList<>();
         l.add(T.t("Weitere Person"));
-        new AlertDialog.Builder(a).setTitle(T.t("Wer stimmt ab?")).setItems(l.toArray(new String[0]), (d, i) -> {
+        new Popup(a).setTitle(T.t("Wer stimmt ab?")).setItems(l.toArray(new String[0]), (d, i) -> {
             if (i < l.size() - 1) {
                 voter = l.get(i);
                 a.render();
@@ -987,7 +1065,7 @@ final class TeamPage {
             names.add(T.t("Melden"));
             does.add(() -> report(t));
         }
-        new AlertDialog.Builder(a).setTitle(t.title).setItems(names.toArray(new String[0]), (d, i) -> does.get(i).run()).show();
+        new Popup(a).setTitle(t.title).setItems(names.toArray(new String[0]), (d, i) -> does.get(i).run()).show();
     }
 
     private void poll() {
@@ -1049,7 +1127,7 @@ final class TeamPage {
             a.life.hint(page, T.t("Sollen Großeltern zum Beispiel die Einkaufsliste nicht sehen, tippe auf die Rolle und wähle dort „Nicht zeigen“. Für einzelne Personen legst du eine eigene Rolle an."));
             page.addView(Ui.button(a, T.t("Eigene Rolle anlegen"), false, v -> edit(null, Role.OWN)), Ui.full(a, 10));
         }
-        a.life.hint(page, T.t("Die Rollen verhindern versehentliche Änderungen in der App, sie sind keine Verschlüsselung. Wer einen Einladungscode hat, könnte die Datei auch anders öffnen. Soll jemand sicher nichts ändern können, gib die Datei in Google Drive nur zum Ansehen frei."));
+        a.life.hint(page, T.t("Die Rollen verhindern versehentliche Änderungen in der App, sie sind keine Verschlüsselung. Wer einen Einladungscode hat, könnte die Datei auch anders öffnen. Soll jemand sicher nichts ändern können, gib die Datei am Speicherort, zum Beispiel in Google Drive, nur zum Ansehen frei."));
     }
 
     /** Selbst angelegte Rollen, ohne angepasste feste. */
@@ -1174,7 +1252,7 @@ final class TeamPage {
     private void level(String title, int[] choices, int now, java.util.function.IntConsumer done) {
         String[] names = new String[choices.length];
         for (int k = 0; k < names.length; k++) names[k] = (choices[k] == now ? "✓ " : "") + T.t(LEVELS[choices[k]]);
-        new AlertDialog.Builder(a).setTitle(title).setItems(names, (d, k) -> done.accept(choices[k])).setNegativeButton(T.t("Abbrechen"), null).show();
+        new Popup(a).setTitle(title).setItems(names, (d, k) -> done.accept(choices[k])).setNegativeButton(T.t("Abbrechen"), null).show();
     }
 
     /** Legt eine eigene Rolle an, ändert sie oder passt eine feste an. t == null legt an. */
@@ -1197,7 +1275,7 @@ final class TeamPage {
         levels(box, r);
         android.widget.ScrollView scroll = new android.widget.ScrollView(a);
         scroll.addView(box);
-        AlertDialog.Builder b = new AlertDialog.Builder(a).setTitle(fixed ? T.t(Role.NAMES[role]) : t == null ? T.t("Eigene Rolle") : t.title).setView(scroll).setNegativeButton(T.t("Abbrechen"), null)
+        AlertDialog.Builder b = new Popup(a).setTitle(fixed ? T.t(Role.NAMES[role]) : t == null ? T.t("Eigene Rolle") : t.title).setView(scroll).setNegativeButton(T.t("Abbrechen"), null)
                 .setPositiveButton(T.t("Speichern"), (d, w) -> {
                     String s = fixed ? T.t(Role.NAMES[role]) : name.getText().toString().trim();
                     if (s.isEmpty()) {
@@ -1210,7 +1288,7 @@ final class TeamPage {
                     });
                 });
         if (t != null && fixed) b.setNeutralButton(T.t("Zurücksetzen"), (d, w) -> change(t.id, "", null));
-        else if (t != null) b.setNeutralButton(T.t("Löschen"), (d, w) -> new AlertDialog.Builder(a).setTitle(T.t("{0} löschen?", t.title)).setMessage(T.t("Personen mit dieser Rolle können danach nur noch ansehen, bis du ihnen eine andere gibst."))
+        else if (t != null) b.setNeutralButton(T.t("Löschen"), (d, w) -> new Popup(a).setTitle(T.t("{0} löschen?", t.title)).setMessage(T.t("Personen mit dieser Rolle können danach nur noch ansehen, bis du ihnen eine andere gibst."))
                 .setNegativeButton(T.t("Abbrechen"), null).setPositiveButton(T.t("Löschen"), (e, v) -> change(t.id, "", null)).show());
         b.show();
     }

@@ -65,7 +65,7 @@ final class MenuPage {
     }
 
     private void recommend() {
-        new AlertDialog.Builder(a).setTitle(T.t("Empfehlung für ein Alter übernehmen")).setItems(T.all(Menus.STAGES), (d, i) -> {
+        new Popup(a).setTitle(T.t("Empfehlung für ein Alter übernehmen")).setItems(T.all(Menus.STAGES), (d, i) -> {
             Store s = a.store;
             s.autoMenu = false;
             Menus.apply(i, s.months(), s.home, s.diary, s.shown, s.hidden);
@@ -86,17 +86,17 @@ final class MenuPage {
     void adopt() {
         Map<String, String> all = Sync.setups(a);
         if (all.isEmpty()) {
-            new AlertDialog.Builder(a).setTitle(T.t("Von jemand anderem übernehmen"))
+            new Popup(a).setTitle(T.t("Von jemand anderem übernehmen"))
                     .setMessage(T.t("Noch liegt keine Einrichtung von anderen vor. Dafür braucht das andere Handy mindestens Version 5.8 und muss einmal abgeglichen haben."))
                     .setPositiveButton(T.t("Verstanden"), null).show();
             return;
         }
         String[] names = all.keySet().toArray(new String[0]);
-        new AlertDialog.Builder(a).setTitle(T.t("Von wem übernehmen?")).setItems(names, (d, i) -> confirm(names[i], all.get(names[i]))).setNegativeButton(T.t("Abbrechen"), null).show();
+        new Popup(a).setTitle(T.t("Von wem übernehmen?")).setItems(names, (d, i) -> confirm(names[i], all.get(names[i]))).setNegativeButton(T.t("Abbrechen"), null).show();
     }
 
     private void confirm(String name, String log) {
-        new AlertDialog.Builder(a).setTitle(T.t("Einrichtung von {0}", name))
+        new Popup(a).setTitle(T.t("Einrichtung von {0}", name))
                 .setMessage(T.t("Heute, Tagebuch und Orga sehen danach auf diesem Handy so aus wie bei {0}. Das gilt für alle Kinder auf diesem Handy. Einträge ändern sich nicht, und du kannst es wieder zurückholen.", name))
                 .setNegativeButton(T.t("Abbrechen"), null).setPositiveButton(T.t("Übernehmen"), (d, w) -> {
                     Map<String, Integer> sleep = new TreeMap<>();
@@ -142,7 +142,10 @@ final class MenuPage {
             own.addAll(rest);
             save();
         });
-        page.addView(Ui.button(a, T.t("Hinzufügen"), true, v -> add(part)), Ui.full(a, 14));
+        LinearLayout line = Ui.row(a);
+        line.setGravity(android.view.Gravity.END);
+        line.addView(a.edit.symbol(R.drawable.ic_add, "Hinzufügen", false, () -> add(part)), a.edit.size(0));
+        page.addView(line, Ui.full(a, 10));
     }
 
     /** Fenster zum Hinzufügen, part = 0 für Heute, 1 für das Tagebuch. Was nicht zum Alter passt, steht hinten und ist gekennzeichnet. */
@@ -156,7 +159,7 @@ final class MenuPage {
             text[i] = a.fits(names.get(i)) ? name : T.t("{0} (eher für ein anderes Alter)", name);
         }
         boolean[] on = new boolean[text.length];
-        AlertDialog.Builder b = new AlertDialog.Builder(a);
+        AlertDialog.Builder b = new Popup(a);
         if (a.store.can(Rights.TILE)) b.setNeutralButton(T.t("Neue Kachel"), (d, w) -> a.tiles.form(null));
         b.setTitle(T.t("Hinzufügen")).setMultiChoiceItems(text, on, (d, i, set) -> on[i] = set).setNegativeButton(T.t("Abbrechen"), null)
                 .setPositiveButton(T.t("Speichern"), (d, w) -> {
@@ -171,10 +174,17 @@ final class MenuPage {
     /** Ein- und Ausblenden, auch direkt im Reiter Orga. */
     void orga(LinearLayout page) {
         a.life.hint(page, T.t("Tippe an, was du sehen möchtest. Ausgeblendetes findet die Suche unter „Mehr“ weiterhin."));
-        for (String name : Menus.ORGA) {
+        List<String> names = new ArrayList<>(Arrays.asList(Menus.ORGA));
+        names.sort((x, y) -> Boolean.compare(Beta.is(x), Beta.is(y)));
+        boolean beta = false;
+        for (String name : names) {
             if (!a.tracked(name)) continue;
+            if (Beta.is(name) && !beta) {
+                beta = true;
+                page.addView(Ui.title(a, T.t(Beta.GROUP)));
+            }
             boolean on = a.inOrga(name);
-            a.life.tick(page, T.t(name), Life.fits(name, a.store.months()) || a.store.months() < 0 ? "" : T.t("Eher für ein anderes Alter"), on, () -> {
+            a.life.tick(page, Beta.name(name), Life.fits(name, a.store.months()) || a.store.months() < 0 ? "" : T.t("Eher für ein anderes Alter"), on, () -> {
                 Store s = a.store;
                 s.ownMenu();
                 s.allAges = false;

@@ -56,6 +56,9 @@ final class AlbumPage {
         }
     }
 
+    /** Alle Fotos der gezeigten Auswahl, zum Blättern in groß. */
+    private final List<File> shown = new ArrayList<>();
+
     void draw(LinearLayout page) {
         a.life.head(page, "Album", T.t("Eure Fotos mit Ereignis und Geschichte, dazu Meilensteine und Fotos aus dem Tagebuch. Die Bilder bleiben auf diesem Handy und sind nicht in der normalen Sicherung enthalten."));
         page.addView(Ui.button(a, T.t("Fotos hinzufügen"), true, v -> a.photos(l -> add(l, "", ""))), Ui.full(a, 14));
@@ -71,6 +74,8 @@ final class AlbumPage {
         }
         filter(page, list);
         if (only != null) list.removeIf(e -> !only.equals(name(e)));
+        shown.clear();
+        for (Entry e : list) if (Media.has(file(a, e))) shown.add(file(a, e));
         for (Entry e : list.subList(0, Math.min(most, list.size()))) picture(page, e);
         if (list.size() > most) page.addView(Ui.button(a, T.t("Mehr zeigen"), false, v -> {
             most += STEP;
@@ -118,7 +123,7 @@ final class AlbumPage {
             String[] all = new String[l.size() + 1];
             all[0] = T.t("Alle Ereignisse");
             for (int i = 0; i < l.size(); i++) all[i + 1] = l.get(i);
-            new AlertDialog.Builder(a).setTitle(T.t("Was soll zu sehen sein?")).setItems(all, (d, i) -> {
+            new Popup(a).setTitle(T.t("Was soll zu sehen sein?")).setItems(all, (d, i) -> {
                 only = i == 0 ? null : all[i];
                 most = STEP;
                 a.render();
@@ -135,7 +140,10 @@ final class AlbumPage {
         box.setBackground(Ui.box(a, Ui.SURFACE, Ui.ROUND));
         File f = file(a, e);
         boolean here = Media.has(f);
-        if (here) box.addView(PhotoField.image(a, f, 220, () -> PhotoField.show(a, f)));
+        if (here) box.addView(PhotoField.image(a, f, 220, () -> {
+            List<File> all = new ArrayList<>(shown);
+            PhotoField.show(a, all.isEmpty() ? java.util.Collections.singletonList(f) : all, Math.max(0, all.indexOf(f)));
+        }));
         text.setPadding(Ui.dp(a, 16), Ui.dp(a, 12), Ui.dp(a, 16), Ui.dp(a, 14));
         String name = title(e), when = LocalDate.ofEpochDay(e.day).format(MorePage.DATE);
         text.addView(Ui.text(a, name.isEmpty() ? name(e) : name, 17, Ui.TEXT));
@@ -162,7 +170,7 @@ final class AlbumPage {
         for (Thing t : Life.of(a.store.things, Thing.MEMORY)) have.add(t.title);
         String[] names = new String[Album.IDEAS.length];
         for (int i = 0; i < names.length; i++) names[i] = (have.contains(Album.IDEAS[i][0]) ? "✓ " : "") + T.t(Album.IDEAS[i][0]);
-        new AlertDialog.Builder(a).setTitle(T.t("Foto-Ideen")).setItems(names, (d, i) -> a.photos(l -> add(l, Album.IDEAS[i][0], Album.IDEAS[i][1]))).setNegativeButton(T.t("Schließen"), null).show();
+        new Popup(a).setTitle(T.t("Foto-Ideen")).setItems(names, (d, i) -> a.photos(l -> add(l, Album.IDEAS[i][0], Album.IDEAS[i][1]))).setNegativeButton(T.t("Schließen"), null).show();
     }
 
     /** Neue Bilder bekommen gemeinsam Ereignis und Text, jedes behält seinen Aufnahmetag. */
@@ -241,7 +249,7 @@ final class AlbumPage {
             String[] names = new String[offer.size()];
             int n = 0;
             for (String s : offer) names[n++] = T.t(s);
-            box.addView(Ui.button(a, T.t("Ereignis auswählen"), false, v -> new AlertDialog.Builder(a).setTitle(T.t("Ereignis")).setItems(names, (d, i) -> event.setText(names[i])).show()), Ui.full(a, 6));
+            box.addView(Ui.button(a, T.t("Ereignis auswählen"), false, v -> new Popup(a).setTitle(T.t("Ereignis")).setItems(names, (d, i) -> event.setText(names[i])).show()), Ui.full(a, 6));
             box.addView(name, Ui.full(a, 8));
             box.addView(Speech.field(a, story, false), Ui.full(a, 8));
             TextView date = Ui.button(a, when, false, null);
@@ -362,7 +370,7 @@ final class AlbumPage {
         }
         File f = Media.shared(a, "Fotobuch.pdf");
         AtomicBoolean stop = new AtomicBoolean();
-        AlertDialog wait = new AlertDialog.Builder(a).setTitle(T.t("Fotobuch als PDF")).setMessage(T.t("Das Buch entsteht: {0} Prozent", 0)).setCancelable(false).setNegativeButton(T.t("Abbrechen"), (d, w) -> stop.set(true)).show();
+        AlertDialog wait = new Popup(a).setTitle(T.t("Fotobuch als PDF")).setMessage(T.t("Das Buch entsteht: {0} Prozent", 0)).setCancelable(false).setNegativeButton(T.t("Abbrechen"), (d, w) -> stop.set(true)).show();
         new Thread(() -> {
             boolean done = false, failed = false;
             try {
@@ -387,7 +395,7 @@ final class AlbumPage {
     }
 
     private void ready(File f, int pages) {
-        new AlertDialog.Builder(a).setTitle(T.t("Euer Fotobuch ist fertig")).setMessage(T.t("{0} Seiten, {1} MB", pages, Math.max(1, f.length() / 1000000)))
+        new Popup(a).setTitle(T.t("Euer Fotobuch ist fertig")).setMessage(T.t("{0} Seiten, {1} MB", pages, Math.max(1, f.length() / 1000000)))
                 .setPositiveButton(T.t("Speichern"), (d, w) -> a.saveBook()).setNegativeButton(T.t("Teilen"), (d, w) -> Files.share(a, f, T.t("Fotobuch als PDF"))).setNeutralButton(T.t("Schließen"), null).show();
     }
 }

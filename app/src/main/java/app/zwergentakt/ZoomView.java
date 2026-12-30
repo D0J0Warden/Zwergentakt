@@ -10,6 +10,16 @@ import android.view.View;
 
 /** Ein Bild zum Vergrößern mit zwei Fingern oder doppeltem Tippen, damit sich Dokumente lesen lassen. */
 final class ZoomView extends View {
+    /** Wischen zur Seite, solange das Bild ganz zu sehen ist. */
+    interface Turn {
+        /** by = 1 weiter, -1 zurück. Liefert false, wenn dort nichts mehr kommt. */
+        boolean turn(int by);
+    }
+
+    Turn turn;
+    private float slip, downX, downY;
+    private boolean side;
+
     private static final float MOST = 6;
     private final Bitmap image;
     private final android.graphics.Paint paint = new android.graphics.Paint(android.graphics.Paint.FILTER_BITMAP_FLAG);
@@ -76,13 +86,31 @@ final class ZoomView extends View {
     public boolean onTouchEvent(MotionEvent e) {
         pinch.onTouchEvent(e);
         if (!pinch.isInProgress()) move.onTouchEvent(e);
+        slip(e);
         return true;
+    }
+
+    private void slip(MotionEvent e) {
+        int act = e.getActionMasked();
+        if (act == MotionEvent.ACTION_DOWN) {
+            downX = e.getX();
+            downY = e.getY();
+            side = turn != null && zoom < 1.05f;
+        }
+        if (e.getPointerCount() > 1 || zoom >= 1.05f) side = false;
+        float dx = e.getX() - downX, dy = e.getY() - downY;
+        boolean wide = side && Math.abs(dx) > 1.5f * Math.abs(dy);
+        slip = wide && act == MotionEvent.ACTION_MOVE ? dx : 0;
+        invalidate();
+        if (act != MotionEvent.ACTION_UP || !wide || Math.abs(dx) < getWidth() * 0.2f) return;
+        side = false;
+        turn.turn((dx < 0 ? 1 : -1) * (getLayoutDirection() == LAYOUT_DIRECTION_RTL ? -1 : 1));
     }
 
     @Override
     protected void onDraw(Canvas c) {
         float s = fit() * zoom;
-        c.translate(getWidth() / 2f + x, getHeight() / 2f + y);
+        c.translate(getWidth() / 2f + x + slip, getHeight() / 2f + y);
         c.scale(s, s);
         c.drawBitmap(image, -image.getWidth() / 2f, -image.getHeight() / 2f, paint);
     }

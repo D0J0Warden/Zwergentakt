@@ -89,7 +89,7 @@ final class Account {
             default:
                 text = e instanceof YouTubeApi.Failure ? T.t("YouTube meldet: {0}", e.getMessage()) : T.t("Keine Verbindung zu Google.");
         }
-        new AlertDialog.Builder(a).setTitle(T.t("YouTube-Konto")).setMessage(text).setPositiveButton("OK", null).show();
+        new Popup(a).setTitle(T.t("YouTube-Konto")).setMessage(text).setPositiveButton("OK", null).show();
     }
 
     private void forget() {
@@ -105,12 +105,14 @@ final class Account {
         box.addView(Ui.text(a, T.t("Einfacher geht es ohne Konto: In YouTube auf Teilen tippen und Zwergentakt wählen. Das klappt auch mit Playlists, die öffentlich oder nicht gelistet sind.\n\nFür private Playlists verlangt Google einmalig eine eigene, kostenlose Kennung:\n\n1. Öffne die Google Cloud Console und lege ein Projekt an. Wähle als Zielgruppe „Personal“, falls angeboten.\n2. Aktiviere dort die „YouTube Data API v3“.\n3. Erstelle eine OAuth-Client-ID vom Typ „Fernseher und Geräte mit begrenzter Eingabe“.\n4. Trage unter „Zielgruppe“ deine eigene Google-Adresse als Testnutzer ein. Sonst blockiert Google die Anmeldung. Bei „Personal“ entfällt das.\n5. Trage Client-ID und Clientschlüssel hier ein.\n\nBeides bleibt auf diesem Handy. Die App darf nur lesen, nichts ändern."), 14, Ui.DIM));
         box.addView(Ui.button(a, T.t("Google Cloud Console öffnen"), false, v -> browse("https://console.cloud.google.com/auth/clients")), Ui.full(a, 10));
         box.addView(Ui.button(a, T.t("Testnutzer eintragen"), false, v -> browse(AUDIENCE)), Ui.full(a, 8));
+        box.addView(Ui.button(a, T.t("Nutzungsbedingungen von YouTube"), false, v -> browse(YouTube.TERMS)), Ui.full(a, 8));
+        box.addView(Ui.button(a, T.t("Datenschutzerklärung von Google"), false, v -> browse(YouTube.PRIVACY)), Ui.full(a, 8));
         EditText id = field(T.t("Client-ID"), prefs.getString("id", "")), secret = field(T.t("Clientschlüssel"), prefs.getString("secret", ""));
         box.addView(id, Ui.full(a, 8));
         box.addView(secret);
         ScrollView s = new ScrollView(a);
         s.addView(box);
-        AlertDialog d = new AlertDialog.Builder(a).setTitle(T.t("YouTube-Konto verbinden")).setView(s)
+        AlertDialog d = new Popup(a).setTitle(T.t("YouTube-Konto verbinden")).setView(s)
                 .setNegativeButton(T.t("Abbrechen"), null).setPositiveButton(T.t("Weiter"), null).show();
         d.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
             String i = id.getText().toString().trim(), k = secret.getText().toString().trim();
@@ -134,7 +136,7 @@ final class Account {
     }
 
     private void confirm(YouTubeApi.Code c) {
-        AlertDialog d = new AlertDialog.Builder(a).setTitle(T.t("Code: {0}", c.user))
+        AlertDialog d = new Popup(a).setTitle(T.t("Code: {0}", c.user))
                 .setMessage(T.t("Gib diesen Code auf der Google-Seite ein und erlaube den Zugriff. Komm danach hierher zurück.\n\nMeldet Google „Zugriff blockiert“ oder „nicht überprüft“? Dann tippe auf „Zugriff freigeben“ und füge dort bei Testnutzer deine eigene Google-Adresse hinzu. Danach noch einmal versuchen."))
                 .setNeutralButton(T.t("Zugriff freigeben"), null)
                 .setNegativeButton(T.t("Abbrechen"), null).setPositiveButton(T.t("Kopieren und öffnen"), null).setCancelable(false).show();
@@ -190,7 +192,7 @@ final class Account {
                 YouTubeApi.Playlist p = list.get(i);
                 names[i] = T.t(p.title) + (p.count < 0 ? "" : " (" + p.count + ")");
             }
-            new AlertDialog.Builder(a).setTitle(T.t("Playlist übernehmen")).setItems(T.all(names), (d, i) -> load(list.get(i)))
+            new Popup(a).setTitle(T.t("Playlist übernehmen")).setItems(T.all(names), (d, i) -> load(list.get(i)))
                     .setNegativeButton(T.t("Schließen"), null).show();
         });
     }
@@ -215,7 +217,7 @@ final class Account {
     }
 
     void disconnect() {
-        new AlertDialog.Builder(a).setTitle(T.t("YouTube-Konto trennen?"))
+        new Popup(a).setTitle(T.t("YouTube-Konto trennen?"))
                 .setMessage(T.t("Übernommene Playlists bleiben in deiner Liste."))
                 .setNegativeButton(T.t("Abbrechen"), null)
                 .setPositiveButton(T.t("Trennen"), (d, w) -> {

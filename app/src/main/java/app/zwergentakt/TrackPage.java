@@ -65,7 +65,7 @@ final class TrackPage {
 
     /** Schlaf nur bei diesem Kind, zum Beispiel aus beim Schulkind und an beim Baby. */
     static void sleep(MainActivity a, LinearLayout page) {
-        page.addView(Ui.text(a, T.t("Schlaf bei {0} festhalten", a.babyName()), 16, Ui.TEXT), Ui.full(a, 18));
+        page.addView(Look.heading(a, "💤", T.t("Schlaf bei {0} festhalten", a.babyName())), Ui.full(a, 18));
         page.addView(Ui.choice(a, new String[] {T.t("Nach Alter"), T.t("An"), T.t("Aus")}, a.store.sleepMode, i -> sleep(a, i)), Ui.full(a, 6));
         page.addView(Ui.text(a, T.t("Nach Alter: Ab 6 Jahren fehlt der Schlaf, wenn zwei Wochen lang keiner eingetragen wurde. Gilt nur für dieses Kind und nur auf diesem Handy, Einträge bleiben erhalten."), 14, Ui.DIM), Ui.full(a, 6));
     }

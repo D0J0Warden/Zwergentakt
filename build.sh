@@ -9,15 +9,13 @@ cd "$(dirname "$0")"
 export KEYSTORE_PASS
 # Texterkennung einmal aus dem Quellcode bauen, braucht das Android NDK, CMake und Ninja.
 [ -f app/src/main/jniLibs/x86_64/libocr.so ] || native/build.sh
+[ -f app/src/main/jniLibs/x86_64/libzwergtor.so ] || native/tor.sh
 ANDROID_JAR=$ANDROID_HOME/platforms/android-36/android.jar
 PATH=$ANDROID_HOME/build-tools/36.0.0:$PATH
 M=app/src/main
-CODE=56 NAME=5.8
+CODE=57 NAME=6.0
 rm -rf build && mkdir -p build
 aapt2 compile --dir $M/res -o build/res.zip
-# Die Texterkennung braucht nur der Impfausweis.
-cp -r $M/assets build/assets-play && rm -r build/assets-play/ocr build/assets-play/licenses/BSD-2-Clause-Leptonica.txt
-
 # Nur die Fassung von GitHub aktualisiert sich selbst. Google Play verbietet das, dort fehlen Rechte und Programmteile dafür ganz.
 sed -e '/android.permission.INTERNET"/r app/src/github/rechte.xml' -e '/android:theme="@style\/AppTheme">/r app/src/github/dienste.xml' $M/AndroidManifest.xml > build/AndroidManifest.xml
 [ "$(grep -c 'REQUEST_INSTALL_PACKAGES\|".Updates' build/AndroidManifest.xml)" = 3 ]
@@ -33,23 +31,21 @@ fassung() {
   javac --release 8 -Xlint:-options -cp "$ANDROID_JAR:$(ls libs/*.jar)" -d $B/classes $(find $M/java app/src/$5/java $B/gen -name '*.java')
   d8 --release --min-api 26 --lib "$ANDROID_JAR" --output $B/dex $(find $B/classes -name '*.class') libs/*.jar
   (cd $B/dex && zip -q ../base.apk classes.dex)
-  if [ "$2" = true ]; then
-    mkdir -p $B/native && cp -r $M/jniLibs $B/native/lib
-    (cd $B/native && zip -qr ../base.apk lib)
-  fi
+  mkdir -p $B/native && cp -r $M/jniLibs $B/native/lib
+  (cd $B/native && zip -qr ../base.apk lib)
   zipalign -f -p 4 $B/base.apk $B/aligned.apk
   apksigner sign --ks "$KEYSTORE" --ks-pass env:KEYSTORE_PASS --min-sdk-version 26 --out "$4" $B/aligned.apk
   apksigner verify --min-sdk-version 26 "$4"
 }
 fassung voll true $M/assets build/Zwergentakt.apk github build/AndroidManifest.xml
-fassung play false build/assets-play build/Zwergentakt-Play.apk play $M/AndroidManifest.xml
+fassung play false $M/assets build/Zwergentakt-Play.apk play $M/AndroidManifest.xml
 
 # Bundle für Google Play, nur wenn BUNDLETOOL auf bundletool.jar zeigt (https://github.com/google/bundletool).
 [ -n "${BUNDLETOOL:-}" ] || exit 0
-aapt2 link --proto-format -I "$ANDROID_JAR" --manifest $M/AndroidManifest.xml -A build/assets-play \
+aapt2 link --proto-format -I "$ANDROID_JAR" --manifest $M/AndroidManifest.xml -A $M/assets \
   --min-sdk-version 26 --target-sdk-version 36 --version-code $CODE --version-name $NAME \
   -o build/proto.apk build/res.zip
-mkdir -p build/module && (cd build/module && unzip -q ../proto.apk && mkdir -p manifest dex && mv AndroidManifest.xml manifest/ && cp ../play/dex/classes.dex dex/ && zip -qr ../module.zip .)
+mkdir -p build/module && (cd build/module && unzip -q ../proto.apk && mkdir -p manifest dex && mv AndroidManifest.xml manifest/ && cp ../play/dex/classes.dex dex/ && cp -r ../play/native/lib lib && zip -qr ../module.zip .)
 # Alle Sprachen bleiben im Paket, damit die Sprache in der App umstellbar ist.
 echo '{"optimizations":{"splitsConfig":{"splitDimension":[{"value":"LANGUAGE","negate":true}]}}}' > build/bundle.json
 java -jar "$BUNDLETOOL" build-bundle --modules=build/module.zip --config=build/bundle.json --output=build/Zwergentakt.aab

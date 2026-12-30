@@ -21,6 +21,7 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Locale;
@@ -108,9 +109,22 @@ final class LifePage {
     void head(LinearLayout page, String name, String text) {
         LinearLayout row = Ui.row(a);
         Look.lead(row, Look.badge(a, name, 48));
-        row.addView(Ui.head(a, T.t(name), 26), Ui.share(a, 0));
+        row.addView(Ui.head(a, Beta.name(name), 26), Ui.share(a, 0));
         page.addView(row, Ui.full(a, 16));
         page.addView(Ui.text(a, text, 14, Ui.DIM), Ui.full(a, 6));
+        Beta.note(a, page, name);
+    }
+
+    /** Steht ganz oben auf jeder Seite mit Ratschlägen. Bei Krankheit und Unfall fehlt der Hinweis mit Absicht, dort zählt nur schnelle Hilfe. */
+    static void heart(MainActivity a, LinearLayout page) {
+        LinearLayout row = Ui.row(a), words = Ui.column(a);
+        row.setPadding(Ui.dp(a, 14), Ui.dp(a, 14), Ui.dp(a, 16), Ui.dp(a, 14));
+        row.setBackground(Ui.box(a, Ui.SURFACE, Ui.ROUND));
+        Look.lead(row, Look.circle(a, "❤️", Look.CORAL, 44));
+        words.addView(Ui.head(a, T.t("Der beste Rat: Hör auf dein Herz"), 17));
+        words.addView(Ui.text(a, T.t("Du kennst dein Kind am besten. Alles hier ist nur ein Hilfsmittel und kein Muss: Nimm mit, was zu euch passt, und lass den Rest liegen. Nur wenn es um Sicherheit und Gesundheit geht, beachte bitte die Hinweise und frag im Zweifel nach."), 14, Ui.DIM), Ui.full(a, 4));
+        row.addView(words, Ui.share(a, 0));
+        page.addView(row, Ui.full(a, 14));
     }
 
     void hint(LinearLayout page, String text) {
@@ -119,8 +133,14 @@ final class LifePage {
 
     /** Eine Zeile mit Text rechts; action == null lässt sie ruhen. */
     void line(LinearLayout page, String name, String below, String right, Runnable action) {
+        line(page, null, name, below, right, action);
+    }
+
+    /** Dieselbe Zeile mit einem Bild davor, null = ohne. */
+    void line(LinearLayout page, View badge, String name, String below, String right, Runnable action) {
         LinearLayout row = Ui.row(a), text = Ui.column(a);
-        row.setPadding(Ui.dp(a, 16), Ui.dp(a, 13), Ui.dp(a, 16), Ui.dp(a, 13));
+        row.setPaddingRelative(Ui.dp(a, badge == null ? 16 : 12), Ui.dp(a, 13), Ui.dp(a, 16), Ui.dp(a, 13));
+        Look.lead(row, badge);
         row.setBackground(Ui.box(a, Ui.SURFACE, Ui.ROUND));
         text.addView(Ui.text(a, name, 16, Ui.TEXT));
         if (!below.isEmpty()) text.addView(Ui.text(a, below, 14, Ui.DIM));
@@ -146,6 +166,7 @@ final class LifePage {
         if (more != null) row.addView(Ui.icon(a, R.drawable.ic_more, T.t("{0} ändern", name), more), new LinearLayout.LayoutParams(Ui.dp(a, 48), Ui.dp(a, 40)));
         row.setContentDescription(name + (on ? T.t(", erledigt") : T.t(", offen")));
         row.setOnClickListener(v -> action.run());
+        Slide.row(row, on ? Ui.SURFACE : Ui.RAISED, null, action, on);
         page.addView(row, Ui.full(a, 8));
     }
 
@@ -170,7 +191,7 @@ final class LifePage {
 
     /** Fragt vor dem Löschen, denn es verschwindet auch auf den anderen Handys. */
     void remove(Thing t, String name) {
-        new AlertDialog.Builder(a).setTitle(T.t("{0} löschen?", name)).setNegativeButton(T.t("Abbrechen"), null).setPositiveButton(T.t("Löschen"), (d, w) -> {
+        new Popup(a).setTitle(T.t("{0} löschen?", name)).setNegativeButton(T.t("Abbrechen"), null).setPositiveButton(T.t("Löschen"), (d, w) -> {
             a.store.things.removeIf(x -> x.id.equals(t.id));
             a.changed();
         }).show();
@@ -186,11 +207,12 @@ final class LifePage {
     AlertDialog show(String title, LinearLayout box, Runnable save, Runnable delete) {
         ScrollView s = new ScrollView(a);
         s.addView(box);
-        AlertDialog.Builder b = new AlertDialog.Builder(a).setTitle(title).setView(s).setNegativeButton(T.t("Abbrechen"), null).setPositiveButton(T.t("Speichern"), (d, w) -> save.run());
+        AlertDialog.Builder b = new Popup(a).setTitle(title).setView(s).setNegativeButton(T.t("Abbrechen"), null).setPositiveButton(T.t("Speichern"), (d, w) -> save.run());
         if (delete != null) b.setNeutralButton(T.t("Löschen"), (d, w) -> delete.run());
         AlertDialog d = b.create();
         d.getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
         d.show();
+        Popup.fit(d);
         return d;
     }
 
@@ -199,6 +221,22 @@ final class LifePage {
         e.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES | InputType.TYPE_TEXT_FLAG_MULTI_LINE);
         e.setMinLines(3);
         e.setGravity(Gravity.TOP);
+        // Am Computer verliert ein einzeiliges Feld die Umbrüche, deshalb noch einmal.
+        e.setText(text);
+        return e;
+    }
+
+    /** Der Name eines Eintrags. Neue dürfen mehrere auf einmal sein, je Zeile einer. */
+    EditText names(LinearLayout box, String hint, Thing old, String text) {
+        if (old != null) {
+            EditText e = a.field(hint, text);
+            box.addView(Speech.field(a, e, false));
+            return e;
+        }
+        EditText e = lines(hint, text);
+        e.setMinLines(1);
+        box.addView(Speech.field(a, e, true));
+        hint(box, Speech.here(a) ? T.t("Mehrere auf einmal: je Zeile eine Sache. Beim Sprechen trennt die App von selbst.") : T.t("Mehrere auf einmal: je Zeile eine Sache."));
         return e;
     }
 
@@ -246,7 +284,7 @@ final class LifePage {
     }
 
     void toggle(Thing t) {
-        if (t.kind.equals(Thing.HABIT)) Life.check(t, today());
+        if (t.kind.equals(Thing.HABIT)) Done.check(t, a.store.events, a.store.doneLog, System.currentTimeMillis(), a.zone);
         else Life.toggle(t, today());
         a.changed();
     }
@@ -266,7 +304,18 @@ final class LifePage {
             add(t);
         }, () -> habit(null));
         hint(page, T.t("Tippe auf die drei Punkte, um Rhythmus und Erinnerung zu ändern."));
+        page.addView(Ui.text(a, T.t("Erledigte To-dos und Aufgaben im Tagebuch"), 16, Ui.TEXT), Ui.full(a, 18));
+        diary(page);
         if (Edition.medical) hint(page, T.t("Ob und wie viel Vitamin D dein Kind braucht, sagt dir die Kinderarztpraxis."));
+    }
+
+    /** Der Schalter steht auch in den Einstellungen. */
+    void diary(LinearLayout page) {
+        page.addView(Ui.choice(a, new String[] {T.t("Aus"), T.t("An")}, a.store.doneLog ? 1 : 0, i -> {
+            a.store.doneLog = i == 1;
+            a.changed();
+        }), Ui.full(a, 6));
+        hint(page, T.t("Was du abhakst, steht mit Uhrzeit im Tagebuch, auch Aufgaben der Familie. Früher Abgehaktes steht dort ohne Uhrzeit. Gilt nur für dieses Handy."));
     }
 
     private void todos(LinearLayout page, String title, List<Thing> list) {
@@ -371,11 +420,14 @@ final class LifePage {
     }
 
     private void habit(Thing old) {
+        habit(old, "");
+    }
+
+    void habit(Thing old, String text) {
         java.util.TreeSet<Integer> times = new java.util.TreeSet<>();
         if (old != null) times.addAll(Life.times(old));
         LinearLayout box = form(), list = Ui.column(a);
-        EditText name = a.field(T.t("Was ist zu tun?"), old == null ? "" : T.t(old.title));
-        box.addView(name);
+        EditText name = names(box, T.t("Was ist zu tun?"), old, old == null ? text : T.t(old.title));
         Rhythm often = new Rhythm(box, old);
         box.addView(Ui.text(a, T.t("Erinnern, wenn es noch offen ist"), 14, Ui.DIM), Ui.full(a, 12));
         box.addView(list);
@@ -413,12 +465,14 @@ final class LifePage {
         show[0].run();
         show(T.t("To-do"), box, () -> {
             if (get(name).isEmpty()) return;
-            Thing t = old == null ? make(Thing.HABIT, "") : old;
-            often.save(t);
-            // Ein unveränderter Vorschlag bleibt übersetzbar.
-            if (old == null || !get(name).equals(T.t(old.title))) t.title = get(name);
-            Life.times(t, times);
-            Life.put(a.store, t);
+            for (String s : old == null ? Life.lines(get(name)) : Collections.singletonList(get(name))) {
+                Thing t = old == null ? make(Thing.HABIT, "") : old;
+                often.save(t);
+                // Ein unveränderter Vorschlag bleibt übersetzbar.
+                if (old == null || !s.equals(T.t(old.title))) t.title = s;
+                Life.times(t, times);
+                Life.put(a.store, t);
+            }
             a.changed();
             if (!times.isEmpty()) a.askNotifications();
         }, old == null ? null : () -> remove(old, T.t(old.title)));
@@ -606,7 +660,7 @@ final class LifePage {
         box.addView(Ui.button(a, T.t("Karte wählen"), false, v -> {
             String[] all = new String[STEPS.length];
             for (int i = 0; i < all.length; i++) all[i] = split(STEPS[i])[0] + "  " + split(STEPS[i])[1];
-            new AlertDialog.Builder(a).setTitle(T.t("Karte wählen")).setItems(all, (d, i) -> {
+            new Popup(a).setTitle(T.t("Karte wählen")).setItems(all, (d, i) -> {
                 if (!steps.contains(STEPS[i])) steps.add(STEPS[i]);
                 routineRows(rows, steps);
             }).show();
@@ -737,8 +791,12 @@ final class LifePage {
         List<Thing> closed = of(Thing.CLOSED);
         closed.removeIf(t -> t.at + t.count <= today());
         closed.sort((x, y) -> Long.compare(x.at, y.at));
-        for (Thing t : closed) line(page, t.title, "", t.count > 1 ? T.t("{0} bis {1}", day(t.at), day(t.at + t.count - 1)) : day(t.at), () -> remove(t, t.title));
-        page.addView(Ui.button(a, T.t("Schließtag eintragen"), false, v -> a.pickFuture(d -> closedDay(d))), Ui.full(a, 8));
+        for (Thing t : closed) {
+            line(page, t.title, t.text, t.count > 1 ? T.t("{0} bis {1}", day(t.at), day(t.at + t.count - 1)) : day(t.at), () -> closedDay(t, t.at));
+            Attach.show(a, page, t);
+        }
+        if (a.store.can(Thing.CLOSED)) Capture.row(a, page, Split.CLOSED, null);
+        page.addView(Ui.button(a, T.t("Schließtag eintragen"), false, v -> a.pickFuture(d -> closedDay(null, d))), Ui.full(a, 8));
 
         page.addView(Ui.title(a, T.t("Wer abholen darf")));
         for (Thing t : of(Thing.PICKUP)) line(page, t.title, t.text, "", () -> person(t));
@@ -773,7 +831,7 @@ final class LifePage {
     }
 
     /** Neues Bild benennen oder ein vorhandenes ändern. */
-    private void paper(Thing old, java.io.File fresh) {
+    void paper(Thing old, java.io.File fresh) {
         LinearLayout box = form();
         if (fresh != null) box.addView(PhotoField.image(a, fresh, 180, () -> PhotoField.show(a, fresh)));
         EditText name = a.field(T.t("Was ist das? Zum Beispiel Elternbrief"), old == null ? "" : old.title);
@@ -830,22 +888,48 @@ final class LifePage {
         }, null);
     }
 
-    private void closedDay(long first) {
-        int[] days = {1};
+    void closedDay(Thing old, long day) {
+        long[] first = {day};
+        int[] days = {old == null ? 1 : Math.max(1, old.count)}, fixed = {1, 2, 5, 14, 21};
         LinearLayout box = form();
-        EditText why = a.field(T.t("Grund, zum Beispiel Sommerferien"), "");
-        box.addView(Ui.text(a, T.t("Ab {0}", day(first)), 16, Ui.TEXT));
-        box.addView(why, Ui.full(a, 8));
-        int[] fixed = {1, 2, 5, 14, 21};
+        EditText why = a.field(T.t("Grund, zum Beispiel Sommerferien"), old == null ? "" : old.title), note = lines(T.t("Notiz (optional)"), old == null ? "" : old.text);
+        TextView from = Ui.button(a, "", false, null), last = Ui.button(a, "", false, null);
+        Runnable show = () -> {
+            from.setText(T.t("Ab {0}", day(first[0])));
+            last.setText(T.t("bis {0}", day(first[0] + days[0] - 1)));
+        };
+        from.setOnClickListener(v -> a.pickFuture(d -> {
+            first[0] = d;
+            show.run();
+        }));
+        last.setOnClickListener(v -> a.pickFuture(d -> {
+            days[0] = (int) Math.max(1, Math.min(120, d - first[0] + 1));
+            show.run();
+        }));
+        show.run();
+        box.addView(why);
+        box.addView(from, Ui.full(a, 8));
         box.addView(Ui.text(a, T.t("Wie viele Tage?"), 14, Ui.DIM), Ui.full(a, 8));
-        box.addView(Ui.choice(a, new String[] {"1", "2", "5", "14", "21"}, 0, i -> days[0] = fixed[i]), Ui.full(a, 6));
+        int at = -1;
+        for (int i = 0; i < fixed.length; i++) if (fixed[i] == days[0]) at = i;
+        box.addView(Ui.choice(a, new String[] {"1", "2", "5", "14", "21"}, at, i -> {
+            days[0] = fixed[i];
+            show.run();
+        }), Ui.full(a, 6));
+        box.addView(last, Ui.full(a, 6));
+        box.addView(note, Ui.full(a, 8));
+        Attach more = new Attach(a, old, note);
+        box.addView(more.view, Ui.full(a, 10));
         show(T.t("Schließtage"), box, () -> {
-            Thing t = make(Thing.CLOSED, get(why).isEmpty() ? T.t("Schließtag") : get(why));
-            t.at = first;
+            Thing t = old == null ? make(Thing.CLOSED, "") : old;
+            t.title = get(why).isEmpty() ? T.t("Schließtag") : get(why);
+            t.text = get(note);
+            t.at = first[0];
             t.count = days[0];
-            add(t);
+            Life.put(a.store, t);
+            more.save(t);
             a.askNotifications();
-        }, null);
+        }, old == null ? null : () -> remove(old, old.title));
     }
 
     private void person(Thing old) {
@@ -899,6 +983,7 @@ final class LifePage {
             }
         }
         page.addView(Ui.title(a, T.t("Die Woche")));
+        if (a.store.can(Thing.SCHOOL)) Capture.row(a, page, Split.SCHOOL, null);
         for (int i = 1; i <= 6; i++) {
             int day = i;
             Thing t = null;
@@ -907,6 +992,7 @@ final class LifePage {
             StringBuilder b = new StringBuilder();
             for (int k = 0; k < hours.size(); k++) b.append(k == 0 ? "" : "\n").append(k + 1).append(". ").append(hours.get(k));
             line(page, name(day), b.length() == 0 ? T.t("Nichts eingetragen") : b.toString(), "", () -> schoolDay(day));
+            Attach.show(a, page, t);
         }
     }
 
@@ -922,12 +1008,14 @@ final class LifePage {
         box.addView(hours);
         box.addView(Ui.text(a, T.t("Packliste, je Zeile eine Sache"), 14, Ui.DIM), Ui.full(a, 12));
         box.addView(bag);
+        Attach more = new Attach(a, t, null);
+        box.addView(more.view, Ui.full(a, 10));
         show(name(day), box, () -> {
             t.state = day;
             t.text = String.join("\n", Life.lines(get(hours)));
             t.log = String.join("\n", Life.lines(get(bag)));
             Life.put(a.store, t);
-            a.changed();
+            more.save(t);
         }, null);
     }
 
@@ -949,6 +1037,7 @@ final class LifePage {
     private void tasks(LinearLayout page) {
         head(page, "Hausaufgaben und Arbeiten", T.t("Die App erinnert am Tag davor um {0} Uhr, bei Arbeiten zusätzlich drei Tage vorher.", Life.EVENING));
         pair(page, T.t("Neue Hausaufgabe"), () -> task(null), T.t("Neue Arbeit"), () -> a.school.exam(null));
+        if (a.store.can(Thing.TASK)) Capture.row(a, page, Split.TASK, null);
         if (a.store.sees(Rights.EXAMS)) page.addView(Ui.button(a, Look.mark("Klassenarbeiten und Prüfungen") + T.t("Klassenarbeiten und Prüfungen"), false, v -> a.open(MainActivity.EXAMS)), Ui.full(a, 8));
         List<Thing> open = tasks(Life.open(a.store.things)), done = tasks(of(Thing.TASK));
         if (open.isEmpty()) hint(page, T.t("Nichts offen."));
@@ -969,6 +1058,7 @@ final class LifePage {
             if (Exams.is(t)) a.school.exam(t);
             else task(t);
         });
+        if (t.count == 0) Attach.show(a, page, t);
     }
 
     private void task(Thing old) {
@@ -988,6 +1078,8 @@ final class LifePage {
             at[0] = today() + days[i];
             date.setText(T.t("Bis {0}", day(at[0])));
         }), Ui.full(a, 6));
+        Attach more = new Attach(a, old, text);
+        box.addView(more.view, Ui.full(a, 10));
         show(T.t("Hausaufgabe"), box, () -> {
             if (get(name).isEmpty()) return;
             Thing t = old == null ? make(Thing.TASK, "") : old;
@@ -996,7 +1088,7 @@ final class LifePage {
             t.text = get(text);
             t.at = at[0];
             Life.put(a.store, t);
-            a.changed();
+            more.save(t);
             a.askNotifications();
         }, old == null ? null : () -> remove(old, old.title));
     }
@@ -1020,33 +1112,81 @@ final class LifePage {
         }, () -> chore(null));
         page.addView(Ui.title(a, T.t("Belohnungen")));
         for (Thing t : of(Thing.REWARD)) {
+            if (Life.over(t)) continue;
             int price = (int) Math.round(t.value), missing = price - stars;
-            line(page, t.title, missing > 0 ? T.t("Es fehlen noch {0}", "⭐ " + missing) : T.t("Geschafft! Zum Einlösen antippen"), "⭐ " + price, () -> new AlertDialog.Builder(a).setTitle(t.title)
-                    .setItems(new String[] {T.t("Einlösen"), T.t("Löschen")}, (d, i) -> {
+            line(page, t.title, (missing > 0 ? T.t("Es fehlen noch {0}", "⭐ " + missing) : T.t("Geschafft! Zum Einlösen antippen")) + (t.state == Life.LIMITED ? "\n" + T.t("Einmalig") : ""), "⭐ " + price, () -> new Popup(a).setTitle(t.title)
+                    .setItems(new String[] {T.t("Einlösen"), T.t("Ändern"), T.t("Löschen")}, (d, i) -> {
                         if (i == 1) {
-                            // Eingelöste Sterne kämen sonst zurück.
-                            if (t.count == 0) remove(t, t.title);
-                            else a.toast(T.t("Eine eingelöste Belohnung bleibt in der Liste, damit die Sterne stimmen."));
+                            reward(t);
+                        } else if (i == 2) {
+                            drop(t);
                         } else if (Life.stars(a.store.things) < price) {
                             a.toast(T.t("Dafür fehlen noch Sterne."));
                         } else {
-                            t.count++;
+                            Life.redeem(t, System.currentTimeMillis(), a.store.me);
                             a.changed();
                         }
                     }).show());
         }
-        page.addView(Ui.button(a, T.t("Belohnung hinzufügen"), false, v -> starred(T.t("Belohnung"), T.t("Zum Beispiel Eis essen gehen"), "", new int[] {5, 10, 20, 50}, 10, (s, n) -> {
-            Thing t = make(Thing.REWARD, s);
-            t.value = n;
-            add(t);
-        }, null)), Ui.full(a, 8));
+        page.addView(Ui.button(a, T.t("Belohnung hinzufügen"), false, v -> reward(null)), Ui.full(a, 8));
+        redeemed(page);
+    }
+
+    private void reward(Thing old) {
+        int[] state = {old == null ? 0 : old.state};
+        LinearLayout often = Ui.column(a);
+        often.addView(Ui.text(a, T.t("Wie oft einlösbar?"), 14, Ui.DIM));
+        often.addView(Ui.choice(a, new String[] {T.t("Immer"), T.t("Einmalig")}, state[0], i -> state[0] = i), Ui.full(a, 6));
+        often.addView(Ui.text(a, T.t("Einmalige verschwinden nach dem Einlösen und stehen dann nur noch bei „Eingelöste Sterne“."), 14, Ui.DIM), Ui.full(a, 8));
+        starred(T.t("Belohnung"), T.t("Zum Beispiel Eis essen gehen"), old == null ? "" : old.title, new int[] {5, 10, 20, 50}, old == null ? 10 : (int) Math.round(old.value), often, (s, n) -> {
+            Thing fresh = make(Thing.REWARD, s), t = Life.reward(old == null ? fresh : old, fresh, s, n, state[0]);
+            if (t == fresh) a.store.things.add(t);
+            else Life.put(a.store, t);
+            a.changed();
+        }, old == null ? null : () -> drop(old));
+    }
+
+    /** Eingelöste Sterne kämen beim Löschen zurück. Dann verschwindet sie nur aus der Liste und bleibt im Verlauf. */
+    private void drop(Thing t) {
+        if (t.count == 0) {
+            remove(t, t.title);
+            return;
+        }
+        t.state = Life.LIMITED;
+        a.changed();
+    }
+
+    private static final int SHOWN = 10;
+    private boolean everyRedeemed;
+
+    /** Was es für die Sterne schon gab. */
+    private void redeemed(LinearLayout page) {
+        List<Life.Redeemed> l = Life.redeemed(a.store.things);
+        if (l.isEmpty()) return;
+        int sum = 0;
+        for (Life.Redeemed r : l) sum += r.stars();
+        page.addView(Ui.title(a, T.t("Eingelöste Sterne")));
+        page.addView(Ui.text(a, T.t("Insgesamt eingelöst: {0}", "⭐ " + sum), 15, Ui.DIM), Ui.full(a, 4));
+        for (Life.Redeemed r : everyRedeemed ? l : l.subList(0, Math.min(SHOWN, l.size()))) {
+            String when = r.at == 0 ? T.t("{0} mal, noch ohne Datum", r.times)
+                    : java.time.Instant.ofEpochMilli(r.at).atZone(java.time.ZoneId.systemDefault()).format(T.date("EE d.M.yyyy, HH:mm")) + (r.by.isEmpty() ? "" : ", " + r.by);
+            line(page, r.reward.title, when, "⭐ " + r.stars(), r.at == 0 ? null : () -> new Popup(a).setTitle(T.t("Einlösen zurücknehmen?")).setMessage(r.reward.title + ", " + when + "\n\n" + T.t("Die Sterne sind dann wieder da: {0}", "⭐ " + r.stars()))
+                    .setNegativeButton(T.t("Abbrechen"), null).setPositiveButton(T.t("Zurücknehmen"), (d, w) -> {
+                        Life.unredeem(r);
+                        a.changed();
+                    }).show());
+        }
+        if (l.size() > SHOWN && !everyRedeemed) page.addView(Ui.button(a, T.t("Alle anzeigen"), false, v -> {
+            everyRedeemed = true;
+            a.render();
+        }), Ui.full(a, 8));
     }
 
     private interface Starred {
         void set(String name, int stars);
     }
 
-    private void starred(String title, String hint, String name, int[] counts, int now, Starred done, Runnable delete) {
+    private void starred(String title, String hint, String name, int[] counts, int now, View more, Starred done, Runnable delete) {
         int[] n = {now};
         LinearLayout box = form();
         EditText e = a.field(hint, name);
@@ -1054,13 +1194,14 @@ final class LifePage {
         String[] names = new String[counts.length];
         for (int i = 0; i < names.length; i++) names[i] = "⭐ " + counts[i];
         box.addView(Ui.choice(a, names, DiaryPage.index(counts, now), i -> n[0] = counts[i]), Ui.full(a, 12));
+        if (more != null) box.addView(more, Ui.full(a, 16));
         show(title, box, () -> {
             if (!get(e).isEmpty()) done.set(get(e), n[0]);
         }, delete);
     }
 
     private void chore(Thing old) {
-        starred(T.t("Aufgabe"), T.t("Zum Beispiel Müll rausbringen"), old == null ? "" : T.t(old.title), new int[] {1, 2, 3, 5}, old == null ? 1 : (int) old.value, (s, n) -> {
+        starred(T.t("Aufgabe"), T.t("Zum Beispiel Müll rausbringen"), old == null ? "" : T.t(old.title), new int[] {1, 2, 3, 5}, old == null ? 1 : (int) old.value, null, (s, n) -> {
             if (old != null && n != old.value && old.count > 0) {
                 // Schon verdiente Sterne behalten ihren Wert.
                 Thing t = make(Thing.CHORE, s);
@@ -1121,7 +1262,7 @@ final class LifePage {
         pair(page, T.t("Bekommen"), () -> amount(1), T.t("Ausgegeben"), () -> amount(-1));
         line(page, T.t("Jede Woche"), week.count > 0 ? T.t("Das nächste Mal: {0}", day(week.at)) : T.t("Nicht eingestellt"), week.count > 0 ? euro(week.count) : "", () -> {
             LinearLayout box = form();
-            EditText e = number(T.t("Betrag je Woche, 0 schaltet es aus"), week.count == 0 ? "" : String.format(Locale.ROOT, "%.2f", week.count / 100.0));
+            EditText e = number(T.t("Betrag je Woche, 0 schaltet es aus"), Money.text(week.count));
             box.addView(e);
             show(T.t("Jede Woche"), box, () -> {
                 int c = Life.money(get(e));
@@ -1141,11 +1282,13 @@ final class LifePage {
         for (Thing t : list.subList(0, Math.min(30, list.size()))) line(page, T.t(t.title), a.stamp(t.at), (t.count > 0 ? "+" : "") + euro(t.count), () -> remove(t, T.t(t.title)));
     }
 
-    private EditText number(String hint, String value) {
+    /** Ein Feld für einen Betrag. */
+    EditText number(String hint, String value) {
         EditText e = a.field(hint, value);
         e.setInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL);
-        // Deutsche Tastaturen schreiben ein Komma.
-        e.setKeyListener(android.text.method.DigitsKeyListener.getInstance("0123456789.,"));
+        // Deutsche Tastaturen schreiben ein Komma. Manche Sprachen trennen Tausender mit einem Leerzeichen.
+        e.setKeyListener(android.text.method.DigitsKeyListener.getInstance("0123456789.,\u00a0"));
+        Money.watch(e);
         return e;
     }
 
@@ -1238,6 +1381,7 @@ final class LifePage {
                     Life.put(a.store, t);
                     a.changed();
                 }, () -> wish(occasion, t)), Ui.full(a, 6));
+                Attach.show(a, page, t);
                 out.add((t.state == 1 ? "★ " : "• ") + t.title + (t.log.isEmpty() ? "" : " (" + t.log.replace("\n", ", ") + ")"));
             }
             if (e.getValue().size() < Life.WISHES) page.addView(Ui.button(a, T.t("Wunsch hinzufügen"), false, v -> wish(occasion, null)), Ui.full(a, 8));
@@ -1245,6 +1389,7 @@ final class LifePage {
         if (!all.isEmpty()) page.addView(Ui.button(a, T.t("Als Nachricht teilen"), true, v -> a.share(T.t("Wunschliste von {0}", a.babyName()) + "\n\n" + String.join("\n", out), T.t("Wunschliste"))), Ui.full(a, 18));
         List<Thing> have = new ArrayList<>();
         for (String o : all.keySet()) have.add(make("", o));
+        if (a.store.opens(MainActivity.GIFTS)) page.addView(Ui.button(a, T.t(GiftPage.NAME), false, v -> a.open(MainActivity.GIFTS)), Ui.full(a, 8));
         page.addView(Ui.text(a, T.t("Wähle einen Anlass und trage den ersten Wunsch ein."), 14, Ui.DIM), Ui.full(a, 18));
         suggest(page, OCCASIONS, have, o -> wish(o, null), () -> {
             EditText e = a.field(T.t("Anlass, zum Beispiel Taufe"), "");
@@ -1261,18 +1406,32 @@ final class LifePage {
     }
 
     private void wish(String occasion, Thing old) {
-        EditText name = a.field(T.t("Was wünscht sich dein Kind?"), old == null ? "" : old.title), more = a.field(T.t("Größe, Farbe oder Link (optional)"), old == null ? "" : old.log);
+        EditText more = a.field(T.t("Größe, Farbe oder Link (optional)"), old == null ? "" : old.log);
         LinearLayout box = form();
-        box.addView(name);
+        EditText name = names(box, T.t("Was wünscht sich dein Kind?"), old, old == null ? "" : old.title);
         box.addView(more, Ui.full(a, 8));
+        Attach pic = new Attach(a, old, more);
+        box.addView(pic.view, Ui.full(a, 10));
         show(T.t(occasion), box, () -> {
             if (get(name).isEmpty()) return;
-            Thing t = old == null ? make(Thing.WISH, "") : old;
-            t.title = get(name);
-            t.text = occasion;
-            t.log = get(more);
-            Life.put(a.store, t);
-            a.changed();
+            List<String> all = old == null ? Life.lines(get(name)) : Collections.singletonList(get(name));
+            List<Thing> there = Life.wishes(a.store.things, OCCASIONS).get(occasion);
+            int left = Life.WISHES - (there == null ? 0 : there.size());
+            if (old == null && all.size() > left) a.toast(T.t("Für diesen Anlass passen {0} Wünsche auf die Liste, der Rest fehlt noch.", Life.WISHES));
+            for (int i = 0; i < (old == null ? Math.min(all.size(), left) : 1); i++) {
+                Thing t = old == null ? make(Thing.WISH, "") : old;
+                t.title = all.get(i);
+                t.text = occasion;
+                // Größe, Foto und Aufnahme gehören zu dem, was zuerst genannt wurde.
+                if (i > 0) {
+                    Life.put(a.store, t);
+                    a.changed();
+                    continue;
+                }
+                t.log = get(more);
+                Life.put(a.store, t);
+                pic.save(t);
+            }
         }, old == null ? null : () -> remove(old, old.title));
     }
 

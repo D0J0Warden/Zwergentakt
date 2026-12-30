@@ -52,6 +52,6 @@ final class HomeForm {
         }
         android.widget.ScrollView scroll = new android.widget.ScrollView(a);
         scroll.addView(box);
-        new AlertDialog.Builder(a).setTitle(T.t("Auf den Startbildschirm")).setView(scroll).setPositiveButton(T.t("Fertig"), (d, w) -> a.render()).show();
+        new Popup(a).setTitle(T.t("Auf den Startbildschirm")).setView(scroll).setPositiveButton(T.t("Fertig"), (d, w) -> a.render()).show();
     }
 }

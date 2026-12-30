@@ -26,7 +26,7 @@ final class ChecksForm {
 
     static void show(MainActivity a, LinearLayout box, String hint, Runnable changed) {
         int[] t = times(a);
-        box.addView(Ui.text(a, T.t("Wann nachsehen?"), 16, Ui.TEXT), Ui.full(a, 14));
+        box.addView(Look.heading(a, "🕗", T.t("Wann nachsehen?")), Ui.full(a, 14));
         for (int i = 0; i < t.length; i++) {
             int k = i;
             LinearLayout row = Ui.row(a);

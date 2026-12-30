@@ -197,6 +197,31 @@ var host = (function() {
     a.click();
     setTimeout(function() { URL.revokeObjectURL(a.href); }, 60000);
   };
+  /** Erst laden, dann zeigen: GitHub liefert die Datei nicht als Video aus. */
+  h.film = function(url, close, title, failed) {
+    var box = document.createElement('dialog'), v = document.createElement('video'), b = document.createElement('button'), t = document.createElement('p'), src = '';
+    box.style.cssText = 'padding:12px;border:0;border-radius:20px;background:#0d1833;color:#f0f4ff;text-align:center;max-width:95vw';
+    v.style.cssText = 'display:none;max-width:90vw;max-height:78vh;border-radius:12px';
+    b.style.cssText = 'display:block;margin:12px auto 0;padding:12px 28px;border:0;border-radius:24px;background:#24345f;color:inherit;font:inherit';
+    v.controls = true;
+    v.playsInline = true;
+    v.setAttribute('aria-label', title);
+    t.textContent = title + ' …';
+    b.textContent = close;
+    b.onclick = function() { box.close(); };
+    box.onclose = function() { v.pause(); if (src) URL.revokeObjectURL(src); src = 'x'; box.remove(); };
+    box.append(t, v, b);
+    document.body.append(box);
+    box.showModal();
+    fetch(url).then(function(r) { if (!r.ok) throw r.status; return r.arrayBuffer(); }).then(function(d) {
+      if (src) return;
+      src = URL.createObjectURL(new Blob([d], {type: 'video/mp4'}));
+      t.style.display = 'none';
+      v.style.display = 'block';
+      v.src = src;
+      v.play().catch(function() {});
+    }).catch(function() { t.textContent = failed; });
+  };
   h.append = function(name, part) {
     if (!parts.has(name)) parts.set(name, []);
     parts.get(name).push(new Blob([part]));
@@ -225,6 +250,16 @@ var host = (function() {
     if (navigator.canShare && navigator.canShare({files: [f]}) && matchMedia('(pointer: coarse)').matches) navigator.share({files: [f]}).catch(function() {});
     else h.download(name, type, data);
   };
+  h.pack = [];
+  /** Am Computer gibt es kein gemeinsames Teilen: Text in die Zwischenablage, Bilder als Dateien. */
+  h.sharePack = function(title, text) {
+    var files = h.pack;
+    h.pack = [];
+    if (navigator.canShare && navigator.canShare({files: files}) && matchMedia('(pointer: coarse)').matches) return navigator.share({files: files, title: title || undefined, text: text}).catch(function() {});
+    files.forEach(function(f) { h.download(f.name, f.type, f); });
+    h.copy(text);
+    h.toast(h.words.copied);
+  };
   h.open = function(url) {
     if (/^https?:/.test(url)) window.open(url, '_blank', 'noopener');
     else location.href = url;
@@ -249,7 +284,7 @@ var host = (function() {
     v.className = 'camera';
     v.muted = v.playsInline = true;
     box.append(v);
-    (navigator.mediaDevices ? navigator.mediaDevices.getUserMedia({video: {facingMode: 'environment', width: {ideal: 1280}}}) : Promise.reject()).then(function(s) {
+    (navigator.mediaDevices ? navigator.mediaDevices.getUserMedia({video: {facingMode: 'environment', width: {ideal: 1920}}}) : Promise.reject()).then(function(s) {
       stream = s;
       if (stopped) return s.getTracks().forEach(function(t) { t.stop(); });
       v.srcObject = s;
@@ -303,10 +338,11 @@ var host = (function() {
         open = '';
         for (var i = e.resultIndex; i < e.results.length; i++) {
           var t = e.results[i][0].transcript.trim();
-          if (e.results[i].isFinal) sure += (sure ? ' ' : '') + t;
+          // Jeder Abschnitt steht in einer eigenen Zeile, was zusammengehört, fügt Say wieder zusammen.
+          if (e.results[i].isFinal) sure += (sure ? '\n' : '') + t;
           else open += (open ? ' ' : '') + t;
         }
-        live(sure + (sure && open ? ' ' : '') + open);
+        live(sure + (sure && open ? '\n' : '') + open);
       };
       r.onerror = function(e) { if (e.error !== 'no-speech') stopped = true; };
       // Nach längerer Stille hört der Browser von selbst auf.
@@ -317,17 +353,41 @@ var host = (function() {
     return {stop: function() { stopped = true; try { r.stop(); } catch (e) { end(); } setTimeout(end, 4000); }};
   };
   h.record = function(bits) {
-    var chunks = [], stream, r;
+    var chunks = [], stream, r, sound, ear, wave, top = 0, timer;
     navigator.mediaDevices.getUserMedia({audio: true}).then(function(s) {
       stream = s;
       if (chunks === null) return s.getTracks().forEach(function(t) { t.stop(); });
       r = new MediaRecorder(s, {audioBitsPerSecond: bits, mimeType: ['audio/webm;codecs=opus', 'audio/mp4'].find(function(t) { return MediaRecorder.isTypeSupported(t); }) || ''});
       r.ondataavailable = async function(e) { var l = chunks; if (l) l.push(new Int8Array(await e.data.arrayBuffer())); };
       r.start(200);
+      // Nur die Lautstärke, damit die Aufnahme bei Stille enden kann.
+      try {
+        sound = new AudioContext();
+        ear = sound.createAnalyser();
+        ear.fftSize = 2048;
+        wave = new Float32Array(2048);
+        sound.createMediaStreamSource(s).connect(ear);
+        timer = setInterval(listen, 40);
+      } catch (e) {}
     }, function() {});
-    return {end: function() {
+    function listen() {
+      ear.getFloatTimeDomainData(wave);
+      for (var i = 0; i < wave.length; i++) top = Math.max(top, Math.abs(wave[i]));
+    }
+    return {peak: function() {
+      // Ohne Messung zählt alles als Ton, dann endet nichts von selbst.
+      var t = timer && sound.state === 'running' ? Math.min(32767, Math.round(top * 32767)) : 32767;
+      top = 0;
+      return t;
+    }, hold: function(on) {
+      if (r && r.state === (on ? 'recording' : 'paused')) r[on ? 'pause' : 'resume']();
+      if (stream) stream.getTracks().forEach(function(t) { t.enabled = !on; });
+    }, end: function() {
       var l = chunks || [], n = 0, a;
       chunks = null;
+      clearInterval(timer);
+      if (sound) sound.close();
+      sound = timer = null;
       if (r && r.state !== 'inactive') r.stop();
       if (stream) stream.getTracks().forEach(function(t) { t.stop(); });
       l.forEach(function(c) { n += c.length; });

@@ -130,7 +130,7 @@ final class WorkMode {
         box.addView(Ui.text(a, T.t("Wecker, die du selbst auf diesem Handy stellst, klingeln immer."), 14, Ui.DIM), Ui.full(a, 10));
         android.widget.ScrollView scroll = new android.widget.ScrollView(a);
         scroll.addView(box);
-        new AlertDialog.Builder(a).setTitle(T.t("Arbeitsmodus")).setView(scroll).setNegativeButton(T.t("Abbrechen"), null)
+        new Popup(a).setTitle(T.t("Arbeitsmodus")).setView(scroll).setNegativeButton(T.t("Abbrechen"), null)
                 .setPositiveButton(T.t("Speichern"), (d, x) -> {
                     // Neue Zeiten gelten gleich, auch wenn heute schon ausgeschaltet wurde.
                     w.off = 0;

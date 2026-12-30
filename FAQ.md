@@ -2,6 +2,82 @@
 
 Warum manches in Zwergentakt so gelöst ist. Dieselben Antworten stehen in der App unter „Mehr“, „Fragen und Antworten“.
 
+## Wo kann ich sprechen statt tippen?
+
+Überall, wo du das farbige Mikrofon siehst. Beim Schreiben hört es nach einem Tipp gleich zu, noch ein Tipp macht Pause: Notizen im Tagebuch, Termine, Hobbys, Album, Pinnwand, Aufgaben, Einkauf, Abstimmungen, eigene Kacheln, Packlisten, Fragen an die Hebamme, Elternabende, Lernthemen und die Suche.
+
+Mehreres auf einmal sprichst du bei Speiseplan, Stundenplan, Hausaufgaben, Klassenarbeiten, Schließtagen, Terminen, Elternabenden und Fristen. Die App teilt das nach Tagen und Fächern auf, du prüfst es vor dem Speichern.
+
+Als Aufnahme zum Anhören geht es im Tagebuch, in der Nachtansicht, bei den Fragen an die Hebamme, an der Pinnwand und bei Einträgen aus Kita und Schule. Ab Android 13 schreibt die App auf Wunsch gleich mit.
+
+## Kann ich mehreres hintereinander sagen?
+
+Ja. Bei Einkaufslisten, To-dos, Aufgaben, Wünschen, Geschenken, Packlisten und Hobbys sagst du alles nacheinander. Eine kurze Pause, „und“ oder eine Menge trennt die Einträge. Auf Deutsch erkennt die App auch viele Waren ohne Pause. Aus einer Aufnahme im Tagebuch machst du mit „Aufteilen“ einzelne Einträge, zum Beispiel Einkäufe, Aufgaben oder Termine. Prüfe den Text vor dem Speichern.
+
+## Wo kann ich wischen?
+
+Von Seite zu Seite: Heute, Tagebuch, Orga, Statistik und Mehr liegen nebeneinander, nach links kommt die nächste. Auf allen anderen Seiten geht es nach rechts zurück.
+
+Zum Blättern: auf „Heute“ auf Datum, Bogen und der Karte darunter von Tag zu Tag, dazu im Kalender, bei Hobbys, Speiseplan und Budgetplaner, beim Nachtragen im Tagebuch und bei Fotos im Album.
+
+Zum Abhaken: Aufgaben, Gewohnheiten, Hausaufgaben und Einkäufe nach rechts wischen. Zum Löschen: Termine in „Alle Termine“, Nachrichten an der Familienpinnwand und Einkäufe nach links wischen. „Rückgängig“ oder eine Nachfrage schützt vor Versehen.
+
+Von oben nach unten gewischt, gleicht die App ab. Für alles gibt es weiter einen Knopf. Mit der Maus am Computer lässt sich nicht wischen, mit dem Finger auf einem Touchscreen schon. Auch Gerichte im Speiseplan löschst du mit einem Wisch nach links.
+
+## Wer sieht welche Termine?
+
+Unter „Alle Termine“ steht alles, was dieses Handy sehen darf: die Termine der Kinder und die der Familie. Handys mit der Rolle „Kind“ zeigen nur eigene Termine und die für alle. Erinnert werden die Personen, die beim Termin ausgewählt sind.
+
+## Kann ich einen Termin nur für mich eintragen?
+
+Ja. Wähle beim Eintragen „Nur ich“ oder tippe am Termin auf das Schloss. Der Termin bleibt dann nur auf diesem Handy, auch ein zweites eigenes Gerät zeigt ihn nicht. Er geht nicht in die gemeinsame Datei und nicht an die Betreuung. In Ausdrucken und Tabellen steht nur „Privater Termin“ mit der Zeit. Ist er erledigt oder vorbei, steht auch hier nur noch das, alles Weitere siehst du nach einem Tipp darauf.
+
+Deine eigene Sicherung enthält ihn. Wer dein entsperrtes Handy in der Hand hat, kann ihn öffnen. Auf Android schützt davor die App-Sperre.
+
+## Was bedeuten die Dreiecke im Kalender?
+
+Die Farbe zeigt, für wen etwas ist. Weiß steht für alle. Die Spitze zeigt, was es ist: nach oben ein Termin, nach unten etwas aus Schule oder Kita, zur Seite ein Schließtag. Welche Farbe zu wem gehört, steht unter dem Kalender. Die Farben legt jedes Handy für sich fest.
+
+## Was passiert nach einem Termin?
+
+Sechs Stunden nach dem Beginn fragt die App in einem Fenster, ob der Termin erledigt ist. „Erledigt“ legt ihn ins Archiv, „Verschieben“ gibt ihm einen neuen Tag, und bei „Später“ fragt sie am nächsten Tag noch einmal. Das Archiv steht unten bei den Terminen. Gefragt wird nur, wer den Termin ändern darf, und nur bei einmaligen Terminen der letzten zwei Wochen.
+
+Mit „Gelesen“ verschwindet ein Termin von „Heute“, aber nur auf diesem Handy. Die Erinnerung kommt trotzdem.
+
+## Wer sieht den Budgetplaner?
+
+Von Anfang an nur Eltern. Unter „Familie“, „Rollen und Berechtigungen“ gibst du ihn für andere frei, zum Ansehen oder zum Ändern. Jede Familie hat einen eigenen. Zusätzlich lässt er sich mit der Elternsperre schützen.
+
+Die Beträge stehen verschlüsselt in der gemeinsamen Datei der Familie. Die Rolle blendet sie in der App aus, ist aber keine eigene Verschlüsselung. Mit einer Bank verbindet sich die App nicht, und sie gibt keinen Rat zu Geldanlagen oder Krediten.
+
+## Sieht mein Kind die Geschenkliste?
+
+Nicht auf einem Handy mit der Rolle „Kind“, auch nicht über Suche, Sicherung oder Papierkorb. Auf deinem eigenen Handy hält die Elternsperre die Seite geschlossen. Eltern sowie Großeltern und Betreuung sehen und ändern sie, für andere Rollen gibst du sie frei.
+
+Die Rolle blendet aus, sie ist keine eigene Verschlüsselung: In der gemeinsamen Datei steht die Liste mit. Fotos und Aufnahmen bleiben auf dem Handy, auf dem du sie gemacht hast.
+
+## Wie funktioniert das mit Kita, Schule und Verein? (Beta)
+
+Die Einrichtung legt in Zwergentakt eine Organisation an und zeigt ihren Verbindungscode. Du scannst ihn, wählst Kind und Angaben aus und zeigst dafür einen QR-Code. Elternbriefe, Termine und Einverständnisse kommen genauso zurück.
+
+Von sich aus geht alles nur über diese verschlüsselten QR-Codes. Bietet die Einrichtung es an und stimmst du zu, geht es genauso verschlüsselt auch von zu Hause. Fotos, Tagebuch und Schlaf lassen sich nicht übergeben. Die Funktion ist eine Beta: Prüfe wichtige Angaben noch einmal im Gespräch.
+
+## Wer kann unsere Familiendatei noch lesen, wenn ich jemanden entferne?
+
+Alles, was danach in die Datei geschrieben wird, nicht mehr. Die App nimmt den Code der Person heraus, und alle anderen Handys holen sich beim nächsten Abgleich neue Codes. Was die Person schon auf dem Handy hat, bleibt dort, und ältere Fassungen der Datei lassen sich noch öffnen, falls sie eine hat. Nimm ihr deshalb auch am Speicherort den Zugriff, zum Beispiel in Google Drive. Alles Genaue steht im [Infoblatt „Zugriff und Übertragung“](INFOBLATT-DATENSCHUTZ.md).
+
+## Wo liest die App Text aus Bildern?
+
+Bei Speiseplan, Stundenplan, Hausaufgaben, Klassenarbeiten, Schließtagen, Terminen, Elternabenden und Fristen: Tippe auf die Kamera. Das Lesen passiert auf deinem Gerät, das Bild geht an niemanden. Gedrucktes klappt gut, wenn das Foto gerade und hell ist. Handschrift erkennt die App meistens nicht. Alles ist nur ein Vorschlag, den du vor dem Speichern prüfst. Ein Speiseplan darf auch vier Wochen oder einen ganzen Monat umfassen, als Foto, Bildschirmfoto oder als PDF (nicht im Browser). Kürzel für Allergene lässt die App weg, bei einer Allergie gilt immer der Plan der Einrichtung.
+
+## Was ist die Datei mit der Endung .zwergenfile?
+
+Ab Version 6.0 speichert Zwergentakt die gemeinsame Datei und Sicherungen in einem eigenen, sparsameren Format. Die App stellt von selbst um, sobald alle Handys der Familie 6.0 haben. Vorher legt sie eine Kopie an, danach vergleicht sie beide Fassungen. Am Speicherort, zum Beispiel in Google Drive, behält die Datei ihren Namen. Alte Sicherungen mit der Endung .json öffnet die App weiterhin.
+
+## Wie läuft die Umstellung bei mehreren Familien?
+
+Jede Familie hat ihre eigene Datei und stellt für sich um, sobald alle Handys dieser Familie Version 6.0 haben. Nutzt in einer Familie noch jemand eine ältere Version, wartet nur diese Familie. Ihr könnt überall ganz normal weiter eintragen, auch bei einem Kind, das in mehreren Familien ist. Den Stand jeder Familie siehst du unter „Mehr“, „Familie“.
+
 ## Warum ist die App bei Google Play anders als auf GitHub?
 
 Google nimmt Apps mit medizinischen Funktionen nur von Organisationen an. Ich veröffentliche als Privatperson und möchte dafür keine Firma und keinen Verein gründen. Deshalb fehlen dort zum Beispiel Krankheit, Medikamente, Impfkalender und U-Untersuchungen. Auf GitHub steht die vollständige App.
@@ -10,13 +86,21 @@ Google nimmt Apps mit medizinischen Funktionen nur von Organisationen an. Ich ve
 
 Nein. Versteckte Funktionen, die erst nach der Prüfung durch Google auftauchen, verstoßen gegen die Regeln von Google Play. Wer die App aus Google Play hat, sieht deshalb nur, was es in der vollständigen App noch gibt.
 
-## Warum läuft der Abgleich über Google Drive?
+## Warum läuft der Abgleich über einen Cloud-Speicher?
 
 Ein eigener Server kostet jeden Monat Geld, und eure Einträge lägen dann bei mir. So liegen sie verschlüsselt in einer Datei, die euch gehört, und die App kann kostenlos bleiben.
 
+## Geht auch ein anderer Speicher als Google Drive?
+
+Ja, Google Drive ist nur ein Beispiel. Geeignet ist jeder Speicher, der in der Dateiauswahl des Handys erscheint, in dem die App lesen und schreiben darf und den ihr untereinander teilen könnt. Ob euer Anbieter das kann, zeigt ein erster Abgleich mit zwei Handys. Die Hinweise zu Menüs und Schaltern in der App beschreiben Google Drive, bei anderen heißt es ähnlich.
+
 ## Warum dauert der Abgleich manchmal länger?
 
-Zwergentakt schreibt eure Einträge in die gemeinsame Datei, aber hoch- und herunterladen muss sie Google Drive. Außerdem bremst Android Apps im Hintergrund, um Strom zu sparen. Unter „Familie“ zeigt „Abgleich prüfen“, ob alles ankommt.
+Zwergentakt schreibt eure Einträge in die gemeinsame Datei, aber hoch- und herunterladen muss sie der Speicherort, zum Beispiel Google Drive. Außerdem bremst Android Apps im Hintergrund, um Strom zu sparen. Unter „Familie“ zeigt „Abgleich prüfen“, ob alles ankommt.
+
+## Warum kommen Erinnerungen oder Einträge zu spät?
+
+Viele Handys sparen Strom, indem sie Apps bremsen, die nicht offen sind, zum Beispiel von Xiaomi, Huawei, Samsung, Oppo und OnePlus. In den Einstellungen steht unter „Benachrichtigungen und Erinnerungen“ der Punkt „Energiesparen“. Er führt direkt zur passenden Seite deines Handys. Umstellen kannst nur du, die App darf es nicht selbst.
 
 ## Warum brauchen alle Handys eine aktuelle Version?
 
@@ -26,9 +110,13 @@ Neue Funktionen ändern manchmal den Aufbau der gemeinsamen Datei. Ein Handy mit
 
 Die App rechnet mit euren Einträgen und allgemeinen Empfehlungen. Jedes Kind hat aber seinen eigenen Takt. Fragt bei Sorgen immer ärztlich nach, das kann keine App ersetzen.
 
-## Warum ist der Quellcode offen, darf aber nicht verändert werden?
+## Darf ich die App auch geschäftlich nutzen?
 
-Alle sollen nachsehen können, was die App mit ihren Daten macht. Veränderte Kopien erlaubt die Lizenz nicht. Unverändert und kostenlos weitergeben darfst du die App gern.
+Ja. Private und geschäftliche Nutzung sind gleichgestellt. Familien, Kitas, Tagespflege, Hebammen, Schulen, Vereine und Firmen nutzen die aktuellen Versionen kostenlos. Spätere Versionen können kostenpflichtige Teile enthalten, die sind dann gekennzeichnet. Die App verkaufen oder kommerziell anbieten darf niemand.
+
+## Darf ich den Quellcode verändern?
+
+Ja, aber nur für dich privat. Veränderte Fassungen darfst du nicht veröffentlichen, weitergeben oder kommerziell anbieten. Offen ist der Quellcode, damit alle nachsehen können, was die App mit ihren Daten macht. Die unveränderte App darfst du gern kostenlos weitergeben.
 
 ## Warum kann ich YouTube-Musik nicht als Datei speichern?
 

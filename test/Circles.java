@@ -229,6 +229,20 @@ public class Circles {
         String gone = Person.code(oma);
         l.remove(oma);
         check(!opens(Vault.seal("x", "Inhalt", Person.locks(l), 2), gone) && opens(Vault.seal("x", "Inhalt", Person.locks(l), 2), Person.code(mama)), "entfernt: nur dieser Code gilt nicht mehr");
+        // Wer dabei war, kennt aus der Datei auch die Codes der anderen. Sie gelten nach dem Entfernen nur noch, bis jedes Handy einen neuen hat.
+        Thing papa = Person.make("Papa", Role.PARENT, ""), tante = Person.make("Tante", Role.CARER, "");
+        Person.join(papa, "h3");
+        Person.invite(tante);
+        l.add(papa);
+        l.add(tante);
+        String[] seen = {Person.code(mama), Person.code(papa), Person.code(tante)};
+        Person.renew(l);
+        check(!Person.code(tante).equals(seen[2]) && Person.renews(mama) && Person.renews(papa) && !Person.renews(tante) && Person.mine(l, "h3") == papa && Person.code(papa).equals(seen[1]), "erneuern: vorgemerkt, Einladung sofort neu");
+        for (Thing t : new Thing[] {mama, papa}) if (Person.renews(t)) Person.join(t, Person.phone(t));
+        file = Vault.seal("x", "Inhalt", Person.locks(l), 2);
+        check(!opens(file, seen[0]) && !opens(file, seen[1]) && !opens(file, seen[2]) && opens(file, Person.code(mama)) && opens(file, Person.code(papa)) && !Person.renews(mama), "erneuern: gemerkte Codes öffnen nichts Neues");
+        l.remove(papa);
+        l.remove(tante);
         // Der frühere gemeinsame Code bleibt, bis alle Handys von damals einen eigenen haben.
         long now = System.currentTimeMillis();
         String common = Vault.newCode();

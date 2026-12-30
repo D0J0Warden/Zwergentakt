@@ -8,7 +8,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class Intent implements Parcelable {
-    public static final String ACTION_VIEW = "android.intent.action.VIEW", ACTION_SEND = "android.intent.action.SEND", ACTION_SENDTO = "android.intent.action.SENDTO", ACTION_DIAL = "android.intent.action.DIAL",
+    public static final String ACTION_VIEW = "android.intent.action.VIEW", ACTION_SEND = "android.intent.action.SEND", ACTION_SEND_MULTIPLE = "android.intent.action.SEND_MULTIPLE", ACTION_SENDTO = "android.intent.action.SENDTO", ACTION_DIAL = "android.intent.action.DIAL",
             ACTION_CHOOSER = "android.intent.action.CHOOSER", ACTION_OPEN_DOCUMENT = "android.intent.action.OPEN_DOCUMENT", ACTION_CREATE_DOCUMENT = "android.intent.action.CREATE_DOCUMENT",
             ACTION_OPEN_DOCUMENT_TREE = "android.intent.action.OPEN_DOCUMENT_TREE", ACTION_GET_CONTENT = "android.intent.action.GET_CONTENT", ACTION_MAIN = "android.intent.action.MAIN",
             ACTION_BOOT_COMPLETED = "android.intent.action.BOOT_COMPLETED", ACTION_MY_PACKAGE_REPLACED = "android.intent.action.MY_PACKAGE_REPLACED",
@@ -67,6 +67,11 @@ public class Intent implements Parcelable {
 
     public Class<?> page() {
         return page;
+    }
+
+    public Intent putParcelableArrayListExtra(String name, java.util.ArrayList<? extends Parcelable> list) {
+        extras.put(name, list);
+        return this;
     }
 
     public Object extra(String name) {

@@ -39,9 +39,21 @@ final class Hand {
         return null;
     }
 
-    private static String line(Thing t, String key) {
+    static String line(Thing t, String key) {
         for (String s : t.log.split("\n")) if (s.startsWith(key + "=")) return s.substring(key.length() + 1);
         return "";
+    }
+
+    /** Setzt eine Zeile, die anderen bleiben. */
+    static void line(Thing t, String key, String value) {
+        List<String> l = new ArrayList<>(Arrays.asList(t.log.split("\n")));
+        String now = key + "=" + value.replace('\n', ' ');
+        int at = 0;
+        while (at < l.size() && !l.get(at).startsWith(key + "=")) at++;
+        if (at < l.size()) l.set(at, now);
+        else l.add(now);
+        l.removeIf(String::isEmpty);
+        t.log = String.join("\n", l);
     }
 
     /** Namen der Kinder zum Anzeigen, auch bevor die Betreuung sie übernommen hat. */
@@ -58,7 +70,8 @@ final class Hand {
     static void set(Thing t, List<String> kids, Collection<String> areas) {
         List<String> on = new ArrayList<>(Arrays.asList(AREAS));
         on.retainAll(areas);
-        t.log = "kids=" + String.join(", ", kids).replace('\n', ' ') + "\nareas=" + String.join(",", on);
+        line(t, "kids", String.join(", ", kids));
+        line(t, "areas", String.join(",", on));
     }
 
     /** Stellt den Stand um. Auch bei falsch gehender Uhr ist er neuer als der alte. */
@@ -124,7 +137,7 @@ final class Hand {
     // ---------------------------------------------------------------- Was in die Datei kommt
 
     /** Diese Arten gehören immer nur den Eltern, auch wenn ihr Bereich dabei ist. */
-    private static final Set<String> KEEP = new HashSet<>(Arrays.asList(Thing.EVENING, Thing.DUE, Thing.PAPER, Thing.PASS, Thing.MIDWIFE, Thing.QUESTION, Thing.ADVICE, Thing.CHECK, Thing.TREAT, Thing.PAUSE));
+    private static final Set<String> KEEP = new HashSet<>(Arrays.asList(Thing.EVENING, Thing.DUE, Thing.PAPER, Thing.PASS, Thing.GIFT, Thing.MIDWIFE, Thing.QUESTION, Thing.ADVICE, Thing.CHECK, Thing.TREAT, Thing.PAUSE));
 
     static boolean gives(Set<String> areas, Thing t) {
         if (t.kind.equals(Thing.INFO)) return true;
@@ -133,10 +146,30 @@ final class Hand {
         return areas.contains(share(Rights.area(t)));
     }
 
+    /** Erledigtes von früher braucht die Betreuung nicht. Hat sie es gerade erst abgehakt, erfahren es die Eltern noch. */
+    static boolean gives(Set<String> areas, Thing t, long from) {
+        return gives(areas, t) && !(past(t, from) && (!t.kind.equals(Thing.TASK) || t.mod < from));
+    }
+
+    /** Töpfchen, Mahlzeiten und fertige Hausaufgaben aus der Zeit vor from. */
+    static boolean past(Thing t, long from) {
+        if (t.kind.equals(Thing.POTTY)) return t.at < from;
+        boolean day = t.kind.equals(Thing.MEAL) || t.kind.equals(Thing.TASK) && t.count != 0;
+        return day && t.at < java.time.Instant.ofEpochMilli(from).atZone(java.time.ZoneId.systemDefault()).toLocalDate().toEpochDay();
+    }
+
+    static boolean sick(int type) {
+        return type == Event.MEDICINE || type == Event.SICK || type == Event.TEMPERATURE;
+    }
+
+    /** Darauf kann eine Betreuung für ein paar Stunden am ehesten verzichten. */
+    static boolean spare(String kind) {
+        return kind.equals(Thing.HABIT) || kind.equals(Thing.CHORE) || kind.equals(Thing.REWARD) || kind.equals(Thing.PACK) || kind.equals(Thing.TILE);
+    }
+
     /** day = heutiger Tag, damit beide Handys denselben Auszug bilden. */
     static boolean gives(Set<String> areas, Event e, long from) {
-        boolean sick = e.type == Event.MEDICINE || e.type == Event.SICK || e.type == Event.TEMPERATURE;
-        return areas.contains(sick ? DATES : DIARY) && e.at >= from;
+        return areas.contains(sick(e.type) ? DATES : DIARY) && e.at >= from;
     }
 
     static boolean gives(Set<String> areas, SleepMath.Sleep s, long from) {
@@ -171,6 +204,8 @@ final class Hand {
         if (m.at > care.at) {
             care.state = m.state;
             care.at = m.at;
+            // Der andere Elternteil hat per QR-Code übergeben, dann gilt dessen Kennung.
+            if (Baton.is(care) && !Baton.turn(m).isEmpty()) Baton.turn(care, Baton.turn(m));
         }
         String before = m.content();
         m.title = care.title;

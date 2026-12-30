@@ -64,6 +64,12 @@ public class NightActivity extends Activity {
         super.onStop();
     }
 
+    @Override
+    public void onRequestPermissionsResult(int code, String[] names, int[] results) {
+        super.onRequestPermissionsResult(code, names, results);
+        Voice.answered(this, code, results);
+    }
+
     private TextView label(String s, float size, int color) {
         TextView t = Ui.text(this, s, size, color);
         t.setGravity(Gravity.CENTER);

@@ -75,7 +75,7 @@ final class KidsBar {
             box.addView(head);
             if (!state.isEmpty()) box.addView(line(a, state, 12, on ? Ui.ON_ACCENT : Ui.DIM));
             if (!group.isEmpty()) box.addView(line(a, group, 12, on ? Ui.ON_ACCENT : color));
-            box.setContentDescription(name + (state.isEmpty() ? "" : ", " + state) + (group.isEmpty() ? "" : ", " + group) + (stuck ? ", " + Sync.blocked(a, id) : ""));
+            box.setContentDescription(name + (state.isEmpty() ? "" : ", " + state) + (group.isEmpty() ? "" : ", " + group) + (stuck ? ", " + T.t(Sync.blocked(a, id)) : ""));
             box.setSelected(on);
             if (!on) box.setOnClickListener(v -> a.choose(id));
             LinearLayout.LayoutParams p = fit ? new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1)

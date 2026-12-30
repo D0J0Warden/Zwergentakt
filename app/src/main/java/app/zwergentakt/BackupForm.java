@@ -37,7 +37,7 @@ final class BackupForm {
     private static AlertDialog.Builder show(MainActivity a, String title, LinearLayout box) {
         ScrollView s = new ScrollView(a);
         s.addView(box);
-        return new AlertDialog.Builder(a).setTitle(title).setView(s);
+        return new Popup(a).setTitle(title).setView(s);
     }
 
     /** Zeigt, was die Sicherung enthält. Kinder, die nicht darin stehen, bleiben unberührt. */

@@ -133,6 +133,7 @@ final class Vault {
     // ---------------------------------------------------------------- Datei
 
     static boolean sealed(String text) {
+        if (Zwergenfile.is(text)) return true;
         try {
             return new JSONObject(text).has("vault");
         } catch (JSONException e) {
@@ -150,15 +151,39 @@ final class Vault {
         if (locks.isEmpty()) throw new IllegalArgumentException("Kein Schloss");
         try {
             byte[] key = random(32), iv = random(12);
-            JSONArray l = new JSONArray();
-            for (Lock x : locks) {
-                byte[] v = random(12);
-                l.put(new JSONObject().put("type", x.type).put("salt", text(x.salt)).put("rounds", x.rounds).put("iv", text(v))
-                        .put("key", text(crypt(Cipher.ENCRYPT_MODE, x.key, v, key))));
-            }
-            return new JSONObject().put("app", app).put("version", VERSION).put("vault", kind).put("locks", l).put("iv", text(iv))
-                    .put("data", text(crypt(Cipher.ENCRYPT_MODE, key, iv, zip(text)))).toString();
+            return head(app, VERSION, kind, locks, key).put("iv", text(iv)).put("data", text(crypt(Cipher.ENCRYPT_MODE, key, iv, zip(text)))).toString();
         } catch (JSONException | GeneralSecurityException | IOException e) {
+            throw new IllegalStateException(e);
+        }
+    }
+
+    /** Der lesbare Teil: für wen die Datei ist und je Schloss der Schlüssel, damit verschlüsselt. */
+    static JSONObject head(String app, int version, int kind, List<Lock> locks, byte[] key) throws JSONException, GeneralSecurityException {
+        if (locks.isEmpty()) throw new IllegalArgumentException("Kein Schloss");
+        JSONArray l = new JSONArray();
+        for (Lock x : locks) {
+            byte[] v = random(12);
+            l.put(new JSONObject().put("type", x.type).put("salt", text(x.salt)).put("rounds", x.rounds).put("iv", text(v))
+                    .put("key", text(crypt(Cipher.ENCRYPT_MODE, x.key, v, key))));
+        }
+        return new JSONObject().put("app", app).put("version", version).put("vault", kind).put("locks", l);
+    }
+
+    static byte[] encrypt(byte[] key, byte[] iv, byte[] data) throws GeneralSecurityException {
+        return crypt(Cipher.ENCRYPT_MODE, key, iv, data);
+    }
+
+    static byte[] decrypt(byte[] key, byte[] iv, byte[] data) throws GeneralSecurityException {
+        return crypt(Cipher.DECRYPT_MODE, key, iv, data);
+    }
+
+    /** Prüfsumme eines Fachs. */
+    static byte[] mark(byte[] data) {
+        try {
+            Mac m = Mac.getInstance("HmacSHA256");
+            m.init(new SecretKeySpec("zwergenfile".getBytes(StandardCharsets.UTF_8), "HmacSHA256"));
+            return m.doFinal(data);
+        } catch (GeneralSecurityException e) {
             throw new IllegalStateException(e);
         }
     }
@@ -175,9 +200,10 @@ final class Vault {
     }
 
     private static String open(String text, Collection<String> codes, Lock password, String typed) throws JSONException, Locked {
-        JSONObject o = new JSONObject(text);
+        boolean parts = Zwergenfile.is(text);
+        JSONObject o = parts ? Zwergenfile.head(text) : new JSONObject(text);
         if (!o.has("vault")) return text;
-        if (o.getInt("vault") > 2) throw new JSONException("Neuere Version");
+        if (o.getInt("vault") > (parts ? 3 : 2)) throw new JSONException("Neuere Version");
         boolean askPassword = false, askCode = false;
         try {
             JSONArray locks = o.getJSONArray("locks");
@@ -197,7 +223,7 @@ final class Vault {
                     if (password != null && Arrays.equals(salt, password.salt) && rounds == password.rounds) key = unlock(l, password.key);
                     if (key == null && typed != null && !typed.isEmpty()) key = unlock(l, stretch(typed, salt, rounds));
                 }
-                if (key != null) return unzip(crypt(Cipher.DECRYPT_MODE, key, bytes(o, "iv"), bytes(o, "data")));
+                if (key != null) return parts ? Zwergenfile.open(text, o, key) : unzip(crypt(Cipher.DECRYPT_MODE, key, bytes(o, "iv"), bytes(o, "data")));
             }
         } catch (GeneralSecurityException | IOException | IllegalArgumentException e) {
             throw new JSONException("Beschädigt");

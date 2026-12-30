@@ -33,7 +33,7 @@ final class ScribeForm {
     private static void ask(Activity a, Runnable no, Runnable yes) {
         List<Integer> modes = Scribe.modes(a);
         boolean phone = modes.contains(Scribe.PHONE), net = modes.contains(Scribe.NET);
-        AlertDialog.Builder b = new AlertDialog.Builder(a).setTitle(T.t("Aufnahmen mitschreiben"))
+        AlertDialog.Builder b = new Popup(a).setTitle(T.t("Aufnahmen mitschreiben"))
                 .setMessage(T.t("Soll die App deine Aufnahmen auch als Text aufschreiben? Das kannst du jederzeit in den Einstellungen ändern.") + (phone ? "\n\n" + T.t("„Auf dem Handy“ verschickt nichts.") : "")
                         + (net ? "\n\n" + T.t("Das Umwandeln übernimmt die Spracherkennung von Handy oder Browser, meist die von Google. Sie kann deine Aufnahme dafür über das Internet an ihren Anbieter senden. Nimm andere nur auf, wenn alle zugestimmt haben.") : ""))
                 .setCancelable(false).setNegativeButton(T.t("Nein"), (d, w) -> no.run());

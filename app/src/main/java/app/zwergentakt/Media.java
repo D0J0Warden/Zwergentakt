@@ -14,6 +14,8 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.zip.ZipEntry;
@@ -147,6 +149,8 @@ final class Media {
     static void tidy(Context c, Store s) {
         Set<String> gone = new HashSet<>();
         for (String id : s.removed()) gone.add(clean(id));
+        // Was im Papierkorb liegt, soll samt Foto zurückkommen können.
+        for (String id : Trash.ids(c, s.id)) gone.remove(clean(id));
         for (int k = 0; k < 2; k++) {
             File[] all = folder(c, s.id, k == 1).listFiles();
             if (all != null) for (File f : all) if (gone.contains(f.getName().replaceAll("\\.[a-z0-9]+$", ""))) f.delete();
@@ -156,6 +160,7 @@ final class Media {
     }
 
     static void forget(Context c, int child) {
+        Trash.forget(c, child);
         for (int k = 0; k < 2; k++) {
             File d = folder(c, child, k == 1);
             File[] all = d.listFiles();
@@ -169,7 +174,10 @@ final class Media {
     static int export(Context c, OutputStream target) throws IOException {
         int n = 0;
         try (ZipOutputStream out = new ZipOutputStream(target)) {
-            for (int id : Children.ids(c)) {
+            List<Integer> folders = new ArrayList<>();
+            for (int id : Children.ids(c)) folders.add(id);
+            for (int id : Homes.ids(c)) folders.add(id);
+            for (int id : folders) {
                 for (int k = 0; k < 2; k++) {
                     File[] all = folder(c, id, k == 1).listFiles();
                     if (all == null) continue;
@@ -192,7 +200,7 @@ final class Media {
         try (ZipInputStream in = new ZipInputStream(source)) {
             for (ZipEntry e; (e = in.getNextEntry()) != null; ) {
                 // Nur Namen, die wir selbst vergeben, sonst könnte eine Datei woanders landen.
-                if (!e.getName().matches("(photos/\\d{1,4}/[A-Za-z0-9_-]+\\.jpg|voice/\\d{1,4}/[A-Za-z0-9_-]+\\.m4a)")) continue;
+                if (!e.getName().matches("(photos/\\d{1,7}/[A-Za-z0-9_-]+\\.jpg|voice/\\d{1,7}/[A-Za-z0-9_-]+\\.m4a)")) continue;
                 File f = new File(c.getFilesDir(), e.getName());
                 f.getParentFile().mkdirs();
                 File part = temp(c, ".zip");

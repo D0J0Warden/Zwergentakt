@@ -90,7 +90,7 @@ public class Updates extends JobService {
 
     /** Von selbst sucht die App erst, wenn jemand Ja gesagt hat. Gefragt wird einmal. */
     private static void offer(MainActivity a) {
-        new AlertDialog.Builder(a).setTitle(T.t("Updates von GitHub"))
+        new Popup(a).setTitle(T.t("Updates von GitHub"))
                 .setMessage(T.t("Soll Zwergentakt einmal am Tag nach einer neuen Version sehen? {0} Ändern kannst du das jederzeit unter „Einstellungen“, „Handy und Geräte“.", T.t(ABOUT)))
                 .setNegativeButton(T.t("Nein"), (d, w) -> answer(a, false)).setPositiveButton(T.t("Ja"), (d, w) -> answer(a, true)).show();
     }
@@ -189,6 +189,11 @@ public class Updates extends JobService {
     }
 
     /** Ganz oben auf „Heute“. */
+    /** Grund, wenn eine Funktion von außen angehalten ist, siehe Switches. */
+    static String paused(Context c, String key) {
+        return Rescue.paused(c, key);
+    }
+
     static void urgent(MainActivity a) {
         Rescue.card(a);
     }
@@ -201,12 +206,12 @@ public class Updates extends JobService {
 
     static void settings(MainActivity a, LinearLayout box) {
         Rescue.settings(a, box);
-        box.addView(Ui.text(a, T.t("Updates von GitHub"), 16, Ui.TEXT), Ui.full(a, 14));
+        box.addView(Look.heading(a, "🆕", T.t("Updates von GitHub")), Ui.full(a, 14));
         box.addView(Ui.choice(a, new String[] {T.t("Täglich nachsehen"), T.t("Aus")}, on(a) ? 0 : 1, i -> answer(a, i == 0)), Ui.full(a, 6));
         box.addView(Ui.text(a, T.t(ABOUT), 14, Ui.DIM), Ui.full(a, 6));
         if (ready(a)) box.addView(Ui.button(a, T.t("Version {0} installieren", prefs(a).getString("version", "")), true, v -> install(a)), Ui.full(a, 8));
         else if (!waiting(a).isEmpty()) box.addView(Ui.button(a, T.t("Version {0} jetzt laden ({1} MB)", waiting(a), megabytes(a)), true, v -> fetch(a)), Ui.full(a, 8));
-        else box.addView(Ui.button(a, T.t("Jetzt nach Updates sehen"), false, v -> {
+        else box.addView(Ui.button(a, "🔄  " + T.t("Jetzt nach Updates sehen"), false, v -> {
             a.toast(T.t("Sieht bei GitHub nach …"));
             check(a, false, result -> {
                 if (a.isFinishing()) return;
@@ -417,7 +422,7 @@ public class Updates extends JobService {
     /** Darf die App Updates installieren? Sonst erklärt sie, wo man das erlaubt. */
     static boolean allowed(MainActivity a) {
         if (a.getPackageManager().canRequestPackageInstalls()) return true;
-        new AlertDialog.Builder(a).setTitle(T.t("Einmal erlauben"))
+        new Popup(a).setTitle(T.t("Einmal erlauben"))
                     .setMessage(T.t("Android fragt, ob Zwergentakt Apps installieren darf. Das braucht die App nur für ihre eigenen Updates von GitHub. Schalte es auf der nächsten Seite ein, geh zurück und tippe noch einmal auf das Update."))
                     .setNegativeButton(T.t("Abbrechen"), null).setPositiveButton(T.t("Weiter"), (d, w) -> {
                         try {

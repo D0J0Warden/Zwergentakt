@@ -94,7 +94,7 @@ final class Shopping {
         fill();
         ScrollView scroll = new ScrollView(a);
         scroll.addView(box);
-        window = new AlertDialog.Builder(a).setTitle("🛒  " + T.t(NAME)).setView(scroll).setPositiveButton(T.t("Fertig"), null)
+        window = new Popup(a).setTitle("🛒  " + T.t(NAME)).setView(scroll).setPositiveButton(T.t("Fertig"), null)
                 .setNeutralButton(T.t("Zur Seite"), (d, w) -> a.open(MainActivity.SHOP)).show();
         remember();
     }

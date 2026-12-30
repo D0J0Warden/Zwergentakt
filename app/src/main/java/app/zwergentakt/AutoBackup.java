@@ -91,9 +91,9 @@ final class AutoBackup {
                 ContentResolver r = c.getContentResolver();
                 Uri tree = Uri.parse(p.getString("folder", ""));
                 Uri dir = DocumentsContract.buildDocumentUriUsingTree(tree, DocumentsContract.getTreeDocumentId(tree));
-                Uri file = DocumentsContract.createDocument(r, dir, "application/json", "Zwergentakt " + today + ".json");
+                Uri file = DocumentsContract.createDocument(r, dir, Zwergenfile.TYPE, "Zwergentakt " + today + Zwergenfile.END);
                 try (OutputStream out = r.openOutputStream(file, "wt")) {
-                    out.write(text.getBytes("UTF-8"));
+                    out.write(Zwergenfile.bytes(text));
                 }
                 String old = p.getString("files", "");
                 List<String> files = new ArrayList<>(old.isEmpty() ? new ArrayList<>() : Arrays.asList(old.split("\n")));

@@ -18,6 +18,7 @@ final class CalmPage {
         page.addView(Ui.button(a, T.t("Zurück"), false, v -> a.back()));
         page.addView(Ui.head(a, T.t("Dein Baby weint"), 26), Ui.full(a, 16));
         page.addView(Ui.text(a, T.t("Trage ein, was du probiert hast. Mit der Zeit siehst du hier, was am häufigsten hilft."), 14, Ui.DIM), Ui.full(a, 4));
+        LifePage.heart(a, page);
         page.addView(Ui.button(a, T.t("Versuch eintragen"), true, v -> edit(a, null)), Ui.full(a, 14));
 
         long now = System.currentTimeMillis();
@@ -70,7 +71,7 @@ final class CalmPage {
         box.addView(Ui.choice(a, new String[] {T.t("Hat geholfen"), T.t("Half nicht")}, helped[0] ? 0 : 1, i -> helped[0] = i == 0), Ui.full(a, 14));
         ScrollView s = new ScrollView(a);
         s.addView(box);
-        AlertDialog.Builder b = new AlertDialog.Builder(a).setTitle(Calm.NAME).setView(s).setNegativeButton(T.t("Abbrechen"), null).setPositiveButton(T.t("Speichern"), null);
+        AlertDialog.Builder b = new Popup(a).setTitle(Calm.NAME).setView(s).setNegativeButton(T.t("Abbrechen"), null).setPositiveButton(T.t("Speichern"), null);
         if (old != null) b.setNeutralButton(T.t("Löschen"), (d, w) -> {
             a.store.events.remove(old);
             a.changed();

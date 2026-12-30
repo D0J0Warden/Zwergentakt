@@ -7,6 +7,7 @@ import java.util.regex.Pattern;
 
 /** Erkennt YouTube-Links in geteiltem oder eingefügtem Text. */
 final class YouTube {
+    static final String TERMS = "https://www.youtube.com/t/terms", PRIVACY = "https://policies.google.com/privacy";
     private static final Pattern URL = Pattern.compile("(?:https?://)?(?:[a-z]+\\.)?(?:youtube\\.com|youtu\\.be)/\\S+", Pattern.CASE_INSENSITIVE);
     private static final Pattern VIDEO = Pattern.compile("[A-Za-z0-9_-]{11}");
     private static final Pattern LIST = Pattern.compile("[A-Za-z0-9_-]{10,80}");

@@ -36,6 +36,7 @@ final class WeeksPage {
 
     void first(LinearLayout page) {
         a.life.head(page, "Die ersten Wochen", T.t("Das Wichtigste für den Anfang. Ihr müsst nicht alles heute schaffen."));
+        LifePage.heart(a, page);
         if (needsBirthDay(page)) return;
         LocalDate today = LocalDate.now(a.zone), born = born();
         int day = Weeks.day(born, today);
@@ -186,14 +187,14 @@ final class WeeksPage {
     private void both(LinearLayout page, String kind, String name, String title, boolean primary) {
         LinearLayout row = Ui.row(a);
         row.addView(Ui.button(a, name, primary, v -> write(kind, title, null)), Ui.share(a, 0));
-        row.addView(Ui.button(a, "🎙️  " + T.t("Aufnehmen"), false, v -> Voice.record(a, text -> {
+        row.addView(new Mic(a, 52, "Aufnehmen", () -> Voice.record(a, text -> {
             Thing t = a.life.make(kind, text);
             t.at = System.currentTimeMillis();
             a.store.things.add(t);
             // Erst das Speichern vergibt die Kennung, nach der die Datei heißt.
             a.store.save();
             return Media.voice(a, a.store.id, t);
-        }, a::changed)), Ui.share(a, 8));
+        }, a::changed)), Mic.beside(a, 52));
         page.addView(row, Ui.full(a, 8));
     }
 
@@ -237,7 +238,7 @@ final class WeeksPage {
         if (breast > 0) l.add(new String[] {T.t("Gestillt"), T.t("{0} Mal", breast), last});
         if (bottles > 0) l.add(new String[] {T.t("Flasche"), T.t("{0} Mal", bottles) + (ml > 0 ? ", " + Event.number(ml) + " ml" : ""), last});
         l.add(new String[] {T.t("Windeln"), T.t("{0} nass, {1} voll", wet, full), last});
-        if (!s.sleeps.isEmpty()) l.add(new String[] {T.t("Schlaf"), Ui.span(SleepMath.lastDay(s.sleeps, now)), last});
+        if (!s.sleeps.isEmpty()) l.add(new String[] {T.t("Schlaf"), Ui.slept(SleepMath.lastDay(s.sleeps, now)), last});
         if (heat != null) l.add(new String[] {T.t("Höchste Temperatur"), Event.number(heat.value) + " °C", last});
         return l;
     }

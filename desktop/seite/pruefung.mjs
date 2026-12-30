@@ -24,8 +24,10 @@ const tap = async t => { await p.locator('.tap:visible', {hasText: t}).last().cl
 await p.goto(url);
 await p.waitForSelector('.screen', {timeout: 60000});
 await p.waitForTimeout(1500);
+check((await text()).includes('Was ist Zwergentakt?'), 'erklärt zuerst, was die App ist');
+await tap(/^Weiter$/);
 check((await text()).includes('Möchtest du den Guide nutzen?'), 'startet und fragt nach dem Guide');
-check((await text()).includes('Auf den Startbildschirm'), 'bietet den Startbildschirm schon beim Start an');
+check((await text()).includes('Auf den Startbildschirm'), 'bietet den Startbildschirm vor dem ersten Eintrag an');
 check(!apple || (await text()).includes('noch keinen Abgleich mit der Familie'), 'nennt die Grenzen auf dem iPhone');
 await shot('1-start');
 await p.evaluate(() => navigator.serviceWorker.ready.then(() => new Promise(r => setTimeout(r, 1500))));

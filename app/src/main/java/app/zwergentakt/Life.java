@@ -175,6 +175,78 @@ final class Life {
         return (int) Math.round(n);
     }
 
+    /** Einmal eingelöst. at = 0 fasst zusammen, was noch ohne Datum gezählt wurde. */
+    static final class Redeemed {
+        final Thing reward;
+        final long at;
+        final String by;
+        final int times;
+
+        private Redeemed(Thing reward, long at, String by, int times) {
+            this.reward = reward;
+            this.at = at;
+            this.by = by;
+            this.times = times;
+        }
+
+        int stars() {
+            return (int) Math.round(times * reward.value);
+        }
+    }
+
+    /** Belohnung.state: nur einmal einlösbar. Ohne das gilt sie immer wieder, so wie vor 6.0. */
+    static final int LIMITED = 1;
+
+    /** Eingelöst und nicht wieder zu haben. Sie steht dann nur noch im Verlauf. */
+    static boolean over(Thing reward) {
+        return reward.state == LIMITED && reward.count > 0;
+    }
+
+    /** Ändert eine Belohnung. Schon Eingelöstes behält Namen und Wert, deshalb geht es dann mit einer neuen weiter: Das Ergebnis ist die, die in der Liste steht. */
+    static Thing reward(Thing old, Thing fresh, String title, int stars, int state) {
+        boolean split = old.count > 0 && (stars != Math.round(old.value) || state == LIMITED || !title.equals(old.title));
+        Thing t = split ? fresh : old;
+        if (split) old.state = LIMITED;
+        t.title = title;
+        t.value = stars;
+        t.state = state;
+        return t;
+    }
+
+    static void redeem(Thing t, long now, String by) {
+        t.count++;
+        t.log += (t.log.isEmpty() ? "" : "\n") + now + " " + by.replace('\n', ' ').trim();
+    }
+
+    /** Nimmt genau dieses Einlösen zurück, die Sterne sind wieder da. */
+    static void unredeem(Redeemed r) {
+        List<String> l = new ArrayList<>(java.util.Arrays.asList(r.reward.log.split("\n")));
+        int i = 0;
+        while (i < l.size() && !l.get(i).trim().equals((r.at + " " + r.by).trim())) i++;
+        if (r.reward.count < 1 || i == l.size()) return;
+        l.remove(i);
+        r.reward.count--;
+        r.reward.log = String.join("\n", l);
+    }
+
+    /** Alles Eingelöste, das Neueste zuerst, am Ende das ohne Datum. */
+    static List<Redeemed> redeemed(List<Thing> all) {
+        List<Redeemed> l = new ArrayList<>(), old = new ArrayList<>();
+        for (Thing t : all) {
+            if (!t.kind.equals(Thing.REWARD)) continue;
+            int n = 0;
+            for (String s : t.log.split("\n")) if (n < t.count && s.matches("\\d{1,15}( .*)?")) {
+                String[] p = s.split(" ", 2);
+                l.add(new Redeemed(t, Long.parseLong(p[0]), p.length > 1 ? p[1] : "", 1));
+                n++;
+            }
+            if (t.count > n) old.add(new Redeemed(t, 0, "", t.count - n));
+        }
+        l.sort((x, y) -> Long.compare(y.at, x.at));
+        l.addAll(old);
+        return l;
+    }
+
     static long cents(List<Thing> all) {
         long n = 0;
         for (Thing t : all) if (t.kind.equals(Thing.MONEY)) n += t.count;
@@ -188,11 +260,9 @@ final class Life {
         return Math.max(0, n);
     }
 
-    /** Beträge wie „2“, „2,50“ oder „1.5“ in Cent, -1 = unverständlich. */
+    /** Beträge wie „2“, „2,50“ oder „1.250,00“ in Cent, -1 = unverständlich. */
     static int money(String s) {
-        String x = s.trim().replace(',', '.').replaceAll("[^0-9.]", "");
-        if (!x.matches("\\d{1,5}(\\.\\d{0,2})?")) return -1;
-        return (int) Math.round(Double.parseDouble(x) * 100);
+        return Money.read(s);
     }
 
     /** Offene Aufgaben, nach Tag. */
@@ -268,6 +338,18 @@ final class Life {
                         out.add(alarm(at(d, EVENING, z), x.title, T.t("Du bist heute dran"), 56));
                         break;
                     }
+                    break;
+                case Thing.DATE:
+                    if (!Dates.rings(x, all, me, role)) break;
+                    for (Alarm d : Alarm.upcoming(java.util.Collections.singletonList(Dates.plain(x)), new ArrayList<>(), t, z)) {
+                        List<String> who = Dates.people(x);
+                        Alarm n = new Alarm(d.at, d.title, d.text + (who.isEmpty() ? "" : "\n" + T.t("Für: {0}", String.join(", ", who))), d.loud, "");
+                        n.open = 71;
+                        out.add(n);
+                    }
+                    break;
+                case Thing.BIRTH:
+                    out.addAll(Birthdays.alarms(x, t, z));
                     break;
                 case Thing.LAND:
                     for (Holidays.Span s : Holidays.from(all, today)) {
@@ -346,6 +428,7 @@ final class Life {
         put(0, 60, "Wachstumskurven", "Ablauf", "Stimmung");
         put(0, 156, "Zahnkalender", "Babysitter-Ansicht");
         put(6, 84, "Kita");
+        put(6, 240, Place.FAMILY);
         put(9, 84, "Wörter und Sprüche");
         put(15, 60, "Töpfchen");
         put(18, 120, "Bildkarten", "Sanduhr");
@@ -354,6 +437,7 @@ final class Life {
         put(48, 999, "Taschengeld");
         put(9, 228, "Elternabende und Fristen");
         put(60, 999, "Stundenplan", "Hausaufgaben und Arbeiten", "Schulferien");
+        put(0, 96, "Kaufratgeber");
         put(72, 999, "Klassenarbeiten und Prüfungen");
         put(9, 228, "Speiseplan");
     }

@@ -34,11 +34,12 @@ import java.time.ZoneId;
  * und Android das ohne Rückfrage erlaubt. Sonst genügt ein Tipp. Gewöhnliche Updates bleiben davon unberührt und freiwillig.
  */
 final class Rescue {
-    private static final String NOTICE = "https://raw.githubusercontent.com/D0J0Warden/Zwergentakt/main/release/notfall.json", CHANNEL = "rescue";
+    private static final String NOTICE = "https://raw.githubusercontent.com/D0J0Warden/Zwergentakt/main/release/notfall.json",
+            HALT = "https://raw.githubusercontent.com/D0J0Warden/Zwergentakt/main/release/schalter.json", CHANNEL = "rescue";
     /** Nummern gelten für die ganze App, siehe SyncJob und Sources. */
     static final int LOAD = 9;
     private static final int NOTE = 90_000, RED = 0xFF7A1F2B;
-    private static final String ABOUT = "Nur für schwere Fehler: Zwergentakt liest jeden Tag bei GitHub eine winzige Datei, auch im Mobilfunk. Steht dort ein Notfall-Patch, lädt die App ihn im WLAN, sichert vorher alle Einträge und installiert ihn von selbst, wenn Android das erlaubt. GitHub sieht dabei die IP-Adresse, Einträge werden nicht übertragen.";
+    private static final String ABOUT = "Nur für schwere Fehler: Zwergentakt liest jeden Tag bei GitHub zwei winzige Dateien, auch im Mobilfunk. In der einen kann stehen, dass eine fehlerhafte Funktion bis zur Lösung angehalten wird. Steht in der anderen ein Notfall-Patch, lädt die App ihn im WLAN, sichert vorher alle Einträge und installiert ihn von selbst, wenn Android das erlaubt. GitHub sieht dabei die IP-Adresse, Einträge werden nicht übertragen.";
     private static final Handler MAIN = new Handler(Looper.getMainLooper());
     private static boolean running;
 
@@ -72,6 +73,12 @@ final class Rescue {
         } catch (JSONException | RuntimeException e) {
             return null;
         }
+    }
+
+    /** Grund, wenn die Funktion in dieser Version angehalten ist, sonst leer. */
+    static String paused(Context c, String key) {
+        String s = prefs(c).getString("halt", "{}");
+        return s.length() < 5 || !on(c) ? "" : Halt.reason(s, key, Updates.name(c), T.lang);
     }
 
     private static boolean loaded(Context c, Notice n) {
@@ -129,7 +136,7 @@ final class Rescue {
     }
 
     static void settings(MainActivity a, LinearLayout box) {
-        box.addView(Ui.text(a, T.t("Notfall-Patch"), 16, Ui.TEXT), Ui.full(a, 14));
+        box.addView(Look.heading(a, "🛟", T.t("Notfall-Patch")), Ui.full(a, 14));
         box.addView(Ui.choice(a, new String[] {T.t("An"), T.t("Aus")}, on(a) ? 0 : 1, i -> {
             prefs(a).edit().putBoolean("on", i == 0).apply();
             Updates.plan(a);
@@ -170,6 +177,15 @@ final class Rescue {
         }
         running = true;
         new Thread(() -> {
+            try {
+                // Beide Dateien sind unabhängig, ein Fehler in der einen hält die andere nicht auf.
+                ByteArrayOutputStream halt = new ByteArrayOutputStream();
+                Updates.load(HALT, halt, 20_000);
+                Halt.check(halt.toString("UTF-8"));
+                prefs(c).edit().putString("halt", halt.toString("UTF-8")).apply();
+            } catch (IOException | JSONException | RuntimeException e) {
+                // Bis zum nächsten Lauf bleibt es, wie es war.
+            }
             try {
                 ByteArrayOutputStream out = new ByteArrayOutputStream();
                 Updates.load(NOTICE, out, 20_000);
@@ -268,7 +284,7 @@ final class Rescue {
     static void save(Context c) throws IOException {
         File part = new File(c.getFilesDir(), "vor-update.part");
         try (FileOutputStream out = new FileOutputStream(part)) {
-            out.write(Keys.seal(c, Children.backup(c)).getBytes("UTF-8"));
+            out.write(Zwergenfile.bytes(Keys.seal(c, Children.backup(c))));
             out.getFD().sync();
         }
         if (!part.renameTo(backup(c))) throw new IOException("voll");
@@ -279,7 +295,7 @@ final class Rescue {
             ByteArrayOutputStream out = new ByteArrayOutputStream();
             byte[] b = new byte[65536];
             for (int n; (n = in.read(b)) > 0; ) out.write(b, 0, n);
-            return out.toString("UTF-8");
+            return Zwergenfile.text(out.toByteArray());
         }
     }
 }

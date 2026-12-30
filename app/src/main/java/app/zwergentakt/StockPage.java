@@ -67,7 +67,8 @@ final class StockPage {
 
     void draw(LinearLayout page) {
         page.addView(Ui.button(a, T.t("Zurück"), false, v -> a.back()));
-        page.addView(Ui.head(a, T.t("Vorrat"), 26), Ui.full(a, 16));
+        page.addView(Ui.head(a, T.t("Vorrat") + Beta.MARK, 26), Ui.full(a, 16));
+        Beta.note(a, page, "Vorrat und Inventar");
         page.addView(Ui.button(a, T.t("Code scannen"), true, v -> a.scan(this::scanned)), Ui.full(a, 12));
         page.addView(Ui.text(a, T.t("Beutel und Packungen haben eigene Codes. Ein Scan zeigt den Beutel oder legt eine neue Packung an."), 14, Ui.DIM), Ui.full(a, 6));
 
@@ -125,7 +126,7 @@ final class StockPage {
             page.addView(bag(s, over ? T.t("Nicht mehr füttern") : first ? T.t("Zuerst verbrauchen") : ""), Ui.full(a, 8));
             if (!over) first = false;
         }
-        page.addView(Ui.button(a, T.t("Etiketten mit QR-Code drucken"), false, v -> new AlertDialog.Builder(a).setTitle(T.t("Etiketten drucken"))
+        page.addView(Ui.button(a, T.t("Etiketten mit QR-Code drucken"), false, v -> new Popup(a).setTitle(T.t("Etiketten drucken"))
                 .setMessage(T.t("Gedruckt wird ein A4-Bogen mit 24 Etiketten zu 70 mal 37 Millimeter, solche Bögen gibt es im Schreibwarenhandel. Drucke mit 100 Prozent Größe. Danach Etikett auf den Beutel kleben, scannen und die Menge eintragen.\n\nOhne Drucker geht es auch: Jeder andere Code funktioniert, zum Beispiel ein Aufkleber mit Strichcode."))
                 .setNegativeButton(T.t("Abbrechen"), null).setPositiveButton(T.t("Drucken"), (d, w) -> Labels.print(a)).show()), Ui.full(a, 12));
         page.addView(Ui.text(a, T.t("Gilt für gesunde, reif geborene Babys. Für Frühgeborene oder kranke Kinder gibt die Klinik strengere Zeiten vor. Reste einer Mahlzeit nach spätestens 2 Stunden wegschütten, Aufgetautes nie wieder einfrieren."), 14, Ui.DIM), Ui.full(a, 10));
@@ -315,7 +316,7 @@ final class StockPage {
         }
         ScrollView s = new ScrollView(a);
         s.addView(box);
-        dialog[0] = new AlertDialog.Builder(a).setTitle(T.t(name)).setView(s).setNegativeButton(T.t("Schließen"), null).show();
+        dialog[0] = new Popup(a).setTitle(T.t(name)).setView(s).setNegativeButton(T.t("Schließen"), null).show();
     }
 
     /** Eine Menge für einen ganzen Tag, wenn unterwegs niemand getippt hat. */
@@ -326,7 +327,7 @@ final class StockPage {
         box.addView(n);
         box.addView(Ui.choice(a, new String[] {T.t("Heute"), T.t("Gestern"), T.t("Vorgestern")}, 0, i -> ago[0] = i), Ui.full(a, 8));
         if (kind != Stock.OTHER) box.addView(Ui.text(a, T.t("Kommt zu dem dazu, was schon im Tagebuch steht."), 14, Ui.DIM), Ui.full(a, 8));
-        new AlertDialog.Builder(a).setTitle(T.t("Verbrauch eintragen")).setView(box).setNegativeButton(T.t("Abbrechen"), null)
+        new Popup(a).setTitle(T.t("Verbrauch eintragen")).setView(box).setNegativeButton(T.t("Abbrechen"), null)
                 .setPositiveButton(T.t("Speichern"), (d, w) -> {
                     double v = value(n);
                     if (v <= 0 || v > 10000) a.toast(T.t("Bitte trage eine Zahl ein."));
@@ -360,7 +361,7 @@ final class StockPage {
         for (int kind : new int[] {Stock.DIAPERS, Stock.FORMULA, Stock.OTHER}) {
             Stock best = pack(kind, name);
             if (best == null || best.level || !(best.title.isEmpty() ? Stock.KINDS[kind] : best.title).equals(name)) continue;
-            new AlertDialog.Builder(a).setTitle(T.t(name)).setMessage(T.t("Hast du eine neue Packung?")).setNegativeButton(T.t("Noch nicht"), null)
+            new Popup(a).setTitle(T.t(name)).setMessage(T.t("Hast du eine neue Packung?")).setNegativeButton(T.t("Noch nicht"), null)
                     .setPositiveButton(T.t("Ja, eintragen"), (d, w) -> again(best)).show();
             return;
         }
@@ -371,7 +372,7 @@ final class StockPage {
         EditText n = number(T.t("Noch da, in {0}", unit(kind, title)), Math.round(l.left));
         LinearLayout box = padded();
         box.addView(n);
-        new AlertDialog.Builder(a).setTitle(T.t("{0} nachgezählt", kind == Stock.OTHER ? title : Stock.KINDS[kind])).setView(box).setNegativeButton(T.t("Abbrechen"), null)
+        new Popup(a).setTitle(T.t("{0} nachgezählt", kind == Stock.OTHER ? title : Stock.KINDS[kind])).setView(box).setNegativeButton(T.t("Abbrechen"), null)
                 .setPositiveButton(T.t("Speichern"), (d, w) -> {
                     double v = value(n);
                     if (v < 0) {
@@ -395,7 +396,7 @@ final class StockPage {
         EditText t = a.field(T.t("Zum Beispiel Feuchttücher"), "");
         LinearLayout box = padded();
         box.addView(t);
-        new AlertDialog.Builder(a).setTitle(T.t("Auf die Einkaufsliste")).setView(box).setNegativeButton(T.t("Abbrechen"), null)
+        new Popup(a).setTitle(T.t("Auf die Einkaufsliste")).setView(box).setNegativeButton(T.t("Abbrechen"), null)
                 .setPositiveButton(T.t("Eintragen"), (d, w) -> {
                     for (String part : t.getText().toString().split(",")) {
                         if (part.trim().isEmpty()) continue;
@@ -428,7 +429,7 @@ final class StockPage {
         }
         Stock p = Pantry.product(all(), code);
         if (p != null) {
-            new AlertDialog.Builder(a).setTitle(p.title.isEmpty() ? T.t(Stock.KINDS[p.kind]) : p.title).setMessage(T.t("Eine neue Packung mit {0} {1} eintragen?", Event.number(p.amount), unit(p.kind, p.title)))
+            new Popup(a).setTitle(p.title.isEmpty() ? T.t(Stock.KINDS[p.kind]) : p.title).setMessage(T.t("Eine neue Packung mit {0} {1} eintragen?", Event.number(p.amount), unit(p.kind, p.title)))
                     .setNeutralButton(T.t("Bestand ansehen"), (d, w) -> details(p.kind, p.title)).setNegativeButton(T.t("Abbrechen"), null).setPositiveButton(T.t("Eintragen"), (d, w) -> again(p)).show();
             return;
         }
@@ -441,7 +442,7 @@ final class StockPage {
             editMilk(null, code);
             return;
         }
-        new AlertDialog.Builder(a).setTitle(T.t("Neuer Code. Was ist das?"))
+        new Popup(a).setTitle(T.t("Neuer Code. Was ist das?"))
                 .setItems(new String[] {T.t("Beutel oder Flasche mit Muttermilch"), T.t("Packung Windeln"), T.t("Milchpulver"), T.t("Anderes")}, (d, i) -> {
                     if (i == Stock.MILK) editMilk(null, code);
                     else editPack(i, null, code);
@@ -480,7 +481,7 @@ final class StockPage {
         }), Ui.full(a, 8));
         ScrollView scroll = new ScrollView(a);
         scroll.addView(box);
-        dialog[0] = new AlertDialog.Builder(a).setTitle(T.t("{0} ml Muttermilch", Event.number(s.amount))).setView(scroll)
+        dialog[0] = new Popup(a).setTitle(T.t("{0} ml Muttermilch", Event.number(s.amount))).setView(scroll)
                 .setNegativeButton(T.t("Schließen"), null).setNeutralButton(T.t("Ändern"), (d, w) -> editMilk(s, "")).show();
     }
 
@@ -620,7 +621,7 @@ final class StockPage {
     private AlertDialog dialog(String title, LinearLayout box, Stock old) {
         ScrollView s = new ScrollView(a);
         s.addView(box);
-        AlertDialog.Builder b = new AlertDialog.Builder(a).setTitle(title).setView(s).setNegativeButton(T.t("Abbrechen"), null).setPositiveButton(T.t("Speichern"), null);
+        AlertDialog.Builder b = new Popup(a).setTitle(title).setView(s).setNegativeButton(T.t("Abbrechen"), null).setPositiveButton(T.t("Speichern"), null);
         if (old != null) b.setNeutralButton(T.t("Löschen"), (d, w) -> {
             all().remove(old);
             a.changed();

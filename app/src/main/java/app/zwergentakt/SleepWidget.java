@@ -26,11 +26,12 @@ public class SleepWidget extends AppWidgetProvider {
         if (s.asleep()) {
             SleepMath.Sleep last = s.last();
             if (now - last.start > SleepMath.DAY) return T.t("Der Schlaf läuft seit über 24 Stunden. Bitte in der App ändern.");
-            // Unter einer Minute war es ein versehentlicher Tipp.
-            if (now - last.start < SleepMath.MIN) s.sleeps.remove(last);
-            else last.end = Math.max(now - ago, last.start + SleepMath.MIN);
+            long end = Math.max(now - ago, last.start + 1);
+            boolean gone = SleepMath.tooShort(last.start, end);
+            if (gone) s.sleeps.remove(last);
+            else last.end = end;
             Sounds.woke();
-            message = T.t("Aufgewacht um {0}", Ui.clock(Math.max(now - ago, last.start)));
+            message = gone ? T.t("Schlaf unter 5 Minuten zählt nicht und wird nicht gespeichert.") : T.t("Aufgewacht um {0}", Ui.clock(end));
         } else {
             SleepMath.Sleep last = s.last();
             long from = last == null ? now - ago : Math.min(now, Math.max(now - ago, last.end + SleepMath.MIN));

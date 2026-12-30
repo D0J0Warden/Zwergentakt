@@ -54,7 +54,7 @@ final class Store {
     private final java.util.Map<String, String> saved = new java.util.HashMap<>();
     private final java.util.Map<String, Long> savedMods = new java.util.HashMap<>();
     private java.util.Set<String> savedCheckups = new java.util.TreeSet<>();
-    private String savedProfile = "";
+    private String savedProfile = "", savedShift = "";
     /** Rolle dieses Handys im gemeinsamen Profil dieses Kindes, siehe Role. */
     int role;
     /** Rechte dazu, nur bei Role.OWN. */
@@ -115,6 +115,8 @@ final class Store {
     boolean deepNote;
     /** Ab und zu eine kurze Frage zum Schlaf. Gilt nur auf diesem Handy. */
     boolean asks;
+    /** Ob abgehakte To-dos auf diesem Handy im Tagebuch stehen, siehe Done. */
+    boolean doneLog;
     /** Bis dahin keine Frage, weil jemand sie weggetippt hat. */
     long asksOff, moodOff;
     /** Fragt nach der Stimmung, wenn der Schlaf in 24 Stunden nicht zur Empfehlung passt. Gilt nur auf diesem Handy. */
@@ -143,6 +145,8 @@ final class Store {
     private static final String HOME = "Flasche\nStillen\nWindel nass\nWindel voll\nMehr eintragen\nHinweise\nAblauf";
     private final SharedPreferences prefs, device;
     private final Context context;
+    /** Rechte im Team einer Organisation, siehe Place, -1 = keine Organisation. */
+    private int team = -1;
 
     /** Leere Ablage nur zum Prüfen beim Abgleich, wird nie gespeichert. */
     private Store() {
@@ -200,6 +204,7 @@ final class Store {
         phases = device.getBoolean("phases", true);
         deepNote = device.getBoolean("deepNote", false);
         asks = device.getBoolean("asks", true);
+        doneLog = device.getBoolean("doneLog", true);
         asksOff = device.getLong("asksOff", 0);
         moodAsks = device.getBoolean("moodAsks", true);
         moodOff = device.getLong("moodOff", 0);
@@ -222,6 +227,7 @@ final class Store {
             read(new JSONArray(prefs.getString("sleeps", "[]")), new JSONArray(device.getString("videos", "[]")));
             readMore(new JSONObject(prefs.getString("more", "{}")));
             if (!shift.read(prefs.getString("shift", ""))) throw new JSONException("Plan");
+            shift.readBack(prefs.getLong("shiftBack", SleepMath.NO_DAY));
             duty.read(prefs.getString("duty", ""));
             readSitter(new JSONArray(prefs.getString("sitter", "[]")));
             // Bis Version 1.5 standen die Sticker bei den Einträgen des Kindes.
@@ -390,7 +396,10 @@ final class Store {
         settings.wish = o.optBoolean("wish", settings.wish);
         settings.night = Math.max(0, Math.min(900, o.optInt("night", settings.night)));
         if (sex < 0 || sex > 2) throw new JSONException("Geschlecht");
+        long home = shift.back;
         if (!shift.read(o.optString("shift", shift.text()))) throw new JSONException("Plan");
+        // Die Rückreise steht in einem eigenen Eintrag, siehe pull.
+        shift.readBack(o.has("shift") ? SleepMath.NO_DAY : home);
         duty.read(o.optString("duty", duty.text()));
         if (o.has("sitter")) readSitter(o.getJSONArray("sitter"));
     }
@@ -403,6 +412,7 @@ final class Store {
         i.id = o.optString("id", "");
         i.mod = o.optLong("mod", 0);
         i.by = o.optString("by", "");
+        i.secret = o.optBoolean("secret", false);
     }
 
     /** Einträge aus älteren Versionen bekommen feste Kennungen, die auf jedem Handy gleich ausfallen. */
@@ -441,7 +451,7 @@ final class Store {
     private static JSONObject json(Appointment x) throws JSONException {
         return new JSONObject().put("title", x.title).put("at", x.at).put("note", x.note).put("cancelled", x.cancelled).put("who", x.who)
                 .put("remind", x.remind).put("leads", x.leads.isEmpty() ? null : x.leads).put("loud", x.loud).put("repeat", x.repeat)
-                .put("id", x.id).put("mod", x.mod).put("by", x.by);
+                .put("id", x.id).put("mod", x.mod).put("by", x.by).put("secret", x.secret ? true : null);
     }
 
     private static JSONArray json(List<Stock> list) throws JSONException {
@@ -494,10 +504,17 @@ final class Store {
         try {
             return profileJson(new JSONObject()).put("app", APP).put("version", 2).put("name", name)
                     .put("birthDay", settings.birthDay).put("dueDay", settings.dueDay).put("bed", settings.bed).put("morning", settings.morning)
-                    .put("remind", remind).put("wakeHint", wakeHint).put("weekly", weekly).put("sleeps", sleepsJson()).put("videos", videosJson()).put("more", moreJson()).toString(1);
+                    .put("remind", remind).put("wakeHint", wakeHint).put("weekly", weekly).put("sleeps", sleepsJson()).put("videos", videosJson()).put("more", open(moreJson())).toString(1);
         } catch (JSONException e) {
             throw new IllegalStateException(e);
         }
+    }
+
+    /** Eine Sicherung darf nicht verraten, was die Rolle verbirgt: Wieder eingelesen gälte sie nicht mehr. */
+    private JSONObject open(JSONObject more) throws JSONException {
+        List<Thing> l = new ArrayList<>(things);
+        l.removeIf(t -> hides(t.kind));
+        return l.size() == things.size() ? more : more.put("things", Thing.json(l));
     }
 
     /** Ersetzt alles durch die Sicherung. Bei einem Fehler bleibt der bisherige Stand. */
@@ -515,11 +532,13 @@ final class Store {
             read(o.getJSONArray("sleeps"), o.getJSONArray("videos"));
             readMore(more == null ? new JSONObject() : more);
             readProfile(o);
+            pull();
         } catch (JSONException e) {
             JSONObject old = new JSONObject(before);
             read(old.getJSONArray("sleeps"), old.getJSONArray("videos"));
             readMore(old.getJSONObject("more"));
             readProfile(old);
+            pull();
             throw e;
         }
         name = o.optString("name");
@@ -565,7 +584,7 @@ final class Store {
 
     // ---------------------------------------------------------------- Abgleich
 
-    private List<Item> items() {
+    List<Item> items() {
         List<Item> all = new ArrayList<>(sleeps);
         all.addAll(events);
         all.addAll(appointments);
@@ -574,8 +593,14 @@ final class Store {
         return all;
     }
 
+    private static final String SECRET = "\u0003";
+
     /** Der Inhalt eines Eintrags, ohne Kennung und Zeitstempel. */
     private static String content(Item i) {
+        return i.secret ? SECRET + open(i) : open(i);
+    }
+
+    private static String open(Item i) {
         if (i instanceof SleepMath.Sleep) {
             SleepMath.Sleep s = (SleepMath.Sleep) i;
             return s.start + "|" + s.end + "|" + s.mood + "|" + s.sound;
@@ -606,10 +631,51 @@ final class Store {
         }
         savedCheckups = new java.util.TreeSet<>(checkups);
         savedProfile = profile();
+        savedShift = shift.whole();
+    }
+
+    private static final String RETURN_ID = "return";
+
+    private Thing back() {
+        for (Thing t : things) if (t.kind.equals(Thing.RETURN)) return t;
+        return null;
+    }
+
+    /** Legt die Rückreise aus dem Plan als Eintrag ab. */
+    private void pin() {
+        Thing t = back();
+        if (!shift.returns()) {
+            if (t != null) things.remove(t);
+            return;
+        }
+        if (t == null) {
+            things.add(t = new Thing());
+            t.kind = Thing.RETURN;
+            t.id = RETURN_ID;
+            t.by = me;
+        }
+        t.at = shift.back;
+        t.text = shift.text();
+    }
+
+    /** Holt sie wieder in den Plan, wenn sie zu ihm gehört. */
+    private void pull() {
+        Thing t = back();
+        shift.readBack(t != null && t.text.equals(shift.text()) ? t.at : SleepMath.NO_DAY);
+    }
+
+    /** Nimmt Einträge nur von diesem Handy, ohne Papierkorb und ohne dass sie bei einem späteren Abgleich als gelöscht gelten. */
+    void forget(java.util.function.Predicate<Thing> which) {
+        for (Thing t : new ArrayList<>(things)) if (which.test(t)) {
+            things.remove(t);
+            saved.remove(t.id);
+            savedMods.remove(t.id);
+        }
     }
 
     /** Vergibt Kennungen und Zeitstempel für alles, was sich seit dem letzten Speichern geändert hat. */
     private void stamp() {
+        pin();
         long now = System.currentTimeMillis();
         java.util.Set<String> left = new java.util.HashSet<>(saved.keySet());
         for (Item i : items()) {
@@ -621,17 +687,85 @@ final class Store {
             if (!content(i).equals(saved.get(i.id))) {
                 // Auch bei falsch gehender Uhr muss die Änderung neuer sein als der alte Stand.
                 i.mod = Math.max(now, Math.max(i.mod, gone.getOrDefault(i.id, 0L)) + 1);
-                gone.remove(i.id);
+                // Für die anderen Handys ist ein Termin, der gerade privat wurde, gelöscht.
+                if (!i.secret) gone.remove(i.id);
+                else if (saved.containsKey(i.id) && !saved.get(i.id).startsWith(SECRET)) gone.put(i.id, i.mod);
             }
         }
         // Auch das Löschen muss neuer sein als der letzte Stand, selbst wenn das andere Handy vorgeht.
-        for (String id : left) gone.put(id, Math.max(now, savedMods.getOrDefault(id, 0L)));
+        for (String id : left) if (!saved.get(id).startsWith(SECRET)) gone.put(id, Math.max(now, savedMods.getOrDefault(id, 0L)));
+        if (!left.isEmpty()) bin(left);
         // Auch Impfungen stehen hier, mit ihren Kennungen aus Vaccines.
         java.util.Set<String> ticks = new java.util.TreeSet<>(checkups);
         ticks.addAll(savedCheckups);
         for (String c : ticks) if (checkups.contains(c) != savedCheckups.contains(c)) checkupMods.put(c, now);
         if (!profile().equals(savedProfile)) profileMod = Math.max(now, profileMod + 1);
         for (java.util.Iterator<Long> i = gone.values().iterator(); i.hasNext(); ) if (i.next() < now - 180 * SleepMath.DAY) i.remove();
+    }
+
+    /** Hebt Gelöschtes auf, so wie es zuletzt gespeichert war. */
+    private void bin(java.util.Set<String> left) {
+        if (context == null) return;
+        try {
+            JSONObject more = new JSONObject(prefs.getString("more", "{}"));
+            for (String section : new String[] {Trash.SLEEPS, Trash.EVENTS, Trash.DATES, Trash.STOCK, Trash.THINGS}) {
+                JSONArray all = section.equals(Trash.SLEEPS) ? new JSONArray(prefs.getString("sleeps", "[]")) : more.optJSONArray(section);
+                for (int i = 0; all != null && i < all.length(); i++) {
+                    Object o = all.get(i);
+                    if (!left.contains(o instanceof JSONArray ? ((JSONArray) o).optString(3) : ((JSONObject) o).optString("id"))) continue;
+                    JSONObject x = Trash.entry(section, o);
+                    if (x != null) lost.add(x);
+                }
+            }
+        } catch (JSONException e) {
+            // Der Papierkorb ist eine Zugabe und darf das Speichern nie verhindern.
+        }
+    }
+
+    /** Hier oder auf einem anderen Handy gelöscht und noch nicht im Papierkorb. */
+    private final List<JSONObject> lost = new ArrayList<>();
+
+    private <T extends Item> void lose(T t) {
+        try {
+            JSONObject x = t instanceof SleepMath.Sleep ? Trash.entry(Trash.SLEEPS, sleepsJson(Collections.singletonList((SleepMath.Sleep) t)).get(0)) : t instanceof Event ? Trash.entry(Trash.EVENTS, json((Event) t))
+                    : t instanceof Appointment ? Trash.entry(Trash.DATES, json((Appointment) t)) : t instanceof Stock ? Trash.entry(Trash.STOCK, json(Collections.singletonList((Stock) t)).get(0))
+                    : Trash.entry(Trash.THINGS, Thing.json(Collections.singletonList((Thing) t)).get(0));
+            if (x != null) lost.add(x);
+        } catch (JSONException e) {
+            // Siehe bin.
+        }
+    }
+
+    /** Ein Eintrag aus dem Papierkorb, null = nicht lesbar. */
+    static Item item(JSONObject x) {
+        Store s = new Store();
+        try {
+            JSONArray one = new JSONArray().put(x.get("o"));
+            boolean sleep = x.getString("s").equals(Trash.SLEEPS);
+            s.read(sleep ? one : new JSONArray(), new JSONArray());
+            if (!sleep) s.readMore(new JSONObject().put(x.getString("s"), one));
+        } catch (Exception e) {
+            return null;
+        }
+        List<Item> l = s.items();
+        return l.size() == 1 ? l.get(0) : null;
+    }
+
+    /** Holt einen Eintrag zurück, gespeichert wird danach. Liefert, warum es nicht geht, sonst leer. */
+    String revive(JSONObject x) {
+        Item i = item(x);
+        if (i == null) return T.t("Dieser Eintrag lässt sich nicht mehr lesen.");
+        for (Item y : items()) if (y.id.equals(i.id)) return T.t("Dafür gibt es schon wieder einen Eintrag.");
+        if (i instanceof SleepMath.Sleep) {
+            SleepMath.Sleep n = (SleepMath.Sleep) i;
+            long end = n.end == 0 ? Long.MAX_VALUE : n.end;
+            for (SleepMath.Sleep y : sleeps) if (y.start < end && n.start < (y.end == 0 ? Long.MAX_VALUE : y.end)) return T.t("Für diese Zeit ist schon ein Schlaf eingetragen.");
+            sleeps.add(n);
+        } else if (i instanceof Event) events.add((Event) i);
+        else if (i instanceof Appointment) appointments.add((Appointment) i);
+        else if (i instanceof Stock) stock.add((Stock) i);
+        else things.add((Thing) i);
+        return "";
     }
 
     /** Vor dem Öffnen eines fremden Profils: Dessen Angaben zum Kind haben Vorrang. */
@@ -647,6 +781,65 @@ final class Store {
 
     /** areas: nur der Auszug für eine Betreuung, siehe Hand. null = alles. */
     String share(java.util.Set<String> areas) {
+        return share(areas, null);
+    }
+
+    /** Für die Rückgabe per QR-Code: nur, was seit since eingetragen, geändert oder gelöscht wurde. Den Rest haben die Eltern. */
+    String share(java.util.Set<String> areas, long since) {
+        return share(areas, null, since);
+    }
+
+    /** Ob sich das hier einlesen ließe. Ändert nichts. */
+    static boolean fits(String text) {
+        try {
+            new Store().merge(text);
+            return true;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    /** Nur diese Einträge, für den Abgleich per QR-Code. Zum Einfügen genügt das, fehlende gelten nicht als gelöscht. */
+    String part(java.util.Set<String> ids) {
+        return share(null, ids);
+    }
+
+    /** Der gespeicherte Text. Derselbe wie vorher heißt: seitdem hat niemand etwas geschrieben. */
+    static String raw(Context c, int id) {
+        return c.getSharedPreferences(Children.file("zwergentakt", id), Context.MODE_PRIVATE).getString("more", "");
+    }
+
+    /** Zeit der letzten Änderung je Eintrag, auch von Gelöschtem. */
+    java.util.Map<String, Long> mods() {
+        java.util.Map<String, Long> m = new java.util.HashMap<>(gone);
+        for (Item i : items()) if (!i.secret) m.put(i.id, i.mod);
+        return m;
+    }
+
+    /** Dasselbe aus einem geteilten Stand, in der Reihenfolge darin. */
+    static java.util.Map<String, Long> mods(JSONObject shared) throws JSONException {
+        java.util.Map<String, Long> m = new java.util.LinkedHashMap<>();
+        for (String k : new String[] {"events", "appointments", "stock", "things"}) {
+            JSONArray a = shared.optJSONArray(k);
+            for (int i = 0; a != null && i < a.length(); i++) m.put(a.getJSONObject(i).getString("id"), a.getJSONObject(i).getLong("mod"));
+        }
+        m.putAll(new java.util.TreeMap<>(longs(shared.optJSONObject("gone"))));
+        return m;
+    }
+
+    /** Fingerabdruck aller Einträge. Gleich heißt: Beide Geräte haben dasselbe. */
+    String sum() {
+        List<String> l = new ArrayList<>();
+        for (Item i : items()) if (!i.secret) l.add(i.id + " " + i.mod);
+        Collections.sort(l);
+        return Pact.id(String.join("\n", l).getBytes(java.nio.charset.StandardCharsets.UTF_8));
+    }
+
+    private String share(java.util.Set<String> areas, java.util.Set<String> ids) {
+        return share(areas, ids, 0);
+    }
+
+    private String share(java.util.Set<String> areas, java.util.Set<String> ids, long since) {
         try {
             JSONArray e = new JSONArray(), p = new JSONArray(), u = new JSONArray();
             long today = java.time.LocalDate.now().atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli(), from = Hand.from(today);
@@ -654,15 +847,33 @@ final class Store {
             List<Appointment> datesOut = sorted(appointments);
             List<Stock> stockOut = sorted(stock);
             List<Thing> thingsOut = sorted(things);
+            datesOut.removeIf(x -> x.secret);
+            thingsOut.removeIf(x -> x.secret);
             JSONArray sleepsOut = sleepsJson();
             if (areas != null) {
-                eventsOut.removeIf(x -> !Hand.gives(areas, x, from));
+                eventsOut.removeIf(x -> !Hand.gives(areas, x, since > 0 ? Math.min(since, from) : from));
                 datesOut.removeIf(x -> !Hand.gives(areas, x, today));
                 stockOut.clear();
-                thingsOut.removeIf(x -> !Hand.gives(areas, x));
+                thingsOut.removeIf(x -> !x.kind.equals(Thing.RETURN) && (since > 0 ? !Hand.gives(areas, x) : !Hand.gives(areas, x, from)));
                 List<SleepMath.Sleep> kept = new ArrayList<>(sleeps);
                 kept.removeIf(x -> !Hand.gives(areas, x, from));
                 sleepsOut = sleepsJson(kept);
+            }
+            java.util.Map<String, Long> goneOut = new java.util.TreeMap<>(gone);
+            if (since > 0) {
+                eventsOut.removeIf(x -> x.mod < since);
+                thingsOut.removeIf(x -> x.mod < since);
+                goneOut.values().removeIf(x -> x < since);
+                List<SleepMath.Sleep> kept = new ArrayList<>(sleeps);
+                kept.removeIf(x -> x.mod < since || areas != null && !Hand.gives(areas, x, Math.min(since, from)));
+                sleepsOut = sleepsJson(kept);
+            }
+            if (ids != null) {
+                eventsOut.removeIf(x -> !ids.contains(x.id));
+                datesOut.removeIf(x -> !ids.contains(x.id));
+                stockOut.removeIf(x -> !ids.contains(x.id));
+                thingsOut.removeIf(x -> !ids.contains(x.id));
+                goneOut.keySet().retainAll(ids);
             }
             for (Event x : eventsOut) e.put(json(x));
             for (Appointment x : datesOut) p.put(json(x));
@@ -671,7 +882,7 @@ final class Store {
             if (areas != null) ticks.clear();
             for (String c : ticks) u.put(new JSONArray().put(c).put(checkups.contains(c)).put((long) checkupMods.getOrDefault(c, 0L)));
             JSONObject o = new JSONObject().put("app", APP + FAMILY).put("version", SHARED)
-                    .put("sleeps", sleepsOut).put("events", e).put("appointments", p).put("checkups", u).put("stock", json(stockOut)).put("things", Thing.json(thingsOut)).put("gone", json(gone));
+                    .put("sleeps", sleepsOut).put("events", e).put("appointments", p).put("checkups", u).put("stock", json(stockOut)).put("things", Thing.json(thingsOut)).put("gone", json(goneOut));
             if (hasBirthDay) {
                 o.put("profile", profileJson(new JSONObject()).put("name", name).put("birthDay", settings.birthDay).put("dueDay", settings.dueDay)
                         .put("bed", settings.bed).put("morning", settings.morning).put("mod", Math.max(0, profileMod)));
@@ -680,6 +891,18 @@ final class Store {
         } catch (JSONException e) {
             throw new IllegalStateException(e);
         }
+    }
+
+    /** Alle Kennungen, auch die von Gelöschtem. Damit findet Baton zu einer kurzen die ganze. */
+    java.util.Set<String> marks() {
+        java.util.Set<String> l = new java.util.HashSet<>(gone.keySet());
+        for (Item i : items()) l.add(i.id);
+        return l;
+    }
+
+    /** Ob dieser Eintrag hier gelöscht wurde. */
+    boolean gone(String id) {
+        return gone.containsKey(id);
     }
 
     /** Was eine Betreuung zurückschickt: nur, was sie auch ändern darf. Die Angaben zum Kind bleiben bei den Eltern. */
@@ -740,7 +963,7 @@ final class Store {
         // Beim ersten Abgleich kommen Monate auf einmal, deshalb nur, was gerade erst war.
         long recent = System.currentTimeMillis() - 2 * SleepMath.DAY;
         for (SleepMath.Sleep x : sleeps) if (Math.max(x.start, x.end) > recent && !content(x).equals(known.get(x.id))) unseen.add(x.id);
-        for (Event x : events) if (x.at > recent && !content(x).equals(known.get(x.id))) unseen.add(x.id);
+        for (Event x : events) if (!Done.is(x) && x.at > recent && !content(x).equals(known.get(x.id))) unseen.add(x.id);
         for (java.util.Map.Entry<String, Object[]> e : u.entrySet()) {
             long theirs = (Long) e.getValue()[1], ours = checkupMods.getOrDefault(e.getKey(), 0L);
             boolean done = (Boolean) e.getValue()[0];
@@ -763,11 +986,21 @@ final class Store {
                 profileMod = theirs;
             }
         }
+        pull();
         remember();
         boolean changed = !share().equals(before);
         // Eine leere Ablage prüft nur.
         if (changed && prefs != null) write();
         return changed;
+    }
+
+    /** Rechte einer Rolle, die eine App vor 6.0 gespeichert hat: Budgetplaner, Geschenke, Termine und Reisen bleiben, wie sie waren. */
+    private static void keep(Thing was, Thing now) {
+        String all = Rights.keep(was.text, now.text);
+        if (all.equals(now.text)) return;
+        now.text = all;
+        // Damit auch die anderen Handys den vollständigen Stand nehmen.
+        now.mod++;
     }
 
     /** Neuerer Stand je Eintrag gewinnt. Vorhandene Objekte bleiben erhalten. */
@@ -779,14 +1012,24 @@ final class Store {
             if (i == null) ours.add(t);
             else {
                 T o = ours.get(i);
-                if (t.mod > o.mod || t.mod == o.mod && content(t).compareTo(content(o)) > 0) ours.set(i, t);
+                if (o.secret) {
+                    // Hier ist er privat. Wer ihn noch hat oder inzwischen geändert hat, soll ihn weglegen.
+                    if (!t.secret) gone.merge(t.id, t.mod, Math::max);
+                } else if (t.mod > o.mod || t.mod == o.mod && content(t).compareTo(content(o)) > 0) {
+                    ours.set(i, t);
+                    if (t instanceof Thing && ((Thing) t).kind.equals(Thing.RIGHTS)) keep((Thing) o, (Thing) t);
+                }
             }
         }
         for (java.util.Iterator<T> i = ours.iterator(); i.hasNext(); ) {
             T t = i.next();
             Long g = gone.get(t.id);
-            if (g == null) continue;
-            if (g >= t.mod) i.remove();
+            if (g == null || t.secret) continue;
+            if (g >= t.mod) {
+                // Was nur aus einer älteren Datei kam, war hier schon weg.
+                if (at.containsKey(t.id) && context != null) lose(t);
+                i.remove();
+            }
             else gone.remove(t.id);
         }
     }
@@ -832,10 +1075,13 @@ final class Store {
 
     /** Nimmt zurück, was diese Rolle nicht ändern darf. An einer Stelle geprüft, damit es auch für Widget, Uhr und Sticker gilt. */
     private void limit() {
+        team = -1;
         Store old = new Store();
         try {
             old.read(new JSONArray(prefs.getString("sleeps", "[]")), new JSONArray());
             old.readMore(new JSONObject(prefs.getString("more", "{}")));
+            // Was im Team einer Organisation gilt, steht bei der eigenen Person. Der gespeicherte Stand zählt, nicht der gerade geänderte.
+            if (Homes.org(context, id)) team = Place.rights(Person.mine(old.things, Sync.self(context)));
             boolean hit = limit(sleeps, old.sleeps) | limit(events, old.events) | limit(appointments, old.appointments) | limit(stock, old.stock) | limit(things, old.things);
             java.util.Set<String> changed = new java.util.HashSet<>(checkups);
             changed.addAll(savedCheckups);
@@ -844,7 +1090,7 @@ final class Store {
                 if (!checkups.remove(key)) checkups.add(key);
                 hit = true;
             }
-            if (!profile().equals(savedProfile)) {
+            if (!profile().equals(savedProfile) || !shift.whole().equals(savedShift)) {
                 name = prefs.getString("name", "");
                 hasBirthDay = prefs.contains("birthDay");
                 settings.birthDay = prefs.getLong("birthDay", 0);
@@ -855,6 +1101,7 @@ final class Store {
                 settings.morning = prefs.getInt("morning", settings.morning);
                 sex = prefs.getInt("sex", 0);
                 shift.read(prefs.getString("shift", ""));
+                shift.readBack(prefs.getLong("shiftBack", SleepMath.NO_DAY));
                 duty.read(prefs.getString("duty", ""));
                 readSitter(new JSONArray(prefs.getString("sitter", "[]")));
                 hit = true;
@@ -886,10 +1133,19 @@ final class Store {
 
     private boolean may(Item before, Item after) {
         Item x = after == null ? before : after;
+        if (x instanceof Thing && team >= 0 && ((Thing) x).kind.equals(Thing.PERSON) && Place.renames((Thing) before, (Thing) after, Sync.self(context))) return true;
+        if (x instanceof Thing && team >= 0 && role == Role.CARER && Place.staff(((Thing) x).kind)) return Place.may(team, (Thing) before, (Thing) after);
         if (x instanceof Thing) return Role.may(role, rights, me, (Thing) before, (Thing) after);
+        // Wer To-dos oder Aufgaben abhaken darf, schreibt sie damit auch ins Tagebuch.
+        if (x instanceof Event && Done.is((Event) x)) return Role.level(role, rights, Rights.area((Event) x)) >= Rights.TICK;
         if (x instanceof Event) return edits(Rights.area((Event) x));
         if (x instanceof Appointment) return (before == null || all((Appointment) before)) && (after == null || all((Appointment) after));
         return edits(x instanceof Stock ? Rights.STOCK : Rights.SLEEP);
+    }
+
+    /** Ob dieses Handy den Termin ändern darf. */
+    boolean edits(Appointment a) {
+        return all(a);
     }
 
     private boolean all(Appointment a) {
@@ -922,14 +1178,35 @@ final class Store {
         return r == null || r.enters(name);
     }
 
-    /** Ob dieses Handy eine Kategorie aus Rights zeigt. Feste Rollen ohne Anpassung blenden hier nichts aus. */
+    /** Ob dieses Handy eine Kategorie aus Rights zeigt. Feste Rollen ohne Anpassung blenden hier nur Budgetplaner und Geschenkliste aus. */
     boolean sees(int area) {
+        if (Rights.secret(area)) return Role.level(role, rights, area) > Rights.HIDE;
         return rights == null || rights.levels[area] > Rights.HIDE;
+    }
+
+    /** Einträge, von denen dieses Handy auch in Sicherung und Papierkorb nichts verrät. */
+    boolean hides(String kind) {
+        return !kind.isEmpty() && Rights.secret(Rights.area(kind)) && !sees(Rights.area(kind));
+    }
+
+    /** Dasselbe als Liste, für den Moment, in dem die Rolle endet. */
+    java.util.Set<String> hidden() {
+        java.util.Set<String> l = new java.util.HashSet<>();
+        for (String k : new String[] {Thing.BUDGET, Thing.COST, Thing.FIXED, Thing.GIFT}) if (hides(k)) l.add(k);
+        return l;
+    }
+
+    boolean opens(int tab) {
+        return tab == MainActivity.BUDGET ? sees(Rights.BUDGET) : tab == MainActivity.GIFTS ? sees(Rights.GIFTS) : rights == null || rights.opens(tab);
+    }
+
+    boolean shows(String name) {
+        return name.equals(BudgetPage.NAME) ? sees(Rights.BUDGET) : name.equals(GiftPage.NAME) ? sees(Rights.GIFTS) : rights == null || rights.shows(name);
     }
 
     /** Was von Tagebuch, Schlaf, Vorrat und Terminen auf diesem Handy zu sehen ist. */
     List<Event> seenEvents() {
-        List<Event> all = Edition.visible(events);
+        List<Event> all = Done.shown(Edition.visible(events));
         if (rights == null) return all;
         List<Event> l = new ArrayList<>(all);
         l.removeIf(e -> !sees(Rights.area(e)));
@@ -973,18 +1250,22 @@ final class Store {
             throw new IllegalStateException(e);
         }
         // Beim ersten Kind ist das dieselbe Datei; der gleiche Schlüssel kommt nie doppelt vor.
-        if (!Homes.is(id)) device.edit().putInt("timer", timerMinutes).putInt("volume", volume).putBoolean("loop", loop).putBoolean("youTubeApp", youTubeApp).putBoolean("tubeMusic", tubeMusic).putBoolean("soundAgain", soundAgain).putString("home", String.join("\n", home)).putString("nightFields", String.join("\n", night)).putBoolean("simple", simple).putBoolean("autoMenu", autoMenu).putString("diary", String.join("\n", diary)).putString("shown", String.join("\n", shown)).putString("hidden", String.join("\n", hidden)).putBoolean("allAges", allAges).putString("track", String.join("\n", track)).putString("need", String.join("\n", need)).putBoolean("sleepNote", sleepNote).putBoolean("watch", watch).putBoolean("phases", phases).putBoolean("deepNote", deepNote).putBoolean("asks", asks).putLong("asksOff", asksOff).putBoolean("moodAsks", moodAsks).putLong("moodOff", moodOff).putString("favorites", String.join("\n", favorites)).putInt("lastSound", lastSound)
+        if (!Homes.is(id)) device.edit().putInt("timer", timerMinutes).putInt("volume", volume).putBoolean("loop", loop).putBoolean("youTubeApp", youTubeApp).putBoolean("tubeMusic", tubeMusic).putBoolean("soundAgain", soundAgain).putString("home", String.join("\n", home)).putString("nightFields", String.join("\n", night)).putBoolean("simple", simple).putBoolean("autoMenu", autoMenu).putString("diary", String.join("\n", diary)).putString("shown", String.join("\n", shown)).putString("hidden", String.join("\n", hidden)).putBoolean("allAges", allAges).putString("track", String.join("\n", track)).putString("need", String.join("\n", need)).putBoolean("sleepNote", sleepNote).putBoolean("watch", watch).putBoolean("phases", phases).putBoolean("deepNote", deepNote).putBoolean("asks", asks).putBoolean("doneLog", doneLog).putLong("asksOff", asksOff).putBoolean("moodAsks", moodAsks).putLong("moodOff", moodOff).putString("favorites", String.join("\n", favorites)).putInt("lastSound", lastSound)
                 .putString("videos", v).putString("tags", t).putString("me", me).apply();
         SharedPreferences.Editor e = prefs.edit()
                 .putString("name", name).putInt("bed", settings.bed).putBoolean("wish", settings.wish).putInt("night", settings.night).putInt("morning", settings.morning)
                 .putInt("remind", remind).putInt("sleepMode", sleepMode).putInt("wakeHint", wakeHint).putBoolean("weekly", weekly).putStringSet("unseen", new java.util.HashSet<>(unseen)).putString("sleeps", s).putString("more", m)
                 .putLong("nurseStart", nurseStart).putLong("nurseSince", nurseSince).putLong("nurseLeft", nurseLeft)
                 .putLong("nurseRight", nurseRight).putBoolean("nurseIsRight", nurseIsRight)
-                .putInt("sex", sex).putString("shift", shift.text()).putString("duty", duty.text()).putString("sitter", sitterJson().toString())
+                .putInt("sex", sex).putString("shift", shift.text()).putLong("shiftBack", shift.back).putString("duty", duty.text()).putString("sitter", sitterJson().toString())
                 .putLong("profileMod", profileMod);
         if (hasBirthDay) e.putLong("birthDay", settings.birthDay);
         e.putLong("dueDay", settings.dueDay);
         e.apply();
+        // Was die Rolle verbirgt, liegt auch nicht im Papierkorb.
+        lost.removeIf(x -> x.optJSONObject("o") != null && hides(x.optJSONObject("o").optString("kind")));
+        Trash.add(context, id, lost);
+        lost.clear();
         if (Homes.is(id)) Homes.saved(context, this);
         seen = ++revision;
     }
@@ -1065,12 +1346,12 @@ final class Store {
     /** Vorhersage für einen kommenden Tag. */
     SleepMath.Forecast forecast(java.time.LocalDate day) {
         int moved = shift.offset(day.toEpochDay());
-        return SleepMath.day(sleeps, moved == 0 ? settings : settings.shifted(moved), day, System.currentTimeMillis(), ZoneId.systemDefault());
+        return SleepMath.day(SleepMath.counted(sleeps), moved == 0 ? settings : settings.shifted(moved), day, System.currentTimeMillis(), ZoneId.systemDefault());
     }
 
     SleepMath.Forecast forecast() {
         int moved = shift.offset(java.time.LocalDate.now().toEpochDay());
-        return SleepMath.forecast(sleeps, moved == 0 ? settings : settings.shifted(moved), System.currentTimeMillis(), ZoneId.systemDefault());
+        return SleepMath.forecast(SleepMath.counted(sleeps), moved == 0 ? settings : settings.shifted(moved), System.currentTimeMillis(), ZoneId.systemDefault());
     }
 
     /** null, wenn der Eintrag gültig ist, sonst der Grund. old wird beim Vergleich ausgelassen. */
@@ -1078,6 +1359,7 @@ final class Store {
         long now = System.currentTimeMillis();
         if (start > now || end > now) return T.t("Die Zeit liegt in der Zukunft.");
         if (end != 0 && end <= start) return T.t("Das Ende muss nach dem Beginn liegen.");
+        if (SleepMath.tooShort(start, end)) return T.t("Schlaf unter 5 Minuten zählt nicht und wird nicht gespeichert.");
         if ((end == 0 ? now : end) - start > SleepMath.DAY) return T.t("Der Schlaf ist länger als 24 Stunden.");
         for (SleepMath.Sleep s : sleeps) {
             if (s == old) continue;

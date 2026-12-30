@@ -6,6 +6,7 @@ import android.text.InputType;
 import android.view.Gravity;
 import android.widget.EditText;
 import android.widget.LinearLayout;
+import android.widget.SeekBar;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
@@ -97,7 +98,7 @@ final class CarePage {
             row.addView(state);
             box.addView(row);
             for (Appointment t : a.store.appointments) if (Visit.has(t.title, title)) box.addView(more.appointmentRow(t, false), Ui.full(a, 10));
-            box.setOnClickListener(v -> new AlertDialog.Builder(a).setTitle(T.t(d.name))
+            box.setOnClickListener(v -> new Popup(a).setTitle(T.t(d.name))
                     .setItems(new String[] {done ? T.t("Doch nicht erledigt") : T.t("Als erledigt markieren"), T.t("Termin eintragen")}, (x, i) -> {
                         if (i == 1) {
                             more.editAppointment(title, null);
@@ -250,7 +251,7 @@ final class CarePage {
         boolean sleep = a.store.sees(Rights.SLEEP);
         SleepMath.Sleep last = sleep ? a.store.last() : null;
         if (last != null) out.add(last.end == 0 ? T.t("Schläft seit {0} Uhr, wach gegen {1} Uhr", Ui.clock(last.start), Ui.clock(f.wakeAt)) : T.t("Wach seit {0} Uhr", Ui.clock(last.end)));
-        if (last != null) out.add(T.t("Gesamtschlaf der letzten 24 Stunden: {0}", Ui.span(SleepMath.lastDay(a.store.sleeps, System.currentTimeMillis()))));
+        if (last != null) out.add(T.t("Gesamtschlaf der letzten 24 Stunden: {0}", Ui.slept(SleepMath.lastDay(a.store.sleeps, System.currentTimeMillis()))));
         if (sleep) for (SleepMath.Step s : f.plan) out.add(T.t("{0} bis {1} Uhr, wach gegen {2} Uhr", (s.night ? T.t("Müde für die Nacht etwa ") : T.t("Müde für ein Schläfchen etwa ")) + Ui.clock(s.from), Ui.clock(s.to), Ui.clock(s.wake)));
         if (sleep && f.plan.isEmpty() && a.store.settings.wish) out.add(T.t("Gewünschte Schlafenszeit {0} Uhr", Ui.clockOf(a.store.settings.bed)));
         Feeding m = Feeding.of(a.store.seenEvents(), a.store.settings, System.currentTimeMillis(), a.zone);
@@ -259,7 +260,10 @@ final class CarePage {
         if (bottle != null) out.add(T.t("Übliche Flasche: {0} ml", Event.number(bottle.value)));
         Event sick = a.store.sees(Rights.SICK) ? a.store.sickNow() : null;
         if (sick != null) out.add(T.t("Gerade krank: {0}", sick.text));
-        for (Alarm x : Alarm.upcoming(a.store.seenAppointments(), a.store.seenEvents(), System.currentTimeMillis(), a.zone)) {
+        // Den Tagesplan bekommt die Betreuung.
+        List<Appointment> open = new ArrayList<>(a.store.seenAppointments());
+        open.removeIf(t -> t.secret);
+        for (Alarm x : Alarm.upcoming(open, a.store.seenEvents(), System.currentTimeMillis(), a.zone)) {
             if (!x.medicine.isEmpty() && x.at < System.currentTimeMillis() + SleepMath.DAY) out.add(T.t("Medikament {0} wieder um {1} Uhr", x.title, Ui.clock(x.at)));
         }
         return out;
@@ -322,7 +326,7 @@ final class CarePage {
         }
         ScrollView s = new ScrollView(a);
         s.addView(box);
-        new AlertDialog.Builder(a).setTitle(T.t("Für den Babysitter")).setView(s).setNegativeButton(T.t("Abbrechen"), null)
+        new Popup(a).setTitle(T.t("Für den Babysitter")).setView(s).setNegativeButton(T.t("Abbrechen"), null)
                 .setPositiveButton(T.t("Speichern"), (d, w) -> {
                     for (int i = 0; i < fields.length; i++) a.store.sitter[i] = fields[i].getText().toString().trim();
                     a.changed();
@@ -330,6 +334,16 @@ final class CarePage {
     }
 
     // ---------------------------------------------------------------- Zeitumstellung und Reise
+
+    private void travel(long day, long back, int jump) {
+        Shift s = a.store.shift;
+        s.day = day;
+        s.jump = jump;
+        s.step = Shift.step(jump);
+        s.plan(LocalDate.now(a.zone).toEpochDay());
+        s.readBack(back);
+        a.changed();
+    }
 
     /** Hinweis für heute, solange ein Plan läuft oder die Zeitumstellung in einer Woche ist, sonst null. */
     String shiftToday() {
@@ -345,23 +359,29 @@ final class CarePage {
     }
 
     void shift(LinearLayout page) {
-        top(page, T.t("Zeitumstellung und Reise"), T.t("Die App verschiebt die Bettzeit jeden Tag ein wenig, damit der Wechsel leichter fällt. Aufstehen, Mahlzeiten und Schläfchen wandern am besten mit."));
+        top(page, Beta.name("Zeitumstellung und Reise"), T.t("Die App verschiebt die Bettzeit jeden Tag ein wenig, damit der Wechsel leichter fällt. Aufstehen, Mahlzeiten und Schläfchen wandern am besten mit."));
+        Beta.note(a, page, "Zeitumstellung und Reise");
         if (needsBirthDay(page)) return;
         Shift s = a.store.shift;
         long today = LocalDate.now(a.zone).toEpochDay();
-        if (s.day != SleepMath.NO_DAY && today <= Math.max(s.day, s.last())) {
+        if (s.day != SleepMath.NO_DAY && today <= Math.max(s.returns() ? s.back : s.day, s.last())) {
             page.addView(Ui.title(a, T.t("Euer Plan")));
-            for (long d = Math.max(today, s.first()); d <= Math.max(s.day, s.last()); d++) {
+            for (long d = Math.max(today, s.first()); d <= Math.max(s.returns() ? s.back : s.day, s.last()); d++) {
+                // Auf einer langen Reise reichen die Tage, an denen sich etwas ändert.
+                if (s.offset(d) == 0 && d != today && d != s.day && !(s.returns() && d == s.back)) {
+                    if (s.offset(d - 1) != 0 || d - 1 == s.day) page.addView(Ui.text(a, T.t("Danach gilt die übliche Bettzeit."), 14, Ui.DIM), Ui.full(a, 6));
+                    continue;
+                }
                 LinearLayout row = Ui.row(a);
                 row.setPadding(Ui.dp(a, 16), Ui.dp(a, 13), Ui.dp(a, 16), Ui.dp(a, 13));
                 row.setBackground(Ui.box(a, d == today ? Ui.RAISED : Ui.SURFACE, Ui.ROUND));
-                row.addView(Ui.text(a, LocalDate.ofEpochDay(d).format(DAY) + (d == s.day ? T.t(", neue Uhrzeit") : ""), 16, Ui.TEXT), Ui.share(a, 0));
+                row.addView(Ui.text(a, LocalDate.ofEpochDay(d).format(DAY) + (d == s.day ? T.t(", neue Uhrzeit") : s.returns() && d == s.back ? T.t(", wieder zu Hause") : ""), 16, Ui.TEXT), Ui.share(a, 0));
                 row.addView(Ui.text(a, T.t("Bettzeit {0}", Ui.clockOf(a.store.settings.shifted(s.offset(d)).bed)), 16, d == today ? Ui.ACCENT : Ui.TEXT));
                 page.addView(row, Ui.full(a, 6));
             }
             page.addView(Ui.text(a, T.t("Die Zeiten gelten nach der Uhr am jeweiligen Tag. Solange der Plan läuft, rechnet auch die App damit."), 14, Ui.DIM), Ui.full(a, 8));
             page.addView(Ui.button(a, T.t("Plan beenden"), false, v -> {
-                s.day = SleepMath.NO_DAY;
+                s.day = s.back = SleepMath.NO_DAY;
                 a.changed();
             }), Ui.full(a, 12));
             return;
@@ -372,24 +392,66 @@ final class CarePage {
             page.addView(Ui.text(a, T.t("Am {0}{1}. Der Plan beginnt am {2} mit {3} Minuten am Tag.", LocalDate.ofEpochDay(n.day).format(DATE), n.jump > 0 ? T.t(" wird die Uhr vorgestellt") : T.t(" wird die Uhr zurückgestellt"), LocalDate.ofEpochDay(n.first()).format(DATE), n.step), 15, Ui.TEXT));
             page.addView(Ui.button(a, T.t("Plan starten"), true, v -> {
                 s.read(n.text());
+                s.back = SleepMath.NO_DAY;
                 a.changed();
             }), Ui.full(a, 10));
         }
         page.addView(Ui.title(a, T.t("Reise in eine andere Zeitzone")));
-        int[] hours = {1};
         boolean[] ahead = {true};
         page.addView(Ui.text(a, T.t("Dort ist es"), 14, Ui.DIM));
         page.addView(Ui.choice(a, new String[] {T.t("später als hier"), T.t("früher als hier")}, 0, i -> ahead[0] = i == 0), Ui.full(a, 6));
-        page.addView(Ui.text(a, T.t("Um so viele Stunden"), 14, Ui.DIM), Ui.full(a, 10));
-        String[] h = {"1", "2", "3", "5", "6", "8", "9"};
-        page.addView(Ui.choice(a, h, 0, i -> hours[0] = Integer.parseInt(h[i])), Ui.full(a, 6));
+        // In halben Stunden, weil einige Länder dazwischen liegen, zum Beispiel Indien.
+        SeekBar bar = new SeekBar(a);
+        TextView hours = Ui.text(a, "", 16, Ui.TEXT);
+        bar.setMax(23);
+        bar.setMinimumHeight(Ui.dp(a, 48));
+        Runnable show = () -> {
+            int half = bar.getProgress() + 1;
+            hours.setText((half == 2 ? T.t("Zeitunterschied: 1 Stunde") : T.t("Zeitunterschied: {0} Stunden", new java.text.DecimalFormat("0.#", java.text.DecimalFormatSymbols.getInstance(T.locale())).format(half / 2.0))));
+            bar.setContentDescription(hours.getText());
+        };
+        bar.setProgress(1);
+        show.run();
+        bar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            @Override
+            public void onProgressChanged(SeekBar s, int p, boolean user) {
+                show.run();
+            }
+
+            @Override
+            public void onStartTrackingTouch(SeekBar s) {}
+
+            @Override
+            public void onStopTrackingTouch(SeekBar s) {}
+        });
+        page.addView(hours, Ui.full(a, 14));
+        LinearLayout line = Ui.row(a);
+        line.addView(Attach.round(a, R.drawable.ic_remove, "Eine halbe Stunde weniger", () -> {
+            bar.setProgress(Math.max(0, bar.getProgress() - 1));
+            show.run();
+        }), new LinearLayout.LayoutParams(Ui.dp(a, 48), Ui.dp(a, 48)));
+        line.addView(bar, Ui.share(a, 6));
+        line.addView(Attach.round(a, R.drawable.ic_add, "Eine halbe Stunde mehr", () -> {
+            bar.setProgress(Math.min(23, bar.getProgress() + 1));
+            show.run();
+        }), Attach.size(a));
+        page.addView(line, Ui.full(a, 4));
+        page.addView(Ui.text(a, T.t("Wie lange seid ihr dort?"), 16, Ui.TEXT), Ui.full(a, 14));
+        int[] stay = {0};
+        page.addView(Ui.grid(a, new String[] {T.t("1 Woche"), T.t("2 Wochen"), T.t("Beliebig"), T.t("Ohne Rückreise")}, 0, i -> stay[0] = i), Ui.full(a, 6));
         page.addView(Ui.button(a, T.t("Reisetag wählen"), true, v -> a.pickFuture(day -> {
-            s.day = day;
-            s.jump = hours[0] * (ahead[0] ? 60 : -60);
-            s.step = hours[0] > 3 ? 30 : 15;
-            s.plan(today);
-            a.changed();
+            int jump = (bar.getProgress() + 1) * (ahead[0] ? 30 : -30);
+            if (stay[0] != 2) {
+                travel(day, stay[0] == 3 ? SleepMath.NO_DAY : day + (stay[0] + 1) * 7, jump);
+                return;
+            }
+            a.toast("Wähle jetzt den Tag der Rückreise.");
+            a.pickFuture(back -> {
+                if (back <= day) a.toast("Die Rückreise muss nach der Hinreise liegen.");
+                else travel(day, back, jump);
+            });
         })), Ui.full(a, 12));
+        page.addView(Ui.text(a, T.t("Mit Rückreise plant die App auch den Weg zurück in den Alltag. Bei mehr als sechs Stunden Unterschied geht es am Ziel gleich in die Nähe der Ortszeit und dann eine Stunde am Tag weiter."), 14, Ui.DIM), Ui.full(a, 8));
         page.addView(Ui.text(a, T.t("Bei Reisen von wenigen Tagen ist es oft einfacher, bei der Zeit von zu Hause zu bleiben."), 14, Ui.DIM), Ui.full(a, 8));
     }
 }

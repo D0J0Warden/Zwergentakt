@@ -23,7 +23,7 @@ final class Csv {
         for (Event e : events) {
             rows.add(new Object[] {e.at, T.t(Event.NAMES[e.type]) + ";" + time(e.at, z) + ";" + time(e.end, z) + ";;"
                     + (Event.LIMITS[e.type] == null && e.type != Event.SICK || e.value == 0 ? "" : Event.number(e.value)) + ";"
-                    + Event.UNITS[e.type == Event.SICK && e.value > 0 ? Event.TEMPERATURE : e.type] + ";" + quote(e.type == Event.TOOTH ? Teeth.name(e.text) : Tile.is(e) ? e.text : e.type != Event.SICK || e.note.isEmpty() ? T.list(e.text) : T.t("{0}. Maßnahmen: {1}", T.list(e.text), e.note))});
+                    + Event.UNITS[e.type == Event.SICK && e.value > 0 ? Event.TEMPERATURE : e.type] + ";" + quote(e.type == Event.TOOTH ? Teeth.name(e.text) : Done.untimed(e) ? e.text + ", " + T.t("ohne Uhrzeit") : Tile.is(e) || Done.is(e) ? e.text : e.type != Event.SICK || e.note.isEmpty() ? T.list(e.text) : T.t("{0}. Maßnahmen: {1}", T.list(e.text), e.note))});
         }
         for (Appointment d : dates) {
             String text = d.title.replace(" + ", ", ") + (d.cancelled == 0 ? "" : ". " + d.cancelText()) + (d.note.isEmpty() ? "" : ". " + d.note);
@@ -39,7 +39,7 @@ final class Csv {
         return t == 0 ? "" : Instant.ofEpochMilli(t).atZone(z).format(TIME);
     }
 
-    private static String quote(String s) {
+    static String quote(String s) {
         // Tabellenprogramme würden Text, der so beginnt, als Formel ausführen.
         if (s.matches("(?s)^[=+\\-@\\t\\r].*")) s = "'" + s;
         return s.isEmpty() ? "" : "\"" + s.replace("\"", "\"\"") + "\"";

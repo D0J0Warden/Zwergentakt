@@ -29,7 +29,7 @@ final class BrowserForm {
     static void show(MainActivity a) {
         prefs(a).edit().putBoolean("browser", true).apply();
         String missing = T.t("In diesem Browser fehlen die gemeinsame Datei für die Familie und die automatische Sicherung in einen Ordner. Updates speicherst du von Hand.");
-        AlertDialog.Builder b = new AlertDialog.Builder(a).setTitle(T.t("Browser für alle Funktionen")).setOnDismissListener(d -> a.render());
+        AlertDialog.Builder b = new Popup(a).setTitle(T.t("Browser für alle Funktionen")).setOnDismissListener(d -> a.render());
         if (web.Js.brave()) {
             b.setMessage(missing + "\n\n" + T.t("Brave kann das auch, wenn du es einmal einschaltest: Öffne {0} in einem neuen Tab, stelle „File System Access API“ auf „Enabled“ und starte Brave neu. Danach darf dich jede Webseite fragen, ob sie Dateien öffnen darf. Möchtest du das nicht, nimm Chrome oder Edge.", FLAG))
                     .setNegativeButton(T.t("Schließen"), null).setPositiveButton(T.t("Adresse kopieren"), (d, w) -> {

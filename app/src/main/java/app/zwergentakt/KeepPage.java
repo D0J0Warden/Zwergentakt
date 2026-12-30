@@ -148,7 +148,7 @@ final class KeepPage {
     }
 
     private void tooth(int t, Event old) {
-        AlertDialog.Builder b = new AlertDialog.Builder(a).setTitle(Teeth.name(t));
+        AlertDialog.Builder b = new Popup(a).setTitle(Teeth.name(t));
         if (old == null) {
             b.setMessage(T.t("Ist der Zahn da?")).setPositiveButton(T.t("Heute gesehen"), (d, w) -> keep(t, null, System.currentTimeMillis()))
                     .setNegativeButton(T.t("Anderer Tag"), (d, w) -> a.pickTime(System.currentTimeMillis(), x -> keep(t, null, x)))

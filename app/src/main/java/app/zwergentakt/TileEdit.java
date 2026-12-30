@@ -1,11 +1,14 @@
 package app.zwergentakt;
 
 import android.graphics.drawable.GradientDrawable;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-/** Kacheln direkt auf der Seite hinzufügen und entfernen, auf Heute und im Tagebuch. Im Reiter Orga lassen sich Punkte ein- und ausblenden. */
+/** Kacheln direkt auf der Seite hinzufügen und entfernen, auf Heute und im Tagebuch. Im Reiter Orga lassen sich Punkte ein- und ausblenden. Die Knöpfe dazu sind nur Symbole, der Guide erklärt sie. */
 final class TileEdit {
+    /** Kennzeichen, damit der Guide diese Symbole nicht mit den Sternen verwechselt. */
+    static final Object SYMBOL = "symbol";
     private final MainActivity a;
     /** Auf der gezeigten Seite entfernt ein Tipp gerade die Kachel. */
     private boolean on;
@@ -35,29 +38,37 @@ final class TileEdit {
 
     /** Die Knöpfe unter den Kacheln. part wie in MenuPage. */
     void bar(LinearLayout page, int part) {
-        if (on) hint(page, T.t("Tippe an, was weg soll. Einträge bleiben erhalten."));
+        if (on) hint(page, T.t("Tippe an, was weg soll. Einträge bleiben erhalten. Mit dem Häkchen bist du fertig."));
         LinearLayout row = Ui.row(a);
-        TextView add = Ui.button(a, "＋  " + T.t("Hinzufügen"), false, v -> ParentLock.guard(a, ParentLock.SETTINGS, () -> a.menus.add(part)));
-        TextView edit = Ui.button(a, on ? "✓  " + T.t("Fertig") : "✕  " + T.t("Entfernen"), false, v -> set(!on));
-        for (TextView b : new TextView[] {add, edit}) {
-            // Nur ein Rand, damit die Knöpfe nicht wie Kacheln zum Eintragen aussehen.
-            b.setBackground(outline(Ui.BG, on && b == edit ? Ui.ACCENT : Ui.RAISED));
-            b.setTextColor(on && b == edit ? Ui.ACCENT : Ui.DIM);
-        }
-        add.setContentDescription(T.t("Hinzufügen"));
-        edit.setContentDescription(T.t(on ? "Fertig" : "Entfernen"));
-        row.addView(add, Ui.share(a, 0));
-        row.addView(edit, Ui.share(a, 8));
+        row.setGravity(android.view.Gravity.END);
+        row.addView(symbol(R.drawable.ic_add, "Hinzufügen", false, () -> ParentLock.guard(a, ParentLock.SETTINGS, () -> a.menus.add(part))), size(0));
+        row.addView(symbol(on ? R.drawable.ic_check : R.drawable.ic_remove, on ? "Fertig" : "Entfernen", on, () -> set(!on)), size(8));
         page.addView(row, Ui.full(a, 8));
         if (on && Sync.any(a)) page.addView(Ui.button(a, T.t("Von jemand anderem übernehmen"), false, v -> a.menus.adopt()), Ui.full(a, 8));
     }
 
-    /** Für den Reiter Orga: ein Knopf, der die Liste zum Ein- und Ausblenden zeigt und wieder schließt. */
-    void toggle(LinearLayout page) {
-        TextView b = Ui.button(a, on ? "✓  " + T.t("Fertig") : "✎  " + T.t("Hinzufügen und entfernen"), false, v -> set(!on));
-        b.setBackground(outline(Ui.BG, on ? Ui.ACCENT : Ui.RAISED));
-        b.setTextColor(on ? Ui.ACCENT : Ui.DIM);
-        page.addView(b, Ui.full(a, 12));
+    /** Für den Reiter Orga: neben der Überschrift ein Knopf, der die Liste zum Ein- und Ausblenden zeigt und wieder schließt. */
+    void toggle(LinearLayout page, TextView head) {
+        LinearLayout row = Ui.row(a);
+        row.addView(head, Ui.share(a, 0));
+        row.addView(symbol(on ? R.drawable.ic_check : R.drawable.ic_edit, on ? "Fertig" : "Hinzufügen und entfernen", on, () -> set(!on)), size(8));
+        page.addView(row);
+    }
+
+    /** Nur ein Zeichen mit Rand, damit es nicht wie eine Kachel zum Eintragen aussieht. Vorlesehilfen und langes Drücken nennen den Namen. */
+    ImageView symbol(int image, String name, boolean lit, Runnable action) {
+        ImageView i = Ui.icon(a, image, name, action);
+        i.setImageTintList(android.content.res.ColorStateList.valueOf(lit ? Ui.ACCENT : Ui.TEXT));
+        i.setBackground(outline(Ui.BG, lit ? Ui.ACCENT : Ui.RAISED));
+        i.setTooltipText(T.t(name));
+        i.setTag(SYMBOL);
+        return i;
+    }
+
+    LinearLayout.LayoutParams size(int start) {
+        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(Ui.dp(a, 64), Ui.dp(a, 48));
+        p.setMarginStart(Ui.dp(a, start));
+        return p;
     }
 
     private void hint(LinearLayout page, String text) {
