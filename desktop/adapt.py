@@ -14,13 +14,13 @@ ONLY = {'T.java': [(r's == null \|\| words\.isEmpty\(\) \? s :', 's == null || w
     (r'tabs = Ui\.row\(this\);', 'tabs = Ui.row(this);\n        web.Js.mark(tabs.el, "tabs", true);'),
     (r'T\.t\("„\{0\}“ liegt jetzt im Ordner[^"]*"', 'T.t("„{0}“ liegt jetzt bei deinen Downloads. Öffne die mytonies-App oder die Webseite, wähle deinen Kreativ-Tonie und lade die Datei hoch."'),
 ], 'MorePage.java': [
-    (r'\{"pygrowup", "BSD-3-Clause-pygrowup\.txt"\}\}', '{"pygrowup", "BSD-3-Clause-pygrowup.txt"}, {"TeaVM, tesseract.js, JSON-java", "Computer-Bausteine.txt"}}'),
+    # Tor, OpenSSL, libevent und zlib stecken nur in der Android-App.
+    (r', \{"Tor", "BSD-3-Clause-Tor\.txt"\}.*?\{"zlib", "Zlib\.txt"\}\}', ', {"TeaVM, tesseract.js, JSON-java", "Computer-Bausteine.txt"}}'),
     # Gibt es nur auf dem Handy.
     (r'\n +r\.add\("(Kachel in den Schnelleinstellungen|Smartwatch|Widget auf den Startbildschirm|App-Symbol auf den Startbildschirm|NFC-Sticker[^"]*)".*', ''),
 ], 'FamiliesPage.java': [
     # Eine gemeinsame Datei geht nur in Browsern, die sich Dateien merken.
     (r'void invited\(\) \{', 'void invited() {\n        if (!web.Js.keeps()) {\n            BrowserForm.show(a);\n            return;\n        }'),
-    (r'a\.more\.rename\(me\);\n(\s+chosen = ids;)', 'a.more.rename(me);\n                    if (!web.Js.keeps()) {\n                        BrowserForm.show(a);\n                        return;\n                    }\n\\1'),
 ], 'PassPage.java': [
     (r'java\.nio\.file\.Files\.copy\(f\.toPath\(\), copy\.toPath\(\), java\.nio\.file\.StandardCopyOption\.REPLACE_EXISTING\);', 'web.Js.save(copy.getPath(), web.Js.load(f.getPath()));'),
 ], 'PullSync.java': [
@@ -52,8 +52,12 @@ ONLY = {'T.java': [(r's == null \|\| words\.isEmpty\(\) \? s :', 's == null || w
 ]}
 for p in pathlib.Path(sys.argv[1]).rglob('*.java'):
     s = old = p.read_text()
-    for a, b in RULES + ONLY.get(p.name, []):
+    for a, b in RULES:
         s = re.sub(a, b, s)
+    for a, b in ONLY.get(p.name, []):
+        s, n = re.subn(a, b, s)
+        # Greift eine Regel nicht mehr, soll der Bau das melden, statt still etwas wegzulassen.
+        assert n, (p.name, a)
     if s != old:
         p.write_text(s)
 

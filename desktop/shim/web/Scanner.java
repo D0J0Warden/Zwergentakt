@@ -34,6 +34,7 @@ public final class Scanner implements AutoCloseable {
     public void close() {}
 
     public String next() {
+        if (!hasNext()) throw new java.util.NoSuchElementException();
         return text;
     }
 }
