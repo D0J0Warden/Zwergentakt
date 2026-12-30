@@ -537,6 +537,20 @@ var host = (function() {
     }
   };
 
+  // ---------------------------------------------------------------- Vollbild
+
+  /** Im Windows-Programm ersetzt, siehe windows/windows.js. Das iPhone kennt keinen Vollbildmodus für Seiten. */
+  h.wide = {
+    tell: function() {},
+    can: function() { return !!document.fullscreenEnabled; },
+    on: function() { return !!document.fullscreenElement; },
+    turn: function() {
+      var p = h.wide.on() ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+      if (p) p.catch(function() {});
+    }
+  };
+  document.addEventListener('fullscreenchange', function() { h.wide.tell(h.wide.on() ? 1 : 0); });
+
   // ---------------------------------------------------------------- Web-App
 
   /** Von einer Webseite geöffnet, nicht als einzelne Datei und nicht im Windows-Programm. */

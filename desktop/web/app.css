@@ -82,3 +82,9 @@ iframe { border: 0; }
 .check input { flex: 0 0 auto; width: 20px; height: 20px; margin: 0; accent-color: var(--accent); }
 .toast { pointer-events: none; }
 body:has(> .veil) .toast { top: 20px; bottom: auto; }
+.wide .text { display: none; }
+@media (min-width: 1000px) {
+  .wide { position: fixed !important; z-index: 6; inset: auto auto 20px 12px !important; width: 208px !important; height: 52px !important; margin: 0 !important; gap: 12px; }
+  [dir=rtl] .wide { inset: auto 12px 20px auto !important; }
+  .wide .text { display: block; }
+}

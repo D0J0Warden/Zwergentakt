@@ -30,13 +30,13 @@ final class Film {
         return !Switches.off(a, Switches.VIDEO);
     }
 
-    /** Die Fassung für Google Play hat einen eigenen Film, denn dort fehlen Bereiche. */
+    /** Die Fassung für Google Play hat einen eigenen Film, denn dort fehlen Bereiche. Alle anderen Sprachen sehen den englischen. */
     static String address() {
-        return "https://raw.githubusercontent.com/D0J0Warden/Zwergentakt/main/video/Zwergentakt-Einfuehrung" + (Edition.medical ? "" : "-Play") + ".mp4";
+        return "https://raw.githubusercontent.com/D0J0Warden/Zwergentakt/main/video/Zwergentakt-Einfuehrung" + (Edition.medical ? "" : "-Play") + (T.lang.equals("de") ? "" : "-EN") + ".mp4";
     }
 
     private static File file(MainActivity a) {
-        return new File(a.getCacheDir(), "einfuehrung-" + a.version() + ".mp4");
+        return new File(a.getCacheDir(), "einfuehrung-" + a.version() + (T.lang.equals("de") ? "" : "-en") + ".mp4");
     }
 
     static void ask(MainActivity a) {

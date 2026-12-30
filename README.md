@@ -11,11 +11,13 @@
 
 Was sich je Version geändert hat, steht in [CHANGELOG.md](CHANGELOG.md). Wer eure Daten sehen kann, erklärt das [Infoblatt „Zugriff und Übertragung“](INFOBLATT-DATENSCHUTZ.md). Warum manches so gelöst ist, zum Beispiel warum sich die App bei Google Play von der auf GitHub unterscheidet, steht in den [Fragen und Antworten](FAQ.md).
 
-**Einführungsvideo** (knapp 4 Minuten, ohne Ton): die ersten Schritte, ein gemeinsames Profil, gezeigt am Beispiel Google Drive, Sicherung, Termine für alle mit privaten Terminen und Kalender, Smartwatch, Schule, die Leisten am Rand und das Schattentheater. Ein Tipp auf das Bild oder auf [Video herunterladen](https://github.com/D0J0Warden/Zwergentakt/raw/main/video/Zwergentakt-Einfuehrung.mp4) lädt es (4 MB), danach öffnen und ansehen.
+**Einführungsvideo** (rund 4 Minuten, ohne Ton): die ersten Schritte, ein gemeinsames Profil, gezeigt am Beispiel Google Drive, Sicherung, Termine für alle mit privaten Terminen und Kalender, Smartwatch, Schule, die Leisten am Rand und das Schattentheater. Ein Tipp auf das Bild oder auf [Video herunterladen](https://github.com/D0J0Warden/Zwergentakt/raw/main/video/Zwergentakt-Einfuehrung.mp4) lädt es (4 MB), danach öffnen und ansehen.
 
 <a href="https://github.com/D0J0Warden/Zwergentakt/raw/main/video/Zwergentakt-Einfuehrung.mp4"><img src="video/vorschau.jpg" width="200" alt="Einführungsvideo herunterladen"></a>
 
-Das Video zeigt Version 6.0 in der vollständigen Fassung von GitHub mit erfundenen Einträgen. Google Drive und Uhr sind vereinfacht gezeichnet.
+Das Video zeigt Version 6.0 in der vollständigen Fassung von GitHub mit erfundenen Einträgen. Google Drive und Uhr sind vereinfacht gezeichnet. Google Drive ist dabei nur ein Beispiel, andere Cloud-Speicher gehen auch, solange sich Dateien darin für andere freigeben lassen.
+
+**English version:** [Download the introduction video](https://github.com/D0J0Warden/Zwergentakt/raw/main/video/Zwergentakt-Einfuehrung-EN.mp4) (about 4 minutes, no sound). Some features are made for Germany, such as school holidays and help lines. Google Drive is just an example.
 
 **Am Computer:** Zwergentakt gibt es als Windows-App (MSI) und als Datei für den Browser, beide hängen am [neuesten Release](https://github.com/D0J0Warden/Zwergentakt/releases/latest). Für den vollen Funktionsumfang im Browser:
 

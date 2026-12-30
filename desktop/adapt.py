@@ -11,6 +11,7 @@ RULES = [
 ONLY = {'T.java': [(r's == null \|\| words\.isEmpty\(\) \? s :', 's == null || words.isEmpty() ? web.Computer.text(s) :'), (r'Locale\.forLanguageTag\(lang\.equals\("ar"\) \? "ar-u-nu-latn" : lang\)', 'new Locale(lang)')], 'MainActivity.java': [
     (r'if \(Build\.VERSION\.SDK_INT >= 33\s*&& checkSelf', 'if (checkSelf'),
     (r'if \(Build\.VERSION\.SDK_INT < 29\) \{', 'if (false) {'),
+    (r'syncBar = new SyncBar\(', 'WideCorner.add(this, over);\n        syncBar = new SyncBar('),
     (r'tabs = Ui\.row\(this\);', 'tabs = Ui.row(this);\n        web.Js.mark(tabs.el, "tabs", true);'),
     (r'T\.t\("„\{0\}“ liegt jetzt im Ordner[^"]*"', 'T.t("„{0}“ liegt jetzt bei deinen Downloads. Öffne die mytonies-App oder die Webseite, wähle deinen Kreativ-Tonie und lade die Datei hoch."'),
 ], 'MorePage.java': [

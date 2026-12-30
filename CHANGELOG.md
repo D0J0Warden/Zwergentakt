@@ -27,6 +27,8 @@ Alle Versionen von Zwergentakt, die neueste zuerst. Ab 2.0 installiert sich jede
 - **„Keine Daten“ statt 0 Minuten**: Fehlt in der Statistik ein Eintrag zum Schlaf, steht das jetzt auch so da, statt null Minuten Schlaf zu behaupten.
 - **„Mehr“ aufgeräumt**: Guide, Einstellungen und die Infos zu Krankheit und Unfall stehen als Icons nebeneinander unten auf der Seite, der Text zur App ganz am Ende.
 - **„Neu in Zwergentakt“ kürzer**: Offen steht nur die eigene Version, ältere klappst du mit einem Tipp auf.
+- **Vollbild am Computer**: Die Browser- und die Windows-Fassung haben unten links einen Knopf dafür, F11 geht auch.
+- **Einführungsvideo auf Englisch**: Wer die App nicht auf Deutsch nutzt, bekommt das englische Video. Es sagt dazu, dass einige Funktionen für Deutschland gemacht sind, und beide Sprachen nennen Google Drive nur als Beispiel.
 - **Lizenzen am Computer**: In der Browser- und der Windows-Fassung öffneten sich die Lizenztexte leer. Jetzt sind alle zu lesen. Ganz unten auf „Mehr“ steht, wem die App gehört, ein Tipp darauf öffnet die Lizenz.
 - **Nachtlicht aufgeräumt**: Zu sehen ist nur noch das Licht. Farbe, Helligkeit, Timer und LED liegen hinter dem Zahnrad unten rechts.
 - **Schattentheater im Nachtlicht**: Hase, Katze, Igel, Elefant, Schnecke und Vögel ziehen als Schatten vorbei und hüpfen, wenn dein Kind sie antippt. Nichts davon steht still, damit sich kein Bild einbrennt.

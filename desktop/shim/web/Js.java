@@ -502,6 +502,16 @@ public final class Js {
     @JSBody(params = "rtl", script = "document.documentElement.dir = rtl ? 'rtl' : 'ltr';")
     public static native void direction(boolean rtl);
 
+    /** Vollbild: ob es geht, umschalten und bei jeder Änderung Bescheid bekommen. */
+    @JSBody(script = "return host.wide.can();")
+    public static native boolean wide();
+
+    @JSBody(script = "host.wide.turn();")
+    public static native void turnWide();
+
+    @JSBody(params = "r", script = "host.wide.tell = r; r(host.wide.on() ? 1 : 0);")
+    public static native void onWide(Page r);
+
     @JSBody(script = "location.reload();")
     public static native void reload();
 }
