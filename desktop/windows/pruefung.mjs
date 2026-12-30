@@ -59,6 +59,11 @@ check(/Mia/.test(await p.locator('body').innerText()), 'Einträge sind nach eine
 await wait(1500);
 screen('2-heute.png');
 
+// Nach dem Start liegt „Neu in Zwergentakt“ davor.
+for (let i = 0; i < 5 && await p.locator('.veil').count(); i++) {
+  await p.keyboard.press('Escape');
+  await wait(600);
+}
 const size = () => p.evaluate(() => [innerWidth, innerHeight, screen.width, screen.height]);
 const small = await size();
 await p.locator('.wide:visible').click();
