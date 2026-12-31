@@ -1,17 +1,5 @@
 # Zwergentakt – Die App von Klein bis Groß
 
-## 👀 Vorschau: Version 6.0
-
-Die nächste große Version ist in Arbeit. Das Video zeigt sie vorab in rund 4 Minuten, ohne Ton. Ein Tipp auf das Bild lädt es (4 MB), danach öffnen und ansehen.
-
-<a href="https://github.com/D0J0Warden/Zwergentakt/raw/main/video/Vorschau-6.0.mp4"><img src="video/vorschau-6.0.jpg" width="240" alt="Video zur Vorschau auf Version 6.0 herunterladen"></a>
-
-Version 6.0 gibt es noch nicht zum Herunterladen, und bis dahin kann sich etwas ändern. Aktuell ist das [neueste Release](https://github.com/D0J0Warden/Zwergentakt/releases/latest). Alle Einträge im Video sind erfunden, Google Drive ist nur ein Beispiel und wie die Uhr vereinfacht gezeichnet.
-
-**English:** Version 6.0 is on its way. [Download the preview video](https://github.com/D0J0Warden/Zwergentakt/raw/main/video/Vorschau-6.0-EN.mp4) (about 4 minutes, 4 MB, no sound). Some features are made for Germany.
-
----
-
 **Zwergentakt – Die App von Klein bis Groß** ist eine Android-App für den Familienalltag ab Android 8, ohne Werbung der App selbst. Paketname `app.zwergentakt`. Bis Version 1.20 hieß sie Schlummerzeit und hatte einen anderen Paketnamen. Der Umzug geht über „Sicherung speichern“ in der alten und „Sicherung einlesen“ in der neuen App, Fotos und Sprachnotizen über ihre eigene Datei. NFC-Sticker müssen neu beschrieben werden.
 
 Was sich je Version geändert hat, steht in [CHANGELOG.md](CHANGELOG.md). Warum manches so gelöst ist, zum Beispiel warum sich die App bei Google Play von der auf GitHub unterscheidet, steht in den [Fragen und Antworten](FAQ.md).
