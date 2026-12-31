@@ -57,7 +57,8 @@ jobs:
 
   release:
     needs: msi
-    if: github.ref == 'refs/heads/main'
+    # Vor dem Übernehmen nur, wenn jemand den Lauf selbst startet.
+    if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -73,6 +74,11 @@ jobs:
         run: |
           msi=$(ls Zwergentakt-Windows-*.msi)
           version=${msi#Zwergentakt-Windows-}; version=${version%.msi}
+          if [ "$GITHUB_REF" != refs/heads/main ]; then
+            # Vor dem Übernehmen kommt das MSI nur in einen Entwurf, den es schon gibt. Veröffentlicht wird von hier nichts.
+            if [ "$(gh release view "V$version" --json isDraft --jq .isDraft 2> /dev/null)" = true ]; then gh release upload "V$version" "$msi" --clobber; fi
+            exit 0
+          fi
           for i in $(seq 20); do gh release view "V$version" > /dev/null 2>&1 && break; sleep 15; done
           gh release upload "V$version" "$msi" "release/Zwergentakt-Browser-$version.html" --clobber
           # Jetzt ist alles dabei, das Release wird sichtbar.

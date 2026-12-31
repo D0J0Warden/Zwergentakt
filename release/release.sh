@@ -24,7 +24,12 @@ for apk in release/Zwergentakt-*.apk; do
   early=false
   if grep -F "## $version (" CHANGELOG.md | grep -q Vorabversion; then early=true; fi
 
-  if was=$(gh release view "$tag" --repo "$GH_REPO" --json isPrerelease --jq .isPrerelease 2> /dev/null); then
+  # Liegt schon ein Entwurf bereit, bekommt er unten den übernommenen Stand. Sichtbar wird er wie sonst auch erst mit dem MSI.
+  ready=false
+  if was=$(gh release view "$tag" --repo "$GH_REPO" --json isDraft,isPrerelease --jq 'if .isDraft then "draft" else .isPrerelease end' 2> /dev/null); then
+    if [ "$was" = draft ]; then ready=true; fi
+  fi
+  if [ -n "$was" ] && [ "$ready" = false ]; then
     if [ "$was" = true ] && [ "$early" = false ]; then
       gh release edit "$tag" --repo "$GH_REPO" --prerelease=false --latest
       echo "$tag ist jetzt das normale Release."
@@ -70,6 +75,12 @@ for apk in release/Zwergentakt-*.apk; do
   jq -n --arg version "$version" --argjson size "$(stat -c %s "$apk")" --arg sum "$(sha256sum "$apk" | cut -d' ' -f1)" '{version: $version, size: $size, sha256: $sum}' > "$stand"
   files+=("$stand")
 
+  if [ "$ready" = true ]; then
+    gh release upload "$tag" "${files[@]}" --clobber --repo "$GH_REPO"
+    gh release edit "$tag" --draft="$draft" --prerelease="$early" --repo "$GH_REPO" --target "$COMMIT" --title "Zwergentakt $version" --notes-file "$notes"
+    echo "Entwurf $tag ist auf dem übernommenen Stand."
+    continue
+  fi
   gh release create "$tag" "${files[@]}" --draft="$draft" --prerelease="$early" --repo "$GH_REPO" --target "$COMMIT" --title "Zwergentakt $version" --notes-file "$notes"
   echo "$tag angelegt."
 done
