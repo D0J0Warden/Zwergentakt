@@ -105,7 +105,12 @@ final class Children {
 
     /** Entfernt ein Kind nach der Betreuung. War es das einzige, bleibt ein leerer Platz. */
     static void leave(Context c, int id) {
-        if (id < 0 || !Homes.guest(c, id)) return;
+        if (id < 0) return;
+        if (!Homes.guest(c, id)) {
+            // Das Kind gehört hier auch zur Familie und bleibt, nur die Betreuung endet.
+            for (int f : Homes.cares(c)) Homes.part(c, f, id);
+            return;
+        }
         if (!several(c)) {
             append(c);
             Homes.settle(c);

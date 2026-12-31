@@ -18,6 +18,8 @@ import java.util.Set;
 final class HandPage {
     private final MainActivity a;
 
+    static final String CHOICE = "Ob du die Kinder nur für die Zeit der Betreuung siehst oder fest zur Familie gehörst, entscheiden die Eltern. Für die Familie schicken sie dir eine Einladung.";
+
     HandPage(MainActivity a) {
         this.a = a;
     }
@@ -50,7 +52,7 @@ final class HandPage {
         for (int f : mine) parent(page, f);
         for (Thing t : others) other(page, t);
         boolean kids = !eligible().isEmpty();
-        if (kids) page.addView(Ui.button(a, T.t("Betreuung einrichten"), mine.isEmpty() && theirs.isEmpty(), v -> guard(() -> edit(-1))), Ui.full(a, 18));
+        if (kids) page.addView(Ui.button(a, T.t("Betreuung einrichten"), mine.isEmpty() && theirs.isEmpty(), v -> guard(() -> a.families.way(() -> a.families.join("", eligible()), () -> edit(-1)))), Ui.full(a, 18));
         if (kids && theirs.isEmpty()) page.addView(Ui.button(a, T.t("Ich betreue Kinder"), false, v -> sitting()), Ui.full(a, 8));
         else sitting(page, theirs.isEmpty(), kids ? 8 : 18);
         page.addView(Ui.button(a, T.t("Benachrichtigungen"), false, v -> Notes.choose(a)), Ui.full(a, 8));
@@ -88,6 +90,7 @@ final class HandPage {
         box.addView(Ui.text(a, T.t("Sieht: {0}", shares(t)), 14, Ui.DIM), Ui.full(a, 4));
         if (!Sync.active(a, f) || !joined) button(box, T.t("Einladung zeigen"), !joined, () -> guard(() -> a.families.invite(f, who.id, false)));
         steps(box, t, joined || t.state != Hand.HOME, x -> step(f, x));
+        family(box, t, f);
         button(box, T.t("Ändern"), false, () -> guard(() -> edit(f)));
     }
 
@@ -118,7 +121,14 @@ final class HandPage {
             button(box, "📷  " + T.t("Rückgabe scannen"), true, () -> guard(a::scanParts));
             button(box, T.t("Ohne Code zurücknehmen"), false, () -> guard(() -> without(t)));
         }
+        family(box, t, f);
         if (f >= 0) button(box, T.t("Ändern"), false, () -> guard(() -> edit(f)));
+    }
+
+    /** Wer bisher nur betreut, kann ganz zur Familie kommen. */
+    private void family(LinearLayout box, Thing t, int f) {
+        List<Integer> kids = f < 0 ? eligible() : Homes.kids(a, f);
+        if (!a.families.joined(t.title, kids)) button(box, T.t("Fest in die Familie aufnehmen"), false, () -> guard(() -> a.families.join(t.title, kids)));
     }
 
     private void steps(LinearLayout box, Thing t, boolean ready, java.util.function.IntConsumer go) {
@@ -381,6 +391,13 @@ final class HandPage {
                 .setNegativeButton(T.t("Abbrechen"), null).setPositiveButton(T.t("Zurücknehmen"), (d, w) -> apply(t, Hand.HOME)).show();
     }
 
+    /** Wer Kinder dieser Familie betreut. */
+    List<String> only(int family) {
+        List<String> l = new ArrayList<>();
+        for (Thing t : new Store(a, family).things) if (t.kind.equals(Thing.CARE) && !t.title.isEmpty() && !l.contains(t.title)) l.add(t.title);
+        return l;
+    }
+
     /** Alle Betreuungen per QR-Code, die Eltern an diesem Handy verwalten. */
     private List<Thing> coded() {
         level();
@@ -419,7 +436,7 @@ final class HandPage {
             return;
         }
         if (all.isEmpty()) {
-            edit(-1, seat);
+            a.families.way(() -> a.families.join(seat.name, eligible()), () -> edit(-1, seat));
             return;
         }
         List<String> names = new ArrayList<>();
@@ -572,6 +589,8 @@ final class HandPage {
         int first = -1;
         for (java.util.Map.Entry<String, String> e : l.kids.entrySet()) {
             Integer k = here.remove(e.getKey());
+            int same = k == null ? Circle.same(a, f, e.getValue()) : -1;
+            if (same >= 0) Homes.join(a, f, k = same, e.getKey());
             if (k == null) {
                 k = Children.append(a);
                 Homes.join(a, f, k, e.getKey());

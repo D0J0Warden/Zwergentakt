@@ -84,4 +84,18 @@ final class Circle {
         }
         return birthday;
     }
+
+    /** Dasselbe Kind aus einer gemeinsamen Familie auf diesem Handy, sonst -1. Name und Geburtstag müssen stimmen, weil hier niemand gefragt wird. */
+    static int same(android.content.Context c, int home, String kid) {
+        JSONObject p = profile(kid);
+        if (p == null || p.optString("name").trim().isEmpty()) return -1;
+        for (int id : Children.ids(c)) {
+            boolean shared = false;
+            for (int f : Homes.of(c, id)) shared |= Sync.active(c, f);
+            if (!shared || !Homes.slot(c, home, id).isEmpty()) continue;
+            Store s = new Store(c, id);
+            if (s.hasBirthDay && s.name.trim().equalsIgnoreCase(p.optString("name").trim()) && s.settings.birthDay == p.optLong("birthDay", SleepMath.NO_DAY)) return id;
+        }
+        return -1;
+    }
 }
