@@ -2,6 +2,10 @@
 
 **Die App von Klein bis Groß**
 
+🌍 **In 13 Sprachen:** Deutsch · English · Français · Español · Italiano · Polski · Čeština · Nederlands · Português · Türkçe · Українська · Русский · العربية
+
+Die App startet in der Sprache des Handys oder Browsers. Umstellen lässt sie sich unter „Einstellungen“, „Sprache“. Geschrieben ist sie auf Deutsch, die anderen Sprachen sind maschinell übersetzt.
+
 ## Herunterladen
 
 Ein Tipp auf einen Knopf lädt sofort die neueste Version. Ein Konto bei GitHub brauchst du dafür nicht.
@@ -25,6 +29,8 @@ Alle Dateien und was neu ist: [neuestes Release](https://github.com/D0J0Warden/Z
 <a href="https://github.com/D0J0Warden/Zwergentakt/releases/latest/download/Zwergentakt.apk"><img src="release/knoepfe/android-en.png" width="260" alt="Android"></a>
 <a href="https://github.com/D0J0Warden/Zwergentakt/releases/latest/download/Zwergentakt-Browser.html"><img src="release/knoepfe/browser-en.png" width="260" alt="Browser"></a>
 <a href="https://github.com/D0J0Warden/Zwergentakt/releases/latest/download/Zwergentakt-Windows.msi"><img src="release/knoepfe/windows-en.png" width="260" alt="Windows"></a>
+
+The app speaks 13 languages and starts in the language of your phone or browser. All except German are machine translated.
 
 - **Android:** open the downloaded file and tap “Install”. The first time, your phone asks whether the browser may install apps. Allow it once.
 - **Browser:** open the file on your computer, ideally with Chrome or Edge. Nothing to install.

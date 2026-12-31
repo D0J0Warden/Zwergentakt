@@ -63,6 +63,9 @@ for apk in release/Zwergentakt-*.apk; do
     line="**Herunterladen:** 📱 [Android]($from/Zwergentakt-$version.apk)"
     if [ -f "$html" ]; then line="$line · 🌐 [Browser]($from/Zwergentakt-Browser-$version.html) · 💻 [Windows]($from/Zwergentakt-Windows-$version.msi)"; fi
     echo "$line"
+    # Die Liste kommt aus der App selbst, damit sie immer stimmt.
+    names=$(sed -n 's/.*NAMES = {\(.*\)};.*/\1/p' app/src/main/java/app/zwergentakt/T.java | sed 's/", "/ · /g; s/"//g')
+    if [ -n "$names" ]; then echo; echo "🌍 **Sprachen:** $names"; fi
     cat "$text"
   } > "$notes"
   {
