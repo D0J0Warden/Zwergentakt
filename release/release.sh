@@ -85,15 +85,6 @@ for apk in release/Zwergentakt-*.apk; do
   files=("$apk") draft=false
   if [ -f "$html" ]; then files+=("$html") draft=true; fi
   if [ "$hold" = true ]; then draft=true; fi
-  # Dieselben Dateien noch einmal unter einem Namen ohne Version: Darauf zeigen die Knöpfe in der README, über releases/latest/download immer auf die neueste.
-  same=$(mktemp -d)
-  cp "$apk" "$same/Zwergentakt.apk"
-  files+=("$same/Zwergentakt.apk")
-  if [ -f "$html" ]; then
-    cp "$html" "$same/Zwergentakt-Browser.html"
-    files+=("$same/Zwergentakt-Browser.html")
-  fi
-
   # Hier sehen die Handys nach, was neu ist: eine winzige Datei, für die GitHub weder Zahl noch Menge der Downloads begrenzt.
   stand=$(mktemp -d)/stand.json
   jq -n --arg version "$version" --argjson size "$(stat -c %s "$apk")" --arg sum "$(sha256sum "$apk" | cut -d' ' -f1)" '{version: $version, size: $size, sha256: $sum}' > "$stand"
@@ -107,6 +98,13 @@ for apk in release/Zwergentakt-*.apk; do
         [ -s "$there/Zwergentakt-Windows-$version.msi" ] && cmp -s "$html" "$there/Zwergentakt-Browser-$version.html"; then draft=false; fi
     fi
     gh release upload "$tag" "${files[@]}" --clobber --repo "$GH_REPO"
+    # Je Gerät genau eine Datei: Was sonst noch im Entwurf liegt, kommt weg.
+    for name in $(gh release view "$tag" --repo "$GH_REPO" --json assets --jq '.assets[].name'); do
+      case "$name" in
+        "Zwergentakt-$version.apk" | "Zwergentakt-Browser-$version.html" | "Zwergentakt-Windows-$version.msi" | stand.json) ;;
+        *) gh release delete-asset "$tag" "$name" --yes --repo "$GH_REPO" ;;
+      esac
+    done
     gh release edit "$tag" --draft="$draft" --prerelease="$early" --repo "$GH_REPO" --target "$COMMIT" --title "Zwergentakt $version" --notes-file "$notes"
     echo "Entwurf $tag ist auf dem übernommenen Stand."
     continue

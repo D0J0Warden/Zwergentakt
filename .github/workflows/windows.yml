@@ -73,16 +73,14 @@ jobs:
       - name: An das Release hängen
         run: |
           msi=$(ls Zwergentakt-Windows-*.msi)
-          # Ohne Version im Namen, für den Knopf in der README.
-          cp "$msi" Zwergentakt-Windows.msi
           version=${msi#Zwergentakt-Windows-}; version=${version%.msi}
           if [ "$GITHUB_REF" != refs/heads/main ]; then
             # Vor dem Übernehmen kommt das MSI nur in einen Entwurf, den es schon gibt. Veröffentlicht wird von hier nichts.
-            if [ "$(gh release view "V$version" --json isDraft --jq .isDraft 2> /dev/null)" = true ]; then gh release upload "V$version" "$msi" Zwergentakt-Windows.msi --clobber; fi
+            if [ "$(gh release view "V$version" --json isDraft --jq .isDraft 2> /dev/null)" = true ]; then gh release upload "V$version" "$msi" --clobber; fi
             exit 0
           fi
           for i in $(seq 20); do gh release view "V$version" > /dev/null 2>&1 && break; sleep 15; done
-          gh release upload "V$version" "$msi" Zwergentakt-Windows.msi "release/Zwergentakt-Browser-$version.html" --clobber
+          gh release upload "V$version" "$msi" "release/Zwergentakt-Browser-$version.html" --clobber
           # Mit „Entwurf“ in der Überschrift im CHANGELOG bleibt es unsichtbar, siehe release/LIESMICH.md.
           if grep -F "## $version (" CHANGELOG.md | grep -q Entwurf; then echo "V$version bleibt ein Entwurf."; exit 0; fi
           # Jetzt ist alles dabei, das Release wird sichtbar.
