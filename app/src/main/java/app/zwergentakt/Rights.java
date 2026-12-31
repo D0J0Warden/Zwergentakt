@@ -195,6 +195,17 @@ final class Rights {
         return r;
     }
 
+    /** Diese Rechte und je Kategorie das, was andere zusätzlich erlauben. null = sie erlauben nichts zusätzlich. */
+    Rights with(List<Rights> others) {
+        Rights r = read(text());
+        boolean more = false;
+        for (Rights o : others) for (int i = 0; i < levels.length; i++) if (o.levels[i] > r.levels[i]) {
+            r.levels[i] = o.levels[i];
+            more = true;
+        }
+        return more ? r : null;
+    }
+
     /** Setzt eine Stufe. Gibt es sie bei dieser Kategorie nicht, gilt die nächste darunter, sonst die kleinste. */
     void set(int area, int level) {
         int[] all = AREAS.get(area).choices;

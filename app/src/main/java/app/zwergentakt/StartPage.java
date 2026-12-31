@@ -86,7 +86,7 @@ final class StartPage {
     /** Nach dem Einlesen einer Sicherung oder dem Öffnen eines gemeinsamen Profils. */
     void loaded() {
         int step = prefs(a).getInt("step", 0);
-        go(step >= TOUR && step != NEED ? step : BACKUP);
+        go(step >= TOUR && step != NEED && step != CARER ? step : BACKUP);
     }
 
     void askBackup() {
@@ -314,6 +314,7 @@ final class StartPage {
         point(page, "🔺", T.t("Was bedeuten die Dreiecke im Kalender?"), T.t("Die Farbe zeigt, für wen etwas ist. Weiß steht für alle. Die Spitze zeigt, was es ist: nach oben ein Termin, nach unten etwas aus Schule oder Kita, zur Seite ein Schließtag. Welche Farbe zu wem gehört, steht unter dem Kalender. Die Farben legt jedes Handy für sich fest."));
         point(page, "🗄️", T.t("Was passiert nach einem Termin?"), T.t("Sechs Stunden nach dem Beginn fragt die App in einem Fenster, ob der Termin erledigt ist. „Erledigt“ legt ihn ins Archiv, „Verschieben“ gibt ihm einen neuen Tag, und bei „Später“ fragt sie am nächsten Tag noch einmal. Das Archiv steht unten bei den Terminen. Gefragt wird nur, wer den Termin ändern darf, und nur bei einmaligen Terminen der letzten zwei Wochen.\n\nMit „Gelesen“ verschwindet ein Termin von „Heute“, aber nur auf diesem Handy. Die Erinnerung kommt trotzdem."));
         point(page, "💶", T.t("Wer sieht den Budgetplaner?"), T.t(MONEY));
+        point(page, "👵", T.t("Wie kommen Großeltern und andere dazu?"), T.t("Das entscheidest du für jede Person.\n\nIn der Familie: Tippe unter „Mehr“, „Familie“ auf „Person hinzufügen“, wähle die Rolle und lade sie auf ihr eigenes Handy ein. Sie sieht dann jederzeit, was die Rolle erlaubt. Das kann auch eine Rolle sein, die du selbst angelegt hast. Ihr braucht dafür eine gemeinsame Datei, zum Beispiel in Google Drive.\n\nNur zur Betreuung: Unter „Orga“, „Betreuung“ übergibst du die Kinder für eine bestimmte Zeit, dafür genügen QR-Codes. Außerhalb einer Übergabe ist dort nichts zu sehen, und Rollen gelten nicht.\n\nIst jemand bisher nur über die Betreuung verbunden, tippe dort auf „Fest in die Familie aufnehmen“ und schicke die Einladung."));
         point(page, "🎁", T.t("Sieht mein Kind die Geschenkliste?"), T.t(GIFTS));
         point(page, "📷", T.t("Wo liest die App Text aus Bildern?"), T.t(READ));
         point(page, "🗂️", T.t("Was ist die Datei mit der Endung .zwergenfile?"), T.t(FILE) + " " + T.t(Sync.SLOW) + " " + T.t(Sync.NAME));
@@ -397,7 +398,7 @@ final class StartPage {
             carer(a, false);
             go(CHILD);
         });
-        button(page, T.t("Ich gehöre zu einer Familie, die Zwergentakt schon nutzt"), false, a.families::invited);
+        button(page, T.t("Ich gehöre zu einer Familie, die Zwergentakt schon nutzt, zum Beispiel als Oma oder Opa"), false, a.families::invited);
         button(page, T.t("Ich betreue Kinder, zum Beispiel als Babysitter oder Tagesmutter"), false, () -> {
             carer(a, true);
             go(CARER);
@@ -415,6 +416,7 @@ final class StartPage {
         point(page, "✉️", T.t("Einmal verbinden"), T.t("Die Eltern öffnen Orga, Betreuung, richten dich ein und scannen deinen Code. Nutzen sie lieber eine gemeinsame Datei, schicken sie dir eine Einladung."));
         point(page, "🤝", T.t("Übernehmen und bestätigen"), T.t("Übergeben dir die Eltern ein Kind, scannst du ihren Code und tippst auf „Ja, ich übernehme“. Dann siehst du Notfallkarte, Tagebuch und was die Eltern sonst freigeben."));
         point(page, "🏠", T.t("Zurückgeben"), T.t("Am Ende tippst du auf „Zurückgeben“, und die Eltern scannen deinen Code. Danach verschwinden die Einträge von deinem Handy."));
+        page.addView(Ui.text(a, T.t(HandPage.CHOICE), 15, Ui.DIM), Ui.full(a, 14));
         button(page, T.t("Meinen Code zeigen"), true, a.hands::mine);
         button(page, T.t("Einladung mit Datei annehmen"), false, a.families::invited);
         button(page, T.t("Später"), false, this::end);
@@ -435,7 +437,7 @@ final class StartPage {
         quiet(page, T.t("Zurück"), () -> go(WHO));
     }
 
-    private static void carer(Context c, boolean on) {
+    static void carer(Context c, boolean on) {
         prefs(c).edit().putBoolean("carer", on).apply();
     }
 

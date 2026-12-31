@@ -144,8 +144,22 @@ final class Sync {
         int best = -1;
         List<Integer> all = homes(c, id);
         for (int f : Homes.is(id) ? java.util.Collections.singletonList(id) : Homes.all(c, id)) if (!all.contains(f) && prefs(c, f).getBoolean("lent", false)) all.add(f);
+        // Gehört das Kind hier zur Familie, gilt deren Rolle. Was eine Betreuung zusätzlich erlaubt, steht in both.
+        if (all.stream().anyMatch(f -> !Homes.care(c, f))) all.removeIf(f -> Homes.care(c, f));
         for (int f : all) if (best < 0 || Role.rank(prefs(c, f).getInt("role", Role.PARENT)) < Role.rank(prefs(c, best).getInt("role", Role.PARENT))) best = f;
         return best;
+    }
+
+    /** Rechte einer Person, die zur Familie gehört und dasselbe Kind gerade auch betreut: je Kategorie die höhere Stufe. null = die Rolle aus der Familie genügt. */
+    private static Rights both(Context c, int id) {
+        if (Homes.is(id)) return null;
+        int f = strongest(c, id);
+        if (f < 0 || Homes.care(c, f)) return null;
+        Rights family = Role.allowed(prefs(c, f).getInt("role", Role.PARENT), Rights.read(prefs(c, f).getString("rights", "")));
+        if (family == null) return null;
+        List<Rights> cares = new ArrayList<>();
+        for (int h : Homes.all(c, id)) if (Homes.care(c, h) && prefs(c, h).getInt("role", Role.PARENT) == Role.OWN) cares.add(Rights.read(prefs(c, h).getString("rights", "")));
+        return family.with(cares);
     }
 
     // ---------------------------------------------------------------- Betreuung ohne gemeinsame Datei
@@ -222,12 +236,15 @@ final class Sync {
     /** Rolle dieses Handys in einer Familie oder bei einem Kind. */
     static int role(Context c, int id) {
         if (paired(c, id)) return prefs(c, id).getInt("role", Role.VIEWER);
+        if (both(c, id) != null) return Role.OWN;
         int f = strongest(c, id);
         return f < 0 ? Role.PARENT : prefs(c, f).getInt("role", Role.PARENT);
     }
 
     /** Rechte dazu, nur bei Role.OWN. */
     static String rights(Context c, int id) {
+        Rights both = both(c, id);
+        if (both != null) return both.text();
         int f = strongest(c, id);
         return f < 0 ? "" : prefs(c, f).getString("rights", "");
     }
@@ -888,6 +905,7 @@ final class Sync {
                 after.run();
                 return;
             }
+            boolean repaired = Homes.repair(c, home);
             List<Integer> ids = Homes.kids(c, home);
             int chosen = Children.active(c);
             // Die Oberfläche zeigt nur das gewählte Kind.
@@ -946,9 +964,10 @@ final class Sync {
                         wait.append(wait.length() == 0 ? "" : ", ").append(who.isEmpty() ? T.t("Kind") : who);
                         continue;
                     }
-                    int fresh = Children.append(c);
+                    // Wer das Kind schon aus der Familie kennt, bekommt es zur Betreuung nicht doppelt.
+                    int same = care ? Circle.same(c, home, k.getValue()) : -1, fresh = same < 0 ? Children.append(c) : same;
                     Homes.join(c, home, fresh, k.getKey());
-                    new Store(c, fresh).yieldProfile();
+                    if (same < 0) new Store(c, fresh).yieldProfile();
                     ids.add(fresh);
                     added.add(fresh);
                     changed = true;
@@ -1032,6 +1051,8 @@ final class Sync {
                         Children.select(c, added.get(0));
                     }
                 }
+                if (!care && !added.isEmpty()) Homes.repaired(c, home, added.get(0));
+                changed |= repaired;
                 if (!sum(family).equals(before)) {
                     family.write();
                     changed = true;
