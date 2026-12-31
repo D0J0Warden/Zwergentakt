@@ -316,7 +316,7 @@ final class StartPage {
         point(page, "💶", T.t("Wer sieht den Budgetplaner?"), T.t(MONEY));
         point(page, "🎁", T.t("Sieht mein Kind die Geschenkliste?"), T.t(GIFTS));
         point(page, "📷", T.t("Wo liest die App Text aus Bildern?"), T.t(READ));
-        point(page, "🗂️", T.t("Was ist die Datei mit der Endung .zwergenfile?"), T.t(FILE));
+        point(page, "🗂️", T.t("Was ist die Datei mit der Endung .zwergenfile?"), T.t(FILE) + " " + T.t(Sync.SLOW) + " " + T.t(Sync.NAME));
         point(page, "👨‍👩‍👧", T.t("Wie läuft die Umstellung bei mehreren Familien?"), T.t("Jede Familie hat ihre eigene Datei und stellt für sich um, sobald alle Handys dieser Familie Version 6.0 haben. Nutzt in einer Familie noch jemand eine ältere Version, wartet nur diese Familie. Ihr könnt überall ganz normal weiter eintragen, auch bei einem Kind, das in mehreren Familien ist. Den Stand jeder Familie siehst du unter „Mehr“, „Familie“."));
         point(page, "🏫", T.t("Wie funktioniert es mit Kita, Schule und Verein? (Beta)"), T.t(PLACE));
         point(page, "🔐", T.t("Wer kann unsere Familiendatei noch lesen, wenn ich jemanden entferne?"), T.t(GONE));

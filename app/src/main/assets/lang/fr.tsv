@@ -4743,3 +4743,9 @@ Sie stehen nur auf diesem Handy und in deiner eigenen Sicherung. Ohne Sicherung 
 Die wichtigsten Stellen in vier Minuten, ohne Ton	Les points forts en quatre minutes, sans son
 Vollbild	Plein écran
 Vollbild beenden	Quitter le plein écran
+Direkt nach der Umstellung kann es am Speicherort, zum Beispiel in Google Drive, einige Minuten dauern, bis die Datei hochgeladen ist. So lange kommt von den anderen nichts Neues an. Deine Einträge bleiben auf diesem Gerät und gehen danach von selbst mit. Installiere in dieser Zeit weder Zwergentakt noch die App des Speicherorts neu.	Juste après la conversion, l’envoi du fichier vers l’emplacement de stockage, par exemple Google Drive, peut prendre quelques minutes. Pendant ce temps, rien de nouveau n’arrive des autres. Tes entrées restent sur cet appareil et sont ensuite envoyées automatiquement. Pendant ce temps, ne réinstalle ni Zwergentakt ni l’application de stockage.
+Am Speicherort behält die Datei ihren alten Namen, auch wenn er auf .json endet. Das ist richtig so, nur der Inhalt ist neu.	À l’emplacement de stockage, le fichier garde son ancien nom, même s’il se termine par .json. C’est normal, seul le contenu est nouveau.
+Die gemeinsame Datei ist umgestellt	Le fichier partagé a été converti
+Das Hochladen kann einige Minuten dauern. Tippe, um mehr zu lesen.	L’envoi peut prendre quelques minutes. Touche pour en savoir plus.
+Frisch umgestellt, das Hochladen kann einige Minuten dauern.	Tout juste converti, l’envoi peut prendre quelques minutes.
+Das Hochladen am Speicherort kann noch einige Minuten dauern.	L’envoi vers l’emplacement de stockage peut encore prendre quelques minutes.

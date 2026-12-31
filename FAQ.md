@@ -72,7 +72,7 @@ Bei Speiseplan, Stundenplan, Hausaufgaben, Klassenarbeiten, Schließtagen, Termi
 
 ## Was ist die Datei mit der Endung .zwergenfile?
 
-Ab Version 6.0 speichert Zwergentakt die gemeinsame Datei und Sicherungen in einem eigenen, sparsameren Format. Die App stellt von selbst um, sobald alle Handys der Familie 6.0 haben. Vorher legt sie eine Kopie an, danach vergleicht sie beide Fassungen. Am Speicherort, zum Beispiel in Google Drive, behält die Datei ihren Namen. Alte Sicherungen mit der Endung .json öffnet die App weiterhin.
+Ab Version 6.0 speichert Zwergentakt die gemeinsame Datei und Sicherungen in einem eigenen, sparsameren Format. Die App stellt von selbst um, sobald alle Handys der Familie 6.0 haben. Vorher legt sie eine Kopie an, danach vergleicht sie beide Fassungen. Am Speicherort, zum Beispiel in Google Drive, behält die Datei ihren Namen. Alte Sicherungen mit der Endung .json öffnet die App weiterhin. Direkt nach der Umstellung kann es am Speicherort, zum Beispiel in Google Drive, einige Minuten dauern, bis die Datei hochgeladen ist. So lange kommt von den anderen nichts Neues an. Deine Einträge bleiben auf diesem Gerät und gehen danach von selbst mit. Installiere in dieser Zeit weder Zwergentakt noch die App des Speicherorts neu. Am Speicherort behält die Datei ihren alten Namen, auch wenn er auf .json endet. Das ist richtig so, nur der Inhalt ist neu.
 
 ## Wie läuft die Umstellung bei mehreren Familien?
 

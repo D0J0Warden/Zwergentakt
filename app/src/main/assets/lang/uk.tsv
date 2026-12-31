@@ -4743,3 +4743,9 @@ Sie stehen nur auf diesem Handy und in deiner eigenen Sicherung. Ohne Sicherung 
 Die wichtigsten Stellen in vier Minuten, ohne Ton	Найважливіші місця за чотири хвилини, без звуку
 Vollbild	На весь екран
 Vollbild beenden	Вийти з повноекранного режиму
+Direkt nach der Umstellung kann es am Speicherort, zum Beispiel in Google Drive, einige Minuten dauern, bis die Datei hochgeladen ist. So lange kommt von den anderen nichts Neues an. Deine Einträge bleiben auf diesem Gerät und gehen danach von selbst mit. Installiere in dieser Zeit weder Zwergentakt noch die App des Speicherorts neu.	Одразу після перетворення завантаження файлу до сховища, наприклад на Google Диск, може тривати кілька хвилин. До того часу від інших нічого нового не надійде. Твої записи залишаються на цьому пристрої й потім надішлються самі. У цей час не перевстановлюй ні Zwergentakt, ні застосунок сховища.
+Am Speicherort behält die Datei ihren alten Namen, auch wenn er auf .json endet. Das ist richtig so, nur der Inhalt ist neu.	У сховищі файл зберігає стару назву, навіть якщо вона закінчується на .json. Так і має бути, новий лише вміст.
+Die gemeinsame Datei ist umgestellt	Спільний файл перетворено
+Das Hochladen kann einige Minuten dauern. Tippe, um mehr zu lesen.	Завантаження може тривати кілька хвилин. Торкнися, щоб дізнатися більше.
+Frisch umgestellt, das Hochladen kann einige Minuten dauern.	Щойно перетворено, завантаження може тривати кілька хвилин.
+Das Hochladen am Speicherort kann noch einige Minuten dauern.	Завантаження до сховища може тривати ще кілька хвилин.

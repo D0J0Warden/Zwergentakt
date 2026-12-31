@@ -4743,3 +4743,9 @@ Sie stehen nur auf diesem Handy und in deiner eigenen Sicherung. Ohne Sicherung 
 Die wichtigsten Stellen in vier Minuten, ohne Ton	Nejdůležitější místa za čtyři minuty, bez zvuku
 Vollbild	Celá obrazovka
 Vollbild beenden	Ukončit celou obrazovku
+Direkt nach der Umstellung kann es am Speicherort, zum Beispiel in Google Drive, einige Minuten dauern, bis die Datei hochgeladen ist. So lange kommt von den anderen nichts Neues an. Deine Einträge bleiben auf diesem Gerät und gehen danach von selbst mit. Installiere in dieser Zeit weder Zwergentakt noch die App des Speicherorts neu.	Hned po převodu může nahrání souboru do úložiště, například na Disk Google, trvat několik minut. Do té doby od ostatních nic nového nepřijde. Tvoje záznamy zůstávají v tomto zařízení a potom se odešlou samy. Během této doby nepřeinstalovávej Zwergentakt ani aplikaci úložiště.
+Am Speicherort behält die Datei ihren alten Namen, auch wenn er auf .json endet. Das ist richtig so, nur der Inhalt ist neu.	V úložišti si soubor ponechá starý název, i když končí na .json. Tak je to správně, nový je jen obsah.
+Die gemeinsame Datei ist umgestellt	Společný soubor byl převeden
+Das Hochladen kann einige Minuten dauern. Tippe, um mehr zu lesen.	Nahrávání může trvat několik minut. Klepni a přečti si více.
+Frisch umgestellt, das Hochladen kann einige Minuten dauern.	Právě převedeno, nahrávání může trvat několik minut.
+Das Hochladen am Speicherort kann noch einige Minuten dauern.	Nahrávání do úložiště může trvat ještě několik minut.

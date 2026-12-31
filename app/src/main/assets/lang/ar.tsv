@@ -4743,3 +4743,9 @@ Sie stehen nur auf diesem Handy und in deiner eigenen Sicherung. Ohne Sicherung 
 Die wichtigsten Stellen in vier Minuten, ohne Ton	أهم الأماكن في أربع دقائق، بلا صوت
 Vollbild	ملء الشاشة
 Vollbild beenden	إنهاء ملء الشاشة
+Direkt nach der Umstellung kann es am Speicherort, zum Beispiel in Google Drive, einige Minuten dauern, bis die Datei hochgeladen ist. So lange kommt von den anderen nichts Neues an. Deine Einträge bleiben auf diesem Gerät und gehen danach von selbst mit. Installiere in dieser Zeit weder Zwergentakt noch die App des Speicherorts neu.	بعد التحويل مباشرة قد يستغرق رفع الملف إلى مكان التخزين، مثل Google Drive، بضع دقائق. وحتى ذلك الحين لا يصل أي جديد من الآخرين. تبقى إدخالاتك على هذا الجهاز وتُرسل بعدها تلقائيًا. في هذه الأثناء لا تُعد تثبيت Zwergentakt ولا تطبيق التخزين.
+Am Speicherort behält die Datei ihren alten Namen, auch wenn er auf .json endet. Das ist richtig so, nur der Inhalt ist neu.	يحتفظ الملف في مكان التخزين باسمه القديم حتى لو انتهى بـ .json. هذا صحيح، فالمحتوى وحده جديد.
+Die gemeinsame Datei ist umgestellt	تم تحويل الملف المشترك
+Das Hochladen kann einige Minuten dauern. Tippe, um mehr zu lesen.	قد يستغرق الرفع بضع دقائق. اضغط لقراءة المزيد.
+Frisch umgestellt, das Hochladen kann einige Minuten dauern.	تم التحويل للتو، قد يستغرق الرفع بضع دقائق.
+Das Hochladen am Speicherort kann noch einige Minuten dauern.	قد يستغرق الرفع إلى مكان التخزين بضع دقائق أخرى.

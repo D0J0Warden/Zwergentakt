@@ -387,7 +387,7 @@ final class Sync {
             others = true;
             open |= !Echo.settled(new Store(c, f).things, self(c), phones(c, f).all);
         }
-        String news = fetched ? T.t("Neues von den anderen ist da.") : T.t("Nichts Neues von den anderen.");
+        String news = fetched ? T.t("Neues von den anderen ist da.") : moved(c, 60 * SleepMath.MIN) ? T.t("Frisch umgestellt, das Hochladen kann einige Minuten dauern.") : T.t("Nichts Neues von den anderen.");
         return !others ? T.t("Abgeglichen") : news + " " + (open ? T.t("Datei abgeglichen. Die anderen Handys müssen den Empfang noch bestätigen.") : T.t("Abgeglichen und von allen anderen bestätigt"));
     }
 
@@ -1076,7 +1076,14 @@ final class Sync {
             // Einmal umgestellt, bleibt es dabei. Sonst schrieben zwei Handys abwechselnd alt und neu.
             boolean already = Zwergenfile.is(text) || prefs(c, home).getBoolean("modern", false), neu = already || !Switches.off(c, Switches.FILE) && now - prefs(c, home).getLong(FAILED, 0) > SleepMath.DAY
                     && (prefs(c, home).getBoolean("force", false) || Move.behind(family.things, Sync.codes(c, home), phones.all, self(c), now).isEmpty());
-            if (Zwergenfile.is(text)) note(x -> x.putBoolean("modern", true));
+            if (Zwergenfile.is(text)) {
+                // Hat ein anderes Handy umgestellt, steht der Hinweis auch hier. Wer gerade erst dazukommt, braucht ihn nicht.
+                boolean fresh = !prefs(c, home).getBoolean("modern", false) && prefs(c, home).getLong("last", 0) != 0;
+                note(x -> {
+                    x.putBoolean("modern", true);
+                    if (fresh) x.putLong(MOVED, now);
+                });
+            }
             boolean same = !neu && phones.same(self(c), share, plain) && sealed, news = changed;
             if (!step.isEmpty()) Notes.show(c, Notes.CARE, home, java.util.Collections.singletonList(step));
             if (!care) Notes.show(c, home, Team.fresh(family.things, known, family.me, family.rights, now));
@@ -1244,7 +1251,31 @@ final class Sync {
 
     // ---------------------------------------------------------------- Umstellung auf .zwergenfile
 
-    private static final String FAILED = "formatFailed";
+    private static final String FAILED = "formatFailed", MOVED = "movedNote";
+    /** Der Speicherort lädt die umgestellte Datei erst hoch, bei Google Drive waren es in einer Familie 5 bis 10 Minuten. */
+    static final String SLOW = "Direkt nach der Umstellung kann es am Speicherort, zum Beispiel in Google Drive, einige Minuten dauern, bis die Datei hochgeladen ist. So lange kommt von den anderen nichts Neues an. Deine Einträge bleiben auf diesem Gerät und gehen danach von selbst mit. Installiere in dieser Zeit weder Zwergentakt noch die App des Speicherorts neu.";
+    static final String NAME = "Am Speicherort behält die Datei ihren alten Namen, auch wenn er auf .json endet. Das ist richtig so, nur der Inhalt ist neu.";
+
+    /** Ob die Datei einer Familie vor weniger als dieser Zeit umgestellt wurde und der Hinweis noch nicht gelesen ist. */
+    static boolean moved(Context c, long within) {
+        long now = System.currentTimeMillis();
+        for (int f : active(c)) if (now - prefs(c, f).getLong(MOVED, 0) < within) return true;
+        return false;
+    }
+
+    /** Hinweis auf „Heute“ nach der Umstellung, bis er gelesen ist, höchstens drei Tage. */
+    static void movedCard(MainActivity a) {
+        a.moved = moved(a, 3 * SleepMath.DAY);
+        if (!a.moved) return;
+        a.card(T.t("Die gemeinsame Datei ist umgestellt"), T.t("Das Hochladen kann einige Minuten dauern. Tippe, um mehr zu lesen."), () -> new Popup(a)
+                .setTitle(T.t("Die gemeinsame Datei ist umgestellt"))
+                .setMessage(T.t(SLOW) + "\n\n" + T.t(NAME))
+                .setPositiveButton(T.t("Verstanden"), (d, w) -> {
+                    for (int f : active(a)) prefs(a, f).edit().remove(MOVED).apply();
+                    a.render();
+                })
+                .show());
+    }
 
     /** Wer in der Familie noch aktualisieren muss, bevor die gemeinsame Datei umgestellt wird, leer = niemand. */
     static List<String> behind(Context c, int home) {
@@ -1281,7 +1312,8 @@ final class Sync {
         SharedPreferences p = prefs(c, home);
         if (modern(c, home)) {
             long before = p.getLong("sizeBefore", 0), after = p.getLong("sizeAfter", 0);
-            return before == 0 || after == 0 ? T.t("Neues Format, spart Daten.") : T.t("Umgestellt am {0}. Vorher {1} KB, jetzt {2} KB.", LifePage.date(p.getLong("movedAt", 0)), (before + 1023) / 1024, (after + 1023) / 1024);
+            return before == 0 || after == 0 ? T.t("Neues Format, spart Daten.") : T.t("Umgestellt am {0}. Vorher {1} KB, jetzt {2} KB.", LifePage.date(p.getLong("movedAt", 0)), (before + 1023) / 1024, (after + 1023) / 1024)
+                    + (System.currentTimeMillis() - p.getLong(MOVED, 0) < 60 * SleepMath.MIN ? " " + T.t("Das Hochladen am Speicherort kann noch einige Minuten dauern.") : "");
         }
         if (p.getLong(FAILED, 0) != 0) return T.t("Die Umstellung hat nicht geklappt, alles bleibt wie bisher. Morgen versucht es die App noch einmal.");
         List<String> l = behind(c, home);
@@ -1332,7 +1364,7 @@ final class Sync {
             return false;
         }
         SharedPreferences.Editor e = prefs(c, home).edit().putBoolean("modern", true).remove(FAILED).remove("force").putLong("sizeAfter", safe.length());
-        if (first && !before.trim().isEmpty()) e.putLong("sizeBefore", Zwergenfile.bytes(before).length).putLong("movedAt", java.time.LocalDate.now().toEpochDay());
+        if (first && !before.trim().isEmpty()) e.putLong("sizeBefore", Zwergenfile.bytes(before).length).putLong("movedAt", java.time.LocalDate.now().toEpochDay()).putLong(MOVED, System.currentTimeMillis());
         e.apply();
         return true;
     }

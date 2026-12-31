@@ -4743,3 +4743,9 @@ Sie stehen nur auf diesem Handy und in deiner eigenen Sicherung. Ohne Sicherung 
 Die wichtigsten Stellen in vier Minuten, ohne Ton	En önemli yerler dört dakikada, sessiz
 Vollbild	Tam ekran
 Vollbild beenden	Tam ekrandan çık
+Direkt nach der Umstellung kann es am Speicherort, zum Beispiel in Google Drive, einige Minuten dauern, bis die Datei hochgeladen ist. So lange kommt von den anderen nichts Neues an. Deine Einträge bleiben auf diesem Gerät und gehen danach von selbst mit. Installiere in dieser Zeit weder Zwergentakt noch die App des Speicherorts neu.	Dönüştürmeden hemen sonra dosyanın depolama konumuna, örneğin Google Drive’a yüklenmesi birkaç dakika sürebilir. O zamana kadar diğerlerinden yeni bir şey gelmez. Kayıtların bu cihazda kalır ve ardından kendiliğinden gönderilir. Bu sürede Zwergentakt’ı da depolama uygulamasını da yeniden yükleme.
+Am Speicherort behält die Datei ihren alten Namen, auch wenn er auf .json endet. Das ist richtig so, nur der Inhalt ist neu.	Depolama konumunda dosya, .json ile bitse bile eski adını korur. Bu doğrudur, yalnızca içerik yenidir.
+Die gemeinsame Datei ist umgestellt	Ortak dosya dönüştürüldü
+Das Hochladen kann einige Minuten dauern. Tippe, um mehr zu lesen.	Yükleme birkaç dakika sürebilir. Daha fazlasını okumak için dokun.
+Frisch umgestellt, das Hochladen kann einige Minuten dauern.	Az önce dönüştürüldü, yükleme birkaç dakika sürebilir.
+Das Hochladen am Speicherort kann noch einige Minuten dauern.	Depolama konumuna yükleme birkaç dakika daha sürebilir.

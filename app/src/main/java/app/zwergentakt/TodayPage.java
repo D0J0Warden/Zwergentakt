@@ -212,6 +212,7 @@ final class TodayPage {
         else if (HomeForm.open(a)) a.card(T.t("Auf den Startbildschirm"), T.t("So öffnest du Zwergentakt wie eine App, auch ohne Internet. Am besten gleich, bevor du etwas einträgst."), () -> HomeForm.show(a));
         else if (AwakeForm.open(a)) a.card(T.t(AwakeForm.NAME), T.t("Dieses Handy bremst Apps, die nicht offen sind. Tippe, damit Erinnerungen und Einträge pünktlich ankommen."), () -> AwakeForm.show(a));
         else if (MobileForm.open(a)) a.card(T.t("Abgleich im Mobilfunk"), T.t("Du bist gerade ohne WLAN unterwegs. Tippe, damit eure Handys sich auch so abgleichen."), () -> MobileForm.show(a));
+        Sync.movedCard(a);
         sleepy(now);
         Switches.card(a);
         Updates.card(a);

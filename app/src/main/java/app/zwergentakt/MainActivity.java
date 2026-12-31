@@ -47,6 +47,8 @@ public class MainActivity extends Activity {
     static final DateTimeFormatter DAY = T.date("EEEE, d. MMMM");
     private static final DateTimeFormatter DATE = T.date("d. MMMM yyyy");
     private HintEdge edge, quick;
+    /** Ob der Hinweis zur umgestellten Datei gerade auf „Heute“ steht. */
+    boolean moved;
     private PullSync pull;
     /** Blättern auf der gezeigten Seite, null = keine Seite zum Blättern. */
     Slide flip;
@@ -188,7 +190,7 @@ public class MainActivity extends Activity {
                 VaultForm.enterCode(MainActivity.this, home);
             }
             if (Children.active(MainActivity.this) != store.id) reload();
-            if (changed && hasWindowFocus() && !typing() || (tab == MORE || tab == ORGA || tab == FAMILIES) && !typing() || (tab == STOCK || tab == 0 && !Sync.blocked(MainActivity.this, store.id).equals(stuck)) && hasWindowFocus()) render();
+            if (changed && hasWindowFocus() && !typing() || (tab == MORE || tab == ORGA || tab == FAMILIES) && !typing() || (tab == STOCK || tab == 0 && (!Sync.blocked(MainActivity.this, store.id).equals(stuck) || Sync.moved(MainActivity.this, 3 * SleepMath.DAY) != moved)) && hasWindowFocus()) render();
         }
     };
 
