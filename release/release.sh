@@ -24,6 +24,10 @@ for apk in release/Zwergentakt-*.apk; do
   early=false
   if grep -F "## $version (" CHANGELOG.md | grep -q Vorabversion; then early=true; fi
 
+  # Mit „Entwurf“ in der Überschrift bleibt alles unsichtbar, bis das Wort wegfällt oder jemand das Release von Hand veröffentlicht.
+  hold=false
+  if grep -F "## $version (" CHANGELOG.md | grep -q Entwurf; then hold=true; fi
+
   # Liegt schon ein Entwurf bereit, bekommt er unten den übernommenen Stand. Sichtbar wird er wie sonst auch erst mit dem MSI.
   ready=false
   if was=$(gh release view "$tag" --repo "$GH_REPO" --json isDraft,isPrerelease --jq 'if .isDraft then "draft" else .isPrerelease end' 2> /dev/null); then
@@ -80,6 +84,7 @@ for apk in release/Zwergentakt-*.apk; do
   # Gehört eine Browser-Fassung dazu, bleibt das Release ein Entwurf, bis windows.yml auch das MSI angehängt hat.
   files=("$apk") draft=false
   if [ -f "$html" ]; then files+=("$html") draft=true; fi
+  if [ "$hold" = true ]; then draft=true; fi
   # Dieselben Dateien noch einmal unter einem Namen ohne Version: Darauf zeigen die Knöpfe in der README, über releases/latest/download immer auf die neueste.
   same=$(mktemp -d)
   cp "$apk" "$same/Zwergentakt.apk"
@@ -95,6 +100,12 @@ for apk in release/Zwergentakt-*.apk; do
   files+=("$stand")
 
   if [ "$ready" = true ]; then
+    # Nur das Wort „Entwurf“ ist weg: Passt das MSI im Entwurf schon zur selben Browser-Datei, baut windows.yml nichts mehr, und es geht gleich hinaus.
+    if [ "$hold" = false ] && [ -f "$html" ]; then
+      there=$(mktemp -d)
+      if gh release download "$tag" --repo "$GH_REPO" --dir "$there" --pattern "Zwergentakt-Browser-$version.html" --pattern "Zwergentakt-Windows-$version.msi" 2> /dev/null &&
+        [ -s "$there/Zwergentakt-Windows-$version.msi" ] && cmp -s "$html" "$there/Zwergentakt-Browser-$version.html"; then draft=false; fi
+    fi
     gh release upload "$tag" "${files[@]}" --clobber --repo "$GH_REPO"
     gh release edit "$tag" --draft="$draft" --prerelease="$early" --repo "$GH_REPO" --target "$COMMIT" --title "Zwergentakt $version" --notes-file "$notes"
     echo "Entwurf $tag ist auf dem übernommenen Stand."

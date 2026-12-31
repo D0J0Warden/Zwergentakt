@@ -2,7 +2,7 @@
 
 Alle Versionen von Zwergentakt, die neueste zuerst. Ab 2.0 installiert sich jede Version als Update über die alte, die Einträge bleiben erhalten.
 
-## 6.0 (30.12.2026)
+## 6.0 (31.12.2026, Entwurf)
 
 - **Neues Dateiformat `.zwergenfile`**: Die gemeinsame Datei und Sicherungen werden kleiner und bleiben auch nach Jahren schnell. Vorne steht ein Verzeichnis, dahinter je Kind und Jahr ein eigenes Fach, einzeln komprimiert und verschlüsselt. Nach der Umstellung erklärt ein Hinweis auf „Heute“, dass das Hochladen am Speicherort einige Minuten dauern kann.
 - **Umstellung von selbst**: Sobald alle Handys der Familie 6.0 haben, stellt die App die gemeinsame Datei um. Vorher legt sie eine Kopie an, danach vergleicht sie beide Fassungen Eintrag für Eintrag. Stimmt etwas nicht, bleibt die alte Datei. Ihr Name am Speicherort bleibt. Bis dahin zeigt eine Simulation auf der Familienseite Schritt für Schritt, was passieren wird. Alte Sicherungen mit der Endung `.json` lassen sich weiter einlesen, und eine lesbare Kopie als JSON gibt es weiterhin. Bei mehreren Familien stellt jede für sich um, die Übersicht zeigt den Stand je Familie.
