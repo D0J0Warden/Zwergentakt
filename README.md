@@ -1,5 +1,17 @@
 # Zwergentakt - die Familienapp
 
+## 👀 Vorschau: Das ist neu in Version 6.0
+
+Eine Minute, ohne Ton: die wichtigsten Neuerungen seit 5.8, vom Kalender mit privaten Terminen bis zum Schattentheater für die Nacht. Ein Tipp auf das Bild lädt das Video (1 MB), danach öffnen und ansehen.
+
+<a href="https://github.com/D0J0Warden/Zwergentakt/raw/main/video/Vorschau-6.0.mp4"><img src="video/vorschau-6.0.jpg" width="240" alt="Video mit den Neuerungen in Version 6.0 herunterladen"></a>
+
+Version 6.0 gibt es noch nicht zum Herunterladen, und bis dahin kann sich etwas ändern. Aktuell ist das [neueste Release](https://github.com/D0J0Warden/Zwergentakt/releases/latest). Familie und Einträge im Video sind erfunden.
+
+**English:** Version 6.0 is on its way. [Download the one-minute preview](https://github.com/D0J0Warden/Zwergentakt/raw/main/video/Vorschau-6.0-EN.mp4) of the main new features (1 MB, no sound). Some features are made for Germany.
+
+---
+
 **Die App von Klein bis Groß**
 
 🌍 **In 13 Sprachen:** Deutsch · English · Français · Español · Italiano · Polski · Čeština · Nederlands · Português · Türkçe · Українська · Русский · العربية
