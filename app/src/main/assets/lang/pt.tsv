@@ -2838,6 +2838,7 @@ Abgleich	Sincronização
 Nicht mehr gemeinsam nutzen	Deixar de partilhar
 Nicht mehr gemeinsam nutzen?	Deixar de partilhar?
 Alle Einträge bleiben auf diesem Handy, gleichen sich aber nicht mehr ab. Die anderen machen ohne dich weiter.	Todos os registos ficam neste telemóvel, mas deixam de ser sincronizados. Os outros continuam sem ti.
+Pinnwand, Aufgaben, Listen und Personen dieser Familie werden auf diesem Handy gelöscht. Die Kinder und ihre Einträge bleiben. Auf anderen Handys ändert sich nichts.	O quadro, as tarefas, as listas e as pessoas desta família são apagados deste telemóvel. As crianças e os seus registos ficam. Nos outros telemóveis nada muda.
 Anzeigen	Mostrar
 Name, Geburtstag und Schlaf	Nome, aniversário e sono
 Aus dieser Familie nehmen	Retirar desta família
@@ -4748,10 +4749,5 @@ Die gemeinsame Datei ist umgestellt	O ficheiro partilhado foi convertido
 Das Hochladen kann einige Minuten dauern. Tippe, um mehr zu lesen.	O envio pode demorar alguns minutos. Toca para ler mais.
 Frisch umgestellt, das Hochladen kann einige Minuten dauern.	Acabado de converter, o envio pode demorar alguns minutos.
 Das Hochladen am Speicherort kann noch einige Minuten dauern.	O envio para o local de armazenamento ainda pode demorar alguns minutos.
-Pinnwand, Aufgaben, Listen und Personen dieser Familie werden auf diesem Handy gelöscht. Auf anderen Handys ändert sich nichts.	O quadro, as tarefas, as listas e as pessoas desta família são apagados neste telemóvel. Nos outros telemóveis nada muda.
-Nur in dieser Familie: {0}. Ohne Löschen kommen sie auf diesem Handy in eine andere Familie, notfalls in eine neue ohne Namen.	Só nesta família: {0}. Se não forem apagados, passam para outra família neste telemóvel ou para uma nova sem nome.
-Die gemeinsame Datei bleibt am Speicherort. Braucht sie niemand mehr, kannst du sie dort selbst löschen.	O ficheiro partilhado fica no local de armazenamento. Se já ninguém precisar dele, podes apagá-lo lá.
-Nur die Familie	Só a família
-Mit Kindern	Com as crianças
-Alle Einträge zu {0} werden auf diesem Handy gelöscht. Das lässt sich nicht rückgängig machen. Speichere vorher eine Sicherung, falls du sie noch brauchst.	Todos os registos de {0} serão apagados neste telemóvel. Não é possível anular. Guarda antes uma cópia de segurança se ainda precisares deles.
-Die Familie ist von diesem Handy entfernt.	A família foi removida deste telemóvel.
+Wie lösche ich eine Familie samt Kindern?	Como apago uma família com as crianças?
+Öffne unter „Mehr“, „Familie“ die Familie, tippe jedes Kind an und wähle „Von diesem Handy entfernen“. Erst danach entfernst du ganz unten die Familie. Das ist Absicht und ein Schutz: Vielleicht hat nur dieses Handy die Einträge des Kindes. Entfernst du die Familie zuerst, bleiben ihre Kinder und kommen in eine andere oder neue Familie. Speichere vorher eine Sicherung, falls du die Einträge noch brauchst.\n\nEine Familie und ein Kind bleiben immer auf dem Handy. Soll die einzige Familie weg, lege vorher eine weitere mit einem neuen Kind an. Auf anderen Handys und in der gemeinsamen Datei ändert sich nichts.	Abre a família em «Mais», «Família», toca em cada criança e escolhe «Remover deste telemóvel». Só depois remove a família, mesmo no fundo. É intencional e serve de proteção: talvez só este telemóvel tenha os registos da criança. Se removeres primeiro a família, as crianças ficam e passam para outra família ou uma nova. Guarda antes uma cópia de segurança se ainda precisares dos registos.\n\nUma família e uma criança ficam sempre no telemóvel. Para remover a única família, cria antes outra com uma nova criança. Nos outros telemóveis e no ficheiro partilhado nada muda.

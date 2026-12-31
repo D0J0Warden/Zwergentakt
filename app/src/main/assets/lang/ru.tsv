@@ -2838,6 +2838,7 @@ Abgleich	Синхронизация
 Nicht mehr gemeinsam nutzen	Больше не делиться
 Nicht mehr gemeinsam nutzen?	Больше не делиться?
 Alle Einträge bleiben auf diesem Handy, gleichen sich aber nicht mehr ab. Die anderen machen ohne dich weiter.	Все записи останутся на этом телефоне, но больше не будут синхронизироваться. Остальные продолжат без тебя.
+Pinnwand, Aufgaben, Listen und Personen dieser Familie werden auf diesem Handy gelöscht. Die Kinder und ihre Einträge bleiben. Auf anderen Handys ändert sich nichts.	Доска, обязанности, списки и люди этой семьи будут удалены с этого телефона. Дети и их записи останутся. На других телефонах ничего не изменится.
 Anzeigen	Показать
 Name, Geburtstag und Schlaf	Имя, день рождения и сон
 Aus dieser Familie nehmen	Убрать из этой семьи
@@ -4748,10 +4749,5 @@ Die gemeinsame Datei ist umgestellt	Общий файл преобразован
 Das Hochladen kann einige Minuten dauern. Tippe, um mehr zu lesen.	Загрузка может занять несколько минут. Нажми, чтобы узнать больше.
 Frisch umgestellt, das Hochladen kann einige Minuten dauern.	Только что преобразовано, загрузка может занять несколько минут.
 Das Hochladen am Speicherort kann noch einige Minuten dauern.	Загрузка в хранилище может занять ещё несколько минут.
-Pinnwand, Aufgaben, Listen und Personen dieser Familie werden auf diesem Handy gelöscht. Auf anderen Handys ändert sich nichts.	Доска, задачи, списки и люди этой семьи будут удалены на этом телефоне. На других телефонах ничего не изменится.
-Nur in dieser Familie: {0}. Ohne Löschen kommen sie auf diesem Handy in eine andere Familie, notfalls in eine neue ohne Namen.	Только в этой семье: {0}. Без удаления они перейдут на этом телефоне в другую семью или в новую без названия.
-Die gemeinsame Datei bleibt am Speicherort. Braucht sie niemand mehr, kannst du sie dort selbst löschen.	Общий файл останется в хранилище. Если он больше никому не нужен, ты можешь удалить его там.
-Nur die Familie	Только семью
-Mit Kindern	Вместе с детьми
-Alle Einträge zu {0} werden auf diesem Handy gelöscht. Das lässt sich nicht rückgängig machen. Speichere vorher eine Sicherung, falls du sie noch brauchst.	Все записи ({0}) будут удалены на этом телефоне. Это нельзя отменить. Если они ещё нужны, сначала сохрани резервную копию.
-Die Familie ist von diesem Handy entfernt.	Семья удалена с этого телефона.
+Wie lösche ich eine Familie samt Kindern?	Как удалить семью вместе с детьми?
+Öffne unter „Mehr“, „Familie“ die Familie, tippe jedes Kind an und wähle „Von diesem Handy entfernen“. Erst danach entfernst du ganz unten die Familie. Das ist Absicht und ein Schutz: Vielleicht hat nur dieses Handy die Einträge des Kindes. Entfernst du die Familie zuerst, bleiben ihre Kinder und kommen in eine andere oder neue Familie. Speichere vorher eine Sicherung, falls du die Einträge noch brauchst.\n\nEine Familie und ein Kind bleiben immer auf dem Handy. Soll die einzige Familie weg, lege vorher eine weitere mit einem neuen Kind an. Auf anderen Handys und in der gemeinsamen Datei ändert sich nichts.	Открой семью в «Ещё», «Семья», нажми на каждого ребёнка и выбери «Убрать с этого телефона». Только потом удали семью в самом низу. Так задумано для защиты: возможно, записи ребёнка есть только на этом телефоне. Если сначала удалить семью, её дети останутся и перейдут в другую или новую семью. Если записи ещё нужны, сначала сохрани резервную копию.\n\nОдна семья и один ребёнок всегда остаются на телефоне. Чтобы удалить единственную семью, сначала создай другую с новым ребёнком. На других телефонах и в общем файле ничего не изменится.

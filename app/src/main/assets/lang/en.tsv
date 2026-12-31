@@ -2837,6 +2837,7 @@ Abgleich	Sync
 Nicht mehr gemeinsam nutzen	Stop sharing
 Nicht mehr gemeinsam nutzen?	Stop sharing?
 Alle Einträge bleiben auf diesem Handy, gleichen sich aber nicht mehr ab. Die anderen machen ohne dich weiter.	All entries stay on this phone but no longer sync. The others carry on without you.
+Pinnwand, Aufgaben, Listen und Personen dieser Familie werden auf diesem Handy gelöscht. Die Kinder und ihre Einträge bleiben. Auf anderen Handys ändert sich nichts.	This family’s board, chores, lists and people are deleted from this phone. The children and their entries stay. Nothing changes on other phones.
 Anzeigen	Show
 Name, Geburtstag und Schlaf	Name, birthday and sleep
 Aus dieser Familie nehmen	Remove from this family
@@ -4748,10 +4749,5 @@ Die gemeinsame Datei ist umgestellt	The shared file has been converted
 Das Hochladen kann einige Minuten dauern. Tippe, um mehr zu lesen.	Uploading can take a few minutes. Tap to read more.
 Frisch umgestellt, das Hochladen kann einige Minuten dauern.	Just converted, uploading can take a few minutes.
 Das Hochladen am Speicherort kann noch einige Minuten dauern.	Uploading at the storage location can still take a few minutes.
-Pinnwand, Aufgaben, Listen und Personen dieser Familie werden auf diesem Handy gelöscht. Auf anderen Handys ändert sich nichts.	The pinboard, tasks, lists and people of this family are deleted on this phone. Nothing changes on other phones.
-Nur in dieser Familie: {0}. Ohne Löschen kommen sie auf diesem Handy in eine andere Familie, notfalls in eine neue ohne Namen.	Only in this family: {0}. If not deleted, they move to another family on this phone, or to a new one without a name.
-Die gemeinsame Datei bleibt am Speicherort. Braucht sie niemand mehr, kannst du sie dort selbst löschen.	The shared file stays at its storage location. If nobody needs it anymore, you can delete it there yourself.
-Nur die Familie	Family only
-Mit Kindern	With children
-Alle Einträge zu {0} werden auf diesem Handy gelöscht. Das lässt sich nicht rückgängig machen. Speichere vorher eine Sicherung, falls du sie noch brauchst.	All entries for {0} will be deleted on this phone. This cannot be undone. Save a backup first if you still need them.
-Die Familie ist von diesem Handy entfernt.	The family has been removed from this phone.
+Wie lösche ich eine Familie samt Kindern?	How do I delete a family including its children?
+Öffne unter „Mehr“, „Familie“ die Familie, tippe jedes Kind an und wähle „Von diesem Handy entfernen“. Erst danach entfernst du ganz unten die Familie. Das ist Absicht und ein Schutz: Vielleicht hat nur dieses Handy die Einträge des Kindes. Entfernst du die Familie zuerst, bleiben ihre Kinder und kommen in eine andere oder neue Familie. Speichere vorher eine Sicherung, falls du die Einträge noch brauchst.\n\nEine Familie und ein Kind bleiben immer auf dem Handy. Soll die einzige Familie weg, lege vorher eine weitere mit einem neuen Kind an. Auf anderen Handys und in der gemeinsamen Datei ändert sich nichts.	Open the family under “More”, “Family”, tap each child and choose “Remove from this phone”. Only then remove the family at the very bottom. This is intentional and a safeguard: this phone may be the only one with the child’s entries. If you remove the family first, its children stay and move to another or a new family. Save a backup first if you still need the entries.\n\nOne family and one child always stay on the phone. To remove the only family, first create another one with a new child. Nothing changes on other phones or in the shared file.

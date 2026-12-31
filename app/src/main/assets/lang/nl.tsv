@@ -2838,6 +2838,7 @@ Abgleich	Synchronisatie
 Nicht mehr gemeinsam nutzen	Niet meer delen
 Nicht mehr gemeinsam nutzen?	Niet meer delen?
 Alle Einträge bleiben auf diesem Handy, gleichen sich aber nicht mehr ab. Die anderen machen ohne dich weiter.	Alles blijft op deze telefoon, maar wordt niet meer gesynchroniseerd. De anderen gaan zonder jou verder.
+Pinnwand, Aufgaben, Listen und Personen dieser Familie werden auf diesem Handy gelöscht. Die Kinder und ihre Einträge bleiben. Auf anderen Handys ändert sich nichts.	Prikbord, taken, lijsten en personen van dit gezin worden van deze telefoon verwijderd. De kinderen en hun gegevens blijven. Op andere telefoons verandert er niets.
 Anzeigen	Tonen
 Name, Geburtstag und Schlaf	Naam, verjaardag en slaap
 Aus dieser Familie nehmen	Uit dit gezin halen
@@ -4748,10 +4749,5 @@ Die gemeinsame Datei ist umgestellt	Het gedeelde bestand is omgezet
 Das Hochladen kann einige Minuten dauern. Tippe, um mehr zu lesen.	Het uploaden kan enkele minuten duren. Tik om meer te lezen.
 Frisch umgestellt, das Hochladen kann einige Minuten dauern.	Net omgezet, het uploaden kan enkele minuten duren.
 Das Hochladen am Speicherort kann noch einige Minuten dauern.	Het uploaden naar de opslaglocatie kan nog enkele minuten duren.
-Pinnwand, Aufgaben, Listen und Personen dieser Familie werden auf diesem Handy gelöscht. Auf anderen Handys ändert sich nichts.	Prikbord, taken, lijsten en personen van dit gezin worden op deze telefoon verwijderd. Op andere telefoons verandert niets.
-Nur in dieser Familie: {0}. Ohne Löschen kommen sie auf diesem Handy in eine andere Familie, notfalls in eine neue ohne Namen.	Alleen in dit gezin: {0}. Als je ze niet verwijdert, komen ze op deze telefoon in een ander gezin of in een nieuw gezin zonder naam.
-Die gemeinsame Datei bleibt am Speicherort. Braucht sie niemand mehr, kannst du sie dort selbst löschen.	Het gedeelde bestand blijft op de opslaglocatie. Heeft niemand het meer nodig, dan kun je het daar zelf verwijderen.
-Nur die Familie	Alleen het gezin
-Mit Kindern	Met kinderen
-Alle Einträge zu {0} werden auf diesem Handy gelöscht. Das lässt sich nicht rückgängig machen. Speichere vorher eine Sicherung, falls du sie noch brauchst.	Alle gegevens van {0} worden op deze telefoon verwijderd. Dit kan niet ongedaan worden gemaakt. Bewaar eerst een back-up als je ze nog nodig hebt.
-Die Familie ist von diesem Handy entfernt.	Het gezin is van deze telefoon verwijderd.
+Wie lösche ich eine Familie samt Kindern?	Hoe verwijder ik een gezin met de kinderen?
+Öffne unter „Mehr“, „Familie“ die Familie, tippe jedes Kind an und wähle „Von diesem Handy entfernen“. Erst danach entfernst du ganz unten die Familie. Das ist Absicht und ein Schutz: Vielleicht hat nur dieses Handy die Einträge des Kindes. Entfernst du die Familie zuerst, bleiben ihre Kinder und kommen in eine andere oder neue Familie. Speichere vorher eine Sicherung, falls du die Einträge noch brauchst.\n\nEine Familie und ein Kind bleiben immer auf dem Handy. Soll die einzige Familie weg, lege vorher eine weitere mit einem neuen Kind an. Auf anderen Handys und in der gemeinsamen Datei ändert sich nichts.	Open het gezin onder “Meer”, “Familie”, tik op elk kind en kies “Van deze telefoon verwijderen”. Verwijder pas daarna helemaal onderaan het gezin. Dat is bewust zo, als bescherming: misschien heeft alleen deze telefoon de gegevens van het kind. Verwijder je het gezin eerst, dan blijven de kinderen en komen ze in een ander of nieuw gezin. Bewaar eerst een back-up als je de gegevens nog nodig hebt.\n\nEén gezin en één kind blijven altijd op de telefoon. Moet het enige gezin weg, maak dan eerst een ander gezin met een nieuw kind aan. Op andere telefoons en in het gedeelde bestand verandert niets.

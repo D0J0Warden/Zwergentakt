@@ -2837,6 +2837,7 @@ Abgleich	Sincronización
 Nicht mehr gemeinsam nutzen	Dejar de compartir
 Nicht mehr gemeinsam nutzen?	¿Dejar de compartir?
 Alle Einträge bleiben auf diesem Handy, gleichen sich aber nicht mehr ab. Die anderen machen ohne dich weiter.	Todas las entradas se quedan en este móvil, pero ya no se sincronizan. Los demás siguen sin ti.
+Pinnwand, Aufgaben, Listen und Personen dieser Familie werden auf diesem Handy gelöscht. Die Kinder und ihre Einträge bleiben. Auf anderen Handys ändert sich nichts.	El tablón, las tareas, las listas y las personas de esta familia se borran de este móvil. Los niños y sus entradas se quedan. En los demás móviles no cambia nada.
 Anzeigen	Mostrar
 Name, Geburtstag und Schlaf	Nombre, cumpleaños y sueño
 Aus dieser Familie nehmen	Quitar de esta familia
@@ -4748,10 +4749,5 @@ Die gemeinsame Datei ist umgestellt	El archivo compartido se ha convertido
 Das Hochladen kann einige Minuten dauern. Tippe, um mehr zu lesen.	La subida puede tardar unos minutos. Toca para leer más.
 Frisch umgestellt, das Hochladen kann einige Minuten dauern.	Recién convertido, la subida puede tardar unos minutos.
 Das Hochladen am Speicherort kann noch einige Minuten dauern.	La subida al lugar de almacenamiento aún puede tardar unos minutos.
-Pinnwand, Aufgaben, Listen und Personen dieser Familie werden auf diesem Handy gelöscht. Auf anderen Handys ändert sich nichts.	El tablón, las tareas, las listas y las personas de esta familia se borran en este móvil. En otros móviles no cambia nada.
-Nur in dieser Familie: {0}. Ohne Löschen kommen sie auf diesem Handy in eine andere Familie, notfalls in eine neue ohne Namen.	Solo en esta familia: {0}. Si no se borran, pasan a otra familia en este móvil o a una nueva sin nombre.
-Die gemeinsame Datei bleibt am Speicherort. Braucht sie niemand mehr, kannst du sie dort selbst löschen.	El archivo compartido permanece en su lugar de almacenamiento. Si nadie lo necesita ya, puedes borrarlo allí.
-Nur die Familie	Solo la familia
-Mit Kindern	Con los niños
-Alle Einträge zu {0} werden auf diesem Handy gelöscht. Das lässt sich nicht rückgängig machen. Speichere vorher eine Sicherung, falls du sie noch brauchst.	Todas las entradas de {0} se borrarán en este móvil. No se puede deshacer. Guarda antes una copia de seguridad si aún las necesitas.
-Die Familie ist von diesem Handy entfernt.	La familia se ha quitado de este móvil.
+Wie lösche ich eine Familie samt Kindern?	¿Cómo borro una familia con sus niños?
+Öffne unter „Mehr“, „Familie“ die Familie, tippe jedes Kind an und wähle „Von diesem Handy entfernen“. Erst danach entfernst du ganz unten die Familie. Das ist Absicht und ein Schutz: Vielleicht hat nur dieses Handy die Einträge des Kindes. Entfernst du die Familie zuerst, bleiben ihre Kinder und kommen in eine andere oder neue Familie. Speichere vorher eine Sicherung, falls du die Einträge noch brauchst.\n\nEine Familie und ein Kind bleiben immer auf dem Handy. Soll die einzige Familie weg, lege vorher eine weitere mit einem neuen Kind an. Auf anderen Handys und in der gemeinsamen Datei ändert sich nichts.	Abre la familia en «Más», «Familia», toca cada niño y elige «Quitar de este móvil». Solo después quita la familia, abajo del todo. Es intencionado y sirve de protección: quizá solo este móvil tenga las entradas del niño. Si quitas primero la familia, sus niños se quedan y pasan a otra familia o a una nueva. Guarda antes una copia de seguridad si aún necesitas las entradas.\n\nSiempre quedan una familia y un niño en el móvil. Para quitar la única familia, crea antes otra con un niño nuevo. En otros móviles y en el archivo compartido no cambia nada.

@@ -135,30 +135,6 @@ final class Homes {
         Store.revision++;
     }
 
-    /** Kinder, die in keiner anderen Familie auf diesem Handy sind. */
-    static List<Integer> alone(Context c, int id) {
-        List<Integer> l = new ArrayList<>();
-        for (int k : kids(c, id)) if (of(c, k).size() == 1) l.add(k);
-        return l;
-    }
-
-    /** Entfernt auch die einzige Familie, danach steht eine leere da. Mit kids gehen die Kinder mit, die nur hier waren. */
-    static void remove(Context c, int id, boolean kids) {
-        List<Integer> gone = kids ? alone(c, id) : new ArrayList<>();
-        int next = -1;
-        for (int f : ids(c)) if (next < 0 && f != id && !Sync.active(c, f)) next = f;
-        // Ohne ein Kind kommt die App nicht aus, ein leerer Platz genügt.
-        boolean last = gone.size() == Children.ids(c).length;
-        if (ids(c).length < 2 || last && next < 0) next = add(c, "");
-        if (last) join(c, next, Children.append(c), Circle.newSlot());
-        Sync.leave(c, id);
-        for (int k : gone) {
-            for (int f : all(c, k)) Sync.stop(c, f, k);
-            Children.remove(c, k);
-        }
-        remove(c, id);
-    }
-
     // ---------------------------------------------------------------- Kinder
 
     private static JSONObject slots(Context c, int id) {

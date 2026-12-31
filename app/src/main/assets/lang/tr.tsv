@@ -2838,6 +2838,7 @@ Abgleich	Eşitleme
 Nicht mehr gemeinsam nutzen	Artık paylaşma
 Nicht mehr gemeinsam nutzen?	Paylaşım sona ersin mi?
 Alle Einträge bleiben auf diesem Handy, gleichen sich aber nicht mehr ab. Die anderen machen ohne dich weiter.	Tüm kayıtlar bu telefonda kalır ama artık eşitlenmez. Diğerleri sensiz devam eder.
+Pinnwand, Aufgaben, Listen und Personen dieser Familie werden auf diesem Handy gelöscht. Die Kinder und ihre Einträge bleiben. Auf anderen Handys ändert sich nichts.	Bu ailenin panosu, görevleri, listeleri ve kişileri bu telefondan silinir. Çocuklar ve kayıtları kalır. Diğer telefonlarda hiçbir şey değişmez.
 Anzeigen	Göster
 Name, Geburtstag und Schlaf	Ad, doğum günü ve uyku
 Aus dieser Familie nehmen	Bu aileden çıkar
@@ -4748,10 +4749,5 @@ Die gemeinsame Datei ist umgestellt	Ortak dosya dönüştürüldü
 Das Hochladen kann einige Minuten dauern. Tippe, um mehr zu lesen.	Yükleme birkaç dakika sürebilir. Daha fazlasını okumak için dokun.
 Frisch umgestellt, das Hochladen kann einige Minuten dauern.	Az önce dönüştürüldü, yükleme birkaç dakika sürebilir.
 Das Hochladen am Speicherort kann noch einige Minuten dauern.	Depolama konumuna yükleme birkaç dakika daha sürebilir.
-Pinnwand, Aufgaben, Listen und Personen dieser Familie werden auf diesem Handy gelöscht. Auf anderen Handys ändert sich nichts.	Bu ailenin panosu, görevleri, listeleri ve kişileri bu telefonda silinir. Diğer telefonlarda hiçbir şey değişmez.
-Nur in dieser Familie: {0}. Ohne Löschen kommen sie auf diesem Handy in eine andere Familie, notfalls in eine neue ohne Namen.	Yalnızca bu ailede: {0}. Silinmezlerse bu telefonda başka bir aileye ya da adsız yeni bir aileye geçerler.
-Die gemeinsame Datei bleibt am Speicherort. Braucht sie niemand mehr, kannst du sie dort selbst löschen.	Ortak dosya depolama konumunda kalır. Artık kimsenin ihtiyacı yoksa onu orada kendin silebilirsin.
-Nur die Familie	Yalnızca aile
-Mit Kindern	Çocuklarla birlikte
-Alle Einträge zu {0} werden auf diesem Handy gelöscht. Das lässt sich nicht rückgängig machen. Speichere vorher eine Sicherung, falls du sie noch brauchst.	{0} için tüm kayıtlar bu telefonda silinir. Bu geri alınamaz. Hâlâ gerekiyorsa önce bir yedek kaydet.
-Die Familie ist von diesem Handy entfernt.	Aile bu telefondan kaldırıldı.
+Wie lösche ich eine Familie samt Kindern?	Bir aileyi çocuklarıyla birlikte nasıl silerim?
+Öffne unter „Mehr“, „Familie“ die Familie, tippe jedes Kind an und wähle „Von diesem Handy entfernen“. Erst danach entfernst du ganz unten die Familie. Das ist Absicht und ein Schutz: Vielleicht hat nur dieses Handy die Einträge des Kindes. Entfernst du die Familie zuerst, bleiben ihre Kinder und kommen in eine andere oder neue Familie. Speichere vorher eine Sicherung, falls du die Einträge noch brauchst.\n\nEine Familie und ein Kind bleiben immer auf dem Handy. Soll die einzige Familie weg, lege vorher eine weitere mit einem neuen Kind an. Auf anderen Handys und in der gemeinsamen Datei ändert sich nichts.	“Daha fazla”, “Aile” altında aileyi aç, her çocuğa dokun ve “Bu telefondan kaldır” seçeneğini seç. Aileyi ancak bundan sonra en alttan kaldır. Bu bilinçli bir korumadır: çocuğun kayıtları belki yalnızca bu telefondadır. Önce aileyi kaldırırsan çocukları kalır ve başka ya da yeni bir aileye geçer. Kayıtlar hâlâ gerekiyorsa önce bir yedek kaydet.\n\nTelefonda her zaman bir aile ve bir çocuk kalır. Tek aileyi kaldırmak için önce yeni bir çocukla başka bir aile oluştur. Diğer telefonlarda ve ortak dosyada hiçbir şey değişmez.

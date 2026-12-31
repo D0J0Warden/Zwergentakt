@@ -2837,6 +2837,7 @@ Abgleich	Synchronizacja
 Nicht mehr gemeinsam nutzen	Przestań udostępniać
 Nicht mehr gemeinsam nutzen?	Przestać udostępniać?
 Alle Einträge bleiben auf diesem Handy, gleichen sich aber nicht mehr ab. Die anderen machen ohne dich weiter.	Wszystkie wpisy zostają na tym telefonie, ale już się nie synchronizują. Pozostali korzystają dalej bez ciebie.
+Pinnwand, Aufgaben, Listen und Personen dieser Familie werden auf diesem Handy gelöscht. Die Kinder und ihre Einträge bleiben. Auf anderen Handys ändert sich nichts.	Tablica, obowiązki, listy i osoby tej rodziny zostaną usunięte z tego telefonu. Dzieci i ich wpisy zostają. Na innych telefonach nic się nie zmienia.
 Anzeigen	Pokaż
 Name, Geburtstag und Schlaf	Imię, urodziny i sen
 Aus dieser Familie nehmen	Usuń z tej rodziny
@@ -4748,10 +4749,5 @@ Die gemeinsame Datei ist umgestellt	Wspólny plik został przekonwertowany
 Das Hochladen kann einige Minuten dauern. Tippe, um mehr zu lesen.	Przesyłanie może potrwać kilka minut. Dotknij, aby przeczytać więcej.
 Frisch umgestellt, das Hochladen kann einige Minuten dauern.	Właśnie przekonwertowano, przesyłanie może potrwać kilka minut.
 Das Hochladen am Speicherort kann noch einige Minuten dauern.	Przesyłanie do miejsca przechowywania może potrwać jeszcze kilka minut.
-Pinnwand, Aufgaben, Listen und Personen dieser Familie werden auf diesem Handy gelöscht. Auf anderen Handys ändert sich nichts.	Tablica, zadania, listy i osoby tej rodziny zostaną usunięte na tym telefonie. Na innych telefonach nic się nie zmieni.
-Nur in dieser Familie: {0}. Ohne Löschen kommen sie auf diesem Handy in eine andere Familie, notfalls in eine neue ohne Namen.	Tylko w tej rodzinie: {0}. Bez usunięcia trafią na tym telefonie do innej rodziny albo do nowej bez nazwy.
-Die gemeinsame Datei bleibt am Speicherort. Braucht sie niemand mehr, kannst du sie dort selbst löschen.	Wspólny plik zostaje w miejscu przechowywania. Jeśli nikt go już nie potrzebuje, możesz go tam usunąć.
-Nur die Familie	Tylko rodzina
-Mit Kindern	Z dziećmi
-Alle Einträge zu {0} werden auf diesem Handy gelöscht. Das lässt sich nicht rückgängig machen. Speichere vorher eine Sicherung, falls du sie noch brauchst.	Wszystkie wpisy: {0} zostaną usunięte na tym telefonie. Nie można tego cofnąć. Jeśli są jeszcze potrzebne, zapisz najpierw kopię zapasową.
-Die Familie ist von diesem Handy entfernt.	Rodzina została usunięta z tego telefonu.
+Wie lösche ich eine Familie samt Kindern?	Jak usunąć rodzinę razem z dziećmi?
+Öffne unter „Mehr“, „Familie“ die Familie, tippe jedes Kind an und wähle „Von diesem Handy entfernen“. Erst danach entfernst du ganz unten die Familie. Das ist Absicht und ein Schutz: Vielleicht hat nur dieses Handy die Einträge des Kindes. Entfernst du die Familie zuerst, bleiben ihre Kinder und kommen in eine andere oder neue Familie. Speichere vorher eine Sicherung, falls du die Einträge noch brauchst.\n\nEine Familie und ein Kind bleiben immer auf dem Handy. Soll die einzige Familie weg, lege vorher eine weitere mit einem neuen Kind an. Auf anderen Handys und in der gemeinsamen Datei ändert sich nichts.	Otwórz rodzinę w „Więcej”, „Rodzina”, dotknij każdego dziecka i wybierz „Usuń z tego telefonu”. Dopiero potem usuń rodzinę na samym dole. To celowe zabezpieczenie: być może tylko ten telefon ma wpisy dziecka. Jeśli najpierw usuniesz rodzinę, jej dzieci zostaną i trafią do innej lub nowej rodziny. Jeśli wpisy są jeszcze potrzebne, zapisz najpierw kopię zapasową.\n\nJedna rodzina i jedno dziecko zawsze zostają na telefonie. Aby usunąć jedyną rodzinę, utwórz najpierw drugą z nowym dzieckiem. Na innych telefonach i we wspólnym pliku nic się nie zmienia.

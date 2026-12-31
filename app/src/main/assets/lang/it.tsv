@@ -2838,6 +2838,7 @@ Abgleich	Sincronizzazione
 Nicht mehr gemeinsam nutzen	Non condividere più
 Nicht mehr gemeinsam nutzen?	Non condividere più?
 Alle Einträge bleiben auf diesem Handy, gleichen sich aber nicht mehr ab. Die anderen machen ohne dich weiter.	Tutte le voci restano su questo telefono, ma non si sincronizzano più. Gli altri continuano senza di te.
+Pinnwand, Aufgaben, Listen und Personen dieser Familie werden auf diesem Handy gelöscht. Die Kinder und ihre Einträge bleiben. Auf anderen Handys ändert sich nichts.	Bacheca, faccende, liste e persone di questa famiglia vengono eliminate da questo telefono. I bambini e le loro voci restano. Sugli altri telefoni non cambia nulla.
 Anzeigen	Mostra
 Name, Geburtstag und Schlaf	Nome, compleanno e sonno
 Aus dieser Familie nehmen	Togli da questa famiglia
@@ -4748,10 +4749,5 @@ Die gemeinsame Datei ist umgestellt	Il file condiviso è stato convertito
 Das Hochladen kann einige Minuten dauern. Tippe, um mehr zu lesen.	Il caricamento può richiedere alcuni minuti. Tocca per saperne di più.
 Frisch umgestellt, das Hochladen kann einige Minuten dauern.	Appena convertito, il caricamento può richiedere alcuni minuti.
 Das Hochladen am Speicherort kann noch einige Minuten dauern.	Il caricamento nello spazio di archiviazione può richiedere ancora alcuni minuti.
-Pinnwand, Aufgaben, Listen und Personen dieser Familie werden auf diesem Handy gelöscht. Auf anderen Handys ändert sich nichts.	Bacheca, compiti, liste e persone di questa famiglia vengono eliminati su questo telefono. Sugli altri telefoni non cambia nulla.
-Nur in dieser Familie: {0}. Ohne Löschen kommen sie auf diesem Handy in eine andere Familie, notfalls in eine neue ohne Namen.	Solo in questa famiglia: {0}. Se non li elimini, passano in un’altra famiglia su questo telefono o in una nuova senza nome.
-Die gemeinsame Datei bleibt am Speicherort. Braucht sie niemand mehr, kannst du sie dort selbst löschen.	Il file condiviso resta nello spazio di archiviazione. Se non serve più a nessuno, puoi eliminarlo lì.
-Nur die Familie	Solo la famiglia
-Mit Kindern	Con i bambini
-Alle Einträge zu {0} werden auf diesem Handy gelöscht. Das lässt sich nicht rückgängig machen. Speichere vorher eine Sicherung, falls du sie noch brauchst.	Tutte le voci di {0} verranno eliminate su questo telefono. Non si può annullare. Salva prima un backup se ti servono ancora.
-Die Familie ist von diesem Handy entfernt.	La famiglia è stata rimossa da questo telefono.
+Wie lösche ich eine Familie samt Kindern?	Come elimino una famiglia con i suoi bambini?
+Öffne unter „Mehr“, „Familie“ die Familie, tippe jedes Kind an und wähle „Von diesem Handy entfernen“. Erst danach entfernst du ganz unten die Familie. Das ist Absicht und ein Schutz: Vielleicht hat nur dieses Handy die Einträge des Kindes. Entfernst du die Familie zuerst, bleiben ihre Kinder und kommen in eine andere oder neue Familie. Speichere vorher eine Sicherung, falls du die Einträge noch brauchst.\n\nEine Familie und ein Kind bleiben immer auf dem Handy. Soll die einzige Familie weg, lege vorher eine weitere mit einem neuen Kind an. Auf anderen Handys und in der gemeinsamen Datei ändert sich nichts.	Apri la famiglia in «Altro», «Famiglia», tocca ogni bambino e scegli «Rimuovi da questo telefono». Solo dopo rimuovi la famiglia, in fondo alla pagina. È voluto ed è una protezione: forse solo questo telefono ha le voci del bambino. Se rimuovi prima la famiglia, i suoi bambini restano e passano in un’altra famiglia o in una nuova. Salva prima un backup se le voci ti servono ancora.\n\nUna famiglia e un bambino restano sempre sul telefono. Per rimuovere l’unica famiglia, creane prima un’altra con un nuovo bambino. Sugli altri telefoni e nel file condiviso non cambia nulla.
