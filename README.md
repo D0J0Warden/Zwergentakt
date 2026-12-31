@@ -2,10 +2,35 @@
 
 **Die App von Klein bis Groß**
 
-**Herunterladen**
+## Herunterladen
 
-- [Google Play](https://play.google.com/store/apps/details?id=app.zwergentakt): Fassung ohne medizinische Teile. Solange die geschlossene Testphase läuft, öffnet sich die Seite nur für angemeldete Testkandidaten.
-- [GitHub, neuestes Release](https://github.com/D0J0Warden/Zwergentakt/releases/latest): vollständige Fassung für Android, dazu Windows und Browser
+Ein Tipp auf einen Knopf lädt sofort die neueste Version. Ein Konto bei GitHub brauchst du dafür nicht.
+
+<a href="https://github.com/D0J0Warden/Zwergentakt/releases/latest/download/Zwergentakt.apk"><img src="release/knoepfe/android.png" width="260" alt="Android"></a>
+<a href="https://github.com/D0J0Warden/Zwergentakt/releases/latest/download/Zwergentakt-Browser.html"><img src="release/knoepfe/browser.png" width="260" alt="Browser"></a>
+<a href="https://github.com/D0J0Warden/Zwergentakt/releases/latest/download/Zwergentakt-Windows.msi"><img src="release/knoepfe/windows.png" width="260" alt="Windows"></a>
+
+**So geht es danach weiter:**
+
+- **Android:** Die geladene Datei antippen und „Installieren“ wählen. Beim ersten Mal fragt das Handy, ob der Browser Apps installieren darf. Das einmal erlauben.
+- **Browser:** Die Datei am Computer mit einem Doppelklick öffnen, am besten mit Chrome oder Edge. Zum Installieren gibt es nichts.
+- **Windows:** Die Datei doppelt anklicken und dem Fenster folgen. Warnt Windows vor einer unbekannten App, auf „Weitere Informationen“ und „Trotzdem ausführen“ klicken. Die Warnung kommt, weil das Programm keine bezahlte Signatur hat.
+
+**Lieber über Google Play?** [Dort](https://play.google.com/store/apps/details?id=app.zwergentakt) gibt es die Fassung ohne medizinische Teile. Solange die geschlossene Testphase läuft, öffnet sich die Seite nur für angemeldete Testkandidaten.
+
+Alle Dateien und was neu ist: [neuestes Release](https://github.com/D0J0Warden/Zwergentakt/releases/latest)
+
+<details><summary><b>English: download the latest version</b></summary>
+
+<a href="https://github.com/D0J0Warden/Zwergentakt/releases/latest/download/Zwergentakt.apk"><img src="release/knoepfe/android-en.png" width="260" alt="Android"></a>
+<a href="https://github.com/D0J0Warden/Zwergentakt/releases/latest/download/Zwergentakt-Browser.html"><img src="release/knoepfe/browser-en.png" width="260" alt="Browser"></a>
+<a href="https://github.com/D0J0Warden/Zwergentakt/releases/latest/download/Zwergentakt-Windows.msi"><img src="release/knoepfe/windows-en.png" width="260" alt="Windows"></a>
+
+- **Android:** open the downloaded file and tap “Install”. The first time, your phone asks whether the browser may install apps. Allow it once.
+- **Browser:** open the file on your computer, ideally with Chrome or Edge. Nothing to install.
+- **Windows:** open the file and follow the steps. If Windows warns about an unknown app, choose “More info”, then “Run anyway”. The program has no paid signature.
+
+</details>
 
 **Zwergentakt - die Familienapp** ist eine Android-App für den Familienalltag ab Android 8, ohne Werbung der App selbst. Paketname `app.zwergentakt`. Bis Version 1.20 hieß sie Schlummerzeit und hatte einen anderen Paketnamen. Der Umzug geht über „Sicherung speichern“ in der alten und „Sicherung einlesen“ in der neuen App, Fotos und Sprachnotizen über ihre eigene Datei. NFC-Sticker müssen neu beschrieben werden.
 

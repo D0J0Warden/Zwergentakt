@@ -51,12 +51,20 @@ for apk in release/Zwergentakt-*.apk; do
     exit 1
   fi
 
-  notes=$(mktemp)
-  awk -v head="## $version " 'index($0, head) == 1 { on = 1; next } on && /^## / { exit } on' CHANGELOG.md > "$notes"
-  if ! grep -q '[^[:space:]]' "$notes"; then
+  notes=$(mktemp) text=$(mktemp) html="release/Zwergentakt-Browser-$version.html"
+  awk -v head="## $version " 'index($0, head) == 1 { on = 1; next } on && /^## / { exit } on' CHANGELOG.md > "$text"
+  if ! grep -q '[^[:space:]]' "$text"; then
     echo "::error::In CHANGELOG.md fehlt der Abschnitt zu $version."
     exit 1
   fi
+  # Oben steht für jedes Gerät ein direkter Link, ohne in der Liste der Dateien suchen zu müssen.
+  {
+    from="https://github.com/$GH_REPO/releases/download/$tag"
+    line="**Herunterladen:** 📱 [Android]($from/Zwergentakt-$version.apk)"
+    if [ -f "$html" ]; then line="$line · 🌐 [Browser]($from/Zwergentakt-Browser-$version.html) · 💻 [Windows]($from/Zwergentakt-Windows-$version.msi)"; fi
+    echo "$line"
+    cat "$text"
+  } > "$notes"
   {
     echo
     echo "Installieren: Die APK unten herunterladen und auf dem Handy öffnen. Ab 2.0 bleibt beim Aktualisieren alles erhalten."
@@ -67,8 +75,16 @@ for apk in release/Zwergentakt-*.apk; do
   } >> "$notes"
 
   # Gehört eine Browser-Fassung dazu, bleibt das Release ein Entwurf, bis windows.yml auch das MSI angehängt hat.
-  files=("$apk") draft=false html="release/Zwergentakt-Browser-$version.html"
+  files=("$apk") draft=false
   if [ -f "$html" ]; then files+=("$html") draft=true; fi
+  # Dieselben Dateien noch einmal unter einem Namen ohne Version: Darauf zeigen die Knöpfe in der README, über releases/latest/download immer auf die neueste.
+  same=$(mktemp -d)
+  cp "$apk" "$same/Zwergentakt.apk"
+  files+=("$same/Zwergentakt.apk")
+  if [ -f "$html" ]; then
+    cp "$html" "$same/Zwergentakt-Browser.html"
+    files+=("$same/Zwergentakt-Browser.html")
+  fi
 
   # Hier sehen die Handys nach, was neu ist: eine winzige Datei, für die GitHub weder Zahl noch Menge der Downloads begrenzt.
   stand=$(mktemp -d)/stand.json
