@@ -57,6 +57,10 @@ public class Hands {
         e.at = 100;
         is("Medikamente nur mit Terminen", !Hand.gives(new HashSet<>(Hand.USUAL), e, 0) && Hand.gives(all, e, 0) && !Hand.gives(all, e, 200));
         Rights r = Hand.rights(new HashSet<>(Hand.USUAL));
+        is("Datei einer Betreuung", !Hand.family(Arrays.asList(Hand.make("Oma", "Papa"), thing(Thing.PERSON, "x", "", 0), thing(Thing.RIGHTS, "x", "", 0), thing(Thing.KEY, "x", "", 0))));
+        for (String k : new String[] {Thing.ECHO, Thing.SETUP, Thing.PIN, Thing.HOME}) is("Datei einer Familie mit Betreuung: " + k, Hand.family(Arrays.asList(Hand.make("Oma", "Papa"), thing(Thing.PERSON, "x", "", 0), thing(k, "x", "", 0))));
+        is("Familie und Betreuung: die höhere Stufe gilt", new Rights().with(Arrays.asList(r)).levels[Rights.SLEEP] == Rights.EDIT && new Rights().with(Arrays.asList(r)).levels[Rights.BOARD] == Rights.SEE);
+        is("Betreuung erlaubt nichts zusätzlich", new Rights().with(Arrays.asList(Hand.rights(new HashSet<>()))) == null);
         is("Rechte", r.levels[Rights.SLEEP] == Rights.EDIT && r.levels[Rights.HOMEWORK] == Rights.EDIT && r.levels[Rights.DATES] == Rights.HIDE && r.levels[Rights.MONEY] == Rights.HIDE && r.levels[Rights.BOARD] == Rights.HIDE);
         // Spiegel in der Familie
         List<Thing> family = new ArrayList<>();

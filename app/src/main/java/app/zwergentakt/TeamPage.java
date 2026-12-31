@@ -1115,6 +1115,7 @@ final class TeamPage {
         page.addView(Ui.title(a, T.t("Wer hat welche Rolle?")));
         for (Thing t : Person.all(all())) a.life.line(page, t.title.isEmpty() ? T.t("Dieses Handy") : t.title, may ? T.t("Tippe, um die Rolle zu ändern") : "", Role.name(all(), t), !may ? null : () -> a.families.person(Homes.current(a), t));
         if (may) page.addView(Ui.button(a, T.t("Personen verwalten"), false, v -> a.families.open(Homes.current(a))), Ui.full(a, 10));
+        if (may) a.life.hint(page, T.t("Eine Rolle wirkt erst, wenn die Person mit einer Einladung auf dem eigenen Handy zur Familie gehört. Wer nur über „Betreuung“ verbunden ist, sieht außerhalb einer Übergabe nichts."));
         page.addView(Ui.title(a, T.t("Was die Rollen sehen und dürfen")));
         a.life.line(page, T.t(Role.NAMES[Role.PARENT]), T.t(Role.TEXTS[Role.PARENT]), "", null);
         for (int r : choices()) {

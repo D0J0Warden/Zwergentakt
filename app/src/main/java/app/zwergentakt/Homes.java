@@ -72,6 +72,26 @@ final class Homes {
         return id;
     }
 
+    /** Bis zum ersten Stand von 6.0 hielt die App eine Einladung in die Familie für eine Betreuung, sobald die Familie jemanden betreuen ließ. Das wird hier zur Familie. */
+    static boolean repair(Context c, int id) {
+        if (!care(c, id) || Sync.lent(c, id) || !Hand.family(new Store(c, id).things)) return false;
+        prefs(c).edit().remove("care_" + id).putBoolean("repaired_" + id, true).apply();
+        StartPage.carer(c, false);
+        select(c, id);
+        return true;
+    }
+
+    /** Sobald die Kinder der richtiggestellten Familie da sind: Der leere Platz des neuen Handys wird nicht mehr gebraucht. */
+    static void repaired(Context c, int id, int kid) {
+        if (!prefs(c).getBoolean("repaired_" + id, false)) return;
+        prefs(c).edit().remove("repaired_" + id).apply();
+        int blank = Children.blank(c);
+        if (blank < 0) return;
+        Children.remove(c, blank);
+        Children.select(c, kid);
+        tidy(c);
+    }
+
     /** Beta: Eine Organisation teilt sich ihre Datei nur mit eigenen Geräten. Familien kommen nie hinein, siehe Place. */
     static boolean org(Context c, int id) {
         return prefs(c).getBoolean("org_" + id, false);

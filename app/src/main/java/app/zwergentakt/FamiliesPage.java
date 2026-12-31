@@ -146,7 +146,8 @@ final class FamiliesPage {
         if (shared) for (Map.Entry<String, String> p : Sync.names(a, f).entrySet()) {
             if (!phones.contains(p.getKey())) a.life.line(page, p.getValue(), T.t("Hat noch eine ältere Version. Ab 5.0 gleicht das Handy wieder ab und bekommt einen eigenen Code."), "", null);
         }
-        if (parent) page.addView(Ui.button(a, T.t("Person hinzufügen"), true, v -> guard(() -> person(f, null))), Ui.full(a, 10));
+        if (parent) for (String who : a.hands.only(f)) if (!joined(who, Homes.kids(a, f))) a.life.line(page, who, T.t("Nur zur Betreuung") + "\n" + T.t("Sieht die Kinder nur während einer Übergabe"), T.t("Öffnen"), () -> a.open(MainActivity.CARE));
+        if (parent) page.addView(Ui.button(a, T.t("Person hinzufügen"), true, v -> guard(() -> way(() -> person(f, null), () -> a.open(MainActivity.CARE)))), Ui.full(a, 10));
         a.life.hint(page, T.t("Eine Person braucht kein Handy, um Aufgaben zu bekommen oder abzustimmen. Mit einer Einladung ist sie auf dem eigenen Handy dabei."));
         page.addView(Ui.button(a, Look.mark("Rollen") + T.t("Rollen und Berechtigungen"), false, v -> guard(() -> {
             Homes.select(a, f);
@@ -371,12 +372,72 @@ final class FamiliesPage {
         a.render();
     }
 
+    /** Eltern entscheiden für jede Person: fest in der Familie mit einer Rolle oder nur für die Zeit einer Übergabe. */
+    void way(Runnable family, Runnable care) {
+        LinearLayout box = a.life.form();
+        AlertDialog[] d = new AlertDialog[1];
+        String[] names = {T.t("In der Familie"), T.t("Nur zur Betreuung")}, texts = {
+                T.t("Die Person sieht jederzeit, was du mit ihrer Rolle erlaubst. Das geht auch mit einer eigenen Rolle. Für ihr eigenes Handy braucht ihr eine gemeinsame Datei, zum Beispiel in Google Drive."),
+                T.t("Die Person sieht die Kinder nur von der Übergabe bis zur Rückgabe. Dafür genügen QR-Codes. Rollen gelten hier nicht.")};
+        for (int i = 0; i < names.length; i++) {
+            Runnable next = i == 0 ? family : care;
+            box.addView(Ui.button(a, (i == 0 ? "👨‍👩‍👧  " : "🧸  ") + names[i], i == 0, v -> {
+                d[0].dismiss();
+                next.run();
+            }), Ui.full(a, i == 0 ? 4 : 20));
+            box.addView(Ui.text(a, texts[i], 14, Ui.DIM), Ui.full(a, 6));
+        }
+        box.addView(Ui.text(a, T.t("Das entscheidest du für jede Person einzeln, auch bei Großeltern. Beides zusammen geht auch."), 14, Ui.DIM), Ui.full(a, 20));
+        ScrollView scroll = new ScrollView(a);
+        scroll.addView(box);
+        d[0] = new Popup(a).setTitle(T.t("Wie soll die Person dabei sein?")).setView(scroll).setNegativeButton(T.t("Abbrechen"), null).show();
+    }
+
+    /** Familien dieser Kinder, die von diesem Handy aus verwaltet werden. */
+    private List<Integer> homes(List<Integer> kids) {
+        java.util.Set<Integer> l = new java.util.LinkedHashSet<>();
+        for (int k : kids) for (int f : Homes.of(a, k)) if (Sync.role(a, f) == Role.PARENT) l.add(f);
+        return new ArrayList<>(l);
+    }
+
+    private static Thing named(Store s, String name) {
+        for (Thing t : Person.all(s.things)) if (!name.isEmpty() && t.state != Role.PARENT && t.title.trim().equalsIgnoreCase(name.trim())) return t;
+        return null;
+    }
+
+    /** Ob jemand mit diesem Namen schon mit eigenem Handy zur Familie gehört. */
+    boolean joined(String name, List<Integer> kids) {
+        for (int f : homes(kids)) {
+            Thing t = named(new Store(a, f), name);
+            if (t != null && t.count == Person.JOINED) return true;
+        }
+        return false;
+    }
+
+    /** Nimmt jemanden in die Familie dieser Kinder auf. Bei mehreren Familien ist erst zu klären, in welche. */
+    void join(String name, List<Integer> kids) {
+        List<Integer> l = homes(kids);
+        if (l.isEmpty()) return;
+        java.util.function.IntConsumer go = f -> person(f, named(new Store(a, f), name), name);
+        if (l.size() == 1) {
+            go.accept(l.get(0));
+            return;
+        }
+        String[] names = new String[l.size()];
+        for (int i = 0; i < names.length; i++) names[i] = Homes.name(a, l.get(i));
+        new Popup(a).setTitle(T.t("In welche Familie?")).setItems(names, (d, i) -> go.accept(l.get(i))).show();
+    }
+
     /** t == null legt eine Person an. */
     void person(int f, Thing t) {
+        person(f, t, "");
+    }
+
+    private void person(int f, Thing t, String called) {
         Homes.select(a, f);
         Store s = new Store(a, f);
         boolean parent = s.role == Role.PARENT, me = t != null && Person.phone(t).equals(Sync.self(a));
-        Thing now = t == null ? Person.make("", Role.CARER, "") : Person.bare(t);
+        Thing now = t == null ? Person.make(called, Role.CARER, "") : Person.bare(t);
         LinearLayout box = a.life.form();
         AlertDialog[] shown = new AlertDialog[1];
         EditText name = a.field(T.t("Name, zum Beispiel Oma Inge"), now.title);
@@ -389,22 +450,22 @@ final class FamiliesPage {
         });
         else box.addView(Ui.text(a, T.t("Rolle") + ": " + Role.name(s.things, now), 15, Ui.TEXT), Ui.full(a, 12));
         java.util.function.Function<Boolean, String> save = quiet -> {
-            String called = LifePage.get(name);
-            if (called.isEmpty()) {
+            String written = LifePage.get(name);
+            if (written.isEmpty()) {
                 if (!quiet) a.toast(T.t("Bitte gib der Person einen Namen."));
                 return null;
             }
             if (t == null) {
-                now.title = called;
+                now.title = written;
                 Store x = new Store(a, f);
                 x.things.add(now);
                 a.changed(x);
                 a.handler.postDelayed(a::syncNow, 300);
                 return now.id;
             }
-            if (me) rename(f, t.id, called);
+            if (me) rename(f, t.id, written);
             else change(f, t.id, x -> {
-                x.title = called;
+                x.title = written;
                 x.state = now.state;
                 x.text = now.text;
             });
@@ -648,7 +709,7 @@ final class FamiliesPage {
             }
             return;
         }
-        if (Hand.of(home) != null) {
+        if (Hand.of(home) != null && !Hand.family(home)) {
             if (Sync.home(a, uri.toString()) >= 0) a.toast(T.t("Diese Betreuung ist hier schon eingerichtet."));
             else a.hands.joined(uri, code);
             return;
@@ -690,6 +751,8 @@ final class FamiliesPage {
 
     private void connect(Uri uri, int home, String code, Map<String, Integer> kids) {
         int f = home >= 0 ? home : Homes.add(a, "");
+        // Wer zur Familie gehört, betreut nicht nur.
+        StartPage.carer(a, false);
         if (home < 0) {
             try {
                 Sync.connect(a, f, uri, code);

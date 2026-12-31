@@ -50,6 +50,16 @@ Von Anfang an nur Eltern. Unter „Familie“, „Rollen und Berechtigungen“ g
 
 Die Beträge stehen verschlüsselt in der gemeinsamen Datei der Familie. Die Rolle blendet sie in der App aus, ist aber keine eigene Verschlüsselung. Mit einer Bank verbindet sich die App nicht, und sie gibt keinen Rat zu Geldanlagen oder Krediten.
 
+## Wie kommen Großeltern und andere dazu?
+
+Das entscheidest du für jede Person.
+
+In der Familie: Tippe unter „Mehr“, „Familie“ auf „Person hinzufügen“, wähle die Rolle und lade sie auf ihr eigenes Handy ein. Sie sieht dann jederzeit, was die Rolle erlaubt. Das kann auch eine Rolle sein, die du selbst angelegt hast. Ihr braucht dafür eine gemeinsame Datei, zum Beispiel in Google Drive.
+
+Nur zur Betreuung: Unter „Orga“, „Betreuung“ übergibst du die Kinder für eine bestimmte Zeit, dafür genügen QR-Codes. Außerhalb einer Übergabe ist dort nichts zu sehen, und Rollen gelten nicht.
+
+Ist jemand bisher nur über die Betreuung verbunden, tippe dort auf „Fest in die Familie aufnehmen“ und schicke die Einladung.
+
 ## Sieht mein Kind die Geschenkliste?
 
 Nicht auf einem Handy mit der Rolle „Kind“, auch nicht über Suche, Sicherung oder Papierkorb. Auf deinem eigenen Handy hält die Elternsperre die Seite geschlossen. Eltern sowie Großeltern und Betreuung sehen und ändern sie, für andere Rollen gibst du sie frei.

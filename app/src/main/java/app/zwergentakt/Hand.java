@@ -39,6 +39,15 @@ final class Hand {
         return null;
     }
 
+    /** Nur in der gemeinsamen Datei einer Betreuung stehen ausschließlich diese Arten. */
+    private static final Set<String> ONLY = new HashSet<>(Arrays.asList(Thing.CARE, Thing.PERSON, Thing.RIGHTS, Thing.KEY, Thing.ROLE));
+
+    /** Ob das der Inhalt einer Familie ist. Auch sie führt ihre Betreuungen mit, für den anderen Elternteil, ist aber selbst keine. */
+    static boolean family(List<Thing> things) {
+        for (Thing t : things) if (Homes.KINDS.contains(t.kind) && !ONLY.contains(t.kind)) return true;
+        return false;
+    }
+
     static String line(Thing t, String key) {
         for (String s : t.log.split("\n")) if (s.startsWith(key + "=")) return s.substring(key.length() + 1);
         return "";
