@@ -1,6 +1,7 @@
 package app.zwergentakt;
 
 import java.nio.file.*;
+import java.nio.file.Files;
 import java.time.*;
 import java.util.*;
 import java.util.regex.*;
@@ -55,7 +56,7 @@ public class Play {
         Matcher m = Pattern.compile("\"([^\"]+)\"").matcher(edition.substring(edition.indexOf("TEXTS = {"), edition.indexOf("OTHER = new")));
         for (int i = 0; m.find(); i++) {
             String s = m.group(1);
-            if (i % 2 == 0) check(code.contains("\"" + s + "\"") && !T.t(s).equals(s), "nicht im Quelltext: " + s);
+            if (i % 2 == 0) check(code.contains("\"" + s + "\"") && !T.t(s.replace("\\n", "\n")).equals(s.replace("\\n", "\n")), "nicht im Quelltext: " + s);
             else {
                 check(("\n" + words).contains("\n" + s + "\t"), "nicht übersetzt: " + s);
                 check(!Pattern.compile("Krank|Medi[zk]|Fieber|Impf|Untersuch|Allerg|Arzt|Vitamin|Gesundheit").matcher(s).find(), "medizinisch: " + s);

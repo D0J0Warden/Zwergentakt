@@ -22,5 +22,6 @@ cp licenses/* $B/web/assets/licenses/
 python3 icons.py $SZ/app/src/main/res $B/web
 # Eigene Klassen stehen vorn: eine Klasse aus ZXing ist hier ersetzt.
 java -Xmx3g -cp "$TV/lib/*" Build.java $B/web ${SMALL:-false} $B/app $(ls $B/lib/*.jar) 2>&1 | grep -v "Picked up"
+python3 schneller.py $B/web/app.js
 
 [ "${SMALL:-false}" = true ] && ${ESBUILD:-/tmp/esb/node_modules/.bin/esbuild} $B/web/app.js --minify-whitespace --minify-identifiers --target=chrome100,firefox100,safari15 --allow-overwrite --outfile=$B/web/app.js --log-level=warning || true

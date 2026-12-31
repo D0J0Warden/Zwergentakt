@@ -32,6 +32,7 @@ public class MediaRecorder {
     private JSObject own;
     private String path;
     private int most, timer, bits = 64000;
+    private long begun;
     private OnInfoListener info;
 
     public void setAudioSource(int i) {}
@@ -68,7 +69,33 @@ public class MediaRecorder {
 
     public void start() {
         own = begin(bits);
-        timer = Js.later(() -> info.onInfo(this, MEDIA_RECORDER_INFO_MAX_DURATION_REACHED, 0), most);
+        count();
+    }
+
+    private void count() {
+        begun = System.currentTimeMillis();
+        timer = Js.later(() -> info.onInfo(this, MEDIA_RECORDER_INFO_MAX_DURATION_REACHED, 0), Math.max(1, most));
+    }
+
+    @JSBody(params = {"r", "on"}, script = "r.hold(on);")
+    private static native void hold(JSObject r, boolean on);
+
+    @JSBody(params = "r", script = "return r.peak();")
+    private static native int peak(JSObject r);
+
+    public int getMaxAmplitude() {
+        return own == null ? 0 : peak(own);
+    }
+
+    public void pause() {
+        Js.cancel(timer);
+        most -= (int) (System.currentTimeMillis() - begun);
+        hold(own, true);
+    }
+
+    public void resume() {
+        hold(own, false);
+        count();
     }
 
     public void stop() {

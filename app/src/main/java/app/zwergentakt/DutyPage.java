@@ -87,7 +87,7 @@ final class DutyPage {
             fields.add(f);
             box.addView(f);
         }
-        AlertDialog.Builder b = new AlertDialog.Builder(a).setTitle(T.t("Wer teilt sich die Nächte?")).setView(box).setNegativeButton(T.t("Abbrechen"), null).setPositiveButton(T.t("Speichern"), null);
+        AlertDialog.Builder b = new Popup(a).setTitle(T.t("Wer teilt sich die Nächte?")).setView(box).setNegativeButton(T.t("Abbrechen"), null).setPositiveButton(T.t("Speichern"), null);
         if (a.store.duty.on()) b.setNeutralButton(T.t("Plan löschen"), (d, w) -> save(new ArrayList<>()));
         AlertDialog dialog = b.show();
         dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {

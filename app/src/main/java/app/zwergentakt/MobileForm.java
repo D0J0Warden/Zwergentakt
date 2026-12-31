@@ -60,8 +60,8 @@ final class MobileForm {
         Intent drive = a.getPackageManager().getLaunchIntentForPackage(DRIVE);
         LinearLayout box = a.life.form();
         if (Sync.offline(a)) box.addView(Ui.text(a, T.t("Die gemeinsame Datei ist gerade nicht erreichbar. Hat das Handy Internet?"), 15, Ui.ACCENT), Ui.full(a, 0));
-        box.addView(Ui.text(a, T.t("Zwergentakt gleicht im WLAN und im Mobilfunk ab. Die Datei überträgt aber Google Drive, und das wartet oft auf WLAN. Stellt das bitte auf jedem Handy der Familie um:"), 15, Ui.TEXT), Ui.full(a, 8));
-        box.addView(Ui.text(a, T.t("Google Drive öffnen, oben links auf die drei Striche tippen, dann „Einstellungen“. Unter „Datenverbrauch“ den Punkt „Dateien nur über WLAN übertragen“ ausschalten."), 15, Ui.TEXT), Ui.full(a, 12));
+        box.addView(Ui.text(a, T.t("Zwergentakt gleicht im WLAN und im Mobilfunk ab. Die Datei überträgt aber die App eures Speicherorts, zum Beispiel Google Drive, und die wartet oft auf WLAN. Stellt das bitte auf jedem Handy der Familie um:"), 15, Ui.TEXT), Ui.full(a, 8));
+        box.addView(Ui.text(a, T.t("Bei Google Drive geht es so: App öffnen, oben links auf die drei Striche tippen, dann „Einstellungen“. Unter „Datenverbrauch“ den Punkt „Dateien nur über WLAN übertragen“ ausschalten."), 15, Ui.TEXT), Ui.full(a, 12));
         if (drive != null) box.addView(Ui.button(a, T.t("Google Drive öffnen"), true, v -> go(a, drive)), Ui.full(a, 10));
         if (saver) {
             box.addView(Ui.text(a, T.t("Auf diesem Handy ist der Datensparmodus an. Erlaube beiden Apps die uneingeschränkte Datennutzung:"), 15, Ui.TEXT), Ui.full(a, 18));
@@ -69,10 +69,10 @@ final class MobileForm {
             if (drive != null) box.addView(Ui.button(a, "Google Drive", false, v -> data(a, DRIVE)), Ui.full(a, 8));
         }
         box.addView(Ui.text(a, T.t("Im Mobilfunk spart Zwergentakt Daten: Eigene Einträge gehen gebündelt raus, höchstens einmal pro Minute. Nach Neuem von den anderen sieht die App alle 5 Minuten. Bei geschlossener App überträgt sie die Datei nur, wenn sich etwas geändert hat, sonst höchstens alle 30 Minuten. Wischst du auf einer Seite oben nach unten, gleicht sie sofort ab."), 14, Ui.DIM), Ui.full(a, 18));
-        box.addView(Ui.text(a, T.t("Die Uhrzeit des letzten Abgleichs zeigt, wann dieses Handy die Datei zuletzt gelesen und geschrieben hat. Ob Google Drive sie schon hochgeladen hat, erfährt Zwergentakt nicht."), 14, Ui.DIM), Ui.full(a, 10));
+        box.addView(Ui.text(a, T.t("Die Uhrzeit des letzten Abgleichs zeigt, wann dieses Handy die Datei zuletzt gelesen und geschrieben hat. Ob der Speicherort, zum Beispiel Google Drive, sie schon hochgeladen hat, erfährt Zwergentakt nicht."), 14, Ui.DIM), Ui.full(a, 10));
         android.widget.ScrollView scroll = new android.widget.ScrollView(a);
         scroll.addView(box);
-        new AlertDialog.Builder(a).setTitle(T.t("Abgleich im Mobilfunk")).setView(scroll).setPositiveButton(T.t("Fertig"), (d, w) -> a.render()).show();
+        new Popup(a).setTitle(T.t("Abgleich im Mobilfunk")).setView(scroll).setPositiveButton(T.t("Fertig"), (d, w) -> a.render()).show();
     }
 
     private static void data(MainActivity a, String app) {

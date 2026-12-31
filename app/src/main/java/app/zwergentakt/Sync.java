@@ -88,7 +88,7 @@ final class Sync {
 
     /** Die erste Familie, deren Code fehlt, sonst -1. */
     static int locked(Context c) {
-        for (int f : active(c)) if (!Homes.care(c, f) && locked(c, f)) return f;
+        for (int f : active(c)) if (!Homes.care(c, f) && !Homes.org(c, f) && locked(c, f)) return f;
         return -1;
     }
 
@@ -96,10 +96,11 @@ final class Sync {
         return !homes(c, id).isEmpty();
     }
 
-    /** Alle Familien und Betreuungen mit gemeinsamer Datei. Betreuungen kommen zuerst dran, weil ihr Stand auch in der Familie steht. */
+    /** Alle Familien, Betreuungen und die Organisation mit gemeinsamer Datei. Betreuungen kommen zuerst dran, weil ihr Stand auch in der Familie steht. */
     static List<Integer> active(Context c) {
         List<Integer> l = Homes.cares(c);
         for (int f : Homes.ids(c)) l.add(f);
+        if (Homes.org(c) >= 0) l.add(Homes.org(c));
         l.removeIf(f -> file(c, f).isEmpty());
         return l;
     }
@@ -119,7 +120,7 @@ final class Sync {
         } catch (RuntimeException e) {
             // Gerade nicht erreichbar.
         }
-        return "Zwergentakt " + Homes.name(c, home) + ".json";
+        return "Zwergentakt " + Homes.name(c, home) + (modern(c, home) ? Zwergenfile.END : ".json");
     }
 
     /** Die Familie zu einer Datei, sonst -1. */
@@ -141,12 +142,86 @@ final class Sync {
     /** Die Familie, deren Rolle bei diesem Kind gilt, -1 = nicht geteilt. */
     private static int strongest(Context c, int id) {
         int best = -1;
-        for (int f : homes(c, id)) if (best < 0 || Role.rank(prefs(c, f).getInt("role", Role.PARENT)) < Role.rank(prefs(c, best).getInt("role", Role.PARENT))) best = f;
+        List<Integer> all = homes(c, id);
+        for (int f : Homes.is(id) ? java.util.Collections.singletonList(id) : Homes.all(c, id)) if (!all.contains(f) && prefs(c, f).getBoolean("lent", false)) all.add(f);
+        for (int f : all) if (best < 0 || Role.rank(prefs(c, f).getInt("role", Role.PARENT)) < Role.rank(prefs(c, best).getInt("role", Role.PARENT))) best = f;
         return best;
+    }
+
+    // ---------------------------------------------------------------- Betreuung ohne gemeinsame Datei
+
+    /** Hier wird betreut, übergeben per QR-Code. Die Rechte legen die Eltern fest, siehe Baton. */
+    static void lent(Context c, int home, java.util.Set<String> areas) {
+        prefs(c, home).edit().putBoolean("lent", true).putInt("role", Role.OWN).putString("rights", Hand.rights(areas).text()).putString("roleName", T.t("Betreuung")).apply();
+    }
+
+    static boolean lent(Context c, int home) {
+        return Homes.is(home) && prefs(c, home).getBoolean("lent", false);
+    }
+
+    // ---------------------------------------------------------------- Team ohne gemeinsame Datei
+
+    /** Die Organisation gleicht sich nur über QR-Codes ab, siehe PlacePage. */
+    static boolean paired(Context c, int home) {
+        return Homes.is(home) && prefs(c, home).getBoolean("paired", false);
+    }
+
+    /** Nach jedem Abgleich per QR-Code: Rolle übernehmen und den Zeitpunkt merken. */
+    static void paired(Context c, Store s) {
+        Thing me = Person.mine(s.things, self(c));
+        prefs(c, s.id).edit().putBoolean("paired", true).putInt("role", me == null ? Role.VIEWER : me.state).putLong("last", System.currentTimeMillis()).apply();
+        Store.revision++;
+    }
+
+    /** Alles, was hier bis jetzt geändert wurde, ist gezeigt oder beim anderen Gerät schon da. */
+    static void told(Context c, int home) {
+        prefs(c, home).edit().putLong("told", System.currentTimeMillis()).apply();
+    }
+
+    static long told(Context c, Store s) {
+        return prefs(c, s.id).getLong("told", 0);
+    }
+
+    private static String known(int home) {
+        return "known" + home;
+    }
+
+    /** Was die Geräte im Team schon haben. */
+    static Known known(Context c, int home) {
+        return Known.read(c.getSharedPreferences(known(home), Context.MODE_PRIVATE).getString("known", ""));
+    }
+
+    static void known(Context c, int home, Known k) {
+        c.getSharedPreferences(known(home), Context.MODE_PRIVATE).edit().putString("known", k.text()).apply();
+    }
+
+    static long last(Context c, int home) {
+        return prefs(c, home).getLong("last", 0);
+    }
+
+    /** Schlüsselpaar dieses Geräts für das Team. Der geheime Teil verlässt es nie. */
+    static byte[][] device(Context c) throws java.security.GeneralSecurityException {
+        return device(c, "team");
+    }
+
+    /** Eigenes Paar für die Betreuung fremder Kinder, siehe Baton. */
+    static byte[][] sitter(Context c) throws java.security.GeneralSecurityException {
+        return device(c, "sitter");
+    }
+
+    private static byte[][] device(Context c, String use) throws java.security.GeneralSecurityException {
+        SharedPreferences p = c.getSharedPreferences("phone", Context.MODE_PRIVATE);
+        java.util.Base64.Decoder d = java.util.Base64.getDecoder();
+        if (p.contains(use + "Priv")) return new byte[][] {d.decode(p.getString(use + "Priv", "")), d.decode(p.getString(use + "Pub", ""))};
+        byte[][] k = Curve.pair();
+        java.util.Base64.Encoder e = java.util.Base64.getEncoder();
+        p.edit().putString(use + "Priv", e.encodeToString(k[0])).putString(use + "Pub", e.encodeToString(k[1])).apply();
+        return k;
     }
 
     /** Rolle dieses Handys in einer Familie oder bei einem Kind. */
     static int role(Context c, int id) {
+        if (paired(c, id)) return prefs(c, id).getInt("role", Role.VIEWER);
         int f = strongest(c, id);
         return f < 0 ? Role.PARENT : prefs(c, f).getInt("role", Role.PARENT);
     }
@@ -187,6 +262,11 @@ final class Sync {
     /** Bis zum ersten Abgleich steht fest, dass hier jemand betreut und nicht zu den Eltern gehört. */
     static void carer(Context c, int home) {
         prefs(c, home).edit().putInt("role", Role.VIEWER).apply();
+    }
+
+    /** Wie die Person in einer Organisation heißen möchte. Der Name kommt mit dem ersten Abgleich an ihren Platz. */
+    static void called(Context c, int home, String name) {
+        prefs(c, home).edit().putString("called", name).apply();
     }
 
     /** Eltern beenden eine Betreuung: Der letzte Abgleich leert die Datei und nimmt der Person das Schloss, dann verschwindet die Betreuung hier. */
@@ -307,7 +387,7 @@ final class Sync {
             others = true;
             open |= !Echo.settled(new Store(c, f).things, self(c), phones(c, f).all);
         }
-        String news = fetched ? T.t("Neues von den anderen ist da.") : T.t("Nichts Neues von den anderen.");
+        String news = fetched ? T.t("Neues von den anderen ist da.") : moved(c, 60 * SleepMath.MIN) ? T.t("Frisch umgestellt, das Hochladen kann einige Minuten dauern.") : T.t("Nichts Neues von den anderen.");
         return !others ? T.t("Abgeglichen") : news + " " + (open ? T.t("Datei abgeglichen. Die anderen Handys müssen den Empfang noch bestätigen.") : T.t("Abgeglichen und von allen anderen bestätigt"));
     }
 
@@ -315,7 +395,7 @@ final class Sync {
     static java.util.Map<String, String> setups(Context c) {
         java.util.Map<String, String> out = new java.util.TreeMap<>();
         for (int f : active(c)) {
-            if (Homes.care(c, f)) continue;
+            if (Homes.care(c, f) || Homes.org(c, f)) continue;
             for (java.util.Map.Entry<String, String> e : Setup.others(new Store(c, f).things, phones(c, f).names(self(c))).entrySet()) out.putIfAbsent(e.getKey(), e.getValue());
         }
         return out;
@@ -571,12 +651,30 @@ final class Sync {
 
     /** Trennt eine Familie von ihrer Datei. Kinder und Einträge bleiben. */
     static void leave(Context c, int home) {
+        if (paired(c, home)) {
+            prefs(c, home).edit().clear().apply();
+            c.getSharedPreferences(known(home), Context.MODE_PRIVATE).edit().clear().apply();
+            c.getSharedPreferences("phone", Context.MODE_PRIVATE).edit().remove("teamPriv").remove("teamPub").apply();
+        }
         String file = file(c, home);
         if (file.isEmpty()) return;
+        java.util.Map<Integer, java.util.Set<String>> hidden = new java.util.HashMap<>();
+        hidden.put(home, new Store(c, home).hidden());
+        for (int k : Homes.kids(c, home)) hidden.put(k, new Store(c, k).hidden());
         prefs(c, home).edit().clear().apply();
+        old(c, home).delete();
         welcome(c, file);
         SyncJob.plan(c);
         Store s = new Store(c, home);
+        // Danach gilt keine Rolle mehr. Was sie verborgen hat, bleibt deshalb nicht zurück.
+        for (java.util.Map.Entry<Integer, java.util.Set<String>> e : hidden.entrySet()) {
+            java.util.Set<String> kinds = e.getValue();
+            if (kinds.isEmpty() || e.getKey() != home && active(c, e.getKey())) continue;
+            Trash.drop(c, e.getKey(), o -> kinds.contains(o.optString("kind")));
+            Store x = e.getKey() == home ? s : new Store(c, e.getKey());
+            x.forget(t -> kinds.contains(t.kind));
+            if (x != s) x.write();
+        }
         // Die Codes und Handys der anderen gelten nur mit der Datei.
         s.things.removeIf(t -> t.kind.equals(Thing.KEY) || t.kind.equals(Thing.ROLE) || t.own());
         for (Thing t : s.things) if (t.kind.equals(Thing.PERSON)) Person.alone(t);
@@ -601,7 +699,7 @@ final class Sync {
 
     /** Nach eigenen Änderungen gleich, sonst einmal in der Minute. Im Mobilfunk gebündelt und seltener, um Daten zu sparen. */
     static boolean due(Context c) {
-        if (!any(c)) return false;
+        if (!any(c) || Switches.off(c, Switches.SYNC)) return false;
         long since = SystemClock.elapsedRealtime() - lastRun;
         if (eager()) return since > EVERY / 4;
         // Wieder Internet: gleich weiter.
@@ -695,6 +793,7 @@ final class Sync {
     /** false, wenn nichts zu tun ist; sonst läuft danach end. */
     static boolean run(Context context, Host host, Runnable end) {
         Context c = context.getApplicationContext();
+        if (Switches.off(c, Switches.SYNC)) return false;
         if (host == null) secure(c);
         if (running || !any(c)) {
             again |= running && host == null;
@@ -947,6 +1046,12 @@ final class Sync {
                     }
                     changed = !ids.isEmpty();
                 }
+                // Wer nicht mehr zum Team gehört, behält keine Angaben über Kinder. Bei nur einem Admin wäre das vielleicht der letzte Stand, dann bleibt er.
+                if (Homes.org(c, home) && prefs(c, home).getBoolean("seated", false) && (prefs(c, home).getInt("role", Role.PARENT) != Role.PARENT || Place.ready(family.things))) {
+                    family.forget(t -> Place.staff(t.kind) || t.kind.equals(Thing.ORG));
+                    family.write();
+                    changed = true;
+                }
                 note(x -> x.putBoolean("locked", true));
                 done(prefs(c, home).getBoolean("seated", false) ? T.t("Dieses Handy hat keinen Zugang mehr zu dieser Familie. Mit einer neuen Einladung geht es weiter.")
                         : T.t("Die gemeinsame Datei ist verschlüsselt. Bitte gib den Einladungscode ein."), changed);
@@ -967,7 +1072,19 @@ final class Sync {
             android.content.pm.PackageInfo app = app(c);
             phones.me(self(c), family.me, app.versionCode, app.versionName, now / SleepMath.DAY * SleepMath.DAY, AutoBackup.saved(c));
             String share = circle.write(), out = phones.attach(share);
-            boolean same = phones.same(self(c), share, plain) && sealed, news = changed;
+            note(x -> x.putString("versions", remember(Sync.codes(c, home), phones)));
+            // Einmal umgestellt, bleibt es dabei. Sonst schrieben zwei Handys abwechselnd alt und neu.
+            boolean already = Zwergenfile.is(text) || prefs(c, home).getBoolean("modern", false), neu = already || !Switches.off(c, Switches.FILE) && now - prefs(c, home).getLong(FAILED, 0) > SleepMath.DAY
+                    && (prefs(c, home).getBoolean("force", false) || Move.behind(family.things, Sync.codes(c, home), phones.all, self(c), now).isEmpty());
+            if (Zwergenfile.is(text)) {
+                // Hat ein anderes Handy umgestellt, steht der Hinweis auch hier. Wer gerade erst dazukommt, braucht ihn nicht.
+                boolean fresh = !prefs(c, home).getBoolean("modern", false) && prefs(c, home).getLong("last", 0) != 0;
+                note(x -> {
+                    x.putBoolean("modern", true);
+                    if (fresh) x.putLong(MOVED, now);
+                });
+            }
+            boolean same = !neu && phones.same(self(c), share, plain) && sealed, news = changed;
             if (!step.isEmpty()) Notes.show(c, Notes.CARE, home, java.util.Collections.singletonList(step));
             if (!care) Notes.show(c, home, Team.fresh(family.things, known, family.me, family.rights, now));
             if (!same) phones.wrote = now;
@@ -985,11 +1102,14 @@ final class Sync {
             List<Vault.Lock> locks = Person.locks(family.things);
             new Thread(() -> {
                 boolean[] written = {false};
-                String problem = "", safe = Vault.seal(Store.APP + Store.FAMILY, out, locks, 2);
-                try (OutputStream o = c.getContentResolver().openOutputStream(file, "wt")) {
-                    o.write(safe.getBytes("UTF-8"));
-                    o.close();
+                String problem = "", code = code(c, home);
+                try {
+                    // Hier zählt nur der Inhalt, die Reihenfolge ist im neuen Format eine andere.
+                    boolean done = Zwergenfile.is(text) && Zwergenfile.same(out, plain);
+                    if (!done && !(neu && modern(c, home, file, text, out, locks, code))) write(c, file, Vault.seal(Store.APP + Store.FAMILY, out, locks, 2));
                     written[0] = true;
+                } catch (JSONException e) {
+                    throw new IllegalStateException(e);
                 } catch (IOException | RuntimeException e) {
                     // Wer nur ansehen darf, muss nicht schreiben können.
                     if (Role.rank(prefs(c, home).getInt("role", Role.PARENT)) < Role.rank(Role.OWN)) problem = T.t("In die gemeinsame Datei lässt sich nicht schreiben. Braucht dein Konto das Recht zum Bearbeiten?");
@@ -1047,12 +1167,17 @@ final class Sync {
                 else if ((shared || empty) && !prefs(c, home).getBoolean("seated", false)) mine = former(family, phone);
                 if (mine == null) return null;
                 Person.join(mine, phone);
-            } else if (Person.code(mine).isEmpty()) Person.join(mine, phone);
-            if (mine.title.isEmpty()) mine.title = family.me;
+            } else if (Person.code(mine).isEmpty() || Person.renews(mine)) Person.join(mine, phone);
+            String called = prefs(c, home).getString("called", "");
+            if (!called.isEmpty()) {
+                mine.title = called;
+                note(e -> e.remove("called"));
+            }
+            if (mine.title.isEmpty() && !Homes.org(c, home)) mine.title = family.me;
             else family.me = mine.title;
             // Den Namen hat vielleicht schon die einladende Person eingetragen.
             SharedPreferences device = c.getSharedPreferences(Children.file("zwergentakt", 0), Context.MODE_PRIVATE);
-            if (device.getString("me", "").isEmpty() && !mine.title.isEmpty()) {
+            if (!Homes.org(c, home) && device.getString("me", "").isEmpty() && !mine.title.isEmpty()) {
                 device.edit().putString("me", mine.title).apply();
                 Store.revision++;
             }
@@ -1120,7 +1245,127 @@ final class Sync {
             ByteArrayOutputStream out = new ByteArrayOutputStream();
             byte[] b = new byte[16384];
             for (int n; (n = in.read(b)) > 0; ) out.write(b, 0, n);
-            return out.toString("UTF-8");
+            return Zwergenfile.text(out.toByteArray());
         }
+    }
+
+    // ---------------------------------------------------------------- Umstellung auf .zwergenfile
+
+    private static final String FAILED = "formatFailed", MOVED = "movedNote";
+    /** Der Speicherort lädt die umgestellte Datei erst hoch, bei Google Drive waren es in einer Familie 5 bis 10 Minuten. */
+    static final String SLOW = "Direkt nach der Umstellung kann es am Speicherort, zum Beispiel in Google Drive, einige Minuten dauern, bis die Datei hochgeladen ist. So lange kommt von den anderen nichts Neues an. Deine Einträge bleiben auf diesem Gerät und gehen danach von selbst mit. Installiere in dieser Zeit weder Zwergentakt noch die App des Speicherorts neu.";
+    static final String NAME = "Am Speicherort behält die Datei ihren alten Namen, auch wenn er auf .json endet. Das ist richtig so, nur der Inhalt ist neu.";
+
+    /** Ob die Datei einer Familie vor weniger als dieser Zeit umgestellt wurde und der Hinweis noch nicht gelesen ist. */
+    static boolean moved(Context c, long within) {
+        long now = System.currentTimeMillis();
+        for (int f : active(c)) if (now - prefs(c, f).getLong(MOVED, 0) < within) return true;
+        return false;
+    }
+
+    /** Hinweis auf „Heute“ nach der Umstellung, bis er gelesen ist, höchstens drei Tage. */
+    static void movedCard(MainActivity a) {
+        a.moved = moved(a, 3 * SleepMath.DAY);
+        if (!a.moved) return;
+        a.card(T.t("Die gemeinsame Datei ist umgestellt"), T.t("Das Hochladen kann einige Minuten dauern. Tippe, um mehr zu lesen."), () -> new Popup(a)
+                .setTitle(T.t("Die gemeinsame Datei ist umgestellt"))
+                .setMessage(T.t(SLOW) + "\n\n" + T.t(NAME))
+                .setPositiveButton(T.t("Verstanden"), (d, w) -> {
+                    for (int f : active(a)) prefs(a, f).edit().remove(MOVED).apply();
+                    a.render();
+                })
+                .show());
+    }
+
+    /** Wer in der Familie noch aktualisieren muss, bevor die gemeinsame Datei umgestellt wird, leer = niemand. */
+    static List<String> behind(Context c, int home) {
+        return Move.behind(new Store(c, home).things, codes(c, home), phones(c, home).all, self(c), System.currentTimeMillis());
+    }
+
+    /** Zuletzt bekannte Version je Handy. Die Liste in der Datei vergisst Handys nach drei Tagen, für die Umstellung zählen sie weiter. */
+    private static java.util.Map<String, Integer> codes(Context c, int home) {
+        java.util.Map<String, Integer> m = new java.util.TreeMap<>();
+        for (String s : prefs(c, home).getString("versions", "").split(",")) if (s.contains(":")) m.put(s.substring(0, s.indexOf(':')), Integer.parseInt(s.substring(s.indexOf(':') + 1)));
+        return m;
+    }
+
+    private static String remember(java.util.Map<String, Integer> known, Phones phones) {
+        for (java.util.Map.Entry<String, Phones.Phone> e : phones.all.entrySet()) if (e.getValue().code != 0) known.put(e.getKey(), e.getValue().code);
+        List<String> l = new ArrayList<>();
+        for (java.util.Map.Entry<String, Integer> e : known.entrySet()) l.add(e.getKey() + ":" + e.getValue());
+        return String.join(",", l);
+    }
+
+    /** Ob die gemeinsame Datei schon das neue Format hat. */
+    static boolean modern(Context c, int home) {
+        return prefs(c, home).getBoolean("modern", false);
+    }
+
+    /** Stellt um, obwohl ein Handy noch nicht so weit ist, etwa weil es niemand mehr benutzt. */
+    static void force(Context c, int home) {
+        prefs(c, home).edit().putBoolean("force", true).remove(FAILED).apply();
+        lastRevision = -1;
+    }
+
+    /** Ein Satz zum Stand der Datei für die Familienseite. */
+    static String format(Context c, int home) {
+        SharedPreferences p = prefs(c, home);
+        if (modern(c, home)) {
+            long before = p.getLong("sizeBefore", 0), after = p.getLong("sizeAfter", 0);
+            return before == 0 || after == 0 ? T.t("Neues Format, spart Daten.") : T.t("Umgestellt am {0}. Vorher {1} KB, jetzt {2} KB.", LifePage.date(p.getLong("movedAt", 0)), (before + 1023) / 1024, (after + 1023) / 1024)
+                    + (System.currentTimeMillis() - p.getLong(MOVED, 0) < 60 * SleepMath.MIN ? " " + T.t("Das Hochladen am Speicherort kann noch einige Minuten dauern.") : "");
+        }
+        if (p.getLong(FAILED, 0) != 0) return T.t("Die Umstellung hat nicht geklappt, alles bleibt wie bisher. Morgen versucht es die App noch einmal.");
+        List<String> l = behind(c, home);
+        return l.isEmpty() ? T.t("Wird beim nächsten Abgleich von selbst umgestellt.") : T.t("Die Umstellung wartet noch auf: {0}", String.join(", ", l));
+    }
+
+    /** Die Datei, wie sie vor der Umstellung war. Bleibt auf diesem Handy, bis die Familie getrennt wird. */
+    private static java.io.File old(Context c, int home) {
+        return new java.io.File(new java.io.File(c.getFilesDir(), "umstellung"), home + ".json");
+    }
+
+    private static void write(Context c, Uri file, String text) throws IOException {
+        try (OutputStream o = c.getContentResolver().openOutputStream(file, "wt")) {
+            if (o == null) throw new IOException("leer");
+            o.write(Zwergenfile.bytes(text));
+        }
+    }
+
+    /**
+     * Schreibt den Stand in eine Datei mit dem neuen Format. Kommt sie noch aus der alten Zeit, gilt: erst eine Kopie, dann schreiben, dann vergleichen.
+     * Stimmt etwas nicht, steht danach wieder die alte Datei da. false = bitte wie bisher schreiben.
+     */
+    private static boolean modern(Context c, int home, Uri file, String before, String json, List<Vault.Lock> locks, String code) throws IOException {
+        boolean first = !Zwergenfile.is(before);
+        String safe;
+        try {
+            safe = Zwergenfile.seal(Store.APP + Store.FAMILY, json, locks);
+            if (first && !Zwergenfile.same(Vault.open(safe, java.util.Collections.singleton(code), null), json)) throw new JSONException("Vergleich");
+        } catch (Exception e) {
+            if (!first) throw new IOException(e);
+            prefs(c, home).edit().putLong(FAILED, System.currentTimeMillis()).apply();
+            return false;
+        }
+        if (first && !before.trim().isEmpty()) {
+            java.io.File copy = old(c, home);
+            copy.getParentFile().mkdirs();
+            try (OutputStream o = new java.io.FileOutputStream(copy)) {
+                o.write(Zwergenfile.bytes(before));
+            }
+        }
+        try {
+            write(c, file, safe);
+            if (first && !read(c, file).equals(safe)) throw new IOException("Vergleich");
+        } catch (IOException | RuntimeException e) {
+            if (!first || before.trim().isEmpty()) throw e;
+            prefs(c, home).edit().putLong(FAILED, System.currentTimeMillis()).apply();
+            write(c, file, before);
+            return false;
+        }
+        SharedPreferences.Editor e = prefs(c, home).edit().putBoolean("modern", true).remove(FAILED).remove("force").putLong("sizeAfter", safe.length());
+        if (first && !before.trim().isEmpty()) e.putLong("sizeBefore", Zwergenfile.bytes(before).length).putLong("movedAt", java.time.LocalDate.now().toEpochDay()).putLong(MOVED, System.currentTimeMillis());
+        e.apply();
+        return true;
     }
 }

@@ -1,6 +1,6 @@
 {
   "id": "./", "name": "Zwergentakt", "short_name": "Zwergentakt", "lang": "de",
-  "description": "Die App von Klein bis Groß: Schlaf, Alltag und Familie im Blick.",
+  "description": "Zwergentakt - die Familienapp. Die App von Klein bis Groß: Schlaf, Alltag und Familie im Blick.",
   "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#0D1932", "theme_color": "#0D1932",
   "categories": ["lifestyle", "productivity"],
   "icons": [

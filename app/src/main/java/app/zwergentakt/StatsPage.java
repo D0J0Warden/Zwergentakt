@@ -60,18 +60,25 @@ final class StatsPage {
         if (!a.store.sleeps.isEmpty()) {
             long total = SleepMath.lastDay(a.store.sleeps, now);
             page.addView(Ui.text(a, T.t("Gesamtschlaf der letzten 24 Stunden"), 15, Ui.DIM), Ui.full(a, 20));
-            page.addView(Ui.head(a, Ui.span(total), 40));
+            page.addView(Ui.head(a, Ui.slept(total), 40));
             String compare = total < need[0] * 60 * SleepMath.MIN ? T.t("Weniger als die empfohlenen ") : total > need[1] * 60 * SleepMath.MIN
                     ? T.t("Mehr als die empfohlenen ") : T.t("Im empfohlenen Bereich von ");
-            page.addView(Ui.text(a, SleepMath.fullDay(a.store.sleeps, now) ? T.t("{0} bis {1} Stunden", compare + need[0], need[1])
+            page.addView(Ui.text(a, total < SleepMath.MIN ? T.t("In den letzten 24 Stunden ist kein Schlaf eingetragen. Empfohlen sind {0} bis {1} Stunden.", need[0], need[1]) : SleepMath.fullDay(a.store.sleeps, now) ? T.t("{0} bis {1} Stunden", compare + need[0], need[1])
                     : T.t("Die Einträge reichen noch keine 24 Stunden zurück. Empfohlen sind {0} bis {1} Stunden.", need[0], need[1]), 14, Ui.DIM));
-            page.addView(Ui.button(a, T.t("So wurde gezählt"), false, v -> counted(a)), Ui.full(a, 12));
+            if (total >= SleepMath.MIN) page.addView(Ui.button(a, T.t("So wurde gezählt"), false, v -> counted(a)), Ui.full(a, 12));
         }
         if (avg == null) {
             page.addView(Ui.text(a, T.t("Für Durchschnitte braucht es mindestens einen Tag mit eingetragener Nacht. Du kannst vergangene Tage schnell nachtragen."), 15, Ui.DIM), Ui.full(a, 16));
             page.addView(Ui.button(a, T.t("Tage nachtragen"), true, v -> a.open(MainActivity.CATCH_UP)), Ui.full(a, 12));
         }
 
+        boolean none = true;
+        for (Stats.Day d : days) none &= d.night + d.naps == 0;
+        if (none) {
+            page.addView(Ui.title(a, T.t("Schlaf der letzten {0} Tage", range)));
+            page.addView(Ui.text(a, T.t("Keine Daten"), 15, Ui.DIM));
+            return;
+        }
         LinearLayout legend = Ui.row(a);
         legend(legend, StatsView.NIGHT, T.t("Nacht"));
         legend(legend, StatsView.NAP, T.t("Schläfchen"));
@@ -89,10 +96,10 @@ final class StatsPage {
             value(page, T.t("Gesamtschlaf in 24 Stunden"), Ui.span(avg.total));
             String trend = trend(avg, before);
             if (!trend.isEmpty()) page.addView(Ui.text(a, trend, 14, Ui.DIM), Ui.full(a, 6));
-            value(page, T.t("Nachtschlaf"), Ui.span(avg.night));
-            value(page, T.t("Längster Schlaf am Stück"), Ui.span(avg.longest));
+            value(page, T.t("Nachtschlaf"), Ui.slept(avg.night));
+            value(page, T.t("Längster Schlaf am Stück"), Ui.slept(avg.longest));
             value(page, T.t("Nachts wach"), T.t("{0} Mal", number(avg.wakings)));
-            value(page, T.t("Schläfchen"), T.t("{0} am Tag, zusammen {1}", number(avg.napCount), Ui.span(avg.naps)));
+            value(page, T.t("Schläfchen"), avg.naps < SleepMath.MIN ? T.t("Keine Daten") : T.t("{0} am Tag, zusammen {1}", number(avg.napCount), Ui.span(avg.naps)));
             if (a.store.phases) {
                 long ten = 10 * SleepMath.MIN;
                 value(page, T.t("Tiefschlaf, geschätzt"), T.t("etwa {0}", Ui.span(Math.round(avg.deep / (double) ten) * ten)));
@@ -197,13 +204,17 @@ final class StatsPage {
                 : nights < 2 * Insights.EACH ? T.t("Ab {0} eingetragenen Nächten vergleicht die App Wachzeit, Bettzeit, Tagschlaf und Musik. Bisher sind es {1}.", 2 * Insights.EACH, nights)
                 : T.t("In {0} Nächten zeigt sich bisher kein klarer Unterschied bei Wachzeit, Bettzeit, Tagschlaf oder Musik.", nights), 14, Ui.DIM), Ui.full(a, 8));
 
+        boolean none = true;
+        for (Stats.Day d : days) none &= d.night + d.naps == 0;
+        if (none) return;
         page.addView(Ui.title(a, T.t("Schlafzeiten der letzten 7 Tage")));
         page.addView(new WeekView(a, a.store.sleeps, s));
 
         page.addView(Ui.title(a, T.t("Tag für Tag")));
         for (int i = days.size() - 1; i >= 0; i--) {
             Stats.Day d = days.get(i);
-            if (d.night + d.naps > 0) value(page, d.date.format(SHORT) + (sick(d.date) ? T.t(", krank") : ""), Ui.span(d.night) + " + " + Ui.span(d.naps));
+            if (d.night + d.naps == 0) value(page, d.date.format(SHORT) + (sick(d.date) ? T.t(", krank") : ""), T.t("Keine Daten"));
+            else value(page, d.date.format(SHORT) + (sick(d.date) ? T.t(", krank") : ""), Ui.slept(d.night) + " + " + Ui.slept(d.naps));
         }
         page.addView(Ui.text(a, T.t("Nacht + Schläfchen"), 14, Ui.DIM), Ui.full(a, 8));
     }
@@ -212,7 +223,7 @@ final class StatsPage {
     static void counted(MainActivity a) {
         long now = System.currentTimeMillis(), from = now - SleepMath.DAY, sum = 0, all = 0;
         StringBuilder b = new StringBuilder(T.t("Gezählt wird genau von {0} bis {1}. Schlaf davor zählt nicht mit.", a.stamp(from), a.stamp(now)));
-        List<SleepMath.Part> parts = SleepMath.parts(a.store.sleeps, from, now, now);
+        List<SleepMath.Part> parts = SleepMath.parts(SleepMath.counted(a.store.sleeps), from, now, now);
         for (SleepMath.Part p : parts) {
             long whole = p.counted + p.before + p.twice;
             sum += p.counted;
@@ -249,7 +260,8 @@ final class StatsPage {
 
     private static String describe(Stats.Day d) {
         if (d.night + d.naps == 0) return T.t("{0}: nichts eingetragen", d.date.format(MainActivity.DAY));
-        return T.t("{0}: {1}\nNacht auf {2}: {3}\n{4} Schläfchen: {5}", d.date.format(MainActivity.DAY), Ui.span(d.night + d.naps), d.date.plusDays(1).format(T.date("EEEE, d.M.")), Ui.span(d.night), d.napCount, Ui.span(d.naps));
+        if (d.naps == 0) return T.t("{0}: {1}\nNacht auf {2}: {3}\nSchläfchen: Keine Daten", d.date.format(MainActivity.DAY), Ui.span(d.night), d.date.plusDays(1).format(T.date("EEEE, d.M.")), Ui.span(d.night));
+        return T.t("{0}: {1}\nNacht auf {2}: {3}\n{4} Schläfchen: {5}", d.date.format(MainActivity.DAY), Ui.span(d.night + d.naps), d.date.plusDays(1).format(T.date("EEEE, d.M.")), Ui.slept(d.night), d.napCount, Ui.span(d.naps));
     }
 
     private void legend(LinearLayout row, int color, String name) {

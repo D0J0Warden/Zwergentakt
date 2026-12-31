@@ -10,6 +10,12 @@ final class Tape {
         throw new IOException();
     }
 
+    int peak() {
+        return 0;
+    }
+
+    void pause(boolean on) {}
+
     boolean end() {
         return false;
     }

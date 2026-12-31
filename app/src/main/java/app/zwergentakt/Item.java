@@ -8,4 +8,6 @@ class Item {
     long mod;
     /** Wer den Eintrag angelegt hat, leer ohne gemeinsames Profil. */
     String by = "";
+    /** Nur auf diesem Handy, also in keiner gemeinsamen Datei und bei keiner Übergabe. Gibt es bei Terminen. */
+    boolean secret;
 }

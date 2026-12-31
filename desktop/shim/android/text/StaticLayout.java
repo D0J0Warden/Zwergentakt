@@ -20,7 +20,7 @@ public class StaticLayout extends Layout {
         p = b.p;
         width = b.width;
         align = b.align;
-        rtl = b.rtl;
+        rtl = b.rtl || arabic(b.text);
         high = p.descent() - p.ascent();
         for (String part : b.text.split("\n", -1)) wrap(part);
         if (lines.size() > b.max) {
@@ -30,6 +30,12 @@ public class StaticLayout extends Layout {
             while (!last.isEmpty() && p.measureText(last + "…") > width) last = last.substring(0, last.length() - 1);
             lines.set(b.max - 1, last.trim() + "…");
         }
+    }
+
+    /** Wie Android: Der erste Buchstabe bestimmt die Richtung. */
+    private static boolean arabic(String s) {
+        for (int i = 0; i < s.length(); i++) if (Character.isLetter(s.charAt(i))) return s.charAt(i) >= 0x590 && s.charAt(i) < 0x900;
+        return false;
     }
 
     private void wrap(String s) {

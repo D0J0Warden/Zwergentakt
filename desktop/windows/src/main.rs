@@ -121,6 +121,13 @@ fn notify(app: AppHandle, title: String, body: String) -> Result<(), String> {
     app.notification().builder().title(title).body(body).show().map_err(text)
 }
 
+/// Vollbild an oder aus, zurück kommt der neue Stand.
+#[tauri::command]
+fn full(window: tauri::WebviewWindow, on: bool) -> Result<bool, String> {
+    window.set_fullscreen(on).map_err(text)?;
+    Ok(on)
+}
+
 fn main() {
     tauri::Builder::default()
         // Zwei Fenster würden sich gegenseitig alte Stände überschreiben.
@@ -137,7 +144,7 @@ fn main() {
             app.manage(Chosen::load(app.path().app_data_dir()?.join("dateien.json")));
             Ok(())
         })
-        .invoke_handler(tauri::generate_handler![pick, pick_new, pick_folder, read, write, erase, open, notify, update::load_update, update::install_update])
+        .invoke_handler(tauri::generate_handler![pick, pick_new, pick_folder, read, write, erase, open, notify, full, update::load_update, update::install_update])
         .run(tauri::generate_context!())
         .expect("Zwergentakt konnte nicht starten");
 }

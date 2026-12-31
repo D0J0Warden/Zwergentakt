@@ -32,7 +32,7 @@ final class FeedbackForm {
         box.addView(Ui.text(a, T.t("Nicht enthalten sind Namen, Geburtstag, Notizen, Krankheiten, Medikamente und Fotos."), 14, Ui.DIM), Ui.full(a, 10));
         ScrollView s = new ScrollView(a);
         s.addView(box);
-        new AlertDialog.Builder(a).setTitle(T.t("Rückmeldung zum Testen")).setView(s).setNegativeButton(T.t("Abbrechen"), null)
+        new Popup(a).setTitle(T.t("Rückmeldung zum Testen")).setView(s).setNegativeButton(T.t("Abbrechen"), null)
                 .setPositiveButton(T.t("Mail öffnen"), (d, w) -> {
                     String t = words.getText().toString().trim();
                     Intent i = new Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:")).putExtra(Intent.EXTRA_EMAIL, new String[] {TO})

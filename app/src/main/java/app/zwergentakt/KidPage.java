@@ -25,12 +25,16 @@ final class KidPage {
             case MainActivity.CHORES:
             case MainActivity.HABITS:
             case MainActivity.HOBBIES:
+            case MainActivity.TRIP:
+            case MainActivity.DATES:
             case MainActivity.WISHES:
             case MainActivity.EMERGENCY:
                 return true;
             case MainActivity.DIARY:
             case MainActivity.CHECKUPS:
             case MainActivity.SHOP:
+            case MainActivity.BUDGET:
+            case MainActivity.GIFTS:
                 return role != Role.CHILD;
             default:
                 return false;
@@ -59,14 +63,23 @@ final class KidPage {
         tile(a, page, "Speiseplan", "Speiseplan", a.school.mealToday(), MainActivity.MEALS);
         tile(a, page, "Schulferien", "Schulferien", a.school.next(), MainActivity.HOLIDAYS);
         tile(a, page, "Familienpinnwand", "Familienpinnwand", a.team.news(), MainActivity.BOARD);
+        tile(a, page, DatesPage.NAME, kid ? "Termine" : DatesPage.NAME, a.dates.soon(), MainActivity.DATES);
         tile(a, page, "Abstimmungen", "Abstimmungen", a.team.openVotes(), MainActivity.POLLS);
         if (!kid) tile(a, page, "Einkaufslisten", "Einkaufslisten", null, MainActivity.SHOP);
         if (!kid) tile(a, page, "Ablauf", "Tagebuch", null, MainActivity.DIARY);
         if (!kid) tile(a, page, "Termine und U-Untersuchungen", "Termine", null, MainActivity.CHECKUPS);
+        if (!kid) tile(a, page, BudgetPage.NAME, BudgetPage.NAME, null, MainActivity.BUDGET);
+        if (trip(a)) tile(a, page, "Reise-Packlisten", "Reise-Packlisten", null, MainActivity.TRIP);
         tile(a, page, "Hobbys", "Hobbys", a.hobbies.soon(), MainActivity.HOBBIES);
         tile(a, page, "Wunschliste", "Wunschliste", null, MainActivity.WISHES);
+        if (!kid) tile(a, page, GiftPage.NAME, GiftPage.NAME, null, MainActivity.GIFTS);
         tile(a, page, "Notfallkarte", "Notfallkarte", null, MainActivity.EMERGENCY);
         a.note(T.t("Eltern legen auf ihrem Handy fest, wer was sehen und ändern darf."));
+    }
+
+    private static boolean trip(MainActivity a) {
+        for (int f : Homes.ids(a)) if (!Life.of(new Store(a, f).things, Thing.TRIP).isEmpty()) return true;
+        return false;
     }
 
     /** Offene Hausaufgaben, Klassenarbeiten haben eine eigene Kachel. */
@@ -77,7 +90,7 @@ final class KidPage {
     }
 
     private static void tile(MainActivity a, LinearLayout page, String look, String name, String text, int tab) {
-        if (a.store.rights != null && !a.store.rights.opens(tab)) return;
+        if (tab == MainActivity.BUDGET ? !a.team.opens(tab) : !a.store.opens(tab)) return;
         String below = ParentLock.veil(a, tab, text);
         LinearLayout row = Ui.row(a), words = Ui.column(a);
         row.setGravity(Gravity.CENTER_VERTICAL);

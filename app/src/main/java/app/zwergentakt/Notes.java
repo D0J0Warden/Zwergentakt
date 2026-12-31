@@ -52,7 +52,7 @@ final class Notes {
             names[i] = T.t(NAMES[i]);
             on[i] = on(a, KINDS[i]);
         }
-        new AlertDialog.Builder(a).setTitle(T.t("Worüber möchtest du benachrichtigt werden?")).setMultiChoiceItems(names, on, (d, i, now) -> on[i] = now)
+        new Popup(a).setTitle(T.t("Worüber möchtest du benachrichtigt werden?")).setMultiChoiceItems(names, on, (d, i, now) -> on[i] = now)
                 .setNegativeButton(T.t("Abbrechen"), null).setPositiveButton(T.t("Speichern"), (d, w) -> {
                     boolean any = false;
                     for (int i = 0; i < on.length; i++) {

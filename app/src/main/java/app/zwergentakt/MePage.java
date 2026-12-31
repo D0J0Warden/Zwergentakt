@@ -160,7 +160,7 @@ final class MePage {
 
     private void ask() {
         String[] texts = {T.t("Ich brauche heute {0} Minuten für mich. Übernimmst du?", 30), T.t("Magst du heute Abend übernehmen? Ich würde gern mal in Ruhe baden."), T.t("Kannst du diese Woche eine Stunde aufpassen? Ich möchte einfach mal raus.")};
-        new AlertDialog.Builder(a).setTitle(T.t("Um eine Pause bitten")).setItems(texts, (d, i) -> a.share(texts[i], T.t("Um eine Pause bitten"))).setNegativeButton(T.t("Schließen"), null).show();
+        new Popup(a).setTitle(T.t("Um eine Pause bitten")).setItems(texts, (d, i) -> a.share(texts[i], T.t("Um eine Pause bitten"))).setNegativeButton(T.t("Schließen"), null).show();
     }
 
     private void treat(Thing old) {

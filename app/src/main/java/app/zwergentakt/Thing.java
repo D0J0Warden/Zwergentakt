@@ -25,7 +25,8 @@ final class Thing extends Item {
     static final String SCHOOL = "school";
     /** Hausaufgabe oder Arbeit: at = fällig am, state = 0 Hausaufgabe, ab 1 Arbeit oder Prüfung, siehe Exams, count = 1 erledigt, log = Lernthemen, value = Note in Zehnteln. */
     static final String TASK = "task";
-    /** Kleine Aufgabe: value = Sterne, count = wie oft insgesamt, log = Tage, state = 1 entfernt. Belohnung: value = Sterne, count = wie oft eingelöst. */
+    /** Kleine Aufgabe: value = Sterne, count = wie oft insgesamt, log = Tage, state = 1 entfernt. Belohnung: value = Sterne, count = wie oft eingelöst,
+     * log = je Zeile Zeitpunkt, Leerzeichen und wer es war, state = 1 nur einmal einlösbar. Bis Version 5.8 ohne log und state. */
     static final String CHORE = "chore", REWARD = "reward";
     /** Geld in Cent: count, at = Zeit. Regelmäßiges Taschengeld: count je Woche, at = nächster Tag. */
     static final String MONEY = "money", ALLOWANCE = "allowance";
@@ -85,6 +86,26 @@ final class Thing extends Item {
     static final String LAND = "land", OFF = "off";
     /** Zeile der Notfallkarte: text. Selbst angelegte haben title, at = angelegt, state = 1 für die Rückseite. */
     static final String INFO = "info";
+    /** Eine Reise: title = Ziel, at = erster Tag, count = Tage, state = Wetter, text = Extras. GEAR ist eine Sache dafür: log = Kennung der Reise, text = für wen, count = Menge, state = 1 eingepackt, value = Platz in der Liste. */
+    static final String TRIP = "trip", GEAR = "gear";
+    /** Termin der Familie, siehe Dates: title, at = Beginn, text = für wen, je Zeile ein Name, leer = alle, count = Nummer aus Alarm.REPEATS, state = 1 abgesagt, 2 erledigt,
+     * log = Minuten vorher erinnern wie „120,1440“, davor „!“ für den Wecker, ab der zweiten Zeile die Notiz. */
+    static final String DATE = "date";
+    /** Geburtstag in der Familie, siehe Birthdays: title = Name, at = Tag der Geburt, state = 1, wenn das Jahr nicht bekannt ist, log = Tage vorher erinnern wie „0,1“, ab der zweiten Zeile die Notiz. */
+    static final String BIRTH = "birth";
+    /** Geschenk für ein Kind, siehe GiftPage: title, text = Anlass, state = 0 Idee, 1 besorgt, 2 verschenkt, count = Cent, log = wer es schenkt, ab der zweiten Zeile die Notiz. */
+    static final String GIFT = "gift";
+    /** Budgetplaner der Familie, siehe Budget. Kategorie: title, count = Cent im Monat, 0 = ohne Grenze. Einzelner Betrag: title = wofür, count = Cent, at = Tag,
+     * state = 1 Einnahme, log = Kennung der Kategorie. Regelmäßiger Betrag: dazu value = alle so viele Monate, at = erster Tag, text = letzter Tag oder leer. */
+    static final String BUDGET = "budget", COST = "cost", FIXED = "fixed";
+
+    /** Beta, siehe Place. In der Ablage einer Organisation: sie selbst (log = Schlüsselpaar), eine Gruppe (title, text = Icon), ein Kind (title, text = Kennung der Gruppe, log = Angaben und Schlüssel der Familie, count = 1 soll gelöscht werden),
+     * ein Dokument (state = Art, count = 1 mit Antwort, log = für wen und wann) und eine Antwort (title = Kind, log = Dokument, state = 1 ja, 2 nein). */
+    static final String ORG = "org", GROUP = "group", PUPIL = "pupil", SHEET = "sheet", REPLY = "reply";
+    /** In der Familie: Verbindung zu einer Organisation (text = ihr Schlüssel, log = eigenes Schlüsselpaar) und ein Dokument von ihr (state = eigene Antwort). */
+    static final String LINK = "link", LETTER = "letter";
+    /** Rückreise zum Plan in Shift: at = Tag, text = der Plan, zu dem sie gehört. Ein eigener Eintrag, weil Apps vor 6.0 unbekannte Angaben im Profil weglassen, unbekannte Arten aber behalten. */
+    static final String RETURN = "return";
 
     String kind = "", title = "", text = "", log = "";
     /** Zeitpunkt in Millisekunden oder Tag als epochDay, je nach Art. */
@@ -111,6 +132,7 @@ final class Thing extends Item {
             if (x.value != 0) o.put("value", x.value);
             if (x.count != 0) o.put("count", x.count);
             if (x.state != 0) o.put("state", x.state);
+            if (x.secret) o.put("secret", true);
             a.put(o);
         }
         return a;
@@ -136,6 +158,7 @@ final class Thing extends Item {
             x.id = o.optString("id", "");
             x.mod = o.optLong("mod", 0);
             x.by = o.optString("by", "");
+            x.secret = o.optBoolean("secret", false);
             l.add(x);
         }
         return l;

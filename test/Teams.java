@@ -374,7 +374,7 @@ public class Teams {
             Rights one = new Rights();
             one.set(i, Rights.HIDE);
             Rights again = Rights.read(one.text());
-            for (int k = 0; k < one.levels.length; k++) check(again.levels[k] == (k == i && k != Rights.INFO ? Rights.HIDE : Rights.SEE), "eigenständig: " + Rights.AREAS.get(i).key + " und " + Rights.AREAS.get(k).key);
+            for (int k = 0; k < one.levels.length; k++) check(again.levels[k] == (k == i && k != Rights.INFO || Rights.secret(k) ? Rights.HIDE : Rights.SEE), "eigenständig: " + Rights.AREAS.get(i).key + " und " + Rights.AREAS.get(k).key);
         }
         Rights apart = new Rights();
         apart.set(Rights.EXAMS, Rights.HIDE);
@@ -384,9 +384,9 @@ public class Teams {
         exam.state = 1;
         check(apart.level(exam) == Rights.HIDE && apart.level(make(Thing.TASK, "x", "")) == Rights.SEE && !apart.opens(60) && apart.opens(35), "Prüfungen ohne Hausaufgaben");
         check(!apart.shows("Abstimmungen") && apart.shows("Familienpinnwand") && apart.level(Thing.WISH) == Rights.EDIT && apart.level(Thing.MEMORY) == Rights.SEE, "Abstimmungen ohne Pinnwand, Wünsche ohne Album");
-        // Großeltern sehen alles und ändern nur den Schlaf.
+        // Großeltern sehen alles und ändern nur Schlaf und Geschenkliste.
         Rights oma = Rights.standard(Role.CARER);
-        for (int i = 0; i < oma.levels.length; i++) check(oma.levels[i] == (i == Rights.SLEEP ? Rights.EDIT : Rights.SEE), "Großeltern: " + Rights.AREAS.get(i).key);
+        for (int i = 0; i < oma.levels.length; i++) check(oma.levels[i] == (i == Rights.SLEEP || i == Rights.GIFTS ? Rights.EDIT : i == Rights.BUDGET ? Rights.HIDE : Rights.SEE), "Großeltern: " + Rights.AREAS.get(i).key);
         check(Rights.read(r.text()).text().equals(r.text()), "Rechte bleiben beim Speichern gleich");
         Thing job = make(Thing.JOB, "Müll", "Mama"), ticked = copy(job), pin = make(Thing.PIN, "Hallo", "Mama"), told = copy(pin);
         ticked.count++;
@@ -398,7 +398,7 @@ public class Teams {
         for (String kind : new String[] {Thing.ROLE, Thing.RIGHTS, Thing.EVENING, Thing.DUE}) check(!Role.may(Role.OWN, r, "Tim", null, make(kind, "x", "")), "auch mit allen Rechten nur Eltern: " + kind);
         check(!Role.may(Role.OWN, null, "Tim", null, job), "ohne Rechte nur ansehen");
         check(Role.rings(Role.OWN, r, Thing.JOB) && !Role.rings(Role.OWN, Rights.read("chores=1"), Thing.JOB), "Erinnerung nur, wer etwas tun kann");
-        for (String name : Menus.ORGA) if (!name.equals("Notfallkarte") && !name.equals("Betreuung") && !name.equals("Musik und Geräusche")) {
+        for (String name : Menus.ORGA) if (!name.equals("Notfallkarte") && !name.equals("Betreuung") && !name.equals("Musik und Geräusche") && !name.equals("Kaufratgeber") && !name.equals(Place.NAME)) {
             Rights none = new Rights();
             java.util.Arrays.fill(none.levels, Rights.HIDE);
             check(!none.shows(name), "gehört zu einem Bereich: " + name);

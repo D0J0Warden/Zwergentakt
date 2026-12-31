@@ -163,7 +163,7 @@ public class Canvas {
         line(c, a, b, x, y);
     }
 
-    @JSBody(params = {"c", "s", "x", "y", "font", "align"}, script = "c.font = font; c.textAlign = align; c.textBaseline = 'alphabetic'; c.fillText(s, x, y);")
+    @JSBody(params = {"c", "s", "x", "y", "font", "align"}, script = "c.font = font; c.textAlign = align; c.textBaseline = 'alphabetic'; var m = /[A-Za-z\\u00c0-\\u08ff]/.exec(s); c.direction = m && /[\\u0590-\\u08ff]/.test(m[0]) ? 'rtl' : 'ltr'; c.fillText(s, x, y);")
     private static native void text(JSObject c, String s, float x, float y, String font, String align);
 
     public void drawText(String s, float x, float y, Paint p) {

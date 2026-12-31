@@ -58,6 +58,38 @@ final class Person {
         t.count = JOINED;
     }
 
+    /** Gerät im Team einer Organisation ohne gemeinsame Datei: statt eines Codes hat es ein Schlüsselpaar, hier steht der öffentliche Teil. */
+    static void pair(Thing t, String phone, byte[] pub) {
+        t.log = "\n" + phone + "\n\n" + java.util.Base64.getEncoder().encodeToString(pub);
+        t.count = JOINED;
+    }
+
+    static byte[] pub(Thing t) {
+        try {
+            return java.util.Base64.getDecoder().decode(part(t, 3));
+        } catch (IllegalArgumentException e) {
+            return new byte[0];
+        }
+    }
+
+    private static final String RENEW = "neu";
+
+    /**
+     * In der Datei stehen die Codes aller Personen. Wer entfernt wurde, könnte sie sich gemerkt haben. Deshalb holt sich danach jedes Handy
+     * beim nächsten Abgleich einen neuen, siehe Sync.seat. Offene Einladungen gelten nicht mehr.
+     */
+    static void renew(List<Thing> things) {
+        for (Thing t : things) {
+            if (!t.kind.equals(Thing.PERSON)) continue;
+            if (t.count == JOINED && !renews(t)) t.log = code(t) + "\n" + phone(t) + "\n" + RENEW;
+            else if (t.count == INVITED && !code(t).isEmpty()) invite(t);
+        }
+    }
+
+    static boolean renews(Thing t) {
+        return part(t, 2).equals(RENEW);
+    }
+
     static void alone(Thing t) {
         t.log = "";
         t.count = ALONE;

@@ -165,11 +165,13 @@ public final class Disk implements VirtualFileSystem {
         @Override
         public VirtualFileAccessor createAccessor(boolean read, boolean write, boolean append) {
             if (!isFile()) return null;
-            byte[] old = Js.load(path);
+            // Nur schreiben heißt neu schreiben, sonst bliebe hinter einem kürzeren Inhalt der Rest des alten stehen.
+            boolean fresh = write && !read && !append;
+            byte[] old = fresh ? new byte[0] : Js.load(path);
             return new VirtualFileAccessor() {
                 private byte[] b = old;
                 private int size = old.length, at = append ? size : 0;
-                private boolean dirty;
+                private boolean dirty = fresh;
 
                 private void room(int n) {
                     if (n > b.length) b = Arrays.copyOf(b, Math.max(n, b.length * 2 + 4096));

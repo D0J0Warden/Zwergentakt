@@ -46,7 +46,9 @@ public class App extends Application {
         registerActivityLifecycleCallbacks(new ActivityLifecycleCallbacks() {
             @Override
             public void onActivityStarted(Activity a) {
+                if (shown == 0) AppLock.back(a);
                 shown++;
+                AppLock.guard(a);
                 Sounds.window = a.getWindow();
                 Sounds.awake();
             }
@@ -56,7 +58,9 @@ public class App extends Application {
                 shown--;
                 if (Sounds.window == a.getWindow()) Sounds.window = null;
                 // Beim Drehen des Handys ist gleich wieder eine Seite da.
-                if (shown > 0 || a.isChangingConfigurations() || !Sounds.own()) return;
+                if (shown > 0 || a.isChangingConfigurations()) return;
+                AppLock.away();
+                if (!Sounds.own()) return;
                 Sounds.stop();
                 Toast.makeText(App.this, T.t("Musik gestoppt. Sie spielt nur, solange die App offen ist."), Toast.LENGTH_LONG).show();
             }
@@ -65,7 +69,9 @@ public class App extends Application {
             public void onActivityCreated(Activity a, Bundle state) {}
 
             @Override
-            public void onActivityResumed(Activity a) {}
+            public void onActivityResumed(Activity a) {
+                AppLock.guard(a);
+            }
 
             @Override
             public void onActivityPaused(Activity a) {}

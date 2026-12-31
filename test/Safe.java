@@ -24,11 +24,11 @@ public class Safe {
     /** Was dieses Handy sich merkt und womit sich seine Sicherungen auf einem neuen Handy öffnen. */
     static void keys(String plain, Vault.Lock pw, String before) throws Exception {
         android.content.Context c = new android.content.Context(new android.content.SharedPreferences()), fresh = new android.content.Context(new android.content.SharedPreferences());
-        ok(!Keys.password(c) && Keys.recovery(c).isEmpty() && Keys.open(fresh, Keys.seal(c, plain)).equals(plain), "Anfangs kein Passwort");
+        ok(!Keys.password(c) && Keys.recovery(c).isEmpty() && same(Keys.open(fresh, Keys.seal(c, plain)), plain), "Anfangs kein Passwort");
         Keys.password(c, pw);
         String code = Keys.recovery(c), file = Keys.seal(c, plain);
         ok(Keys.password(c) && code.equals(Vault.readCode(code)) && !Keys.kept(c), "Passwort gemerkt, Code erzeugt");
-        ok(tries(file, "Zwölf rote Äpfel").equals(plain) && tries(file, code).equals(plain) && Keys.open(c, file).equals(plain), "Sicherung mit Passwort, Code und auf demselben Handy");
+        ok(same(tries(file, "Zwölf rote Äpfel"), plain) && same(tries(file, code), plain) && same(Keys.open(c, file), plain), "Sicherung mit Passwort, Code und auf demselben Handy");
         String locked = "";
         try {
             Keys.open(fresh, file);
@@ -39,16 +39,25 @@ public class Safe {
         Keys.kept(c, true);
         Keys.password(c, Vault.password("ein anderes Passwort"));
         String later = Keys.seal(c, plain);
-        ok(Keys.recovery(c).equals(code) && Keys.kept(c) && tries(later, code).equals(plain) && tries(later, "Zwölf rote Äpfel").startsWith("zu"), "Neues Passwort, derselbe Code");
+        ok(Keys.recovery(c).equals(code) && Keys.kept(c) && same(tries(later, code), plain) && tries(later, "Zwölf rote Äpfel").startsWith("zu"), "Neues Passwort, derselbe Code");
         Keys.password(c, null);
-        ok(!Keys.password(c) && Keys.recovery(c).isEmpty() && !Keys.kept(c) && Keys.open(c, file).equals(plain), "Ohne Passwort öffnet dieses Handy weiter ältere Sicherungen");
-        ok(Keys.open(fresh, Keys.seal(c, plain)).equals(plain), "Danach wieder ohne Schutz");
+        ok(!Keys.password(c) && Keys.recovery(c).isEmpty() && !Keys.kept(c) && same(Keys.open(c, file), plain), "Ohne Passwort öffnet dieses Handy weiter ältere Sicherungen");
+        ok(same(Keys.open(fresh, Keys.seal(c, plain)), plain), "Danach wieder ohne Schutz");
         // Passwort aus Version 3.2: Den Code gibt es erst, wenn er zum ersten Mal angezeigt wird.
         Keys.password(c, pw);
         c.getSharedPreferences("vault", 0).edit().remove("recovery").apply();
-        ok(tries(Keys.seal(c, plain), "Zwölf rote Äpfel").equals(plain), "Passwort aus Version 3.2 gilt weiter");
+        ok(same(tries(Keys.seal(c, plain), "Zwölf rote Äpfel"), plain), "Passwort aus Version 3.2 gilt weiter");
         Keys.newRecovery(c);
-        ok(tries(Keys.seal(c, plain), Keys.recovery(c)).equals(plain) && !Keys.recovery(c).equals(code), "Code nachträglich");
+        ok(same(tries(Keys.seal(c, plain), Keys.recovery(c)), plain) && !Keys.recovery(c).equals(code), "Code nachträglich");
+    }
+
+    /** Im neuen Format darf sich nur die Reihenfolge ändern. */
+    static boolean same(String a, String b) {
+        try {
+            return Zwergenfile.same(a, b);
+        } catch (Exception e) {
+            return false;
+        }
     }
 
     public static void main(String[] x) throws Exception {
@@ -80,6 +89,7 @@ public class Safe {
         String c1 = Vault.newCode(), c2 = Vault.newCode();
         ok(!c1.equals(c2) && c1.equals(Vault.readCode(c1)) && c1.equals(Vault.readCode(c1.toLowerCase().replace("-", " "))), "Code eintippen");
         ok(c1.equals(Vault.readCode("Einladungscode für Zwergentakt: " + c1 + "\nBis gleich")), "Code aus einer Nachricht");
+        ok(c1.equals(Vault.readCode("👋 Hallo Mama!\n📲 1. App installieren\n▶️ Google Play: https://play.google.com/store/apps/details?id=app.zwergentakt\n📂 3. Datei: Zwergentakt Familie Sommer.zwergenfile\n🔑 4. Diesen Code eingeben: " + c1 + "\n🔒 Nur für dich.")), "Code aus der ganzen Einladung");
         ok(Vault.readCode("") == null && Vault.readCode("ABCD-EFGH") == null && Vault.readCode(c1 + "2") == null, "Falsche Codes");
         String two = Vault.seal(Store.APP, plain, Arrays.asList(Vault.code(c1), Vault.code(c2)));
         ok(tries(two, c2).equals(plain) && Vault.open(two, Arrays.asList("x", c1), null).equals(plain) && tries(two, Vault.newCode()).equals("zu falsetrue"), "Mehrere Codes");

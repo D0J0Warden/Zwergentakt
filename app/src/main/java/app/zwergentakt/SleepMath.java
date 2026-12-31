@@ -705,9 +705,23 @@ final class SleepMath {
         return sum;
     }
 
+    /** Kürzerer Schlaf ist meist ein Versehen. Er wird nicht gespeichert, und was es davon schon gibt, zählt nicht mit. */
+    static final long SHORT = 5 * MIN;
+
+    static boolean tooShort(long start, long end) {
+        return end != 0 && end - start < SHORT;
+    }
+
+    /** Nur der Schlaf, der zählt. */
+    static List<Sleep> counted(List<Sleep> sleeps) {
+        List<Sleep> l = new ArrayList<>();
+        for (Sleep s : sleeps) if (!tooShort(s.start, s.end)) l.add(s);
+        return l;
+    }
+
     /** Gesamtschlaf: immer die letzten 24 Stunden bis jetzt. */
     static long lastDay(List<Sleep> sleeps, long now) {
-        return slept(sleeps, now - DAY, now, now);
+        return slept(counted(sleeps), now - DAY, now, now);
     }
 
     /** Reichen die Einträge weiter als 24 Stunden zurück? Sonst wäre ein Vergleich mit der Empfehlung falsch. */

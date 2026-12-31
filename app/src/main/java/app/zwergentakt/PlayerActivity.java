@@ -187,6 +187,10 @@ public class PlayerActivity extends Activity {
         controls.addView(Ui.button(this, T.t("Mit Timer in der YouTube-App öffnen"), false, v -> openApp()), Ui.full(this, 8));
         TextView hint = Ui.text(this, T.t("Der Bildschirm muss hier an bleiben, so verlangt es YouTube. Mit YouTube Premium kannst du ihn in der YouTube-App ausschalten, der Timer pausiert auch dort."), 14, Ui.DIM);
         controls.addView(hint, Ui.full(this, 14));
+        // Verlangt YouTube von jeder App mit eigenem Player.
+        controls.addView(Ui.text(this, T.t("Spielst du hier YouTube ab, stimmst du den Nutzungsbedingungen von YouTube zu. Außerdem gilt die Datenschutzerklärung von Google."), 14, Ui.DIM), Ui.full(this, 14));
+        controls.addView(Ui.button(this, T.t("Nutzungsbedingungen von YouTube"), false, v -> open(Uri.parse(YouTube.TERMS))), Ui.full(this, 8));
+        controls.addView(Ui.button(this, T.t("Datenschutzerklärung von Google"), false, v -> open(Uri.parse(YouTube.PRIVACY))), Ui.full(this, 8));
         android.widget.ScrollView scroll = new android.widget.ScrollView(this);
         scroll.addView(controls);
         root.addView(scroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));

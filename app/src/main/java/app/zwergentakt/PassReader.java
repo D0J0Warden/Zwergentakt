@@ -77,14 +77,20 @@ final class PassReader {
 
     /** Ergebnis von Ocr.read als Zeilen. Weite Lücken trennen, denn im Ausweis stehen Spalten nebeneinander. */
     static List<Line> lines(byte[] raw) {
+        return lines(raw, null);
+    }
+
+    /** Mit den Linien einer Tabelle bleibt auch getrennt, was in schmalen Spalten dicht beieinander steht. */
+    static List<Line> lines(byte[] raw, Sheet sheet) {
         List<Line> l = new ArrayList<>();
         Line now = null;
         for (String s : new String(raw, StandardCharsets.UTF_8).split("\n")) {
             String[] p = s.split("\t", 7);
             if (p.length < 7 || Integer.parseInt(p[0]) < 15 || p[6].trim().isEmpty()) continue;
             int left = Integer.parseInt(p[1]), top = Integer.parseInt(p[2]), right = Integer.parseInt(p[3]), bottom = Integer.parseInt(p[4]);
-            if (now == null || p[5].equals("1") || left - now.right > 2 * (bottom - top) || left < now.left) l.add(now = new Line());
-            now.text += (now.text.isEmpty() ? "" : " ") + p[6].trim();
+            if (now == null || p[5].equals("1") || left - now.right > 2 * (bottom - top) || left < now.left || sheet != null && (p[6].trim().startsWith("|") || sheet.between(now.right, left, (top + bottom) / 2))) l.add(now = new Line());
+            // Schräge Linien liest die Texterkennung als Strich mit.
+            now.text += (now.text.isEmpty() ? "" : " ") + (sheet == null ? p[6].trim() : p[6].trim().replaceAll("^\\|+", ""));
             now.left = Math.min(now.left, left);
             now.top = Math.min(now.top, top);
             now.right = Math.max(now.right, right);

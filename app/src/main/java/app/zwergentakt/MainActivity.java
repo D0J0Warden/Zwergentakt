@@ -46,19 +46,29 @@ import java.util.Locale;
 public class MainActivity extends Activity {
     static final DateTimeFormatter DAY = T.date("EEEE, d. MMMM");
     private static final DateTimeFormatter DATE = T.date("d. MMMM yyyy");
+    private HintEdge edge, quick;
+    /** Ob der Hinweis zur umgestellten Datei gerade auf „Heute“ steht. */
+    boolean moved;
+    private PullSync pull;
+    /** Blättern auf der gezeigten Seite, null = keine Seite zum Blättern. */
+    Slide flip;
+    /** Auf „Heute“ blättert die Tagesleiste mit dem Bogen durch die Tage, der Rest wechselt die Seite. */
+    Slide days;
+    /** Erstes und letztes Feld auf „Heute“, zwischen denen Wischen die Tage blättert. Überall sonst wechselt es die Seite. */
+    android.view.View daysFrom, daysTo;
 
     static final int MUSIC_PAGE = 1, DIARY = 2, MORE = 4, ORGA = 5;
     /** Unterseiten von Tagebuch und Mehr, ab RITUAL von Heute. */
     static final int CATCH_UP = 10, TIPS = 11, CHECKUPS = 12, VACCINES = 13, GROWTH = 14, FOODS = 15, SITTER = 16, SHIFT = 17,
             STOCK = 18, TEETH = 19, ALBUM = 20, HANDOVER = 21, WEEK = 22, SOURCES = 23, SETTINGS = 24, RITUAL = 25, CALM = 26, DUTY = 27,
-            HABITS = 28, PUMP = 29, POTTY = 30, CARDS = 31, WORDS = 32, DAYCARE = 33, SCHOOL = 34, TASKS = 35, CHORES = 36, MONEY = 37, MEDIA = 38, EMERGENCY = 39, SAND = 40, START = 41, WISHES = 42, WHY = 43, GRAND = 44, HOBBIES = 45, ME = 46, PASS = 47, WEEKS = 48, MIDWIFE = 49, WHERE = 50, MENUS = 51, TRACK = 52, TILES = 53, FAMILIES = 54, BOARD = 55, JOBS = 56, POLLS = 57, MEALS = 58, HOLIDAYS = 59, EXAMS = 60, ROLES = 61, SHOP = 62, EVENINGS = 63, CARE = 64, NEED = 65, FAQ = 66;
+            HABITS = 28, PUMP = 29, POTTY = 30, CARDS = 31, WORDS = 32, DAYCARE = 33, SCHOOL = 34, TASKS = 35, CHORES = 36, MONEY = 37, MEDIA = 38, EMERGENCY = 39, SAND = 40, START = 41, WISHES = 42, WHY = 43, GRAND = 44, HOBBIES = 45, ME = 46, PASS = 47, WEEKS = 48, MIDWIFE = 49, WHERE = 50, MENUS = 51, TRACK = 52, TILES = 53, FAMILIES = 54, BOARD = 55, JOBS = 56, POLLS = 57, MEALS = 58, HOLIDAYS = 59, EXAMS = 60, ROLES = 61, SHOP = 62, EVENINGS = 63, CARE = 64, NEED = 65, FAQ = 66, SEARCH = 67, TRASH = 68, TRIP = 69, BUY = 70, DATES = 71, BUDGET = 72, ORG = 73, LINKS = 74, SHIELD = 75, GIFTS = 76, LIMITS = 77;
     /** Angabe im Intent: Diese Seite öffnen. */
     static final String OPEN = "open", CHILD = "child";
     private static final int SAVE_BACKUP = 10, OPEN_BACKUP = 11, SAVE_CSV = 12, FOLDER = 13, MUSIC = 14;
     static final int NEW_FAMILY = 15, OPEN_FAMILY = 16;
-    private static final int REPORT = 17, CAMERA = 18, GALLERY = 19, SCAN = 20, SAVE_MEDIA = 21, OPEN_MEDIA = 22;
+    private static final int REPORT = 17, CAMERA = 18, GALLERY = 19, SCAN = 20, SAVE_MEDIA = 21, PDF = 91, OPEN_MEDIA = 22;
     static final int FORGOT = 23, SPEECH = 24;
-    private static final int SAVE_RECOVERY = 24, PHOTOS = 25, SAVE_BOOK = 26;
+    private static final int SAVE_RECOVERY = 27, PHOTOS = 25, SAVE_BOOK = 26, SAVE_JSON = 28, PARTS = 29, SAVE_DATES = 30, SAVE_PLAN = 31;
 
     interface TimeCallback {
         void set(long millis);
@@ -92,6 +102,14 @@ public class MainActivity extends Activity {
     TilePage tiles;
     private WherePage where;
     HobbyPage hobbies;
+    FindPage find;
+    TripPage trips;
+    BudgetPage budget;
+    PlacePage place;
+    LinkPage links;
+    DatesPage dates;
+    private GiftPage gifts;
+    After after;
     AlbumPage album;
     MePage me;
     PassPage pass;
@@ -109,7 +127,8 @@ public class MainActivity extends Activity {
     private LinearLayout page, tabs, guide;
     SyncBar syncBar;
     int tab;
-    private int from;
+    /** Der Weg zur jetzigen Seite: Reiter, Stelle auf der Seite und ob sie alle Kinder zeigte. */
+    private final java.util.ArrayList<int[]> trail = new java.util.ArrayList<>();
     /** Als Object, weil es die Klasse erst ab Android 13 gibt. */
     /** Kind für die Sicherung, die gerade gespeichert wird, -1 = alle. */
     private int backupOf = -1;
@@ -136,9 +155,15 @@ public class MainActivity extends Activity {
             if (tab == 0 && (!nursing || SystemClock.elapsedRealtime() - drawn > 20_000)) render();
             else if (nursing) showNurse();
             else if (tab == 1) showSoundStatus();
+            asking();
             handler.postDelayed(this, tab == 1 || nursing ? 1000 : 20_000);
         }
     };
+
+    /** Fragt nach vergangenen Terminen, aber nie mitten in etwas anderem. */
+    private void asking() {
+        if (visible && hasWindowFocus() && !typing() && !spots.active() && !edit.on() && tab != START && start.tour.trying() < 0 && store.hasBirthDay) after.ask();
+    }
 
     /** Die App ist gerade zu sehen und gleicht selbst ab. */
     static boolean visible;
@@ -165,7 +190,7 @@ public class MainActivity extends Activity {
                 VaultForm.enterCode(MainActivity.this, home);
             }
             if (Children.active(MainActivity.this) != store.id) reload();
-            if (changed && hasWindowFocus() && !more.typing() || (tab == MORE || tab == ORGA || tab == FAMILIES) && !more.typing() || (tab == STOCK || tab == 0 && !Sync.blocked(MainActivity.this, store.id).equals(stuck)) && hasWindowFocus()) render();
+            if (changed && hasWindowFocus() && !typing() || (tab == MORE || tab == ORGA || tab == FAMILIES) && !typing() || (tab == STOCK || tab == 0 && (!Sync.blocked(MainActivity.this, store.id).equals(stuck) || Sync.moved(MainActivity.this, 3 * SleepMath.DAY) != moved)) && hasWindowFocus()) render();
         }
     };
 
@@ -194,7 +219,15 @@ public class MainActivity extends Activity {
         life = new LifePage(this);
         tiles = new TilePage(this);
         where = new WherePage(this);
+        after = new After(this);
         hobbies = new HobbyPage(this);
+        find = new FindPage(this);
+        trips = new TripPage(this);
+        budget = new BudgetPage(this);
+        place = new PlacePage(this);
+        links = new LinkPage(this);
+        dates = new DatesPage(this);
+        gifts = new GiftPage(this);
         album = new AlbumPage(this);
         me = new MePage(this);
         pass = new PassPage(this);
@@ -208,7 +241,8 @@ public class MainActivity extends Activity {
         if (state == null && StartPage.wanted(this, store)) tab = START;
         if (state != null) {
             tab = state.getInt("tab");
-            from = state.getInt("from");
+            int[] way = state.getIntArray("trail");
+            for (int i = 0; way != null && i + 2 < way.length; i += 3) trail.add(new int[] {way[i], way[i + 1], way[i + 2]});
             start.tour.trying(state.getInt("tour", -1));
         }
 
@@ -227,27 +261,26 @@ public class MainActivity extends Activity {
             return in;
         });
         Ui.edges(this);
-        PullSync pull = new PullSync(this);
+        pull = new PullSync(this);
         scroll = pull;
         page = Ui.column(this);
         int pad = Ui.dp(this, 20);
         page.setPadding(pad, Ui.dp(this, 12), pad, Ui.dp(this, 28));
         scroll.addView(page);
         root.addView(pull.head);
-        View body = scroll;
-        FrameLayout over = SyncCorner.here() ? new FrameLayout(this) : null;
-        if (over != null) {
-            // Im Browser wüchse der Rahmen sonst mit der Seite, statt sie rollen zu lassen.
-            over.setMinimumHeight(0);
-            over.addView(scroll);
-            // Der letzte Eintrag der Seite soll nicht unter dem Knopf liegen.
-            page.setPadding(pad, Ui.dp(this, 12), pad, Ui.dp(this, 80));
-            body = over;
-        }
-        root.addView(body, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
+        FrameLayout over = new FrameLayout(this);
+        // Im Browser wüchse der Rahmen sonst mit der Seite, statt sie rollen zu lassen.
+        over.setMinimumHeight(0);
+        over.addView(scroll);
+        pull.over(page, over);
+        // Der letzte Eintrag der Seite soll nicht unter dem Knopf zum Abgleichen liegen.
+        if (SyncCorner.here()) page.setPadding(pad, Ui.dp(this, 12), pad, Ui.dp(this, 80));
+        edge = new HintEdge(this, over, false);
+        quick = new HintEdge(this, over, true);
+        root.addView(over, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
         guide = Ui.column(this);
         root.addView(guide);
-        syncBar = new SyncBar(this, over == null ? null : new SyncCorner(this, over));
+        syncBar = new SyncBar(this, SyncCorner.here() ? new SyncCorner(this, over) : null);
         root.addView(syncBar.view);
         tabs = Ui.row(this);
         tabs.setBackgroundColor(Ui.SURFACE);
@@ -265,7 +298,7 @@ public class MainActivity extends Activity {
     protected void onSaveInstanceState(Bundle out) {
         super.onSaveInstanceState(out);
         out.putInt("tab", tab);
-        out.putInt("from", from);
+        out.putIntArray("trail", trail.stream().flatMapToInt(java.util.Arrays::stream).toArray());
         out.putInt("tour", start.tour.trying());
     }
 
@@ -289,8 +322,10 @@ public class MainActivity extends Activity {
         // Widget oder Sticker können inzwischen etwas eingetragen haben.
         if (store.seen != Store.revision) store = new Store(this);
         if (Sync.any(this)) syncNow();
+        handler.postDelayed(() -> Mail.idle(this), 3000);
         AutoBackup.run(this, store);
         Media.tidy(this, store);
+        for (int f : Homes.ids(this)) Media.tidy(this, new Store(this, f));
         SleepWidget.update(this);
         if (store.watch) SleepNote.all(this);
         Sounds.listener = () -> {
@@ -307,10 +342,12 @@ public class MainActivity extends Activity {
         // Über Kachel oder Benachrichtigung kann etwas dazugekommen sein, ohne dass die App zu war.
         if (focus && store != null && store.seen != Store.revision) {
             refresh();
-            if (!more.typing()) render();
+            if (!typing()) render();
         } else if (focus && store != null) shopping.redrawn();
         // Beim Start und nach jedem Dialog: vorher war der Abgleich zurückgestellt.
         if (focus && store != null && Sync.due(this)) syncNow();
+        // Etwas später, weil auf ein Fenster oft gleich das nächste folgt, etwa Tag und Uhrzeit.
+        if (focus && store != null) handler.postDelayed(this::asking, 1200);
     }
 
     @Override
@@ -318,6 +355,7 @@ public class MainActivity extends Activity {
         Sounds.listener = null;
         ParentLock.left(this, tab);
         Voice.leave();
+        Speech.leave();
         handler.removeCallbacks(tick);
         visible = false;
         // Auch wenn gerade ein Abgleich läuft, soll der letzte Eintrag nicht liegen bleiben.
@@ -340,7 +378,7 @@ public class MainActivity extends Activity {
     }
 
     /** Ob die Rolle dieses Handys die Seite zeigt. */
-    private boolean allowed(int t) {
+    boolean allowed(int t) {
         return (Rights.team(t) ? team.opens(t) : store.rights == null || store.rights.opens(t)) && (!Sync.child(this) || KidPage.open(t, store.role));
     }
 
@@ -349,22 +387,52 @@ public class MainActivity extends Activity {
             ParentLock.guard(this, ParentLock.area(t), () -> show(t));
             return;
         }
-        if (sub(t) && !sub(tab)) from = tab;
-        if (t != tab) all = false;
+        int[] stop = null;
+        if (t != tab) {
+            // Eine Seite, die auf dem Weg lag, geht wieder an derselben Stelle auf.
+            for (int i = trail.size() - 1; i >= 0 && stop == null; i--) if (trail.get(i)[0] == t) {
+                stop = trail.get(i);
+                trail.subList(i, trail.size()).clear();
+            }
+            if (stop == null && !sub(t)) trail.clear();
+            else if (stop == null && tab != START) trail.add(new int[] {tab, scroll.getScrollY(), all ? 1 : 0});
+            all = stop != null && stop[2] == 1;
+        }
         if (t != tab) edit.stop();
         more.close();
+        find.close();
         refresh();
         tab = t;
         today.reset();
+        if (stop == null) diary.fresh();
         render();
         scroll.scrollTo(0, 0);
+        if (stop != null) settle(stop[1]);
         tick.run();
+    }
+
+    /** Erst wenn die Seite angeordnet ist, steht fest, wie weit sie sich schieben lässt. */
+    private void settle(int y) {
+        if (y <= 0) return;
+        page.addOnLayoutChangeListener(new android.view.View.OnLayoutChangeListener() {
+            @Override
+            public void onLayoutChange(android.view.View v, int l, int t, int r, int b, int ol, int ot, int or, int ob) {
+                page.removeOnLayoutChangeListener(this);
+                scroll.scrollTo(0, y);
+            }
+        });
+        int now = tab;
+        page.postDelayed(() -> {
+            if (tab == now && scroll.getScrollY() == 0) scroll.scrollTo(0, y);
+        }, 60);
     }
 
     void render() {
         watchBack();
         SleepMath.mark(store.sleeps, store.settings, System.currentTimeMillis(), zone);
         page.removeAllViews();
+        flip = days = null;
+        daysFrom = daysTo = null;
         soundStatus = null;
         nurseStatus = null;
         drawn = SystemClock.elapsedRealtime();
@@ -406,6 +474,14 @@ public class MainActivity extends Activity {
         else if (tab == BOARD || tab == JOBS || tab == POLLS || tab == SHOP || tab == ROLES) team.draw(page, tab);
         else if (tab == MEALS || tab == HOLIDAYS || tab == EXAMS) school.draw(page, tab);
         else if (tab == EVENINGS) parents.draw(page);
+        else if (tab == SEARCH || tab == TRASH) find.draw(page, tab);
+        else if (tab == TRIP) trips.draw(page);
+        else if (tab == BUDGET) budget.draw(page);
+        else if (tab == GIFTS) gifts.draw(page);
+        else if (tab == ORG) place.draw(page);
+        else if (tab == LINKS) links.draw(page);
+        else if (tab == DATES) dates.draw(page);
+        else if (tab == BUY) new BuyPage(this).draw(page);
         else if (tab == CARE) hands.draw(page);
         else if (tab == TILES) tiles.draw(page);
         else if (tab == RITUAL) new Ritual(this).draw(page);
@@ -414,6 +490,8 @@ public class MainActivity extends Activity {
         else if (tab == START) start.draw(page);
         else if (tab == WHY) start.why(page);
         else if (tab == FAQ) start.faq(page);
+        else if (tab == SHIELD) ShieldPage.draw(this, page);
+        else if (tab == LIMITS) LimitsPage.draw(this, page);
         else if (tab == GRAND) new GrandPage(this).draw(page);
         else if (tab == HOBBIES) {
             page.addView(Ui.button(this, T.t("Zurück"), false, v -> back()));
@@ -433,7 +511,15 @@ public class MainActivity extends Activity {
             else new WeeksPage(this).midwife(page);
         } else if (tab >= HABITS) life.draw(page, tab);
         else catchUp.draw(page);
-        if (!child && !all && spots.can(tab)) page.addView(Ui.button(this, "❓  " + T.t("Diese Seite erklären"), false, v -> spots.page(tab, null)), Ui.full(this, 24));
+        if (!child && tab != START) {
+            TextView why = null;
+            if (!all && spots.can(tab)) {
+                why = Ui.button(this, "❓", false, v -> spots.page(tab, null));
+                why.setContentDescription(T.t("Diese Seite erklären"));
+            }
+            Ui.tools(this, page, why);
+            if (tab == MORE) more.foot(page);
+        }
         start.tour.bar(guide);
         syncBar.show();
         tabs.removeAllViews();
@@ -445,8 +531,24 @@ public class MainActivity extends Activity {
         addTab(ORGA, T.t("Orga"), R.drawable.ic_plan);
         if (allowed(3)) addTab(3, T.t("Statistik"), R.drawable.ic_chart);
         addTab(MORE, T.t("Mehr"), R.drawable.ic_more);
+        if (flip == null && !child && tab != START && start.tour.free()) flip = sub(tab) || section() != tab ? Slide.pages(this::back, null) : Slide.pages(beside(-1), beside(1));
         spots.redrawn();
+        pull.redrawn();
         shopping.redrawn();
+        edges();
+    }
+
+    /** Die beiden Leisten am Rand. */
+    void edges() {
+        // Auf einem Kinderhandy und im Guide bleibt der Rand frei.
+        boolean bars = !Sync.child(this) && !all && tab != START && start.tour.free() && (!spots.active() || spots.rim());
+        quick.show(bars && HintEdge.mode(this, true) != HintEdge.OFF);
+        edge.show(bars && HintEdge.mode(this, false) != HintEdge.OFF, LimitsPage.has(this, tab), tab != SETTINGS && allowed(SETTINGS));
+    }
+
+    /** Eine davon, null = in den Einstellungen ausgeschaltet. */
+    HintEdge edge(boolean left) {
+        return HintEdge.mode(this, left) == HintEdge.OFF ? null : left ? quick : edge;
     }
 
     /** Der Reiter unten, zu dem die Seite gehört. */
@@ -460,6 +562,8 @@ public class MainActivity extends Activity {
             case SOURCES:
             case WHY:
             case FAQ:
+            case SHIELD:
+            case LIMITS:
             case GRAND:
             case WHERE:
             case ME:
@@ -484,9 +588,24 @@ public class MainActivity extends Activity {
         return t == MUSIC_PAGE || t >= CATCH_UP;
     }
 
-    /** Zurück zu dem Reiter, von dem aus die Seite geöffnet wurde. */
+    /** Zurück zu der Seite, von der aus diese geöffnet wurde, an dieselbe Stelle. */
     void back() {
-        if (!start.tour.back()) open(from);
+        if (!start.tour.back()) open(trail.isEmpty() ? 0 : trail.get(trail.size() - 1)[0]);
+    }
+
+    /** Die Hauptseite daneben, in der Reihenfolge der Leiste unten. null = dort ist Schluss. */
+    private Runnable beside(int by) {
+        java.util.List<Integer> l = new java.util.ArrayList<>();
+        for (int t : new int[] {0, DIARY, ORGA, 3, MORE}) if (t == 0 || t == ORGA || t == MORE || allowed(t)) l.add(t);
+        int i = l.indexOf(tab) + by;
+        return i < 0 || i >= l.size() ? null : () -> {
+            trail.clear();
+            open(l.get(i));
+        };
+    }
+
+    LinearLayout sheet() {
+        return page;
     }
 
     private void addTab(int index, String name, int icon) {
@@ -510,7 +629,11 @@ public class MainActivity extends Activity {
         l.addView(label);
         l.setSelected(on);
         l.setContentDescription(T.t(name));
-        l.setOnClickListener(v -> open(index));
+        l.setOnClickListener(v -> {
+            // Ein Reiter beginnt immer oben.
+            trail.clear();
+            open(index);
+        });
         tabs.addView(l, Ui.share(this, 0));
     }
 
@@ -566,6 +689,11 @@ public class MainActivity extends Activity {
     /** Nach jeder Änderung am Schlaf: speichern, Wecker neu stellen, anzeigen. */
     void changed() {
         changed(store);
+    }
+
+    /** Beim Tippen in einem Suchfeld darf die Seite nicht neu aufgebaut werden. */
+    boolean typing() {
+        return more.typing() || find.typing();
     }
 
     /** Dasselbe für ein anderes Kind oder eine Familie. */
@@ -656,7 +784,7 @@ public class MainActivity extends Activity {
         }
 
         Updates.urgent(this);
-        if (!store.hasBirthDay && hands.only(page)) return;
+        if (!store.hasBirthDay && (place.only(page) || hands.only(page))) return;
         if (!store.hasBirthDay) {
             LinearLayout.LayoutParams big = new LinearLayout.LayoutParams(Ui.dp(this, 160), Ui.dp(this, 160));
             big.gravity = Gravity.CENTER_HORIZONTAL;
@@ -670,6 +798,7 @@ public class MainActivity extends Activity {
             return;
         }
 
+        place.switcher(page, false);
         hands.quick(page);
         SleepMath.Sleep last = store.last();
         SleepMath.Forecast f = store.forecast();
@@ -715,6 +844,7 @@ public class MainActivity extends Activity {
                         v -> editSleep(null)), Ui.full(this, 8));
             }
         }
+        daysTo = page.getChildAt(page.getChildCount() - 1);
         long event = last == null ? 0 : last.end == 0 ? last.start : last.end;
         if (last != null && now - event < 90 * SleepMath.MIN) {
             LinearLayout row = Ui.row(this);
@@ -755,7 +885,7 @@ public class MainActivity extends Activity {
         TextView t = Ui.text(this, T.t("{0} (geschätzt)", s), 14, Ui.DIM);
         t.setGravity(android.view.Gravity.CENTER);
         t.setMinHeight(Ui.dp(this, 48));
-        t.setOnClickListener(v -> new AlertDialog.Builder(this).setTitle(T.t("Leicht- und Tiefschlaf"))
+        t.setOnClickListener(v -> new Popup(this).setTitle(T.t("Leicht- und Tiefschlaf"))
                 .setMessage(T.t("Das Handy misst nichts. Die App rechnet nur mit dem Alter und der Zeit seit dem Einschlafen.\n\nEin Schlafzyklus dauert in diesem Alter im Mittel etwa {0} Minuten. Davon sind etwa {1} Minuten {2}. Die langen Striche im Bogen zeigen ihn.\n\nJedes Baby schläft anders, und mit jedem Zyklus wird die Schätzung ungenauer. Nach drei Zyklen nennt die App deshalb keine Uhrzeiten mehr. Die Werte stammen aus einer Studie mit 15 Kindern von 3 bis 24 Monaten. Für jüngere und ältere Kinder gelten andere Studien, und wann der Tiefschlaf im Zyklus beginnt, ist eine eigene Annahme.", p.cycle / SleepMath.MIN, (p.to - p.from) / SleepMath.MIN, deep))
                 .setPositiveButton(T.t("Gut"), null).setNeutralButton(T.t("Studie"), (d, w) -> browse(Phases.URL)).show());
         page.addView(t, Ui.full(this, 0));
@@ -860,6 +990,25 @@ public class MainActivity extends Activity {
         card(name, text, action, Ui.SURFACE);
     }
 
+    /** Mit „Gelesen“ rechts oben wie auf dem Zettel der Pinnwand, read == null ohne. */
+    void card(String name, String text, Runnable action, Runnable read) {
+        card(name, text, action, Ui.SURFACE);
+        if (read == null) return;
+        LinearLayout box = (LinearLayout) page.getChildAt(page.getChildCount() - 1), head = Ui.row(this);
+        View title = box.getChildAt(0);
+        box.removeViewAt(0);
+        head.addView(title, Ui.share(this, 0));
+        TextView b = Ui.text(this, T.t("Gelesen"), 15, Ui.ACCENT);
+        b.setTypeface(Ui.STRONG);
+        b.setGravity(Gravity.CENTER);
+        b.setMinHeight(Ui.dp(this, 48));
+        b.setPaddingRelative(Ui.dp(this, 16), 0, Ui.dp(this, 16), 0);
+        b.setOnClickListener(v -> read.run());
+        head.addView(b);
+        box.addView(head, 0);
+        box.setPaddingRelative(Ui.dp(this, 16), Ui.dp(this, 2), 0, Ui.dp(this, 13));
+    }
+
     void card(String name, String text, Runnable action, int color) {
         LinearLayout box = Ui.column(this);
         box.setPadding(Ui.dp(this, 16), Ui.dp(this, 13), Ui.dp(this, 16), Ui.dp(this, 13));
@@ -901,10 +1050,10 @@ public class MainActivity extends Activity {
 
     private void wake(long now) {
         SleepMath.Sleep last = store.last();
-        if (now - last.start < SleepMath.MIN) {
-            // Versehentlich getippt.
+        if (SleepMath.tooShort(last.start, now)) {
+            // Meist versehentlich getippt.
             store.sleeps.remove(last);
-            toast(T.t("Eintrag unter einer Minute verworfen"));
+            toast(T.t("Schlaf unter 5 Minuten zählt nicht und wird nicht gespeichert."));
         } else if (now - last.start > SleepMath.DAY) {
             toast(T.t("Der Eintrag läuft seit über 24 Stunden. Bitte stelle das Ende selbst ein."));
             editSleep(last);
@@ -1107,7 +1256,7 @@ public class MainActivity extends Activity {
 
     private void addMusic() {
         String[] ways = {T.t("In {0} suchen", "YouTube"), T.t("In {0} suchen", "Spotify"), T.t("In {0} suchen", "Amazon Music"), T.t("Link einfügen"), T.t("Musikdatei vom Handy"), T.t("Playlists aus meinem YouTube-Konto")};
-        new AlertDialog.Builder(this).setTitle(T.t("Musik hinzufügen")).setItems(ways, (d, i) -> {
+        new Popup(this).setTitle(T.t("Musik hinzufügen")).setItems(ways, (d, i) -> {
             if (i < 3) search(i);
             else if (i == 3) pasteLink();
             else if (i == 4) pickFile(new Intent(Intent.ACTION_OPEN_DOCUMENT).setType("audio/*").putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true), MUSIC);
@@ -1157,7 +1306,7 @@ public class MainActivity extends Activity {
     }
 
     private void removeVideo(Store.Video v) {
-        new AlertDialog.Builder(this).setTitle(T.t("Aus der Liste löschen?")).setMessage(v.title)
+        new Popup(this).setTitle(T.t("Aus der Liste löschen?")).setMessage(v.title)
                 .setNegativeButton(T.t("Abbrechen"), null)
                 .setPositiveButton(T.t("Löschen"), (d, w) -> {
                     store.videos.remove(v);
@@ -1169,7 +1318,7 @@ public class MainActivity extends Activity {
     /** app: 0 YouTube, 1 Spotify, 2 Amazon Music. */
     private void search(int app) {
         String[] terms = {T.t("Schlaflieder für Babys"), T.t("Spieluhr zum Einschlafen"), T.t("Weißes Rauschen Baby"), T.t("Klaviermusik für Babys")};
-        new AlertDialog.Builder(this).setTitle(T.t("In {0} suchen", app == 0 ? "YouTube" : app == 1 ? "Spotify" : "Amazon Music")).setItems(T.all(terms), (d, i) -> {
+        new Popup(this).setTitle(T.t("In {0} suchen", app == 0 ? "YouTube" : app == 1 ? "Spotify" : "Amazon Music")).setItems(T.all(terms), (d, i) -> {
             String link = app == 0 ? "https://www.youtube.com/results?search_query=" : app == 1 ? "https://open.spotify.com/search/" : MusicLink.amazonHome(java.util.Locale.getDefault().getCountry()) + "/search/";
             try {
                 startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(link + Uri.encode(terms[i]))));
@@ -1188,7 +1337,7 @@ public class MainActivity extends Activity {
         int pad = Ui.dp(this, 20);
         box.setPadding(pad, pad / 2, pad, 0);
         box.addView(e);
-        new AlertDialog.Builder(this).setTitle(T.t("Link einfügen")).setMessage(T.t("Aus YouTube, YouTube Music, Spotify oder Amazon Music")).setView(box)
+        new Popup(this).setTitle(T.t("Link einfügen")).setMessage(T.t("Aus YouTube, YouTube Music, Spotify oder Amazon Music")).setView(box)
                 .setNegativeButton(T.t("Abbrechen"), null)
                 .setPositiveButton(T.t("Hinzufügen"), (d, w) -> addVideo(e.getText().toString(), null)).show();
     }
@@ -1206,6 +1355,10 @@ public class MainActivity extends Activity {
             return;
         }
         if (intent == null || !Intent.ACTION_SEND.equals(intent.getAction())) return;
+        if (Take.from(this, intent)) {
+            setIntent(new Intent(this, MainActivity.class));
+            return;
+        }
         open(MUSIC_PAGE);
         addVideo(intent.getStringExtra(Intent.EXTRA_TEXT), intent.getStringExtra(Intent.EXTRA_SUBJECT));
         setIntent(new Intent(this, MainActivity.class));
@@ -1257,7 +1410,7 @@ public class MainActivity extends Activity {
         int pad = Ui.dp(this, 20);
         box.setPadding(pad, pad / 2, pad, 0);
         box.addView(e);
-        AlertDialog d = new AlertDialog.Builder(this).setTitle(T.t("Aus {0} hinzufügen", MusicLink.name(link))).setView(box)
+        AlertDialog d = new Popup(this).setTitle(T.t("Aus {0} hinzufügen", MusicLink.name(link))).setView(box)
                 .setNegativeButton(T.t("Abbrechen"), null)
                 .setPositiveButton(T.t("Hinzufügen"), (x, w) -> {
                     Store.Video v = new Store.Video();
@@ -1343,12 +1496,13 @@ public class MainActivity extends Activity {
         }));
         box.addView(from, Ui.full(this, 0));
         box.addView(to, Ui.full(this, 8));
+        box.addView(Ui.text(this, T.t("Schlaf unter 5 Minuten zählt nicht und wird nicht gespeichert."), 14, Ui.DIM), Ui.full(this, 8));
         int[] mood = {old == null ? 0 : old.mood};
         box.addView(Ui.text(this, T.t("Stimmung nach dem Aufwachen"), 14, Ui.DIM), Ui.full(this, 16));
         FrameLayout moods = new FrameLayout(this);
         box.addView(moods, Ui.full(this, 6));
         showMoods(moods, mood);
-        AlertDialog.Builder b = new AlertDialog.Builder(this)
+        AlertDialog.Builder b = new Popup(this)
                 .setTitle(old == null ? T.t("Schlaf nachtragen") : T.t("Eintrag ändern")).setView(box)
                 .setNegativeButton(T.t("Abbrechen"), null).setPositiveButton(T.t("Speichern"), null);
         if (old != null) b.setNeutralButton(T.t("Löschen"), (d, w) -> {
@@ -1484,6 +1638,11 @@ public class MainActivity extends Activity {
         startActivityForResult(new Intent(this, ScanActivity.class), SCAN);
     }
 
+    /** Sammelt die Codes von Familie oder Organisation, siehe Frames und Handover. */
+    void scanParts() {
+        startActivityForResult(new Intent(this, ScanActivity.class).putExtra(ScanActivity.PARTS, true), PARTS);
+    }
+
     /** Liefert ein verkleinertes Foto als vorläufige Datei. */
     void photo(java.util.function.Consumer<java.io.File> done) {
         photo(Media.SIDE, done);
@@ -1492,8 +1651,11 @@ public class MainActivity extends Activity {
     void photo(int side, java.util.function.Consumer<java.io.File> done) {
         onPhoto = done;
         photoSide = side;
-        new AlertDialog.Builder(this).setTitle(T.t("Foto")).setItems(new String[] {T.t("Jetzt aufnehmen"), T.t("Aus den Fotos wählen")}, (d, i) -> {
+        // Speisepläne und Elternbriefe kommen oft als PDF, daraus wird ein Bild.
+        boolean pdf = side == Media.PAPER && Take.pdfs();
+        new Popup(this).setTitle(T.t("Foto")).setItems(pdf ? new String[] {T.t("Jetzt aufnehmen"), T.t("Aus den Fotos wählen"), T.t("PDF wählen")} : new String[] {T.t("Jetzt aufnehmen"), T.t("Aus den Fotos wählen")}, (d, i) -> {
             if (i == 0) camera();
+            else if (i == 2) pickFile(new Intent(Intent.ACTION_GET_CONTENT).setType("application/pdf"), PDF);
             else pickFile(new Intent(Intent.ACTION_GET_CONTENT).setType("image/*"), GALLERY);
         }).show();
     }
@@ -1520,6 +1682,8 @@ public class MainActivity extends Activity {
     @Override
     public void onRequestPermissionsResult(int code, String[] names, int[] results) {
         super.onRequestPermissionsResult(code, names, results);
+        Voice.answered(this, code, results);
+        if (code == Handover.ASK) Handover.answered();
         if (code != CAMERA) return;
         if (results.length > 0 && results[0] == PackageManager.PERMISSION_GRANTED) camera();
         else toast(T.t("Ohne Kamera kannst du ein Foto aus deiner Galerie wählen."));
@@ -1550,7 +1714,7 @@ public class MainActivity extends Activity {
     void photos(java.util.function.Consumer<List<AlbumPage.Shot>> done) {
         onPhotos = done;
         long today = LocalDate.now(zone).toEpochDay();
-        new AlertDialog.Builder(this).setTitle(T.t("Fotos hinzufügen")).setItems(new String[] {T.t("Jetzt aufnehmen"), T.t("Aus den Fotos wählen")}, (d, i) -> {
+        new Popup(this).setTitle(T.t("Fotos hinzufügen")).setItems(new String[] {T.t("Jetzt aufnehmen"), T.t("Aus den Fotos wählen")}, (d, i) -> {
             if (i == 0) {
                 onPhoto = f -> done.accept(new ArrayList<>(java.util.Collections.singletonList(new AlbumPage.Shot(f, today))));
                 photoSide = Media.BOOK;
@@ -1697,7 +1861,7 @@ public class MainActivity extends Activity {
         box.addView(Ui.text(this, T.t("Trage beim Geburtstag das echte Datum ein. Kam dein Baby mehr als drei Wochen zu früh, rechnet die App Schlaf und Tipps bis zum zweiten Geburtstag ab dem errechneten Termin. U-Untersuchungen und Impfungen richten sich nach dem Geburtstag. Mädchen oder Junge braucht nur die Wachstumskurve. Die Daten bleiben auf diesem Handy, außer du teilst sie selbst."), 14, Ui.DIM), Ui.full(this, 12));
         ScrollView s = new ScrollView(this);
         s.addView(box);
-        AlertDialog.Builder b = new AlertDialog.Builder(this).setTitle(T.t("Dein Baby")).setView(s)
+        AlertDialog.Builder b = new Popup(this).setTitle(T.t("Dein Baby")).setView(s)
                 .setNegativeButton(T.t("Abbrechen"), null).setPositiveButton(T.t("Speichern"), null);
         // Der zweite Elternteil braucht nichts einzutippen.
         if (!store.hasBirthDay) b.setNeutralButton(T.t("Einladung annehmen"), (d, w) -> families.invited());
@@ -1741,7 +1905,7 @@ public class MainActivity extends Activity {
     void saveBackup(int child) {
         backupOf = child;
         String who = child < 0 ? "" : " " + Children.name(this, child).replaceAll("[\\\\/:*?\"<>|]", " ");
-        pickFile(new Intent(Intent.ACTION_CREATE_DOCUMENT).setType("application/json").putExtra(Intent.EXTRA_TITLE, "Zwergentakt" + who + " " + LocalDate.now(zone) + ".json"), SAVE_BACKUP);
+        pickFile(new Intent(Intent.ACTION_CREATE_DOCUMENT).setType(Zwergenfile.TYPE).putExtra(Intent.EXTRA_TITLE, "Zwergentakt" + who + " " + LocalDate.now(zone) + Zwergenfile.END), SAVE_BACKUP);
     }
 
     void saveRecovery() {
@@ -1754,7 +1918,7 @@ public class MainActivity extends Activity {
 
     void saveReport() {
         int[] days = {7, 14, 30};
-        new AlertDialog.Builder(this).setTitle(T.t("Zeitraum für den Bericht")).setItems(new String[] {T.t("7 Tage"), T.t("14 Tage"), T.t("30 Tage")}, (d, i) -> {
+        new Popup(this).setTitle(T.t("Zeitraum für den Bericht")).setItems(new String[] {T.t("7 Tage"), T.t("14 Tage"), T.t("30 Tage")}, (d, i) -> {
             reportDays = days[i];
             pickFile(new Intent(Intent.ACTION_CREATE_DOCUMENT).setType("application/pdf")
                     .putExtra(Intent.EXTRA_TITLE, "Zwergentakt Bericht " + kid() + LocalDate.now(zone) + ".pdf"), REPORT);
@@ -1764,6 +1928,19 @@ public class MainActivity extends Activity {
     void saveCsv() {
         ParentLock.guard(this, ParentLock.DATA, () -> pickFile(new Intent(Intent.ACTION_CREATE_DOCUMENT).setType("text/csv")
                 .putExtra(Intent.EXTRA_TITLE, "Zwergentakt " + kid() + LocalDate.now(zone) + ".csv"), SAVE_CSV));
+    }
+
+    /** Was in die Datei kommt, hat DatesPage sich schon gemerkt. */
+    void saveDates(boolean pdf, String name) {
+        pickFile(new Intent(Intent.ACTION_CREATE_DOCUMENT).setType(pdf ? "application/pdf" : "text/csv").putExtra(Intent.EXTRA_TITLE, name + (pdf ? ".pdf" : ".csv")), pdf ? SAVE_PLAN : SAVE_DATES);
+    }
+
+    /** Alle Einträge zum Lesen in anderen Programmen, ohne Verschlüsselung. */
+    void saveJson() {
+        ParentLock.guard(this, ParentLock.DATA, () -> new Popup(this).setTitle(T.t("Lesbare Kopie speichern?"))
+                .setMessage(T.t("Diese Datei ist nicht verschlüsselt. Jeder, der sie öffnet, kann alles lesen. Zum Sichern nimm besser „Sicherung speichern“."))
+                .setNegativeButton(T.t("Abbrechen"), null).setPositiveButton(T.t("Speichern"), (d, w) -> pickFile(new Intent(Intent.ACTION_CREATE_DOCUMENT).setType("application/json")
+                        .putExtra(Intent.EXTRA_TITLE, "Zwergentakt " + LocalDate.now(zone) + ".json"), SAVE_JSON)).show());
     }
 
     void chooseBackupFolder() {
@@ -1808,7 +1985,14 @@ public class MainActivity extends Activity {
             String code = data.getStringExtra(ScanActivity.CODE);
             onCode = null;
             // Wurde die App inzwischen neu gestartet, geht der Code an den Vorrat.
-            if (code != null) (done == null ? (java.util.function.Consumer<String>) stock::scanned : done).accept(code);
+            if (code != null && Frames.is(code)) toast(T.t("Dieser Code gehört zu Kita und Schule. Öffne dort „Code scannen“."));
+            else if (code != null) (done == null ? (java.util.function.Consumer<String>) stock::scanned : done).accept(code);
+            return;
+        }
+        if (request == PARTS) {
+            String extra = data.getStringExtra(ScanActivity.CODE), code = extra == null || extra.isEmpty() ? Handover.taken : extra;
+            Handover.taken = "";
+            if (!code.isEmpty()) Handover.read(this, code);
             return;
         }
         if (request == MUSIC) {
@@ -1819,6 +2003,12 @@ public class MainActivity extends Activity {
         Uri uri = data.getData();
         if (request == GALLERY) {
             photoReady(uri);
+            return;
+        }
+        if (request == PDF) {
+            java.util.function.Consumer<java.io.File> done = onPhoto;
+            onPhoto = null;
+            if (done != null) Take.pdf(this, uri, done);
             return;
         }
         if (request == SAVE_BOOK) {
@@ -1832,7 +2022,7 @@ public class MainActivity extends Activity {
         try {
             if (request == SAVE_BACKUP) {
                 try (java.io.OutputStream out = getContentResolver().openOutputStream(uri, "wt")) {
-                    out.write((backupOf < 0 ? Keys.seal(this, Children.backup(this)) : Keys.seal(this, Children.single(this, backupOf), backupOf)).getBytes("UTF-8"));
+                    out.write(Zwergenfile.bytes(backupOf < 0 ? Keys.seal(this, Children.backup(this)) : Keys.seal(this, Children.single(this, backupOf), backupOf)));
                 }
                 if (backupOf < 0 || !Children.several(this)) AutoBackup.savedByHand(this);
                 toast(T.t("Sicherung gespeichert"));
@@ -1841,11 +2031,22 @@ public class MainActivity extends Activity {
                     out.write(VaultForm.recoveryText(Keys.recovery(this)).getBytes("UTF-8"));
                 }
                 toast(T.t("Code gespeichert"));
+            } else if (request == SAVE_JSON) {
+                String copy = Place.plain(Children.backup(this));
+                try (java.io.OutputStream out = getContentResolver().openOutputStream(uri, "wt")) {
+                    out.write(copy.getBytes("UTF-8"));
+                }
+                toast(T.t("Kopie gespeichert"));
             } else if (request == SAVE_CSV) {
                 try (java.io.OutputStream out = getContentResolver().openOutputStream(uri, "wt")) {
-                    out.write(Csv.write(store.sleeps, store.events, store.appointments, store.settings, zone).getBytes("UTF-8"));
+                    out.write(Csv.write(store.sleeps, Done.shown(store.events), Dates.veil(store.appointments), store.settings, zone).getBytes("UTF-8"));
                 }
                 toast(T.t("Tabelle gespeichert"));
+            } else if (request == SAVE_DATES || request == SAVE_PLAN) {
+                try (java.io.OutputStream out = getContentResolver().openOutputStream(uri, "wt")) {
+                    dates.write(out, request == SAVE_PLAN);
+                }
+                toast(T.t("Kalender gespeichert"));
             } else if (request == REPORT) {
                 try (java.io.OutputStream out = getContentResolver().openOutputStream(uri, "wt")) {
                     Report.write(out, store, reportDays == 0 ? 14 : reportDays, System.currentTimeMillis(), zone);
@@ -1859,12 +2060,7 @@ public class MainActivity extends Activity {
                 if (request == NEW_FAMILY) families.created(uri);
                 else families.accept(uri);
             } else if (request == OPEN_BACKUP) {
-                String file;
-                try (InputStream in = getContentResolver().openInputStream(uri)) {
-                    java.util.Scanner s = new java.util.Scanner(in, "UTF-8").useDelimiter("\\A");
-                    file = s.hasNext() ? s.next() : "";
-                }
-                VaultForm.unlock(this, file, text -> BackupForm.open(this, text));
+                VaultForm.unlock(this, Sync.read(this, uri), text -> BackupForm.open(this, text));
             }
         } catch (java.io.IOException | RuntimeException e) {
             toast(T.t("Die Datei konnte nicht gelesen oder geschrieben werden."));
@@ -1876,16 +2072,16 @@ public class MainActivity extends Activity {
             toast(T.t("Das geht erst ab Android 10."));
             return;
         }
-        new AlertDialog.Builder(this).setTitle(T.t("Was soll auf den Tonie?")).setItems(T.all(Synth.NAMES), (d, sound) -> {
+        new Popup(this).setTitle(T.t("Was soll auf den Tonie?")).setItems(T.all(Synth.NAMES), (d, sound) -> {
             int[] minutes = {10, 30, 60};
-            new AlertDialog.Builder(this).setTitle(T.t("Wie lang?")).setItems(new String[] {T.t("10 Minuten"), T.t("30 Minuten"), T.t("60 Minuten")},
+            new Popup(this).setTitle(T.t("Wie lang?")).setItems(new String[] {T.t("10 Minuten"), T.t("30 Minuten"), T.t("60 Minuten")},
                     (e, i) -> export(sound, minutes[i])).show();
         }).show();
     }
 
     private void export(int sound, int minutes) {
         boolean[] stop = {false};
-        AlertDialog d = new AlertDialog.Builder(this).setTitle(T.t("Datei wird erstellt")).setMessage("0 %")
+        AlertDialog d = new Popup(this).setTitle(T.t("Datei wird erstellt")).setMessage("0 %")
                 .setCancelable(false).setNegativeButton(T.t("Abbrechen"), (x, w) -> stop[0] = true).show();
         new Thread(() -> {
             String message;
@@ -1902,7 +2098,7 @@ public class MainActivity extends Activity {
             handler.post(() -> {
                 if (isDestroyed()) return;
                 d.dismiss();
-                if (text != null) new AlertDialog.Builder(this).setMessage(text).setPositiveButton("OK", null).show();
+                if (text != null) new Popup(this).setMessage(text).setPositiveButton("OK", null).show();
             });
         }).start();
     }
@@ -1944,7 +2140,7 @@ public class MainActivity extends Activity {
     void askAlarm() {
         askNotifications();
         if (Build.VERSION.SDK_INT < 34 || getSystemService(android.app.NotificationManager.class).canUseFullScreenIntent()) return;
-        new AlertDialog.Builder(this).setTitle(T.t("Wecker über der Bildschirmsperre"))
+        new Popup(this).setTitle(T.t("Wecker über der Bildschirmsperre"))
                 .setMessage(T.t("Erlaube Benachrichtigungen im Vollbild, damit du den Wecker direkt auf dem gesperrten Handy ausschalten kannst."))
                 .setNegativeButton(T.t("Später"), null).setPositiveButton(T.t("Einstellungen"), (d, w) -> startActivity(
                         new Intent(android.provider.Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT, Uri.parse("package:" + getPackageName())))).show();

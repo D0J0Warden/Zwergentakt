@@ -41,6 +41,7 @@ final class AllPage {
 
     private void head(LinearLayout page, String title) {
         a.life.head(page, title, T.t("Alle Kinder zusammen. Tippe auf einen Eintrag, um ihn beim Kind zu öffnen und zu ändern."));
+        if (title.equals("Elternabende und Fristen") || title.equals("Klassenarbeiten und Prüfungen") || title.equals("Schulferien")) a.dates.link(page);
     }
 
     private String name(Store s) {
@@ -91,6 +92,7 @@ final class AllPage {
         }
         rows.sort((x, y) -> Long.compare(x.at, y.at));
         rows(page, new ArrayList<>(rows.subList(0, Math.min(VISITS, rows.size()))), T.t("Keine kommenden Termine."));
+        if (a.dates.opens()) page.addView(Ui.button(a, T.t("Alle Termine der Familie"), false, v -> a.open(MainActivity.DATES)), Ui.full(a, 12));
     }
 
     // ---------------------------------------------------------------- Wunschlisten

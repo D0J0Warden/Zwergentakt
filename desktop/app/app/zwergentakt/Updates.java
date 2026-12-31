@@ -42,6 +42,11 @@ final class Updates {
 
     static void plan(Context c) {}
 
+    /** Grund, wenn eine Funktion von außen angehalten ist, siehe Switches. Hier nie. */
+    static String paused(Context c, String key) {
+        return "";
+    }
+
     static void urgent(MainActivity a) {}
 
     static void family(MainActivity a, LinearLayout page, int home) {}
@@ -57,7 +62,7 @@ final class Updates {
 
     /** Von selbst sucht die App erst, wenn jemand Ja gesagt hat. Gefragt wird einmal. */
     private static void offer(MainActivity a) {
-        new AlertDialog.Builder(a).setTitle(T.t("Updates von GitHub"))
+        new Popup(a).setTitle(T.t("Updates von GitHub"))
                 .setMessage(T.t("Soll Zwergentakt einmal am Tag nach einer neuen Version sehen? {0} Ändern kannst du das jederzeit unter „Einstellungen“, „Handy und Geräte“.", T.t(ABOUT)))
                 .setNegativeButton(T.t("Nein"), (d, w) -> turn(a, false)).setPositiveButton(T.t("Ja"), (d, w) -> turn(a, true)).show();
     }
@@ -65,12 +70,12 @@ final class Updates {
     static void settings(MainActivity a, LinearLayout box) {
         BrowserForm.settings(a, box);
         if (!here()) return;
-        box.addView(Ui.text(a, T.t("Updates von GitHub"), 16, Ui.TEXT), Ui.full(a, 14));
+        box.addView(Look.heading(a, "🆕", T.t("Updates von GitHub")), Ui.full(a, 14));
         box.addView(Ui.choice(a, new String[] {T.t("Täglich nachsehen"), T.t("Aus")}, on(a) ? 0 : 1, i -> turn(a, i == 0)), Ui.full(a, 6));
         box.addView(Ui.text(a, T.t(ABOUT), 14, Ui.DIM), Ui.full(a, 6));
         String v = found(a);
         if (!v.isEmpty()) box.addView(Ui.button(a, T.t("Version {0} installieren", v), true, x -> install(a)), Ui.full(a, 8));
-        else box.addView(Ui.button(a, T.t("Jetzt nach Updates sehen"), false, x -> {
+        else box.addView(Ui.button(a, "🔄  " + T.t("Jetzt nach Updates sehen"), false, x -> {
             a.toast(T.t("Sieht bei GitHub nach …"));
             check(a, true);
         }), Ui.full(a, 8));
@@ -108,7 +113,7 @@ final class Updates {
     }
 
     private static void ask(MainActivity a, String text, String yes) {
-        new AlertDialog.Builder(a).setTitle(T.t("Zwergentakt {0} ist da", found(a))).setMessage(text)
+        new Popup(a).setTitle(T.t("Zwergentakt {0} ist da", found(a))).setMessage(text)
                 .setNegativeButton(T.t("Abbrechen"), null).setPositiveButton(yes, (d, w) -> load(a)).show();
     }
 
@@ -127,7 +132,7 @@ final class Updates {
     }
 
     private static void failed(MainActivity a) {
-        new AlertDialog.Builder(a).setTitle(T.t("Updates von GitHub")).setMessage(T.t("Das Update ließ sich nicht installieren. Du kannst die Datei auch auf GitHub laden."))
+        new Popup(a).setTitle(T.t("Updates von GitHub")).setMessage(T.t("Das Update ließ sich nicht installieren. Du kannst die Datei auch auf GitHub laden."))
                 .setNegativeButton(T.t("Abbrechen"), null).setPositiveButton(T.t("GitHub öffnen"), (d, w) -> web.Js.open("https://github.com/D0J0Warden/Zwergentakt/releases/latest")).show();
     }
 }

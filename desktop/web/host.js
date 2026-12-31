@@ -45,6 +45,34 @@ var host = (function() {
     put('prefs', name, value);
   };
 
+  /** k mal der Punkt (x, y) auf P-256, in Jacobi-Koordinaten nach SEC 1. Rechnet bei jedem Bit dieselben Schritte. */
+  h.curve = function(k, x, y) {
+    var B = BigInt, P = B('0xffffffff00000001000000000000000000000000ffffffffffffffffffffffff'), two = B(2), three = B(3), four = B(4), eight = B(8), nil = B(0), one = B(1), sum = null;
+    function mod(a) { a %= P; return a < nil ? a + P : a; }
+    function twice(p) {
+      var zz = mod(p[2] * p[2]), yy = mod(p[1] * p[1]), s = mod(four * p[0] * yy), m = mod(three * (p[0] - zz) * (p[0] + zz)), a = mod(m * m - two * s);
+      return [a, mod(m * (s - a) - eight * yy * yy), mod(two * p[1] * p[2])];
+    }
+    function plus(p, q) {
+      var zz = mod(p[2] * p[2]), e = mod(q[0] * zz - p[0]), r = mod(mod(q[1] * zz) * p[2] - p[1]), ee = mod(e * e), eee = mod(ee * e), v = mod(p[0] * ee), a = mod(r * r - eee - two * v);
+      return [a, mod(r * (v - a) - p[1] * eee), mod(p[2] * e)];
+    }
+    // Der Kehrwert nach Fermat, a hoch P - 2.
+    function inverse(a) {
+      for (var r = one, e = P - two; e > nil; e >>= one, a = mod(a * a)) if (e & one) r = mod(r * a);
+      return r;
+    }
+    k = B('0x' + k);
+    var q = [B('0x' + x), B('0x' + y), one];
+    for (var i = 255; i >= 0; i--) {
+      if (sum) sum = twice(sum);
+      var more = sum ? plus(sum, q) : q;
+      if (k >> B(i) & one) sum = more;
+    }
+    var z = inverse(sum[2]), zz = mod(z * z);
+    return mod(sum[0] * zz).toString(16) + ',' + mod(mod(sum[1] * zz) * z).toString(16);
+  };
+
   /** Texte und Lizenzen der Web-App, vor dem Start geladen: Ein wartender Abruf geht nicht in jedem Browser über worker.js und fehlte sonst ohne Internet. */
   var loaded = new Map();
   function load() {
@@ -197,6 +225,31 @@ var host = (function() {
     a.click();
     setTimeout(function() { URL.revokeObjectURL(a.href); }, 60000);
   };
+  /** Erst laden, dann zeigen: GitHub liefert die Datei nicht als Video aus. */
+  h.film = function(url, close, title, failed) {
+    var box = document.createElement('dialog'), v = document.createElement('video'), b = document.createElement('button'), t = document.createElement('p'), src = '';
+    box.style.cssText = 'padding:12px;border:0;border-radius:20px;background:#0d1833;color:#f0f4ff;text-align:center;max-width:95vw';
+    v.style.cssText = 'display:none;max-width:90vw;max-height:78vh;border-radius:12px';
+    b.style.cssText = 'display:block;margin:12px auto 0;padding:12px 28px;border:0;border-radius:24px;background:#24345f;color:inherit;font:inherit';
+    v.controls = true;
+    v.playsInline = true;
+    v.setAttribute('aria-label', title);
+    t.textContent = title + ' …';
+    b.textContent = close;
+    b.onclick = function() { box.close(); };
+    box.onclose = function() { v.pause(); if (src) URL.revokeObjectURL(src); src = 'x'; box.remove(); };
+    box.append(t, v, b);
+    document.body.append(box);
+    box.showModal();
+    fetch(url).then(function(r) { if (!r.ok) throw r.status; return r.arrayBuffer(); }).then(function(d) {
+      if (src) return;
+      src = URL.createObjectURL(new Blob([d], {type: 'video/mp4'}));
+      t.style.display = 'none';
+      v.style.display = 'block';
+      v.src = src;
+      v.play().catch(function() {});
+    }).catch(function() { t.textContent = failed; });
+  };
   h.append = function(name, part) {
     if (!parts.has(name)) parts.set(name, []);
     parts.get(name).push(new Blob([part]));
@@ -225,6 +278,16 @@ var host = (function() {
     if (navigator.canShare && navigator.canShare({files: [f]}) && matchMedia('(pointer: coarse)').matches) navigator.share({files: [f]}).catch(function() {});
     else h.download(name, type, data);
   };
+  h.pack = [];
+  /** Am Computer gibt es kein gemeinsames Teilen: Text in die Zwischenablage, Bilder als Dateien. */
+  h.sharePack = function(title, text) {
+    var files = h.pack;
+    h.pack = [];
+    if (navigator.canShare && navigator.canShare({files: files}) && matchMedia('(pointer: coarse)').matches) return navigator.share({files: files, title: title || undefined, text: text}).catch(function() {});
+    files.forEach(function(f) { h.download(f.name, f.type, f); });
+    h.copy(text);
+    h.toast(h.words.copied);
+  };
   h.open = function(url) {
     if (/^https?:/.test(url)) window.open(url, '_blank', 'noopener');
     else location.href = url;
@@ -249,7 +312,7 @@ var host = (function() {
     v.className = 'camera';
     v.muted = v.playsInline = true;
     box.append(v);
-    (navigator.mediaDevices ? navigator.mediaDevices.getUserMedia({video: {facingMode: 'environment', width: {ideal: 1280}}}) : Promise.reject()).then(function(s) {
+    (navigator.mediaDevices ? navigator.mediaDevices.getUserMedia({video: {facingMode: 'environment', width: {ideal: 1920}}}) : Promise.reject()).then(function(s) {
       stream = s;
       if (stopped) return s.getTracks().forEach(function(t) { t.stop(); });
       v.srcObject = s;
@@ -303,10 +366,11 @@ var host = (function() {
         open = '';
         for (var i = e.resultIndex; i < e.results.length; i++) {
           var t = e.results[i][0].transcript.trim();
-          if (e.results[i].isFinal) sure += (sure ? ' ' : '') + t;
+          // Jeder Abschnitt steht in einer eigenen Zeile, was zusammengehört, fügt Say wieder zusammen.
+          if (e.results[i].isFinal) sure += (sure ? '\n' : '') + t;
           else open += (open ? ' ' : '') + t;
         }
-        live(sure + (sure && open ? ' ' : '') + open);
+        live(sure + (sure && open ? '\n' : '') + open);
       };
       r.onerror = function(e) { if (e.error !== 'no-speech') stopped = true; };
       // Nach längerer Stille hört der Browser von selbst auf.
@@ -317,17 +381,41 @@ var host = (function() {
     return {stop: function() { stopped = true; try { r.stop(); } catch (e) { end(); } setTimeout(end, 4000); }};
   };
   h.record = function(bits) {
-    var chunks = [], stream, r;
+    var chunks = [], stream, r, sound, ear, wave, top = 0, timer;
     navigator.mediaDevices.getUserMedia({audio: true}).then(function(s) {
       stream = s;
       if (chunks === null) return s.getTracks().forEach(function(t) { t.stop(); });
       r = new MediaRecorder(s, {audioBitsPerSecond: bits, mimeType: ['audio/webm;codecs=opus', 'audio/mp4'].find(function(t) { return MediaRecorder.isTypeSupported(t); }) || ''});
       r.ondataavailable = async function(e) { var l = chunks; if (l) l.push(new Int8Array(await e.data.arrayBuffer())); };
       r.start(200);
+      // Nur die Lautstärke, damit die Aufnahme bei Stille enden kann.
+      try {
+        sound = new AudioContext();
+        ear = sound.createAnalyser();
+        ear.fftSize = 2048;
+        wave = new Float32Array(2048);
+        sound.createMediaStreamSource(s).connect(ear);
+        timer = setInterval(listen, 40);
+      } catch (e) {}
     }, function() {});
-    return {end: function() {
+    function listen() {
+      ear.getFloatTimeDomainData(wave);
+      for (var i = 0; i < wave.length; i++) top = Math.max(top, Math.abs(wave[i]));
+    }
+    return {peak: function() {
+      // Ohne Messung zählt alles als Ton, dann endet nichts von selbst.
+      var t = timer && sound.state === 'running' ? Math.min(32767, Math.round(top * 32767)) : 32767;
+      top = 0;
+      return t;
+    }, hold: function(on) {
+      if (r && r.state === (on ? 'recording' : 'paused')) r[on ? 'pause' : 'resume']();
+      if (stream) stream.getTracks().forEach(function(t) { t.enabled = !on; });
+    }, end: function() {
       var l = chunks || [], n = 0, a;
       chunks = null;
+      clearInterval(timer);
+      if (sound) sound.close();
+      sound = timer = null;
       if (r && r.state !== 'inactive') r.stop();
       if (stream) stream.getTracks().forEach(function(t) { t.stop(); });
       l.forEach(function(c) { n += c.length; });
@@ -477,6 +565,20 @@ var host = (function() {
     }
   };
 
+  // ---------------------------------------------------------------- Vollbild
+
+  /** Im Windows-Programm ersetzt, siehe windows/windows.js. Das iPhone kennt keinen Vollbildmodus für Seiten. */
+  h.wide = {
+    tell: function() {},
+    can: function() { return !!document.fullscreenEnabled; },
+    on: function() { return !!document.fullscreenElement; },
+    turn: function() {
+      var p = h.wide.on() ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+      if (p) p.catch(function() {});
+    }
+  };
+  document.addEventListener('fullscreenchange', function() { h.wide.tell(h.wide.on() ? 1 : 0); });
+
   // ---------------------------------------------------------------- Web-App
 
   /** Von einer Webseite geöffnet, nicht als einzelne Datei und nicht im Windows-Programm. */
@@ -505,14 +607,33 @@ var host = (function() {
     });
   }
 
+  /** Eine Vorschau, etwa im Chat oder in der E-Mail, verbietet das Speichern ganz. */
+  function denied() {
+    message('Das ist nur eine Vorschau, hier kann Zwergentakt nichts speichern. Lade die Datei herunter und öffne sie mit Chrome, Edge oder Firefox.', 'This is only a preview, Zwergentakt cannot save anything here. Download the file and open it with Chrome, Edge or Firefox.');
+  }
+
+  async function launch() {
+    // Die eigene Datei gehört nicht zu denen, nach denen ask fragt.
+    mine = handles.get(SELF) || null;
+    handles.delete(SELF);
+    // Im Windows-Programm sind es eigene Dateien, siehe windows/windows.js.
+    if (window.revive) handles.forEach(function(x, k) { handles.set(k, revive(x)); });
+    if (navigator.permissions) await navigator.permissions.query({name: 'microphone'}).then(function(p) { h.microphone = p.state === 'granted'; }, function() {});
+    await Promise.all(['body', 'strong', 'head'].map(function(n) { return document.fonts.load('16px nunito-' + n); })).catch(function() {});
+    await load();
+    document.getElementById('wait').remove();
+    start();
+  }
+
   h.begin = function() {
     // Zwei offene Fenster würden sich gegenseitig alte Stände überschreiben.
     var lock = navigator.locks ? new Promise(function(done) {
-      navigator.locks.request('zwergentakt', {ifAvailable: true}, function(l) { done(!!l); return l ? new Promise(function() {}) : null; });
+      navigator.locks.request('zwergentakt', {ifAvailable: true}, function(l) { done(!!l); return l ? new Promise(function() {}) : null; }).catch(function() { done(true); });
     }) : Promise.resolve(true);
     lock.then(function(free) {
       if (!free) return message('Zwergentakt ist schon in einem anderen Fenster offen.', 'Zwergentakt is already open in another window.');
-      var r = indexedDB.open('zwergentakt', 1);
+      var r;
+      try { r = indexedDB.open('zwergentakt', 1); } catch (e) { return denied(); }
       r.onupgradeneeded = function() { ['prefs', 'files', 'handles'].forEach(function(n) { r.result.createObjectStore(n); }); };
       r.onerror = function() { message('Der Browser erlaubt hier kein Speichern, zum Beispiel im privaten Modus.', 'This browser does not allow saving here, for example in private mode.'); };
       r.onsuccess = async function() {
@@ -521,16 +642,7 @@ var host = (function() {
         kept = await all('prefs');
         files = await all('files');
         handles = await all('handles');
-        // Die eigene Datei gehört nicht zu denen, nach denen ask fragt.
-        mine = handles.get(SELF) || null;
-        handles.delete(SELF);
-        // Im Windows-Programm sind es eigene Dateien, siehe windows/windows.js.
-        if (window.revive) handles.forEach(function(x, k) { handles.set(k, revive(x)); });
-        if (navigator.permissions) await navigator.permissions.query({name: 'microphone'}).then(function(p) { h.microphone = p.state === 'granted'; }, function() {});
-        await Promise.all(['body', 'strong', 'head'].map(function(n) { return document.fonts.load('16px nunito-' + n); })).catch(function() {});
-        await load();
-        document.getElementById('wait').remove();
-        start();
+        launch();
       };
     });
     history.pushState(1, '');

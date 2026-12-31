@@ -1,6 +1,6 @@
 [package]
 name = "zwergentakt"
-version = "5.8.0"
+version = "6.0.0"
 edition = "2021"
 license-file = "../../LICENSE"
 publish = false

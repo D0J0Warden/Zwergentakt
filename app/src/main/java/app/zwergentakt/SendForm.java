@@ -76,7 +76,7 @@ final class SendForm {
         }), Ui.full(a, 8));
         ScrollView s = new ScrollView(a);
         s.addView(box);
-        d[0] = new AlertDialog.Builder(a).setTitle(title).setView(s).setNegativeButton(T.t("Abbrechen"), null).show();
+        d[0] = new Popup(a).setTitle(title).setView(s).setNegativeButton(T.t("Abbrechen"), null).show();
     }
 
     // ---------------------------------------------------------------- Bei der anderen Familie
@@ -103,7 +103,7 @@ final class SendForm {
             }
             String[] names = new String[open.size()];
             for (int i = 0; i < names.length; i++) names[i] = Children.name(a, open.get(i));
-            new AlertDialog.Builder(a).setTitle(T.t("Für wen?")).setItems(names, (d, i) -> take(a, open.get(i), pin)).show();
+            new Popup(a).setTitle(T.t("Für wen?")).setItems(names, (d, i) -> take(a, open.get(i), pin)).show();
         }), Ui.full(a, 8));
     }
 

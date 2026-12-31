@@ -41,4 +41,12 @@ public final class Bundle {
     public String getString(String k) {
         return (String) all.get(k);
     }
+
+    public void putIntArray(String k, int[] v) {
+        all.put(k, v);
+    }
+
+    public int[] getIntArray(String k) {
+        return (int[]) all.get(k);
+    }
 }

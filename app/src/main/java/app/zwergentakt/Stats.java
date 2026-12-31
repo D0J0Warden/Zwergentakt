@@ -58,7 +58,7 @@ final class Stats {
         LocalDate first = days.get(0).date, today = dayOf(now, s, z);
         // Tragen zwei Handys denselben Schlaf ein, zählt die gemeinsame Zeit einmal.
         long done = 0;
-        for (SleepMath.Sleep x : sleeps) {
+        for (SleepMath.Sleep x : SleepMath.counted(sleeps)) {
             long end = x.end == 0 ? now : x.end, from = Math.max(x.start, done), len = end - from;
             boolean fresh = x.start >= done;
             done = Math.max(done, end);

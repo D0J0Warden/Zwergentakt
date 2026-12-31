@@ -5,6 +5,7 @@ import android.content.ClipData;
 import android.content.Intent;
 import android.graphics.Bitmap;
 import android.net.Uri;
+import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -79,26 +80,51 @@ final class PhotoField {
     }
 
     static void show(MainActivity a, File f) {
+        show(a, java.util.Collections.singletonList(f), 0);
+    }
+
+    /** Mehrere Fotos zum Durchblättern, mit dem Finger oder den Pfeilen. */
+    static void show(MainActivity a, java.util.List<File> all, int at) {
         Dialog d = new Dialog(a, android.R.style.Theme_Black_NoTitleBar);
+        if (fill(a, d, all, at)) d.show();
+    }
+
+    private static boolean fill(MainActivity a, Dialog d, java.util.List<File> all, int at) {
+        File f = all.get(at);
         LinearLayout box = Ui.column(a);
         box.setBackgroundColor(0xFF000000);
         Bitmap b = Media.load(f, 1600);
         if (b == null) {
             a.toast(T.t("Das Foto konnte nicht gelesen werden."));
-            return;
+            return false;
         }
         ZoomView i = new ZoomView(a, b);
         i.setContentDescription(T.t("Foto"));
         box.addView(i, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
-        LinearLayout row = Ui.row(a);
         int pad = Ui.dp(a, 16);
+        if (all.size() > 1) {
+            i.turn = by -> at + by >= 0 && at + by < all.size() && fill(a, d, all, at + by);
+            LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(Ui.dp(a, 48), Ui.dp(a, 48)), q = new LinearLayout.LayoutParams(Ui.dp(a, 48), Ui.dp(a, 48));
+            LinearLayout turn = Ui.row(a);
+            turn.setPadding(pad, Ui.dp(a, 8), pad, 0);
+            View back = Ui.icon(a, R.drawable.ic_back, "Voriges Foto", () -> i.turn.turn(-1)), next = Ui.icon(a, R.drawable.ic_next, "Nächstes Foto", () -> i.turn.turn(1));
+            back.setVisibility(at > 0 ? View.VISIBLE : View.INVISIBLE);
+            next.setVisibility(at < all.size() - 1 ? View.VISIBLE : View.INVISIBLE);
+            TextView count = Ui.text(a, T.t("{0} von {1}", at + 1, all.size()), 15, Ui.DIM);
+            count.setGravity(android.view.Gravity.CENTER);
+            turn.addView(back, p);
+            turn.addView(count, Ui.share(a, 0));
+            turn.addView(next, q);
+            box.addView(turn);
+        }
+        LinearLayout row = Ui.row(a);
         row.setPadding(pad, pad, pad, pad * 2);
         TextView close = Ui.button(a, T.t("Schließen"), false, v -> d.dismiss());
         row.addView(Ui.button(a, T.t("Teilen"), false, v -> share(a, f)), Ui.share(a, 0));
         row.addView(close, Ui.share(a, 8));
         box.addView(row);
         d.setContentView(box);
-        d.show();
+        return true;
     }
 
     private static void share(MainActivity a, File f) {

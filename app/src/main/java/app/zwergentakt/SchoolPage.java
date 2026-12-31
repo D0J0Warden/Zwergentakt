@@ -19,6 +19,9 @@ final class SchoolPage {
     private final MainActivity a;
     /** Wochen vor oder nach der aktuellen auf dem Speiseplan. */
     private int week;
+    /** Zuletzt gelöscht, eine Minute lang direkt hier zurückzuholen. */
+    private Thing gone;
+    private long goneAt;
 
     SchoolPage(MainActivity a) {
         this.a = a;
@@ -68,18 +71,20 @@ final class SchoolPage {
     private void meals(LinearLayout page) {
         a.life.head(page, "Speiseplan", T.t("Was es in Kita oder Schule zu essen gibt. Das Gericht von heute steht auch auf der Seite Heute."));
         LocalDate monday = week(page);
+        if (writes()) Capture.row(a, page, Split.MEAL, monday);
+        undo(page);
         boolean empty = true, before = false;
         for (int i = 0; i < 5; i++) {
             LocalDate d = monday.plusDays(i);
             long day = d.toEpochDay();
             Thing t = meal(day);
-            Holidays.Span off = Holidays.on(a.store.things, day);
-            Thing closed = Life.closed(a.store.things, day);
-            String free = off != null ? T.t(off.title) : closed != null ? closed.title : "";
+            String free = free(a.store, day);
             empty &= t == null;
             before |= meal(day - 7) != null;
             String name = d.getDayOfWeek().getDisplayName(TextStyle.FULL_STANDALONE, T.locale()) + (day == today() ? ", " + T.t("heute") : "");
             a.life.line(page, t == null ? name : t.title, t == null ? free : name + (t.text.isEmpty() ? "" : "\n" + t.text), t == null && free.isEmpty() && writes() ? "+" : "", writes() ? () -> meal(d, t) : null);
+            if (t != null && writes()) Slide.first(page.getChildAt(page.getChildCount() - 1), Ui.SURFACE, () -> drop(t));
+            Attach.show(a, page, t);
         }
         if (empty && before && writes()) page.addView(Ui.button(a, T.t("Von letzter Woche übernehmen"), false, v -> {
             for (int i = 0; i < 5; i++) {
@@ -88,12 +93,51 @@ final class SchoolPage {
             }
             a.changed();
         }), Ui.full(a, 10));
+        if (!empty && writes()) a.life.hint(page, T.t("Zum Löschen den Eintrag nach links wischen oder antippen. Zwischen den Wochen wechselst du mit den Pfeilen oder einem Wisch daneben."));
         a.life.hint(page, T.t("Ein Foto vom Speiseplan kannst du unter Kita bei „Fotos und Dokumente“ ablegen."));
+    }
+
+    /** Ferien oder Schließtag, leer = nichts davon. */
+    static String free(Store s, long day) {
+        Holidays.Span off = Holidays.on(s.things, day);
+        Thing closed = Life.closed(s.things, day);
+        return off != null ? T.t(off.title) : closed != null ? closed.title : "";
+    }
+
+    private void drop(Thing t) {
+        gone = t;
+        goneAt = android.os.SystemClock.elapsedRealtime();
+        a.store.things.removeIf(x -> x.id.equals(t.id));
+        a.changed();
+    }
+
+    private void undo(LinearLayout page) {
+        if (gone == null || android.os.SystemClock.elapsedRealtime() - goneAt > 60_000) return;
+        Thing t = gone;
+        if (meal(t.at) != null) return;
+        LinearLayout row = Ui.row(a);
+        TextView text = Ui.text(a, T.t("Gelöscht: {0}", t.title), 15, Ui.DIM);
+        text.setMaxLines(2);
+        row.addView(text, Ui.share(a, 0));
+        row.addView(Ui.button(a, T.t("Rückgängig"), false, v -> {
+            gone = null;
+            keep(t.at, t.title, t.text);
+            a.changed();
+        }));
+        page.addView(row, Ui.full(a, 12));
+    }
+
+    /** Zeigt nach dem Übernehmen die Woche, in der der Plan anfängt, wenn sie noch kommt. */
+    void show(long day) {
+        week = 0;
+        long by = day - monday().toEpochDay();
+        if (by >= 7 && by < 400) week = (int) (by / 7);
     }
 
     /** Die gezeigte Woche mit Pfeilen zum Blättern. */
     LocalDate week(LinearLayout page) {
         LocalDate monday = monday();
+        a.flip = Slide.flip(() -> turn(-1), () -> turn(1));
         LinearLayout row = Ui.row(a);
         row.addView(arrow(-1), new LinearLayout.LayoutParams(Ui.dp(a, 48), Ui.dp(a, 48)));
         TextView title = Ui.text(a, T.t("{0} bis {1}", monday.format(T.date("d.M.")), monday.plusDays(4).format(T.date("d.M.yyyy"))), 17, Ui.TEXT);
@@ -105,19 +149,22 @@ final class SchoolPage {
     }
 
     private ImageView arrow(int by) {
-        return Ui.icon(a, by < 0 ? R.drawable.ic_back : R.drawable.ic_next, by < 0 ? T.t("Eine Woche zurück") : T.t("Eine Woche weiter"), () -> {
-            week += by;
-            a.render();
-        });
+        return Ui.icon(a, by < 0 ? R.drawable.ic_back : R.drawable.ic_next, by < 0 ? T.t("Eine Woche zurück") : T.t("Eine Woche weiter"), () -> turn(by));
+    }
+
+    private void turn(int by) {
+        week += by;
+        a.render();
     }
 
     /** Ein Eintrag je Tag mit fester Kennung, damit zwei Handys ihn nicht doppelt anlegen. */
-    private void keep(long day, String title, String text) {
+    Thing keep(long day, String title, String text) {
         Thing t = Life.single(a.store, Thing.MEAL, "" + day);
         t.at = day;
         t.title = title;
         t.text = text;
         Life.put(a.store, t);
+        return t;
     }
 
     private void meal(LocalDate day, Thing old) {
@@ -125,14 +172,21 @@ final class SchoolPage {
         EditText name = a.field(T.t("Gericht, zum Beispiel Nudeln mit Tomatensoße"), old == null ? "" : old.title), text = a.field(T.t("Notiz (optional), zum Beispiel ohne Nüsse"), old == null ? "" : old.text);
         box.addView(name);
         box.addView(text, Ui.full(a, 8));
+        Attach more = new Attach(a, old, text);
+        box.addView(more.view, Ui.full(a, 10));
         a.life.show(day.format(T.date("EEEE, d. MMMM")), box, () -> {
             if (LifePage.get(name).isEmpty()) return;
-            keep(day.toEpochDay(), LifePage.get(name), LifePage.get(text));
-            a.changed();
+            more.save(keep(day.toEpochDay(), LifePage.get(name), LifePage.get(text)));
         }, old == null ? null : () -> {
             a.store.things.removeIf(x -> x.id.equals(old.id));
             a.changed();
         });
+    }
+
+    /** Ob für heute oder später etwas auf dem Speiseplan steht. */
+    boolean planned() {
+        for (Thing t : a.store.things) if (t.kind.equals(Thing.MEAL) && t.at >= today()) return true;
+        return false;
     }
 
     /** Das Gericht von heute, null = nichts eingetragen. */
@@ -145,6 +199,7 @@ final class SchoolPage {
 
     private void holidays(LinearLayout page) {
         a.life.head(page, "Schulferien", T.t("Für jedes Kind eigene, falls es in einem anderen Bundesland zur Schule geht. In den Ferien erinnert der Stundenplan nicht ans Packen."));
+        a.dates.link(page);
         String land = Holidays.land(a.store.things);
         boolean parent = a.store.role == Role.PARENT;
         if (parent || !land.isEmpty()) page.addView(Ui.button(a, land.isEmpty() ? T.t("Bundesland wählen") : T.t("Bundesland: {0}", Holidays.name(land)), land.isEmpty(), v -> {
@@ -167,7 +222,7 @@ final class SchoolPage {
         String[] names = new String[Holidays.NAMES.length + 1];
         System.arraycopy(Holidays.NAMES, 0, names, 0, Holidays.NAMES.length);
         names[names.length - 1] = T.t("Keines");
-        new AlertDialog.Builder(a).setTitle(T.t("Wo geht {0} zur Schule?", a.babyName())).setItems(names, (d, i) -> {
+        new Popup(a).setTitle(T.t("Wo geht {0} zur Schule?", a.babyName())).setItems(names, (d, i) -> {
             Thing t = Life.single(a.store, Thing.LAND, "school");
             t.text = i < Holidays.CODES.length ? Holidays.CODES[i] : "";
             Life.put(a.store, t);
@@ -210,8 +265,10 @@ final class SchoolPage {
 
     private void exams(LinearLayout page) {
         a.life.head(page, "Klassenarbeiten und Prüfungen", T.t("Trage ein, was gelernt werden soll. Die App verteilt die Themen auf die Tage davor. Was liegen bleibt, rückt weiter."));
+        a.dates.link(page);
         boolean may = a.store.can(Rights.EXAMS);
         if (may) page.addView(Ui.button(a, T.t("Neue Arbeit oder Prüfung"), true, v -> exam(null)), Ui.full(a, 14));
+        if (may) Capture.row(a, page, Split.EXAM, null);
         List<Thing> open = Exams.open(a.store.things), done = Life.of(a.store.things, Thing.TASK);
         if (open.isEmpty()) a.life.hint(page, T.t("Nichts offen."));
         for (Thing t : open) {
@@ -224,6 +281,7 @@ final class SchoolPage {
             words.addView(Ui.text(a, T.t(Exams.type(t)) + ", " + a.life.day(t.at) + (left > 1 ? ", " + days(left) : left < 0 ? ". " + T.t("Schon vorbei, trage das Ergebnis ein.") : ""), 14, left <= 3 ? Ui.ACCENT : Ui.DIM));
             if (!t.text.isEmpty()) words.addView(Ui.text(a, t.text, 14, Ui.DIM));
             top.addView(words, Ui.share(a, 0));
+            if (left >= 0 && Cal.here(a)) top.addView(Cal.icon(a, () -> Cal.add(a, T.t(Exams.type(t)) + ": " + t.title, a.store.name, Find.time(t, a.zone), 0, 1, "", t.text, 0)), SendForm.size(a));
             if (may) top.addView(Ui.icon(a, R.drawable.ic_more, "Ändern", () -> exam(t)), new LinearLayout.LayoutParams(Ui.dp(a, 48), Ui.dp(a, 48)));
             box.addView(top);
             List<String> now = Exams.today(t, today());
@@ -237,6 +295,7 @@ final class SchoolPage {
                 Life.put(a.store, t);
                 a.changed();
             }, null);
+            Attach.show(a, box, t);
             if (may && left <= 0) box.addView(Ui.button(a, T.t("Geschrieben, Ergebnis eintragen"), true, v -> grade(t)), Ui.full(a, 10));
             page.addView(box, Ui.full(a, 10));
         }
@@ -256,7 +315,7 @@ final class SchoolPage {
         LinearLayout box = a.life.form();
         EditText e = a.field(T.t("Note oder Punkte (optional)"), t.value > 0 ? grade(t.value) : "");
         box.addView(e);
-        AlertDialog.Builder b = new AlertDialog.Builder(a).setTitle(t.title).setView(box).setNegativeButton(T.t("Abbrechen"), null).setPositiveButton(T.t("Speichern"), (d, w) -> {
+        AlertDialog.Builder b = new Popup(a).setTitle(t.title).setView(box).setNegativeButton(T.t("Abbrechen"), null).setPositiveButton(T.t("Speichern"), (d, w) -> {
             int n = Exams.grade(LifePage.get(e));
             if (n < 0) {
                 a.toast(T.t("Diese Note verstehe ich nicht. Möglich sind zum Beispiel 2, 2,5, 2- oder Punkte bis 15."));
@@ -293,6 +352,8 @@ final class SchoolPage {
         box.addView(date, Ui.full(a, 12));
         box.addView(Speech.field(a, topics, true), Ui.full(a, 12));
         box.addView(text, Ui.full(a, 8));
+        Attach more = new Attach(a, old, text);
+        box.addView(more.view, Ui.full(a, 10));
         box.addView(Ui.text(a, T.t("Erinnert wird drei Tage und einen Tag vorher um {0} Uhr, ans Lernen an jedem Tag mit einem Thema um {1} Uhr.", Life.EVENING, Life.EVENING - 1), 14, Ui.DIM), Ui.full(a, 10));
         a.life.show(T.t("Arbeit oder Prüfung"), box, () -> {
             if (LifePage.get(name).isEmpty()) return;
@@ -303,7 +364,7 @@ final class SchoolPage {
             t.at = at[0];
             Exams.topics(t, Life.lines(LifePage.get(topics)));
             Life.put(a.store, t);
-            a.changed();
+            more.save(t);
             a.askNotifications();
         }, old == null ? null : () -> a.life.remove(old, old.title));
     }

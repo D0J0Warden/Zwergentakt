@@ -42,6 +42,31 @@ public final class Js {
     public static native void pull(JSObject e, Ask may, Far drag, Far drop);
 
     @JSFunctor
+    public interface Spot extends JSObject {
+        boolean on(double x, double y);
+    }
+
+    @JSFunctor
+    public interface End extends JSObject {
+        void on(double pixels, boolean quick);
+    }
+
+    /** Wischen mit dem Finger zur Seite. grab: Lässt sich hier etwas schieben? can: Auch in diese Richtung? */
+    @JSBody(params = {"e", "grab", "can", "slide", "done"}, script = "var x = 0, y = 0, at = 0, ready = false, on = false;"
+            + "e.addEventListener('touchstart', function(v) { if (on) return; if (v.touches.length > 1) { ready = false; return; } x = v.touches[0].clientX; y = v.touches[0].clientY; at = Date.now(); ready = grab(x, y); }, {passive: true});"
+            + "e.addEventListener('touchmove', function(v) { if (!on && !ready) return; var dx = v.touches[0].clientX - x, dy = v.touches[0].clientY - y;"
+            + "if (!on) { if (Math.abs(dy) > 8 && Math.abs(dy) >= Math.abs(dx)) ready = false; else if (Math.abs(dx) > 1.5 * Math.abs(dy) && Math.abs(dx) > 3) { if (!v.cancelable || !can(dx)) ready = false; else { v.preventDefault(); on = Math.abs(dx) > 12; } } }"
+            + "if (on) { if (v.cancelable) v.preventDefault(); slide(dx); } }, {passive: false});"
+            + "e.addEventListener('touchend', function(v) { ready = false; if (!on) return; on = false; if (v.cancelable) v.preventDefault(); done(v.changedTouches[0].clientX - x, Date.now() - at < 300); });"
+            + "e.addEventListener('touchcancel', function() { ready = false; if (on) { on = false; done(0, false); } });")
+    public static native void side(JSObject e, Spot grab, Way can, Far slide, End let);
+
+    @JSFunctor
+    public interface Way extends JSObject {
+        boolean on(double pixels);
+    }
+
+    @JSFunctor
     public interface Text extends JSObject {
         void on(String text);
     }
@@ -91,6 +116,10 @@ public final class Js {
 
     @JSBody(params = "e", script = "e.onclick = null; e.onkeydown = null; e.removeAttribute('tabindex');")
     public static native void unclick(JSObject e);
+
+    /** Alles bis zum Loslassen geht an dieses Element. */
+    @JSBody(params = {"e", "v"}, script = "try { e.setPointerCapture(v.pointerId); } catch (x) {}")
+    public static native void grab(JSObject e, JSObject v);
 
     /** Langes Drücken am Bildschirm oder die rechte Maustaste. */
     @JSBody(params = {"e", "h"}, script = "e.oncontextmenu = function(v) { v.preventDefault(); v.stopPropagation(); h(v); };")
@@ -158,6 +187,32 @@ public final class Js {
 
     @JSBody(params = "name", script = "var v = host.kept(name); return v === undefined ? null : v;")
     public static native String kept(String name);
+
+    /** Läuft nach dem gerade laufenden Schritt, noch vor allem anderen. */
+    @JSBody(params = "c", script = "Promise.resolve().then(c);")
+    public static native void after(Call c);
+
+    @JSBody(params = {"s", "what", "from"}, script = "return s.indexOf(what, from);")
+    public static native int find(String s, String what, int from);
+
+    @JSBody(params = "s", script = "return Number(s);")
+    public static native double number(String s);
+
+    /** Eine Einstellungsdatei lesen: je Wert Name, Art und Text. Eine Menge kommt als leerer Eintrag und danach Text für Text. */
+    @JSBody(params = {"s", "to"}, script = "var o = JSON.parse(s); for (var k in o) { var v = o[k]; if (v[0] !== 't') to(k, v[0], v[1]); else { to(k, 't', null); for (var i = 1; i < v.length; i++) to(k, 't', v[i]); } }")
+    static native void entries(String s, Entry to);
+
+    @JSBody(params = "s", script = "return JSON.stringify(s);")
+    static native String quote(String s);
+
+    @JSFunctor
+    interface Entry extends JSObject {
+        void on(String key, String kind, String value);
+    }
+
+    /** k mal der Punkt (x, y) auf P-256, alles hexadezimal. */
+    @JSBody(params = {"k", "x", "y"}, script = "return host.curve(k, x, y);")
+    public static native String curve(String k, String x, String y);
 
     @JSBody(params = {"name", "value"}, script = "host.keep(name, value);")
     public static native void keep(String name, String value);
@@ -279,6 +334,9 @@ public final class Js {
     @JSBody(script = "return host.system();")
     public static native String system();
 
+    @JSBody(script = "return !document.querySelector('.veil');")
+    public static native boolean alone();
+
     @JSBody(script = "return document.hasFocus();")
     public static native boolean focused();
 
@@ -341,6 +399,21 @@ public final class Js {
     public static void shareFile(String name, String type, byte[] data) {
         shareFile(name, type, array(data));
     }
+
+    @JSBody(params = {"name", "type", "data"}, script = "host.pack.push(new File([data], name, {type: type}));")
+    private static native void pack(String name, String type, Int8Array data);
+
+    /** Sammelt Dateien, die sharePack zusammen mit einem Text verschickt. */
+    public static void pack(String name, String type, byte[] data) {
+        pack(name, type, array(data));
+    }
+
+    @JSBody(params = {"title", "text"}, script = "host.sharePack(title, text);")
+    public static native void sharePack(String title, String text);
+
+    /** Zeigt ein Video von GitHub über der Seite, geladen wird es erst jetzt. */
+    @JSBody(params = {"url", "close", "title", "failed"}, script = "host.film(url, close, title, failed);")
+    public static native void film(String url, String close, String title, String failed);
 
     public static void download(String name, String type, byte[] data) {
         download(name, type, array(data));
@@ -454,6 +527,16 @@ public final class Js {
 
     @JSBody(params = "rtl", script = "document.documentElement.dir = rtl ? 'rtl' : 'ltr';")
     public static native void direction(boolean rtl);
+
+    /** Vollbild: ob es geht, umschalten und bei jeder Änderung Bescheid bekommen. */
+    @JSBody(script = "return host.wide.can();")
+    public static native boolean wide();
+
+    @JSBody(script = "host.wide.turn();")
+    public static native void turnWide();
+
+    @JSBody(params = "r", script = "host.wide.tell = r; r(host.wide.on() ? 1 : 0);")
+    public static native void onWide(Page r);
 
     @JSBody(script = "location.reload();")
     public static native void reload();

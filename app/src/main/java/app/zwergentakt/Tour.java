@@ -49,6 +49,9 @@ final class Tour {
                 new Topic("walk", "🧭", T.t("Rundgang durch die App"), 0, false,
                         T.t("Ich führe dich durch die fünf Reiter und zeige dir, was wo steckt. Die Stelle, um die es geht, ist hell und eingerahmt."),
                         T.t("Tippe auf das Eingerahmte oder auf „Weiter“. Es wird dabei nichts eingetragen.")),
+                new Topic("swipe", "👆", T.t("Wischen und Leisten am Rand"), 0, false,
+                        T.t("Nach links oder rechts gewischt, wechselst du zwischen den fünf Reitern. Auf „Heute“ blätterst du auf Datum, Bogen und der Karte darunter von Tag zu Tag. In Listen heißt nach rechts erledigt und nach links löschen.\n\nAm Rand warten zwei Leisten: links in Grün die Favoritenleiste, rechts die Helferleiste mit Fragezeichen, Einstellungen und Updates."),
+                        T.t("Zieh den grünen Streifen am linken Rand nach rechts. Über das Plus wählst du bis zu drei Favoriten.")),
                 new Topic("track", "✏️", T.t("Was ihr festhaltet"), MainActivity.TRACK, false,
                         T.t("Nicht jede Familie möchte alles eintragen. Wählt nur, was euch wichtig ist, zum Beispiel Schlaf oder Medikamente. Das lässt sich jederzeit ändern."),
                         T.t("Tippe an, was ihr eintragen möchtet. Ohne Auswahl bleibt alles sichtbar.")),
@@ -74,19 +77,53 @@ final class Tour {
                         T.t("Vitamin D jeden Tag, Baden zweimal pro Woche, Müll immer am Dienstag: Du bestimmst den Rhythmus und die Erinnerung. Was heute dran ist, steht auch auf der Seite „Heute“ und lässt sich mit einem Tipp abhaken."),
                         T.t("Tippe auf „Baden“. Über die drei Punkte stellst du danach ein, wie oft es dran ist.")),
                 new Topic("family", "👨‍👩‍👧", T.t("Familie und Einladungen"), MainActivity.FAMILIES, false,
-                        T.t("Hier legst du fest, wer zu eurer Familie gehört, auch ohne eigenes Handy. Mit einer Einladung sind andere auf ihrem Handy dabei. Jede Person bekommt dafür einen eigenen Code, den du jederzeit zurücknehmen kannst. Ihr braucht nur eine gemeinsame Datei in Google Drive, kein Konto bei der App."),
+                        T.t("Hier legst du fest, wer zu eurer Familie gehört, auch ohne eigenes Handy. Mit einer Einladung sind andere auf ihrem Handy dabei. Jede Person bekommt dafür einen eigenen Code, den du jederzeit zurücknehmen kannst. Ihr braucht nur eine gemeinsame Datei in einem Cloud-Speicher, zum Beispiel Google Drive, kein Konto bei der App."),
                         T.t("Tippe auf „Person hinzufügen“, zum Beispiel für den anderen Elternteil. Nutzt du die App allein, geh einfach weiter.")),
                 new Topic("roles", "👥", T.t("Rollen und Berechtigungen"), MainActivity.ROLES, false,
-                        T.t("Eltern verwalten alles. Bei allen anderen stellst du jede Kategorie einzeln ein: nicht zeigen, ansehen oder ändern. Großeltern sehen am Anfang alles und ändern nur den Schlaf."),
+                        T.t("Eltern verwalten alles. Bei allen anderen stellst du jede Kategorie einzeln ein: nicht zeigen, ansehen oder ändern. Großeltern sehen am Anfang alles außer dem Budgetplaner und ändern nur Schlaf und Geschenkliste."),
                         T.t("Tippe unten auf „Großeltern und Betreuung“ und sieh dir an, was sie dürfen.")),
+                new Topic("awake", "🔋", T.t(AwakeForm.NAME), MainActivity.SETTINGS, false,
+                        T.t("Manche Handys bremsen Apps, die nicht offen sind, um Strom zu sparen. Dann kommen Erinnerungen zu spät und Einträge der anderen erst, wenn du die App öffnest. Die App bringt dich direkt zur passenden Seite deines Handys, umstellen kannst nur du."),
+                        T.t("Tippe auf „Energiesparen“ und öffne die Akku-Einstellung. Kommt bei dir alles pünktlich, geh einfach weiter.")),
                 new Topic("team", "📌", T.t("Pinnwand, Einkauf und Abstimmungen"), MainActivity.BOARD, false,
                         T.t("Was die ganze Familie angeht, steht an einem Ort und nicht bei einem einzelnen Kind. Lebt ein Kind in zwei Familien, bleiben beide getrennt. Welche Neuigkeiten dein Handy meldet, stellst du in den Einstellungen ein."),
                         T.t("Pinne eine kurze Nachricht an, getippt, gesprochen oder als Aufnahme. Der kleine Pfeil daneben schickt sie an eine andere Familie. Einkaufslisten, Aufgaben und Abstimmungen findest du im Reiter Orga.")),
-                new Topic("care", "🧸", T.t("Babysitter und Betreuung"), MainActivity.CARE, false,
-                        T.t("Übergib Kinder für ein paar Stunden an Babysitter, Tagesmutter oder Großeltern. Du bestimmst, was sie sehen. Sie bestätigen die Übernahme, du bestätigst die Rückgabe. Betreust du selbst Kinder, nimmst du hier die Einladung der Eltern an."),
+                new Topic("dates", "🗓️", T.t("Alle Termine"), MainActivity.DATES, false,
+                        T.t("Diese Übersicht zeigt die Termine aller Kinder und der ganzen Familie, auch Elternabende, Klassenarbeiten, Schließtage und Geburtstage, als Liste oder im Kalender. Oben wählst du, wessen Termine du sehen willst."),
+                        T.t("Tippe auf „Termin eintragen“ und wähle, für wen er ist. Steht gerade nichts an, geh einfach weiter.")),
+                new Topic("talk", "🎤", T.t("Sprechen und fotografieren"), MainActivity.TASKS, false,
+                        T.t("Das farbige Mikrofon hört nach einem Tipp gleich zu, noch ein Tipp macht Pause. Bei Kita, Schule und Terminen sagst du mehreres auf einmal oder fotografierst einen Zettel. Die App teilt es nach Tagen und Fächern auf, und du prüfst es vor dem Speichern."),
+                        T.t("Probier es bei den Hausaufgaben: Tippe oben in der Zeile auf Mikrofon, Kamera oder Text. Braucht ihr das gerade nicht, geh einfach weiter.")),
+                new Topic("find", "🔎", T.t("Suchen und wiederfinden"), MainActivity.SEARCH, false,
+                        T.t("Die Suche geht durch alle Einträge, die dieses Handy sehen darf. Gelöschtes liegt noch 30 Tage im Papierkorb und lässt sich zurückholen."),
+                        T.t("Schreibe oder sprich ein Wort, zum Beispiel einen Arzt oder einen Ort.")),
+                new Topic("budget", "💶", Beta.name("Budgetplaner"), MainActivity.BUDGET, false,
+                        T.t("Jede Familie plant hier Einnahmen, Ausgaben und Grenzen je Kategorie. Zu sehen ist das nur für Eltern, bis du es in den Rollen für jemanden freigibst. Mit einer Bank verbindet sich die App nicht."),
+                        T.t("Trage eine Ausgabe ein oder lege eine Kategorie an. Braucht ihr das nicht, geh einfach weiter.")),
+                new Topic("trip", "🧳", T.t("Reise-Packlisten"), MainActivity.TRIP, false,
+                        T.t("Aus Dauer, Ziel und dem Alter der Kinder schlägt die App eine Packliste vor. Alle in der Familie haken sie gemeinsam ab."),
+                        T.t("Lege eine Reise an. Ist gerade keine geplant, geh einfach weiter.")),
+                new Topic("link", "📲", T.t(Place.FAMILY), MainActivity.LINKS, false,
+                        T.t("Kita, Schule oder Verein bekommt nur, was du auswählst, und gibt dir Elternbriefe und Termine zurück. Alles wandert als verschlüsselter QR-Code von Bildschirm zu Kamera. Das ist noch eine Beta, und die Einrichtung braucht Zwergentakt auch."),
+                        T.t("Tippe auf „Code scannen“, wenn dir eine Einrichtung ihren Verbindungscode zeigt. Sonst geh einfach weiter.")),
+                new Topic("care", "🧸", T.t("Babysitter und Betreuung") + Beta.MARK, MainActivity.CARE, false,
+                        T.t("Übergib Kinder für ein paar Stunden an Babysitter, Tagesmutter oder Großeltern. Du bestimmst, was sie sehen. Es genügen QR-Codes: einer bei der Übergabe, einer bei der Rückgabe. Betreust du selbst Kinder, zeigst du hier deinen Code."),
                         T.t("Tippe auf „Betreuung einrichten“. Braucht ihr das gerade nicht, geh einfach weiter."))));
         if (!Edition.medical) all.removeIf(t -> t.key.equals("checkups") || t.tab == MainActivity.VACCINES || t.tab == MainActivity.PASS);
+        if (!AwakeForm.here()) all.removeIf(t -> t.key.equals("awake"));
         topics = all.toArray(new Topic[0]);
+    }
+
+    /** Welches Thema eine Seite erklärt, -1 = keines. „Heute“ gehört zum Rundgang. */
+    int at(int tab) {
+        for (int i = 0; i < topics.length; i++) if (topics[i].tab == tab) return i;
+        return -1;
+    }
+
+    /** Der Name dazu, null = keines. */
+    String name(int tab) {
+        int i = at(tab);
+        return i < 0 ? null : topics[i].name;
     }
 
     int size() {
@@ -110,6 +147,10 @@ final class Tour {
     private boolean filled(int i) {
         Store s = a.store;
         switch (topics[i].key) {
+            case "awake":
+                return AwakeForm.free(a);
+            case "swipe":
+                return SideStars.own(a);
             case "track":
                 return !s.track.isEmpty();
             case "need":
@@ -139,6 +180,20 @@ final class Tour {
                 return false;
             case "team":
                 for (int f : Homes.ids(a)) if (!Life.of(new Store(a, f).things, Thing.PIN).isEmpty()) return true;
+                return false;
+            case "talk":
+                return !Life.of(s.things, Thing.TASK).isEmpty();
+            case "dates":
+                for (int f : Homes.ids(a)) if (!Life.of(new Store(a, f).things, Thing.DATE).isEmpty()) return true;
+                return false;
+            case "budget":
+                for (int f : Homes.ids(a)) for (Thing t : new Store(a, f).things) if (Budget.is(t)) return true;
+                return false;
+            case "trip":
+                for (int f : Homes.ids(a)) if (!Life.of(new Store(a, f).things, Thing.TRIP).isEmpty()) return true;
+                return false;
+            case "link":
+                for (int f : Homes.ids(a)) if (!Life.of(new Store(a, f).things, Thing.LINK).isEmpty()) return true;
                 return false;
             case "care":
                 return !Homes.cares(a).isEmpty();
@@ -172,6 +227,7 @@ final class Tour {
             int go = next;
             start.button(page, T.t("Weiter mit: {0}", topics[next].name), true, () -> start.go(StartPage.TOPIC + go));
         }
+        if (Film.here(a)) start.button(page, "🎬  " + T.t("Einführungsvideo ansehen"), false, () -> Film.ask(a));
         for (int i = 0; i < topics.length; i++) {
             int k = i;
             LinearLayout row = Ui.row(a);
@@ -191,7 +247,7 @@ final class Tour {
         }
         start.button(page, T.t("Kind, Sicherung und Erinnerung einrichten"), false, start::basics);
         start.button(page, T.t("Guide beenden"), n == topics.length, start::end);
-        page.addView(Ui.text(a, T.t("Den Guide findest du jederzeit oben im Reiter „Mehr“."), 14, Ui.DIM), Ui.full(a, 14));
+        page.addView(Ui.text(a, T.t("Den Guide findest du jederzeit ganz unten im Reiter „Mehr“."), 14, Ui.DIM), Ui.full(a, 14));
     }
 
     void topic(LinearLayout page, int i) {
@@ -251,15 +307,29 @@ final class Tour {
             return;
         }
         trying = i;
+        if (topics[i].key.equals("awake")) {
+            a.settings.go(AwakeForm.NAME);
+            a.spots.one(MainActivity.SETTINGS, AwakeForm.NAME);
+            return;
+        }
         a.open(topics[i].tab);
-        // Erst zeigen, wo etwas steht, dann selbst ausprobieren.
-        if (a.tab == topics[i].tab) a.spots.page(a.tab, null);
+        if (topics[i].key.equals("swipe")) {
+            a.spots.bars();
+            return;
+        }
+        // Erst zeigen, wo etwas steht, dann selbst ausprobieren. „Heute“ erklärt schon der Rundgang.
+        if (a.tab != 0 && a.tab == topics[i].tab) a.spots.page(a.tab, null);
     }
 
     // ---------------------------------------------------------------- Leiste auf der echten Seite
 
     int trying() {
         return trying;
+    }
+
+    /** Ob Wischen und Leisten wie sonst gehen. Bei einer Aufgabe im Guide lenken sie nur ab, außer es geht gerade um sie. */
+    boolean free() {
+        return trying < 0 || topics[trying].key.equals("swipe");
     }
 
     void trying(int i) {

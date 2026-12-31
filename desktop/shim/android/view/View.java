@@ -158,10 +158,19 @@ public class View {
         String type = Js.get(e, "type");
         int action = type.equals("pointerdown") ? 0 : type.equals("pointerup") ? 1 : type.equals("pointercancel") ? 3 : 2;
         if (action == 0) pressed = true;
+        if (action == 0 && hold) Js.grab(el, e);
         if (!pressed) return;
         if (action == 1 || action == 3) pressed = false;
         MotionEvent m = new MotionEvent(action, (float) Js.num(e, "offsetX"), (float) Js.num(e, "offsetY"));
         if (touch == null || !touch.onTouch(this, m)) onTouchEvent(m);
+    }
+
+    private boolean hold;
+
+    /** Der Rand gehört dieser Ansicht: Im Browser heißt das, dass ein Zug auch neben ihr weiterzählt und nichts anderes auslöst. */
+    public void setSystemGestureExclusionRects(java.util.List<android.graphics.Rect> l) {
+        hold = true;
+        Js.css(el, "touch-action", "none");
     }
 
     private OnTouchListener touch;
@@ -290,6 +299,23 @@ public class View {
         Js.css(el, "rotate", degrees + "deg");
     }
 
+    public void setTranslationX(float x) {
+        Js.css(el, "translate", x == 0 ? "" : x + "px");
+    }
+
+    public int getLayoutDirection() {
+        return Js.rtl(el) ? LAYOUT_DIRECTION_RTL : LAYOUT_DIRECTION_LTR;
+    }
+
+    public boolean isShown() {
+        return getWidth() > 0;
+    }
+
+    /** Ein Fenster darüber zählt wie unter Android. */
+    public boolean hasWindowFocus() {
+        return Js.alone();
+    }
+
     public void setElevation(float e) {}
 
     public void setKeepScreenOn(boolean on) {}
@@ -332,6 +358,10 @@ public class View {
     public void setContentDescription(CharSequence s) {
         description = s;
         Js.attr(el, "aria-label", s == null ? null : s.toString());
+    }
+
+    public void setTooltipText(CharSequence s) {
+        Js.attr(el, "title", s == null ? null : s.toString());
     }
 
     public void setImportantForAccessibility(int mode) {
@@ -472,5 +502,24 @@ public class View {
 
     public int getId() {
         return id;
+    }
+
+    public interface OnLayoutChangeListener {
+        void onLayoutChange(View v, int l, int t, int r, int b, int ol, int ot, int or, int ob);
+    }
+
+    /** Im Browser ordnet CSS die Knöpfe an. */
+    public void addOnLayoutChangeListener(OnLayoutChangeListener l) {
+    }
+
+    public void removeOnLayoutChangeListener(OnLayoutChangeListener l) {
+    }
+
+    public int getMinimumHeight() {
+        return 0;
+    }
+
+    public View getRootView() {
+        return this;
     }
 }

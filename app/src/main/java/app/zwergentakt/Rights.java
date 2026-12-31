@@ -72,7 +72,7 @@ final class Rights {
     static final int FIRST = area("first", "Die ersten Wochen", HEALTH, "dates", FULL, 48);
     static final int REPORT = area("report", "Bericht für die Kinderarztpraxis", HEALTH, "dates", VIEW);
 
-    static final int DAYCARE = area("daycare", "Kita", CLASS, "school", FULL, 33);
+    static final int DAYCARE = area("daycare", "Kita", CLASS, "school", FULL, 33, 74);
     static final int TIMETABLE = area("timetable", "Stundenplan", CLASS, "school", FULL, 34);
     static final int HOMEWORK = area("homework", "Hausaufgaben", CLASS, "school", FULL, 35);
     static final int EXAMS = area("exams", "Klassenarbeiten und Prüfungen", CLASS, "school", FULL, 60);
@@ -89,10 +89,17 @@ final class Rights {
     static final int BOARD = area("board", "Familienpinnwand", TEAM, "family", FULL, 55);
     static final int POLLS = area("polls", "Abstimmungen", TEAM, "family", FULL, 57);
     static final int SHOP = area("shop", "Einkaufslisten", TEAM, "shop", FULL, 62);
+    static final int TRIPS = area("trips", "Reise-Packlisten", TEAM, "family", TICKS, 69);
+
+    static final int FAMILY_DATES = area("familydates", "Alle Termine", TEAM, "family", FULL, 71);
+    /** Geht nur Eltern etwas an, bis sie es für eine Rolle freigeben, siehe hidden. */
+    static final int BUDGET = area("budget", "Budgetplaner", TEAM, "family", FULL, 72);
 
     static final int HOBBIES = area("hobbies", "Hobbys", LEISURE, "free", TICKS, 45);
     static final int ALBUM = area("album", "Album", LEISURE, "free", FULL, 20);
     static final int WISHES = area("wishes", "Wunschliste", LEISURE, "free", FULL, 42);
+    /** Sehen Eltern und Großeltern, ein Kind nicht. Auch das bleibt verborgen, bis Eltern es freigeben. */
+    static final int GIFTS = area("gifts", "Geschenkliste", LEISURE, "free", FULL, 76);
     static final int WORDS = area("words", "Wörter und Sprüche", LEISURE, "free", FULL, 32);
     static final int MONEY = area("pocket", "Taschengeld", LEISURE, "money", FULL, 37);
     static final int MEDIA = area("media", "Medienzeit", LEISURE, "money", FULL, 38);
@@ -122,7 +129,7 @@ final class Rights {
         kinds(PASS, Thing.SHOT, Thing.PASS);
         kinds(MIDWIFE, Thing.MIDWIFE, Thing.QUESTION, Thing.ADVICE);
         kinds(FIRST, Thing.FIRST);
-        kinds(DAYCARE, Thing.PACK, Thing.CLOSED, Thing.PICKUP, Thing.PAPER);
+        kinds(DAYCARE, Thing.PACK, Thing.CLOSED, Thing.PICKUP, Thing.PAPER, Thing.LETTER);
         kinds(TIMETABLE, Thing.SCHOOL);
         // Arbeiten und Prüfungen sind dieselbe Art, siehe area(Thing).
         kinds(HOMEWORK, Thing.TASK);
@@ -136,9 +143,13 @@ final class Rights {
         kinds(BOARD, Thing.PIN);
         kinds(POLLS, Thing.POLL, Thing.VOTE);
         kinds(SHOP, Thing.SHOP);
+        kinds(TRIPS, Thing.TRIP, Thing.GEAR);
+        kinds(FAMILY_DATES, Thing.DATE, Thing.BIRTH);
+        kinds(BUDGET, Thing.BUDGET, Thing.COST, Thing.FIXED);
         kinds(HOBBIES, Thing.HOBBY);
         kinds(ALBUM, Thing.MEMORY);
         kinds(WISHES, Thing.WISH);
+        kinds(GIFTS, Thing.GIFT);
         kinds(WORDS, Thing.WORD, Thing.QUOTE);
         kinds(MONEY, Thing.MONEY, Thing.ALLOWANCE);
         kinds(MEDIA, Thing.MEDIA, Thing.LIMIT);
@@ -152,25 +163,32 @@ final class Rights {
         names(GROWTH, "Gewicht", "Größe", "Kopfumfang", "Wachstumskurven");
         names(TEETH, "Zahn");
         names(HOMEWORK, "Hausaufgaben und Arbeiten");
+        names(DAYCARE, Place.FAMILY);
     }
 
-    /** Alle beginnen beim Ansehen, das passt auch für eine neue Rolle. */
+    /** Alle beginnen beim Ansehen, das passt auch für eine neue Rolle. Nur Budgetplaner und Geschenkliste beginnen verborgen. */
     final int[] levels = new int[AREAS.size()];
     /** Statt der üblichen Seiten nur Kacheln mit dem, was die Rolle sehen darf. */
     boolean plain;
 
     Rights() {
         java.util.Arrays.fill(levels, SEE);
+        for (int i = 0; i < levels.length; i++) if (secret(i)) levels[i] = HIDE;
+    }
+
+    /** Diese Kategorien blenden auch feste Rollen aus, die sonst alles ansehen dürfen. */
+    static boolean secret(int area) {
+        return area == BUDGET || area == GIFTS;
     }
 
     /** Womit das Anpassen einer festen Rolle beginnt: mit dem, was sie auch ohne Anpassung darf. */
     static Rights standard(int role) {
         Rights r = new Rights();
-        if (role == Role.CARER) r.levels[SLEEP] = EDIT;
+        if (role == Role.CARER) r.levels[SLEEP] = r.levels[GIFTS] = EDIT;
         if (role == Role.CHILD) {
             for (int i = 0; i < r.levels.length; i++) r.set(i, HIDE);
-            for (int i : new int[] {TIMETABLE, MEALS, HOLIDAYS}) r.levels[i] = SEE;
-            for (int i : new int[] {HABITS, CHORES, JOBS, HOBBIES}) r.levels[i] = TICK;
+            for (int i : new int[] {TIMETABLE, MEALS, HOLIDAYS, FAMILY_DATES}) r.levels[i] = SEE;
+            for (int i : new int[] {HABITS, CHORES, JOBS, HOBBIES, TRIPS}) r.levels[i] = TICK;
             for (int i : new int[] {HOMEWORK, EXAMS, BOARD, POLLS, WISHES}) r.levels[i] = EDIT;
             r.plain = true;
         }
@@ -186,7 +204,7 @@ final class Rights {
     }
 
     /**
-     * Aus dem Text der Datei. Fehlt eine Kategorie, gilt der frühere gemeinsame Bereich der Versionen 4.0 und 4.1, sonst das Ansehen.
+     * Aus dem Text der Datei. Fehlt eine Kategorie, gilt der frühere gemeinsame Bereich der Versionen 4.0 und 4.1, sonst das Ansehen. Budgetplaner und Geschenkliste bleiben dann verborgen.
      */
     static Rights read(String text) {
         Rights r = new Rights();
@@ -203,9 +221,18 @@ final class Rights {
             int before = all.getOrDefault(a.old, SEE);
             // Diese Einträge zeigte früher der eine Bereich, ändern ließ sie der andere.
             if (i >= SICK && i <= MILESTONE && before > HIDE) before = all.getOrDefault("sleep", SEE) == EDIT ? EDIT : SEE;
-            r.set(i, all.getOrDefault(a.key, before));
+            r.set(i, all.getOrDefault(a.key, secret(i) ? HIDE : before));
         }
         return r;
+    }
+
+    /** Nimmt aus dem bisherigen Text die Kategorien dazu, die im neuen ganz fehlen. Apps vor 6.0 lassen beim Speichern weg, was sie nicht kennen. */
+    static String keep(String was, String now) {
+        java.util.Set<String> have = new java.util.HashSet<>();
+        for (String line : now.split("\n")) have.add(line.split("=")[0]);
+        StringBuilder b = new StringBuilder(now);
+        for (String line : was.split("\n")) if (line.indexOf('=') > 0 && !have.contains(line.split("=")[0])) b.append('\n').append(line);
+        return b.toString();
     }
 
     String text() {
@@ -224,6 +251,7 @@ final class Rights {
     }
 
     static int area(Event e) {
+        if (Done.is(e)) return Done.job(e) ? JOBS : HABITS;
         if (Tile.is(e)) return TILE;
         if (Calm.is(e)) return CRY;
         switch (e.type) {
@@ -264,7 +292,7 @@ final class Rights {
 
     /** Diese Angaben verwalten nur Eltern, und jeder darf sie lesen, denn die App braucht sie. */
     private static boolean system(String kind) {
-        return kind.equals(Thing.ROLE) || kind.equals(Thing.RIGHTS) || kind.equals(Thing.HOME) || kind.equals(Thing.PERSON) || kind.equals(Thing.KEY);
+        return kind.equals(Thing.ROLE) || kind.equals(Thing.RIGHTS) || kind.equals(Thing.HOME) || kind.equals(Thing.PERSON) || kind.equals(Thing.KEY) || kind.equals(Thing.ORG) || kind.equals(Thing.LINK);
     }
 
     int level(String kind) {
@@ -305,11 +333,11 @@ final class Rights {
 
     /** Diese Seiten und Menüpunkte gehören zu einer Familie, alle anderen zu einem Kind. */
     static boolean team(int tab) {
-        return tab == 55 || tab == 56 || tab == 57 || tab == 62;
+        return tab == 55 || tab == 56 || tab == 57 || tab == 62 || tab == 69 || tab == 71 || tab == 72 || tab == 73 || tab == 74;
     }
 
     static boolean team(String name) {
-        return name.equals("Familienpinnwand") || name.equals("Aufgabenverteilung") || name.equals("Abstimmungen") || name.equals("Einkaufslisten");
+        return name.equals(Place.NAME) || name.equals(Place.FAMILY) || name.equals("Familienpinnwand") || name.equals("Aufgabenverteilung") || name.equals("Abstimmungen") || name.equals("Einkaufslisten") || name.equals("Reise-Packlisten") || name.equals("Alle Termine") || name.equals("Budgetplaner");
     }
 
     /** Die Beschreibung einer selbst angelegten Rolle, null = gelöscht. */

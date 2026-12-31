@@ -2,15 +2,12 @@ package app.zwergentakt;
 
 import android.app.AlertDialog;
 import android.graphics.Bitmap;
-import android.graphics.Matrix;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.IOException;
-import java.io.InputStream;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -122,45 +119,23 @@ final class PassPage {
     }
 
     private List<PassReader.Found> scan(File f, LocalDate birth, LocalDate today) throws IOException {
-        ByteArrayOutputStream model = new ByteArrayOutputStream();
-        try (InputStream in = a.getAssets().open("ocr/deu.traineddata")) {
-            byte[] b = new byte[65536];
-            for (int n; (n = in.read(b)) > 0; ) model.write(b, 0, n);
-        }
+        byte[] model = Scan.model(a);
         Bitmap b = Media.load(f, Media.PAPER);
         if (b == null) throw new IOException("Bild");
         // Der Ausweis liegt auf Fotos oft quer.
         for (int turn : new int[] {0, 90, 270, 180}) {
-            Bitmap t = b;
-            if (turn != 0) {
-                Matrix m = new Matrix();
-                m.setRotate(turn);
-                t = Bitmap.createBitmap(b, 0, 0, b.getWidth(), b.getHeight(), m, true);
-            }
-            byte[] gray = gray(t);
-            List<PassReader.Found> l = words(model.toByteArray(), gray, t, Ocr.SPARSE, birth, today);
+            Bitmap t = Scan.turned(b, turn);
+            byte[] gray = Scan.gray(t);
+            List<PassReader.Found> l = words(model, gray, t, Ocr.SPARSE, birth, today);
             if (l.isEmpty()) continue;
-            PassReader.compare(l, words(model.toByteArray(), gray, t, Ocr.BLOCKS, birth, today));
+            PassReader.compare(l, words(model, gray, t, Ocr.BLOCKS, birth, today));
             return l;
         }
         return new ArrayList<>();
     }
 
     private static List<PassReader.Found> words(byte[] model, byte[] gray, Bitmap b, int mode, LocalDate birth, LocalDate today) throws IOException {
-        byte[] raw = Ocr.read(model, gray, b.getWidth(), b.getHeight(), mode);
-        if (raw == null) throw new IOException("Texterkennung");
-        return PassReader.find(PassReader.lines(raw), birth, today);
-    }
-
-    private static byte[] gray(Bitmap b) {
-        int w = b.getWidth(), h = b.getHeight();
-        byte[] g = new byte[w * h];
-        int[] row = new int[w];
-        for (int y = 0; y < h; y++) {
-            b.getPixels(row, 0, w, 0, y, w, 1);
-            for (int x = 0; x < w; x++) g[y * w + x] = (byte) (((row[x] >> 16 & 255) * 77 + (row[x] >> 8 & 255) * 150 + (row[x] & 255) * 29) >> 8);
-        }
-        return g;
+        return PassReader.find(Scan.lines(model, gray, b, mode), birth, today);
     }
 
     // ---------------------------------------------------------------- Prüfen
@@ -306,7 +281,7 @@ final class PassPage {
             keys.add(s);
             names.add(T.t(s));
         }
-        new AlertDialog.Builder(a).setTitle(T.t("Welche Impfung?")).setItems(names.toArray(new String[0]), (d, i) -> done.accept(keys.get(i))).show();
+        new Popup(a).setTitle(T.t("Welche Impfung?")).setItems(names.toArray(new String[0]), (d, i) -> done.accept(keys.get(i))).show();
     }
 
     // ---------------------------------------------------------------- Text

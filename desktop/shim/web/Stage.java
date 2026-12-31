@@ -216,6 +216,18 @@ public final class Stage {
     }
 
     private static void share(Intent i, String title) {
+        if (Intent.ACTION_SEND_MULTIPLE.equals(i.getAction())) {
+            try {
+                for (Object x : (java.util.List<?>) i.extra(Intent.EXTRA_STREAM)) {
+                    byte[] b = ContentResolver.all((Uri) x);
+                    if (b != null) Js.pack(((Uri) x).getLastPathSegment(), String.valueOf(i.getType()), b);
+                }
+            } catch (IOException e) {
+                throw new ActivityNotFoundException();
+            }
+            Js.sharePack(title, i.getStringExtra(Intent.EXTRA_TEXT));
+            return;
+        }
         Uri u = (Uri) i.extra(Intent.EXTRA_STREAM);
         if (u == null) {
             Js.share(title, i.getStringExtra(Intent.EXTRA_TEXT));

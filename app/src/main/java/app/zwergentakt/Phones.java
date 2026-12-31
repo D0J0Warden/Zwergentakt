@@ -224,7 +224,8 @@ final class Phones {
         List<String> out = new ArrayList<>();
         for (Map.Entry<String, Phone> e : all.entrySet()) {
             Phone p = e.getValue();
-            if (e.getKey().equals(id) || p.code == code || p.code == 0) continue;
+            // Zwei Stände von 6.0 (57 und 58) heißen gleich, ein Hinweis darauf würde nur verwirren.
+            if (e.getKey().equals(id) || p.code == code || p.code == 0 || p.version.equals(version)) continue;
             String who = p.name.isEmpty() ? T.t("Ein anderes Handy") : p.name;
             out.add(p.code > code ? T.t("{0} hat schon Version {1}, hier läuft noch {2}. Bitte aktualisiere dieses Handy.", who, p.version, version)
                     : T.t("{0} hat noch Version {1}, hier läuft {2}. Bitte dort aktualisieren.", who, p.version, version));

@@ -12,11 +12,11 @@ import java.util.Set;
 final class Role {
     static final int PARENT = 0, CARER = 1, CHILD = 2, VIEWER = 3, OWN = 4;
     static final String[] NAMES = {"Eltern", "Großeltern und Betreuung", "Kind", "Nur ansehen"};
-    static final String[] TEXTS = {"Dürfen alles und vergeben die Rollen", "Sehen alles und ändern nur den Schlaf",
-            "Sieht nur eine einfache Ansicht mit eigenen Aufgaben, Schule, Pinnwand und Abstimmungen", "Sieht alles, ändert aber nichts"};
+    static final String[] TEXTS = {"Dürfen alles und vergeben die Rollen", "Sehen alles außer dem Budgetplaner und ändern nur Schlaf und Geschenkliste",
+            "Sieht nur eine einfache Ansicht mit eigenen Aufgaben, Schule, Pinnwand und Abstimmungen", "Sieht alles außer Budgetplaner und Geschenkliste, ändert aber nichts"};
 
     /** Hier hakt ein Kind nur ab. */
-    private static final Set<String> TICKS = new HashSet<>(Arrays.asList(Thing.JOB, Thing.CHORE, Thing.HABIT, Thing.HOBBY));
+    private static final Set<String> TICKS = new HashSet<>(Arrays.asList(Thing.JOB, Thing.CHORE, Thing.HABIT, Thing.HOBBY, Thing.GEAR));
 
     private Role() {}
 
@@ -99,6 +99,8 @@ final class Role {
         // Ob der Abgleich ankommt und wie es eingerichtet ist, meldet jedes Handy.
         if (x.own()) return true;
         if (role == VIEWER) return false;
+        // Einzelne Rechte im Team einer Organisation prüft Store.
+        if (Place.staff(kind)) return role == CARER && Place.may(Place.TEAM, before, after);
         if (kind.equals(Thing.CARE)) return Hand.may(before, after);
         int level = allowed(role, own).level(x);
         if (level < Rights.TICK && !(level == Rights.SEE && kind.equals(Thing.PIN))) return false;
@@ -124,8 +126,8 @@ final class Role {
     }
 
     static boolean rings(int role, Rights own, String kind) {
-        if (role == OWN) return level(role, own, kind) >= Rights.TICK || own != null && kind.equals(Thing.LAND) && own.level(kind) > Rights.HIDE;
+        if (role == OWN) return level(role, own, kind) >= Rights.TICK || own != null && (kind.equals(Thing.LAND) || kind.equals(Thing.DATE) || kind.equals(Thing.BIRTH)) && own.level(kind) > Rights.HIDE;
         if (kind.equals(Thing.EVENING) || kind.equals(Thing.DUE)) return role == PARENT;
-        return role != CHILD || kind.equals(Thing.HABIT) || kind.equals(Thing.TASK) || kind.equals(Thing.JOB) || kind.equals(Thing.LAND);
+        return role != CHILD || kind.equals(Thing.HABIT) || kind.equals(Thing.TASK) || kind.equals(Thing.JOB) || kind.equals(Thing.LAND) || kind.equals(Thing.DATE) || kind.equals(Thing.BIRTH);
     }
 }

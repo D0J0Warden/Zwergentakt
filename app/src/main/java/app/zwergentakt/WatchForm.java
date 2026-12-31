@@ -16,7 +16,7 @@ final class WatchForm {
         box.addView(Ui.text(a, T.t("Bei mehreren Kindern bekommt jedes seine eigene Mitteilung, solange ihr den Schlaf eintragt. Wischst du sie weg, kommt sie beim nächsten Eintrag oder beim Öffnen der App wieder."), 15, Ui.DIM), Ui.full(a, 12));
         ScrollView s = new ScrollView(a);
         s.addView(box);
-        new AlertDialog.Builder(a).setTitle(T.t("Smartwatch")).setView(s).setNegativeButton(T.t("Abbrechen"), null)
+        new Popup(a).setTitle(T.t("Smartwatch")).setView(s).setNegativeButton(T.t("Abbrechen"), null)
                 .setPositiveButton(on ? T.t("Ausschalten") : T.t("Einschalten"), (d, w) -> {
                     a.store.watch = !on;
                     a.changed();

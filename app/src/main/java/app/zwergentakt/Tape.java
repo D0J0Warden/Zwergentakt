@@ -8,6 +8,7 @@ import android.media.MediaCodecInfo;
 import android.media.MediaFormat;
 import android.media.MediaMuxer;
 import android.media.MediaRecorder;
+import android.os.SystemClock;
 
 import java.io.File;
 import java.io.IOException;
@@ -25,7 +26,9 @@ final class Tape {
     private final Thread thread;
     private final MediaCodec.BufferInfo info = new MediaCodec.BufferInfo();
     private final int rate;
-    private volatile boolean stop;
+    private volatile boolean stop, paused;
+    /** Der lauteste Ton seit der letzten Frage. */
+    private volatile int peak;
     private boolean good;
     private int track = -1;
     private long samples;
@@ -66,10 +69,21 @@ final class Tape {
         try {
             long n = 0;
             while (!stop && n < most) {
+                if (paused) {
+                    // In der Pause ist das Mikrofon wirklich aus. Etwas Stille schließt den letzten Satz ab.
+                    mic.stop();
+                    heard.accept(new short[Scribe.RATE / 2]);
+                    while (paused && !stop) SystemClock.sleep(50);
+                    if (!stop) mic.startRecording();
+                    continue;
+                }
                 short[] s = new short[PART];
                 int k = mic.read(s, 0, PART);
                 if (k <= 0) break;
                 n += k;
+                int top = peak;
+                for (int i = 0; i < k; i++) top = Math.max(top, Math.abs(s[i]));
+                peak = top;
                 short[] third = new short[k / 3];
                 for (int i = 0; i < third.length; i++) third[i] = (short) ((s[3 * i] + s[3 * i + 1] + s[3 * i + 2]) / 3);
                 heard.accept(third);
@@ -112,6 +126,16 @@ final class Tape {
             }
             if (sent && !last) return;
         }
+    }
+
+    int peak() {
+        int p = peak;
+        peak = 0;
+        return Math.min(p, Short.MAX_VALUE);
+    }
+
+    void pause(boolean on) {
+        paused = on;
     }
 
     /** Beendet die Aufnahme, danach ist die Datei fertig. false = es gibt keinen brauchbaren Ton. */

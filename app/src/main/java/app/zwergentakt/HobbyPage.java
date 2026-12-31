@@ -54,6 +54,7 @@ final class HobbyPage {
         for (Hobby.Date d : Hobby.between(a.store.things, a.store.appointments, first.toEpochDay(), first.toEpochDay() + weeks * 7L - 1, a.zone))
             days.computeIfAbsent(LocalDate.ofEpochDay(Hobby.day(d.at, a.zone)), k -> new ArrayList<>()).add(d);
 
+        a.flip = Slide.flip(() -> turn(-1), () -> turn(1));
         LinearLayout box = Ui.column(a), top = Ui.row(a);
         box.setPadding(Ui.dp(a, 8), Ui.dp(a, 6), Ui.dp(a, 8), Ui.dp(a, 10));
         box.setBackground(Ui.box(a, Ui.SURFACE, Ui.ROUND));
@@ -123,7 +124,7 @@ final class HobbyPage {
         }
         String[] names = new String[list.size()];
         for (int i = 0; i < names.length; i++) names[i] = list.get(i).title;
-        new AlertDialog.Builder(a).setTitle(T.t("Welches Hobby?")).setItems(names, (d, i) -> a.more.editAppointment(names[i], null, chosen)).show();
+        new Popup(a).setTitle(T.t("Welches Hobby?")).setItems(names, (d, i) -> a.more.editAppointment(names[i], null, chosen)).show();
     }
 
     // ---------------------------------------------------------------- Ein Hobby
@@ -173,7 +174,7 @@ final class HobbyPage {
     }
 
     private void remove(Thing t) {
-        new AlertDialog.Builder(a).setTitle(T.t("{0} löschen?", t.title)).setMessage(T.t("Die Termine dieses Hobbys werden mit gelöscht."))
+        new Popup(a).setTitle(T.t("{0} löschen?", t.title)).setMessage(T.t("Die Termine dieses Hobbys werden mit gelöscht."))
                 .setNegativeButton(T.t("Abbrechen"), null).setPositiveButton(T.t("Löschen"), (d, w) -> {
                     a.store.appointments.removeIf(x -> x.title.equals(t.title));
                     a.store.things.removeIf(x -> x.id.equals(t.id));

@@ -11,34 +11,72 @@ RULES = [
 ONLY = {'T.java': [(r's == null \|\| words\.isEmpty\(\) \? s :', 's == null || words.isEmpty() ? web.Computer.text(s) :'), (r'Locale\.forLanguageTag\(lang\.equals\("ar"\) \? "ar-u-nu-latn" : lang\)', 'new Locale(lang)')], 'MainActivity.java': [
     (r'if \(Build\.VERSION\.SDK_INT >= 33\s*&& checkSelf', 'if (checkSelf'),
     (r'if \(Build\.VERSION\.SDK_INT < 29\) \{', 'if (false) {'),
+    (r'syncBar = new SyncBar\(', 'WideCorner.add(this, over);\n        syncBar = new SyncBar('),
     (r'tabs = Ui\.row\(this\);', 'tabs = Ui.row(this);\n        web.Js.mark(tabs.el, "tabs", true);'),
     (r'T\.t\("„\{0\}“ liegt jetzt im Ordner[^"]*"', 'T.t("„{0}“ liegt jetzt bei deinen Downloads. Öffne die mytonies-App oder die Webseite, wähle deinen Kreativ-Tonie und lade die Datei hoch."'),
 ], 'MorePage.java': [
-    (r'\{"pygrowup", "BSD-3-Clause-pygrowup\.txt"\}\}', '{"pygrowup", "BSD-3-Clause-pygrowup.txt"}, {"TeaVM, tesseract.js, JSON-java", "Computer-Bausteine.txt"}}'),
+    # Tor, OpenSSL, libevent und zlib stecken nur in der Android-App.
+    (r', \{"Tor", "BSD-3-Clause-Tor\.txt"\}.*?\{"zlib", "Zlib\.txt"\}\}', ', {"TeaVM, tesseract.js, JSON-java", "Computer-Bausteine.txt"}}'),
     # Gibt es nur auf dem Handy.
     (r'\n +r\.add\("(Kachel in den Schnelleinstellungen|Smartwatch|Widget auf den Startbildschirm|App-Symbol auf den Startbildschirm|NFC-Sticker[^"]*)".*', ''),
 ], 'FamiliesPage.java': [
     # Eine gemeinsame Datei geht nur in Browsern, die sich Dateien merken.
     (r'void invited\(\) \{', 'void invited() {\n        if (!web.Js.keeps()) {\n            BrowserForm.show(a);\n            return;\n        }'),
-    (r'a\.more\.rename\(me\);\n(\s+chosen = ids;)', 'a.more.rename(me);\n                    if (!web.Js.keeps()) {\n                        BrowserForm.show(a);\n                        return;\n                    }\n\\1'),
 ], 'PassPage.java': [
     (r'java\.nio\.file\.Files\.copy\(f\.toPath\(\), copy\.toPath\(\), java\.nio\.file\.StandardCopyOption\.REPLACE_EXISTING\);', 'web.Js.save(copy.getPath(), web.Js.load(f.getPath()));'),
 ], 'PullSync.java': [
     # Berührungen meldet hier der Browser.
     (r'(?s)    @Override\n    public boolean dispatchTouchEvent.*?\n    }\n\n', ''),
-    (r'        tall\(0\);\n    }\n\n    private void tall', '        tall(0);\n        web.Js.pull(el, this::may, d -> {\n            pulling = true;\n            drag((float) d);\n        }, d -> {\n            pulling = false;\n            drop((float) d);\n        });\n    }\n\n    private void tall'),
+    (r'        tall\(0\);\n    }\n\n    private void tall', '        tall(0);\n        web.Js.pull(el, this::may, d -> {\n            pulling = true;\n            drag((float) d);\n        }, d -> {\n            pulling = false;\n            drop((float) d);\n        });\n        web.Js.on(el, "scroll", e -> rolled());\n        web.Js.side(el, (x, y) -> grab((float) x, (float) y), x -> move != null && move.can((float) x), x -> slide((float) x), (x, quick) -> let((float) x, quick));\n    }\n\n    private void tall'),
+    (r'(?s)    /\*\* Was darunter liegt, bekommt den Finger nicht mehr\. \*/.*?\n    }\n\n', ''),
+    (r'(?s)    @Override\n    protected void onScrollChanged.*?\n    }\n\n', ''),
     (r'slop = [^;]*;', 'slop = 0;'), (r'import android.view.(MotionEvent|ViewConfiguration);\n', ''),
+], 'ZoomView.java': [
+    # Sonst nähme der Browser den Finger zum Rollen.
+    (r'this\.image = image;', 'this.image = image;\n        setSystemGestureExclusionRects(null);'),
 ], 'PlayerActivity.java': [
     (r'web\.addJavascriptInterface\(new Bridge\(\), "app"\);', 'Bridge b = new Bridge();\n        web.events(b::ready, b::state, b::error);'),
     (r'(?s)web\.getSettings\(\)\.\w+\([^;]*;\n\s*', ''),
     (r'(?s)web\.setWebViewClient\(.*?\n        \}\);', ''),
 ], 'SettingsPage.java': [
-    (r'"Kachel in den Schnelleinstellungen", "Widget auf den Startbildschirm", "Smartwatch", "NFC-Sticker", "Updates von GitHub"', '"YouTube-Konto trennen", "Updates von GitHub"'),
-]}
+    (r'"Kachel in den Schnelleinstellungen", "Widget auf den Startbildschirm", "Smartwatch", "NFC-Sticker", "Notschalter", "Updates von GitHub"', '"YouTube-Konto trennen", "Notschalter", "Updates von GitHub"'),
+], 'Take.java': [
+    (r'import android\.(graphics\.pdf\.PdfRenderer|os\.ParcelFileDescriptor);\n', ''),
+], 'Cal.java': [
+    (r'import android\.provider\.CalendarContract;\n', ''),
+], 'Film.java': [
+    (r'(?s)    private static void fetch\(.*?\n    }\n', '    private static void fetch(File to) throws IOException {}\n'),
+    (r'(?s)    /\*\* Bildschirmfüllend.*\Z', '    private static void play(MainActivity a, File f) {}\n}\n'),
+], 'Switches.java': [
+    # Teilen aus anderen Apps gibt es nur unter Android.
+    (r', TAKE, CALENDAR, VIDEO\}', ', CALENDAR, VIDEO}'), (r'"Inhalte aus anderen Apps annehmen", ', ''),
+], 'SleepWidget.java': [
+    # Widgets gibt es hier nicht.
+    (r'        update\(c, new Store\(c\)\);\n', ''),
+],
+    # Stellen, die Einträge nur ansehen, siehe Shelf.
+    'KidsBar.java': [(r': new Store\(a, k\);', ': Shelf.at(a, k);')],
+    'After.java': [(r'Store s = store\((id|f)\);\n(?=            (?:for \(Appointment t : s\.seen|if \(!s\.can))', r'Store s = \1 == a.store.id ? a.store : Shelf.at(a, \1);\n')],
+    'DatesPage.java': [
+        (r'(?m)^(        for \(int \w+ : (?:Children|Homes)\.\w+\(a[^\n]*?)\bstore\((\w+)\)', r'\1look(\2)'),
+        (r'Store s = store\(home\);\n(?=        if \(!s\.me)', 'Store s = look(home);\n'),
+        (r'return store\(home\)\.can', 'return look(home).can'),
+        (r'    Store store\(int id\) \{', '    private Store look(int id) {\n        return id == a.store.id ? a.store : Shelf.at(a, id);\n    }\n\n    Store store(int id) {'),
+    ],
+    'Reminders.java': [(r': new Store\(c, id\);', ': Shelf.at(c, id);'), (r'new Store\(c, f\);', 'Shelf.at(c, f);')],
+    'ReminderReceiver.java': [(r'schedule\(c, new Store\(c, id\)\)', 'schedule(c, Shelf.at(c, id))')],
+    'SleepNote.java': [(r'update\(c, new Store\(c, id\)\)', 'update(c, Shelf.at(c, id))')],
+    'Sync.java': [(r'new Store\(c, (f|home)\)\.things', r'Shelf.at(c, \1).things')],
+    'HandPage.java': [(r'new Store\(a, (f|home)\)\.things', r'Shelf.at(a, \1).things'), (r'!new Store\(a, k\)\.hasBirthDay', '!Shelf.at(a, k).hasBirthDay')],
+}
 for p in pathlib.Path(sys.argv[1]).rglob('*.java'):
     s = old = p.read_text()
-    for a, b in RULES + ONLY.get(p.name, []):
+    for a, b in RULES:
         s = re.sub(a, b, s)
+    for a, b in ONLY.get(p.name, []):
+        s, n = re.subn(a, b, s)
+        # Greift eine Regel nicht mehr, soll der Bau das melden, statt still etwas wegzulassen.
+        assert n, (p.name, a)
     if s != old:
         p.write_text(s)
 
@@ -74,6 +112,23 @@ body('Labels.java', 'static void print(Context c) {', '''
         web.Js.download("Zwergentakt Etiketten.pdf", "application/pdf", out.toByteArray());
     ''')
 body('MainActivity.java', '    void watchBack() {', '')
+body('Take.java', 'static boolean from(MainActivity a, Intent i) {', 'return false;')
+body('Take.java', 'static boolean pdfs() {', 'return false;')
+body('Take.java', 'private static int pages(MainActivity a, Uri u) throws IOException {', 'throw new IOException();')
+body('Take.java', 'private static void page(MainActivity a, Uri u, int page, File to) throws IOException {', 'throw new IOException();')
+# Statt des Formulars im Handykalender entsteht eine Kalenderdatei.
+body('Cal.java', 'private static void open(MainActivity a, String title, long from, long to, boolean all, String place, String note, String rule) {', '''
+        web.Js.download(T.t("Termin") + ".ics", "text/calendar", Ics.ics(title, from, to, all, place, note, rule, System.currentTimeMillis()).getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        a.toast(T.t("Die Kalenderdatei liegt bei deinen Downloads. Öffne sie mit deinem Kalender."));
+    ''')
+body('Film.java', 'static void ask(MainActivity a) {', '''
+        if (!here(a)) {
+            a.toast(T.t("Das Video ist gerade abgeschaltet, siehe „Notschalter“."));
+            return;
+        }
+        new AlertDialog.Builder(a).setTitle(T.t(TITLE)).setMessage(T.t(ABOUT)).setPositiveButton(T.t("Laden und ansehen"), (d, w) -> web.Js.film(address(), T.t("Schließen"), T.t(TITLE), T.t("Das Video ließ sich nicht laden. Bitte prüfe das Internet und versuche es später noch einmal.")))
+                .setNegativeButton(T.t("Abbrechen"), null).show();
+    ''')
 # Am Computer gibt es weder Mobilfunk noch die Drive-App.
 body('MobileForm.java', 'static boolean here() {', 'return false;')
 body('MobileForm.java', 'static boolean metered(Context c) {', 'return false;')
@@ -92,24 +147,12 @@ body('AwakeForm.java', 'static boolean here() {', 'return false;')
 body('AwakeForm.java', 'static boolean limited(Context c) {', 'return false;')
 body('AwakeForm.java', 'static boolean open(Context c) {', 'return false;')
 body('AwakeForm.java', 'static void show(MainActivity a) {', '')
-body('AwakeForm.java', 'private static void autostart(MainActivity a) {', '')
-body('AwakeForm.java', 'private static void details(MainActivity a, String app) {', '')
-body('Speech.java', 'static boolean here(Context c) {', 'return web.Js.hears();')
-body('Speech.java', 'private static void listen(MainActivity a, Consumer<String> done) {', '''
-        boolean[] over = {false};
-        org.teavm.jso.JSObject[] ear = {null};
-        AlertDialog d = new AlertDialog.Builder(a).setTitle(T.t("Ich höre zu …")).setMessage(T.t("Sprich jetzt. Nach einer Pause erscheint der Text.")).setNegativeButton(T.t("Abbrechen"), (x, w) -> over[0] = true)
-                .setPositiveButton(T.t("Fertig"), null).create();
-        d.setOnDismissListener(x -> web.Js.deaf(ear[0]));
-        d.show();
-        ear[0] = web.Js.listen(tag(), s -> {
-            if (over[0]) return;
-            over[0] = true;
-            d.dismiss();
-            if (s == null) failed(a);
-            else if (!s.isEmpty()) done.accept(s);
-        });
-    ''')
+body('AwakeForm.java', 'static boolean free(Context c) {', 'return true;')
+body('AwakeForm.java', 'static boolean strict() {', 'return false;')
+body('AwakeForm.java', 'private static void maker(MainActivity a) {', '')
+body('AwakeForm.java', 'private static void battery(MainActivity a, String app) {', '')
+body('AwakeForm.java', 'private static boolean start(MainActivity a, Intent i) {', 'return false;')
+body('Speech.java', 'private static boolean window(Context c) {', 'return false;')
 body('TipStrip.java', 'private final class Strip extends HorizontalScrollView {', '''
         Strip(Context c) {
             super(c);
@@ -180,7 +223,7 @@ names = re.findall(r'int (\w+)=(0x\w+)', block) + [('ic_launcher', x) for x in r
 man = pathlib.Path(sys.argv[2]).read_text()
 pages = re.findall(r'<activity\b[^>]*?android:name="\.(\w+)"', man)
 takers = [x for x in re.findall(r'<receiver\b[^>]*?android:name="\.(\w+)"', man) if x != 'SleepWidget']
-pages = [x for x in pages if x not in ('NfcActivity', 'ShortcutActivity')]
+pages = [x for x in pages if x not in ('NfcActivity', 'ShortcutActivity', 'LockActivity')]
 ver = re.search(r'CODE=(\d+) NAME=(\S+)', pathlib.Path(sys.argv[3]).read_text())
 (ROOT / 'Names.java').write_text('''package app.zwergentakt;
 

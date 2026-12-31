@@ -11,7 +11,9 @@ final class Appointment extends Item {
     String note = "";
     /** 0 = findet statt, sonst abgesagt durch BY[cancelled]. */
     int cancelled;
-    /** Wer genau abgesagt hat oder warum, freiwillig. */
+    /** Steht in who, wenn der Termin erledigt ist. Ein eigenes Feld ließen Apps vor 6.0 weg, und die Datei ginge endlos hin und her. */
+    static final String DONE = "✓";
+    /** Wer genau abgesagt hat oder warum, freiwillig. Ohne Absage leer oder DONE. */
     String who = "";
     /** Minuten vorher erinnern, -1 = nicht. Immer ein Wert aus Alarm.LEADS, denn Apps vor 3.4.1 stürzen bei anderen ab. */
     int remind = -1;

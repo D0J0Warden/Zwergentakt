@@ -90,7 +90,8 @@ final class Keys {
 
     private static List<String> codes(Context c) {
         Set<String> l = new LinkedHashSet<>();
-        for (int f : Sync.active(c)) if (!Sync.code(c, f).isEmpty() && !Sync.locked(c, f)) l.add(Sync.code(c, f));
+        // Das Team einer Organisation soll die eigene Sicherung nicht öffnen können.
+        for (int f : Sync.active(c)) if (!Homes.org(c, f) && !Sync.code(c, f).isEmpty() && !Sync.locked(c, f)) l.add(Sync.code(c, f));
         return new ArrayList<>(l);
     }
 
@@ -112,14 +113,14 @@ final class Keys {
     }
 
     static String seal(Context c, String backup) {
-        return Vault.seal(Store.APP, backup, locks(c, codes(c)));
+        return Zwergenfile.seal(Store.APP, password(c) ? backup : Place.closed(backup), locks(c, codes(c)));
     }
 
     /** Sicherung mit nur einem Kind: Codes anderer Kinder öffnen sie nicht. */
     static String seal(Context c, String backup, int child) {
         List<String> codes = new ArrayList<>();
         for (int f : Homes.of(c, child)) if (!Sync.code(c, f).isEmpty() && !Sync.locked(c, f)) codes.add(Sync.code(c, f));
-        return Vault.seal(Store.APP, backup, locks(c, codes));
+        return Zwergenfile.seal(Store.APP, backup, locks(c, codes));
     }
 
     static String open(Context c, String text) throws org.json.JSONException, Vault.Locked {

@@ -19,7 +19,12 @@ import java.util.List;
 final class DiaryPage {
     private final MainActivity a;
     private boolean onlyNotes;
-    private int shown = 60;
+    private static final int FIRST = 60, STEP = 60;
+    private int shown = FIRST;
+    /** Der ganze Verlauf ist aufgeklappt. Er wächst beim Rollen nach, denn alles auf einmal wären nach Jahren viele tausend Zeilen. */
+    private LinearLayout grows;
+    private List<Object> list;
+    private LocalDate day;
 
     DiaryPage(MainActivity a) {
         this.a = a;
@@ -123,26 +128,59 @@ final class DiaryPage {
         List<Object> list = new ArrayList<>();
         if (!onlyNotes) list.addAll(a.store.seenSleeps());
         for (Event e : a.store.seenEvents()) {
+            if (Done.is(e)) continue;
             if (!onlyNotes || e.type != Event.BOTTLE && e.type != Event.NURSING && e.type != Event.DIAPER && e.type != Event.FOOD) list.add(e);
         }
+        done(list);
         list.sort((x, y) -> Long.compare(at(y), at(x)));
-        LocalDate day = null;
-        for (int i = 0; i < Math.min(shown, list.size()); i++) {
+        this.list = list;
+        day = null;
+        boolean all = prefs().getBoolean("all", false);
+        if (all && list.size() > FIRST) page.addView(Ui.button(a, T.t("Weniger anzeigen"), false, v -> all(false)), Ui.full(a, 12));
+        LinearLayout box = Ui.column(a);
+        page.addView(box);
+        int end = Math.min(all ? shown : FIRST, list.size());
+        entries(box, 0, end);
+        grows = all && end < list.size() ? box : null;
+        if (list.isEmpty()) page.addView(Ui.text(a, T.t("Hier erscheinen deine Einträge."), 15, Ui.DIM), Ui.full(a, 16));
+        else if (list.size() > FIRST) page.addView(Ui.button(a, all ? T.t("Weniger anzeigen") : T.t("Ältere anzeigen"), false, v -> all(!all)), Ui.full(a, 12));
+    }
+
+    private void entries(LinearLayout box, int from, int to) {
+        for (int i = from; i < to; i++) {
             Object x = list.get(i);
             LocalDate d = Instant.ofEpochMilli(at(x)).atZone(a.zone).toLocalDate();
             if (!d.equals(day)) {
                 day = d;
-                page.addView(Ui.title(a, d.equals(LocalDate.now(a.zone)) ? T.t("Heute, {0}", Ui.day(d)) : d.format(MainActivity.DAY)));
+                box.addView(Ui.title(a, d.equals(LocalDate.now(a.zone)) ? T.t("Heute, {0}", Ui.day(d)) : d.format(MainActivity.DAY)));
             }
-            page.addView(x instanceof Event ? row((Event) x) : a.sleepRow((SleepMath.Sleep) x), Ui.full(a, 6));
+            box.addView(x instanceof Event ? row((Event) x) : a.sleepRow((SleepMath.Sleep) x), Ui.full(a, 6));
         }
-        if (list.isEmpty()) page.addView(Ui.text(a, T.t("Hier erscheinen deine Einträge."), 15, Ui.DIM), Ui.full(a, 16));
-        else if (list.size() > shown) {
-            page.addView(Ui.button(a, T.t("Ältere anzeigen"), false, v -> {
-                shown += 100;
-                a.render();
-            }), Ui.full(a, 12));
-        }
+    }
+
+    private android.content.SharedPreferences prefs() {
+        return a.getSharedPreferences("diary", android.content.Context.MODE_PRIVATE);
+    }
+
+    /** Auf- oder zugeklappt bleibt es, bis jemand es ändert, auch nach dem Schließen der App. */
+    private void all(boolean on) {
+        prefs().edit().putBoolean("all", on).apply();
+        shown = FIRST + (on ? STEP : 0);
+        a.render();
+    }
+
+    /** Beim Rollen: left = so viele Pixel liegen noch unter dem Bildschirm. */
+    void rolled(int left, int height) {
+        if (a.tab != MainActivity.DIARY || grows == null || left > 2 * height) return;
+        int to = Math.min(list.size(), Math.max(shown, FIRST) + STEP);
+        entries(grows, Math.min(shown, list.size()), to);
+        shown = to;
+        if (to == list.size()) grows = null;
+    }
+
+    /** Wer neu ins Tagebuch kommt, beginnt oben. */
+    void fresh() {
+        shown = FIRST;
     }
 
     private static long at(Object x) {
@@ -155,7 +193,7 @@ final class DiaryPage {
         row.setBackground(Ui.box(a, Ui.SURFACE, Ui.ROUND));
         Look.lead(row, Look.badge(a, e));
         LinearLayout text = Ui.column(a);
-        text.addView(Ui.text(a, (e.type == Event.SICK ? "" : Ui.clock(e.at) + "  ") + e.name() + (e.type == Event.SICK ? ", " + SickForm.span(e, a.zone) : ""), 16, e.type == Event.SICK ? Ui.ACCENT : Ui.TEXT));
+        text.addView(Ui.text(a, (e.type == Event.SICK || Done.untimed(e) ? "" : Ui.clock(e.at) + "  ") + e.name() + (e.type == Event.SICK ? ", " + SickForm.span(e, a.zone) : ""), 16, e.type == Event.SICK ? Ui.ACCENT : Ui.TEXT));
         String detail = e.detail();
         if (!e.by.isEmpty()) detail += (detail.isEmpty() ? "" : ", ") + T.t("von {0}", e.by);
         if (!detail.isEmpty()) text.addView(Ui.text(a, detail, 15, Ui.DIM));
@@ -184,7 +222,7 @@ final class DiaryPage {
         row.addView(play(a, f));
         LinearLayout.LayoutParams p = SendForm.size(a);
         p.setMarginStart(Ui.dp(a, 6));
-        row.addView(Ui.icon(a, R.drawable.ic_text, WRITE, () -> Voice.read(a, f, keep)), p);
+        row.addView(new Mic(a, 44, WRITE, () -> Voice.read(a, f, keep)), p);
         return row;
     }
 
@@ -230,7 +268,7 @@ final class DiaryPage {
         for (Thing t : tiles) items.add(t.title);
         boolean more = a.store.can(Rights.TILE);
         if (more) items.add(T.t("Neue Kachel"));
-        new AlertDialog.Builder(a).setTitle(T.t("Was möchtest du eintragen?")).setItems(items.toArray(new String[0]), (d, at) -> {
+        new Popup(a).setTitle(T.t("Was möchtest du eintragen?")).setItems(items.toArray(new String[0]), (d, at) -> {
             if (more && at == items.size() - 1) {
                 a.tiles.form(null);
                 return;
@@ -252,10 +290,54 @@ final class DiaryPage {
         return null;
     }
 
+    /** Zeit ändern oder aus dem Tagebuch nehmen. Das Häkchen in der Liste bleibt. */
+    private void done(Event e) {
+        LinearLayout box = a.life.form();
+        long[] at = {e.at};
+        boolean[] set = {!Done.untimed(e)};
+        TextView time = Ui.button(a, set[0] ? T.t("Zeit: {0}", a.stamp(at[0])) : T.t("Uhrzeit ergänzen"), false, null);
+        time.setOnClickListener(v -> a.pickTime(at[0], x -> {
+            at[0] = x;
+            set[0] = true;
+            time.setText(T.t("Zeit: {0}", a.stamp(x)));
+        }));
+        box.addView(time, Ui.full(a, 6));
+        a.life.hint(box, T.t("Löschen entfernt nur den Eintrag im Tagebuch, das Häkchen bleibt."));
+        AlertDialog d = a.life.show(e.name(), box, () -> {}, () -> done(e, 0));
+        d.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
+            if (at[0] > System.currentTimeMillis() + SleepMath.MIN) {
+                a.toast(T.t("Die Zeit liegt in der Zukunft."));
+                return;
+            }
+            d.dismiss();
+            if (set[0]) done(e, at[0]);
+        });
+    }
+
+    /** Aufgaben gehören der Familie, To-dos dem Kind. */
+    private void done(Event e, long at) {
+        Store s = Done.job(e) ? a.team.home() : a.store;
+        Done.change(s.events, e, at);
+        a.changed(s);
+    }
+
+    /** Erledigtes von Kind und Familie, auch früheres ohne Uhrzeit. */
+    private void done(List<Object> list) {
+        if (onlyNotes || !a.store.doneLog) return;
+        for (Store s : new Store[] {a.store, a.team.home()}) {
+            for (Event e : s.seenEvents()) if (Done.is(e)) list.add(e);
+            for (Event e : Done.old(s.things, s.events, a.zone)) if (s.sees(Rights.area(e))) list.add(e);
+        }
+    }
+
     /** old == null legt einen neuen Eintrag an. */
     void edit(int type, Event old) {
         if (type == Event.TOOTH) {
             a.open(MainActivity.TEETH);
+            return;
+        }
+        if (old != null && Done.is(old)) {
+            done(old);
             return;
         }
         if (old != null && Tile.is(old)) {
@@ -348,7 +430,7 @@ final class DiaryPage {
         box.addView(photo.view, Ui.full(a, 8));
         ScrollView s = new ScrollView(a);
         s.addView(box);
-        AlertDialog.Builder b = new AlertDialog.Builder(a).setTitle(T.t(Event.NAMES[type])).setView(s)
+        AlertDialog.Builder b = new Popup(a).setTitle(T.t(Event.NAMES[type])).setView(s)
                 .setNegativeButton(T.t("Abbrechen"), null).setPositiveButton(T.t("Speichern"), null);
         if (old != null) b.setNeutralButton(T.t("Löschen"), (d, w) -> {
             a.store.events.remove(old);

@@ -45,7 +45,7 @@ final class VaultForm {
             then.run();
             return;
         }
-        new AlertDialog.Builder(a).setTitle(T.t("Sicherung mit Passwort schützen?"))
+        new Popup(a).setTitle(T.t("Sicherung mit Passwort schützen?"))
                 .setMessage(T.t("Die Sicherung wird immer verschlüsselt. Mit einem Passwort kannst nur du sie öffnen. Ohne Passwort kann sie jeder öffnen, der die Datei und diese App hat."))
                 .setPositiveButton(T.t("Passwort festlegen"), (d, w) -> password(a, then))
                 .setNegativeButton(T.t("Ohne Passwort"), (d, w) -> {
@@ -98,7 +98,7 @@ final class VaultForm {
         box.addView(one, Ui.full(a, 10));
         box.addView(two, Ui.full(a, 8));
         reveal(a, box, one, two);
-        AlertDialog.Builder b = new AlertDialog.Builder(a).setTitle(T.t("Passwort für Sicherungen")).setView(scroll(a, box))
+        AlertDialog.Builder b = new Popup(a).setTitle(T.t("Passwort für Sicherungen")).setView(scroll(a, box))
                 .setNegativeButton(T.t("Abbrechen"), null).setPositiveButton(T.t("Speichern"), null);
         if (Keys.password(a)) b.setNeutralButton(T.t("Entfernen"), (d, w) -> {
             Keys.password(a, null);
@@ -167,7 +167,7 @@ final class VaultForm {
         box.addView(Ui.button(a, T.t("Kopieren"), false, v -> copy(a, code)), Ui.full(a, 8));
         box.addView(Ui.button(a, T.t("Teilen"), false, v -> a.share(recoveryText(code), T.t("Wiederherstellungscode"))), Ui.full(a, 8));
         box.addView(Ui.text(a, T.t("Bewahre ihn außerhalb dieses Handys und nicht neben der Sicherung auf, zum Beispiel im Passwortmanager oder ausgedruckt. Wer Code und Sicherung hat, kann alles lesen."), 14, Ui.DIM), Ui.full(a, 12));
-        new AlertDialog.Builder(a).setTitle(T.t("Dein Wiederherstellungscode")).setView(scroll(a, box)).setCancelable(false)
+        new Popup(a).setTitle(T.t("Dein Wiederherstellungscode")).setView(scroll(a, box)).setCancelable(false)
                 .setPositiveButton(T.t("Ist gesichert"), (d, w) -> {
                     Keys.kept(a, true);
                     a.render();
@@ -202,7 +202,7 @@ final class VaultForm {
     static void renew(MainActivity a) {
         if (!renew) return;
         renew = false;
-        new AlertDialog.Builder(a).setTitle(T.t("Neues Passwort festlegen?"))
+        new Popup(a).setTitle(T.t("Neues Passwort festlegen?"))
                 .setMessage(T.t("Deine Daten sind wieder da. Das neue Passwort gilt für alle Sicherungen ab jetzt. Ältere öffnet weiter dein bisheriger Code."))
                 .setPositiveButton(T.t("Passwort festlegen"), (d, w) -> password(a)).setNegativeButton(T.t("Später"), null).show();
     }
@@ -234,7 +234,7 @@ final class VaultForm {
         box.addView(field, Ui.full(a, 10));
         if (password) reveal(a, box, field);
         else letters(field);
-        AlertDialog.Builder b = new AlertDialog.Builder(a).setTitle(forgot ? T.t("Passwort vergessen") : T.t("Sicherung öffnen")).setView(scroll(a, box))
+        AlertDialog.Builder b = new Popup(a).setTitle(forgot ? T.t("Passwort vergessen") : T.t("Sicherung öffnen")).setView(scroll(a, box))
                 .setNegativeButton(T.t("Abbrechen"), null).setPositiveButton(T.t("Öffnen"), null);
         if (password) b.setNeutralButton(T.t("Passwort vergessen"), (d, w) -> {
             if (need.code) ask(a, text, need, true, done);
@@ -246,7 +246,7 @@ final class VaultForm {
     }
 
     private static void noRecovery(MainActivity a) {
-        new AlertDialog.Builder(a).setTitle(T.t("Kein Wiederherstellungscode"))
+        new Popup(a).setTitle(T.t("Kein Wiederherstellungscode"))
                 .setMessage(T.t("Diese Sicherung stammt aus der Zeit vor dem Wiederherstellungscode. Sie lässt sich nur mit dem Passwort öffnen. Auf dem Handy, das sie gespeichert hat, kannst du eine neue Sicherung anlegen."))
                 .setPositiveButton(T.t("Verstanden"), null).show();
     }
@@ -300,7 +300,7 @@ final class VaultForm {
     // ---------------------------------------------------------------- Gemeinsames Profil
 
     /** Der Code als Bild und Text zum Einladen. */
-    static void invitation(MainActivity a, LinearLayout box, String code) {
+    static void invitation(MainActivity a, LinearLayout box, String code, String message) {
         BitMatrix q = Codes.qr(code);
         int n = q.getWidth(), edge = 3, size = n + 2 * edge;
         int[] p = new int[size * size];
@@ -319,6 +319,9 @@ final class VaultForm {
         t.setGravity(Gravity.CENTER);
         t.setTextIsSelectable(true);
         box.addView(t, Ui.full(a, 10));
+        box.addView(Ui.button(a, "💬  " + T.t("Einladung senden, zum Beispiel über WhatsApp"), true, v -> InviteCard.send(a, message)), Ui.full(a, 12));
+        box.addView(Ui.text(a, T.t("Mit dabei sind eine kurze Anleitung, der Code, die Links zur App und zwei Bilder. Der Text ist danach auch kopiert: Fehlt er in der anderen App, füge ihn dort ein."), 14, Ui.DIM), Ui.full(a, 6));
+        box.addView(Ui.button(a, T.t("Nur den Text senden"), false, v -> a.share(message, T.t("Einladung senden"))), Ui.full(a, 10));
         box.addView(Ui.button(a, T.t("Code senden"), false, v -> a.share(T.t("Einladungscode für Zwergentakt: {0}", code), T.t("Code senden"))), Ui.full(a, 10));
         box.addView(Ui.text(a, T.t("Gib den Code nur dieser Person und nicht zusammen mit der Datei weiter."), 14, Ui.DIM), Ui.full(a, 10));
     }
@@ -367,8 +370,8 @@ final class VaultForm {
      * Deshalb holt die App sie so lange neu, bis der Code passt oder jemand abbricht.
      */
     private static void open(MainActivity a, Uri file, String code, BiPredicate<String, String> valid, BiConsumer<String, String> done) {
-        AlertDialog d = new AlertDialog.Builder(a).setTitle(T.t("Warte auf die Einladung …"))
-                .setMessage(T.t("Dieser Code steht noch nicht in der Datei auf diesem Handy. Lass auf dem anderen Handy das Fenster mit dem Code offen. Zwergentakt holt die Datei alle 10 Sekunden neu und macht von selbst weiter.\n\nDauert es länger, öffne Google Drive und zieh die Liste nach unten. Prüfe auch, ob es die richtige Datei und der neueste Code ist."))
+        AlertDialog d = new Popup(a).setTitle(T.t("Warte auf die Einladung …"))
+                .setMessage(T.t("Dieser Code steht noch nicht in der Datei auf diesem Handy. Lass auf dem anderen Handy das Fenster mit dem Code offen. Zwergentakt holt die Datei alle 10 Sekunden neu und macht von selbst weiter.\n\nDauert es länger, öffne den Speicherort der Datei, zum Beispiel Google Drive, und zieh die Liste nach unten. Prüfe auch, ob es die richtige Datei und der neueste Code ist."))
                 .setCancelable(false).setNegativeButton(T.t("Abbrechen"), (x, w) -> a.render())
                 .setPositiveButton(T.t("Anderer Code"), (x, w) -> askCode(a, again -> open(a, file, again, valid, done))).create();
         look(a, file, code, valid, done, d, true);
@@ -378,7 +381,10 @@ final class VaultForm {
         if (a.isDestroyed() || !first && !d.isShowing()) return;
         Runnable next = () -> {
             if (a.isDestroyed()) return;
-            if (first) d.show();
+            if (first) {
+                d.show();
+                Popup.fit(d);
+            }
             a.handler.postDelayed(() -> look(a, file, code, valid, done, d, false), 10_000);
         };
         // Im Hintergrund wird nichts übertragen.
@@ -414,7 +420,7 @@ final class VaultForm {
         EditText field = a.field(T.t("Einladungscode"), "");
         letters(field);
         box.addView(field, Ui.full(a, 10));
-        AlertDialog d = new AlertDialog.Builder(a).setTitle(T.t("Einladungscode")).setView(scroll(a, box))
+        AlertDialog d = new Popup(a).setTitle(T.t("Einladungscode")).setView(scroll(a, box))
                 .setNegativeButton(T.t("Abbrechen"), (x, w) -> a.render()).setPositiveButton(T.t("Öffnen"), null)
                 .setNeutralButton(T.t("Code scannen"), (x, w) -> a.scan(c -> {
                     if (!use(a, c, done)) askCode(a, done);

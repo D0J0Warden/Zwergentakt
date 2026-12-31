@@ -23,7 +23,8 @@ final class Homes {
     static final int BASE = 1_000_000;
     static final int LENGTH = 24;
     /** Diese Arten gehören der Familie. Bis Version 4.1 lagen sie beim ersten Kind. */
-    static final Set<String> KINDS = new HashSet<>(Arrays.asList(Thing.PIN, Thing.POLL, Thing.VOTE, Thing.JOB, Thing.SHOP, Thing.ROLE, Thing.RIGHTS, Thing.PERSON, Thing.HOME, Thing.KEY, Thing.CARE, Thing.ECHO, Thing.SETUP));
+    static final Set<String> KINDS = new HashSet<>(Arrays.asList(Thing.PIN, Thing.POLL, Thing.VOTE, Thing.JOB, Thing.SHOP, Thing.ROLE, Thing.RIGHTS, Thing.PERSON, Thing.HOME, Thing.KEY, Thing.CARE, Thing.ECHO, Thing.SETUP, Thing.TRIP, Thing.GEAR, Thing.DATE, Thing.BIRTH, Thing.BUDGET, Thing.COST, Thing.FIXED,
+            Thing.ORG, Thing.GROUP, Thing.PUPIL, Thing.SHEET, Thing.REPLY, Thing.LINK, Thing.LETTER));
     private static final int[] COLORS = {0xFF5CCFB8, 0xFF7DB8FF, 0xFFFFD166, 0xFFC9B3FF, 0xFFFF9EC4};
 
     private Homes() {}
@@ -39,13 +40,13 @@ final class Homes {
     /** Alle Familien, immer mindestens eine. Betreuungen zählen nicht dazu. */
     static int[] ids(Context c) {
         List<Integer> l = every(c);
-        l.removeIf(f -> care(c, f));
-        // Auf dem Handy einer Betreuung gibt es vielleicht noch keine eigene.
+        l.removeIf(f -> care(c, f) || org(c, f));
+        // Auf dem Handy einer Betreuung oder Organisation gibt es vielleicht noch keine eigene.
         if (l.isEmpty()) l.add(add(c, ""));
         return l.stream().mapToInt(x -> x).toArray();
     }
 
-    /** Familien und Betreuungen. */
+    /** Familien, Betreuungen und die Organisation. */
     static List<Integer> every(Context c) {
         if (prefs(c).getString("ids", "").isEmpty()) migrate(c);
         return list(c);
@@ -68,6 +69,25 @@ final class Homes {
         prefs(c).edit().putBoolean("care_" + id, true).apply();
         add(c, "");
         if (!name.isEmpty()) prefs(c).edit().putString("name_" + id, clean(name)).apply();
+        return id;
+    }
+
+    /** Beta: Eine Organisation teilt sich ihre Datei nur mit eigenen Geräten. Familien kommen nie hinein, siehe Place. */
+    static boolean org(Context c, int id) {
+        return prefs(c).getBoolean("org_" + id, false);
+    }
+
+    /** Die Organisation auf diesem Gerät, -1 = keine. */
+    static int org(Context c) {
+        for (int f : every(c)) if (org(c, f)) return f;
+        return -1;
+    }
+
+    static int addOrg(Context c, String name) {
+        ids(c);
+        int id = BASE + prefs(c).getInt("next", 0);
+        prefs(c).edit().putBoolean("org_" + id, true).apply();
+        add(c, name);
         return id;
     }
 
@@ -105,11 +125,11 @@ final class Homes {
     /** Entfernt eine Familie von diesem Handy. Die Kinder und die letzte Familie bleiben. */
     static void remove(Context c, int id) {
         List<Integer> l = list(c);
-        if (!care(c, id) && ids(c).length < 2) return;
+        if (!care(c, id) && !org(c, id) && ids(c).length < 2) return;
         Sync.leave(c, id);
         l.remove((Integer) id);
         ids(c, l);
-        prefs(c).edit().remove("kids_" + id).remove("name_" + id).remove("tint_" + id).remove("care_" + id).apply();
+        prefs(c).edit().remove("kids_" + id).remove("name_" + id).remove("tint_" + id).remove("care_" + id).remove("org_" + id).apply();
         c.getSharedPreferences(Children.file("zwergentakt", id), Context.MODE_PRIVATE).edit().clear().apply();
         settle(c);
         Store.revision++;
@@ -275,10 +295,16 @@ final class Homes {
     static Thing self(Context c, Store home) {
         String phone = Sync.self(c);
         Thing mine = Person.mine(home.things, phone);
-        if (mine != null || Sync.active(c, home.id)) return mine;
+        if (mine != null || Sync.active(c, home.id) || Sync.paired(c, home.id)) return mine;
         // Nach dem Einlesen einer Sicherung steht die Person schon da, nur ohne Handy.
-        for (Thing t : home.things) if (mine == null && t.kind.equals(Thing.PERSON) && t.count == Person.ALONE && t.state == Role.PARENT && !home.me.isEmpty() && t.title.equalsIgnoreCase(home.me)) mine = t;
-        if (mine == null) home.things.add(mine = Person.make(home.me, Role.PARENT, ""));
+        for (Thing t : home.things) if (mine == null && !org(c, home.id) && t.kind.equals(Thing.PERSON) && t.count == Person.ALONE && t.state == Role.PARENT && !home.me.isEmpty() && t.title.equalsIgnoreCase(home.me)) mine = t;
+        // Im Team gilt ein eigener Name, der aus der Familie geht dort niemanden etwas an.
+        if (mine == null && org(c, home.id)) {
+            List<Thing> leads = Person.all(home.things);
+            leads.removeIf(t -> t.count != Person.ALONE || t.state != Role.PARENT);
+            if (leads.size() == 1) mine = leads.get(0);
+        }
+        if (mine == null) home.things.add(mine = Person.make(org(c, home.id) ? "" : home.me, Role.PARENT, ""));
         mine.log = "\n" + phone;
         mine.count = Person.JOINED;
         home.write();
@@ -289,6 +315,8 @@ final class Homes {
     static void renamed(Context c, String before, String now) {
         if (now.isEmpty() || now.equals(before)) return;
         for (int f : every(c)) {
+            // Im Team einer Organisation gilt ein eigener Name.
+            if (org(c, f)) continue;
             Store s = new Store(c, f);
             Thing mine = Person.mine(s.things, Sync.self(c));
             if (mine == null || !mine.title.isEmpty() && !mine.title.equals(before)) continue;
@@ -368,12 +396,19 @@ final class Homes {
     static JSONArray backup(Context c) throws JSONException {
         JSONArray a = new JSONArray();
         List<Integer> all = Children.own(c);
-        for (int f : ids(c)) {
+        List<Integer> homes = new ArrayList<>();
+        for (int f : ids(c)) homes.add(f);
+        // Das Team hat die Daten der Organisation nur auf dem Gerät, sichern dürfen sie Admins.
+        if (org(c) >= 0 && Sync.role(c, org(c)) == Role.PARENT) homes.add(org(c));
+        for (int f : homes) {
             JSONArray kids = new JSONArray();
             for (int i = 0; i < all.size(); i++) if (slots(c, f).has(all.get(i) + "")) kids.put(i);
             List<Thing> l = new ArrayList<>();
-            for (Thing t : new Store(c, f).things) if (!t.kind.equals(Thing.KEY) && !t.kind.equals(Thing.CARE) && !t.own()) l.add(t.kind.equals(Thing.PERSON) ? Person.bare(t) : t);
-            a.put(new JSONObject().put("kids", kids).put("things", Thing.json(l)));
+            Store s = new Store(c, f);
+            // Eine Sicherung darf nicht verraten, was die Rolle verbirgt: Wieder eingelesen gälte sie nicht mehr.
+            for (Thing t : s.things) if (!s.hides(t.kind) && !t.kind.equals(Thing.KEY) && !t.kind.equals(Thing.CARE) && !t.own()) l.add(t.kind.equals(Thing.PERSON) ? Person.bare(t) : t);
+            JSONObject o = new JSONObject().put("kids", kids).put("things", Thing.json(l));
+            a.put(org(c, f) ? o.put("org", true) : o);
         }
         return a;
     }
@@ -387,16 +422,18 @@ final class Homes {
             List<Integer> mine = new ArrayList<>();
             for (int k = 0; in != null && k < in.length(); k++) if (in.getInt(k) >= 0 && in.getInt(k) < kids.length && kids[in.getInt(k)] >= 0) mine.add(kids[in.getInt(k)]);
             if (mine.isEmpty() && in != null && in.length() > 0) continue;
-            int home = same(c, things, mine);
+            boolean org = o.optBoolean("org");
+            int home = org ? org(c) : same(c, things, mine);
             // Geteilte Familien gleichen sich über ihre Datei ab, dort ist der Stand neuer.
-            if (home >= 0 && Sync.active(c, home)) continue;
-            if (home < 0) home = add(c, "");
+            if (home >= 0 && (Sync.active(c, home) || Sync.paired(c, home))) continue;
+            if (home < 0) home = org ? addOrg(c, "") : add(c, "");
             for (int k : mine) {
                 if (!slots(c, home).has(k + "")) join(c, home, k, Circle.newSlot());
             }
             Store s = new Store(c, home);
             s.things.clear();
             s.things.addAll(things);
+            if (org) Place.repair(s.things);
             s.write();
         }
         settle(c);

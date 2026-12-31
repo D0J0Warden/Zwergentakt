@@ -42,8 +42,9 @@ final class Usage {
         if (off.size() < 5) return b.append("Genauigkeit: noch zu wenig Schlafzeiten").toString();
         int near = 0;
         for (double v : off) if (v <= 20) near++;
-        return b.append(String.format(Locale.GERMANY, "Genauigkeit: im Mittel %.0f Minuten neben der Berechnung, %.0f %% höchstens 20 Minuten (aus %d Schlafzeiten)",
-                SleepMath.median(new ArrayList<>(off)), 100.0 * near / off.size(), off.size())).toString();
+        // Das Prozentzeichen als Angabe: Mit zwei Zeichen im Muster stürzt die Fassung für den Computer ab.
+        return b.append(String.format(Locale.GERMANY, "Genauigkeit: im Mittel %.0f Minuten neben der Berechnung, %.0f %s höchstens 20 Minuten (aus %d Schlafzeiten)",
+                SleepMath.median(new ArrayList<>(off)), 100.0 * near / off.size(), "%", off.size())).toString();
     }
 
     /** Wie viele Minuten das Einschlafen neben der Vorhersage lag, die beim Aufwachen davor möglich war. */

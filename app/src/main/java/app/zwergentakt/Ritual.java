@@ -107,7 +107,7 @@ final class Ritual {
         box.addView(Ui.button(a, T.t("Hinzufügen"), false, v -> add.run()), Ui.full(a, 8));
         ScrollView scroll = new ScrollView(a);
         scroll.addView(box);
-        new AlertDialog.Builder(a).setTitle(T.t("Schritte anpassen")).setView(scroll).setNegativeButton(T.t("Abbrechen"), null)
+        new Popup(a).setTitle(T.t("Schritte anpassen")).setView(scroll).setNegativeButton(T.t("Abbrechen"), null)
                 .setPositiveButton(T.t("Speichern"), (d, w) -> {
                     // Auch, was noch im Feld steht.
                     add.run();

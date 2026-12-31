@@ -2,6 +2,12 @@
 
 `release.sh` legt nach dem Übernehmen eines Pull Requests das Release zur APK in diesem Ordner an.
 
+**Knöpfe in der README**: Jedes Release enthält APK, Browser-Datei und MSI zusätzlich ohne Version im Namen (`Zwergentakt.apk`, `Zwergentakt-Browser.html`, `Zwergentakt-Windows.msi`). Über `releases/latest/download/` führen die Knöpfe so immer zur neuesten Version.
+
+**Entwurf vorab**: Unter „Actions“ erst „Release“, dann „Windows“ mit „Run workflow“ auf dem Zweig der neuen Version starten. Es entsteht ein Entwurf mit allen Dateien, den nur Berechtigte sehen. Nach dem Übernehmen bringt `release.sh` ihn auf den übernommenen Stand, danach wird er wie sonst veröffentlicht.
+
+**Entwurf nach dem Übernehmen**: Steht in der Überschrift im CHANGELOG `Entwurf`, etwa `## 6.0 (31.12.2026, Entwurf)`, bleibt das Release auch mit allen Dateien unsichtbar. Es wird öffentlich, sobald das Wort per Pull Request verschwindet oder jemand im Entwurf auf „Publish release“ tippt. So lange führen die Knöpfe in der README auf die Seite des neuesten Releases.
+
 **Vorabversion**: Steht in der Überschrift im CHANGELOG `Vorabversion`, etwa `## 5.8 (29.12.2026, Vorabversion)`, entsteht ein Pre-Release. Updates in der App und der Link `releases/latest` bleiben dann bei der letzten normalen Version. Sobald das Wort per Pull Request verschwindet, wird daraus das normale Release.
 
 **Notfall-Patch**: Nur für schwere Fehler, etwa wenn Einträge verloren gehen können oder die App nicht mehr startet. Die Fassung von GitHub liest `notfall.json` ein- oder zweimal am Tag, sonst um 20 Uhr. Normal steht darin `{}`. Im Notfall:

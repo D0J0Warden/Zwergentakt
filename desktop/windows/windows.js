@@ -59,6 +59,21 @@
       await settled();
       await invoke('install_update', {version: version, sum: sum});
     };
+    // WebView2 füllt mit dem Vollbild des Browsers nur das Fenster, deshalb schaltet das Programm um.
+    var full = false;
+    h.wide.can = function() { return true; };
+    h.wide.on = function() { return full; };
+    h.wide.turn = async function() {
+      full = await invoke('full', {on: !full});
+      h.wide.tell(full ? 1 : 0);
+    };
+    addEventListener('keydown', function(e) {
+      if (e.key === 'F11' && !e.repeat || e.key === 'Escape' && full && !document.querySelector('.veil')) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        h.wide.turn();
+      }
+    }, true);
     h.system = function() { return 'Windows-Programm'; };
   };
 })();

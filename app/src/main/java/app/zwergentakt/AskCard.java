@@ -117,7 +117,7 @@ final class AskCard {
             else t.append(' ').append(T.t("Bei eurem Kind rechnet die App nachts mit dem ersten Tiefschlaf nach etwa {0} Minuten, im Durchschnitt wären es {1}.", Math.round(own.from / (double) SleepMath.MIN), Math.round(all.from / (double) SleepMath.MIN)));
         }
         t.append("\n\n").append(T.t("Genauer wird es, wenn ihr Einschlafen und Aufwachen gleich antippt, vergessene Zeiten nachtragt und die kurzen Fragen beantwortet. Alles bleibt auf euren Handys. Wie stark eine Antwort zählt, ist eine eigene Annahme der App."));
-        new AlertDialog.Builder(a).setTitle(T.t("Wie genau ist die Vorhersage?")).setMessage(t).setPositiveButton(T.t("Gut"), null)
+        new Popup(a).setTitle(T.t("Wie genau ist die Vorhersage?")).setMessage(t).setPositiveButton(T.t("Gut"), null)
                 .setNeutralButton(T.t("Schlafzeichen"), (d, w) -> a.browse(Learn.URL)).show();
     }
 }

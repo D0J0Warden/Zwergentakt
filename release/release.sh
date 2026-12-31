@@ -24,7 +24,16 @@ for apk in release/Zwergentakt-*.apk; do
   early=false
   if grep -F "## $version (" CHANGELOG.md | grep -q Vorabversion; then early=true; fi
 
-  if was=$(gh release view "$tag" --repo "$GH_REPO" --json isPrerelease --jq .isPrerelease 2> /dev/null); then
+  # Mit „Entwurf“ in der Überschrift bleibt alles unsichtbar, bis das Wort wegfällt oder jemand das Release von Hand veröffentlicht.
+  hold=false
+  if grep -F "## $version (" CHANGELOG.md | grep -q Entwurf; then hold=true; fi
+
+  # Liegt schon ein Entwurf bereit, bekommt er unten den übernommenen Stand. Sichtbar wird er wie sonst auch erst mit dem MSI.
+  ready=false
+  if was=$(gh release view "$tag" --repo "$GH_REPO" --json isDraft,isPrerelease --jq 'if .isDraft then "draft" else .isPrerelease end' 2> /dev/null); then
+    if [ "$was" = draft ]; then ready=true; fi
+  fi
+  if [ -n "$was" ] && [ "$ready" = false ]; then
     if [ "$was" = true ] && [ "$early" = false ]; then
       gh release edit "$tag" --repo "$GH_REPO" --prerelease=false --latest
       echo "$tag ist jetzt das normale Release."
@@ -46,12 +55,23 @@ for apk in release/Zwergentakt-*.apk; do
     exit 1
   fi
 
-  notes=$(mktemp)
-  awk -v head="## $version " 'index($0, head) == 1 { on = 1; next } on && /^## / { exit } on' CHANGELOG.md > "$notes"
-  if ! grep -q '[^[:space:]]' "$notes"; then
+  notes=$(mktemp) text=$(mktemp) html="release/Zwergentakt-Browser-$version.html"
+  awk -v head="## $version " 'index($0, head) == 1 { on = 1; next } on && /^## / { exit } on' CHANGELOG.md > "$text"
+  if ! grep -q '[^[:space:]]' "$text"; then
     echo "::error::In CHANGELOG.md fehlt der Abschnitt zu $version."
     exit 1
   fi
+  # Oben steht für jedes Gerät ein direkter Link, ohne in der Liste der Dateien suchen zu müssen.
+  {
+    from="https://github.com/$GH_REPO/releases/download/$tag"
+    line="**Herunterladen:** 📱 [Android]($from/Zwergentakt-$version.apk)"
+    if [ -f "$html" ]; then line="$line · 🌐 [Browser]($from/Zwergentakt-Browser-$version.html) · 💻 [Windows]($from/Zwergentakt-Windows-$version.msi)"; fi
+    echo "$line"
+    # Die Liste kommt aus der App selbst, damit sie immer stimmt.
+    names=$(sed -n 's/.*NAMES = {\(.*\)};.*/\1/p' app/src/main/java/app/zwergentakt/T.java | sed 's/", "/ · /g; s/"//g')
+    if [ -n "$names" ]; then echo; echo "🌍 **Sprachen:** $names"; fi
+    cat "$text"
+  } > "$notes"
   {
     echo
     echo "Installieren: Die APK unten herunterladen und auf dem Handy öffnen. Ab 2.0 bleibt beim Aktualisieren alles erhalten."
@@ -62,14 +82,35 @@ for apk in release/Zwergentakt-*.apk; do
   } >> "$notes"
 
   # Gehört eine Browser-Fassung dazu, bleibt das Release ein Entwurf, bis windows.yml auch das MSI angehängt hat.
-  files=("$apk") draft=false html="release/Zwergentakt-Browser-$version.html"
+  files=("$apk") draft=false
   if [ -f "$html" ]; then files+=("$html") draft=true; fi
+  if [ "$hold" = true ]; then draft=true; fi
+  # Dieselben Dateien noch einmal unter einem Namen ohne Version: Darauf zeigen die Knöpfe in der README, über releases/latest/download immer auf die neueste.
+  same=$(mktemp -d)
+  cp "$apk" "$same/Zwergentakt.apk"
+  files+=("$same/Zwergentakt.apk")
+  if [ -f "$html" ]; then
+    cp "$html" "$same/Zwergentakt-Browser.html"
+    files+=("$same/Zwergentakt-Browser.html")
+  fi
 
   # Hier sehen die Handys nach, was neu ist: eine winzige Datei, für die GitHub weder Zahl noch Menge der Downloads begrenzt.
   stand=$(mktemp -d)/stand.json
   jq -n --arg version "$version" --argjson size "$(stat -c %s "$apk")" --arg sum "$(sha256sum "$apk" | cut -d' ' -f1)" '{version: $version, size: $size, sha256: $sum}' > "$stand"
   files+=("$stand")
 
+  if [ "$ready" = true ]; then
+    # Nur das Wort „Entwurf“ ist weg: Passt das MSI im Entwurf schon zur selben Browser-Datei, baut windows.yml nichts mehr, und es geht gleich hinaus.
+    if [ "$hold" = false ] && [ -f "$html" ]; then
+      there=$(mktemp -d)
+      if gh release download "$tag" --repo "$GH_REPO" --dir "$there" --pattern "Zwergentakt-Browser-$version.html" --pattern "Zwergentakt-Windows-$version.msi" 2> /dev/null &&
+        [ -s "$there/Zwergentakt-Windows-$version.msi" ] && cmp -s "$html" "$there/Zwergentakt-Browser-$version.html"; then draft=false; fi
+    fi
+    gh release upload "$tag" "${files[@]}" --clobber --repo "$GH_REPO"
+    gh release edit "$tag" --draft="$draft" --prerelease="$early" --repo "$GH_REPO" --target "$COMMIT" --title "Zwergentakt $version" --notes-file "$notes"
+    echo "Entwurf $tag ist auf dem übernommenen Stand."
+    continue
+  fi
   gh release create "$tag" "${files[@]}" --draft="$draft" --prerelease="$early" --repo "$GH_REPO" --target "$COMMIT" --title "Zwergentakt $version" --notes-file "$notes"
   echo "$tag angelegt."
 done

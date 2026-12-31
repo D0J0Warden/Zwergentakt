@@ -19,6 +19,7 @@ final class GrandPage {
         page.addView(Ui.button(a, T.t("Zurück"), false, v -> a.back()));
         page.addView(Ui.head(a, T.t("Für Oma und Opa"), 26), Ui.full(a, 16));
         page.addView(Ui.text(a, T.t("Mit einem Augenzwinkern geschrieben. Nur der letzte Teil ist ganz ernst gemeint."), 14, Ui.DIM), Ui.full(a, 4));
+        LifePage.heart(a, page);
         all.append(T.t("Für Oma und Opa")).append('\n');
         page.addView(Ui.button(a, T.t("An Oma und Opa schicken"), true, v -> a.share(all.toString().trim(), T.t("Für Oma und Opa"))), Ui.full(a, 14));
 

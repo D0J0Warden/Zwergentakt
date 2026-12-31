@@ -25,10 +25,17 @@ final class Codes {
     static final String OWN = "SZ-";
     private static final String LETTERS = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
     private final MultiFormatReader reader = new MultiFormatReader();
+    private final boolean qr;
 
     Codes() {
+        this(false);
+    }
+
+    /** qr = nur QR-Codes. Das geht schneller, wenn viele hintereinander kommen. */
+    Codes(boolean qr) {
         Map<DecodeHintType, Object> h = new EnumMap<>(DecodeHintType.class);
-        h.put(DecodeHintType.POSSIBLE_FORMATS, Arrays.asList(BarcodeFormat.QR_CODE, BarcodeFormat.EAN_13, BarcodeFormat.EAN_8, BarcodeFormat.UPC_A,
+        this.qr = qr;
+        h.put(DecodeHintType.POSSIBLE_FORMATS, qr ? java.util.Collections.singletonList(BarcodeFormat.QR_CODE) : Arrays.asList(BarcodeFormat.QR_CODE, BarcodeFormat.EAN_13, BarcodeFormat.EAN_8, BarcodeFormat.UPC_A,
                 BarcodeFormat.UPC_E, BarcodeFormat.CODE_128, BarcodeFormat.CODE_39, BarcodeFormat.ITF, BarcodeFormat.DATA_MATRIX));
         h.put(DecodeHintType.TRY_HARDER, true);
         reader.setHints(h);
@@ -43,20 +50,32 @@ final class Codes {
     }
 
     private String read(LuminanceSource s) {
+        BinaryBitmap b = new BinaryBitmap(new HybridBinarizer(s));
         try {
-            String t = reader.decodeWithState(new BinaryBitmap(new HybridBinarizer(s))).getText().trim();
-            return t.isEmpty() || t.length() > 300 ? null : t;
+            String t = reader.decodeWithState(b).getText().trim();
+            return t.isEmpty() || t.length() > (Frames.is(t) ? 3200 : 300) ? null : t;
         } catch (NotFoundException e) {
-            return null;
+            return dense(b);
         } finally {
             reader.reset();
+        }
+    }
+
+    /** Feine Codes gibt es nur bei Übergaben. */
+    private static String dense(BinaryBitmap b) {
+        try {
+            String t = Dense.read(b.getBlackMatrix());
+            return t != null && Frames.is(t) && t.length() <= 3200 ? t : null;
+        } catch (NotFoundException e) {
+            return null;
         }
     }
 
     /** Helligkeit eines Kamerabilds. Strichcodes werden nur entlang der Zeilen gelesen, deshalb auch gedreht versuchen. */
     String read(byte[] y, int stride, int w, int h) {
         String t = read(new PlanarYUVLuminanceSource(y, stride, h, 0, 0, w, h, false));
-        if (t != null) return t;
+        // QR-Codes erkennt der Leser in jeder Lage.
+        if (t != null || qr) return t;
         byte[] turned = new byte[w * h];
         for (int row = 0; row < h; row++) for (int x = 0; x < w; x++) turned[x * h + h - 1 - row] = y[row * stride + x];
         return read(new PlanarYUVLuminanceSource(turned, h, w, 0, 0, h, w, false));
@@ -73,10 +92,19 @@ final class Codes {
 
     /** Die Felder eines QR-Codes ohne Rand. */
     static BitMatrix qr(String text) {
+        // Etiketten im Gefrierfach leiden, deshalb viel Fehlerkorrektur.
+        return qr(text, ErrorCorrectionLevel.H);
+    }
+
+    /** Vom Bildschirm gelesen: Dort geht nichts kaputt, und grobe Felder zählen mehr. */
+    static BitMatrix screen(String text) {
+        return qr(text, ErrorCorrectionLevel.L);
+    }
+
+    private static BitMatrix qr(String text, ErrorCorrectionLevel level) {
         Map<EncodeHintType, Object> h = new EnumMap<>(EncodeHintType.class);
         h.put(EncodeHintType.MARGIN, 0);
-        // Etiketten im Gefrierfach leiden, deshalb viel Fehlerkorrektur.
-        h.put(EncodeHintType.ERROR_CORRECTION, ErrorCorrectionLevel.H);
+        h.put(EncodeHintType.ERROR_CORRECTION, level);
         try {
             return new QRCodeWriter().encode(text, BarcodeFormat.QR_CODE, 0, 0, h);
         } catch (WriterException e) {

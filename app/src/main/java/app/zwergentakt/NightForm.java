@@ -30,7 +30,7 @@ final class NightForm {
         ScrollView scroll = new ScrollView(c);
         scroll.addView(box);
         draw(c, box, fields);
-        new AlertDialog.Builder(c).setTitle(T.t("Felder im Nachtmodus")).setView(scroll).setNegativeButton(T.t("Abbrechen"), null)
+        new Popup(c).setTitle(T.t("Felder im Nachtmodus")).setView(scroll).setNegativeButton(T.t("Abbrechen"), null)
                 .setPositiveButton(T.t("Speichern"), (d, w) -> {
                     // Frisch laden: Inzwischen kann der Abgleich etwas geändert haben.
                     Store s = new Store(c);
@@ -53,7 +53,7 @@ final class NightForm {
                 keys.add(KEYS[i]);
                 names.add(NAMES[i]);
             }
-            new AlertDialog.Builder(c).setTitle(T.t("Feld hinzufügen")).setItems(T.all(names.toArray(new String[0])), (d, i) -> {
+            new Popup(c).setTitle(T.t("Feld hinzufügen")).setItems(T.all(names.toArray(new String[0])), (d, i) -> {
                 fields.add(keys.get(i));
                 draw(c, box, fields);
             }).show();
