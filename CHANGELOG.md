@@ -15,6 +15,7 @@ Alle Versionen von Zwergentakt, die neueste zuerst. Ab 2.0 installiert sich jede
 - **Zurück an dieselbe Stelle**: Wer eine Seite öffnet und zurückgeht, landet wieder dort, wo er vorher war, nicht mehr ganz oben.
 - **Lange Auswahlfelder** wie „Auch über das Internet“ brechen um, statt abgeschnitten zu werden.
 - **Reise in eine andere Zeitzone**: Zeitunterschied bis 12 Stunden mit Schieberegler, auch halbe Stunden, dazu die Reisedauer mit 1 Woche, 2 Wochen oder beliebig. Der Plan für die Bettzeit enthält jetzt auch die Rückreise.
+- **Familie entfernen**: Auch die einzige Familie lässt sich vom Handy entfernen, auf Wunsch mit den Kindern, die nur dort waren. Vorher fragt die App zweimal nach.
 - **Pinnwand**: Ein Papierkorb direkt an jeder Nachricht löscht sie mit einem Tipp, „Rückgängig“ holt sie zurück.
 - **App-Sperre** (Android, freiwillig): Die App öffnet sich erst nach PIN, Fingerabdruck oder beidem, sofort, nach einer oder nach fünf Minuten. Zum Fingerabdruck gibt es auf Wunsch eine Ersatz-PIN, sonst hilft die Bildschirmsperre des Handys. Der Notruf 112 bleibt frei.
 - **Betreuung nur mit QR-Codes**: Babysitter, Tagesmutter und Großeltern brauchen keine gemeinsame Datei mehr. Sie zeigen einmal ihren Code, danach übergibst du die Kinder mit einem verschlüsselten QR-Code und bekommst am Ende alle Einträge auf demselben Weg zurück. Die gemeinsame Datei bleibt als zweite Möglichkeit.

@@ -2838,7 +2838,6 @@ Abgleich	المزامنة
 Nicht mehr gemeinsam nutzen	إيقاف المشاركة
 Nicht mehr gemeinsam nutzen?	إيقاف المشاركة؟
 Alle Einträge bleiben auf diesem Handy, gleichen sich aber nicht mehr ab. Die anderen machen ohne dich weiter.	تبقى كل الإدخالات على هذا الهاتف لكنها لا تتزامن بعد ذلك. ويواصل الآخرون من دونك.
-Pinnwand, Aufgaben, Listen und Personen dieser Familie werden auf diesem Handy gelöscht. Die Kinder und ihre Einträge bleiben. Auf anderen Handys ändert sich nichts.	تُحذف لوحة هذه العائلة ومهامها وقوائمها وأشخاصها من هذا الهاتف. يبقى الأطفال وإدخالاتهم. ولا يتغير شيء على الهواتف الأخرى.
 Anzeigen	عرض
 Name, Geburtstag und Schlaf	الاسم وتاريخ الميلاد والنوم
 Aus dieser Familie nehmen	إزالة من هذه العائلة
@@ -4749,3 +4748,10 @@ Die gemeinsame Datei ist umgestellt	تم تحويل الملف المشترك
 Das Hochladen kann einige Minuten dauern. Tippe, um mehr zu lesen.	قد يستغرق الرفع بضع دقائق. اضغط لقراءة المزيد.
 Frisch umgestellt, das Hochladen kann einige Minuten dauern.	تم التحويل للتو، قد يستغرق الرفع بضع دقائق.
 Das Hochladen am Speicherort kann noch einige Minuten dauern.	قد يستغرق الرفع إلى مكان التخزين بضع دقائق أخرى.
+Pinnwand, Aufgaben, Listen und Personen dieser Familie werden auf diesem Handy gelöscht. Auf anderen Handys ändert sich nichts.	تُحذف لوحة هذه العائلة ومهامها وقوائمها وأشخاصها من هذا الهاتف. لا يتغير شيء على الهواتف الأخرى.
+Nur in dieser Familie: {0}. Ohne Löschen kommen sie auf diesem Handy in eine andere Familie, notfalls in eine neue ohne Namen.	في هذه العائلة فقط: {0}. إذا لم يُحذفوا ينتقلون على هذا الهاتف إلى عائلة أخرى أو إلى عائلة جديدة بلا اسم.
+Die gemeinsame Datei bleibt am Speicherort. Braucht sie niemand mehr, kannst du sie dort selbst löschen.	يبقى الملف المشترك في مكان التخزين. إذا لم يعد أحد يحتاجه يمكنك حذفه هناك بنفسك.
+Nur die Familie	العائلة فقط
+Mit Kindern	مع الأطفال
+Alle Einträge zu {0} werden auf diesem Handy gelöscht. Das lässt sich nicht rückgängig machen. Speichere vorher eine Sicherung, falls du sie noch brauchst.	ستُحذف كل إدخالات {0} من هذا الهاتف. لا يمكن التراجع عن ذلك. احفظ نسخة احتياطية أولًا إن كنت لا تزال تحتاجها.
+Die Familie ist von diesem Handy entfernt.	تمت إزالة العائلة من هذا الهاتف.

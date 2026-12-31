@@ -155,8 +155,9 @@ final class FamiliesPage {
 
         if (shared) shared(page, f, parent);
         else a.life.hint(page, T.t("Noch liegt alles nur auf diesem Handy. Bei der ersten Einladung legst du eine gemeinsame Datei an, zum Beispiel in Google Drive, danach gleichen sich eure Handys von selbst ab."));
-        if (several) page.addView(Ui.button(a, T.t("Familie von diesem Handy entfernen"), false, v -> guard(() -> remove(f))), Ui.full(a, 18));
-        else more(page);
+        if (!several) more(page);
+        // Auch die einzige Familie lässt sich entfernen, nur eine noch leere nicht.
+        if (several || shared || Children.blank(a) < 0) page.addView(Ui.button(a, T.t("Familie von diesem Handy entfernen"), false, v -> guard(() -> remove(f))), Ui.full(a, 18));
     }
 
     private void guard(Runnable then) {
@@ -255,13 +256,28 @@ final class FamiliesPage {
     }
 
     private void remove(int f) {
-        new Popup(a).setTitle(T.t("{0} entfernen?", Homes.name(a, f)))
-                .setMessage(T.t("Pinnwand, Aufgaben, Listen und Personen dieser Familie werden auf diesem Handy gelöscht. Die Kinder und ihre Einträge bleiben. Auf anderen Handys ändert sich nichts."))
-                .setNegativeButton(T.t("Abbrechen"), null).setPositiveButton(T.t("Entfernen"), (d, w) -> {
-                    Homes.remove(a, f);
-                    open = -1;
-                    a.familyReady();
-                }).show();
+        String kids = names(Homes.alone(a, f));
+        String text = T.t("Pinnwand, Aufgaben, Listen und Personen dieser Familie werden auf diesem Handy gelöscht. Auf anderen Handys ändert sich nichts.");
+        if (!kids.isEmpty()) text += "\n\n" + T.t("Nur in dieser Familie: {0}. Ohne Löschen kommen sie auf diesem Handy in eine andere Familie, notfalls in eine neue ohne Namen.", kids);
+        if (Sync.active(a, f)) text += "\n\n" + T.t("Die gemeinsame Datei bleibt am Speicherort. Braucht sie niemand mehr, kannst du sie dort selbst löschen.");
+        Popup p = new Popup(a);
+        p.setTitle(T.t("{0} entfernen?", Homes.name(a, f))).setMessage(text).setNegativeButton(T.t("Abbrechen"), null)
+                .setPositiveButton(kids.isEmpty() ? T.t("Entfernen") : T.t("Nur die Familie"), (d, w) -> gone(f, false));
+        if (!kids.isEmpty()) p.setNeutralButton(T.t("Mit Kindern"), (d, w) -> new Popup(a).setTitle(T.t("{0} entfernen?", kids))
+                .setMessage(T.t("Alle Einträge zu {0} werden auf diesem Handy gelöscht. Das lässt sich nicht rückgängig machen. Speichere vorher eine Sicherung, falls du sie noch brauchst.", kids))
+                .setNegativeButton(T.t("Abbrechen"), null).setPositiveButton(T.t("Endgültig löschen"), (e, x) -> gone(f, true)).show());
+        p.show();
+    }
+
+    private void gone(int f, boolean kids) {
+        List<Integer> old = kids ? Homes.alone(a, f) : new ArrayList<>();
+        Homes.remove(a, f, kids);
+        for (int k : old) SleepNote.cancel(a, k);
+        open = -1;
+        a.familyReady();
+        ReminderReceiver.schedule(a, a.store);
+        SleepWidget.update(a);
+        a.toast(T.t("Die Familie ist von diesem Handy entfernt."));
     }
 
     // ---------------------------------------------------------------- Kinder

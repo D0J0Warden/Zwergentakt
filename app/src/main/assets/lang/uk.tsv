@@ -2838,7 +2838,6 @@ Abgleich	Синхронізація
 Nicht mehr gemeinsam nutzen	Більше не ділитися
 Nicht mehr gemeinsam nutzen?	Більше не ділитися?
 Alle Einträge bleiben auf diesem Handy, gleichen sich aber nicht mehr ab. Die anderen machen ohne dich weiter.	Усі записи залишаться на цьому телефоні, але більше не синхронізуватимуться. Інші продовжать без тебе.
-Pinnwand, Aufgaben, Listen und Personen dieser Familie werden auf diesem Handy gelöscht. Die Kinder und ihre Einträge bleiben. Auf anderen Handys ändert sich nichts.	Дошку, обов’язки, списки й людей цієї сім’ї буде видалено з цього телефона. Діти та їхні записи залишаться. На інших телефонах нічого не зміниться.
 Anzeigen	Показати
 Name, Geburtstag und Schlaf	Ім’я, день народження і сон
 Aus dieser Familie nehmen	Вилучити з цієї сім’ї
@@ -4749,3 +4748,10 @@ Die gemeinsame Datei ist umgestellt	Спільний файл перетворе
 Das Hochladen kann einige Minuten dauern. Tippe, um mehr zu lesen.	Завантаження може тривати кілька хвилин. Торкнися, щоб дізнатися більше.
 Frisch umgestellt, das Hochladen kann einige Minuten dauern.	Щойно перетворено, завантаження може тривати кілька хвилин.
 Das Hochladen am Speicherort kann noch einige Minuten dauern.	Завантаження до сховища може тривати ще кілька хвилин.
+Pinnwand, Aufgaben, Listen und Personen dieser Familie werden auf diesem Handy gelöscht. Auf anderen Handys ändert sich nichts.	Дошку, завдання, списки та людей цієї родини буде видалено на цьому телефоні. На інших телефонах нічого не зміниться.
+Nur in dieser Familie: {0}. Ohne Löschen kommen sie auf diesem Handy in eine andere Familie, notfalls in eine neue ohne Namen.	Лише в цій родині: {0}. Без видалення вони перейдуть на цьому телефоні до іншої родини або до нової без назви.
+Die gemeinsame Datei bleibt am Speicherort. Braucht sie niemand mehr, kannst du sie dort selbst löschen.	Спільний файл залишиться у сховищі. Якщо він більше нікому не потрібен, ти можеш видалити його там.
+Nur die Familie	Лише родину
+Mit Kindern	Разом із дітьми
+Alle Einträge zu {0} werden auf diesem Handy gelöscht. Das lässt sich nicht rückgängig machen. Speichere vorher eine Sicherung, falls du sie noch brauchst.	Усі записи ({0}) буде видалено на цьому телефоні. Це не можна скасувати. Якщо вони ще потрібні, спершу збережи резервну копію.
+Die Familie ist von diesem Handy entfernt.	Родину видалено з цього телефону.

@@ -2837,7 +2837,6 @@ Abgleich	Synchronizace
 Nicht mehr gemeinsam nutzen	Přestat sdílet
 Nicht mehr gemeinsam nutzen?	Přestat sdílet?
 Alle Einträge bleiben auf diesem Handy, gleichen sich aber nicht mehr ab. Die anderen machen ohne dich weiter.	Všechny záznamy zůstanou v tomto telefonu, ale už se nesynchronizují. Ostatní pokračují bez tebe.
-Pinnwand, Aufgaben, Listen und Personen dieser Familie werden auf diesem Handy gelöscht. Die Kinder und ihre Einträge bleiben. Auf anderen Handys ändert sich nichts.	Nástěnka, úkoly, seznamy a osoby této rodiny se z tohoto telefonu smažou. Děti a jejich záznamy zůstanou. Na ostatních telefonech se nic nezmění.
 Anzeigen	Zobrazit
 Name, Geburtstag und Schlaf	Jméno, narozeniny a spánek
 Aus dieser Familie nehmen	Odebrat z této rodiny
@@ -4749,3 +4748,10 @@ Die gemeinsame Datei ist umgestellt	Společný soubor byl převeden
 Das Hochladen kann einige Minuten dauern. Tippe, um mehr zu lesen.	Nahrávání může trvat několik minut. Klepni a přečti si více.
 Frisch umgestellt, das Hochladen kann einige Minuten dauern.	Právě převedeno, nahrávání může trvat několik minut.
 Das Hochladen am Speicherort kann noch einige Minuten dauern.	Nahrávání do úložiště může trvat ještě několik minut.
+Pinnwand, Aufgaben, Listen und Personen dieser Familie werden auf diesem Handy gelöscht. Auf anderen Handys ändert sich nichts.	Nástěnka, úkoly, seznamy a osoby této rodiny se v tomto telefonu smažou. V ostatních telefonech se nic nezmění.
+Nur in dieser Familie: {0}. Ohne Löschen kommen sie auf diesem Handy in eine andere Familie, notfalls in eine neue ohne Namen.	Jen v této rodině: {0}. Bez smazání přejdou v tomto telefonu do jiné rodiny, případně do nové bez názvu.
+Die gemeinsame Datei bleibt am Speicherort. Braucht sie niemand mehr, kannst du sie dort selbst löschen.	Společný soubor zůstane v úložišti. Pokud ho už nikdo nepotřebuje, můžeš ho tam smazat.
+Nur die Familie	Jen rodinu
+Mit Kindern	I s dětmi
+Alle Einträge zu {0} werden auf diesem Handy gelöscht. Das lässt sich nicht rückgängig machen. Speichere vorher eine Sicherung, falls du sie noch brauchst.	Všechny záznamy: {0} se v tomto telefonu smažou. Nelze to vrátit zpět. Pokud je ještě potřebuješ, ulož nejdřív zálohu.
+Die Familie ist von diesem Handy entfernt.	Rodina byla z tohoto telefonu odebrána.

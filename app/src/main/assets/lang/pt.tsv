@@ -2838,7 +2838,6 @@ Abgleich	Sincronização
 Nicht mehr gemeinsam nutzen	Deixar de partilhar
 Nicht mehr gemeinsam nutzen?	Deixar de partilhar?
 Alle Einträge bleiben auf diesem Handy, gleichen sich aber nicht mehr ab. Die anderen machen ohne dich weiter.	Todos os registos ficam neste telemóvel, mas deixam de ser sincronizados. Os outros continuam sem ti.
-Pinnwand, Aufgaben, Listen und Personen dieser Familie werden auf diesem Handy gelöscht. Die Kinder und ihre Einträge bleiben. Auf anderen Handys ändert sich nichts.	O quadro, as tarefas, as listas e as pessoas desta família são apagados deste telemóvel. As crianças e os seus registos ficam. Nos outros telemóveis nada muda.
 Anzeigen	Mostrar
 Name, Geburtstag und Schlaf	Nome, aniversário e sono
 Aus dieser Familie nehmen	Retirar desta família
@@ -4749,3 +4748,10 @@ Die gemeinsame Datei ist umgestellt	O ficheiro partilhado foi convertido
 Das Hochladen kann einige Minuten dauern. Tippe, um mehr zu lesen.	O envio pode demorar alguns minutos. Toca para ler mais.
 Frisch umgestellt, das Hochladen kann einige Minuten dauern.	Acabado de converter, o envio pode demorar alguns minutos.
 Das Hochladen am Speicherort kann noch einige Minuten dauern.	O envio para o local de armazenamento ainda pode demorar alguns minutos.
+Pinnwand, Aufgaben, Listen und Personen dieser Familie werden auf diesem Handy gelöscht. Auf anderen Handys ändert sich nichts.	O quadro, as tarefas, as listas e as pessoas desta família são apagados neste telemóvel. Nos outros telemóveis nada muda.
+Nur in dieser Familie: {0}. Ohne Löschen kommen sie auf diesem Handy in eine andere Familie, notfalls in eine neue ohne Namen.	Só nesta família: {0}. Se não forem apagados, passam para outra família neste telemóvel ou para uma nova sem nome.
+Die gemeinsame Datei bleibt am Speicherort. Braucht sie niemand mehr, kannst du sie dort selbst löschen.	O ficheiro partilhado fica no local de armazenamento. Se já ninguém precisar dele, podes apagá-lo lá.
+Nur die Familie	Só a família
+Mit Kindern	Com as crianças
+Alle Einträge zu {0} werden auf diesem Handy gelöscht. Das lässt sich nicht rückgängig machen. Speichere vorher eine Sicherung, falls du sie noch brauchst.	Todos os registos de {0} serão apagados neste telemóvel. Não é possível anular. Guarda antes uma cópia de segurança se ainda precisares deles.
+Die Familie ist von diesem Handy entfernt.	A família foi removida deste telemóvel.

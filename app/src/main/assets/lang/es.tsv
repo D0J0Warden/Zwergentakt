@@ -2837,7 +2837,6 @@ Abgleich	Sincronización
 Nicht mehr gemeinsam nutzen	Dejar de compartir
 Nicht mehr gemeinsam nutzen?	¿Dejar de compartir?
 Alle Einträge bleiben auf diesem Handy, gleichen sich aber nicht mehr ab. Die anderen machen ohne dich weiter.	Todas las entradas se quedan en este móvil, pero ya no se sincronizan. Los demás siguen sin ti.
-Pinnwand, Aufgaben, Listen und Personen dieser Familie werden auf diesem Handy gelöscht. Die Kinder und ihre Einträge bleiben. Auf anderen Handys ändert sich nichts.	El tablón, las tareas, las listas y las personas de esta familia se borran de este móvil. Los niños y sus entradas se quedan. En los demás móviles no cambia nada.
 Anzeigen	Mostrar
 Name, Geburtstag und Schlaf	Nombre, cumpleaños y sueño
 Aus dieser Familie nehmen	Quitar de esta familia
@@ -4749,3 +4748,10 @@ Die gemeinsame Datei ist umgestellt	El archivo compartido se ha convertido
 Das Hochladen kann einige Minuten dauern. Tippe, um mehr zu lesen.	La subida puede tardar unos minutos. Toca para leer más.
 Frisch umgestellt, das Hochladen kann einige Minuten dauern.	Recién convertido, la subida puede tardar unos minutos.
 Das Hochladen am Speicherort kann noch einige Minuten dauern.	La subida al lugar de almacenamiento aún puede tardar unos minutos.
+Pinnwand, Aufgaben, Listen und Personen dieser Familie werden auf diesem Handy gelöscht. Auf anderen Handys ändert sich nichts.	El tablón, las tareas, las listas y las personas de esta familia se borran en este móvil. En otros móviles no cambia nada.
+Nur in dieser Familie: {0}. Ohne Löschen kommen sie auf diesem Handy in eine andere Familie, notfalls in eine neue ohne Namen.	Solo en esta familia: {0}. Si no se borran, pasan a otra familia en este móvil o a una nueva sin nombre.
+Die gemeinsame Datei bleibt am Speicherort. Braucht sie niemand mehr, kannst du sie dort selbst löschen.	El archivo compartido permanece en su lugar de almacenamiento. Si nadie lo necesita ya, puedes borrarlo allí.
+Nur die Familie	Solo la familia
+Mit Kindern	Con los niños
+Alle Einträge zu {0} werden auf diesem Handy gelöscht. Das lässt sich nicht rückgängig machen. Speichere vorher eine Sicherung, falls du sie noch brauchst.	Todas las entradas de {0} se borrarán en este móvil. No se puede deshacer. Guarda antes una copia de seguridad si aún las necesitas.
+Die Familie ist von diesem Handy entfernt.	La familia se ha quitado de este móvil.
