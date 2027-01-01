@@ -30,6 +30,9 @@ final class Almanac {
     private final MainActivity a;
     private final DatesPage dates;
     private LocalDate at, picked;
+    /** Der Tag, an dem zuletzt gezeichnet wurde, und ob der Kalender absichtlich an einem anderen Tag aufgeht. */
+    private LocalDate drawn;
+    private boolean kept;
 
     Almanac(MainActivity a, DatesPage dates) {
         this.a = a;
@@ -45,13 +48,16 @@ final class Almanac {
     }
 
     private void mode(int m) {
-        // Beim Wechsel bleibt der gewählte Tag im Blick, sonst heute.
-        if (at != null && mode() != LIST) {
-            LocalDate[] r = range(mode(), at);
-            for (LocalDate d : new LocalDate[] {today(), picked}) if (d != null && !d.isBefore(r[0]) && !d.isAfter(r[1])) at = d;
-        }
+        // Jede Ansicht beginnt bei heute, auch nach dem Blättern.
+        at = picked = null;
         prefs().edit().putInt("view", m).apply();
         a.render();
+    }
+
+    /** Beim Öffnen der Seite: heute, außer die Suche hat einen Tag gewählt. */
+    void fresh() {
+        if (!kept) at = picked = null;
+        kept = false;
     }
 
     boolean on() {
@@ -93,6 +99,9 @@ final class Almanac {
     /** true = darunter stehen schon Knöpfe zum Eintragen an dem gewählten Tag. */
     boolean draw(LinearLayout page) {
         LocalDate today = today();
+        // Lief die App über Mitternacht weiter, gilt der neue Tag.
+        if (drawn != null && !drawn.equals(today)) at = picked = null;
+        drawn = today;
         if (at == null || at.isBefore(Dates.first(today)) || at.isAfter(Dates.last(today))) at = today;
         int mode = mode();
         LocalDate[] r = range(mode, at);
@@ -158,6 +167,8 @@ final class Almanac {
     void pick(LocalDate d) {
         prefs().edit().putInt("view", MONTH).apply();
         at = picked = d;
+        kept = true;
+        drawn = today();
     }
 
     private void go(LocalDate d) {

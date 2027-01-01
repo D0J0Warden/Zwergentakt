@@ -91,6 +91,11 @@ final class TrackPage {
         Store s = a.store;
         boolean sleep = s.tracks(Track.SLEEP);
         if (!s.track.remove(key)) s.track.add(key);
+        // Wer die Kita schon vor dem üblichen Alter wählt, soll sie auch sehen.
+        if (key.equals(Track.KITA) && s.track.contains(key)) {
+            s.hidden.removeAll(Arrays.asList("Kita", "Speiseplan"));
+            if (!Menus.fits("Kita", s.months(), s.shown)) s.shown.add("Kita");
+        }
         s.fill();
         if (sleep && !s.tracks(Track.SLEEP) && s.asleep()) a.toast(T.t("Der laufende Schlaf läuft weiter. Beenden kannst du ihn im Tagebuch."));
         a.changed();

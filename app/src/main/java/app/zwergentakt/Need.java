@@ -14,16 +14,16 @@ final class Need {
     static final String[] EMOJI = {"📅", "🧺", "📌", "🧸", "🎨", "🎒", "📷"};
     static final String[] NAMES = {"Termine und Gesundheit", "Haushalt und Alltag", "Familie gemeinsam", "Kita und Betreuung", "Spielen und Rituale", "Schule und Taschengeld", "Feste und Andenken"};
     static final String[] TEXTS = {"Termine mit Erinnerung, Vorsorge und die ersten Wochen", "Einkaufslisten, To-do-Liste, Budget, Vorrat und Packlisten", "Pinnwand, Aufgabenverteilung, Abstimmungen und Übergabe",
-            "Kita, Übergabe per QR-Code, Babysitter und Tagesmutter", "Musik, Abendritual, Bildkarten, Sanduhr und Hobbys", "Schulferien, Speiseplan, Elternabende und Fristen", "Album, Wunschliste, Geschenkliste und Wochenrückblick"};
+            "Angaben für Kita oder Schule, Babysitter und Tagesmutter", "Musik, Abendritual, Bildkarten, Sanduhr und Hobbys", "Schulferien, Elternabende und Fristen", "Album, Wunschliste, Geschenkliste und Wochenrückblick"};
 
     /** Was hier fehlt, bleibt immer sichtbar, zum Beispiel die Notfallkarte. */
     static final String[][] ITEMS = {
             {"Termine und U-Untersuchungen", "Impfkalender", "Impfausweis", "Hebamme", "Die ersten Wochen", "Bericht für die Kinderarztpraxis"},
             {"Einkaufslisten", "To-do-Liste", "Budgetplaner", "Vorrat und Inventar", "Reise-Packlisten"},
             {"Familienpinnwand", "Aufgabenverteilung", "Abstimmungen", "Übergabe"},
-            {"Kita", "Betreuung", Place.FAMILY, "Babysitter-Ansicht"},
+            {"Betreuung", Place.FAMILY, "Babysitter-Ansicht"},
             {"Musik und Geräusche", "Abendritual", "Bildkarten", "Sanduhr", "Hobbys"},
-            {"Schulferien", "Speiseplan", "Elternabende und Fristen"},
+            {"Schulferien", "Elternabende und Fristen"},
             {"Album", "Wunschliste", "Geschenkliste", "Wochenrückblick"}};
 
     private Need() {}

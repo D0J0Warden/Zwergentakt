@@ -9,7 +9,8 @@ import java.util.List;
 /** Eine fällige Erinnerung. Ohne Android-Klassen, damit sich die Termine auf dem PC testen lassen. */
 final class Alarm {
     static final int[] LEADS = {-1, 0, 30, 120, 1440};
-    static final String[] REPEATS = {"Einmalig", "Täglich", "Wöchentlich", "Monatlich"};
+    static final String[] REPEATS = {"Einmalig", "Täglich", "Wöchentlich", "Monatlich", "Alle zwei Wochen", "Jährlich"};
+    static final int FORTNIGHT = 4, YEARLY = 5;
 
     final long at;
     final String title, text;
@@ -34,17 +35,19 @@ final class Alarm {
         this.medicine = medicine;
     }
 
-    /** Beginn des nächsten Termins nach t; bei einmaligen Terminen immer deren Zeit. */
+    /** Beginn des nächsten Termins nach t; bei einmaligen Terminen immer deren Zeit. Ausgefallene Tage zählen nicht. */
     static long next(Appointment a, long t, ZoneId z) {
-        if (a.repeat == 0 || a.at > t) return a.at;
+        if (a.repeat == 0) return a.at;
         ZonedDateTime first = Instant.ofEpochMilli(a.at).atZone(z);
         long days = Math.max(0, (t - a.at) / SleepMath.DAY);
-        long n = a.repeat == 1 ? days : a.repeat == 2 ? days / 7 : days / 31;
-        for (; ; n++) {
-            ZonedDateTime d = a.repeat == 1 ? first.plusDays(n) : a.repeat == 2 ? first.plusWeeks(n) : first.plusMonths(n);
-            if (d.toInstant().toEpochMilli() > t) return d.toInstant().toEpochMilli();
+        for (long n = days / DAYS[a.repeat]; ; n++) {
+            ZonedDateTime d = a.repeat == 1 ? first.plusDays(n) : a.repeat == 2 ? first.plusWeeks(n) : a.repeat == 3 ? first.plusMonths(n) : a.repeat == FORTNIGHT ? first.plusWeeks(2 * n) : first.plusYears(n);
+            if (d.toInstant().toEpochMilli() > t && !a.skips.contains(d.toLocalDate().toEpochDay())) return d.toInstant().toEpochMilli();
         }
     }
+
+    /** So viele Tage liegen höchstens zwischen zwei Malen. */
+    private static final int[] DAYS = {0, 1, 7, 31, 14, 366};
 
     /** So viele Erinnerungen je Termin und so lange vorher gehen höchstens. */
     static final int MOST = 8, LONGEST = 60 * 1440;
@@ -86,6 +89,12 @@ final class Alarm {
         return Instant.ofEpochMilli(to).atZone(z).toLocalDate().toEpochDay() - Instant.ofEpochMilli(from).atZone(z).toLocalDate().toEpochDay();
     }
 
+    private static String when(Appointment a, long at, long start, ZoneId z) {
+        if (!a.whole) return when(at, start, z);
+        long d = days(at, start, z);
+        return d <= 0 ? T.t("Heute") : d == 1 ? T.t("Morgen") : T.t("In {0} Tagen", d);
+    }
+
     /** Text der Erinnerung um at für den Termin um start. */
     private static String when(long at, long start, ZoneId z) {
         long d = days(at, start, z);
@@ -121,7 +130,7 @@ final class Alarm {
                 if (at <= after) continue;
                 Thing hobby = Hobby.of(things, a.title);
                 List<String> pack = hobby == null ? new ArrayList<>() : Hobby.missing(hobby, Hobby.day(start, z));
-                Alarm x = new Alarm(at, Visit.label(a.title), when(at, start, z) + (a.note.isEmpty() ? "" : ", " + a.note) + (pack.isEmpty() ? "" : ". " + T.t("Einpacken: {0}", String.join(", ", pack))), a.loud, "");
+                Alarm x = new Alarm(at, Visit.label(a.title), when(a, at, start, z) + (a.note.isEmpty() ? "" : ", " + a.note) + (pack.isEmpty() ? "" : ". " + T.t("Einpacken: {0}", String.join(", ", pack))), a.loud, "");
                 if (hobby != null) x.open = 45;
                 out.add(x);
             }

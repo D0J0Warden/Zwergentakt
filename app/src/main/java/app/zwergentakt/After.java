@@ -173,22 +173,26 @@ final class After {
         if (!archive) return;
         a.life.hint(page, l.size() > MOST ? T.t("Hier stehen die neuesten {0} erledigten Termine. Ältere findet die Suche unter „Mehr“.", MOST) : T.t("Erledigte Termine, für alle in der Familie."));
         for (Dates.Row r : l.subList(0, Math.min(MOST, l.size()))) {
-            a.life.line(page, (r.veiled() ? "🔒 " : "✓ ") + r.title, a.more.when(r.at) + (r.veiled() ? "" : "\n" + T.t("Für: {0}", r.who.isEmpty() ? T.t("Alle") : String.join(", ", r.who)) + (r.below.isEmpty() ? "" : "\n" + r.below)), "",
+            a.life.line(page, (r.veiled() ? "🔒 " : "✓ ") + r.title, a.dates.when(r) + (r.veiled() ? "" : "\n" + T.t("Für: {0}", r.who.isEmpty() ? T.t("Alle") : String.join(", ", r.who)) + (r.below.isEmpty() ? "" : "\n" + r.below)), "",
                 () -> menu(r.store.id, r.item, () -> a.dates.change(r)));
             if (!r.veiled()) Attach.show(a, page, r.store.id, r.item);
         }
     }
 
+    private static java.time.ZoneId z() {
+        return java.time.ZoneId.systemDefault();
+    }
+
     static List<Dates.Row> kid(Store s, String name) {
         List<Dates.Row> l = new ArrayList<>();
-        for (Appointment t : s.seenAppointments()) if (Dates.done(t)) l.add(new Dates.Row(s, t, t.at, false, Visit.label(t.title), "", t.note, java.util.Collections.singletonList(name), false));
+        for (Appointment t : s.seenAppointments()) if (Dates.done(t)) l.add(new Dates.Row(s, t, t, t.at, Dates.epoch(t.at, z()), Visit.label(t.title), t.note, java.util.Collections.singletonList(name), z()));
         return l;
     }
 
     static List<Dates.Row> home(Store s) {
         List<Dates.Row> l = new ArrayList<>();
         if (s.rights != null && !s.sees(Rights.FAMILY_DATES)) return l;
-        for (Thing t : s.things) if (t.kind.equals(Thing.DATE) && Dates.done(t) && Dates.sees(t, s.me, s.role)) l.add(new Dates.Row(s, t, t.at, false, t.title, "", Dates.note(t), Dates.people(t), false));
+        for (Thing t : s.things) if (t.kind.equals(Thing.DATE) && Dates.done(t) && Dates.sees(t, s.me, s.role)) l.add(new Dates.Row(s, t, Dates.plain(t), t.at, Dates.epoch(t.at, z()), t.title, Dates.note(t), Dates.people(t), z()));
         return l;
     }
 }

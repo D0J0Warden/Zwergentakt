@@ -50,17 +50,38 @@ final class Dates {
         t.log = (loud ? "!" : "") + String.join(",", l) + "\n" + note;
     }
 
+    /** Hinter den Erinnerungen stehen die Angaben aus Appointment.code. Apps vor 6.0.1 überlesen sie dort und lassen sie stehen. */
+    private static String code(Thing t) {
+        int i = t.log.indexOf('\n');
+        return (i < 0 ? t.log : t.log.substring(0, i)).replace("!", "");
+    }
+
+    /** Dauer, Wiederholung und Ausfälle, immer nach details. */
+    static void timing(Thing t, Appointment a) {
+        t.count = Appointment.old(a.repeat);
+        String code = a.code();
+        if (code.isEmpty()) return;
+        int i = t.log.indexOf('\n');
+        String first = i < 0 ? t.log : t.log.substring(0, i);
+        t.log = first + (first.isEmpty() || first.equals("!") ? "" : ",") + code + (i < 0 ? "\n" : t.log.substring(i));
+    }
+
     /** Als gewöhnlicher Termin, damit Wiederholung und Erinnerung überall gleich rechnen. */
     static Appointment plain(Thing t) {
+        return plain(t, done(t) ? 2 : t.state == 1 ? 1 : 0);
+    }
+
+    private static Appointment plain(Thing t, int state) {
         Appointment a = new Appointment();
         a.id = t.id;
         a.title = t.title;
         a.at = t.at;
         a.secret = t.secret;
         a.note = note(t);
-        a.cancelled = t.state == 1 ? 2 : 0;
-        done(a, done(t));
+        a.cancelled = state == 1 ? 2 : 0;
+        done(a, state == 2);
         a.repeat = t.count >= 0 && t.count < Alarm.REPEATS.length ? t.count : 0;
+        a.code(code(t));
         a.loud = loud(t);
         Alarm.leads(a, leads(t));
         return a;
@@ -86,7 +107,7 @@ final class Dates {
     static final long WAIT = 6 * 60 * SleepMath.MIN, LATEST = 14 * SleepMath.DAY;
 
     static boolean done(Appointment t) {
-        return t.cancelled == 0 && t.who.equals(Appointment.DONE);
+        return t.cancelled == 0 && t.repeat == 0 && t.who.equals(Appointment.DONE);
     }
 
     static void done(Appointment t, boolean on) {
@@ -94,16 +115,82 @@ final class Dates {
     }
 
     static boolean done(Thing t) {
-        return t.state == 2;
+        // Eine App vor 6.0.1 hält Jährliches für einmalig und hakt es womöglich ganz ab.
+        return t.state == 2 && plain(t, 0).repeat == 0;
     }
 
     static void done(Thing t, boolean on) {
         if (t.state != 1) t.state = on ? 2 : 0;
     }
 
+    /** Wann ein einmaliger Termin etwa vorbei ist, für die Nachfrage genau genug. */
+    private static long over(Appointment t) {
+        return t.at + (t.span + (t.whole ? 16 * 60 : 0)) * SleepMath.MIN;
+    }
+
+    // ---------------------------------------------------------------- Dauer
+
+    /** Von hier aus erinnert ein ganztägiger Termin. */
+    static final java.time.LocalTime MORNING = java.time.LocalTime.of(8, 0);
+
+    static long epoch(long at, ZoneId z) {
+        return Instant.ofEpochMilli(at).atZone(z).toLocalDate().toEpochDay();
+    }
+
+    /** Das Ende des Mals, das um start beginnt. Ganze Tage enden um Mitternacht, ohne Ende ist es der Beginn. */
+    static long end(Appointment a, long start, ZoneId z) {
+        if (a.whole) return start(epoch(start, z) + a.span / 1440 + 1, z);
+        return a.span == 0 ? start : Math.max(start, Instant.ofEpochMilli(start).atZone(z).toLocalDateTime().plusMinutes(a.span).atZone(z).toInstant().toEpochMilli());
+    }
+
+    /** Der letzte Tag. Wer um Mitternacht aufhört, braucht den nächsten Tag nicht. */
+    static long last(Appointment a, long start, ZoneId z) {
+        long end = end(a, start, z);
+        return epoch(end > start ? end - 1 : start, z);
+    }
+
+    /** Ob der Termin noch in der Übersicht steht: bis zum Ende, mindestens eine Stunde. */
+    static boolean runs(Appointment a, long start, long now, ZoneId z) {
+        return Math.max(a.whole ? 0 : start + RUNNING, end(a, start, z)) > now;
+    }
+
+    /** Das Mal, das gerade läuft, sonst das nächste. Einmalige Termine auch, wenn sie vorbei sind. */
+    static long coming(Appointment a, long now, ZoneId z) {
+        if (a.repeat == 0) return a.at;
+        long start = Alarm.next(a, now - Math.max(RUNNING, (a.span + 1560) * SleepMath.MIN), z);
+        while (!runs(a, start, now, z)) start = Alarm.next(a, start, z);
+        return start;
+    }
+
+    private static String clock(long t, ZoneId z) {
+        return Instant.ofEpochMilli(t).atZone(z).format(java.time.format.DateTimeFormatter.ofPattern("HH:mm"));
+    }
+
+    private static String day(long epoch) {
+        return LocalDate.ofEpochDay(epoch).format(T.date("d.M."));
+    }
+
+    /** Uhrzeit oder Zeitraum des Mals um start, ohne den Tag, solange es bei einem bleibt. */
+    static String time(Appointment a, long start, ZoneId z) {
+        long first = epoch(start, z), last = last(a, start, z), end = end(a, start, z);
+        if (a.whole) return T.t("Ganzer Tag") + (last == first ? "" : ", " + T.t("{0} bis {1}", day(first), day(last)));
+        if (end == start) return T.t("{0} Uhr", clock(start, z));
+        if (last == first) return T.t("{0} bis {1} Uhr", clock(start, z), clock(end, z));
+        return T.t("{0} bis {1} Uhr", day(first) + " " + clock(start, z), day(epoch(end, z)) + " " + clock(end, z));
+    }
+
+    /** Tage, an denen der Termin stattgefunden hätte, damit alte Ausfälle nach einer Änderung verschwinden. */
+    static void tidy(Appointment a, ZoneId z) {
+        if (a.repeat == 0) a.skips.clear();
+        Appointment all = new Appointment();
+        all.at = a.at;
+        all.repeat = a.repeat;
+        a.skips.removeIf(d -> times(all, d, d, z).isEmpty());
+    }
+
     /** Wiederkehrende laufen von selbst weiter, nach Abgesagten muss niemand fragen. */
     static boolean asks(Appointment t, long now) {
-        return t.repeat == 0 && t.cancelled == 0 && !done(t) && t.at + WAIT <= now && t.at > now - LATEST;
+        return t.repeat == 0 && t.cancelled == 0 && !done(t) && over(t) + WAIT <= now && over(t) > now - LATEST;
     }
 
     // ---------------------------------------------------------------- Privat
@@ -114,7 +201,7 @@ final class Dates {
     static boolean veiled(Item i, long now) {
         if (!i.secret) return false;
         Appointment t = i instanceof Appointment ? (Appointment) i : plain((Thing) i);
-        return done(t) || t.repeat == 0 && t.at + WAIT <= now;
+        return done(t) || t.repeat == 0 && over(t) + WAIT <= now;
     }
 
     /** Für Tabellen und alles andere, was das Handy verlässt. */
@@ -125,7 +212,7 @@ final class Dates {
                 Appointment x = new Appointment();
                 x.title = T.t(PRIVATE);
                 x.at = t.at;
-                x.repeat = t.repeat;
+                x.timing(t);
                 x.cancelled = t.cancelled;
                 l.add(x);
             } else l.add(t);
@@ -145,8 +232,22 @@ final class Dates {
         final boolean off;
         final Store store;
         final Item item;
+        /** Bei Terminen mit Uhrzeit, Ende oder Wiederholung der Termin und der Beginn des gezeigten Mals, sonst null. */
+        final Appointment date;
+        final long start;
+
+        /** Ein Termin an einem seiner Tage. Folgetage und ganze Tage stehen oben. */
+        Row(Store store, Item item, Appointment date, long start, long day, String title, String below, List<String> who, ZoneId z) {
+            this(store, item, date.whole || day > Dates.epoch(start, z) ? Dates.start(day, z) : start, date.whole || day > Dates.epoch(start, z), title, "", below, who, date.cancelled != 0, date, start);
+        }
 
         Row(Store store, Item item, long at, boolean day, String title, String kind, String below, List<String> who, boolean off) {
+            this(store, item, at, day, title, kind, below, who, off, null, at);
+        }
+
+        private Row(Store store, Item item, long at, boolean day, String title, String kind, String below, List<String> who, boolean off, Appointment date, long start) {
+            this.date = date;
+            this.start = start;
             boolean veil = item != null && Dates.veiled(item, System.currentTimeMillis());
             this.store = store;
             this.item = item;
@@ -192,8 +293,8 @@ final class Dates {
         List<String> who = Collections.singletonList(name);
         long today = Instant.ofEpochMilli(now).atZone(z).toLocalDate().toEpochDay();
         for (Appointment t : s.seenAppointments()) {
-            long at = Alarm.next(t, now - RUNNING, z);
-            if (at > now - RUNNING) l.add(new Row(s, t, at, false, Visit.label(t.title), "", join(t.note, often(t.repeat), t.cancelText()), who, t.cancelled != 0));
+            long at = coming(t, now, z);
+            if (runs(t, at, now, z)) l.add(new Row(s, t, t, at, Math.max(today, epoch(at, z)), Visit.label(t.title), join(t.note, often(t.repeat), t.cancelText()), who, z));
         }
         for (Thing t : s.things) {
             if (s.rights != null && !s.sees(Rights.area(t))) continue;
@@ -217,8 +318,8 @@ final class Dates {
         for (Thing t : s.things) {
             if (!t.kind.equals(Thing.DATE) || !sees(t, s.me, s.role)) continue;
             Appointment a = plain(t);
-            long at = Alarm.next(a, now - RUNNING, z);
-            if (at > now - RUNNING) l.add(new Row(s, t, at, false, t.title, "", join(a.note, often(a.repeat), t.state == 1 ? T.t("Abgesagt") : ""), people(t), t.state == 1));
+            long at = coming(a, now, z);
+            if (runs(a, at, now, z)) l.add(new Row(s, t, a, at, Math.max(epoch(now, z), epoch(at, z)), t.title, join(a.note, often(a.repeat), t.state == 1 ? T.t("Abgesagt") : ""), people(t), z));
         }
         return l;
     }
@@ -236,7 +337,14 @@ final class Dates {
         return LocalDate.of(today.getYear() + AHEAD, 12, 31);
     }
 
-    /** Jeder Tag, an dem der Termin in diesem Zeitraum stattfindet. */
+    /** Jeder Tag in diesem Zeitraum, den der Termin belegt, mit dem Beginn des Mals: {Beginn, Tag}. */
+    private static List<long[]> days(Appointment a, long from, long to, ZoneId z) {
+        List<long[]> l = new ArrayList<>();
+        for (long at : times(a, from - (a.span + 1439) / 1440, to, z)) for (long d = Math.max(from, epoch(at, z)), last = Math.min(to, last(a, at, z)); d <= last; d++) l.add(new long[] {at, d});
+        return l;
+    }
+
+    /** Jeder Beginn des Termins in diesem Zeitraum. */
     static List<Long> times(Appointment a, long from, long to, ZoneId z) {
         List<Long> l = new ArrayList<>();
         long begin = start(from, z), end = start(to + 1, z);
@@ -244,7 +352,7 @@ final class Dates {
             if (a.at >= begin && a.at < end) l.add(a.at);
             return l;
         }
-        for (long at = a.at >= begin ? a.at : Alarm.next(a, begin - 1, z); at < end; at = Alarm.next(a, at, z)) l.add(at);
+        for (long at = Alarm.next(a, begin - 1, z); at < end; at = Alarm.next(a, at, z)) l.add(at);
         return l;
     }
 
@@ -256,13 +364,13 @@ final class Dates {
             for (Thing t : s.things) {
                 if (!t.kind.equals(Thing.DATE) || !sees(t, s.me, s.role)) continue;
                 Appointment a = plain(t);
-                for (long at : times(a, from, to, z)) l.add(new Row(s, t, at, false, (done(t) ? "✓ " : "") + t.title, "", join(a.note, often(a.repeat), t.state == 1 ? T.t("Abgesagt") : ""), people(t), t.state == 1));
+                for (long[] x : days(a, from, to, z)) l.add(new Row(s, t, a, x[0], x[1], (done(t) ? "✓ " : "") + t.title, join(a.note, often(a.repeat), t.state == 1 ? T.t("Abgesagt") : ""), people(t), z));
             }
             return l;
         }
         List<String> who = Collections.singletonList(name);
         for (Appointment t : s.seenAppointments())
-            for (long at : times(t, from, to, z)) l.add(new Row(s, t, at, false, (done(t) ? "✓ " : "") + Visit.label(t.title), "", join(t.note, often(t.repeat), t.cancelText()), who, t.cancelled != 0));
+            for (long[] x : days(t, from, to, z)) l.add(new Row(s, t, t, x[0], x[1], (done(t) ? "✓ " : "") + Visit.label(t.title), join(t.note, often(t.repeat), t.cancelText()), who, z));
         for (Thing t : s.things) {
             if (s.rights != null && !s.sees(Rights.area(t))) continue;
             if (t.kind.equals(Thing.EVENING)) {
@@ -319,7 +427,11 @@ final class Dates {
     static List<Thing> past(Store s, long now) {
         List<Thing> l = new ArrayList<>();
         if (s.rights != null && !s.sees(Rights.FAMILY_DATES)) return l;
-        for (Thing t : s.things) if (t.kind.equals(Thing.DATE) && t.count == 0 && !done(t) && t.at <= now - RUNNING && sees(t, s.me, s.role)) l.add(t);
+        for (Thing t : s.things) {
+            if (!t.kind.equals(Thing.DATE) || t.at > now || done(t) || !sees(t, s.me, s.role)) continue;
+            Appointment a = plain(t);
+            if (a.repeat == 0 && !runs(a, t.at, now, ZoneId.systemDefault())) l.add(t);
+        }
         l.sort((x, y) -> Long.compare(y.at, x.at));
         return l;
     }

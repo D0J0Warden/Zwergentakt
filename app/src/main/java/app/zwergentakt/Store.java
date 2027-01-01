@@ -199,6 +199,7 @@ final class Store {
         allAges = device.getBoolean("allAges", false);
         for (String f : device.getString("track", "").split("\n")) if (!f.isEmpty()) track.add(f);
         for (String f : device.getString("need", "").split("\n")) if (!f.isEmpty()) need.add(f);
+        if (!device.getBoolean("trackKita", false)) Track.moved(track, need, hidden);
         sleepNote = device.getBoolean("sleepNote", false);
         watch = device.getBoolean("watch", false);
         phases = device.getBoolean("phases", true);
@@ -309,12 +310,12 @@ final class Store {
             t.note = x.optString("note", "");
             t.cancelled = x.optInt("cancelled", 0);
             if (!Appointment.valid(t.cancelled)) throw new JSONException("Absage");
-            t.who = x.optString("who", "");
             t.remind = Math.max(-1, Math.min(10080, x.optInt("remind", -1)));
             t.leads = Alarm.clean(x.optString("leads", ""));
             t.loud = x.optBoolean("loud", false);
             t.repeat = x.optInt("repeat", 0);
             if (t.repeat < 0 || t.repeat >= Alarm.REPEATS.length) throw new JSONException("Wiederholung");
+            t.stored(x.optString("who", ""));
             mark(t, x);
             dates.add(t);
         }
@@ -449,8 +450,8 @@ final class Store {
     }
 
     private static JSONObject json(Appointment x) throws JSONException {
-        return new JSONObject().put("title", x.title).put("at", x.at).put("note", x.note).put("cancelled", x.cancelled).put("who", x.who)
-                .put("remind", x.remind).put("leads", x.leads.isEmpty() ? null : x.leads).put("loud", x.loud).put("repeat", x.repeat)
+        return new JSONObject().put("title", x.title).put("at", x.at).put("note", x.note).put("cancelled", x.cancelled).put("who", x.stored())
+                .put("remind", x.remind).put("leads", x.leads.isEmpty() ? null : x.leads).put("loud", x.loud).put("repeat", Appointment.old(x.repeat))
                 .put("id", x.id).put("mod", x.mod).put("by", x.by).put("secret", x.secret ? true : null);
     }
 
@@ -615,7 +616,7 @@ final class Store {
         }
         if (i instanceof Thing) return ((Thing) i).content();
         Appointment a = (Appointment) i;
-        return a.title + "|" + a.at + "|" + a.cancelled + "|" + a.who + "|" + a.note + "|" + a.remind + "|" + a.loud + "|" + a.repeat + (a.leads.isEmpty() ? "" : "|" + a.leads);
+        return a.title + "|" + a.at + "|" + a.cancelled + "|" + a.stored() + "|" + a.note + "|" + a.remind + "|" + a.loud + "|" + a.repeat + (a.leads.isEmpty() ? "" : "|" + a.leads);
     }
 
     private String profile() {
@@ -1250,7 +1251,7 @@ final class Store {
             throw new IllegalStateException(e);
         }
         // Beim ersten Kind ist das dieselbe Datei; der gleiche Schlüssel kommt nie doppelt vor.
-        if (!Homes.is(id)) device.edit().putInt("timer", timerMinutes).putInt("volume", volume).putBoolean("loop", loop).putBoolean("youTubeApp", youTubeApp).putBoolean("tubeMusic", tubeMusic).putBoolean("soundAgain", soundAgain).putString("home", String.join("\n", home)).putString("nightFields", String.join("\n", night)).putBoolean("simple", simple).putBoolean("autoMenu", autoMenu).putString("diary", String.join("\n", diary)).putString("shown", String.join("\n", shown)).putString("hidden", String.join("\n", hidden)).putBoolean("allAges", allAges).putString("track", String.join("\n", track)).putString("need", String.join("\n", need)).putBoolean("sleepNote", sleepNote).putBoolean("watch", watch).putBoolean("phases", phases).putBoolean("deepNote", deepNote).putBoolean("asks", asks).putBoolean("doneLog", doneLog).putLong("asksOff", asksOff).putBoolean("moodAsks", moodAsks).putLong("moodOff", moodOff).putString("favorites", String.join("\n", favorites)).putInt("lastSound", lastSound)
+        if (!Homes.is(id)) device.edit().putInt("timer", timerMinutes).putInt("volume", volume).putBoolean("loop", loop).putBoolean("youTubeApp", youTubeApp).putBoolean("tubeMusic", tubeMusic).putBoolean("soundAgain", soundAgain).putString("home", String.join("\n", home)).putString("nightFields", String.join("\n", night)).putBoolean("simple", simple).putBoolean("autoMenu", autoMenu).putString("diary", String.join("\n", diary)).putString("shown", String.join("\n", shown)).putString("hidden", String.join("\n", hidden)).putBoolean("allAges", allAges).putString("track", String.join("\n", track)).putBoolean("trackKita", true).putString("need", String.join("\n", need)).putBoolean("sleepNote", sleepNote).putBoolean("watch", watch).putBoolean("phases", phases).putBoolean("deepNote", deepNote).putBoolean("asks", asks).putBoolean("doneLog", doneLog).putLong("asksOff", asksOff).putBoolean("moodAsks", moodAsks).putLong("moodOff", moodOff).putString("favorites", String.join("\n", favorites)).putInt("lastSound", lastSound)
                 .putString("videos", v).putString("tags", t).putString("me", me).apply();
         SharedPreferences.Editor e = prefs.edit()
                 .putString("name", name).putInt("bed", settings.bed).putBoolean("wish", settings.wish).putInt("night", settings.night).putInt("morning", settings.morning)

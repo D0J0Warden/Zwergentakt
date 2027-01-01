@@ -11,6 +11,7 @@ This licence applies to Zwergentakt from version 4.1. It consists of the unmodif
 - Du darfst die App in der veröffentlichten Fassung kostenlos nutzen und unverändert weitergeben. Private und geschäftliche Nutzung sind dabei gleichgestellt.
 - Den Quellcode darfst du nur für dich privat verändern. Veränderte Fassungen darfst du weder veröffentlichen noch weitergeben.
 - Du darfst weder die App noch veränderte Fassungen verkaufen oder auf andere Weise kommerziell anbieten.
+- Kostenpflichtige Teile gibt es derzeit nicht. Kommen welche dazu, darfst du sie nur nach Bezahlung nutzen und die Bezahlung nicht umgehen.
 - Funktionen können sich in späteren Versionen ändern oder etwas kosten. Was du bis dahin damit gemacht hast, bleibt dir erhalten.
 
 Diese Zusammenfassung dient nur der Übersicht. Es gelten die Texte darunter.
@@ -32,7 +33,14 @@ Es gibt keine Zusage, dass Funktionen dauerhaft kostenlos bleiben. Der Rechteinh
 
 Zugesagt ist: Alles, was du bis dahin mit einer solchen Funktion eingetragen oder erstellt hast, bleibt dir erhalten.
 
-Für jede veröffentlichte Version gilt die Fassung dieser Lizenz, mit der sie erschienen ist. Dieser Abschnitt gilt ab Version 5.8.
+Ab Version 6.0.1 gilt außerdem:
+
+- Für Teile, die als kostenpflichtig gekennzeichnet sind, gelten weder die PolyForm Strict License 1.0.0 noch die zusätzlichen Erlaubnisse. Ihr Quellcode darf gelesen werden, soweit er veröffentlicht ist. Genutzt werden dürfen sie nur nach Bezahlung und zu den Bedingungen, die dort genannt sind. Ihr Quellcode kann auch ganz fehlen.
+- Den übrigen Quellcode für den eigenen privaten Gebrauch zu verändern bleibt erlaubt. Die Erlaubnis umfasst aber nicht, kostenpflichtige Teile ohne Bezahlung freizuschalten, eine Prüfung der Bezahlung zu entfernen oder zu umgehen oder eigene Bezahlfunktionen einzubauen.
+
+Zwingende gesetzliche Rechte bleiben unberührt.
+
+Für jede veröffentlichte Version gilt die Fassung dieser Lizenz, mit der sie erschienen ist. Dieser Abschnitt gilt ab Version 5.8, die Regeln zu gekennzeichneten kostenpflichtigen Teilen ab Version 6.0.1.
 
 ## Additional permissions
 
@@ -51,7 +59,14 @@ There is no promise that features will stay free of charge permanently. In later
 
 What is promised: everything you have entered or created with such a feature up to then remains yours and is kept.
 
-Each published version is covered by the wording of this licence it was released with. This section applies from version 5.8.
+From version 6.0.1 the following also applies:
+
+- Neither the PolyForm Strict License 1.0.0 nor the additional permissions apply to parts that are marked as paid. Their source code may be read as far as it is published. They may only be used after payment and under the terms stated there. Their source code may also be left out entirely.
+- Modifying the remaining source code for your own private use stays permitted. This permission does not, however, include unlocking paid parts without payment, removing or bypassing a payment check, or adding payment features of your own.
+
+Mandatory statutory rights remain unaffected.
+
+Each published version is covered by the wording of this licence it was released with. This section applies from version 5.8, the rules on parts marked as paid from version 6.0.1.
 
 If the German and the English text of these additional permissions differ, the German text applies.
 

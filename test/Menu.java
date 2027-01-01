@@ -63,7 +63,7 @@ public class Menu {
         check(!Track.has("Windel", sleep, 5) && Track.has("Ablauf", sleep, 5) && Track.has("Notiz", sleep, 5), "nur Schlaf");
         check(!Track.on(Track.SLEEP, pills, 5) && Track.has("Medikament", pills, 5) && !Track.has("Flasche", pills, 5), "nur Medikamente");
         check(Track.on(Track.SLEEP, school, 5) && !Track.on(Track.SLEEP, school, 96), "Schule zählt beim Baby nicht");
-        check(!Track.areas(5).contains(Track.SCHOOL) && Track.areas(96).contains(Track.SCHOOL) && !Track.areas(96).contains(Track.DRINK) && Track.areas(-1).size() == 7, "Bereiche nach Alter " + Track.areas(5));
+        check(!Track.areas(5).contains(Track.SCHOOL) && Track.areas(96).contains(Track.SCHOOL) && !Track.areas(96).contains(Track.DRINK) && Track.areas(-1).size() == 8 && Track.areas(5).contains(Track.KITA), "Bereiche nach Alter " + Track.areas(5));
         for (int m = 0; m < 200; m++) for (String area : Track.areas(m)) {
             List<String> one = Arrays.asList(area);
             int n = 0, d = 0;

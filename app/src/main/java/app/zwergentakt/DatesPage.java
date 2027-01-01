@@ -28,10 +28,12 @@ final class DatesPage {
     private static final String[] KINDS = {"Alles", "Termine", "Kita und Schule", "Geburtstage"};
     private int kind;
     private final Almanac calendar;
+    final IcsForm ics;
 
     DatesPage(MainActivity a) {
         this.a = a;
         calendar = new Almanac(a, this);
+        ics = new IcsForm(a, this);
     }
 
     Store store(int id) {
@@ -139,7 +141,7 @@ final class DatesPage {
     }
 
     /** Erst die Großen, dann die Kinder einer Familie. */
-    private Set<String> names(int home) {
+    Set<String> names(int home) {
         Set<String> l = new LinkedHashSet<>();
         Store s = store(home);
         if (!s.me.isEmpty()) l.add(s.me);
@@ -177,6 +179,10 @@ final class DatesPage {
         return kind == ALL || (cake ? kind == CAKES : kind == (r.kind.isEmpty() ? OWN : SCHOOL));
     }
 
+    void fresh() {
+        calendar.fresh();
+    }
+
     void draw(LinearLayout page) {
         page.addView(Ui.button(a, T.t("Zurück"), false, v -> a.back()));
         a.life.head(page, NAME, T.t("Alles von den Kindern und der ganzen Familie an einem Ort."));
@@ -187,6 +193,7 @@ final class DatesPage {
             page.addView(row, Ui.full(a, 14));
         }
         undo(page);
+        untake(page);
         calendar.choice(page);
         List<String> names = new ArrayList<>(names());
         if (!names.contains(who)) who = "";
@@ -261,6 +268,7 @@ final class DatesPage {
         }), Ui.full(a, 18));
         if (!rest) return;
         export(page);
+        ics.button(page);
         Ui.tools(a, page, null);
         related(page);
         Ui.tools(a, page, null);
@@ -298,8 +306,11 @@ final class DatesPage {
     /** Zeitraum und Notizen wählen, dann als PDF oder Tabelle speichern. */
     private void export() {
         LocalDate first = LocalDate.now(a.zone).withDayOfMonth(1), year = first.withDayOfYear(1);
-        List<String> names = new ArrayList<>(java.util.Arrays.asList(T.t("3 Monate"), T.t("Dieses Jahr"), T.t("Nächstes Jahr")));
+        List<String> names = new ArrayList<>(java.util.Arrays.asList(T.t("Diese Woche"), T.t("Dieser Monat"), T.t("3 Monate"), T.t("Dieses Jahr"), T.t("Nächstes Jahr")));
         List<LocalDate[]> spans = new ArrayList<>();
+        LocalDate monday = LocalDate.now(a.zone).with(java.time.DayOfWeek.MONDAY);
+        spans.add(new LocalDate[] {monday, monday.plusDays(6)});
+        spans.add(new LocalDate[] {first, first.plusMonths(1).minusDays(1)});
         spans.add(new LocalDate[] {first, first.plusMonths(3).minusDays(1)});
         spans.add(new LocalDate[] {year, year.plusYears(1).minusDays(1)});
         spans.add(new LocalDate[] {year.plusYears(1), year.plusYears(2).minusDays(1)});
@@ -307,8 +318,10 @@ final class DatesPage {
             names.add(0, T.t("Wie angezeigt"));
             spans.add(0, calendar.shown());
         }
-        int[] pick = {0, 0};
-        LinearLayout box = a.life.form();
+        int start = calendar.shown() == null ? 1 : 0;
+        int[] pick = {start, 0};
+        boolean[] list = {false};
+        LinearLayout box = a.life.form(), view = Ui.column(a), full = Ui.column(a);
         TextView days = Ui.text(a, "", 14, Ui.DIM);
         Runnable show = () -> days.setText(T.t("{0} bis {1}", LifePage.date(spans.get(pick[0])[0].toEpochDay()), LifePage.date(spans.get(pick[0])[1].toEpochDay())));
         box.addView(Ui.text(a, T.t("In die Datei kommt, was du gerade ausgewählt hast: {0}.", about()), 14, Ui.DIM));
@@ -324,31 +337,68 @@ final class DatesPage {
                 show.run();
             });
             b.setTextSize(14);
-            Ui.select(b, i == 0);
+            Ui.select(b, i == start);
             chips.add(b);
             row.addView(b, Ui.share(a, i % 2 == 0 ? 0 : 6));
         }
         if (names.size() % 2 != 0) row.addView(new android.view.View(a), Ui.share(a, 6));
         show.run();
         box.addView(days, Ui.full(a, 6));
-        box.addView(Ui.text(a, T.t("Orte und Notizen"), 15, Ui.TEXT), Ui.full(a, 14));
-        box.addView(Ui.choice(a, new String[] {T.t("Weglassen"), T.t("Mitnehmen")}, 0, i -> pick[1] = i), Ui.full(a, 6));
-        a.life.hint(box, T.t("In Notizen kann eine Geschenkidee stehen. Die Datei ist nicht verschlüsselt, wer sie öffnet, kann alles lesen."));
+        box.addView(Ui.text(a, T.t("Was soll darauf sein?"), 15, Ui.TEXT), Ui.full(a, 14));
+        box.addView(Ui.choice(a, new String[] {T.t("Nur Kalenderansicht"), T.t("Mit Terminliste")}, 0, i -> {
+            list[0] = i == 1;
+            view.setVisibility(list[0] ? android.view.View.GONE : android.view.View.VISIBLE);
+            full.setVisibility(list[0] ? android.view.View.VISIBLE : android.view.View.GONE);
+        }), Ui.full(a, 6));
+        box.addView(view);
+        box.addView(full);
+        full.setVisibility(android.view.View.GONE);
+        full.addView(Ui.text(a, T.t("Orte und Notizen"), 15, Ui.TEXT), Ui.full(a, 14));
+        full.addView(Ui.choice(a, new String[] {T.t("Weglassen"), T.t("Mitnehmen")}, 0, i -> pick[1] = i), Ui.full(a, 6));
+        a.life.hint(full, T.t("In Notizen kann eine Geschenkidee stehen. Die Datei ist nicht verschlüsselt, wer sie öffnet, kann alles lesen."));
+        a.life.hint(view, T.t("Ohne Liste, Orte und Notizen. Private Termine stehen nur als „Privater Termin“ darin. Wer die Datei bekommt, kann sie lesen."));
         AlertDialog[] d = {null};
-        for (int i = 0; i < 2; i++) {
-            boolean pdf = i == 0;
-            box.addView(Ui.button(a, pdf ? "🖨️  " + T.t("Als PDF zum Ausdrucken") : "📊  " + T.t("Als Tabelle (CSV)"), pdf, v -> {
+        view.addView(Ui.button(a, "🖼️  " + T.t("Als Bild versenden"), true, v -> {
+            d[0].dismiss();
+            image(spans.get(pick[0]));
+        }), Ui.full(a, 14));
+        for (int i = 0; i < 3; i++) {
+            boolean pdf = i < 2, only = i == 0;
+            (only ? view : full).addView(Ui.button(a, pdf ? "🖨️  " + T.t("Als PDF zum Ausdrucken") : "📊  " + T.t("Als Tabelle (CSV)"), i == 1, v -> {
                 d[0].dismiss();
                 LocalDate[] r = spans.get(pick[0]);
                 // Android kann die App schließen, während die Dateiauswahl offen ist.
                 a.getSharedPreferences("dates", android.content.Context.MODE_PRIVATE).edit().putLong("from", r[0].toEpochDay()).putLong("to", r[1].toEpochDay())
-                        .putBoolean("notes", pick[1] == 1).putInt("kind", kind).putString("who", who).commit();
+                        .putBoolean("notes", !only && pick[1] == 1).putBoolean("list", !only).putInt("kind", kind).putString("who", who).commit();
                 a.saveDates(pdf, (cakes() ? T.t("Geburtstagskalender") : T.t("Kalender")) + " " + r[0] + " " + r[1]);
-            }), Ui.full(a, i == 0 ? 14 : 8));
+            }), Ui.full(a, i == 1 ? 14 : 8));
         }
         android.widget.ScrollView scroll = new android.widget.ScrollView(a);
         scroll.addView(box);
         d[0] = new Popup(a).setTitle(T.t("Kalender exportieren")).setView(scroll).setNegativeButton(T.t("Abbrechen"), null).show();
+    }
+
+    /** Die Kalenderansicht als Bild, gleich zum Teilen. */
+    private void image(LocalDate[] r) {
+        long from = r[0].toEpochDay(), to = r[1].toEpochDay();
+        android.graphics.Bitmap b = null;
+        try {
+            b = AgendaPdf.image(Agenda.lines(span(from, to), free(from, to), from, to, false, a.zone), r[0], r[1], topic());
+            java.io.File f = Media.shared(a, "Zwergentakt-Kalender-" + r[0] + ".png");
+            try (java.io.OutputStream out = new java.io.FileOutputStream(f)) {
+                if (!b.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, out)) throw new java.io.IOException("Bild");
+            }
+            Files.share(a, f, T.t("Kalender versenden"));
+        } catch (java.io.IOException | OutOfMemoryError | android.content.ActivityNotFoundException e) {
+            a.toast(T.t("Das Bild konnte nicht erstellt werden."));
+        } finally {
+            if (b != null) b.recycle();
+        }
+    }
+
+    /** Überschrift auf jedem Blatt. */
+    private String topic() {
+        return cakes() ? T.t("Geburtstagskalender") : who.isEmpty() ? T.t("Alle Termine") : T.t("Für: {0}", who);
     }
 
     private String about() {
@@ -362,7 +412,7 @@ final class DatesPage {
         who = p.getString("who", "");
         long from = p.getLong("from", today()), to = p.getLong("to", today());
         List<Agenda.Line> l = Agenda.lines(span(from, to), free(from, to), from, to, p.getBoolean("notes", false), a.zone);
-        if (pdf) AgendaPdf.write(out, l, LocalDate.ofEpochDay(from), LocalDate.ofEpochDay(to), cakes() ? T.t("Geburtstagskalender") : who.isEmpty() ? T.t("Alle Termine") : T.t("Für: {0}", who));
+        if (pdf) AgendaPdf.write(out, l, LocalDate.ofEpochDay(from), LocalDate.ofEpochDay(to), topic(), p.getBoolean("list", true));
         else out.write(Agenda.csv(l).getBytes("UTF-8"));
     }
 
@@ -420,7 +470,7 @@ final class DatesPage {
             return;
         }
         boolean home = Homes.is(r.store.id);
-        String time = r.day ? T.t("Ganzer Tag") : T.t("{0} Uhr", Ui.clock(r.at));
+        String time = r.date != null ? Dates.time(r.date, r.start, a.zone) : r.day ? T.t("Ganzer Tag") : T.t("{0} Uhr", Ui.clock(r.at));
         String below = time + (r.kind.isEmpty() ? "" : ", " + T.t(r.kind)) + (r.veiled() ? "" : " · " + who(r.who)) + (home && Homes.several(a) ? " (" + Homes.name(a, r.store.id) + ")" : "") + (r.below.isEmpty() ? "" : "\n" + r.below);
         a.life.line(page, r.title, below, "", () -> open(r));
         LinearLayout line = (LinearLayout) page.getChildAt(page.getChildCount() - 1), marks = Ui.column(a);
@@ -440,14 +490,16 @@ final class DatesPage {
         line.addView(marks, 0, side);
         if (!r.veiled()) Attach.show(a, page, r.store.id, r.item);
         if ((r.item instanceof Appointment || home) && mine(r)) line.addView(Secret.icon(a, r.store.id, r.item), SendForm.size(a));
-        if (r.off || (r.day ? r.epoch(a.zone) < today() : r.at < System.currentTimeMillis()) || !Cal.here(a)) {
+        if (r.off || (r.date != null ? !Dates.runs(r.date, r.start, System.currentTimeMillis(), a.zone) : r.day ? r.epoch(a.zone) < today() : r.at < System.currentTimeMillis()) || !Cal.here(a)) {
             bin(line, r);
             return;
         }
-        int repeat = r.item instanceof Appointment ? ((Appointment) r.item).repeat : home ? Dates.plain((Thing) r.item).repeat : 0;
-        String note = r.item instanceof Appointment ? ((Appointment) r.item).note : home ? Dates.note((Thing) r.item) : "";
         int days = r.item instanceof Thing && ((Thing) r.item).kind.equals(Thing.CLOSED) ? (int) Math.max(1, ((Thing) r.item).at + Math.max(1, ((Thing) r.item).count) - r.epoch(a.zone)) : 1;
-        line.addView(Cal.icon(a, () -> Cal.add(a, r.title, r.who.isEmpty() ? "" : who(r.who), r.at, r.day ? 0 : 60, days, "", note, repeat)), SendForm.size(a));
+        line.addView(Cal.icon(a, () -> {
+            String who = r.who.isEmpty() ? "" : who(r.who);
+            if (r.date != null) Cal.add(a, r.title, who, r.date, r.start);
+            else Cal.add(a, r.title, who, r.at, r.day ? 0 : 60, days, "", "", 0);
+        }), SendForm.size(a));
         bin(line, r);
     }
 
@@ -478,14 +530,29 @@ final class DatesPage {
                 s.appointments.removeIf(x -> x.id.equals(r.item.id));
                 a.changed(s);
             };
-            int repeat = r.item instanceof Appointment ? ((Appointment) r.item).repeat : ((Thing) r.item).kind.equals(Thing.DATE) ? Dates.plain((Thing) r.item).repeat : 0;
-            Runnable ask = repeat == 0 ? go : () -> new Popup(a).setTitle(T.t("{0} löschen?", r.title)).setMessage(T.t("Der Termin wiederholt sich. Gelöscht werden alle Tage.")).setNegativeButton(T.t("Abbrechen"), null).setPositiveButton(T.t("Löschen"), (d, w) -> go.run()).show();
+            Runnable ask = r.date == null || r.date.repeat == 0 ? go : () -> new Popup(a).setTitle(T.t("{0} löschen?", r.title)).setMessage(T.t("Der Termin wiederholt sich. Soll er nur einmal ausfallen oder ganz weg?"))
+                    .setNegativeButton(T.t("Abbrechen"), null).setNeutralButton(T.t("Nur am {0}", Ui.day(LocalDate.ofEpochDay(Dates.epoch(r.start, a.zone)))), (d, w) -> skip(r)).setPositiveButton(T.t("Alle löschen"), (d, w) -> go.run()).show();
             if (Homes.is(r.store.id)) ask.run();
             else ParentLock.guard(a, ParentLock.area(tab(r)), ask);
         };
         line.addView(Ui.icon(a, R.drawable.ic_trash, "Löschen", away), SendForm.size(a));
         // In Woche und Monat blättert die Seite, über einem Eintrag geht das Löschen vor.
         Slide.first(line, Ui.SURFACE, away);
+    }
+
+    /** Nur dieses eine Mal fällt aus. */
+    private void skip(Dates.Row r) {
+        Store s = store(r.store.id);
+        long day = Dates.epoch(r.start, a.zone);
+        for (Appointment t : s.appointments) if (t.id.equals(r.item.id)) t.skips.add(day);
+        for (Thing t : s.things) if (t.id.equals(r.item.id)) {
+            Appointment x = Dates.plain(t);
+            x.skips.add(day);
+            Dates.details(t, Dates.leads(t), Dates.loud(t), Dates.note(t));
+            Dates.timing(t, x);
+        }
+        a.changed(s);
+        a.toast(T.t("Fällt am {0} aus. Zurück geht es im Termin unter „Mehr“.", Ui.day(LocalDate.ofEpochDay(day))));
     }
 
     /** Aus dem Papierkorb zurück, eine Minute lang direkt hier, danach über die Suche. */
@@ -568,7 +635,7 @@ final class DatesPage {
             Thing t = (Thing) x[1];
             int f = (Integer) x[0];
             boolean veil = Dates.veiled(t, System.currentTimeMillis());
-            a.life.line(page, veil ? "🔒 " + T.t(Dates.PRIVATE) : t.title, a.more.when(t.at) + (veil ? "" : "\n" + T.t("Für: {0}", who(Dates.people(t)))), "", may(f) ? () -> edit(f, t, null, null, null) : null);
+            a.life.line(page, veil ? "🔒 " + T.t(Dates.PRIVATE) : t.title, when(Dates.plain(t), t.at) + (veil ? "" : "\n" + T.t("Für: {0}", who(Dates.people(t)))), "", may(f) ? () -> edit(f, t, null, null, null) : null);
             if (!veil) Attach.show(a, page, f, t);
         }
     }
@@ -582,7 +649,16 @@ final class DatesPage {
         if (l.isEmpty()) return;
         Dates.sort(l, a.zone);
         page.addView(Ui.title(a, T.t("Mit der Familie")));
-        for (Dates.Row r : l.subList(0, Math.min(10, l.size()))) a.life.line(page, r.title, a.more.when(r.at) + "\n" + T.t("Für: {0}", who(r.who)) + (r.below.isEmpty() ? "" : "\n" + r.below), "", () -> open(r));
+        for (Dates.Row r : l.subList(0, Math.min(10, l.size()))) a.life.line(page, r.title, when(r) + "\n" + T.t("Für: {0}", who(r.who)) + (r.below.isEmpty() ? "" : "\n" + r.below), "", () -> open(r));
+    }
+
+    /** Tag und Uhrzeit, mit Ende, wenn es eines gibt. */
+    String when(Dates.Row r) {
+        return r.date == null ? a.more.when(r.at) : when(r.date, r.start);
+    }
+
+    String when(Appointment t, long at) {
+        return t.span == 0 && !t.whole ? a.more.when(at) : a.life.day(Dates.epoch(at, a.zone)) + ", " + Dates.time(t, at, a.zone);
     }
 
     String soon() {
@@ -596,18 +672,18 @@ final class DatesPage {
         Store s = a.team.home();
         List<Dates.Row> l = Dates.home(s, now, a.zone);
         Dates.sort(l, a.zone);
-        for (Dates.Row r : l) if (!r.off && r.at < now + 7 * SleepMath.DAY && Dates.rings((Thing) r.item, s.things, s.me, s.role) && !After.read(a, After.key(r.item.id, r.at))) return new String[] {T.t("{0} am {1}{2}", r.title, a.more.when(r.at), "\n" + T.t("Für: {0}", who(r.who))), After.key(r.item.id, r.at)};
+        for (Dates.Row r : l) if (!r.off && r.at < now + 7 * SleepMath.DAY && Dates.rings((Thing) r.item, s.things, s.me, s.role) && !After.read(a, After.key(r.item.id, r.start))) return new String[] {T.t("{0} am {1}{2}", r.title, when(r), "\n" + T.t("Für: {0}", who(r.who))), After.key(r.item.id, r.start)};
         return null;
     }
 
     // ---------------------------------------------------------------- Eintragen
 
-    private interface Pick {
+    interface Pick {
         void pick(String name);
     }
 
     /** „Alle“ und die Namen, drei je Zeile. Ohne Auswahl ist „Alle“ an. */
-    private void chips(LinearLayout box, List<String> names, Set<String> on, Pick pick) {
+    void chips(LinearLayout box, List<String> names, Set<String> on, Pick pick) {
         List<String> all = new ArrayList<>(names);
         all.add(0, "");
         LinearLayout row = null;
@@ -694,6 +770,50 @@ final class DatesPage {
         return new Object[] {s, t};
     }
 
+    private final Set<String> taken = new java.util.HashSet<>();
+    private int takenIn;
+    private long takenAt;
+
+    /** Viele Termine auf einmal, aus einer Kalenderdatei. */
+    void take(int home, List<Thing> l, Set<String> chosen) {
+        int id = kid(home, chosen);
+        Store s = store(id >= 0 && store(id).can(Rights.DATES) ? id : home);
+        List<Item> all = new ArrayList<>();
+        for (Thing t : l) {
+            Dates.people(t, chosen);
+            if (Homes.is(s.id)) s.things.add(t);
+            else {
+                Appointment x = Dates.plain(t);
+                x.id = "";
+                s.appointments.add(x);
+                all.add(x);
+            }
+            if (Homes.is(s.id)) all.add(t);
+        }
+        s.save();
+        taken.clear();
+        for (Item i : all) taken.add(i.id);
+        takenIn = s.id;
+        takenAt = android.os.SystemClock.elapsedRealtime();
+        a.changed(s);
+        a.toast(T.t("{0} Termine übernommen.", l.size()));
+    }
+
+    /** Zehn Minuten lang lässt sich das Einlesen als Ganzes zurücknehmen. */
+    private void untake(LinearLayout page) {
+        if (taken.isEmpty() || android.os.SystemClock.elapsedRealtime() - takenAt > 600_000) return;
+        LinearLayout row = Ui.row(a);
+        row.addView(Ui.text(a, T.t("{0} Termine übernommen.", taken.size()), 15, Ui.DIM), Ui.share(a, 0));
+        row.addView(Ui.button(a, T.t("Rückgängig"), false, v -> {
+            Store s = store(takenIn);
+            s.things.removeIf(x -> taken.contains(x.id));
+            s.appointments.removeIf(x -> taken.contains(x.id));
+            taken.clear();
+            a.changed(s);
+        }));
+        page.addView(row, Ui.full(a, 12));
+    }
+
     private int kid(int home, Set<String> chosen) {
         if (chosen.size() != 1) return -1;
         String n = chosen.iterator().next();
@@ -711,12 +831,12 @@ final class DatesPage {
         int[] home = {first};
         ZonedDateTime next = LocalDate.now(a.zone).plusDays(1).atTime(10, 0).atZone(a.zone);
         long[] at = {from == null ? next.toInstant().toEpochMilli() : from.at};
-        int[] repeat = {from == null ? 0 : Dates.plain(from).repeat}, state = {from != null && from.state == 1 ? 1 : 0};
+        int[] state = {from != null && from.state == 1 ? 1 : 0};
         boolean[] loud = {from != null && Dates.loud(from)};
         java.util.TreeSet<Integer> remind = new java.util.TreeSet<>(from == null ? Collections.singleton(120) : Dates.leads(from));
         boolean[] secret = {from != null && from.secret};
         Set<String> chosen = new LinkedHashSet<>(from == null ? new ArrayList<>() : Dates.people(from));
-        LinearLayout box = a.life.form(), people = Ui.column(a), leads = Ui.column(a);
+        LinearLayout box = a.life.form(), rest = Ui.column(a), people = Ui.column(a), leads = Ui.column(a);
         EditText title = a.field(T.t("Was steht an?"), from == null ? "" : from.title), note = a.field(T.t("Ort oder Notiz (optional)"), from == null ? "" : Dates.note(from));
         TextView hint = Ui.text(a, "", 13, Ui.DIM);
         box.addView(Speech.field(a, title, false));
@@ -749,31 +869,27 @@ final class DatesPage {
         box.addView(people);
         box.addView(hint, Ui.full(a, 6));
         show[0].run();
+        DateForm time = new DateForm(a, at, from == null ? null : Dates.plain(from), () -> a.more.showLeads(leads, remind, at));
+        box.addView(time.view, Ui.full(a, 12));
+        DateForm.fold(a, box, rest, secret[0] || state[0] != 0 || from != null && (time.timing.repeat > 0 || !Dates.note(from).isEmpty()));
+        rest.addView(time.more, Ui.full(a, 12));
         TextView stays = Ui.text(a, "", 14, Ui.DIM);
         Runnable where = () -> {
             stays.setText(secret[0] ? T.t("Fotos und Aufnahmen bleiben auf diesem Handy, bei einem privaten Termin auch der Text.") : T.t("Fotos und Aufnahmen bleiben auf diesem Handy, der Text geht an die Familie."));
             hint.setVisibility(secret[0] ? android.view.View.GONE : android.view.View.VISIBLE);
         };
-        Secret.ask(a, box, secret, where);
+        Secret.ask(a, rest, secret, where);
         where.run();
-        TextView time = Ui.button(a, a.more.when(at[0]), false, null);
-        time.setOnClickListener(v -> a.pickTime(at[0], true, x -> {
-            at[0] = x;
-            time.setText(a.more.when(x));
-            a.more.showLeads(leads, remind, at);
-        }));
-        box.addView(time, Ui.full(a, 12));
-        box.addView(Ui.choice(a, Alarm.REPEATS, repeat[0], i -> repeat[0] = i), Ui.full(a, 6));
-        box.addView(Ui.text(a, T.t("Erinnern vorher, auch mehrmals"), 14, Ui.DIM), Ui.full(a, 12));
+        rest.addView(Ui.text(a, T.t("Erinnern vorher, auch mehrmals"), 14, Ui.DIM), Ui.full(a, 12));
         a.more.showLeads(leads, remind, at);
-        box.addView(leads);
-        box.addView(Ui.choice(a, new String[] {T.t("Benachrichtigung"), T.t("Wecker")}, loud[0] ? 1 : 0, i -> loud[0] = i == 1), Ui.full(a, 6));
-        box.addView(Speech.field(a, note, false), Ui.full(a, 12));
+        rest.addView(leads);
+        rest.addView(Ui.choice(a, new String[] {T.t("Benachrichtigung"), T.t("Wecker")}, loud[0] ? 1 : 0, i -> loud[0] = i == 1), Ui.full(a, 6));
+        rest.addView(Speech.field(a, note, false), Ui.full(a, 12));
         Attach more = new Attach(a, first, old, note);
         more.take(files);
-        box.addView(more.view, Ui.full(a, 10));
-        box.addView(stays, Ui.full(a, 10));
-        if (old != null) box.addView(Ui.choice(a, new String[] {T.t("Findet statt"), T.t("Abgesagt")}, state[0], i -> state[0] = i), Ui.full(a, 12));
+        rest.addView(more.view, Ui.full(a, 10));
+        rest.addView(stays, Ui.full(a, 10));
+        if (old != null) rest.addView(Ui.choice(a, new String[] {T.t("Findet statt"), T.t("Abgesagt")}, state[0], i -> state[0] = i), Ui.full(a, 12));
         AlertDialog d = a.life.show(T.t("Termin"), box, () -> {}, old == null ? null : () -> {
             Store s = store(home[0]);
             s.things.removeIf(x -> x.id.equals(old.id));
@@ -786,15 +902,20 @@ final class DatesPage {
                 a.toast(T.t("Bitte schreib, wofür der Termin ist."));
                 return;
             }
+            if (!time.problem().isEmpty()) {
+                a.toast(time.problem());
+                return;
+            }
+            Appointment when = time.done();
             Thing t = old == null ? a.life.make(Thing.DATE, name) : old;
             // Ein neuer Tag macht aus einem erledigten Termin wieder einen offenen.
-            boolean done = old != null && Dates.done(old) && old.at == at[0] && repeat[0] == 0;
+            boolean done = old != null && Dates.done(old) && old.at == at[0] && when.repeat == 0;
             t.title = name;
             t.at = at[0];
-            t.count = repeat[0];
             t.secret = secret[0];
             t.state = state[0] == 0 && done ? 2 : state[0];
             Dates.details(t, remind, loud[0], LifePage.get(note));
+            Dates.timing(t, when);
             d.dismiss();
             if (moved != null) moved.run();
             Object[] kept = keep(home[0], t, chosen, old == null);
