@@ -3098,7 +3098,6 @@ Musik, Abendritual, Bildkarten, Sanduhr und Hobbys	Música, ritual da noite, car
 Pinne eine kurze Nachricht an, getippt, gesprochen oder als Aufnahme. Einkaufslisten, Aufgaben und Abstimmungen findest du im Reiter Orga.	Afixa uma mensagem curta, escrita, ditada ou gravada. As listas de compras, as tarefas e as votações estão no separador Orga.
 Pinnwand, Aufgabenverteilung, Abstimmungen und Übergabe	Quadro, divisão de tarefas, votações e passagem de turno
 Schule, Kita, Haushalt oder Pinnwand: Blendet aus, was ihr nicht braucht. Dann bleibt die App übersichtlich.	Escola, creche, casa ou quadro: ocultem o que não precisam. Assim a app fica clara.
-Schulferien, Speiseplan, Elternabende und Fristen	Férias escolares, ementa, reuniões e prazos
 Speichere ab und zu eine Sicherung in einem Cloud-Speicher, zum Beispiel Google Drive. Das geht in den Einstellungen unter „Daten und Sicherung“.	Guarda de vez em quando uma cópia no Google Drive (por exemplo). Faz-se nas definições, em «Dados e cópia de segurança».
 Spielen und Rituale	Brincar e rituais
 Sprachnachricht	Mensagem de voz
@@ -3773,10 +3772,8 @@ Archiv	Arquivo
 Hier stehen die neuesten {0} erledigten Termine. Ältere findet die Suche unter „Mehr“.	Aqui estão os {0} compromissos concluídos mais recentes. A pesquisa em «Mais» encontra os mais antigos.
 Erledigte Termine, für alle in der Familie.	Compromissos concluídos, para toda a família.
 Was passiert nach einem Termin?	O que acontece depois de um compromisso?
-Sechs Stunden nach dem Beginn fragt die App in einem Fenster, ob der Termin erledigt ist. „Erledigt“ legt ihn ins Archiv, „Verschieben“ gibt ihm einen neuen Tag, und bei „Später“ fragt sie am nächsten Tag noch einmal. Das Archiv steht unten bei den Terminen. Gefragt wird nur, wer den Termin ändern darf, und nur bei einmaligen Terminen der letzten zwei Wochen.\n\nMit „Gelesen“ verschwindet ein Termin von „Heute“, aber nur auf diesem Handy. Die Erinnerung kommt trotzdem.	Seis horas depois do início, uma janela pergunta se o compromisso está concluído. «Feito» coloca-o no arquivo, «Adiar» dá-lhe um novo dia e com «Mais tarde» a app volta a perguntar no dia seguinte. O arquivo está no fim dos compromissos. Só é perguntado a quem pode alterar o compromisso, e só sobre compromissos únicos das últimas duas semanas.\n\nCom «Lido» um compromisso desaparece de «Hoje», mas só neste telemóvel. O lembrete chega na mesma.
 Nach dem Termin	Depois do compromisso
 Sechs Stunden danach fragt die App, ob er erledigt ist oder verschoben werden soll. Erledigtes liegt im Archiv, und „Gelesen“ räumt Termine von „Heute“ weg.	Seis horas depois, a app pergunta se está concluído ou se é para adiar. Os concluídos estão no arquivo, e «Lido» tira compromissos de «Hoje».
-Im Archiv liegen erledigte Termine. Die App fragt sechs Stunden nach einem Termin, ob er erledigt ist.	No arquivo estão os compromissos concluídos. Seis horas depois de um compromisso, a app pergunta se está concluído.
 Ab wann gilt die Änderung?	A partir de quando vale a alteração?
 Ab {0} beenden	Terminar a partir de {0}
 Alle 3 Monate	A cada 3 meses
@@ -3958,7 +3955,6 @@ Kita oder Schule wartet auf eine Antwort.	A creche ou escola espera uma resposta
 Kita oder Schule wartet auf {0} Antworten.	A creche ou escola espera {0} respostas.
 Kita und Schule per QR-Code (Beta)	Creche e escola por código QR (beta)
 Kita, Schule oder Verein bekommt nur, was du auswählst, und gibt dir Elternbriefe und Termine zurück. Alles wandert als verschlüsselter QR-Code von Bildschirm zu Kamera. Das ist noch eine Beta, und die Einrichtung braucht Zwergentakt auch.	A creche, escola ou associação só recebe o que escolheres e dá-te cartas e compromissos. Tudo passa como código QR encriptado do ecrã para a câmara. Ainda é uma beta, e a organização também precisa da Zwergentakt.
-Kita, Übergabe per QR-Code, Babysitter und Tagesmutter	Creche, entrega por código QR, babysitter e ama
 Kontakte und weitere Angaben trägst du auf der Notfallkarte ein, Abholberechtigte unter „Kita“.	Contactos e outros dados registas no cartão de emergência, quem pode ir buscar em «Creche».
 Langsamer	Mais lento
 Lesen kann sie nur, wer die Datei und einen gültigen Code hat. Jede Person hat einen eigenen. Der Einladungscode gilt einmal, danach bekommt das Handy einen neuen. Google Drive oder ein anderer Speicherort sieht nur eine verschlüsselte Datei (AES-256) mit Name, Größe und Zeit.	Só o pode ler quem tem o ficheiro e um código válido. Cada pessoa tem o seu. O código de convite vale uma vez, depois o telemóvel recebe um novo. O Google Drive ou outro local vê só um ficheiro encriptado (AES-256) com nome, tamanho e hora.
@@ -4584,7 +4580,6 @@ Abgeholt: {0}	Recolhido: {0}
 Bei Übergaben zeigt die App nur noch einen Code. Ist es viel, verbindet er die beiden Android-Handys direkt, ohne Internet und verschlüsselt.	Nas entregas, a app mostra agora só um código. Se for muito, liga diretamente os dois telemóveis Android, encriptado e sem internet.
 Beide Geräte müssen im selben WLAN sein. Das andere verbindet sich nach dem Scannen von selbst.	Os dois dispositivos têm de estar na mesma rede Wi-Fi. O outro liga-se sozinho depois de ler o código.
 Der Code verbindet die beiden Handys, die Angaben gehen dann direkt hinüber. Dafür öffnet dieses Handy kurz ein eigenes WLAN, das nicht ins Internet führt. Android fragt deshalb nach „Geräte in der Nähe“. Deinen Standort nutzt die App nicht.	O código liga os dois telemóveis e os dados passam diretamente. Para isso, este telemóvel abre por momentos uma rede Wi-Fi própria, que não dá acesso à internet. Por isso o Android pergunta pelos «Dispositivos próximos». A app não usa a tua localização.
-Der Termin wiederholt sich. Gelöscht werden alle Tage.	O compromisso repete-se. Serão eliminados todos os dias.
 Die Geräte haben sich nicht gefunden. Lass den Code auf dem anderen Gerät offen, schalte hier WLAN ein, scanne noch einmal und tippe bei der Frage von Android auf „Verbinden“. Klappt es nicht, tippe dort auf „Klappt nicht?“.	Os dispositivos não se encontraram. Deixa o código aberto no outro dispositivo, liga aqui o Wi-Fi, lê outra vez e toca em «Ligar» quando o Android perguntar. Se não resultar, toca lá em «Não resulta?».
 Dieses Handy ist in keinem WLAN und kann gerade keines öffnen. Schalte WLAN ein und den Flugmodus oder einen eigenen Hotspot aus. Oder lass viele kleine Codes nacheinander durchlaufen.	Este telemóvel não está em nenhuma rede Wi-Fi e agora não consegue abrir uma. Liga o Wi-Fi e desliga o modo de avião ou a tua própria zona Wi-Fi. Ou deixa passar muitos códigos pequenos seguidos.
 Direkt abgeglichen: {0}	Sincronizado diretamente: {0}
@@ -4763,3 +4758,62 @@ Das entscheidest du für jede Person einzeln, auch bei Großeltern. Beides zusam
 Wie soll die Person dabei sein?	Como deve a pessoa participar?
 In welche Familie?	Em que família?
 Eine Rolle wirkt erst, wenn die Person mit einer Einladung auf dem eigenen Handy zur Familie gehört. Wer nur über „Betreuung“ verbunden ist, sieht außerhalb einer Übergabe nichts.	Uma função só tem efeito quando a pessoa pertence à família no próprio telemóvel através de um convite. Quem só está ligado através de “Guarda” não vê nada fora de uma entrega.
+2 Std vorher	2 h antes
+Alle Termine aus dieser Datei sind schon eingetragen.	Todos os compromissos deste ficheiro já estão registados.
+Alle abwählen	Desmarcar tudo
+Alle auswählen	Selecionar tudo
+Alle löschen	Eliminar todos
+Alle zwei Wochen	De duas em duas semanas
+Als Bild versenden	Enviar como imagem
+Angaben für Kita oder Schule, Babysitter und Tagesmutter	Informações para creche ou escola, babysitter e ama
+Das Bild konnte nicht erstellt werden.	Não foi possível criar a imagem.
+Das Einlesen ist einmalig und kein Abgleich. Höchstens 500 Termine gehen auf einmal. Wiederholungen, die Zwergentakt nicht kennt, werden für ein Jahr einzeln eingetragen.	A importação é feita uma só vez e não sincroniza. No máximo 500 compromissos de cada vez. As repetições que o Zwergentakt não conhece são registadas uma a uma durante um ano.
+Das ist keine Kalenderdatei. Sie endet meist auf .ics.	Isto não é um ficheiro de calendário. Normalmente termina em .ics.
+Der Kalender beginnt immer beim aktuellen Monat, und „Was möchtet ihr festhalten?“ fragt jetzt auch nach der Kita. Im Browser und unter Windows stimmt jetzt die Sommerzeit. Prüft dort eingetragene Termine für den Sommer, sie können um eine Stunde verschoben sein.	O calendário começa sempre no mês atual, e «O que querem registar?» pergunta agora também pela creche. No navegador e no Windows a hora de verão já está correta. Verifiquem os compromissos de verão registados aí, podem estar desviados uma hora.
+Der Termin dauert länger als der Abstand bis zum nächsten Mal.	O compromisso dura mais do que o intervalo até à vez seguinte.
+Der Termin wiederholt sich. Soll er nur einmal ausfallen oder ganz weg?	O compromisso repete-se. Deve ser saltado só uma vez ou eliminado por completo?
+Diese Woche	Esta semana
+Dieser Monat	Este mês
+Einmal ausfallen lassen	Saltar uma vez
+Eltern übernehmen Termine aus Dateien mit der Endung .ics, zum Beispiel vom Verein oder vom Abfallkalender. Vorher siehst du alles und wählst aus.	Os pais importam compromissos de ficheiros terminados em .ics, por exemplo do clube ou da recolha de lixo. Antes vês tudo e escolhes.
+Ende hinzufügen	Adicionar fim
+Ende ändern	Alterar fim
+Fällt am {0} aus. Zurück geht es im Termin unter „Mehr“.	Não se realiza a {0}. Podes anular no compromisso, em «Mais».
+Fällt aus am {0}	Não se realiza a {0}
+Gelesen wird nur auf diesem Gerät. Vergangenes fehlt hier. Tippe an, was nicht übernommen werden soll.	O ficheiro só é lido neste dispositivo. O que já passou não aparece. Toca no que não deve ser importado.
+Im Archiv liegen erledigte Termine. Hier verschickst du den Kalender auch als Bild und liest Kalenderdateien ein.	No arquivo estão os compromissos concluídos. Aqui também envias o calendário como imagem e importas ficheiros de calendário.
+In dieser Datei stehen keine kommenden Termine.	Neste ficheiro não há compromissos futuros.
+Ja, aus einer Kalenderdatei mit der Endung .ics. Viele Kalender, Schulen, Vereine und Abfallbetriebe bieten sie an. Eltern lesen sie unter „Alle Termine“, „Archiv, Export und mehr“ ein und wählen vorher aus, was übernommen wird. Gelesen wird nur auf diesem Gerät. Ändert sich der andere Kalender, liest du die Datei neu ein. Was schon eingetragen ist, kommt nicht doppelt.	Sim, a partir de um ficheiro de calendário terminado em .ics. Muitos calendários, escolas, clubes e serviços de lixo disponibilizam-nos. Os pais importam-nos em «Todos os compromissos», «Arquivo, exportação e mais» e escolhem antes o que é importado. O ficheiro só é lido neste dispositivo. Se o outro calendário mudar, importa de novo o ficheiro. O que já está registado não fica em duplicado.
+Jährlich	Todos os anos
+Kalender als Bild versenden	Enviar calendário como imagem
+Kalender versenden	Enviar calendário
+Kalenderdatei einlesen (.ics)	Importar ficheiro de calendário (.ics)
+Kalenderdateien (.ics)	Ficheiros de calendário (.ics)
+Kalenderdateien einlesen	Importar ficheiros de calendário
+Kann ich Termine aus einem anderen Kalender übernehmen?	Posso importar compromissos de outro calendário?
+Kleine Korrekturen	Pequenas correções
+Länger als ein Jahr geht nicht.	Não pode durar mais de um ano.
+Mehr: Wiederholen, Erinnern, Notiz	Mais: repetir, lembrar, nota
+Mit Terminliste	Com lista de compromissos
+Mitbringliste, Schließtage, Speiseplan und wer abholen darf	O que trazer, dias de encerramento, ementa e quem pode ir buscar
+Neue Wiederholungen	Novas repetições
+Nur Kalenderansicht	Só a vista de calendário
+Nur am {0}	Só a {0}
+Ohne Ende	Sem fim
+Ohne Liste, Orte und Notizen. Private Termine stehen nur als „Privater Termin“ darin. Wer die Datei bekommt, kann sie lesen.	Sem lista, locais nem notas. Os compromissos privados só aparecem como «Compromisso privado». Quem receber o ficheiro pode lê-lo.
+Schulferien, Elternabende und Fristen	Férias escolares, reuniões e prazos
+Sechs Stunden nach dem Beginn, bei Terminen mit Ende nach dem Ende, fragt die App in einem Fenster, ob der Termin erledigt ist. „Erledigt“ legt ihn ins Archiv, „Verschieben“ gibt ihm einen neuen Tag, und bei „Später“ fragt sie am nächsten Tag noch einmal. Das Archiv steht unten bei den Terminen. Gefragt wird nur, wer den Termin ändern darf, und nur bei einmaligen Terminen der letzten zwei Wochen.\n\nMit „Gelesen“ verschwindet ein Termin von „Heute“, aber nur auf diesem Handy. Die Erinnerung kommt trotzdem.	Seis horas depois do início, ou do fim se houver, uma janela pergunta se o compromisso está concluído. «Feito» coloca-o no arquivo, «Adiar» dá-lhe um novo dia e com «Mais tarde» a app volta a perguntar no dia seguinte. O arquivo está no fim dos compromissos. Só é perguntado a quem pode alterar o compromisso, e só sobre compromissos únicos das últimas duas semanas.\n\nCom «Lido» um compromisso desaparece de «Hoje», mas só neste telemóvel. O lembrete chega na mesma.
+Termine aus der Datei	Compromissos do ficheiro
+Termine mit Ende und über mehrere Tage	Compromissos com fim e de vários dias
+Termine wiederholen sich auch alle zwei Wochen oder jährlich. Fällt einer einmal aus, bleibt der Rest der Reihe stehen.	Os compromissos também se repetem de duas em duas semanas ou todos os anos. Se um for saltado, o resto da série mantém-se.
+Tippe am Termin auf den Papierkorb und dann auf „Nur am“ mit dem Tag. Oder öffne den Termin und tippe unter „Mehr“ auf „Einmal ausfallen lassen“. Dort holst du den Tag auch wieder zurück.	Toca no cesto do compromisso e depois em «Só a» com o dia. Ou abre o compromisso e toca em «Saltar uma vez» em «Mais». Aí também recuperas o dia.
+Vom Elternabend bis zur Klassenfahrt: Beim Eintragen wählst du jetzt auch ein Ende oder ganze Tage. Das Formular ist kürzer, Seltenes steht hinter „Mehr“.	Da reunião de pais à viagem da turma: agora também escolhes um fim ou dias inteiros. O formulário é mais curto, o que se usa pouco está em «Mais».
+Was soll darauf sein?	O que deve conter?
+Welches Mal fällt aus?	Que data é saltada?
+Wie lasse ich einen Termin einmal ausfallen?	Como salto um compromisso só uma vez?
+Woche, Monat oder Jahr ohne Terminliste, als PDF oder als Bild zum direkten Verschicken.	Semana, mês ou ano sem a lista de compromissos, em PDF ou como imagem para enviar logo.
+Wähle mindestens einen Termin aus.	Escolhe pelo menos um compromisso.
+weitere bitte später neu einlesen	importa os restantes mais tarde
+{0} Termine	{0} datas
+Übernommen: {0}	Importados: {0}
+{0} bis {1} Uhr	{0} a {1}

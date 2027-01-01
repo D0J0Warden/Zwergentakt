@@ -18,6 +18,9 @@ final class Agenda {
         long to;
         /** Bei ganzen Tagen leer. */
         final String time;
+        /** Uhrzeit des Endes, sonst leer. */
+        String until = "";
+        private long start;
         final String title, kind, note;
         String who;
         private final Object item;
@@ -58,6 +61,13 @@ final class Agenda {
         }
         for (Dates.Row r : rows) {
             long day = r.epoch(z);
+            // Jeder Tag eines Termins ist eine eigene Zeile, hier wird er wieder einer.
+            Line whole = null;
+            if (r.date != null) for (Line x : l) if (x.item == r.item && x.start == r.start) whole = x;
+            if (whole != null) {
+                whole.to = day;
+                continue;
+            }
             if (r.kind.equals(Birthdays.NAME)) {
                 Thing t = (Thing) r.item;
                 String turns = t == null ? r.below : Birthdays.turns(t.at, Birthdays.year(t), day);
@@ -67,7 +77,7 @@ final class Agenda {
             }
             // Was das Handy verlässt, verrät von einem privaten Termin nur die Zeit.
             if (r.item != null && r.item.secret) {
-                l.add(new Line(DATE, day, day, java.time.Instant.ofEpochMilli(r.at).atZone(z).format(TIME), T.t(Dates.PRIVATE), T.t("Termin"), "", "", r.item));
+                l.add(timed(new Line(DATE, day, day, r.day ? "" : clock(r.at, z), T.t(Dates.PRIVATE), T.t("Termin"), "", "", r.item), r, z));
                 continue;
             }
             int type = r.kind.equals("Schließtage") ? CLOSED : r.kind.isEmpty() ? DATE : SCHOOL;
@@ -79,16 +89,26 @@ final class Agenda {
                 continue;
             }
             String who = r.who.isEmpty() ? T.t("Alle") : String.join(", ", r.who);
-            l.add(new Line(type, day, day, r.day ? "" : java.time.Instant.ofEpochMilli(r.at).atZone(z).format(TIME), r.title + (r.off ? " (" + T.t("Abgesagt") + ")" : ""), T.t(r.kind.isEmpty() ? "Termin" : r.kind), who, notes ? r.below.replace("\n", ", ") : "", r.item));
+            l.add(timed(new Line(type, day, day, r.day ? "" : clock(r.at, z), r.title + (r.off ? " (" + T.t("Abgesagt") + ")" : ""), T.t(r.kind.isEmpty() ? "Termin" : r.kind), who, notes ? r.below.replace("\n", ", ") : "", r.item), r, z));
         }
         l.sort((x, y) -> x.from != y.from ? Long.compare(x.from, y.from) : x.time.compareTo(y.time));
         return l;
     }
 
+    private static String clock(long t, ZoneId z) {
+        return java.time.Instant.ofEpochMilli(t).atZone(z).format(TIME);
+    }
+
+    private static Line timed(Line x, Dates.Row r, ZoneId z) {
+        x.start = r.start;
+        if (r.date != null && !r.date.whole && r.date.span > 0) x.until = clock(Dates.end(r.date, r.start, z), z);
+        return x;
+    }
+
     static String csv(List<Line> l) {
         StringBuilder b = new StringBuilder("\uFEFF" + T.t("Von;Bis;Uhrzeit;Titel;Art;Für;Notiz") + "\r\n");
         for (Line x : l) {
-            b.append(LocalDate.ofEpochDay(x.from).format(DAY)).append(';').append(LocalDate.ofEpochDay(x.to).format(DAY)).append(';').append(x.time);
+            b.append(LocalDate.ofEpochDay(x.from).format(DAY)).append(';').append(LocalDate.ofEpochDay(x.to).format(DAY)).append(';').append(x.time).append(x.until.isEmpty() ? "" : "–" + x.until);
             for (String s : new String[] {x.title, x.kind, x.who, x.note}) b.append(';').append(Csv.quote(s));
             b.append("\r\n");
         }

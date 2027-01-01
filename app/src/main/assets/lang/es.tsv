@@ -3097,7 +3097,6 @@ Musik, Abendritual, Bildkarten, Sanduhr und Hobbys	Música, ritual de noche, tar
 Pinne eine kurze Nachricht an, getippt, gesprochen oder als Aufnahme. Einkaufslisten, Aufgaben und Abstimmungen findest du im Reiter Orga.	Cuelga un mensaje corto, escrito, dictado o grabado. Las listas de la compra, las tareas y las votaciones están en la pestaña Orga.
 Pinnwand, Aufgabenverteilung, Abstimmungen und Übergabe	Tablón, reparto de tareas, votaciones y relevo
 Schule, Kita, Haushalt oder Pinnwand: Blendet aus, was ihr nicht braucht. Dann bleibt die App übersichtlich.	Escuela, guardería, casa o tablón: ocultad lo que no necesitéis. Así la app queda clara.
-Schulferien, Speiseplan, Elternabende und Fristen	Vacaciones escolares, menú, reuniones y plazos
 Speichere ab und zu eine Sicherung in einem Cloud-Speicher, zum Beispiel Google Drive. Das geht in den Einstellungen unter „Daten und Sicherung“.	Guarda de vez en cuando una copia de seguridad en Google Drive (por ejemplo). Se hace en los ajustes, en «Datos y copia de seguridad».
 Spielen und Rituale	Juegos y rituales
 Sprachnachricht	Mensaje de voz
@@ -3773,10 +3772,8 @@ Archiv	Archivo
 Hier stehen die neuesten {0} erledigten Termine. Ältere findet die Suche unter „Mehr“.	Aquí están las {0} citas hechas más recientes. La búsqueda en «Más» encuentra las anteriores.
 Erledigte Termine, für alle in der Familie.	Citas hechas, para toda la familia.
 Was passiert nach einem Termin?	¿Qué pasa después de una cita?
-Sechs Stunden nach dem Beginn fragt die App in einem Fenster, ob der Termin erledigt ist. „Erledigt“ legt ihn ins Archiv, „Verschieben“ gibt ihm einen neuen Tag, und bei „Später“ fragt sie am nächsten Tag noch einmal. Das Archiv steht unten bei den Terminen. Gefragt wird nur, wer den Termin ändern darf, und nur bei einmaligen Terminen der letzten zwei Wochen.\n\nMit „Gelesen“ verschwindet ein Termin von „Heute“, aber nur auf diesem Handy. Die Erinnerung kommt trotzdem.	Seis horas después del inicio, una ventana pregunta si la cita está hecha. «Hecho» la guarda en el archivo, «Aplazar» le da un nuevo día y con «Más tarde» la app vuelve a preguntar al día siguiente. El archivo está al final de las citas. Solo se pregunta a quien puede cambiar la cita, y solo por citas únicas de las últimas dos semanas.\n\nCon «Leído» una cita desaparece de «Hoy», pero solo en este móvil. El recordatorio llega igualmente.
 Nach dem Termin	Después de la cita
 Sechs Stunden danach fragt die App, ob er erledigt ist oder verschoben werden soll. Erledigtes liegt im Archiv, und „Gelesen“ räumt Termine von „Heute“ weg.	Seis horas después, la app pregunta si está hecha o hay que aplazarla. Lo hecho está en el archivo, y «Leído» quita citas de «Hoy».
-Im Archiv liegen erledigte Termine. Die App fragt sechs Stunden nach einem Termin, ob er erledigt ist.	En el archivo están las citas hechas. La app pregunta seis horas después de una cita si está hecha.
 Ab wann gilt die Änderung?	¿Desde cuándo vale el cambio?
 Ab {0} beenden	Terminar desde {0}
 Alle 3 Monate	Cada 3 meses
@@ -3958,7 +3955,6 @@ Kita oder Schule wartet auf eine Antwort.	La guardería o escuela espera una res
 Kita oder Schule wartet auf {0} Antworten.	La guardería o escuela espera {0} respuestas.
 Kita und Schule per QR-Code (Beta)	Guardería y escuela por código QR (beta)
 Kita, Schule oder Verein bekommt nur, was du auswählst, und gibt dir Elternbriefe und Termine zurück. Alles wandert als verschlüsselter QR-Code von Bildschirm zu Kamera. Das ist noch eine Beta, und die Einrichtung braucht Zwergentakt auch.	La guardería, escuela o club solo recibe lo que eliges y te da cartas y citas. Todo pasa como código QR cifrado de pantalla a cámara. Todavía es una beta, y la organización también necesita Zwergentakt.
-Kita, Übergabe per QR-Code, Babysitter und Tagesmutter	Guardería, entrega por código QR, canguro y cuidadora
 Kontakte und weitere Angaben trägst du auf der Notfallkarte ein, Abholberechtigte unter „Kita“.	Los contactos y otros datos se anotan en la ficha de emergencia, y quién puede recoger, en «Guardería».
 Langsamer	Más lento
 Lesen kann sie nur, wer die Datei und einen gültigen Code hat. Jede Person hat einen eigenen. Der Einladungscode gilt einmal, danach bekommt das Handy einen neuen. Google Drive oder ein anderer Speicherort sieht nur eine verschlüsselte Datei (AES-256) mit Name, Größe und Zeit.	Solo puede leerlo quien tenga el archivo y un código válido. Cada persona tiene el suyo. El código de invitación vale una vez, después el móvil recibe uno nuevo. Google Drive u otro lugar solo ve un archivo cifrado (AES-256) con nombre, tamaño y hora.
@@ -4584,7 +4580,6 @@ Abgeholt: {0}	Recogido: {0}
 Bei Übergaben zeigt die App nur noch einen Code. Ist es viel, verbindet er die beiden Android-Handys direkt, ohne Internet und verschlüsselt.	En las entregas la app solo muestra un código. Si hay mucho, conecta directamente los dos móviles Android, cifrado y sin internet.
 Beide Geräte müssen im selben WLAN sein. Das andere verbindet sich nach dem Scannen von selbst.	Los dos dispositivos deben estar en la misma Wi-Fi. El otro se conecta solo después de escanear.
 Der Code verbindet die beiden Handys, die Angaben gehen dann direkt hinüber. Dafür öffnet dieses Handy kurz ein eigenes WLAN, das nicht ins Internet führt. Android fragt deshalb nach „Geräte in der Nähe“. Deinen Standort nutzt die App nicht.	El código conecta los dos móviles y los datos pasan directamente. Para ello este móvil abre un momento su propia Wi-Fi, que no lleva a internet. Por eso Android pregunta por los «Dispositivos cercanos». La app no usa tu ubicación.
-Der Termin wiederholt sich. Gelöscht werden alle Tage.	La cita se repite. Se borrarán todos los días.
 Die Geräte haben sich nicht gefunden. Lass den Code auf dem anderen Gerät offen, schalte hier WLAN ein, scanne noch einmal und tippe bei der Frage von Android auf „Verbinden“. Klappt es nicht, tippe dort auf „Klappt nicht?“.	Los dispositivos no se han encontrado. Deja el código abierto en el otro dispositivo, activa aquí la Wi-Fi, escanea otra vez y toca «Conectar» cuando Android pregunte. Si no funciona, toca allí «¿No funciona?».
 Dieses Handy ist in keinem WLAN und kann gerade keines öffnen. Schalte WLAN ein und den Flugmodus oder einen eigenen Hotspot aus. Oder lass viele kleine Codes nacheinander durchlaufen.	Este móvil no está en ninguna Wi-Fi y ahora no puede abrir una. Activa la Wi-Fi y desactiva el modo avión o tu propio punto de acceso. O deja pasar muchos códigos pequeños uno tras otro.
 Direkt abgeglichen: {0}	Sincronizado directamente: {0}
@@ -4763,3 +4758,62 @@ Das entscheidest du für jede Person einzeln, auch bei Großeltern. Beides zusam
 Wie soll die Person dabei sein?	¿Cómo debe participar la persona?
 In welche Familie?	¿En qué familia?
 Eine Rolle wirkt erst, wenn die Person mit einer Einladung auf dem eigenen Handy zur Familie gehört. Wer nur über „Betreuung“ verbunden ist, sieht außerhalb einer Übergabe nichts.	Un rol solo tiene efecto cuando la persona se ha unido a la familia en su propio móvil con una invitación. Quien solo está conectado mediante «Cuidado» no ve nada fuera de una entrega.
+2 Std vorher	2 h antes
+Alle Termine aus dieser Datei sind schon eingetragen.	Todas las citas de este archivo ya están anotadas.
+Alle abwählen	Deseleccionar todo
+Alle auswählen	Seleccionar todo
+Alle löschen	Borrar todas
+Alle zwei Wochen	Cada dos semanas
+Als Bild versenden	Enviar como imagen
+Angaben für Kita oder Schule, Babysitter und Tagesmutter	Información para la guardería o la escuela, canguro y cuidadora
+Das Bild konnte nicht erstellt werden.	No se pudo crear la imagen.
+Das Einlesen ist einmalig und kein Abgleich. Höchstens 500 Termine gehen auf einmal. Wiederholungen, die Zwergentakt nicht kennt, werden für ein Jahr einzeln eingetragen.	La importación se hace una sola vez y no sincroniza. Como máximo 500 citas a la vez. Las repeticiones que Zwergentakt no conoce se anotan una a una durante un año.
+Das ist keine Kalenderdatei. Sie endet meist auf .ics.	Este no es un archivo de calendario. Suele terminar en .ics.
+Der Kalender beginnt immer beim aktuellen Monat, und „Was möchtet ihr festhalten?“ fragt jetzt auch nach der Kita. Im Browser und unter Windows stimmt jetzt die Sommerzeit. Prüft dort eingetragene Termine für den Sommer, sie können um eine Stunde verschoben sein.	El calendario empieza siempre en el mes actual, y «¿Qué queréis registrar?» pregunta ahora también por la guardería. En el navegador y en Windows el horario de verano ya es correcto. Revisad las citas de verano anotadas allí, pueden estar desplazadas una hora.
+Der Termin dauert länger als der Abstand bis zum nächsten Mal.	La cita dura más que el intervalo hasta la próxima vez.
+Der Termin wiederholt sich. Soll er nur einmal ausfallen oder ganz weg?	La cita se repite. ¿Debe saltarse solo una vez o borrarse del todo?
+Diese Woche	Esta semana
+Dieser Monat	Este mes
+Einmal ausfallen lassen	Saltar una vez
+Eltern übernehmen Termine aus Dateien mit der Endung .ics, zum Beispiel vom Verein oder vom Abfallkalender. Vorher siehst du alles und wählst aus.	Los padres importan citas de archivos que terminan en .ics, por ejemplo del club o de la recogida de basuras. Antes lo ves todo y eliges.
+Ende hinzufügen	Añadir fin
+Ende ändern	Cambiar fin
+Fällt am {0} aus. Zurück geht es im Termin unter „Mehr“.	Se salta el {0}. Puedes deshacerlo en la cita, en «Más».
+Fällt aus am {0}	Se salta el {0}
+Gelesen wird nur auf diesem Gerät. Vergangenes fehlt hier. Tippe an, was nicht übernommen werden soll.	El archivo solo se lee en este dispositivo. Lo pasado no aparece. Toca lo que no se deba importar.
+Im Archiv liegen erledigte Termine. Hier verschickst du den Kalender auch als Bild und liest Kalenderdateien ein.	En el archivo están las citas hechas. Aquí también envías el calendario como imagen e importas archivos de calendario.
+In dieser Datei stehen keine kommenden Termine.	En este archivo no hay citas próximas.
+Ja, aus einer Kalenderdatei mit der Endung .ics. Viele Kalender, Schulen, Vereine und Abfallbetriebe bieten sie an. Eltern lesen sie unter „Alle Termine“, „Archiv, Export und mehr“ ein und wählen vorher aus, was übernommen wird. Gelesen wird nur auf diesem Gerät. Ändert sich der andere Kalender, liest du die Datei neu ein. Was schon eingetragen ist, kommt nicht doppelt.	Sí, desde un archivo de calendario que termina en .ics. Muchos calendarios, escuelas, clubes y servicios de basuras los ofrecen. Los padres los importan en «Todas las citas», «Archivo, exportación y más» y eligen antes qué se importa. El archivo solo se lee en este dispositivo. Si el otro calendario cambia, vuelve a importar el archivo. Lo que ya está anotado no se duplica.
+Jährlich	Cada año
+Kalender als Bild versenden	Enviar calendario como imagen
+Kalender versenden	Enviar calendario
+Kalenderdatei einlesen (.ics)	Importar archivo de calendario (.ics)
+Kalenderdateien (.ics)	Archivos de calendario (.ics)
+Kalenderdateien einlesen	Importar archivos de calendario
+Kann ich Termine aus einem anderen Kalender übernehmen?	¿Puedo importar citas de otro calendario?
+Kleine Korrekturen	Pequeñas correcciones
+Länger als ein Jahr geht nicht.	No puede durar más de un año.
+Mehr: Wiederholen, Erinnern, Notiz	Más: repetir, recordar, nota
+Mit Terminliste	Con lista de citas
+Mitbringliste, Schließtage, Speiseplan und wer abholen darf	Cosas para traer, días de cierre, menú y quién puede recoger
+Neue Wiederholungen	Nuevas repeticiones
+Nur Kalenderansicht	Solo la vista de calendario
+Nur am {0}	Solo el {0}
+Ohne Ende	Sin fin
+Ohne Liste, Orte und Notizen. Private Termine stehen nur als „Privater Termin“ darin. Wer die Datei bekommt, kann sie lesen.	Sin lista, lugares ni notas. Las citas privadas solo aparecen como «Cita privada». Quien reciba el archivo puede leerlo.
+Schulferien, Elternabende und Fristen	Vacaciones escolares, reuniones y plazos
+Sechs Stunden nach dem Beginn, bei Terminen mit Ende nach dem Ende, fragt die App in einem Fenster, ob der Termin erledigt ist. „Erledigt“ legt ihn ins Archiv, „Verschieben“ gibt ihm einen neuen Tag, und bei „Später“ fragt sie am nächsten Tag noch einmal. Das Archiv steht unten bei den Terminen. Gefragt wird nur, wer den Termin ändern darf, und nur bei einmaligen Terminen der letzten zwei Wochen.\n\nMit „Gelesen“ verschwindet ein Termin von „Heute“, aber nur auf diesem Handy. Die Erinnerung kommt trotzdem.	Seis horas después del inicio, o del final si lo hay, una ventana pregunta si la cita está hecha. «Hecho» la guarda en el archivo, «Aplazar» le da un nuevo día y con «Más tarde» la app vuelve a preguntar al día siguiente. El archivo está al final de las citas. Solo se pregunta a quien puede cambiar la cita, y solo por citas únicas de las últimas dos semanas.\n\nCon «Leído» una cita desaparece de «Hoy», pero solo en este móvil. El recordatorio llega igualmente.
+Termine aus der Datei	Citas del archivo
+Termine mit Ende und über mehrere Tage	Citas con fin y de varios días
+Termine wiederholen sich auch alle zwei Wochen oder jährlich. Fällt einer einmal aus, bleibt der Rest der Reihe stehen.	Las citas también se repiten cada dos semanas o cada año. Si una se salta, el resto de la serie se mantiene.
+Tippe am Termin auf den Papierkorb und dann auf „Nur am“ mit dem Tag. Oder öffne den Termin und tippe unter „Mehr“ auf „Einmal ausfallen lassen“. Dort holst du den Tag auch wieder zurück.	Toca la papelera de la cita y luego «Solo el» con el día. O abre la cita y toca «Saltar una vez» en «Más». Allí también recuperas el día.
+Vom Elternabend bis zur Klassenfahrt: Beim Eintragen wählst du jetzt auch ein Ende oder ganze Tage. Das Formular ist kürzer, Seltenes steht hinter „Mehr“.	Desde la reunión de padres hasta la excursión de clase: al anotar eliges ahora también un fin o días enteros. El formulario es más corto, lo que se usa poco está en «Más».
+Was soll darauf sein?	¿Qué debe incluir?
+Welches Mal fällt aus?	¿Qué fecha se salta?
+Wie lasse ich einen Termin einmal ausfallen?	¿Cómo salto una cita una sola vez?
+Woche, Monat oder Jahr ohne Terminliste, als PDF oder als Bild zum direkten Verschicken.	Semana, mes o año sin la lista de citas, en PDF o como imagen para enviar directamente.
+Wähle mindestens einen Termin aus.	Elige al menos una cita.
+weitere bitte später neu einlesen	importa el resto más adelante
+{0} Termine	{0} fechas
+Übernommen: {0}	Importadas: {0}
+{0} bis {1} Uhr	{0} a {1}

@@ -3098,7 +3098,6 @@ Musik, Abendritual, Bildkarten, Sanduhr und Hobbys	Музыка, вечерни�
 Pinne eine kurze Nachricht an, getippt, gesprochen oder als Aufnahme. Einkaufslisten, Aufgaben und Abstimmungen findest du im Reiter Orga.	Прикрепи короткое сообщение, набранное, надиктованное или записанное. Списки покупок, дела и голосования есть на вкладке Orga.
 Pinnwand, Aufgabenverteilung, Abstimmungen und Übergabe	Доска, распределение дел, голосования и передача смены
 Schule, Kita, Haushalt oder Pinnwand: Blendet aus, was ihr nicht braucht. Dann bleibt die App übersichtlich.	Школа, детский сад, дом или доска: скройте то, что вам не нужно. Так приложение остаётся понятным.
-Schulferien, Speiseplan, Elternabende und Fristen	Школьные каникулы, меню, собрания и сроки
 Speichere ab und zu eine Sicherung in einem Cloud-Speicher, zum Beispiel Google Drive. Das geht in den Einstellungen unter „Daten und Sicherung“.	Время от времени сохраняй резервную копию на Google Drive (например). Это в настройках в «Данные и резервная копия».
 Spielen und Rituale	Игры и ритуалы
 Sprachnachricht	Голосовое сообщение
@@ -3773,10 +3772,8 @@ Archiv	Архив
 Hier stehen die neuesten {0} erledigten Termine. Ältere findet die Suche unter „Mehr“.	Здесь самые новые завершённые события, не больше {0}. Более старые найдёт поиск в «Ещё».
 Erledigte Termine, für alle in der Familie.	Завершённые события, для всей семьи.
 Was passiert nach einem Termin?	Что происходит после события?
-Sechs Stunden nach dem Beginn fragt die App in einem Fenster, ob der Termin erledigt ist. „Erledigt“ legt ihn ins Archiv, „Verschieben“ gibt ihm einen neuen Tag, und bei „Später“ fragt sie am nächsten Tag noch einmal. Das Archiv steht unten bei den Terminen. Gefragt wird nur, wer den Termin ändern darf, und nur bei einmaligen Terminen der letzten zwei Wochen.\n\nMit „Gelesen“ verschwindet ein Termin von „Heute“, aber nur auf diesem Handy. Die Erinnerung kommt trotzdem.	Через шесть часов после начала окно спрашивает, завершено ли событие. «Сделано» кладёт его в архив, «Перенести» даёт новый день, а после «Позже» приложение спросит снова на следующий день. Архив находится внизу под событиями. Спрашивают только тех, кто может менять событие, и только о разовых событиях за последние две недели.\n\nПосле «Прочитано» событие исчезает из «Сегодня», но только на этом телефоне. Напоминание всё равно придёт.
 Nach dem Termin	После события
 Sechs Stunden danach fragt die App, ob er erledigt ist oder verschoben werden soll. Erledigtes liegt im Archiv, und „Gelesen“ räumt Termine von „Heute“ weg.	Через шесть часов приложение спрашивает, завершено ли событие или его перенести. Завершённые лежат в архиве, а «Прочитано» убирает события из «Сегодня».
-Im Archiv liegen erledigte Termine. Die App fragt sechs Stunden nach einem Termin, ob er erledigt ist.	В архиве лежат завершённые события. Через шесть часов после события приложение спрашивает, завершено ли оно.
 Ab wann gilt die Änderung?	С какого времени действует изменение?
 Ab {0} beenden	Завершить с: {0}
 Alle 3 Monate	Каждые 3 месяца
@@ -3958,7 +3955,6 @@ Kita oder Schule wartet auf eine Antwort.	Сад или школа ждёт от
 Kita oder Schule wartet auf {0} Antworten.	Сад или школа ждёт ответов: {0}.
 Kita und Schule per QR-Code (Beta)	Детский сад и школа через QR-код (бета)
 Kita, Schule oder Verein bekommt nur, was du auswählst, und gibt dir Elternbriefe und Termine zurück. Alles wandert als verschlüsselter QR-Code von Bildschirm zu Kamera. Das ist noch eine Beta, und die Einrichtung braucht Zwergentakt auch.	Детский сад, школа или кружок получает только то, что ты выберешь, и даёт тебе письма и события. Всё передаётся как зашифрованный QR-код с экрана на камеру. Это ещё бета, и организации тоже нужен Zwergentakt.
-Kita, Übergabe per QR-Code, Babysitter und Tagesmutter	Детский сад, передача QR-кодом, няня и дневной уход
 Kontakte und weitere Angaben trägst du auf der Notfallkarte ein, Abholberechtigte unter „Kita“.	Контакты и другие сведения запиши в карточку экстренной помощи, а кто может забирать, в «Детский сад».
 Langsamer	Медленнее
 Lesen kann sie nur, wer die Datei und einen gültigen Code hat. Jede Person hat einen eigenen. Der Einladungscode gilt einmal, danach bekommt das Handy einen neuen. Google Drive oder ein anderer Speicherort sieht nur eine verschlüsselte Datei (AES-256) mit Name, Größe und Zeit.	Прочитать его может только тот, у кого есть файл и действующий код. У каждого свой. Код приглашения действует один раз, потом телефон получает новый. Google Диск или другое хранилище видит только зашифрованный файл (AES-256) с именем, размером и временем.
@@ -4584,7 +4580,6 @@ Abgeholt: {0}	Получено: {0}
 Bei Übergaben zeigt die App nur noch einen Code. Ist es viel, verbindet er die beiden Android-Handys direkt, ohne Internet und verschlüsselt.	При передаче приложение теперь показывает только один код. Если данных много, он соединяет два телефона Android напрямую, с шифрованием и без интернета.
 Beide Geräte müssen im selben WLAN sein. Das andere verbindet sich nach dem Scannen von selbst.	Оба устройства должны быть в одной сети Wi-Fi. Второе подключится само после сканирования.
 Der Code verbindet die beiden Handys, die Angaben gehen dann direkt hinüber. Dafür öffnet dieses Handy kurz ein eigenes WLAN, das nicht ins Internet führt. Android fragt deshalb nach „Geräte in der Nähe“. Deinen Standort nutzt die App nicht.	Код соединяет два телефона, затем сведения переходят напрямую. Для этого телефон ненадолго открывает собственную сеть Wi-Fi, которая не ведёт в интернет. Поэтому Android спрашивает про «Устройства поблизости». Твоё местоположение приложение не использует.
-Der Termin wiederholt sich. Gelöscht werden alle Tage.	Событие повторяется. Будут удалены все дни.
 Die Geräte haben sich nicht gefunden. Lass den Code auf dem anderen Gerät offen, schalte hier WLAN ein, scanne noch einmal und tippe bei der Frage von Android auf „Verbinden“. Klappt es nicht, tippe dort auf „Klappt nicht?“.	Устройства не нашли друг друга. Оставь код открытым на другом устройстве, включи здесь Wi-Fi, отсканируй ещё раз и нажми «Подключить», когда спросит Android. Если не получится, нажми там «Не получается?».
 Dieses Handy ist in keinem WLAN und kann gerade keines öffnen. Schalte WLAN ein und den Flugmodus oder einen eigenen Hotspot aus. Oder lass viele kleine Codes nacheinander durchlaufen.	Этот телефон не подключён к Wi-Fi и сейчас не может открыть свою сеть. Включи Wi-Fi и выключи режим полёта или свою точку доступа. Или покажи много маленьких кодов подряд.
 Direkt abgeglichen: {0}	Синхронизировано напрямую: {0}
@@ -4763,3 +4758,62 @@ Das entscheidest du für jede Person einzeln, auch bei Großeltern. Beides zusam
 Wie soll die Person dabei sein?	Как этот человек будет участвовать?
 In welche Familie?	В какую семью?
 Eine Rolle wirkt erst, wenn die Person mit einer Einladung auf dem eigenen Handy zur Familie gehört. Wer nur über „Betreuung“ verbunden ist, sieht außerhalb einer Übergabe nichts.	Роль начинает действовать, только когда человек по приглашению вошёл в семью на своём телефоне. Кто связан только через «Присмотр», вне передачи ничего не видит.
+2 Std vorher	За 2 ч
+Alle Termine aus dieser Datei sind schon eingetragen.	Все события из этого файла уже записаны.
+Alle abwählen	Снять выбор
+Alle auswählen	Выбрать все
+Alle löschen	Удалить все
+Alle zwei Wochen	Каждые две недели
+Als Bild versenden	Отправить как изображение
+Angaben für Kita oder Schule, Babysitter und Tagesmutter	Данные для детского сада или школы, няни и дневного ухода
+Das Bild konnte nicht erstellt werden.	Не удалось создать изображение.
+Das Einlesen ist einmalig und kein Abgleich. Höchstens 500 Termine gehen auf einmal. Wiederholungen, die Zwergentakt nicht kennt, werden für ein Jahr einzeln eingetragen.	Импорт выполняется один раз и не синхронизируется. За один раз не больше 500 событий. Повторы, которых Zwergentakt не знает, записываются по отдельности на год.
+Das ist keine Kalenderdatei. Sie endet meist auf .ics.	Это не файл календаря. Обычно он заканчивается на .ics.
+Der Kalender beginnt immer beim aktuellen Monat, und „Was möchtet ihr festhalten?“ fragt jetzt auch nach der Kita. Im Browser und unter Windows stimmt jetzt die Sommerzeit. Prüft dort eingetragene Termine für den Sommer, sie können um eine Stunde verschoben sein.	Календарь всегда начинается с текущего месяца, а «Что вы хотите записывать?» теперь спрашивает и о детском саде. В браузере и в Windows теперь правильное летнее время. Проверьте записанные там летние события, они могут быть сдвинуты на час.
+Der Termin dauert länger als der Abstand bis zum nächsten Mal.	Событие длится дольше, чем промежуток до следующего раза.
+Der Termin wiederholt sich. Soll er nur einmal ausfallen oder ganz weg?	Событие повторяется. Пропустить его один раз или удалить совсем?
+Diese Woche	Эта неделя
+Dieser Monat	Этот месяц
+Einmal ausfallen lassen	Пропустить один раз
+Eltern übernehmen Termine aus Dateien mit der Endung .ics, zum Beispiel vom Verein oder vom Abfallkalender. Vorher siehst du alles und wählst aus.	Родители импортируют события из файлов с окончанием .ics, например из кружка или графика вывоза мусора. Сначала ты видишь всё и выбираешь.
+Ende hinzufügen	Добавить конец
+Ende ändern	Изменить конец
+Fällt am {0} aus. Zurück geht es im Termin unter „Mehr“.	Не состоится {0}. Вернуть можно в событии в разделе «Ещё».
+Fällt aus am {0}	Не состоится {0}
+Gelesen wird nur auf diesem Gerät. Vergangenes fehlt hier. Tippe an, was nicht übernommen werden soll.	Файл читается только на этом устройстве. Прошедшего здесь нет. Нажми на то, что не нужно импортировать.
+Im Archiv liegen erledigte Termine. Hier verschickst du den Kalender auch als Bild und liest Kalenderdateien ein.	В архиве лежат завершённые события. Здесь ты также отправляешь календарь как изображение и импортируешь файлы календаря.
+In dieser Datei stehen keine kommenden Termine.	В этом файле нет предстоящих событий.
+Ja, aus einer Kalenderdatei mit der Endung .ics. Viele Kalender, Schulen, Vereine und Abfallbetriebe bieten sie an. Eltern lesen sie unter „Alle Termine“, „Archiv, Export und mehr“ ein und wählen vorher aus, was übernommen wird. Gelesen wird nur auf diesem Gerät. Ändert sich der andere Kalender, liest du die Datei neu ein. Was schon eingetragen ist, kommt nicht doppelt.	Да, из файла календаря с окончанием .ics. Их предлагают многие календари, школы, кружки и службы вывоза мусора. Родители импортируют их в «Все встречи и сроки», «Архив, экспорт и другое» и сначала выбирают, что добавить. Файл читается только на этом устройстве. Если другой календарь изменится, импортируй файл снова. Уже записанное не удвоится.
+Jährlich	Ежегодно
+Kalender als Bild versenden	Отправить календарь как изображение
+Kalender versenden	Отправить календарь
+Kalenderdatei einlesen (.ics)	Импортировать файл календаря (.ics)
+Kalenderdateien (.ics)	Файлы календаря (.ics)
+Kalenderdateien einlesen	Импорт файлов календаря
+Kann ich Termine aus einem anderen Kalender übernehmen?	Можно ли перенести события из другого календаря?
+Kleine Korrekturen	Небольшие исправления
+Länger als ein Jahr geht nicht.	Дольше года нельзя.
+Mehr: Wiederholen, Erinnern, Notiz	Ещё: повтор, напоминание, заметка
+Mit Terminliste	Со списком событий
+Mitbringliste, Schließtage, Speiseplan und wer abholen darf	Что принести, нерабочие дни, меню и кто может забирать
+Neue Wiederholungen	Новые повторы
+Nur Kalenderansicht	Только вид календаря
+Nur am {0}	Только {0}
+Ohne Ende	Без конца
+Ohne Liste, Orte und Notizen. Private Termine stehen nur als „Privater Termin“ darin. Wer die Datei bekommt, kann sie lesen.	Без списка, мест и заметок. Личные события показаны только как «Личное событие». Кто получит файл, сможет его прочитать.
+Schulferien, Elternabende und Fristen	Школьные каникулы, собрания и сроки
+Sechs Stunden nach dem Beginn, bei Terminen mit Ende nach dem Ende, fragt die App in einem Fenster, ob der Termin erledigt ist. „Erledigt“ legt ihn ins Archiv, „Verschieben“ gibt ihm einen neuen Tag, und bei „Später“ fragt sie am nächsten Tag noch einmal. Das Archiv steht unten bei den Terminen. Gefragt wird nur, wer den Termin ändern darf, und nur bei einmaligen Terminen der letzten zwei Wochen.\n\nMit „Gelesen“ verschwindet ein Termin von „Heute“, aber nur auf diesem Handy. Die Erinnerung kommt trotzdem.	Через шесть часов после начала, а для событий с концом после конца, окно спрашивает, завершено ли событие. «Сделано» кладёт его в архив, «Перенести» даёт новый день, а после «Позже» приложение спросит снова на следующий день. Архив находится внизу под событиями. Спрашивают только тех, кто может менять событие, и только о разовых событиях за последние две недели.\n\nПосле «Прочитано» событие исчезает из «Сегодня», но только на этом телефоне. Напоминание всё равно придёт.
+Termine aus der Datei	События из файла
+Termine mit Ende und über mehrere Tage	События с концом и на несколько дней
+Termine wiederholen sich auch alle zwei Wochen oder jährlich. Fällt einer einmal aus, bleibt der Rest der Reihe stehen.	События повторяются также каждые две недели или ежегодно. Если одно не состоится, остальные в серии остаются.
+Tippe am Termin auf den Papierkorb und dann auf „Nur am“ mit dem Tag. Oder öffne den Termin und tippe unter „Mehr“ auf „Einmal ausfallen lassen“. Dort holst du den Tag auch wieder zurück.	Нажми на корзину у события, а затем на «Только» с днём. Или открой событие и в разделе «Ещё» нажми «Пропустить один раз». Там можно и вернуть день.
+Vom Elternabend bis zur Klassenfahrt: Beim Eintragen wählst du jetzt auch ein Ende oder ganze Tage. Das Formular ist kürzer, Seltenes steht hinter „Mehr“.	От родительского собрания до поездки класса: теперь можно выбрать и конец или целые дни. Форма короче, редкое спрятано в «Ещё».
+Was soll darauf sein?	Что должно быть в файле?
+Welches Mal fällt aus?	Какой раз пропустить?
+Wie lasse ich einen Termin einmal ausfallen?	Как пропустить событие один раз?
+Woche, Monat oder Jahr ohne Terminliste, als PDF oder als Bild zum direkten Verschicken.	Неделя, месяц или год без списка событий, как PDF или изображение, которое можно сразу отправить.
+Wähle mindestens einen Termin aus.	Выбери хотя бы одно событие.
+weitere bitte später neu einlesen	остальные импортируй позже
+{0} Termine	Дат: {0}
+Übernommen: {0}	Импортировано: {0}
+{0} bis {1} Uhr	{0} – {1}

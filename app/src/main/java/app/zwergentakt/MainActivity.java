@@ -69,6 +69,7 @@ public class MainActivity extends Activity {
     private static final int REPORT = 17, CAMERA = 18, GALLERY = 19, SCAN = 20, SAVE_MEDIA = 21, PDF = 91, OPEN_MEDIA = 22;
     static final int FORGOT = 23, SPEECH = 24;
     private static final int SAVE_RECOVERY = 27, PHOTOS = 25, SAVE_BOOK = 26, SAVE_JSON = 28, PARTS = 29, SAVE_DATES = 30, SAVE_PLAN = 31;
+    static final int OPEN_DATES = 32;
 
     interface TimeCallback {
         void set(long millis);
@@ -405,6 +406,7 @@ public class MainActivity extends Activity {
         tab = t;
         today.reset();
         if (stop == null) diary.fresh();
+        if (stop == null && t == DATES) dates.fresh();
         render();
         scroll.scrollTo(0, 0);
         if (stop != null) settle(stop[1]);
@@ -2047,6 +2049,8 @@ public class MainActivity extends Activity {
                     dates.write(out, request == SAVE_PLAN);
                 }
                 toast(T.t("Kalender gespeichert"));
+            } else if (request == OPEN_DATES) {
+                dates.ics.open(uri);
             } else if (request == REPORT) {
                 try (java.io.OutputStream out = getContentResolver().openOutputStream(uri, "wt")) {
                     Report.write(out, store, reportDays == 0 ? 14 : reportDays, System.currentTimeMillis(), zone);

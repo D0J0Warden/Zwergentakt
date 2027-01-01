@@ -3098,7 +3098,6 @@ Musik, Abendritual, Bildkarten, Sanduhr und Hobbys	Müzik, akşam rutini, resiml
 Pinne eine kurze Nachricht an, getippt, gesprochen oder als Aufnahme. Einkaufslisten, Aufgaben und Abstimmungen findest du im Reiter Orga.	Yazarak, konuşarak veya kaydederek kısa bir mesaj iliştir. Alışveriş listeleri, görevler ve oylamalar Orga sekmesinde.
 Pinnwand, Aufgabenverteilung, Abstimmungen und Übergabe	Pano, görev dağılımı, oylamalar ve devir teslim
 Schule, Kita, Haushalt oder Pinnwand: Blendet aus, was ihr nicht braucht. Dann bleibt die App übersichtlich.	Okul, kreş, ev veya pano: İhtiyacınız olmayanı gizleyin. Böylece uygulama sade kalır.
-Schulferien, Speiseplan, Elternabende und Fristen	Okul tatilleri, yemek listesi, veli toplantıları ve son tarihler
 Speichere ab und zu eine Sicherung in einem Cloud-Speicher, zum Beispiel Google Drive. Das geht in den Einstellungen unter „Daten und Sicherung“.	Ara sıra Google Drive’a (örneğin) bir yedek kaydet. Bunu ayarlarda “Veriler ve yedekleme” altında yapabilirsin.
 Spielen und Rituale	Oyun ve rutinler
 Sprachnachricht	Sesli mesaj
@@ -3773,10 +3772,8 @@ Archiv	Arşiv
 Hier stehen die neuesten {0} erledigten Termine. Ältere findet die Suche unter „Mehr“.	Burada en yeni {0} tamamlanmış randevu var. Daha eskileri “Daha fazla” altındaki arama bulur.
 Erledigte Termine, für alle in der Familie.	Tamamlanan randevular, ailedeki herkes için.
 Was passiert nach einem Termin?	Bir randevudan sonra ne olur?
-Sechs Stunden nach dem Beginn fragt die App in einem Fenster, ob der Termin erledigt ist. „Erledigt“ legt ihn ins Archiv, „Verschieben“ gibt ihm einen neuen Tag, und bei „Später“ fragt sie am nächsten Tag noch einmal. Das Archiv steht unten bei den Terminen. Gefragt wird nur, wer den Termin ändern darf, und nur bei einmaligen Terminen der letzten zwei Wochen.\n\nMit „Gelesen“ verschwindet ein Termin von „Heute“, aber nur auf diesem Handy. Die Erinnerung kommt trotzdem.	Başlangıçtan altı saat sonra bir pencere randevunun tamamlanıp tamamlanmadığını sorar. “Tamamlandı” onu arşive koyar, “Ertele” yeni bir gün verir, “Daha sonra” seçilirse uygulama ertesi gün yeniden sorar. Arşiv, randevuların altındadır. Yalnızca randevuyu değiştirebilen kişilere ve yalnızca son iki haftanın tek seferlik randevuları sorulur.\n\n“Okundu” ile bir randevu “Bugün” sayfasından kalkar, ama yalnızca bu telefonda. Hatırlatma yine de gelir.
 Nach dem Termin	Randevudan sonra
 Sechs Stunden danach fragt die App, ob er erledigt ist oder verschoben werden soll. Erledigtes liegt im Archiv, und „Gelesen“ räumt Termine von „Heute“ weg.	Altı saat sonra uygulama tamamlanıp tamamlanmadığını veya ertelenip ertelenmeyeceğini sorar. Tamamlananlar arşivdedir, “Okundu” ise randevuları “Bugün” sayfasından kaldırır.
-Im Archiv liegen erledigte Termine. Die App fragt sechs Stunden nach einem Termin, ob er erledigt ist.	Arşivde tamamlanan randevular durur. Uygulama, randevudan altı saat sonra tamamlanıp tamamlanmadığını sorar.
 Ab wann gilt die Änderung?	Değişiklik ne zamandan itibaren geçerli?
 Ab {0} beenden	Bitir, başlangıç: {0}
 Alle 3 Monate	3 ayda bir
@@ -3958,7 +3955,6 @@ Kita oder Schule wartet auf eine Antwort.	Kreş veya okul bir yanıt bekliyor.
 Kita oder Schule wartet auf {0} Antworten.	Kreş veya okul {0} yanıt bekliyor.
 Kita und Schule per QR-Code (Beta)	QR kodla kreş ve okul (Beta)
 Kita, Schule oder Verein bekommt nur, was du auswählst, und gibt dir Elternbriefe und Termine zurück. Alles wandert als verschlüsselter QR-Code von Bildschirm zu Kamera. Das ist noch eine Beta, und die Einrichtung braucht Zwergentakt auch.	Kreş, okul veya dernek yalnızca seçtiklerini alır ve sana veli mektupları ile randevular verir. Her şey şifreli QR kod olarak ekrandan kameraya geçer. Bu hâlâ bir betadır ve kuruluşun da Zwergentakt’a ihtiyacı vardır.
-Kita, Übergabe per QR-Code, Babysitter und Tagesmutter	Kreş, QR kodla teslim, bebek bakıcısı ve gündüz bakıcısı
 Kontakte und weitere Angaben trägst du auf der Notfallkarte ein, Abholberechtigte unter „Kita“.	Kişileri ve diğer bilgileri acil durum kartına, alma izni olanları “Kreş” altına girersin.
 Langsamer	Daha yavaş
 Lesen kann sie nur, wer die Datei und einen gültigen Code hat. Jede Person hat einen eigenen. Der Einladungscode gilt einmal, danach bekommt das Handy einen neuen. Google Drive oder ein anderer Speicherort sieht nur eine verschlüsselte Datei (AES-256) mit Name, Größe und Zeit.	Dosyayı yalnızca dosyaya ve geçerli bir koda sahip olan okuyabilir. Herkesin kendi kodu vardır. Davet kodu bir kez geçerlidir, sonra telefon yenisini alır. Google Drive veya başka bir depolama yeri yalnızca adı, boyutu ve zamanı olan şifreli bir dosya (AES-256) görür.
@@ -4584,7 +4580,6 @@ Abgeholt: {0}	Alındı: {0}
 Bei Übergaben zeigt die App nur noch einen Code. Ist es viel, verbindet er die beiden Android-Handys direkt, ohne Internet und verschlüsselt.	Devirlerde uygulama artık tek kod gösteriyor. Bilgi çoksa kod iki Android telefonu doğrudan bağlar, şifreli ve internetsiz.
 Beide Geräte müssen im selben WLAN sein. Das andere verbindet sich nach dem Scannen von selbst.	İki cihaz da aynı Wi-Fi ağında olmalı. Diğeri taradıktan sonra kendiliğinden bağlanır.
 Der Code verbindet die beiden Handys, die Angaben gehen dann direkt hinüber. Dafür öffnet dieses Handy kurz ein eigenes WLAN, das nicht ins Internet führt. Android fragt deshalb nach „Geräte in der Nähe“. Deinen Standort nutzt die App nicht.	Kod iki telefonu bağlar, bilgiler sonra doğrudan geçer. Bunun için bu telefon kısa süreliğine internete çıkmayan kendi Wi-Fi ağını açar. Android bu yüzden “Yakındaki cihazlar” iznini sorar. Uygulama konumunu kullanmaz.
-Der Termin wiederholt sich. Gelöscht werden alle Tage.	Bu randevu tekrarlanıyor. Tüm günler silinir.
 Die Geräte haben sich nicht gefunden. Lass den Code auf dem anderen Gerät offen, schalte hier WLAN ein, scanne noch einmal und tippe bei der Frage von Android auf „Verbinden“. Klappt es nicht, tippe dort auf „Klappt nicht?“.	Cihazlar birbirini bulamadı. Diğer cihazda kodu açık bırak, burada Wi-Fi’yi aç, yeniden tara ve Android sorunca “Bağlan”a dokun. Olmazsa orada “Olmuyor mu?”e dokun.
 Dieses Handy ist in keinem WLAN und kann gerade keines öffnen. Schalte WLAN ein und den Flugmodus oder einen eigenen Hotspot aus. Oder lass viele kleine Codes nacheinander durchlaufen.	Bu telefon hiçbir Wi-Fi ağında değil ve şu anda ağ açamıyor. Wi-Fi’yi aç, uçak modunu veya kendi erişim noktanı kapat. Ya da çok sayıda küçük kodu art arda göster.
 Direkt abgeglichen: {0}	Doğrudan eşitlendi: {0}
@@ -4763,3 +4758,62 @@ Das entscheidest du für jede Person einzeln, auch bei Großeltern. Beides zusam
 Wie soll die Person dabei sein?	Kişi nasıl katılsın?
 In welche Familie?	Hangi aileye?
 Eine Rolle wirkt erst, wenn die Person mit einer Einladung auf dem eigenen Handy zur Familie gehört. Wer nur über „Betreuung“ verbunden ist, sieht außerhalb einer Übergabe nichts.	Bir rol ancak kişi bir davetle kendi telefonunda aileye katıldığında geçerli olur. Yalnızca “Bakım” üzerinden bağlı olan kişi teslim dışında hiçbir şey görmez.
+2 Std vorher	2 saat önce
+Alle Termine aus dieser Datei sind schon eingetragen.	Bu dosyadaki tüm randevular zaten kayıtlı.
+Alle abwählen	Seçimi kaldır
+Alle auswählen	Tümünü seç
+Alle löschen	Tümünü sil
+Alle zwei Wochen	İki haftada bir
+Als Bild versenden	Resim olarak gönder
+Angaben für Kita oder Schule, Babysitter und Tagesmutter	Kreş veya okul, bebek bakıcısı ve gündüz bakıcısı için bilgiler
+Das Bild konnte nicht erstellt werden.	Resim oluşturulamadı.
+Das Einlesen ist einmalig und kein Abgleich. Höchstens 500 Termine gehen auf einmal. Wiederholungen, die Zwergentakt nicht kennt, werden für ein Jahr einzeln eingetragen.	İçe aktarma bir kez yapılır, eşitleme değildir. Bir seferde en fazla 500 randevu aktarılır. Zwergentakt’ın bilmediği tekrarlar bir yıl için tek tek kaydedilir.
+Das ist keine Kalenderdatei. Sie endet meist auf .ics.	Bu bir takvim dosyası değil. Adı genellikle .ics ile biter.
+Der Kalender beginnt immer beim aktuellen Monat, und „Was möchtet ihr festhalten?“ fragt jetzt auch nach der Kita. Im Browser und unter Windows stimmt jetzt die Sommerzeit. Prüft dort eingetragene Termine für den Sommer, sie können um eine Stunde verschoben sein.	Takvim artık hep içinde bulunulan ayla başlar ve “Neleri takip etmek istiyorsunuz?” artık kreşi de sorar. Tarayıcıda ve Windows’ta yaz saati artık doğru. Orada girilen yaz randevularını kontrol edin, bir saat kaymış olabilirler.
+Der Termin dauert länger als der Abstand bis zum nächsten Mal.	Randevu, bir sonraki tekrara kadar olan süreden uzun.
+Der Termin wiederholt sich. Soll er nur einmal ausfallen oder ganz weg?	Bu randevu tekrarlanıyor. Yalnızca bir kez mi atlansın, yoksa tamamen mi silinsin?
+Diese Woche	Bu hafta
+Dieser Monat	Bu ay
+Einmal ausfallen lassen	Bir kez atla
+Eltern übernehmen Termine aus Dateien mit der Endung .ics, zum Beispiel vom Verein oder vom Abfallkalender. Vorher siehst du alles und wählst aus.	Ebeveynler .ics ile biten dosyalardan randevu alır, örneğin kulüpten veya çöp takviminden. Önce hepsini görür ve seçersin.
+Ende hinzufügen	Bitiş ekle
+Ende ändern	Bitişi değiştir
+Fällt am {0} aus. Zurück geht es im Termin unter „Mehr“.	{0} günü atlanıyor. Randevuda “Daha fazla” altından geri alabilirsin.
+Fällt aus am {0}	{0} günü atlanıyor
+Gelesen wird nur auf diesem Gerät. Vergangenes fehlt hier. Tippe an, was nicht übernommen werden soll.	Dosya yalnızca bu cihazda okunur. Geçmiş randevular burada yok. Alınmayacak olanlara dokun.
+Im Archiv liegen erledigte Termine. Hier verschickst du den Kalender auch als Bild und liest Kalenderdateien ein.	Arşivde tamamlanan randevular durur. Buradan takvimi resim olarak gönderir ve takvim dosyalarını içe aktarırsın.
+In dieser Datei stehen keine kommenden Termine.	Bu dosyada yaklaşan randevu yok.
+Ja, aus einer Kalenderdatei mit der Endung .ics. Viele Kalender, Schulen, Vereine und Abfallbetriebe bieten sie an. Eltern lesen sie unter „Alle Termine“, „Archiv, Export und mehr“ ein und wählen vorher aus, was übernommen wird. Gelesen wird nur auf diesem Gerät. Ändert sich der andere Kalender, liest du die Datei neu ein. Was schon eingetragen ist, kommt nicht doppelt.	Evet, .ics ile biten bir takvim dosyasından. Birçok takvim, okul, kulüp ve çöp toplama kurumu bunu sunar. Ebeveynler dosyayı “Tüm randevular”, “Arşiv, dışa aktarma ve dahası” altından alır ve önce neyin alınacağını seçer. Dosya yalnızca bu cihazda okunur. Diğer takvim değişirse dosyayı yeniden al. Zaten kayıtlı olanlar iki kez eklenmez.
+Jährlich	Her yıl
+Kalender als Bild versenden	Takvimi resim olarak gönder
+Kalender versenden	Takvimi gönder
+Kalenderdatei einlesen (.ics)	Takvim dosyasını içe aktar (.ics)
+Kalenderdateien (.ics)	Takvim dosyaları (.ics)
+Kalenderdateien einlesen	Takvim dosyalarını içe aktarma
+Kann ich Termine aus einem anderen Kalender übernehmen?	Başka bir takvimden randevu alabilir miyim?
+Kleine Korrekturen	Küçük düzeltmeler
+Länger als ein Jahr geht nicht.	Bir yıldan uzun olamaz.
+Mehr: Wiederholen, Erinnern, Notiz	Daha fazla: tekrar, hatırlatma, not
+Mit Terminliste	Randevu listesiyle
+Mitbringliste, Schließtage, Speiseplan und wer abholen darf	Getirilecekler, kapalı günler, yemek listesi ve kimin alabileceği
+Neue Wiederholungen	Yeni tekrarlar
+Nur Kalenderansicht	Yalnızca takvim görünümü
+Nur am {0}	Yalnızca {0}
+Ohne Ende	Bitiş yok
+Ohne Liste, Orte und Notizen. Private Termine stehen nur als „Privater Termin“ darin. Wer die Datei bekommt, kann sie lesen.	Liste, yer ve not olmadan. Özel randevular yalnızca “Özel randevu” olarak görünür. Dosyayı alan kişi onu okuyabilir.
+Schulferien, Elternabende und Fristen	Okul tatilleri, veli toplantıları ve son tarihler
+Sechs Stunden nach dem Beginn, bei Terminen mit Ende nach dem Ende, fragt die App in einem Fenster, ob der Termin erledigt ist. „Erledigt“ legt ihn ins Archiv, „Verschieben“ gibt ihm einen neuen Tag, und bei „Später“ fragt sie am nächsten Tag noch einmal. Das Archiv steht unten bei den Terminen. Gefragt wird nur, wer den Termin ändern darf, und nur bei einmaligen Terminen der letzten zwei Wochen.\n\nMit „Gelesen“ verschwindet ein Termin von „Heute“, aber nur auf diesem Handy. Die Erinnerung kommt trotzdem.	Başlangıçtan, bitişi olan randevularda bitişten altı saat sonra bir pencere randevunun tamamlanıp tamamlanmadığını sorar. “Tamamlandı” onu arşive koyar, “Ertele” yeni bir gün verir, “Daha sonra” seçilirse uygulama ertesi gün yeniden sorar. Arşiv, randevuların altındadır. Yalnızca randevuyu değiştirebilen kişilere ve yalnızca son iki haftanın tek seferlik randevuları sorulur.\n\n“Okundu” ile bir randevu “Bugün” sayfasından kalkar, ama yalnızca bu telefonda. Hatırlatma yine de gelir.
+Termine aus der Datei	Dosyadaki randevular
+Termine mit Ende und über mehrere Tage	Bitişi olan ve birkaç gün süren randevular
+Termine wiederholen sich auch alle zwei Wochen oder jährlich. Fällt einer einmal aus, bleibt der Rest der Reihe stehen.	Randevular iki haftada bir veya her yıl da tekrarlanır. Biri atlanırsa dizinin geri kalanı durur.
+Tippe am Termin auf den Papierkorb und dann auf „Nur am“ mit dem Tag. Oder öffne den Termin und tippe unter „Mehr“ auf „Einmal ausfallen lassen“. Dort holst du den Tag auch wieder zurück.	Randevudaki çöp kutusuna, sonra günle birlikte “Yalnızca” düğmesine dokun. Ya da randevuyu aç ve “Daha fazla” altında “Bir kez atla”ya dokun. Günü oradan geri de getirebilirsin.
+Vom Elternabend bis zur Klassenfahrt: Beim Eintragen wählst du jetzt auch ein Ende oder ganze Tage. Das Formular ist kürzer, Seltenes steht hinter „Mehr“.	Veli toplantısından sınıf gezisine: artık bitiş veya tam günler de seçebilirsin. Form daha kısa, seyrek gerekenler “Daha fazla” altında.
+Was soll darauf sein?	İçinde ne olsun?
+Welches Mal fällt aus?	Hangi tarih atlansın?
+Wie lasse ich einen Termin einmal ausfallen?	Bir randevuyu nasıl bir kez atlarım?
+Woche, Monat oder Jahr ohne Terminliste, als PDF oder als Bild zum direkten Verschicken.	Randevu listesi olmadan hafta, ay veya yıl; PDF ya da hemen gönderilecek resim olarak.
+Wähle mindestens einen Termin aus.	En az bir randevu seç.
+weitere bitte später neu einlesen	kalanları daha sonra yeniden al
+{0} Termine	{0} tarih
+Übernommen: {0}	Alınan: {0}
+{0} bis {1} Uhr	{0} – {1}

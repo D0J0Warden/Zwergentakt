@@ -792,7 +792,7 @@ final class MorePage {
             best = t;
             at = next;
         }
-        return best == null ? null : new String[] {T.t("{0} am {1}{2}", Visit.label(best.title), when(at), best.note.isEmpty() ? "" : "\n" + best.note), After.key(best.id, at)};
+        return best == null ? null : new String[] {T.t("{0} am {1}{2}", Visit.label(best.title), a.dates.when(best, at), best.note.isEmpty() ? "" : "\n" + best.note), After.key(best.id, at)};
     }
 
     String when(long t) {
@@ -825,10 +825,10 @@ final class MorePage {
         List<Appointment> coming = new ArrayList<>(), past = new ArrayList<>();
         for (Appointment t : a.store.seenAppointments()) {
             if (Edition.medical && checkups.contains(t.title) && a.store.hasBirthDay) continue;
-            if (Alarm.next(t, current, a.zone) > current) coming.add(t);
+            if (Dates.runs(t, Dates.coming(t, current, a.zone), current, a.zone)) coming.add(t);
             else if (!Dates.done(t)) past.add(0, t);
         }
-        coming.sort((x, y) -> Long.compare(Alarm.next(x, current, a.zone), Alarm.next(y, current, a.zone)));
+        coming.sort((x, y) -> Long.compare(Dates.coming(x, current, a.zone), Dates.coming(y, current, a.zone)));
         for (Appointment t : coming) page.addView(appointmentRow(t, true), Ui.full(a, 8));
         if (a.dates.opens()) {
             a.dates.forKid(page, a.store);
@@ -889,7 +889,7 @@ final class MorePage {
     }
 
     LinearLayout appointmentRow(Appointment t, boolean named) {
-        return appointmentRow(t, named, Alarm.next(t, System.currentTimeMillis(), a.zone));
+        return appointmentRow(t, named, Dates.coming(t, System.currentTimeMillis(), a.zone));
     }
 
     /** at = welches Mal gezeigt wird, wenn sich der Termin wiederholt. */
@@ -900,7 +900,7 @@ final class MorePage {
         else if (named || Visit.parts(t.title).size() > 1) box.addView(Ui.text(a, Visit.label(t.title), named ? 17 : 15, Ui.TEXT));
         String detail = Visit.detail(t.title);
         if (!veil && named && !detail.isEmpty()) box.addView(Ui.text(a, detail, 14, Ui.DIM));
-        TextView date = Ui.text(a, when(at), 15, t.cancelled == 0 ? Ui.TEXT : Ui.DIM);
+        TextView date = Ui.text(a, a.dates.when(t, at), 15, t.cancelled == 0 ? Ui.TEXT : Ui.DIM);
         if (t.cancelled != 0) date.setPaintFlags(date.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
         box.addView(date);
         if (t.cancelled != 0) box.addView(Ui.text(a, t.cancelText(), 14, Ui.ACCENT));
@@ -921,7 +921,7 @@ final class MorePage {
         row.addView(box, Ui.share(a, 0));
         if (a.store.edits(t)) row.addView(Secret.icon(a, a.store.id, t), SendForm.size(a));
         if (t.cancelled == 0 && at > System.currentTimeMillis() && Cal.here(a))
-            row.addView(Cal.icon(a, () -> Cal.add(a, Visit.label(t.title), a.store.name, at, 60, 1, "", t.note, t.repeat)), SendForm.size(a));
+            row.addView(Cal.icon(a, () -> Cal.add(a, Visit.label(t.title), a.store.name, t, at)), SendForm.size(a));
         if (t.cancelled == 0 && at > System.currentTimeMillis() && !t.secret && SendForm.here(a.store))
             row.addView(SendForm.icon(a, () -> SendForm.date(a, t.title, Visit.label(t.title), a.store.name, at, t.note)), SendForm.size(a));
         row.setOnClickListener(v -> {
@@ -977,18 +977,24 @@ final class MorePage {
         long[] at = {old == null ? start.atTime(hobby ? 16 : pause ? 19 : 10, 0).atZone(a.zone).toInstant().toEpochMilli() : old.at};
         boolean[] picked = {old != null};
         int[] cancelled = {old == null ? 0 : old.cancelled};
-        LinearLayout box = Ui.column(a), offers = Ui.column(a), quick = Ui.column(a), often = Ui.column(a);
+        LinearLayout box = Ui.column(a), offers = Ui.column(a), quick = Ui.column(a), extra = Ui.column(a);
         int pad = Ui.dp(a, 20);
         box.setPadding(pad, pad / 2, pad, 0);
         EditText title = field(T.t(birthDay ? "Etwas anderes (optional)" : "Wofür? Zum Beispiel Impfung"), Visit.title(free)), note = field(hobby ? T.t("Ort oder Notiz (optional)") : T.t("Praxis oder Notiz (optional)"), old == null ? "" : old.note),
                 who = field(T.t("Name oder Grund (optional)"), old == null || Dates.done(old) ? "" : old.who);
-        TextView time = Ui.button(a, "", false, null), fits = Ui.text(a, "", 14, Ui.DIM);
+        TextView fits = Ui.text(a, "", 14, Ui.DIM);
         boolean[] all = {false};
         java.util.TreeSet<Integer> remind = new java.util.TreeSet<>(old == null ? java.util.Collections.singleton(120) : Alarm.leads(old));
         LinearLayout leads = Ui.column(a);
         Runnable[] show = new Runnable[1];
+        Appointment usual = new Appointment();
+        if (hobby) usual.repeat = 2;
+        DateForm time = new DateForm(a, at, old != null ? old : usual, () -> {
+            picked[0] = true;
+            show[0].run();
+        });
         Runnable showTime = () -> {
-            time.setText(when(at[0]));
+            time.show();
             showLeads(leads, remind, at);
             fits.setVisibility(View.GONE);
             LocalDate date = Instant.ofEpochMilli(at[0]).atZone(a.zone).toLocalDate();
@@ -1018,7 +1024,7 @@ final class MorePage {
                 }));
             }
             // Untersuchungen und Impfungen wiederholen sich nicht.
-            often.setVisibility(chosen.isEmpty() ? View.VISIBLE : View.GONE);
+            time.more.setVisibility(chosen.isEmpty() ? View.VISIBLE : View.GONE);
             if (!birthDay) return;
             long now = System.currentTimeMillis();
             Set<String> main = new LinkedHashSet<>(), rest = new LinkedHashSet<>();
@@ -1056,16 +1062,11 @@ final class MorePage {
                 break;
             }
         };
-        time.setOnClickListener(v -> a.pickTime(at[0], true, x -> {
-            at[0] = x;
-            picked[0] = true;
-            show[0].run();
-        }));
         Runnable[] widen = new Runnable[1];
         if (!hobby && !pause && a.dates.widens()) {
             box.addView(Ui.button(a, T.t("Nicht nur für {0}? Weitere wählen", a.babyName()), false, v -> widen[0].run()));
-            box.addView(time, Ui.full(a, 8));
-        } else box.addView(time);
+            box.addView(time.view, Ui.full(a, 8));
+        } else box.addView(time.view);
         box.addView(quick, Ui.full(a, 6));
         box.addView(offers, Ui.full(a, 12));
         box.addView(fits, Ui.full(a, 6));
@@ -1074,25 +1075,24 @@ final class MorePage {
         if (hobby) title.setVisibility(View.GONE);
         else if (old == null && !pause) box.addView(Ui.choice(a, ideas, -1, i -> title.setText(ideas[i])), Ui.full(a, 6));
         boolean[] secret = {old != null && old.secret};
-        Secret.ask(a, box, secret, null);
+        DateForm.fold(a, box, extra, hobby || secret[0] || cancelled[0] != 0 || old != null && (old.repeat > 0 || !old.note.isEmpty()));
+        extra.addView(time.more, Ui.full(a, 12));
+        Secret.ask(a, extra, secret, null);
         show[0].run();
-        int[] repeat = {old != null ? old.repeat : hobby ? 2 : 0};
         boolean[] loud = {old != null && old.loud};
-        box.addView(Ui.text(a, T.t("Erinnern vorher, auch mehrmals"), 14, Ui.DIM), Ui.full(a, 12));
-        box.addView(leads);
-        box.addView(Ui.choice(a, new String[] {T.t("Benachrichtigung"), T.t("Wecker")}, loud[0] ? 1 : 0, i -> loud[0] = i == 1), Ui.full(a, 6));
-        often.addView(Ui.choice(a, Alarm.REPEATS, repeat[0], i -> repeat[0] = i));
-        box.addView(often, Ui.full(a, 12));
-        box.addView(Speech.field(a, note, false), Ui.full(a, 8));
+        extra.addView(Ui.text(a, T.t("Erinnern vorher, auch mehrmals"), 14, Ui.DIM), Ui.full(a, 12));
+        extra.addView(leads);
+        extra.addView(Ui.choice(a, new String[] {T.t("Benachrichtigung"), T.t("Wecker")}, loud[0] ? 1 : 0, i -> loud[0] = i == 1), Ui.full(a, 6));
+        extra.addView(Speech.field(a, note, false), Ui.full(a, 12));
         Attach files = new Attach(a, old, note);
-        box.addView(files.view, Ui.full(a, 10));
+        extra.addView(files.view, Ui.full(a, 10));
 
         LinearLayout state = Ui.row(a), by = Ui.row(a), more = Ui.column(a);
         TextView on = Ui.button(a, T.t("Findet statt"), false, null), off = Ui.button(a, T.t("Abgesagt"), false, null);
         state.addView(on, Ui.share(a, 0));
         state.addView(off, Ui.share(a, 8));
         // Absagen kann man erst, was schon eingetragen ist.
-        if (old != null) box.addView(state, Ui.full(a, 12));
+        if (old != null) extra.addView(state, Ui.full(a, 12));
         more.addView(Ui.text(a, T.t("Abgesagt durch"), 14, Ui.DIM));
         TextView[] choice = new TextView[Appointment.BY.length];
         String[] label = {"", T.t("Praxis"), T.t("Uns"), T.t("Andere")};
@@ -1113,7 +1113,7 @@ final class MorePage {
         }
         more.addView(by, Ui.full(a, 6));
         more.addView(who, Ui.full(a, 6));
-        box.addView(more, Ui.full(a, 12));
+        extra.addView(more, Ui.full(a, 12));
         on.setOnClickListener(v -> {
             cancelled[0] = 0;
             showState.run();
@@ -1140,10 +1140,10 @@ final class MorePage {
             }
             Thing t = a.life.make(Thing.DATE, title.getText().toString().trim());
             t.at = at[0];
-            t.count = repeat[0];
             t.secret = secret[0];
             Dates.people(t, java.util.Collections.singleton(Children.name(a, a.store.id)));
             Dates.details(t, remind, loud[0], note.getText().toString().trim());
+            Dates.timing(t, time.done());
             dialog.dismiss();
             a.dates.widen(t, files, old == null ? null : () -> {
                 a.store.appointments.removeIf(x -> x.id.equals(old.id));
@@ -1159,6 +1159,10 @@ final class MorePage {
                 a.toast(T.t("Bitte wähle oder schreib, wofür der Termin ist."));
                 return;
             }
+            if (chosen.isEmpty() && !time.problem().isEmpty()) {
+                a.toast(time.problem());
+                return;
+            }
             Appointment t = old == null ? new Appointment() : old;
             // Ein neuer Tag macht aus einem erledigten Termin wieder einen offenen.
             boolean done = old != null && Dates.done(old) && old.at == at[0];
@@ -1168,7 +1172,8 @@ final class MorePage {
             t.cancelled = cancelled[0];
             Alarm.leads(t, remind);
             t.loud = loud[0];
-            t.repeat = chosen.isEmpty() ? repeat[0] : 0;
+            t.timing(time.done());
+            if (!chosen.isEmpty()) t.repeat = 0;
             t.secret = secret[0];
             t.who = cancelled[0] == 0 ? "" : who.getText().toString().trim();
             if (done && t.repeat == 0) Dates.done(t, true);

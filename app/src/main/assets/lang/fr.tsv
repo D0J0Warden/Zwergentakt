@@ -3097,7 +3097,6 @@ Musik, Abendritual, Bildkarten, Sanduhr und Hobbys	Musique, rituel du soir, cart
 Pinne eine kurze Nachricht an, getippt, gesprochen oder als Aufnahme. Einkaufslisten, Aufgaben und Abstimmungen findest du im Reiter Orga.	Épingle un court message, tapé, dicté ou enregistré. Tu trouveras les listes de courses, les tâches et les votes dans l’onglet Orga.
 Pinnwand, Aufgabenverteilung, Abstimmungen und Übergabe	Tableau, répartition des tâches, votes et relais
 Schule, Kita, Haushalt oder Pinnwand: Blendet aus, was ihr nicht braucht. Dann bleibt die App übersichtlich.	École, crèche, maison ou tableau : masquez ce dont vous n’avez pas besoin. L’app reste ainsi claire.
-Schulferien, Speiseplan, Elternabende und Fristen	Vacances scolaires, menu, réunions et échéances
 Speichere ab und zu eine Sicherung in einem Cloud-Speicher, zum Beispiel Google Drive. Das geht in den Einstellungen unter „Daten und Sicherung“.	Enregistre de temps en temps une sauvegarde sur Google Drive (par exemple). C’est dans les réglages, sous « Données et sauvegarde ».
 Spielen und Rituale	Jeux et rituels
 Sprachnachricht	Message vocal
@@ -3773,10 +3772,8 @@ Archiv	Archives
 Hier stehen die neuesten {0} erledigten Termine. Ältere findet die Suche unter „Mehr“.	Voici les {0} derniers rendez-vous terminés. La recherche sous « Plus » trouve les plus anciens.
 Erledigte Termine, für alle in der Familie.	Rendez-vous terminés, pour toute la famille.
 Was passiert nach einem Termin?	Que se passe-t-il après un rendez-vous ?
-Sechs Stunden nach dem Beginn fragt die App in einem Fenster, ob der Termin erledigt ist. „Erledigt“ legt ihn ins Archiv, „Verschieben“ gibt ihm einen neuen Tag, und bei „Später“ fragt sie am nächsten Tag noch einmal. Das Archiv steht unten bei den Terminen. Gefragt wird nur, wer den Termin ändern darf, und nur bei einmaligen Terminen der letzten zwei Wochen.\n\nMit „Gelesen“ verschwindet ein Termin von „Heute“, aber nur auf diesem Handy. Die Erinnerung kommt trotzdem.	Six heures après le début, une fenêtre demande si le rendez-vous est terminé. « Fait » le range dans les archives, « Reporter » lui donne un nouveau jour, et avec « Plus tard » l’appli redemande le lendemain. Les archives se trouvent en bas des rendez-vous. La question n’est posée qu’aux personnes qui peuvent modifier le rendez-vous, et seulement pour les rendez-vous uniques des deux dernières semaines.\n\n« Lu » retire un rendez-vous de « Aujourd’hui », mais seulement sur ce téléphone. Le rappel arrive quand même.
 Nach dem Termin	Après le rendez-vous
 Sechs Stunden danach fragt die App, ob er erledigt ist oder verschoben werden soll. Erledigtes liegt im Archiv, und „Gelesen“ räumt Termine von „Heute“ weg.	Six heures plus tard, l’appli demande s’il est terminé ou à reporter. Les rendez-vous terminés sont dans les archives, et « Lu » les retire de « Aujourd’hui ».
-Im Archiv liegen erledigte Termine. Die App fragt sechs Stunden nach einem Termin, ob er erledigt ist.	Les archives contiennent les rendez-vous terminés. Six heures après un rendez-vous, l’appli demande s’il est terminé.
 Ab wann gilt die Änderung?	À partir de quand le changement s’applique-t-il ?
 Ab {0} beenden	Arrêter à partir de {0}
 Alle 3 Monate	Tous les 3 mois
@@ -3958,7 +3955,6 @@ Kita oder Schule wartet auf eine Antwort.	La crèche ou l’école attend une r�
 Kita oder Schule wartet auf {0} Antworten.	La crèche ou l’école attend {0} réponses.
 Kita und Schule per QR-Code (Beta)	Crèche et école par QR code (bêta)
 Kita, Schule oder Verein bekommt nur, was du auswählst, und gibt dir Elternbriefe und Termine zurück. Alles wandert als verschlüsselter QR-Code von Bildschirm zu Kamera. Das ist noch eine Beta, und die Einrichtung braucht Zwergentakt auch.	La crèche, l’école ou l’association ne reçoit que ce que tu choisis et te donne lettres et rendez-vous. Tout passe par QR code chiffré, de l’écran à la caméra. C’est encore une bêta, et l’organisation a aussi besoin de Zwergentakt.
-Kita, Übergabe per QR-Code, Babysitter und Tagesmutter	Crèche, remise par QR code, baby-sitter et assistante maternelle
 Kontakte und weitere Angaben trägst du auf der Notfallkarte ein, Abholberechtigte unter „Kita“.	Note les contacts et autres informations sur la fiche d’urgence, et les personnes autorisées à venir chercher sous « Crèche ».
 Langsamer	Plus lent
 Lesen kann sie nur, wer die Datei und einen gültigen Code hat. Jede Person hat einen eigenen. Der Einladungscode gilt einmal, danach bekommt das Handy einen neuen. Google Drive oder ein anderer Speicherort sieht nur eine verschlüsselte Datei (AES-256) mit Name, Größe und Zeit.	Seule une personne ayant le fichier et un code valable peut le lire. Chacun a le sien. Le code d’invitation sert une fois, puis le téléphone en reçoit un nouveau. Google Drive ou un autre stockage ne voit qu’un fichier chiffré (AES-256) avec nom, taille et date.
@@ -4584,7 +4580,6 @@ Abgeholt: {0}	Récupéré : {0}
 Bei Übergaben zeigt die App nur noch einen Code. Ist es viel, verbindet er die beiden Android-Handys direkt, ohne Internet und verschlüsselt.	Pour une remise, l’appli n’affiche plus qu’un seul code. S’il y a beaucoup à transmettre, il relie directement les deux téléphones Android, chiffré et sans internet.
 Beide Geräte müssen im selben WLAN sein. Das andere verbindet sich nach dem Scannen von selbst.	Les deux appareils doivent être sur le même Wi-Fi. L’autre se connecte tout seul après le scan.
 Der Code verbindet die beiden Handys, die Angaben gehen dann direkt hinüber. Dafür öffnet dieses Handy kurz ein eigenes WLAN, das nicht ins Internet führt. Android fragt deshalb nach „Geräte in der Nähe“. Deinen Standort nutzt die App nicht.	Le code relie les deux téléphones, puis les informations passent directement. Pour cela, ce téléphone ouvre brièvement son propre Wi-Fi, qui ne mène pas à internet. C’est pourquoi Android demande l’accès aux « Appareils à proximité ». L’appli n’utilise pas ta position.
-Der Termin wiederholt sich. Gelöscht werden alle Tage.	Ce rendez-vous se répète. Toutes les dates seront supprimées.
 Die Geräte haben sich nicht gefunden. Lass den Code auf dem anderen Gerät offen, schalte hier WLAN ein, scanne noch einmal und tippe bei der Frage von Android auf „Verbinden“. Klappt es nicht, tippe dort auf „Klappt nicht?“.	Les appareils ne se sont pas trouvés. Laisse le code ouvert sur l’autre appareil, active le Wi-Fi ici, scanne encore une fois et touche « Se connecter » quand Android le demande. Si cela échoue, touche là-bas « Ça ne marche pas ? ».
 Dieses Handy ist in keinem WLAN und kann gerade keines öffnen. Schalte WLAN ein und den Flugmodus oder einen eigenen Hotspot aus. Oder lass viele kleine Codes nacheinander durchlaufen.	Ce téléphone n’est sur aucun Wi-Fi et ne peut pas en ouvrir un maintenant. Active le Wi-Fi et désactive le mode avion ou ton propre point d’accès. Ou laisse défiler plusieurs petits codes.
 Direkt abgeglichen: {0}	Synchronisé directement : {0}
@@ -4763,3 +4758,62 @@ Das entscheidest du für jede Person einzeln, auch bei Großeltern. Beides zusam
 Wie soll die Person dabei sein?	Comment la personne doit-elle participer ?
 In welche Familie?	Dans quelle famille ?
 Eine Rolle wirkt erst, wenn die Person mit einer Einladung auf dem eigenen Handy zur Familie gehört. Wer nur über „Betreuung“ verbunden ist, sieht außerhalb einer Übergabe nichts.	Un rôle ne prend effet que lorsque la personne a rejoint la famille sur son propre téléphone avec une invitation. Qui n’est relié que par « Garde » ne voit rien en dehors d’une remise.
+2 Std vorher	2 h avant
+Alle Termine aus dieser Datei sind schon eingetragen.	Tous les rendez-vous de ce fichier sont déjà inscrits.
+Alle abwählen	Tout désélectionner
+Alle auswählen	Tout sélectionner
+Alle löschen	Tout supprimer
+Alle zwei Wochen	Toutes les deux semaines
+Als Bild versenden	Envoyer en image
+Angaben für Kita oder Schule, Babysitter und Tagesmutter	Informations pour la crèche ou l’école, la baby-sitter et l’assistante maternelle
+Das Bild konnte nicht erstellt werden.	L’image n’a pas pu être créée.
+Das Einlesen ist einmalig und kein Abgleich. Höchstens 500 Termine gehen auf einmal. Wiederholungen, die Zwergentakt nicht kennt, werden für ein Jahr einzeln eingetragen.	L’importation se fait une seule fois, sans synchronisation. 500 rendez-vous au maximum à la fois. Les répétitions que Zwergentakt ne connaît pas sont inscrites une par une pour un an.
+Das ist keine Kalenderdatei. Sie endet meist auf .ics.	Ce n’est pas un fichier de calendrier. Son nom se termine le plus souvent par .ics.
+Der Kalender beginnt immer beim aktuellen Monat, und „Was möchtet ihr festhalten?“ fragt jetzt auch nach der Kita. Im Browser und unter Windows stimmt jetzt die Sommerzeit. Prüft dort eingetragene Termine für den Sommer, sie können um eine Stunde verschoben sein.	Le calendrier commence toujours au mois en cours, et « Que voulez-vous suivre ? » propose maintenant aussi la crèche. Dans le navigateur et sous Windows, l’heure d’été est maintenant correcte. Vérifiez les rendez-vous d’été inscrits là-bas, ils peuvent être décalés d’une heure.
+Der Termin dauert länger als der Abstand bis zum nächsten Mal.	Le rendez-vous dure plus longtemps que l’intervalle jusqu’à la fois suivante.
+Der Termin wiederholt sich. Soll er nur einmal ausfallen oder ganz weg?	Ce rendez-vous se répète. Faut-il l’annuler une seule fois ou le supprimer entièrement ?
+Diese Woche	Cette semaine
+Dieser Monat	Ce mois-ci
+Einmal ausfallen lassen	Annuler une fois
+Eltern übernehmen Termine aus Dateien mit der Endung .ics, zum Beispiel vom Verein oder vom Abfallkalender. Vorher siehst du alles und wählst aus.	Les parents importent des rendez-vous depuis des fichiers en .ics, par exemple d’un club ou pour la collecte des déchets. Tu vois d’abord tout et tu choisis.
+Ende hinzufügen	Ajouter une fin
+Ende ändern	Modifier la fin
+Fällt am {0} aus. Zurück geht es im Termin unter „Mehr“.	Annulé le {0}. Pour revenir en arrière, ouvre le rendez-vous, sous « Plus ».
+Fällt aus am {0}	Annulé le {0}
+Gelesen wird nur auf diesem Gerät. Vergangenes fehlt hier. Tippe an, was nicht übernommen werden soll.	Le fichier est lu uniquement sur cet appareil. Les rendez-vous passés n’apparaissent pas. Touche ce qui ne doit pas être importé.
+Im Archiv liegen erledigte Termine. Hier verschickst du den Kalender auch als Bild und liest Kalenderdateien ein.	Les archives contiennent les rendez-vous terminés. Ici, tu envoies aussi le calendrier en image et tu importes des fichiers de calendrier.
+In dieser Datei stehen keine kommenden Termine.	Ce fichier ne contient aucun rendez-vous à venir.
+Ja, aus einer Kalenderdatei mit der Endung .ics. Viele Kalender, Schulen, Vereine und Abfallbetriebe bieten sie an. Eltern lesen sie unter „Alle Termine“, „Archiv, Export und mehr“ ein und wählen vorher aus, was übernommen wird. Gelesen wird nur auf diesem Gerät. Ändert sich der andere Kalender, liest du die Datei neu ein. Was schon eingetragen ist, kommt nicht doppelt.	Oui, depuis un fichier de calendrier en .ics. Beaucoup de calendriers, d’écoles, de clubs et de services de déchets en proposent. Les parents l’importent sous « Tous les rendez-vous », « Archives, export et plus » et choisissent d’abord ce qui est repris. Le fichier est lu uniquement sur cet appareil. Si l’autre calendrier change, importe de nouveau le fichier. Ce qui est déjà inscrit n’est pas ajouté deux fois.
+Jährlich	Chaque année
+Kalender als Bild versenden	Envoyer le calendrier en image
+Kalender versenden	Envoyer le calendrier
+Kalenderdatei einlesen (.ics)	Importer un fichier de calendrier (.ics)
+Kalenderdateien (.ics)	Fichiers de calendrier (.ics)
+Kalenderdateien einlesen	Importer des fichiers de calendrier
+Kann ich Termine aus einem anderen Kalender übernehmen?	Puis-je reprendre des rendez-vous d’un autre calendrier ?
+Kleine Korrekturen	Petites corrections
+Länger als ein Jahr geht nicht.	Impossible au-delà d’un an.
+Mehr: Wiederholen, Erinnern, Notiz	Plus : répétition, rappel, note
+Mit Terminliste	Avec la liste des rendez-vous
+Mitbringliste, Schließtage, Speiseplan und wer abholen darf	Choses à apporter, jours de fermeture, menu et personnes autorisées à venir chercher l’enfant
+Neue Wiederholungen	Nouvelles répétitions
+Nur Kalenderansicht	Vue calendrier seule
+Nur am {0}	Seulement le {0}
+Ohne Ende	Sans fin
+Ohne Liste, Orte und Notizen. Private Termine stehen nur als „Privater Termin“ darin. Wer die Datei bekommt, kann sie lesen.	Sans liste, lieux ni notes. Les rendez-vous privés n’apparaissent que comme « Rendez-vous privé ». Toute personne qui reçoit le fichier peut le lire.
+Schulferien, Elternabende und Fristen	Vacances scolaires, réunions et échéances
+Sechs Stunden nach dem Beginn, bei Terminen mit Ende nach dem Ende, fragt die App in einem Fenster, ob der Termin erledigt ist. „Erledigt“ legt ihn ins Archiv, „Verschieben“ gibt ihm einen neuen Tag, und bei „Später“ fragt sie am nächsten Tag noch einmal. Das Archiv steht unten bei den Terminen. Gefragt wird nur, wer den Termin ändern darf, und nur bei einmaligen Terminen der letzten zwei Wochen.\n\nMit „Gelesen“ verschwindet ein Termin von „Heute“, aber nur auf diesem Handy. Die Erinnerung kommt trotzdem.	Six heures après le début, ou après la fin s’il y en a une, une fenêtre demande si le rendez-vous est terminé. « Fait » le range dans les archives, « Reporter » lui donne un nouveau jour, et avec « Plus tard » l’appli redemande le lendemain. Les archives se trouvent en bas des rendez-vous. La question n’est posée qu’aux personnes qui peuvent modifier le rendez-vous, et seulement pour les rendez-vous uniques des deux dernières semaines.\n\n« Lu » retire un rendez-vous de « Aujourd’hui », mais seulement sur ce téléphone. Le rappel arrive quand même.
+Termine aus der Datei	Rendez-vous du fichier
+Termine mit Ende und über mehrere Tage	Rendez-vous avec une fin et sur plusieurs jours
+Termine wiederholen sich auch alle zwei Wochen oder jährlich. Fällt einer einmal aus, bleibt der Rest der Reihe stehen.	Les rendez-vous se répètent aussi toutes les deux semaines ou chaque année. Si l’un d’eux est annulé, le reste de la série demeure.
+Tippe am Termin auf den Papierkorb und dann auf „Nur am“ mit dem Tag. Oder öffne den Termin und tippe unter „Mehr“ auf „Einmal ausfallen lassen“. Dort holst du den Tag auch wieder zurück.	Touche la corbeille du rendez-vous, puis « Seulement le » avec le jour. Ou ouvre le rendez-vous et touche « Annuler une fois » sous « Plus ». Tu peux aussi y rétablir ce jour.
+Vom Elternabend bis zur Klassenfahrt: Beim Eintragen wählst du jetzt auch ein Ende oder ganze Tage. Das Formular ist kürzer, Seltenes steht hinter „Mehr“.	De la réunion de parents au voyage scolaire : tu peux maintenant choisir aussi une fin ou des jours entiers. Le formulaire est plus court, ce qui sert rarement se trouve sous « Plus ».
+Was soll darauf sein?	Que doit-il contenir ?
+Welches Mal fällt aus?	Quelle date est annulée ?
+Wie lasse ich einen Termin einmal ausfallen?	Comment annuler un rendez-vous une seule fois ?
+Woche, Monat oder Jahr ohne Terminliste, als PDF oder als Bild zum direkten Verschicken.	Semaine, mois ou année sans la liste des rendez-vous, en PDF ou en image à envoyer directement.
+Wähle mindestens einen Termin aus.	Choisis au moins un rendez-vous.
+weitere bitte später neu einlesen	importe les suivants plus tard
+{0} Termine	{0} dates
+Übernommen: {0}	Importés : {0}
+{0} bis {1} Uhr	{0} à {1}

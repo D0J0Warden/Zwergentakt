@@ -20,13 +20,18 @@ for apk in release/Zwergentakt-*.apk; do
   version=${version#Zwergentakt-}
   tag="V$version"
 
+  # Eine kleine Nummer ohne eigenen Abschnitt im CHANGELOG erscheint unter der großen: 6.0.31 heißt im Release „6.0“.
+  # Tag und Dateien behalten die ganze Nummer, sonst fänden die Handys das Update nicht.
+  name=$version
+  if ! grep -qF "## $version (" CHANGELOG.md; then name=${version%.*}; fi
+
   # Steht in der Überschrift im CHANGELOG „Vorabversion“, wird es ein Pre-Release. Fällt das Wort weg, wird daraus das normale Release.
   early=false
-  if grep -F "## $version (" CHANGELOG.md | grep -q Vorabversion; then early=true; fi
+  if grep -F "## $name (" CHANGELOG.md | grep -q Vorabversion; then early=true; fi
 
   # Mit „Entwurf“ in der Überschrift bleibt alles unsichtbar, bis das Wort wegfällt oder jemand das Release von Hand veröffentlicht.
   hold=false
-  if grep -F "## $version (" CHANGELOG.md | grep -q Entwurf; then hold=true; fi
+  if grep -F "## $name (" CHANGELOG.md | grep -q Entwurf; then hold=true; fi
 
   # Liegt schon ein Entwurf bereit, bekommt er unten den übernommenen Stand. Sichtbar wird er wie sonst auch erst mit dem MSI.
   ready=false
@@ -56,9 +61,9 @@ for apk in release/Zwergentakt-*.apk; do
   fi
 
   notes=$(mktemp) text=$(mktemp) html="release/Zwergentakt-Browser-$version.html"
-  awk -v head="## $version " 'index($0, head) == 1 { on = 1; next } on && /^## / { exit } on' CHANGELOG.md > "$text"
+  awk -v head="## $name " 'index($0, head) == 1 { on = 1; next } on && /^## / { exit } on' CHANGELOG.md > "$text"
   if ! grep -q '[^[:space:]]' "$text"; then
-    echo "::error::In CHANGELOG.md fehlt der Abschnitt zu $version."
+    echo "::error::In CHANGELOG.md fehlt der Abschnitt zu $name."
     exit 1
   fi
   # Oben steht für jedes Gerät ein direkter Link, ohne in der Liste der Dateien suchen zu müssen.
@@ -99,16 +104,16 @@ for apk in release/Zwergentakt-*.apk; do
     fi
     gh release upload "$tag" "${files[@]}" --clobber --repo "$GH_REPO"
     # Je Gerät genau eine Datei: Was sonst noch im Entwurf liegt, kommt weg.
-    for name in $(gh release view "$tag" --repo "$GH_REPO" --json assets --jq '.assets[].name'); do
-      case "$name" in
+    for file in $(gh release view "$tag" --repo "$GH_REPO" --json assets --jq '.assets[].name'); do
+      case "$file" in
         "Zwergentakt-$version.apk" | "Zwergentakt-Browser-$version.html" | "Zwergentakt-Windows-$version.msi" | stand.json) ;;
-        *) gh release delete-asset "$tag" "$name" --yes --repo "$GH_REPO" ;;
+        *) gh release delete-asset "$tag" "$file" --yes --repo "$GH_REPO" ;;
       esac
     done
-    gh release edit "$tag" --draft="$draft" --prerelease="$early" --repo "$GH_REPO" --target "$COMMIT" --title "Zwergentakt $version" --notes-file "$notes"
+    gh release edit "$tag" --draft="$draft" --prerelease="$early" --repo "$GH_REPO" --target "$COMMIT" --title "Zwergentakt $name" --notes-file "$notes"
     echo "Entwurf $tag ist auf dem übernommenen Stand."
     continue
   fi
-  gh release create "$tag" "${files[@]}" --draft="$draft" --prerelease="$early" --repo "$GH_REPO" --target "$COMMIT" --title "Zwergentakt $version" --notes-file "$notes"
+  gh release create "$tag" "${files[@]}" --draft="$draft" --prerelease="$early" --repo "$GH_REPO" --target "$COMMIT" --title "Zwergentakt $name" --notes-file "$notes"
   echo "$tag angelegt."
 done

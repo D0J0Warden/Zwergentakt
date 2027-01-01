@@ -1,5 +1,6 @@
 package app.zwergentakt;
 
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Typeface;
@@ -13,7 +14,7 @@ import java.time.YearMonth;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Der Kalender als PDF im Format A4: je Monat ein Blatt quer zum Aufhängen, danach alles als Liste. */
+/** Der Kalender als PDF im Format A4: je Monat oder Woche ein Blatt quer zum Aufhängen, danach auf Wunsch alles als Liste. Die Blätter gibt es auch als Bild. */
 final class AgendaPdf {
     /** Kurze und lange Seite, Rand. */
     private static final int SHORT = 595, LONG = 842, M = 30, HEAD = 72, WEEK = 16, FOOT = 34;
@@ -26,6 +27,8 @@ final class AgendaPdf {
     private final List<Agenda.Line> lines;
     private final String about;
     private PdfDocument.Page page;
+    /** Zeichnet auf ein Bild statt auf Seiten. */
+    private boolean image;
     private Canvas c;
     private int w, h, pages;
     private float y;
@@ -36,17 +39,60 @@ final class AgendaPdf {
     }
 
     /** about = wofür der Kalender steht, etwa „Alle“ oder ein Name. */
-    static void write(OutputStream out, List<Agenda.Line> lines, LocalDate from, LocalDate to, String about) throws IOException {
+    static void write(OutputStream out, List<Agenda.Line> lines, LocalDate from, LocalDate to, String about, boolean list) throws IOException {
         AgendaPdf p = new AgendaPdf(lines, about);
-        // Für eine einzelne Woche lohnt sich kein Monatsblatt.
-        if (to.toEpochDay() - from.toEpochDay() > 7) for (YearMonth m = YearMonth.from(from); !m.isAfter(YearMonth.from(to)); m = m.plusMonths(1)) p.month(m);
-        p.list(from, to);
+        // Für eine einzelne Woche genügt mit Liste die Liste.
+        if (!list || !week(from, to)) for (LocalDate d : sheets(from, to)) p.sheet(d, week(from, to));
+        if (list) p.list(from, to);
         p.doc.finishPage(p.page);
         p.doc.writeTo(out);
         p.doc.close();
     }
 
+    private static boolean week(LocalDate from, LocalDate to) {
+        return to.toEpochDay() - from.toEpochDay() <= 7;
+    }
+
+    /** Der erste Tag jedes Blatts. */
+    private static List<LocalDate> sheets(LocalDate from, LocalDate to) {
+        List<LocalDate> l = new ArrayList<>();
+        if (week(from, to)) l.add(from);
+        else for (YearMonth m = YearMonth.from(from); !m.isAfter(YearMonth.from(to)); m = m.plusMonths(1)) l.add(m.atDay(1));
+        return l;
+    }
+
+    private void sheet(LocalDate first, boolean week) {
+        if (week) week(first);
+        else month(YearMonth.from(first));
+    }
+
+    /** Nur die Kalenderansicht als ein Bild: bis zu drei Blätter untereinander, ein Jahr mit drei Monaten je Reihe. */
+    static Bitmap image(List<Agenda.Line> lines, LocalDate from, LocalDate to, String about) {
+        List<LocalDate> l = sheets(from, to);
+        int across = l.size() > 3 ? 3 : 1, down = (l.size() + across - 1) / across;
+        float scale = l.size() == 1 ? 2.4f : l.size() <= 3 ? 2 : 1.3f;
+        Bitmap b = Bitmap.createBitmap(Math.round(across * LONG * scale), Math.round(down * SHORT * scale), Bitmap.Config.ARGB_8888);
+        AgendaPdf p = new AgendaPdf(lines, about);
+        p.image = true;
+        p.c = new Canvas(b);
+        p.c.drawColor(0xFFFFFFFF);
+        for (int i = 0; i < l.size(); i++) {
+            p.c.save();
+            p.c.translate((T.rtl() ? across - 1 - i % across : i % across) * LONG * scale, i / across * SHORT * scale);
+            p.c.scale(scale, scale);
+            p.sheet(l.get(i), week(from, to));
+            p.c.restore();
+        }
+        return b;
+    }
+
     private void page(int wide, int high) {
+        if (image) {
+            w = wide;
+            h = high;
+            put("Zwergentakt", M, h - 14, 8, GREY, false);
+            return;
+        }
         if (page != null) doc.finishPage(page);
         w = wide;
         h = high;
@@ -96,6 +142,10 @@ final class AgendaPdf {
             int n = (int) (d.toEpochDay() - first.toEpochDay());
             cell(d, M + n % 7 * wide, top + n / 7 * high, wide, high);
         }
+        legend();
+    }
+
+    private void legend() {
         float x = M;
         String[] names = {T.t("Termin"), T.t("Schule und Kita"), T.t("Schließtag"), T.t("Geburtstag"), T.t("Schulferien")};
         for (int i = 0; i < names.length; i++) {
@@ -129,8 +179,64 @@ final class AgendaPdf {
             }
             Agenda.Line e = l.get(i);
             fill(x + 4, at - 6, x + 6, at + 1, COLORS[e.type]);
-            String t = (e.time.isEmpty() ? "" : e.time + " ") + e.title + (e.type == Agenda.BIRTH && !e.note.isEmpty() ? ", " + e.note : "");
+            String t = (e.time.isEmpty() || e.from != d.toEpochDay() ? "" : e.time + " ") + e.title + (e.type == Agenda.BIRTH && !e.note.isEmpty() ? ", " + e.note : "");
             put(fit(t, wide - 13, 7.5f, false), x + 9, at, 7.5f, INK, false);
+        }
+    }
+
+    // ---------------------------------------------------------------- Wochenblatt
+
+    private void week(LocalDate first) {
+        page(LONG, SHORT);
+        put(T.t("{0} bis {1}", first.format(T.date("d. MMMM yyyy")), first.plusDays(6).format(T.date("d. MMMM yyyy"))), M, M + 18, 20, INK, true);
+        put(fit(about, w - 2 * M, 10, false), M, M + 34, 10, GREY, false);
+        float wide = (w - 2f * M) / 7, high = h - HEAD - FOOT - 16;
+        for (int i = 0; i < 7; i++) day(first.plusDays(i), M + i * wide, HEAD, wide, high);
+        legend();
+    }
+
+    private void day(LocalDate d, float x, float top, float wide, float high) {
+        long n = d.toEpochDay();
+        List<Agenda.Line> l = new ArrayList<>();
+        Agenda.Line free = null;
+        boolean shut = false;
+        for (Agenda.Line e : lines) {
+            if (!e.on(n)) continue;
+            if (e.type == Agenda.FREE) free = e;
+            else l.add(e);
+            shut |= e.type == Agenda.CLOSED;
+        }
+        fill(x, top, x + wide, top + high, LINE);
+        fill(x + 0.5f, top + 0.5f, x + wide - 0.5f, top + high - 0.5f, shut ? SHUT : free != null ? HOLIDAY : 0xFFFFFFFF);
+        put(d.format(T.date("EE")) + " " + d.format(T.date("d.M.")), x + 5, top + 15, 11, d.getDayOfWeek() == DayOfWeek.SUNDAY ? COLORS[0] : INK, true);
+        float at = top + 27;
+        if (free != null) put(fit(free.title, wide - 10, 7, false), x + 5, at, 7, COLORS[Agenda.FREE], false);
+        at += 6;
+        for (int i = 0; i < l.size(); i++) {
+            Agenda.Line e = l.get(i);
+            List<String> text = wrap(e.title + (e.type == Agenda.BIRTH && !e.note.isEmpty() ? ", " + e.note : ""), wide - 16, 8.5f);
+            if (text.size() > 3) text = new ArrayList<>(text.subList(0, 3));
+            String time = e.time.isEmpty() || e.from != n ? "" : e.time + (e.until.isEmpty() || e.to != e.from ? "" : "–" + e.until);
+            float need = text.size() * 10 + (time.isEmpty() ? 0 : 10) + (e.who.isEmpty() ? 0 : 9) + 6;
+            if (at + need > top + high - (i < l.size() - 1 ? 12 : 0)) {
+                put(T.t("und {0} mehr", l.size() - i), x + 5, at + 8, 7.5f, GREY, false);
+                return;
+            }
+            fill(x + 5, at, x + 7, at + need - 6, COLORS[e.type]);
+            at += 8;
+            if (!time.isEmpty()) {
+                put(time, x + 11, at, 7.5f, GREY, false);
+                at += 10;
+            }
+            for (String s : text) {
+                put(s, x + 11, at, 8.5f, INK, false);
+                at += 10;
+            }
+            if (!e.who.isEmpty()) {
+                put(fit(e.who, wide - 16, 7, false), x + 11, at, 7, GREY, false);
+                at += 9;
+            }
+            at -= 2;
         }
     }
 
@@ -172,7 +278,7 @@ final class AgendaPdf {
         y += 14;
         fill(M, y - 8, M + 3, y + 2, COLORS[e.type]);
         put(e.time.isEmpty() ? "–" : e.time, M + 9, y, 9.5f, GREY, false);
-        String more = e.kind + (e.who.isEmpty() ? "" : ", " + e.who) + (e.to > e.from ? ", " + T.t("bis {0}", LocalDate.ofEpochDay(e.to).format(T.date("d.M."))) : "");
+        String more = e.kind + (e.who.isEmpty() ? "" : ", " + e.who) + (e.to > e.from ? ", " + T.t("bis {0}", LocalDate.ofEpochDay(e.to).format(T.date("d.M.")) + (e.until.isEmpty() ? "" : " " + e.until)) : e.until.isEmpty() ? "" : ", " + T.t("bis {0}", e.until));
         for (String s : wrap(e.title + " (" + more + ")", w - 2 * M - 48, 9.5f)) {
             put(s, M + 48, y, 9.5f, INK, false);
             y += 12;

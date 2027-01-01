@@ -3097,7 +3097,6 @@ Musik, Abendritual, Bildkarten, Sanduhr und Hobbys	Music, bedtime ritual, pictur
 Pinne eine kurze Nachricht an, getippt, gesprochen oder als Aufnahme. Einkaufslisten, Aufgaben und Abstimmungen findest du im Reiter Orga.	Pin a short message, typed, spoken or recorded. You will find shopping lists, tasks and polls in the Plan tab.
 Pinnwand, Aufgabenverteilung, Abstimmungen und Übergabe	Board, who does what, polls and handover
 Schule, Kita, Haushalt oder Pinnwand: Blendet aus, was ihr nicht braucht. Dann bleibt die App übersichtlich.	School, nursery, household or board: hide what you do not need. That keeps the app clear.
-Schulferien, Speiseplan, Elternabende und Fristen	School holidays, meal plan, parents’ evenings and deadlines
 Speichere ab und zu eine Sicherung in einem Cloud-Speicher, zum Beispiel Google Drive. Das geht in den Einstellungen unter „Daten und Sicherung“.	Save a backup to Google Drive (for example) now and then. You can do this in the settings under “Data and backup”.
 Spielen und Rituale	Play and rituals
 Sprachnachricht	Voice message
@@ -3773,10 +3772,8 @@ Archiv	Archive
 Hier stehen die neuesten {0} erledigten Termine. Ältere findet die Suche unter „Mehr“.	These are the {0} most recent completed appointments. Search under “More” finds older ones.
 Erledigte Termine, für alle in der Familie.	Completed appointments, for everyone in the family.
 Was passiert nach einem Termin?	What happens after an appointment?
-Sechs Stunden nach dem Beginn fragt die App in einem Fenster, ob der Termin erledigt ist. „Erledigt“ legt ihn ins Archiv, „Verschieben“ gibt ihm einen neuen Tag, und bei „Später“ fragt sie am nächsten Tag noch einmal. Das Archiv steht unten bei den Terminen. Gefragt wird nur, wer den Termin ändern darf, und nur bei einmaligen Terminen der letzten zwei Wochen.\n\nMit „Gelesen“ verschwindet ein Termin von „Heute“, aber nur auf diesem Handy. Die Erinnerung kommt trotzdem.	Six hours after the start, a window asks whether the appointment is done. “Done” moves it to the archive, “Reschedule” gives it a new day, and with “Later” the app asks again the next day. The archive is at the bottom of the appointments. Only people who may change the appointment are asked, and only about one-off appointments from the last two weeks.\n\n“Read” removes an appointment from “Today”, but only on this phone. The reminder still comes.
 Nach dem Termin	After the appointment
 Sechs Stunden danach fragt die App, ob er erledigt ist oder verschoben werden soll. Erledigtes liegt im Archiv, und „Gelesen“ räumt Termine von „Heute“ weg.	Six hours later the app asks whether it is done or should be moved. Completed ones go to the archive, and “Read” clears appointments from “Today”.
-Im Archiv liegen erledigte Termine. Die App fragt sechs Stunden nach einem Termin, ob er erledigt ist.	The archive holds completed appointments. The app asks six hours after an appointment whether it is done.
 Ab wann gilt die Änderung?	From when does the change apply?
 Ab {0} beenden	End from {0}
 Alle 3 Monate	Every 3 months
@@ -3958,7 +3955,6 @@ Kita oder Schule wartet auf eine Antwort.	Nursery or school is waiting for a rep
 Kita oder Schule wartet auf {0} Antworten.	Nursery or school is waiting for {0} replies.
 Kita und Schule per QR-Code (Beta)	Nursery and school by QR code (Beta)
 Kita, Schule oder Verein bekommt nur, was du auswählst, und gibt dir Elternbriefe und Termine zurück. Alles wandert als verschlüsselter QR-Code von Bildschirm zu Kamera. Das ist noch eine Beta, und die Einrichtung braucht Zwergentakt auch.	A nursery, school or club only gets what you choose, and gives you letters and dates in return. Everything travels as an encrypted QR code from screen to camera. This is still a beta, and the organisation needs Zwergentakt too.
-Kita, Übergabe per QR-Code, Babysitter und Tagesmutter	Nursery, handover by QR code, babysitter and childminder
 Kontakte und weitere Angaben trägst du auf der Notfallkarte ein, Abholberechtigte unter „Kita“.	Enter contacts and other details on the emergency card, and people allowed to pick up under “Nursery”.
 Langsamer	Slower
 Lesen kann sie nur, wer die Datei und einen gültigen Code hat. Jede Person hat einen eigenen. Der Einladungscode gilt einmal, danach bekommt das Handy einen neuen. Google Drive oder ein anderer Speicherort sieht nur eine verschlüsselte Datei (AES-256) mit Name, Größe und Zeit.	It can only be read by someone who has the file and a valid code. Each person has their own. The invitation code works once, then the phone gets a new one. Google Drive or another storage only sees an encrypted file (AES-256) with name, size and time.
@@ -4584,7 +4580,6 @@ Abgeholt: {0}	Collected: {0}
 Bei Übergaben zeigt die App nur noch einen Code. Ist es viel, verbindet er die beiden Android-Handys direkt, ohne Internet und verschlüsselt.	For handovers the app now shows just one code. If there is a lot, it connects the two Android phones directly, encrypted and without internet.
 Beide Geräte müssen im selben WLAN sein. Das andere verbindet sich nach dem Scannen von selbst.	Both devices must be on the same Wi-Fi. The other one connects by itself after scanning.
 Der Code verbindet die beiden Handys, die Angaben gehen dann direkt hinüber. Dafür öffnet dieses Handy kurz ein eigenes WLAN, das nicht ins Internet führt. Android fragt deshalb nach „Geräte in der Nähe“. Deinen Standort nutzt die App nicht.	The code connects the two phones, then the details go across directly. For this, this phone briefly opens its own Wi-Fi that does not lead to the internet. That is why Android asks about “Nearby devices”. The app does not use your location.
-Der Termin wiederholt sich. Gelöscht werden alle Tage.	This appointment repeats. All dates will be deleted.
 Die Geräte haben sich nicht gefunden. Lass den Code auf dem anderen Gerät offen, schalte hier WLAN ein, scanne noch einmal und tippe bei der Frage von Android auf „Verbinden“. Klappt es nicht, tippe dort auf „Klappt nicht?“.	The devices did not find each other. Keep the code open on the other device, switch on Wi-Fi here, scan again and tap “Connect” when Android asks. If it still fails, tap “Not working?” there.
 Dieses Handy ist in keinem WLAN und kann gerade keines öffnen. Schalte WLAN ein und den Flugmodus oder einen eigenen Hotspot aus. Oder lass viele kleine Codes nacheinander durchlaufen.	This phone is not on any Wi-Fi and cannot open one right now. Switch on Wi-Fi and switch off flight mode or your own hotspot. Or let many small codes run one after another.
 Direkt abgeglichen: {0}	Synced directly: {0}
@@ -4763,3 +4758,62 @@ Das entscheidest du für jede Person einzeln, auch bei Großeltern. Beides zusam
 Wie soll die Person dabei sein?	How should the person take part?
 In welche Familie?	Into which family?
 Eine Rolle wirkt erst, wenn die Person mit einer Einladung auf dem eigenen Handy zur Familie gehört. Wer nur über „Betreuung“ verbunden ist, sieht außerhalb einer Übergabe nichts.	A role only takes effect once the person has joined the family on their own phone with an invitation. Anyone connected only through “Care” sees nothing outside a handover.
+2 Std vorher	2 h before
+Alle Termine aus dieser Datei sind schon eingetragen.	All appointments from this file are already entered.
+Alle abwählen	Deselect all
+Alle auswählen	Select all
+Alle löschen	Delete all
+Alle zwei Wochen	Every two weeks
+Als Bild versenden	Send as image
+Angaben für Kita oder Schule, Babysitter und Tagesmutter	Information for nursery or school, babysitter and childminder
+Das Bild konnte nicht erstellt werden.	The image could not be created.
+Das Einlesen ist einmalig und kein Abgleich. Höchstens 500 Termine gehen auf einmal. Wiederholungen, die Zwergentakt nicht kennt, werden für ein Jahr einzeln eingetragen.	The import happens once and does not sync. At most 500 appointments can be imported at a time. Repeats that Zwergentakt does not know are entered one by one for a year.
+Das ist keine Kalenderdatei. Sie endet meist auf .ics.	This is not a calendar file. Its name usually ends in .ics.
+Der Kalender beginnt immer beim aktuellen Monat, und „Was möchtet ihr festhalten?“ fragt jetzt auch nach der Kita. Im Browser und unter Windows stimmt jetzt die Sommerzeit. Prüft dort eingetragene Termine für den Sommer, sie können um eine Stunde verschoben sein.	The calendar always starts with the current month, and “What would you like to track?” now also asks about nursery. In the browser and on Windows, daylight saving time is now correct. Check summer appointments entered there, they may be off by one hour.
+Der Termin dauert länger als der Abstand bis zum nächsten Mal.	The appointment lasts longer than the gap until the next time.
+Der Termin wiederholt sich. Soll er nur einmal ausfallen oder ganz weg?	This appointment repeats. Should it be skipped just once or removed completely?
+Diese Woche	This week
+Dieser Monat	This month
+Einmal ausfallen lassen	Skip once
+Eltern übernehmen Termine aus Dateien mit der Endung .ics, zum Beispiel vom Verein oder vom Abfallkalender. Vorher siehst du alles und wählst aus.	Parents can import appointments from files ending in .ics, for example from a club or for waste collection. You see everything first and choose.
+Ende hinzufügen	Add end
+Ende ändern	Change end
+Fällt am {0} aus. Zurück geht es im Termin unter „Mehr“.	Skipped on {0}. You can undo this in the appointment under “More”.
+Fällt aus am {0}	Skipped on {0}
+Gelesen wird nur auf diesem Gerät. Vergangenes fehlt hier. Tippe an, was nicht übernommen werden soll.	The file is only read on this device. Past appointments are left out. Tap anything that should not be imported.
+Im Archiv liegen erledigte Termine. Hier verschickst du den Kalender auch als Bild und liest Kalenderdateien ein.	The archive holds completed appointments. Here you can also send the calendar as an image and import calendar files.
+In dieser Datei stehen keine kommenden Termine.	There are no upcoming appointments in this file.
+Ja, aus einer Kalenderdatei mit der Endung .ics. Viele Kalender, Schulen, Vereine und Abfallbetriebe bieten sie an. Eltern lesen sie unter „Alle Termine“, „Archiv, Export und mehr“ ein und wählen vorher aus, was übernommen wird. Gelesen wird nur auf diesem Gerät. Ändert sich der andere Kalender, liest du die Datei neu ein. Was schon eingetragen ist, kommt nicht doppelt.	Yes, from a calendar file ending in .ics. Many calendars, schools, clubs and waste services offer them. Parents import them under “All appointments”, “Archive, export and more” and first choose what to import. The file is only read on this device. If the other calendar changes, import the file again. Anything already entered is not added twice.
+Jährlich	Yearly
+Kalender als Bild versenden	Send calendar as image
+Kalender versenden	Send calendar
+Kalenderdatei einlesen (.ics)	Import calendar file (.ics)
+Kalenderdateien (.ics)	Calendar files (.ics)
+Kalenderdateien einlesen	Import calendar files
+Kann ich Termine aus einem anderen Kalender übernehmen?	Can I import appointments from another calendar?
+Kleine Korrekturen	Small fixes
+Länger als ein Jahr geht nicht.	It cannot last longer than a year.
+Mehr: Wiederholen, Erinnern, Notiz	More: repeat, reminder, note
+Mit Terminliste	With list of appointments
+Mitbringliste, Schließtage, Speiseplan und wer abholen darf	Things to bring, closing days, meal plan and who may pick up
+Neue Wiederholungen	New repeats
+Nur Kalenderansicht	Calendar view only
+Nur am {0}	Only on {0}
+Ohne Ende	No end
+Ohne Liste, Orte und Notizen. Private Termine stehen nur als „Privater Termin“ darin. Wer die Datei bekommt, kann sie lesen.	Without list, places and notes. Private appointments only appear as “Private appointment”. Anyone who receives the file can read it.
+Schulferien, Elternabende und Fristen	School holidays, parents’ evenings and deadlines
+Sechs Stunden nach dem Beginn, bei Terminen mit Ende nach dem Ende, fragt die App in einem Fenster, ob der Termin erledigt ist. „Erledigt“ legt ihn ins Archiv, „Verschieben“ gibt ihm einen neuen Tag, und bei „Später“ fragt sie am nächsten Tag noch einmal. Das Archiv steht unten bei den Terminen. Gefragt wird nur, wer den Termin ändern darf, und nur bei einmaligen Terminen der letzten zwei Wochen.\n\nMit „Gelesen“ verschwindet ein Termin von „Heute“, aber nur auf diesem Handy. Die Erinnerung kommt trotzdem.	Six hours after the start, or after the end if there is one, a window asks whether the appointment is done. “Done” moves it to the archive, “Reschedule” gives it a new day, and with “Later” the app asks again the next day. The archive is at the bottom of the appointments. Only people who may change the appointment are asked, and only about one-off appointments from the last two weeks.\n\n“Read” removes an appointment from “Today”, but only on this phone. The reminder still comes.
+Termine aus der Datei	Appointments from the file
+Termine mit Ende und über mehrere Tage	Appointments with an end and over several days
+Termine wiederholen sich auch alle zwei Wochen oder jährlich. Fällt einer einmal aus, bleibt der Rest der Reihe stehen.	Appointments can now also repeat every two weeks or yearly. If one is skipped, the rest of the series stays.
+Tippe am Termin auf den Papierkorb und dann auf „Nur am“ mit dem Tag. Oder öffne den Termin und tippe unter „Mehr“ auf „Einmal ausfallen lassen“. Dort holst du den Tag auch wieder zurück.	Tap the bin on the appointment and then “Only on” with the day. Or open the appointment and tap “Skip once” under “More”. You can bring the day back there too.
+Vom Elternabend bis zur Klassenfahrt: Beim Eintragen wählst du jetzt auch ein Ende oder ganze Tage. Das Formular ist kürzer, Seltenes steht hinter „Mehr“.	From a parents’ evening to a class trip: you can now also choose an end or whole days. The form is shorter, and what you rarely need is under “More”.
+Was soll darauf sein?	What should it show?
+Welches Mal fällt aus?	Which date is skipped?
+Wie lasse ich einen Termin einmal ausfallen?	How do I skip an appointment once?
+Woche, Monat oder Jahr ohne Terminliste, als PDF oder als Bild zum direkten Verschicken.	Week, month or year without the list of appointments, as a PDF or as an image you can send right away.
+Wähle mindestens einen Termin aus.	Select at least one appointment.
+weitere bitte später neu einlesen	import the rest later
+{0} Termine	{0} dates
+Übernommen: {0}	Imported: {0}
+{0} bis {1} Uhr	{0} to {1}

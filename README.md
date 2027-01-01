@@ -10,9 +10,9 @@ Die App startet in der Sprache des Handys oder Browsers. Umstellen lässt sie si
 
 Ein Tipp auf einen Knopf lädt sofort die neueste Version. Ein Konto bei GitHub brauchst du dafür nicht.
 
-<a href="https://github.com/D0J0Warden/Zwergentakt/releases/download/V6.0/Zwergentakt-6.0.apk"><img src="release/knoepfe/android.png" width="260" alt="Android"></a>
-<a href="https://github.com/D0J0Warden/Zwergentakt/releases/download/V6.0/Zwergentakt-Browser-6.0.html"><img src="release/knoepfe/browser.png" width="260" alt="Browser"></a>
-<a href="https://github.com/D0J0Warden/Zwergentakt/releases/download/V6.0/Zwergentakt-Windows-6.0.msi"><img src="release/knoepfe/windows.png" width="260" alt="Windows"></a>
+<a href="https://github.com/D0J0Warden/Zwergentakt/releases/download/V6.0.31/Zwergentakt-6.0.31.apk"><img src="release/knoepfe/android.png" width="260" alt="Android"></a>
+<a href="https://github.com/D0J0Warden/Zwergentakt/releases/download/V6.0.31/Zwergentakt-Browser-6.0.31.html"><img src="release/knoepfe/browser.png" width="260" alt="Browser"></a>
+<a href="https://github.com/D0J0Warden/Zwergentakt/releases/download/V6.0.31/Zwergentakt-Windows-6.0.31.msi"><img src="release/knoepfe/windows.png" width="260" alt="Windows"></a>
 
 **So geht es danach weiter:**
 
@@ -26,9 +26,9 @@ Alle Dateien und was neu ist: [neuestes Release](https://github.com/D0J0Warden/Z
 
 <details><summary><b>English: download the latest version</b></summary>
 
-<a href="https://github.com/D0J0Warden/Zwergentakt/releases/download/V6.0/Zwergentakt-6.0.apk"><img src="release/knoepfe/android-en.png" width="260" alt="Android"></a>
-<a href="https://github.com/D0J0Warden/Zwergentakt/releases/download/V6.0/Zwergentakt-Browser-6.0.html"><img src="release/knoepfe/browser-en.png" width="260" alt="Browser"></a>
-<a href="https://github.com/D0J0Warden/Zwergentakt/releases/download/V6.0/Zwergentakt-Windows-6.0.msi"><img src="release/knoepfe/windows-en.png" width="260" alt="Windows"></a>
+<a href="https://github.com/D0J0Warden/Zwergentakt/releases/download/V6.0.31/Zwergentakt-6.0.31.apk"><img src="release/knoepfe/android-en.png" width="260" alt="Android"></a>
+<a href="https://github.com/D0J0Warden/Zwergentakt/releases/download/V6.0.31/Zwergentakt-Browser-6.0.31.html"><img src="release/knoepfe/browser-en.png" width="260" alt="Browser"></a>
+<a href="https://github.com/D0J0Warden/Zwergentakt/releases/download/V6.0.31/Zwergentakt-Windows-6.0.31.msi"><img src="release/knoepfe/windows-en.png" width="260" alt="Windows"></a>
 
 The app speaks 13 languages and starts in the language of your phone or browser. All except German are machine translated.
 
@@ -222,6 +222,6 @@ Rechentests: `test/V.java`, `S.java`, `Y.java`, `D.java`, `M.java`, `N.java`, `G
 
 ## Lizenz
 
-Der Quellcode ist für alle einsehbar („source available“). Private und geschäftliche Nutzung sind gleichgestellt: Die aktuellen Versionen darfst du kostenlos nutzen und unverändert weitergeben. Den Quellcode darfst du nur für dich privat verändern. Veränderte Fassungen zu veröffentlichen oder weiterzugeben ist nicht erlaubt, ebenso wenig, die App oder eine veränderte Fassung zu verkaufen oder kommerziell anzubieten. Maßgeblich ist die [Zwergentakt-Lizenz](LICENSE), sie beruht auf der PolyForm Strict License 1.0.0. Eine Zusage, dass alle Funktionen dauerhaft kostenlos bleiben, gibt es nicht: Spätere Versionen können Funktionen ändern oder nur gegen Bezahlung anbieten. Was bis dahin damit gemacht wurde, bleibt erhalten. Versionen bis 4.0 bleiben unter der GNU GPL 3. Fremde Bestandteile stehen in [NOTICE.md](NOTICE.md), der Datenschutz in [PRIVACY.md](PRIVACY.md).
+Der Quellcode ist für alle einsehbar („source available“). Private und geschäftliche Nutzung sind gleichgestellt: Die aktuellen Versionen darfst du kostenlos nutzen und unverändert weitergeben. Den Quellcode darfst du nur für dich privat verändern. Veränderte Fassungen zu veröffentlichen oder weiterzugeben ist nicht erlaubt, ebenso wenig, die App oder eine veränderte Fassung zu verkaufen oder kommerziell anzubieten. Maßgeblich ist die [Zwergentakt-Lizenz](LICENSE), sie beruht auf der PolyForm Strict License 1.0.0. Eine Zusage, dass alle Funktionen dauerhaft kostenlos bleiben, gibt es nicht: Spätere Versionen können Funktionen ändern oder nur gegen Bezahlung anbieten. Gekennzeichnete kostenpflichtige Teile dürfen dann nur nach Bezahlung genutzt werden, und ihr Quellcode kann fehlen. Was bis dahin damit gemacht wurde, bleibt erhalten. Versionen bis 4.0 bleiben unter der GNU GPL 3. Fremde Bestandteile stehen in [NOTICE.md](NOTICE.md), der Datenschutz in [PRIVACY.md](PRIVACY.md).
 
 Die App ist kein Medizinprodukt. Sie diagnostiziert, behandelt, heilt und verhindert keine Krankheiten und ersetzt keine ärztliche Beratung.

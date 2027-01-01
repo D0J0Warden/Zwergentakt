@@ -54,7 +54,7 @@ public class L {
             // Hier steht vieles in Listen, die erst die Zeile oder das Fenster übersetzt.
             if (Pattern.matches("(BuyPage|Budget|BudgetPage|Dates|DatesPage|Trip|TripPage|Take|Capture|Attach|Switches|FindPage|Film|Cal|Find|Place|PlacePage|LinkPage|Handover|ShieldPage)\\.java", p.getFileName().toString()) && !p.toString().contains("desktop")) {
                 m = Pattern.compile("(?<!T\\.t\\()\"((?=[A-ZÄÖÜ„])[^\"\\\\]*[a-zäöü][^\"\\\\]*)\"").matcher(text);
-                while (m.find()) if (!m.group(1).matches("PRODID.*|KEY.*")) used.add(m.group(1));
+                while (m.find()) if (!m.group(1).matches("PRODID.*|KEY.*|HH:mm|Zwergentakt-.*")) used.add(m.group(1));
             }
             if (p.endsWith("StartPage.java")) {
                 m = Pattern.compile("String [A-Z]+ = \"([^\"]*)\"").matcher(text);

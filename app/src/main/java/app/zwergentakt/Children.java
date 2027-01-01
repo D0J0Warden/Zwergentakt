@@ -98,7 +98,7 @@ final class Children {
         SharedPreferences p = c.getSharedPreferences(file("zwergentakt", id), Context.MODE_PRIVATE);
         SharedPreferences.Editor e = p.edit();
         // In der Datei des ersten Kindes stehen auch die Angaben zum Handy.
-        for (String k : p.getAll().keySet()) if (!java.util.Arrays.asList("timer", "volume", "loop", "youTubeApp", "tubeMusic", "soundAgain", "favorites", "home", "nightFields", "simple", "autoMenu", "diary", "shown", "hidden", "allAges", "track", "need", "sleepNote", "watch", "phases", "deepNote", "asks", "asksOff", "moodAsks", "moodOff", "lang", "letters", "lastSound", "videos", "tags", "me").contains(k)) e.remove(k);
+        for (String k : p.getAll().keySet()) if (!java.util.Arrays.asList("timer", "volume", "loop", "youTubeApp", "tubeMusic", "soundAgain", "favorites", "home", "nightFields", "simple", "autoMenu", "diary", "shown", "hidden", "allAges", "track", "trackKita", "need", "sleepNote", "watch", "phases", "deepNote", "asks", "asksOff", "moodAsks", "moodOff", "lang", "letters", "lastSound", "videos", "tags", "me").contains(k)) e.remove(k);
         e.apply();
         select(c, active(c));
     }
@@ -124,7 +124,7 @@ final class Children {
     /** Einstellungen dieses Handys: Ablage, Schlüssel und ein Wert der erlaubten Art. */
     private static final Object[][] PHONE = {
             {"zwergentakt", "timer", 0}, {"zwergentakt", "volume", 0}, {"zwergentakt", "loop", true}, {"zwergentakt", "youTubeApp", true}, {"zwergentakt", "tubeMusic", true},
-            {"zwergentakt", "soundAgain", true}, {"zwergentakt", "favorites", ""}, {"zwergentakt", "home", ""}, {"zwergentakt", "nightFields", ""}, {"zwergentakt", "simple", true}, {"zwergentakt", "autoMenu", true}, {"zwergentakt", "diary", ""}, {"zwergentakt", "shown", ""}, {"zwergentakt", "hidden", ""}, {"zwergentakt", "allAges", true}, {"zwergentakt", "track", ""}, {"zwergentakt", "need", ""},
+            {"zwergentakt", "soundAgain", true}, {"zwergentakt", "favorites", ""}, {"zwergentakt", "home", ""}, {"zwergentakt", "nightFields", ""}, {"zwergentakt", "simple", true}, {"zwergentakt", "autoMenu", true}, {"zwergentakt", "diary", ""}, {"zwergentakt", "shown", ""}, {"zwergentakt", "hidden", ""}, {"zwergentakt", "allAges", true}, {"zwergentakt", "track", ""}, {"zwergentakt", "trackKita", true}, {"zwergentakt", "need", ""},
             {"zwergentakt", "sleepNote", true}, {"zwergentakt", "watch", true}, {"zwergentakt", "phases", true}, {"zwergentakt", "deepNote", false}, {"zwergentakt", "asks", true}, {"zwergentakt", "moodAsks", true}, {"zwergentakt", "lang", ""}, {"zwergentakt", "letters", 0}, {"zwergentakt", "lastSound", 0},
             {"ritual", "steps", ""}, {"light", "color", 0}, {"light", "bright", 0}, {"light", "power", 0}, {"light", "minutes", 0}};
 
@@ -148,6 +148,8 @@ final class Children {
             else e.putString((String) k[1], (String) v);
             e.apply();
         }
+        // Eine Sicherung bis 6.0 kennt die Frage nach der Kita noch nicht.
+        if (o != null && o.has("zwergentakt.track") && !o.has("zwergentakt.trackKita")) c.getSharedPreferences("zwergentakt", Context.MODE_PRIVATE).edit().remove("trackKita").apply();
     }
 
     /** Alle Kinder und die Einstellungen in einer Datei. */

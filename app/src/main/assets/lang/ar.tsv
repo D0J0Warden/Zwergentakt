@@ -3098,7 +3098,6 @@ Musik, Abendritual, Bildkarten, Sanduhr und Hobbys	الموسيقى وطقوس �
 Pinne eine kurze Nachricht an, getippt, gesprochen oder als Aufnahme. Einkaufslisten, Aufgaben und Abstimmungen findest du im Reiter Orga.	علّق رسالة قصيرة، مكتوبة أو منطوقة أو مسجّلة. تجد قوائم التسوق والمهام والتصويت في تبويب Orga.
 Pinnwand, Aufgabenverteilung, Abstimmungen und Übergabe	اللوحة وتوزيع المهام والتصويت وتسليم المناوبة
 Schule, Kita, Haushalt oder Pinnwand: Blendet aus, was ihr nicht braucht. Dann bleibt die App übersichtlich.	المدرسة أو الحضانة أو المنزل أو اللوحة: أخفوا ما لا تحتاجونه. هكذا يبقى التطبيق واضحًا.
-Schulferien, Speiseplan, Elternabende und Fristen	العطل المدرسية وقائمة الطعام والاجتماعات والمواعيد النهائية
 Speichere ab und zu eine Sicherung in einem Cloud-Speicher, zum Beispiel Google Drive. Das geht in den Einstellungen unter „Daten und Sicherung“.	احفظ نسخة احتياطية على Google Drive (مثلًا) من حين لآخر. تجد ذلك في الإعدادات ضمن «البيانات والنسخة الاحتياطية».
 Spielen und Rituale	اللعب والطقوس
 Sprachnachricht	رسالة صوتية
@@ -3773,10 +3772,8 @@ Archiv	الأرشيف
 Hier stehen die neuesten {0} erledigten Termine. Ältere findet die Suche unter „Mehr“.	هنا أحدث المواعيد المنتهية، {0} على الأكثر. تجد الأقدم عبر البحث ضمن «المزيد».
 Erledigte Termine, für alle in der Familie.	المواعيد المنتهية، لكل العائلة.
 Was passiert nach einem Termin?	ماذا يحدث بعد الموعد؟
-Sechs Stunden nach dem Beginn fragt die App in einem Fenster, ob der Termin erledigt ist. „Erledigt“ legt ihn ins Archiv, „Verschieben“ gibt ihm einen neuen Tag, und bei „Später“ fragt sie am nächsten Tag noch einmal. Das Archiv steht unten bei den Terminen. Gefragt wird nur, wer den Termin ändern darf, und nur bei einmaligen Terminen der letzten zwei Wochen.\n\nMit „Gelesen“ verschwindet ein Termin von „Heute“, aber nur auf diesem Handy. Die Erinnerung kommt trotzdem.	بعد ست ساعات من البداية تسألك نافذة هل انتهى الموعد. «تم» ينقله إلى الأرشيف، و«تأجيل» يعطيه يومًا جديدًا، ومع «لاحقًا» يسأل التطبيق مرة أخرى في اليوم التالي. يوجد الأرشيف أسفل المواعيد. لا يُسأل إلا من يحق له تغيير الموعد، وفقط عن المواعيد غير المتكررة في آخر أسبوعين.\n\nمع «قُرئت» يختفي الموعد من «اليوم»، لكن على هذا الهاتف فقط. ويصل التذكير رغم ذلك.
 Nach dem Termin	بعد الموعد
 Sechs Stunden danach fragt die App, ob er erledigt ist oder verschoben werden soll. Erledigtes liegt im Archiv, und „Gelesen“ räumt Termine von „Heute“ weg.	بعد ست ساعات يسأل التطبيق هل انتهى أم يجب تأجيله. المنتهي في الأرشيف، و«قُرئت» يزيل المواعيد من «اليوم».
-Im Archiv liegen erledigte Termine. Die App fragt sechs Stunden nach einem Termin, ob er erledigt ist.	في الأرشيف توجد المواعيد المنتهية. يسأل التطبيق بعد ست ساعات من الموعد هل انتهى.
 Ab wann gilt die Änderung?	من متى يسري التغيير؟
 Ab {0} beenden	إنهاء بدءًا من {0}
 Alle 3 Monate	كل 3 أشهر
@@ -3958,7 +3955,6 @@ Kita oder Schule wartet auf eine Antwort.	الحضانة أو المدرسة ت�
 Kita oder Schule wartet auf {0} Antworten.	الحضانة أو المدرسة تنتظر {0} من الردود.
 Kita und Schule per QR-Code (Beta)	الحضانة والمدرسة عبر رمز QR (تجريبي)
 Kita, Schule oder Verein bekommt nur, was du auswählst, und gibt dir Elternbriefe und Termine zurück. Alles wandert als verschlüsselter QR-Code von Bildschirm zu Kamera. Das ist noch eine Beta, und die Einrichtung braucht Zwergentakt auch.	تحصل الحضانة أو المدرسة أو الجمعية فقط على ما تختاره، وتعطيك رسائل ومواعيد. كل شيء ينتقل كرمز QR مشفّر من الشاشة إلى الكاميرا. هذه ما زالت نسخة تجريبية، والمنظمة تحتاج إلى Zwergentakt أيضًا.
-Kita, Übergabe per QR-Code, Babysitter und Tagesmutter	الحضانة، التسليم عبر رمز QR، جليسة الأطفال والحاضنة
 Kontakte und weitere Angaben trägst du auf der Notfallkarte ein, Abholberechtigte unter „Kita“.	تُدخل جهات الاتصال والمعلومات الأخرى في بطاقة الطوارئ، ومن يُسمح له بأخذ الطفل تحت «الحضانة».
 Langsamer	أبطأ
 Lesen kann sie nur, wer die Datei und einen gültigen Code hat. Jede Person hat einen eigenen. Der Einladungscode gilt einmal, danach bekommt das Handy einen neuen. Google Drive oder ein anderer Speicherort sieht nur eine verschlüsselte Datei (AES-256) mit Name, Größe und Zeit.	لا يستطيع قراءته إلا من لديه الملف ورمز صالح. لكل شخص رمزه الخاص. رمز الدعوة صالح مرة واحدة، ثم يحصل الهاتف على رمز جديد. لا يرى Google Drive أو أي مكان تخزين آخر إلا ملفًا مشفّرًا (AES-256) بالاسم والحجم والوقت.
@@ -4584,7 +4580,6 @@ Abgeholt: {0}	تم الاستلام: {0}
 Bei Übergaben zeigt die App nur noch einen Code. Ist es viel, verbindet er die beiden Android-Handys direkt, ohne Internet und verschlüsselt.	عند التسليم يعرض التطبيق الآن رمزًا واحدًا فقط. وإذا كانت البيانات كثيرة، يربط هاتفي Android مباشرةً، مشفّرًا وبدون إنترنت.
 Beide Geräte müssen im selben WLAN sein. Das andere verbindet sich nach dem Scannen von selbst.	يجب أن يكون الجهازان على شبكة Wi-Fi نفسها. يتصل الجهاز الآخر من تلقاء نفسه بعد المسح.
 Der Code verbindet die beiden Handys, die Angaben gehen dann direkt hinüber. Dafür öffnet dieses Handy kurz ein eigenes WLAN, das nicht ins Internet führt. Android fragt deshalb nach „Geräte in der Nähe“. Deinen Standort nutzt die App nicht.	يربط الرمز الهاتفين ثم تنتقل المعلومات مباشرة. لذلك يفتح هذا الهاتف لفترة قصيرة شبكة Wi-Fi خاصة به لا تؤدي إلى الإنترنت. ولهذا يسأل Android عن «الأجهزة المجاورة». لا يستخدم التطبيق موقعك.
-Der Termin wiederholt sich. Gelöscht werden alle Tage.	يتكرر هذا الموعد. ستُحذف كل الأيام.
 Die Geräte haben sich nicht gefunden. Lass den Code auf dem anderen Gerät offen, schalte hier WLAN ein, scanne noch einmal und tippe bei der Frage von Android auf „Verbinden“. Klappt es nicht, tippe dort auf „Klappt nicht?“.	لم يجد الجهازان بعضهما. اترك الرمز مفتوحًا على الجهاز الآخر، وشغّل Wi-Fi هنا، وامسح مرة أخرى واضغط «اتصال» عندما يسأل Android. إن لم ينجح ذلك، فاضغط هناك «لا ينجح؟».
 Dieses Handy ist in keinem WLAN und kann gerade keines öffnen. Schalte WLAN ein und den Flugmodus oder einen eigenen Hotspot aus. Oder lass viele kleine Codes nacheinander durchlaufen.	هذا الهاتف غير متصل بأي شبكة Wi-Fi ولا يستطيع فتح شبكة الآن. شغّل Wi-Fi وأوقف وضع الطيران أو نقطة الاتصال الخاصة بك. أو دع رموزًا صغيرة كثيرة تمر واحدًا تلو الآخر.
 Direkt abgeglichen: {0}	تمت المزامنة مباشرة: {0}
@@ -4763,3 +4758,62 @@ Das entscheidest du für jede Person einzeln, auch bei Großeltern. Beides zusam
 Wie soll die Person dabei sein?	كيف سيشارك الشخص؟
 In welche Familie?	إلى أي عائلة؟
 Eine Rolle wirkt erst, wenn die Person mit einer Einladung auf dem eigenen Handy zur Familie gehört. Wer nur über „Betreuung“ verbunden ist, sieht außerhalb einer Übergabe nichts.	لا يسري الدور إلا عندما ينتمي الشخص إلى العائلة على هاتفه الخاص عبر دعوة. من يتصل عبر «الرعاية» فقط لا يرى شيئًا خارج وقت التسليم.
+2 Std vorher	قبل ساعتين
+Alle Termine aus dieser Datei sind schon eingetragen.	كل مواعيد هذا الملف مسجّلة بالفعل.
+Alle abwählen	إلغاء تحديد الكل
+Alle auswählen	تحديد الكل
+Alle löschen	حذف الكل
+Alle zwei Wochen	كل أسبوعين
+Als Bild versenden	إرسال كصورة
+Angaben für Kita oder Schule, Babysitter und Tagesmutter	معلومات للحضانة أو المدرسة وجليسة الأطفال والحاضنة
+Das Bild konnte nicht erstellt werden.	تعذّر إنشاء الصورة.
+Das Einlesen ist einmalig und kein Abgleich. Höchstens 500 Termine gehen auf einmal. Wiederholungen, die Zwergentakt nicht kennt, werden für ein Jahr einzeln eingetragen.	يتم الاستيراد مرة واحدة وليس مزامنة. يمكن استيراد 500 موعد كحد أقصى في المرة الواحدة. التكرارات التي لا يعرفها Zwergentakt تُسجَّل منفردة لمدة سنة.
+Das ist keine Kalenderdatei. Sie endet meist auf .ics.	هذا ليس ملف تقويم. ينتهي اسمه عادةً بـ .ics.
+Der Kalender beginnt immer beim aktuellen Monat, und „Was möchtet ihr festhalten?“ fragt jetzt auch nach der Kita. Im Browser und unter Windows stimmt jetzt die Sommerzeit. Prüft dort eingetragene Termine für den Sommer, sie können um eine Stunde verschoben sein.	يبدأ التقويم دائمًا بالشهر الحالي، و«ماذا تريدون أن تسجّلوا؟» يسأل الآن عن الحضانة أيضًا. أصبح التوقيت الصيفي صحيحًا في المتصفح وعلى Windows. راجعوا مواعيد الصيف المسجّلة هناك، فقد تكون مزاحة بساعة واحدة.
+Der Termin dauert länger als der Abstand bis zum nächsten Mal.	مدة الموعد أطول من الفترة حتى المرة التالية.
+Der Termin wiederholt sich. Soll er nur einmal ausfallen oder ganz weg?	يتكرر هذا الموعد. هل يُلغى مرة واحدة فقط أم يُحذف نهائيًا؟
+Diese Woche	هذا الأسبوع
+Dieser Monat	هذا الشهر
+Einmal ausfallen lassen	إلغاء مرة واحدة
+Eltern übernehmen Termine aus Dateien mit der Endung .ics, zum Beispiel vom Verein oder vom Abfallkalender. Vorher siehst du alles und wählst aus.	يستورد الوالدان المواعيد من ملفات تنتهي بـ .ics، مثلًا من النادي أو تقويم جمع النفايات. ترى كل شيء أولًا ثم تختار.
+Ende hinzufügen	إضافة نهاية
+Ende ändern	تغيير النهاية
+Fällt am {0} aus. Zurück geht es im Termin unter „Mehr“.	يُلغى يوم {0}. يمكنك التراجع داخل الموعد ضمن «المزيد».
+Fällt aus am {0}	يُلغى يوم {0}
+Gelesen wird nur auf diesem Gerät. Vergangenes fehlt hier. Tippe an, was nicht übernommen werden soll.	يُقرأ الملف على هذا الجهاز فقط. لا تظهر هنا المواعيد الماضية. اضغط على ما لا تريد استيراده.
+Im Archiv liegen erledigte Termine. Hier verschickst du den Kalender auch als Bild und liest Kalenderdateien ein.	في الأرشيف توجد المواعيد المنتهية. ومن هنا ترسل التقويم كصورة وتستورد ملفات التقويم.
+In dieser Datei stehen keine kommenden Termine.	لا توجد مواعيد قادمة في هذا الملف.
+Ja, aus einer Kalenderdatei mit der Endung .ics. Viele Kalender, Schulen, Vereine und Abfallbetriebe bieten sie an. Eltern lesen sie unter „Alle Termine“, „Archiv, Export und mehr“ ein und wählen vorher aus, was übernommen wird. Gelesen wird nur auf diesem Gerät. Ändert sich der andere Kalender, liest du die Datei neu ein. Was schon eingetragen ist, kommt nicht doppelt.	نعم، من ملف تقويم ينتهي بـ .ics. توفّره تقاويم ومدارس ونوادٍ وشركات نفايات كثيرة. يستورده الوالدان ضمن «كل المواعيد»، «الأرشيف والتصدير والمزيد» ويختاران أولًا ما يُستورد. يُقرأ الملف على هذا الجهاز فقط. إذا تغيّر التقويم الآخر فاستورد الملف من جديد. وما هو مسجّل بالفعل لا يتكرر.
+Jährlich	سنويًا
+Kalender als Bild versenden	إرسال التقويم كصورة
+Kalender versenden	إرسال التقويم
+Kalenderdatei einlesen (.ics)	استيراد ملف تقويم (.ics)
+Kalenderdateien (.ics)	ملفات التقويم (.ics)
+Kalenderdateien einlesen	استيراد ملفات التقويم
+Kann ich Termine aus einem anderen Kalender übernehmen?	هل يمكنني نقل مواعيد من تقويم آخر؟
+Kleine Korrekturen	إصلاحات صغيرة
+Länger als ein Jahr geht nicht.	لا يمكن أن يستمر أكثر من سنة.
+Mehr: Wiederholen, Erinnern, Notiz	المزيد: تكرار، تذكير، ملاحظة
+Mit Terminliste	مع قائمة المواعيد
+Mitbringliste, Schließtage, Speiseplan und wer abholen darf	ما يجب إحضاره وأيام الإغلاق وقائمة الطعام ومن يحق له الاصطحاب
+Neue Wiederholungen	تكرارات جديدة
+Nur Kalenderansicht	عرض التقويم فقط
+Nur am {0}	فقط يوم {0}
+Ohne Ende	بدون نهاية
+Ohne Liste, Orte und Notizen. Private Termine stehen nur als „Privater Termin“ darin. Wer die Datei bekommt, kann sie lesen.	بدون قائمة أو أماكن أو ملاحظات. تظهر المواعيد الخاصة باسم «موعد خاص» فقط. من يحصل على الملف يستطيع قراءته.
+Schulferien, Elternabende und Fristen	العطل المدرسية والاجتماعات والمواعيد النهائية
+Sechs Stunden nach dem Beginn, bei Terminen mit Ende nach dem Ende, fragt die App in einem Fenster, ob der Termin erledigt ist. „Erledigt“ legt ihn ins Archiv, „Verschieben“ gibt ihm einen neuen Tag, und bei „Später“ fragt sie am nächsten Tag noch einmal. Das Archiv steht unten bei den Terminen. Gefragt wird nur, wer den Termin ändern darf, und nur bei einmaligen Terminen der letzten zwei Wochen.\n\nMit „Gelesen“ verschwindet ein Termin von „Heute“, aber nur auf diesem Handy. Die Erinnerung kommt trotzdem.	بعد ست ساعات من البداية، أو من النهاية إن وُجدت، تسألك نافذة هل انتهى الموعد. «تم» ينقله إلى الأرشيف، و«تأجيل» يعطيه يومًا جديدًا، ومع «لاحقًا» يسأل التطبيق مرة أخرى في اليوم التالي. يوجد الأرشيف أسفل المواعيد. لا يُسأل إلا من يحق له تغيير الموعد، وفقط عن المواعيد غير المتكررة في آخر أسبوعين.\n\nمع «قُرئت» يختفي الموعد من «اليوم»، لكن على هذا الهاتف فقط. ويصل التذكير رغم ذلك.
+Termine aus der Datei	مواعيد من الملف
+Termine mit Ende und über mehrere Tage	مواعيد لها نهاية وتمتد عدة أيام
+Termine wiederholen sich auch alle zwei Wochen oder jährlich. Fällt einer einmal aus, bleibt der Rest der Reihe stehen.	تتكرر المواعيد أيضًا كل أسبوعين أو سنويًا. وإذا أُلغي موعد مرة واحدة تبقى بقية السلسلة.
+Tippe am Termin auf den Papierkorb und dann auf „Nur am“ mit dem Tag. Oder öffne den Termin und tippe unter „Mehr“ auf „Einmal ausfallen lassen“. Dort holst du den Tag auch wieder zurück.	اضغط على سلة المهملات في الموعد ثم على «فقط يوم» مع اليوم. أو افتح الموعد واضغط ضمن «المزيد» على «إلغاء مرة واحدة». ومن هناك يمكنك أيضًا استعادة اليوم.
+Vom Elternabend bis zur Klassenfahrt: Beim Eintragen wählst du jetzt auch ein Ende oder ganze Tage. Das Formular ist kürzer, Seltenes steht hinter „Mehr“.	من اجتماع الأهل إلى رحلة الصف: يمكنك الآن اختيار نهاية أو أيام كاملة. النموذج أقصر، وما يندر استخدامه موجود ضمن «المزيد».
+Was soll darauf sein?	ماذا يجب أن يحتوي؟
+Welches Mal fällt aus?	أي مرة تُلغى؟
+Wie lasse ich einen Termin einmal ausfallen?	كيف ألغي موعدًا مرة واحدة؟
+Woche, Monat oder Jahr ohne Terminliste, als PDF oder als Bild zum direkten Verschicken.	أسبوع أو شهر أو سنة بدون قائمة المواعيد، كملف PDF أو كصورة للإرسال مباشرة.
+Wähle mindestens einen Termin aus.	اختر موعدًا واحدًا على الأقل.
+weitere bitte später neu einlesen	استورد البقية لاحقًا
+{0} Termine	عدد المواعيد: {0}
+Übernommen: {0}	تم استيراد: {0}
+{0} bis {1} Uhr	{0} إلى {1}

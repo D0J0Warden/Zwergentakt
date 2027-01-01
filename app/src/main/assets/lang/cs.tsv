@@ -3097,7 +3097,6 @@ Musik, Abendritual, Bildkarten, Sanduhr und Hobbys	Hudba, večerní rituál, obr
 Pinne eine kurze Nachricht an, getippt, gesprochen oder als Aufnahme. Einkaufslisten, Aufgaben und Abstimmungen findest du im Reiter Orga.	Připni krátkou zprávu, napsanou, nadiktovanou nebo nahranou. Nákupní seznamy, úkoly a hlasování najdeš na kartě Orga.
 Pinnwand, Aufgabenverteilung, Abstimmungen und Übergabe	Nástěnka, rozdělení úkolů, hlasování a předání
 Schule, Kita, Haushalt oder Pinnwand: Blendet aus, was ihr nicht braucht. Dann bleibt die App übersichtlich.	Škola, jesle, domácnost nebo nástěnka: skryjte, co nepotřebujete. Aplikace tak zůstane přehledná.
-Schulferien, Speiseplan, Elternabende und Fristen	Školní prázdniny, jídelníček, schůzky a termíny
 Speichere ab und zu eine Sicherung in einem Cloud-Speicher, zum Beispiel Google Drive. Das geht in den Einstellungen unter „Daten und Sicherung“.	Občas ulož zálohu na Google Drive (například). Jde to v nastavení v části „Data a zálohování“.
 Spielen und Rituale	Hraní a rituály
 Sprachnachricht	Hlasová zpráva
@@ -3773,10 +3772,8 @@ Archiv	Archiv
 Hier stehen die neuesten {0} erledigten Termine. Ältere findet die Suche unter „Mehr“.	Tady jsou nejnovější vyřízené termíny, nejvýš {0}. Starší najde hledání v „Více“.
 Erledigte Termine, für alle in der Familie.	Vyřízené termíny, pro celou rodinu.
 Was passiert nach einem Termin?	Co se děje po termínu?
-Sechs Stunden nach dem Beginn fragt die App in einem Fenster, ob der Termin erledigt ist. „Erledigt“ legt ihn ins Archiv, „Verschieben“ gibt ihm einen neuen Tag, und bei „Später“ fragt sie am nächsten Tag noch einmal. Das Archiv steht unten bei den Terminen. Gefragt wird nur, wer den Termin ändern darf, und nur bei einmaligen Terminen der letzten zwei Wochen.\n\nMit „Gelesen“ verschwindet ein Termin von „Heute“, aber nur auf diesem Handy. Die Erinnerung kommt trotzdem.	Šest hodin po začátku se okno zeptá, zda je termín vyřízený. „Hotovo“ ho uloží do archivu, „Přesunout“ mu dá nový den a při „Později“ se aplikace zeptá znovu další den. Archiv je dole u termínů. Ptá se jen těch, kdo smí termín měnit, a jen na jednorázové termíny z posledních dvou týdnů.\n\nPo „Přečteno“ termín zmizí z „Dnes“, ale jen na tomto telefonu. Připomínka přijde i tak.
 Nach dem Termin	Po termínu
 Sechs Stunden danach fragt die App, ob er erledigt ist oder verschoben werden soll. Erledigtes liegt im Archiv, und „Gelesen“ räumt Termine von „Heute“ weg.	O šest hodin později se aplikace zeptá, zda je vyřízený, nebo ho přesunout. Vyřízené jsou v archivu a „Přečteno“ odklidí termíny z „Dnes“.
-Im Archiv liegen erledigte Termine. Die App fragt sechs Stunden nach einem Termin, ob er erledigt ist.	V archivu jsou vyřízené termíny. Šest hodin po termínu se aplikace zeptá, zda je vyřízený.
 Ab wann gilt die Änderung?	Odkdy změna platí?
 Ab {0} beenden	Ukončit od: {0}
 Alle 3 Monate	Každé 3 měsíce
@@ -3958,7 +3955,6 @@ Kita oder Schule wartet auf eine Antwort.	Jesle nebo škola čekají na odpově�
 Kita oder Schule wartet auf {0} Antworten.	Jesle nebo škola čekají na odpovědi: {0}.
 Kita und Schule per QR-Code (Beta)	Jesle a škola QR kódem (beta)
 Kita, Schule oder Verein bekommt nur, was du auswählst, und gibt dir Elternbriefe und Termine zurück. Alles wandert als verschlüsselter QR-Code von Bildschirm zu Kamera. Das ist noch eine Beta, und die Einrichtung braucht Zwergentakt auch.	Jesle, škola nebo spolek dostanou jen to, co vybereš, a dají ti dopisy a termíny. Vše putuje jako šifrovaný QR kód z obrazovky do kamery. Je to ještě beta a organizace také potřebuje Zwergentakt.
-Kita, Übergabe per QR-Code, Babysitter und Tagesmutter	Jesle, předání QR kódem, hlídání a denní péče
 Kontakte und weitere Angaben trägst du auf der Notfallkarte ein, Abholberechtigte unter „Kita“.	Kontakty a další údaje zapíšeš na kartu pro nouzi, kdo smí vyzvednout v „Jesle“.
 Langsamer	Pomaleji
 Lesen kann sie nur, wer die Datei und einen gültigen Code hat. Jede Person hat einen eigenen. Der Einladungscode gilt einmal, danach bekommt das Handy einen neuen. Google Drive oder ein anderer Speicherort sieht nur eine verschlüsselte Datei (AES-256) mit Name, Größe und Zeit.	Přečte ho jen ten, kdo má soubor a platný kód. Každá osoba má vlastní. Kód pozvánky platí jednou, pak telefon dostane nový. Google Disk nebo jiné úložiště vidí jen šifrovaný soubor (AES-256) s názvem, velikostí a časem.
@@ -4584,7 +4580,6 @@ Abgeholt: {0}	Vyzvednuto: {0}
 Bei Übergaben zeigt die App nur noch einen Code. Ist es viel, verbindet er die beiden Android-Handys direkt, ohne Internet und verschlüsselt.	Při předání ukazuje aplikace už jen jeden kód. Je-li toho hodně, propojí oba telefony s Androidem přímo, šifrovaně a bez internetu.
 Beide Geräte müssen im selben WLAN sein. Das andere verbindet sich nach dem Scannen von selbst.	Obě zařízení musí být ve stejné síti Wi-Fi. Druhé se po naskenování připojí samo.
 Der Code verbindet die beiden Handys, die Angaben gehen dann direkt hinüber. Dafür öffnet dieses Handy kurz ein eigenes WLAN, das nicht ins Internet führt. Android fragt deshalb nach „Geräte in der Nähe“. Deinen Standort nutzt die App nicht.	Kód propojí oba telefony a údaje pak přejdou přímo. Tento telefon k tomu na chvíli otevře vlastní Wi-Fi, která nevede na internet. Proto se Android ptá na „Zařízení v okolí“. Tvou polohu aplikace nepoužívá.
-Der Termin wiederholt sich. Gelöscht werden alle Tage.	Termín se opakuje. Smažou se všechny dny.
 Die Geräte haben sich nicht gefunden. Lass den Code auf dem anderen Gerät offen, schalte hier WLAN ein, scanne noch einmal und tippe bei der Frage von Android auf „Verbinden“. Klappt es nicht, tippe dort auf „Klappt nicht?“.	Zařízení se nenašla. Nech kód na druhém zařízení otevřený, zapni tady Wi-Fi, naskenuj ho znovu a při dotazu Androidu klepni na „Připojit“. Když to nepůjde, klepni tam na „Nejde to?“.
 Dieses Handy ist in keinem WLAN und kann gerade keines öffnen. Schalte WLAN ein und den Flugmodus oder einen eigenen Hotspot aus. Oder lass viele kleine Codes nacheinander durchlaufen.	Tento telefon není v žádné síti Wi-Fi a teď ji nemůže otevřít. Zapni Wi-Fi a vypni režim letadlo nebo vlastní hotspot. Nebo nech proběhnout mnoho malých kódů za sebou.
 Direkt abgeglichen: {0}	Synchronizováno přímo: {0}
@@ -4763,3 +4758,62 @@ Das entscheidest du für jede Person einzeln, auch bei Großeltern. Beides zusam
 Wie soll die Person dabei sein?	Jak se má osoba zapojit?
 In welche Familie?	Do které rodiny?
 Eine Rolle wirkt erst, wenn die Person mit einer Einladung auf dem eigenen Handy zur Familie gehört. Wer nur über „Betreuung“ verbunden ist, sieht außerhalb einer Übergabe nichts.	Role začne platit, až když osoba díky pozvánce patří do rodiny na vlastním telefonu. Kdo je připojen jen přes „Hlídání“, mimo předání nic nevidí.
+2 Std vorher	2 h předem
+Alle Termine aus dieser Datei sind schon eingetragen.	Všechny termíny z tohoto souboru už jsou zapsané.
+Alle abwählen	Zrušit výběr
+Alle auswählen	Vybrat vše
+Alle löschen	Smazat všechny
+Alle zwei Wochen	Každé dva týdny
+Als Bild versenden	Odeslat jako obrázek
+Angaben für Kita oder Schule, Babysitter und Tagesmutter	Údaje pro jesle nebo školu, hlídání a denní péči
+Das Bild konnte nicht erstellt werden.	Obrázek se nepodařilo vytvořit.
+Das Einlesen ist einmalig und kein Abgleich. Höchstens 500 Termine gehen auf einmal. Wiederholungen, die Zwergentakt nicht kennt, werden für ein Jahr einzeln eingetragen.	Načtení je jednorázové a nesynchronizuje se. Najednou jde nejvýše 500 termínů. Opakování, která Zwergentakt nezná, se zapíší jednotlivě na rok.
+Das ist keine Kalenderdatei. Sie endet meist auf .ics.	Toto není soubor kalendáře. Většinou končí na .ics.
+Der Kalender beginnt immer beim aktuellen Monat, und „Was möchtet ihr festhalten?“ fragt jetzt auch nach der Kita. Im Browser und unter Windows stimmt jetzt die Sommerzeit. Prüft dort eingetragene Termine für den Sommer, sie können um eine Stunde verschoben sein.	Kalendář vždy začíná aktuálním měsícem a „Co chcete zaznamenávat?“ se teď ptá i na jesle. V prohlížeči a ve Windows teď souhlasí letní čas. Zkontrolujte tam zapsané letní termíny, mohou být posunuté o hodinu.
+Der Termin dauert länger als der Abstand bis zum nächsten Mal.	Termín trvá déle než doba do dalšího opakování.
+Der Termin wiederholt sich. Soll er nur einmal ausfallen oder ganz weg?	Termín se opakuje. Má odpadnout jen jednou, nebo zmizet úplně?
+Diese Woche	Tento týden
+Dieser Monat	Tento měsíc
+Einmal ausfallen lassen	Jednou vynechat
+Eltern übernehmen Termine aus Dateien mit der Endung .ics, zum Beispiel vom Verein oder vom Abfallkalender. Vorher siehst du alles und wählst aus.	Rodiče načtou termíny ze souborů s koncovkou .ics, například z klubu nebo z kalendáře svozu odpadu. Nejdřív vše uvidíš a vybereš.
+Ende hinzufügen	Přidat konec
+Ende ändern	Změnit konec
+Fällt am {0} aus. Zurück geht es im Termin unter „Mehr“.	Odpadá {0}. Zpět to vrátíš v termínu pod „Více“.
+Fällt aus am {0}	Odpadá {0}
+Gelesen wird nur auf diesem Gerät. Vergangenes fehlt hier. Tippe an, was nicht übernommen werden soll.	Soubor se čte jen na tomto zařízení. Minulé termíny tu nejsou. Klepni na to, co se nemá převzít.
+Im Archiv liegen erledigte Termine. Hier verschickst du den Kalender auch als Bild und liest Kalenderdateien ein.	V archivu jsou vyřízené termíny. Tady také odešleš kalendář jako obrázek a načteš soubory kalendáře.
+In dieser Datei stehen keine kommenden Termine.	V tomto souboru nejsou žádné nadcházející termíny.
+Ja, aus einer Kalenderdatei mit der Endung .ics. Viele Kalender, Schulen, Vereine und Abfallbetriebe bieten sie an. Eltern lesen sie unter „Alle Termine“, „Archiv, Export und mehr“ ein und wählen vorher aus, was übernommen wird. Gelesen wird nur auf diesem Gerät. Ändert sich der andere Kalender, liest du die Datei neu ein. Was schon eingetragen ist, kommt nicht doppelt.	Ano, ze souboru kalendáře s koncovkou .ics. Nabízí je mnoho kalendářů, škol, klubů a svozových firem. Rodiče je načtou v „Všechny termíny“, „Archiv, export a další“ a předem vyberou, co se převezme. Soubor se čte jen na tomto zařízení. Když se druhý kalendář změní, načti soubor znovu. Co už je zapsané, se nezdvojí.
+Jährlich	Ročně
+Kalender als Bild versenden	Odeslat kalendář jako obrázek
+Kalender versenden	Odeslat kalendář
+Kalenderdatei einlesen (.ics)	Načíst soubor kalendáře (.ics)
+Kalenderdateien (.ics)	Soubory kalendáře (.ics)
+Kalenderdateien einlesen	Načítání souborů kalendáře
+Kann ich Termine aus einem anderen Kalender übernehmen?	Mohu převzít termíny z jiného kalendáře?
+Kleine Korrekturen	Drobné opravy
+Länger als ein Jahr geht nicht.	Déle než rok to nejde.
+Mehr: Wiederholen, Erinnern, Notiz	Více: opakování, připomenutí, poznámka
+Mit Terminliste	Se seznamem termínů
+Mitbringliste, Schließtage, Speiseplan und wer abholen darf	Co přinést, zavřené dny, jídelníček a kdo smí vyzvednout
+Neue Wiederholungen	Nová opakování
+Nur Kalenderansicht	Jen zobrazení kalendáře
+Nur am {0}	Jen {0}
+Ohne Ende	Bez konce
+Ohne Liste, Orte und Notizen. Private Termine stehen nur als „Privater Termin“ darin. Wer die Datei bekommt, kann sie lesen.	Bez seznamu, míst a poznámek. Soukromé termíny jsou uvedené jen jako „Soukromý termín“. Kdo soubor dostane, může ho číst.
+Schulferien, Elternabende und Fristen	Školní prázdniny, schůzky a termíny
+Sechs Stunden nach dem Beginn, bei Terminen mit Ende nach dem Ende, fragt die App in einem Fenster, ob der Termin erledigt ist. „Erledigt“ legt ihn ins Archiv, „Verschieben“ gibt ihm einen neuen Tag, und bei „Später“ fragt sie am nächsten Tag noch einmal. Das Archiv steht unten bei den Terminen. Gefragt wird nur, wer den Termin ändern darf, und nur bei einmaligen Terminen der letzten zwei Wochen.\n\nMit „Gelesen“ verschwindet ein Termin von „Heute“, aber nur auf diesem Handy. Die Erinnerung kommt trotzdem.	Šest hodin po začátku, u termínů s koncem po konci, se okno zeptá, zda je termín vyřízený. „Hotovo“ ho uloží do archivu, „Přesunout“ mu dá nový den a při „Později“ se aplikace zeptá znovu další den. Archiv je dole u termínů. Ptá se jen těch, kdo smí termín měnit, a jen na jednorázové termíny z posledních dvou týdnů.\n\nPo „Přečteno“ termín zmizí z „Dnes“, ale jen na tomto telefonu. Připomínka přijde i tak.
+Termine aus der Datei	Termíny ze souboru
+Termine mit Ende und über mehrere Tage	Termíny s koncem a na více dní
+Termine wiederholen sich auch alle zwei Wochen oder jährlich. Fällt einer einmal aus, bleibt der Rest der Reihe stehen.	Termíny se opakují i každé dva týdny nebo ročně. Když jeden odpadne, zbytek řady zůstane.
+Tippe am Termin auf den Papierkorb und dann auf „Nur am“ mit dem Tag. Oder öffne den Termin und tippe unter „Mehr“ auf „Einmal ausfallen lassen“. Dort holst du den Tag auch wieder zurück.	Klepni u termínu na koš a pak na „Jen“ s dnem. Nebo termín otevři a pod „Více“ klepni na „Jednou vynechat“. Tam den také vrátíš zpět.
+Vom Elternabend bis zur Klassenfahrt: Beim Eintragen wählst du jetzt auch ein Ende oder ganze Tage. Das Formular ist kürzer, Seltenes steht hinter „Mehr“.	Od třídní schůzky po školní výlet: teď vybereš i konec nebo celé dny. Formulář je kratší, méně časté věci jsou pod „Více“.
+Was soll darauf sein?	Co má obsahovat?
+Welches Mal fällt aus?	Který den odpadá?
+Wie lasse ich einen Termin einmal ausfallen?	Jak nechám termín jednou odpadnout?
+Woche, Monat oder Jahr ohne Terminliste, als PDF oder als Bild zum direkten Verschicken.	Týden, měsíc nebo rok bez seznamu termínů, jako PDF nebo jako obrázek k okamžitému odeslání.
+Wähle mindestens einen Termin aus.	Vyber alespoň jeden termín.
+weitere bitte später neu einlesen	další načti později znovu
+{0} Termine	Termíny: {0}
+Übernommen: {0}	Převzato: {0}
+{0} bis {1} Uhr	{0} až {1}

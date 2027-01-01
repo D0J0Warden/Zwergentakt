@@ -3097,7 +3097,6 @@ Musik, Abendritual, Bildkarten, Sanduhr und Hobbys	Muzyka, wieczorny rytuał, ka
 Pinne eine kurze Nachricht an, getippt, gesprochen oder als Aufnahme. Einkaufslisten, Aufgaben und Abstimmungen findest du im Reiter Orga.	Przypnij krótką wiadomość, wpisaną, podyktowaną lub nagraną. Listy zakupów, zadania i głosowania są na karcie Orga.
 Pinnwand, Aufgabenverteilung, Abstimmungen und Übergabe	Tablica, podział zadań, głosowania i przekazanie
 Schule, Kita, Haushalt oder Pinnwand: Blendet aus, was ihr nicht braucht. Dann bleibt die App übersichtlich.	Szkoła, żłobek, dom lub tablica: ukryjcie to, czego nie potrzebujecie. Dzięki temu aplikacja pozostaje przejrzysta.
-Schulferien, Speiseplan, Elternabende und Fristen	Ferie szkolne, jadłospis, zebrania i terminy
 Speichere ab und zu eine Sicherung in einem Cloud-Speicher, zum Beispiel Google Drive. Das geht in den Einstellungen unter „Daten und Sicherung“.	Od czasu do czasu zapisz kopię na Google Drive (na przykład). Zrobisz to w ustawieniach, w „Dane i kopia zapasowa”.
 Spielen und Rituale	Zabawa i rytuały
 Sprachnachricht	Wiadomość głosowa
@@ -3773,10 +3772,8 @@ Archiv	Archiwum
 Hier stehen die neuesten {0} erledigten Termine. Ältere findet die Suche unter „Mehr“.	Tu są najnowsze załatwione terminy, najwyżej {0}. Starsze znajdzie wyszukiwanie w „Więcej”.
 Erledigte Termine, für alle in der Familie.	Załatwione terminy, dla wszystkich w rodzinie.
 Was passiert nach einem Termin?	Co dzieje się po terminie?
-Sechs Stunden nach dem Beginn fragt die App in einem Fenster, ob der Termin erledigt ist. „Erledigt“ legt ihn ins Archiv, „Verschieben“ gibt ihm einen neuen Tag, und bei „Später“ fragt sie am nächsten Tag noch einmal. Das Archiv steht unten bei den Terminen. Gefragt wird nur, wer den Termin ändern darf, und nur bei einmaligen Terminen der letzten zwei Wochen.\n\nMit „Gelesen“ verschwindet ein Termin von „Heute“, aber nur auf diesem Handy. Die Erinnerung kommt trotzdem.	Sześć godzin po rozpoczęciu okno pyta, czy termin jest załatwiony. „Zrobione” przenosi go do archiwum, „Przełóż” nadaje mu nowy dzień, a przy „Później” aplikacja zapyta ponownie następnego dnia. Archiwum jest na dole przy terminach. Pytanie dostają tylko osoby, które mogą zmieniać termin, i tylko o jednorazowe terminy z ostatnich dwóch tygodni.\n\nPo „Przeczytane” termin znika z „Dziś”, ale tylko na tym telefonie. Przypomnienie i tak przyjdzie.
 Nach dem Termin	Po terminie
 Sechs Stunden danach fragt die App, ob er erledigt ist oder verschoben werden soll. Erledigtes liegt im Archiv, und „Gelesen“ räumt Termine von „Heute“ weg.	Sześć godzin później aplikacja pyta, czy termin jest załatwiony, czy przełożyć. Załatwione są w archiwum, a „Przeczytane” usuwa terminy z „Dziś”.
-Im Archiv liegen erledigte Termine. Die App fragt sechs Stunden nach einem Termin, ob er erledigt ist.	W archiwum są załatwione terminy. Sześć godzin po terminie aplikacja pyta, czy jest załatwiony.
 Ab wann gilt die Änderung?	Od kiedy obowiązuje zmiana?
 Ab {0} beenden	Zakończ od: {0}
 Alle 3 Monate	Co 3 miesiące
@@ -3958,7 +3955,6 @@ Kita oder Schule wartet auf eine Antwort.	Żłobek lub szkoła czeka na odpowied
 Kita oder Schule wartet auf {0} Antworten.	Żłobek lub szkoła czeka na odpowiedzi: {0}.
 Kita und Schule per QR-Code (Beta)	Żłobek i szkoła kodem QR (beta)
 Kita, Schule oder Verein bekommt nur, was du auswählst, und gibt dir Elternbriefe und Termine zurück. Alles wandert als verschlüsselter QR-Code von Bildschirm zu Kamera. Das ist noch eine Beta, und die Einrichtung braucht Zwergentakt auch.	Żłobek, szkoła lub stowarzyszenie dostaje tylko to, co wybierzesz, i daje ci listy i terminy. Wszystko wędruje jako zaszyfrowany kod QR z ekranu do kamery. To jeszcze beta, a organizacja też potrzebuje Zwergentakt.
-Kita, Übergabe per QR-Code, Babysitter und Tagesmutter	Żłobek, przekazywanie kodem QR, opiekunka i dzienny opiekun
 Kontakte und weitere Angaben trägst du auf der Notfallkarte ein, Abholberechtigte unter „Kita“.	Kontakty i inne informacje wpiszesz na karcie alarmowej, a osoby uprawnione do odbioru w „Żłobek”.
 Langsamer	Wolniej
 Lesen kann sie nur, wer die Datei und einen gültigen Code hat. Jede Person hat einen eigenen. Der Einladungscode gilt einmal, danach bekommt das Handy einen neuen. Google Drive oder ein anderer Speicherort sieht nur eine verschlüsselte Datei (AES-256) mit Name, Größe und Zeit.	Odczyta go tylko ten, kto ma plik i ważny kod. Każda osoba ma własny. Kod zaproszenia działa raz, potem telefon dostaje nowy. Dysk Google lub inne miejsce widzi tylko zaszyfrowany plik (AES-256) z nazwą, rozmiarem i czasem.
@@ -4584,7 +4580,6 @@ Abgeholt: {0}	Odebrano: {0}
 Bei Übergaben zeigt die App nur noch einen Code. Ist es viel, verbindet er die beiden Android-Handys direkt, ohne Internet und verschlüsselt.	Przy przekazaniu aplikacja pokazuje już tylko jeden kod. Jeśli danych jest dużo, łączy on oba telefony z Androidem bezpośrednio, szyfrowanie i bez internetu.
 Beide Geräte müssen im selben WLAN sein. Das andere verbindet sich nach dem Scannen von selbst.	Oba urządzenia muszą być w tej samej sieci Wi-Fi. Drugie połączy się samo po zeskanowaniu.
 Der Code verbindet die beiden Handys, die Angaben gehen dann direkt hinüber. Dafür öffnet dieses Handy kurz ein eigenes WLAN, das nicht ins Internet führt. Android fragt deshalb nach „Geräte in der Nähe“. Deinen Standort nutzt die App nicht.	Kod łączy oba telefony, a dane przechodzą potem bezpośrednio. Ten telefon otwiera w tym celu na chwilę własną sieć Wi-Fi, która nie prowadzi do internetu. Dlatego Android pyta o „Urządzenia w pobliżu”. Aplikacja nie używa twojej lokalizacji.
-Der Termin wiederholt sich. Gelöscht werden alle Tage.	Ten termin się powtarza. Usunięte zostaną wszystkie dni.
 Die Geräte haben sich nicht gefunden. Lass den Code auf dem anderen Gerät offen, schalte hier WLAN ein, scanne noch einmal und tippe bei der Frage von Android auf „Verbinden“. Klappt es nicht, tippe dort auf „Klappt nicht?“.	Urządzenia się nie znalazły. Zostaw kod otwarty na drugim urządzeniu, włącz tu Wi-Fi, zeskanuj jeszcze raz i dotknij „Połącz”, gdy Android zapyta. Jeśli się nie uda, dotknij tam „Nie działa?”.
 Dieses Handy ist in keinem WLAN und kann gerade keines öffnen. Schalte WLAN ein und den Flugmodus oder einen eigenen Hotspot aus. Oder lass viele kleine Codes nacheinander durchlaufen.	Ten telefon nie jest w żadnej sieci Wi-Fi i nie może teraz jej otworzyć. Włącz Wi-Fi, a wyłącz tryb samolotowy lub własny hotspot. Albo pokaż wiele małych kodów po kolei.
 Direkt abgeglichen: {0}	Zsynchronizowano bezpośrednio: {0}
@@ -4763,3 +4758,62 @@ Das entscheidest du für jede Person einzeln, auch bei Großeltern. Beides zusam
 Wie soll die Person dabei sein?	Jak ta osoba ma uczestniczyć?
 In welche Familie?	Do której rodziny?
 Eine Rolle wirkt erst, wenn die Person mit einer Einladung auf dem eigenen Handy zur Familie gehört. Wer nur über „Betreuung“ verbunden ist, sieht außerhalb einer Übergabe nichts.	Rola działa dopiero wtedy, gdy osoba dzięki zaproszeniu należy do rodziny na własnym telefonie. Kto jest połączony tylko przez „Opieka”, poza przekazaniem nic nie widzi.
+2 Std vorher	2 godz. wcześniej
+Alle Termine aus dieser Datei sind schon eingetragen.	Wszystkie terminy z tego pliku są już wpisane.
+Alle abwählen	Odznacz wszystko
+Alle auswählen	Zaznacz wszystko
+Alle löschen	Usuń wszystkie
+Alle zwei Wochen	Co dwa tygodnie
+Als Bild versenden	Wyślij jako obraz
+Angaben für Kita oder Schule, Babysitter und Tagesmutter	Informacje dla żłobka lub szkoły, opiekunki i dziennego opiekuna
+Das Bild konnte nicht erstellt werden.	Nie udało się utworzyć obrazu.
+Das Einlesen ist einmalig und kein Abgleich. Höchstens 500 Termine gehen auf einmal. Wiederholungen, die Zwergentakt nicht kennt, werden für ein Jahr einzeln eingetragen.	Wczytanie jest jednorazowe i nie synchronizuje danych. Naraz można wczytać najwyżej 500 terminów. Powtórzenia, których Zwergentakt nie zna, są wpisywane pojedynczo na rok.
+Das ist keine Kalenderdatei. Sie endet meist auf .ics.	To nie jest plik kalendarza. Zwykle kończy się na .ics.
+Der Kalender beginnt immer beim aktuellen Monat, und „Was möchtet ihr festhalten?“ fragt jetzt auch nach der Kita. Im Browser und unter Windows stimmt jetzt die Sommerzeit. Prüft dort eingetragene Termine für den Sommer, sie können um eine Stunde verschoben sein.	Kalendarz zawsze zaczyna się od bieżącego miesiąca, a „Co chcecie zapisywać?” pyta teraz także o żłobek. W przeglądarce i w Windows zgadza się już czas letni. Sprawdźcie wpisane tam terminy letnie, mogą być przesunięte o godzinę.
+Der Termin dauert länger als der Abstand bis zum nächsten Mal.	Termin trwa dłużej niż odstęp do następnego razu.
+Der Termin wiederholt sich. Soll er nur einmal ausfallen oder ganz weg?	Ten termin się powtarza. Ma wypaść tylko raz czy zniknąć całkiem?
+Diese Woche	Ten tydzień
+Dieser Monat	Ten miesiąc
+Einmal ausfallen lassen	Pomiń raz
+Eltern übernehmen Termine aus Dateien mit der Endung .ics, zum Beispiel vom Verein oder vom Abfallkalender. Vorher siehst du alles und wählst aus.	Rodzice wczytują terminy z plików z końcówką .ics, na przykład z klubu lub harmonogramu wywozu śmieci. Najpierw widzisz wszystko i wybierasz.
+Ende hinzufügen	Dodaj koniec
+Ende ändern	Zmień koniec
+Fällt am {0} aus. Zurück geht es im Termin unter „Mehr“.	Nie odbędzie się {0}. Cofniesz to w terminie w „Więcej”.
+Fällt aus am {0}	Nie odbędzie się {0}
+Gelesen wird nur auf diesem Gerät. Vergangenes fehlt hier. Tippe an, was nicht übernommen werden soll.	Plik jest odczytywany tylko na tym urządzeniu. Minione terminy są pominięte. Dotknij tego, czego nie wczytywać.
+Im Archiv liegen erledigte Termine. Hier verschickst du den Kalender auch als Bild und liest Kalenderdateien ein.	W archiwum są załatwione terminy. Tutaj wyślesz też kalendarz jako obraz i wczytasz pliki kalendarza.
+In dieser Datei stehen keine kommenden Termine.	W tym pliku nie ma nadchodzących terminów.
+Ja, aus einer Kalenderdatei mit der Endung .ics. Viele Kalender, Schulen, Vereine und Abfallbetriebe bieten sie an. Eltern lesen sie unter „Alle Termine“, „Archiv, Export und mehr“ ein und wählen vorher aus, was übernommen wird. Gelesen wird nur auf diesem Gerät. Ändert sich der andere Kalender, liest du die Datei neu ein. Was schon eingetragen ist, kommt nicht doppelt.	Tak, z pliku kalendarza z końcówką .ics. Udostępnia je wiele kalendarzy, szkół, klubów i firm wywożących śmieci. Rodzice wczytują je w „Wszystkie terminy”, „Archiwum, eksport i więcej” i najpierw wybierają, co przejąć. Plik jest odczytywany tylko na tym urządzeniu. Jeśli tamten kalendarz się zmieni, wczytaj plik ponownie. Wpisane już terminy się nie podwoją.
+Jährlich	Co rok
+Kalender als Bild versenden	Wyślij kalendarz jako obraz
+Kalender versenden	Wyślij kalendarz
+Kalenderdatei einlesen (.ics)	Wczytaj plik kalendarza (.ics)
+Kalenderdateien (.ics)	Pliki kalendarza (.ics)
+Kalenderdateien einlesen	Wczytywanie plików kalendarza
+Kann ich Termine aus einem anderen Kalender übernehmen?	Czy mogę przejąć terminy z innego kalendarza?
+Kleine Korrekturen	Drobne poprawki
+Länger als ein Jahr geht nicht.	Dłużej niż rok się nie da.
+Mehr: Wiederholen, Erinnern, Notiz	Więcej: powtarzanie, przypomnienie, notatka
+Mit Terminliste	Z listą terminów
+Mitbringliste, Schließtage, Speiseplan und wer abholen darf	Co przynieść, dni zamknięcia, jadłospis i kto może odebrać
+Neue Wiederholungen	Nowe powtórzenia
+Nur Kalenderansicht	Tylko widok kalendarza
+Nur am {0}	Tylko {0}
+Ohne Ende	Bez końca
+Ohne Liste, Orte und Notizen. Private Termine stehen nur als „Privater Termin“ darin. Wer die Datei bekommt, kann sie lesen.	Bez listy, miejsc i notatek. Prywatne terminy widać tylko jako „Prywatny termin”. Kto dostanie plik, może go przeczytać.
+Schulferien, Elternabende und Fristen	Ferie szkolne, zebrania i terminy
+Sechs Stunden nach dem Beginn, bei Terminen mit Ende nach dem Ende, fragt die App in einem Fenster, ob der Termin erledigt ist. „Erledigt“ legt ihn ins Archiv, „Verschieben“ gibt ihm einen neuen Tag, und bei „Später“ fragt sie am nächsten Tag noch einmal. Das Archiv steht unten bei den Terminen. Gefragt wird nur, wer den Termin ändern darf, und nur bei einmaligen Terminen der letzten zwei Wochen.\n\nMit „Gelesen“ verschwindet ein Termin von „Heute“, aber nur auf diesem Handy. Die Erinnerung kommt trotzdem.	Sześć godzin po rozpoczęciu, a przy terminach z końcem po zakończeniu, okno pyta, czy termin jest załatwiony. „Zrobione” przenosi go do archiwum, „Przełóż” nadaje mu nowy dzień, a przy „Później” aplikacja zapyta ponownie następnego dnia. Archiwum jest na dole przy terminach. Pytanie dostają tylko osoby, które mogą zmieniać termin, i tylko o jednorazowe terminy z ostatnich dwóch tygodni.\n\nPo „Przeczytane” termin znika z „Dziś”, ale tylko na tym telefonie. Przypomnienie i tak przyjdzie.
+Termine aus der Datei	Terminy z pliku
+Termine mit Ende und über mehrere Tage	Terminy z końcem i na kilka dni
+Termine wiederholen sich auch alle zwei Wochen oder jährlich. Fällt einer einmal aus, bleibt der Rest der Reihe stehen.	Terminy powtarzają się też co dwa tygodnie lub co rok. Jeśli jeden wypadnie, reszta serii zostaje.
+Tippe am Termin auf den Papierkorb und dann auf „Nur am“ mit dem Tag. Oder öffne den Termin und tippe unter „Mehr“ auf „Einmal ausfallen lassen“. Dort holst du den Tag auch wieder zurück.	Dotknij kosza przy terminie, a potem „Tylko” z dniem. Albo otwórz termin i w „Więcej” dotknij „Pomiń raz”. Tam też przywrócisz ten dzień.
+Vom Elternabend bis zur Klassenfahrt: Beim Eintragen wählst du jetzt auch ein Ende oder ganze Tage. Das Formular ist kürzer, Seltenes steht hinter „Mehr“.	Od zebrania po wycieczkę klasową: teraz wybierzesz też koniec lub całe dni. Formularz jest krótszy, rzadsze rzeczy są w „Więcej”.
+Was soll darauf sein?	Co ma zawierać?
+Welches Mal fällt aus?	Który raz wypada?
+Wie lasse ich einen Termin einmal ausfallen?	Jak jednorazowo pominąć termin?
+Woche, Monat oder Jahr ohne Terminliste, als PDF oder als Bild zum direkten Verschicken.	Tydzień, miesiąc lub rok bez listy terminów, jako PDF albo obraz do wysłania od razu.
+Wähle mindestens einen Termin aus.	Wybierz co najmniej jeden termin.
+weitere bitte später neu einlesen	kolejne wczytaj później
+{0} Termine	Terminy: {0}
+Übernommen: {0}	Przejęto: {0}
+{0} bis {1} Uhr	{0}–{1}

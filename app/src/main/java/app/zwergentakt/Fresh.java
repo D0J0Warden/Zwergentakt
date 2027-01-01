@@ -17,6 +17,11 @@ final class Fresh {
     private static final String GITHUB = "G", FULL = "F", COMPUTER = "C", ANDROID = "A";
     /** Version, für wen, Bild, Überschrift, Satz. Das Neueste zuerst, ältere Versionen dürfen nach einer Weile weg. */
     static final String[][] ALL = {
+            {"6.0.31", "", "📆", "Termine mit Ende und über mehrere Tage", "Vom Elternabend bis zur Klassenfahrt: Beim Eintragen wählst du jetzt auch ein Ende oder ganze Tage. Das Formular ist kürzer, Seltenes steht hinter „Mehr“."},
+            {"6.0.31", "", "🔁", "Neue Wiederholungen", "Termine wiederholen sich auch alle zwei Wochen oder jährlich. Fällt einer einmal aus, bleibt der Rest der Reihe stehen."},
+            {"6.0.31", "", "📥", "Kalenderdateien einlesen", "Eltern übernehmen Termine aus Dateien mit der Endung .ics, zum Beispiel vom Verein oder vom Abfallkalender. Vorher siehst du alles und wählst aus."},
+            {"6.0.31", "", "🖼️", "Kalender als Bild versenden", "Woche, Monat oder Jahr ohne Terminliste, als PDF oder als Bild zum direkten Verschicken."},
+            {"6.0.31", "", "🧃", "Kleine Korrekturen", "Der Kalender beginnt immer beim aktuellen Monat, und „Was möchtet ihr festhalten?“ fragt jetzt auch nach der Kita. Im Browser und unter Windows stimmt jetzt die Sommerzeit. Prüft dort eingetragene Termine für den Sommer, sie können um eine Stunde verschoben sein."},
             {"6.0", "", "🗂️", "Neues Dateiformat .zwergenfile", "Die gemeinsame Datei wird kleiner und bleibt auch nach Jahren schnell. Die App stellt von selbst um, sobald alle Handys der Familie 6.0 haben, und legt vorher eine Kopie an. Du musst nichts tun."},
             {"6.0", "", "🎤", "Sprechen und fotografieren bei Kita und Schule", "Speiseplan, Stundenplan, Hausaufgaben, Klassenarbeiten, Schließtage und Termine: Sag alles hintereinander oder fotografiere den Zettel. Die App teilt es auf, du prüfst es vor dem Speichern."},
             {"6.0", "", "🍝", "Speiseplan für den ganzen Monat", "Fotografiere den Plan deiner Kita, auch wenn er vier Wochen umfasst. Die App schreibt jedes Gericht zum richtigen Tag, und das Essen von heute steht groß auf „Heute“."},

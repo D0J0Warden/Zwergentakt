@@ -3098,7 +3098,6 @@ Musik, Abendritual, Bildkarten, Sanduhr und Hobbys	Музика, вечірні�
 Pinne eine kurze Nachricht an, getippt, gesprochen oder als Aufnahme. Einkaufslisten, Aufgaben und Abstimmungen findest du im Reiter Orga.	Прикріпи коротке повідомлення, набране, надиктоване або записане. Списки покупок, обов’язки та голосування є на вкладці Orga.
 Pinnwand, Aufgabenverteilung, Abstimmungen und Übergabe	Дошка, розподіл обов’язків, голосування та передача зміни
 Schule, Kita, Haushalt oder Pinnwand: Blendet aus, was ihr nicht braucht. Dann bleibt die App übersichtlich.	Школа, садок, дім чи дошка: приховайте те, що вам не потрібно. Так застосунок лишається зрозумілим.
-Schulferien, Speiseplan, Elternabende und Fristen	Шкільні канікули, меню, батьківські збори й терміни
 Speichere ab und zu eine Sicherung in einem Cloud-Speicher, zum Beispiel Google Drive. Das geht in den Einstellungen unter „Daten und Sicherung“.	Час від часу зберігай резервну копію на Google Drive (наприклад). Це в налаштуваннях у «Дані та резервна копія».
 Spielen und Rituale	Ігри та ритуали
 Sprachnachricht	Голосове повідомлення
@@ -3773,10 +3772,8 @@ Archiv	Архів
 Hier stehen die neuesten {0} erledigten Termine. Ältere findet die Suche unter „Mehr“.	Тут найновіші завершені події, щонайбільше {0}. Старіші знайде пошук у «Більше».
 Erledigte Termine, für alle in der Familie.	Завершені події, для всієї родини.
 Was passiert nach einem Termin?	Що відбувається після події?
-Sechs Stunden nach dem Beginn fragt die App in einem Fenster, ob der Termin erledigt ist. „Erledigt“ legt ihn ins Archiv, „Verschieben“ gibt ihm einen neuen Tag, und bei „Später“ fragt sie am nächsten Tag noch einmal. Das Archiv steht unten bei den Terminen. Gefragt wird nur, wer den Termin ändern darf, und nur bei einmaligen Terminen der letzten zwei Wochen.\n\nMit „Gelesen“ verschwindet ein Termin von „Heute“, aber nur auf diesem Handy. Die Erinnerung kommt trotzdem.	Через шість годин після початку вікно запитує, чи подія завершена. «Зроблено» кладе її в архів, «Перенести» дає новий день, а після «Пізніше» застосунок запитає знову наступного дня. Архів розташований унизу біля подій. Запитують лише тих, хто може змінювати подію, і лише про одноразові події за останні два тижні.\n\nПісля «Прочитано» подія зникає з «Сьогодні», але лише на цьому телефоні. Нагадування все одно прийде.
 Nach dem Termin	Після події
 Sechs Stunden danach fragt die App, ob er erledigt ist oder verschoben werden soll. Erledigtes liegt im Archiv, und „Gelesen“ räumt Termine von „Heute“ weg.	Через шість годин застосунок запитує, чи подія завершена, чи її перенести. Завершені лежать в архіві, а «Прочитано» прибирає події з «Сьогодні».
-Im Archiv liegen erledigte Termine. Die App fragt sechs Stunden nach einem Termin, ob er erledigt ist.	В архіві лежать завершені події. Через шість годин після події застосунок запитує, чи вона завершена.
 Ab wann gilt die Änderung?	Відколи діє зміна?
 Ab {0} beenden	Завершити з: {0}
 Alle 3 Monate	Кожні 3 місяці
@@ -3958,7 +3955,6 @@ Kita oder Schule wartet auf eine Antwort.	Садок чи школа чекає 
 Kita oder Schule wartet auf {0} Antworten.	Садок чи школа чекає на відповіді: {0}.
 Kita und Schule per QR-Code (Beta)	Садок і школа через QR-код (бета)
 Kita, Schule oder Verein bekommt nur, was du auswählst, und gibt dir Elternbriefe und Termine zurück. Alles wandert als verschlüsselter QR-Code von Bildschirm zu Kamera. Das ist noch eine Beta, und die Einrichtung braucht Zwergentakt auch.	Садок, школа чи гурток отримує лише те, що ти вибираєш, і дає тобі листи та події. Усе передається як зашифрований QR-код з екрана на камеру. Це ще бета, і організації теж потрібен Zwergentakt.
-Kita, Übergabe per QR-Code, Babysitter und Tagesmutter	Садок, передача QR-кодом, няня й денний догляд
 Kontakte und weitere Angaben trägst du auf der Notfallkarte ein, Abholberechtigte unter „Kita“.	Контакти та інші відомості запиши в картку екстреної допомоги, а хто може забирати, у «Садок».
 Langsamer	Повільніше
 Lesen kann sie nur, wer die Datei und einen gültigen Code hat. Jede Person hat einen eigenen. Der Einladungscode gilt einmal, danach bekommt das Handy einen neuen. Google Drive oder ein anderer Speicherort sieht nur eine verschlüsselte Datei (AES-256) mit Name, Größe und Zeit.	Прочитати його може лише той, хто має файл і дійсний код. У кожного свій. Код запрошення діє один раз, потім телефон отримує новий. Google Диск чи інше сховище бачить лише зашифрований файл (AES-256) з назвою, розміром і часом.
@@ -4584,7 +4580,6 @@ Abgeholt: {0}	Отримано: {0}
 Bei Übergaben zeigt die App nur noch einen Code. Ist es viel, verbindet er die beiden Android-Handys direkt, ohne Internet und verschlüsselt.	Під час передачі застосунок тепер показує лише один код. Якщо даних багато, він з’єднує два телефони Android напряму, зашифровано й без інтернету.
 Beide Geräte müssen im selben WLAN sein. Das andere verbindet sich nach dem Scannen von selbst.	Обидва пристрої мають бути в одній мережі Wi-Fi. Другий під’єднається сам після сканування.
 Der Code verbindet die beiden Handys, die Angaben gehen dann direkt hinüber. Dafür öffnet dieses Handy kurz ein eigenes WLAN, das nicht ins Internet führt. Android fragt deshalb nach „Geräte in der Nähe“. Deinen Standort nutzt die App nicht.	Код з’єднує два телефони, потім відомості переходять напряму. Для цього телефон ненадовго відкриває власну мережу Wi-Fi, яка не веде в інтернет. Тому Android питає про «Пристрої поблизу». Твоє місцезнаходження застосунок не використовує.
-Der Termin wiederholt sich. Gelöscht werden alle Tage.	Подія повторюється. Буде видалено всі дні.
 Die Geräte haben sich nicht gefunden. Lass den Code auf dem anderen Gerät offen, schalte hier WLAN ein, scanne noch einmal und tippe bei der Frage von Android auf „Verbinden“. Klappt es nicht, tippe dort auf „Klappt nicht?“.	Пристрої не знайшли один одного. Залиш код відкритим на іншому пристрої, увімкни тут Wi-Fi, відскануй ще раз і натисни «Під’єднати», коли запитає Android. Якщо не вийде, натисни там «Не виходить?».
 Dieses Handy ist in keinem WLAN und kann gerade keines öffnen. Schalte WLAN ein und den Flugmodus oder einen eigenen Hotspot aus. Oder lass viele kleine Codes nacheinander durchlaufen.	Цей телефон не під’єднаний до Wi-Fi і зараз не може відкрити свою мережу. Увімкни Wi-Fi і вимкни режим польоту або власну точку доступу. Або покажи багато маленьких кодів поспіль.
 Direkt abgeglichen: {0}	Синхронізовано напряму: {0}
@@ -4763,3 +4758,62 @@ Das entscheidest du für jede Person einzeln, auch bei Großeltern. Beides zusam
 Wie soll die Person dabei sein?	Як ця людина має брати участь?
 In welche Familie?	До якої сім’ї?
 Eine Rolle wirkt erst, wenn die Person mit einer Einladung auf dem eigenen Handy zur Familie gehört. Wer nur über „Betreuung“ verbunden ist, sieht außerhalb einer Übergabe nichts.	Роль діє лише тоді, коли людина за запрошенням належить до сім’ї на власному телефоні. Хто пов’язаний лише через «Догляд», поза передачею нічого не бачить.
+2 Std vorher	За 2 години
+Alle Termine aus dieser Datei sind schon eingetragen.	Усі події з цього файлу вже записані.
+Alle abwählen	Зняти вибір
+Alle auswählen	Вибрати всі
+Alle löschen	Видалити всі
+Alle zwei Wochen	Кожні два тижні
+Als Bild versenden	Надіслати як зображення
+Angaben für Kita oder Schule, Babysitter und Tagesmutter	Дані для садка чи школи, няні й денного догляду
+Das Bild konnte nicht erstellt werden.	Не вдалося створити зображення.
+Das Einlesen ist einmalig und kein Abgleich. Höchstens 500 Termine gehen auf einmal. Wiederholungen, die Zwergentakt nicht kennt, werden für ein Jahr einzeln eingetragen.	Імпорт одноразовий і не синхронізується. За один раз щонайбільше 500 подій. Повторення, яких Zwergentakt не знає, записуються окремо на рік.
+Das ist keine Kalenderdatei. Sie endet meist auf .ics.	Це не файл календаря. Зазвичай він закінчується на .ics.
+Der Kalender beginnt immer beim aktuellen Monat, und „Was möchtet ihr festhalten?“ fragt jetzt auch nach der Kita. Im Browser und unter Windows stimmt jetzt die Sommerzeit. Prüft dort eingetragene Termine für den Sommer, sie können um eine Stunde verschoben sein.	Календар завжди починається з поточного місяця, а «Що ви хочете записувати?» тепер запитує й про садок. У браузері та у Windows тепер правильний літній час. Перевірте записані там літні події, вони можуть бути зсунуті на годину.
+Der Termin dauert länger als der Abstand bis zum nächsten Mal.	Подія триває довше, ніж проміжок до наступного разу.
+Der Termin wiederholt sich. Soll er nur einmal ausfallen oder ganz weg?	Подія повторюється. Пропустити її лише раз чи видалити зовсім?
+Diese Woche	Цей тиждень
+Dieser Monat	Цей місяць
+Einmal ausfallen lassen	Пропустити один раз
+Eltern übernehmen Termine aus Dateien mit der Endung .ics, zum Beispiel vom Verein oder vom Abfallkalender. Vorher siehst du alles und wählst aus.	Батьки імпортують події з файлів із закінченням .ics, наприклад від гуртка чи графіка вивезення сміття. Спершу ти бачиш усе й вибираєш.
+Ende hinzufügen	Додати кінець
+Ende ändern	Змінити кінець
+Fällt am {0} aus. Zurück geht es im Termin unter „Mehr“.	Не відбудеться {0}. Повернути можна в події в розділі «Більше».
+Fällt aus am {0}	Не відбудеться {0}
+Gelesen wird nur auf diesem Gerät. Vergangenes fehlt hier. Tippe an, was nicht übernommen werden soll.	Файл читається лише на цьому пристрої. Минулого тут немає. Торкнися того, що не слід імпортувати.
+Im Archiv liegen erledigte Termine. Hier verschickst du den Kalender auch als Bild und liest Kalenderdateien ein.	В архіві лежать завершені події. Тут ти також надсилаєш календар як зображення й імпортуєш файли календаря.
+In dieser Datei stehen keine kommenden Termine.	У цьому файлі немає майбутніх подій.
+Ja, aus einer Kalenderdatei mit der Endung .ics. Viele Kalender, Schulen, Vereine und Abfallbetriebe bieten sie an. Eltern lesen sie unter „Alle Termine“, „Archiv, Export und mehr“ ein und wählen vorher aus, was übernommen wird. Gelesen wird nur auf diesem Gerät. Ändert sich der andere Kalender, liest du die Datei neu ein. Was schon eingetragen ist, kommt nicht doppelt.	Так, із файлу календаря із закінченням .ics. Їх пропонують багато календарів, шкіл, гуртків і служб вивезення сміття. Батьки імпортують їх у «Усі зустрічі й терміни», «Архів, експорт та інше» і спершу вибирають, що додати. Файл читається лише на цьому пристрої. Якщо інший календар зміниться, імпортуй файл знову. Уже записане не подвоїться.
+Jährlich	Щороку
+Kalender als Bild versenden	Надіслати календар як зображення
+Kalender versenden	Надіслати календар
+Kalenderdatei einlesen (.ics)	Імпортувати файл календаря (.ics)
+Kalenderdateien (.ics)	Файли календаря (.ics)
+Kalenderdateien einlesen	Імпорт файлів календаря
+Kann ich Termine aus einem anderen Kalender übernehmen?	Чи можна перенести події з іншого календаря?
+Kleine Korrekturen	Невеликі виправлення
+Länger als ein Jahr geht nicht.	Довше року не можна.
+Mehr: Wiederholen, Erinnern, Notiz	Більше: повторення, нагадування, нотатка
+Mit Terminliste	Зі списком подій
+Mitbringliste, Schließtage, Speiseplan und wer abholen darf	Що принести, вихідні садка, меню та хто може забирати
+Neue Wiederholungen	Нові повторення
+Nur Kalenderansicht	Лише вигляд календаря
+Nur am {0}	Лише {0}
+Ohne Ende	Без кінця
+Ohne Liste, Orte und Notizen. Private Termine stehen nur als „Privater Termin“ darin. Wer die Datei bekommt, kann sie lesen.	Без списку, місць і нотаток. Особисті події показано лише як «Особиста подія». Хто отримає файл, зможе його прочитати.
+Schulferien, Elternabende und Fristen	Шкільні канікули, батьківські збори й терміни
+Sechs Stunden nach dem Beginn, bei Terminen mit Ende nach dem Ende, fragt die App in einem Fenster, ob der Termin erledigt ist. „Erledigt“ legt ihn ins Archiv, „Verschieben“ gibt ihm einen neuen Tag, und bei „Später“ fragt sie am nächsten Tag noch einmal. Das Archiv steht unten bei den Terminen. Gefragt wird nur, wer den Termin ändern darf, und nur bei einmaligen Terminen der letzten zwei Wochen.\n\nMit „Gelesen“ verschwindet ein Termin von „Heute“, aber nur auf diesem Handy. Die Erinnerung kommt trotzdem.	Через шість годин після початку, а для подій із кінцем після кінця, вікно запитує, чи подія завершена. «Зроблено» кладе її в архів, «Перенести» дає новий день, а після «Пізніше» застосунок запитає знову наступного дня. Архів розташований унизу біля подій. Запитують лише тих, хто може змінювати подію, і лише про одноразові події за останні два тижні.\n\nПісля «Прочитано» подія зникає з «Сьогодні», але лише на цьому телефоні. Нагадування все одно прийде.
+Termine aus der Datei	Події з файлу
+Termine mit Ende und über mehrere Tage	Події з кінцем і на кілька днів
+Termine wiederholen sich auch alle zwei Wochen oder jährlich. Fällt einer einmal aus, bleibt der Rest der Reihe stehen.	Події повторюються також кожні два тижні або щороку. Якщо одна не відбудеться, решта серії залишиться.
+Tippe am Termin auf den Papierkorb und dann auf „Nur am“ mit dem Tag. Oder öffne den Termin und tippe unter „Mehr“ auf „Einmal ausfallen lassen“. Dort holst du den Tag auch wieder zurück.	Торкнися кошика біля події, а потім «Лише» з днем. Або відкрий подію й торкнися «Пропустити один раз» у розділі «Більше». Там можна й повернути день.
+Vom Elternabend bis zur Klassenfahrt: Beim Eintragen wählst du jetzt auch ein Ende oder ganze Tage. Das Formular ist kürzer, Seltenes steht hinter „Mehr“.	Від батьківських зборів до шкільної поїздки: тепер можна вибрати й кінець або цілі дні. Форма коротша, рідкісне сховане в «Більше».
+Was soll darauf sein?	Що має бути у файлі?
+Welches Mal fällt aus?	Який раз пропустити?
+Wie lasse ich einen Termin einmal ausfallen?	Як пропустити подію один раз?
+Woche, Monat oder Jahr ohne Terminliste, als PDF oder als Bild zum direkten Verschicken.	Тиждень, місяць або рік без списку подій, як PDF або зображення, яке можна одразу надіслати.
+Wähle mindestens einen Termin aus.	Вибери щонайменше одну подію.
+weitere bitte später neu einlesen	решту імпортуй пізніше
+{0} Termine	Дат: {0}
+Übernommen: {0}	Імпортовано: {0}
+{0} bis {1} Uhr	{0} – {1}
