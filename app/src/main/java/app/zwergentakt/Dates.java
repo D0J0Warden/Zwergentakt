@@ -50,7 +50,7 @@ final class Dates {
         t.log = (loud ? "!" : "") + String.join(",", l) + "\n" + note;
     }
 
-    /** Hinter den Erinnerungen stehen die Angaben aus Appointment.code. Apps vor 6.0.1 überlesen sie dort und lassen sie stehen. */
+    /** Hinter den Erinnerungen stehen die Angaben aus Appointment.code. Apps vor 6.0.31 überlesen sie dort und lassen sie stehen. */
     private static String code(Thing t) {
         int i = t.log.indexOf('\n');
         return (i < 0 ? t.log : t.log.substring(0, i)).replace("!", "");
@@ -115,7 +115,7 @@ final class Dates {
     }
 
     static boolean done(Thing t) {
-        // Eine App vor 6.0.1 hält Jährliches für einmalig und hakt es womöglich ganz ab.
+        // Eine App vor 6.0.31 hält Jährliches für einmalig und hakt es womöglich ganz ab.
         return t.state == 2 && plain(t, 0).repeat == 0;
     }
 

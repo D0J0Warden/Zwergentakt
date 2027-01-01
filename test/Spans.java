@@ -3,7 +3,7 @@ package app.zwergentakt;
 import java.time.*;
 import java.util.*;
 
-/** Ab 6.0.1: Termine mit Ende und über mehrere Tage, neue Wiederholungen, Ausfälle, fremde Kalenderdateien und die Kita in der Auswahl. */
+/** Ab 6.0.31: Termine mit Ende und über mehrere Tage, neue Wiederholungen, Ausfälle, fremde Kalenderdateien und die Kita in der Auswahl. */
 public class Spans {
     static int bad;
     static final ZoneId Z = ZoneId.of("Europe/Berlin");

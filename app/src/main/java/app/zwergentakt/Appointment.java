@@ -35,10 +35,10 @@ final class Appointment extends Item {
     /** Höchstens ein Jahr am Stück und so viele ausgefallene Tage. */
     static final int LONGEST = 366 * 1440, SKIPS = 100;
     private static final String MORE = "\n⏱";
-    /** So liest eine App vor 6.0.1 die neuen Wiederholungen: alle zwei Wochen als jede Woche, jährlich als einmalig. */
+    /** So liest eine App vor 6.0.31 die neuen Wiederholungen: alle zwei Wochen als jede Woche, jährlich als einmalig. */
     private static final int[] OLD = {0, 1, 2, 3, 2, 0};
 
-    /** Was Apps vor 6.0.1 nicht kennen, als Text. Sie lassen ihn stehen, ein eigenes Feld ließen sie weg, und die Datei ginge endlos hin und her. */
+    /** Was Apps vor 6.0.31 nicht kennen, als Text. Sie lassen ihn stehen, ein eigenes Feld ließen sie weg, und die Datei ginge endlos hin und her. */
     String code() {
         List<String> l = new ArrayList<>();
         if (span > 0) l.add("e" + span);

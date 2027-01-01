@@ -2,7 +2,7 @@
 
 `release.sh` legt nach dem Übernehmen eines Pull Requests das Release zur APK in diesem Ordner an.
 
-**Knöpfe in der README**: Jedes Release enthält je Gerät genau eine Datei, mit Version im Namen, dazu die winzige `stand.json`, in der die Handys nach Updates sehen. Die Knöpfe zeigen direkt auf diese Dateien, etwa `releases/download/V6.0/Zwergentakt-6.0.apk`. Deshalb bei jeder neuen Version die sechs Links in der README mit ändern.
+**Knöpfe in der README**: Jedes Release enthält je Gerät genau eine Datei, mit Version im Namen, dazu die winzige `stand.json`, in der die Handys nach Updates sehen. Die Knöpfe zeigen direkt auf diese Dateien, etwa `releases/download/V6.0.31/Zwergentakt-6.0.31.apk`. Deshalb bei jeder neuen Version die sechs Links in der README mit ändern.
 
 **Entwurf vorab**: Unter „Actions“ erst „Release“, dann „Windows“ mit „Run workflow“ auf dem Zweig der neuen Version starten. Es entsteht ein Entwurf mit allen Dateien, den nur Berechtigte sehen. Nach dem Übernehmen bringt `release.sh` ihn auf den übernommenen Stand, danach wird er wie sonst veröffentlicht.
 

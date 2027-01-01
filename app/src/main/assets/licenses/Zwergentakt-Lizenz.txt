@@ -33,16 +33,16 @@ Es gibt keine Zusage, dass Funktionen dauerhaft kostenlos bleiben. Der Rechteinh
 
 Zugesagt ist: Alles, was du bis dahin mit einer solchen Funktion eingetragen oder erstellt hast, bleibt dir erhalten.
 
-Ab Version 6.0.1 gilt außerdem:
+Ab Version 6.0.31 gilt außerdem:
 
 - Für Teile, die als kostenpflichtig gekennzeichnet sind, gelten weder die PolyForm Strict License 1.0.0 noch die zusätzlichen Erlaubnisse. Ihr Quellcode darf gelesen werden, soweit er veröffentlicht ist. Genutzt werden dürfen sie nur nach Bezahlung und zu den Bedingungen, die dort genannt sind. Ihr Quellcode kann auch ganz fehlen.
 - Den übrigen Quellcode für den eigenen privaten Gebrauch zu verändern bleibt erlaubt. Die Erlaubnis umfasst aber nicht, kostenpflichtige Teile ohne Bezahlung freizuschalten, eine Prüfung der Bezahlung zu entfernen oder zu umgehen oder eigene Bezahlfunktionen einzubauen.
 
 Zwingende gesetzliche Rechte bleiben unberührt.
 
-Für jede veröffentlichte Version gilt die Fassung dieser Lizenz, mit der sie erschienen ist. Dieser Abschnitt gilt ab Version 5.8, die Regeln zu gekennzeichneten kostenpflichtigen Teilen ab Version 6.0.1.
+Für jede veröffentlichte Version gilt die Fassung dieser Lizenz, mit der sie erschienen ist. Dieser Abschnitt gilt ab Version 5.8, die Regeln zu gekennzeichneten kostenpflichtigen Teilen ab Version 6.0.31.
 
-### Ergänzende Regeln ab Version 6.0.1
+### Ergänzende Regeln ab Version 6.0.31
 
 Vorrang: Widersprechen sich die PolyForm Strict License 1.0.0 und die Regeln für gekennzeichnete kostenpflichtige Teile, gelten die Regeln für die kostenpflichtigen Teile. Die Regeln zur Haftung in diesem Abschnitt gehen dem Abschnitt „No Liability“ der PolyForm Strict License 1.0.0 vor.
 
@@ -71,16 +71,16 @@ There is no promise that features will stay free of charge permanently. In later
 
 What is promised: everything you have entered or created with such a feature up to then remains yours and is kept.
 
-From version 6.0.1 the following also applies:
+From version 6.0.31 the following also applies:
 
 - Neither the PolyForm Strict License 1.0.0 nor the additional permissions apply to parts that are marked as paid. Their source code may be read as far as it is published. They may only be used after payment and under the terms stated there. Their source code may also be left out entirely.
 - Modifying the remaining source code for your own private use stays permitted. This permission does not, however, include unlocking paid parts without payment, removing or bypassing a payment check, or adding payment features of your own.
 
 Mandatory statutory rights remain unaffected.
 
-Each published version is covered by the wording of this licence it was released with. This section applies from version 5.8, the rules on parts marked as paid from version 6.0.1.
+Each published version is covered by the wording of this licence it was released with. This section applies from version 5.8, the rules on parts marked as paid from version 6.0.31.
 
-### Supplementary rules from version 6.0.1
+### Supplementary rules from version 6.0.31
 
 Precedence: If the PolyForm Strict License 1.0.0 and the rules for parts marked as paid conflict, the rules for paid parts apply. The liability rules in this section take precedence over the “No Liability” section of the PolyForm Strict License 1.0.0.
 

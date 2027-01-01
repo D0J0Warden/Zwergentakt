@@ -2,9 +2,9 @@
 
 Alle Versionen von Zwergentakt, die neueste zuerst. Ab 2.0 installiert sich jede Version als Update über die alte, die Einträge bleiben erhalten.
 
-## 6.0 (31.12.2026, Entwurf)
+## 6.0 (04.01.2027)
 
-In der App heißt diese Version 6.0.1. Wer schon 6.0 installiert hat, bekommt sie als Update.
+In der App heißt diese Version 6.0.31. Wer schon 6.0 installiert hat, bekommt sie als Update.
 
 - **Termine mit Ende und über mehrere Tage**: Unter dem Beginn lässt sich ein Ende wählen, auch an einem anderen Tag, dazu ganze Tage. Im Kalender steht der Termin an jedem seiner Tage. Das Formular zeigt nur noch Titel, Personen, Beginn und Ende, alles Weitere steht hinter „Mehr“.
 - **Neue Wiederholungen**: Termine wiederholen sich auch alle zwei Wochen und jährlich. Ein einzelnes Mal fällt auf Wunsch aus, über den Papierkorb am Termin oder im Formular, und lässt sich zurückholen. Handys mit einer älteren Version zeigen „Alle zwei Wochen“ als wöchentlich, „Jährlich“ als einmalig und ausgefallene Tage weiterhin, bis sie aktualisiert sind.
