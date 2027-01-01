@@ -42,6 +42,18 @@ Zwingende gesetzliche Rechte bleiben unberührt.
 
 Für jede veröffentlichte Version gilt die Fassung dieser Lizenz, mit der sie erschienen ist. Dieser Abschnitt gilt ab Version 5.8, die Regeln zu gekennzeichneten kostenpflichtigen Teilen ab Version 6.0.1.
 
+### Ergänzende Regeln ab Version 6.0.1
+
+Vorrang: Widersprechen sich die PolyForm Strict License 1.0.0 und die Regeln für gekennzeichnete kostenpflichtige Teile, gelten die Regeln für die kostenpflichtigen Teile. Die Regeln zur Haftung in diesem Abschnitt gehen dem Abschnitt „No Liability“ der PolyForm Strict License 1.0.0 vor.
+
+Öffentliche Kopien: Eine unveränderte Kopie des Quellcodes auf GitHub ist erlaubt. Eine öffentlich zugängliche Kopie mit Änderungen, zum Beispiel ein öffentlicher Fork, gilt als Veröffentlichung einer veränderten Fassung und ist nicht erlaubt. Ausgenommen ist eine Kopie, die nur dazu dient, dem Rechteinhaber eine Änderung vorzuschlagen, solange dieser Vorschlag offen ist. Rechte, die sich aus den Nutzungsbedingungen von GitHub ergeben, bleiben unberührt.
+
+Beiträge: Wer dem Rechteinhaber einen Beitrag zur Aufnahme in Zwergentakt schickt, zum Beispiel Code, Übersetzungen, Texte oder Bilder, behält das Urheberrecht daran. Der Rechteinhaber erhält daran kostenlos das nicht ausschließliche, weltweite, zeitlich unbegrenzte, unwiderrufliche und übertragbare Recht, den Beitrag für jeden Zweck zu nutzen, zu verändern, zu veröffentlichen, weiterzugeben und unter anderen Bedingungen zu lizenzieren, auch in kostenpflichtigen Teilen. Wer einen Beitrag schickt, versichert, dass er dazu berechtigt ist. Ein Anspruch auf Aufnahme oder Bezahlung besteht nicht.
+
+Haftung: Die kostenlose App wird so bereitgestellt, wie sie ist. Der Rechteinhaber haftet nach den gesetzlichen Vorschriften bei Vorsatz und grober Fahrlässigkeit, bei der Verletzung von Leben, Körper oder Gesundheit, nach dem Produkthaftungsgesetz und überall dort, wo das Gesetz eine Haftung zwingend vorschreibt. Darüber hinaus ist die Haftung ausgeschlossen, soweit das Gesetz es erlaubt.
+
+Nur Richtwerte: Angaben zu Schlaf, Entwicklung, Ernährung und Gesundheit sind Richtwerte und können falsch oder veraltet sein. Sie sind keine Diagnose und ersetzen keinen ärztlichen Rat. Im Notfall gilt der Notruf 112.
+
 ## Additional permissions
 
 In addition to the PolyForm Strict License 1.0.0, the licensor allows everyone, free of charge:
@@ -67,6 +79,18 @@ From version 6.0.1 the following also applies:
 Mandatory statutory rights remain unaffected.
 
 Each published version is covered by the wording of this licence it was released with. This section applies from version 5.8, the rules on parts marked as paid from version 6.0.1.
+
+### Supplementary rules from version 6.0.1
+
+Precedence: If the PolyForm Strict License 1.0.0 and the rules for parts marked as paid conflict, the rules for paid parts apply. The liability rules in this section take precedence over the “No Liability” section of the PolyForm Strict License 1.0.0.
+
+Public copies: An unmodified copy of the source code on GitHub is permitted. A publicly accessible copy with changes, for example a public fork, counts as publishing a modified version and is not permitted. This does not apply to a copy that only serves to propose a change to the licensor, for as long as that proposal is open. Rights arising from the GitHub Terms of Service remain unaffected.
+
+Contributions: Anyone who sends the licensor a contribution for inclusion in Zwergentakt, for example code, translations, texts or images, keeps the copyright in it. The licensor receives, free of charge, the non-exclusive, worldwide, perpetual, irrevocable and transferable right to use, modify, publish and distribute the contribution for any purpose and to license it under other terms, including in paid parts. Anyone who sends a contribution confirms that they are entitled to do so. There is no claim to inclusion or payment.
+
+Liability: The free app is provided as it is. The licensor is liable under the statutory provisions for intent and gross negligence, for injury to life, body or health, under the German Product Liability Act and wherever the law makes liability mandatory. Any further liability is excluded as far as the law allows.
+
+Guide values only: Information on sleep, development, nutrition and health consists of guide values and may be wrong or out of date. It is not a diagnosis and does not replace medical advice. In an emergency in Europe, call 112.
 
 If the German and the English text of these additional permissions differ, the German text applies.
 
