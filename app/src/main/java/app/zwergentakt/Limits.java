@@ -56,6 +56,7 @@ final class Limits {
 
             new Row(3, ALL, "🏖️", "Schulferien", "Die App kennt nur die Ferien der deutschen Bundesländer, und nur so weit, wie sie schon feststehen. Alle anderen freien Tage trägst du selbst ein.", DATES, MainActivity.HOLIDAYS),
             new Row(3, ALL, "🔒", "Private Termine", "Sie stehen nur auf diesem Handy und in deiner eigenen Sicherung. Ohne Sicherung fehlen sie nach einem Handywechsel.", DATES, MainActivity.CHECKUPS),
+            new Row(3, ALL, "📥", "Kalenderdateien (.ics)", "Das Einlesen ist einmalig und kein Abgleich. Höchstens 500 Termine gehen auf einmal. Wiederholungen, die Zwergentakt nicht kennt, werden für ein Jahr einzeln eingetragen.", DATES),
             new Row(3, ANDROID, "🔔", "Erinnerungen", "Jedes Handy erinnert für sich. Sind Mitteilungen ausgeschaltet oder spart das Handy stark Strom, kommen sie später oder gar nicht.", TODAY, DATES, MainActivity.HABITS),
 
             new Row(4, ALL, "🏫", "Beide Seiten brauchen Zwergentakt", "Der erste Kontakt geht immer vor Ort per QR-Code. Fotos, Tagebuch und Schlaf lassen sich nicht übergeben.", LINKS, ORG),

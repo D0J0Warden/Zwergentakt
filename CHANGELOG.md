@@ -4,6 +4,16 @@ Alle Versionen von Zwergentakt, die neueste zuerst. Ab 2.0 installiert sich jede
 
 ## 6.0 (31.12.2026, Entwurf)
 
+In der App heißt diese Version 6.0.1. Wer schon 6.0 installiert hat, bekommt sie als Update.
+
+- **Termine mit Ende und über mehrere Tage**: Unter dem Beginn lässt sich ein Ende wählen, auch an einem anderen Tag, dazu ganze Tage. Im Kalender steht der Termin an jedem seiner Tage. Das Formular zeigt nur noch Titel, Personen, Beginn und Ende, alles Weitere steht hinter „Mehr“.
+- **Neue Wiederholungen**: Termine wiederholen sich auch alle zwei Wochen und jährlich. Ein einzelnes Mal fällt auf Wunsch aus, über den Papierkorb am Termin oder im Formular, und lässt sich zurückholen. Handys mit einer älteren Version zeigen „Alle zwei Wochen“ als wöchentlich, „Jährlich“ als einmalig und ausgefallene Tage weiterhin, bis sie aktualisiert sind.
+- **Kalenderdateien einlesen**: Eltern übernehmen Termine aus Dateien mit der Endung `.ics`, zum Beispiel vom Verein oder vom Abfallkalender. Gelesen wird nur auf dem Gerät, vorher ist alles zu sehen und einzeln abwählbar. Was schon eingetragen ist, kommt nicht doppelt, und das Einlesen lässt sich zehn Minuten lang zurücknehmen.
+- **Nur Kalenderansicht exportieren**: Woche, Monat, drei Monate oder Jahr gibt es ohne Terminliste als PDF und als Bild, das sich direkt versenden lässt. Private Termine stehen darin nur als „Privater Termin“.
+- **Kalender beginnt beim aktuellen Monat**: Monat und drei Monate öffneten sich manchmal bei dem Monat, der zuletzt zu sehen war. Jetzt beginnt jede Ansicht bei heute.
+- **Kita bei der Einrichtung**: „Was möchtet ihr festhalten?“ fragt jetzt auch nach der Kita mit Mitbringliste, Schließtagen und Speiseplan. Auf eingerichteten Handys bleibt alles, wie es war.
+- **Lizenz**: Für spätere kostenpflichtige Teile steht jetzt genau, was erlaubt ist. Derzeit gibt es keine.
+
 - **Neues Dateiformat `.zwergenfile`**: Die gemeinsame Datei und Sicherungen werden kleiner und bleiben auch nach Jahren schnell. Vorne steht ein Verzeichnis, dahinter je Kind und Jahr ein eigenes Fach, einzeln komprimiert und verschlüsselt. Nach der Umstellung erklärt ein Hinweis auf „Heute“, dass das Hochladen am Speicherort einige Minuten dauern kann.
 - **Umstellung von selbst**: Sobald alle Handys der Familie 6.0 haben, stellt die App die gemeinsame Datei um. Vorher legt sie eine Kopie an, danach vergleicht sie beide Fassungen Eintrag für Eintrag. Stimmt etwas nicht, bleibt die alte Datei. Ihr Name am Speicherort bleibt. Bis dahin zeigt eine Simulation auf der Familienseite Schritt für Schritt, was passieren wird. Alte Sicherungen mit der Endung `.json` lassen sich weiter einlesen, und eine lesbare Kopie als JSON gibt es weiterhin. Bei mehreren Familien stellt jede für sich um, die Übersicht zeigt den Stand je Familie.
 - **Termine für Mama, Papa, Kinder oder alle**: Unter „Orga“, „Alle Termine“ wählst du, wen ein Termin betrifft, auch mehrere Personen. Die Übersicht zeigt alles, was dieses Handy sehen darf, auch Elternabende, Klassenarbeiten und Schließtage, und lässt sich nach Namen filtern. Handys mit der Rolle „Kind“ sehen nur eigene Termine und die für alle.

@@ -79,7 +79,7 @@ final class Spots {
             look(MainActivity.SETTINGS, "Hier stellst du ein, ob die App Aufnahmen gleich als Text mitschreibt.", "Aufnahmen mitschreiben"),
             act(MainActivity.SETTINGS, "Tippe auf „Morgens wach gegen“ und stelle ein, wann ihr meistens aufsteht.", "Morgens wach gegen"),
             look(MainActivity.DATES, "Hier trägst du alles mit einem Datum ein: Termine für Mama, Papa, ein Kind oder alle, Elternabende, Fristen, Klassenarbeiten und Geburtstage.", "Termin eintragen"),
-            look(MainActivity.DATES, "Im Archiv liegen erledigte Termine. Die App fragt sechs Stunden nach einem Termin, ob er erledigt ist.", "Archiv, Export und mehr"),
+            look(MainActivity.DATES, "Im Archiv liegen erledigte Termine. Hier verschickst du den Kalender auch als Bild und liest Kalenderdateien ein.", "Archiv, Export und mehr"),
             look(MainActivity.BUDGET, "Oben siehst du, was in diesem Monat noch übrig ist. Hier trägst du eine Ausgabe ein.", "Ausgabe eintragen"),
             look(MainActivity.BUDGET, "Miete, Gehalt, Kindergeld oder Kitabeitrag trägst du einmal ein. Danach zählen sie in jedem Monat von selbst mit.", "Regelmäßiges eintragen"),
             act(MainActivity.TRIP, "Lege eine Reise an, dann schlägt die App die Packliste vor.", "Neue Reise"),
