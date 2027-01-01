@@ -796,14 +796,14 @@ final class DatesPage {
         takenIn = s.id;
         takenAt = android.os.SystemClock.elapsedRealtime();
         a.changed(s);
-        a.toast(T.t("{0} Termine übernommen.", l.size()));
+        a.toast(T.t("Übernommen: {0}", l.size()));
     }
 
     /** Zehn Minuten lang lässt sich das Einlesen als Ganzes zurücknehmen. */
     private void untake(LinearLayout page) {
         if (taken.isEmpty() || android.os.SystemClock.elapsedRealtime() - takenAt > 600_000) return;
         LinearLayout row = Ui.row(a);
-        row.addView(Ui.text(a, T.t("{0} Termine übernommen.", taken.size()), 15, Ui.DIM), Ui.share(a, 0));
+        row.addView(Ui.text(a, T.t("Übernommen: {0}", taken.size()), 15, Ui.DIM), Ui.share(a, 0));
         row.addView(Ui.button(a, T.t("Rückgängig"), false, v -> {
             Store s = store(takenIn);
             s.things.removeIf(x -> taken.contains(x.id));

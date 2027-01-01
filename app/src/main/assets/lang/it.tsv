@@ -3098,7 +3098,6 @@ Musik, Abendritual, Bildkarten, Sanduhr und Hobbys	Musica, rituale della sera, c
 Pinne eine kurze Nachricht an, getippt, gesprochen oder als Aufnahme. Einkaufslisten, Aufgaben und Abstimmungen findest du im Reiter Orga.	Appendi un breve messaggio, scritto, dettato o registrato. Liste della spesa, compiti e votazioni sono nella scheda Orga.
 Pinnwand, Aufgabenverteilung, Abstimmungen und Übergabe	Bacheca, divisione dei compiti, votazioni e passaggio di consegne
 Schule, Kita, Haushalt oder Pinnwand: Blendet aus, was ihr nicht braucht. Dann bleibt die App übersichtlich.	Scuola, asilo, casa o bacheca: nascondete ciò che non vi serve. Così l’app resta chiara.
-Schulferien, Speiseplan, Elternabende und Fristen	Vacanze scolastiche, menu, riunioni e scadenze
 Speichere ab und zu eine Sicherung in einem Cloud-Speicher, zum Beispiel Google Drive. Das geht in den Einstellungen unter „Daten und Sicherung“.	Ogni tanto salva un backup su Google Drive (per esempio). Si fa nelle impostazioni, in «Dati e backup».
 Spielen und Rituale	Giochi e rituali
 Sprachnachricht	Messaggio vocale
@@ -3773,10 +3772,8 @@ Archiv	Archivio
 Hier stehen die neuesten {0} erledigten Termine. Ältere findet die Suche unter „Mehr“.	Qui ci sono i {0} appuntamenti conclusi più recenti. La ricerca in «Altro» trova quelli più vecchi.
 Erledigte Termine, für alle in der Familie.	Appuntamenti conclusi, per tutta la famiglia.
 Was passiert nach einem Termin?	Cosa succede dopo un appuntamento?
-Sechs Stunden nach dem Beginn fragt die App in einem Fenster, ob der Termin erledigt ist. „Erledigt“ legt ihn ins Archiv, „Verschieben“ gibt ihm einen neuen Tag, und bei „Später“ fragt sie am nächsten Tag noch einmal. Das Archiv steht unten bei den Terminen. Gefragt wird nur, wer den Termin ändern darf, und nur bei einmaligen Terminen der letzten zwei Wochen.\n\nMit „Gelesen“ verschwindet ein Termin von „Heute“, aber nur auf diesem Handy. Die Erinnerung kommt trotzdem.	Sei ore dopo l’inizio una finestra chiede se l’appuntamento è concluso. «Fatto» lo mette in archivio, «Sposta» gli dà un nuovo giorno e con «Più tardi» l’app lo chiede di nuovo il giorno dopo. L’archivio è in fondo agli appuntamenti. Viene chiesto solo a chi può modificare l’appuntamento, e solo per appuntamenti singoli delle ultime due settimane.\n\nCon «Letto» un appuntamento sparisce da «Oggi», ma solo su questo telefono. Il promemoria arriva comunque.
 Nach dem Termin	Dopo l’appuntamento
 Sechs Stunden danach fragt die App, ob er erledigt ist oder verschoben werden soll. Erledigtes liegt im Archiv, und „Gelesen“ räumt Termine von „Heute“ weg.	Sei ore dopo l’app chiede se è concluso o da spostare. Quelli conclusi sono in archivio, e «Letto» toglie gli appuntamenti da «Oggi».
-Im Archiv liegen erledigte Termine. Die App fragt sechs Stunden nach einem Termin, ob er erledigt ist.	In archivio ci sono gli appuntamenti conclusi. Sei ore dopo un appuntamento l’app chiede se è concluso.
 Ab wann gilt die Änderung?	Da quando vale la modifica?
 Ab {0} beenden	Termina da {0}
 Alle 3 Monate	Ogni 3 mesi
@@ -3958,7 +3955,6 @@ Kita oder Schule wartet auf eine Antwort.	Asilo o scuola aspetta una risposta.
 Kita oder Schule wartet auf {0} Antworten.	Asilo o scuola aspetta {0} risposte.
 Kita und Schule per QR-Code (Beta)	Asilo e scuola tramite codice QR (beta)
 Kita, Schule oder Verein bekommt nur, was du auswählst, und gibt dir Elternbriefe und Termine zurück. Alles wandert als verschlüsselter QR-Code von Bildschirm zu Kamera. Das ist noch eine Beta, und die Einrichtung braucht Zwergentakt auch.	Asilo, scuola o associazione riceve solo ciò che scegli e ti dà lettere e appuntamenti. Tutto passa come codice QR cifrato da schermo a fotocamera. È ancora una beta, e anche l’organizzazione ha bisogno di Zwergentakt.
-Kita, Übergabe per QR-Code, Babysitter und Tagesmutter	Asilo, consegna tramite codice QR, babysitter e tagesmutter
 Kontakte und weitere Angaben trägst du auf der Notfallkarte ein, Abholberechtigte unter „Kita“.	Contatti e altri dati si inseriscono nella scheda di emergenza, chi può venire a prendere in «Nido o asilo».
 Langsamer	Più lento
 Lesen kann sie nur, wer die Datei und einen gültigen Code hat. Jede Person hat einen eigenen. Der Einladungscode gilt einmal, danach bekommt das Handy einen neuen. Google Drive oder ein anderer Speicherort sieht nur eine verschlüsselte Datei (AES-256) mit Name, Größe und Zeit.	Può leggerlo solo chi ha il file e un codice valido. Ogni persona ha il suo. Il codice d’invito vale una volta, poi il telefono ne riceve uno nuovo. Google Drive o un altro luogo vede solo un file cifrato (AES-256) con nome, dimensione e ora.
@@ -4584,7 +4580,6 @@ Abgeholt: {0}	Ritirato: {0}
 Bei Übergaben zeigt die App nur noch einen Code. Ist es viel, verbindet er die beiden Android-Handys direkt, ohne Internet und verschlüsselt.	Per le consegne l’app mostra ora un solo codice. Se i dati sono molti, collega direttamente i due telefoni Android, cifrato e senza internet.
 Beide Geräte müssen im selben WLAN sein. Das andere verbindet sich nach dem Scannen von selbst.	I due dispositivi devono essere nella stessa rete Wi-Fi. L’altro si collega da solo dopo la scansione.
 Der Code verbindet die beiden Handys, die Angaben gehen dann direkt hinüber. Dafür öffnet dieses Handy kurz ein eigenes WLAN, das nicht ins Internet führt. Android fragt deshalb nach „Geräte in der Nähe“. Deinen Standort nutzt die App nicht.	Il codice collega i due telefoni, poi i dati passano direttamente. Per questo il telefono apre per poco una propria rete Wi-Fi che non porta a internet. Perciò Android chiede dei «Dispositivi nelle vicinanze». L’app non usa la tua posizione.
-Der Termin wiederholt sich. Gelöscht werden alle Tage.	L’appuntamento si ripete. Verranno eliminati tutti i giorni.
 Die Geräte haben sich nicht gefunden. Lass den Code auf dem anderen Gerät offen, schalte hier WLAN ein, scanne noch einmal und tippe bei der Frage von Android auf „Verbinden“. Klappt es nicht, tippe dort auf „Klappt nicht?“.	I dispositivi non si sono trovati. Lascia aperto il codice sull’altro dispositivo, attiva qui il Wi-Fi, scansiona di nuovo e tocca «Connetti» quando Android lo chiede. Se non funziona, tocca lì «Non funziona?».
 Dieses Handy ist in keinem WLAN und kann gerade keines öffnen. Schalte WLAN ein und den Flugmodus oder einen eigenen Hotspot aus. Oder lass viele kleine Codes nacheinander durchlaufen.	Questo telefono non è in nessuna rete Wi-Fi e ora non può aprirne una. Attiva il Wi-Fi e disattiva la modalità aereo o il tuo hotspot. Oppure lascia scorrere molti piccoli codici.
 Direkt abgeglichen: {0}	Sincronizzato direttamente: {0}
@@ -4763,3 +4758,62 @@ Das entscheidest du für jede Person einzeln, auch bei Großeltern. Beides zusam
 Wie soll die Person dabei sein?	Come deve partecipare la persona?
 In welche Familie?	In quale famiglia?
 Eine Rolle wirkt erst, wenn die Person mit einer Einladung auf dem eigenen Handy zur Familie gehört. Wer nur über „Betreuung“ verbunden ist, sieht außerhalb einer Übergabe nichts.	Un ruolo ha effetto solo quando la persona fa parte della famiglia sul suo telefono grazie a un invito. Chi è collegato solo tramite «Assistenza» non vede nulla al di fuori di una consegna.
+2 Std vorher	2 h prima
+Alle Termine aus dieser Datei sind schon eingetragen.	Tutti gli appuntamenti di questo file sono già inseriti.
+Alle abwählen	Deseleziona tutto
+Alle auswählen	Seleziona tutto
+Alle löschen	Elimina tutti
+Alle zwei Wochen	Ogni due settimane
+Als Bild versenden	Invia come immagine
+Angaben für Kita oder Schule, Babysitter und Tagesmutter	Informazioni per asilo o scuola, babysitter e tagesmutter
+Das Bild konnte nicht erstellt werden.	Non è stato possibile creare l’immagine.
+Das Einlesen ist einmalig und kein Abgleich. Höchstens 500 Termine gehen auf einmal. Wiederholungen, die Zwergentakt nicht kennt, werden für ein Jahr einzeln eingetragen.	L’importazione avviene una sola volta e non sincronizza. Al massimo 500 appuntamenti alla volta. Le ripetizioni che Zwergentakt non conosce vengono inserite una per una per un anno.
+Das ist keine Kalenderdatei. Sie endet meist auf .ics.	Questo non è un file di calendario. Di solito termina con .ics.
+Der Kalender beginnt immer beim aktuellen Monat, und „Was möchtet ihr festhalten?“ fragt jetzt auch nach der Kita. Im Browser und unter Windows stimmt jetzt die Sommerzeit. Prüft dort eingetragene Termine für den Sommer, sie können um eine Stunde verschoben sein.	Il calendario inizia sempre dal mese corrente e «Cosa volete annotare?» ora chiede anche dell’asilo. Nel browser e su Windows l’ora legale ora è corretta. Controllate gli appuntamenti estivi inseriti lì, possono essere spostati di un’ora.
+Der Termin dauert länger als der Abstand bis zum nächsten Mal.	L’appuntamento dura più dell’intervallo fino alla volta successiva.
+Der Termin wiederholt sich. Soll er nur einmal ausfallen oder ganz weg?	L’appuntamento si ripete. Deve saltare solo una volta o essere eliminato del tutto?
+Diese Woche	Questa settimana
+Dieser Monat	Questo mese
+Einmal ausfallen lassen	Salta una volta
+Eltern übernehmen Termine aus Dateien mit der Endung .ics, zum Beispiel vom Verein oder vom Abfallkalender. Vorher siehst du alles und wählst aus.	I genitori importano appuntamenti da file che terminano con .ics, per esempio dell’associazione o della raccolta rifiuti. Prima vedi tutto e scegli.
+Ende hinzufügen	Aggiungi fine
+Ende ändern	Modifica fine
+Fällt am {0} aus. Zurück geht es im Termin unter „Mehr“.	Salta il {0}. Puoi annullare nell’appuntamento, sotto «Altro».
+Fällt aus am {0}	Salta il {0}
+Gelesen wird nur auf diesem Gerät. Vergangenes fehlt hier. Tippe an, was nicht übernommen werden soll.	Il file viene letto solo su questo dispositivo. Il passato non compare. Tocca ciò che non va importato.
+Im Archiv liegen erledigte Termine. Hier verschickst du den Kalender auch als Bild und liest Kalenderdateien ein.	In archivio ci sono gli appuntamenti conclusi. Qui invii anche il calendario come immagine e importi file di calendario.
+In dieser Datei stehen keine kommenden Termine.	In questo file non ci sono appuntamenti futuri.
+Ja, aus einer Kalenderdatei mit der Endung .ics. Viele Kalender, Schulen, Vereine und Abfallbetriebe bieten sie an. Eltern lesen sie unter „Alle Termine“, „Archiv, Export und mehr“ ein und wählen vorher aus, was übernommen wird. Gelesen wird nur auf diesem Gerät. Ändert sich der andere Kalender, liest du die Datei neu ein. Was schon eingetragen ist, kommt nicht doppelt.	Sì, da un file di calendario che termina con .ics. Molti calendari, scuole, associazioni e servizi rifiuti li offrono. I genitori li importano sotto «Tutti gli appuntamenti», «Archivio, esportazione e altro» e scelgono prima cosa importare. Il file viene letto solo su questo dispositivo. Se l’altro calendario cambia, importa di nuovo il file. Ciò che è già inserito non viene duplicato.
+Jährlich	Ogni anno
+Kalender als Bild versenden	Invia calendario come immagine
+Kalender versenden	Invia calendario
+Kalenderdatei einlesen (.ics)	Importa file di calendario (.ics)
+Kalenderdateien (.ics)	File di calendario (.ics)
+Kalenderdateien einlesen	Importare file di calendario
+Kann ich Termine aus einem anderen Kalender übernehmen?	Posso importare appuntamenti da un altro calendario?
+Kleine Korrekturen	Piccole correzioni
+Länger als ein Jahr geht nicht.	Non può durare più di un anno.
+Mehr: Wiederholen, Erinnern, Notiz	Altro: ripetizione, promemoria, nota
+Mit Terminliste	Con elenco degli appuntamenti
+Mitbringliste, Schließtage, Speiseplan und wer abholen darf	Cose da portare, giorni di chiusura, menu e chi può ritirare
+Neue Wiederholungen	Nuove ripetizioni
+Nur Kalenderansicht	Solo vista calendario
+Nur am {0}	Solo il {0}
+Ohne Ende	Senza fine
+Ohne Liste, Orte und Notizen. Private Termine stehen nur als „Privater Termin“ darin. Wer die Datei bekommt, kann sie lesen.	Senza elenco, luoghi e note. Gli appuntamenti privati compaiono solo come «Appuntamento privato». Chi riceve il file può leggerlo.
+Schulferien, Elternabende und Fristen	Vacanze scolastiche, riunioni e scadenze
+Sechs Stunden nach dem Beginn, bei Terminen mit Ende nach dem Ende, fragt die App in einem Fenster, ob der Termin erledigt ist. „Erledigt“ legt ihn ins Archiv, „Verschieben“ gibt ihm einen neuen Tag, und bei „Später“ fragt sie am nächsten Tag noch einmal. Das Archiv steht unten bei den Terminen. Gefragt wird nur, wer den Termin ändern darf, und nur bei einmaligen Terminen der letzten zwei Wochen.\n\nMit „Gelesen“ verschwindet ein Termin von „Heute“, aber nur auf diesem Handy. Die Erinnerung kommt trotzdem.	Sei ore dopo l’inizio, o dopo la fine se c’è, una finestra chiede se l’appuntamento è concluso. «Fatto» lo mette in archivio, «Sposta» gli dà un nuovo giorno e con «Più tardi» l’app lo chiede di nuovo il giorno dopo. L’archivio è in fondo agli appuntamenti. Viene chiesto solo a chi può modificare l’appuntamento, e solo per appuntamenti singoli delle ultime due settimane.\n\nCon «Letto» un appuntamento sparisce da «Oggi», ma solo su questo telefono. Il promemoria arriva comunque.
+Termine aus der Datei	Appuntamenti dal file
+Termine mit Ende und über mehrere Tage	Appuntamenti con fine e su più giorni
+Termine wiederholen sich auch alle zwei Wochen oder jährlich. Fällt einer einmal aus, bleibt der Rest der Reihe stehen.	Gli appuntamenti si ripetono anche ogni due settimane o ogni anno. Se uno salta, il resto della serie rimane.
+Tippe am Termin auf den Papierkorb und dann auf „Nur am“ mit dem Tag. Oder öffne den Termin und tippe unter „Mehr“ auf „Einmal ausfallen lassen“. Dort holst du den Tag auch wieder zurück.	Tocca il cestino dell’appuntamento e poi «Solo il» con il giorno. Oppure apri l’appuntamento e tocca «Salta una volta» sotto «Altro». Lì puoi anche ripristinare il giorno.
+Vom Elternabend bis zur Klassenfahrt: Beim Eintragen wählst du jetzt auch ein Ende oder ganze Tage. Das Formular ist kürzer, Seltenes steht hinter „Mehr“.	Dalla riunione dei genitori alla gita scolastica: ora puoi scegliere anche una fine o giorni interi. Il modulo è più breve, ciò che serve di rado sta sotto «Altro».
+Was soll darauf sein?	Cosa deve contenere?
+Welches Mal fällt aus?	Quale data salta?
+Wie lasse ich einen Termin einmal ausfallen?	Come faccio saltare un appuntamento una volta sola?
+Woche, Monat oder Jahr ohne Terminliste, als PDF oder als Bild zum direkten Verschicken.	Settimana, mese o anno senza elenco degli appuntamenti, come PDF o come immagine da inviare subito.
+Wähle mindestens einen Termin aus.	Scegli almeno un appuntamento.
+weitere bitte später neu einlesen	importa gli altri più avanti
+{0} Termine	{0} date
+Übernommen: {0}	Importati: {0}
+{0} bis {1} Uhr	{0} – {1}

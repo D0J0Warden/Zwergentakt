@@ -11,6 +11,7 @@ In der App heißt diese Version 6.0.1. Wer schon 6.0 installiert hat, bekommt si
 - **Kalenderdateien einlesen**: Eltern übernehmen Termine aus Dateien mit der Endung `.ics`, zum Beispiel vom Verein oder vom Abfallkalender. Gelesen wird nur auf dem Gerät, vorher ist alles zu sehen und einzeln abwählbar. Was schon eingetragen ist, kommt nicht doppelt, und das Einlesen lässt sich zehn Minuten lang zurücknehmen.
 - **Nur Kalenderansicht exportieren**: Woche, Monat, drei Monate oder Jahr gibt es ohne Terminliste als PDF und als Bild, das sich direkt versenden lässt. Private Termine stehen darin nur als „Privater Termin“.
 - **Kalender beginnt beim aktuellen Monat**: Monat und drei Monate öffneten sich manchmal bei dem Monat, der zuletzt zu sehen war. Jetzt beginnt jede Ansicht bei heute.
+- **Sommerzeit im Browser und unter Windows**: Beide rechneten ganzjährig mit der Winterzeit. Wer dort Termine für den Sommer eingetragen hat, sollte sie einmal prüfen, sie können um eine Stunde verschoben sein. Auf Android war das nie falsch.
 - **Kita bei der Einrichtung**: „Was möchtet ihr festhalten?“ fragt jetzt auch nach der Kita mit Mitbringliste, Schließtagen und Speiseplan. Auf eingerichteten Handys bleibt alles, wie es war.
 - **Lizenz**: Für spätere kostenpflichtige Teile steht jetzt genau, was erlaubt ist. Derzeit gibt es keine.
 

@@ -3098,7 +3098,6 @@ Musik, Abendritual, Bildkarten, Sanduhr und Hobbys	Muziek, avondritueel, plaatje
 Pinne eine kurze Nachricht an, getippt, gesprochen oder als Aufnahme. Einkaufslisten, Aufgaben und Abstimmungen findest du im Reiter Orga.	Prik een kort bericht op, getypt, ingesproken of opgenomen. Boodschappenlijsten, taken en stemmingen vind je op het tabblad Orga.
 Pinnwand, Aufgabenverteilung, Abstimmungen und Übergabe	Prikbord, taakverdeling, stemmingen en overdracht
 Schule, Kita, Haushalt oder Pinnwand: Blendet aus, was ihr nicht braucht. Dann bleibt die App übersichtlich.	School, opvang, huishouden of prikbord: verberg wat jullie niet nodig hebben. Zo blijft de app overzichtelijk.
-Schulferien, Speiseplan, Elternabende und Fristen	Schoolvakanties, menu, ouderavonden en deadlines
 Speichere ab und zu eine Sicherung in einem Cloud-Speicher, zum Beispiel Google Drive. Das geht in den Einstellungen unter „Daten und Sicherung“.	Sla af en toe een back-up op in Google Drive (bijvoorbeeld). Dat kan in de instellingen onder ‘Gegevens en back-up’.
 Spielen und Rituale	Spelen en rituelen
 Sprachnachricht	Spraakbericht
@@ -3773,10 +3772,8 @@ Archiv	Archief
 Hier stehen die neuesten {0} erledigten Termine. Ältere findet die Suche unter „Mehr“.	Hier staan de {0} nieuwste afgeronde afspraken. Oudere vind je met zoeken onder ‘Meer’.
 Erledigte Termine, für alle in der Familie.	Afgeronde afspraken, voor iedereen in het gezin.
 Was passiert nach einem Termin?	Wat gebeurt er na een afspraak?
-Sechs Stunden nach dem Beginn fragt die App in einem Fenster, ob der Termin erledigt ist. „Erledigt“ legt ihn ins Archiv, „Verschieben“ gibt ihm einen neuen Tag, und bei „Später“ fragt sie am nächsten Tag noch einmal. Das Archiv steht unten bei den Terminen. Gefragt wird nur, wer den Termin ändern darf, und nur bei einmaligen Terminen der letzten zwei Wochen.\n\nMit „Gelesen“ verschwindet ein Termin von „Heute“, aber nur auf diesem Handy. Die Erinnerung kommt trotzdem.	Zes uur na het begin vraagt een venster of de afspraak klaar is. ‘Afgerond’ legt hem in het archief, ‘Verplaatsen’ geeft hem een nieuwe dag en bij ‘Later’ vraagt de app het de volgende dag nog eens. Het archief staat onderaan bij de afspraken. Alleen wie de afspraak mag wijzigen krijgt de vraag, en alleen bij eenmalige afspraken van de laatste twee weken.\n\nMet ‘Gelezen’ verdwijnt een afspraak van ‘Vandaag’, maar alleen op deze telefoon. De herinnering komt gewoon.
 Nach dem Termin	Na de afspraak
 Sechs Stunden danach fragt die App, ob er erledigt ist oder verschoben werden soll. Erledigtes liegt im Archiv, und „Gelesen“ räumt Termine von „Heute“ weg.	Zes uur later vraagt de app of hij klaar is of verplaatst moet worden. Wat klaar is staat in het archief, en ‘Gelezen’ haalt afspraken van ‘Vandaag’.
-Im Archiv liegen erledigte Termine. Die App fragt sechs Stunden nach einem Termin, ob er erledigt ist.	In het archief staan afgeronde afspraken. De app vraagt zes uur na een afspraak of hij klaar is.
 Ab wann gilt die Änderung?	Vanaf wanneer geldt de wijziging?
 Ab {0} beenden	Stoppen vanaf {0}
 Alle 3 Monate	Elke 3 maanden
@@ -3958,7 +3955,6 @@ Kita oder Schule wartet auf eine Antwort.	Opvang of school wacht op een antwoord
 Kita oder Schule wartet auf {0} Antworten.	Opvang of school wacht op {0} antwoorden.
 Kita und Schule per QR-Code (Beta)	Opvang en school via QR-code (bèta)
 Kita, Schule oder Verein bekommt nur, was du auswählst, und gibt dir Elternbriefe und Termine zurück. Alles wandert als verschlüsselter QR-Code von Bildschirm zu Kamera. Das ist noch eine Beta, und die Einrichtung braucht Zwergentakt auch.	Opvang, school of vereniging krijgt alleen wat jij kiest en geeft je ouderbrieven en afspraken terug. Alles gaat als versleutelde QR-code van scherm naar camera. Dit is nog een bèta, en de organisatie heeft ook Zwergentakt nodig.
-Kita, Übergabe per QR-Code, Babysitter und Tagesmutter	Opvang, overdracht via QR-code, oppas en gastouder
 Kontakte und weitere Angaben trägst du auf der Notfallkarte ein, Abholberechtigte unter „Kita“.	Contacten en andere gegevens vul je in op de noodkaart, wie mag ophalen onder ‘Opvang’.
 Langsamer	Langzamer
 Lesen kann sie nur, wer die Datei und einen gültigen Code hat. Jede Person hat einen eigenen. Der Einladungscode gilt einmal, danach bekommt das Handy einen neuen. Google Drive oder ein anderer Speicherort sieht nur eine verschlüsselte Datei (AES-256) mit Name, Größe und Zeit.	Alleen wie het bestand en een geldige code heeft, kan het lezen. Iedereen heeft een eigen code. De uitnodigingscode geldt één keer, daarna krijgt de telefoon een nieuwe. Google Drive of een andere opslag ziet alleen een versleuteld bestand (AES-256) met naam, grootte en tijd.
@@ -4584,7 +4580,6 @@ Abgeholt: {0}	Opgehaald: {0}
 Bei Übergaben zeigt die App nur noch einen Code. Ist es viel, verbindet er die beiden Android-Handys direkt, ohne Internet und verschlüsselt.	Bij overdrachten toont de app nog maar één code. Is het veel, dan verbindt die de twee Android-telefoons rechtstreeks, versleuteld en zonder internet.
 Beide Geräte müssen im selben WLAN sein. Das andere verbindet sich nach dem Scannen von selbst.	Beide apparaten moeten op dezelfde wifi zitten. Het andere verbindt na het scannen vanzelf.
 Der Code verbindet die beiden Handys, die Angaben gehen dann direkt hinüber. Dafür öffnet dieses Handy kurz ein eigenes WLAN, das nicht ins Internet führt. Android fragt deshalb nach „Geräte in der Nähe“. Deinen Standort nutzt die App nicht.	De code verbindt de twee telefoons, daarna gaan de gegevens rechtstreeks over. Daarvoor opent deze telefoon even een eigen wifi die niet naar internet leidt. Daarom vraagt Android naar ‘Apparaten in de buurt’. De app gebruikt je locatie niet.
-Der Termin wiederholt sich. Gelöscht werden alle Tage.	De afspraak wordt herhaald. Alle dagen worden verwijderd.
 Die Geräte haben sich nicht gefunden. Lass den Code auf dem anderen Gerät offen, schalte hier WLAN ein, scanne noch einmal und tippe bei der Frage von Android auf „Verbinden“. Klappt es nicht, tippe dort auf „Klappt nicht?“.	De apparaten hebben elkaar niet gevonden. Laat de code op het andere apparaat open, zet hier wifi aan, scan opnieuw en tik op ‘Verbinden’ als Android het vraagt. Lukt het niet, tik daar dan op ‘Lukt het niet?’.
 Dieses Handy ist in keinem WLAN und kann gerade keines öffnen. Schalte WLAN ein und den Flugmodus oder einen eigenen Hotspot aus. Oder lass viele kleine Codes nacheinander durchlaufen.	Deze telefoon zit op geen enkele wifi en kan er nu geen openen. Zet wifi aan en de vliegtuigmodus of je eigen hotspot uit. Of laat veel kleine codes na elkaar voorbijkomen.
 Direkt abgeglichen: {0}	Rechtstreeks gesynchroniseerd: {0}
@@ -4763,3 +4758,62 @@ Das entscheidest du für jede Person einzeln, auch bei Großeltern. Beides zusam
 Wie soll die Person dabei sein?	Hoe moet de persoon meedoen?
 In welche Familie?	In welk gezin?
 Eine Rolle wirkt erst, wenn die Person mit einer Einladung auf dem eigenen Handy zur Familie gehört. Wer nur über „Betreuung“ verbunden ist, sieht außerhalb einer Übergabe nichts.	Een rol werkt pas als de persoon met een uitnodiging op de eigen telefoon bij het gezin hoort. Wie alleen via “Opvang” verbonden is, ziet buiten een overdracht niets.
+2 Std vorher	2 uur ervoor
+Alle Termine aus dieser Datei sind schon eingetragen.	Alle afspraken uit dit bestand staan er al in.
+Alle abwählen	Alles deselecteren
+Alle auswählen	Alles selecteren
+Alle löschen	Alles verwijderen
+Alle zwei Wochen	Om de twee weken
+Als Bild versenden	Als afbeelding versturen
+Angaben für Kita oder Schule, Babysitter und Tagesmutter	Gegevens voor opvang of school, oppas en gastouder
+Das Bild konnte nicht erstellt werden.	De afbeelding kon niet worden gemaakt.
+Das Einlesen ist einmalig und kein Abgleich. Höchstens 500 Termine gehen auf einmal. Wiederholungen, die Zwergentakt nicht kennt, werden für ein Jahr einzeln eingetragen.	Het inlezen gebeurt eenmalig en is geen synchronisatie. Hoogstens 500 afspraken per keer. Herhalingen die Zwergentakt niet kent, worden voor een jaar los ingevoerd.
+Das ist keine Kalenderdatei. Sie endet meist auf .ics.	Dit is geen kalenderbestand. Het eindigt meestal op .ics.
+Der Kalender beginnt immer beim aktuellen Monat, und „Was möchtet ihr festhalten?“ fragt jetzt auch nach der Kita. Im Browser und unter Windows stimmt jetzt die Sommerzeit. Prüft dort eingetragene Termine für den Sommer, sie können um eine Stunde verschoben sein.	De kalender begint altijd bij de huidige maand, en ‘Wat willen jullie bijhouden?’ vraagt nu ook naar de opvang. In de browser en op Windows klopt nu de zomertijd. Controleer daar ingevoerde zomerafspraken, ze kunnen een uur verschoven zijn.
+Der Termin dauert länger als der Abstand bis zum nächsten Mal.	De afspraak duurt langer dan de tijd tot de volgende keer.
+Der Termin wiederholt sich. Soll er nur einmal ausfallen oder ganz weg?	De afspraak wordt herhaald. Moet hij één keer uitvallen of helemaal weg?
+Diese Woche	Deze week
+Dieser Monat	Deze maand
+Einmal ausfallen lassen	Eén keer overslaan
+Eltern übernehmen Termine aus Dateien mit der Endung .ics, zum Beispiel vom Verein oder vom Abfallkalender. Vorher siehst du alles und wählst aus.	Ouders lezen afspraken in uit bestanden die eindigen op .ics, bijvoorbeeld van de vereniging of de afvalkalender. Je ziet eerst alles en kiest dan.
+Ende hinzufügen	Einde toevoegen
+Ende ändern	Einde wijzigen
+Fällt am {0} aus. Zurück geht es im Termin unter „Mehr“.	Valt uit op {0}. Terugzetten kan in de afspraak onder ‘Meer’.
+Fällt aus am {0}	Valt uit op {0}
+Gelesen wird nur auf diesem Gerät. Vergangenes fehlt hier. Tippe an, was nicht übernommen werden soll.	Het bestand wordt alleen op dit apparaat gelezen. Wat voorbij is, staat hier niet. Tik aan wat niet moet worden overgenomen.
+Im Archiv liegen erledigte Termine. Hier verschickst du den Kalender auch als Bild und liest Kalenderdateien ein.	In het archief staan afgeronde afspraken. Hier verstuur je de kalender ook als afbeelding en lees je kalenderbestanden in.
+In dieser Datei stehen keine kommenden Termine.	In dit bestand staan geen komende afspraken.
+Ja, aus einer Kalenderdatei mit der Endung .ics. Viele Kalender, Schulen, Vereine und Abfallbetriebe bieten sie an. Eltern lesen sie unter „Alle Termine“, „Archiv, Export und mehr“ ein und wählen vorher aus, was übernommen wird. Gelesen wird nur auf diesem Gerät. Ändert sich der andere Kalender, liest du die Datei neu ein. Was schon eingetragen ist, kommt nicht doppelt.	Ja, uit een kalenderbestand dat eindigt op .ics. Veel kalenders, scholen, verenigingen en afvalbedrijven bieden ze aan. Ouders lezen het in onder ‘Alle afspraken’, ‘Archief, export en meer’ en kiezen eerst wat wordt overgenomen. Het bestand wordt alleen op dit apparaat gelezen. Verandert de andere kalender, lees het bestand dan opnieuw in. Wat er al in staat, komt niet dubbel.
+Jährlich	Jaarlijks
+Kalender als Bild versenden	Kalender als afbeelding versturen
+Kalender versenden	Kalender versturen
+Kalenderdatei einlesen (.ics)	Kalenderbestand inlezen (.ics)
+Kalenderdateien (.ics)	Kalenderbestanden (.ics)
+Kalenderdateien einlesen	Kalenderbestanden inlezen
+Kann ich Termine aus einem anderen Kalender übernehmen?	Kan ik afspraken uit een andere kalender overnemen?
+Kleine Korrekturen	Kleine verbeteringen
+Länger als ein Jahr geht nicht.	Langer dan een jaar kan niet.
+Mehr: Wiederholen, Erinnern, Notiz	Meer: herhalen, herinneren, notitie
+Mit Terminliste	Met lijst van afspraken
+Mitbringliste, Schließtage, Speiseplan und wer abholen darf	Meeneemlijst, sluitingsdagen, menu en wie mag ophalen
+Neue Wiederholungen	Nieuwe herhalingen
+Nur Kalenderansicht	Alleen kalenderweergave
+Nur am {0}	Alleen op {0}
+Ohne Ende	Zonder einde
+Ohne Liste, Orte und Notizen. Private Termine stehen nur als „Privater Termin“ darin. Wer die Datei bekommt, kann sie lesen.	Zonder lijst, plaatsen en notities. Privéafspraken staan er alleen in als ‘Privéafspraak’. Wie het bestand krijgt, kan het lezen.
+Schulferien, Elternabende und Fristen	Schoolvakanties, ouderavonden en deadlines
+Sechs Stunden nach dem Beginn, bei Terminen mit Ende nach dem Ende, fragt die App in einem Fenster, ob der Termin erledigt ist. „Erledigt“ legt ihn ins Archiv, „Verschieben“ gibt ihm einen neuen Tag, und bei „Später“ fragt sie am nächsten Tag noch einmal. Das Archiv steht unten bei den Terminen. Gefragt wird nur, wer den Termin ändern darf, und nur bei einmaligen Terminen der letzten zwei Wochen.\n\nMit „Gelesen“ verschwindet ein Termin von „Heute“, aber nur auf diesem Handy. Die Erinnerung kommt trotzdem.	Zes uur na het begin, of na het einde als dat er is, vraagt een venster of de afspraak klaar is. ‘Afgerond’ legt hem in het archief, ‘Verplaatsen’ geeft hem een nieuwe dag en bij ‘Later’ vraagt de app het de volgende dag nog eens. Het archief staat onderaan bij de afspraken. Alleen wie de afspraak mag wijzigen krijgt de vraag, en alleen bij eenmalige afspraken van de laatste twee weken.\n\nMet ‘Gelezen’ verdwijnt een afspraak van ‘Vandaag’, maar alleen op deze telefoon. De herinnering komt gewoon.
+Termine aus der Datei	Afspraken uit het bestand
+Termine mit Ende und über mehrere Tage	Afspraken met een einde en over meerdere dagen
+Termine wiederholen sich auch alle zwei Wochen oder jährlich. Fällt einer einmal aus, bleibt der Rest der Reihe stehen.	Afspraken herhalen zich ook om de twee weken of jaarlijks. Valt er één uit, dan blijft de rest van de reeks staan.
+Tippe am Termin auf den Papierkorb und dann auf „Nur am“ mit dem Tag. Oder öffne den Termin und tippe unter „Mehr“ auf „Einmal ausfallen lassen“. Dort holst du den Tag auch wieder zurück.	Tik bij de afspraak op de prullenbak en dan op ‘Alleen op’ met de dag. Of open de afspraak en tik onder ‘Meer’ op ‘Eén keer overslaan’. Daar zet je de dag ook weer terug.
+Vom Elternabend bis zur Klassenfahrt: Beim Eintragen wählst du jetzt auch ein Ende oder ganze Tage. Das Formular ist kürzer, Seltenes steht hinter „Mehr“.	Van ouderavond tot schoolreis: je kiest nu ook een einde of hele dagen. Het formulier is korter, wat je zelden nodig hebt staat onder ‘Meer’.
+Was soll darauf sein?	Wat moet erop staan?
+Welches Mal fällt aus?	Welke keer valt uit?
+Wie lasse ich einen Termin einmal ausfallen?	Hoe laat ik een afspraak één keer uitvallen?
+Woche, Monat oder Jahr ohne Terminliste, als PDF oder als Bild zum direkten Verschicken.	Week, maand of jaar zonder lijst van afspraken, als pdf of als afbeelding om direct te versturen.
+Wähle mindestens einen Termin aus.	Kies minstens één afspraak.
+weitere bitte später neu einlesen	lees de rest later opnieuw in
+{0} Termine	{0} data
+Übernommen: {0}	Overgenomen: {0}
+{0} bis {1} Uhr	{0} tot {1}
