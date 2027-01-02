@@ -36,8 +36,17 @@ final class Tour {
         }
     }
 
+    /** Die Themen in Gruppen: erst der Name, dann die Schlüssel. Das Erste steht offen da, der Rest ist freiwillig und zugeklappt. */
+    private static final String[][] PARTS = {
+            {"Das Wichtigste", "walk", "dates", "habits", "family", "team"},
+            {"Beta-Module", "beta", "bins", "dinner", "meals", "budget", "care", "link"},
+            {"Termine und Gesundheit", "checkups", "vaccines", "pass", "emergency"},
+            {"App anpassen", "swipe", "track", "need", "settings", "roles", "awake"},
+            {"Mehr entdecken", "talk", "find", "trip"}};
+
     private final MainActivity a;
     private final StartPage start;
+    private final Set<String> open = new HashSet<>();
     private final Topic[] topics;
     /** Das Thema, dessen echte Seite gerade ausprobiert wird, sonst -1. */
     private int trying = -1;
@@ -49,18 +58,39 @@ final class Tour {
                 new Topic("walk", "🧭", T.t("Rundgang durch die App"), 0, false,
                         T.t("Ich führe dich durch die fünf Reiter und zeige dir, was wo steckt. Die Stelle, um die es geht, ist hell und eingerahmt."),
                         T.t("Tippe auf das Eingerahmte oder auf „Weiter“. Es wird dabei nichts eingetragen.")),
-                new Topic("swipe", "👆", T.t("Wischen und Leisten am Rand"), 0, false,
-                        T.t("Nach links oder rechts gewischt, wechselst du zwischen den fünf Reitern. Auf „Heute“ blätterst du auf Datum, Bogen und der Karte darunter von Tag zu Tag. In Listen heißt nach rechts erledigt und nach links löschen.\n\nAm Rand warten zwei Leisten: links in Grün die Favoritenleiste, rechts die Helferleiste mit Fragezeichen, Einstellungen und Updates."),
-                        T.t("Zieh den grünen Streifen am linken Rand nach rechts. Über das Plus wählst du bis zu drei Favoriten.")),
-                new Topic("track", "✏️", T.t("Was ihr festhaltet"), MainActivity.TRACK, false,
-                        T.t("Nicht jede Familie möchte alles eintragen. Wählt nur, was euch wichtig ist, zum Beispiel Schlaf oder Medikamente. Das lässt sich jederzeit ändern."),
-                        T.t("Tippe an, was ihr eintragen möchtet. Ohne Auswahl bleibt alles sichtbar.")),
-                new Topic("need", "🧭", T.t("Eure Bereiche"), MainActivity.NEED, false,
-                        T.t("Schule, Kita, Haushalt oder Pinnwand: Blendet aus, was ihr nicht braucht. Dann bleibt die App übersichtlich."),
-                        T.t("Tippe an, was ihr nutzen möchtet. Ohne Auswahl bleibt alles sichtbar.")),
-                new Topic("settings", "⚙️", T.t("Einstellungen"), MainActivity.SETTINGS, false,
-                        T.t("Hier passt du die App an euch an: Schlafzeiten, Erinnerungen, Schriftgröße, Sperre und Sicherung. Alles ist nach Themen sortiert, und jede Änderung gilt sofort."),
-                        T.t("Tippe auf „Morgens wach gegen“ und stelle ein, wann ihr meistens aufsteht.")),
+                new Topic("dates", "🗓️", T.t("Alle Termine"), MainActivity.DATES, false,
+                        T.t("Diese Übersicht zeigt die Termine aller Kinder und der ganzen Familie, auch Elternabende, Klassenarbeiten, Schließtage und Geburtstage, als Liste oder im Kalender. Oben wählst du, wessen Termine du sehen willst."),
+                        T.t("Tippe auf „Termin eintragen“ und wähle, für wen er ist. Steht gerade nichts an, geh einfach weiter.")),
+                new Topic("habits", "✅", T.t("To-do-Liste"), MainActivity.HABITS, false,
+                        T.t("Vitamin D jeden Tag, Baden zweimal pro Woche, Müll immer am Dienstag: Du bestimmst den Rhythmus und die Erinnerung. Was heute dran ist, steht auch auf der Seite „Heute“ und lässt sich mit einem Tipp abhaken."),
+                        T.t("Tippe auf „Baden“. Über die drei Punkte stellst du danach ein, wie oft es dran ist.")),
+                new Topic("family", "👨‍👩‍👧", T.t("Familie und Einladungen"), MainActivity.FAMILIES, false,
+                        T.t("Hier legst du fest, wer dazugehört, auch ohne eigenes Handy. Wen du einlädst, der bekommt einen eigenen Code. Ihr braucht kein Konto bei der App, nur eine gemeinsame Datei in einem Cloud-Speicher, zum Beispiel Google Drive."),
+                        T.t("Tippe auf „Person hinzufügen“, zum Beispiel für den anderen Elternteil. Nutzt du die App allein, geh einfach weiter.")),
+                new Topic("team", "📌", T.t("Pinnwand, Einkauf und Abstimmungen"), MainActivity.BOARD, false,
+                        T.t("Was alle angeht, steht hier und nicht bei einem einzelnen Kind. Lebt ein Kind in zwei Familien, bleiben beide getrennt."),
+                        T.t("Pinne eine kurze Nachricht an, getippt oder gesprochen. Einkaufslisten, Aufgaben und Abstimmungen findest du im Reiter Orga.")),
+                new Topic("beta", "🧪", T.t("Was heißt Beta?"), MainActivity.ORGA, false,
+                        T.t("Diese Bereiche funktionieren, werden aber noch erprobt. Prüfe Wichtiges deshalb selbst noch einmal. Dazu gehören auch Vorrat, Kaufratgeber, Zeitumstellung, Album und Organisation."),
+                        T.t("Im Reiter Orga steht alles davon unter „Beta-Module“. Sieh dich dort um.")),
+                new Topic("bins", "🗑️", Beta.name(BinPage.NAME), MainActivity.BINS, false,
+                        T.t("Lies einmal im Jahr die Kalenderdatei eures Entsorgers ein. Dann steht die Abholung in „Alle Termine“, und die App erinnert dich am Abend vorher. Ab November erinnert sie auch an den Kalender für das neue Jahr."),
+                        T.t("Tippe auf „Aus einer Kalenderdatei“ oder auf „Tonne hinzufügen“. Habt ihr die Datei gerade nicht, geh einfach weiter.")),
+                new Topic("dinner", "🍲", T.t("Essensplan und Rezepte") + Beta.MARK, MainActivity.DINNER, false,
+                        T.t("Plane, was es zu Hause gibt, und speichere eure Rezepte, auch von einer Internetseite. Was fehlt, kommt mit einem Tipp auf die Einkaufsliste."),
+                        T.t("Tippe bei einem Tag auf das Plus und trage ein Gericht ein. Braucht ihr das nicht, geh einfach weiter.")),
+                new Topic("meals", "🍝", T.t("Speiseplan von Kita und Schule"), MainActivity.MEALS, false,
+                        T.t("Fotografiere den Plan, und die App verteilt ihn auf die Tage. Was es heute gibt, steht dann auf der Seite „Heute“. Lies den Text vor dem Speichern noch einmal durch."),
+                        T.t("Tippe auf die Kamera oder trage ein Essen von Hand ein. Braucht ihr das nicht, geh einfach weiter.")),
+                new Topic("budget", "💶", Beta.name("Budgetplaner"), MainActivity.BUDGET, false,
+                        T.t("Plant Einnahmen, Ausgaben und Grenzen je Kategorie. Das sehen nur Eltern, bis du es für andere freigibst. Mit einer Bank verbindet sich die App nicht."),
+                        T.t("Trage eine Ausgabe ein oder lege eine Kategorie an. Braucht ihr das nicht, geh einfach weiter.")),
+                new Topic("care", "🧸", T.t("Babysitter und Betreuung") + Beta.MARK, MainActivity.CARE, false,
+                        T.t("Übergib Kinder für ein paar Stunden an Babysitter, Tagesmutter oder Großeltern. Du bestimmst, was sie sehen. Es genügen QR-Codes: einer bei der Übergabe, einer bei der Rückgabe. Betreust du selbst Kinder, zeigst du hier deinen Code."),
+                        T.t("Tippe auf „Betreuung einrichten“. Braucht ihr das gerade nicht, geh einfach weiter.")),
+                new Topic("link", "📲", T.t(Place.FAMILY), MainActivity.LINKS, false,
+                        T.t("Kita, Schule oder Verein bekommt nur, was du auswählst, und gibt dir Elternbriefe und Termine zurück. Alles wandert als verschlüsselter QR-Code von Bildschirm zu Kamera. Das ist noch eine Beta, und die Einrichtung braucht Zwergentakt auch."),
+                        T.t("Tippe auf „Code scannen“, wenn dir eine Einrichtung ihren Verbindungscode zeigt. Sonst geh einfach weiter.")),
                 new Topic("checkups", "🩺", T.t("U-Untersuchungen"), MainActivity.CHECKUPS, true,
                         T.t("Aus dem Geburtstag berechnet die App, wann welche Untersuchung ansteht, und erinnert dich an eure Termine."),
                         T.t("Tippe auf eine Untersuchung. Hake sie ab, wenn sie schon war, oder trage den Termin ein.")),
@@ -73,45 +103,33 @@ final class Tour {
                 new Topic("emergency", "🆘", T.t("Notfallkarte"), MainActivity.EMERGENCY, false,
                         T.t("Allergien, Medikamente, Krankenkasse und wichtige Nummern auf einen Blick. Du kannst die Karte auch als PDF oder Scheckkarte teilen."),
                         T.t("Tippe auf ein Feld und trage etwas ein, zum Beispiel die Kinderarztpraxis.")),
-                new Topic("habits", "✅", T.t("To-do-Liste"), MainActivity.HABITS, false,
-                        T.t("Vitamin D jeden Tag, Baden zweimal pro Woche, Müll immer am Dienstag: Du bestimmst den Rhythmus und die Erinnerung. Was heute dran ist, steht auch auf der Seite „Heute“ und lässt sich mit einem Tipp abhaken."),
-                        T.t("Tippe auf „Baden“. Über die drei Punkte stellst du danach ein, wie oft es dran ist.")),
-                new Topic("family", "👨‍👩‍👧", T.t("Familie und Einladungen"), MainActivity.FAMILIES, false,
-                        T.t("Hier legst du fest, wer zu eurer Familie gehört, auch ohne eigenes Handy. Mit einer Einladung sind andere auf ihrem Handy dabei. Jede Person bekommt dafür einen eigenen Code, den du jederzeit zurücknehmen kannst. Ihr braucht nur eine gemeinsame Datei in einem Cloud-Speicher, zum Beispiel Google Drive, kein Konto bei der App."),
-                        T.t("Tippe auf „Person hinzufügen“, zum Beispiel für den anderen Elternteil. Nutzt du die App allein, geh einfach weiter.")),
+                new Topic("swipe", "👆", T.t("Wischen und Leisten am Rand"), 0, false,
+                        T.t("Wische zur Seite, um den Reiter zu wechseln. In Listen heißt nach rechts erledigt und nach links löschen.\n\nLinks am Rand wartet die Favoritenleiste, rechts die Helferleiste mit Hilfe und Einstellungen."),
+                        T.t("Zieh den grünen Streifen am linken Rand nach rechts. Über das Plus wählst du bis zu drei Favoriten.")),
+                new Topic("track", "✏️", T.t("Was ihr festhaltet"), MainActivity.TRACK, false,
+                        T.t("Nicht jede Familie möchte alles eintragen. Wählt nur, was euch wichtig ist, zum Beispiel Schlaf oder Medikamente. Das lässt sich jederzeit ändern."),
+                        T.t("Tippe an, was ihr eintragen möchtet. Ohne Auswahl bleibt alles sichtbar.")),
+                new Topic("need", "🧭", T.t("Eure Bereiche"), MainActivity.NEED, false,
+                        T.t("Schule, Kita, Haushalt oder Pinnwand: Blendet aus, was ihr nicht braucht. Dann bleibt die App übersichtlich."),
+                        T.t("Tippe an, was ihr nutzen möchtet. Ohne Auswahl bleibt alles sichtbar.")),
+                new Topic("settings", "⚙️", T.t("Einstellungen"), MainActivity.SETTINGS, false,
+                        T.t("Hier passt du die App an euch an: Schlafzeiten, Erinnerungen, Schriftgröße, Sperre und Sicherung. Alles ist nach Themen sortiert, und jede Änderung gilt sofort."),
+                        T.t("Tippe auf „Morgens wach gegen“ und stelle ein, wann ihr meistens aufsteht.")),
                 new Topic("roles", "👥", T.t("Rollen und Berechtigungen"), MainActivity.ROLES, false,
                         T.t("Eltern verwalten alles. Bei allen anderen stellst du jede Kategorie einzeln ein: nicht zeigen, ansehen oder ändern. Großeltern sehen am Anfang alles außer dem Budgetplaner und ändern nur Schlaf und Geschenkliste."),
                         T.t("Tippe unten auf „Großeltern und Betreuung“ und sieh dir an, was sie dürfen.")),
                 new Topic("awake", "🔋", T.t(AwakeForm.NAME), MainActivity.SETTINGS, false,
                         T.t("Manche Handys bremsen Apps, die nicht offen sind, um Strom zu sparen. Dann kommen Erinnerungen zu spät und Einträge der anderen erst, wenn du die App öffnest. Die App bringt dich direkt zur passenden Seite deines Handys, umstellen kannst nur du."),
                         T.t("Tippe auf „Energiesparen“ und öffne die Akku-Einstellung. Kommt bei dir alles pünktlich, geh einfach weiter.")),
-                new Topic("team", "📌", T.t("Pinnwand, Einkauf und Abstimmungen"), MainActivity.BOARD, false,
-                        T.t("Was die ganze Familie angeht, steht an einem Ort und nicht bei einem einzelnen Kind. Lebt ein Kind in zwei Familien, bleiben beide getrennt. Welche Neuigkeiten dein Handy meldet, stellst du in den Einstellungen ein."),
-                        T.t("Pinne eine kurze Nachricht an, getippt, gesprochen oder als Aufnahme. Der kleine Pfeil daneben schickt sie an eine andere Familie. Einkaufslisten, Aufgaben und Abstimmungen findest du im Reiter Orga.")),
-                new Topic("dates", "🗓️", T.t("Alle Termine"), MainActivity.DATES, false,
-                        T.t("Diese Übersicht zeigt die Termine aller Kinder und der ganzen Familie, auch Elternabende, Klassenarbeiten, Schließtage und Geburtstage, als Liste oder im Kalender. Oben wählst du, wessen Termine du sehen willst."),
-                        T.t("Tippe auf „Termin eintragen“ und wähle, für wen er ist. Steht gerade nichts an, geh einfach weiter.")),
-                new Topic("bins", "🗑️", Beta.name(BinPage.NAME), MainActivity.BINS, false,
-                        T.t("Lies einmal im Jahr die Kalenderdatei eures Entsorgers ein. Dann steht die Abholung in „Alle Termine“, und die App erinnert dich am Abend vorher. Ab November sagt sie jede Woche Bescheid, bis der Kalender für das neue Jahr da ist. Das lässt sich auf der Seite abschalten."),
-                        T.t("Tippe auf „Aus einer Kalenderdatei“ oder auf „Tonne hinzufügen“. Habt ihr die Datei gerade nicht, geh einfach weiter.")),
                 new Topic("talk", "🎤", T.t("Sprechen und fotografieren"), MainActivity.TASKS, false,
                         T.t("Das farbige Mikrofon hört nach einem Tipp gleich zu, noch ein Tipp macht Pause. Bei Kita, Schule und Terminen sagst du mehreres auf einmal oder fotografierst einen Zettel. Die App teilt es nach Tagen und Fächern auf, und du prüfst es vor dem Speichern."),
                         T.t("Probier es bei den Hausaufgaben: Tippe oben in der Zeile auf Mikrofon, Kamera oder Text. Braucht ihr das gerade nicht, geh einfach weiter.")),
                 new Topic("find", "🔎", T.t("Suchen und wiederfinden"), MainActivity.SEARCH, false,
                         T.t("Die Suche geht durch alle Einträge, die dieses Handy sehen darf. Gelöschtes liegt noch 30 Tage im Papierkorb und lässt sich zurückholen."),
                         T.t("Schreibe oder sprich ein Wort, zum Beispiel einen Arzt oder einen Ort.")),
-                new Topic("budget", "💶", Beta.name("Budgetplaner"), MainActivity.BUDGET, false,
-                        T.t("Jede Familie plant hier Einnahmen, Ausgaben und Grenzen je Kategorie. Zu sehen ist das nur für Eltern, bis du es in den Rollen für jemanden freigibst. Mit einer Bank verbindet sich die App nicht."),
-                        T.t("Trage eine Ausgabe ein oder lege eine Kategorie an. Braucht ihr das nicht, geh einfach weiter.")),
                 new Topic("trip", "🧳", T.t("Reise-Packlisten"), MainActivity.TRIP, false,
                         T.t("Aus Dauer, Ziel und dem Alter der Kinder schlägt die App eine Packliste vor. Alle in der Familie haken sie gemeinsam ab."),
-                        T.t("Lege eine Reise an. Ist gerade keine geplant, geh einfach weiter.")),
-                new Topic("link", "📲", T.t(Place.FAMILY), MainActivity.LINKS, false,
-                        T.t("Kita, Schule oder Verein bekommt nur, was du auswählst, und gibt dir Elternbriefe und Termine zurück. Alles wandert als verschlüsselter QR-Code von Bildschirm zu Kamera. Das ist noch eine Beta, und die Einrichtung braucht Zwergentakt auch."),
-                        T.t("Tippe auf „Code scannen“, wenn dir eine Einrichtung ihren Verbindungscode zeigt. Sonst geh einfach weiter.")),
-                new Topic("care", "🧸", T.t("Babysitter und Betreuung") + Beta.MARK, MainActivity.CARE, false,
-                        T.t("Übergib Kinder für ein paar Stunden an Babysitter, Tagesmutter oder Großeltern. Du bestimmst, was sie sehen. Es genügen QR-Codes: einer bei der Übergabe, einer bei der Rückgabe. Betreust du selbst Kinder, zeigst du hier deinen Code."),
-                        T.t("Tippe auf „Betreuung einrichten“. Braucht ihr das gerade nicht, geh einfach weiter."))));
+                        T.t("Lege eine Reise an. Ist gerade keine geplant, geh einfach weiter."))));
         if (!Edition.medical) all.removeIf(t -> t.key.equals("checkups") || t.tab == MainActivity.VACCINES || t.tab == MainActivity.PASS);
         if (!AwakeForm.here()) all.removeIf(t -> t.key.equals("awake"));
         topics = all.toArray(new Topic[0]);
@@ -119,7 +137,7 @@ final class Tour {
 
     /** Welches Thema eine Seite erklärt, -1 = keines. „Heute“ gehört zum Rundgang. */
     int at(int tab) {
-        for (int i = 0; i < topics.length; i++) if (topics[i].tab == tab) return i;
+        for (int i = 0; i < topics.length; i++) if (topics[i].tab == tab && !topics[i].key.equals("beta")) return i;
         return -1;
     }
 
@@ -191,6 +209,11 @@ final class Tour {
                 return false;
             case "bins":
                 return a.bins.any();
+            case "dinner":
+                for (int f : Homes.ids(a)) if (!Life.of(new Store(a, f).things, Thing.DINNER).isEmpty()) return true;
+                return false;
+            case "meals":
+                return !Life.of(s.things, Thing.MEAL).isEmpty();
             case "budget":
                 for (int f : Homes.ids(a)) for (Thing t : new Store(a, f).things) if (Budget.is(t)) return true;
                 return false;
@@ -211,29 +234,63 @@ final class Tour {
         return filled(i) || seen().contains(topics[i].key);
     }
 
-    private int count() {
-        int n = 0;
-        for (int i = 0; i < topics.length; i++) if (ticked(i)) n++;
-        return n;
+    private int part(int i) {
+        for (int p = 0; p < PARTS.length; p++) if (Arrays.asList(PARTS[p]).indexOf(topics[i].key) > 0) return p;
+        return 0;
+    }
+
+    /** {erstes, nach dem letzten, angesehen} einer Gruppe. */
+    private int[] range(int part) {
+        int from = topics.length, to = 0, n = 0;
+        for (int i = 0; i < topics.length; i++) if (part(i) == part) {
+            from = Math.min(from, i);
+            to = i + 1;
+            if (ticked(i)) n++;
+        }
+        return new int[] {from, Math.max(from, to), n};
+    }
+
+    /** {Stelle, Zahl} in der Gruppe, für die Striche oben. */
+    int[] spot(int i) {
+        int[] r = range(part(i));
+        return new int[] {i - r[0], r[1] - r[0]};
     }
 
     // ---------------------------------------------------------------- Seiten
 
     /** Übersicht aller Themen, von hier aus geht es in jeder Reihenfolge weiter. */
     void overview(LinearLayout page) {
-        int n = count(), next = 0;
-        while (next < topics.length && ticked(next)) next++;
-        start.head(page, n == topics.length ? "🎉" : "👋", n == topics.length ? T.t("Du kennst jetzt alles Wichtige") : T.t("Dein Guide"),
-                T.t("Tippe auf ein Thema. Die App erklärt es kurz, dann probierst du es gleich aus."));
-        TextView state = Ui.text(a, T.t("{0} von {1} Themen angesehen", n, topics.length), 15, Ui.ACCENT);
-        state.setGravity(Gravity.CENTER);
-        page.addView(state, Ui.full(a, 10));
-        if (next < topics.length) {
+        int[] first = range(0);
+        int n = first[2], all = first[1], next = 0;
+        while (next < all && ticked(next)) next++;
+        boolean done = n == all;
+        start.head(page, done ? "🎉" : "👋", done ? T.t("Du kennst jetzt alles Wichtige") : T.t("Dein Guide"),
+                done ? T.t("Alles Weitere ist freiwillig. Klappe auf, was dich interessiert.") : T.t("Fünf kurze Themen genügen für den Anfang. Alles Weitere ist freiwillig."));
+        if (!done) {
+            TextView state = Ui.text(a, T.t("{0} von {1} Themen angesehen", n, all), 15, Ui.ACCENT);
+            state.setGravity(Gravity.CENTER);
+            page.addView(state, Ui.full(a, 10));
             int go = next;
             start.button(page, T.t("Weiter mit: {0}", topics[next].name), true, () -> start.go(StartPage.TOPIC + go));
         }
         if (Film.here(a)) start.button(page, "🎬  " + T.t("Einführungsvideo ansehen"), false, () -> Film.ask(a));
-        for (int i = 0; i < topics.length; i++) {
+        page.addView(Ui.title(a, T.t(PARTS[0][0])), Ui.full(a, 20));
+        rows(page, first);
+        page.addView(Ui.title(a, T.t("Wenn du magst")), Ui.full(a, 20));
+        for (int p = 1; p < PARTS.length; p++) {
+            int[] r = range(p);
+            if (r[0] == r[1]) continue;
+            List<String> names = new ArrayList<>();
+            for (int i = r[0]; i < r[1]; i++) names.add(topics[i].name.replace(Beta.MARK, ""));
+            rows(new Fold(a, page, open, PARTS[p][0], String.join(", ", names)).body, r);
+        }
+        start.button(page, T.t("Kind, Sicherung und Erinnerung einrichten"), false, start::basics);
+        start.button(page, T.t("Guide beenden"), done, start::end);
+        page.addView(Ui.text(a, T.t("Den Guide findest du jederzeit ganz unten im Reiter „Mehr“."), 14, Ui.DIM), Ui.full(a, 14));
+    }
+
+    private void rows(LinearLayout page, int[] range) {
+        for (int i = range[0]; i < range[1]; i++) {
             int k = i;
             LinearLayout row = Ui.row(a);
             row.setPadding(Ui.dp(a, 16), Ui.dp(a, 14), Ui.dp(a, 16), Ui.dp(a, 14));
@@ -248,11 +305,8 @@ final class Tour {
                 row.addView(tick);
             }
             row.setOnClickListener(v -> start.go(StartPage.TOPIC + k));
-            page.addView(row, Ui.full(a, i == 0 ? 20 : 8));
+            page.addView(row, Ui.full(a, 8));
         }
-        start.button(page, T.t("Kind, Sicherung und Erinnerung einrichten"), false, start::basics);
-        start.button(page, T.t("Guide beenden"), n == topics.length, start::end);
-        page.addView(Ui.text(a, T.t("Den Guide findest du jederzeit ganz unten im Reiter „Mehr“."), 14, Ui.DIM), Ui.full(a, 14));
     }
 
     void topic(LinearLayout page, int i) {
@@ -300,7 +354,8 @@ final class Tour {
 
     private void next(int i) {
         see(i);
-        start.go(i + 1 < topics.length ? StartPage.TOPIC + i + 1 : StartPage.TOUR);
+        // Am Ende einer Gruppe geht es zurück zur Übersicht, niemand muss durch alles.
+        start.go(i + 1 < topics.length && part(i + 1) == part(i) ? StartPage.TOPIC + i + 1 : StartPage.TOUR);
     }
 
     private void visit(int i) {
@@ -315,6 +370,11 @@ final class Tour {
         if (topics[i].key.equals("awake")) {
             a.settings.go(AwakeForm.NAME);
             a.spots.one(MainActivity.SETTINGS, AwakeForm.NAME);
+            return;
+        }
+        if (topics[i].key.equals("beta")) {
+            a.more.unfold(Beta.GROUP);
+            a.spots.topic(MainActivity.ORGA, Beta.GROUP);
             return;
         }
         a.open(topics[i].tab);

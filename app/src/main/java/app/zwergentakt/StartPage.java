@@ -143,7 +143,8 @@ final class StartPage {
     void draw(LinearLayout page) {
         int step = prefs(a).getInt("step", 0);
         if (step >= TOPIC && step < TOPIC + tour.size()) {
-            dots(page, step - TOPIC, tour.size());
+            int[] spot = tour.spot(step - TOPIC);
+            dots(page, spot[0], spot[1]);
             tour.topic(page, step - TOPIC);
             return;
         }

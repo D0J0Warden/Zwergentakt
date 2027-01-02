@@ -21,6 +21,8 @@ In der App heißt diese Version 6.0.36. Wer schon 6.0 installiert hat, bekommt s
 - **Sicherungen nach Rolle**: Ganze Familien sichern nur noch Handys mit der Rolle „Eltern“. Alle anderen sichern ihre eigenen Dinge, also private Termine, Einstellungen und Fotos zu eigenen Einträgen. Beim Einlesen kommt nur dazu, was fehlt.
 - **Kalender exportieren mit Zustimmung**: Wer nicht die Rolle „Eltern“ hat, exportiert von sich aus nur eigene Termine und die Müllabfuhr. Für Termine anderer geht eine Anfrage an die Eltern. Ihre Erlaubnis gilt 24 Stunden und nur für den angefragten Zeitraum.
 - **Einkaufsliste an andere Apps geben**: Nur die Sachen, je Zeile eine, zum Teilen oder Kopieren, zum Beispiel für Listonic oder eine Notiz-App.
+- **Guide vereinfacht**: Fünf kurze Themen genügen für den Anfang, alles Weitere steht zugeklappt darunter und ist freiwillig. Neu dabei sind Essensplan und Rezepte, der Speiseplan von Kita und Schule und was Beta bedeutet, neben Müllkalender und Budgetplaner.
+- **Orga übersichtlicher**: Oben stehen vier große Knöpfe für das, was ihr oft braucht, oder eure Favoriten. Was ausgeblendet ist, steht zusammen unter „Weitere Bereiche“.
 - **Fehler im Browser behoben**: Beim Tippen auf Einträge mit Fotos konnte die Seite hängen bleiben.
 - **Fragen und Erklärungen zum Aufklappen**: „Fragen und Antworten“, „Was geht wo?“, „Zugriff und Übertragung“ und ähnliche Seiten zeigen zuerst nur die Überschriften. Ein Tipp klappt den Text auf.
 - **Suche in „Alle Termine“**: Findet jeden Termin mit seinem Tag, auch Müllabfuhr, Essensplan, Geburtstage und Ferien, ein Jahr zurück und zwei Jahre voraus.

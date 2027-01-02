@@ -187,6 +187,11 @@ final class Spots {
         start(l, null);
     }
 
+    /** Ein einzelnes Thema zum Aufklappen. */
+    void topic(int tab, String name) {
+        start(new ArrayList<>(java.util.Collections.singletonList(look(tab, "Alles ist nach Themen sortiert. Ein Tipp klappt ein Thema auf oder zu.", name))), null);
+    }
+
     /** Der Rundgang durch alle fünf Reiter. */
     void walk(Runnable end) {
         List<Spot> l = new ArrayList<>();
