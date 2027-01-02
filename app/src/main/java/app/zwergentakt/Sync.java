@@ -374,14 +374,18 @@ final class Sync {
         SharedPreferences p = prefs(c, home);
         if (!p.contains("priv")) {
             try {
-                byte[][] k = Curve.pair();
-                p.edit().putString("priv", Vault.text(k[0])).putString("pub", Vault.text(k[1])).apply();
-                return k;
+                return fresh(p);
             } catch (java.security.GeneralSecurityException e) {
                 throw new IllegalStateException(e);
             }
         }
         return new byte[][] {Place.bytes(p.getString("priv", "")), Place.bytes(p.getString("pub", ""))};
+    }
+
+    private static byte[][] fresh(SharedPreferences p) throws java.security.GeneralSecurityException {
+        byte[][] k = Curve.pair();
+        p.edit().putString("priv", Vault.text(k[0])).putString("pub", Vault.text(k[1])).apply();
+        return k;
     }
 
     /** Ob in dieser Familie jede Person ihren eigenen Schlüssel hat. */

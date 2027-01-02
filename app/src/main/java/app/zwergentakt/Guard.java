@@ -124,7 +124,7 @@ final class Guard {
     private static boolean signed(byte[] pub, String use, JSONObject o, String sign) {
         try {
             return Pact.valid(pub) && Curve.signed(pub, hash(use, o), Place.bytes(sign));
-        } catch (GeneralSecurityException | RuntimeException e) {
+        } catch (Exception e) {
             return false;
         }
     }
@@ -161,7 +161,7 @@ final class Guard {
         try {
             byte[] pub = parent(family, g.getString("by"), root, 0);
             return pub != null && signed(pub, "Familie", base(file, g), g.getString("sig"));
-        } catch (JSONException | RuntimeException e) {
+        } catch (Exception e) {
             return false;
         }
     }

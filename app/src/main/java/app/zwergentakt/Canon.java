@@ -4,33 +4,27 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.nio.charset.StandardCharsets;
-import java.security.MessageDigest;
 import java.util.Iterator;
 import java.util.TreeSet;
 
 /** Derselbe Inhalt ergibt auf jedem Gerät dieselbe Prüfsumme, egal in welcher Reihenfolge und Zahlenart er ankommt. Ohne Android-Klassen. */
 final class Canon {
-    private final MessageDigest sum;
+    private final java.io.ByteArrayOutputStream sum = new java.io.ByteArrayOutputStream();
 
-    private Canon() throws java.security.GeneralSecurityException {
-        sum = MessageDigest.getInstance("SHA-256");
-    }
+    private Canon() {}
 
     static byte[] hash(Object o) {
-        try {
-            Canon c = new Canon();
-            c.add(o);
-            return c.sum.digest();
-        } catch (java.security.GeneralSecurityException e) {
-            throw new IllegalStateException(e);
-        }
+        Canon c = new Canon();
+        c.add(o);
+        return Pact.hash(c.sum.toByteArray());
     }
 
     /** Art und Länge stehen davor, damit sich nichts verschieben lässt. */
     private void text(char kind, String s) {
         byte[] b = s.getBytes(StandardCharsets.UTF_8);
-        sum.update(new byte[] {(byte) kind, (byte) (b.length >> 24), (byte) (b.length >> 16), (byte) (b.length >> 8), (byte) b.length});
-        sum.update(b);
+        sum.write(kind);
+        for (int i = 24; i >= 0; i -= 8) sum.write(b.length >> i);
+        sum.write(b, 0, b.length);
     }
 
     private void add(Object o) {
@@ -55,7 +49,7 @@ final class Canon {
                 for (int i = 0; i < a.length; i++) if (a[i] != b[i]) return Integer.compare(a[i] & 255, b[i] & 255);
                 return 0;
             });
-            for (byte[] r : rows) sum.update(r);
+            for (byte[] r : rows) sum.write(r, 0, r.length);
         } else if (o instanceof Number) {
             double d = ((Number) o).doubleValue();
             // 2 und 2.0 sind dasselbe, je nach Weg kommt das eine oder andere an.
