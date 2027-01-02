@@ -406,6 +406,7 @@ public class MainActivity extends Activity {
         if (t != tab) edit.stop();
         more.close();
         find.close();
+        dates.find.close();
         refresh();
         tab = t;
         today.reset();
@@ -701,7 +702,7 @@ public class MainActivity extends Activity {
 
     /** Beim Tippen in einem Suchfeld darf die Seite nicht neu aufgebaut werden. */
     boolean typing() {
-        return more.typing() || find.typing();
+        return more.typing() || find.typing() || dates.find.typing();
     }
 
     /** Dasselbe für ein anderes Kind oder eine Familie. */

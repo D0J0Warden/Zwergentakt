@@ -17,6 +17,10 @@ import java.util.TreeSet;
 final class Bins {
     static final String[] KINDS = {"Restmüll", "Biotonne", "Papier", "Gelbe Tonne oder Gelber Sack", "Glas", "Sperrmüll", "Grünschnitt", "Schadstoffe"};
     static final String[] ICONS = {"⚫", "🟤", "🔵", "🟡", "⚪", "🛋️", "🌿", "🧪"};
+    /** Balken im Kalender, hell genug für den dunklen Grund. */
+    static final int[] COLORS = {0xFFC3CAD9, 0xFFC68B59, 0xFF5C9DFF, 0xFFFFD93D, 0xFF7FE3D4, 0xFFFF9E80, 0xFF7ED957, 0xFFE58CFF};
+    /** Woran ein Termin als Müllabfuhr zu erkennen ist. */
+    private static final String[] WASTE = {"müll", "tonne", "gelber sack", "gelbe säcke", "gelben sack", "sperrgut", "abfall", "abfuhr", "altpapier", "altglas", "grünschnitt", "grüngut", "schadstoffmobil", "wertstoff", "leichtverpackung", "leichtstoff"};
     /** Woran eine Kalenderdatei die Tonne erkennen lässt, je Zeile die Nummer der Art und Wortteile. */
     private static final Object[][] WORDS = {{7, "schadstoff", "problemm", "sondermüll"}, {5, "sperr"}, {3, "gelb", "leichtverpack", "leichtstoff", "wertstoff", "lvp"}, {1, "bio"}, {2, "papier", "pappe", "blaue"},
             {4, "glas"}, {6, "grünschnitt", "grüngut", "garten", "laub", "baum", "strauch"}};
@@ -30,6 +34,13 @@ final class Bins {
         String s = title.toLowerCase(Locale.ROOT);
         for (Object[] w : WORDS) for (int i = 1; i < w.length; i++) if (s.contains((String) w[i])) return (Integer) w[0];
         return 0;
+    }
+
+    static boolean waste(String title) {
+        // Wer zu Familie Müller geht, hat nichts mit dem Müll zu tun.
+        String s = title.toLowerCase(Locale.ROOT).replace("müller", "");
+        for (String w : WASTE) if (s.contains(w)) return true;
+        return false;
     }
 
     static int kind(Thing t) {
@@ -93,6 +104,21 @@ final class Bins {
         }
         // Wer die Tonne schon draußen hatte, wird zum neuen Tag wieder erinnert.
         if (t.count == from) t.count = 0;
+        days(t, more, less, today);
+    }
+
+    /** Die letzte Abholung vor heute, -1 = keine in den vergangenen zwei Wochen. */
+    static long last(Thing t, long today) {
+        for (long d = today - 1; d >= today - 14; d--) if (on(t, d)) return d;
+        return -1;
+    }
+
+    /** Wurde nicht abgeholt: kommt an einem anderen Tag noch einmal. */
+    static void again(Thing t, long to, long today) {
+        TreeSet<Long> more = days(t, '+'), less = days(t, '-');
+        less.remove(to);
+        if (!regular(t, to)) more.add(to);
+        if (t.count >= to) t.count = 0;
         days(t, more, less, today);
     }
 

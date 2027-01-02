@@ -50,6 +50,12 @@ public class BinDays {
         ok(!Bins.on(rest, mon + 1) && Bins.on(rest, mon + 2) && Bins.on(rest, mon + 15), "Feiertag verschiebt nur dieses Mal: " + rest.log.replace("\n", " "));
         Bins.move(rest, mon + 2, mon + 1, mon);
         ok(Bins.on(rest, mon + 1) && !Bins.on(rest, mon + 2) && rest.log.isEmpty(), "zurück verschoben, nichts bleibt übrig: " + rest.log);
+        ok(Bins.last(rest, mon + 5) == mon + 1 && Bins.last(rest, mon + 16) == mon + 15 && Bins.last(rest, mon) == -1, "zuletzt abgeholt");
+        Thing missed = bin("Papier", mon, 4);
+        missed.count = (int) mon;
+        Bins.again(missed, mon + 3, mon + 1);
+        ok(Bins.on(missed, mon + 3) && Bins.on(missed, mon + 28) && Bins.alarms(Arrays.asList(missed), Bins.USUAL, at(mon + 1, 9, 0), Z).get(0).at == at(mon + 2, 18, 0), "nicht abgeholt, kommt noch einmal mit Erinnerung");
+        ok(Bins.waste("Abfuhr Restmüll") && Bins.waste("Gelber Sack") && Bins.waste("Papiertonne") && !Bins.waste("Möbel abholen") && !Bins.waste("Zahnarzt bei Dr. Müller") && !Bins.waste("Zahnarzt") && !Bins.waste("Papiere beim Amt") && !Bins.waste("Biologie"), "Müllabfuhr am Namen erkannt");
         Bins.move(rest, mon + 15, -1, mon);
         ok(Bins.next(rest, mon + 2) == mon + 29, "fällt aus");
         Thing odd = bin("x", mon, 0);
@@ -120,9 +126,21 @@ public class BinDays {
         ok(w.from.equals(d(9).plusDays(400)) && w.to.equals(w.from) && w.span() <= Appointment.LONGEST, "länger als ein Jahr geht nicht");
     }
 
+    static void find() {
+        long t = LocalDate.of(2027, 1, 4).toEpochDay();
+        List<DateFind.Hit> all = new ArrayList<>();
+        for (int i = -7; i <= 28; i += 7) all.add(new DateFind.Hit(t + i, "Restmüll Müllabfuhr Müllkalender", null));
+        all.add(new DateFind.Hit(t + 2, "Zahnarzt Papa", null));
+        List<DateFind.Hit> l = DateFind.search(all, " müllABFUHR ", t);
+        ok(l.size() == 6 && l.get(0).day == t && l.get(4).day == t + 28 && l.get(5).day == t - 7, "jede Abholung, erst kommende, dann vergangene");
+        ok(DateFind.search(all, "müll februar", t).size() == 1 && DateFind.search(all, "papa 6.1.2027", t).size() == 1 && DateFind.search(all, "mittwoch", t).size() == 1, "auch nach Tag und Monat");
+        ok(DateFind.search(all, "", t).isEmpty() && DateFind.search(all, "müll papa", t).isEmpty(), "alle Wörter müssen passen");
+    }
+
     public static void main(String[] x) throws Exception {
         bins();
         spans();
+        find();
         System.out.println("Fehler: " + bad);
     }
 }

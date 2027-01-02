@@ -23,17 +23,19 @@ final class DatesPage {
     /** Leer = alle. */
     private String who = "";
     private boolean more, past, rest;
-    /** Was zu sehen ist: alles, eigene Termine, was aus Kita und Schule kommt, nur Geburtstage. */
-    private static final int ALL = 0, OWN = 1, SCHOOL = 2, CAKES = 3;
-    private static final String[] KINDS = {"Alles", "Termine", "Kita und Schule", "Geburtstage"};
+    /** Was zu sehen ist: alles oder nur eines davon. Kita und Schule schließt die Schließtage ein. */
+    static final int ALL = 0, OWN = 1, SCHOOL = 2, CAKES = 3, CLOSED = 4, FREE = 5, BINS = 6;
+    private static final String[] KINDS = {"Alles", "Termine", "Kita und Schule", "Geburtstage", "Schließtage", "Schulferien", "Müllabfuhr"};
     private int kind;
     private final Almanac calendar;
     final IcsForm ics;
+    final DateFind find;
 
     DatesPage(MainActivity a) {
         this.a = a;
         calendar = new Almanac(a, this);
         ics = new IcsForm(a, this);
+        find = new DateFind(a, this);
     }
 
     Store store(int id) {
@@ -69,19 +71,54 @@ final class DatesPage {
 
     /** Alles für den Kalender, nach Tag geordnet. */
     List<Dates.Row> span(long from, long to) {
+        List<Dates.Row> l = every(from, to);
+        l.removeIf(r -> !fits(r) || !cakes() && !r.of(who));
+        return l;
+    }
+
+    /** Dasselbe ohne Filter. */
+    private List<Dates.Row> every(long from, long to) {
         List<Dates.Row> l = new ArrayList<>();
         for (int id : Children.ids(a)) l.addAll(Dates.span(store(id), Children.name(a, id), from, to, a.zone));
         for (int f : Homes.ids(a)) l.addAll(Dates.span(store(f), null, from, to, a.zone));
         Dates.sort(l, a.zone);
         Set<String> seen = new LinkedHashSet<>();
-        l.removeIf(r -> !fits(r) || !cakes() && !r.of(who) || r.kind.equals(Birthdays.NAME) && !seen.add(r.title + r.at));
+        l.removeIf(r -> r.kind.equals(Birthdays.NAME) && !seen.add(r.title + r.at));
         return l;
+    }
+
+    /** Wer in diesem Zeitraum überhaupt etwas hat, „“ = alle. Die Zeichen dafür bleiben stehen, auch wenn gerade gefiltert wird. */
+    Set<String> there(long from, long to) {
+        Set<String> l = new java.util.HashSet<>();
+        for (Object[] x : Almanac.marks(every(from, to))) l.add((String) x[0]);
+        if (!who.isEmpty()) l.add(who);
+        return l;
+    }
+
+    boolean picked(int k) {
+        return kind == k;
+    }
+
+    boolean picked(String name) {
+        return !name.isEmpty() && who.equals(name) && !cakes();
+    }
+
+    /** Ein Zeichen unter dem Kalender filtert, noch einmal getippt zeigt es wieder alles. */
+    void pick(int k) {
+        kind = kind == k ? ALL : k;
+        a.render();
+    }
+
+    void pick(String name) {
+        who = who.equals(name) && !cakes() ? "" : name;
+        if (cakes() || kind == BINS) kind = ALL;
+        a.render();
     }
 
     /** Freie Tage je Kind. */
     List<Object[]> free(long from, long to) {
         List<Object[]> l = new ArrayList<>();
-        if (cakes()) return l;
+        if (cakes() || kind == CLOSED || kind == BINS) return l;
         for (int id : Children.ids(a)) if (who.isEmpty() || who.equals(Children.name(a, id))) for (Holidays.Span s : Dates.free(store(id), from, to)) l.add(new Object[] {s, Children.name(a, id)});
         return l;
     }
@@ -176,7 +213,7 @@ final class DatesPage {
 
     /** Was es an dem Tag zu Hause gibt, als leise Zeile. Ein Tipp führt zum Essensplan. */
     void meals(LinearLayout page, long day) {
-        if (kind == ALL) a.bins.lines(page, day);
+        if (bins()) a.bins.lines(page, day);
         if (kind != ALL || !a.dinner.linked()) return;
         for (String s : a.dinner.plan(day)) {
             TextView t = Ui.text(a, "🍲 " + s, 14, Ui.DIM);
@@ -186,14 +223,42 @@ final class DatesPage {
         }
     }
 
-    /** Zeichen für die Müllabfuhr im Monat: das der Tonne, bei mehreren ein Eimer. */
-    String bins(long day) {
-        List<Thing> l = bins() ? a.bins.on(day) : Collections.emptyList();
-        return l.isEmpty() ? "" : l.size() == 1 ? Bins.ICONS[Bins.kind(l.get(0))] : "🗑️";
+    /** Was an dem Tag abgeholt wird, soweit der Filter es zeigt. */
+    List<Thing> bins(long day) {
+        return bins() ? a.bins.on(day) : Collections.emptyList();
     }
 
     boolean bins() {
-        return kind == ALL && a.bins.linked() && a.bins.any();
+        return kind == BINS ? a.bins.here() : kind == ALL && a.bins.linked();
+    }
+
+    /** Alles für die Suche, mit dem Filter dieser Seite. Was die Elternsperre schützt, fehlt. */
+    List<DateFind.Hit> hits(long from, long to) {
+        List<DateFind.Hit> l = new ArrayList<>();
+        for (Dates.Row r : span(from, to)) {
+            boolean cake = r.kind.equals(Birthdays.NAME);
+            l.add(new DateFind.Hit(r.epoch(a.zone), r.title + " " + r.below + " " + (cake ? T.t("Geburtstag") : T.t("Termin")) + " " + T.t(r.kind) + " " + (r.veiled() ? "" : who(r.who)), page -> row(page, r)));
+        }
+        // Haben mehrere Kinder dieselben Ferien, genügt eine Zeile.
+        Map<String, List<String>> off = new java.util.LinkedHashMap<>();
+        Map<String, Holidays.Span> spans = new java.util.HashMap<>();
+        for (Object[] f : free(from, to)) {
+            Holidays.Span x = (Holidays.Span) f[0];
+            String key = x.title + x.from + "," + x.to;
+            spans.put(key, x);
+            off.computeIfAbsent(key, k -> new ArrayList<>()).add((String) f[1]);
+        }
+        for (Map.Entry<String, List<String>> e : off.entrySet()) {
+            Holidays.Span x = spans.get(e.getKey());
+            String when = x.to > x.from ? T.t("{0} bis {1}", LifePage.date(x.from), LifePage.date(x.to)) + " · " : "";
+            l.add(new DateFind.Hit(x.from, T.t(x.title) + " " + T.t("Schulferien") + " " + who(e.getValue()), page -> a.life.line(page, "🏖️ " + T.t(x.title), when + who(e.getValue()), "", null)));
+        }
+        if ((kind == ALL || kind == BINS) && a.bins.here()) a.bins.hits(l, Math.max(from, today()), to);
+        if (kind == ALL && ParentLock.veil(a, MainActivity.DINNER, "").isEmpty()) for (Thing t : a.dinner.between(from, to)) {
+            String slot = T.t(DinnerPage.SLOTS[DinnerPage.slot(t)]);
+            l.add(new DateFind.Hit(t.at, t.title + " " + slot + " " + T.t(DinnerPage.NAME), page -> a.life.line(page, "🍲 " + t.title, slot, "", () -> a.dinner.show(LocalDate.ofEpochDay(t.at)))));
+        }
+        return l;
     }
 
     /** Die Zeilen für den Export, auf Wunsch mit dem Essensplan. */
@@ -205,7 +270,7 @@ final class DatesPage {
 
     private boolean fits(Dates.Row r) {
         boolean cake = r.kind.equals(Birthdays.NAME);
-        return kind == ALL || (cake ? kind == CAKES : kind == (r.kind.isEmpty() ? OWN : SCHOOL));
+        return kind == ALL || (cake ? kind == CAKES : (kind == SCHOOL ? Tri.way(r) != Tri.UP : kind == (Tri.way(r) == Tri.SIDE ? CLOSED : OWN) && Tri.way(r) != Tri.DOWN));
     }
 
     void fresh() {
@@ -226,38 +291,59 @@ final class DatesPage {
         calendar.choice(page);
         List<String> names = new ArrayList<>(names());
         if (!names.contains(who)) who = "";
+        if (kind == BINS && !a.bins.here()) kind = ALL;
         TextView filter = Ui.button(a, "", false, v -> filter(names));
         boolean on = kind != ALL || !who.isEmpty();
         filter.setText(T.t("Filter: {0}", kind == ALL && on ? who : T.t(KINDS[kind]) + (who.isEmpty() || cakes() ? "" : ", " + who)));
         Ui.select(filter, on);
         page.addView(filter, Ui.full(a, 8));
+        LinearLayout body = Ui.column(a);
+        find.draw(page, body);
         if (calendar.on()) {
-            calendar.draw(page);
-            rest(page);
+            calendar.draw(body);
+            rest(body);
+            return;
+        }
+        if (kind == FREE || kind == BINS) {
+            find.list(body, kind == FREE ? T.t("Keine kommenden Termine.") : T.t("Keine Abholung mehr bekannt"));
+            rest(body);
             return;
         }
         List<Dates.Row> l = all();
         l.removeIf(r -> !fits(r) || !cakes() && !r.of(who));
         long last = Long.MIN_VALUE;
         int shown = 0;
-        if (kind == ALL) a.bins.ahead(page);
+        // Die Müllabfuhr steht an ihrem Tag zwischen den Terminen.
+        long next = today();
         for (Dates.Row r : l) {
             long day = r.epoch(a.zone);
             if (day != last) {
                 if (shown >= FIRST && !more) break;
-                page.addView(Ui.title(a, title(day)));
-                meals(page, day);
+                next = waste(body, next, day - 1);
+                body.addView(Ui.title(a, title(day)));
+                meals(body, day);
+                next = Math.max(next, day + 1);
                 last = day;
             }
-            row(page, r);
+            row(body, r);
             shown++;
         }
-        if (l.isEmpty()) a.life.hint(page, T.t("Keine kommenden Termine."));
-        if (shown < l.size()) page.addView(Ui.button(a, T.t("Weitere anzeigen ({0})", l.size() - shown), false, v -> {
+        if (l.isEmpty()) a.life.hint(body, T.t("Keine kommenden Termine."));
+        if (shown == l.size()) waste(body, next, today() + 28);
+        if (shown < l.size()) body.addView(Ui.button(a, T.t("Weitere anzeigen ({0})", l.size() - shown), false, v -> {
             more = true;
             a.render();
         }), Ui.full(a, 12));
-        rest(page);
+        rest(body);
+    }
+
+    /** Tage ohne Termin, an denen eine Tonne abgeholt wird, für vier Wochen. Gibt den Tag danach zurück. */
+    private long waste(LinearLayout body, long from, long to) {
+        for (long d = from; d <= Math.min(to, today() + 28); d++) if (!bins(d).isEmpty()) {
+            body.addView(Ui.title(a, title(d)));
+            a.bins.lines(body, d);
+        }
+        return Math.max(from, to + 1);
     }
 
     /** Ein Fenster für die Art und die Person, damit oben nur ein Knopf steht. */
@@ -265,10 +351,15 @@ final class DatesPage {
         LinearLayout box = a.life.form();
         AlertDialog[] d = new AlertDialog[1];
         box.addView(Ui.text(a, T.t("Anzeigen"), 14, Ui.DIM));
-        for (int i = 0; i < KINDS.length; i += 2) {
+        int kinds = a.bins.here() ? KINDS.length : KINDS.length - 1;
+        for (int i = 0; i < kinds; i += 2) {
             LinearLayout row = Ui.row(a);
             for (int k = i; k < i + 2; k++) {
                 int now = k;
+                if (k >= kinds) {
+                    row.addView(new android.view.View(a), Ui.share(a, 6));
+                    break;
+                }
                 TextView b = Ui.button(a, T.t(KINDS[k]), false, v -> {
                     kind = now;
                     d[0].dismiss();
@@ -283,7 +374,7 @@ final class DatesPage {
             box.addView(Ui.text(a, T.t("Für wen?"), 14, Ui.DIM), Ui.full(a, 14));
             chips(box, names, who.isEmpty() ? Collections.emptySet() : Collections.singleton(who), n -> {
                 who = n;
-                if (cakes()) kind = ALL;
+                if (cakes() || kind == BINS) kind = ALL;
                 d[0].dismiss();
                 a.render();
             });

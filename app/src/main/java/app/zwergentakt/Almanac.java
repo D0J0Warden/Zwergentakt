@@ -121,7 +121,7 @@ final class Almanac {
         }
         if (mode == YEAR) {
             year(page, r[0], days, off, today);
-            legend(page, days, true);
+            legend(page, r, true);
             a.life.hint(page, T.t("Tippe auf einen Monat, um ihn groß zu sehen."));
             return false;
         }
@@ -131,7 +131,7 @@ final class Almanac {
             if (mode == QUARTER) page.addView(Ui.title(a, m.format(T.date("LLLL yyyy"))));
             month(page, m, days, off, today);
         }
-        legend(page, days, false);
+        legend(page, r, false);
         if (picked == null) a.life.hint(page, T.t("Tippe auf einen Tag, um seine Termine zu sehen."));
         else day(page, picked, days, free, today, true);
         if (Holidays.known() < r[1].toEpochDay() && !free.isEmpty()) a.life.hint(page, T.t("Amtliche Schulferien kennt die App erst bis {0}.", LifePage.date(Holidays.known())));
@@ -239,17 +239,28 @@ final class Almanac {
         boolean cake = false;
         if (rows != null) for (Dates.Row r : rows) cake |= r.kind.equals(Birthdays.NAME);
         List<Object[]> l = marks(rows);
-        String bins = dates.bins(d.toEpochDay());
-        int room = MONTHLY - (cake ? 1 : 0) - (bins.isEmpty() ? 0 : 1);
-        if (!bins.isEmpty()) marks.addView(Ui.text(a, bins, 10, Ui.TEXT));
+        List<Thing> bins = dates.bins(d.toEpochDay());
+        int room = MONTHLY - (cake ? 1 : 0);
         if (cake) marks.addView(Ui.text(a, "🎂", 10, Ui.TEXT));
         // Reicht der Platz nicht, steht statt des letzten Dreiecks ein Plus.
         for (int k = 0; k < (l.size() > room ? room - 1 : l.size()); k++) marks.addView(new Tri(a, dates.color((String) l.get(k)[0]), (Integer) l.get(k)[1]), size());
         if (l.size() > room) marks.addView(Ui.text(a, "+", 11, Ui.TEXT));
         c.addView(marks, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, Ui.dp(a, 16)));
+        if (!bins.isEmpty()) {
+            // Je Tonne ein Stück Balken am unteren Rand.
+            LinearLayout bar = Ui.row(a);
+            for (Thing t : bins) {
+                LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, Ui.dp(a, 6), 1);
+                p.setMargins(Ui.dp(a, 1), 0, Ui.dp(a, 1), 0);
+                bar.addView(strip(Bins.COLORS[Bins.kind(t)]), p);
+            }
+            LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, Ui.dp(a, 6));
+            p.setMargins(Ui.dp(a, 5), 0, Ui.dp(a, 5), 0);
+            c.addView(bar, p);
+        }
         c.setSelected(on);
         // Vorgelesen wird der ganze Tag, die Dreiecke allein sagen nichts.
-        c.setContentDescription(d.format(T.date("EEEE, d. MMMM")) + ", " + count(rows) + (l.isEmpty() ? "" : ", " + T.t("Für: {0}", who(l))) + (cake ? ", " + T.t("Geburtstag") : "") + (free ? ", " + T.t("Schulferien") : "") + (bins.isEmpty() ? "" : ", " + T.t("Müllabfuhr")));
+        c.setContentDescription(d.format(T.date("EEEE, d. MMMM")) + ", " + count(rows) + (l.isEmpty() ? "" : ", " + T.t("Für: {0}", who(l))) + (cake ? ", " + T.t("Geburtstag") : "") + (free ? ", " + T.t("Schulferien") : "") + (bins.isEmpty() ? "" : ", " + T.t("Müllabfuhr") + ": " + Bins.names(bins)));
         for (int i = 0; i < c.getChildCount(); i++) c.getChildAt(i).setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
         c.setOnClickListener(v -> {
             picked = d;
@@ -275,6 +286,12 @@ final class Almanac {
         return v;
     }
 
+    private View strip(int color) {
+        View v = new View(a);
+        v.setBackground(Ui.box(a, color, 3));
+        return v;
+    }
+
     private LinearLayout.LayoutParams size() {
         LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(Ui.dp(a, 9), Ui.dp(a, 9));
         p.setMargins(Ui.dp(a, 1), 0, Ui.dp(a, 1), 0);
@@ -282,57 +299,64 @@ final class Almanac {
     }
 
     /** Erst wer, dann was. */
-    private void legend(LinearLayout page, Map<Long, List<Dates.Row>> days, boolean year) {
-        Set<String> there = new HashSet<>();
-        for (List<Dates.Row> l : days.values()) for (Object[] x : marks(l)) there.add((String) x[0]);
-        List<View> icons = new ArrayList<>();
-        List<String> names = new ArrayList<>();
+    private void legend(LinearLayout page, LocalDate[] r, boolean year) {
+        Set<String> there = dates.there(r[0].toEpochDay(), r[1].toEpochDay());
+        List<View> cells = new ArrayList<>();
         List<String> all = new ArrayList<>(dates.names());
         all.add(0, "");
         for (String n : there) if (!all.contains(n)) all.add(n);
-        for (String n : all) if (there.contains(n)) {
-            icons.add(new Tri(a, dates.color(n), Tri.UP));
-            names.add(n.isEmpty() ? T.t("Alle") : n);
-        }
-        rows(page, icons, names, 10);
-        icons.clear();
-        names.clear();
-        int[] ways = {Tri.UP, Tri.DOWN, Tri.SIDE};
-        String[] kinds = {T.t("Termin"), T.t("Schule und Kita"), T.t("Schließtag")};
-        for (int i = 0; i < 3; i++) {
-            icons.add(new Tri(a, Ui.DIM, ways[i]));
-            names.add(kinds[i]);
-        }
-        icons.add(year ? new Tri(a, Ui.NOTE_TITLE, Tri.UP) : Ui.text(a, "🎂", 11, Ui.TEXT));
-        names.add(T.t("Geburtstag"));
-        icons.add(dot(Ui.TODO));
-        names.add(T.t("Schulferien"));
-        if (!year && dates.bins()) {
-            icons.add(Ui.text(a, "🗑️", 11, Ui.TEXT));
-            names.add(T.t("Müllabfuhr"));
-        }
-        rows(page, icons, names, 8);
+        for (String n : all) if (there.contains(n)) cells.add(sign(new Tri(a, dates.color(n), Tri.UP), n.isEmpty() ? T.t("Alle") : n, dates.picked(n), () -> dates.pick(n)));
+        rows(page, cells, 8);
+        cells.clear();
+        cells.add(sign(new Tri(a, Ui.DIM, Tri.UP), T.t("Termin"), DatesPage.OWN));
+        cells.add(sign(new Tri(a, Ui.DIM, Tri.DOWN), T.t("Schule und Kita"), DatesPage.SCHOOL));
+        cells.add(sign(new Tri(a, Ui.DIM, Tri.SIDE), T.t("Schließtag"), DatesPage.CLOSED));
+        cells.add(sign(year ? new Tri(a, Ui.NOTE_TITLE, Tri.UP) : Ui.text(a, "🎂", 11, Ui.TEXT), T.t("Geburtstag"), DatesPage.CAKES));
+        cells.add(sign(dot(Ui.TODO), T.t("Schulferien"), DatesPage.FREE));
+        boolean bins = !year && (a.bins.linked() || dates.picked(DatesPage.BINS));
+        if (bins) cells.add(sign(Ui.text(a, "🗑️", 11, Ui.TEXT), T.t("Müllabfuhr"), DatesPage.BINS));
+        rows(page, cells, 6);
+        cells.clear();
+        // Welcher Balken welche Tonne ist. Jeder davon filtert auf die Müllabfuhr.
+        Set<String> seen = new HashSet<>();
+        if (bins) for (Thing t : Bins.all(a.bins.things())) if (seen.add(Bins.kind(t) + t.title)) cells.add(sign(strip(Bins.COLORS[Bins.kind(t)]), T.t(t.title), DatesPage.BINS));
+        rows(page, cells, 6);
+        a.life.hint(page, T.t("Tippe auf ein Zeichen, um nur das zu sehen. Noch ein Tipp zeigt wieder alles."));
     }
 
     /** Drei je Zeile, untereinander ausgerichtet. */
-    private void rows(LinearLayout page, List<View> icons, List<String> names, int top) {
+    private void rows(LinearLayout page, List<View> cells, int top) {
         LinearLayout row = null;
-        for (int i = 0; i < icons.size(); i++) {
+        for (int i = 0; i < cells.size(); i++) {
             if (i % 3 == 0) page.addView(row = Ui.row(a), Ui.full(a, i == 0 ? top : 4));
-            LinearLayout one = Ui.row(a);
-            one.setGravity(Gravity.CENTER_VERTICAL);
-            mark(one, icons.get(i), icons.get(i) instanceof TextView ? 0 : 11, names.get(i));
-            row.addView(one, Ui.share(a, i % 3 == 0 ? 0 : 6));
+            row.addView(cells.get(i), Ui.share(a, i % 3 == 0 ? 0 : 4));
         }
-        for (int i = icons.size(); i % 3 != 0; i++) row.addView(new View(a), Ui.share(a, 6));
+        for (int i = cells.size(); i % 3 != 0; i++) row.addView(new View(a), Ui.share(a, 4));
     }
 
-    private void mark(LinearLayout row, View v, int side, String name) {
-        LinearLayout.LayoutParams p = side == 0 ? new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT) : new LinearLayout.LayoutParams(Ui.dp(a, side), Ui.dp(a, side));
+    private View sign(View v, String name, int kind) {
+        return sign(v, name, dates.picked(kind), () -> dates.pick(kind));
+    }
+
+    /** Zeichen und Name, zum Filtern antippbar. */
+    private View sign(View v, String name, boolean on, Runnable tap) {
+        LinearLayout one = Ui.row(a);
+        one.setGravity(Gravity.CENTER_VERTICAL);
+        one.setMinimumHeight(Ui.dp(a, 44));
+        one.setPadding(Ui.dp(a, 8), Ui.dp(a, 4), Ui.dp(a, 6), Ui.dp(a, 4));
+        android.graphics.drawable.RippleDrawable back = Ui.box(a, on ? Ui.RAISED : Ui.SURFACE, 10);
+        // Die Farbe des Zeichens bleibt erkennbar, deshalb ein Rand statt einer Füllung.
+        if (on) ((android.graphics.drawable.GradientDrawable) back.getDrawable(0)).setStroke(Ui.dp(a, 2), Ui.ACCENT);
+        one.setBackground(back);
+        LinearLayout.LayoutParams p = v instanceof TextView ? new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT) : new LinearLayout.LayoutParams(Ui.dp(a, 11), Ui.dp(a, 11));
         p.setMarginEnd(Ui.dp(a, 6));
-        row.addView(v, p);
-        TextView t = Ui.text(a, name, 13, Ui.DIM);
-        row.addView(t, Ui.share(a, 0));
+        one.addView(v, p);
+        one.addView(Ui.text(a, name, 13, on ? Ui.TEXT : Ui.DIM), Ui.share(a, 0));
+        for (int i = 0; i < one.getChildCount(); i++) one.getChildAt(i).setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
+        one.setSelected(on);
+        one.setContentDescription(T.t("Filter: {0}", name) + ", " + (on ? T.t("An") : T.t("Aus")));
+        one.setOnClickListener(x -> tap.run());
+        return one;
     }
 
     // ---------------------------------------------------------------- Ein Tag

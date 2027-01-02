@@ -39,7 +39,7 @@ final class BinPage {
     // ---------------------------------------------------------------- Für andere Seiten
 
     /** Alle Tonnen aller Familien, die dieses Handy sehen darf. */
-    private List<Thing> things() {
+    List<Thing> things() {
         List<Thing> l = new ArrayList<>();
         for (int f : Homes.ids(a)) {
             Store s = a.team.store(f);
@@ -80,19 +80,24 @@ final class BinPage {
         return a.getSharedPreferences("dates", Context.MODE_PRIVATE);
     }
 
+    /** Ob es etwas zu zeigen gibt, das die Elternsperre nicht verbirgt. */
+    boolean here() {
+        return ParentLock.veil(a, MainActivity.BINS, "").isEmpty() && any();
+    }
+
     /** Ob „Alle Termine“ die Abholungen zeigt, je Handy. */
     boolean linked() {
-        return prefs().getBoolean("bins", true) && ParentLock.veil(a, MainActivity.BINS, "").isEmpty();
+        return prefs().getBoolean("bins", true) && here();
     }
 
     void lines(LinearLayout page, long day) {
-        if (linked()) for (Thing t : on(day)) quiet(page, Bins.name(t));
+        for (Thing t : on(day)) quiet(page, Bins.name(t));
     }
 
-    /** Über der Liste in „Alle Termine“, denn dort fehlen Tage ohne Termin. */
-    void ahead(LinearLayout page) {
-        String s = linked() ? next() : null;
-        if (s != null) quiet(page, "🗑️ " + s);
+    /** Jede Abholung einzeln, für die Suche in „Alle Termine“. */
+    void hits(List<DateFind.Hit> l, long from, long to) {
+        for (Map.Entry<Long, List<Thing>> e : Bins.ahead(things(), from, (int) (to - from) + 1).entrySet()) for (Thing t : e.getValue())
+            l.add(new DateFind.Hit(e.getKey(), T.t(t.title) + " " + T.t(Bins.KINDS[Bins.kind(t)]) + " " + T.t("Müllabfuhr") + " " + T.t(NAME), page -> a.life.line(page, Bins.name(t), T.t("Müllabfuhr"), "", () -> a.open(MainActivity.BINS))));
     }
 
     private void quiet(LinearLayout page, String text) {
@@ -146,6 +151,14 @@ final class BinPage {
             more = true;
             a.render();
         }), Ui.full(a, 10));
+        boolean first = true;
+        for (Thing t : all) {
+            long day = Bins.last(t, now());
+            if (day < 0) continue;
+            if (first) page.addView(Ui.title(a, T.t("Zuletzt abgeholt")));
+            first = false;
+            a.life.line(page, "✓ " + Bins.name(t), a.life.day(day) + (may ? "\n" + T.t("Nicht abgeholt? Tippe für einen neuen Tag.") : ""), "", may ? () -> a.pickDay(now() + 1, now(), now() + Bins.AHEAD, to -> save(s, t, x -> Bins.again(x, to, now()))) : null);
+        }
         page.addView(Ui.title(a, T.t("Eure Tonnen")));
         for (Thing t : all) {
             long last = Bins.next(t, now());
@@ -295,7 +308,16 @@ final class BinPage {
         Store s = a.team.home();
         if (!s.can(Rights.BINS)) return;
         List<Ics.Found> found = IcsForm.read(a, uri);
-        if (found == null) return;
+        if (found != null) take(found);
+    }
+
+    /** Ob „Alle Termine“ einen Abfallkalender hierher geben kann. */
+    boolean takes() {
+        return a.team.home().can(Rights.BINS);
+    }
+
+    void take(List<Ics.Found> found) {
+        Store s = a.team.home();
         List<Thing> l = Bins.read(found, now(), a.zone);
         if (l.isEmpty()) {
             a.toast(T.t("In dieser Datei stehen keine kommenden Termine."));

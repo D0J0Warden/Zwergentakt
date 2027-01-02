@@ -43,7 +43,15 @@ final class IcsForm {
     void open(Uri uri) throws IOException {
         if (!here()) return;
         List<Ics.Found> found = read(a, uri);
-        if (found != null) show(found);
+        if (found == null) return;
+        int waste = 0;
+        for (Ics.Found f : found) if (Bins.waste(f.title)) waste++;
+        if (waste * 2 <= found.size() || !a.bins.takes()) {
+            show(found);
+            return;
+        }
+        new Popup(a).setMessage(T.t("Das sieht nach einem Abfallkalender aus. Im Müllkalender erinnert dich die App am Abend vorher, und es kommt keine Nachfrage danach."))
+                .setPositiveButton(T.t("In den Müllkalender"), (d, w) -> a.bins.take(found)).setNegativeButton(T.t("Als Termine"), (d, w) -> show(found)).show();
     }
 
     /** null = keine Kalenderdatei, das steht dann schon auf dem Bildschirm. */
