@@ -2,7 +2,7 @@
 
 Alle Versionen von Zwergentakt, die neueste zuerst. Ab 2.0 installiert sich jede Version als Update über die alte, die Einträge bleiben erhalten.
 
-## 6.0 (Termin offen, Entwurf)
+## 6.0 (04.01.2027)
 
 In der App heißt diese Version 6.0.40. Wer schon 6.0 installiert hat, bekommt sie als Update.
 
