@@ -81,6 +81,12 @@ public class Dinners {
             ok(ics.equals(Agenda.ics(Agenda.lines(Dates.span(s, null, day, day + 30, z), new ArrayList<>(), day, day + 30, notes, z), now)), "gleiche Kennung beim nächsten Export");
             if (!notes) System.out.println(ics);
         }
+        // Ruhiger Anfang: je Alter wenige Bereiche, jeder davon wird in dem Alter auch angeboten.
+        for (double m : new double[] {-1, 0, 4, 8, 24, 50, 100, 190}) {
+            List<String> track = Track.start(m), need = Need.start(m);
+            ok((m < 0) == track.isEmpty() && track.size() <= 5 && (m < 0 || Track.areas(m).containsAll(track)), "Festhalten ab " + m + " Monaten " + track);
+            ok(!need.isEmpty() && need.size() <= 3 && Need.areas(m).containsAll(need), "Bereiche ab " + m + " Monaten " + need);
+        }
         System.out.println("Fehler: " + bad);
     }
 }

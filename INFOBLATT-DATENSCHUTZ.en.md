@@ -1,6 +1,6 @@
 # Information sheet: Access and transfer
 
-Who can see your data and which way it travels. The app shows the same text under “More”, “Access and transfer”. As of version 6.0.
+Who can see your data and which way it travels. The app shows the same text under “More”, “Access and transfer”. As of version 6.0.31.
 
 [Deutsche Fassung](INFOBLATT-DATENSCHUTZ.md)
 
@@ -16,7 +16,7 @@ It can only be read by someone who has the file and a valid code. Each person ha
 
 ### 👥 Roles
 
-The role decides what the app shows and who may change things. It is not separate encryption: technically, every code opens the whole file. So only invite people you trust.
+The role decides what someone may see and change. Each person has their own key, and every phone checks who a change comes from. Areas someone should not see are unreadable for that person in the file. This applies as soon as all phones have version 6.0.31 or later. Anyone who leaves the family can no longer read anything new, but keeps what was already on their phone.
 
 ### 🧸 Babysitter and care
 
@@ -106,7 +106,7 @@ Your organisation is only included in backups with their own password. It is nev
 
 ### 🚨 If a device is lost
 
-Remove it from the team and tell your governing body immediately. A report to the data protection authority may be required within 72 hours. The lost device keeps your organisation’s key. If it is not securely locked, set up the organisation again and reconnect the families.
+Remove it from the team and tell your organisation’s management at once. A report to the data protection authority may be needed within 72 hours. The lost device keeps your organisation’s current key. Take a new one afterwards, the app asks when you remove the device. Families then scan your connection code once more.
 
 These notes do not replace legal advice. Sources (German): [Datenschutz in Kindertageseinrichtungen, Datenschutzaufsicht Thüringen](https://tlfdi.de/fileadmin/tlfdi/datenschutz/Kinder_Kita/Datenschutz-in-Kindertageseinrichtungen.PDF), [Orientierungshilfe für Kitas, Datenschutzaufsicht Rheinland-Pfalz](https://www.datenschutz.rlp.de/fileadmin/datenschutz/Dokumente/Orientierungshilfen/Orientierungshilfe_fuer_Kitas_zur_DS-GVO.pdf), [Leitfaden Kita-App, Landeskirche Hannovers](https://www.landeskirche-hannovers.de/damfiles/default/landeskirche/landeskirchenamt-dokumente/abteilung-7/datenschutz/Leitfaden-zur-Einf-hrung-einer-Kita-App-in-Kindertagesst-tten--2024-.pdf-18c36d014acbb2395ca1bcd7501f028d.pdf). Depending on the governing body, further rules apply, for example church law.
 

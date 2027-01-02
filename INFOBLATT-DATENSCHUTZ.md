@@ -1,6 +1,6 @@
 # Infoblatt: Zugriff und Übertragung
 
-Wer eure Daten sehen kann und welchen Weg sie nehmen. Dasselbe steht in der App unter „Mehr“, „Zugriff und Übertragung“. Stand: Version 6.0.
+Wer eure Daten sehen kann und welchen Weg sie nehmen. Dasselbe steht in der App unter „Mehr“, „Zugriff und Übertragung“. Stand: Version 6.0.31.
 
 [English version](INFOBLATT-DATENSCHUTZ.en.md)
 
@@ -16,7 +16,7 @@ Lesen kann sie nur, wer die Datei und einen gültigen Code hat. Jede Person hat 
 
 ### 👥 Rollen
 
-Die Rolle bestimmt, was die App zeigt und wer etwas ändern darf. Sie ist keine eigene Verschlüsselung: Jeder Code öffnet technisch die ganze Datei. Lade deshalb nur Menschen ein, denen du vertraust.
+Die Rolle bestimmt, was jemand sehen und ändern darf. Jede Person hat einen eigenen Schlüssel, und jedes Handy prüft, von wem eine Änderung kommt. Bereiche, die jemand nicht sehen soll, liegen für diese Person unlesbar in der Datei. Das gilt, sobald alle Handys mindestens Version 6.0.31 haben. Wer die Familie verlässt, kann Neues nicht mehr lesen, behält aber, was schon auf dem Handy war.
 
 ### 🧸 Babysitter und Betreuung
 
@@ -106,7 +106,7 @@ Eure Organisation steht nur in Sicherungen mit eigenem Passwort. In der lesbaren
 
 ### 🚨 Wenn ein Gerät verloren geht
 
-Entfernt es im Team und sagt sofort eurem Träger Bescheid. Eine Meldung an die Datenschutzaufsicht kann innerhalb von 72 Stunden nötig sein. Das verlorene Gerät behält den Schlüssel eurer Organisation. Ist es nicht sicher gesperrt, legt die Organisation neu an und verbindet die Familien noch einmal.
+Entfernt es im Team und sagt sofort eurem Träger Bescheid. Eine Meldung an die Datenschutzaufsicht kann innerhalb von 72 Stunden nötig sein. Das verlorene Gerät behält den bisherigen Schlüssel eurer Organisation. Nehmt danach einen neuen, die App fragt beim Entfernen. Dann scannen die Familien euren Verbindungscode einmal neu.
 
 Diese Hinweise ersetzen keine Rechtsberatung. Quellen: [Datenschutz in Kindertageseinrichtungen, Datenschutzaufsicht Thüringen](https://tlfdi.de/fileadmin/tlfdi/datenschutz/Kinder_Kita/Datenschutz-in-Kindertageseinrichtungen.PDF), [Orientierungshilfe für Kitas, Datenschutzaufsicht Rheinland-Pfalz](https://www.datenschutz.rlp.de/fileadmin/datenschutz/Dokumente/Orientierungshilfen/Orientierungshilfe_fuer_Kitas_zur_DS-GVO.pdf), [Leitfaden Kita-App, Landeskirche Hannovers](https://www.landeskirche-hannovers.de/damfiles/default/landeskirche/landeskirchenamt-dokumente/abteilung-7/datenschutz/Leitfaden-zur-Einf-hrung-einer-Kita-App-in-Kindertagesst-tten--2024-.pdf-18c36d014acbb2395ca1bcd7501f028d.pdf). Je nach Träger gelten zusätzliche Regeln, zum Beispiel das Kirchenrecht.
 

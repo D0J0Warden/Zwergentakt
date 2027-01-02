@@ -88,6 +88,7 @@ public class L {
         }
         for (String[] s : new String[][] {Event.NAMES, Event.SYMPTOMS, Event.MEASURES, Stock.KINDS, Stock.PLACES, Synth.NAMES, Alarm.REPEATS, Mood.NAMES})
             for (String x : s) if (!x.isEmpty()) used.add(x);
+        Collections.addAll(used, DinnerPage.SLOTS);
         Collections.addAll(used, Album.EVENTS);
         Collections.addAll(used, Hand.NAMES);
         for (Rights.Area x : Rights.AREAS) Collections.addAll(used, x.name, x.group);
