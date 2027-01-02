@@ -1,6 +1,6 @@
 # Zwergentakt bei Google Play
 
-Stand: 1. Januar 2027, für Version 6.0 (in der App 6.0.40). Google ändert die Formulare gelegentlich, im Zweifel gilt der Text in der Play Console.
+Stand: 2. Januar 2027, für Version 6.0 (in der App 6.0.40). Google ändert die Formulare gelegentlich, im Zweifel gilt der Text in der Play Console.
 
 ## Zwei Fassungen
 
@@ -92,6 +92,6 @@ Nicht anzugeben: Fotos und Text aus Bildern (bleiben auf dem Handy), Einträge, 
 
 ## Bilder
 
-`symbol-512.png` (weitere Größen in `symbol/`), `titelbild-1024x500.png` und die Bildschirmfotos in `bilder/`. Für Deutsch sind es 19, `de-1` bis `de-19`, alle mit erfundenen Einträgen und aus der Fassung von GitHub.
+`symbol-512.png` (weitere Größen in `symbol/`), `titelbild-1024x500.png` und die Bildschirmfotos in `bilder/`. Für Deutsch sind es 23, `de-1` bis `de-23`, alle mit erfundenen Einträgen und aus der Fassung von GitHub.
 
 Google Play nimmt höchstens acht Bilder für Handys. Die acht im Ordner `google-play/` sind dafür fertig, im Format 9:16 und nummeriert in der vorgeschlagenen Reihenfolge. Sie zeigen die Fassung für Google Play ohne medizinische Teile. Dieselben Bildschirme einzeln liegen in `google-play/einzeln/`.
