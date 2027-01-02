@@ -50,7 +50,7 @@ final class PuppetView extends Scenery {
     }
 
     private float unit(Puppet p) {
-        return Shade.size(p.kind) * less();
+        return Shade.size(p.kind) * scale * less();
     }
 
     @Override

@@ -17,6 +17,7 @@ final class Theater {
     private static final int OFF = 0, WATCH = 1, PLAY = 2, SEEK = 3, TALE = 4, HANDS = 5;
     private static final String[] MODES = {"Aus", "Zuschauen", "Theater spielen", "Suchspiel", "Geschichten", "Schatten mit der Hand"};
     private static final int[] FACES = {Shade.HARE, Shade.FOX, Shade.OCTOPUS, Shade.ROCKET, Shade.COW, Shade.FIRE};
+    private static final float[] SCALES = {0.68f, 1, 1.4f};
     private static final int PAPER = 0xFFF3DCC4, WOOD = 0xFF3A261B;
 
     private final LightActivity a;
@@ -24,7 +25,7 @@ final class Theater {
     private final LinearLayout box;
     private final Runnable close;
     private final SharedPreferences prefs;
-    private int mode, world, season, tale, page, hand, light;
+    private int mode, world, season, tale, page, hand, light, size;
     /** 0 = aus, 1 = leise, 2 = etwas lauter. */
     private int sound;
     private boolean hard, more, running;
@@ -52,6 +53,7 @@ final class Theater {
         season = limit(prefs.getInt("season", World.AUTO), World.SEASONS.length);
         sound = limit(prefs.getInt("sound", 0), 3);
         hard = prefs.getBoolean("hard", false);
+        size = limit(prefs.getInt("size", 1), SCALES.length);
         birthday = birthday();
         options();
         show();
@@ -74,12 +76,12 @@ final class Theater {
     }
 
     private void save() {
-        prefs.edit().putInt("theater", mode).putInt("world", world).putInt("season", season).putInt("sound", sound).putBoolean("hard", hard).apply();
+        prefs.edit().putInt("theater", mode).putInt("world", world).putInt("season", season).putInt("sound", sound).putInt("size", size).putBoolean("hard", hard).apply();
     }
 
     private int seasonNow() {
-        // Zu den Geschichten passt nicht jede Jahreszeit.
-        if (mode == TALE) return World.NONE;
+        // Zu den Geschichten passt nicht jede Jahreszeit, manche bringen ihre eigene mit.
+        if (mode == TALE) return Tales.ALL[tale].season;
         return season == World.AUTO ? World.season(LocalDate.now(), birthday) : season;
     }
 
@@ -168,6 +170,12 @@ final class Theater {
             }
             mark();
         }
+        box.addView(label("Größe der Figuren"), Ui.full(a, 10));
+        box.addView(Ui.choice(a, new String[] {"Klein", "Mittel", "Groß"}, size, i -> {
+            size = i;
+            save();
+            if (scenery != null) scenery.scale(SCALES[i]);
+        }), Ui.full(a, 6));
         box.addView(Ui.button(a, T.t(mode == TALE ? "Geräusche" : "Jahreszeit und Geräusche") + (more ? "  ▴" : "  ▾"), false, v -> {
             more = !more;
             options();
@@ -312,6 +320,7 @@ final class Theater {
     private void start(Scenery v, int world) {
         scenery = v;
         v.light(light);
+        v.scale(SCALES[size]);
         v.scene(World.ALL[world], seasonNow());
         v.run(running);
     }

@@ -21,6 +21,7 @@ final class TaleView extends Scenery {
 
     TaleView(Context c) {
         super(c);
+        guests = false;
     }
 
     @Override
@@ -56,7 +57,7 @@ final class TaleView extends Scenery {
     }
 
     private static boolean fixed(int kind) {
-        return kind == Shade.MOON || kind == Shade.BED || kind == Shade.BUSH || kind == Shade.STAR;
+        return kind == Shade.MOON || kind == Shade.BED || kind == Shade.BUSH || kind == Shade.STAR || kind == Shade.SNOWMAN;
     }
 
     @Override
@@ -82,7 +83,7 @@ final class TaleView extends Scenery {
     }
 
     private float unit(Actor a) {
-        return Shade.size(a.to.kind) * a.size * Math.min(less(), getHeight() * 0.95f) * 1.1f;
+        return Shade.size(a.to.kind) * a.size * (scale > 1 ? 1.25f : scale) * Math.min(less(), getHeight() * 0.95f) * 1.1f;
     }
 
     @Override

@@ -60,7 +60,7 @@ final class SeekView extends Scenery {
 
     private float unit(Spot s) {
         float most = getWidth() / 3f * (hard ? 0.72f : 0.86f);
-        return Math.min(most, getHeight() * (hard ? 0.22f : 0.34f)) * (hard && s.y < 0.7f ? 0.86f : 1);
+        return Math.min(most, getHeight() * (hard ? 0.22f : 0.34f)) * (hard && s.y < 0.7f ? 0.86f : 1) * (scale > 1 ? 1.15f : scale);
     }
 
     private float drift(Spot s, double t) {

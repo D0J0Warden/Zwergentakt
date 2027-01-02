@@ -37,6 +37,10 @@ abstract class Scenery extends View {
     final Shade shade = new Shade();
     final Random random = new Random();
     World world = World.ALL[0];
+    /** Größe der Figuren: 1 = mittel. */
+    float scale = 1;
+    /** Ob Schneemann, Torte und die anderen Gäste der Jahreszeit im Hintergrund vorbeikommen. */
+    boolean guests = true;
     int season = World.NONE, light = 0xFFFF8A3C;
     private final List<Prop> props = new ArrayList<>();
     private final List<Flake> flakes = new ArrayList<>();
@@ -75,6 +79,10 @@ abstract class Scenery extends View {
         invalidate();
     }
 
+    void scale(float s) {
+        scale = s;
+    }
+
     void run(boolean on) {
         setVisibility(on ? VISIBLE : GONE);
         if (on == running) return;
@@ -90,7 +98,7 @@ abstract class Scenery extends View {
 
     /** Gast der Jahreszeit für den Hintergrund, sonst -1. */
     private int guest() {
-        if (!seasonal()) return -1;
+        if (!seasonal() || !guests) return -1;
         return season == World.WINTER ? Shade.SNOWMAN : season == World.EASTER ? Shade.BASKET : season == World.LANTERN ? Shade.LANTERNS : season == World.BIRTHDAY ? Shade.CAKE : -1;
     }
 

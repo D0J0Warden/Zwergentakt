@@ -73,7 +73,7 @@ final class ShadowView extends Scenery {
     }
 
     private float out(Figure f) {
-        return f.size * less() * 0.6f / Math.max(1, getWidth()) + 0.03f;
+        return f.size * scale * less() * 0.6f / Math.max(1, getWidth()) + 0.03f;
     }
 
     @Override
@@ -98,7 +98,7 @@ final class ShadowView extends Scenery {
     }
 
     private float middle(Figure f) {
-        return Shade.air(f.kind) ? f.y * getHeight() : hill(f.x * getWidth()) - f.size * less() * 0.35f;
+        return Shade.air(f.kind) ? f.y * getHeight() : hill(f.x * getWidth()) - f.size * scale * less() * 0.35f;
     }
 
     @Override
@@ -119,7 +119,7 @@ final class ShadowView extends Scenery {
     void actors(Canvas c, long now) {
         double t = now / 1000.0;
         for (Figure f : figures) {
-            float u = f.size * less(), jump = jump(f.hop, now) * 0.5f, x = f.x * getWidth();
+            float u = f.size * scale * less(), jump = jump(f.hop, now) * 0.5f, x = f.x * getWidth();
             float y = Shade.air(f.kind) ? f.y * getHeight() + (float) Math.sin(t * 1.1 + f.speed * 300) * u * 0.18f : hill(x) + u * 0.02f;
             if (f.kind == Shade.HARE) jump = Math.max(jump, (float) Math.abs(Math.sin(t * 3.2)) * 0.18f);
             figure(c, f.kind, x, y - jump * u, u, f.speed < 0, t + f.size);
