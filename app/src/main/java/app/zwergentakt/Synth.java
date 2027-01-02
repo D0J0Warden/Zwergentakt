@@ -8,6 +8,14 @@ final class Synth {
     static final String[] NAMES = {
             "Weißes Rauschen", "Rosa Rauschen", "Braunes Rauschen", "Regen", "Meer",
             "Herzschlag", "Schhh", "Spieluhr: Brahms", "Spieluhr: Funkelstern", "Traummelodie"};
+    /** Nur für das Schattentheater: je Welt ein leises Geräusch. */
+    static final int CRICKETS = 10, FOREST = 11, DEEP = 12, SPACE = 13, MORNING = 14, CITY = 15;
+    private static final String[] WORLDS = {"Grillen auf der Wiese", "Wind im Wald", "Unter Wasser", "Stille im Weltall", "Morgen auf dem Bauernhof", "Stadt in der Ferne"};
+
+    static String name(int type) {
+        return type < NAMES.length ? NAMES[type] : WORLDS[type - NAMES.length];
+    }
+
     private static final int WHITE = 0, PINK = 1, BROWN = 2, RAIN = 3, SEA = 4, HEART = 5, SHUSH = 6,
             BRAHMS = 7, STAR = 8;
 
@@ -100,9 +108,74 @@ final class Synth {
                 band += 0.12 * (high - band);
                 return (high - band) * e * 0.6;
             }
+            case CRICKETS: {
+                // Zwei Grillen mit eigenem Takt, darunter ein Hauch Wind.
+                double a = t % 1.35, b = (t + 0.5) % 1.9;
+                return chirp(a, 4150, t) * 0.07 + chirp(b, 3720, t) * 0.05 + wind(t) * 0.35;
+            }
+            case FOREST: {
+                double b = t % 17;
+                return wind(t) * 0.95 + (hoot(b - 6, 0.5) + hoot(b - 6.9, 0.9)) * 0.1;
+            }
+            case DEEP: {
+                if (n >= nextNote) {
+                    nextNote = n + RATE / 2 + random.nextInt(RATE * 3);
+                    drop = 0.13;
+                    dropFreq = 260 + random.nextInt(260);
+                }
+                drop *= 0.99984;
+                dropFreq *= 1.000045;
+                dropPhase += 2 * Math.PI * dropFreq / RATE;
+                low += 0.012 * (brown() - low);
+                return low * (0.45 + 0.12 * Math.sin(2 * Math.PI * t / 11)) + Math.sin(dropPhase) * drop * (1 - drop * 5) * 0.6;
+            }
+            case SPACE: {
+                // Ein weicher Klang aus vier Tönen, die langsam auf- und abschwellen.
+                double out = 0;
+                for (int i = 0; i < 4; i++) out += Math.sin(2 * Math.PI * PAD[i] * t) * (0.5 + 0.5 * Math.sin(2 * Math.PI * t / (13 + i * 5) + i * 1.7));
+                return out * 0.13 + brown() * 0.05;
+            }
+            case MORNING: {
+                if (n >= nextNote) {
+                    nextNote = n + RATE + random.nextInt(RATE * 4);
+                    dropFreq = 2300 + random.nextInt(1100);
+                    drop = t;
+                    high = 2 + random.nextInt(4);
+                }
+                double since = t - drop, k = Math.floor(since / 0.16), b = since - k * 0.16;
+                double e = k < high && b < 0.11 ? Math.sin(Math.PI * b / 0.11) : 0;
+                dropPhase += 2 * Math.PI * (dropFreq + 600 * b / 0.11) / RATE;
+                return Math.sin(dropPhase) * e * 0.06 + wind(t) * 0.4;
+            }
+            case CITY: {
+                // Weit weg rollt ab und zu etwas vorbei.
+                double pass = Math.max(0, Math.sin(2 * Math.PI * t / 14));
+                low += (0.02 + 0.05 * pass) * (pink() - low);
+                return low * (0.4 + 0.6 * pass) + brown() * 0.1;
+            }
             default:
                 return musicBox();
         }
+    }
+
+    private static final double[] PAD = {130.81, 196.0, 261.63, 329.63};
+
+    private double wind(double t) {
+        double gust = 0.5 + 0.3 * Math.sin(2 * Math.PI * t / 8.3) + 0.2 * Math.sin(2 * Math.PI * t / 19);
+        band += (0.015 + 0.05 * gust) * (pink() - band);
+        return band * (0.5 + gust);
+    }
+
+    /** Drei kurze Zirper. */
+    private static double chirp(double b, double freq, double t) {
+        if (b > 0.27) return 0;
+        double k = b % 0.09;
+        return k > 0.055 ? 0 : Math.sin(Math.PI * k / 0.055) * Math.sin(2 * Math.PI * freq * t);
+    }
+
+    private static double hoot(double b, double length) {
+        if (b < 0 || b > length) return 0;
+        return Math.sin(Math.PI * b / length) * Math.sin(2 * Math.PI * (350 * b - 12 * b * b));
     }
 
     private static double thump(double b, double freq) {

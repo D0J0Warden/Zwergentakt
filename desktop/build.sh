@@ -11,11 +11,14 @@ cp $SZ/app/src/github/java/app/zwergentakt/{Version,Checks,ChecksForm}.java $B/s
 cp $SZ/build/voll/gen/app/zwergentakt/*.java $B/src/app/zwergentakt/
 python3 adapt.py $B/src $SZ/app/src/main/AndroidManifest.xml $SZ/build.sh
 cp -r app/. $B/src/
+# ONLY=theater: Testdatei, die gleich das Schattentheater öffnet und eigene Daten hat.
+[ "$ONLY" = theater ] && sed -i 's/new Intent(null, MainActivity.class)/new Intent(null, TheaterActivity.class).putExtra(TheaterActivity.ALONE, true)/' $B/src/app/zwergentakt/Main.java
 L="$TV/json-20240303.jar:$SZ/libs/core-3.6.0.jar:$(ls $TV/lib/teavm-{jso,jso-apis,interop,classlib,platform,core}-0*.jar | tr '\n' ':')"
 javac --release 17 -nowarn -Xmaxerrs 400 -encoding UTF-8 -cp "$L:$ANDROID_JAR" -d $B/app $(find shim $B/src -name '*.java') 2>&1 | grep -v "Picked up\|^Note" || true
 mkdir -p $B/lib && rm -f $B/lib/*
 cp $TV/lib/*.jar $TV/json-20240303.jar $SZ/libs/core-3.6.0.jar $ANDROID_JAR $B/lib/
 cp web/* $B/web/ && mkdir -p $B/web/ocr && cp ${OCR:-web-ocr}/* $B/web/ocr/
+[ "$ONLY" = theater ] && sed -i "s/indexedDB.open('zwergentakt'/indexedDB.open('zwergentakt-schattentheater'/; s/locks.request('zwergentakt'/locks.request('zwergentakt-schattentheater'/" $B/web/host.js && sed -i 's#<title>Zwergentakt</title>#<title>Schattentheater (Test)</title>#' $B/web/index.html
 mkdir -p $B/web/assets && cp -r $SZ/app/src/main/assets/. $B/web/assets/
 [ -d $SZ/build/assets ] && cp -r $SZ/build/assets/. $B/web/assets/
 cp licenses/* $B/web/assets/licenses/

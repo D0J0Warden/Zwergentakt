@@ -148,7 +148,7 @@ final class Sounds {
     }
 
     static String name() {
-        return playing >= 0 ? Synth.NAMES[playing] : playing == FILE ? title : "Timer für andere App";
+        return playing >= 0 ? Synth.name(playing) : playing == FILE ? title : "Timer für andere App";
     }
 
     static void stop() {
