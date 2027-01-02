@@ -1,6 +1,6 @@
 # Information sheet: Access and transfer
 
-Who can see your data and which way it travels. The app shows the same text under “More”, “Access and transfer”. As of version 6.0.31.
+Who can see your data and which way it travels. The app shows the same text under “More”, “Access and transfer”. As of version 6.0.32.
 
 [Deutsche Fassung](INFOBLATT-DATENSCHUTZ.md)
 
@@ -16,7 +16,7 @@ It can only be read by someone who has the file and a valid code. Each person ha
 
 ### 👥 Roles
 
-The role decides what someone may see and change. Each person has their own key, and every phone checks who a change comes from. Areas someone should not see are unreadable for that person in the file. This applies as soon as all phones have version 6.0.31 or later. Anyone who leaves the family can no longer read anything new, but keeps what was already on their phone.
+The role decides what someone may see and change. Each person has their own key, and every phone checks who a change comes from. Areas someone should not see are unreadable for that person in the file. This applies as soon as all phones have version 6.0.32 or later. Anyone who leaves the family can no longer read anything new, but keeps what was already on their phone.
 
 ### 🧸 Babysitter and care
 

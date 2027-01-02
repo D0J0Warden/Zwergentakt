@@ -1149,7 +1149,7 @@ final class TeamPage {
             a.life.hint(page, T.t("Sollen Großeltern zum Beispiel die Einkaufsliste nicht sehen, tippe auf die Rolle und wähle dort „Nicht zeigen“. Für einzelne Personen legst du eine eigene Rolle an."));
             page.addView(Ui.button(a, T.t("Eigene Rolle anlegen"), false, v -> edit(null, Role.OWN)), Ui.full(a, 10));
         }
-        a.life.hint(page, T.t("Jedes Handy prüft selbst, ob eine Änderung erlaubt war, auch wenn jemand eine veränderte App benutzt. Das gilt, sobald alle Handys mindestens Version 6.0.31 haben und jede Person ihren eigenen Schlüssel hat. Vorher verhindern die Rollen nur versehentliche Änderungen."));
+        a.life.hint(page, T.t("Jedes Handy prüft selbst, ob eine Änderung erlaubt war, auch wenn jemand eine veränderte App benutzt. Das gilt, sobald alle Handys mindestens Version 6.0.32 haben und jede Person ihren eigenen Schlüssel hat. Vorher verhindern die Rollen nur versehentliche Änderungen."));
     }
 
     /** Selbst angelegte Rollen, ohne angepasste feste. */

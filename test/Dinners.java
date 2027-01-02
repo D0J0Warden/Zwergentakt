@@ -3,7 +3,7 @@ package app.zwergentakt;
 import java.time.*;
 import java.util.*;
 
-/** Ab 6.0.31: Essensplan für zu Hause und der Kalender als .ics. */
+/** Ab 6.0.32: Essensplan für zu Hause und der Kalender als .ics. */
 public class Dinners {
     static int bad;
 

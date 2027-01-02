@@ -20,7 +20,7 @@ for apk in release/Zwergentakt-*.apk; do
   version=${version#Zwergentakt-}
   tag="V$version"
 
-  # Eine kleine Nummer ohne eigenen Abschnitt im CHANGELOG erscheint unter der großen: 6.0.31 heißt im Release „6.0“.
+  # Eine kleine Nummer ohne eigenen Abschnitt im CHANGELOG erscheint unter der großen: 6.0.32 heißt im Release „6.0“.
   # Tag und Dateien behalten die ganze Nummer, sonst fänden die Handys das Update nicht.
   name=$version
   if ! grep -qF "## $version (" CHANGELOG.md; then name=${version%.*}; fi

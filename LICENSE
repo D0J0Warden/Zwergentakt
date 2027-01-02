@@ -23,9 +23,9 @@ Zusätzlich zur PolyForm Strict License 1.0.0 erlaubt der Rechteinhaber jeder Pe
 
 1. die veröffentlichte, unveränderte App für jeden Zweck zu nutzen. Private, berufliche und geschäftliche Nutzung sind gleichgestellt, zum Beispiel in der Familie, in der Kita, in einem Unternehmen, als Tagespflegeperson oder als Hebamme,
 2. den Quellcode zu lesen und ihn unverändert zu übersetzen, um ihn zu prüfen,
-3. die veröffentlichte App vollständig, unverändert und kostenlos weiterzugeben. Den Quellcode weiterzugeben ist ab Version 6.0.31 nicht mehr erlaubt, auch nicht unverändert. Dafür genügt der Link zum Repository des Rechteinhabers,
+3. die veröffentlichte App vollständig, unverändert und kostenlos weiterzugeben. Den Quellcode weiterzugeben ist ab Version 6.0.32 nicht mehr erlaubt, auch nicht unverändert. Dafür genügt der Link zum Repository des Rechteinhabers,
 4. den Quellcode für den eigenen privaten Gebrauch zu verändern und die veränderte Fassung selbst privat zu nutzen. Diese Erlaubnis gilt ab Version 6.0. Was privater Gebrauch ist, steht unten bei den ergänzenden Regeln,
-5. den Quellcode für den eigenen Bedarf einer begünstigten Einrichtung zu verändern und die veränderte Fassung dort intern zu nutzen. Diese Erlaubnis gilt ab Version 6.0.31. Welche Einrichtungen das sind und was dabei gilt, steht unten bei den ergänzenden Regeln.
+5. den Quellcode für den eigenen Bedarf einer begünstigten Einrichtung zu verändern und die veränderte Fassung dort intern zu nutzen. Diese Erlaubnis gilt ab Version 6.0.32. Welche Einrichtungen das sind und was dabei gilt, steht unten bei den ergänzenden Regeln.
 
 Nicht erlaubt ist es, veränderte Fassungen des Quellcodes oder der App zu veröffentlichen, weiterzugeben oder geschäftlich zu nutzen, soweit die Erlaubnisse 4 und 5 nichts anderes sagen. Nicht erlaubt ist es außerdem, die App oder eine veränderte Fassung zu verkaufen, zu vermieten oder auf andere Weise kommerziell anzubieten, sie unter eigenem Namen anzubieten oder sie über ein eigenes Konto in einen App-Store zu stellen. Wer die unveränderte App bei der eigenen Arbeit nutzt, bietet sie damit nicht kommerziell an. Name, Symbol und Bilder von Zwergentakt dürfen nur zusammen mit der unveränderten App verwendet werden. In einer nach Erlaubnis 4 oder 5 veränderten Fassung dürfen sie bleiben, solange diese privat oder intern genutzt wird.
 
@@ -35,16 +35,16 @@ Es gibt keine Zusage, dass Funktionen dauerhaft kostenlos bleiben. Der Rechteinh
 
 Zugesagt ist: Alles, was du bis dahin mit einer solchen Funktion eingetragen oder erstellt hast, bleibt dir erhalten.
 
-Ab Version 6.0.31 gilt außerdem:
+Ab Version 6.0.32 gilt außerdem:
 
 - Für Teile, die als kostenpflichtig gekennzeichnet sind, gelten weder die PolyForm Strict License 1.0.0 noch die zusätzlichen Erlaubnisse. Ihr Quellcode darf gelesen werden, soweit er veröffentlicht ist. Genutzt werden dürfen sie nur nach Bezahlung und zu den Bedingungen, die dort genannt sind. Ihr Quellcode kann auch ganz fehlen.
 - Den übrigen Quellcode nach den Erlaubnissen 4 und 5 zu verändern bleibt erlaubt. Diese Erlaubnisse umfassen aber nicht, kostenpflichtige Teile ohne Bezahlung freizuschalten, eine Prüfung der Bezahlung zu entfernen oder zu umgehen oder eigene Bezahlfunktionen einzubauen.
 
 Zwingende gesetzliche Rechte bleiben unberührt.
 
-Für jede veröffentlichte Version gilt die Fassung dieser Lizenz, mit der sie erschienen ist. Dieser Abschnitt gilt ab Version 5.8, die Regeln zu gekennzeichneten kostenpflichtigen Teilen ab Version 6.0.31.
+Für jede veröffentlichte Version gilt die Fassung dieser Lizenz, mit der sie erschienen ist. Dieser Abschnitt gilt ab Version 5.8, die Regeln zu gekennzeichneten kostenpflichtigen Teilen ab Version 6.0.32.
 
-### Ergänzende Regeln ab Version 6.0.31
+### Ergänzende Regeln ab Version 6.0.32
 
 Vorrang: Widersprechen sich die PolyForm Strict License 1.0.0 und die Regeln für gekennzeichnete kostenpflichtige Teile, gelten die Regeln für die kostenpflichtigen Teile. Die Regeln zur Haftung in diesem Abschnitt gehen dem Abschnitt „No Liability“ der PolyForm Strict License 1.0.0 vor.
 
@@ -74,9 +74,9 @@ In addition to the PolyForm Strict License 1.0.0, the licensor allows everyone, 
 
 1. to use the published, unmodified app for any purpose. Private, professional and business use are treated equally, for example in a family, in daycare, in a company or as a midwife,
 2. to read the source code and to compile it unmodified in order to review it,
-3. to pass on the published app completely, unmodified and free of charge. From version 6.0.31, passing on the source code is no longer permitted, not even unmodified. The link to the licensor's repository serves that purpose,
+3. to pass on the published app completely, unmodified and free of charge. From version 6.0.32, passing on the source code is no longer permitted, not even unmodified. The link to the licensor's repository serves that purpose,
 4. to modify the source code for their own private use and to use the modified version privately themselves. This permission applies from version 6.0. What counts as private use is set out below in the supplementary rules,
-5. to modify the source code for the own needs of an eligible organisation and to use the modified version internally there. This permission applies from version 6.0.31. Which organisations are eligible and what applies is set out below in the supplementary rules.
+5. to modify the source code for the own needs of an eligible organisation and to use the modified version internally there. This permission applies from version 6.0.32. Which organisations are eligible and what applies is set out below in the supplementary rules.
 
 You may not publish, pass on or use for business any modified version of the source code or the app, except as far as permissions 4 and 5 say otherwise. You also may not sell, rent out or otherwise commercially offer the app or a modified version, offer it under your own name or publish it in an app store through your own account. Using the unmodified app in your own work does not count as offering it commercially. The name, icon and images of Zwergentakt may only be used together with the unmodified app. They may remain in a version modified under permission 4 or 5 as long as it is used privately or internally.
 
@@ -86,16 +86,16 @@ There is no promise that features will stay free of charge permanently. In later
 
 What is promised: everything you have entered or created with such a feature up to then remains yours and is kept.
 
-From version 6.0.31 the following also applies:
+From version 6.0.32 the following also applies:
 
 - Neither the PolyForm Strict License 1.0.0 nor the additional permissions apply to parts that are marked as paid. Their source code may be read as far as it is published. They may only be used after payment and under the terms stated there. Their source code may also be left out entirely.
 - Modifying the remaining source code under permissions 4 and 5 stays permitted. These permissions do not, however, include unlocking paid parts without payment, removing or bypassing a payment check, or adding payment features of your own.
 
 Mandatory statutory rights remain unaffected.
 
-Each published version is covered by the wording of this licence it was released with. This section applies from version 5.8, the rules on parts marked as paid from version 6.0.31.
+Each published version is covered by the wording of this licence it was released with. This section applies from version 5.8, the rules on parts marked as paid from version 6.0.32.
 
-### Supplementary rules from version 6.0.31
+### Supplementary rules from version 6.0.32
 
 Precedence: If the PolyForm Strict License 1.0.0 and the rules for parts marked as paid conflict, the rules for paid parts apply. The liability rules in this section take precedence over the “No Liability” section of the PolyForm Strict License 1.0.0.
 

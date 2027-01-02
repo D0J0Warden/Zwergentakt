@@ -589,7 +589,7 @@ final class FamiliesPage {
         box.addView(state, Ui.full(a, 10));
         VaultForm.invitation(a, box, Sync.invite(a, f, t), message(f, t));
         if (Sync.older(a, f)) box.addView(Ui.text(a, T.t("Ein Handy in eurer Familie hat noch eine ältere Version. Es gleicht erst wieder ab, wenn dort mindestens Version 5.0 läuft."), 14, Ui.ACCENT), Ui.full(a, 10));
-        if (Sync.guarded(a, f)) box.addView(Ui.text(a, T.t("Die Einladung gilt 7 Tage. Auf dem anderen Handy muss mindestens Version 6.0.31 installiert sein."), 14, Ui.DIM), Ui.full(a, 10));
+        if (Sync.guarded(a, f)) box.addView(Ui.text(a, T.t("Die Einladung gilt 7 Tage. Auf dem anderen Handy muss mindestens Version 6.0.32 installiert sein."), 14, Ui.DIM), Ui.full(a, 10));
         else if (Sync.modern(a, f)) box.addView(Ui.text(a, T.t("Auf dem anderen Handy muss mindestens Version 6.0 installiert sein."), 14, Ui.DIM), Ui.full(a, 10));
         ScrollView scroll = new ScrollView(a);
         scroll.addView(box);
@@ -602,7 +602,7 @@ final class FamiliesPage {
         String hello = t.title.isEmpty() ? T.t("Hallo!") : T.t("Hallo {0}!", t.title);
         return "👶 " + T.t("Zwergentakt - die Familienapp") + "\n" + T.t("Die App von Klein bis Groß") + "\n\n👋 " + hello + " " + (care ? T.t("Ich möchte dir mit der App Zwergentakt zeigen, was bei der Betreuung wichtig ist.") : Homes.org(a, f) ? T.t("Wir arbeiten im Team mit der App Zwergentakt, damit alle dieselben Kinder und Dokumente sehen.") : T.t("Wir organisieren unseren Familienalltag mit der App Zwergentakt und laden dich in unsere Familie ein."))
                 + "\n\n📲 " + T.t("1. App installieren") + "\n▶️ " + T.t("Google Play: {0}", "https://play.google.com/store/apps/details?id=app.zwergentakt") + "\n💻 " + T.t("GitHub: {0}", Edition.medical ? Edition.URL + "/releases/latest" : Edition.URL)
-                + (Sync.guarded(a, f) ? "\nℹ️ " + T.t("Bitte nimm mindestens Version 6.0.31.") : Sync.modern(a, f) ? "\nℹ️ " + T.t("Bitte nimm mindestens Version 6.0.") : "")
+                + (Sync.guarded(a, f) ? "\nℹ️ " + T.t("Bitte nimm mindestens Version 6.0.32.") : Sync.modern(a, f) ? "\nℹ️ " + T.t("Bitte nimm mindestens Version 6.0.") : "")
                 + "\n\n💌 " + T.t("2. App öffnen und „Ich habe eine Einladung“ antippen. Nutzt du die App schon, findest du „Einladung annehmen“ unter Mehr.")
                 + "\n\n📂 " + T.t("3. Diese freigegebene Datei öffnen, zum Beispiel in Google Drive unter „Für mich freigegeben“: {0}", Sync.fileName(a, f))
                 + "\n\n🔑 " + T.t("4. Diesen Code eingeben: {0}", Sync.invite(a, f, t))

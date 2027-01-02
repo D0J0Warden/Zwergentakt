@@ -1,6 +1,6 @@
 # Infoblatt: Zugriff und Übertragung
 
-Wer eure Daten sehen kann und welchen Weg sie nehmen. Dasselbe steht in der App unter „Mehr“, „Zugriff und Übertragung“. Stand: Version 6.0.31.
+Wer eure Daten sehen kann und welchen Weg sie nehmen. Dasselbe steht in der App unter „Mehr“, „Zugriff und Übertragung“. Stand: Version 6.0.32.
 
 [English version](INFOBLATT-DATENSCHUTZ.en.md)
 
@@ -16,7 +16,7 @@ Lesen kann sie nur, wer die Datei und einen gültigen Code hat. Jede Person hat 
 
 ### 👥 Rollen
 
-Die Rolle bestimmt, was jemand sehen und ändern darf. Jede Person hat einen eigenen Schlüssel, und jedes Handy prüft, von wem eine Änderung kommt. Bereiche, die jemand nicht sehen soll, liegen für diese Person unlesbar in der Datei. Das gilt, sobald alle Handys mindestens Version 6.0.31 haben. Wer die Familie verlässt, kann Neues nicht mehr lesen, behält aber, was schon auf dem Handy war.
+Die Rolle bestimmt, was jemand sehen und ändern darf. Jede Person hat einen eigenen Schlüssel, und jedes Handy prüft, von wem eine Änderung kommt. Bereiche, die jemand nicht sehen soll, liegen für diese Person unlesbar in der Datei. Das gilt, sobald alle Handys mindestens Version 6.0.32 haben. Wer die Familie verlässt, kann Neues nicht mehr lesen, behält aber, was schon auf dem Handy war.
 
 ### 🧸 Babysitter und Betreuung
 

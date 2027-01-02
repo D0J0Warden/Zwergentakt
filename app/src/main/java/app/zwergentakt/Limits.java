@@ -43,7 +43,7 @@ final class Limits {
             new Row(0, ALL, "🔄", "Verschiedene Versionen", "Nach großen Updates brauchen alle Handys der Familie die neue Version. Ein älteres Handy gleicht so lange nicht ab.", FAMILIES),
 
             new Row(1, ALL, "⏱️", "Neues kommt nicht sofort an", "Bei geschlossener App gleicht das Handy etwa alle 5 Minuten ab, beim Stromsparen seltener. Der Cloud-Speicher braucht zusätzlich Zeit.", FAMILIES, BOARD, MainActivity.SHOP, MainActivity.JOBS, MainActivity.POLLS),
-            new Row(1, ALL, "👥", "Rollen brauchen eigene Schlüssel", "Sicher gelten Rollen erst, wenn alle Handys der Familie mindestens Version 6.0.31 haben. Bis dahin blendet die App nur aus. Was ein Handy früher schon bekommen hat, lässt sich nicht zurückholen.", ROLES, BUDGET, GIFTS),
+            new Row(1, ALL, "👥", "Rollen brauchen eigene Schlüssel", "Sicher gelten Rollen erst, wenn alle Handys der Familie mindestens Version 6.0.32 haben. Bis dahin blendet die App nur aus. Was ein Handy früher schon bekommen hat, lässt sich nicht zurückholen.", ROLES, BUDGET, GIFTS),
             new Row(1, ALL, "🔒", "Elternsperre", "Sie gilt nur auf diesem Gerät und ersetzt nicht die Bildschirmsperre.", SETTINGS, BUDGET, GIFTS),
             new Row(1, ANDROID, "🔐", "App-Sperre", "Sie gibt es nur auf Android und nur für dieses Handy. Sie verschlüsselt nichts, und Mitteilungen und Widget bleiben sichtbar.", SETTINGS, MainActivity.SHIELD),
             new Row(1, ALL, "🧸", "Betreuung nur mit QR-Codes", "Beide Handys sind bei Übergabe und Rückgabe nebeneinander. Dazwischen seht ihr nicht, was eingetragen wird, und Fotos kommen nicht mit. Aus der Ferne entfernen lassen sich die Kinder dort nicht.", MainActivity.CARE),

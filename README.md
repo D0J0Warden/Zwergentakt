@@ -10,9 +10,9 @@ Die App startet in der Sprache des Handys oder Browsers. Umstellen lässt sie si
 
 Ein Tipp auf einen Knopf lädt sofort die neueste Version. Ein Konto bei GitHub brauchst du dafür nicht.
 
-<a href="https://github.com/D0J0Warden/Zwergentakt/releases/download/V6.0.31/Zwergentakt-6.0.31.apk"><img src="release/knoepfe/android.png" width="260" alt="Android"></a>
-<a href="https://github.com/D0J0Warden/Zwergentakt/releases/download/V6.0.31/Zwergentakt-Browser-6.0.31.html"><img src="release/knoepfe/browser.png" width="260" alt="Browser"></a>
-<a href="https://github.com/D0J0Warden/Zwergentakt/releases/download/V6.0.31/Zwergentakt-Windows-6.0.31.msi"><img src="release/knoepfe/windows.png" width="260" alt="Windows"></a>
+<a href="https://github.com/D0J0Warden/Zwergentakt/releases/download/V6.0.32/Zwergentakt-6.0.32.apk"><img src="release/knoepfe/android.png" width="260" alt="Android"></a>
+<a href="https://github.com/D0J0Warden/Zwergentakt/releases/download/V6.0.32/Zwergentakt-Browser-6.0.32.html"><img src="release/knoepfe/browser.png" width="260" alt="Browser"></a>
+<a href="https://github.com/D0J0Warden/Zwergentakt/releases/download/V6.0.32/Zwergentakt-Windows-6.0.32.msi"><img src="release/knoepfe/windows.png" width="260" alt="Windows"></a>
 
 **So geht es danach weiter:**
 
@@ -26,9 +26,9 @@ Alle Dateien und was neu ist: [neuestes Release](https://github.com/D0J0Warden/Z
 
 <details><summary><b>English: download the latest version</b></summary>
 
-<a href="https://github.com/D0J0Warden/Zwergentakt/releases/download/V6.0.31/Zwergentakt-6.0.31.apk"><img src="release/knoepfe/android-en.png" width="260" alt="Android"></a>
-<a href="https://github.com/D0J0Warden/Zwergentakt/releases/download/V6.0.31/Zwergentakt-Browser-6.0.31.html"><img src="release/knoepfe/browser-en.png" width="260" alt="Browser"></a>
-<a href="https://github.com/D0J0Warden/Zwergentakt/releases/download/V6.0.31/Zwergentakt-Windows-6.0.31.msi"><img src="release/knoepfe/windows-en.png" width="260" alt="Windows"></a>
+<a href="https://github.com/D0J0Warden/Zwergentakt/releases/download/V6.0.32/Zwergentakt-6.0.32.apk"><img src="release/knoepfe/android-en.png" width="260" alt="Android"></a>
+<a href="https://github.com/D0J0Warden/Zwergentakt/releases/download/V6.0.32/Zwergentakt-Browser-6.0.32.html"><img src="release/knoepfe/browser-en.png" width="260" alt="Browser"></a>
+<a href="https://github.com/D0J0Warden/Zwergentakt/releases/download/V6.0.32/Zwergentakt-Windows-6.0.32.msi"><img src="release/knoepfe/windows-en.png" width="260" alt="Windows"></a>
 
 The app speaks 13 languages and starts in the language of your phone or browser. All except German are machine translated.
 
@@ -119,7 +119,7 @@ Die Bilder zeigen erfundene Einträge und die vollständige Fassung von GitHub. 
 - **Album und Fotobuch** (`AlbumPage`, `AlbumBook`, `Album`, `PdfBook`): Fotos mit Ereignis, Geschichte und Aufnahmetag, mehrere auf einmal. Das Fotobuch entsteht auf dem Handy als PDF in A4, quadratisch oder als Heft zum Falten auf A4. `PdfBook` schreibt die Datei selbst, weil `PdfDocument` Fotos unkomprimiert ablegt.
 - **Hobbys** (`Hobby`, `HobbyPage`): Monatskalender, Termine mit Wiederholung und Erinnerung, je Hobby eine Packliste. Die Haken gelten bis zum nächsten Termin, was noch fehlt, steht auf „Heute“ und in der Erinnerung. Ein Termin gehört zum Hobby, wenn er genauso heißt.
 - **Familien** (`Homes`, `Person`, `FamiliesPage`, `Circle`, `Sync`): Eine Familie hat Kinder, Personen (auch ohne Handy), Pinnwand, Aufgaben, Listen und Rollen. Je Familie gibt es eine gemeinsame Datei. Ein Kind kann in mehreren Familien sein, zum Beispiel in Patchwork-Familien. Jede Person hat einen eigenen Code für ein Handy, der sich einzeln zurücknehmen lässt. Alle Handys brauchen dafür Version 5.0. Alle Kinder stehen zum Wechseln oben auf den Seiten (`KidsBar`).
-- **Rollen** (`Role`, `TeamPage`, `KidPage`): Eltern, Großeltern und Betreuung, Kind, Nur ansehen, dazu selbst angelegte Rollen, alle mit einer eigenen Stufe für jede der 57 Kategorien (`Rights`). Die Rolle gehört zum Handy und steht in der gemeinsamen Datei, `Store.limit` nimmt unerlaubte Änderungen zurück. Haben alle Handys der Familie mindestens Version 6.0.31, hat jede Person ein eigenes Schlüsselpaar (`Guard`): Den Grundstand unterschreiben nur Eltern, alle anderen legen unterschriebene Änderungen daneben, und jedes Handy prüft sie gegen die Rolle. Verborgene Bereiche liegen in eigenen verschlüsselten Fächern. Vorher schützen Rollen nur vor Versehen. Schon beim Einladen lässt sich je Person festlegen, was zu sehen ist. Die Rolle „Kind“ mit eigener Ansicht gibt es nur in der Fassung von GitHub, weil sich die Fassung für Google Play nur an Erwachsene richtet.
+- **Rollen** (`Role`, `TeamPage`, `KidPage`): Eltern, Großeltern und Betreuung, Kind, Nur ansehen, dazu selbst angelegte Rollen, alle mit einer eigenen Stufe für jede der 57 Kategorien (`Rights`). Die Rolle gehört zum Handy und steht in der gemeinsamen Datei, `Store.limit` nimmt unerlaubte Änderungen zurück. Haben alle Handys der Familie mindestens Version 6.0.32, hat jede Person ein eigenes Schlüsselpaar (`Guard`): Den Grundstand unterschreiben nur Eltern, alle anderen legen unterschriebene Änderungen daneben, und jedes Handy prüft sie gegen die Rolle. Verborgene Bereiche liegen in eigenen verschlüsselten Fächern. Vorher schützen Rollen nur vor Versehen. Schon beim Einladen lässt sich je Person festlegen, was zu sehen ist. Die Rolle „Kind“ mit eigener Ansicht gibt es nur in der Fassung von GitHub, weil sich die Fassung für Google Play nur an Erwachsene richtet.
 - **Budgetplaner** (`Budget`, `BudgetPage`): Einnahmen, Ausgaben, Regelmäßiges und Grenzen je Kategorie, je Familie eigene. Als einziger Bereich in `Rights` beginnt er für alle außer Eltern verborgen, auch in älteren Rollen ohne diese Angabe. Suche, Papierkorb, Sicherung und das Trennen der Familie halten sich daran.
 - **Familie** (`Team`, `TeamPage`): Pinnwand, Aufgabenverteilung (im Wechsel, wer Zeit hat oder feste Tage je Person), Einkaufslisten je Geschäft und Abstimmungen. Abgeschlossene Einkäufe stehen 14 Tage im Verlauf, mit Datum und wer abgehakt hat. Alle Einkaufslisten zusammen zeigt ein Fenster zum Abhaken (`Shopping`), das sich bei Neuem auch von selbst öffnet. Vor dem ersten Beitrag stehen kurze Regeln, Beiträge lassen sich melden und von Eltern löschen.
 - **Betreuung** (`Hand`, `HandPage`, `Baton`): Kinder an Babysitter, Tagesmutter oder Großeltern übergeben, nur mit verschlüsselten QR-Codes oder über eine gemeinsame Datei, dann bestätigen beide Seiten. Ein Code gilt eine Stunde und nur einmal, jede Übergabe hat neue Schlüssel, und der Absender wird geprüft. Je Betreuung gibt es eine eigene Datei mit einem Auszug, nur solange die Kinder dort sind. Welche Bereiche er enthält, legen die Eltern fest.

@@ -420,7 +420,7 @@ final class Sync {
     static String guard(Context c, int home) {
         if (guarded(c, home)) return T.t("Jede Person hat ihren eigenen Schlüssel. Rechte gelten auch, wenn jemand eine veränderte App benutzt.");
         List<String> l = Move.keyless(new Store(c, home).things, codes(c, home), phones(c, home).all, self(c), System.currentTimeMillis());
-        return l.isEmpty() ? T.t("Eigene Schlüssel für jede Person kommen beim nächsten Abgleich eines Elternteils.") : T.t("Eigene Schlüssel für jede Person kommen, sobald alle mindestens Version 6.0.31 haben. Es fehlt noch: {0}", String.join(", ", l));
+        return l.isEmpty() ? T.t("Eigene Schlüssel für jede Person kommen beim nächsten Abgleich eines Elternteils.") : T.t("Eigene Schlüssel für jede Person kommen, sobald alle mindestens Version 6.0.32 haben. Es fehlt noch: {0}", String.join(", ", l));
     }
 
     private static String codes(List<Thing> things) {

@@ -17,7 +17,7 @@ import java.util.TreeMap;
 import java.util.TreeSet;
 
 /**
- * Familiendatei ohne Generalschlüssel, ab Version 6.0.31. Jede Person hat auf ihrem Handy ein eigenes Schlüsselpaar, in der Datei steht nur der öffentliche Teil.
+ * Familiendatei ohne Generalschlüssel, ab Version 6.0.32. Jede Person hat auf ihrem Handy ein eigenes Schlüsselpaar, in der Datei steht nur der öffentliche Teil.
  *
  * Schreiben: Den Grundstand unterschreibt ein Elternteil. Alle anderen lassen ihn, wie er ist, und legen ihre Änderungen unterschrieben daneben (over).
  * Jedes Handy prüft beim Lesen die Unterschrift und ob die Rolle das darf, siehe Store.admit. Eltern übernehmen die Änderungen beim nächsten Abgleich in den Grundstand.
@@ -28,7 +28,7 @@ import java.util.TreeSet;
  */
 final class Guard {
     /** Diese Versionsnummer liest es als erste. */
-    static final int FIRST = 60;
+    static final int FIRST = 61;
     /** So lange gilt eine Einladung. */
     static final long INVITE = 7 * SleepMath.DAY;
     static final String HOME = "home", PARENTS = "eltern", KEY = "guard";
