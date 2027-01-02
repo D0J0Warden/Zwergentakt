@@ -1,9 +1,7 @@
 package app.zwergentakt;
 
 import android.app.Activity;
-import android.content.ActivityNotFoundException;
 import android.content.Intent;
-import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -13,12 +11,13 @@ import android.view.Gravity;
 import android.view.View;
 import android.view.inputmethod.EditorInfo;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
-/** Liegt über der App, bis PIN oder Fingerabdruck stimmen, siehe AppLock. Der Notruf bleibt frei. */
+/** Liegt über der App, bis PIN oder Fingerabdruck stimmen, siehe AppLock. Für den Notruf hat Android auf dem eigenen Sperrbildschirm einen Knopf. */
 public class LockActivity extends Activity {
     /** Bildschirmsperre statt Fingerabdruck, Bildschirmsperre statt vergessener PIN. */
     private static final int INSTEAD = 1, FORGOTTEN = 2;
@@ -81,21 +80,17 @@ public class LockActivity extends Activity {
 
     private void head(String text) {
         page.removeAllViews();
-        TextView sign = Ui.text(this, "🔒", 44, Ui.TEXT), title = Ui.head(this, T.t("Zwergentakt ist gesperrt"), 24), more = Ui.text(this, text, 15, Ui.DIM);
-        for (TextView t : new TextView[] {sign, title, more}) {
+        ImageView logo = new ImageView(this);
+        logo.setImageResource(R.mipmap.ic_launcher);
+        logo.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        LinearLayout.LayoutParams at = new LinearLayout.LayoutParams(Ui.dp(this, 96), Ui.dp(this, 96));
+        at.bottomMargin = Ui.dp(this, 8);
+        page.addView(logo, at);
+        TextView title = Ui.head(this, T.t("Zwergentakt ist gesperrt"), 24), more = Ui.text(this, text, 15, Ui.DIM);
+        for (TextView t : new TextView[] {title, more}) {
             t.setGravity(Gravity.CENTER);
             page.addView(t, Ui.full(this, 8));
         }
-    }
-
-    private void foot() {
-        page.addView(Ui.button(this, "🚑  " + T.t("Notruf 112"), false, v -> {
-            try {
-                startActivity(new Intent(Intent.ACTION_DIAL, Uri.parse("tel:112")));
-            } catch (ActivityNotFoundException e) {
-                // Ein Tablet ohne Telefon.
-            }
-        }), Ui.full(this, 36));
     }
 
     // ---------------------------------------------------------------- Fingerabdruck
@@ -105,7 +100,6 @@ public class LockActivity extends Activity {
         head(T.t("Entsperre mit deinem Fingerabdruck."));
         page.addView(Ui.button(this, T.t("Fingerabdruck verwenden"), true, v -> ask()), Ui.full(this, 24));
         page.addView(Ui.button(this, T.t(other()), false, v -> instead()), Ui.full(this, 8));
-        foot();
     }
 
     private boolean spare() {
@@ -196,7 +190,6 @@ public class LockActivity extends Activity {
         });
         page.addView(open, Ui.full(this, 14));
         page.addView(Ui.button(this, T.t("PIN vergessen"), false, v -> screen(FORGOTTEN)), Ui.full(this, 8));
-        foot();
         e.requestFocus();
         e.postDelayed(() -> getSystemService(android.view.inputmethod.InputMethodManager.class).showSoftInput(e, 0), 200);
     }
