@@ -20,6 +20,7 @@ In der App heißt diese Version 6.0.36. Wer schon 6.0 installiert hat, bekommt s
 - **Erinnerung an den neuen Abfallkalender**: Fehlen ab November die Abholungen für das nächste Jahr, meldet sich die App jeden Samstag, bis sie eingetragen sind. Das lässt sich abschalten. Beim Einlesen der neuen Datei bleibt der Rest des alten Jahres stehen, und die Internetseite eures Entsorgers lässt sich merken.
 - **Sicherungen nach Rolle**: Ganze Familien sichern nur noch Handys mit der Rolle „Eltern“. Alle anderen sichern ihre eigenen Dinge, also private Termine, Einstellungen und Fotos zu eigenen Einträgen. Beim Einlesen kommt nur dazu, was fehlt.
 - **Kalender exportieren mit Zustimmung**: Wer nicht die Rolle „Eltern“ hat, exportiert von sich aus nur eigene Termine und die Müllabfuhr. Für Termine anderer geht eine Anfrage an die Eltern. Ihre Erlaubnis gilt 24 Stunden und nur für den angefragten Zeitraum.
+- **Einkaufsliste an andere Apps geben**: Nur die Sachen, je Zeile eine, zum Teilen oder Kopieren, zum Beispiel für Listonic oder eine Notiz-App.
 - **Fehler im Browser behoben**: Beim Tippen auf Einträge mit Fotos konnte die Seite hängen bleiben.
 - **Fragen und Erklärungen zum Aufklappen**: „Fragen und Antworten“, „Was geht wo?“, „Zugriff und Übertragung“ und ähnliche Seiten zeigen zuerst nur die Überschriften. Ein Tipp klappt den Text auf.
 - **Suche in „Alle Termine“**: Findet jeden Termin mit seinem Tag, auch Müllabfuhr, Essensplan, Geburtstage und Ferien, ein Jahr zurück und zwei Jahre voraus.

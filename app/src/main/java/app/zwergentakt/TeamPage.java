@@ -830,6 +830,7 @@ final class TeamPage {
             List<String> l = new ArrayList<>();
             for (Thing t : open) l.add("• " + t.title);
             page.addView(Ui.button(a, T.t("Als Nachricht teilen"), false, v -> a.share(T.t(shop) + "\n\n" + String.join("\n", l), T.t("Einkaufsliste teilen"))), Ui.full(a, 10));
+            page.addView(Ui.button(a, "📤  " + T.t("An andere App geben"), false, v -> give(open)), Ui.full(a, 8));
         }
         if (!done.isEmpty()) {
             page.addView(Ui.title(a, T.t("Gekauft")));
@@ -838,6 +839,18 @@ final class TeamPage {
         }
         if (may) a.life.suggest(page, T.all(GOODS), open, this::good, () -> goods(home(), shop));
         history(page, may);
+    }
+
+    /** Für andere Einkaufs-Apps: nur die Sachen, je Zeile eine. Mit Überschrift oder Punkten davor landete beides dort als Ware. */
+    private void give(List<Thing> open) {
+        List<String> l = new ArrayList<>();
+        for (Thing t : open) l.add(t.title.replace('\n', ' ').trim());
+        String text = String.join("\n", l);
+        new Popup(a).setTitle(T.t("An andere App geben")).setMessage(T.t("Jede Sache steht in einer eigenen Zeile, ohne Überschrift. „Teilen“ zeigt die Apps auf deinem Handy, die Text annehmen. Fehlt eine, wähle „Kopieren“ und füge die Liste dort ein."))
+                .setNeutralButton(T.t("Abbrechen"), null).setNegativeButton(T.t("Kopieren"), (d, w) -> {
+                    a.getSystemService(android.content.ClipboardManager.class).setPrimaryClip(android.content.ClipData.newPlainText(T.t("Einkaufsliste teilen"), text));
+                    a.toast(T.t("Liste kopiert"));
+                }).setPositiveButton(T.t("Teilen"), (d, w) -> a.share(text, T.t("Einkaufsliste teilen"))).show();
     }
 
     private void good(LinearLayout page, Thing t, boolean may) {

@@ -189,6 +189,13 @@ Alle anderen sichern ihre eigenen Dinge: private Termine, die Einstellungen ihre
 </details>
 
 <details>
+<summary><b>Kann ich die Einkaufsliste an eine Supermarkt-App geben?</b></summary>
+
+Direkt leider nicht. Für die Apps der Supermärkte ist kein Weg bekannt, auf dem sie eine fertige Liste annehmen (Stand Januar 2027). Bring! übernimmt nur Rezepte von öffentlichen Internetseiten. In Listonic fügst du die kopierte Liste im Assistenten ein. Auch viele Notiz-Apps nehmen den Text an. Tippe dafür auf der Einkaufsliste auf „An andere App geben“.
+
+</details>
+
+<details>
 <summary><b>Wer darf den Kalender exportieren?</b></summary>
 
 Eltern exportieren alles, was sie sehen. Bei allen anderen kommen nur eigene Termine und die Müllabfuhr in die Datei. Für Termine anderer bitten sie unter „Kalender exportieren“ die Eltern um Zustimmung. Die Anfrage und die Antwort kommen mit dem Abgleich. Eine Erlaubnis gilt 24 Stunden und nur für den angefragten Zeitraum.
