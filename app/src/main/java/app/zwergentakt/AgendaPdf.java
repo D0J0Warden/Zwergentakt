@@ -18,9 +18,9 @@ import java.util.List;
 final class AgendaPdf {
     /** Kurze und lange Seite, Rand. */
     private static final int SHORT = 595, LONG = 842, M = 30, HEAD = 72, WEEK = 16, FOOT = 34;
-    private static final int INK = 0xFF1C2430, GREY = 0xFF5E6670, LINE = 0xFFC9D0D8, HOLIDAY = 0xFFDFF1E6, SHUT = 0xFFECE4FB;
+    private static final int INK = 0xFF1C2430, GREY = 0xFF5E6670, LINE = 0xFFC9D0D8, HOLIDAY = 0xFFDFF1E6, SHUT = 0xFFECE4FB, FEAST = 0xFFFBE3EA;
     /** Je Art aus Agenda. */
-    private static final int[] COLORS = {0xFFD9552B, 0xFF2467B5, 0xFF7449C4, 0xFFB07A00, 0xFF2E8B57, 0xFF4A4F57};
+    private static final int[] COLORS = {0xFFD9552B, 0xFF2467B5, 0xFF7449C4, 0xFFB07A00, 0xFF2E8B57, 0xFF4A4F57, 0xFFB3264F};
 
     private final PdfDocument doc = new PdfDocument();
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -151,10 +151,14 @@ final class AgendaPdf {
 
     private void legend() {
         float x = M;
-        String[] names = {T.t("Termin"), T.t("Schule und Kita"), T.t("Schließtag"), T.t("Geburtstag"), T.t("Schulferien"), T.t("Müllabfuhr")};
-        boolean bins = false;
-        for (Agenda.Line e : lines) bins |= e.type == Agenda.BIN;
-        for (int i = 0; i < names.length - (bins ? 0 : 1); i++) {
+        String[] names = {T.t("Termin"), T.t("Schule und Kita"), T.t("Schließtag"), T.t("Geburtstag"), T.t("Schulferien"), T.t("Müllabfuhr"), T.t("Feiertag")};
+        boolean bins = false, feasts = false;
+        for (Agenda.Line e : lines) {
+            bins |= e.type == Agenda.BIN;
+            feasts |= e.type == Agenda.FEAST;
+        }
+        for (int i = 0; i < names.length; i++) {
+            if (i == Agenda.BIN && !bins || i == Agenda.FEAST && !feasts) continue;
             fill(x, h - FOOT - 3, x + 7, h - FOOT + 4, COLORS[i]);
             put(names[i], x + 11, h - FOOT + 4, 8, GREY, false);
             font(8, false);
@@ -164,18 +168,21 @@ final class AgendaPdf {
 
     private void cell(LocalDate d, float x, float top, float wide, float high) {
         List<Agenda.Line> l = new ArrayList<>();
-        Agenda.Line free = null;
+        Agenda.Line free = null, feast = null;
         boolean shut = false;
         for (Agenda.Line e : lines) {
             if (!e.on(d.toEpochDay())) continue;
             if (e.type == Agenda.FREE) free = e;
+            else if (e.type == Agenda.FEAST) feast = e;
             else l.add(e);
             shut |= e.type == Agenda.CLOSED;
         }
         fill(x, top, x + wide, top + high, LINE);
-        fill(x + 0.5f, top + 0.5f, x + wide - 0.5f, top + high - 0.5f, shut ? SHUT : free != null ? HOLIDAY : 0xFFFFFFFF);
-        put(d.getDayOfMonth() + "", x + 4, top + 13, 11, d.getDayOfWeek() == DayOfWeek.SUNDAY ? COLORS[0] : INK, true);
-        if (free != null) put(fit(free.title, wide - 28, 6.5f, false), x + 22, top + 12, 6.5f, COLORS[Agenda.FREE], false);
+        fill(x + 0.5f, top + 0.5f, x + wide - 0.5f, top + high - 0.5f, feast != null && feast.color == 0 ? FEAST : shut ? SHUT : free != null ? HOLIDAY : 0xFFFFFFFF);
+        put(d.getDayOfMonth() + "", x + 4, top + 13, 11, d.getDayOfWeek() == DayOfWeek.SUNDAY || feast != null && feast.color == 0 ? COLORS[0] : INK, true);
+        // Neben der Zahl ist Platz für eines, der Feiertag geht vor.
+        Agenda.Line name = feast != null ? feast : free;
+        if (name != null) put(fit(name.title, wide - 28, 6.5f, false), x + 22, top + 12, 6.5f, color(name), false);
         int room = (int) ((high - 18) / 10);
         float at = top + 23;
         for (int i = 0; i < l.size(); i++, at += 10) {
@@ -204,18 +211,21 @@ final class AgendaPdf {
     private void day(LocalDate d, float x, float top, float wide, float high) {
         long n = d.toEpochDay();
         List<Agenda.Line> l = new ArrayList<>();
-        Agenda.Line free = null;
+        Agenda.Line free = null, feast = null;
         boolean shut = false;
         for (Agenda.Line e : lines) {
             if (!e.on(n)) continue;
             if (e.type == Agenda.FREE) free = e;
+            else if (e.type == Agenda.FEAST) feast = e;
             else l.add(e);
             shut |= e.type == Agenda.CLOSED;
         }
         fill(x, top, x + wide, top + high, LINE);
-        fill(x + 0.5f, top + 0.5f, x + wide - 0.5f, top + high - 0.5f, shut ? SHUT : free != null ? HOLIDAY : 0xFFFFFFFF);
-        put(d.format(T.date("EE")) + " " + d.format(T.date("d.M.")), x + 5, top + 15, 11, d.getDayOfWeek() == DayOfWeek.SUNDAY ? COLORS[0] : INK, true);
+        fill(x + 0.5f, top + 0.5f, x + wide - 0.5f, top + high - 0.5f, feast != null && feast.color == 0 ? FEAST : shut ? SHUT : free != null ? HOLIDAY : 0xFFFFFFFF);
+        put(d.format(T.date("EE")) + " " + d.format(T.date("d.M.")), x + 5, top + 15, 11, d.getDayOfWeek() == DayOfWeek.SUNDAY || feast != null && feast.color == 0 ? COLORS[0] : INK, true);
         float at = top + 27;
+        if (feast != null) put(fit(feast.title, wide - 10, 7, false), x + 5, at, 7, color(feast), false);
+        if (feast != null && free != null) at += 9;
         if (free != null) put(fit(free.title, wide - 10, 7, false), x + 5, at, 7, COLORS[Agenda.FREE], false);
         at += 6;
         for (int i = 0; i < l.size(); i++) {

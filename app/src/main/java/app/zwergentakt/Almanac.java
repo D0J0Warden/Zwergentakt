@@ -33,6 +33,8 @@ final class Almanac {
     /** Der Tag, an dem zuletzt gezeichnet wurde, und ob der Kalender absichtlich an einem anderen Tag aufgeht. */
     private LocalDate drawn;
     private boolean kept;
+    /** Die Feiertage des gezeigten Zeitraums. */
+    private Map<Long, Feast.Day> feasts = new HashMap<>();
 
     Almanac(MainActivity a, DatesPage dates) {
         this.a = a;
@@ -108,6 +110,7 @@ final class Almanac {
         head(page, mode, r, today);
         List<Dates.Row> rows = dates.span(r[0].toEpochDay(), r[1].toEpochDay());
         List<Object[]> free = dates.free(r[0].toEpochDay(), r[1].toEpochDay());
+        feasts = dates.feasts(r[0].toEpochDay(), r[1].toEpochDay());
         Map<Long, List<Dates.Row>> days = new HashMap<>();
         for (Dates.Row x : rows) days.computeIfAbsent(x.epoch(a.zone), k -> new ArrayList<>()).add(x);
         Set<Long> off = new HashSet<>();
@@ -226,8 +229,9 @@ final class Almanac {
     private View cell(LocalDate d, List<Dates.Row> rows, boolean free, LocalDate today) {
         LinearLayout c = Ui.column(a), marks = Ui.row(a);
         boolean on = d.equals(picked);
+        Feast.Day feast = feasts.get(d.toEpochDay());
         c.setGravity(Gravity.CENTER);
-        android.graphics.drawable.RippleDrawable back = Ui.box(a, on ? Ui.RAISED : free ? Ui.TODO : Ui.SURFACE, 10);
+        android.graphics.drawable.RippleDrawable back = Ui.box(a, on ? Ui.RAISED : feast != null && !feast.partly ? Ui.FEAST : free ? Ui.TODO : Ui.SURFACE, 10);
         // Der gewählte Tag bekommt einen Rand statt einer Füllung, sonst gingen die Farben der Personen unter.
         if (on) ((android.graphics.drawable.GradientDrawable) back.getDrawable(0)).setStroke(Ui.dp(a, 2), Ui.ACCENT);
         c.setBackground(back);
@@ -260,7 +264,7 @@ final class Almanac {
         }
         c.setSelected(on);
         // Vorgelesen wird der ganze Tag, die Dreiecke allein sagen nichts.
-        c.setContentDescription(d.format(T.date("EEEE, d. MMMM")) + ", " + count(rows) + (l.isEmpty() ? "" : ", " + T.t("Für: {0}", who(l))) + (cake ? ", " + T.t("Geburtstag") : "") + (free ? ", " + T.t("Schulferien") : "") + (bins.isEmpty() ? "" : ", " + T.t("Müllabfuhr") + ": " + Bins.names(bins)));
+        c.setContentDescription(d.format(T.date("EEEE, d. MMMM")) + (feast == null ? "" : ", " + feast.name) + ", " + count(rows) + (l.isEmpty() ? "" : ", " + T.t("Für: {0}", who(l))) + (cake ? ", " + T.t("Geburtstag") : "") + (free ? ", " + T.t("Schulferien") : "") + (bins.isEmpty() ? "" : ", " + T.t("Müllabfuhr") + ": " + Bins.names(bins)));
         for (int i = 0; i < c.getChildCount(); i++) c.getChildAt(i).setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
         c.setOnClickListener(v -> {
             picked = d;
@@ -313,6 +317,7 @@ final class Almanac {
         cells.add(sign(new Tri(a, Ui.DIM, Tri.SIDE), T.t("Schließtag"), DatesPage.CLOSED));
         cells.add(sign(year ? new Tri(a, Ui.NOTE_TITLE, Tri.UP) : Ui.text(a, "🎂", 11, Ui.TEXT), T.t("Geburtstag"), DatesPage.CAKES));
         cells.add(sign(dot(Ui.TODO), T.t("Schulferien"), DatesPage.FREE));
+        if (dates.feasting()) cells.add(sign(dot(Ui.FEAST), T.t("Feiertag"), DatesPage.FEAST));
         boolean bins = !year && (a.bins.linked() || dates.picked(DatesPage.BINS));
         if (bins) cells.add(sign(Ui.text(a, "🗑️", 11, Ui.TEXT), T.t("Müllabfuhr"), DatesPage.BINS));
         rows(page, cells, 6);
@@ -386,7 +391,7 @@ final class Almanac {
         for (int i = 0; i < 12; i++) {
             if (i % 3 == 0) page.addView(row = Ui.row(a), Ui.full(a, 8));
             YearMonth m = YearMonth.from(first).plusMonths(i);
-            Small v = new Small(a, m, days, off, today, dates);
+            Small v = new Small(a, m, days, off, feasts, today, dates);
             v.setOnClickListener(x -> {
                 at = m.atDay(1);
                 prefs().edit().putInt("view", MONTH).apply();
@@ -401,13 +406,15 @@ final class Almanac {
         private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final YearMonth month;
         private final Set<Long> off;
+        private final Map<Long, Feast.Day> feasts;
         private final LocalDate today;
         /** Je Tag die Farben und Richtungen, einmal ausgerechnet und nicht bei jedem Zeichnen. */
         private final int[][] tris = new int[32][];
         private final boolean[] cakes = new boolean[32];
 
-        Small(Context c, YearMonth month, Map<Long, List<Dates.Row>> days, Set<Long> off, LocalDate today, DatesPage dates) {
+        Small(Context c, YearMonth month, Map<Long, List<Dates.Row>> days, Set<Long> off, Map<Long, Feast.Day> feasts, LocalDate today, DatesPage dates) {
             super(c);
+            this.feasts = feasts;
             this.month = month;
             this.off = off;
             this.today = today;
@@ -446,8 +453,10 @@ final class Almanac {
                 int at = first + n - 1, col = T.rtl() ? 6 - at % 7 : at % 7;
                 float x = pad + (col + 0.5f) * wide, y = top + (at / 7 + 0.5f) * high;
                 LocalDate day = month.atDay(n);
-                if (off.contains(day.toEpochDay())) {
-                    paint.setColor(Ui.TODO);
+                Feast.Day feast = feasts.get(day.toEpochDay());
+                boolean red = feast != null && !feast.partly;
+                if (red || off.contains(day.toEpochDay())) {
+                    paint.setColor(red ? Ui.FEAST : Ui.TODO);
                     c.drawRect(x - wide / 2, y - high / 2 + d, x + wide / 2, y + high / 2 - d, paint);
                 }
                 int count = tris[n].length / 2 + (cakes[n] ? 1 : 0);

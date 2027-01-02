@@ -8,7 +8,7 @@ import java.util.List;
 
 /** Der Kalender zum Mitnehmen: die Zeilen für die Tabelle und für das PDF (AgendaPdf). */
 final class Agenda {
-    static final int DATE = 0, SCHOOL = 1, CLOSED = 2, BIRTH = 3, FREE = 4, BIN = 5;
+    static final int DATE = 0, SCHOOL = 1, CLOSED = 2, BIRTH = 3, FREE = 4, BIN = 5, FEAST = 6;
     private static final DateTimeFormatter DAY = DateTimeFormatter.ofPattern("dd.MM.yyyy"), TIME = DateTimeFormatter.ofPattern("HH:mm");
 
     static final class Line {
@@ -110,6 +110,16 @@ final class Agenda {
         for (java.util.Map.Entry<Long, List<Thing>> e : Bins.ahead(bins, from, (int) (to - from) + 1).entrySet()) for (Thing t : e.getValue()) {
             Line x = new Line(BIN, e.getKey(), e.getKey(), "", T.t(t.title), T.t("Müllabfuhr"), "", Bins.note(t, e.getKey()).replace("\n", "; "), t);
             x.color = Bins.PRINT[Bins.kind(t)];
+            l.add(x);
+        }
+        l.sort((x, y) -> x.from != y.from ? Long.compare(x.from, y.from) : x.time.compareTo(y.time));
+    }
+
+    /** Feiertage als ganze Tage dazu. Was nicht überall gilt, färbt den Tag auf dem Papier nicht. */
+    static void feasts(List<Line> l, java.util.Map<Long, Feast.Day> days) {
+        for (java.util.Map.Entry<Long, Feast.Day> e : days.entrySet()) {
+            Line x = new Line(FEAST, e.getKey(), e.getKey(), "", e.getValue().name, T.t("Feiertag"), "", "", null);
+            if (e.getValue().partly) x.color = 0xFF5E6670;
             l.add(x);
         }
         l.sort((x, y) -> x.from != y.from ? Long.compare(x.from, y.from) : x.time.compareTo(y.time));

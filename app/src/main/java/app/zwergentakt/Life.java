@@ -283,7 +283,7 @@ final class Life {
     static long nextSchool(List<Thing> all, long day) {
         for (long d = day + 1; d <= day + 7; d++) {
             Thing t = school(all, d);
-            if (Holidays.on(all, d) != null) continue;
+            if (Holidays.on(all, d) != null || Feast.on(Holidays.land(all), d) != null) continue;
             if (t != null && !(t.text + t.log).trim().isEmpty()) return d;
         }
         return -1;

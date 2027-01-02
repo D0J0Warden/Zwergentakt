@@ -5115,3 +5115,36 @@ Das Wichtigste	Самое важное
 App anpassen	Настроить приложение
 Mehr entdecken	Узнать больше
 Weitere Bereiche	Другие разделы
+Die Feiertage in Deutschland, auf dem Gerät berechnet und ohne Internet. Ohne weitere Auswahl gilt das Bundesland, das ihr bei den Schulferien eingestellt habt, sonst stehen nur die bundesweiten da. Ändern oder abschalten lässt es sich unter „Alle Termine“, „Archiv, Export und mehr“, „Feiertage“, für jedes Gerät einzeln. Steht „nicht überall“ dabei, gilt der Tag nur in manchen Gemeinden. Ostersonntag und Pfingstsonntag sind nur in Brandenburg gesetzliche Feiertage.	Праздничные дни Германии, рассчитанные на устройстве и без интернета. Если ничего не выбрать, действует федеральная земля, указанная для школьных каникул, а без неё видны только общегосударственные праздники. Изменить или выключить это можно в разделе «Все встречи и сроки», «Архив, экспорт и другое», «Праздники», отдельно на каждом устройстве. Пометка «не везде» означает, что день действует только в некоторых общинах. Пасхальное воскресенье и День Святой Троицы официально считаются праздниками только в Бранденбурге.
+Feiertag	Праздник
+Feiertage: {0}	Праздники: {0}
+Gerade stehen hier nur die bundesweiten Feiertage. Wähle dein Bundesland, damit keiner fehlt.	Сейчас здесь только общегосударственные праздники. Выбери свою федеральную землю, чтобы ничего не пропустить.
+Keine anzeigen	Не показывать
+Nur bundesweite	Только общегосударственные
+Welche Feiertage stehen im Kalender?	Какие праздники есть в календаре?
+Welche Feiertage?	Какие праздники?
+Wie bei den Schulferien der Kinder	Как для школьных каникул детей
+{0}, nicht überall	{0}, не везде
+Feiertage	Праздники
+Neujahr	Новый год
+Heilige Drei Könige	Богоявление
+Internationaler Frauentag	Международный женский день
+Karfreitag	Страстная пятница
+Ostersonntag	Пасхальное воскресенье
+Ostermontag	Пасхальный понедельник
+Tag der Arbeit	День труда
+Christi Himmelfahrt	Вознесение Господне
+Pfingstsonntag	День Святой Троицы
+Pfingstmontag	Духов день
+Fronleichnam	Праздник Тела Христова
+Augsburger Friedensfest	Аугсбургский праздник мира
+Mariä Himmelfahrt	Успение Богородицы
+Weltkindertag	Всемирный день ребёнка
+Tag der Deutschen Einheit	День германского единства
+Reformationstag	День Реформации
+Allerheiligen	День всех святых
+Buß- und Bettag	День покаяния и молитвы
+1. Weihnachtstag	Первый день Рождества
+2. Weihnachtstag	Второй день Рождества
+80. Jahrestag der Befreiung	80-летие освобождения
+75. Jahrestag des Volksaufstands	75-летие восстания 1953 года

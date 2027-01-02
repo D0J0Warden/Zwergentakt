@@ -5115,3 +5115,36 @@ Das Wichtigste	الأهم
 App anpassen	تخصيص التطبيق
 Mehr entdecken	اكتشاف المزيد
 Weitere Bereiche	أقسام أخرى
+Die Feiertage in Deutschland, auf dem Gerät berechnet und ohne Internet. Ohne weitere Auswahl gilt das Bundesland, das ihr bei den Schulferien eingestellt habt, sonst stehen nur die bundesweiten da. Ändern oder abschalten lässt es sich unter „Alle Termine“, „Archiv, Export und mehr“, „Feiertage“, für jedes Gerät einzeln. Steht „nicht überall“ dabei, gilt der Tag nur in manchen Gemeinden. Ostersonntag und Pfingstsonntag sind nur in Brandenburg gesetzliche Feiertage.	العطل الرسمية في ألمانيا، تُحسب على الجهاز ومن دون إنترنت. إن لم تختر شيئًا آخر تُعتمد الولاية المحددة للعطل المدرسية، وإلا فتظهر العطل الوطنية فقط. يمكنك تغيير ذلك أو إيقافه ضمن «كل المواعيد»، «الأرشيف والتصدير والمزيد»، «العطل الرسمية»، لكل جهاز على حدة. عبارة «ليس في كل مكان» تعني أن اليوم يسري في بعض البلديات فقط. أحد الفصح وأحد العنصرة عطلة قانونية في براندنبورغ فقط.
+Feiertag	عطلة رسمية
+Feiertage: {0}	العطل الرسمية: {0}
+Gerade stehen hier nur die bundesweiten Feiertage. Wähle dein Bundesland, damit keiner fehlt.	تظهر هنا الآن العطل الوطنية فقط. اختر ولايتك حتى لا تنقص أي عطلة.
+Keine anzeigen	عدم إظهار أي منها
+Nur bundesweite	الوطنية فقط
+Welche Feiertage stehen im Kalender?	ما العطل الرسمية الموجودة في التقويم؟
+Welche Feiertage?	أي عطل رسمية؟
+Wie bei den Schulferien der Kinder	كما في العطل المدرسية للأطفال
+{0}, nicht überall	{0}، ليس في كل مكان
+Feiertage	العطل الرسمية
+Neujahr	رأس السنة
+Heilige Drei Könige	عيد الغطاس
+Internationaler Frauentag	اليوم العالمي للمرأة
+Karfreitag	الجمعة العظيمة
+Ostersonntag	أحد الفصح
+Ostermontag	اثنين الفصح
+Tag der Arbeit	عيد العمال
+Christi Himmelfahrt	عيد الصعود
+Pfingstsonntag	أحد العنصرة
+Pfingstmontag	اثنين العنصرة
+Fronleichnam	عيد الجسد
+Augsburger Friedensfest	عيد السلام في أوغسبورغ
+Mariä Himmelfahrt	عيد انتقال العذراء
+Weltkindertag	اليوم العالمي للطفل
+Tag der Deutschen Einheit	يوم الوحدة الألمانية
+Reformationstag	يوم الإصلاح
+Allerheiligen	عيد جميع القديسين
+Buß- und Bettag	يوم التوبة والصلاة
+1. Weihnachtstag	أول أيام عيد الميلاد
+2. Weihnachtstag	ثاني أيام عيد الميلاد
+80. Jahrestag der Befreiung	الذكرى الثمانون للتحرير
+75. Jahrestag des Volksaufstands	الذكرى الخامسة والسبعون لانتفاضة 1953

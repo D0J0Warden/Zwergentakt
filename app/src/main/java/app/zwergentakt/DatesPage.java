@@ -24,9 +24,12 @@ final class DatesPage {
     private String who = "";
     private boolean more, past, rest;
     /** Was zu sehen ist: alles oder nur eines davon. Kita und Schule schließt die Schließtage ein. */
-    static final int ALL = 0, OWN = 1, SCHOOL = 2, CAKES = 3, CLOSED = 4, FREE = 5, BINS = 6;
-    private static final String[] KINDS = {"Alles", "Termine", "Kita und Schule", "Geburtstage", "Schließtage", "Schulferien", "Müllabfuhr"};
+    static final int ALL = 0, OWN = 1, SCHOOL = 2, CAKES = 3, CLOSED = 4, FREE = 5, FEAST = 6, BINS = 7;
+    private static final String[] KINDS = {"Alles", "Termine", "Kita und Schule", "Geburtstage", "Schließtage", "Schulferien", Feast.NAME, "Müllabfuhr"};
     private int kind;
+    /** Einmal je Aufbau der Seite gelesen, denn gefragt wird für jeden Tag. */
+    private List<String> lands;
+    private boolean read;
     private final Almanac calendar;
     final IcsForm ics;
     final DateFind find;
@@ -113,7 +116,7 @@ final class DatesPage {
 
     void pick(String name) {
         who = who.equals(name) && !cakes() ? "" : name;
-        if (cakes() || kind == BINS) kind = ALL;
+        if (cakes() || kind == BINS || kind == FEAST) kind = ALL;
         a.render();
     }
 
@@ -126,7 +129,7 @@ final class DatesPage {
 
     private List<Object[]> free(long from, long to, int id) {
         List<Object[]> l = new ArrayList<>();
-        if (cakes() || kind == CLOSED || kind == BINS) return l;
+        if (cakes() || kind == CLOSED || kind == BINS || kind == FEAST) return l;
         if (who.isEmpty() || who.equals(Children.name(a, id))) for (Holidays.Span s : Dates.free(store(id), from, to)) l.add(new Object[] {s, Children.name(a, id)});
         return l;
     }
@@ -221,6 +224,7 @@ final class DatesPage {
 
     /** Was es an dem Tag zu Hause gibt, als leise Zeile. Ein Tipp führt zum Essensplan. */
     void meals(LinearLayout page, long day) {
+        for (Feast.Day f : feasts(day, day).values()) page.addView(Ui.text(a, "🎉 " + f.name, 14, Ui.TEXT), Ui.full(a, 4));
         if (bins()) a.bins.lines(page, day);
         if (kind != ALL || !a.dinner.linked()) return;
         for (String s : a.dinner.plan(day)) {
@@ -229,6 +233,60 @@ final class DatesPage {
             t.setOnClickListener(v -> a.dinner.show(LocalDate.ofEpochDay(day)));
             page.addView(t, Ui.full(a, 2));
         }
+    }
+
+    private android.content.SharedPreferences prefs() {
+        return a.getSharedPreferences("dates", android.content.Context.MODE_PRIVATE);
+    }
+
+    /** Für welche Bundesländer die Feiertage gelten, leer = nur bundesweite, null = keine gewünscht. */
+    private List<String> lands() {
+        if (read) return lands;
+        read = true;
+        return lands = choose();
+    }
+
+    private List<String> choose() {
+        String s = prefs().getString("feast", Feast.AUTO);
+        if (s.equals(Feast.NONE)) return null;
+        Set<String> l = new java.util.TreeSet<>();
+        if (s.equals(Feast.AUTO)) for (int id : Children.ids(a)) l.add(Holidays.land(store(id).things));
+        else if (!s.equals(Feast.NATION)) l.add(s);
+        l.remove("");
+        return new ArrayList<>(l);
+    }
+
+    /** Die Feiertage, soweit der Filter sie zeigt. */
+    Map<Long, Feast.Day> feasts(long from, long to) {
+        return kind == ALL || kind == FEAST ? holidays(from, to) : Collections.emptyMap();
+    }
+
+    private Map<Long, Feast.Day> holidays(long from, long to) {
+        List<String> l = lands();
+        return l == null ? Collections.emptyMap() : Feast.between(l.isEmpty() ? Collections.singletonList("") : l, from, to);
+    }
+
+    boolean feasting() {
+        return lands() != null;
+    }
+
+    private void feastButton(LinearLayout page) {
+        List<String> l = lands();
+        List<String> names = new ArrayList<>();
+        if (l != null) for (String x : l) names.add(Holidays.name(x));
+        page.addView(Ui.button(a, "🎉  " + T.t("Feiertage: {0}", l == null ? T.t("Aus") : names.isEmpty() ? T.t("Nur bundesweite") : String.join(", ", names)), false, v -> chooseFeasts()), Ui.full(a, 8));
+    }
+
+    private void chooseFeasts() {
+        List<String> keys = new ArrayList<>(java.util.Arrays.asList(Feast.AUTO, Feast.NATION)), names = new ArrayList<>(java.util.Arrays.asList(T.t("Wie bei den Schulferien der Kinder"), T.t("Nur bundesweite")));
+        keys.addAll(java.util.Arrays.asList(Holidays.CODES));
+        names.addAll(java.util.Arrays.asList(Holidays.NAMES));
+        keys.add(Feast.NONE);
+        names.add(T.t("Keine anzeigen"));
+        new Popup(a).setTitle(T.t("Welche Feiertage?")).setItems(names.toArray(new String[0]), (d, i) -> {
+            prefs().edit().putString("feast", keys.get(i)).apply();
+            a.render();
+        }).setNegativeButton(T.t("Abbrechen"), null).show();
     }
 
     /** Was an dem Tag abgeholt wird, soweit der Filter es zeigt. */
@@ -261,6 +319,7 @@ final class DatesPage {
             String when = x.to > x.from ? T.t("{0} bis {1}", LifePage.date(x.from), LifePage.date(x.to)) + " · " : "";
             l.add(new DateFind.Hit(x.from, T.t(x.title) + " " + T.t("Schulferien") + " " + who(e.getValue()), page -> a.life.line(page, "🏖️ " + T.t(x.title), when + who(e.getValue()), "", null)));
         }
+        for (Map.Entry<Long, Feast.Day> e : feasts(from, to).entrySet()) l.add(new DateFind.Hit(e.getKey(), e.getValue().name + " " + T.t("Feiertag"), page -> a.life.line(page, "🎉 " + e.getValue().name, "", "", null)));
         if ((kind == ALL || kind == BINS) && a.bins.here()) a.bins.hits(l, Math.max(from, today()), to);
         if (kind == ALL && ParentLock.veil(a, MainActivity.DINNER, "").isEmpty()) for (Thing t : a.dinner.between(from, to)) {
             String slot = T.t(DinnerPage.SLOTS[DinnerPage.slot(t)]);
@@ -269,8 +328,8 @@ final class DatesPage {
         return l;
     }
 
-    /** Die Zeilen für den Export, auf Wunsch mit Essensplan und Müllabfuhr. */
-    private List<Agenda.Line> lines(long from, long to, boolean notes, boolean meals, boolean waste) {
+    /** Die Zeilen für den Export, auf Wunsch mit Essensplan, Müllabfuhr und Feiertagen. */
+    private List<Agenda.Line> lines(long from, long to, boolean notes, boolean meals, boolean waste, boolean feast) {
         // Was ohne Zustimmung der Eltern nicht hinaus darf, kommt hier gar nicht erst mit.
         Asks.Gate gate = new Asks.Gate(a);
         List<Dates.Row> rows = span(from, to);
@@ -280,6 +339,7 @@ final class DatesPage {
         List<Agenda.Line> l = Agenda.lines(rows, free, from, to, notes, a.zone);
         if (meals && !cakes()) Agenda.meals(l, a.dinner.between(from, to, gate));
         if (waste && a.bins.here()) Agenda.bins(l, a.bins.things(), from, to);
+        if (feast) Agenda.feasts(l, holidays(from, to));
         return l;
     }
 
@@ -293,6 +353,7 @@ final class DatesPage {
     }
 
     void draw(LinearLayout page) {
+        read = false;
         page.addView(Ui.button(a, T.t("Zurück"), false, v -> a.back()));
         a.life.head(page, NAME, T.t("Alles von den Kindern und der ganzen Familie an einem Ort."));
         if (may()) {
@@ -306,7 +367,7 @@ final class DatesPage {
         calendar.choice(page);
         List<String> names = new ArrayList<>(names());
         if (!names.contains(who)) who = "";
-        if (kind == BINS && !a.bins.here()) kind = ALL;
+        if (kind == BINS && !a.bins.here() || kind == FEAST && !feasting()) kind = ALL;
         TextView filter = Ui.button(a, "", false, v -> filter(names));
         boolean on = kind != ALL || !who.isEmpty();
         filter.setText(T.t("Filter: {0}", kind == ALL && on ? who : T.t(KINDS[kind]) + (who.isEmpty() || cakes() ? "" : ", " + who)));
@@ -319,8 +380,12 @@ final class DatesPage {
             rest(body);
             return;
         }
-        if (kind == FREE || kind == BINS) {
-            find.list(body, kind == FREE ? T.t("Keine kommenden Termine.") : T.t("Keine Abholung mehr bekannt"));
+        if (kind == FREE || kind == BINS || kind == FEAST) {
+            if (kind == FEAST) {
+                if (lands().isEmpty()) a.life.hint(body, T.t("Gerade stehen hier nur die bundesweiten Feiertage. Wähle dein Bundesland, damit keiner fehlt."));
+                feastButton(body);
+            }
+            find.list(body, kind != BINS ? T.t("Keine kommenden Termine.") : T.t("Keine Abholung mehr bekannt"));
             rest(body);
             return;
         }
@@ -352,11 +417,11 @@ final class DatesPage {
         rest(body);
     }
 
-    /** Tage ohne Termin, an denen eine Tonne abgeholt wird, für vier Wochen. Gibt den Tag danach zurück. */
+    /** Tage ohne Termin, an denen eine Tonne abgeholt wird oder Feiertag ist, für vier Wochen. Gibt den Tag danach zurück. */
     private long waste(LinearLayout body, long from, long to) {
-        for (long d = from; d <= Math.min(to, today() + 28); d++) if (!bins(d).isEmpty()) {
+        for (long d = from; d <= Math.min(to, today() + 28); d++) if (!bins(d).isEmpty() || !feasts(d, d).isEmpty()) {
             body.addView(Ui.title(a, title(d)));
-            a.bins.lines(body, d);
+            meals(body, d);
         }
         return Math.max(from, to + 1);
     }
@@ -366,21 +431,22 @@ final class DatesPage {
         LinearLayout box = a.life.form();
         AlertDialog[] d = new AlertDialog[1];
         box.addView(Ui.text(a, T.t("Anzeigen"), 14, Ui.DIM));
-        int kinds = a.bins.here() ? KINDS.length : KINDS.length - 1;
-        for (int i = 0; i < kinds; i += 2) {
+        List<Integer> kinds = new ArrayList<>();
+        for (int k = 0; k < KINDS.length; k++) if ((k != BINS || a.bins.here()) && (k != FEAST || feasting())) kinds.add(k);
+        for (int i = 0; i < kinds.size(); i += 2) {
             LinearLayout row = Ui.row(a);
             for (int k = i; k < i + 2; k++) {
-                int now = k;
-                if (k >= kinds) {
+                if (k >= kinds.size()) {
                     row.addView(new android.view.View(a), Ui.share(a, 6));
                     break;
                 }
-                TextView b = Ui.button(a, T.t(KINDS[k]), false, v -> {
+                int now = kinds.get(k);
+                TextView b = Ui.button(a, T.t(KINDS[now]), false, v -> {
                     kind = now;
                     d[0].dismiss();
                     a.render();
                 });
-                Ui.select(b, kind == k);
+                Ui.select(b, kind == now);
                 row.addView(b, Ui.share(a, k == i ? 0 : 6));
             }
             box.addView(row, Ui.full(a, 6));
@@ -389,7 +455,7 @@ final class DatesPage {
             box.addView(Ui.text(a, T.t("Für wen?"), 14, Ui.DIM), Ui.full(a, 14));
             chips(box, names, who.isEmpty() ? Collections.emptySet() : Collections.singleton(who), n -> {
                 who = n;
-                if (cakes() || kind == BINS) kind = ALL;
+                if (cakes() || kind == BINS || kind == FEAST) kind = ALL;
                 d[0].dismiss();
                 a.render();
             });
@@ -406,6 +472,7 @@ final class DatesPage {
         if (!rest) return;
         export(page);
         ics.button(page);
+        if (kind != FEAST) feastButton(page);
         Ui.tools(a, page, null);
         related(page);
         Ui.tools(a, page, null);
@@ -459,10 +526,10 @@ final class DatesPage {
         }
         int start = calendar.shown() == null ? 1 : 0;
         int[] pick = {start, 0};
-        boolean[] list = {false}, food = {false}, waste = {bins()};
+        boolean[] list = {false}, food = {false}, waste = {bins()}, feast = {kind == FEAST || kind == ALL && feasting()};
         LinearLayout box = a.life.form(), view = Ui.column(a), full = Ui.column(a), ask = Ui.column(a);
         TextView days = Ui.text(a, "", 14, Ui.DIM);
-        boolean limited = Asks.limited(a) && kind != BINS;
+        boolean limited = Asks.limited(a) && kind != BINS && kind != FEAST;
         Runnable show = () -> {
             long one = spans.get(pick[0])[0].toEpochDay(), end = spans.get(pick[0])[1].toEpochDay();
             days.setText(T.t("{0} bis {1}", LifePage.date(one), LifePage.date(end)));
@@ -499,7 +566,11 @@ final class DatesPage {
             box.addView(Ui.text(a, T.t("Müllabfuhr"), 15, Ui.TEXT), Ui.full(a, 14));
             box.addView(Ui.choice(a, new String[] {T.t("Weglassen"), T.t("Mitnehmen")}, waste[0] ? 1 : 0, i -> waste[0] = i == 1), Ui.full(a, 6));
         }
-        if (!cakes() && kind != BINS && a.dinner.any()) {
+        if (kind == ALL && feasting()) {
+            box.addView(Ui.text(a, T.t(Feast.NAME), 15, Ui.TEXT), Ui.full(a, 14));
+            box.addView(Ui.choice(a, new String[] {T.t("Weglassen"), T.t("Mitnehmen")}, 1, i -> feast[0] = i == 1), Ui.full(a, 6));
+        }
+        if (!cakes() && kind != BINS && kind != FEAST && a.dinner.any()) {
             box.addView(Ui.text(a, T.t("Essensplan (Beta)"), 15, Ui.TEXT), Ui.full(a, 14));
             box.addView(Ui.choice(a, new String[] {T.t("Weglassen"), T.t("Mitnehmen")}, 0, i -> food[0] = i == 1), Ui.full(a, 6));
         }
@@ -513,7 +584,7 @@ final class DatesPage {
         AlertDialog[] d = {null};
         view.addView(Ui.button(a, "🖼️  " + T.t("Als Bild versenden"), true, v -> {
             d[0].dismiss();
-            image(spans.get(pick[0]), food[0], waste[0]);
+            image(spans.get(pick[0]), food[0], waste[0], feast[0]);
         }), Ui.full(a, 14));
         for (int i = 0; i < 5; i++) {
             boolean only = i < 2;
@@ -523,7 +594,7 @@ final class DatesPage {
                 LocalDate[] r = spans.get(pick[0]);
                 // Android kann die App schließen, während die Dateiauswahl offen ist.
                 a.getSharedPreferences("dates", android.content.Context.MODE_PRIVATE).edit().putLong("from", r[0].toEpochDay()).putLong("to", r[1].toEpochDay())
-                        .putBoolean("notes", !only && pick[1] == 1).putBoolean("list", !only).putBoolean("meals", food[0]).putBoolean("waste", waste[0]).putInt("kind", kind).putString("who", who).commit();
+                        .putBoolean("notes", !only && pick[1] == 1).putBoolean("list", !only).putBoolean("meals", food[0]).putBoolean("waste", waste[0]).putBoolean("holidays", feast[0]).putInt("kind", kind).putString("who", who).commit();
                 a.saveDates(form, (cakes() ? T.t("Geburtstagskalender") : kind == BINS ? T.t("Müllkalender") : T.t("Kalender")) + " " + r[0] + " " + r[1]);
             }), Ui.full(a, i == 2 ? 14 : 8));
         }
@@ -534,11 +605,11 @@ final class DatesPage {
     }
 
     /** Die Kalenderansicht als Bild, gleich zum Teilen. */
-    private void image(LocalDate[] r, boolean meals, boolean waste) {
+    private void image(LocalDate[] r, boolean meals, boolean waste, boolean feast) {
         long from = r[0].toEpochDay(), to = r[1].toEpochDay();
         android.graphics.Bitmap b = null;
         try {
-            b = AgendaPdf.image(lines(from, to, false, meals, waste), r[0], r[1], topic());
+            b = AgendaPdf.image(lines(from, to, false, meals, waste, feast), r[0], r[1], topic());
             java.io.File f = Media.shared(a, "Zwergentakt-Kalender-" + r[0] + ".png");
             try (java.io.OutputStream out = new java.io.FileOutputStream(f)) {
                 if (!b.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, out)) throw new java.io.IOException("Bild");
@@ -562,11 +633,12 @@ final class DatesPage {
 
     /** Schreibt, was in export gewählt wurde. */
     void write(java.io.OutputStream out, int form) throws java.io.IOException {
+        read = false;
         android.content.SharedPreferences p = a.getSharedPreferences("dates", android.content.Context.MODE_PRIVATE);
         kind = p.getInt("kind", ALL);
         who = p.getString("who", "");
         long from = p.getLong("from", today()), to = p.getLong("to", today());
-        List<Agenda.Line> l = lines(from, to, p.getBoolean("notes", false), p.getBoolean("meals", false), p.getBoolean("waste", false));
+        List<Agenda.Line> l = lines(from, to, p.getBoolean("notes", false), p.getBoolean("meals", false), p.getBoolean("waste", false), p.getBoolean("holidays", false));
         if (form == PDF) AgendaPdf.write(out, l, LocalDate.ofEpochDay(from), LocalDate.ofEpochDay(to), topic(), p.getBoolean("list", true));
         else out.write((form == ICS ? Agenda.ics(l, System.currentTimeMillis()) : Agenda.csv(l)).getBytes("UTF-8"));
     }

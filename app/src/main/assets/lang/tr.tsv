@@ -5115,3 +5115,36 @@ Das Wichtigste	En önemliler
 App anpassen	Uygulamayı uyarla
 Mehr entdecken	Daha fazlasını keşfet
 Weitere Bereiche	Diğer alanlar
+Die Feiertage in Deutschland, auf dem Gerät berechnet und ohne Internet. Ohne weitere Auswahl gilt das Bundesland, das ihr bei den Schulferien eingestellt habt, sonst stehen nur die bundesweiten da. Ändern oder abschalten lässt es sich unter „Alle Termine“, „Archiv, Export und mehr“, „Feiertage“, für jedes Gerät einzeln. Steht „nicht überall“ dabei, gilt der Tag nur in manchen Gemeinden. Ostersonntag und Pfingstsonntag sind nur in Brandenburg gesetzliche Feiertage.	Almanya’daki resmî tatiller, cihazda ve internetsiz hesaplanır. Başka bir seçim yapmazsan okul tatilleri için ayarladığınız eyalet geçerlidir, yoksa yalnızca ülke genelindeki tatiller görünür. Bunu “Tüm randevular”, “Arşiv, dışa aktarma ve dahası”, “Resmî tatiller” altında her cihaz için ayrı ayrı değiştirebilir veya kapatabilirsin. “Her yerde değil” yazıyorsa gün yalnızca bazı belediyelerde geçerlidir. Paskalya Pazarı ve Pentekost Pazarı yalnızca Brandenburg’da yasal tatildir.
+Feiertag	Resmî tatil
+Feiertage: {0}	Resmî tatiller: {0}
+Gerade stehen hier nur die bundesweiten Feiertage. Wähle dein Bundesland, damit keiner fehlt.	Şu anda burada yalnızca ülke genelindeki tatiller var. Hiçbiri eksik kalmasın diye eyaletini seç.
+Keine anzeigen	Hiçbirini gösterme
+Nur bundesweite	Yalnızca ülke geneli
+Welche Feiertage stehen im Kalender?	Takvimde hangi resmî tatiller var?
+Welche Feiertage?	Hangi resmî tatiller?
+Wie bei den Schulferien der Kinder	Çocukların okul tatillerindeki gibi
+{0}, nicht überall	{0}, her yerde değil
+Feiertage	Resmî tatiller
+Neujahr	Yılbaşı
+Heilige Drei Könige	Epifani
+Internationaler Frauentag	Dünya Kadınlar Günü
+Karfreitag	Kutsal Cuma
+Ostersonntag	Paskalya Pazarı
+Ostermontag	Paskalya Pazartesisi
+Tag der Arbeit	İşçi Bayramı
+Christi Himmelfahrt	İsa’nın Göğe Yükselişi
+Pfingstsonntag	Pentekost Pazarı
+Pfingstmontag	Pentekost Pazartesisi
+Fronleichnam	Katolik Yortusu (Fronleichnam)
+Augsburger Friedensfest	Augsburg Barış Bayramı
+Mariä Himmelfahrt	Meryem’in Göğe Alınışı
+Weltkindertag	Dünya Çocuk Günü
+Tag der Deutschen Einheit	Alman Birliği Günü
+Reformationstag	Reform Günü
+Allerheiligen	Azizler Günü
+Buß- und Bettag	Tövbe ve Dua Günü
+1. Weihnachtstag	Noel’in 1. günü
+2. Weihnachtstag	Noel’in 2. günü
+80. Jahrestag der Befreiung	Kurtuluşun 80. yıl dönümü
+75. Jahrestag des Volksaufstands	1953 ayaklanmasının 75. yıl dönümü
