@@ -4,7 +4,7 @@ Alle Versionen von Zwergentakt, die neueste zuerst. Ab 2.0 installiert sich jede
 
 ## 6.0 (04.01.2027)
 
-In der App heißt diese Version 6.0.39. Wer schon 6.0 installiert hat, bekommt sie als Update.
+In der App heißt diese Version 6.0.40. Wer schon 6.0 installiert hat, bekommt sie als Update.
 
 - **Jede Person mit eigenem Schlüssel**: Bisher öffnete jeder Code technisch die ganze Familiendatei. Jetzt hat jede Person ein eigenes Schlüsselpaar und unterschreibt ihre Einträge. Jedes Handy prüft selbst, ob eine Änderung erlaubt war, auch wenn jemand eine veränderte App benutzt. Bereiche, die jemand nicht sehen darf, liegen für diese Person unlesbar in der Datei. Verlässt jemand die Familie, gibt es neue Schlüssel. Umgestellt wird von selbst, sobald alle Handys der Familie diese Version haben.
 - **Rechte schon beim Einladen**: Für jede Person lässt sich einzeln festlegen, was sie sehen und ändern darf.

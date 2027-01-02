@@ -627,7 +627,7 @@ dependencies = [
 name = "dbus"
 version = "0.9.12"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3ab69f03cc8c4340c9c8e315114e1658e6775a9b16.0.397973aa21cec22b32e"
+checksum = "3ab69f03cc8c4340c9c8e315114e1658e6775a9b16.0.407973aa21cec22b32e"
 dependencies = [
  "libc",
  "libdbus-sys",
@@ -4721,7 +4721,7 @@ dependencies = [
 
 [[package]]
 name = "zwergentakt"
-version = "6.0.39"
+version = "6.0.40"
 dependencies = [
  "percent-encoding",
  "serde",
