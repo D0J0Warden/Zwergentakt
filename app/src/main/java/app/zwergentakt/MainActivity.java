@@ -388,6 +388,7 @@ public class MainActivity extends Activity {
     }
 
     private void show(int t) {
+        if (t != tab) StartPage.OPEN.clear();
         if (t != tab && ParentLock.closed(this, ParentLock.area(t))) {
             ParentLock.guard(this, ParentLock.area(t), () -> show(t));
             return;

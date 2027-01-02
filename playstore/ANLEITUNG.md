@@ -1,6 +1,6 @@
 # Zwergentakt bei Google Play
 
-Stand: 1. Januar 2027, für Version 6.0 (in der App 6.0.35). Google ändert die Formulare gelegentlich, im Zweifel gilt der Text in der Play Console.
+Stand: 1. Januar 2027, für Version 6.0 (in der App 6.0.36). Google ändert die Formulare gelegentlich, im Zweifel gilt der Text in der Play Console.
 
 ## Zwei Fassungen
 

@@ -4,7 +4,7 @@ Alle Versionen von Zwergentakt, die neueste zuerst. Ab 2.0 installiert sich jede
 
 ## 6.0 (04.01.2027)
 
-In der App heißt diese Version 6.0.35. Wer schon 6.0 installiert hat, bekommt sie als Update.
+In der App heißt diese Version 6.0.36. Wer schon 6.0 installiert hat, bekommt sie als Update.
 
 - **Jede Person mit eigenem Schlüssel**: Bisher öffnete jeder Code technisch die ganze Familiendatei. Jetzt hat jede Person ein eigenes Schlüsselpaar und unterschreibt ihre Einträge. Jedes Handy prüft selbst, ob eine Änderung erlaubt war, auch wenn jemand eine veränderte App benutzt. Bereiche, die jemand nicht sehen darf, liegen für diese Person unlesbar in der Datei. Verlässt jemand die Familie, gibt es neue Schlüssel. Umgestellt wird von selbst, sobald alle Handys der Familie diese Version haben.
 - **Rechte schon beim Einladen**: Für jede Person lässt sich einzeln festlegen, was sie sehen und ändern darf.
@@ -15,6 +15,7 @@ In der App heißt diese Version 6.0.35. Wer schon 6.0 installiert hat, bekommt s
 - **Rezepte aus dem Internet (Beta)**: Auf Android genügt der Link, auch über „Teilen“ im Browser. Im Browser und unter Windows fügst du den kopierten Text ein. Übernommen werden Name, Personen und Zutaten, die Anleitung bleibt auf der Seite verlinkt.
 - **Müllkalender (Beta)**: Je Tonne ein Rhythmus oder einzelne Tage, auch aus der `.ics`-Datei eures Abfallkalenders. Die App erinnert am Abend vorher, bis die Tonne als rausgestellt abgehakt ist. Abholungen lassen sich verschieben oder streichen und stehen auf Wunsch in „Alle Termine“.
 - **Müllabfuhr im Kalender**: Im Monat zeigt ein farbiger Balken je Tonne den Tag, in der Liste steht sie zwischen den Terminen. Niemand wird danach gefragt: Abholungen und Termine zur Müllabfuhr gelten von selbst als erledigt. Wurde etwas nicht abgeholt, bekommt es mit einem Tipp einen neuen Tag. Einen Abfallkalender, der unter „Alle Termine“ eingelesen wird, bietet die App für den Müllkalender an.
+- **Fragen und Erklärungen zum Aufklappen**: „Fragen und Antworten“, „Was geht wo?“, „Zugriff und Übertragung“ und ähnliche Seiten zeigen zuerst nur die Überschriften. Ein Tipp klappt den Text auf.
 - **Suche in „Alle Termine“**: Findet jeden Termin mit seinem Tag, auch Müllabfuhr, Essensplan, Geburtstage und Ferien, ein Jahr zurück und zwei Jahre voraus.
 - **Zeichen unter dem Kalender filtern**: Ein Tipp auf eine Person, Termin, Schließtag, Geburtstag, Schulferien oder Müllabfuhr zeigt nur das, ein zweiter wieder alles.
 - **Kalender für andere Programme**: Export als `.ics`, private Termine fehlen darin ganz.

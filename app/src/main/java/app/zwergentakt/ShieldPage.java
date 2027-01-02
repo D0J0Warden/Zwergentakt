@@ -40,6 +40,6 @@ final class ShieldPage {
     }
 
     private static void point(MainActivity a, LinearLayout page, String emoji, String title, String text) {
-        a.start.point(page, emoji, title, text);
+        a.start.fold(page, emoji, title, text);
     }
 }
