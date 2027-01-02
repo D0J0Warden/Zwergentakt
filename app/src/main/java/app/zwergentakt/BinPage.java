@@ -143,7 +143,7 @@ final class BinPage {
             return;
         }
         page.addView(Ui.title(a, T.t("Nächste Abholungen")));
-        Map<Long, List<Thing>> ahead = Bins.ahead(s.things, now(), more ? Bins.AHEAD : WEEKS * 7);
+        Map<Long, List<Thing>> ahead = Bins.ahead(Bins.shown(a, s.id, s.things), now(), more ? Bins.AHEAD : WEEKS * 7);
         int shown = 0;
         for (Map.Entry<Long, List<Thing>> e : ahead.entrySet()) {
             if (shown >= FIRST && !more) break;
