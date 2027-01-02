@@ -19,6 +19,7 @@ Wann wird dein Baby wieder müde? Zwergentakt rechnet mit dem Alter und euren ei
 - Termine mit Erinnerung oder Wecker, To-do-Liste und Notfallkarte mit euren Kontakten
 - Familie auf mehreren Handys über eine Datei, die ihr selbst teilt, mit eigenem Code je Person
 - Termine für ausgewählte Personen oder alle, mit gemeinsamer Übersicht
+- Essensplan mit Rezepten und Einkaufsliste, Müllkalender und gesetzliche Feiertage im Kalender
 - Kita- und Schulzettel fotografieren oder ansagen, die App verteilt alles auf die Tage
 - Budgetplaner je Familie: Einnahmen, Ausgaben und Grenzen, ohne Verbindung zur Bank
 - Reise-Packlisten, Kaufratgeber ohne Marken, Suche und Papierkorb
@@ -49,6 +50,7 @@ When will your baby be tired again? Zwergentakt uses the age and your own entrie
 - Appointments with reminder or alarm, to-do list and emergency card with your contacts
 - Family on several phones through a file you share yourselves, with a separate code for each person
 - Appointments for selected people or everyone, with a shared overview
+- Meal planner with recipes and shopping list, waste collection calendar and German public holidays in the calendar
 - Photograph or dictate notes from nursery and school, the app sorts them into days
 - Budget planner: Income, expenses and limits per category
 - Packing lists for trips, buying guide without brands, search and bin
@@ -79,6 +81,7 @@ Quand ton bébé sera-t-il de nouveau fatigué ? Zwergentakt utilise l’âge et
 - Rendez-vous avec rappel ou alarme, liste de tâches et fiche d’urgence avec vos contacts
 - Famille sur plusieurs téléphones par un fichier que vous partagez, avec un code par personne
 - Confier les enfants quelques heures à une baby-sitter ou aux grands-parents, les deux confirment
+- Menus de la semaine avec recettes et liste de courses, calendrier des poubelles et jours fériés allemands
 - Inventaire, courbes de croissance, album et mode nuit
 - Budget familial: Revenus, dépenses et limites par catégorie
 - Pour les plus grands : pot, cartes en images, crèche, emploi du temps, tâches avec étoiles, argent de poche et temps d’écran
@@ -106,6 +109,7 @@ La app para pequeños y mayores
 - Citas con recordatorio o alarma, lista de tareas y ficha de emergencia con vuestros contactos
 - Familia en varios móviles mediante un archivo que compartís, con un código por persona
 - Entregar los niños unas horas a una canguro o a los abuelos, con confirmación de ambos
+- Plan de comidas con recetas y lista de la compra, calendario de basura y festivos de Alemania
 - Inventario, curvas de crecimiento, álbum y modo noche
 - Presupuesto familiar: Ingresos, gastos y límites por categoría
 - Para niños mayores: orinal, tarjetas con dibujos, guardería, horario, tareas con estrellas, paga y tiempo de pantalla
@@ -133,6 +137,7 @@ Kiedy dziecko znów będzie zmęczone? Zwergentakt liczy z wieku i własnych wpi
 - Terminy z przypomnieniem lub budzikiem, lista zadań i karta alarmowa z waszymi kontaktami
 - Rodzina na kilku telefonach przez plik, który sami udostępniacie, z osobnym kodem dla każdej osoby
 - Przekazanie dzieci na kilka godzin niani lub dziadkom, z potwierdzeniem obu stron
+- Plan posiłków z przepisami i listą zakupów, kalendarz wywozu śmieci i niemieckie dni wolne
 - Inwentarz, siatki centylowe, album i tryb nocny
 - Planer budżetu: Przychody, wydatki i limity w kategoriach
 - Dla starszych dzieci: nocnik, karty obrazkowe, żłobek, plan lekcji, zadania z gwiazdkami, kieszonkowe i czas przed ekranem
@@ -160,6 +165,7 @@ Kdy bude miminko zase unavené? Zwergentakt počítá s věkem a vlastními záz
 - Termíny s připomenutím nebo budíkem, seznam úkolů a karta pro nouzi s vašimi kontakty
 - Rodina na více telefonech přes soubor, který si sami sdílíte, s vlastním kódem pro každého
 - Předání dětí na pár hodin chůvě nebo prarodičům, potvrdí obě strany
+- Jídelníček s recepty a nákupním seznamem, kalendář svozu odpadu a německé státní svátky
 - Inventář, růstové grafy, album a noční režim
 - Plánovač rozpočtu: Příjmy, výdaje a limity podle kategorií
 - Pro větší děti: nočník, obrázkové karty, jesle, rozvrh, úkoly s hvězdičkami, kapesné a čas u obrazovky
@@ -187,6 +193,7 @@ Quando avrà di nuovo sonno il tuo bimbo? Zwergentakt usa l’età e le tue regi
 - Appuntamenti con promemoria o sveglia, lista di cose da fare e scheda di emergenza con i vostri contatti
 - Famiglia su più telefoni tramite un file che condividete voi, con un codice per ogni persona
 - Affidare i bambini per qualche ora a babysitter o nonni, con conferma di entrambi
+- Piano dei pasti con ricette e lista della spesa, calendario dei rifiuti e festività tedesche
 - Inventario, curve di crescita, album e modalità notte
 - Bilancio familiare: Entrate, spese e limiti per categoria
 - Per i più grandi: vasino, carte illustrate, asilo, orario scolastico, compiti con stelle, paghetta e tempo davanti allo schermo
@@ -214,6 +221,7 @@ Wanneer is je baby weer moe? Zwergentakt rekent met de leeftijd en je eigen noti
 - Afspraken met herinnering of wekker, takenlijst en noodkaart met jullie contacten
 - Gezin op meerdere telefoons via een bestand dat jullie zelf delen, met een eigen code per persoon
 - Kinderen een paar uur overdragen aan oppas of grootouders, beiden bevestigen
+- Weekmenu met recepten en boodschappenlijst, afvalkalender en Duitse feestdagen
 - Voorraad, groeicurven, album en nachtmodus
 - Budgetplanner: Inkomsten, uitgaven en limieten per categorie
 - Voor grotere kinderen: potje, plaatjeskaarten, opvang, lesrooster, taken met sterren, zakgeld en schermtijd
@@ -241,6 +249,7 @@ Quando é que o teu bebé volta a ter sono? O Zwergentakt usa a idade e os teus 
 - Consultas com lembrete ou alarme, lista de tarefas e cartão de emergência com os vossos contactos
 - Família em vários telemóveis através de um ficheiro que vocês partilham, com um código por pessoa
 - Entregar as crianças por algumas horas a uma babysitter ou aos avós, ambos confirmam
+- Plano de refeições com receitas e lista de compras, calendário do lixo e feriados da Alemanha
 - Inventário, curvas de crescimento, álbum e modo noturno
 - Orçamento familiar: Receitas, despesas e limites por categoria
 - Para crianças maiores: bacio, cartões com imagens, creche, horário escolar, tarefas com estrelas, mesada e tempo de ecrã
@@ -268,6 +277,7 @@ Bebeğin ne zaman yine yorulacak? Zwergentakt, yaşı ve kendi kayıtlarını ku
 - Hatırlatmalı veya alarmlı randevular, yapılacaklar listesi ve kişilerinizle acil durum kartı
 - Kendi paylaştığınız bir dosya üzerinden birden çok telefonda aile, her kişiye ayrı kod
 - Çocukları birkaç saatliğine bakıcıya veya büyükanne ve büyükbabaya teslim etme, iki taraf da onaylar
+- Tarifler ve alışveriş listesiyle yemek planı, çöp takvimi ve Almanya resmî tatilleri
 - Envanter, büyüme eğrileri, albüm ve gece modu
 - Bütçe planlayıcı: Kategoriye göre gelir, gider ve sınırlar
 - Büyük çocuklar için: lazımlık, resimli kartlar, kreş, ders programı, yıldızlı görevler, harçlık ve ekran süresi
@@ -295,6 +305,7 @@ Zwergentakt - для всієї сім’ї
 - Візити з нагадуванням або будильником, список справ і картка екстреної допомоги з вашими контактами
 - Сім’я на кількох телефонах через файл, яким ви ділитеся самі, з окремим кодом для кожної людини
 - Передати дітей на кілька годин няні чи бабусі з дідусем, підтверджують обидві сторони
+- План харчування з рецептами та списком покупок, календар вивезення сміття й державні свята Німеччини
 - Інвентар, криві росту, альбом і нічний режим
 - Планувальник бюджету: Доходи, витрати й ліміти за категоріями
 - Для старших дітей: горщик, картки з малюнками, садок, розклад уроків, завдання із зірочками, кишенькові гроші й екранний час
@@ -322,6 +333,7 @@ Zwergentakt - для всей семьи
 - Приёмы с напоминанием или будильником, список дел и карточка экстренной помощи с вашими контактами
 - Семья на нескольких телефонах через файл, которым вы делитесь сами, с отдельным кодом для каждого
 - Передать детей на несколько часов няне или бабушке с дедушкой, подтверждают обе стороны
+- План питания с рецептами и списком покупок, календарь вывоза мусора и государственные праздники Германии
 - Инвентарь, кривые роста, альбом и ночной режим
 - Планировщик бюджета: Доходы, расходы и лимиты по категориям
 - Для детей постарше: горшок, карточки с картинками, детский сад, расписание уроков, задания со звёздочками, карманные деньги и экранное время
@@ -349,6 +361,7 @@ Zwergentakt - تطبيق العائلة
 - مواعيد مع تذكير أو منبّه، وقائمة مهام وبطاقة طوارئ مع جهات اتصالكم
 - العائلة على عدة هواتف عبر ملف تشاركونه بأنفسكم، مع رمز خاص لكل شخص
 - تسليم الأطفال لبضع ساعات إلى جليسة أو إلى الأجداد بتأكيد الطرفين
+- خطة وجبات مع وصفات وقائمة تسوق، وتقويم جمع النفايات، والعطل الرسمية في ألمانيا
 - الجرد ومنحنيات النمو والألبوم والوضع الليلي
 - مخطط الميزانية: الإيرادات والمصروفات والحدود لكل فئة
 - للأطفال الأكبر: النونية والبطاقات المصوّرة والحضانة وجدول الحصص والمهام مع النجوم والمصروف ووقت الشاشة

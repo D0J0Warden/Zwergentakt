@@ -2,7 +2,7 @@
 
 Alle Versionen von Zwergentakt, die neueste zuerst. Ab 2.0 installiert sich jede Version als Update über die alte, die Einträge bleiben erhalten.
 
-## 6.0 (04.01.2027)
+## 6.0 (Termin offen, Entwurf)
 
 In der App heißt diese Version 6.0.40. Wer schon 6.0 installiert hat, bekommt sie als Update.
 
@@ -22,6 +22,7 @@ In der App heißt diese Version 6.0.40. Wer schon 6.0 installiert hat, bekommt s
 - **Kalender exportieren mit Zustimmung**: Wer nicht die Rolle „Eltern“ hat, exportiert von sich aus nur eigene Termine und die Müllabfuhr. Für Termine anderer geht eine Anfrage an die Eltern. Ihre Erlaubnis gilt 24 Stunden und nur für den angefragten Zeitraum.
 - **Feiertage im Kalender**: Gesetzliche Feiertage je Bundesland in allen Ansichten, in der Liste, in der Suche, als Filter und auf Wunsch im Export. Das Bundesland kommt aus den Schulferien oder wird eigens gewählt. An Feiertagen erinnert der Stundenplan nicht ans Packen.
 - **Vorlieben und Notizen**: Notizen zu Kindern und allen Personen der Familie, mit Vorschlägen wie Lieblingsessen, Lieblingsfarbe, Kuscheltier, was tröstet oder Schuhgröße und mit eigenen Überschriften. Zu finden unter „Orga“ und in der Familie, mit eigenem Recht je Rolle. Babysitter und Betreuung sehen nur, was ihr je Notiz freigebt.
+- **Abgleich nach einer Einladung**: Kam ein neues Handy dazu, bevor die anderen seinen Schlüssel kannten, konnten diese die gemeinsame Datei ablehnen. Jetzt übernehmen sie den Schlüssel von eingetragenen Eltern.
 - **Ablehnen führt zurück**: Wer beim Sprechen, beim Mitschreiben von Aufnahmen, beim Schutz der Sicherung oder bei der Post von zu Hause ablehnt oder abbricht, landet wieder dort, wo er war. Beim nächsten Mal fragt die App erneut.
 - **Einkaufsliste an andere Apps geben**: Nur die Sachen, je Zeile eine, zum Teilen oder Kopieren, zum Beispiel für Listonic oder eine Notiz-App.
 - **Guide vereinfacht**: Fünf kurze Themen genügen für den Anfang, alles Weitere steht zugeklappt darunter und ist freiwillig. Neu dabei sind Essensplan und Rezepte, der Speiseplan von Kita und Schule und was Beta bedeutet, neben Müllkalender und Budgetplaner.

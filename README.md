@@ -42,13 +42,13 @@ The app speaks 13 languages and starts in the language of your phone or browser.
 
 Was sich je Version geändert hat, steht in [CHANGELOG.md](CHANGELOG.md). Wer eure Daten sehen kann, erklärt das [Infoblatt „Zugriff und Übertragung“](INFOBLATT-DATENSCHUTZ.md). Warum manches so gelöst ist, zum Beispiel warum sich die App bei Google Play von der auf GitHub unterscheidet, steht in den [Fragen und Antworten](FAQ.md).
 
-**Einführungsvideo** (rund 4 Minuten, ohne Ton): die ersten Schritte, ein gemeinsames Profil, gezeigt am Beispiel Google Drive, Sicherung, Termine für alle mit privaten Terminen und Kalender, Smartwatch, Schule, die Leisten am Rand und das Schattentheater. Ein Tipp auf das Bild oder auf [Video herunterladen](https://github.com/D0J0Warden/Zwergentakt/raw/main/video/Zwergentakt-Einfuehrung.mp4) lädt es (4 MB), danach öffnen und ansehen.
+**Einführungsvideo** (gut 4½ Minuten, ohne Ton): die ersten Schritte, ein gemeinsames Profil, gezeigt am Beispiel Google Drive, Sicherung, Termine für alle mit privaten Terminen und Kalender, Essensplan mit Rezepten, Müllkalender, Notizen zu Kindern, Smartwatch, Schule, die Leisten am Rand und das Schattentheater. Ein Tipp auf das Bild oder auf [Video herunterladen](https://github.com/D0J0Warden/Zwergentakt/raw/main/video/Zwergentakt-Einfuehrung.mp4) lädt es (4 MB), danach öffnen und ansehen.
 
 <a href="https://github.com/D0J0Warden/Zwergentakt/raw/main/video/Zwergentakt-Einfuehrung.mp4"><img src="video/vorschau.jpg" width="200" alt="Einführungsvideo herunterladen"></a>
 
 Das Video zeigt Version 6.0 in der vollständigen Fassung von GitHub mit erfundenen Einträgen. Google Drive und Uhr sind vereinfacht gezeichnet. Google Drive ist dabei nur ein Beispiel, andere Cloud-Speicher gehen auch, solange sich Dateien darin für andere freigeben lassen.
 
-**English version:** [Download the introduction video](https://github.com/D0J0Warden/Zwergentakt/raw/main/video/Zwergentakt-Einfuehrung-EN.mp4) (about 4 minutes, no sound). Some features are made for Germany, such as school holidays and help lines. Google Drive is just an example.
+**English version:** [Download the introduction video](https://github.com/D0J0Warden/Zwergentakt/raw/main/video/Zwergentakt-Einfuehrung-EN.mp4) (about 4½ minutes, no sound). Some features are made for Germany, such as school holidays and help lines. Google Drive is just an example.
 
 **Am Computer:** Zwergentakt gibt es als Windows-App (MSI) und als Datei für den Browser, beide hängen am [neuesten Release](https://github.com/D0J0Warden/Zwergentakt/releases/latest). Für den vollen Funktionsumfang im Browser:
 
@@ -71,6 +71,13 @@ Das Video zeigt Version 6.0 in der vollständigen Fassung von GitHub mit erfunde
 <img src="playstore/bilder/de-5-aufgabenverteilung.png" width="200" alt="Aufgabenverteilung">
 <img src="playstore/bilder/de-6-pinnwand.png" width="200" alt="Familienpinnwand">
 <img src="playstore/bilder/de-19-gemeinsames-profil.png" width="200" alt="Gemeinsames Profil mit Personen, Abgleich und .zwergenfile">
+
+**Zuhause**
+
+<img src="playstore/bilder/de-20-essensplan.png" width="200" alt="Essensplan für die Woche mit Gerichten aus Kita und Schule">
+<img src="playstore/bilder/de-21-rezept.png" width="200" alt="Rezept mit Zutaten">
+<img src="playstore/bilder/de-22-muellkalender.png" width="200" alt="Müllkalender mit den nächsten Abholungen">
+<img src="playstore/bilder/de-23-vorlieben-notizen.png" width="200" alt="Vorlieben und Notizen zu einem Kind">
 
 **Kita und Schule**
 
