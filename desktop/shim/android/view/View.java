@@ -209,7 +209,8 @@ public class View {
     }
 
     public void setClickable(boolean on) {
-        Js.mark(el, "tap", on);
+        // Fängt Tipps nur ab. Aufleuchten darf so eine Fläche nicht, sie enthält oft die ganze Bedienung.
+        if (on && click == null) Js.hush(el);
     }
 
     public boolean performHapticFeedback(int kind) {

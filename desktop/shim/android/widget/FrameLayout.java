@@ -45,6 +45,8 @@ public class FrameLayout extends ViewGroup {
         Js.css(child.el, "align-self", p.height == -1 ? "stretch" : y.isEmpty() ? "start" : y.replace("flex-", ""));
         Js.css(child.el, "width", p.width >= 0 ? p.width + "px" : "auto");
         Js.css(child.el, "height", p.height >= 0 ? p.height + "px" : "auto");
+        // Wie unter Android wird eine Rollfläche nie höher als ihr Platz, sonst ragt sie hinaus und lässt sich nicht rollen.
+        if (child instanceof ScrollView && p.height == -2 && p instanceof LayoutParams) Js.css(child.el, "max-height", "calc(100% - " + (((LayoutParams) p).topMargin + ((LayoutParams) p).bottomMargin) + "px)");
     }
 
     protected void onLayout(boolean changed, int l, int t, int r, int b) {}
