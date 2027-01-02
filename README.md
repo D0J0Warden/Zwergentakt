@@ -10,9 +10,9 @@ Die App startet in der Sprache des Handys oder Browsers. Umstellen lässt sie si
 
 Ein Tipp auf einen Knopf lädt sofort die neueste Version. Ein Konto bei GitHub brauchst du dafür nicht.
 
-<a href="https://github.com/D0J0Warden/Zwergentakt/releases/download/V6.0.36/Zwergentakt-6.0.36.apk"><img src="release/knoepfe/android.png" width="260" alt="Android"></a>
-<a href="https://github.com/D0J0Warden/Zwergentakt/releases/download/V6.0.36/Zwergentakt-Browser-6.0.36.html"><img src="release/knoepfe/browser.png" width="260" alt="Browser"></a>
-<a href="https://github.com/D0J0Warden/Zwergentakt/releases/download/V6.0.36/Zwergentakt-Windows-6.0.36.msi"><img src="release/knoepfe/windows.png" width="260" alt="Windows"></a>
+<a href="https://github.com/D0J0Warden/Zwergentakt/releases/download/V6.0.37/Zwergentakt-6.0.37.apk"><img src="release/knoepfe/android.png" width="260" alt="Android"></a>
+<a href="https://github.com/D0J0Warden/Zwergentakt/releases/download/V6.0.37/Zwergentakt-Browser-6.0.37.html"><img src="release/knoepfe/browser.png" width="260" alt="Browser"></a>
+<a href="https://github.com/D0J0Warden/Zwergentakt/releases/download/V6.0.37/Zwergentakt-Windows-6.0.37.msi"><img src="release/knoepfe/windows.png" width="260" alt="Windows"></a>
 
 **So geht es danach weiter:**
 
@@ -26,9 +26,9 @@ Alle Dateien und was neu ist: [neuestes Release](https://github.com/D0J0Warden/Z
 
 <details><summary><b>English: download the latest version</b></summary>
 
-<a href="https://github.com/D0J0Warden/Zwergentakt/releases/download/V6.0.36/Zwergentakt-6.0.36.apk"><img src="release/knoepfe/android-en.png" width="260" alt="Android"></a>
-<a href="https://github.com/D0J0Warden/Zwergentakt/releases/download/V6.0.36/Zwergentakt-Browser-6.0.36.html"><img src="release/knoepfe/browser-en.png" width="260" alt="Browser"></a>
-<a href="https://github.com/D0J0Warden/Zwergentakt/releases/download/V6.0.36/Zwergentakt-Windows-6.0.36.msi"><img src="release/knoepfe/windows-en.png" width="260" alt="Windows"></a>
+<a href="https://github.com/D0J0Warden/Zwergentakt/releases/download/V6.0.37/Zwergentakt-6.0.37.apk"><img src="release/knoepfe/android-en.png" width="260" alt="Android"></a>
+<a href="https://github.com/D0J0Warden/Zwergentakt/releases/download/V6.0.37/Zwergentakt-Browser-6.0.37.html"><img src="release/knoepfe/browser-en.png" width="260" alt="Browser"></a>
+<a href="https://github.com/D0J0Warden/Zwergentakt/releases/download/V6.0.37/Zwergentakt-Windows-6.0.37.msi"><img src="release/knoepfe/windows-en.png" width="260" alt="Windows"></a>
 
 The app speaks 13 languages and starts in the language of your phone or browser. All except German are machine translated.
 

@@ -1,6 +1,6 @@
 # Information sheet: Access and transfer
 
-Who can see your data and which way it travels. The app shows the same text under “More”, “Access and transfer”. As of version 6.0.36.
+Who can see your data and which way it travels. The app shows the same text under “More”, “Access and transfer”. As of version 6.0.37.
 
 [Deutsche Fassung](INFOBLATT-DATENSCHUTZ.md)
 
