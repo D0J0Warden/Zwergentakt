@@ -87,6 +87,7 @@ public class Dinners {
         open.kind = Thing.SHOP;
         open.title = "200 g Nudeln";
         ok(Recipe.needed(Arrays.asList(open), Arrays.asList("500 g Nudeln")).equals(Arrays.asList("300 g Nudeln")) && Recipe.needed(Arrays.asList(open), Arrays.asList("200 g Nudeln", "g Nudeln")).isEmpty(), "nur was noch fehlt");
+        ok(Recipe.needed(new ArrayList<>(), Arrays.asList("Für den Teig:", "500 g Mehl (Type: 405)", "Tipp: schmeckt auch kalt", "2 Böden: ", "Salz")).equals(Arrays.asList("500 g Mehl (Type: 405)", "Salz")), "Zeilen mit Doppelpunkt kommen nicht auf die Einkaufsliste");
         ok(Recipe.scale(Arrays.asList("400 g Mehl", "3 Eier", "Salz", "1 1/2 TL Zucker", "2 x 400 g Tomaten"), 4, 6).equals(Arrays.asList("600 g Mehl", "4,5 Eier", "Salz", "2,25 TL Zucker", "2 x 400 g Tomaten")), "umgerechnet " + Recipe.scale(Arrays.asList("400 g Mehl", "3 Eier", "1 1/2 TL Zucker", "2 x 400 g Tomaten"), 4, 6));
         Thing rec = new Thing();
         rec.kind = Thing.RECIPE;

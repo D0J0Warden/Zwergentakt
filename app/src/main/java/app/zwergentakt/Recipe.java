@@ -81,6 +81,12 @@ final class Recipe {
         return s.trim().replaceAll("\\s+", " ").toLowerCase(Locale.ROOT);
     }
 
+    /** Zwischenüberschriften und Hinweise wie „Für den Teig:“ sind nichts zum Einkaufen. Beginnt die Zeile mit einer Menge wie bei „500 g Mehl (Type: 405)“, ist es eine Zutat. */
+    static boolean heading(String line) {
+        String s = line.trim();
+        return s.endsWith(":") || s.contains(":") && (Double) split(s)[0] == 0;
+    }
+
     /** Gleiche Zutaten mit gleicher Einheit zusammengezählt, abzüglich dessen, was schon offen auf einer Liste steht. */
     static List<String> needed(List<Thing> things, List<String> lines) {
         Map<String, Double> open = new LinkedHashMap<>();
@@ -90,6 +96,7 @@ final class Recipe {
         }
         Map<String, Object[]> all = new LinkedHashMap<>();
         for (String s : lines) {
+            if (heading(s)) continue;
             Object[] x = split(s);
             // Mit und ohne Menge bleiben zwei Zeilen, sonst ginge eine Angabe verloren.
             String k = ((Double) x[0] == 0 ? "" : "#") + key((String) x[1]);
