@@ -31,6 +31,9 @@ final class Theater {
     private final boolean birthday;
     private Scenery scenery;
     private HandView hands;
+    private LinearLayout[] tiles = {};
+    /** Was gerade gespielt wird, -1 = noch nichts. */
+    private int shown = -1;
     private TextView line;
     /** Lautstärke, die vorher eingestellt war, -1 = nichts verändert. */
     private float before = -1;
@@ -147,18 +150,23 @@ final class Theater {
                 show();
             }), Ui.full(a, 8));
             return;
-        } else for (int i = 0; i < World.ALL.length; i += 3) {
-            LinearLayout row = Ui.row(a);
-            for (int k = i; k < i + 3; k++) {
-                int index = k;
-                row.addView(tile(FACES[k], World.ALL[k].name, k == world, () -> {
-                    world = index;
-                    save();
-                    options();
-                    show();
-                }), Ui.share(a, k == i ? 0 : 6));
+        } else {
+            tiles = new LinearLayout[World.ALL.length];
+            for (int i = 0; i < World.ALL.length; i += 3) {
+                LinearLayout row = Ui.row(a);
+                for (int k = i; k < i + 3; k++) {
+                    int index = k;
+                    tiles[k] = tile(FACES[k], World.ALL[k].name, () -> {
+                        world = index;
+                        save();
+                        mark();
+                        show();
+                    });
+                    row.addView(tiles[k], Ui.share(a, k == i ? 0 : 6));
+                }
+                box.addView(row, Ui.full(a, i == 0 ? 10 : 6));
             }
-            box.addView(row, Ui.full(a, i == 0 ? 10 : 6));
+            mark();
         }
         box.addView(Ui.button(a, T.t(mode == TALE ? "Geräusche" : "Jahreszeit und Geräusche") + (more ? "  ▴" : "  ▾"), false, v -> {
             more = !more;
@@ -218,19 +226,27 @@ final class Theater {
         return f;
     }
 
-    private LinearLayout tile(int kind, String name, boolean on, Runnable action) {
+    private LinearLayout tile(int kind, String name, Runnable action) {
         LinearLayout v = Ui.column(a);
         int p = Ui.dp(a, 6);
         v.setPadding(p, p, p, p);
-        v.setBackground(Ui.box(a, on ? Ui.ACCENT : Ui.RAISED, Ui.ROUND));
-        v.setSelected(on);
         v.addView(face(kind), new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Ui.dp(a, 56)));
-        TextView t = Ui.text(a, T.t(name), 13, on ? Ui.ON_ACCENT : Ui.TEXT);
+        TextView t = Ui.text(a, T.t(name), 13, Ui.TEXT);
         t.setTypeface(Ui.STRONG);
         t.setGravity(Gravity.CENTER);
         v.addView(t, Ui.full(a, 5));
         v.setOnClickListener(x -> action.run());
         return v;
+    }
+
+    /** Hebt die gewählte Welt hervor, ohne die Bilder neu aufzubauen. Das flackerte sonst. */
+    private void mark() {
+        for (int i = 0; i < tiles.length; i++) {
+            boolean on = i == world;
+            tiles[i].setBackground(Ui.box(a, on ? Ui.ACCENT : Ui.RAISED, Ui.ROUND));
+            tiles[i].setSelected(on);
+            ((TextView) tiles[i].getChildAt(1)).setTextColor(on ? Ui.ON_ACCENT : Ui.TEXT);
+        }
     }
 
     private LinearLayout card(int kind, String name, String about, boolean on, Runnable action) {
@@ -252,18 +268,35 @@ final class Theater {
     // ---------------------------------------------------------------- Vorstellung
 
     private void show() {
-        if (scenery != null) scenery.run(false);
+        if (scenery != null && mode == shown && mode != TALE) {
+            // Gleiche Art, andere Welt: dieselbe Bühne umbauen, damit das Licht dazwischen nicht aufblitzt.
+            quiet();
+            scenery.scene(World.ALL[world], seasonNow());
+            if (scenery instanceof SeekView) ((SeekView) scenery).start(hard);
+            play();
+            return;
+        }
+        shown = mode;
+        java.util.List<View> old = new java.util.ArrayList<>();
+        for (int i = 0; i < stage.getChildCount(); i++) old.add(stage.getChildAt(i));
         if (hands != null) hands.run(false);
+        Scenery last = scenery;
         scenery = null;
         hands = null;
         line = null;
-        stage.removeAllViews();
         quiet();
         if (mode == WATCH) begin(new ShadowView(a), world);
         else if (mode == PLAY) begin(new PuppetView(a), world);
         else if (mode == SEEK) seek();
         else if (mode == TALE) tale();
         else if (mode == HANDS) hands();
+        // Das Alte verschwindet erst, wenn das Neue gezeichnet ist.
+        Runnable clear = () -> {
+            if (last != null) last.run(false);
+            for (View v : old) stage.removeView(v);
+        };
+        if (mode == OFF || old.isEmpty()) clear.run();
+        else stage.postDelayed(clear, 120);
         play();
     }
 
