@@ -915,6 +915,96 @@ final class Store {
         return o.put("appointments", new JSONArray()).put("checkups", new JSONArray()).put("stock", new JSONArray()).put("things", things).toString();
     }
 
+    /** Ein geteilter Stand für sich, nur zum Ansehen. */
+    static Store of(String shared) throws JSONException {
+        Store s = new Store();
+        if (!shared.isEmpty()) s.merge(shared);
+        return s;
+    }
+
+    /** Nichts von diesem Stand geht mehr gegen den anderen verloren: was hier neuer ist oder dort fehlt. */
+    String beyond(Store base) {
+        java.util.Map<String, Long> theirs = base.mods();
+        java.util.Map<String, Item> have = new java.util.HashMap<>();
+        for (Item i : base.items()) have.put(i.id, i);
+        java.util.Set<String> ids = new java.util.HashSet<>();
+        for (Item i : items()) if (!i.secret && i.mod >= theirs.getOrDefault(i.id, -1L) && (!have.containsKey(i.id) || !content(have.get(i.id)).equals(content(i)))) ids.add(i.id);
+        for (java.util.Map.Entry<String, Long> g : gone.entrySet()) if (have.containsKey(g.getKey()) && g.getValue() >= have.get(g.getKey()).mod) ids.add(g.getKey());
+        return part(ids);
+    }
+
+    /** So weit vor darf die Uhr eines anderen Handys gehen, bevor seine Einträge nicht mehr zählen. */
+    private static final long FAR = SleepMath.DAY;
+
+    /**
+     * Was eine Person mit dieser Rolle an diesem Stand ändern darf, alles andere fällt weg. Das prüft jedes Handy beim Lesen selbst und verlässt sich nicht auf die App der anderen.
+     * who = ihr Name, all = null oder ein Feld, in das die Zahl der abgelehnten Änderungen kommt. Leer = nichts übrig.
+     */
+    String admit(String text, int role, Rights rights, String who, long now, int[] all) throws JSONException {
+        Store in = of(text), rule = new Store();
+        rule.role = role;
+        rule.rights = rights;
+        rule.me = who;
+        // Zu welchem Hobby ein Termin gehört, steht hier.
+        rule.things.addAll(things);
+        java.util.Map<String, Item> mine = new java.util.HashMap<>();
+        for (Item i : items()) mine.put(i.id, i);
+        java.util.Set<String> ok = new java.util.HashSet<>();
+        int no = 0;
+        for (Item i : in.items()) {
+            Item was = mine.get(i.id);
+            if (i.id.isEmpty() || was != null && content(was).equals(content(i))) continue;
+            // Gelöschtes kommt nur mit einer neueren Änderung zurück, das prüft merge.
+            if (i.mod > now + FAR || was != null && (was.secret || was.getClass() != i.getClass() || was instanceof Thing && !((Thing) was).kind.equals(((Thing) i).kind)) || !rule.may(was, i)) {
+                no++;
+                continue;
+            }
+            if (was == null && role != Role.PARENT) i.by = who;
+            ok.add(i.id);
+        }
+        for (java.util.Map.Entry<String, Long> g : in.gone.entrySet()) {
+            Item was = mine.get(g.getKey());
+            if (was == null || was.secret || g.getValue() < was.mod) continue;
+            if (g.getValue() > now + FAR || !rule.may(was, null)) no++;
+            else ok.add(g.getKey());
+        }
+        for (String key : new java.util.ArrayList<>(in.checkupMods.keySet())) {
+            long mod = in.checkupMods.get(key);
+            boolean news = mod > checkupMods.getOrDefault(key, 0L) && in.checkups.contains(key) != checkups.contains(key);
+            if (news && mod <= now + FAR && rule.ticks(key)) continue;
+            if (news) no++;
+            in.checkupMods.remove(key);
+            in.checkups.remove(key);
+        }
+        in.checkups.retainAll(in.checkupMods.keySet());
+        if (role != Role.PARENT || in.profileMod <= profileMod || in.profileMod > now + FAR) in.hasBirthDay = false;
+        if (all != null) all[0] += no;
+        return ok.isEmpty() && in.checkupMods.isEmpty() && !in.hasBirthDay ? "" : in.part(ok);
+    }
+
+    /** Zu welchem Fach jeder Eintrag gehört, siehe Guard. Leer = darf jeder in der Familie lesen. */
+    java.util.Map<String, String> shelves() {
+        java.util.Map<String, String> m = new java.util.HashMap<>();
+        for (Item i : items()) m.put(i.id, i instanceof Thing ? Guard.shelf((Thing) i) : i instanceof Event ? Guard.shelf(Rights.area((Event) i)) : i instanceof Appointment ? Guard.shelf(Rights.areas((Appointment) i, things)) : Guard.shelf(i instanceof Stock ? Rights.STOCK : Rights.SLEEP));
+        return m;
+    }
+
+    /** Nimmt vom Handy, was die Rolle nicht sehen darf. Es gilt danach nicht als gelöscht, und mit mehr Rechten kommt es aus der Datei zurück. */
+    boolean shed(int role, Rights rights) {
+        java.util.Map<String, String> at = shelves();
+        java.util.Set<String> out = new java.util.HashSet<>();
+        for (Item i : items()) if (!i.secret && !Guard.sees(at.get(i.id), role, rights)) out.add(i.id);
+        if (out.isEmpty()) return false;
+        sleeps.removeIf(x -> out.contains(x.id));
+        events.removeIf(x -> out.contains(x.id));
+        appointments.removeIf(x -> out.contains(x.id));
+        stock.removeIf(x -> out.contains(x.id));
+        things.removeIf(x -> out.contains(x.id));
+        saved.keySet().removeAll(out);
+        savedMods.keySet().removeAll(out);
+        return true;
+    }
+
     /** So weit darf eine Änderungszeit in der Zukunft liegen. Sonst gewänne ein fremder Eintrag für immer. */
     static final long AHEAD = 10 * 60_000;
 

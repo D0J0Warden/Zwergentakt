@@ -47,7 +47,15 @@ final class Canon {
         } else if (o instanceof JSONArray) {
             JSONArray x = (JSONArray) o;
             text('[', x.length() + "");
-            for (int i = 0; i < x.length(); i++) add(x.opt(i));
+            // Listen von Einträgen haben keine feste Reihenfolge, im Format .zwergenfile stehen sie nach Jahren.
+            java.util.List<byte[]> rows = new java.util.ArrayList<>();
+            for (int i = 0; i < x.length(); i++) if (x.opt(i) instanceof JSONObject || x.opt(i) instanceof JSONArray) rows.add(hash(x.opt(i)));
+            else add(x.opt(i));
+            rows.sort((a, b) -> {
+                for (int i = 0; i < a.length; i++) if (a[i] != b[i]) return Integer.compare(a[i] & 255, b[i] & 255);
+                return 0;
+            });
+            for (byte[] r : rows) sum.update(r);
         } else if (o instanceof Number) {
             double d = ((Number) o).doubleValue();
             // 2 und 2.0 sind dasselbe, je nach Weg kommt das eine oder andere an.

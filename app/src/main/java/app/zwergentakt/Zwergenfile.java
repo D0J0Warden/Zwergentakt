@@ -72,6 +72,11 @@ final class Zwergenfile {
     // ---------------------------------------------------------------- Verschlüsselte Datei
 
     static String seal(String app, String json, List<Vault.Lock> locks) {
+        return seal(app, json, locks, 3);
+    }
+
+    /** kind 4: Familie mit eigenem Schlüssel je Person, siehe Guard. */
+    static String seal(String app, String json, List<Vault.Lock> locks, int kind) {
         try {
             byte[] key = Vault.random(32);
             ByteArrayOutputStream body = new ByteArrayOutputStream();
@@ -84,7 +89,7 @@ final class Zwergenfile {
             Out list = new Out();
             list.value(index);
             byte[] iv = Vault.random(12), dir = Vault.encrypt(key, iv, deflate(list.bytes()));
-            byte[] head = Vault.head(app, VERSION, 3, locks, key).put("iv", Vault.text(iv)).put("dir", dir.length).put("size", list.bytes().length).toString().getBytes(StandardCharsets.UTF_8);
+            byte[] head = Vault.head(app, VERSION, kind, locks, key).put("iv", Vault.text(iv)).put("dir", dir.length).put("size", list.bytes().length).toString().getBytes(StandardCharsets.UTF_8);
             ByteArrayOutputStream out = new ByteArrayOutputStream();
             byte[] m = MAGIC.getBytes(StandardCharsets.UTF_8);
             out.write(m, 0, m.length);
