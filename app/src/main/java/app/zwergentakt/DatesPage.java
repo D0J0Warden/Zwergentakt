@@ -176,6 +176,7 @@ final class DatesPage {
 
     /** Was es an dem Tag zu Hause gibt, als leise Zeile. Ein Tipp führt zum Essensplan. */
     void meals(LinearLayout page, long day) {
+        if (kind == ALL) a.bins.lines(page, day);
         if (kind != ALL || !a.dinner.linked()) return;
         for (String s : a.dinner.plan(day)) {
             TextView t = Ui.text(a, "🍲 " + s, 14, Ui.DIM);
@@ -183,6 +184,16 @@ final class DatesPage {
             t.setOnClickListener(v -> a.dinner.show(LocalDate.ofEpochDay(day)));
             page.addView(t, Ui.full(a, 2));
         }
+    }
+
+    /** Zeichen für die Müllabfuhr im Monat: das der Tonne, bei mehreren ein Eimer. */
+    String bins(long day) {
+        List<Thing> l = bins() ? a.bins.on(day) : Collections.emptyList();
+        return l.isEmpty() ? "" : l.size() == 1 ? Bins.ICONS[Bins.kind(l.get(0))] : "🗑️";
+    }
+
+    boolean bins() {
+        return kind == ALL && a.bins.linked() && a.bins.any();
     }
 
     /** Die Zeilen für den Export, auf Wunsch mit dem Essensplan. */
@@ -229,6 +240,7 @@ final class DatesPage {
         l.removeIf(r -> !fits(r) || !cakes() && !r.of(who));
         long last = Long.MIN_VALUE;
         int shown = 0;
+        if (kind == ALL) a.bins.ahead(page);
         for (Dates.Row r : l) {
             long day = r.epoch(a.zone);
             if (day != last) {

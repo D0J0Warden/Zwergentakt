@@ -4966,3 +4966,55 @@ Rezepte aus dem Internet (Beta)	Рецепти з інтернету (бета)
 Seite mit dem Rezept öffnen	Відкрити сторінку з рецептом
 Unter „Essensplan“, „Rezepte“ übernimmst du Zutaten aus einem Link oder aus kopiertem Text. Die Anleitung bleibt auf der Seite, der Link steht im Rezept.	У розділі «Домашнє меню», «Рецепти» можна взяти інгредієнти за посиланням або зі скопійованого тексту. Опис приготування лишається на сторінці, посилання є в рецепті.
 Übernommen werden Name, Personen und Zutaten. Die Anleitung bleibt auf der Seite, der Link dorthin steht im Rezept.	Беруться назва, кількість людей та інгредієнти. Опис приготування лишається на сторінці, посилання на неї є в рецепті.
+Abholungen: {0}, die nächste am {1}	Вивезень: {0}, найближче: {1}
+Alle {0} Wochen	Кожні {0} тижні
+Am Abend vorher erinnern, nur auf diesem Handy	Нагадувати напередодні ввечері, лише на цьому телефоні
+Auf einen anderen Tag verschieben	Перенести на інший день
+Aus einer Kalenderdatei (.ics)	З файлу календаря (.ics)
+Biotonne	Біовідходи
+Bis {0} Uhr	До {0}
+Einkaufslisten, Essensplan, Müllkalender, To-do-Liste, Budget, Vorrat und Packlisten	Списки покупок, домашнє меню, календар вивезення сміття, список справ, бюджет, запаси та списки речей
+Einzelne Tage, der letzte am {0}	Окремі дні, останній: {0}
+Ende (optional)	Кінець (необов’язково)
+Eure Tonnen	Ваші контейнери
+Fällt aus	Скасовується
+Geht es über mehrere Tage? Dann tippe noch den letzten Tag an.	Це триває кілька днів? Тоді торкніться ще й останнього дня.
+Gelbe Tonne oder Gelber Sack	Жовтий контейнер або жовтий мішок
+Grünschnitt	Садові відходи
+Hier trägst du ein, wann welche Tonne abgeholt wird. Mit einer Datei vom Abfallkalender eurer Stadt geht es auf einmal.	Тут ви записуєте, коли який контейнер вивозять. Із файлом календаря вивезення сміття вашого міста все вноситься одразу.
+In den nächsten Wochen ist keine Abholung bekannt. Trag einen Rhythmus ein oder lies die Datei für das neue Jahr ein.	На найближчі тижні вивезення невідоме. Вкажіть ритм або завантажте файл на новий рік.
+Keine Abholung mehr bekannt	Більше вивезень не відомо
+Kommt dazu: {0}	Додасться: {0}
+Letzter Tag	Останній день
+Maßgeblich ist der Kalender eures Entsorgers. An Feiertagen verschiebt sich die Abholung oft, das trägst du hier selbst nach.	Визначальним є календар вашої компанії з вивезення. У свята вивезення часто переносять, це ви виправляєте тут самі.
+Morgen wird abgeholt: {0}	Завтра вивозять: {0}
+Müll rausstellen	Виставити сміття
+Müllabfuhr	Вивезення сміття
+Müllkalender	Календар вивезення сміття
+Müllkalender (Beta)	Календар вивезення сміття (бета)
+Noch keine Tonne eingetragen. Viele Städte und Entsorger bieten ihren Abfallkalender als Datei mit der Endung .ics an.	Контейнерів ще немає. Багато міст і компаній пропонують календар вивезення як файл із закінченням .ics.
+Noch rausstellen	Ще треба виставити
+Nur einzelne Tage	Лише окремі дні
+Nächste Abholung: {0}	Найближче вивезення: {0}
+Nächste Abholungen	Найближчі вивезення
+Papier	Папір
+Restmüll	Змішані відходи
+Schadstoffe	Небезпечні відходи
+Sieh, welche Tonne wann dran ist, und lass dich am Abend vorher erinnern. Trag einen Rhythmus ein oder lies die Datei vom Abfallkalender eurer Stadt ein. Zu finden unter „Orga“.	Дивіться, коли який контейнер на черзі, з нагадуванням напередодні ввечері. Вкажіть ритм або завантажте файл календаря вивезення сміття вашого міста. Це в розділі «Orga».
+Sperrmüll	Великогабаритне сміття
+Steht draußen	Стоїть надворі
+Steht im Müllkalender	Додано до календаря вивезення сміття
+Tag und Uhrzeit ändern	Змінити день і час
+Tag: {0}	День: {0}
+Tippe den ersten Tag an, danach den letzten.	Торкніться першого дня, потім останнього.
+Tonne hinzufügen	Додати контейнер
+Tonne ändern	Змінити контейнер
+Verschobene und ausgefallene Tage zurücksetzen	Скинути перенесені та скасовані дні
+Vom Elternabend bis zur Klassenfahrt: Den ersten und den letzten Tag tippst du direkt im Kalender an, darunter stehen die Uhrzeiten. Das Formular ist kürzer, Seltenes steht hinter „Mehr“.	Від батьківських зборів до шкільної поїздки: перший і останній день ви обираєте прямо в календарі, під ним час. Форма коротша, рідкісне сховане в «Більше».
+Von {0} Uhr	З {0}
+Wann ist der Termin?	Коли зустріч?
+Was soll in den Müllkalender?	Що додати до календаря вивезення сміття?
+Weiteren Tag hinzufügen	Додати ще один день
+Welche Tonne wann abgeholt wird, für alle in dieser Familie.	Який контейнер коли вивозять, для всіх у цій родині.
+Welche Tonne wann dran ist, mit Erinnerung am Abend vorher	Коли який контейнер на черзі, з нагадуванням напередодні ввечері
+Welcher Monat?	Який місяць?

@@ -61,7 +61,7 @@ public class MainActivity extends Activity {
     /** Unterseiten von Tagebuch und Mehr, ab RITUAL von Heute. */
     static final int CATCH_UP = 10, TIPS = 11, CHECKUPS = 12, VACCINES = 13, GROWTH = 14, FOODS = 15, SITTER = 16, SHIFT = 17,
             STOCK = 18, TEETH = 19, ALBUM = 20, HANDOVER = 21, WEEK = 22, SOURCES = 23, SETTINGS = 24, RITUAL = 25, CALM = 26, DUTY = 27,
-            HABITS = 28, PUMP = 29, POTTY = 30, CARDS = 31, WORDS = 32, DAYCARE = 33, SCHOOL = 34, TASKS = 35, CHORES = 36, MONEY = 37, MEDIA = 38, EMERGENCY = 39, SAND = 40, START = 41, WISHES = 42, WHY = 43, GRAND = 44, HOBBIES = 45, ME = 46, PASS = 47, WEEKS = 48, MIDWIFE = 49, WHERE = 50, MENUS = 51, TRACK = 52, TILES = 53, FAMILIES = 54, BOARD = 55, JOBS = 56, POLLS = 57, MEALS = 58, HOLIDAYS = 59, EXAMS = 60, ROLES = 61, SHOP = 62, EVENINGS = 63, CARE = 64, NEED = 65, FAQ = 66, SEARCH = 67, TRASH = 68, TRIP = 69, BUY = 70, DATES = 71, BUDGET = 72, ORG = 73, LINKS = 74, SHIELD = 75, GIFTS = 76, LIMITS = 77, DINNER = 78;
+            HABITS = 28, PUMP = 29, POTTY = 30, CARDS = 31, WORDS = 32, DAYCARE = 33, SCHOOL = 34, TASKS = 35, CHORES = 36, MONEY = 37, MEDIA = 38, EMERGENCY = 39, SAND = 40, START = 41, WISHES = 42, WHY = 43, GRAND = 44, HOBBIES = 45, ME = 46, PASS = 47, WEEKS = 48, MIDWIFE = 49, WHERE = 50, MENUS = 51, TRACK = 52, TILES = 53, FAMILIES = 54, BOARD = 55, JOBS = 56, POLLS = 57, MEALS = 58, HOLIDAYS = 59, EXAMS = 60, ROLES = 61, SHOP = 62, EVENINGS = 63, CARE = 64, NEED = 65, FAQ = 66, SEARCH = 67, TRASH = 68, TRIP = 69, BUY = 70, DATES = 71, BUDGET = 72, ORG = 73, LINKS = 74, SHIELD = 75, GIFTS = 76, LIMITS = 77, DINNER = 78, BINS = 79;
     /** Angabe im Intent: Diese Seite öffnen. */
     static final String OPEN = "open", CHILD = "child";
     private static final int SAVE_BACKUP = 10, OPEN_BACKUP = 11, SAVE_CSV = 12, FOLDER = 13, MUSIC = 14;
@@ -69,7 +69,7 @@ public class MainActivity extends Activity {
     private static final int REPORT = 17, CAMERA = 18, GALLERY = 19, SCAN = 20, SAVE_MEDIA = 21, PDF = 91, OPEN_MEDIA = 22;
     static final int FORGOT = 23, SPEECH = 24;
     private static final int SAVE_RECOVERY = 27, PHOTOS = 25, SAVE_BOOK = 26, SAVE_JSON = 28, PARTS = 29, SAVE_DATES = 30, SAVE_PLAN = 31, SAVE_ICS = 32;
-    static final int OPEN_DATES = 32;
+    static final int OPEN_DATES = 33, OPEN_BINS = 34;
 
     interface TimeCallback {
         void set(long millis);
@@ -111,6 +111,7 @@ public class MainActivity extends Activity {
     DatesPage dates;
     private GiftPage gifts;
     DinnerPage dinner;
+    BinPage bins;
     After after;
     AlbumPage album;
     MePage me;
@@ -231,6 +232,7 @@ public class MainActivity extends Activity {
         dates = new DatesPage(this);
         gifts = new GiftPage(this);
         dinner = new DinnerPage(this);
+        bins = new BinPage(this);
         album = new AlbumPage(this);
         me = new MePage(this);
         pass = new PassPage(this);
@@ -483,6 +485,7 @@ public class MainActivity extends Activity {
         else if (tab == BUDGET) budget.draw(page);
         else if (tab == GIFTS) gifts.draw(page);
         else if (tab == DINNER) dinner.draw(page);
+        else if (tab == BINS) bins.draw(page);
         else if (tab == ORG) place.draw(page);
         else if (tab == LINKS) links.draw(page);
         else if (tab == DATES) dates.draw(page);
@@ -1815,6 +1818,15 @@ public class MainActivity extends Activity {
         }).start();
     }
 
+    /** Ein Tag in diesem Zeitraum, alles als epochDay. */
+    void pickDay(long current, long from, long to, TimeCallback done) {
+        LocalDate c = LocalDate.ofEpochDay(Math.max(from, Math.min(to, current)));
+        DatePickerDialog d = new DatePickerDialog(this, (w, y, m, day) -> done.set(LocalDate.of(y, m + 1, day).toEpochDay()), c.getYear(), c.getMonthValue() - 1, c.getDayOfMonth());
+        d.getDatePicker().setMinDate(LocalDate.ofEpochDay(from).atStartOfDay(zone).toInstant().toEpochMilli());
+        d.getDatePicker().setMaxDate(LocalDate.ofEpochDay(to).atStartOfDay(zone).toInstant().toEpochMilli());
+        d.show();
+    }
+
     /** clear == null: Das Datum lässt sich nicht entfernen. */
     void pickDay(long current, long latest, TimeCallback done, Runnable clear) {
         LocalDate c = current == SleepMath.NO_DAY ? LocalDate.now(zone) : LocalDate.ofEpochDay(current);
@@ -2057,6 +2069,8 @@ public class MainActivity extends Activity {
                 toast(T.t("Kalender gespeichert"));
             } else if (request == OPEN_DATES) {
                 dates.ics.open(uri);
+            } else if (request == OPEN_BINS) {
+                bins.open(uri);
             } else if (request == REPORT) {
                 try (java.io.OutputStream out = getContentResolver().openOutputStream(uri, "wt")) {
                     Report.write(out, store, reportDays == 0 ? 14 : reportDays, System.currentTimeMillis(), zone);

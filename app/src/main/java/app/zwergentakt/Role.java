@@ -16,7 +16,7 @@ final class Role {
             "Sieht nur eine einfache Ansicht mit eigenen Aufgaben, Schule, Pinnwand und Abstimmungen", "Sieht alles außer Budgetplaner und Geschenkliste, ändert aber nichts"};
 
     /** Hier hakt ein Kind nur ab. */
-    private static final Set<String> TICKS = new HashSet<>(Arrays.asList(Thing.JOB, Thing.CHORE, Thing.HABIT, Thing.HOBBY, Thing.GEAR));
+    private static final Set<String> TICKS = new HashSet<>(Arrays.asList(Thing.JOB, Thing.CHORE, Thing.HABIT, Thing.HOBBY, Thing.GEAR, Thing.BIN));
 
     private Role() {}
 

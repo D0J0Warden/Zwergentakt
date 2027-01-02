@@ -1,6 +1,6 @@
 # Infoblatt: Zugriff und Übertragung
 
-Wer eure Daten sehen kann und welchen Weg sie nehmen. Dasselbe steht in der App unter „Mehr“, „Zugriff und Übertragung“. Stand: Version 6.0.34.
+Wer eure Daten sehen kann und welchen Weg sie nehmen. Dasselbe steht in der App unter „Mehr“, „Zugriff und Übertragung“. Stand: Version 6.0.35.
 
 [English version](INFOBLATT-DATENSCHUTZ.en.md)
 

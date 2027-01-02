@@ -1,6 +1,6 @@
 # Zwergentakt bei Google Play
 
-Stand: 1. Januar 2027, für Version 6.0 (in der App 6.0.34). Google ändert die Formulare gelegentlich, im Zweifel gilt der Text in der Play Console.
+Stand: 1. Januar 2027, für Version 6.0 (in der App 6.0.35). Google ändert die Formulare gelegentlich, im Zweifel gilt der Text in der Play Console.
 
 ## Zwei Fassungen
 
@@ -63,6 +63,7 @@ Nicht anzugeben: Fotos und Text aus Bildern (bleiben auf dem Handy), Einträge, 
 - **Post von zu Hause (Beta, ab Werk aus):** Schaltet die Organisation es ein und stimmt die Familie zu, gehen dieselben Ende-zu-Ende verschlüsselten Briefe über die Nextcloud, den Matrix-Server oder eine Tor-Verbindung zum Gerät der Organisation. Lesen können sie nur Absender und Empfänger, deshalb ändert sich an den Angaben zur Datensicherheit nichts. Die [Regel zu Proxys](https://support.google.com/googleplay/android-developer/answer/16559646) betrifft Apps, die anderen einen Proxy anbieten. Tor ist hier ohne das Modul zum Weiterleiten gebaut und dient nur der eigenen Verbindung. Einen Dienst im Vordergrund gibt es nicht: Der Briefkasten arbeitet nur, solange sein Fenster offen ist. Vor jeder Veröffentlichung die beiden Google-Seiten noch einmal lesen.
 - **Kalenderdateien (.ics) und Kalenderbild:** Die Datei wählt der Nutzer über die Dateiauswahl von Android, gelesen wird nur auf dem Gerät. Das Bild verschickt er selbst über „Teilen“. Keine neue Berechtigung, an den Angaben zur Datensicherheit ändert sich nichts. Auch beim Exportieren als `.ics` wählt der Nutzer den Speicherort, private Termine fehlen darin.
 - **Essensplan für Zuhause (Beta):** Gerichte, Zutaten und eigene Rezepte, dazu auf einen Tipp die Zutaten einer Rezeptseite aus dem Internet (ein einzelner Aufruf ohne Daten über Nutzende), keine Gesundheitsangaben und keine Bewertung von Gerichten. Keine neue Berechtigung und keine neue Datenart für die Datensicherheit.
+- **Müllkalender (Beta):** Abholtage trägt der Nutzer ein oder wählt dafür eine Kalenderdatei aus. Kein Abruf aus dem Internet, kein Standort, keine neue Berechtigung und keine neue Datenart. Die Erinnerung nutzt die vorhandenen Benachrichtigungen. Die App gibt sich nicht als Angebot einer Stadt oder Behörde aus.
 - **Eigene Schlüssel je Person:** Nur andere Verschlüsselung der gemeinsamen Datei, kein Dienst und keine Übertragung an den Entwickler. Übliche Verfahren (P-256, AES-256-GCM) aus Android.
 - **Infoblatt:** „Zugriff und Übertragung“ steht in der App unter „Mehr“ und auf GitHub, der Store-Text nennt es.
 - **Lokales Netzwerk:** Die App zielt auf Android 16 (API 36), wie es Google Play seit 31. August 2026 verlangt. Erst mit API 37 braucht die direkte Übertragung im WLAN die [Berechtigung `ACCESS_LOCAL_NETWORK`](https://developer.android.com/privacy-and-security/local-network-permission) und eine [Erklärung in der Play Console](https://support.google.com/googleplay/android-developer/answer/18100766). Vor dem Wechsel auf API 37 prüfen.

@@ -4966,3 +4966,55 @@ Rezepte aus dem Internet (Beta)	Рецепты из интернета (бета
 Seite mit dem Rezept öffnen	Открыть страницу с рецептом
 Unter „Essensplan“, „Rezepte“ übernimmst du Zutaten aus einem Link oder aus kopiertem Text. Die Anleitung bleibt auf der Seite, der Link steht im Rezept.	В разделе «Домашнее меню», «Рецепты» можно взять ингредиенты по ссылке или из скопированного текста. Описание приготовления остаётся на странице, ссылка есть в рецепте.
 Übernommen werden Name, Personen und Zutaten. Die Anleitung bleibt auf der Seite, der Link dorthin steht im Rezept.	Берутся название, число человек и ингредиенты. Описание приготовления остаётся на странице, ссылка на неё есть в рецепте.
+Abholungen: {0}, die nächste am {1}	Вывозов: {0}, ближайший: {1}
+Alle {0} Wochen	Каждые {0} недели
+Am Abend vorher erinnern, nur auf diesem Handy	Напоминать накануне вечером, только на этом телефоне
+Auf einen anderen Tag verschieben	Перенести на другой день
+Aus einer Kalenderdatei (.ics)	Из файла календаря (.ics)
+Biotonne	Биоотходы
+Bis {0} Uhr	До {0}
+Einkaufslisten, Essensplan, Müllkalender, To-do-Liste, Budget, Vorrat und Packlisten	Списки покупок, домашнее меню, календарь вывоза мусора, список дел, бюджет, запасы и списки вещей
+Einzelne Tage, der letzte am {0}	Отдельные дни, последний: {0}
+Ende (optional)	Конец (необязательно)
+Eure Tonnen	Ваши контейнеры
+Fällt aus	Отменяется
+Geht es über mehrere Tage? Dann tippe noch den letzten Tag an.	Это длится несколько дней? Тогда нажмите ещё и на последний день.
+Gelbe Tonne oder Gelber Sack	Жёлтый контейнер или жёлтый мешок
+Grünschnitt	Садовые отходы
+Hier trägst du ein, wann welche Tonne abgeholt wird. Mit einer Datei vom Abfallkalender eurer Stadt geht es auf einmal.	Здесь вы записываете, когда какой контейнер вывозят. С файлом календаря вывоза мусора вашего города всё вносится сразу.
+In den nächsten Wochen ist keine Abholung bekannt. Trag einen Rhythmus ein oder lies die Datei für das neue Jahr ein.	На ближайшие недели вывоз неизвестен. Укажите ритм или загрузите файл на новый год.
+Keine Abholung mehr bekannt	Больше вывозов не известно
+Kommt dazu: {0}	Добавится: {0}
+Letzter Tag	Последний день
+Maßgeblich ist der Kalender eures Entsorgers. An Feiertagen verschiebt sich die Abholung oft, das trägst du hier selbst nach.	Главным остаётся календарь вашей компании по вывозу. В праздники вывоз часто переносят, это вы исправляете здесь сами.
+Morgen wird abgeholt: {0}	Завтра вывозят: {0}
+Müll rausstellen	Выставить мусор
+Müllabfuhr	Вывоз мусора
+Müllkalender	Календарь вывоза мусора
+Müllkalender (Beta)	Календарь вывоза мусора (бета)
+Noch keine Tonne eingetragen. Viele Städte und Entsorger bieten ihren Abfallkalender als Datei mit der Endung .ics an.	Контейнеров пока нет. Многие города и компании предлагают календарь вывоза как файл с окончанием .ics.
+Noch rausstellen	Ещё нужно выставить
+Nur einzelne Tage	Только отдельные дни
+Nächste Abholung: {0}	Ближайший вывоз: {0}
+Nächste Abholungen	Ближайшие вывозы
+Papier	Бумага
+Restmüll	Смешанные отходы
+Schadstoffe	Опасные отходы
+Sieh, welche Tonne wann dran ist, und lass dich am Abend vorher erinnern. Trag einen Rhythmus ein oder lies die Datei vom Abfallkalender eurer Stadt ein. Zu finden unter „Orga“.	Смотрите, когда какой контейнер на очереди, с напоминанием накануне вечером. Укажите ритм или загрузите файл календаря вывоза мусора вашего города. Это в разделе «Orga».
+Sperrmüll	Крупногабаритный мусор
+Steht draußen	Стоит на улице
+Steht im Müllkalender	Добавлено в календарь вывоза мусора
+Tag und Uhrzeit ändern	Изменить день и время
+Tag: {0}	День: {0}
+Tippe den ersten Tag an, danach den letzten.	Нажмите на первый день, затем на последний.
+Tonne hinzufügen	Добавить контейнер
+Tonne ändern	Изменить контейнер
+Verschobene und ausgefallene Tage zurücksetzen	Сбросить перенесённые и отменённые дни
+Vom Elternabend bis zur Klassenfahrt: Den ersten und den letzten Tag tippst du direkt im Kalender an, darunter stehen die Uhrzeiten. Das Formular ist kürzer, Seltenes steht hinter „Mehr“.	От родительского собрания до поездки класса: первый и последний день вы выбираете прямо в календаре, под ним время. Форма короче, редкое спрятано в «Ещё».
+Von {0} Uhr	С {0}
+Wann ist der Termin?	Когда встреча?
+Was soll in den Müllkalender?	Что добавить в календарь вывоза мусора?
+Weiteren Tag hinzufügen	Добавить ещё один день
+Welche Tonne wann abgeholt wird, für alle in dieser Familie.	Какой контейнер когда вывозят, для всех в этой семье.
+Welche Tonne wann dran ist, mit Erinnerung am Abend vorher	Когда какой контейнер на очереди, с напоминанием накануне вечером
+Welcher Monat?	Какой месяц?

@@ -8,7 +8,7 @@ import java.util.List;
 
 /** Bereiche in Erprobung. Gespeichert bleibt der Name ohne Zusatz, sonst gingen Sterne und Kacheln verloren. Place.NAME trägt den Zusatz schon immer selbst. */
 final class Beta {
-    private static final List<String> ALL = Arrays.asList("Vorrat und Inventar", "Kaufratgeber", "Betreuung", "Budgetplaner", "Zeitumstellung und Reise", "Album", DinnerPage.NAME);
+    private static final List<String> ALL = Arrays.asList("Vorrat und Inventar", "Kaufratgeber", "Betreuung", "Budgetplaner", "Zeitumstellung und Reise", "Album", DinnerPage.NAME, BinPage.NAME);
     static final String MARK = " (Beta)";
     /** So heißt der Reiter unter „Orga“, in dem sie alle stehen. */
     static final String GROUP = "Beta-Module";

@@ -250,6 +250,7 @@ final class MorePage {
         new Group(page, "Haushalt und Alltag", kind);
         entry("Einkaufslisten", "Gemeinsam einkaufen, je Geschäft eine Liste", () -> a.open(MainActivity.SHOP));
         entry("Essensplan", "Was es zu Hause gibt, mit Zutaten für die Einkaufsliste", () -> a.open(MainActivity.DINNER));
+        entry("Müllkalender", "Welche Tonne wann dran ist, mit Erinnerung am Abend vorher", () -> a.open(MainActivity.BINS));
         entry("To-do-Liste", "Täglich, an festen Tagen oder mehrmals pro Woche, mit Erinnerung", () -> a.open(MainActivity.HABITS));
         entry("Budgetplaner", "Einnahmen, Ausgaben und Grenzen je Kategorie", () -> a.open(MainActivity.BUDGET));
         entry("Vorrat und Inventar", "Windeln, Muttermilch und mehr, mit Verbrauch und Einkaufsliste", a::openStock);

@@ -42,6 +42,7 @@ final class Find {
         put("Elternabende und Fristen", MainActivity.EVENINGS, Thing.EVENING, Thing.DUE);
         put("Einkaufslisten", MainActivity.SHOP, Thing.SHOP);
         put(DinnerPage.NAME, MainActivity.DINNER, Thing.DINNER, Thing.RECIPE);
+        put(BinPage.NAME, MainActivity.BINS, Thing.BIN);
         put("Speiseplan", MainActivity.MEALS, Thing.MEAL);
         put("Schulferien", MainActivity.HOLIDAYS, Thing.OFF);
         put("Notfallkarte", MainActivity.EMERGENCY, Thing.INFO);
@@ -138,6 +139,10 @@ final class Find {
             case Thing.RECIPE:
                 title = T.t("Rezept: {0}", x.title);
                 below = join(x.log.replace("\n", ", "), x.text);
+                break;
+            case Thing.BIN:
+                title = Bins.name(x);
+                below = "";
                 break;
             case Thing.DINNER:
                 below = join(x.text, x.log.replace("\n", ", "));

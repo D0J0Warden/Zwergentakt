@@ -1,0 +1,329 @@
+package app.zwergentakt;
+
+import android.app.AlertDialog;
+import android.content.Context;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.net.Uri;
+import android.widget.EditText;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+
+import java.io.IOException;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.TreeSet;
+
+/** Müllkalender, je Familie einer: welche Tonne wann dran ist, mit Erinnerung am Abend vorher. */
+final class BinPage {
+    static final String NAME = "Müllkalender";
+    private static final int WEEKS = 6, FIRST = 8;
+    private static final int[] RHYTHM = {1, 2, 3, 4, 0};
+    private final MainActivity a;
+    private boolean more;
+
+    BinPage(MainActivity a) {
+        this.a = a;
+    }
+
+    private long now() {
+        return LocalDate.now(a.zone).toEpochDay();
+    }
+
+    private static boolean ticks(Store s) {
+        return Role.level(s.role, s.rights, Thing.BIN) >= Rights.TICK;
+    }
+
+    // ---------------------------------------------------------------- Für andere Seiten
+
+    /** Alle Tonnen aller Familien, die dieses Handy sehen darf. */
+    private List<Thing> things() {
+        List<Thing> l = new ArrayList<>();
+        for (int f : Homes.ids(a)) {
+            Store s = a.team.store(f);
+            if (s.sees(Rights.BINS)) l.addAll(Life.of(s.things, Thing.BIN));
+        }
+        return l;
+    }
+
+    boolean any() {
+        return !things().isEmpty();
+    }
+
+    List<Thing> on(long day) {
+        List<Thing> l = Bins.all(things());
+        l.removeIf(t -> !Bins.on(t, day));
+        return l;
+    }
+
+    /** Für „Heute“: was heute oder morgen abgeholt wird und noch nicht draußen steht, null = nichts. */
+    String soon() {
+        List<String> l = new ArrayList<>();
+        for (long d = now(); d <= now() + 1; d++) {
+            long day = d;
+            List<Thing> on = on(d);
+            on.removeIf(t -> Bins.out(t, day));
+            if (!on.isEmpty()) l.add(a.life.day(d) + ": " + Bins.names(on));
+        }
+        return l.isEmpty() ? null : String.join("\n", l);
+    }
+
+    /** Die nächste Abholung, null = keine bekannt. */
+    String next() {
+        for (Map.Entry<Long, List<Thing>> e : Bins.ahead(things(), now(), 62).entrySet()) return a.life.day(e.getKey()) + ": " + Bins.names(e.getValue());
+        return null;
+    }
+
+    private SharedPreferences prefs() {
+        return a.getSharedPreferences("dates", Context.MODE_PRIVATE);
+    }
+
+    /** Ob „Alle Termine“ die Abholungen zeigt, je Handy. */
+    boolean linked() {
+        return prefs().getBoolean("bins", true) && ParentLock.veil(a, MainActivity.BINS, "").isEmpty();
+    }
+
+    void lines(LinearLayout page, long day) {
+        if (linked()) for (Thing t : on(day)) quiet(page, Bins.name(t));
+    }
+
+    /** Über der Liste in „Alle Termine“, denn dort fehlen Tage ohne Termin. */
+    void ahead(LinearLayout page) {
+        String s = linked() ? next() : null;
+        if (s != null) quiet(page, "🗑️ " + s);
+    }
+
+    private void quiet(LinearLayout page, String text) {
+        TextView t = Ui.text(a, text, 14, Ui.DIM);
+        t.setPadding(0, Ui.dp(a, 6), 0, Ui.dp(a, 6));
+        t.setOnClickListener(v -> a.open(MainActivity.BINS));
+        page.addView(t, Ui.full(a, 2));
+    }
+
+    // ---------------------------------------------------------------- Die Seite
+
+    void draw(LinearLayout page) {
+        page.addView(Ui.button(a, T.t("Zurück"), false, v -> {
+            more = false;
+            a.back();
+        }));
+        a.team.switcher(page);
+        Store s = a.team.home();
+        if (!s.sees(Rights.BINS)) {
+            a.life.hint(page, T.t("Diese Seite ist in dieser Familie für dich ausgeblendet."));
+            return;
+        }
+        boolean may = s.can(Rights.BINS), ticks = ticks(s);
+        a.life.head(page, NAME, T.t("Welche Tonne wann abgeholt wird, für alle in dieser Familie."));
+        List<Thing> all = Bins.all(s.things);
+        if (may) {
+            page.addView(Ui.button(a, T.t("Tonne hinzufügen"), true, v -> edit(s, null)), Ui.full(a, 14));
+            page.addView(Ui.button(a, "📥  " + T.t("Aus einer Kalenderdatei (.ics)"), false, v -> a.pickFile(new Intent(Intent.ACTION_OPEN_DOCUMENT).setType("*/*"), MainActivity.OPEN_BINS)), Ui.full(a, 8));
+        }
+        if (all.isEmpty()) {
+            a.life.hint(page, T.t("Noch keine Tonne eingetragen. Viele Städte und Entsorger bieten ihren Abfallkalender als Datei mit der Endung .ics an."));
+            return;
+        }
+        page.addView(Ui.title(a, T.t("Nächste Abholungen")));
+        Map<Long, List<Thing>> ahead = Bins.ahead(s.things, now(), more ? Bins.AHEAD : WEEKS * 7);
+        int shown = 0;
+        for (Map.Entry<Long, List<Thing>> e : ahead.entrySet()) {
+            if (shown >= FIRST && !more) break;
+            long day = e.getKey();
+            page.addView(Ui.text(a, a.life.day(day) + (day - now() < 2 ? ", " + LocalDate.ofEpochDay(day).format(T.date("EEEE, d. MMMM")) : ""), 15, day - now() < 2 ? Ui.ACCENT : Ui.TEXT), Ui.full(a, 12));
+            for (Thing t : e.getValue()) {
+                Runnable menu = may ? () -> menu(s, t, day) : null;
+                // Abhaken lohnt erst kurz vorher.
+                if (ticks && day - now() < 2) a.life.tick(page, Bins.name(t), Bins.out(t, day) ? T.t("Steht draußen") : T.t("Noch rausstellen"), Bins.out(t, day), () -> save(s, t, x -> x.count = Bins.out(x, day) ? 0 : (int) day), menu);
+                else a.life.line(page, Bins.name(t), "", may ? "›" : "", menu);
+            }
+            shown++;
+        }
+        if (ahead.isEmpty()) a.life.hint(page, T.t("In den nächsten Wochen ist keine Abholung bekannt. Trag einen Rhythmus ein oder lies die Datei für das neue Jahr ein."));
+        else if (!more) page.addView(Ui.button(a, T.t("Alle anzeigen"), false, v -> {
+            more = true;
+            a.render();
+        }), Ui.full(a, 10));
+        page.addView(Ui.title(a, T.t("Eure Tonnen")));
+        for (Thing t : all) {
+            long last = Bins.next(t, now());
+            TreeSet<Long> days = Bins.days(t, '+');
+            String below = t.value > 0 ? rhythm((int) t.value) : last < 0 ? T.t("Keine Abholung mehr bekannt") : T.t("Einzelne Tage, der letzte am {0}", LifePage.date(days.last()));
+            a.life.line(page, Bins.name(t), below, may ? "›" : "", may ? () -> edit(s, t) : null);
+        }
+        remind(page, s);
+        if (a.team.opens(MainActivity.DATES)) {
+            page.addView(Ui.text(a, T.t("In „Alle Termine“ zeigen"), 15, Ui.TEXT), Ui.full(a, 18));
+            page.addView(Ui.choice(a, new String[] {T.t("An"), T.t("Aus")}, prefs().getBoolean("bins", true) ? 0 : 1, i -> prefs().edit().putBoolean("bins", i == 0).apply()), Ui.full(a, 6));
+            page.addView(Ui.button(a, "📅  " + T.t("Kalender öffnen"), false, v -> a.open(MainActivity.DATES)), Ui.full(a, 8));
+        }
+        a.life.hint(page, T.t("Maßgeblich ist der Kalender eures Entsorgers. An Feiertagen verschiebt sich die Abholung oft, das trägst du hier selbst nach."));
+    }
+
+    private void remind(LinearLayout page, Store s) {
+        int at = Bins.time(a, s.role);
+        page.addView(Ui.text(a, T.t("Am Abend vorher erinnern, nur auf diesem Handy"), 15, Ui.TEXT), Ui.full(a, 18));
+        page.addView(Ui.choice(a, new String[] {T.t("An"), T.t("Aus")}, at >= 0 ? 0 : 1, i -> remind(s, i == 0 ? Bins.USUAL : Bins.OFF)), Ui.full(a, 6));
+        if (at >= 0) page.addView(Ui.button(a, "🔔  " + T.t("Um {0} Uhr", clock(at)), false, v -> new android.app.TimePickerDialog(a, (x, h, m) -> remind(s, h * 60 + m), at / 60, at % 60, true).show()), Ui.full(a, 8));
+    }
+
+    private static String clock(int minutes) {
+        return String.format(java.util.Locale.ROOT, "%02d:%02d", minutes / 60, minutes % 60);
+    }
+
+    private void remind(Store s, int minutes) {
+        Bins.time(a, s.role, minutes);
+        if (minutes >= 0) a.askNotifications();
+        ReminderReceiver.schedule(a, a.store);
+        a.render();
+    }
+
+    private static String rhythm(int weeks) {
+        return weeks == 0 ? T.t("Nur einzelne Tage") : weeks == 1 ? T.t("Jede Woche") : T.t("Alle {0} Wochen", weeks);
+    }
+
+    /** Der Abgleich kann den Eintrag inzwischen ersetzt haben, deshalb noch einmal suchen. */
+    private void save(Store s, Thing old, java.util.function.Consumer<Thing> change) {
+        Store now = a.team.store(s.id);
+        for (Thing t : now.things) if (t.id.equals(old.id) && t.kind.equals(Thing.BIN)) {
+            change.accept(t);
+            a.changed(now);
+            return;
+        }
+    }
+
+    private void menu(Store s, Thing t, long day) {
+        new Popup(a).setTitle(Bins.name(t) + ", " + LocalDate.ofEpochDay(day).format(T.date("EE d.M."))).setItems(new String[] {T.t("Auf einen anderen Tag verschieben"), T.t("Fällt aus"), T.t("Tonne ändern")}, (d, i) -> {
+            if (i == 0) a.pickDay(day, now(), now() + Bins.AHEAD, to -> save(s, t, x -> {
+                if (to != day) Bins.move(x, day, to, now());
+            }));
+            else if (i == 1) save(s, t, x -> Bins.move(x, day, -1, now()));
+            else edit(s, t);
+        }).setNegativeButton(T.t("Abbrechen"), null).show();
+    }
+
+    private void edit(Store s, Thing old) {
+        LinearLayout box = a.life.form();
+        int[] kind = {old == null ? 0 : Bins.kind(old)}, weeks = {old == null ? 2 : (int) old.value};
+        long[] first = {old == null ? now() + 1 : Math.max(0, old.value > 0 && Bins.next(old, now()) >= 0 && Bins.days(old, '+').isEmpty() ? Bins.next(old, now()) : old.at)};
+        boolean[] changed = {old == null};
+        EditText name = a.field(T.t("Name"), old == null ? T.t(Bins.KINDS[0]) : T.t(old.title));
+        String[] kinds = new String[Bins.KINDS.length], often = new String[RHYTHM.length];
+        for (int i = 0; i < kinds.length; i++) kinds[i] = Bins.ICONS[i] + " " + T.t(Bins.KINDS[i]);
+        int start = RHYTHM.length - 1;
+        for (int i = 0; i < often.length; i++) {
+            often[i] = rhythm(RHYTHM[i]);
+            if (RHYTHM[i] == weeks[0]) start = i;
+        }
+        box.addView(Ui.grid(a, kinds, kind[0], i -> {
+            // Ein selbst gewählter Name bleibt.
+            if (LifePage.get(name).isEmpty() || LifePage.get(name).equals(T.t(Bins.KINDS[kind[0]]))) name.setText(T.t(Bins.KINDS[i]));
+            kind[0] = i;
+        }));
+        box.addView(name, Ui.full(a, 10));
+        box.addView(Ui.text(a, T.t("Wie oft?"), 14, Ui.DIM), Ui.full(a, 14));
+        TextView[] day = {null};
+        Runnable show = () -> day[0].setText("📅  " + (weeks[0] > 0 ? T.t("Nächste Abholung: {0}", full(first[0])) : old != null && old.value == 0 ? T.t("Weiteren Tag hinzufügen") : T.t("Tag: {0}", full(first[0]))));
+        long[] extra = {-1};
+        day[0] = Ui.button(a, "", false, v -> a.pickDay(first[0], now(), now() + Bins.AHEAD, d -> {
+            first[0] = d;
+            changed[0] = true;
+            if (weeks[0] == 0 && old != null && old.value == 0) {
+                extra[0] = d;
+                day[0].setText("📅  " + T.t("Kommt dazu: {0}", full(d)));
+            } else show.run();
+        }));
+        box.addView(Ui.grid(a, often, start, i -> {
+            changed[0] |= weeks[0] != RHYTHM[i];
+            weeks[0] = RHYTHM[i];
+            show.run();
+        }), Ui.full(a, 6));
+        show.run();
+        box.addView(day[0], Ui.full(a, 10));
+        AlertDialog[] dialog = {null};
+        if (old != null && old.value > 0 && !old.log.isEmpty()) box.addView(Ui.button(a, T.t("Verschobene und ausgefallene Tage zurücksetzen"), false, v -> {
+            dialog[0].dismiss();
+            save(s, old, x -> x.log = "");
+        }), Ui.full(a, 8));
+        dialog[0] = a.life.show(old == null ? T.t("Tonne hinzufügen") : T.t("Tonne ändern"), box, () -> {
+            String title = LifePage.get(name).isEmpty() ? T.t(Bins.KINDS[kind[0]]) : LifePage.get(name);
+            java.util.function.Consumer<Thing> fill = t -> {
+                // Ein unveränderter Vorschlag bleibt übersetzbar.
+                t.title = title.equals(T.t(Bins.KINDS[kind[0]])) ? Bins.KINDS[kind[0]] : old != null && title.equals(T.t(old.title)) ? old.title : title;
+                t.state = kind[0];
+                if (!changed[0]) return;
+                if (weeks[0] > 0) {
+                    t.at = first[0];
+                    t.log = "";
+                } else {
+                    TreeSet<Long> days = t.value == 0 ? Bins.days(t, '+') : new TreeSet<>();
+                    if (old == null || old.value > 0) days.add(first[0]);
+                    else if (extra[0] >= 0) days.add(extra[0]);
+                    Bins.days(t, days, new TreeSet<>(), now());
+                    if (!days.isEmpty()) t.at = days.first();
+                }
+                t.value = weeks[0];
+                t.count = 0;
+            };
+            if (old != null) {
+                save(s, old, fill);
+                return;
+            }
+            Store now = a.team.store(s.id);
+            Thing t = a.life.make(Thing.BIN, "");
+            t.by = now.me;
+            fill.accept(t);
+            now.things.add(t);
+            a.changed(now);
+            if (Bins.time(a, now.role) >= 0) a.askNotifications();
+        }, old == null ? null : () -> {
+            Store now = a.team.store(s.id);
+            now.things.removeIf(t -> t.id.equals(old.id));
+            a.changed(now);
+        });
+    }
+
+    private static String full(long day) {
+        return LocalDate.ofEpochDay(day).format(T.date("EEEE, d. MMMM yyyy"));
+    }
+
+    // ---------------------------------------------------------------- Kalenderdatei
+
+    void open(Uri uri) throws IOException {
+        Store s = a.team.home();
+        if (!s.can(Rights.BINS)) return;
+        List<Ics.Found> found = IcsForm.read(a, uri);
+        if (found == null) return;
+        List<Thing> l = Bins.read(found, now(), a.zone);
+        if (l.isEmpty()) {
+            a.toast(T.t("In dieser Datei stehen keine kommenden Termine."));
+            return;
+        }
+        String[] names = new String[l.size()];
+        boolean[] on = new boolean[names.length];
+        for (int i = 0; i < names.length; i++) {
+            Thing t = l.get(i);
+            names[i] = Bins.name(t) + "\n" + T.t("Abholungen: {0}, die nächste am {1}", Bins.days(t, '+').size(), full(t.at));
+            on[i] = true;
+        }
+        new Popup(a).setTitle(T.t("Was soll in den Müllkalender?")).setMultiChoiceItems(names, on, (d, i, now) -> on[i] = now).setNegativeButton(T.t("Abbrechen"), null).setPositiveButton(T.t("Übernehmen"), (d, w) -> {
+            Store now = a.team.store(s.id);
+            boolean any = false;
+            for (int i = 0; i < on.length; i++) if (on[i]) {
+                Thing old = Bins.same(now.things, l.get(i));
+                if (old != null) Bins.renew(old, l.get(i));
+                else {
+                    l.get(i).by = now.me;
+                    now.things.add(l.get(i));
+                }
+                any = true;
+            }
+            if (!any) return;
+            a.changed(now);
+            a.toast(T.t("Steht im Müllkalender"));
+            if (Bins.time(a, now.role) >= 0) a.askNotifications();
+        }).show();
+    }
+}

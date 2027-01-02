@@ -31,7 +31,7 @@ final class Look {
                 "Schläfchen", "🧸", "Nachtschlaf", "💤", "Nacht", "💤", "Kind und Schlaf", "👶", "Spielen und Rituale", "🎨", "Welche Bereiche braucht ihr?", "🧭", "Was möchtet ihr festhalten?", "✏️");
         put(CORAL, "Gibt es einen Haken?", "🤔", "Die ersten Wochen", "🐣", "Hebamme", "🤲", "Infos zu Krankheit und Unfall", "📖", "Guide", "👋", "Neu in Zwergentakt", "📣", "Idee senden", "💡", "Wunschliste", "🎁", "Geschenkliste", "🛍️", "Wieso kostet die App nichts?", "💛", "Fragen und Antworten", "💬", "Datenschutzerklärung", "🔐", "Nur eine Unterstützung", "🤍", "Notfallkarte", "🆘", "Kita", "🧸", "Aufgaben und Sterne", "⭐", "Schule und Taschengeld", "🎒");
         put(SKY, "Abpumpen", "🍼", "Töpfchen", "🚽", "Hausaufgaben und Arbeiten", "📝", "Medienzeit", "📺", "Klassenarbeiten und Prüfungen", "🎓", "Schulferien", "🏖️", "Elternabende und Fristen", "🗓️");
-        put(SUN, "Beta-Module", "🧪", "Familienpinnwand", "📌", "Speiseplan", "🍝", DinnerPage.NAME, "🍲");
+        put(SUN, "Beta-Module", "🧪", "Familienpinnwand", "📌", "Speiseplan", "🍝", DinnerPage.NAME, "🍲", BinPage.NAME, "🗑️");
         put(MINT, "Aufgabenverteilung", "🧹");
         put(SKY, "Alle Termine", "🗓️", "Einträge durchsuchen", "🔎", "Papierkorb", "🗑️", "Reise-Packlisten", "🧳", "Budgetplaner", "💶", "Kaufratgeber", "🧐", "Energiesparen", "🔋", "Notschalter", "🧯", "Lesbare Kopie (JSON)", "🧾", "YouTube-Konto trennen", "🔌", "Lizenzen", "📄", Film.TITLE, "🎬");
         put(CORAL, "Einladung annehmen", "💌", Place.FAMILY, "📲");

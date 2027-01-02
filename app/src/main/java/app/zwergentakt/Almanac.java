@@ -239,7 +239,9 @@ final class Almanac {
         boolean cake = false;
         if (rows != null) for (Dates.Row r : rows) cake |= r.kind.equals(Birthdays.NAME);
         List<Object[]> l = marks(rows);
-        int room = MONTHLY - (cake ? 1 : 0);
+        String bins = dates.bins(d.toEpochDay());
+        int room = MONTHLY - (cake ? 1 : 0) - (bins.isEmpty() ? 0 : 1);
+        if (!bins.isEmpty()) marks.addView(Ui.text(a, bins, 10, Ui.TEXT));
         if (cake) marks.addView(Ui.text(a, "🎂", 10, Ui.TEXT));
         // Reicht der Platz nicht, steht statt des letzten Dreiecks ein Plus.
         for (int k = 0; k < (l.size() > room ? room - 1 : l.size()); k++) marks.addView(new Tri(a, dates.color((String) l.get(k)[0]), (Integer) l.get(k)[1]), size());
@@ -247,7 +249,7 @@ final class Almanac {
         c.addView(marks, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, Ui.dp(a, 16)));
         c.setSelected(on);
         // Vorgelesen wird der ganze Tag, die Dreiecke allein sagen nichts.
-        c.setContentDescription(d.format(T.date("EEEE, d. MMMM")) + ", " + count(rows) + (l.isEmpty() ? "" : ", " + T.t("Für: {0}", who(l))) + (cake ? ", " + T.t("Geburtstag") : "") + (free ? ", " + T.t("Schulferien") : ""));
+        c.setContentDescription(d.format(T.date("EEEE, d. MMMM")) + ", " + count(rows) + (l.isEmpty() ? "" : ", " + T.t("Für: {0}", who(l))) + (cake ? ", " + T.t("Geburtstag") : "") + (free ? ", " + T.t("Schulferien") : "") + (bins.isEmpty() ? "" : ", " + T.t("Müllabfuhr")));
         for (int i = 0; i < c.getChildCount(); i++) c.getChildAt(i).setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
         c.setOnClickListener(v -> {
             picked = d;
@@ -305,6 +307,10 @@ final class Almanac {
         names.add(T.t("Geburtstag"));
         icons.add(dot(Ui.TODO));
         names.add(T.t("Schulferien"));
+        if (!year && dates.bins()) {
+            icons.add(Ui.text(a, "🗑️", 11, Ui.TEXT));
+            names.add(T.t("Müllabfuhr"));
+        }
         rows(page, icons, names, 8);
     }
 

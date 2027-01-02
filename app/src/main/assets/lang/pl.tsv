@@ -4966,3 +4966,55 @@ Rezepte aus dem Internet (Beta)	Przepisy z internetu (beta)
 Seite mit dem Rezept öffnen	Otwórz stronę z przepisem
 Unter „Essensplan“, „Rezepte“ übernimmst du Zutaten aus einem Link oder aus kopiertem Text. Die Anleitung bleibt auf der Seite, der Link steht im Rezept.	W „Jadłospis”, „Przepisy” przejmiesz składniki z linku lub skopiowanego tekstu. Instrukcja zostaje na stronie, a link jest w przepisie.
 Übernommen werden Name, Personen und Zutaten. Die Anleitung bleibt auf der Seite, der Link dorthin steht im Rezept.	Przejmowane są nazwa, liczba osób i składniki. Instrukcja zostaje na stronie, a link do niej jest w przepisie.
+Abholungen: {0}, die nächste am {1}	Odbiory: {0}, najbliższy: {1}
+Alle {0} Wochen	Co {0} tygodnie
+Am Abend vorher erinnern, nur auf diesem Handy	Przypomnij wieczorem dzień wcześniej, tylko na tym telefonie
+Auf einen anderen Tag verschieben	Przenieś na inny dzień
+Aus einer Kalenderdatei (.ics)	Z pliku kalendarza (.ics)
+Biotonne	Odpady bio
+Bis {0} Uhr	Do {0}
+Einkaufslisten, Essensplan, Müllkalender, To-do-Liste, Budget, Vorrat und Packlisten	Listy zakupów, domowy jadłospis, kalendarz śmieci, lista zadań, budżet, zapasy i listy do spakowania
+Einzelne Tage, der letzte am {0}	Pojedyncze dni, ostatni: {0}
+Ende (optional)	Koniec (opcjonalnie)
+Eure Tonnen	Wasze pojemniki
+Fällt aus	Nie odbędzie się
+Geht es über mehrere Tage? Dann tippe noch den letzten Tag an.	Trwa kilka dni? Dotknij jeszcze ostatniego dnia.
+Gelbe Tonne oder Gelber Sack	Żółty pojemnik lub żółty worek
+Grünschnitt	Odpady zielone
+Hier trägst du ein, wann welche Tonne abgeholt wird. Mit einer Datei vom Abfallkalender eurer Stadt geht es auf einmal.	Tu wpisujesz, kiedy odbierany jest który pojemnik. Z plikiem kalendarza odpadów waszego miasta zrobisz to za jednym razem.
+In den nächsten Wochen ist keine Abholung bekannt. Trag einen Rhythmus ein oder lies die Datei für das neue Jahr ein.	Na najbliższe tygodnie nie ma znanego odbioru. Wpisz rytm lub wczytaj plik na nowy rok.
+Keine Abholung mehr bekannt	Nie ma już znanych odbiorów
+Kommt dazu: {0}	Dojdzie: {0}
+Letzter Tag	Ostatni dzień
+Maßgeblich ist der Kalender eures Entsorgers. An Feiertagen verschiebt sich die Abholung oft, das trägst du hier selbst nach.	Obowiązuje kalendarz waszej firmy odbierającej odpady. W święta odbiór często się przesuwa, tu wpisujesz to samodzielnie.
+Morgen wird abgeholt: {0}	Jutro odbiór: {0}
+Müll rausstellen	Wystaw śmieci
+Müllabfuhr	Odbiór śmieci
+Müllkalender	Kalendarz śmieci
+Müllkalender (Beta)	Kalendarz śmieci (beta)
+Noch keine Tonne eingetragen. Viele Städte und Entsorger bieten ihren Abfallkalender als Datei mit der Endung .ics an.	Nie ma jeszcze żadnego pojemnika. Wiele miast i firm udostępnia kalendarz odpadów jako plik z końcówką .ics.
+Noch rausstellen	Jeszcze do wystawienia
+Nur einzelne Tage	Tylko pojedyncze dni
+Nächste Abholung: {0}	Najbliższy odbiór: {0}
+Nächste Abholungen	Najbliższe odbiory
+Papier	Papier
+Restmüll	Odpady zmieszane
+Schadstoffe	Odpady niebezpieczne
+Sieh, welche Tonne wann dran ist, und lass dich am Abend vorher erinnern. Trag einen Rhythmus ein oder lies die Datei vom Abfallkalender eurer Stadt ein. Zu finden unter „Orga“.	Zobacz, kiedy kolej na który pojemnik, z przypomnieniem wieczorem dzień wcześniej. Wpisz rytm lub wczytaj plik kalendarza odpadów waszego miasta. Znajdziesz to w „Orga”.
+Sperrmüll	Odpady wielkogabarytowe
+Steht draußen	Stoi na zewnątrz
+Steht im Müllkalender	Jest w kalendarzu śmieci
+Tag und Uhrzeit ändern	Zmień dzień i godzinę
+Tag: {0}	Dzień: {0}
+Tippe den ersten Tag an, danach den letzten.	Dotknij pierwszego dnia, a potem ostatniego.
+Tonne hinzufügen	Dodaj pojemnik
+Tonne ändern	Zmień pojemnik
+Verschobene und ausgefallene Tage zurücksetzen	Cofnij przesunięte i odwołane dni
+Vom Elternabend bis zur Klassenfahrt: Den ersten und den letzten Tag tippst du direkt im Kalender an, darunter stehen die Uhrzeiten. Das Formular ist kürzer, Seltenes steht hinter „Mehr“.	Od zebrania po wycieczkę klasową: pierwszy i ostatni dzień dotykasz wprost w kalendarzu, pod spodem są godziny. Formularz jest krótszy, rzadsze rzeczy są w „Więcej”.
+Von {0} Uhr	Od {0}
+Wann ist der Termin?	Kiedy jest termin?
+Was soll in den Müllkalender?	Co ma trafić do kalendarza śmieci?
+Weiteren Tag hinzufügen	Dodaj kolejny dzień
+Welche Tonne wann abgeholt wird, für alle in dieser Familie.	Który pojemnik kiedy jest odbierany, dla wszystkich w tej rodzinie.
+Welche Tonne wann dran ist, mit Erinnerung am Abend vorher	Kiedy kolej na który pojemnik, z przypomnieniem wieczorem dzień wcześniej
+Welcher Monat?	Który miesiąc?

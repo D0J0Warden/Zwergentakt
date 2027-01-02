@@ -83,6 +83,7 @@ final class Spots {
             look(MainActivity.BUDGET, "Oben siehst du, was in diesem Monat noch übrig ist. Hier trägst du eine Ausgabe ein.", "Ausgabe eintragen"),
             look(MainActivity.BUDGET, "Miete, Gehalt, Kindergeld oder Kitabeitrag trägst du einmal ein. Danach zählen sie in jedem Monat von selbst mit.", "Regelmäßiges eintragen"),
             act(MainActivity.DINNER, "Tippe auf einen Tag und trage ein, was es gibt. Die Zutaten kommen auf Wunsch auf die Einkaufsliste.", "+"),
+            look(MainActivity.BINS, "Hier trägst du ein, wann welche Tonne abgeholt wird. Mit einer Datei vom Abfallkalender eurer Stadt geht es auf einmal.", "Tonne hinzufügen"),
             act(MainActivity.TRIP, "Lege eine Reise an, dann schlägt die App die Packliste vor.", "Neue Reise"),
             look(MainActivity.LINKS, "Hier scannst du jeden Code, den dir Kita oder Schule zeigt: erst den zum Verbinden, später ihre Dokumente.", "Code scannen"),
             look(MainActivity.ORG, "Zeigt eine Familie ihren QR-Code, scannst du ihn hier. Das Kind steht danach in der Liste.", "Code einer Familie scannen"),

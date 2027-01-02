@@ -4966,3 +4966,55 @@ Rezepte aus dem Internet (Beta)	İnternetten tarifler (beta)
 Seite mit dem Rezept öffnen	Tarifin sayfasını aç
 Unter „Essensplan“, „Rezepte“ übernimmst du Zutaten aus einem Link oder aus kopiertem Text. Die Anleitung bleibt auf der Seite, der Link steht im Rezept.	“Yemek planı”, “Tarifler” altında malzemeleri bir bağlantıdan veya kopyalanmış metinden alırsın. Yapılışı sayfada kalır, bağlantı tarifte yer alır.
 Übernommen werden Name, Personen und Zutaten. Die Anleitung bleibt auf der Seite, der Link dorthin steht im Rezept.	Ad, kişi sayısı ve malzemeler alınır. Yapılışı sayfada kalır, sayfanın bağlantısı tarifte yer alır.
+Abholungen: {0}, die nächste am {1}	Toplama sayısı: {0}, sıradaki: {1}
+Alle {0} Wochen	{0} haftada bir
+Am Abend vorher erinnern, nur auf diesem Handy	Bir akşam önce hatırlat, yalnızca bu telefonda
+Auf einen anderen Tag verschieben	Başka bir güne taşı
+Aus einer Kalenderdatei (.ics)	Takvim dosyasından (.ics)
+Biotonne	Organik atık
+Bis {0} Uhr	Saat {0} bitiş
+Einkaufslisten, Essensplan, Müllkalender, To-do-Liste, Budget, Vorrat und Packlisten	Alışveriş listeleri, ev yemek planı, çöp takvimi, yapılacaklar, bütçe, stok ve bavul listeleri
+Einzelne Tage, der letzte am {0}	Tek tek günler, sonuncusu {0}
+Ende (optional)	Bitiş (isteğe bağlı)
+Eure Tonnen	Çöp kutularınız
+Fällt aus	İptal
+Geht es über mehrere Tage? Dann tippe noch den letzten Tag an.	Birkaç gün mü sürüyor? O zaman son güne de dokun.
+Gelbe Tonne oder Gelber Sack	Sarı çöp kutusu veya sarı torba
+Grünschnitt	Bahçe atığı
+Hier trägst du ein, wann welche Tonne abgeholt wird. Mit einer Datei vom Abfallkalender eurer Stadt geht es auf einmal.	Hangi çöp kutusunun ne zaman toplandığını buraya girersin. Şehrinizin çöp takvimi dosyasıyla hepsi bir seferde eklenir.
+In den nächsten Wochen ist keine Abholung bekannt. Trag einen Rhythmus ein oder lies die Datei für das neue Jahr ein.	Önümüzdeki haftalar için bilinen bir toplama yok. Bir sıklık gir veya yeni yılın dosyasını içe aktar.
+Keine Abholung mehr bekannt	Bilinen başka toplama yok
+Kommt dazu: {0}	Eklenecek: {0}
+Letzter Tag	Son gün
+Maßgeblich ist der Kalender eures Entsorgers. An Feiertagen verschiebt sich die Abholung oft, das trägst du hier selbst nach.	Geçerli olan, atık şirketinizin takvimidir. Resmî tatillerde toplama günü sık sık kayar, bunu burada sen düzeltirsin.
+Morgen wird abgeholt: {0}	Yarın toplanacak: {0}
+Müll rausstellen	Çöpü dışarı çıkar
+Müllabfuhr	Çöp toplama
+Müllkalender	Çöp takvimi
+Müllkalender (Beta)	Çöp takvimi (beta)
+Noch keine Tonne eingetragen. Viele Städte und Entsorger bieten ihren Abfallkalender als Datei mit der Endung .ics an.	Henüz çöp kutusu yok. Birçok şehir ve atık şirketi çöp takvimini .ics uzantılı dosya olarak sunar.
+Noch rausstellen	Henüz çıkarılmadı
+Nur einzelne Tage	Yalnızca tek tek günler
+Nächste Abholung: {0}	Sıradaki toplama: {0}
+Nächste Abholungen	Sıradaki toplamalar
+Papier	Kâğıt
+Restmüll	Genel çöp
+Schadstoffe	Tehlikeli atık
+Sieh, welche Tonne wann dran ist, und lass dich am Abend vorher erinnern. Trag einen Rhythmus ein oder lies die Datei vom Abfallkalender eurer Stadt ein. Zu finden unter „Orga“.	Hangi çöp kutusunun ne zaman sırada olduğunu gör, bir akşam önce hatırlatma al. Bir sıklık gir veya şehrinizin çöp takvimi dosyasını içe aktar. “Orga” altında bulursun.
+Sperrmüll	İri atık
+Steht draußen	Dışarıda
+Steht im Müllkalender	Çöp takvimine eklendi
+Tag und Uhrzeit ändern	Gün ve saati değiştir
+Tag: {0}	Gün: {0}
+Tippe den ersten Tag an, danach den letzten.	Önce ilk güne, sonra son güne dokun.
+Tonne hinzufügen	Çöp kutusu ekle
+Tonne ändern	Çöp kutusunu değiştir
+Verschobene und ausgefallene Tage zurücksetzen	Taşınan ve iptal edilen günleri sıfırla
+Vom Elternabend bis zur Klassenfahrt: Den ersten und den letzten Tag tippst du direkt im Kalender an, darunter stehen die Uhrzeiten. Das Formular ist kürzer, Seltenes steht hinter „Mehr“.	Veli toplantısından sınıf gezisine: ilk ve son güne doğrudan takvimde dokunursun, saatler altında durur. Form daha kısa, seyrek gerekenler “Daha fazla” altında.
+Von {0} Uhr	Saat {0} başlangıç
+Wann ist der Termin?	Randevu ne zaman?
+Was soll in den Müllkalender?	Çöp takvimine ne eklensin?
+Weiteren Tag hinzufügen	Bir gün daha ekle
+Welche Tonne wann abgeholt wird, für alle in dieser Familie.	Hangi çöp kutusu ne zaman toplanıyor, bu ailedeki herkes için.
+Welche Tonne wann dran ist, mit Erinnerung am Abend vorher	Hangi çöp kutusu ne zaman sırada, bir akşam önce hatırlatmayla
+Welcher Monat?	Hangi ay?

@@ -134,6 +134,8 @@ final class Alarm {
         if (first == 0) return true;
         // „Heute noch abhaken“ gilt nur an dem Tag.
         if ((open == MainActivity.HABITS || open == MainActivity.JOBS) && days(first, now, z) > 0) return false;
+        // Nach dem Tag der Abholung ist es zu spät.
+        if (open == MainActivity.BINS && days(first, now, z) > 1) return false;
         for (Alarm a : fresh) {
             if (a.child != child || !a.title.equals(title) || !a.medicine.equals(medicine)) continue;
             if (loose() ? Math.abs(a.at - first) <= NEAR || open == MainActivity.STOCK && days(first, a.at, z) == 0 : a.at == first) return true;

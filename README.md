@@ -10,9 +10,9 @@ Die App startet in der Sprache des Handys oder Browsers. Umstellen lässt sie si
 
 Ein Tipp auf einen Knopf lädt sofort die neueste Version. Ein Konto bei GitHub brauchst du dafür nicht.
 
-<a href="https://github.com/D0J0Warden/Zwergentakt/releases/download/V6.0.34/Zwergentakt-6.0.34.apk"><img src="release/knoepfe/android.png" width="260" alt="Android"></a>
-<a href="https://github.com/D0J0Warden/Zwergentakt/releases/download/V6.0.34/Zwergentakt-Browser-6.0.34.html"><img src="release/knoepfe/browser.png" width="260" alt="Browser"></a>
-<a href="https://github.com/D0J0Warden/Zwergentakt/releases/download/V6.0.34/Zwergentakt-Windows-6.0.34.msi"><img src="release/knoepfe/windows.png" width="260" alt="Windows"></a>
+<a href="https://github.com/D0J0Warden/Zwergentakt/releases/download/V6.0.35/Zwergentakt-6.0.35.apk"><img src="release/knoepfe/android.png" width="260" alt="Android"></a>
+<a href="https://github.com/D0J0Warden/Zwergentakt/releases/download/V6.0.35/Zwergentakt-Browser-6.0.35.html"><img src="release/knoepfe/browser.png" width="260" alt="Browser"></a>
+<a href="https://github.com/D0J0Warden/Zwergentakt/releases/download/V6.0.35/Zwergentakt-Windows-6.0.35.msi"><img src="release/knoepfe/windows.png" width="260" alt="Windows"></a>
 
 **So geht es danach weiter:**
 
@@ -26,9 +26,9 @@ Alle Dateien und was neu ist: [neuestes Release](https://github.com/D0J0Warden/Z
 
 <details><summary><b>English: download the latest version</b></summary>
 
-<a href="https://github.com/D0J0Warden/Zwergentakt/releases/download/V6.0.34/Zwergentakt-6.0.34.apk"><img src="release/knoepfe/android-en.png" width="260" alt="Android"></a>
-<a href="https://github.com/D0J0Warden/Zwergentakt/releases/download/V6.0.34/Zwergentakt-Browser-6.0.34.html"><img src="release/knoepfe/browser-en.png" width="260" alt="Browser"></a>
-<a href="https://github.com/D0J0Warden/Zwergentakt/releases/download/V6.0.34/Zwergentakt-Windows-6.0.34.msi"><img src="release/knoepfe/windows-en.png" width="260" alt="Windows"></a>
+<a href="https://github.com/D0J0Warden/Zwergentakt/releases/download/V6.0.35/Zwergentakt-6.0.35.apk"><img src="release/knoepfe/android-en.png" width="260" alt="Android"></a>
+<a href="https://github.com/D0J0Warden/Zwergentakt/releases/download/V6.0.35/Zwergentakt-Browser-6.0.35.html"><img src="release/knoepfe/browser-en.png" width="260" alt="Browser"></a>
+<a href="https://github.com/D0J0Warden/Zwergentakt/releases/download/V6.0.35/Zwergentakt-Windows-6.0.35.msi"><img src="release/knoepfe/windows-en.png" width="260" alt="Windows"></a>
 
 The app speaks 13 languages and starts in the language of your phone or browser. All except German are machine translated.
 
@@ -162,6 +162,7 @@ Die Bilder zeigen erfundene Einträge und die vollständige Fassung von GitHub. 
 - **Suche, Papierkorb, Packlisten, Kaufratgeber** (`Find`, `Trash`, `Trip`, `BuyPage`): alles auf dem Handy, der Papierkorb für 30 Tage.
 - **Handykalender** (`Cal`, `Ics`): öffnet die Kalender-App mit ausgefülltem Termin, ohne Berechtigung. Im Browser entsteht eine `.ics`-Datei. „Kalender exportieren“ (`Agenda.ics`) schreibt alle Termine in eine `.ics`-Datei, private fehlen darin immer.
 - **Essensplan für Zuhause, Beta** (`DinnerPage`, `Recipe`): je Familie, mit Rezepten, Umrechnen auf Personen, zusammengezählten Zutaten für die Einkaufsliste, dem Speiseplan von Kita oder Schule daneben und einer Zeile je Tag in „Alle Termine“. Woche und Rezepte gibt es als Bild. Rezepte aus dem Internet (`WebRecipe`, `WebPage`): liest auf Wunsch eine Seite oder kopierten Text und übernimmt nur Name, Personen, Zutaten und den Link.
+- **Müllkalender, Beta** (`Bins`, `BinPage`): je Familie Tonnen mit Rhythmus oder einzelnen Tagen, auch aus einer `.ics`-Datei, die nur auf dem Gerät gelesen wird. Erinnerung am Abend vorher je Gerät, Abhaken geht auch mit der Stufe „nur abhaken“.
 - **Teilen an Zwergentakt** (`Take`): nimmt Text, Bilder und PDF aus anderen Apps an, erst nach Auswahl und Prüfung wird etwas gespeichert.
 - **Notschalter** (`Switches`, `Halt`): einzelne Funktionen abschalten, ohne Einträge zu verlieren. Nur die Fassung von GitHub liest dazu `release/schalter.json`, normal steht dort `{}`.
 - **Aufnahmen mitschreiben** (`Scribe`, `Tape`, `Listen`): wandelt Sprachnotizen und Sprachnachrichten auf Wunsch schon beim Sprechen in Text um, mit der Spracherkennung von Android (ab 13), Chrome oder Edge, ohne eigenen Baustein.

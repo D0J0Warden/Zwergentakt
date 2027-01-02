@@ -4966,3 +4966,55 @@ Rezepte aus dem Internet (Beta)	وصفات من الإنترنت (تجريبي)
 Seite mit dem Rezept öffnen	فتح صفحة الوصفة
 Unter „Essensplan“, „Rezepte“ übernimmst du Zutaten aus einem Link oder aus kopiertem Text. Die Anleitung bleibt auf der Seite, der Link steht im Rezept.	ضمن «خطة الطعام» ثم «الوصفات» تأخذ المكونات من رابط أو من نص منسوخ. تبقى طريقة التحضير على الصفحة، ويوجد الرابط في الوصفة.
 Übernommen werden Name, Personen und Zutaten. Die Anleitung bleibt auf der Seite, der Link dorthin steht im Rezept.	يُؤخذ الاسم وعدد الأشخاص والمكونات. تبقى طريقة التحضير على الصفحة، ويوجد رابطها في الوصفة.
+Abholungen: {0}, die nächste am {1}	مرات الجمع: {0}، الأقرب في {1}
+Alle {0} Wochen	كل {0} أسابيع
+Am Abend vorher erinnern, nur auf diesem Handy	التذكير في المساء السابق، على هذا الهاتف فقط
+Auf einen anderen Tag verschieben	نقل إلى يوم آخر
+Aus einer Kalenderdatei (.ics)	من ملف تقويم (.ics)
+Biotonne	نفايات عضوية
+Bis {0} Uhr	حتى الساعة {0}
+Einkaufslisten, Essensplan, Müllkalender, To-do-Liste, Budget, Vorrat und Packlisten	قوائم التسوق وخطة طعام المنزل وتقويم النفايات وقائمة المهام والميزانية والمخزون وقوائم الحقائب
+Einzelne Tage, der letzte am {0}	أيام متفرقة، آخرها {0}
+Ende (optional)	النهاية (اختياري)
+Eure Tonnen	حاوياتكم
+Fällt aus	ملغى
+Geht es über mehrere Tage? Dann tippe noch den letzten Tag an.	هل يستمر عدة أيام؟ اضغط إذن على اليوم الأخير أيضًا.
+Gelbe Tonne oder Gelber Sack	الحاوية الصفراء أو الكيس الأصفر
+Grünschnitt	نفايات الحديقة
+Hier trägst du ein, wann welche Tonne abgeholt wird. Mit einer Datei vom Abfallkalender eurer Stadt geht es auf einmal.	هنا تسجّل متى تُجمع كل حاوية. وبملف من تقويم النفايات في مدينتكم يتم ذلك دفعة واحدة.
+In den nächsten Wochen ist keine Abholung bekannt. Trag einen Rhythmus ein oder lies die Datei für das neue Jahr ein.	لا يوجد موعد جمع معروف في الأسابيع القادمة. سجّل وتيرة أو استورد ملف السنة الجديدة.
+Keine Abholung mehr bekannt	لا توجد مواعيد جمع أخرى معروفة
+Kommt dazu: {0}	سيُضاف: {0}
+Letzter Tag	آخر يوم
+Maßgeblich ist der Kalender eures Entsorgers. An Feiertagen verschiebt sich die Abholung oft, das trägst du hier selbst nach.	المرجع هو تقويم شركة النفايات لديكم. في العطل الرسمية يتغير موعد الجمع كثيرًا، وتعدّل ذلك هنا بنفسك.
+Morgen wird abgeholt: {0}	سيُجمع غدًا: {0}
+Müll rausstellen	إخراج النفايات
+Müllabfuhr	جمع النفايات
+Müllkalender	تقويم النفايات
+Müllkalender (Beta)	تقويم النفايات (تجريبي)
+Noch keine Tonne eingetragen. Viele Städte und Entsorger bieten ihren Abfallkalender als Datei mit der Endung .ics an.	لا توجد حاوية بعد. تقدّم مدن وشركات كثيرة تقويم النفايات كملف ينتهي بـ .ics.
+Noch rausstellen	لم تُخرج بعد
+Nur einzelne Tage	أيام متفرقة فقط
+Nächste Abholung: {0}	الجمع القادم: {0}
+Nächste Abholungen	مواعيد الجمع القادمة
+Papier	ورق
+Restmüll	نفايات عامة
+Schadstoffe	نفايات خطرة
+Sieh, welche Tonne wann dran ist, und lass dich am Abend vorher erinnern. Trag einen Rhythmus ein oder lies die Datei vom Abfallkalender eurer Stadt ein. Zu finden unter „Orga“.	اعرف أي حاوية يحين دورها ومتى، مع تذكير في المساء السابق. سجّل وتيرة أو استورد ملف تقويم النفايات في مدينتكم. تجده تحت «Orga».
+Sperrmüll	نفايات كبيرة الحجم
+Steht draußen	في الخارج
+Steht im Müllkalender	أُضيف إلى تقويم النفايات
+Tag und Uhrzeit ändern	تغيير اليوم والوقت
+Tag: {0}	اليوم: {0}
+Tippe den ersten Tag an, danach den letzten.	اضغط على اليوم الأول ثم على الأخير.
+Tonne hinzufügen	إضافة حاوية
+Tonne ändern	تعديل الحاوية
+Verschobene und ausgefallene Tage zurücksetzen	إعادة الأيام المنقولة والملغاة
+Vom Elternabend bis zur Klassenfahrt: Den ersten und den letzten Tag tippst du direkt im Kalender an, darunter stehen die Uhrzeiten. Das Formular ist kürzer, Seltenes steht hinter „Mehr“.	من اجتماع الأهل إلى رحلة الصف: اضغط على اليوم الأول والأخير مباشرة في التقويم، وتحته الأوقات. النموذج أقصر، وما يندر استخدامه موجود ضمن «المزيد».
+Von {0} Uhr	من الساعة {0}
+Wann ist der Termin?	متى الموعد؟
+Was soll in den Müllkalender?	ماذا يُضاف إلى تقويم النفايات؟
+Weiteren Tag hinzufügen	إضافة يوم آخر
+Welche Tonne wann abgeholt wird, für alle in dieser Familie.	أي حاوية تُجمع ومتى، للجميع في هذه العائلة.
+Welche Tonne wann dran ist, mit Erinnerung am Abend vorher	أي حاوية يحين دورها ومتى، مع تذكير في المساء السابق
+Welcher Monat?	أي شهر؟

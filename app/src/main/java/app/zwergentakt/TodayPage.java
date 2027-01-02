@@ -444,6 +444,7 @@ final class TodayPage {
         l.add(page("Alle Termine", "Für Mama, Papa, die Kinder oder alle, mit Übersicht", MainActivity.DATES));
         l.add(page("Einkaufslisten", "Gemeinsam einkaufen, je Geschäft eine Liste", MainActivity.SHOP));
         l.add(page("Essensplan", "Was es zu Hause gibt, mit Zutaten für die Einkaufsliste", MainActivity.DINNER));
+        l.add(page("Müllkalender", "Welche Tonne wann dran ist, mit Erinnerung am Abend vorher", MainActivity.BINS));
         l.add(page("Budgetplaner", "Einnahmen, Ausgaben und Grenzen je Kategorie", MainActivity.BUDGET));
         l.add(page("Reise-Packlisten", "Vorschläge nach Alter und Dauer, gemeinsam abhaken", MainActivity.TRIP));
         l.add(page("Abstimmungen", "Gemeinsam entscheiden, zum Beispiel über den Ausflug", MainActivity.POLLS));
@@ -555,6 +556,7 @@ final class TodayPage {
         hint(texts, actions, T.t("Elternabende und Fristen"), a.parents.soon(), MainActivity.EVENINGS);
         if (!food()) hint(texts, actions, T.t("Heute gibt es"), a.school.mealToday(), MainActivity.MEALS);
         hint(texts, actions, T.t("Heute zu Hause"), ParentLock.veil(a, MainActivity.DINNER, a.dinner.today()), MainActivity.DINNER);
+        hint(texts, actions, T.t("Müllabfuhr"), ParentLock.veil(a, MainActivity.BINS, a.bins.soon()), MainActivity.BINS);
         hint(texts, actions, T.t("Reise-Packlisten"), ParentLock.veil(a, MainActivity.TRIP, a.trips.soon()), MainActivity.TRIP);
         hint(texts, actions, T.t("Hausaufgaben und Arbeiten"), a.life.tasksDue(), MainActivity.TASKS);
         hint(texts, actions, T.t("Stundenplan"), a.life.schoolBag(), MainActivity.SCHOOL);

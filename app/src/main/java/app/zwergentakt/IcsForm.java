@@ -42,6 +42,12 @@ final class IcsForm {
 
     void open(Uri uri) throws IOException {
         if (!here()) return;
+        List<Ics.Found> found = read(a, uri);
+        if (found != null) show(found);
+    }
+
+    /** null = keine Kalenderdatei, das steht dann schon auf dem Bildschirm. */
+    static List<Ics.Found> read(MainActivity a, Uri uri) throws IOException {
         ByteArrayOutputStream all = new ByteArrayOutputStream();
         try (InputStream in = a.getContentResolver().openInputStream(uri)) {
             byte[] b = new byte[8192];
@@ -53,9 +59,9 @@ final class IcsForm {
         String text = new String(all.toByteArray(), "UTF-8");
         if (!Ics.is(text)) {
             a.toast(T.t("Das ist keine Kalenderdatei. Sie endet meist auf .ics."));
-            return;
+            return null;
         }
-        show(Ics.read(text, LocalDate.now(a.zone), a.zone));
+        return Ics.read(text, LocalDate.now(a.zone), a.zone);
     }
 
     private static String key(Appointment t) {

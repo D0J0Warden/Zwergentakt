@@ -90,6 +90,7 @@ final class Rights {
     static final int POLLS = area("polls", "Abstimmungen", TEAM, "family", FULL, 57);
     static final int SHOP = area("shop", "Einkaufslisten", TEAM, "shop", FULL, 62);
     static final int DINNER = area("dinner", DinnerPage.NAME, TEAM, "shop", FULL, 78);
+    static final int BINS = area("bins", BinPage.NAME, TEAM, "family", TICKS, 79);
     static final int TRIPS = area("trips", "Reise-Packlisten", TEAM, "family", TICKS, 69);
 
     static final int FAMILY_DATES = area("familydates", "Alle Termine", TEAM, "family", FULL, 71);
@@ -145,6 +146,7 @@ final class Rights {
         kinds(POLLS, Thing.POLL, Thing.VOTE);
         kinds(SHOP, Thing.SHOP);
         kinds(DINNER, Thing.DINNER, Thing.RECIPE);
+        kinds(BINS, Thing.BIN);
         kinds(TRIPS, Thing.TRIP, Thing.GEAR);
         kinds(FAMILY_DATES, Thing.DATE, Thing.BIRTH);
         kinds(BUDGET, Thing.BUDGET, Thing.COST, Thing.FIXED);
@@ -190,7 +192,7 @@ final class Rights {
         if (role == Role.CHILD) {
             for (int i = 0; i < r.levels.length; i++) r.set(i, HIDE);
             for (int i : new int[] {TIMETABLE, MEALS, DINNER, HOLIDAYS, FAMILY_DATES}) r.levels[i] = SEE;
-            for (int i : new int[] {HABITS, CHORES, JOBS, HOBBIES, TRIPS}) r.levels[i] = TICK;
+            for (int i : new int[] {HABITS, CHORES, JOBS, HOBBIES, TRIPS, BINS}) r.levels[i] = TICK;
             for (int i : new int[] {HOMEWORK, EXAMS, BOARD, POLLS, WISHES}) r.levels[i] = EDIT;
             r.plain = true;
         }
@@ -346,11 +348,11 @@ final class Rights {
 
     /** Diese Seiten und Menüpunkte gehören zu einer Familie, alle anderen zu einem Kind. */
     static boolean team(int tab) {
-        return tab == 55 || tab == 56 || tab == 57 || tab == 62 || tab == 69 || tab == 71 || tab == 72 || tab == 73 || tab == 74 || tab == 78;
+        return tab == 55 || tab == 56 || tab == 57 || tab == 62 || tab == 69 || tab == 71 || tab == 72 || tab == 73 || tab == 74 || tab == 78 || tab == 79;
     }
 
     static boolean team(String name) {
-        return name.equals(Place.NAME) || name.equals(Place.FAMILY) || name.equals("Familienpinnwand") || name.equals("Aufgabenverteilung") || name.equals("Abstimmungen") || name.equals("Einkaufslisten") || name.equals(DinnerPage.NAME) || name.equals("Reise-Packlisten") || name.equals("Alle Termine") || name.equals("Budgetplaner");
+        return name.equals(Place.NAME) || name.equals(Place.FAMILY) || name.equals("Familienpinnwand") || name.equals("Aufgabenverteilung") || name.equals("Abstimmungen") || name.equals("Einkaufslisten") || name.equals(DinnerPage.NAME) || name.equals(BinPage.NAME) || name.equals("Reise-Packlisten") || name.equals("Alle Termine") || name.equals("Budgetplaner");
     }
 
     /** Die Beschreibung einer selbst angelegten Rolle, null = gelöscht. */

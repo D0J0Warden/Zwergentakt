@@ -84,6 +84,9 @@ final class Thing extends Item {
     static final String MEAL = "meal";
     /** Essen zu Hause, siehe DinnerPage: at = Tag, title = Gericht, state = Mahlzeit, text = Notiz, log = Zutaten, je Zeile eine. */
     static final String DINNER = "dinner";
+    /** Tonne im Müllkalender der Familie, siehe Bins: title, state = Art, value = alle so viele Wochen, 0 = nur einzelne Tage, at = erster Tag,
+     * log = je Zeile „+Tag“ zusätzlich oder „-Tag“ ausgefallen, count = zuletzt rausgestellt für diesen Tag, text = Name in der Kalenderdatei. */
+    static final String BIN = "bin";
     /** Rezept der Familie, siehe Recipe: title, count = Personen, 0 = ohne Angabe, log = Zutaten, je Zeile eine, text = Zubereitung. */
     static final String RECIPE = "recipe";
     /** Schulferien: Bundesland, je Kind eines, text = Kürzel aus Holidays. Eigene freie Tage: title, at = erster Tag, count = Anzahl. */

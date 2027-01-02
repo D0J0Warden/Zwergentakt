@@ -1,6 +1,5 @@
 package app.zwergentakt;
 
-import android.app.DatePickerDialog;
 import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -9,10 +8,8 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
-import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.function.Consumer;
 
 /** Beginn, Ende und Wiederholung im Formular eines Termins. Das Seltene steht für sich in more. */
 final class DateForm {
@@ -29,7 +26,7 @@ final class DateForm {
     private final MainActivity a;
     private final long[] at;
     private final Runnable changed;
-    private final TextView start, end, whole;
+    private final TextView when;
     private final LinearLayout skips;
     private LocalTime clock;
 
@@ -44,14 +41,8 @@ final class DateForm {
         view = Ui.column(a);
         more = Ui.column(a);
         skips = Ui.column(a);
-        start = Ui.button(a, "", false, v -> start());
-        end = Ui.button(a, "", false, v -> end());
-        whole = Ui.button(a, T.t("Ganzer Tag"), false, v -> whole());
-        view.addView(start);
-        LinearLayout row = Ui.row(a);
-        row.addView(end, Ui.share(a, 0));
-        row.addView(whole, Ui.share(a, 6));
-        view.addView(row, Ui.full(a, 6));
+        when = Ui.button(a, "", false, v -> choose());
+        view.addView(when);
         String[] names = new String[ORDER.length];
         int now = 0;
         for (int i = 0; i < names.length; i++) {
@@ -81,66 +72,29 @@ final class DateForm {
 
     /** Auch nach einer Änderung von außen, etwa über „Morgen“. */
     void show() {
-        start.setText(timing.whole ? day(local(at[0]).toLocalDate()) : a.more.when(at[0]));
-        Ui.select(whole, timing.whole);
-        boolean set = timing.span > 0;
-        long last = Dates.end(timing, at[0], a.zone);
-        end.setText(!set ? T.t("Ende hinzufügen") : timing.whole ? T.t("Bis {0}", day(LocalDate.ofEpochDay(Dates.last(timing, at[0], a.zone))))
-                : T.t("Bis {0}", Dates.last(timing, at[0], a.zone) == Dates.epoch(at[0], a.zone) ? T.t("{0} Uhr", Ui.clock(last)) : a.more.when(last)));
-        Ui.select(end, set);
+        LocalDate first = local(at[0]).toLocalDate(), last = LocalDate.ofEpochDay(Dates.last(timing, at[0], a.zone));
+        String text;
+        if (timing.whole) text = (first.equals(last) ? day(first) : T.t("{0} bis {1}", day(first), day(last))) + "\n" + T.t("Ganzer Tag");
+        else if (timing.span == 0) text = a.more.when(at[0]);
+        else {
+            long end = Dates.end(timing, at[0], a.zone);
+            text = first.equals(last) ? day(first) + "\n" + T.t("{0} bis {1} Uhr", Ui.clock(at[0]), Ui.clock(end)) : T.t("{0} bis {1}", a.more.when(at[0]), a.more.when(end));
+        }
+        when.setText("📅  " + text);
+        when.setContentDescription(text + ", " + T.t("Tag und Uhrzeit ändern"));
         skips();
     }
 
-    private void start() {
-        Consumer<LocalDateTime> done = t -> {
-            at[0] = millis(t);
+    private void choose() {
+        LocalDateTime from = local(at[0]), to = from.plusMinutes(timing.span);
+        SpanForm.open(a, new SpanForm.When(from.toLocalDate(), to.toLocalDate(), timing.whole ? clock : from.toLocalTime(), timing.whole || timing.span == 0 ? null : to.toLocalTime(), timing.whole), w -> {
+            clock = w.start;
+            timing.whole = w.whole;
+            timing.span = Math.min(Appointment.LONGEST, w.span());
+            at[0] = millis(w.from.atTime(w.whole ? Dates.MORNING : w.start));
             show();
             changed.run();
-        };
-        if (timing.whole) pick(local(at[0]).toLocalDate(), d -> done.accept(d.atTime(Dates.MORNING)));
-        else a.pickTime(at[0], true, x -> {
-            clock = local(x).toLocalTime();
-            done.accept(local(x));
         });
-    }
-
-    private void pick(LocalDate c, Consumer<LocalDate> done) {
-        new DatePickerDialog(a, (w, y, m, d) -> done.accept(LocalDate.of(y, m + 1, d)), c.getYear(), c.getMonthValue() - 1, c.getDayOfMonth()).show();
-    }
-
-    private void whole() {
-        timing.whole = !timing.whole;
-        LocalDate d = local(at[0]).toLocalDate();
-        timing.span -= timing.span % 1440;
-        at[0] = millis(d.atTime(timing.whole ? Dates.MORNING : clock));
-        show();
-        changed.run();
-    }
-
-    private void end() {
-        if (timing.span == 0) choose();
-        else new Popup(a).setItems(new String[] {T.t("Ende ändern"), T.t("Ohne Ende")}, (d, i) -> {
-            if (i == 0) choose();
-            else {
-                timing.span = 0;
-                show();
-            }
-        }).show();
-    }
-
-    private void choose() {
-        LocalDateTime from = local(at[0]);
-        if (timing.whole) pick(from.toLocalDate().plusDays(Math.max(1, timing.span / 1440)), d -> span(ChronoUnit.DAYS.between(from.toLocalDate(), d) * 1440, 0));
-        else a.pickTime(millis(from.plusMinutes(timing.span == 0 ? 60 : timing.span)), true, x -> span(ChronoUnit.MINUTES.between(from, local(x)), 1));
-    }
-
-    private void span(long minutes, int least) {
-        if (minutes < least) a.toast(T.t("Das Ende muss nach dem Beginn liegen."));
-        else if (minutes > Appointment.LONGEST) a.toast(T.t("Länger als ein Jahr geht nicht."));
-        else {
-            timing.span = (int) minutes;
-            show();
-        }
     }
 
     // ---------------------------------------------------------------- Ausfallen lassen
