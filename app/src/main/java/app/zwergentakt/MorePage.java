@@ -556,7 +556,7 @@ final class MorePage {
     void foot(LinearLayout page) {
         slogan(a, page);
         page.addView(Ui.text(a, T.t("Version {0}. Alle Daten bleiben auf diesem Handy, außer du teilst oder exportierst sie selbst. Welche freien Bausteine darin stecken, steht unter „Lizenzen“. Die App ist kein Medizinprodukt und ersetzt keine ärztliche Beratung.", a.version()), 14, Ui.DIM), Ui.full(a, 14));
-        page.addView(Ui.text(a, T.t("Die aktuellen Versionen sind kostenlos, privat wie geschäftlich. Den Quellcode darf jeder ansehen und für sich privat verändern. Veränderte Fassungen zu veröffentlichen oder die App kommerziell anzubieten ist nicht erlaubt."), 14, Ui.DIM), Ui.full(a, 8));
+        page.addView(Ui.text(a, T.t("Die aktuellen Versionen sind kostenlos, privat wie geschäftlich. Den Quellcode darf jeder ansehen und für die eigene Familie, die eigene Kita oder ein Ehrenamt verändern. Veränderte Fassungen zu veröffentlichen oder die App kommerziell anzubieten ist nicht erlaubt."), 14, Ui.DIM), Ui.full(a, 8));
         if (!Edition.medical) page.addView(Ui.text(a, T.t("Fassung für Google Play, ohne medizinische Funktionen. Bereits gespeicherte Einträge dazu bleiben erhalten."), 14, Ui.DIM), Ui.full(a, 8));
         TextView own = Ui.text(a, "© 2026 D0J0Warden · " + PARTS[0][1].replace(".txt", ""), 13, Ui.DIM);
         own.setGravity(Gravity.CENTER_VERTICAL);

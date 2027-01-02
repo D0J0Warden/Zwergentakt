@@ -140,7 +140,7 @@ Ja. Private und geschäftliche Nutzung sind gleichgestellt. Familien, Kitas, Tag
 
 ## Darf ich den Quellcode verändern?
 
-Ja, aber nur für dich privat. Veränderte Fassungen darfst du nicht veröffentlichen, weitergeben oder kommerziell anbieten. Offen ist der Quellcode, damit alle nachsehen können, was die App mit ihren Daten macht. Die unveränderte App darfst du gern kostenlos weitergeben.
+Ja, für dich und deine Familie. Auch Kitas, Schulen, gemeinnützige Vereine und Ehrenamtliche dürfen ihn für den eigenen Bedarf verändern. Veränderte Fassungen darfst du nicht veröffentlichen, an andere weitergeben oder kommerziell anbieten. Offen ist der Quellcode, damit alle nachsehen können, was die App mit ihren Daten macht. Die unveränderte App darfst du gern kostenlos weitergeben.
 
 ## Warum kann ich YouTube-Musik nicht als Datei speichern?
 
