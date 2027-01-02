@@ -113,6 +113,8 @@ final class Thing extends Item {
     static final String LINK = "link", LETTER = "letter";
     /** Rückreise zum Plan in Shift: at = Tag, text = der Plan, zu dem sie gehört. Ein eigener Eintrag, weil Apps vor 6.0 unbekannte Angaben im Profil weglassen, unbekannte Arten aber behalten. */
     static final String RETURN = "return";
+    /** Anfrage an die Eltern, den Kalender zu exportieren, siehe Asks: log = „erster,letzter Tag“, at = gefragt, state = Antwort, value = Zeit der Antwort. */
+    static final String ASK = "ask";
 
     String kind = "", title = "", text = "", log = "";
     /** Zeitpunkt in Millisekunden oder Tag als epochDay, je nach Art. */

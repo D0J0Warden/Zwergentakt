@@ -40,7 +40,7 @@ final class StartPage {
 
     /** Ob an die fehlende Sicherung erinnert werden soll. „Ohne Sicherung weiter“ beendet das. */
     static boolean backupOpen(Context c, Store s) {
-        return Children.saves(c) && !AutoBackup.active(c) && AutoBackup.saved(c) < LocalDate.now().toEpochDay() - 30 && !prefs(c).getBoolean("noBackup", false) && s.sleeps.size() + s.events.size() >= 10;
+        return (Children.saves(c) || Own.any(c)) && !AutoBackup.active(c) && AutoBackup.saved(c) < LocalDate.now().toEpochDay() - 30 && !prefs(c).getBoolean("noBackup", false) && s.sleeps.size() + s.events.size() >= 10;
     }
 
     /** Erinnert daran, dass alle Werte nur Richtwerte sind. */
@@ -61,9 +61,9 @@ final class StartPage {
     }
 
     void go(int step) {
-        // Sicherungen sind Sache der Eltern, die Frage danach entfällt auf allen anderen Handys.
+        // Die gemeinsamen Einträge sichern die Eltern, auf anderen Handys entfällt die Frage beim Einrichten.
         int now = prefs(a).getInt("step", 0);
-        if (step == BACKUP && !Children.saves(a)) step = now == REMIND || now == HOW ? NEED : a.store.tracks(Track.SLEEP) ? REMIND : HOW;
+        if (step == BACKUP && !only && !Children.saves(a)) step = now == REMIND || now == HOW ? NEED : a.store.tracks(Track.SLEEP) ? REMIND : HOW;
         tour.trying(-1);
         prefs(a).edit().putInt("step", step).apply();
         a.open(MainActivity.START);
@@ -391,6 +391,7 @@ final class StartPage {
         fold(page, "🗂️", T.t("Was ist die Datei mit der Endung .zwergenfile?"), T.t(FILE) + " " + T.t(Sync.SLOW) + " " + T.t(Sync.NAME));
         fold(page, "👨‍👩‍👧", T.t("Wie läuft die Umstellung bei mehreren Familien?"), T.t("Jede Familie hat ihre eigene Datei und stellt für sich um, sobald alle Handys dieser Familie Version 6.0 haben. Nutzt in einer Familie noch jemand eine ältere Version, wartet nur diese Familie. Ihr könnt überall ganz normal weiter eintragen, auch bei einem Kind, das in mehreren Familien ist. Den Stand jeder Familie siehst du unter „Mehr“, „Familie“."));
         fold(page, "💾", T.t("Wer darf Sicherungen anlegen?"), T.t(BackupForm.WHO));
+        fold(page, "✋", T.t("Wer darf den Kalender exportieren?"), T.t("Eltern exportieren alles, was sie sehen. Bei allen anderen kommen nur eigene Termine und die Müllabfuhr in die Datei. Für Termine anderer bitten sie unter „Kalender exportieren“ die Eltern um Zustimmung. Die Anfrage und die Antwort kommen mit dem Abgleich. Eine Erlaubnis gilt 24 Stunden und nur für den angefragten Zeitraum. Ein Foto vom Bildschirm kann die App nicht verhindern."));
         fold(page, "🧒", T.t("Wie lösche ich eine Familie samt Kindern?"), T.t("Öffne unter „Mehr“, „Familie“ die Familie, tippe jedes Kind an und wähle „Von diesem Handy entfernen“. Erst danach entfernst du ganz unten die Familie. Das ist Absicht und ein Schutz: Vielleicht hat nur dieses Handy die Einträge des Kindes. Entfernst du die Familie zuerst, bleiben ihre Kinder und kommen in eine andere oder neue Familie. Speichere vorher eine Sicherung, falls du die Einträge noch brauchst.\n\nEine Familie und ein Kind bleiben immer auf dem Handy. Soll die einzige Familie weg, lege vorher eine weitere mit einem neuen Kind an. Auf anderen Handys und in der gemeinsamen Datei ändert sich nichts."));
         fold(page, "🏫", T.t("Wie funktioniert es mit Kita, Schule und Verein? (Beta)"), T.t(PLACE));
         fold(page, "🔐", T.t("Wer kann unsere Familiendatei noch lesen, wenn ich jemanden entferne?"), T.t(GONE));

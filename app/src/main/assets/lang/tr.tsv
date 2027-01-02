@@ -3133,7 +3133,6 @@ Zuletzt abgeglichen am {0} Uhr	Son eşitleme: {0}
 Zwergentakt gleicht im WLAN und im Mobilfunk ab. Die Datei überträgt aber die App eures Speicherorts, zum Beispiel Google Drive, und die wartet oft auf WLAN. Stellt das bitte auf jedem Handy der Familie um:	Zwergentakt hem Wi-Fi hem mobil veriyle eşitler. Ama dosyayı Google Drive (örneğin) aktarır ve o çoğu zaman Wi-Fi bekler. Lütfen bunu ailedeki her telefonda değiştirin:
 Bei geschlossener App wird etwa alle 15 Minuten abgeglichen, im Mobilfunk etwa alle 30 Minuten, im Stromsparmodus seltener.	Uygulama kapalıyken yaklaşık her 15 dakikada bir, mobil veride yaklaşık her 30 dakikada bir eşitlenir, güç tasarrufunda daha seyrek.
 Im Mobilfunk spart Zwergentakt Daten: Eigene Einträge gehen gebündelt raus, höchstens einmal pro Minute. Neues von den anderen holt die App alle 5 Minuten, bei geschlossener App etwa alle 30 Minuten. Ein Tipp auf die Leiste gleicht sofort ab.	Mobil veride Zwergentakt tasarruf eder: kendi kayıtların toplu olarak, en fazla dakikada bir gönderilir. Uygulama diğerlerinden gelen yenilikleri 5 dakikada bir, kapalıyken yaklaşık 30 dakikada bir alır. Çubuğa bir dokunuş hemen eşitler.
-Pinnwand, Abstimmungen, Einkaufslisten, Übergaben und Abgleich	Pano, oylamalar, alışveriş listeleri, teslimler ve eşitleme
 Wenn der Abgleich nicht klappt	Eşitleme başarısız olduğunda
 Hinweis schließen	İpucunu kapat
 Seit {0} nicht abgeglichen	{0} süredir eşitlenmedi
@@ -5049,6 +5048,40 @@ Was mache ich mit dem Abfallkalender im neuen Jahr?	Yeni yılda çöp takvimiyle
 Neuer Abfallkalender	Yeni çöp takvimi
 Nur für Familienadmins	Yalnızca aile yöneticileri için
 Wer darf Sicherungen anlegen?	Kim yedek oluşturabilir?
-Sicherungen nur für Familienadmins	Yedekler yalnızca aile yöneticileri için
-Sicherungen anlegen und einlesen können nur Familienadmins, also alle mit der Rolle „Eltern“. Das gilt auch für die automatische Sicherung, die lesbare Kopie und die ZIP-Datei mit Fotos. Wer in mehreren Familien ist, sichert nur die, in denen die Rolle „Eltern“ gilt. Ein neues Handy ohne Familie kann eine Sicherung einlesen.	Yedekleri yalnızca aile yöneticileri, yani “Ebeveynler” rolündeki herkes oluşturabilir ve alabilir. Bu, otomatik yedek, okunabilir kopya ve fotoğraflı ZIP dosyası için de geçerlidir. Birden fazla ailede olan, yalnızca “Ebeveynler” rolünde olduğu aileleri yedekler. Ailesi olmayan yeni bir telefon yedek alabilir.
 Anlegen und einlesen können sie nur Handys mit der Rolle „Eltern“. Private Termine auf anderen Handys haben deshalb keine Sicherung.	Yalnızca “Ebeveynler” rolündeki telefonlar oluşturabilir ve alabilir. Bu nedenle diğer telefonlardaki özel randevuların yedeği yoktur.
+Abgelehnt	Reddedildi
+Alle anderen sichern ihre eigenen Dinge, also private Termine und Einstellungen. Termine anderer exportieren sie nur mit Zustimmung der Eltern.	Diğer herkes kendi verilerini, yani özel randevularını ve ayarlarını yedekler. Başkalarının randevularını yalnızca ebeveynlerin onayıyla dışa aktarır.
+Anfrage an die Eltern	Ebeveynlere istek
+Anfrage zurückziehen	İsteği geri çek
+Anfragen an die Eltern	Ebeveynlere istekler
+Darin stehen deine privaten Termine und die Einstellungen dieses Handys. Die gemeinsamen Einträge liegen in der Familien-Datei, sichern können sie die Eltern.	İçinde özel randevuların ve bu telefonun ayarları var. Ortak kayıtlar aile dosyasındadır, onları ebeveynler yedekleyebilir.
+Dazu kommen deine Einstellungen. Alles andere auf diesem Handy bleibt, wie es ist.	Ayarların da eklenir. Bu telefondaki diğer her şey olduğu gibi kalır.
+Die Anfrage geht mit dem nächsten Abgleich an die Eltern.	İstek, bir sonraki eşitlemede ebeveynlere gider.
+Die Eltern haben abgelehnt: {0}.	Ebeveynler reddetti: {0}.
+Die Eltern haben zugestimmt. Das gilt bis {0}.	Ebeveynler onayladı. Şu zamana kadar geçerli: {0}.
+Die Eltern sind gefragt: {0}. Ihre Antwort kommt mit dem Abgleich.	Ebeveynlere soruldu: {0}. Yanıtları eşitlemeyle gelir.
+Eigene Sicherung	Kişisel yedek
+Eigene Sicherung eingelesen	Kişisel yedek alındı
+Eigene Sicherung einlesen?	Kişisel yedek alınsın mı?
+Eltern exportieren alles, was sie sehen. Bei allen anderen kommen nur eigene Termine und die Müllabfuhr in die Datei. Für Termine anderer bitten sie unter „Kalender exportieren“ die Eltern um Zustimmung. Die Anfrage und die Antwort kommen mit dem Abgleich. Eine Erlaubnis gilt 24 Stunden und nur für den angefragten Zeitraum. Ein Foto vom Bildschirm kann die App nicht verhindern.	Ebeveynler gördükleri her şeyi dışa aktarır. Diğer herkeste dosyaya yalnızca kendi randevuları ve çöp toplama girer. Başkalarının randevuları için “Takvimi dışa aktar” altında ebeveynlerden onay isterler. İstek ve yanıt eşitlemeyle gelir. İzin 24 saat ve yalnızca istenen dönem için geçerlidir. Uygulama, ekranın fotoğrafının çekilmesini engelleyemez.
+Eltern um Zustimmung bitten	Ebeveynlerden onay iste
+Erlauben	İzin ver
+Erlaubt für 24 Stunden	24 saat için izin verildi
+Ganze Familien sichern nur Eltern	Tüm aileyi yalnızca ebeveynler yedekler
+In der Datei stehen dann auch Termine anderer aus der Familie, mit Orten und Notizen, soweit {0} sie in der App sehen darf. Die Erlaubnis gilt 24 Stunden. Eine gespeicherte Datei lässt sich nicht zurückholen.	Dosyada o zaman ailedeki başkalarının randevuları da yer alır, yerler ve notlarla birlikte, {0} uygulamada görebildiği ölçüde. İzin 24 saat geçerlidir. Kaydedilmiş bir dosya geri alınamaz.
+Jemand aus der Familie	Aileden biri
+Neue private Termine: {0}	Yeni özel randevular: {0}
+Ohne Zustimmung der Eltern kommen nur deine eigenen Termine und die Müllabfuhr in die Datei.	Ebeveynlerin onayı olmadan dosyaya yalnızca kendi randevuların ve çöp toplama girer.
+Ohne passendes Kind oder passende Familie auf diesem Handy: {0}. Nimm zuerst die Einladung deiner Familie an und lies die Datei danach noch einmal ein.	Bu telefonda eşleşen çocuk veya aile yok: {0}. Önce ailenin davetini kabul et, sonra dosyayı yeniden al.
+Pinnwand, Abstimmungen, Einkaufslisten, Übergaben, Abgleich und Anfragen	Pano, oylamalar, alışveriş listeleri, teslimler, eşitleme ve istekler
+Schon eingetragen: {0}	Zaten kayıtlı: {0}
+Termine anderer	Başkalarının randevuları
+Tippe, um zu antworten.	Yanıtlamak için dokun.
+Trage zuerst unter „Familie“ deinen Namen ein.	Önce “Aile” altında adını gir.
+Wer darf den Kalender exportieren?	Takvimi kim dışa aktarabilir?
+Wo du nicht die Rolle „Eltern“ hast, kommt nur mit, was zu deinen eigenen Einträgen gehört.	“Ebeveynler” rolünde olmadığın yerlerde yalnızca kendi kayıtlarına ait olanlar eklenir.
+Zeitraum: {0}	Dönem: {0}
+die Person	bu kişi
+{0} möchte den Kalender exportieren.	{0} takvimi dışa aktarmak istiyor.
+Deine privaten Termine und Einstellungen	Özel randevuların ve ayarların
+Alle Einträge einer Familie sichern nur Familienadmins, also alle mit der Rolle „Eltern“. Nur sie lesen eine solche Sicherung wieder ein und speichern die lesbare Kopie. Alle anderen sichern ihre eigenen Dinge: private Termine, die Einstellungen ihres Handys und im Album Fotos und Aufnahmen zu eigenen Einträgen. Ein neues Handy ohne Familie kann jede Sicherung einlesen.	Bir ailenin tüm kayıtlarını yalnızca aile yöneticileri, yani “Ebeveynler” rolündeki herkes yedekler. Böyle bir yedeği yalnızca onlar geri alır ve okunabilir kopyayı kaydeder. Diğer herkes kendi verilerini yedekler: özel randevular, telefonunun ayarları ve albümde kendi kayıtlarına ait fotoğraflar ve ses kayıtları. Ailesi olmayan yeni bir telefon her yedeği alabilir.

@@ -182,7 +182,18 @@ Jede Familie hat ihre eigene Datei und stellt für sich um, sobald alle Handys d
 <details>
 <summary><b>Wer darf Sicherungen anlegen?</b></summary>
 
-Sicherungen anlegen und einlesen können nur Familienadmins, also alle mit der Rolle „Eltern“. Das gilt auch für die automatische Sicherung, die lesbare Kopie und die ZIP-Datei mit Fotos. Wer in mehreren Familien ist, sichert nur die, in denen die Rolle „Eltern“ gilt. Ein neues Handy ohne Familie kann eine Sicherung einlesen.
+Alle Einträge einer Familie sichern nur Familienadmins, also alle mit der Rolle „Eltern“. Nur sie lesen eine solche Sicherung wieder ein und speichern die lesbare Kopie. Wer in mehreren Familien ist, sichert vollständig nur die, in denen die Rolle „Eltern“ gilt.
+
+Alle anderen sichern ihre eigenen Dinge: private Termine, die Einstellungen ihres Handys und im Album Fotos und Aufnahmen zu eigenen Einträgen. Das geht auch automatisch. Beim Einlesen kommt nur dazu, was fehlt, ersetzt wird nichts. Ein neues Handy ohne Familie kann jede Sicherung einlesen.
+
+</details>
+
+<details>
+<summary><b>Wer darf den Kalender exportieren?</b></summary>
+
+Eltern exportieren alles, was sie sehen. Bei allen anderen kommen nur eigene Termine und die Müllabfuhr in die Datei. Für Termine anderer bitten sie unter „Kalender exportieren“ die Eltern um Zustimmung. Die Anfrage und die Antwort kommen mit dem Abgleich. Eine Erlaubnis gilt 24 Stunden und nur für den angefragten Zeitraum.
+
+Ein Foto vom Bildschirm kann die App nicht verhindern.
 
 </details>
 

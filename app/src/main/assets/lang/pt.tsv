@@ -3133,7 +3133,6 @@ Zuletzt abgeglichen am {0} Uhr	Última sincronização: {0}
 Zwergentakt gleicht im WLAN und im Mobilfunk ab. Die Datei überträgt aber die App eures Speicherorts, zum Beispiel Google Drive, und die wartet oft auf WLAN. Stellt das bitte auf jedem Handy der Familie um:	O Zwergentakt sincroniza por Wi-Fi e com dados móveis. Mas é o Google Drive (por exemplo) que transfere o ficheiro, e muitas vezes espera pelo Wi-Fi. Mudem isso em cada telemóvel da família:
 Bei geschlossener App wird etwa alle 15 Minuten abgeglichen, im Mobilfunk etwa alle 30 Minuten, im Stromsparmodus seltener.	Com a app fechada, a sincronização é feita cerca de 15 em 15 minutos, com dados móveis cerca de 30 em 30 minutos, com menos frequência no modo de poupança.
 Im Mobilfunk spart Zwergentakt Daten: Eigene Einträge gehen gebündelt raus, höchstens einmal pro Minute. Neues von den anderen holt die App alle 5 Minuten, bei geschlossener App etwa alle 30 Minuten. Ein Tipp auf die Leiste gleicht sofort ab.	Com dados móveis, o Zwergentakt poupa dados: os teus registos seguem agrupados, no máximo uma vez por minuto. A app vai buscar as novidades dos outros de 5 em 5 minutos e, quando está fechada, cerca de 30 em 30 minutos. Um toque na barra sincroniza logo.
-Pinnwand, Abstimmungen, Einkaufslisten, Übergaben und Abgleich	Quadro, votações, listas de compras, entregas e sincronização
 Wenn der Abgleich nicht klappt	Quando a sincronização falha
 Hinweis schließen	Fechar o aviso
 Seit {0} nicht abgeglichen	Sem sincronizar há {0}
@@ -5049,6 +5048,40 @@ Was mache ich mit dem Abfallkalender im neuen Jahr?	O que faço com o calendári
 Neuer Abfallkalender	Novo calendário do lixo
 Nur für Familienadmins	Só para administradores da família
 Wer darf Sicherungen anlegen?	Quem pode criar cópias de segurança?
-Sicherungen nur für Familienadmins	Cópias só para administradores da família
-Sicherungen anlegen und einlesen können nur Familienadmins, also alle mit der Rolle „Eltern“. Das gilt auch für die automatische Sicherung, die lesbare Kopie und die ZIP-Datei mit Fotos. Wer in mehreren Familien ist, sichert nur die, in denen die Rolle „Eltern“ gilt. Ein neues Handy ohne Familie kann eine Sicherung einlesen.	Só os administradores da família, ou seja, quem tem a função «Pais», podem criar e importar cópias de segurança. Isto vale também para a cópia automática, a cópia legível e o ficheiro ZIP com fotos. Quem está em várias famílias guarda só aquelas em que tem a função «Pais». Um telemóvel novo sem família pode importar uma cópia.
 Anlegen und einlesen können sie nur Handys mit der Rolle „Eltern“. Private Termine auf anderen Handys haben deshalb keine Sicherung.	Só telemóveis com a função «Pais» as podem criar e importar. Por isso, os compromissos privados noutros telemóveis não têm cópia.
+Abgelehnt	Recusado
+Alle anderen sichern ihre eigenen Dinge, also private Termine und Einstellungen. Termine anderer exportieren sie nur mit Zustimmung der Eltern.	Todos os outros guardam o que é seu, ou seja, compromissos privados e definições. Só exportam compromissos de outros com o consentimento dos pais.
+Anfrage an die Eltern	Pedido aos pais
+Anfrage zurückziehen	Retirar pedido
+Anfragen an die Eltern	Pedidos aos pais
+Darin stehen deine privaten Termine und die Einstellungen dieses Handys. Die gemeinsamen Einträge liegen in der Familien-Datei, sichern können sie die Eltern.	Contém os teus compromissos privados e as definições deste telemóvel. As entradas comuns estão no ficheiro da família e podem ser guardadas pelos pais.
+Dazu kommen deine Einstellungen. Alles andere auf diesem Handy bleibt, wie es ist.	As tuas definições também são adicionadas. Tudo o resto neste telemóvel fica como está.
+Die Anfrage geht mit dem nächsten Abgleich an die Eltern.	O pedido segue para os pais na próxima sincronização.
+Die Eltern haben abgelehnt: {0}.	Os pais recusaram: {0}.
+Die Eltern haben zugestimmt. Das gilt bis {0}.	Os pais deram o consentimento. É válido até {0}.
+Die Eltern sind gefragt: {0}. Ihre Antwort kommt mit dem Abgleich.	Os pais foram consultados: {0}. A resposta chega com a sincronização.
+Eigene Sicherung	Cópia própria
+Eigene Sicherung eingelesen	Cópia própria importada
+Eigene Sicherung einlesen?	Importar a cópia própria?
+Eltern exportieren alles, was sie sehen. Bei allen anderen kommen nur eigene Termine und die Müllabfuhr in die Datei. Für Termine anderer bitten sie unter „Kalender exportieren“ die Eltern um Zustimmung. Die Anfrage und die Antwort kommen mit dem Abgleich. Eine Erlaubnis gilt 24 Stunden und nur für den angefragten Zeitraum. Ein Foto vom Bildschirm kann die App nicht verhindern.	Os pais exportam tudo o que veem. Para todos os outros, só os próprios compromissos e a recolha de lixo vão para o ficheiro. Para compromissos de outros, pedem o consentimento dos pais em «Exportar calendário». O pedido e a resposta chegam com a sincronização. A autorização vale 24 horas e só para o período pedido. A aplicação não consegue impedir uma fotografia do ecrã.
+Eltern um Zustimmung bitten	Pedir o consentimento dos pais
+Erlauben	Permitir
+Erlaubt für 24 Stunden	Permitido durante 24 horas
+Ganze Familien sichern nur Eltern	Só os pais guardam famílias inteiras
+In der Datei stehen dann auch Termine anderer aus der Familie, mit Orten und Notizen, soweit {0} sie in der App sehen darf. Die Erlaubnis gilt 24 Stunden. Eine gespeicherte Datei lässt sich nicht zurückholen.	O ficheiro passa a incluir também compromissos de outras pessoas da família, com locais e notas, na medida em que {0} os possa ver na aplicação. A autorização vale 24 horas. Um ficheiro guardado não pode ser recuperado.
+Jemand aus der Familie	Alguém da família
+Neue private Termine: {0}	Novos compromissos privados: {0}
+Ohne Zustimmung der Eltern kommen nur deine eigenen Termine und die Müllabfuhr in die Datei.	Sem o consentimento dos pais, só os teus compromissos e a recolha de lixo vão para o ficheiro.
+Ohne passendes Kind oder passende Familie auf diesem Handy: {0}. Nimm zuerst die Einladung deiner Familie an und lies die Datei danach noch einmal ein.	Sem criança ou família correspondente neste telemóvel: {0}. Aceita primeiro o convite da tua família e volta depois a importar o ficheiro.
+Pinnwand, Abstimmungen, Einkaufslisten, Übergaben, Abgleich und Anfragen	Quadro, votações, listas de compras, entregas, sincronização e pedidos
+Schon eingetragen: {0}	Já registados: {0}
+Termine anderer	Compromissos de outros
+Tippe, um zu antworten.	Toca para responder.
+Trage zuerst unter „Familie“ deinen Namen ein.	Escreve primeiro o teu nome em «Família».
+Wer darf den Kalender exportieren?	Quem pode exportar o calendário?
+Wo du nicht die Rolle „Eltern“ hast, kommt nur mit, was zu deinen eigenen Einträgen gehört.	Onde não tens a função «Pais», só é incluído o que pertence às tuas próprias entradas.
+Zeitraum: {0}	Período: {0}
+die Person	a pessoa
+{0} möchte den Kalender exportieren.	{0} gostaria de exportar o calendário.
+Deine privaten Termine und Einstellungen	Os teus compromissos privados e definições
+Alle Einträge einer Familie sichern nur Familienadmins, also alle mit der Rolle „Eltern“. Nur sie lesen eine solche Sicherung wieder ein und speichern die lesbare Kopie. Alle anderen sichern ihre eigenen Dinge: private Termine, die Einstellungen ihres Handys und im Album Fotos und Aufnahmen zu eigenen Einträgen. Ein neues Handy ohne Familie kann jede Sicherung einlesen.	Só os administradores da família, ou seja, quem tem a função «Pais», guardam todas as entradas de uma família. Só eles importam uma cópia dessas e guardam a cópia legível. Todos os outros guardam o que é seu: compromissos privados, as definições do seu telemóvel e, no álbum, fotos e gravações das próprias entradas. Um telemóvel novo sem família pode importar qualquer cópia.

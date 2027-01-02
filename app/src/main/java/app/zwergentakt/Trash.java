@@ -25,7 +25,7 @@ final class Trash {
     static final String SLEEPS = "sleeps", EVENTS = "events", DATES = "appointments", STOCK = "stock", THINGS = "things";
     /** Angaben über fremde Kinder sind sofort weg, wenn eine Organisation sie löscht. Dazu Verwaltung der Familie und Stimmen. Das löscht die App oft von selbst, zurückholen ergäbe keinen Sinn. */
     private static final Set<String> SKIP = new HashSet<>(Arrays.asList(Thing.VOTE, Thing.ROLE, Thing.RIGHTS, Thing.HOME, Thing.PERSON, Thing.KEY, Thing.CARE, Thing.ECHO, Thing.SETUP, Thing.CHECK, Thing.FIRST, Thing.LAND,
-            Thing.ORG, Thing.GROUP, Thing.PUPIL, Thing.SHEET, Thing.REPLY, Thing.LINK, Thing.RETURN));
+            Thing.ORG, Thing.GROUP, Thing.PUPIL, Thing.SHEET, Thing.REPLY, Thing.LINK, Thing.RETURN, Thing.ASK));
 
     private Trash() {}
 

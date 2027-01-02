@@ -547,6 +547,9 @@ final class TodayPage {
         String other = Sync.versions(a, store.id);
         if (!other.isEmpty()) hint(texts, actions, T.t("Verschiedene App-Versionen"), other, a::family);
         hint(texts, actions, T.t("Neu vom anderen Elternteil"), a.keep.news(), MainActivity.HANDOVER);
+        // Darauf wartet jemand, das soll nicht zwischen anderen Hinweisen untergehen.
+        if (a.dates.asks.waits()) a.card(T.t("Kalender exportieren"), a.dates.asks.news(), a.dates.asks::tap);
+        else hint(texts, actions, T.t("Kalender exportieren"), a.dates.asks.news(), a.dates.asks::tap);
         hint(texts, actions, T.t("Betreuung"), a.hands.news(), MainActivity.CARE);
         if (!a.team.card(MainActivity.BOARD)) hint(texts, actions, T.t("Familienpinnwand"), ParentLock.veil(a, MainActivity.BOARD, a.team.news()), MainActivity.BOARD);
         if (!a.team.card(MainActivity.JOBS)) hint(texts, actions, T.t("Du bist dran"), ParentLock.veil(a, MainActivity.JOBS, a.team.myJobs()), MainActivity.JOBS);

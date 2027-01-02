@@ -3132,7 +3132,6 @@ Zuletzt abgeglichen am {0} Uhr	Last synced on {0}
 Zwergentakt gleicht im WLAN und im Mobilfunk ab. Die Datei überträgt aber die App eures Speicherorts, zum Beispiel Google Drive, und die wartet oft auf WLAN. Stellt das bitte auf jedem Handy der Familie um:	Zwergentakt syncs over Wi-Fi and mobile data. But Google Drive (for example) transfers the file, and it often waits for Wi-Fi. Please change this on every phone in the family:
 Bei geschlossener App wird etwa alle 15 Minuten abgeglichen, im Mobilfunk etwa alle 30 Minuten, im Stromsparmodus seltener.	While the app is closed it syncs about every 15 minutes, over mobile data about every 30 minutes, less often in battery saver mode.
 Im Mobilfunk spart Zwergentakt Daten: Eigene Einträge gehen gebündelt raus, höchstens einmal pro Minute. Neues von den anderen holt die App alle 5 Minuten, bei geschlossener App etwa alle 30 Minuten. Ein Tipp auf die Leiste gleicht sofort ab.	Over mobile data Zwergentakt saves data: your own entries are sent in bundles, at most once a minute. The app fetches news from the others every 5 minutes, and about every 30 minutes while it is closed. A tap on the bar syncs right away.
-Pinnwand, Abstimmungen, Einkaufslisten, Übergaben und Abgleich	Board, polls, shopping lists, handovers and syncing
 Wenn der Abgleich nicht klappt	When syncing fails
 Hinweis schließen	Close hint
 Seit {0} nicht abgeglichen	Not synced for {0}
@@ -5049,6 +5048,40 @@ Was mache ich mit dem Abfallkalender im neuen Jahr?	What do I do with the waste 
 Neuer Abfallkalender	New waste calendar
 Nur für Familienadmins	Family admins only
 Wer darf Sicherungen anlegen?	Who can create backups?
-Sicherungen nur für Familienadmins	Backups for family admins only
-Sicherungen anlegen und einlesen können nur Familienadmins, also alle mit der Rolle „Eltern“. Das gilt auch für die automatische Sicherung, die lesbare Kopie und die ZIP-Datei mit Fotos. Wer in mehreren Familien ist, sichert nur die, in denen die Rolle „Eltern“ gilt. Ein neues Handy ohne Familie kann eine Sicherung einlesen.	Only family admins, that is everyone with the role “Parents”, can create and import backups. This also applies to the automatic backup, the readable copy and the ZIP file with photos. If you are in several families, you back up only those where you have the role “Parents”. A new phone without a family can import a backup.
 Anlegen und einlesen können sie nur Handys mit der Rolle „Eltern“. Private Termine auf anderen Handys haben deshalb keine Sicherung.	Only phones with the role “Parents” can create and import them. Private appointments on other phones therefore have no backup.
+Abgelehnt	Declined
+Alle anderen sichern ihre eigenen Dinge, also private Termine und Einstellungen. Termine anderer exportieren sie nur mit Zustimmung der Eltern.	Everyone else backs up their own things, that is private appointments and settings. They export other people’s appointments only with the parents’ consent.
+Anfrage an die Eltern	Request to the parents
+Anfrage zurückziehen	Withdraw request
+Anfragen an die Eltern	Requests to the parents
+Darin stehen deine privaten Termine und die Einstellungen dieses Handys. Die gemeinsamen Einträge liegen in der Familien-Datei, sichern können sie die Eltern.	It contains your private appointments and this phone’s settings. The shared entries are in the family file, and the parents can back them up.
+Dazu kommen deine Einstellungen. Alles andere auf diesem Handy bleibt, wie es ist.	Your settings are added too. Everything else on this phone stays as it is.
+Die Anfrage geht mit dem nächsten Abgleich an die Eltern.	The request goes to the parents with the next sync.
+Die Eltern haben abgelehnt: {0}.	The parents declined: {0}.
+Die Eltern haben zugestimmt. Das gilt bis {0}.	The parents agreed. This is valid until {0}.
+Die Eltern sind gefragt: {0}. Ihre Antwort kommt mit dem Abgleich.	The parents have been asked: {0}. Their answer comes with the sync.
+Eigene Sicherung	Own backup
+Eigene Sicherung eingelesen	Own backup imported
+Eigene Sicherung einlesen?	Import own backup?
+Eltern exportieren alles, was sie sehen. Bei allen anderen kommen nur eigene Termine und die Müllabfuhr in die Datei. Für Termine anderer bitten sie unter „Kalender exportieren“ die Eltern um Zustimmung. Die Anfrage und die Antwort kommen mit dem Abgleich. Eine Erlaubnis gilt 24 Stunden und nur für den angefragten Zeitraum. Ein Foto vom Bildschirm kann die App nicht verhindern.	Parents export everything they can see. For everyone else, only their own appointments and waste collection go into the file. For other people’s appointments, they ask the parents for consent under “Export calendar”. The request and the answer come with the sync. Permission lasts 24 hours and covers only the requested period. The app cannot prevent a photo of the screen.
+Eltern um Zustimmung bitten	Ask the parents for consent
+Erlauben	Allow
+Erlaubt für 24 Stunden	Allowed for 24 hours
+Ganze Familien sichern nur Eltern	Only parents back up whole families
+In der Datei stehen dann auch Termine anderer aus der Familie, mit Orten und Notizen, soweit {0} sie in der App sehen darf. Die Erlaubnis gilt 24 Stunden. Eine gespeicherte Datei lässt sich nicht zurückholen.	The file will then also contain other family members’ appointments, with places and notes, as far as {0} may see them in the app. Permission lasts 24 hours. A saved file cannot be taken back.
+Jemand aus der Familie	Someone in the family
+Neue private Termine: {0}	New private appointments: {0}
+Ohne Zustimmung der Eltern kommen nur deine eigenen Termine und die Müllabfuhr in die Datei.	Without the parents’ consent, only your own appointments and waste collection go into the file.
+Ohne passendes Kind oder passende Familie auf diesem Handy: {0}. Nimm zuerst die Einladung deiner Familie an und lies die Datei danach noch einmal ein.	Without a matching child or family on this phone: {0}. Accept your family’s invitation first, then import the file again.
+Pinnwand, Abstimmungen, Einkaufslisten, Übergaben, Abgleich und Anfragen	Board, polls, shopping lists, handovers, syncing and requests
+Schon eingetragen: {0}	Already entered: {0}
+Termine anderer	Other people’s appointments
+Tippe, um zu antworten.	Tap to answer.
+Trage zuerst unter „Familie“ deinen Namen ein.	First enter your name under “Family”.
+Wer darf den Kalender exportieren?	Who can export the calendar?
+Wo du nicht die Rolle „Eltern“ hast, kommt nur mit, was zu deinen eigenen Einträgen gehört.	Where you do not have the role “Parents”, only what belongs to your own entries is included.
+Zeitraum: {0}	Period: {0}
+die Person	the person
+{0} möchte den Kalender exportieren.	{0} would like to export the calendar.
+Deine privaten Termine und Einstellungen	Your private appointments and settings
+Alle Einträge einer Familie sichern nur Familienadmins, also alle mit der Rolle „Eltern“. Nur sie lesen eine solche Sicherung wieder ein und speichern die lesbare Kopie. Alle anderen sichern ihre eigenen Dinge: private Termine, die Einstellungen ihres Handys und im Album Fotos und Aufnahmen zu eigenen Einträgen. Ein neues Handy ohne Familie kann jede Sicherung einlesen.	Only family admins, that is everyone with the role “Parents”, back up all entries of a family. Only they can import such a backup and save the readable copy. Everyone else backs up their own things: private appointments, their phone’s settings and, in the album, photos and recordings for their own entries. A new phone without a family can import any backup.

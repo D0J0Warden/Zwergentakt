@@ -209,7 +209,7 @@ final class Team {
 
     /** Noch offen an Pinnwand, bei Abstimmungen oder auf der Einkaufsliste. */
     static boolean current(Thing t) {
-        return t.kind.equals(Thing.PIN) && t.count == 0 || t.kind.equals(Thing.POLL) && t.count == 0 && t.state == 0 || t.kind.equals(Thing.SHOP) && t.state == 0;
+        return t.kind.equals(Thing.PIN) && t.count == 0 || t.kind.equals(Thing.POLL) && t.count == 0 && t.state == 0 || t.kind.equals(Thing.SHOP) && t.state == 0 || t.kind.equals(Thing.ASK) && t.state == Asks.OPEN;
     }
 
     /** Was ein Abgleich neu gebracht hat, je Art die Zeilen für die Benachrichtigung. known: Kennungen von vorher. */
@@ -218,7 +218,7 @@ final class Team {
         for (Thing t : things) {
             // Beim ersten Abgleich kommt vieles auf einmal, das nicht neu ist.
             if (!current(t) || known.contains(t.id) || t.mod < now - 2 * SleepMath.DAY || !me.isEmpty() && t.by.equals(me) || rights != null && rights.level(t) == Rights.HIDE) continue;
-            out.computeIfAbsent(t.kind, x -> new ArrayList<>()).add(t.kind.equals(Thing.SHOP) || t.by.isEmpty() ? t.title : t.by + ": " + t.title);
+            out.computeIfAbsent(t.kind, x -> new ArrayList<>()).add(t.kind.equals(Thing.ASK) ? Asks.ask(t) : t.kind.equals(Thing.SHOP) || t.by.isEmpty() ? t.title : t.by + ": " + t.title);
         }
         return out;
     }

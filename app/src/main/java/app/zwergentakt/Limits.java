@@ -50,7 +50,7 @@ final class Limits {
 
             new Row(2, ALL, "📷", "Fotos und Aufnahmen bleiben auf dem Gerät", "Abgeglichen wird nur der Text. Andere sehen und hören sie nicht. Ausnahme: Sprachnachrichten an der Familienpinnwand.", DIARY, ALBUM, DATES, GIFTS, WISHES, DAYCARE, SCHOOL, TASKS, MEALS, EXAMS, EVENINGS, BOARD),
             new Row(2, ALL, "💾", "Sicherung ohne Fotos", "In der normalen Sicherung fehlen Fotos und Aufnahmen. Im Album lassen sie sich als ZIP sichern.", ALBUM, SETTINGS, MORE),
-            new Row(2, ALL, "👥", "Sicherungen nur für Familienadmins", "Anlegen und einlesen können sie nur Handys mit der Rolle „Eltern“. Private Termine auf anderen Handys haben deshalb keine Sicherung.", ALBUM, SETTINGS, MORE),
+            new Row(2, ALL, "👥", "Ganze Familien sichern nur Eltern", "Alle anderen sichern ihre eigenen Dinge, also private Termine und Einstellungen. Termine anderer exportieren sie nur mit Zustimmung der Eltern.", ALBUM, SETTINGS, MORE),
             new Row(2, ALL, "🎤", "Aus Sprache wird Text", "Das übernimmt die Spracherkennung von Handy oder Browser, meist von Google und über das Internet. Eine Aufnahme gleichzeitig mitschreiben geht ab Android 13, am Computer mit Chrome oder Edge.", DIARY, DATES, DAYCARE, SCHOOL, TASKS, MEALS, EXAMS, EVENINGS, BOARD, GIFTS, WISHES),
             new Row(2, ALL, "🔎", "Text aus Fotos", "Gedrucktes klappt gut, Handschrift meistens nicht. Prüfe alles vor dem Speichern.", DATES, DAYCARE, SCHOOL, TASKS, MEALS, EXAMS, EVENINGS),
             new Row(2, ALL, "🗑️", "Papierkorb", "Der Papierkorb liegt nur auf diesem Handy, nicht in der Familien-Datei und nicht in Sicherungen.", MainActivity.TRASH),

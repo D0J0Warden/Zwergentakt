@@ -3133,7 +3133,6 @@ Zuletzt abgeglichen am {0} Uhr	Последняя синхронизация: {0
 Zwergentakt gleicht im WLAN und im Mobilfunk ab. Die Datei überträgt aber die App eures Speicherorts, zum Beispiel Google Drive, und die wartet oft auf WLAN. Stellt das bitte auf jedem Handy der Familie um:	Zwergentakt синхронизирует через Wi-Fi и мобильный интернет. Но файл передаёт Google Диск (например), а он часто ждёт Wi-Fi. Измените это на каждом телефоне семьи:
 Bei geschlossener App wird etwa alle 15 Minuten abgeglichen, im Mobilfunk etwa alle 30 Minuten, im Stromsparmodus seltener.	Когда приложение закрыто, синхронизация идёт примерно каждые 15 минут, через мобильный интернет примерно каждые 30 минут, в режиме экономии реже.
 Im Mobilfunk spart Zwergentakt Daten: Eigene Einträge gehen gebündelt raus, höchstens einmal pro Minute. Neues von den anderen holt die App alle 5 Minuten, bei geschlossener App etwa alle 30 Minuten. Ein Tipp auf die Leiste gleicht sofort ab.	В мобильном интернете Zwergentakt экономит трафик: твои записи отправляются вместе, не чаще раза в минуту. Новости от других приложение получает каждые 5 минут, а в закрытом виде примерно каждые 30 минут. Нажатие на панель синхронизирует сразу.
-Pinnwand, Abstimmungen, Einkaufslisten, Übergaben und Abgleich	Доска, голосования, списки покупок, передачи и синхронизация
 Wenn der Abgleich nicht klappt	Когда синхронизация не удаётся
 Hinweis schließen	Закрыть подсказку
 Seit {0} nicht abgeglichen	Без синхронизации уже {0}
@@ -5049,6 +5048,40 @@ Was mache ich mit dem Abfallkalender im neuen Jahr?	Что делать с ка�
 Neuer Abfallkalender	Новый календарь вывоза мусора
 Nur für Familienadmins	Только для администраторов семьи
 Wer darf Sicherungen anlegen?	Кто может создавать резервные копии?
-Sicherungen nur für Familienadmins	Резервные копии только для администраторов семьи
-Sicherungen anlegen und einlesen können nur Familienadmins, also alle mit der Rolle „Eltern“. Das gilt auch für die automatische Sicherung, die lesbare Kopie und die ZIP-Datei mit Fotos. Wer in mehreren Familien ist, sichert nur die, in denen die Rolle „Eltern“ gilt. Ein neues Handy ohne Familie kann eine Sicherung einlesen.	Создавать и загружать резервные копии могут только администраторы семьи, то есть все с ролью «Родители». Это касается и автоматической копии, читаемой копии и ZIP-файла с фото. Кто состоит в нескольких семьях, сохраняет только те, где есть роль «Родители». Новый телефон без семьи может загрузить копию.
 Anlegen und einlesen können sie nur Handys mit der Rolle „Eltern“. Private Termine auf anderen Handys haben deshalb keine Sicherung.	Создавать и загружать их могут только телефоны с ролью «Родители». Поэтому у личных встреч на других телефонах нет резервной копии.
+Abgelehnt	Отклонено
+Alle anderen sichern ihre eigenen Dinge, also private Termine und Einstellungen. Termine anderer exportieren sie nur mit Zustimmung der Eltern.	Все остальные сохраняют своё: личные встречи и настройки. Чужие встречи они экспортируют только с согласия родителей.
+Anfrage an die Eltern	Запрос родителям
+Anfrage zurückziehen	Отозвать запрос
+Anfragen an die Eltern	Запросы родителям
+Darin stehen deine privaten Termine und die Einstellungen dieses Handys. Die gemeinsamen Einträge liegen in der Familien-Datei, sichern können sie die Eltern.	В ней твои личные встречи и настройки этого телефона. Общие записи находятся в файле семьи, сохранить их могут родители.
+Dazu kommen deine Einstellungen. Alles andere auf diesem Handy bleibt, wie es ist.	Добавятся и твои настройки. Всё остальное на этом телефоне останется как есть.
+Die Anfrage geht mit dem nächsten Abgleich an die Eltern.	Запрос уйдёт родителям при следующей синхронизации.
+Die Eltern haben abgelehnt: {0}.	Родители отказали: {0}.
+Die Eltern haben zugestimmt. Das gilt bis {0}.	Родители согласились. Действует до {0}.
+Die Eltern sind gefragt: {0}. Ihre Antwort kommt mit dem Abgleich.	Запрос отправлен родителям: {0}. Ответ придёт с синхронизацией.
+Eigene Sicherung	Своя резервная копия
+Eigene Sicherung eingelesen	Своя резервная копия загружена
+Eigene Sicherung einlesen?	Загрузить свою резервную копию?
+Eltern exportieren alles, was sie sehen. Bei allen anderen kommen nur eigene Termine und die Müllabfuhr in die Datei. Für Termine anderer bitten sie unter „Kalender exportieren“ die Eltern um Zustimmung. Die Anfrage und die Antwort kommen mit dem Abgleich. Eine Erlaubnis gilt 24 Stunden und nur für den angefragten Zeitraum. Ein Foto vom Bildschirm kann die App nicht verhindern.	Родители экспортируют всё, что видят. У всех остальных в файл попадают только свои встречи и вывоз мусора. Чтобы добавить чужие встречи, они просят согласия родителей в «Экспортировать календарь». Запрос и ответ приходят с синхронизацией. Разрешение действует 24 часа и только для указанного периода. Помешать сфотографировать экран приложение не может.
+Eltern um Zustimmung bitten	Попросить согласия родителей
+Erlauben	Разрешить
+Erlaubt für 24 Stunden	Разрешено на 24 часа
+Ganze Familien sichern nur Eltern	Всю семью сохраняют только родители
+In der Datei stehen dann auch Termine anderer aus der Familie, mit Orten und Notizen, soweit {0} sie in der App sehen darf. Die Erlaubnis gilt 24 Stunden. Eine gespeicherte Datei lässt sich nicht zurückholen.	В файле тогда будут и встречи других членов семьи, с местами и заметками, насколько их может видеть в приложении {0}. Разрешение действует 24 часа. Сохранённый файл нельзя отозвать.
+Jemand aus der Familie	Кто-то из семьи
+Neue private Termine: {0}	Новые личные встречи: {0}
+Ohne Zustimmung der Eltern kommen nur deine eigenen Termine und die Müllabfuhr in die Datei.	Без согласия родителей в файл попадают только твои встречи и вывоз мусора.
+Ohne passendes Kind oder passende Familie auf diesem Handy: {0}. Nimm zuerst die Einladung deiner Familie an und lies die Datei danach noch einmal ein.	Без подходящего ребёнка или семьи на этом телефоне: {0}. Сначала прими приглашение своей семьи, а затем загрузи файл ещё раз.
+Pinnwand, Abstimmungen, Einkaufslisten, Übergaben, Abgleich und Anfragen	Доска, голосования, списки покупок, передачи, синхронизация и запросы
+Schon eingetragen: {0}	Уже внесено: {0}
+Termine anderer	Чужие встречи
+Tippe, um zu antworten.	Нажми, чтобы ответить.
+Trage zuerst unter „Familie“ deinen Namen ein.	Сначала укажи своё имя в разделе «Семья».
+Wer darf den Kalender exportieren?	Кто может экспортировать календарь?
+Wo du nicht die Rolle „Eltern“ hast, kommt nur mit, was zu deinen eigenen Einträgen gehört.	Там, где у тебя нет роли «Родители», добавляется только то, что относится к твоим записям.
+Zeitraum: {0}	Период: {0}
+die Person	этот человек
+{0} möchte den Kalender exportieren.	{0} хочет экспортировать календарь.
+Deine privaten Termine und Einstellungen	Твои личные встречи и настройки
+Alle Einträge einer Familie sichern nur Familienadmins, also alle mit der Rolle „Eltern“. Nur sie lesen eine solche Sicherung wieder ein und speichern die lesbare Kopie. Alle anderen sichern ihre eigenen Dinge: private Termine, die Einstellungen ihres Handys und im Album Fotos und Aufnahmen zu eigenen Einträgen. Ein neues Handy ohne Familie kann jede Sicherung einlesen.	Все записи семьи сохраняют только администраторы семьи, то есть все с ролью «Родители». Только они загружают такую копию и сохраняют читаемую копию. Все остальные сохраняют своё: личные встречи, настройки своего телефона, а в альбоме фото и аудиозаписи к своим записям. Новый телефон без семьи может загрузить любую копию.

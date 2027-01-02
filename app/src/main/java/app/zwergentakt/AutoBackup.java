@@ -82,8 +82,7 @@ final class AutoBackup {
         Context c = context.getApplicationContext();
         SharedPreferences p = prefs(c);
         String today = LocalDate.now().toString();
-        // Ohne die Rolle Eltern ruht sie, der Ordner bleibt gemerkt.
-        if (!active(c) || !Children.saves(c) || today.equals(p.getString("last", "")) || store.sleeps.isEmpty() && store.events.isEmpty() && !Children.several(c)) return;
+        if (!active(c) || today.equals(p.getString("last", "")) || store.sleeps.isEmpty() && store.events.isEmpty() && !Children.several(c) && !Own.any(c)) return;
         String text = Keys.seal(c, Children.backup(c));
         // Sofort merken, damit nicht zwei Läufe zugleich schreiben.
         p.edit().putString("last", today).apply();

@@ -99,10 +99,15 @@ final class DinnerPage {
 
     /** Alles aus dem Essensplan aller Familien, was dieses Handy sehen darf. */
     List<Thing> between(long from, long to) {
+        return between(from, to, null);
+    }
+
+    /** gate = was in eine Datei darf, null = alles zum Ansehen. */
+    List<Thing> between(long from, long to, Asks.Gate gate) {
         List<Thing> l = new ArrayList<>();
         for (int f : Homes.ids(a)) {
             Store s = a.team.store(f);
-            if (s.sees(Rights.DINNER)) for (long d = from; d <= to; d++) l.addAll(on(s.things, d));
+            if (s.sees(Rights.DINNER)) for (long d = from; d <= to; d++) if (gate == null || gate.open(f, d)) l.addAll(on(s.things, d));
         }
         return l;
     }

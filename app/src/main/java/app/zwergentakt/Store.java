@@ -511,6 +511,23 @@ final class Store {
         }
     }
 
+    /** Nur die privaten Termine, null = keine. */
+    JSONObject secrets() throws JSONException {
+        Store x = new Store();
+        for (Appointment t : appointments) if (t.secret) x.appointments.add(t);
+        for (Thing t : things) if (t.secret && t.kind.equals(Thing.DATE)) x.things.add(t);
+        return x.appointments.isEmpty() && x.things.isEmpty() ? null : x.moreJson();
+    }
+
+    static Store secrets(JSONObject more) throws JSONException {
+        Store x = new Store();
+        x.readMore(more);
+        // Was nicht privat ist, kommt von der Familie und nicht aus einer eigenen Sicherung.
+        x.appointments.removeIf(t -> !t.secret);
+        x.things.removeIf(t -> !t.secret || !t.kind.equals(Thing.DATE));
+        return x;
+    }
+
     /** Eine Sicherung darf nicht verraten, was die Rolle verbirgt: Wieder eingelesen gälte sie nicht mehr. */
     private JSONObject open(JSONObject more) throws JSONException {
         List<Thing> l = new ArrayList<>(things);

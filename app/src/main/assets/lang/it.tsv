@@ -3133,7 +3133,6 @@ Zuletzt abgeglichen am {0} Uhr	Ultima sincronizzazione: {0}
 Zwergentakt gleicht im WLAN und im Mobilfunk ab. Die Datei überträgt aber die App eures Speicherorts, zum Beispiel Google Drive, und die wartet oft auf WLAN. Stellt das bitte auf jedem Handy der Familie um:	Zwergentakt si sincronizza con il Wi-Fi e con i dati mobili. Ma il file lo trasferisce Google Drive (per esempio), che spesso aspetta il Wi-Fi. Cambiatelo su ogni telefono della famiglia:
 Bei geschlossener App wird etwa alle 15 Minuten abgeglichen, im Mobilfunk etwa alle 30 Minuten, im Stromsparmodus seltener.	Con l’app chiusa la sincronizzazione avviene circa ogni 15 minuti, con i dati mobili circa ogni 30, più raramente in risparmio energetico.
 Im Mobilfunk spart Zwergentakt Daten: Eigene Einträge gehen gebündelt raus, höchstens einmal pro Minute. Neues von den anderen holt die App alle 5 Minuten, bei geschlossener App etwa alle 30 Minuten. Ein Tipp auf die Leiste gleicht sofort ab.	Con i dati mobili Zwergentakt risparmia dati: le tue voci partono raggruppate, al massimo una volta al minuto. L’app cerca le novità degli altri ogni 5 minuti e, quando è chiusa, circa ogni 30. Un tocco sulla barra sincronizza subito.
-Pinnwand, Abstimmungen, Einkaufslisten, Übergaben und Abgleich	Bacheca, votazioni, liste della spesa, affidamenti e sincronizzazione
 Wenn der Abgleich nicht klappt	Quando la sincronizzazione non riesce
 Hinweis schließen	Chiudi l’avviso
 Seit {0} nicht abgeglichen	Non sincronizzato da {0}
@@ -5049,6 +5048,40 @@ Was mache ich mit dem Abfallkalender im neuen Jahr?	Cosa faccio con il calendari
 Neuer Abfallkalender	Nuovo calendario dei rifiuti
 Nur für Familienadmins	Solo per gli amministratori della famiglia
 Wer darf Sicherungen anlegen?	Chi può creare backup?
-Sicherungen nur für Familienadmins	Backup solo per gli amministratori della famiglia
-Sicherungen anlegen und einlesen können nur Familienadmins, also alle mit der Rolle „Eltern“. Das gilt auch für die automatische Sicherung, die lesbare Kopie und die ZIP-Datei mit Fotos. Wer in mehreren Familien ist, sichert nur die, in denen die Rolle „Eltern“ gilt. Ein neues Handy ohne Familie kann eine Sicherung einlesen.	Solo gli amministratori della famiglia, cioè chi ha il ruolo «Genitori», possono creare e importare backup. Vale anche per il backup automatico, la copia leggibile e il file ZIP con le foto. Chi è in più famiglie salva solo quelle in cui ha il ruolo «Genitori». Un telefono nuovo senza famiglia può importare un backup.
 Anlegen und einlesen können sie nur Handys mit der Rolle „Eltern“. Private Termine auf anderen Handys haben deshalb keine Sicherung.	Solo i telefoni con il ruolo «Genitori» possono crearli e importarli. Gli appuntamenti privati su altri telefoni non hanno quindi backup.
+Abgelehnt	Rifiutato
+Alle anderen sichern ihre eigenen Dinge, also private Termine und Einstellungen. Termine anderer exportieren sie nur mit Zustimmung der Eltern.	Tutti gli altri salvano le proprie cose, cioè appuntamenti privati e impostazioni. Esportano gli appuntamenti altrui solo con il consenso dei genitori.
+Anfrage an die Eltern	Richiesta ai genitori
+Anfrage zurückziehen	Ritira richiesta
+Anfragen an die Eltern	Richieste ai genitori
+Darin stehen deine privaten Termine und die Einstellungen dieses Handys. Die gemeinsamen Einträge liegen in der Familien-Datei, sichern können sie die Eltern.	Contiene i tuoi appuntamenti privati e le impostazioni di questo telefono. Le voci comuni sono nel file della famiglia, possono salvarle i genitori.
+Dazu kommen deine Einstellungen. Alles andere auf diesem Handy bleibt, wie es ist.	Si aggiungono le tue impostazioni. Tutto il resto su questo telefono resta com’è.
+Die Anfrage geht mit dem nächsten Abgleich an die Eltern.	La richiesta arriva ai genitori con la prossima sincronizzazione.
+Die Eltern haben abgelehnt: {0}.	I genitori hanno rifiutato: {0}.
+Die Eltern haben zugestimmt. Das gilt bis {0}.	I genitori hanno acconsentito. Vale fino a {0}.
+Die Eltern sind gefragt: {0}. Ihre Antwort kommt mit dem Abgleich.	Richiesta inviata ai genitori: {0}. La risposta arriva con la sincronizzazione.
+Eigene Sicherung	Backup personale
+Eigene Sicherung eingelesen	Backup personale importato
+Eigene Sicherung einlesen?	Importare il backup personale?
+Eltern exportieren alles, was sie sehen. Bei allen anderen kommen nur eigene Termine und die Müllabfuhr in die Datei. Für Termine anderer bitten sie unter „Kalender exportieren“ die Eltern um Zustimmung. Die Anfrage und die Antwort kommen mit dem Abgleich. Eine Erlaubnis gilt 24 Stunden und nur für den angefragten Zeitraum. Ein Foto vom Bildschirm kann die App nicht verhindern.	I genitori esportano tutto ciò che vedono. Per tutti gli altri, nel file vanno solo i propri appuntamenti e la raccolta rifiuti. Per gli appuntamenti altrui chiedono il consenso dei genitori in «Esporta calendario». Richiesta e risposta arrivano con la sincronizzazione. Il permesso vale 24 ore e solo per il periodo richiesto. L’app non può impedire una foto dello schermo.
+Eltern um Zustimmung bitten	Chiedi il consenso dei genitori
+Erlauben	Consenti
+Erlaubt für 24 Stunden	Consentito per 24 ore
+Ganze Familien sichern nur Eltern	Solo i genitori salvano intere famiglie
+In der Datei stehen dann auch Termine anderer aus der Familie, mit Orten und Notizen, soweit {0} sie in der App sehen darf. Die Erlaubnis gilt 24 Stunden. Eine gespeicherte Datei lässt sich nicht zurückholen.	Il file conterrà anche appuntamenti di altri della famiglia, con luoghi e note, per quanto {0} può vederli nell’app. Il permesso vale 24 ore. Un file salvato non si può ritirare.
+Jemand aus der Familie	Qualcuno della famiglia
+Neue private Termine: {0}	Nuovi appuntamenti privati: {0}
+Ohne Zustimmung der Eltern kommen nur deine eigenen Termine und die Müllabfuhr in die Datei.	Senza il consenso dei genitori, nel file vanno solo i tuoi appuntamenti e la raccolta rifiuti.
+Ohne passendes Kind oder passende Familie auf diesem Handy: {0}. Nimm zuerst die Einladung deiner Familie an und lies die Datei danach noch einmal ein.	Senza un bambino o una famiglia corrispondente su questo telefono: {0}. Accetta prima l’invito della tua famiglia, poi importa di nuovo il file.
+Pinnwand, Abstimmungen, Einkaufslisten, Übergaben, Abgleich und Anfragen	Bacheca, votazioni, liste della spesa, affidamenti, sincronizzazione e richieste
+Schon eingetragen: {0}	Già inseriti: {0}
+Termine anderer	Appuntamenti di altri
+Tippe, um zu antworten.	Tocca per rispondere.
+Trage zuerst unter „Familie“ deinen Namen ein.	Inserisci prima il tuo nome in «Famiglia».
+Wer darf den Kalender exportieren?	Chi può esportare il calendario?
+Wo du nicht die Rolle „Eltern“ hast, kommt nur mit, was zu deinen eigenen Einträgen gehört.	Dove non hai il ruolo «Genitori», viene incluso solo ciò che appartiene alle tue voci.
+Zeitraum: {0}	Periodo: {0}
+die Person	la persona
+{0} möchte den Kalender exportieren.	{0} vuole esportare il calendario.
+Deine privaten Termine und Einstellungen	I tuoi appuntamenti privati e le impostazioni
+Alle Einträge einer Familie sichern nur Familienadmins, also alle mit der Rolle „Eltern“. Nur sie lesen eine solche Sicherung wieder ein und speichern die lesbare Kopie. Alle anderen sichern ihre eigenen Dinge: private Termine, die Einstellungen ihres Handys und im Album Fotos und Aufnahmen zu eigenen Einträgen. Ein neues Handy ohne Familie kann jede Sicherung einlesen.	Solo gli amministratori della famiglia, cioè chi ha il ruolo «Genitori», salvano tutte le voci di una famiglia. Solo loro importano un backup di questo tipo e salvano la copia leggibile. Tutti gli altri salvano le proprie cose: appuntamenti privati, impostazioni del proprio telefono e, nell’album, foto e registrazioni delle proprie voci. Un telefono nuovo senza famiglia può importare qualsiasi backup.

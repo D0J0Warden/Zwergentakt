@@ -30,12 +30,14 @@ final class DatesPage {
     private final Almanac calendar;
     final IcsForm ics;
     final DateFind find;
+    final Asks asks;
 
     DatesPage(MainActivity a) {
         this.a = a;
         calendar = new Almanac(a, this);
         ics = new IcsForm(a, this);
         find = new DateFind(a, this);
+        asks = new Asks(a);
     }
 
     Store store(int id) {
@@ -118,8 +120,14 @@ final class DatesPage {
     /** Freie Tage je Kind. */
     List<Object[]> free(long from, long to) {
         List<Object[]> l = new ArrayList<>();
+        for (int id : Children.ids(a)) l.addAll(free(from, to, id));
+        return l;
+    }
+
+    private List<Object[]> free(long from, long to, int id) {
+        List<Object[]> l = new ArrayList<>();
         if (cakes() || kind == CLOSED || kind == BINS) return l;
-        for (int id : Children.ids(a)) if (who.isEmpty() || who.equals(Children.name(a, id))) for (Holidays.Span s : Dates.free(store(id), from, to)) l.add(new Object[] {s, Children.name(a, id)});
+        if (who.isEmpty() || who.equals(Children.name(a, id))) for (Holidays.Span s : Dates.free(store(id), from, to)) l.add(new Object[] {s, Children.name(a, id)});
         return l;
     }
 
@@ -263,8 +271,14 @@ final class DatesPage {
 
     /** Die Zeilen für den Export, auf Wunsch mit Essensplan und Müllabfuhr. */
     private List<Agenda.Line> lines(long from, long to, boolean notes, boolean meals, boolean waste) {
-        List<Agenda.Line> l = Agenda.lines(span(from, to), free(from, to), from, to, notes, a.zone);
-        if (meals && !cakes()) Agenda.meals(l, a.dinner.between(from, to));
+        // Was ohne Zustimmung der Eltern nicht hinaus darf, kommt hier gar nicht erst mit.
+        Asks.Gate gate = new Asks.Gate(a);
+        List<Dates.Row> rows = span(from, to);
+        rows.removeIf(r -> !gate.open(r, r.epoch(a.zone)));
+        List<Object[]> free = new ArrayList<>();
+        for (int id : Children.ids(a)) for (Object[] x : free(from, to, id)) if (gate.open(id, Math.max(from, ((Holidays.Span) x[0]).from))) free.add(x);
+        List<Agenda.Line> l = Agenda.lines(rows, free, from, to, notes, a.zone);
+        if (meals && !cakes()) Agenda.meals(l, a.dinner.between(from, to, gate));
         if (waste && a.bins.here()) Agenda.bins(l, a.bins.things(), from, to);
         return l;
     }
@@ -446,10 +460,15 @@ final class DatesPage {
         int start = calendar.shown() == null ? 1 : 0;
         int[] pick = {start, 0};
         boolean[] list = {false}, food = {false}, waste = {bins()};
-        LinearLayout box = a.life.form(), view = Ui.column(a), full = Ui.column(a);
+        LinearLayout box = a.life.form(), view = Ui.column(a), full = Ui.column(a), ask = Ui.column(a);
         TextView days = Ui.text(a, "", 14, Ui.DIM);
-        Runnable show = () -> days.setText(T.t("{0} bis {1}", LifePage.date(spans.get(pick[0])[0].toEpochDay()), LifePage.date(spans.get(pick[0])[1].toEpochDay())));
-        box.addView(Ui.text(a, T.t("In die Datei kommt, was du gerade ausgewählt hast: {0}.", about()), 14, Ui.DIM));
+        boolean limited = Asks.limited(a) && kind != BINS;
+        Runnable show = () -> {
+            long one = spans.get(pick[0])[0].toEpochDay(), end = spans.get(pick[0])[1].toEpochDay();
+            days.setText(T.t("{0} bis {1}", LifePage.date(one), LifePage.date(end)));
+            if (limited) asks.draw(ask, one, end);
+        };
+        if (!limited || kind != ALL || !who.isEmpty()) box.addView(Ui.text(a, T.t("In die Datei kommt, was du gerade ausgewählt hast: {0}.", about()), 14, Ui.DIM));
         box.addView(Ui.text(a, T.t("Zeitraum"), 15, Ui.TEXT), Ui.full(a, 14));
         List<TextView> chips = new ArrayList<>();
         LinearLayout row = null;
@@ -469,6 +488,7 @@ final class DatesPage {
         if (names.size() % 2 != 0) row.addView(new android.view.View(a), Ui.share(a, 6));
         show.run();
         box.addView(days, Ui.full(a, 6));
+        box.addView(ask);
         box.addView(Ui.text(a, T.t("Was soll darauf sein?"), 15, Ui.TEXT), Ui.full(a, 14));
         box.addView(Ui.choice(a, new String[] {T.t("Nur Kalenderansicht"), T.t("Mit Terminliste")}, 0, i -> {
             list[0] = i == 1;

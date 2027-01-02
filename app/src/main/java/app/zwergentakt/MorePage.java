@@ -433,15 +433,13 @@ final class MorePage {
 
     void data(Row r) {
         boolean may = Children.saves(a);
-        if (may) {
-            r.add("Sicherung speichern", Children.several(a) ? "Alle Kinder oder nur eines, auch in der Cloud, zum Beispiel Google Drive" : "Alles in einer Datei, auch in der Cloud, zum Beispiel Google Drive", a::saveBackup);
-            r.add("Sicherung einlesen", "Du siehst vorher, was ersetzt wird und was dazukommt", a::openBackup);
-        } else r.add("Sicherungen", "Nur für Familienadmins", () -> BackupForm.admins(a, () -> {}));
+        r.add("Sicherung speichern", !may ? "Deine privaten Termine und Einstellungen" : Children.several(a) ? "Alle Kinder oder nur eines, auch in der Cloud, zum Beispiel Google Drive" : "Alles in einer Datei, auch in der Cloud, zum Beispiel Google Drive", a::saveBackup);
+        r.add("Sicherung einlesen", "Du siehst vorher, was ersetzt wird und was dazukommt", a::openBackup);
         r.add(FindPage.TRASH, "Gelöschte Einträge 30 Tage lang zurückholen", () -> a.open(MainActivity.TRASH));
         String auto = AutoBackup.state(a);
-        if (may) r.add("Passwort für Sicherungen", VaultForm.state(a), () -> ParentLock.guard(a, ParentLock.DATA, () -> VaultForm.password(a)));
+        r.add("Passwort für Sicherungen", VaultForm.state(a), () -> ParentLock.guard(a, ParentLock.DATA, () -> VaultForm.password(a)));
         if (Keys.password(a) || !Keys.invited(a)) r.add("Wiederherstellungscode", VaultForm.recoveryState(a), () -> ParentLock.guard(a, ParentLock.DATA, () -> VaultForm.recovery(a)));
-        if (may) r.add("Automatische Sicherung", auto, () -> ParentLock.guard(a, ParentLock.DATA, () -> {
+        r.add("Automatische Sicherung", auto, () -> ParentLock.guard(a, ParentLock.DATA, () -> {
             if (!AutoBackup.active(a)) {
                 a.chooseBackupFolder();
                 return;

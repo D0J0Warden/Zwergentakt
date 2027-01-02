@@ -41,7 +41,7 @@ final class Children {
         return l;
     }
 
-    /** Ob dieses Handy Sicherungen anlegen und einlesen darf. Ein neues Handy ohne Familie darf es, damit ein Umzug geht. */
+    /** Ob dieses Handy ganze Familien sichern und einlesen darf, alle anderen sichern nur Eigenes, siehe Own. Ein neues Handy ohne Familie darf es, damit ein Umzug geht. */
     static boolean saves(Context c) {
         if (!own(c).isEmpty()) return !saved(c).isEmpty();
         boolean any = false;
@@ -146,7 +146,7 @@ final class Children {
             {"zwergentakt", "sleepNote", true}, {"zwergentakt", "watch", true}, {"zwergentakt", "phases", true}, {"zwergentakt", "deepNote", false}, {"zwergentakt", "asks", true}, {"zwergentakt", "moodAsks", true}, {"zwergentakt", "lang", ""}, {"zwergentakt", "letters", 0}, {"zwergentakt", "lastSound", 0},
             {"ritual", "steps", ""}, {"light", "color", 0}, {"light", "bright", 0}, {"light", "power", 0}, {"light", "minutes", 0}};
 
-    private static JSONObject phone(Context c) throws JSONException {
+    static JSONObject phone(Context c) throws JSONException {
         JSONObject o = new JSONObject();
         for (Object[] k : PHONE) {
             Object v = c.getSharedPreferences((String) k[0], Context.MODE_PRIVATE).getAll().get(k[1]);
@@ -156,7 +156,7 @@ final class Children {
     }
 
     /** Fehlt in Sicherungen bis Version 1.20, dann bleiben die Einstellungen. Werte der falschen Art werden übergangen. */
-    private static void phone(Context c, JSONObject o) {
+    static void phone(Context c, JSONObject o) {
         for (Object[] k : PHONE) {
             Object v = o == null ? null : o.opt(k[0] + "." + k[1]);
             if (v == null || v.getClass() != k[2].getClass()) continue;
@@ -170,8 +170,13 @@ final class Children {
         if (o != null && o.has("zwergentakt.track") && !o.has("zwergentakt.trackKita")) c.getSharedPreferences("zwergentakt", Context.MODE_PRIVATE).edit().remove("trackKita").apply();
     }
 
-    /** Alle Kinder und die Einstellungen in einer Datei. */
+    /** Für Eltern alles, für alle anderen nur Eigenes. */
     static String backup(Context c) {
+        return saves(c) ? full(c) : Own.backup(c);
+    }
+
+    /** Alle Kinder und die Einstellungen in einer Datei. */
+    static String full(Context c) {
         if (!saves(c)) throw new IllegalStateException("Nur Eltern");
         java.util.List<Integer> ids = saved(c);
         // Nur Kinder in Betreuung auf dem Handy: Dann stehen nur Familie und Einstellungen in der Sicherung.
@@ -181,6 +186,7 @@ final class Children {
         }
         try {
             JSONObject o = new JSONObject(new Store(c, ids.get(0)).backup()).put("phone", phone(c)).put("homes", Homes.backup(c));
+            Own.attach(c, o);
             if (ids.size() == 1) return o.toString(1);
             JSONArray others = new JSONArray();
             for (int i = 1; i < ids.size(); i++) others.put(new JSONObject(new Store(c, ids.get(i)).backup()));
@@ -223,6 +229,7 @@ final class Children {
         o.remove("others");
         Homes.check(o.optJSONArray("homes"));
         o.remove("homes");
+        o.remove("own");
         java.util.List<Saved> out = new java.util.ArrayList<>();
         java.util.Set<Integer> used = new java.util.HashSet<>();
         for (JSONObject k : kids) {
@@ -243,7 +250,7 @@ final class Children {
         return out;
     }
 
-    private static int same(Context c, String name, long birthDay, java.util.Set<Integer> used) {
+    static int same(Context c, String name, long birthDay, java.util.Set<Integer> used) {
         int found = -1;
         for (int id : own(c)) {
             Store s = new Store(c, id);
@@ -291,6 +298,7 @@ final class Children {
             Homes.settle(c);
             Homes.collect(c, new Store(c, id), Homes.of(c, id).get(0));
         }
+        Own.restore(c, o, false);
         if (phone) phone(c, o.optJSONObject("phone"));
         if (first >= 0) select(c, first);
     }

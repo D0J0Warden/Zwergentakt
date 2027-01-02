@@ -1784,12 +1784,12 @@ public class MainActivity extends Activity {
     }
 
     void saveMedia() {
-        BackupForm.admins(this, () -> pickFile(new Intent(Intent.ACTION_CREATE_DOCUMENT).setType("application/zip")
+        ParentLock.guard(this, ParentLock.DATA, () -> pickFile(new Intent(Intent.ACTION_CREATE_DOCUMENT).setType("application/zip")
                 .putExtra(Intent.EXTRA_TITLE, "Zwergentakt Fotos " + LocalDate.now(zone) + ".zip"), SAVE_MEDIA));
     }
 
     void openMedia() {
-        BackupForm.admins(this, () -> pickFile(new Intent(Intent.ACTION_OPEN_DOCUMENT).setType("*/*"), OPEN_MEDIA));
+        ParentLock.guard(this, ParentLock.DATA, () -> pickFile(new Intent(Intent.ACTION_OPEN_DOCUMENT).setType("*/*"), OPEN_MEDIA));
     }
 
     private void media(Uri u, boolean save) {
@@ -1917,7 +1917,7 @@ public class MainActivity extends Activity {
     // ---------------------------------------------------------------- Dateien
 
     void saveBackup() {
-        BackupForm.admins(this, () -> VaultForm.before(this, () -> BackupForm.save(this)));
+        ParentLock.guard(this, ParentLock.DATA, () -> VaultForm.before(this, () -> BackupForm.save(this)));
     }
 
     /** child < 0 = alle Kinder und die Einstellungen. */
@@ -1932,7 +1932,7 @@ public class MainActivity extends Activity {
     }
 
     void openBackup() {
-        BackupForm.admins(this, () -> pickFile(new Intent(Intent.ACTION_OPEN_DOCUMENT).setType("*/*"), OPEN_BACKUP));
+        ParentLock.guard(this, ParentLock.DATA, () -> pickFile(new Intent(Intent.ACTION_OPEN_DOCUMENT).setType("*/*"), OPEN_BACKUP));
     }
 
     void saveReport() {
@@ -2054,14 +2054,14 @@ public class MainActivity extends Activity {
                 }
                 toast(T.t("Code gespeichert"));
             } else if (request == SAVE_JSON) {
-                String copy = Place.plain(Children.backup(this));
+                String copy = Place.plain(Children.full(this));
                 try (java.io.OutputStream out = getContentResolver().openOutputStream(uri, "wt")) {
                     out.write(copy.getBytes("UTF-8"));
                 }
                 toast(T.t("Kopie gespeichert"));
             } else if (request == SAVE_CSV) {
                 try (java.io.OutputStream out = getContentResolver().openOutputStream(uri, "wt")) {
-                    out.write(Csv.write(store.sleeps, Done.shown(store.events), Dates.veil(store.appointments), store.settings, zone).getBytes("UTF-8"));
+                    out.write(Csv.write(store.sleeps, Done.shown(store.events), Dates.veil(Asks.free(this, store.id) ? store.appointments : secret(store.appointments)), store.settings, zone).getBytes("UTF-8"));
                 }
                 toast(T.t("Tabelle gespeichert"));
             } else if (request == SAVE_DATES || request == SAVE_PLAN || request == SAVE_ICS) {
@@ -2091,6 +2091,13 @@ public class MainActivity extends Activity {
         } catch (java.io.IOException | RuntimeException e) {
             toast(T.t("Die Datei konnte nicht gelesen oder geschrieben werden."));
         }
+    }
+
+    /** Termine anderer gehen nur mit Zustimmung der Eltern hinaus, siehe Asks. */
+    private static List<Appointment> secret(List<Appointment> all) {
+        List<Appointment> l = new ArrayList<>(all);
+        l.removeIf(t -> !t.secret);
+        return l;
     }
 
     void exportSound() {

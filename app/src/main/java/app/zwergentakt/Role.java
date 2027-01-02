@@ -98,6 +98,7 @@ final class Role {
         String kind = x.kind;
         // Ob der Abgleich ankommt und wie es eingerichtet ist, meldet jedes Handy.
         if (x.own()) return true;
+        if (kind.equals(Thing.ASK)) return Asks.may(me, before, after);
         if (role == VIEWER) return false;
         // Einzelne Rechte im Team einer Organisation prüft Store.
         if (Place.staff(kind)) return role == CARER && Place.may(Place.TEAM, before, after);

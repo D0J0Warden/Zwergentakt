@@ -307,7 +307,7 @@ final class Rights {
 
     /** Diese Angaben verwalten nur Eltern, und jeder darf sie lesen, denn die App braucht sie. */
     static boolean system(String kind) {
-        return kind.equals(Thing.ROLE) || kind.equals(Thing.RIGHTS) || kind.equals(Thing.HOME) || kind.equals(Thing.PERSON) || kind.equals(Thing.KEY) || kind.equals(Thing.ORG) || kind.equals(Thing.LINK);
+        return kind.equals(Thing.ROLE) || kind.equals(Thing.RIGHTS) || kind.equals(Thing.HOME) || kind.equals(Thing.PERSON) || kind.equals(Thing.KEY) || kind.equals(Thing.ORG) || kind.equals(Thing.LINK) || kind.equals(Thing.ASK);
     }
 
     int level(String kind) {

@@ -1270,7 +1270,12 @@ final class Sync {
             if (!step.isEmpty()) Notes.show(c, Notes.CARE, home, java.util.Collections.singletonList(step));
             if (!care) Notes.tidy(c, home, family.things);
             Reminders.tidy(c);
-            if (!care) Notes.show(c, home, Team.fresh(family.things, known, family.me, family.rights, now));
+            if (!care) {
+                java.util.Map<String, List<String>> fresh = Team.fresh(family.things, known, family.me, family.rights, now);
+                // Anfragen beantworten nur die Eltern.
+                if (person == null || person.state != Role.PARENT) fresh.remove(Notes.ASK);
+                Notes.show(c, home, fresh);
+            }
             if (!same) phones.wrote = now;
             note(x -> x.putString("phones", phones.save()).remove("locked"));
             fetched |= got;

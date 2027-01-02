@@ -278,6 +278,79 @@ public class Guards {
         is("nur Erlaubtes", no[0] == 2 && !left.contains("eeee") && !left.contains("ffff"));
         is("als Eltern alles außer der Zukunft", papa.kid.admit(more.share(), Role.PARENT, null, "oma", now, null).contains("eeee"));
 
+        // Oma fragt, ob der Kalender hinaus darf. Nur Eltern können antworten.
+        quiet(papa, oma, mama);
+        long today = now / SleepMath.DAY;
+        Thing ask = Asks.make(today, today + 30, "oma", now);
+        oma.family.things.add(ask);
+        oma.family.write();
+        is("ohne Antwort nichts", !Asks.allows(oma.family.things, "oma", today, now));
+        quiet(oma, papa, mama);
+        Thing seen = Asks.last(papa.family.things, "oma");
+        is("Anfrage kommt an", seen != null && Asks.current(seen, now) && Asks.last(mama.family.things, "oma") != null);
+        Thing forged = Thing.read(Thing.json(Collections.singletonList(Asks.last(oma.family.things, "oma")))).get(0);
+        Thing plain = Thing.read(Thing.json(Collections.singletonList(forged))).get(0);
+        forged.state = Asks.YES;
+        forged.value = now;
+        for (int x1 : new int[] {Role.CARER, Role.VIEWER, Role.CHILD, Role.OWN}) is("selbst erlauben " + x1, !Role.may(x1, null, "oma", plain, forged) && !Role.may(x1, null, "oma", null, forged) && Role.may(x1, null, "oma", null, plain));
+        is("Fremdes zurückziehen", !Role.may(Role.CARER, null, "opa", plain, null) && Role.may(Role.CARER, null, "oma", plain, null) && Role.may(Role.PARENT, null, "mama", plain, forged));
+        // Eine veränderte App schickt das Ja gleich selbst.
+        Thing own2 = Asks.last(oma.family.things, "oma");
+        own2.state = Asks.YES;
+        own2.value = now;
+        oma.family.write();
+        oma.sync();
+        papa.sync();
+        is("gefälschtes Ja zählt bei den Eltern nicht", Asks.last(papa.family.things, "oma").state == Asks.OPEN);
+        seen = Asks.last(papa.family.things, "oma");
+        seen.state = Asks.YES;
+        seen.value = now;
+        papa.family.write();
+        quiet(papa, oma, mama);
+        List<Thing> there = oma.family.things;
+        is("erlaubt", Asks.allows(there, "oma", today, now) && Asks.allows(there, "oma", today + 30, now));
+        is("nur der Zeitraum", !Asks.allows(there, "oma", today - 1, now) && !Asks.allows(there, "oma", today + 31, now));
+        is("nur diese Person, nur einen Tag", !Asks.allows(there, "opa", today, now) && !Asks.allows(there, "", today, now) && !Asks.allows(there, "oma", today, now + Asks.VALID));
+
+        // Eigene Sicherung: nur Privates, Einlesen ergänzt.
+        Appointment mein = new Appointment(), unser = new Appointment();
+        mein.id = "priv1";
+        mein.title = "Nur meins";
+        mein.at = now;
+        mein.secret = true;
+        unser.id = "fam1";
+        unser.title = "Von allen";
+        unser.at = now;
+        oma.kid.appointments.add(mein);
+        oma.kid.appointments.add(unser);
+        oma.kid.write();
+        Thing priv = new Thing();
+        priv.kind = Thing.DATE;
+        priv.id = "priv2";
+        priv.title = "Auch meins";
+        priv.at = now;
+        priv.secret = true;
+        oma.family.things.add(priv);
+        oma.family.write();
+        String save = Own.backup(oma.c);
+        is("nur Eigenes gesichert", Own.is(save) && save.contains("Nur meins") && save.contains("Auch meins") && !save.contains("Von allen") && !save.contains("papa") && !Own.is(Children.full(papa.c)));
+        oma.kid.appointments.clear();
+        oma.kid.write();
+        oma.family.things.remove(priv);
+        oma.family.write();
+        int was3 = oma.family.things.size();
+        is("vorher zählen", Arrays.equals(Own.restore(oma.c, new JSONObject(save), true), new int[] {2, 0, 0}) && new Store(oma.c, 0).appointments.isEmpty());
+        is("einlesen", Arrays.equals(Own.restore(oma.c, new JSONObject(save), false), new int[] {2, 0, 0}));
+        oma.kid = new Store(oma.c, 0);
+        oma.family = new Store(oma.c, oma.family.id);
+        oma.family.me = "oma";
+        is("ergänzt", oma.kid.appointments.size() == 1 && oma.kid.appointments.get(0).secret && oma.family.things.size() == was3 + 1);
+        is("zweimal schadet nicht", Arrays.equals(Own.restore(oma.c, new JSONObject(save), false), new int[] {0, 2, 0}));
+        String fake = save.replace("\"secret\": true", "\"secret\": false").replace("priv", "neu");
+        is("Gemeinsames kommt so nicht herein", Own.restore(oma.c, new JSONObject(fake), false)[0] == 0);
+        oma.kid.appointments.clear();
+        oma.kid.write();
+
         // Ein drittes Elternteil kennt nur Mama. Papa traut ihm über ihr Zeugnis.
         oma = null;
         Phone opa = join(mama, "opa", Role.PARENT);

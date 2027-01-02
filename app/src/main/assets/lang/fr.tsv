@@ -3132,7 +3132,6 @@ Zuletzt abgeglichen am {0} Uhr	Dernière synchronisation le {0}
 Zwergentakt gleicht im WLAN und im Mobilfunk ab. Die Datei überträgt aber die App eures Speicherorts, zum Beispiel Google Drive, und die wartet oft auf WLAN. Stellt das bitte auf jedem Handy der Familie um:	Zwergentakt se synchronise en Wi-Fi et en données mobiles. Mais c’est Google Drive (par exemple) qui transfère le fichier, et il attend souvent le Wi-Fi. Changez cela sur chaque téléphone de la famille :
 Bei geschlossener App wird etwa alle 15 Minuten abgeglichen, im Mobilfunk etwa alle 30 Minuten, im Stromsparmodus seltener.	Appli fermée, la synchronisation a lieu toutes les 15 minutes environ, en données mobiles toutes les 30 minutes environ, moins souvent en économie d’énergie.
 Im Mobilfunk spart Zwergentakt Daten: Eigene Einträge gehen gebündelt raus, höchstens einmal pro Minute. Neues von den anderen holt die App alle 5 Minuten, bei geschlossener App etwa alle 30 Minuten. Ein Tipp auf die Leiste gleicht sofort ab.	En données mobiles, Zwergentakt économise les données : tes entrées partent groupées, au plus une fois par minute. L’appli récupère les nouveautés des autres toutes les 5 minutes, et toutes les 30 minutes environ quand elle est fermée. Un appui sur la barre synchronise tout de suite.
-Pinnwand, Abstimmungen, Einkaufslisten, Übergaben und Abgleich	Tableau, votes, listes de courses, remises et synchronisation
 Wenn der Abgleich nicht klappt	Quand la synchronisation échoue
 Hinweis schließen	Fermer l’indication
 Seit {0} nicht abgeglichen	Pas synchronisé depuis {0}
@@ -5049,6 +5048,40 @@ Was mache ich mit dem Abfallkalender im neuen Jahr?	Que faire du calendrier des 
 Neuer Abfallkalender	Nouveau calendrier des déchets
 Nur für Familienadmins	Réservé aux administrateurs de la famille
 Wer darf Sicherungen anlegen?	Qui peut créer des sauvegardes ?
-Sicherungen nur für Familienadmins	Sauvegardes réservées aux administrateurs de la famille
-Sicherungen anlegen und einlesen können nur Familienadmins, also alle mit der Rolle „Eltern“. Das gilt auch für die automatische Sicherung, die lesbare Kopie und die ZIP-Datei mit Fotos. Wer in mehreren Familien ist, sichert nur die, in denen die Rolle „Eltern“ gilt. Ein neues Handy ohne Familie kann eine Sicherung einlesen.	Seuls les administrateurs de la famille, donc toutes les personnes avec le rôle « Parents », peuvent créer et importer des sauvegardes. Cela vaut aussi pour la sauvegarde automatique, la copie lisible et le fichier ZIP avec les photos. Si tu es dans plusieurs familles, tu ne sauvegardes que celles où tu as le rôle « Parents ». Un nouveau téléphone sans famille peut importer une sauvegarde.
 Anlegen und einlesen können sie nur Handys mit der Rolle „Eltern“. Private Termine auf anderen Handys haben deshalb keine Sicherung.	Seuls les téléphones avec le rôle « Parents » peuvent les créer et les importer. Les rendez-vous privés sur les autres téléphones n’ont donc pas de sauvegarde.
+Abgelehnt	Refusé
+Alle anderen sichern ihre eigenen Dinge, also private Termine und Einstellungen. Termine anderer exportieren sie nur mit Zustimmung der Eltern.	Les autres sauvegardent ce qui leur appartient, donc les rendez-vous privés et les réglages. Ils n’exportent les rendez-vous des autres qu’avec l’accord des parents.
+Anfrage an die Eltern	Demande aux parents
+Anfrage zurückziehen	Retirer la demande
+Anfragen an die Eltern	Demandes aux parents
+Darin stehen deine privaten Termine und die Einstellungen dieses Handys. Die gemeinsamen Einträge liegen in der Familien-Datei, sichern können sie die Eltern.	Elle contient tes rendez-vous privés et les réglages de ce téléphone. Les entrées communes se trouvent dans le fichier de la famille, les parents peuvent les sauvegarder.
+Dazu kommen deine Einstellungen. Alles andere auf diesem Handy bleibt, wie es ist.	Tes réglages sont aussi ajoutés. Tout le reste sur ce téléphone reste tel quel.
+Die Anfrage geht mit dem nächsten Abgleich an die Eltern.	La demande part aux parents à la prochaine synchronisation.
+Die Eltern haben abgelehnt: {0}.	Les parents ont refusé : {0}.
+Die Eltern haben zugestimmt. Das gilt bis {0}.	Les parents ont accepté. C’est valable jusqu’au {0}.
+Die Eltern sind gefragt: {0}. Ihre Antwort kommt mit dem Abgleich.	Les parents ont reçu la demande : {0}. Leur réponse arrive avec la synchronisation.
+Eigene Sicherung	Sauvegarde personnelle
+Eigene Sicherung eingelesen	Sauvegarde personnelle importée
+Eigene Sicherung einlesen?	Importer la sauvegarde personnelle ?
+Eltern exportieren alles, was sie sehen. Bei allen anderen kommen nur eigene Termine und die Müllabfuhr in die Datei. Für Termine anderer bitten sie unter „Kalender exportieren“ die Eltern um Zustimmung. Die Anfrage und die Antwort kommen mit dem Abgleich. Eine Erlaubnis gilt 24 Stunden und nur für den angefragten Zeitraum. Ein Foto vom Bildschirm kann die App nicht verhindern.	Les parents exportent tout ce qu’ils voient. Pour les autres, seuls leurs propres rendez-vous et la collecte des déchets vont dans le fichier. Pour les rendez-vous des autres, ils demandent l’accord des parents sous « Exporter le calendrier ». La demande et la réponse arrivent avec la synchronisation. Une autorisation vaut 24 heures et seulement pour la période demandée. L’application ne peut pas empêcher une photo de l’écran.
+Eltern um Zustimmung bitten	Demander l’accord des parents
+Erlauben	Autoriser
+Erlaubt für 24 Stunden	Autorisé pendant 24 heures
+Ganze Familien sichern nur Eltern	Seuls les parents sauvegardent toute la famille
+In der Datei stehen dann auch Termine anderer aus der Familie, mit Orten und Notizen, soweit {0} sie in der App sehen darf. Die Erlaubnis gilt 24 Stunden. Eine gespeicherte Datei lässt sich nicht zurückholen.	Le fichier contient alors aussi des rendez-vous d’autres membres de la famille, avec lieux et notes, dans la mesure où {0} peut les voir dans l’application. L’autorisation vaut 24 heures. Un fichier enregistré ne peut pas être repris.
+Jemand aus der Familie	Quelqu’un de la famille
+Neue private Termine: {0}	Nouveaux rendez-vous privés : {0}
+Ohne Zustimmung der Eltern kommen nur deine eigenen Termine und die Müllabfuhr in die Datei.	Sans l’accord des parents, seuls tes propres rendez-vous et la collecte des déchets vont dans le fichier.
+Ohne passendes Kind oder passende Familie auf diesem Handy: {0}. Nimm zuerst die Einladung deiner Familie an und lies die Datei danach noch einmal ein.	Sans enfant ou famille correspondant sur ce téléphone : {0}. Accepte d’abord l’invitation de ta famille, puis importe de nouveau le fichier.
+Pinnwand, Abstimmungen, Einkaufslisten, Übergaben, Abgleich und Anfragen	Tableau, votes, listes de courses, remises, synchronisation et demandes
+Schon eingetragen: {0}	Déjà saisis : {0}
+Termine anderer	Rendez-vous des autres
+Tippe, um zu antworten.	Touche pour répondre.
+Trage zuerst unter „Familie“ deinen Namen ein.	Saisis d’abord ton nom sous « Famille ».
+Wer darf den Kalender exportieren?	Qui peut exporter le calendrier ?
+Wo du nicht die Rolle „Eltern“ hast, kommt nur mit, was zu deinen eigenen Einträgen gehört.	Là où tu n’as pas le rôle « Parents », seul ce qui appartient à tes propres entrées est inclus.
+Zeitraum: {0}	Période : {0}
+die Person	la personne
+{0} möchte den Kalender exportieren.	{0} souhaite exporter le calendrier.
+Deine privaten Termine und Einstellungen	Tes rendez-vous privés et tes réglages
+Alle Einträge einer Familie sichern nur Familienadmins, also alle mit der Rolle „Eltern“. Nur sie lesen eine solche Sicherung wieder ein und speichern die lesbare Kopie. Alle anderen sichern ihre eigenen Dinge: private Termine, die Einstellungen ihres Handys und im Album Fotos und Aufnahmen zu eigenen Einträgen. Ein neues Handy ohne Familie kann jede Sicherung einlesen.	Seuls les administrateurs de la famille, donc toutes les personnes avec le rôle « Parents », sauvegardent toutes les entrées d’une famille. Eux seuls importent une telle sauvegarde et enregistrent la copie lisible. Les autres sauvegardent ce qui leur appartient : rendez-vous privés, réglages de leur téléphone et, dans l’album, photos et enregistrements de leurs propres entrées. Un nouveau téléphone sans famille peut importer n’importe quelle sauvegarde.
