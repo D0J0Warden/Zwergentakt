@@ -208,7 +208,7 @@ Die Bilder zeigen erfundene Einträge und die vollständige Fassung von GitHub. 
 - **Beikost-Liste** und **Babysitter-Ansicht** zum Teilen.
 - **YouTube im Hintergrund**: Der eingebettete Player darf laut [Richtlinie III.I.9](https://developers.google.com/youtube/terms/developer-policies) nicht im Hintergrund spielen. Lieder lassen sich deshalb wahlweise in der YouTube-App öffnen, die das mit Premium kann, mit Timer.
 - **Statistik**: 7, 14 oder 30 Tage mit Durchschnitten, Woche auf einen Blick, mehrere Tage nachtragen.
-- **Mehr**: Nachtlicht und LED mit Timer, Widget, Tipps mit Quellen, Seite „Für Oma und Opa“ mit eigenen Texten, U-Untersuchungen, CSV-Export, Sicherung, tägliche automatische Sicherung in einen Ordner, 7 bis 30 Tage aufbewahrt.
+- **Mehr**: Nachtlicht mit Schattentheater und LED mit Timer, Widget, Tipps mit Quellen, Seite „Für Oma und Opa“ mit eigenen Texten, U-Untersuchungen, CSV-Export, Sicherung, tägliche automatische Sicherung in einen Ordner, 7 bis 30 Tage aufbewahrt.
 
 Schlafdaten bleiben auf dem Handy, außer man exportiert oder teilt sie selbst.
 
