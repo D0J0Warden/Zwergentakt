@@ -352,9 +352,15 @@ abstract class Scenery extends View {
             case Shade.FROG: a = 0.28f; b = -0.34f; break;
             case Shade.UNICORN: a = -0.4f; b = -0.46f; break;
             case Shade.OWL: a = 0; b = -0.2f; break;
+            case Shade.KNIGHT: a = -0.2f; b = -0.43f; break;
+            case Shade.PRINCESS: a = 0.01f; b = -0.8f; break;
             default: return false;
         }
         return Math.hypot(x + (left ? -a : a) * u - tx, y + b * u - ty) < Math.max(u * 0.2f, less() * 0.05f);
+    }
+
+    private static long lasts(int kind) {
+        return kind == Shade.PRINCESS ? 4200 : kind == Shade.KNIGHT ? 3000 : TRICK;
     }
 
     /** Beginnt ein Kunststück. ground ist die Höhe des Bodens unter der Figur, unter 0 gilt der Hügel. */
@@ -380,16 +386,15 @@ abstract class Scenery extends View {
 
     /** Zeichnet eine Figur und dazu ihr Kunststück, wenn es läuft. Farben wie das Licht, damit es im Zimmer ruhig bleibt. */
     final void player(Canvas c, int kind, float x, float y, float u, boolean left, double t, long trick, long now) {
-        long since = trick == 0 ? TRICK : now - trick;
-        shade.gape = kind == Shade.DRAGON ? swell(since, TRICK) : 0;
+        shade.act = trick == 0 ? 0 : swell(now - trick, lasts(kind));
         shade.colors(INK, light);
         figure(c, kind, x, y, u, left, t);
-        shade.gape = 0;
+        shade.act = 0;
     }
 
     /** Das Kunststück selbst, getrennt, damit es im Suchspiel vor dem Busch liegt. */
     final void trick(Canvas c, int kind, float x, float y, float u, boolean left, long trick, long now) {
-        if (trick == 0 || now - trick >= TRICK) return;
+        if (trick == 0 || now - trick >= lasts(kind)) return;
         long since = now - trick;
         double t = now / 1000.0;
         int bright = Ui.mix(light, 0xFFFFFFFF, 0.8f);
@@ -401,6 +406,8 @@ abstract class Scenery extends View {
         c.translate(x, y);
         c.scale(left ? -u : u, u);
         if (kind == Shade.DRAGON) shade.flame(c, t, swell(since, TRICK), tone(0.42f), bright);
+        else if (kind == Shade.PRINCESS) shade.hearts(c, since / (float) lasts(kind), t, bright, tone(0.4f));
+        else if (kind == Shade.KNIGHT) shade.glint(c, (since - 800) / 900f, bright);
         else if (kind == Shade.FAIRY) shade.glitter(c, since / (float) TRICK, bright, tone(0.3f));
         else if (kind == Shade.FROG && since < TONGUE) shade.tongue(c, (float) Math.sin(Math.PI * since / TONGUE), since < TONGUE / 2, t, tone(0.55f));
         c.restore();

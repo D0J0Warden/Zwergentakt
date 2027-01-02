@@ -168,7 +168,7 @@ final class Theater {
                 }
                 box.addView(row, Ui.full(a, i == 0 ? 10 : 6));
             }
-            hint = note(T.t("Hier gibt es etwas zu entdecken: Tippt dem Drachen und dem Frosch aufs Maul, der Fee auf den Zauberstab, dem Einhorn auf den Po und der Eule auf den Kopf."));
+            hint = note(T.t("Hier gibt es etwas zu entdecken: Tippt dem Drachen und dem Frosch aufs Maul, der Fee auf den Zauberstab, dem Einhorn auf den Po, dem Ritter auf das Schild und der Prinzessin und der Eule auf den Kopf."));
             box.addView(hint, Ui.full(a, 6));
             mark();
         }

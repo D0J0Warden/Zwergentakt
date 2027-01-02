@@ -34,8 +34,8 @@ final class Shade {
     private final Paint fill = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Path path = new Path();
     private int ink, light;
-    /** Wie weit der Drache das Maul aufmacht, 0 bis 1. */
-    float gape;
+    /** Wie weit ein Kunststück gerade ist, 0 bis 1: Maul des Drachen, Schwert des Ritters, Tanz der Prinzessin. */
+    float act;
     private Canvas c;
 
     /** Farbe der Figur und des Lichts dahinter, das durch Augen und Fenster scheint. */
@@ -169,7 +169,7 @@ final class Shade {
             case IGLOO: igloo(); break;
             case UNICORN: unicorn(w); break;
             case KNIGHT: knight((float) Math.sin(t * 3)); break;
-            case PRINCESS: princess((float) Math.sin(t * 2.6)); break;
+            case PRINCESS: princess((float) Math.sin(t * 2.6), t); break;
             case FROG: frog(slow); break;
             case DRAGON: dragon(0.45f + 0.55f * (float) Math.sin(t * 3.4), slow); break;
             case FAIRY: fairy((float) Math.abs(Math.sin(t * 5)), slow); break;
@@ -1270,11 +1270,29 @@ final class Shade {
         // Helm mit Feder und Sehschlitz.
         blob(-0.14f, -0.58f, -0.15f, -0.76f, 0, -0.87f, 0.15f, -0.76f, 0.17f, -0.66f, 0.12f, -0.58f);
         blob(-0.01f, -0.84f, -0.08f, -1.02f, -0.24f, -1.0f + w * 0.01f, -0.3f, -0.86f + w * 0.01f, -0.2f, -0.92f, -0.1f, -0.9f);
-        chain(0.07f, 0.08f, -0.52f, 0.2f, -0.42f, 0.28f, -0.46f);
-        // Fahne statt Schwert: Hier wird nicht gekämpft.
-        limb(0.29f, -0.02f, 0.29f, -1.04f, 0.025f);
-        float s = w * 0.012f;
-        corner(0.29f, -1.04f, 0.56f, -0.95f + s, 0.29f, -0.84f);
+        // Erst geht die Fahne in den Boden, dann kommt das Schwert hoch. Er hält es nur in die Luft.
+        float s = w * 0.012f, down = Math.min(1, act * 2), draw = Math.max(0, act * 2 - 1);
+        if (down < 1) {
+            float top = -1.04f + 1.06f * down;
+            limb(0.29f, 0, 0.29f, Math.min(0, top), 0.025f);
+            if (top + 0.2f < 0.06f) corner(0.29f, top, 0.56f, top + 0.09f + s, 0.29f, top + 0.2f);
+        }
+        float hx = 0.28f - 0.02f * draw, hy = -0.46f - 0.2f * draw;
+        chain(0.07f, 0.08f, -0.52f, 0.2f, -0.42f - 0.08f * draw, hx, hy);
+        if (draw > 0) {
+            c.save();
+            c.translate(hx, hy);
+            // Von der Hüfte nach oben geschwungen.
+            c.rotate(150 - 128 * draw);
+            limb(0, 0.09f, 0, -0.06f, 0.035f);
+            dot(0, 0.11f, 0.032f);
+            limb(-0.085f, -0.06f, 0.085f, -0.06f, 0.035f);
+            corner(-0.036f, -0.06f, -0.036f, -0.5f, 0, -0.6f, 0.036f, -0.5f, 0.036f, -0.06f);
+            cut();
+            c.drawRect(-0.006f, -0.46f, 0.006f, -0.1f, fill);
+            solid();
+            c.restore();
+        }
         blob(-0.34f, -0.56f, -0.2f, -0.6f, -0.06f, -0.56f, -0.07f, -0.38f, -0.2f, -0.24f, -0.33f, -0.38f);
         cut();
         c.drawRect(0.02f, -0.74f, 0.16f, -0.715f, fill);
@@ -1283,19 +1301,62 @@ final class Shade {
         solid();
     }
 
-    private void princess(float w) {
-        float s = w * 0.012f;
+    private void princess(float w, double t) {
+        // Verliebt tanzt sie: wiegen, hüpfen, Arme hoch.
+        float in = act, beat = (float) Math.sin(t * 6), s = w * 0.012f + beat * 0.05f * in;
+        c.save();
+        c.translate(0, -Math.abs(beat) * 0.07f * in);
+        c.rotate(beat * 6 * in);
         blob(-0.3f + s, -0.01f, -0.22f + s, -0.22f, -0.08f, -0.44f, 0.08f, -0.44f, 0.23f + s, -0.22f, 0.31f + s, -0.01f, 0, 0);
         corner(-0.09f, -0.4f, -0.1f, -0.6f, 0.1f, -0.6f, 0.09f, -0.4f);
-        dot(0.01f, -0.72f, 0.125f);
         blob(-0.02f, -0.84f, -0.14f, -0.8f, -0.2f - s, -0.62f, -0.24f - s, -0.42f, -0.14f - s, -0.42f, -0.08f, -0.6f);
+        float wave = beat * 0.05f;
+        chain(0.055f, 0.08f, -0.56f, 0.2f + 0.02f * in, -0.46f - 0.12f * in, 0.3f + (0.02f + wave) * in, -0.56f - w * 0.03f * (1 - in) - 0.24f * in);
+        chain(0.055f, -0.07f, -0.56f, -0.14f - 0.1f * in, -0.44f - 0.14f * in, -0.08f - (0.26f - wave) * in, -0.36f - 0.42f * in);
+        c.save();
+        c.translate(0.01f, -0.61f);
+        c.scale(1 + 0.25f * in, 1 + 0.25f * in);
+        c.translate(-0.01f, 0.61f);
+        dot(0.01f, -0.72f, 0.125f);
         corner(-0.1f, -0.81f, -0.12f, -0.97f, -0.05f, -0.89f, 0.01f, -1.0f, 0.07f, -0.89f, 0.14f, -0.97f, 0.12f, -0.81f);
-        chain(0.055f, 0.08f, -0.56f, 0.2f, -0.46f, 0.3f, -0.56f - w * 0.03f);
-        chain(0.055f, -0.07f, -0.56f, -0.14f, -0.44f, -0.08f, -0.36f);
-        eye(0.07f, -0.72f);
+        if (in < 0.3f) eye(0.07f, -0.72f);
+        else {
+            cut();
+            heart(-0.035f, -0.745f, 0.085f * in);
+            heart(0.075f, -0.745f, 0.085f * in);
+            for (int i = 0; i <= 10; i++) dot(-0.035f + i * 0.011f, -0.675f + (float) Math.sin(i * Math.PI / 10) * 0.032f, 0.0095f);
+            solid();
+        }
+        c.restore();
         cut();
         for (int i = 0; i < 6; i++) dot(-0.2f + i * 0.085f + s, -0.07f - i % 2 * 0.03f, 0.013f);
         solid();
+        c.restore();
+    }
+
+    /** Herz um seine Mitte, size ist die Breite. */
+    private void heart(float x, float y, float size) {
+        path.reset();
+        for (int i = 0; i <= 24; i++) {
+            double a = i * Math.PI / 12, n = Math.sin(a);
+            float hx = x + (float) (n * n * n) * size * 0.5f, hy = y - (float) (13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a)) * size / 32;
+            if (i == 0) path.moveTo(hx, hy);
+            else path.lineTo(hx, hy);
+        }
+        path.close();
+        c.drawPath(path, fill);
+    }
+
+    /** Herzchen steigen neben der Krone auf. q läuft von 0 bis 1. */
+    void hearts(Canvas canvas, float q, double t, int bright, int dim) {
+        c = canvas;
+        for (int i = 0; i < 10; i++) {
+            float own = (q - i * 0.055f) / 0.48f;
+            if (own <= 0 || own >= 1) continue;
+            float side = i % 2 == 0 ? 1 : -1, x = side * (0.28f + i * 3 % 5 * 0.045f) + (float) Math.sin(t * 2 + i) * 0.03f, y = -0.72f - own * 0.62f;
+            fill.setColor(i % 3 == 2 ? dim : bright);
+            heart(x, y, (0.09f + i % 3 * 0.025f) * (float) Math.sin(Math.PI * Math.min(1, own * 0.75f + 0.25f)));
+        }
     }
 
     private void frog(float s) {
@@ -1327,7 +1388,7 @@ final class Shade {
         corner(-0.56f, 0.02f + k * 3, -0.58f, -0.16f + k * 3, -0.46f, -0.05f + k * 3);
         chain(0.11f, 0.18f, -0.02f, 0.28f, -0.12f, 0.31f, -0.22f);
         blob(0.24f, -0.24f, 0.28f, -0.35f, 0.38f, -0.35f, 0.48f, -0.28f, 0.58f, -0.26f, 0.57f, -0.18f, 0.44f, -0.17f, 0.3f, -0.16f);
-        if (gape > 0) blob(0.36f, -0.22f, 0.47f, -0.2f + gape * 0.03f, 0.56f, -0.18f + gape * 0.08f, 0.54f, -0.14f + gape * 0.08f, 0.42f, -0.14f + gape * 0.03f, 0.34f, -0.14f);
+        if (act > 0) blob(0.36f, -0.22f, 0.47f, -0.2f + act * 0.03f, 0.56f, -0.18f + act * 0.08f, 0.54f, -0.14f + act * 0.08f, 0.42f, -0.14f + act * 0.03f, 0.34f, -0.14f);
         corner(0.27f, -0.32f, 0.2f, -0.46f, 0.34f, -0.34f);
         corner(0.33f, -0.33f, 0.3f, -0.46f, 0.39f, -0.34f);
         for (int i = 0; i < 4; i++) corner(-0.19f + i * 0.08f, -0.06f - i * 0.012f, -0.17f + i * 0.08f, -0.15f - i * 0.012f, -0.1f + i * 0.08f, -0.08f - i * 0.012f);
@@ -1374,6 +1435,15 @@ final class Shade {
             if (i % 3 == 0) dot(x, y, size * 0.5f);
             else star(x, y, size, size * 0.4f);
         }
+    }
+
+    /** Ein Glanz wandert über die Schwertspitze. q läuft von 0 bis 1. */
+    void glint(Canvas canvas, float q, int bright) {
+        if (q <= 0 || q >= 1) return;
+        c = canvas;
+        fill.setColor(bright);
+        float s = 0.09f * (float) Math.sin(Math.PI * q);
+        star(0.48f, -1.2f, s, s * 0.35f);
     }
 
     /** Die Zunge schnellt zu einer Fliege und bringt sie mit zurück. */
