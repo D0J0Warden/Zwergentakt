@@ -35,7 +35,7 @@ final class Theater {
     private LinearLayout[] tiles = {};
     /** Was gerade gespielt wird, -1 = noch nichts. */
     private int shown = -1;
-    private TextView line;
+    private TextView line, hint;
     /** Lautstärke, die vorher eingestellt war, -1 = nichts verändert. */
     private float before = -1;
 
@@ -168,6 +168,8 @@ final class Theater {
                 }
                 box.addView(row, Ui.full(a, i == 0 ? 10 : 6));
             }
+            hint = note(T.t("Hier gibt es etwas zu entdecken: Tippt dem Drachen und dem Frosch aufs Maul, der Fee auf den Zauberstab, dem Einhorn auf den Po und der Eule auf den Kopf."));
+            box.addView(hint, Ui.full(a, 6));
             mark();
         }
         box.addView(label("Größe der Figuren"), Ui.full(a, 10));
@@ -249,6 +251,7 @@ final class Theater {
 
     /** Hebt die gewählte Welt hervor, ohne die Bilder neu aufzubauen. Das flackerte sonst. */
     private void mark() {
+        hint.setVisibility(world == World.FAIRYLAND ? View.VISIBLE : View.GONE);
         for (int i = 0; i < tiles.length; i++) {
             boolean on = i == world;
             tiles[i].setBackground(Ui.box(a, on ? Ui.ACCENT : Ui.RAISED, Ui.ROUND));

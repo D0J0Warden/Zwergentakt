@@ -14,7 +14,7 @@ final class SeekView extends Scenery {
     private static final class Spot {
         int kind;
         float x, y;
-        long hop;
+        long hop, trick;
     }
 
     /** Leicht: drei Figuren, alle ganz zu sehen. Schwer: sechs, halb hinter Büschen. */
@@ -84,11 +84,19 @@ final class SeekView extends Scenery {
 
     @Override
     public boolean onTouchEvent(MotionEvent e) {
-        if (e.getActionMasked() != MotionEvent.ACTION_DOWN || found > 0 || wanted == null) return true;
+        if (e.getActionMasked() != MotionEvent.ACTION_DOWN || wanted == null) return true;
         long now = SystemClock.elapsedRealtime();
         Spot hit = null;
+        for (Spot s : spots) if (spot(s.kind, drift(s, now / 1000.0), foot(s, now / 1000.0, now), unit(s), s.x > 0.6f, e.getX(), e.getY())) {
+            s.trick = now;
+            float x = drift(s, now / 1000.0);
+            // Im Versteck landet es gut sichtbar vor dem Busch.
+            begin(s.kind, x, foot(s, now / 1000.0, now), unit(s), s.x > 0.6f, hard ? edge(s.y < 0.7f ? 0.58f : 0.84f, x) + unit(s) * 0.1f : -1);
+            hit = s;
+        }
+        if (found > 0) return true;
         float best = Float.MAX_VALUE;
-        for (Spot s : spots) {
+        if (hit == null) for (Spot s : spots) {
             float u = unit(s), y = foot(s, now / 1000.0, now) - (Shade.air(s.kind) ? 0 : u * 0.35f) + (hard ? u * 0.15f : 0);
             float d = (float) Math.hypot(drift(s, now / 1000.0) - e.getX(), y - e.getY());
             if (d < u * 0.75f && d < best) {
@@ -97,7 +105,7 @@ final class SeekView extends Scenery {
             }
         }
         if (hit == null) return true;
-        hit.hop = now;
+        if (hit.trick != now) hit.hop = now;
         if (hit == wanted) {
             found = now;
             ask.set(-1 - wanted.kind);
@@ -120,14 +128,15 @@ final class SeekView extends Scenery {
             if (hard && i == 0) terrace(c, 0.58f);
             if (hard && i == 3) terrace(c, 0.84f);
             float u = unit(s), x = drift(s, t);
-            shade.colors(INK, light);
-            figure(c, s.kind, x, foot(s, t, now), u, s.x > 0.6f, t * 0.5);
+            player(c, s.kind, x, foot(s, t, now), u, s.x > 0.6f, t * 0.5, s.trick, now);
             if (hard) {
                 shade.colors(tone(s.y < 0.7f ? 0.66f : 0.8f), light);
                 figure(c, cover, x, edge(s.y < 0.7f ? 0.58f : 0.84f, x) + u * 0.07f, u * (cover != Shade.CRATER ? 1.15f : 1.35f), i % 2 == 0, t + i);
             }
+            trick(c, s.kind, x, foot(s, t, now), u, s.x > 0.6f, s.trick, now);
             if (s == wanted && found > 0) shine(c, x, foot(s, t, now) - (Shade.air(s.kind) ? 0 : u * 0.4f), u, now);
         }
+        heaps(c, now);
     }
 
     private float edge(float at, float x) {

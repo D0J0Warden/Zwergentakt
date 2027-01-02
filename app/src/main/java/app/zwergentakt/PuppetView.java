@@ -19,14 +19,14 @@ final class PuppetView extends Scenery {
         /** Mitte der Figur in Punkten. */
         float x, y;
         boolean left;
-        long hop;
+        long hop, trick;
     }
 
     private final List<Puppet> puppets = new ArrayList<>();
     private int[] cast = new int[0];
     private Puppet held;
     private float grabX, grabY, startX, startY;
-    private boolean moved;
+    private boolean moved, spot;
     /** 0 = zu, 1 = offen. */
     private float curtain;
     private boolean open = true;
@@ -94,6 +94,7 @@ final class PuppetView extends Scenery {
                 startX = x;
                 startY = y;
                 held = null;
+                spot = false;
                 if (y > floor()) {
                     if (puppets.size() >= MOST || cast.length == 0) return true;
                     held = new Puppet();
@@ -112,6 +113,10 @@ final class PuppetView extends Scenery {
                         best = d;
                         held = p;
                     }
+                }
+                for (Puppet p : puppets) if (spot(p.kind, p.x, foot(p), unit(p), p.left, x, y)) {
+                    held = p;
+                    spot = true;
                 }
                 if (held != null) {
                     grabX = held.x - x;
@@ -136,6 +141,9 @@ final class PuppetView extends Scenery {
                 if (y > floor() && (moved || startY > floor())) {
                     puppets.remove(held);
                     if (!moved) enter(held.kind);
+                } else if (!moved && spot) {
+                    held.trick = SystemClock.elapsedRealtime();
+                    begin(held.kind, held.x, foot(held), unit(held), held.left, -1);
                 } else if (!moved) held.hop = SystemClock.elapsedRealtime();
                 held = null;
                 return true;
@@ -155,6 +163,15 @@ final class PuppetView extends Scenery {
     /** Mitte der Figur, wenn sie auf dem Boden steht. */
     private float stand(Puppet p) {
         return Math.min(floor(), ground(p.x)) - unit(p) * 0.38f;
+    }
+
+    private float foot(Puppet p) {
+        return Shade.air(p.kind) ? p.y : p.y + unit(p) * 0.4f;
+    }
+
+    @Override
+    float soil(float x) {
+        return Math.min(floor(), ground(x)) + less() * 0.01f;
     }
 
     private float ground(float x) {
@@ -191,9 +208,11 @@ final class PuppetView extends Scenery {
                 c.drawRect(p.x - less() * 0.006f, y, p.x + less() * 0.006f, top, fill);
             } else if (air) y += (float) Math.sin(t * 1.1 + p.x) * u * 0.06f;
             // Nur wer geführt wird, bewegt Beine und Räder schnell, die anderen atmen nur.
-            shade.colors(INK, light);
-            figure(c, p.kind, p.x, air ? y : y + u * 0.4f, u, p.left, air || p == held ? t : t * 0.25);
+            if (!air) y += u * 0.4f;
+            player(c, p.kind, p.x, y, u, p.left, air || p == held ? t : t * 0.25, p.trick, now);
+            trick(c, p.kind, p.x, y, u, p.left, p.trick, now);
         }
+        heaps(c, now);
         air(c, t);
         curtain(c, t);
         box(c, t);

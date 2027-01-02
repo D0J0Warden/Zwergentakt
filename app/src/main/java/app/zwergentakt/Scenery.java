@@ -60,6 +60,7 @@ abstract class Scenery extends View {
         this.season = weather(world, season);
         props.clear();
         flakes.clear();
+        heaps.clear();
         nextProp = 0;
         for (int i = 0; i < 3; i++) prop(0.12f + i * 0.45f);
         for (int i = 0; i < 16; i++) {
@@ -171,6 +172,7 @@ abstract class Scenery extends View {
     }
 
     private void move(float s) {
+        if (rolling) for (Heap h : heaps) h.x -= DRIFT * s * getWidth();
         for (int i = props.size() - 1; i >= 0; i--) {
             Prop p = props.get(i);
             p.x -= DRIFT * s;
@@ -324,6 +326,138 @@ abstract class Scenery extends View {
         c.scale(left ? -u : u, u);
         shade.draw(c, kind, t);
         c.restore();
+    }
+
+    // ---------------------------------------------------------------- Kunststücke
+
+    /** So lange dauert ein Kunststück, in Millisekunden. */
+    private static final long TRICK = 2200, TONGUE = 1000, LIES = 9000;
+
+    /** Was das Einhorn fallen lässt. Liegt fest auf dem Boden, auch wenn das Einhorn weiterläuft. */
+    private static final class Heap {
+        float x, from, to, size;
+        long at;
+    }
+
+    private final List<Heap> heaps = new ArrayList<>();
+    /** Ob der Boden unter den Figuren nach links zieht und die Haufen mitnimmt. */
+    boolean rolling;
+
+    /** Ob ein Tipp die Stelle trifft, an der diese Figur etwas kann. Der Bereich ist großzügig, für kleine Finger. */
+    final boolean spot(int kind, float x, float y, float u, boolean left, float tx, float ty) {
+        float a, b;
+        switch (kind) {
+            case Shade.DRAGON: a = 0.5f; b = -0.24f; break;
+            case Shade.FAIRY: a = 0.436f; b = -0.3f; break;
+            case Shade.FROG: a = 0.28f; b = -0.34f; break;
+            case Shade.UNICORN: a = -0.4f; b = -0.46f; break;
+            case Shade.OWL: a = 0; b = -0.2f; break;
+            default: return false;
+        }
+        return Math.hypot(x + (left ? -a : a) * u - tx, y + b * u - ty) < Math.max(u * 0.2f, less() * 0.05f);
+    }
+
+    /** Beginnt ein Kunststück. ground ist die Höhe des Bodens unter der Figur, unter 0 gilt der Hügel. */
+    final void begin(int kind, float x, float y, float u, boolean left, float ground) {
+        if (kind != Shade.UNICORN) return;
+        Heap h = new Heap();
+        h.x = x + (left ? 0.5f : -0.5f) * u;
+        h.from = y - 0.36f * u;
+        h.to = ground;
+        h.size = u * 0.24f;
+        h.at = SystemClock.elapsedRealtime();
+        heaps.add(h);
+        if (heaps.size() > 8) heaps.remove(0);
+    }
+
+    /** Wächst schnell, bleibt kurz, zieht sich zurück. */
+    static float swell(long since, long length) {
+        float q = since / (float) length;
+        if (q < 0 || q >= 1) return 0;
+        float s = Math.min(1, Math.min(q / 0.22f, (1 - q) / 0.35f));
+        return s * s * (3 - 2 * s);
+    }
+
+    /** Zeichnet eine Figur und dazu ihr Kunststück, wenn es läuft. Farben wie das Licht, damit es im Zimmer ruhig bleibt. */
+    final void player(Canvas c, int kind, float x, float y, float u, boolean left, double t, long trick, long now) {
+        long since = trick == 0 ? TRICK : now - trick;
+        shade.gape = kind == Shade.DRAGON ? swell(since, TRICK) : 0;
+        shade.colors(INK, light);
+        figure(c, kind, x, y, u, left, t);
+        shade.gape = 0;
+    }
+
+    /** Das Kunststück selbst, getrennt, damit es im Suchspiel vor dem Busch liegt. */
+    final void trick(Canvas c, int kind, float x, float y, float u, boolean left, long trick, long now) {
+        if (trick == 0 || now - trick >= TRICK) return;
+        long since = now - trick;
+        double t = now / 1000.0;
+        int bright = Ui.mix(light, 0xFFFFFFFF, 0.8f);
+        if (kind == Shade.OWL) {
+            bubble(c, "huh", x + 0.1f * u, y - 0.36f * u, u, swell(since, TRICK), bright);
+            return;
+        }
+        c.save();
+        c.translate(x, y);
+        c.scale(left ? -u : u, u);
+        if (kind == Shade.DRAGON) shade.flame(c, t, swell(since, TRICK), tone(0.42f), bright);
+        else if (kind == Shade.FAIRY) shade.glitter(c, since / (float) TRICK, bright, tone(0.3f));
+        else if (kind == Shade.FROG && since < TONGUE) shade.tongue(c, (float) Math.sin(Math.PI * since / TONGUE), since < TONGUE / 2, t, tone(0.55f));
+        c.restore();
+    }
+
+    /** Kleine Sprechblase. Die Schrift steht immer richtig herum, auch wenn die Figur nach links schaut. */
+    private void bubble(Canvas c, String s, float x, float y, float u, float grow, int paper) {
+        if (grow <= 0) return;
+        float size = Math.max(u * 0.2f, less() * 0.045f), wide = size * 3.1f, high = size * 1.7f;
+        // Am Rand rückt sie herein, damit man sie ganz lesen kann.
+        float mx = Math.max(wide * 0.55f, Math.min(getWidth() - wide * 0.55f, x + wide * 0.55f)), my = Math.max(high * 0.6f, y - high * 0.75f);
+        c.save();
+        c.translate(x, y);
+        c.scale(grow, grow);
+        c.translate(mx - x, my - y);
+        fill.setColor(paper);
+        c.drawRoundRect(-wide / 2, -high / 2, wide / 2, high / 2, high / 2, high / 2, fill);
+        path.reset();
+        path.moveTo(-wide * 0.3f, high * 0.3f);
+        path.lineTo(x - mx, Math.max(high * 0.6f, y - my));
+        path.lineTo(-wide * 0.08f, high * 0.42f);
+        path.close();
+        c.drawPath(path, fill);
+        fill.setColor(INK);
+        fill.setTypeface(Ui.STRONG);
+        fill.setTextAlign(Paint.Align.CENTER);
+        fill.setTextSize(size);
+        c.drawText(s, 0, size * 0.33f, fill);
+        c.restore();
+    }
+
+    /** Die Haufen fallen, liegen eine Weile und werden dann kleiner, bis sie weg sind. */
+    final void heaps(Canvas c, long now) {
+        for (int i = heaps.size() - 1; i >= 0; i--) {
+            Heap h = heaps.get(i);
+            long since = now - h.at;
+            if (since > LIES || h.x < -h.size) {
+                heaps.remove(i);
+                continue;
+            }
+            float ground = h.to >= 0 ? h.to : soil(h.x), q = since / 450f;
+            float y = Math.min(ground, h.from + (ground - h.from) * q * q), left = Math.min(1, (LIES - since) / 900f);
+            // Beim Aufkommen wird er kurz breit.
+            float flat = since > 450 && since < 800 ? (float) Math.sin((since - 450) / 350.0 * Math.PI) * 0.22f : 0;
+            c.save();
+            c.translate(h.x, y + h.size * 0.06f);
+            c.scale(h.size * left * (1 + flat), h.size * left * (1 - flat));
+            shade.colors(tone(0.9f), Ui.mix(light, 0xFFFFFFFF, 0.8f));
+            shade.heap(c, now / 1000.0);
+            c.restore();
+        }
+        shade.colors(INK, light);
+    }
+
+    /** Wo der Boden für Figuren ist. */
+    float soil(float x) {
+        return hill(x);
     }
 
     /** Höhe eines Hüpfers, 0 bis 1. */

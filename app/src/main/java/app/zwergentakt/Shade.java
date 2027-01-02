@@ -34,6 +34,8 @@ final class Shade {
     private final Paint fill = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Path path = new Path();
     private int ink, light;
+    /** Wie weit der Drache das Maul aufmacht, 0 bis 1. */
+    float gape;
     private Canvas c;
 
     /** Farbe der Figur und des Lichts dahinter, das durch Augen und Fenster scheint. */
@@ -1325,6 +1327,7 @@ final class Shade {
         corner(-0.56f, 0.02f + k * 3, -0.58f, -0.16f + k * 3, -0.46f, -0.05f + k * 3);
         chain(0.11f, 0.18f, -0.02f, 0.28f, -0.12f, 0.31f, -0.22f);
         blob(0.24f, -0.24f, 0.28f, -0.35f, 0.38f, -0.35f, 0.48f, -0.28f, 0.58f, -0.26f, 0.57f, -0.18f, 0.44f, -0.17f, 0.3f, -0.16f);
+        if (gape > 0) blob(0.36f, -0.22f, 0.47f, -0.2f + gape * 0.03f, 0.56f, -0.18f + gape * 0.08f, 0.54f, -0.14f + gape * 0.08f, 0.42f, -0.14f + gape * 0.03f, 0.34f, -0.14f);
         corner(0.27f, -0.32f, 0.2f, -0.46f, 0.34f, -0.34f);
         corner(0.33f, -0.33f, 0.3f, -0.46f, 0.39f, -0.34f);
         for (int i = 0; i < 4; i++) corner(-0.19f + i * 0.08f, -0.06f - i * 0.012f, -0.17f + i * 0.08f, -0.15f - i * 0.012f, -0.1f + i * 0.08f, -0.08f - i * 0.012f);
@@ -1335,6 +1338,85 @@ final class Shade {
         dot(0.37f, -0.28f, 0.022f);
         dot(0.53f, -0.235f, 0.011f);
         for (int i = 0; i < 5; i++) dot(-0.06f + i * 0.05f, 0.1f - Math.abs(i - 2) * 0.006f, 0.011f);
+        solid();
+    }
+
+    /** Feuer vor dem Maul des Drachen, im gleichen Maß wie er. power von 0 bis 1 macht es länger. Es wogt weich und flackert nicht. */
+    void flame(Canvas canvas, double t, float power, int outer, int inner) {
+        c = canvas;
+        for (int k = 0; k < 2; k++) {
+            float far = power * (k == 0 ? 0.66f : 0.42f), wide = power * (k == 0 ? 0.15f : 0.075f);
+            fill.setColor(k == 0 ? outer : inner);
+            float a = (float) Math.sin(t * 7 + k) * 0.025f * power, b = (float) Math.sin(t * 5.3 + 2 + k) * 0.03f * power;
+// Bauchig, mit drei Zungen an der Spitze.
+            blob(0.55f, -0.2f, 0.55f + far * 0.3f, -0.2f - wide * 0.55f, 0.55f + far * 0.6f, -0.2f - wide + a, 0.55f + far * 0.9f, -0.2f - wide * 1.15f + b,
+                    0.55f + far * 0.76f, -0.2f - wide * 0.45f + a, 0.55f + far * 1.08f, -0.2f + a, 0.55f + far * 0.76f, -0.2f + wide * 0.5f + b,
+                    0.55f + far * 0.86f, -0.2f + wide * 1.1f + a, 0.55f + far * 0.56f, -0.2f + wide + b, 0.55f + far * 0.28f, -0.2f + wide * 0.5f);
+        }
+        fill.setColor(outer);
+        for (int i = 0; i < 4; i++) {
+            float q = (float) ((t * 0.7 + i * 0.25) % 1);
+            dot(0.55f + power * (0.45f + q * 0.4f), -0.2f + (i - 1.5f) * 0.07f * power - q * 0.12f, 0.016f * power * (1 - q));
+        }
+    }
+
+    /** Glitzer aus dem Zauberstab: Sternchen ziehen nach außen und sinken. q läuft von 0 bis 1. */
+    void glitter(Canvas canvas, float q, int bright, int dim) {
+        c = canvas;
+        for (int i = 0; i < 22; i++) {
+            float own = (q - i % 5 * 0.07f) / 0.7f;
+            if (own <= 0 || own >= 1) continue;
+            double a = i * 2.4;
+            float far = (0.14f + i * 7 % 10 * 0.055f) * (float) Math.sqrt(own);
+            float x = 0.436f + (float) Math.cos(a) * far, y = -0.3f + (float) Math.sin(a) * far + own * own * 0.3f;
+            float size = (0.042f + i % 3 * 0.02f) * (float) Math.sin(Math.PI * Math.min(1, own * 0.8f + 0.2f));
+            fill.setColor(i % 4 == 0 ? dim : bright);
+            if (i % 3 == 0) dot(x, y, size * 0.5f);
+            else star(x, y, size, size * 0.4f);
+        }
+    }
+
+    /** Die Zunge schnellt zu einer Fliege und bringt sie mit zurück. */
+    void tongue(Canvas canvas, float out, boolean going, double t, int color) {
+        c = canvas;
+        float far = out * 0.75f, x = 0.33f, y = -0.3f, bow = 0.1f * out;
+        float ex = 0.33f + 0.75f, ey = -0.42f;
+        fill.setColor(color);
+        for (int i = 1; i <= 10; i++) {
+            float q = i / 10f, nx = 0.33f + far * q, ny = -0.3f - 0.12f * out * q + bow * (float) Math.sin(q * Math.PI);
+            limb(x, y, nx, ny, 0.045f);
+            x = nx;
+            y = ny;
+        }
+        dot(x, y, 0.05f);
+        if (!going) {
+            ex = x;
+            ey = y;
+        }
+        fill.setColor(ink);
+        float w = (float) Math.sin(t * 20) * 8;
+        oval(ex - 0.02f, ey - 0.045f, 0.075f, 0.035f, 55 + w);
+        oval(ex + 0.025f, ey - 0.045f, 0.075f, 0.035f, 125 - w);
+        oval(ex, ey, 0.075f, 0.05f, 0);
+    }
+
+    /** Ein freundlicher Haufen, 1 breit. */
+    void heap(Canvas canvas, double t) {
+        c = canvas;
+        fill.setColor(ink);
+        oval(0, -0.14f, 1, 0.34f, 0);
+        oval(0.01f, -0.36f, 0.74f, 0.32f, -3);
+        oval(0.02f, -0.56f, 0.48f, 0.28f, -5);
+        blob(-0.17f, -0.58f, -0.1f, -0.76f, 0.08f, -0.92f, 0.1f, -0.8f, 0.2f, -0.7f, 0.2f, -0.56f);
+        cut();
+        dot(-0.11f, -0.36f, 0.055f);
+        dot(0.15f, -0.36f, 0.055f);
+        for (int i = 0; i <= 8; i++) dot(-0.1f + i * 0.03f, -0.2f + (float) Math.sin(i * Math.PI / 8) * 0.06f, 0.018f);
+        // Vom Einhorn, also glitzert er ein wenig.
+        for (int i = 0; i < 3; i++) {
+            float s = 0.5f + 0.5f * (float) Math.sin(t * 1.7 + i * 2.1);
+            star(-0.55f + i * 0.55f, -0.75f - i % 2 * 0.35f, 0.1f * s, 0.04f * s);
+        }
         solid();
     }
 

@@ -16,7 +16,7 @@ final class ShadowView extends Scenery {
         int kind;
         /** Lage und Tempo in Bildbreiten, Größe in Anteilen der kürzeren Seite. */
         float x, y, speed, size;
-        long hop;
+        long hop, trick;
     }
 
     private final List<Figure> figures = new ArrayList<>();
@@ -24,6 +24,7 @@ final class ShadowView extends Scenery {
 
     ShadowView(Context c) {
         super(c);
+        rolling = true;
         scene(World.ALL[0], World.NONE);
     }
 
@@ -79,6 +80,14 @@ final class ShadowView extends Scenery {
     @Override
     public boolean onTouchEvent(MotionEvent e) {
         if (e.getActionMasked() != MotionEvent.ACTION_DOWN) return true;
+        long now = SystemClock.elapsedRealtime();
+        for (Figure f : figures) {
+            float u = f.size * scale * less(), x = f.x * getWidth(), y = height(f, now);
+            if (!spot(f.kind, x, y, u, f.speed < 0, e.getX(), e.getY())) continue;
+            f.trick = now;
+            begin(f.kind, x, y, u, f.speed < 0, -1);
+            return true;
+        }
         Figure hit = null;
         float best = less() * 0.2f;
         for (Figure f : figures) {
@@ -95,6 +104,12 @@ final class ShadowView extends Scenery {
             f.y = Math.max(0.08f, Math.min(0.7f, e.getY() / Math.max(1, getHeight())));
         }
         return true;
+    }
+
+    /** Wo eine Figur gerade steht oder schwebt. */
+    private float height(Figure f, long now) {
+        if (!Shade.air(f.kind)) return hill(f.x * getWidth()) + f.size * scale * less() * 0.02f;
+        return f.y * getHeight() + (float) Math.sin(now / 1000.0 * 1.1 + f.speed * 300) * f.size * scale * less() * 0.18f;
     }
 
     private float middle(Figure f) {
@@ -120,9 +135,11 @@ final class ShadowView extends Scenery {
         double t = now / 1000.0;
         for (Figure f : figures) {
             float u = f.size * scale * less(), jump = jump(f.hop, now) * 0.5f, x = f.x * getWidth();
-            float y = Shade.air(f.kind) ? f.y * getHeight() + (float) Math.sin(t * 1.1 + f.speed * 300) * u * 0.18f : hill(x) + u * 0.02f;
+            float y = height(f, now);
             if (f.kind == Shade.HARE) jump = Math.max(jump, (float) Math.abs(Math.sin(t * 3.2)) * 0.18f);
-            figure(c, f.kind, x, y - jump * u, u, f.speed < 0, t + f.size);
+            player(c, f.kind, x, y - jump * u, u, f.speed < 0, t + f.size, f.trick, now);
+            trick(c, f.kind, x, y - jump * u, u, f.speed < 0, f.trick, now);
         }
+        heaps(c, now);
     }
 }
