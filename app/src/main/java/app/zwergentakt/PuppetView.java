@@ -23,7 +23,10 @@ final class PuppetView extends Scenery {
     }
 
     private final List<Puppet> puppets = new ArrayList<>();
+    /** Was in der Kiste liegt. Unter 0: NONE bleibt frei, MORE blättert weiter. */
     private int[] cast = new int[0];
+    private static final int SLOTS = 7, NONE = -1, MORE = -2;
+    private int page;
     private Puppet held;
     private float grabX, grabY, startX, startY;
     private boolean moved, spot;
@@ -40,13 +43,26 @@ final class PuppetView extends Scenery {
     @Override
     void scene(World world, int season) {
         super.scene(world, season);
-        int[] all = world.cast();
-        int n = Math.min(7, all.length);
-        cast = java.util.Arrays.copyOf(all, n);
+        page = 0;
+        fill();
         puppets.clear();
         held = null;
         curtain = 0;
         open = true;
+    }
+
+    /** Mehr Figuren, als nebeneinander passen, liegen auf mehreren Seiten. */
+    private void fill() {
+        int[] all = world.cast();
+        if (all.length <= SLOTS) {
+            cast = all;
+            return;
+        }
+        int each = SLOTS - 1;
+        if (page * each >= all.length) page = 0;
+        cast = new int[SLOTS];
+        for (int i = 0; i < each; i++) cast[i] = page * each + i < all.length ? all[page * each + i] : NONE;
+        cast[each] = MORE;
     }
 
     private float unit(Puppet p) {
@@ -96,9 +112,15 @@ final class PuppetView extends Scenery {
                 held = null;
                 spot = false;
                 if (y > floor()) {
-                    if (puppets.size() >= MOST || cast.length == 0) return true;
+                    if (cast.length == 0) return true;
+                    int kind = cast[Math.max(0, Math.min(cast.length - 1, (int) (x / shelf() * cast.length)))];
+                    if (kind == MORE) {
+                        page++;
+                        fill();
+                    }
+                    if (kind < 0 || puppets.size() >= MOST) return true;
                     held = new Puppet();
-                    held.kind = cast[Math.max(0, Math.min(cast.length - 1, (int) (x / shelf() * cast.length)))];
+                    held.kind = kind;
                     held.x = x;
                     held.y = y;
                     grabX = 0;
@@ -167,6 +189,11 @@ final class PuppetView extends Scenery {
 
     private float foot(Puppet p) {
         return Shade.air(p.kind) ? p.y : p.y + unit(p) * 0.4f;
+    }
+
+    @Override
+    float inset() {
+        return getWidth() * 0.09f;
     }
 
     @Override
@@ -265,6 +292,19 @@ final class PuppetView extends Scenery {
         c.drawRect(0, top, w, top + Math.max(2, room * 0.03f), fill);
         float u = Math.min(shelf() / Math.max(1, cast.length) * 0.82f, room * 0.62f);
         for (int i = 0; i < cast.length; i++) {
+            if (cast[i] == MORE) {
+                float r = Math.min(u * 0.42f, room * 0.24f), x = slot(i), y = top + room * 0.5f, s = (float) Math.sin(t * 0.8) * r * 0.08f;
+                fill.setColor(Ui.mix(INK, light, 0.34f));
+                c.drawCircle(x, y, r, fill);
+                fill.setColor(Ui.mix(INK, light, 0.9f));
+                path.reset();
+                path.moveTo(x - r * 0.25f + s, y - r * 0.5f);
+                path.lineTo(x + r * 0.45f + s, y);
+                path.lineTo(x - r * 0.25f + s, y + r * 0.5f);
+                path.close();
+                c.drawPath(path, fill);
+            }
+            if (cast[i] < 0) continue;
             shade.colors(Ui.mix(INK, light, 0.72f), INK);
             float y = Shade.air(cast[i]) ? top + room * 0.48f : top + room * 0.5f + u * 0.42f, bob = (float) Math.sin(t * 0.7 + i) * room * 0.02f;
             figure(c, cast[i], slot(i) + (float) Math.sin(t / 9 + i) * 2, y + bob, u, false, t * 0.3);

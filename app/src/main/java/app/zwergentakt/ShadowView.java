@@ -32,7 +32,9 @@ final class ShadowView extends Scenery {
     void scene(World world, int season) {
         super.scene(world, season);
         figures.clear();
-        nextWalk = nextFly = 0;
+        // Jedes Mal beginnt jemand anderes, sonst kämen bei vielen Figuren manche nie an die Reihe.
+        nextWalk = random.nextInt(60);
+        nextFly = random.nextInt(60);
         if (world.walk.length > 0) {
             walk().x = 0.2f;
             walk().x = 0.72f;

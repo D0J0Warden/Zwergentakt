@@ -17,7 +17,7 @@ public class TheaterTest extends Activity {
         page.setGravity(Gravity.CENTER_HORIZONTAL);
         page.setBackgroundColor(Ui.BG);
         page.addView(Ui.head(this, "Zwergentakt", 26), Ui.full(this, 0));
-        page.addView(Ui.text(this, "Test 7: Schattentheater im Nachtlicht. Das Licht ist aus.", 15, Ui.DIM), Ui.full(this, 8));
+        page.addView(Ui.text(this, "Test 8: Schattentheater im Nachtlicht. Das Licht ist aus.", 15, Ui.DIM), Ui.full(this, 8));
         page.addView(Ui.button(this, "Nachtlicht einschalten", true, v -> light()), Ui.full(this, 24));
         setContentView(page);
         web.Js.later(this::light, 0);

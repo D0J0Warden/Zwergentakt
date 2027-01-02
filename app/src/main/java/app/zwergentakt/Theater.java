@@ -168,7 +168,7 @@ final class Theater {
                 }
                 box.addView(row, Ui.full(a, i == 0 ? 10 : 6));
             }
-            hint = note(T.t("Hier gibt es etwas zu entdecken: Tippt dem Drachen und dem Frosch aufs Maul, der Fee auf den Zauberstab, dem Einhorn auf den Po, dem Ritter auf das Schild und der Prinzessin und der Eule auf den Kopf."));
+            hint = note(T.t("Hier kann jede Figur etwas. Tippt auf das Maul von Drache, Frosch und Wolf, den Po von Einhorn und Gans, den Kopf von Prinzessin, Eule und Gespenst, die Krone vom König, den Hut vom Zauberer, den Bart vom Zwerg, das Schild vom Ritter, den Zauberstab der Fee, den Besen der Hexe und mitten auf die Kutsche."));
             box.addView(hint, Ui.full(a, 6));
             mark();
         }

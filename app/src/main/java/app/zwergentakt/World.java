@@ -27,7 +27,7 @@ final class World {
             new World("Stadt", Synth.CITY, new int[] {Shade.BUS, Shade.DOG, Shade.CAR, Shade.BIKE, Shade.FIRE}, new int[] {Shade.PLANE, Shade.HOTAIR, Shade.BIRD}, new int[] {Shade.HOUSE, Shade.TOWER, Shade.TREE}),
             new World("Dschungel", Synth.JUNGLE, new int[] {Shade.TIGER, Shade.MONKEY, Shade.CROC, Shade.ELEPHANT, Shade.SNAKE}, new int[] {Shade.PARROT, Shade.BUTTERFLY}, new int[] {Shade.PALM, Shade.FERN, Shade.BUSH, Shade.PALM}),
             new World("Eis und Schnee", Synth.ICE, new int[] {Shade.PENGUIN, Shade.POLAR, Shade.SEAL, Shade.PENGUIN, Shade.FOX}, new int[] {Shade.OWL, Shade.BIRD}, new int[] {Shade.IGLOO, Shade.ICEBERG, Shade.ICEBERG}),
-            new World("Märchenland", Synth.FAIRYLAND, new int[] {Shade.UNICORN, Shade.PRINCESS, Shade.FROG, Shade.KNIGHT}, new int[] {Shade.DRAGON, Shade.FAIRY, Shade.OWL}, new int[] {Shade.CASTLE, Shade.FIR, Shade.MUSHROOM, Shade.TREE})};
+            new World("Märchenland", Synth.FAIRYLAND, new int[] {Shade.UNICORN, Shade.PRINCESS, Shade.FROG, Shade.KNIGHT, Shade.WIZARD, Shade.DWARF, Shade.KING, Shade.WOLF, Shade.GOOSE, Shade.COACH}, new int[] {Shade.DRAGON, Shade.FAIRY, Shade.OWL, Shade.WITCH, Shade.GHOST}, new int[] {Shade.CASTLE, Shade.FIR, Shade.MUSHROOM, Shade.TREE})};
 
     static String[] names() {
         String[] s = new String[ALL.length];

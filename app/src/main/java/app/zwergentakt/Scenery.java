@@ -337,6 +337,7 @@ abstract class Scenery extends View {
     private static final class Heap {
         float x, from, to, size;
         long at;
+        boolean egg;
     }
 
     private final List<Heap> heaps = new ArrayList<>();
@@ -353,6 +354,14 @@ abstract class Scenery extends View {
             case Shade.UNICORN: a = -0.4f; b = -0.46f; break;
             case Shade.OWL: a = 0; b = -0.2f; break;
             case Shade.KNIGHT: a = -0.2f; b = -0.43f; break;
+            case Shade.WITCH: a = -0.44f; b = 0.2f; break;
+            case Shade.WIZARD: a = -0.03f; b = -0.88f; break;
+            case Shade.DWARF: a = 0.2f; b = -0.4f; break;
+            case Shade.KING: a = 0.01f; b = -0.9f; break;
+            case Shade.WOLF: a = 0.46f; b = -0.54f; break;
+            case Shade.GHOST: a = 0; b = -0.2f; break;
+            case Shade.GOOSE: a = -0.34f; b = -0.42f; break;
+            case Shade.COACH: a = 0; b = -0.45f; break;
             case Shade.PRINCESS: a = 0.01f; b = -0.8f; break;
             default: return false;
         }
@@ -360,17 +369,25 @@ abstract class Scenery extends View {
     }
 
     private static long lasts(int kind) {
-        return kind == Shade.PRINCESS ? 4200 : kind == Shade.KNIGHT ? 3000 : TRICK;
+        switch (kind) {
+            case Shade.PRINCESS: case Shade.COACH: return 4200;
+            case Shade.KNIGHT: case Shade.WIZARD: case Shade.DWARF: case Shade.GHOST: return 3200;
+            case Shade.WOLF: return 2800;
+            case Shade.KING: return 1500;
+            default: return TRICK;
+        }
     }
 
     /** Beginnt ein Kunststück. ground ist die Höhe des Bodens unter der Figur, unter 0 gilt der Hügel. */
     final void begin(int kind, float x, float y, float u, boolean left, float ground) {
-        if (kind != Shade.UNICORN) return;
+        if (kind != Shade.UNICORN && kind != Shade.GOOSE) return;
         Heap h = new Heap();
         h.x = x + (left ? 0.5f : -0.5f) * u;
         h.from = y - 0.36f * u;
         h.to = ground;
-        h.size = u * 0.24f;
+        h.egg = kind == Shade.GOOSE;
+        h.size = u * (h.egg ? 0.42f : 0.24f);
+        h.x = Math.max(inset() + h.size * 0.5f, Math.min(getWidth() - inset() - h.size * 0.5f, h.x));
         h.at = SystemClock.elapsedRealtime();
         heaps.add(h);
         if (heaps.size() > 8) heaps.remove(0);
@@ -386,10 +403,13 @@ abstract class Scenery extends View {
 
     /** Zeichnet eine Figur und dazu ihr Kunststück, wenn es läuft. Farben wie das Licht, damit es im Zimmer ruhig bleibt. */
     final void player(Canvas c, int kind, float x, float y, float u, boolean left, double t, long trick, long now) {
+        shade.bright = Ui.mix(light, 0xFFFFFFFF, 0.8f);
+        float q = trick == 0 ? 0 : (now - trick) / (float) lasts(kind);
+        shade.phase = q < 1 ? q : 0;
         shade.act = trick == 0 ? 0 : swell(now - trick, lasts(kind));
         shade.colors(INK, light);
         figure(c, kind, x, y, u, left, t);
-        shade.act = 0;
+        shade.act = shade.phase = 0;
     }
 
     /** Das Kunststück selbst, getrennt, damit es im Suchspiel vor dem Busch liegt. */
@@ -401,13 +421,24 @@ abstract class Scenery extends View {
         if (kind == Shade.OWL) {
             bubble(c, "huh", x + 0.1f * u, y - 0.36f * u, u, swell(since, TRICK), bright);
             return;
+        } else if (kind == Shade.WOLF) {
+            bubble(c, "auuu", x + (left ? -0.4f : 0.4f) * u, y - 0.98f * u, u * 0.7f, swell(since - 300, 2300), bright);
+            return;
+        } else if (kind == Shade.GHOST) {
+            bubble(c, "buh", x + 0.16f * u, y - 0.42f * u, u, swell(since, 1500), bright);
+            return;
         }
         c.save();
         c.translate(x, y);
         c.scale(left ? -u : u, u);
         if (kind == Shade.DRAGON) shade.flame(c, t, swell(since, TRICK), tone(0.42f), bright);
         else if (kind == Shade.PRINCESS) shade.hearts(c, since / (float) lasts(kind), t, bright, tone(0.4f));
-        else if (kind == Shade.KNIGHT) shade.glint(c, (since - 800) / 900f, bright);
+        else if (kind == Shade.COACH) {
+            // Zauberstaub beim Hin- und beim Zurückverwandeln.
+            c.translate(-0.436f, -0.15f);
+            shade.glitter(c, since / 1500f, bright, tone(0.3f));
+            shade.glitter(c, (since - 2700) / 1500f, bright, tone(0.3f));
+        } else if (kind == Shade.KNIGHT) shade.glint(c, (since - 800) / 900f, bright);
         else if (kind == Shade.FAIRY) shade.glitter(c, since / (float) TRICK, bright, tone(0.3f));
         else if (kind == Shade.FROG && since < TONGUE) shade.tongue(c, (float) Math.sin(Math.PI * since / TONGUE), since < TONGUE / 2, t, tone(0.55f));
         c.restore();
@@ -416,9 +447,9 @@ abstract class Scenery extends View {
     /** Kleine Sprechblase. Die Schrift steht immer richtig herum, auch wenn die Figur nach links schaut. */
     private void bubble(Canvas c, String s, float x, float y, float u, float grow, int paper) {
         if (grow <= 0) return;
-        float size = Math.max(u * 0.2f, less() * 0.045f), wide = size * 3.1f, high = size * 1.7f;
+        float size = Math.max(u * 0.2f, less() * 0.045f), wide = size * (1.3f + s.length() * 0.6f), high = size * 1.7f;
         // Am Rand rückt sie herein, damit man sie ganz lesen kann.
-        float mx = Math.max(wide * 0.55f, Math.min(getWidth() - wide * 0.55f, x + wide * 0.55f)), my = Math.max(high * 0.6f, y - high * 0.75f);
+        float mx = Math.max(inset() + wide * 0.55f, Math.min(getWidth() - inset() - wide * 0.55f, x + wide * 0.55f)), my = Math.max(high * 0.6f, y - high * 0.75f);
         c.save();
         c.translate(x, y);
         c.scale(grow, grow);
@@ -455,11 +486,17 @@ abstract class Scenery extends View {
             c.save();
             c.translate(h.x, y + h.size * 0.06f);
             c.scale(h.size * left * (1 + flat), h.size * left * (1 - flat));
-            shade.colors(tone(0.9f), Ui.mix(light, 0xFFFFFFFF, 0.8f));
-            shade.heap(c, now / 1000.0);
+            shade.colors(h.egg ? INK : tone(0.9f), Ui.mix(light, 0xFFFFFFFF, 0.8f));
+            if (h.egg) shade.egg(c, since / 1000f, Ui.mix(light, 0xFFFFFFFF, 0.72f));
+            else shade.heap(c, now / 1000.0);
             c.restore();
         }
         shade.colors(INK, light);
+    }
+
+    /** So viel ist links und rechts verdeckt. */
+    float inset() {
+        return 0;
     }
 
     /** Wo der Boden für Figuren ist. */
