@@ -17,14 +17,17 @@ final class World {
         this.props = props;
     }
 
-    static final int MEADOW = 0, WOOD = 1, SEA = 2, SPACE = 3, FARM = 4, CITY = 5;
+    static final int MEADOW = 0, WOOD = 1, SEA = 2, SPACE = 3, FARM = 4, CITY = 5, JUNGLE = 6, ICE = 7, FAIRYLAND = 8;
     static final World[] ALL = {
             new World("Wiese", Synth.CRICKETS, new int[] {Shade.HARE, Shade.HEDGEHOG, Shade.CAT, Shade.ELEPHANT, Shade.SNAIL}, new int[] {Shade.BIRD, Shade.BUTTERFLY}, new int[] {Shade.TREE, Shade.BUSH, Shade.TREE}),
             new World("Wald", Synth.FOREST, new int[] {Shade.FOX, Shade.DEER, Shade.HEDGEHOG, Shade.BEAR, Shade.SQUIRREL}, new int[] {Shade.OWL, Shade.BIRD}, new int[] {Shade.FIR, Shade.FIR, Shade.MUSHROOM, Shade.TREE}),
             new World("Meer", Synth.DEEP, new int[0], new int[] {Shade.FISH, Shade.TURTLE, Shade.WHALE, Shade.JELLY, Shade.FISH, Shade.OCTOPUS, Shade.SEAHORSE}, new int[] {Shade.WEED, Shade.BUSH, Shade.WEED}),
             new World("Weltall", Synth.SPACE, new int[] {Shade.ASTRONAUT, Shade.ROVER}, new int[] {Shade.ROCKET, Shade.PLANET, Shade.UFO, Shade.COMET}, new int[] {Shade.CRATER}),
             new World("Bauernhof", Synth.MORNING, new int[] {Shade.COW, Shade.HEN, Shade.SHEEP, Shade.TRACTOR, Shade.PIG, Shade.HORSE}, new int[] {Shade.BIRD, Shade.BUTTERFLY}, new int[] {Shade.BARN, Shade.TREE, Shade.BUSH}),
-            new World("Stadt", Synth.CITY, new int[] {Shade.BUS, Shade.DOG, Shade.CAR, Shade.BIKE, Shade.FIRE}, new int[] {Shade.PLANE, Shade.HOTAIR, Shade.BIRD}, new int[] {Shade.HOUSE, Shade.TOWER, Shade.TREE})};
+            new World("Stadt", Synth.CITY, new int[] {Shade.BUS, Shade.DOG, Shade.CAR, Shade.BIKE, Shade.FIRE}, new int[] {Shade.PLANE, Shade.HOTAIR, Shade.BIRD}, new int[] {Shade.HOUSE, Shade.TOWER, Shade.TREE}),
+            new World("Dschungel", Synth.JUNGLE, new int[] {Shade.TIGER, Shade.MONKEY, Shade.CROC, Shade.ELEPHANT, Shade.SNAKE}, new int[] {Shade.PARROT, Shade.BUTTERFLY}, new int[] {Shade.PALM, Shade.FERN, Shade.BUSH, Shade.PALM}),
+            new World("Eis und Schnee", Synth.ICE, new int[] {Shade.PENGUIN, Shade.POLAR, Shade.SEAL, Shade.PENGUIN, Shade.FOX}, new int[] {Shade.OWL, Shade.BIRD}, new int[] {Shade.IGLOO, Shade.ICEBERG, Shade.ICEBERG}),
+            new World("Märchenland", Synth.FAIRYLAND, new int[] {Shade.UNICORN, Shade.PRINCESS, Shade.FROG, Shade.KNIGHT}, new int[] {Shade.DRAGON, Shade.FAIRY, Shade.OWL}, new int[] {Shade.CASTLE, Shade.FIR, Shade.MUSHROOM, Shade.TREE})};
 
     static String[] names() {
         String[] s = new String[ALL.length];

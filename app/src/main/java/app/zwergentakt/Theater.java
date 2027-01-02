@@ -16,7 +16,7 @@ import java.time.LocalDate;
 final class Theater {
     private static final int OFF = 0, WATCH = 1, PLAY = 2, SEEK = 3, TALE = 4, HANDS = 5;
     private static final String[] MODES = {"Aus", "Zuschauen", "Theater spielen", "Suchspiel", "Geschichten", "Schatten mit der Hand"};
-    private static final int[] FACES = {Shade.HARE, Shade.FOX, Shade.OCTOPUS, Shade.ROCKET, Shade.COW, Shade.FIRE};
+    private static final int[] FACES = {Shade.HARE, Shade.FOX, Shade.OCTOPUS, Shade.ROCKET, Shade.COW, Shade.FIRE, Shade.TIGER, Shade.PENGUIN, Shade.CASTLE};
     private static final float[] SCALES = {0.68f, 1, 1.4f};
     private static final int PAPER = 0xFFF3DCC4, WOOD = 0xFF3A261B;
 
@@ -203,7 +203,7 @@ final class Theater {
     }
 
     private void explain(TextView v) {
-        v.setText(season == World.AUTO ? T.t("Heute: {0}. Am Geburtstag eines Kindes gibt es Torte und Luftballons.", T.t(World.SEASONS[seasonNow()])) : T.t("Im Meer und im Weltall ist nur der Geburtstag zu sehen."));
+        v.setText(season == World.AUTO ? T.t("Heute: {0}. Am Geburtstag eines Kindes gibt es Torte und Luftballons.", T.t(World.SEASONS[seasonNow()])) : T.t("Im Meer, im Weltall und im Dschungel ist nur der Geburtstag zu sehen, in „Eis und Schnee“ ist immer Winter."));
     }
 
     /** Kleines Bild einer Figur vor dem Licht. */

@@ -57,7 +57,7 @@ abstract class Scenery extends View {
     /** season ist schon aufgelöst, nie AUTO. */
     void scene(World world, int season) {
         this.world = world;
-        this.season = season;
+        this.season = weather(world, season);
         props.clear();
         flakes.clear();
         nextProp = 0;
@@ -91,14 +91,16 @@ abstract class Scenery extends View {
         if (on) invalidate();
     }
 
-    /** Ob Schnee, Blätter und Gäste der Jahreszeit hierher passen. Unter Wasser und im Weltall gibt es nur Geburtstage. */
-    private boolean seasonal() {
-        return world != World.ALL[World.SEA] && world != World.ALL[World.SPACE] || season == World.BIRTHDAY;
+    /** Unter Wasser, im Weltall und im Dschungel gibt es nur Geburtstage, im Eis ist immer Winter. */
+    private static int weather(World world, int season) {
+        if (season == World.BIRTHDAY || season == World.NONE) return season;
+        if (world == World.ALL[World.ICE]) return World.WINTER;
+        return world == World.ALL[World.SEA] || world == World.ALL[World.SPACE] || world == World.ALL[World.JUNGLE] ? World.NONE : season;
     }
 
     /** Gast der Jahreszeit für den Hintergrund, sonst -1. */
     private int guest() {
-        if (!seasonal() || !guests) return -1;
+        if (!guests) return -1;
         return season == World.WINTER ? Shade.SNOWMAN : season == World.EASTER ? Shade.BASKET : season == World.LANTERN ? Shade.LANTERNS : season == World.BIRTHDAY ? Shade.CAKE : -1;
     }
 
@@ -204,7 +206,9 @@ abstract class Scenery extends View {
                 figure(c, i % 3 == 1 ? Shade.HOUSE : Shade.TOWER, x, h * 0.84f, less() * (0.42f + (i * 5 % 4) * 0.06f), false, t);
             }
             return;
-        }
+        } else if (world == World.ALL[World.JUNGLE]) row(c, Shade.PALM, 5, 0.72f, 0.4f, slow, t);
+        else if (world == World.ALL[World.ICE]) row(c, Shade.ICEBERG, 4, 0.68f, 0.5f, slow, t);
+        else if (world == World.ALL[World.FAIRYLAND]) row(c, Shade.CASTLE, 2, 0.64f, 0.4f, slow, t);
         boolean sea = world == World.ALL[World.SEA];
         for (int k = 0; k < 2; k++) {
             fill.setColor(tone(0.13f + k * 0.12f));
@@ -218,6 +222,12 @@ abstract class Scenery extends View {
             path.close();
             c.drawPath(path, fill);
         }
+    }
+
+    /** Was weit hinten hinter den Hügeln hervorschaut. */
+    private void row(Canvas c, int kind, int n, float y, float size, float slow, double t) {
+        shade.colors(tone(0.13f), tone(0.03f));
+        for (int i = 0; i < n; i++) figure(c, kind, (wrap((i + 0.35f) / n * 1.2f - slow) * 1.2f - 0.1f) * getWidth(), getHeight() * y, less() * size * (0.85f + i * 3 % 4 * 0.1f), i % 2 == 1 && kind != Shade.CASTLE, t + i);
     }
 
     /** -0.1 bis 1.1 im Kreis. */
@@ -243,7 +253,7 @@ abstract class Scenery extends View {
             }
             fill.setStyle(Paint.Style.FILL);
         }
-        if (!seasonal() || season == World.NONE) return;
+        if (season == World.NONE) return;
         boolean up = season == World.SUMMER;
         for (int i = 0; i < flakes.size(); i++) {
             Flake f = flakes.get(i);

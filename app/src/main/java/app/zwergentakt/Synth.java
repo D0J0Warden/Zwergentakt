@@ -9,8 +9,8 @@ final class Synth {
             "Weißes Rauschen", "Rosa Rauschen", "Braunes Rauschen", "Regen", "Meer",
             "Herzschlag", "Schhh", "Spieluhr: Brahms", "Spieluhr: Funkelstern", "Traummelodie"};
     /** Nur für das Schattentheater: je Welt ein leises Geräusch. */
-    static final int CRICKETS = 10, FOREST = 11, DEEP = 12, SPACE = 13, MORNING = 14, CITY = 15;
-    private static final String[] WORLDS = {"Grillen auf der Wiese", "Wind im Wald", "Unter Wasser", "Stille im Weltall", "Morgen auf dem Bauernhof", "Stadt in der Ferne"};
+    static final int CRICKETS = 10, FOREST = 11, DEEP = 12, SPACE = 13, MORNING = 14, CITY = 15, JUNGLE = 16, ICE = 17, FAIRYLAND = 18;
+    private static final String[] WORLDS = {"Grillen auf der Wiese", "Wind im Wald", "Unter Wasser", "Stille im Weltall", "Morgen auf dem Bauernhof", "Stadt in der Ferne", "Abend im Dschungel", "Wind über dem Eis", "Glöckchen im Märchenland"};
 
     static String name(int type) {
         return type < NAMES.length ? NAMES[type] : WORLDS[type - NAMES.length];
@@ -153,6 +153,16 @@ final class Synth {
                 low += (0.02 + 0.05 * pass) * (pink() - low);
                 return low * (0.4 + 0.6 * pass) + brown() * 0.1;
             }
+            case JUNGLE: {
+                // Viele leise Insekten, ab und zu ruft weit weg ein Vogel in zwei Tönen.
+                double a = t % 0.8, b = (t + 0.3) % 1.15, k = t % 13;
+                return chirp(a, 3300, t) * 0.035 + chirp(b, 2850, t) * 0.03 + (call(k - 4, 620) + call(k - 4.7, 540) + call(k - 9, 830) * 0.6) * 0.07 + wind(t) * 0.4;
+            }
+            case ICE:
+                // Langer Wind, darin ein ganz leises Pfeifen.
+                return wind(t) * 0.85 + Math.sin(2 * Math.PI * 392 * t + 3 * Math.sin(2 * Math.PI * t / 6)) * 0.012 * Math.max(0, Math.sin(2 * Math.PI * t / 15));
+            case FAIRYLAND:
+                return musicBox() * 0.3 + wind(t) * 0.25;
             default:
                 return musicBox();
         }
@@ -176,6 +186,11 @@ final class Synth {
     private static double hoot(double b, double length) {
         if (b < 0 || b > length) return 0;
         return Math.sin(Math.PI * b / length) * Math.sin(2 * Math.PI * (350 * b - 12 * b * b));
+    }
+
+    private static double call(double b, double freq) {
+        if (b < 0 || b > 0.45) return 0;
+        return Math.sin(Math.PI * b / 0.45) * Math.sin(2 * Math.PI * (freq * b + 60 * b * b));
     }
 
     private static double thump(double b, double freq) {

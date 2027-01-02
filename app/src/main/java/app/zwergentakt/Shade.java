@@ -15,7 +15,10 @@ final class Shade {
             ROCKET = 23, ASTRONAUT = 24, PLANET = 25, UFO = 26, COMET = 27, ROVER = 28, CRATER = 29,
             COW = 30, SHEEP = 31, PIG = 32, HEN = 33, HORSE = 34, TRACTOR = 35, BARN = 36,
             CAR = 37, BUS = 38, BIKE = 39, FIRE = 40, DOG = 41, PLANE = 42, HOTAIR = 43, HOUSE = 44, TOWER = 45,
-            SNOWMAN = 46, LANTERNS = 47, BASKET = 48, CAKE = 49, BALLOONS = 50, MOON = 51, BED = 52, STAR = 53, CHILD = 54;
+            SNOWMAN = 46, LANTERNS = 47, BASKET = 48, CAKE = 49, BALLOONS = 50, MOON = 51, BED = 52, STAR = 53, CHILD = 54,
+            TIGER = 55, MONKEY = 56, CROC = 57, SNAKE = 58, PARROT = 59, PALM = 60, FERN = 61,
+            PENGUIN = 62, POLAR = 63, SEAL = 64, ICEBERG = 65, IGLOO = 66,
+            UNICORN = 67, KNIGHT = 68, PRINCESS = 69, FROG = 70, DRAGON = 71, FAIRY = 72, CASTLE = 73;
     /** Mit Artikel, für das Suchspiel. */
     static final String[] NAMES = {"der Hase", "die Katze", "der Igel", "die Schnecke", "der Elefant", "der Vogel", "der Schmetterling", "der Baum",
             "der Fuchs", "das Reh", "der Bär", "das Eichhörnchen", "die Eule", "die Tanne", "der Busch", "der Pilz",
@@ -23,7 +26,10 @@ final class Shade {
             "die Rakete", "der Mensch im Raumanzug", "der Planet", "die fliegende Untertasse", "der Komet", "das Mondauto", "der Krater",
             "die Kuh", "das Schaf", "das Schwein", "das Huhn", "das Pferd", "der Traktor", "die Scheune",
             "das Auto", "der Bus", "das Fahrrad", "das Feuerwehrauto", "der Hund", "das Flugzeug", "der Heißluftballon", "das Haus", "das Hochhaus",
-            "der Schneemann", "das Laternenkind", "das Osterkörbchen", "die Geburtstagstorte", "die Luftballons", "der Mond", "das Bett", "der Stern", "das Kind"};
+            "der Schneemann", "das Laternenkind", "das Osterkörbchen", "die Geburtstagstorte", "die Luftballons", "der Mond", "das Bett", "der Stern", "das Kind",
+            "der Tiger", "der Affe", "das Krokodil", "die Schlange", "der Papagei", "die Palme", "der Farn",
+            "der Pinguin", "der Eisbär", "die Robbe", "der Eisberg", "das Iglu",
+            "das Einhorn", "der Ritter", "die Prinzessin", "der Froschkönig", "der Drache", "die Fee", "das Schloss"};
 
     private final Paint fill = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Path path = new Path();
@@ -44,6 +50,7 @@ final class Shade {
         switch (kind) {
             case BIRD: case BUTTERFLY: case OWL: case FISH: case WHALE: case JELLY: case TURTLE: case OCTOPUS: case SEAHORSE:
             case ROCKET: case PLANET: case UFO: case COMET: case PLANE: case HOTAIR: case BALLOONS: case MOON: case STAR:
+            case PARROT: case DRAGON: case FAIRY:
                 return true;
             default:
                 return false;
@@ -55,9 +62,13 @@ final class Shade {
         switch (kind) {
             case SNAIL: case MUSHROOM: case HEN: case BUTTERFLY: case STAR: return 0.16f;
             case BIRD: case OWL: case FISH: case SEAHORSE: case SQUIRREL: case BASKET: return 0.2f;
-            case ELEPHANT: case COW: case HORSE: case DEER: case BEAR: case TRACTOR: case BUS: case FIRE: return 0.38f;
+            case ELEPHANT: case COW: case HORSE: case DEER: case BEAR: case TRACTOR: case BUS: case FIRE: case POLAR: case UNICORN: case DRAGON: return 0.38f;
             case WHALE: return 0.5f;
-            case TREE: case FIR: return 0.5f;
+            case TREE: case FIR: case PALM: case CASTLE: return 0.5f;
+            case ICEBERG: return 0.44f;
+            case TIGER: case CROC: case IGLOO: case FERN: return 0.34f;
+            case KNIGHT: case PRINCESS: case MONKEY: case SEAL: return 0.28f;
+            case FROG: case FAIRY: case PARROT: case PENGUIN: return 0.22f;
             case BARN: case HOUSE: case TOWER: return 0.48f;
             case BUSH: return 0.3f;
             case CAR: case BIKE: case ROVER: case PLANE: case ROCKET: case HOTAIR: return 0.3f;
@@ -72,7 +83,7 @@ final class Shade {
     /** Tempo in Bildbreiten je Sekunde. */
     static float speed(int kind) {
         switch (kind) {
-            case SNAIL: return 0.03f;
+            case SNAIL: case SNAKE: case CROC: case SEAL: case PENGUIN: return 0.03f;
             case BIRD: return 0.1f;
             case HARE: case PLANE: case COMET: return 0.065f;
             case CAR: case BUS: case FIRE: case BIKE: case TRACTOR: case FISH: case ROCKET: case DOG: return 0.055f;
@@ -142,6 +153,25 @@ final class Shade {
             case BED: bed(slow); break;
             case STAR: star(0, 0, 0.5f, 0.22f); break;
             case CHILD: child((float) Math.sin(t * 3.4), 0); break;
+            case TIGER: tiger(w); break;
+            case MONKEY: monkey(w, slow); break;
+            case CROC: croc(slow, (float) Math.sin(t * 3)); break;
+            case SNAKE: snake(t); break;
+            case PARROT: parrot((float) Math.sin(t * 7)); break;
+            case PALM: palm(slow); break;
+            case FERN: fern(slow); break;
+            case PENGUIN: penguin((float) Math.sin(t * 3.4)); break;
+            case POLAR: polar((float) Math.sin(t * 3)); break;
+            case SEAL: seal(slow); break;
+            case ICEBERG: iceberg(); break;
+            case IGLOO: igloo(); break;
+            case UNICORN: unicorn(w); break;
+            case KNIGHT: knight((float) Math.sin(t * 3)); break;
+            case PRINCESS: princess((float) Math.sin(t * 2.6)); break;
+            case FROG: frog(slow); break;
+            case DRAGON: dragon(0.45f + 0.55f * (float) Math.sin(t * 3.4), slow); break;
+            case FAIRY: fairy((float) Math.abs(Math.sin(t * 5)), slow); break;
+            case CASTLE: castle(slow); break;
             default: break;
         }
     }
@@ -1009,5 +1039,345 @@ final class Shade {
         float b = s * 0.012f;
         blob(-0.2f, -0.22f, -0.12f, -0.36f - b, 0.1f, -0.42f - b, 0.34f, -0.34f - b, 0.46f, -0.22f);
         dot(-0.24f, -0.42f, 0.1f);
+    }
+
+    // ---------------------------------------------------------------- Dschungel
+
+    private void tiger(float w) {
+        blob(-0.38f, -0.34f, -0.38f, -0.5f, -0.16f, -0.53f, 0.1f, -0.55f, 0.2f, -0.44f, 0.14f, -0.28f, -0.1f, -0.25f, -0.32f, -0.25f);
+        legs(-0.34f, 0.04f, -0.32f, 0.085f, w * 0.05f);
+        blob(0.12f, -0.52f, 0.18f, -0.67f, 0.34f, -0.68f, 0.44f, -0.58f, 0.5f, -0.5f, 0.45f, -0.42f, 0.3f, -0.38f, 0.16f, -0.38f);
+        oval(0.18f, -0.68f, 0.11f, 0.11f, 0);
+        oval(0.33f, -0.7f, 0.1f, 0.1f, 0);
+        chain(0.055f, -0.36f, -0.44f, -0.48f, -0.4f, -0.56f, -0.5f, -0.55f + w * 0.03f, -0.66f);
+        cut();
+        for (int i = 0; i < 5; i++) {
+            float x = -0.27f + i * 0.085f, y = -0.5f - i * 0.006f;
+            corner(x - 0.014f, y, x + 0.018f, y, x + 0.012f, y + 0.14f);
+        }
+        corner(0.22f, -0.66f, 0.25f, -0.665f, 0.245f, -0.58f);
+        dot(0.36f, -0.57f, 0.022f);
+        solid();
+    }
+
+    private void monkey(float w, float s) {
+        blob(-0.16f, -0.18f, -0.16f, -0.4f, -0.04f, -0.52f, 0.12f, -0.5f, 0.17f, -0.32f, 0.1f, -0.16f);
+        oval(0.1f, -0.66f, 0.3f, 0.29f, 0);
+        oval(0.18f, -0.6f, 0.2f, 0.15f, 0);
+        dot(-0.05f, -0.68f, 0.065f);
+        limb(-0.08f, -0.22f, -0.12f - w * 0.05f, -0.035f, 0.08f);
+        limb(0.06f, -0.22f, 0.1f + w * 0.05f, -0.035f, 0.08f);
+        chain(0.065f, 0.1f, -0.45f, 0.24f, -0.36f, 0.34f, -0.48f + w * 0.03f);
+        chain(0.065f, -0.08f, -0.45f, -0.2f, -0.32f, -0.14f, -0.2f);
+        // Der Schwanz rollt sich oben ein.
+        float x = -0.12f, y = -0.22f, far = 0.085f;
+        double a = Math.PI;
+        for (int i = 0; i < 15; i++) {
+            a += i < 5 ? 0.28 + s * 0.03 : 0.5;
+            far *= i < 5 ? 1 : 0.9f;
+            float nx = x + (float) Math.cos(a) * far, ny = y + (float) Math.sin(a) * far;
+            limb(x, y, nx, ny, 0.045f);
+            x = nx;
+            y = ny;
+        }
+        cut();
+        dot(0.12f, -0.7f, 0.022f);
+        dot(0.2f, -0.7f, 0.022f);
+        dot(-0.05f, -0.68f, 0.028f);
+        for (int i = 0; i <= 6; i++) dot(0.14f + i * 0.018f, -0.585f + (float) Math.sin(i * Math.PI / 6) * 0.022f, 0.008f);
+        solid();
+    }
+
+    private void croc(float s, float w) {
+        float open = 0.03f + s * 0.025f;
+        blob(-0.56f, -0.07f, -0.34f, -0.17f, -0.12f, -0.24f, 0.08f, -0.24f, 0.2f, -0.16f, 0.12f, -0.07f, -0.14f, -0.06f, -0.36f, -0.05f);
+        blob(0.1f, -0.22f, 0.2f, -0.28f, 0.3f, -0.22f - open * 0.5f, 0.54f, -0.19f - open, 0.56f, -0.155f - open, 0.3f, -0.15f, 0.14f, -0.13f);
+        blob(0.1f, -0.16f, 0.3f, -0.14f, 0.53f, -0.12f, 0.52f, -0.085f, 0.3f, -0.08f, 0.12f, -0.07f);
+        dot(0.2f, -0.27f, 0.045f);
+        for (int i = 0; i < 8; i++) {
+            float x = -0.42f + i * 0.07f, y = i < 4 ? -0.14f - i * 0.025f : -0.23f;
+            corner(x - 0.035f, y + 0.03f, x, y - 0.06f, x + 0.035f, y + 0.02f);
+        }
+        for (int i = 0; i < 4; i++) {
+            float x = 0.34f + i * 0.05f;
+            corner(x - 0.015f, -0.165f - open * (0.4f + i * 0.15f), x + 0.015f, -0.165f - open * (0.4f + i * 0.15f), x, -0.13f - open * (0.4f + i * 0.15f));
+        }
+        chain(0.07f, 0.08f, -0.12f, 0.12f + w * 0.03f, -0.035f, 0.18f + w * 0.03f, -0.035f);
+        chain(0.07f, -0.22f, -0.12f, -0.2f - w * 0.03f, -0.035f, -0.14f - w * 0.03f, -0.035f);
+        eye(0.21f, -0.28f);
+    }
+
+    private void snake(double t) {
+        float x = -0.5f, y = -0.05f;
+        for (int i = 1; i <= 22; i++) {
+            float q = i / 22f, nx = -0.5f + q * 0.72f, ny = -0.06f - (0.5f + 0.5f * (float) Math.sin(q * 13 - t * 2.4)) * 0.13f * (1 - q * 0.5f);
+            limb(x, y, nx, ny, 0.035f + 0.06f * Math.min(1, q * 2));
+            x = nx;
+            y = ny;
+        }
+        float up = (float) Math.sin(t * 1.3) * 0.015f;
+        chain(0.09f, x, y, 0.3f, -0.12f, 0.33f + up, -0.26f, 0.3f + up, -0.38f);
+        blob(0.24f + up, -0.4f, 0.28f + up, -0.48f, 0.38f + up, -0.48f, 0.48f + up, -0.42f, 0.47f + up, -0.37f, 0.34f + up, -0.34f);
+        limb(0.46f + up, -0.4f, 0.54f + up, -0.39f, 0.014f);
+        limb(0.54f + up, -0.39f, 0.58f + up, -0.42f, 0.012f);
+        limb(0.54f + up, -0.39f, 0.58f + up, -0.365f, 0.012f);
+        eye(0.35f + up, -0.43f);
+    }
+
+    private void parrot(float w) {
+        blob(-0.2f, 0.04f, -0.08f, -0.1f, 0.1f, -0.2f, 0.22f, -0.28f, 0.34f, -0.22f, 0.34f, -0.1f, 0.2f, 0.06f, 0, 0.13f);
+        // Krummer Schnabel und lange Schwanzfedern.
+        blob(0.32f, -0.22f, 0.43f, -0.18f, 0.43f, -0.06f, 0.37f, -0.1f, 0.31f, -0.1f);
+        corner(-0.12f, 0, -0.56f, 0.16f, -0.5f, 0.2f, -0.06f, 0.1f);
+        corner(-0.1f, 0.03f, -0.46f, 0.26f, -0.4f, 0.28f, 0, 0.12f);
+        blob(-0.1f, -0.02f, 0.14f, -0.08f, 0.06f, -0.26f * w - 0.02f, -0.12f, -0.46f * w, -0.3f, -0.5f * w, -0.24f, -0.24f * w);
+        blob(0.1f, -0.2f, 0.08f, -0.3f, 0.14f, -0.37f, 0.18f, -0.31f, 0.26f, -0.27f, 0.2f, -0.2f);
+        cut();
+        dot(0.26f, -0.2f, 0.024f);
+        solid();
+    }
+
+    private void palm(float s) {
+        s *= 0.014f;
+        float x = -0.1f, y = 0.08f;
+        for (int i = 1; i <= 8; i++) {
+            float q = i / 8f, nx = -0.1f + q * q * 0.18f + s * q, ny = 0.08f - q * 0.9f;
+            limb(x, y, nx, ny, 0.085f - q * 0.035f);
+            x = nx;
+            y = ny;
+        }
+        for (int i = 0; i < 6; i++) {
+            double a = Math.PI * (1.12 - i * 0.248);
+            float dx = (float) Math.cos(a), dy = -(float) Math.sin(a);
+            float mx = x + dx * 0.26f, my = y + dy * 0.2f - 0.06f, ex = x + dx * 0.5f + s, ey = y + dy * 0.2f + 0.16f * Math.abs(dx) + 0.02f;
+            blob(x, y, mx, my - 0.055f, ex, ey, mx, my + 0.045f);
+        }
+        dot(x - 0.05f, y + 0.05f, 0.045f);
+        dot(x + 0.05f, y + 0.06f, 0.045f);
+    }
+
+    private void fern(float s) {
+        for (int i = 0; i < 5; i++) {
+            float side = (i - 2) / 2f, x = side * 0.06f, y = 0.05f;
+            for (int k = 1; k <= 8; k++) {
+                float q = k / 8f, nx = side * (0.06f + 0.42f * q) + s * 0.012f * q, ny = 0.05f - (0.62f - Math.abs(side) * 0.2f) * (float) Math.sin(q * (1.5 + Math.abs(side) * 0.75));
+                limb(x, y, nx, ny, 0.022f);
+                float leaf = 0.17f * (1.05f - q);
+                float turn = (float) Math.toDegrees(Math.atan2(ny - y, nx - x));
+                c.save();
+                c.translate(nx, ny);
+                c.rotate(turn);
+                oval(-leaf * 0.2f, -leaf * 0.5f, leaf, 0.045f, 60);
+                oval(-leaf * 0.2f, leaf * 0.5f, leaf, 0.045f, -60);
+                c.restore();
+                x = nx;
+                y = ny;
+            }
+        }
+    }
+
+    // ---------------------------------------------------------------- Eis und Schnee
+
+    private void penguin(float w) {
+        c.save();
+        c.rotate(w * 4);
+        blob(-0.2f, -0.06f, -0.27f, -0.34f, -0.18f, -0.62f, 0, -0.7f, 0.17f, -0.6f, 0.25f, -0.32f, 0.2f, -0.06f, 0, -0.02f);
+        oval(0.02f, -0.76f, 0.31f, 0.3f, 0);
+        corner(0.14f, -0.82f, 0.29f, -0.75f, 0.14f, -0.7f);
+        blob(-0.18f, -0.58f, -0.32f, -0.4f, -0.4f - w * 0.03f, -0.22f, -0.32f - w * 0.03f, -0.22f, -0.2f, -0.36f);
+        corner(-0.2f, -0.1f, -0.33f, -0.01f, -0.12f, -0.03f);
+        cut();
+        blob(0.04f, -0.12f, -0.02f, -0.32f, 0.05f, -0.54f, 0.14f, -0.5f, 0.19f, -0.3f, 0.15f, -0.12f);
+        dot(0.07f, -0.79f, 0.026f);
+        solid();
+        c.restore();
+        oval(-0.07f + w * 0.02f, -0.025f, 0.2f, 0.06f, 0);
+        oval(0.13f - w * 0.02f, -0.025f, 0.2f, 0.06f, 0);
+    }
+
+    private void polar(float w) {
+        blob(-0.46f, -0.3f, -0.44f, -0.5f, -0.24f, -0.6f, 0, -0.57f, 0.16f, -0.52f, 0.2f, -0.34f, 0.02f, -0.22f, -0.28f, -0.2f);
+        legs(-0.38f, 0.0f, -0.28f, 0.13f, w * 0.045f);
+        // Langer Hals, schmaler Kopf und kleine Ohren unterscheiden ihn vom Braunbären.
+        blob(0.04f, -0.54f, 0.2f, -0.57f, 0.31f, -0.64f, 0.42f, -0.61f, 0.58f, -0.51f, 0.57f, -0.44f, 0.4f, -0.42f, 0.24f, -0.36f, 0.1f, -0.3f);
+        dot(0.28f, -0.64f, 0.04f);
+        dot(0.36f, -0.65f, 0.038f);
+        oval(-0.46f, -0.44f, 0.09f, 0.09f, 0);
+        eye(0.42f, -0.54f);
+        cut();
+        dot(0.555f, -0.485f, 0.014f);
+        solid();
+    }
+
+    private void seal(float s) {
+        float k = s * 0.02f;
+        blob(-0.36f, -0.05f, -0.16f, -0.17f, 0.04f, -0.3f, 0.16f, -0.5f + k, 0.24f, -0.64f + k, 0.38f, -0.66f + k, 0.5f, -0.56f + k, 0.44f, -0.48f + k, 0.38f, -0.4f, 0.37f, -0.2f, 0.28f, -0.03f, -0.1f, -0.01f);
+        blob(-0.3f, -0.06f, -0.46f, -0.16f - k, -0.58f, -0.26f - k, -0.54f, -0.12f - k, -0.6f, -0.02f, -0.42f, -0.02f);
+        blob(0.16f, -0.14f, 0.3f, -0.1f, 0.42f, -0.005f, 0.22f, 0, 0.12f, -0.06f);
+        cut();
+        dot(0.36f, -0.58f + k, 0.024f);
+        dot(0.475f, -0.56f + k, 0.014f);
+        for (int i = 0; i < 3; i++) dot(0.4f + i * 0.022f, -0.505f + k + i % 2 * 0.016f, 0.007f);
+        solid();
+    }
+
+    private void iceberg() {
+        corner(-0.52f, 0.08f, -0.42f, -0.24f, -0.28f, -0.32f, -0.16f, -0.66f, -0.02f, -0.8f, 0.1f, -0.52f, 0.2f, -0.56f, 0.34f, -0.26f, 0.44f, -0.2f, 0.52f, 0.08f);
+        cut();
+        corner(-0.02f, -0.8f, -0.06f, -0.5f, 0.02f, -0.3f, -0.04f, -0.3f, -0.11f, -0.5f);
+        corner(0.2f, -0.56f, 0.19f, -0.34f, 0.24f, -0.2f, 0.19f, -0.2f, 0.15f, -0.35f);
+        corner(-0.28f, -0.32f, -0.27f, -0.16f, -0.31f, -0.06f, -0.33f, -0.16f);
+        solid();
+    }
+
+    private void igloo() {
+        blob(-0.46f, 0.06f, -0.44f, -0.18f, -0.3f, -0.4f, -0.06f, -0.5f, 0.18f, -0.44f, 0.34f, -0.26f, 0.4f, 0.06f);
+        blob(0.16f, 0.06f, 0.16f, -0.16f, 0.28f, -0.3f, 0.42f, -0.28f, 0.52f, -0.14f, 0.52f, 0.06f);
+        cut();
+        blob(0.27f, 0.06f, 0.27f, -0.1f, 0.35f, -0.2f, 0.43f, -0.1f, 0.43f, 0.06f);
+        for (int r = 0; r < 3; r++) {
+            float y = -0.1f - r * 0.13f, far = 0.43f - r * r * 0.055f - r * 0.03f;
+            float to = Math.min(far - 0.08f, r == 0 ? 0.14f : 0.16f);
+            c.drawRect(-far, y - 0.006f, to, y + 0.006f, fill);
+            for (int k = 0; k < 4; k++) {
+                float x = -far + 0.12f + k * 0.15f + r % 2 * 0.06f;
+                if (x < to) c.drawRect(x - 0.006f, y, x + 0.006f, Math.min(0.02f, y + 0.13f), fill);
+            }
+        }
+        solid();
+    }
+
+    // ---------------------------------------------------------------- Märchenland
+
+    private void unicorn(float w) {
+        horse(w);
+        corner(0.23f, -0.93f, 0.46f, -1.2f, 0.32f, -0.9f);
+        cut();
+        limb(0.29f, -0.98f, 0.33f, -0.955f, 0.012f);
+        limb(0.34f, -1.04f, 0.37f, -1.02f, 0.011f);
+        star(-0.18f, -0.48f, 0.055f, 0.024f);
+        solid();
+    }
+
+    private void knight(float w) {
+        corner(-0.15f, -0.24f, -0.12f, -0.58f, 0.12f, -0.58f, 0.15f, -0.24f);
+        limb(-0.07f, -0.26f, -0.08f + w * 0.05f, -0.05f, 0.11f);
+        limb(0.07f, -0.26f, 0.08f - w * 0.05f, -0.05f, 0.11f);
+        limb(-0.05f + w * 0.05f, -0.035f, 0.01f + w * 0.05f, -0.035f, 0.07f);
+        limb(0.11f - w * 0.05f, -0.035f, 0.17f - w * 0.05f, -0.035f, 0.07f);
+        // Helm mit Feder und Sehschlitz.
+        blob(-0.14f, -0.58f, -0.15f, -0.76f, 0, -0.87f, 0.15f, -0.76f, 0.17f, -0.66f, 0.12f, -0.58f);
+        blob(-0.01f, -0.84f, -0.08f, -1.02f, -0.24f, -1.0f + w * 0.01f, -0.3f, -0.86f + w * 0.01f, -0.2f, -0.92f, -0.1f, -0.9f);
+        chain(0.07f, 0.08f, -0.52f, 0.2f, -0.42f, 0.28f, -0.46f);
+        // Fahne statt Schwert: Hier wird nicht gekämpft.
+        limb(0.29f, -0.02f, 0.29f, -1.04f, 0.025f);
+        float s = w * 0.012f;
+        corner(0.29f, -1.04f, 0.56f, -0.95f + s, 0.29f, -0.84f);
+        blob(-0.34f, -0.56f, -0.2f, -0.6f, -0.06f, -0.56f, -0.07f, -0.38f, -0.2f, -0.24f, -0.33f, -0.38f);
+        cut();
+        c.drawRect(0.02f, -0.74f, 0.16f, -0.715f, fill);
+        for (int i = 0; i < 3; i++) dot(0.06f + i * 0.035f, -0.655f, 0.009f);
+        star(-0.2f, -0.44f, 0.075f, 0.033f);
+        solid();
+    }
+
+    private void princess(float w) {
+        float s = w * 0.012f;
+        blob(-0.3f + s, -0.01f, -0.22f + s, -0.22f, -0.08f, -0.44f, 0.08f, -0.44f, 0.23f + s, -0.22f, 0.31f + s, -0.01f, 0, 0);
+        corner(-0.09f, -0.4f, -0.1f, -0.6f, 0.1f, -0.6f, 0.09f, -0.4f);
+        dot(0.01f, -0.72f, 0.125f);
+        blob(-0.02f, -0.84f, -0.14f, -0.8f, -0.2f - s, -0.62f, -0.24f - s, -0.42f, -0.14f - s, -0.42f, -0.08f, -0.6f);
+        corner(-0.1f, -0.81f, -0.12f, -0.97f, -0.05f, -0.89f, 0.01f, -1.0f, 0.07f, -0.89f, 0.14f, -0.97f, 0.12f, -0.81f);
+        chain(0.055f, 0.08f, -0.56f, 0.2f, -0.46f, 0.3f, -0.56f - w * 0.03f);
+        chain(0.055f, -0.07f, -0.56f, -0.14f, -0.44f, -0.08f, -0.36f);
+        eye(0.07f, -0.72f);
+        cut();
+        for (int i = 0; i < 6; i++) dot(-0.2f + i * 0.085f + s, -0.07f - i % 2 * 0.03f, 0.013f);
+        solid();
+    }
+
+    private void frog(float s) {
+        float b = 1 + s * 0.03f;
+        blob(-0.3f, -0.04f, -0.32f, -0.24f, -0.12f, -0.42f * b, 0.12f, -0.5f * b, 0.32f, -0.44f, 0.38f, -0.32f, 0.26f, -0.18f, 0.16f, -0.04f);
+        dot(0.12f, -0.5f, 0.085f);
+        dot(0.28f, -0.48f, 0.075f);
+        blob(-0.4f, -0.02f, -0.42f, -0.18f, -0.26f, -0.27f, -0.08f, -0.18f, -0.1f, -0.03f);
+        limb(-0.3f, -0.03f, 0.02f, -0.03f, 0.055f);
+        chain(0.065f, 0.18f, -0.24f, 0.24f, -0.04f, 0.36f, -0.03f);
+        corner(0.08f, -0.56f, 0.04f, -0.75f, 0.13f, -0.66f, 0.2f, -0.79f, 0.26f, -0.66f, 0.36f, -0.73f, 0.31f, -0.54f);
+        cut();
+        dot(0.14f, -0.5f, 0.034f);
+        dot(0.3f, -0.48f, 0.03f);
+        for (int i = 0; i <= 9; i++) dot(0.13f + i * 0.023f, -0.34f + (float) Math.sin(i * Math.PI / 9) * 0.03f, 0.009f);
+        solid();
+        dot(0.15f, -0.5f, 0.016f);
+        dot(0.31f, -0.48f, 0.014f);
+    }
+
+    private void dragon(float w, float s) {
+        float k = s * 0.015f;
+        // Hinterer Flügel, Körper, Schwanz mit Spitze, Hals und Kopf.
+        blob(-0.02f, -0.06f, 0.08f, -0.24f * w - 0.08f, 0.02f, -0.48f * w, 0.16f, -0.36f * w, 0.2f, -0.18f * w - 0.02f, 0.14f, 0);
+        blob(-0.26f, 0.02f, -0.1f, -0.11f, 0.1f, -0.12f, 0.24f, -0.06f, 0.18f, 0.1f, 0, 0.17f, -0.18f, 0.13f);
+        chain(0.09f, -0.2f, 0.06f, -0.34f, 0.1f + k);
+        chain(0.065f, -0.34f, 0.1f + k, -0.45f, 0.06f + k * 2);
+        chain(0.045f, -0.45f, 0.06f + k * 2, -0.53f, -0.03f + k * 3);
+        corner(-0.56f, 0.02f + k * 3, -0.58f, -0.16f + k * 3, -0.46f, -0.05f + k * 3);
+        chain(0.11f, 0.18f, -0.02f, 0.28f, -0.12f, 0.31f, -0.22f);
+        blob(0.24f, -0.24f, 0.28f, -0.35f, 0.38f, -0.35f, 0.48f, -0.28f, 0.58f, -0.26f, 0.57f, -0.18f, 0.44f, -0.17f, 0.3f, -0.16f);
+        corner(0.27f, -0.32f, 0.2f, -0.46f, 0.34f, -0.34f);
+        corner(0.33f, -0.33f, 0.3f, -0.46f, 0.39f, -0.34f);
+        for (int i = 0; i < 4; i++) corner(-0.19f + i * 0.08f, -0.06f - i * 0.012f, -0.17f + i * 0.08f, -0.15f - i * 0.012f, -0.1f + i * 0.08f, -0.08f - i * 0.012f);
+        chain(0.06f, 0.08f, 0.1f, 0.12f, 0.22f, 0.18f, 0.22f);
+        chain(0.06f, -0.12f, 0.1f, -0.1f, 0.22f, -0.04f, 0.22f);
+        blob(-0.06f, 0, -0.1f, -0.28f * w, -0.24f, -0.54f * w, -0.22f, -0.3f * w, -0.34f, -0.3f * w, -0.24f, -0.1f * w, -0.16f, 0.02f);
+        cut();
+        dot(0.37f, -0.28f, 0.022f);
+        dot(0.53f, -0.235f, 0.011f);
+        for (int i = 0; i < 5; i++) dot(-0.06f + i * 0.05f, 0.1f - Math.abs(i - 2) * 0.006f, 0.011f);
+        solid();
+    }
+
+    private void fairy(float open, float s) {
+        float w = 0.5f + open * 0.5f;
+        c.save();
+        c.rotate(12);
+        oval(-0.15f * w - 0.03f, -0.13f, 0.38f * w, 0.24f, 32);
+        oval(-0.13f * w - 0.03f, 0.08f, 0.3f * w, 0.18f, -24);
+        cut();
+        oval(-0.18f * w - 0.03f, -0.15f, 0.18f * w, 0.09f, 32);
+        oval(-0.15f * w - 0.03f, 0.09f, 0.13f * w, 0.07f, -24);
+        solid();
+        corner(-0.02f, -0.18f, 0.1f, -0.18f, 0.2f, 0.14f, 0.1f, 0.11f, 0.03f, 0.16f, -0.03f, 0.11f, -0.12f, 0.14f);
+        dot(0.05f, -0.29f, 0.11f);
+        dot(0, -0.41f, 0.055f);
+        limb(0, 0.1f, -0.06f, 0.34f + s * 0.01f, 0.045f);
+        limb(0.07f, 0.1f, 0.05f, 0.35f - s * 0.01f, 0.045f);
+        chain(0.042f, 0.08f, -0.14f, 0.19f, -0.1f, 0.28f, -0.19f);
+        limb(0.27f, -0.14f, 0.35f, -0.33f, 0.018f);
+        star(0.365f, -0.38f, 0.085f, 0.038f);
+        eye(0.1f, -0.3f);
+        c.restore();
+    }
+
+    private void castle(float s) {
+        corner(-0.3f, 0.08f, -0.3f, -0.42f, 0.3f, -0.42f, 0.3f, 0.08f);
+        for (int i = 0; i < 5; i++) c.drawRect(-0.28f + i * 0.125f, -0.48f, -0.21f + i * 0.125f, -0.4f, fill);
+        float[] p = {-0.36f, 0.11f, -0.6f, 0.36f, 0.11f, -0.6f, 0, 0.13f, -0.8f};
+        for (int i = 0; i < 9; i += 3) {
+            float x = p[i], r = p[i + 1], top = p[i + 2];
+            corner(x - r, 0.08f, x - r, top, x + r, top, x + r, 0.08f);
+            corner(x - r - 0.045f, top + 0.01f, x, top - 0.3f, x + r + 0.045f, top + 0.01f);
+            limb(x, top - 0.28f, x, top - 0.4f, 0.014f);
+            corner(x, top - 0.4f, x + 0.12f, top - 0.365f + s * 0.01f, x, top - 0.33f);
+        }
+        cut();
+        blob(-0.08f, 0.08f, -0.08f, -0.12f, 0, -0.2f, 0.08f, -0.12f, 0.08f, 0.08f);
+        oval(-0.36f, -0.46f, 0.07f, 0.12f, 0);
+        oval(0.36f, -0.46f, 0.07f, 0.12f, 0);
+        oval(0, -0.66f, 0.08f, 0.14f, 0);
+        oval(-0.16f, -0.28f, 0.06f, 0.1f, 0);
+        oval(0.16f, -0.28f, 0.06f, 0.1f, 0);
+        solid();
     }
 }

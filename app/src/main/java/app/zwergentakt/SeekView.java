@@ -75,6 +75,8 @@ final class SeekView extends Scenery {
             if (s == wanted && found > 0) out = Math.min(0.6f, out + (now - found) / 1400f);
             y -= u * out;
             if (Shade.air(s.kind)) y -= u * 0.4f;
+            // Wer so flach ist, wäre hinter dem Busch gar nicht zu sehen.
+            if (s.kind == Shade.CROC || s.kind == Shade.SNAKE) y -= u * 0.24f;
         } else if (!Shade.air(s.kind)) y = hill(drift(s, t));
         else y += (float) Math.sin(t + s.x * 9) * u * 0.05f;
         return y - jump(s.hop, now) * u * 0.3f;
@@ -112,7 +114,7 @@ final class SeekView extends Scenery {
     @Override
     void actors(Canvas c, long now) {
         double t = now / 1000.0;
-        int cover = world == World.ALL[World.SPACE] ? Shade.CRATER : Shade.BUSH;
+        int cover = world == World.ALL[World.SPACE] ? Shade.CRATER : world == World.ALL[World.ICE] ? Shade.IGLOO : Shade.BUSH;
         for (int i = 0; i < spots.size(); i++) {
             Spot s = spots.get(i);
             if (hard && i == 0) terrace(c, 0.58f);
@@ -122,7 +124,7 @@ final class SeekView extends Scenery {
             figure(c, s.kind, x, foot(s, t, now), u, s.x > 0.6f, t * 0.5);
             if (hard) {
                 shade.colors(tone(s.y < 0.7f ? 0.66f : 0.8f), light);
-                figure(c, cover, x, edge(s.y < 0.7f ? 0.58f : 0.84f, x) + u * 0.07f, u * (cover == Shade.BUSH ? 1.15f : 1.35f), i % 2 == 0, t + i);
+                figure(c, cover, x, edge(s.y < 0.7f ? 0.58f : 0.84f, x) + u * 0.07f, u * (cover != Shade.CRATER ? 1.15f : 1.35f), i % 2 == 0, t + i);
             }
             if (s == wanted && found > 0) shine(c, x, foot(s, t, now) - (Shade.air(s.kind) ? 0 : u * 0.4f), u, now);
         }
