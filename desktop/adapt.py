@@ -63,7 +63,7 @@ ONLY = {'T.java': [(r's == null \|\| words\.isEmpty\(\) \? s :', 's == null || w
         (r'return store\(home\)\.can', 'return look(home).can'),
         (r'    Store store\(int id\) \{', '    private Store look(int id) {\n        return id == a.store.id ? a.store : Shelf.at(a, id);\n    }\n\n    Store store(int id) {'),
     ],
-    'Reminders.java': [(r': new Store\(c, id\);', ': Shelf.at(c, id);'), (r'new Store\(c, f\);', 'Shelf.at(c, f);')],
+    'Reminders.java': [(r'loaded\.computeIfAbsent\((id|f), i -> new Store\(c, i\)\)', r'Shelf.at(c, \1)')],
     'ReminderReceiver.java': [(r'schedule\(c, new Store\(c, id\)\)', 'schedule(c, Shelf.at(c, id))')],
     'SleepNote.java': [(r'update\(c, new Store\(c, id\)\)', 'update(c, Shelf.at(c, id))')],
     'Sync.java': [(r'new Store\(c, (f|home)\)\.things', r'Shelf.at(c, \1).things')],

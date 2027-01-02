@@ -1268,6 +1268,8 @@ final class Sync {
             }
             boolean same = !neu && phones.same(self(c), share, plain) && sealed, news = changed;
             if (!step.isEmpty()) Notes.show(c, Notes.CARE, home, java.util.Collections.singletonList(step));
+            if (!care) Notes.tidy(c, home, family.things);
+            Reminders.tidy(c);
             if (!care) Notes.show(c, home, Team.fresh(family.things, known, family.me, family.rights, now));
             if (!same) phones.wrote = now;
             note(x -> x.putString("phones", phones.save()).remove("locked"));

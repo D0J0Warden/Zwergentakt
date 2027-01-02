@@ -24,6 +24,8 @@ final class Alarm {
     int open;
     /** Auf diesem Handy selbst gestellt, klingelt auch im Arbeitsmodus. */
     boolean own;
+    /** Wann die Erinnerung zuerst dran war, auch nach „In 10 Min“. 0 = selbst gestellter Wecker. */
+    long first;
     /** Nur jetzt von Belang: lautlos, weckt kurz das Display und wird später nicht nachgeholt. */
     boolean glance;
 
@@ -110,6 +112,33 @@ final class Alarm {
             return lead % 1440 == 0 ? s : T.t("{0}, {1} Uhr", s, clock(at, z));
         }
         return lead % 60 == 0 ? T.t("{0} Std", lead / 60) : T.t("{0} Min", lead);
+    }
+
+    /** Ab hier muss man noch einmal rechnen, damit eine Erinnerung wieder auftaucht, siehe stands. */
+    long since() {
+        return first - (loose() ? NEAR : 0) - 1;
+    }
+
+    /** Schätzungen und Vorräte verschieben sich leicht, ohne erledigt zu sein. */
+    private boolean loose() {
+        return medicine.isEmpty() && (open == 0 || open == MainActivity.STOCK);
+    }
+
+    private static final long NEAR = 30 * SleepMath.MIN;
+
+    /**
+     * Ob eine gezeigte Erinnerung noch gilt. fresh ist, was sich aus den Einträgen jetzt ab since() ergibt.
+     * Abgehakt, gegeben, gelöscht oder verschoben: dann taucht sie dort nicht mehr auf.
+     */
+    boolean stands(List<Alarm> fresh, long now, ZoneId z) {
+        if (first == 0) return true;
+        // „Heute noch abhaken“ gilt nur an dem Tag.
+        if ((open == MainActivity.HABITS || open == MainActivity.JOBS) && days(first, now, z) > 0) return false;
+        for (Alarm a : fresh) {
+            if (a.child != child || !a.title.equals(title) || !a.medicine.equals(medicine)) continue;
+            if (loose() ? Math.abs(a.at - first) <= NEAR || open == MainActivity.STOCK && days(first, a.at, z) == 0 : a.at == first) return true;
+        }
+        return false;
     }
 
     /** Alle Erinnerungen nach dem Zeitpunkt after, je Termin und Vorlauf nur die nächste. */

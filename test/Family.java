@@ -177,6 +177,34 @@ public class Family {
         w2.merge(w.share());
         Map<String, List<Thing>> m = Life.wishes(w2.things, order);
         ok(new ArrayList<>(m.keySet()).equals(Arrays.asList("Geburtstag", "Weihnachten", "Taufe")) && m.get("Weihnachten").get(0).title.equals("Puppe") && m.get("Weihnachten").size() == 2, "Wunschliste");
+        // Erledigtes nimmt seine Benachrichtigung mit
+        ZoneId bz = ZoneId.of("Europe/Berlin");
+        LocalDate bd = LocalDate.of(2027, 3, 1);
+        long eight = SleepMath.at(bd, 480, bz), noon = SleepMath.at(bd, 720, bz), tomorrow = SleepMath.at(bd.plusDays(1), 600, bz);
+        Thing todo = t(Thing.HABIT, "Zähne putzen", 0, 0, 0), other = t(Thing.HABIT, "Putzen", 0, 0, 0);
+        Life.times(todo, Arrays.asList(480, 1200));
+        Life.times(other, Arrays.asList(480));
+        List<Thing> two = Arrays.asList(todo, other);
+        java.util.function.BiFunction<List<Thing>, Long, List<Alarm>> at = (l2, from) -> Life.alarms(l2, from, bz);
+        List<Alarm> rang = at.apply(two, eight - 1);
+        for (Alarm r1 : rang) r1.first = r1.at;
+        ok(rang.size() == 2 && rang.get(0).stands(at.apply(two, rang.get(0).since()), noon, bz), "offenes To-do bleibt stehen");
+        Life.check(todo, bd.toEpochDay());
+        ok(!rang.get(0).stands(at.apply(two, rang.get(0).since()), noon, bz) && rang.get(1).stands(at.apply(two, rang.get(1).since()), noon, bz), "abgehaktes To-do verschwindet, das andere bleibt");
+        Life.check(todo, bd.toEpochDay());
+        ok(rang.get(0).stands(at.apply(two, rang.get(0).since()), noon, bz) && !rang.get(0).stands(at.apply(two, rang.get(0).since()), tomorrow, bz), "am nächsten Tag ist es überholt");
+        Thing due = t(Thing.DUE, "Anmeldung", 0, 0, 0);
+        due.at = bd.plusDays(1).toEpochDay();
+        List<Alarm> late = at.apply(Arrays.asList(due), noon);
+        late.get(0).first = late.get(0).at;
+        ok(late.get(0).stands(at.apply(Arrays.asList(due), late.get(0).since()), tomorrow, bz), "offene Frist bleibt");
+        due.count = 1;
+        ok(!late.get(0).stands(at.apply(Arrays.asList(due), late.get(0).since()), tomorrow, bz) && !late.get(0).stands(new ArrayList<>(), noon, bz), "erledigte oder gelöschte Frist verschwindet");
+        ok(new Alarm(1, "Wecker", "", true, "").stands(new ArrayList<>(), noon, bz), "eigener Wecker bleibt");
+        Thing milk = t(Thing.SHOP, "Milch", 0, 0, 0), bread = t(Thing.SHOP, "Brot", 0, 0, 0);
+        ok(Notes.open(Notes.SHOP, "Milch\nBrot", Arrays.asList(milk, bread)), "Einkauf offen");
+        milk.state = 1;
+        ok(Notes.open(Notes.SHOP, "Milch\nBrot", Arrays.asList(milk, bread)) && !Notes.open(Notes.SHOP, "Milch", Arrays.asList(milk, bread)), "alles gekauft");
         System.out.println("Fehler: " + f);
     }
 }

@@ -16,6 +16,7 @@ In der App heißt diese Version 6.0.34. Wer schon 6.0 installiert hat, bekommt s
 - **Kalender für andere Programme**: Export als `.ics`, private Termine fehlen darin ganz.
 - **Zahnkalender als Bild** zum Versenden und Ausdrucken.
 - **Ruhigerer Anfang**: Neue Handys beginnen mit dem, was zum Alter des Kindes passt. Alles andere ist ausgeblendet und leicht dazuzuholen. Auf eingerichteten Handys ändert sich nichts.
+- **Benachrichtigungen verschwinden**, sobald das To-do, die Aufgabe, die Frist oder das Medikament erledigt ist, nach dem nächsten Abgleich auch auf den anderen Handys. Dasselbe gilt für gelöschte Termine und gekaufte Einkäufe.
 - **App-Sperre** zeigt auf dem Sperrbildschirm das Logo. Der Knopf „Notruf 112“ ist dort weg, auf „Mehr“ steht er weiter ganz oben.
 - **Texte über das Kind** sprechen nicht mehr von „es“.
 - **Termine mit Ende und über mehrere Tage**: Unter dem Beginn lässt sich ein Ende wählen, auch an einem anderen Tag, dazu ganze Tage. Im Kalender steht der Termin an jedem seiner Tage. Das Formular zeigt nur noch Titel, Personen, Beginn und Ende, alles Weitere steht hinter „Mehr“.

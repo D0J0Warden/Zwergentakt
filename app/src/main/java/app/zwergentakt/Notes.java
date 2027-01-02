@@ -91,6 +91,24 @@ final class Notes {
         return true;
     }
 
+    /** Ist alles gekauft, abgestimmt oder abgehängt, was in einer Benachrichtigung steht, verschwindet sie. */
+    static void tidy(Context c, int home, List<Thing> things) {
+        for (String kind : new String[] {PIN, POLL, SHOP}) {
+            String key = "open_" + kind + "_" + home, lines = prefs(c).getString(key, "");
+            if (lines.isEmpty() || open(kind, lines, things)) continue;
+            c.getSystemService(NotificationManager.class).cancel(ID + 10 * (home - Homes.BASE) + Arrays.asList(KINDS).indexOf(kind));
+            prefs(c).edit().remove(key).apply();
+        }
+    }
+
+    static boolean open(String kind, String lines, List<Thing> things) {
+        for (String line : lines.split("\n")) for (Thing t : things) {
+            String title = t.title.replace('\n', ' ');
+            if (t.kind.equals(kind) && Team.current(t) && (line.equals(title) || line.endsWith(": " + title))) return true;
+        }
+        return false;
+    }
+
     /** Die App ist offen, die Benachrichtigungen haben ihren Zweck erfüllt. */
     static void seen(Context c) {
         SharedPreferences.Editor e = prefs(c).edit();
