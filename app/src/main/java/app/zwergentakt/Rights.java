@@ -55,6 +55,8 @@ final class Rights {
     static final int HANDOVER = area("handover", "Übergabe", HOME, "sleep", VIEW, 21);
     static final int SITTER = area("sitter", "Babysitter-Ansicht", HOME, "sleep", VIEW, 16);
     static final int WEEK = area("week", "Wochenrückblick", HOME, "sleep", VIEW, 22);
+    /** Gehört bei einer Übergabe zum Tagebuch, siehe Hand.share. */
+    static final int ABOUT = area("about", AboutPage.NAME, HOME, "sleep", FULL, 80);
     static final int PAUSE = area("pause", "Auszeit", HOME, "sleep", FULL, 46);
 
     static final int INFO = area("info", "Notfallkarte", HEALTH, "dates", ALWAYS);
@@ -128,6 +130,7 @@ final class Rights {
         kinds(TILE, Thing.TILE);
         kinds(PAUSE, Thing.TREAT, Thing.PAUSE);
         kinds(INFO, Thing.INFO);
+        kinds(ABOUT, Thing.LIKES, Thing.TRAIT);
         kinds(PASS, Thing.SHOT, Thing.PASS);
         kinds(MIDWIFE, Thing.MIDWIFE, Thing.QUESTION, Thing.ADVICE);
         kinds(FIRST, Thing.FIRST);

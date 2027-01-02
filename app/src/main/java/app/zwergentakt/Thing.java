@@ -93,6 +93,8 @@ final class Thing extends Item {
     static final String LAND = "land", OFF = "off";
     /** Zeile der Notfallkarte: text. Selbst angelegte haben title, at = angelegt, state = 1 für die Rückseite. */
     static final String INFO = "info";
+    /** Notiz zum Kind oder zu einer Person der Familie, siehe AboutPage: title = Überschrift, text. Bei einer Person steht in log ihre Kennung. */
+    static final String LIKES = "likes", TRAIT = "trait";
     /** Eine Reise: title = Ziel, at = erster Tag, count = Tage, state = Wetter, text = Extras. GEAR ist eine Sache dafür: log = Kennung der Reise, text = für wen, count = Menge, state = 1 eingepackt, value = Platz in der Liste. */
     static final String TRIP = "trip", GEAR = "gear";
     /** Termin der Familie, siehe Dates: title, at = Beginn, text = für wen, je Zeile ein Name, leer = alle, count = Nummer aus Alarm.REPEATS, state = 1 abgesagt, 2 erledigt,

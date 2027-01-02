@@ -213,8 +213,36 @@ public class Calendars {
         check(!Role.may(Role.CHILD, null, "Mila", null, g) && Role.may(Role.CARER, null, "Oma", null, g), "nur Eltern und Großeltern tragen ein");
         check(!Hand.gives(new HashSet<>(Arrays.asList("diary", "dates", "school", "chores", "")), g), "Betreuung bekommt keine Geschenke");
         check(ParentLock.GIFTS.equals(ParentLock.area(MainActivity.GIFTS)), "eigene Sperre");
+        about();
         exports();
         silence();
         System.out.println("Fehler: " + bad);
+    }
+
+    /** Vorlieben und Notizen: beim Kind, bei Personen der Familie, mit eigenem Recht. */
+    private static void about() {
+        Thing oma = Person.make("Oma", Role.CARER, ""), tim = Person.make("Tim", Role.CHILD, "");
+        List<Thing> home = new ArrayList<>(java.util.Arrays.asList(oma, tim, note(Thing.TRAIT, "Garten", oma.id), note(Thing.TRAIT, "Kaffee oder Tee", oma.id), note(Thing.TRAIT, "Lieblingsfarbe", tim.id)));
+        List<Thing> l = AboutPage.of(home, oma);
+        check(l.size() == 2 && l.get(0).title.equals("Kaffee oder Tee") && AboutPage.of(home, tim).size() == 1 && AboutPage.ideas(tim) == AboutPage.KIDS, "Notizen je Person, Vorschläge zuerst");
+        check(AboutPage.emoji("Garten").equals("📝") && AboutPage.emoji("Lieblingsblumen").equals("💐"), "Bild zur Notiz");
+        Thing kid = note(Thing.LIKES, "Das tröstet", ""), food = note(Thing.LIKES, "Lieblingsfarbe", "");
+        Store s = store(1);
+        s.things.addAll(java.util.Arrays.asList(food, kid));
+        check(AboutPage.sitter(s).size() == 1 && AboutPage.sitter(s).get(0).startsWith("Das tröstet: "), "Babysitter-Ansicht");
+        java.util.Set<String> diary = java.util.Collections.singleton(Hand.DIARY), school = java.util.Collections.singleton(Hand.SCHOOL);
+        check(Hand.gives(diary, kid) && !Hand.gives(school, kid) && !Hand.gives(diary, home.get(2)), "Übergabe nur mit dem Tagebuch, nie Notizen zu Erwachsenen");
+        check(Rights.standard(Role.CHILD).levels[Rights.ABOUT] == Rights.HIDE && !Role.may(Role.CARER, "Oma", null, kid) && Role.may(Role.PARENT, "Mama", null, kid), "Wer notieren darf");
+        check(Rights.read("sleep=0").levels[Rights.ABOUT] == Rights.HIDE && Rights.read("about=3").levels[Rights.ABOUT] == Rights.EDIT, "Recht lesen");
+    }
+
+    private static Thing note(String kind, String title, String who) {
+        Thing t = new Thing();
+        t.kind = kind;
+        t.id = title + who;
+        t.title = title;
+        t.text = "x";
+        t.log = who;
+        return t;
     }
 }

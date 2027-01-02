@@ -108,7 +108,7 @@ final class FamiliesPage {
         return String.join(", ", l);
     }
 
-    private String called(Thing t) {
+    String called(Thing t) {
         return !t.title.isEmpty() ? t.title : Person.phone(t).equals(Sync.self(a)) ? T.t("Du") : T.t("Person ohne Namen");
     }
 
@@ -141,7 +141,7 @@ final class FamiliesPage {
             phones.add(Person.phone(t));
             boolean me = self != null && t.id.equals(self.id);
             String state = me ? T.t("Dieses Handy") : t.count == Person.JOINED ? T.t("Dabei mit eigenem Handy") : t.count == Person.INVITED ? T.t("Eingeladen, noch nicht dabei") : T.t("Ohne eigenes Handy");
-            a.life.line(page, called(t), Role.name(s.things, t) + "\n" + state, parent || me ? T.t("Ändern") : "", !parent && !me ? null : () -> person(f, t));
+            a.life.line(page, called(t), Role.name(s.things, t) + "\n" + state, parent || me ? T.t("Ändern") : "", parent || me ? () -> person(f, t) : s.sees(Rights.ABOUT) ? () -> a.about.person(f, t.id) : null);
         }
         if (shared) for (Map.Entry<String, String> p : Sync.names(a, f).entrySet()) {
             if (!phones.contains(p.getKey())) a.life.line(page, p.getValue(), T.t("Hat noch eine ältere Version. Ab 5.0 gleicht das Handy wieder ab und bekommt einen eigenen Code."), "", null);
@@ -283,6 +283,10 @@ final class FamiliesPage {
                 a.choose(k);
                 a.editProfile();
             });
+        }
+        if (new Store(a, k).sees(Rights.ABOUT)) {
+            names.add(Look.mark(AboutPage.NAME) + T.t(AboutPage.NAME));
+            does.add(() -> a.about.child(k));
         }
         if (Homes.of(a, k).size() > 1) {
             names.add(T.t("Aus dieser Familie nehmen"));
@@ -472,6 +476,11 @@ final class FamiliesPage {
             });
             return t.id;
         };
+        if (t != null && !Homes.org(a, f) && s.sees(Rights.ABOUT)) box.addView(Ui.button(a, Look.mark(AboutPage.NAME) + T.t(AboutPage.NAME), false, v -> {
+            if (save.apply(false) == null) return;
+            shown[0].dismiss();
+            a.about.person(f, t.id);
+        }), Ui.full(a, 16));
         if (parent && !me) {
             int state = t == null ? Person.ALONE : t.count;
             box.addView(Ui.button(a, state == Person.INVITED ? T.t("Einladung zeigen") : state == Person.JOINED ? T.t("Auf ein neues Handy einladen") : T.t("Aufs eigene Handy einladen"), state != Person.JOINED, v -> {
@@ -517,7 +526,7 @@ final class FamiliesPage {
                 .setNegativeButton(T.t("Abbrechen"), null).setPositiveButton(T.t("Entfernen"), (d, w) -> {
                     Store s = new Store(a, f);
                     // Den früheren gemeinsamen Code kennt die Person auch, er fällt deshalb mit weg.
-                    s.things.removeIf(x -> x.id.equals(t.id) || t.count != Person.ALONE && x.kind.equals(Thing.KEY));
+                    s.things.removeIf(x -> x.id.equals(t.id) || x.kind.equals(Thing.TRAIT) && x.log.equals(t.id) || t.count != Person.ALONE && x.kind.equals(Thing.KEY));
                     if (joined && Sync.active(a, f)) {
                         Person.renew(s.things);
                         Sync.forget(a, f, Person.phone(t));

@@ -125,6 +125,7 @@ final class ParentLock {
             case MainActivity.HOBBIES:
             case MainActivity.WORDS:
             case MainActivity.HABITS:
+            case MainActivity.ABOUT:
                 return FREE;
             default:
                 return null;

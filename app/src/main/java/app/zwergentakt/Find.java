@@ -45,6 +45,7 @@ final class Find {
         put(BinPage.NAME, MainActivity.BINS, Thing.BIN);
         put("Speiseplan", MainActivity.MEALS, Thing.MEAL);
         put("Schulferien", MainActivity.HOLIDAYS, Thing.OFF);
+        put(AboutPage.NAME, MainActivity.ABOUT, Thing.LIKES, Thing.TRAIT);
         put("Notfallkarte", MainActivity.EMERGENCY, Thing.INFO);
         put("Alle Termine", MainActivity.DATES, Thing.DATE, Thing.BIRTH);
         put(GiftPage.NAME, MainActivity.GIFTS, Thing.GIFT);
@@ -169,6 +170,12 @@ final class Find {
             case Thing.BIRTH:
                 title = T.t("Geburtstag: {0}", x.title);
                 below = join(LocalDate.ofEpochDay(x.at).format(T.date(Birthdays.year(x) ? "d. MMMM yyyy" : "d. MMMM")), s.role == Role.CHILD ? "" : Birthdays.note(x));
+                break;
+            case Thing.TRAIT:
+                Thing who = null;
+                for (Thing t : s.things) if (t.kind.equals(Thing.PERSON) && t.id.equals(x.log)) who = t;
+                if (who == null) return null;
+                title = T.t("{0}: {1}", who.title, title);
                 break;
             case Thing.GIFT:
                 below = join(T.t(x.text), x.log.trim().replace("\n", ", "));

@@ -24,6 +24,7 @@ final class Fresh {
             {"6.0.39", "", "📖", "Rezepte (Beta)", "Speichere eure Rezepte im Essensplan, rechne sie auf mehr Personen um und setze die Zutaten auf die Einkaufsliste. Rezepte und die ganze Woche lassen sich als Bild versenden."},
             {"6.0.39", "", "🌐", "Rezepte aus dem Internet (Beta)", "Unter „Essensplan“, „Rezepte“ übernimmst du Zutaten aus einem Link oder aus kopiertem Text. Die Anleitung bleibt auf der Seite, der Link steht im Rezept."},
             {"6.0.39", "", "🗑️", "Müllkalender (Beta)", "Sieh, welche Tonne wann dran ist, und lass dich am Abend vorher erinnern. Trag einen Rhythmus ein oder lies die Datei vom Abfallkalender eurer Stadt ein. Zu finden unter „Orga“."},
+            {"6.0.39", "", "💝", "Vorlieben und Notizen", "Notiere Lieblingsessen, Lieblingsfarbe, was tröstet und mehr, für jedes Kind und jede Person der Familie. Zu finden unter „Orga“."},
             {"6.0.39", "", "📤", "Termine für andere Kalender", "Speichere den Kalender als .ics-Datei, zum Beispiel für Google Kalender oder Outlook. Private Termine fehlen darin."},
             {"6.0.39", "", "🦷", "Zahnkalender als Bild", "Die Übersicht aller Zähne lässt sich als Bild versenden oder ausdrucken."},
             {"6.0.39", "", "📆", "Termine mit Ende und über mehrere Tage", "Vom Elternabend bis zur Klassenfahrt: Den ersten und den letzten Tag tippst du direkt im Kalender an, darunter stehen die Uhrzeiten. Das Formular ist kürzer, Seltenes steht hinter „Mehr“."},

@@ -100,6 +100,7 @@ public class L {
         Collections.addAll(used, Bins.KINDS);
         Collections.addAll(used, Album.EVENTS);
         Collections.addAll(used, Hand.NAMES);
+        for (String[][] l : new String[][][] {AboutPage.KIDS, AboutPage.ADULTS}) for (String[] x : l) used.add(x[0]);
         for (Rights.Area x : Rights.AREAS) Collections.addAll(used, x.name, x.group);
         Collections.addAll(used, Role.NAMES);
         Collections.addAll(used, Role.TEXTS);

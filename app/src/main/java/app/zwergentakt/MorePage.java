@@ -245,6 +245,7 @@ final class MorePage {
         entry("Abstimmungen", "Gemeinsam entscheiden, zum Beispiel über den Ausflug", () -> a.open(MainActivity.POLLS));
         entry("Nachtdienst", a.store.duty.on() ? DutyPage.tonight(a.store, a.zone) : "Planen, wer nachts aufsteht", () -> a.open(MainActivity.DUTY));
         entry("Übergabe", "Was in den letzten Stunden war, für den anderen Elternteil", () -> a.open(MainActivity.HANDOVER));
+        entry("Vorlieben und Notizen", "Lieblingsessen, Lieblingsfarbe, was tröstet: für Kinder und Familie", () -> a.open(MainActivity.ABOUT));
         entry("Babysitter-Ansicht", "Schlafplan, Nummern und Hinweise auf einer Seite", () -> a.open(MainActivity.SITTER));
 
         new Group(page, "Haushalt und Alltag", kind);

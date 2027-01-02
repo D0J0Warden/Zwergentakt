@@ -442,6 +442,7 @@ final class TodayPage {
         l.add(page("Familienpinnwand", "Kurze Nachrichten für die ganze Familie", MainActivity.BOARD));
         l.add(page("Aufgabenverteilung", "Wer macht was, auf Wunsch immer abwechselnd", MainActivity.JOBS));
         l.add(page("Alle Termine", "Für Mama, Papa, die Kinder oder alle, mit Übersicht", MainActivity.DATES));
+        l.add(page("Vorlieben und Notizen", "Lieblingsessen, Lieblingsfarbe, was tröstet: für Kinder und Familie", MainActivity.ABOUT));
         l.add(page("Einkaufslisten", "Gemeinsam einkaufen, je Geschäft eine Liste", MainActivity.SHOP));
         l.add(page("Essensplan", "Was es zu Hause gibt, mit Zutaten für die Einkaufsliste", MainActivity.DINNER));
         l.add(page("Müllkalender", "Welche Tonne wann dran ist, mit Erinnerung am Abend vorher", MainActivity.BINS));
