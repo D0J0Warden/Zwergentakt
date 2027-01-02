@@ -66,10 +66,6 @@ final class Keys {
         return password(c) || kept(c) || invited(c) || prefs(c).getBoolean("asked", false);
     }
 
-    static void noPassword(Context c) {
-        prefs(c).edit().putBoolean("asked", true).apply();
-    }
-
     /** Merkt sich auch frühere Codes, damit sich ältere Sicherungen auf diesem Handy ohne Nachfrage öffnen. */
     static void remember(Context c, String code) {
         Set<String> all = new LinkedHashSet<>(prefs(c).getStringSet("codes", new LinkedHashSet<>()));

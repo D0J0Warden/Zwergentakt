@@ -132,20 +132,27 @@ final class LinkPage {
         l.add(T.t("Beim Öffnen der App sieht sie danach alle paar Stunden nach neuer Post. Du kannst das jederzeit unter „Verwalten“ ausschalten."));
         boolean account = !Post.cloud(way) && (Post.onion(way).isEmpty() || !Tor.can()) && !Post.matrix(way).isEmpty();
         new Popup(a).setTitle(T.t("Post von zu Hause")).setMessage(String.join("\n\n", l)).setNegativeButton(T.t("Nein"), null).setPositiveButton(T.t("Zustimmen"), (d, w) -> {
-            Store now = new Store(a, f);
-            Thing x = Place.find(now.things, id);
-            if (x == null) return;
+            // Geht es nur mit einem Konto, gilt die Zustimmung erst nach der Anmeldung.
+            if (account && Mail.account(a, f, id).isEmpty()) account(f, id);
+            else agreed(f, id);
+        }).show();
+    }
+
+    private void agreed(int f, String id) {
+        Store now = new Store(a, f);
+        Thing x = Place.find(now.things, id);
+        if (x == null) return;
+        if (!Post.agreed(x)) {
             Post.agree(x, true);
             changed(now);
-            a.render();
-            if (account && Mail.account(a, f, id).isEmpty()) account(f, id);
-        }).show();
+        }
+        a.render();
     }
 
     private void account(int f, String id) {
         Mail.login(a, T.t("Matrix-Messenger"), T.t("Melde dich mit deinem eigenen Konto an, zum Beispiel dem vom Messenger der Schule. Die App legt dort nur einen eigenen Raum für diese Post an und liest nichts anderes."), m -> {
             Mail.account(a, f, id, m);
-            a.render();
+            agreed(f, id);
         });
     }
 

@@ -98,6 +98,7 @@ final class Capture {
         LinearLayout row = Ui.row(a);
         row.setGravity(Gravity.CENTER);
         Mic mic = null;
+        AlertDialog[] d = {null};
         if (Speech.here(a)) {
             mic = Speech.mic(a, 72, "Sprechen statt tippen", info, () -> e.getText().toString().trim(), (old, s) -> {
                 // Jeder neue Anlauf beginnt eine neue Zeile, so bleibt lesbar, was dazukam.
@@ -105,10 +106,12 @@ final class Capture {
                 if (more.isEmpty()) return;
                 e.setText(old.isEmpty() ? more : old + "\n" + more);
                 e.setSelection(e.getText().length());
-            }, null);
+            }, null, () -> {
+                // Wer zum Sprechen kam und ablehnt, landet wieder dort, woher er kam.
+                if (listen && d[0] != null && LifePage.get(e).isEmpty()) d[0].dismiss();
+            });
             row.addView(mic, new LinearLayout.LayoutParams(Ui.dp(a, 72), Ui.dp(a, 72)));
         }
-        AlertDialog[] d = {null};
         if (Scan.here(a)) row.addView(Attach.round(a, R.drawable.ic_camera, "Text aus einem Foto lesen", () -> {
             Speech.leave();
             d[0].dismiss();

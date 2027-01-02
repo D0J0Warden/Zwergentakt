@@ -39,7 +39,7 @@ final class VaultForm {
         return Keys.kept(a) ? T.t("Freiwillig. Deine Sicherungen öffnet nur dein Wiederherstellungscode.") : T.t("Noch ungeschützt: Jeder mit dieser App kann deine Sicherung öffnen. Notiere den Wiederherstellungscode oder lege ein Passwort fest.");
     }
 
-    /** Vor der ersten Sicherung einmal fragen. */
+    /** Vor einer Sicherung fragen, bis sie wirklich geschützt ist. Abbrechen sichert nichts. */
     static void before(MainActivity a, Runnable then) {
         if (Keys.asked(a)) {
             then.run();
@@ -48,10 +48,7 @@ final class VaultForm {
         new Popup(a).setTitle(T.t("Wie soll deine Sicherung geschützt sein?"))
                 .setMessage(T.t("Mit einem Code, den du dir einmal aufschreibst, oder mit einem eigenen Passwort. Beides öffnet die Sicherung auch auf einem neuen Handy. Auf diesem Handy fragt die App nicht danach."))
                 .setPositiveButton(T.t("Passwort festlegen"), (d, w) -> password(a, then))
-                .setNegativeButton(T.t("Mit Code"), (d, w) -> {
-                    Keys.noPassword(a);
-                    recovery(a, then);
-                }).show();
+                .setNeutralButton(T.t("Abbrechen"), null).setNegativeButton(T.t("Mit Code"), (d, w) -> recovery(a, then)).show();
     }
 
     private static LinearLayout box(MainActivity a) {
