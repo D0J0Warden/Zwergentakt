@@ -164,6 +164,7 @@ final class Take {
         if (f == null) {
             Store home = a.team.store(Homes.current(a));
             if (home.can(Thing.SHOP) && a.team.opens(MainActivity.SHOP)) add(names, go, Shopping.NAME, () -> page(a, MainActivity.SHOP, () -> a.team.goods(text)));
+            if (home.can(Rights.DINNER) && a.team.opens(MainActivity.DINNER)) add(names, go, "Rezept (Beta)", () -> page(a, MainActivity.DINNER, () -> recipe(a, home, text)));
             if (s.can(Thing.HABIT)) add(names, go, "To-do-Liste", () -> page(a, MainActivity.HABITS, () -> a.life.habit(null, String.join("\n", Say.things(text, T.lang)))));
             if (home.can(Thing.JOB) && a.team.opens(MainActivity.JOBS)) add(names, go, "Aufgabenverteilung", () -> page(a, MainActivity.JOBS, () -> a.team.job(null, String.join("\n", Say.things(text, T.lang)))));
         }
@@ -176,6 +177,13 @@ final class Take {
             picked.run();
             go.get(i).run();
         }).setNegativeButton(T.t("Abbrechen"), (d, w) -> back.run()).setOnCancelListener(d -> back.run()).show();
+    }
+
+    /** Ein geteilter Link kommt ins Feld für die Seite, ein ganzer Text in das darunter. */
+    private static void recipe(MainActivity a, Store home, String text) {
+        String link = WebRecipe.link(text);
+        WebRecipe r = WebRecipe.text(text, link);
+        a.dinner.web(home, link, link.isEmpty() || r.goods.size() > 1 ? text : "");
     }
 
     private static void add(List<String> names, List<Runnable> go, String name, Runnable r) {

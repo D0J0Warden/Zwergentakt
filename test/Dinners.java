@@ -96,6 +96,19 @@ public class Dinners {
         List<Agenda.Line> food = new ArrayList<>();
         Agenda.meals(food, Arrays.asList(meal(20500, 2, "Reis", "")));
         ok(Agenda.ics(food, 0).contains("SUMMARY:Abendessen: Reis") && Agenda.ics(food, 0).contains("UID:dinner-20500-2"), "Essensplan im .ics");
+        // Rezepte aus dem Internet, alle Beispiele erfunden
+        WebRecipe w = WebRecipe.page("<title>Beispielsuppe | Seite</title><script type=\"application/ld+json\">{kaputt</script><script type='application/ld+json'>{\"@graph\":[{\"@type\":\"WebPage\"},{\"@type\":[\"Recipe\"],\"name\":\"Suppe &amp; Brot\",\"recipeYield\":[\"4\",\"4 Portionen\"],\"recipeIngredient\":[\"500 g  M&ouml;hren\",\"1 Zwiebel\",\"1&#189; l Br&#xFC;he\"]}]}</script>", "https://a.example/x");
+        ok(w.name.equals("Suppe & Brot") && w.people == 4 && w.goods.equals(Arrays.asList("500 g Möhren", "1 Zwiebel", "1½ l Brühe")), "Seite mit Angaben " + w.name + w.people + w.goods);
+        w = WebRecipe.page("<title>Brei - Seite</title><li itemprop=\"recipeIngredient\">200 ml <b>Milch</b></li><li itemprop=recipeIngredient>Zimt</li>", "");
+        ok(w.name.equals("Brei") && w.goods.equals(Arrays.asList("200 ml Milch", "Zimt")), "ältere Seite " + w.name + w.goods);
+        w = WebRecipe.page("<title>Salat</title><script>var x='5 g Gift';</script><h2>Zutaten für 2 Personen</h2><ul><li>1 Gurke</li><li>Dill</li></ul><h2>Zubereitung</h2><p>3 Minuten rühren</p>", "");
+        ok(w.people == 2 && w.goods.equals(Arrays.asList("1 Gurke", "Dill")), "Seite ohne Angaben " + w.people + w.goods);
+        w = WebRecipe.text("Nudelsalat\n\nZutaten\nFür 6 Portionen\n500 g\tNudeln\n2 EL\nÖl\n• Salz\n\nZubereitung\n10 Minuten kochen", "https://a.example/n");
+        ok(w.name.equals("Nudelsalat") && w.people == 6 && w.goods.equals(Arrays.asList("500 g Nudeln", "2 EL Öl", "Salz")), "kopierter Text " + w.name + w.people + w.goods);
+        ok(WebRecipe.text("250 g Mehl\n3 Eier\nviel Spaß", "").goods.equals(Arrays.asList("250 g Mehl", "3 Eier")) && WebRecipe.text("nichts\ndabei", "").goods.isEmpty(), "nur Zeilen mit Mengen");
+        ok(WebRecipe.page("", "").goods.isEmpty() && WebRecipe.page("<script type=\"application/ld+json\">[[[[[[[[[[[[[[[[1]]]]]]]]]]]]]]]]</script>", "").goods.isEmpty(), "leere Seite");
+        ok(WebRecipe.link("Schau mal: http://www.a.example/r?x=1).").equals("https://www.a.example/r?x=1") && WebRecipe.link("ohne").isEmpty(), "Link im Text");
+        ok(WebRecipe.open("https://www.a.example/r") && !WebRecipe.open("https://192.168.0.1/") && !WebRecipe.open("https://fritz.box/") && !WebRecipe.open("https://localhost/") && !WebRecipe.open("http://a.example/") && !WebRecipe.open("https://u:p@a.example/") && !WebRecipe.open("https://[::1]/"), "nur öffentliche Seiten");
         // Ruhiger Anfang: je Alter wenige Bereiche, jeder davon wird in dem Alter auch angeboten.
         for (double m : new double[] {-1, 0, 4, 8, 24, 50, 100, 190}) {
             List<String> track = Track.start(m), need = Need.start(m);

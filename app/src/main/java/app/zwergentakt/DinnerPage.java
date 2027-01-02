@@ -342,7 +342,8 @@ final class DinnerPage {
 
     private void recipes(LinearLayout page, Store s, boolean may) {
         List<Thing> all = Recipe.all(s.things);
-        if (may) page.addView(Ui.button(a, T.t("Rezept hinzufügen"), true, v -> edit(s, null)), Ui.full(a, 14));
+        if (may) page.addView(Ui.button(a, T.t("Rezept hinzufügen"), true, v -> edit(s, null, null)), Ui.full(a, 14));
+        if (may) page.addView(Ui.button(a, "🌐  " + T.t("Aus dem Internet übernehmen (Beta)"), false, v -> web(s, "", "")), Ui.full(a, 8));
         if (all.isEmpty()) a.life.hint(page, T.t("Noch keine Rezepte. Beim Eintragen in den Essensplan lässt sich ein Gericht auch gleich als Rezept speichern."));
         for (Thing t : all) {
             List<String> below = new ArrayList<>();
@@ -405,7 +406,9 @@ final class DinnerPage {
         if (!t.log.isEmpty() && s.can(Thing.SHOP)) act(box, d, "🛒  " + T.t("Auf die Einkaufsliste"), () -> shop(Recipe.needed(a.team.store(s.id).things, goods(t, n[0])), a.team.list()));
         if (may) act(box, d, "📅  " + T.t("In den Essensplan"), () -> plan(s, t, n[0]));
         act(box, d, "🖼️  " + T.t("Als Bild versenden"), () -> ParentLock.guard(a, ParentLock.DATA, () -> picture(t, n[0])));
-        if (may) act(box, d, "✏️  " + T.t("Ändern"), () -> edit(s, t));
+        String link = WebRecipe.link(t.text);
+        if (!link.isEmpty()) act(box, d, "🌐  " + T.t("Seite mit dem Rezept öffnen"), () -> a.browse(link));
+        if (may) act(box, d, "✏️  " + T.t("Ändern"), () -> edit(s, t, null));
         ScrollView scroll = new ScrollView(a);
         scroll.addView(box);
         d[0] = new Popup(a).setTitle(t.title).setView(scroll).setNegativeButton(T.t("Schließen"), null).show();
@@ -446,11 +449,63 @@ final class DinnerPage {
         }).setNegativeButton(T.t("Abbrechen"), null).show()).setNegativeButton(T.t("Abbrechen"), null).show();
     }
 
-    private void edit(Store s, Thing old) {
+    /** Fragt nach Link oder kopiertem Text. Geladen wird erst auf den Knopf, gespeichert erst nach der Durchsicht. */
+    void web(Store s, String link, String text) {
         LinearLayout box = a.life.form();
-        EditText name = a.field(T.t("Name des Rezepts"), old == null ? "" : old.title), people = a.field(T.t("Für wie viele Personen? (optional)"), old == null || old.count == 0 ? "" : old.count + "");
+        box.addView(Ui.text(a, WebPage.can() ? T.t("Mit dem Link lädt die App einmal diese Seite. Deren Betreiber sieht dabei die IP-Adresse, eure Einträge nicht.") : T.t("Im Browser kann die App fremde Seiten nicht selbst lesen. Markiere auf der Seite die Zutaten, kopiere sie und füge sie hier ein."), 14, Ui.DIM));
+        EditText at = a.field(WebPage.can() ? T.t("Link zum Rezept") : T.t("Link zum Rezept (optional)"), link), copied = a.life.lines(WebPage.can() ? T.t("Oder kopierter Text mit den Zutaten") : T.t("Kopierter Text mit den Zutaten"), text);
+        box.addView(at, Ui.full(a, 8));
+        box.addView(copied, Ui.full(a, 8));
+        box.addView(Ui.text(a, T.t("Übernommen werden Name, Personen und Zutaten. Die Anleitung bleibt auf der Seite, der Link dorthin steht im Rezept."), 14, Ui.DIM), Ui.full(a, 8));
+        new Popup(a).setTitle(T.t("Aus dem Internet übernehmen (Beta)")).setView(box).setNegativeButton(T.t("Abbrechen"), null).setPositiveButton(T.t("Weiter"), (d, w) -> {
+            String words = LifePage.get(copied), typed = LifePage.get(at), to = WebRecipe.link(typed.isEmpty() || typed.contains("://") ? typed : "https://" + typed);
+            if (!words.isEmpty()) {
+                found(s, to, words, WebRecipe.text(words, to));
+                return;
+            }
+            if (to.isEmpty()) return;
+            if (!WebPage.can() || !WebRecipe.open(to)) {
+                a.toast(WebPage.can() ? T.t("Das ist kein Link zu einer öffentlichen Seite.") : T.t("Füge bitte noch den kopierten Text mit den Zutaten ein."));
+                web(s, typed, "");
+                return;
+            }
+            a.toast(T.t("Die Seite wird geladen …"));
+            new Thread(() -> {
+                WebRecipe r = null;
+                try {
+                    r = WebRecipe.page(WebPage.load(to), to);
+                } catch (java.io.IOException | RuntimeException | StackOverflowError | OutOfMemoryError e) {
+                    // Dann bleibt der kopierte Text.
+                }
+                WebRecipe got = r;
+                a.runOnUiThread(() -> {
+                    if (!a.isDestroyed()) found(s, to, "", got);
+                });
+            }).start();
+        }).show();
+    }
+
+    private void found(Store s, String link, String words, WebRecipe r) {
+        if (r == null || r.goods.isEmpty()) {
+            a.toast(r == null ? T.t("Die Seite ließ sich nicht laden. Kopiere dort die Zutaten und füge sie hier ein.") : T.t("Darin stehen keine Zutaten, die die App erkennt. Kopiere am besten nur die Zutaten."));
+            web(s, link, words);
+            return;
+        }
+        Thing t = a.life.make(Thing.RECIPE, r.name);
+        t.count = r.people;
+        t.log = String.join("\n", r.goods);
+        t.text = r.source();
+        edit(s, null, t);
+    }
+
+    /** draft = Vorschlag für ein neues Rezept, null = leer. */
+    private void edit(Store s, Thing old, Thing draft) {
+        Thing from = old == null ? draft : old;
+        LinearLayout box = a.life.form();
+        if (draft != null) box.addView(Ui.text(a, T.t("Prüfe die Zutaten bitte, bevor du speicherst."), 14, Ui.DIM));
+        EditText name = a.field(T.t("Name des Rezepts"), from == null ? "" : from.title), people = a.field(T.t("Für wie viele Personen? (optional)"), from == null || from.count == 0 ? "" : from.count + "");
         people.setInputType(InputType.TYPE_CLASS_NUMBER);
-        EditText goods = a.life.lines(T.t("Zutaten, je Zeile eine, zum Beispiel 200 g Nudeln"), old == null ? "" : old.log), text = a.life.lines(T.t("Zubereitung (optional)"), old == null ? "" : old.text);
+        EditText goods = a.life.lines(T.t("Zutaten, je Zeile eine, zum Beispiel 200 g Nudeln"), from == null ? "" : from.log), text = a.life.lines(T.t("Zubereitung (optional)"), from == null ? "" : from.text);
         box.addView(name);
         box.addView(people, Ui.full(a, 8));
         box.addView(goods, Ui.full(a, 8));

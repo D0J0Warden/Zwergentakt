@@ -4948,3 +4948,21 @@ Zubereitung	Приготування
 Zubereitung (optional)	Приготування (необов’язково)
 Zutaten	Інгредієнти
 Zutaten, je Zeile eine, zum Beispiel 200 g Nudeln	Інгредієнти, кожен з нового рядка, наприклад 200 г макаронів
+Aus dem Internet übernehmen (Beta)	Взяти з інтернету (бета)
+Darin stehen keine Zutaten, die die App erkennt. Kopiere am besten nur die Zutaten.	Застосунок не знайшов тут інгредієнтів. Найкраще скопіюй лише інгредієнти.
+Das ist kein Link zu einer öffentlichen Seite.	Це не посилання на загальнодоступну сторінку.
+Die Seite ließ sich nicht laden. Kopiere dort die Zutaten und füge sie hier ein.	Сторінку не вдалося завантажити. Скопіюй там інгредієнти та встав їх сюди.
+Die Seite wird geladen …	Сторінка завантажується …
+Füge bitte noch den kopierten Text mit den Zutaten ein.	Встав ще скопійований текст з інгредієнтами.
+Im Browser kann die App fremde Seiten nicht selbst lesen. Markiere auf der Seite die Zutaten, kopiere sie und füge sie hier ein.	У браузері застосунок не може сам читати чужі сторінки. Виділи інгредієнти на сторінці, скопіюй їх і встав сюди.
+Kopierter Text mit den Zutaten	Скопійований текст з інгредієнтами
+Link zum Rezept	Посилання на рецепт
+Link zum Rezept (optional)	Посилання на рецепт (необов’язково)
+Mit dem Link lädt die App einmal diese Seite. Deren Betreiber sieht dabei die IP-Adresse, eure Einträge nicht.	За посиланням застосунок один раз завантажує цю сторінку. Її власник бачить IP-адресу, але не ваші записи.
+Oder kopierter Text mit den Zutaten	Або скопійований текст з інгредієнтами
+Prüfe die Zutaten bitte, bevor du speicherst.	Перевір інгредієнти перед збереженням.
+Rezept (Beta)	Рецепт (бета)
+Rezepte aus dem Internet (Beta)	Рецепти з інтернету (бета)
+Seite mit dem Rezept öffnen	Відкрити сторінку з рецептом
+Unter „Essensplan“, „Rezepte“ übernimmst du Zutaten aus einem Link oder aus kopiertem Text. Die Anleitung bleibt auf der Seite, der Link steht im Rezept.	У розділі «Домашнє меню», «Рецепти» можна взяти інгредієнти за посиланням або зі скопійованого тексту. Опис приготування лишається на сторінці, посилання є в рецепті.
+Übernommen werden Name, Personen und Zutaten. Die Anleitung bleibt auf der Seite, der Link dorthin steht im Rezept.	Беруться назва, кількість людей та інгредієнти. Опис приготування лишається на сторінці, посилання на неї є в рецепті.

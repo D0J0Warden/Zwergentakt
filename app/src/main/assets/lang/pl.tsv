@@ -4948,3 +4948,21 @@ Zubereitung	Przygotowanie
 Zubereitung (optional)	Przygotowanie (opcjonalnie)
 Zutaten	Składniki
 Zutaten, je Zeile eine, zum Beispiel 200 g Nudeln	Składniki, po jednym w wierszu, na przykład 200 g makaronu
+Aus dem Internet übernehmen (Beta)	Przejmij z internetu (beta)
+Darin stehen keine Zutaten, die die App erkennt. Kopiere am besten nur die Zutaten.	Aplikacja nie rozpoznaje tu składników. Najlepiej skopiuj same składniki.
+Das ist kein Link zu einer öffentlichen Seite.	To nie jest link do publicznej strony.
+Die Seite ließ sich nicht laden. Kopiere dort die Zutaten und füge sie hier ein.	Nie udało się wczytać strony. Skopiuj tam składniki i wklej je tutaj.
+Die Seite wird geladen …	Wczytywanie strony …
+Füge bitte noch den kopierten Text mit den Zutaten ein.	Wklej jeszcze skopiowany tekst ze składnikami.
+Im Browser kann die App fremde Seiten nicht selbst lesen. Markiere auf der Seite die Zutaten, kopiere sie und füge sie hier ein.	W przeglądarce aplikacja nie może sama czytać innych stron. Zaznacz składniki na stronie, skopiuj je i wklej tutaj.
+Kopierter Text mit den Zutaten	Skopiowany tekst ze składnikami
+Link zum Rezept	Link do przepisu
+Link zum Rezept (optional)	Link do przepisu (opcjonalnie)
+Mit dem Link lädt die App einmal diese Seite. Deren Betreiber sieht dabei die IP-Adresse, eure Einträge nicht.	Po podaniu linku aplikacja wczytuje tę stronę jeden raz. Jej operator widzi adres IP, ale nie wasze wpisy.
+Oder kopierter Text mit den Zutaten	Lub skopiowany tekst ze składnikami
+Prüfe die Zutaten bitte, bevor du speicherst.	Sprawdź składniki przed zapisaniem.
+Rezept (Beta)	Przepis (beta)
+Rezepte aus dem Internet (Beta)	Przepisy z internetu (beta)
+Seite mit dem Rezept öffnen	Otwórz stronę z przepisem
+Unter „Essensplan“, „Rezepte“ übernimmst du Zutaten aus einem Link oder aus kopiertem Text. Die Anleitung bleibt auf der Seite, der Link steht im Rezept.	W „Jadłospis”, „Przepisy” przejmiesz składniki z linku lub skopiowanego tekstu. Instrukcja zostaje na stronie, a link jest w przepisie.
+Übernommen werden Name, Personen und Zutaten. Die Anleitung bleibt auf der Seite, der Link dorthin steht im Rezept.	Przejmowane są nazwa, liczba osób i składniki. Instrukcja zostaje na stronie, a link do niej jest w przepisie.

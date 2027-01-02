@@ -10,9 +10,9 @@ Die App startet in der Sprache des Handys oder Browsers. Umstellen lässt sie si
 
 Ein Tipp auf einen Knopf lädt sofort die neueste Version. Ein Konto bei GitHub brauchst du dafür nicht.
 
-<a href="https://github.com/D0J0Warden/Zwergentakt/releases/download/V6.0.32/Zwergentakt-6.0.32.apk"><img src="release/knoepfe/android.png" width="260" alt="Android"></a>
-<a href="https://github.com/D0J0Warden/Zwergentakt/releases/download/V6.0.32/Zwergentakt-Browser-6.0.32.html"><img src="release/knoepfe/browser.png" width="260" alt="Browser"></a>
-<a href="https://github.com/D0J0Warden/Zwergentakt/releases/download/V6.0.32/Zwergentakt-Windows-6.0.32.msi"><img src="release/knoepfe/windows.png" width="260" alt="Windows"></a>
+<a href="https://github.com/D0J0Warden/Zwergentakt/releases/download/V6.0.33/Zwergentakt-6.0.33.apk"><img src="release/knoepfe/android.png" width="260" alt="Android"></a>
+<a href="https://github.com/D0J0Warden/Zwergentakt/releases/download/V6.0.33/Zwergentakt-Browser-6.0.33.html"><img src="release/knoepfe/browser.png" width="260" alt="Browser"></a>
+<a href="https://github.com/D0J0Warden/Zwergentakt/releases/download/V6.0.33/Zwergentakt-Windows-6.0.33.msi"><img src="release/knoepfe/windows.png" width="260" alt="Windows"></a>
 
 **So geht es danach weiter:**
 
@@ -26,9 +26,9 @@ Alle Dateien und was neu ist: [neuestes Release](https://github.com/D0J0Warden/Z
 
 <details><summary><b>English: download the latest version</b></summary>
 
-<a href="https://github.com/D0J0Warden/Zwergentakt/releases/download/V6.0.32/Zwergentakt-6.0.32.apk"><img src="release/knoepfe/android-en.png" width="260" alt="Android"></a>
-<a href="https://github.com/D0J0Warden/Zwergentakt/releases/download/V6.0.32/Zwergentakt-Browser-6.0.32.html"><img src="release/knoepfe/browser-en.png" width="260" alt="Browser"></a>
-<a href="https://github.com/D0J0Warden/Zwergentakt/releases/download/V6.0.32/Zwergentakt-Windows-6.0.32.msi"><img src="release/knoepfe/windows-en.png" width="260" alt="Windows"></a>
+<a href="https://github.com/D0J0Warden/Zwergentakt/releases/download/V6.0.33/Zwergentakt-6.0.33.apk"><img src="release/knoepfe/android-en.png" width="260" alt="Android"></a>
+<a href="https://github.com/D0J0Warden/Zwergentakt/releases/download/V6.0.33/Zwergentakt-Browser-6.0.33.html"><img src="release/knoepfe/browser-en.png" width="260" alt="Browser"></a>
+<a href="https://github.com/D0J0Warden/Zwergentakt/releases/download/V6.0.33/Zwergentakt-Windows-6.0.33.msi"><img src="release/knoepfe/windows-en.png" width="260" alt="Windows"></a>
 
 The app speaks 13 languages and starts in the language of your phone or browser. All except German are machine translated.
 
@@ -161,7 +161,7 @@ Die Bilder zeigen erfundene Einträge und die vollständige Fassung von GitHub. 
 - **Dateiformat `.zwergenfile`** (`Zwergenfile`, `Move`): ein Verzeichnis, dahinter Fächer je Kind und Jahr, einzeln komprimiert und mit AES-256-GCM verschlüsselt, innen CBOR (RFC 8949). Umgestellt wird erst, wenn alle Handys der Familie es lesen können, mit Kopie vorher und Vergleich danach. JSON bleibt als lesbare Kopie und zum Einlesen alter Sicherungen.
 - **Suche, Papierkorb, Packlisten, Kaufratgeber** (`Find`, `Trash`, `Trip`, `BuyPage`): alles auf dem Handy, der Papierkorb für 30 Tage.
 - **Handykalender** (`Cal`, `Ics`): öffnet die Kalender-App mit ausgefülltem Termin, ohne Berechtigung. Im Browser entsteht eine `.ics`-Datei. „Kalender exportieren“ (`Agenda.ics`) schreibt alle Termine in eine `.ics`-Datei, private fehlen darin immer.
-- **Essensplan für Zuhause, Beta** (`DinnerPage`, `Recipe`): je Familie, mit Rezepten, Umrechnen auf Personen, zusammengezählten Zutaten für die Einkaufsliste, dem Speiseplan von Kita oder Schule daneben und einer Zeile je Tag in „Alle Termine“. Woche und Rezepte gibt es als Bild.
+- **Essensplan für Zuhause, Beta** (`DinnerPage`, `Recipe`): je Familie, mit Rezepten, Umrechnen auf Personen, zusammengezählten Zutaten für die Einkaufsliste, dem Speiseplan von Kita oder Schule daneben und einer Zeile je Tag in „Alle Termine“. Woche und Rezepte gibt es als Bild. Rezepte aus dem Internet (`WebRecipe`, `WebPage`): liest auf Wunsch eine Seite oder kopierten Text und übernimmt nur Name, Personen, Zutaten und den Link.
 - **Teilen an Zwergentakt** (`Take`): nimmt Text, Bilder und PDF aus anderen Apps an, erst nach Auswahl und Prüfung wird etwas gespeichert.
 - **Notschalter** (`Switches`, `Halt`): einzelne Funktionen abschalten, ohne Einträge zu verlieren. Nur die Fassung von GitHub liest dazu `release/schalter.json`, normal steht dort `{}`.
 - **Aufnahmen mitschreiben** (`Scribe`, `Tape`, `Listen`): wandelt Sprachnotizen und Sprachnachrichten auf Wunsch schon beim Sprechen in Text um, mit der Spracherkennung von Android (ab 13), Chrome oder Edge, ohne eigenen Baustein.

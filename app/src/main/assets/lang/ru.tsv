@@ -4948,3 +4948,21 @@ Zubereitung	Приготовление
 Zubereitung (optional)	Приготовление (необязательно)
 Zutaten	Ингредиенты
 Zutaten, je Zeile eine, zum Beispiel 200 g Nudeln	Ингредиенты, каждый с новой строки, например 200 г макарон
+Aus dem Internet übernehmen (Beta)	Взять из интернета (бета)
+Darin stehen keine Zutaten, die die App erkennt. Kopiere am besten nur die Zutaten.	Приложение не нашло здесь ингредиентов. Лучше скопируй только ингредиенты.
+Das ist kein Link zu einer öffentlichen Seite.	Это не ссылка на общедоступную страницу.
+Die Seite ließ sich nicht laden. Kopiere dort die Zutaten und füge sie hier ein.	Страницу не удалось загрузить. Скопируй там ингредиенты и вставь их сюда.
+Die Seite wird geladen …	Страница загружается …
+Füge bitte noch den kopierten Text mit den Zutaten ein.	Вставь ещё скопированный текст с ингредиентами.
+Im Browser kann die App fremde Seiten nicht selbst lesen. Markiere auf der Seite die Zutaten, kopiere sie und füge sie hier ein.	В браузере приложение не может само читать чужие страницы. Выдели ингредиенты на странице, скопируй их и вставь сюда.
+Kopierter Text mit den Zutaten	Скопированный текст с ингредиентами
+Link zum Rezept	Ссылка на рецепт
+Link zum Rezept (optional)	Ссылка на рецепт (необязательно)
+Mit dem Link lädt die App einmal diese Seite. Deren Betreiber sieht dabei die IP-Adresse, eure Einträge nicht.	По ссылке приложение один раз загружает эту страницу. Её владелец видит IP-адрес, но не ваши записи.
+Oder kopierter Text mit den Zutaten	Или скопированный текст с ингредиентами
+Prüfe die Zutaten bitte, bevor du speicherst.	Проверь ингредиенты перед сохранением.
+Rezept (Beta)	Рецепт (бета)
+Rezepte aus dem Internet (Beta)	Рецепты из интернета (бета)
+Seite mit dem Rezept öffnen	Открыть страницу с рецептом
+Unter „Essensplan“, „Rezepte“ übernimmst du Zutaten aus einem Link oder aus kopiertem Text. Die Anleitung bleibt auf der Seite, der Link steht im Rezept.	В разделе «Домашнее меню», «Рецепты» можно взять ингредиенты по ссылке или из скопированного текста. Описание приготовления остаётся на странице, ссылка есть в рецепте.
+Übernommen werden Name, Personen und Zutaten. Die Anleitung bleibt auf der Seite, der Link dorthin steht im Rezept.	Берутся название, число человек и ингредиенты. Описание приготовления остаётся на странице, ссылка на неё есть в рецепте.

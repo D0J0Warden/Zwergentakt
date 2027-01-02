@@ -13,7 +13,7 @@ export KEYSTORE_PASS
 ANDROID_JAR=$ANDROID_HOME/platforms/android-36/android.jar
 PATH=$ANDROID_HOME/build-tools/36.0.0:$PATH
 M=app/src/main
-CODE=61 NAME=6.0.32
+CODE=62 NAME=6.0.33
 rm -rf build && mkdir -p build
 aapt2 compile --dir $M/res -o build/res.zip
 # Nur die Fassung von GitHub aktualisiert sich selbst. Google Play verbietet das, dort fehlen Rechte und Programmteile dafür ganz.

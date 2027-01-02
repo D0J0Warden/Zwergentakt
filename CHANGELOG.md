@@ -4,7 +4,7 @@ Alle Versionen von Zwergentakt, die neueste zuerst. Ab 2.0 installiert sich jede
 
 ## 6.0 (04.01.2027)
 
-In der App heißt diese Version 6.0.32. Wer schon 6.0 installiert hat, bekommt sie als Update.
+In der App heißt diese Version 6.0.33. Wer schon 6.0 installiert hat, bekommt sie als Update.
 
 - **Jede Person mit eigenem Schlüssel**: Bisher öffnete jeder Code technisch die ganze Familiendatei. Jetzt hat jede Person ein eigenes Schlüsselpaar und unterschreibt ihre Einträge. Jedes Handy prüft selbst, ob eine Änderung erlaubt war, auch wenn jemand eine veränderte App benutzt. Bereiche, die jemand nicht sehen darf, liegen für diese Person unlesbar in der Datei. Verlässt jemand die Familie, gibt es neue Schlüssel. Umgestellt wird von selbst, sobald alle Handys der Familie diese Version haben.
 - **Rechte schon beim Einladen**: Für jede Person lässt sich einzeln festlegen, was sie sehen und ändern darf.
@@ -12,6 +12,7 @@ In der App heißt diese Version 6.0.32. Wer schon 6.0 installiert hat, bekommt s
 - **Sicherungen mit eigenem Code**: Auch ohne Passwort ist eine Sicherung nur noch mit ihrem Code zu öffnen.
 - **Essensplan für zu Hause (Beta)**: Woche planen, Gerichte aus Kita und Schule daneben sehen, Zutaten mit einem Tipp auf die Einkaufsliste setzen.
 - **Rezepte (Beta)**: Im Essensplan speichern, auf mehr oder weniger Personen umrechnen, einplanen, mehrere zusammen einkaufen und als Bild versenden. Auch aus einer Einkaufsliste wird ein Rezept. Der Essensplan steht auf Wunsch in „Alle Termine“.
+- **Rezepte aus dem Internet (Beta)**: Auf Android genügt der Link, auch über „Teilen“ im Browser. Im Browser und unter Windows fügst du den kopierten Text ein. Übernommen werden Name, Personen und Zutaten, die Anleitung bleibt auf der Seite verlinkt.
 - **Kalender für andere Programme**: Export als `.ics`, private Termine fehlen darin ganz.
 - **Zahnkalender als Bild** zum Versenden und Ausdrucken.
 - **Ruhigerer Anfang**: Neue Handys beginnen mit dem, was zum Alter des Kindes passt. Alles andere ist ausgeblendet und leicht dazuzuholen. Auf eingerichteten Handys ändert sich nichts.
