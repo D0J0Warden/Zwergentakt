@@ -17,4 +17,8 @@ new = """$rt_decoder = new TextDecoder('utf-16le', {ignoreBOM: true}),
     },
     """
 assert 'subarray' in s[i:j] and j - i < 600
-f.write_text(s[:i] + new + s[j:])
+s = s[:i] + new + s[j:]
+# Wartet ein Thread, hält TeaVM ihn noch für den laufenden. Ein Tipp in dieser Zeit würde dann auch warten wollen und bräche ab, deshalb Stage.inside.
+k = '$rt_requireNativeThread = () => {'
+assert s.count(k) == 1
+f.write_text(s.replace(k, '$rt_zwInside = globalThis.zwInside = () => $rt_nativeThread() !== null,\n    ' + k))

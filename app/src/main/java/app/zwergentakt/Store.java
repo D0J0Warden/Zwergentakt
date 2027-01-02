@@ -199,6 +199,7 @@ final class Store {
         allAges = device.getBoolean("allAges", false);
         for (String f : device.getString("track", "").split("\n")) if (!f.isEmpty()) track.add(f);
         for (String f : device.getString("need", "").split("\n")) if (!f.isEmpty()) need.add(f);
+        if (!device.getBoolean("trackKita", false)) Track.moved(track, need, hidden);
         sleepNote = device.getBoolean("sleepNote", false);
         watch = device.getBoolean("watch", false);
         phases = device.getBoolean("phases", true);
@@ -309,12 +310,12 @@ final class Store {
             t.note = x.optString("note", "");
             t.cancelled = x.optInt("cancelled", 0);
             if (!Appointment.valid(t.cancelled)) throw new JSONException("Absage");
-            t.who = x.optString("who", "");
             t.remind = Math.max(-1, Math.min(10080, x.optInt("remind", -1)));
             t.leads = Alarm.clean(x.optString("leads", ""));
             t.loud = x.optBoolean("loud", false);
             t.repeat = x.optInt("repeat", 0);
             if (t.repeat < 0 || t.repeat >= Alarm.REPEATS.length) throw new JSONException("Wiederholung");
+            t.stored(x.optString("who", ""));
             mark(t, x);
             dates.add(t);
         }
@@ -449,8 +450,8 @@ final class Store {
     }
 
     private static JSONObject json(Appointment x) throws JSONException {
-        return new JSONObject().put("title", x.title).put("at", x.at).put("note", x.note).put("cancelled", x.cancelled).put("who", x.who)
-                .put("remind", x.remind).put("leads", x.leads.isEmpty() ? null : x.leads).put("loud", x.loud).put("repeat", x.repeat)
+        return new JSONObject().put("title", x.title).put("at", x.at).put("note", x.note).put("cancelled", x.cancelled).put("who", x.stored())
+                .put("remind", x.remind).put("leads", x.leads.isEmpty() ? null : x.leads).put("loud", x.loud).put("repeat", Appointment.old(x.repeat))
                 .put("id", x.id).put("mod", x.mod).put("by", x.by).put("secret", x.secret ? true : null);
     }
 
@@ -508,6 +509,23 @@ final class Store {
         } catch (JSONException e) {
             throw new IllegalStateException(e);
         }
+    }
+
+    /** Nur die privaten Termine, null = keine. */
+    JSONObject secrets() throws JSONException {
+        Store x = new Store();
+        for (Appointment t : appointments) if (t.secret) x.appointments.add(t);
+        for (Thing t : things) if (t.secret && t.kind.equals(Thing.DATE)) x.things.add(t);
+        return x.appointments.isEmpty() && x.things.isEmpty() ? null : x.moreJson();
+    }
+
+    static Store secrets(JSONObject more) throws JSONException {
+        Store x = new Store();
+        x.readMore(more);
+        // Was nicht privat ist, kommt von der Familie und nicht aus einer eigenen Sicherung.
+        x.appointments.removeIf(t -> !t.secret);
+        x.things.removeIf(t -> !t.secret || !t.kind.equals(Thing.DATE));
+        return x;
     }
 
     /** Eine Sicherung darf nicht verraten, was die Rolle verbirgt: Wieder eingelesen gälte sie nicht mehr. */
@@ -615,7 +633,7 @@ final class Store {
         }
         if (i instanceof Thing) return ((Thing) i).content();
         Appointment a = (Appointment) i;
-        return a.title + "|" + a.at + "|" + a.cancelled + "|" + a.who + "|" + a.note + "|" + a.remind + "|" + a.loud + "|" + a.repeat + (a.leads.isEmpty() ? "" : "|" + a.leads);
+        return a.title + "|" + a.at + "|" + a.cancelled + "|" + a.stored() + "|" + a.note + "|" + a.remind + "|" + a.loud + "|" + a.repeat + (a.leads.isEmpty() ? "" : "|" + a.leads);
     }
 
     private String profile() {
@@ -912,6 +930,133 @@ final class Store {
         JSONArray all = o.optJSONArray("things"), things = new JSONArray();
         for (int i = 0; all != null && i < all.length(); i++) if (Hand.takes(areas, all.getJSONObject(i).optString("kind"))) things.put(all.get(i));
         return o.put("appointments", new JSONArray()).put("checkups", new JSONArray()).put("stock", new JSONArray()).put("things", things).toString();
+    }
+
+    /** Ein geteilter Stand für sich, nur zum Ansehen. */
+    static Store of(String shared) throws JSONException {
+        Store s = new Store();
+        if (!shared.isEmpty()) s.merge(shared);
+        return s;
+    }
+
+    /** Nichts von diesem Stand geht mehr gegen den anderen verloren: was hier neuer ist oder dort fehlt. */
+    String beyond(Store base) {
+        java.util.Map<String, Long> theirs = base.mods();
+        java.util.Map<String, Item> have = new java.util.HashMap<>();
+        for (Item i : base.items()) have.put(i.id, i);
+        java.util.Set<String> ids = new java.util.HashSet<>();
+        for (Item i : items()) if (!i.secret && i.mod >= theirs.getOrDefault(i.id, -1L) && (!have.containsKey(i.id) || !content(have.get(i.id)).equals(content(i)))) ids.add(i.id);
+        for (java.util.Map.Entry<String, Long> g : gone.entrySet()) if (have.containsKey(g.getKey()) && g.getValue() >= have.get(g.getKey()).mod) ids.add(g.getKey());
+        return part(ids);
+    }
+
+    /** So weit vor darf die Uhr eines anderen Handys gehen, bevor seine Einträge nicht mehr zählen. */
+    private static final long FAR = SleepMath.DAY;
+
+    /**
+     * Was eine Person mit dieser Rolle an diesem Stand ändern darf, alles andere fällt weg. Das prüft jedes Handy beim Lesen selbst und verlässt sich nicht auf die App der anderen.
+     * who = ihr Name, all = null oder ein Feld, in das die Zahl der abgelehnten Änderungen kommt. Leer = nichts übrig.
+     */
+    String admit(String text, int role, Rights rights, String who, long now, int[] all) throws JSONException {
+        Store in = of(text), rule = new Store();
+        rule.role = role;
+        rule.rights = rights;
+        rule.me = who;
+        // Zu welchem Hobby ein Termin gehört, steht hier.
+        rule.things.addAll(things);
+        java.util.Map<String, Item> mine = new java.util.HashMap<>();
+        for (Item i : items()) mine.put(i.id, i);
+        java.util.Set<String> ok = new java.util.HashSet<>();
+        int no = 0;
+        for (Item i : in.items()) {
+            Item was = mine.get(i.id);
+            if (i.id.isEmpty() || was != null && content(was).equals(content(i))) continue;
+            // Gelöschtes kommt nur mit einer neueren Änderung zurück, das prüft merge.
+            if (i.mod > now + FAR || was != null && (was.secret || was.getClass() != i.getClass() || was instanceof Thing && !((Thing) was).kind.equals(((Thing) i).kind)) || !rule.may(was, i)) {
+                no++;
+                continue;
+            }
+            if (was == null && role != Role.PARENT) i.by = who;
+            ok.add(i.id);
+        }
+        for (java.util.Map.Entry<String, Long> g : in.gone.entrySet()) {
+            Item was = mine.get(g.getKey());
+            if (was == null || was.secret || g.getValue() < was.mod) continue;
+            if (g.getValue() > now + FAR || !rule.may(was, null)) no++;
+            else ok.add(g.getKey());
+        }
+        for (String key : new java.util.ArrayList<>(in.checkupMods.keySet())) {
+            long mod = in.checkupMods.get(key);
+            boolean news = mod > checkupMods.getOrDefault(key, 0L) && in.checkups.contains(key) != checkups.contains(key);
+            if (news && mod <= now + FAR && rule.ticks(key)) continue;
+            if (news) no++;
+            in.checkupMods.remove(key);
+            in.checkups.remove(key);
+        }
+        in.checkups.retainAll(in.checkupMods.keySet());
+        if (role != Role.PARENT || in.profileMod <= profileMod || in.profileMod > now + FAR) in.hasBirthDay = false;
+        if (all != null) all[0] += no;
+        return ok.isEmpty() && in.checkupMods.isEmpty() && !in.hasBirthDay ? "" : in.part(ok);
+    }
+
+    /** Zu welchem Fach jeder Eintrag gehört, siehe Guard. Leer = darf jeder in der Familie lesen. */
+    java.util.Map<String, String> shelves() {
+        java.util.Map<String, String> m = new java.util.HashMap<>();
+        for (Item i : items()) m.put(i.id, i instanceof Thing ? Guard.shelf((Thing) i) : i instanceof Event ? Guard.shelf(Rights.area((Event) i)) : i instanceof Appointment ? Guard.shelf(Rights.areas((Appointment) i, things)) : Guard.shelf(i instanceof Stock ? Rights.STOCK : Rights.SLEEP));
+        return m;
+    }
+
+    /** Nimmt vom Handy, was die Rolle nicht sehen darf. Es gilt danach nicht als gelöscht, und mit mehr Rechten kommt es aus der Datei zurück. */
+    boolean shed(int role, Rights rights) {
+        java.util.Map<String, String> at = shelves();
+        java.util.Set<String> out = new java.util.HashSet<>();
+        for (Item i : items()) if (!i.secret && !Guard.sees(at.get(i.id), role, rights)) out.add(i.id);
+        if (out.isEmpty()) return false;
+        sleeps.removeIf(x -> out.contains(x.id));
+        events.removeIf(x -> out.contains(x.id));
+        appointments.removeIf(x -> out.contains(x.id));
+        stock.removeIf(x -> out.contains(x.id));
+        things.removeIf(x -> out.contains(x.id));
+        saved.keySet().removeAll(out);
+        savedMods.keySet().removeAll(out);
+        return true;
+    }
+
+    /** So weit darf eine Änderungszeit in der Zukunft liegen. Sonst gewänne ein fremder Eintrag für immer. */
+    static final long AHEAD = 10 * 60_000;
+
+    /**
+     * Was von der Betreuung zurückkommt, darf nur treffen, was sie ändern darf: Kennungen von Einträgen aus anderen Bereichen fallen weg, auch beim Löschen,
+     * und Zeiten aus der Zukunft werden auf jetzt gesetzt.
+     */
+    String guarded(String text, java.util.Set<String> areas, long now) throws JSONException {
+        java.util.Set<String> shut = new java.util.HashSet<>();
+        for (Item i : items()) {
+            boolean free = i instanceof Thing ? Hand.takes(areas, ((Thing) i).kind) : i instanceof Event ? Hand.gives(areas, (Event) i, 0) : i instanceof SleepMath.Sleep && Hand.gives(areas, (SleepMath.Sleep) i, 0);
+            if (!free || i.secret) shut.add(i.id);
+        }
+        JSONObject o = new JSONObject(text), gone = o.optJSONObject("gone"), left = new JSONObject();
+        JSONArray sleeps = o.getJSONArray("sleeps"), s = new JSONArray();
+        for (int i = 0; i < sleeps.length(); i++) if (!shut.contains(sleeps.getJSONArray(i).getString(3)) && areas.contains(Hand.DIARY)) s.put(sleeps.getJSONArray(i).put(4, near(sleeps.getJSONArray(i).getLong(4), now)));
+        o.put("sleeps", s);
+        for (String part : new String[] {"events", "things"}) {
+            JSONArray all = o.getJSONArray(part), out = new JSONArray();
+            for (int i = 0; i < all.length(); i++) {
+                JSONObject x = all.getJSONObject(i);
+                if (shut.contains(x.getString("id")) || part.equals("events") && !areas.contains(Hand.sick(x.getInt("type")) ? Hand.DATES : Hand.DIARY) || part.equals("things") && !Hand.takes(areas, x.getString("kind"))) continue;
+                out.put(x.put("mod", near(x.getLong("mod"), now)));
+            }
+            o.put(part, out);
+        }
+        for (java.util.Iterator<String> i = gone == null ? java.util.Collections.emptyIterator() : gone.keys(); i.hasNext(); ) {
+            String id = i.next();
+            if (!shut.contains(id)) left.put(id, near(gone.getLong(id), now));
+        }
+        return o.put("gone", left).toString();
+    }
+
+    static long near(long mod, long now) {
+        return mod > now + AHEAD ? now : mod;
     }
 
     private static <T extends Item> List<T> sorted(List<T> list) {
@@ -1250,7 +1395,7 @@ final class Store {
             throw new IllegalStateException(e);
         }
         // Beim ersten Kind ist das dieselbe Datei; der gleiche Schlüssel kommt nie doppelt vor.
-        if (!Homes.is(id)) device.edit().putInt("timer", timerMinutes).putInt("volume", volume).putBoolean("loop", loop).putBoolean("youTubeApp", youTubeApp).putBoolean("tubeMusic", tubeMusic).putBoolean("soundAgain", soundAgain).putString("home", String.join("\n", home)).putString("nightFields", String.join("\n", night)).putBoolean("simple", simple).putBoolean("autoMenu", autoMenu).putString("diary", String.join("\n", diary)).putString("shown", String.join("\n", shown)).putString("hidden", String.join("\n", hidden)).putBoolean("allAges", allAges).putString("track", String.join("\n", track)).putString("need", String.join("\n", need)).putBoolean("sleepNote", sleepNote).putBoolean("watch", watch).putBoolean("phases", phases).putBoolean("deepNote", deepNote).putBoolean("asks", asks).putBoolean("doneLog", doneLog).putLong("asksOff", asksOff).putBoolean("moodAsks", moodAsks).putLong("moodOff", moodOff).putString("favorites", String.join("\n", favorites)).putInt("lastSound", lastSound)
+        if (!Homes.is(id)) device.edit().putInt("timer", timerMinutes).putInt("volume", volume).putBoolean("loop", loop).putBoolean("youTubeApp", youTubeApp).putBoolean("tubeMusic", tubeMusic).putBoolean("soundAgain", soundAgain).putString("home", String.join("\n", home)).putString("nightFields", String.join("\n", night)).putBoolean("simple", simple).putBoolean("autoMenu", autoMenu).putString("diary", String.join("\n", diary)).putString("shown", String.join("\n", shown)).putString("hidden", String.join("\n", hidden)).putBoolean("allAges", allAges).putString("track", String.join("\n", track)).putBoolean("trackKita", true).putString("need", String.join("\n", need)).putBoolean("sleepNote", sleepNote).putBoolean("watch", watch).putBoolean("phases", phases).putBoolean("deepNote", deepNote).putBoolean("asks", asks).putBoolean("doneLog", doneLog).putLong("asksOff", asksOff).putBoolean("moodAsks", moodAsks).putLong("moodOff", moodOff).putString("favorites", String.join("\n", favorites)).putInt("lastSound", lastSound)
                 .putString("videos", v).putString("tags", t).putString("me", me).apply();
         SharedPreferences.Editor e = prefs.edit()
                 .putString("name", name).putInt("bed", settings.bed).putBoolean("wish", settings.wish).putInt("night", settings.night).putInt("morning", settings.morning)

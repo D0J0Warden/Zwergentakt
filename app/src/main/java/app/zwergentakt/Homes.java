@@ -23,7 +23,7 @@ final class Homes {
     static final int BASE = 1_000_000;
     static final int LENGTH = 24;
     /** Diese Arten gehören der Familie. Bis Version 4.1 lagen sie beim ersten Kind. */
-    static final Set<String> KINDS = new HashSet<>(Arrays.asList(Thing.PIN, Thing.POLL, Thing.VOTE, Thing.JOB, Thing.SHOP, Thing.ROLE, Thing.RIGHTS, Thing.PERSON, Thing.HOME, Thing.KEY, Thing.CARE, Thing.ECHO, Thing.SETUP, Thing.TRIP, Thing.GEAR, Thing.DATE, Thing.BIRTH, Thing.BUDGET, Thing.COST, Thing.FIXED,
+    static final Set<String> KINDS = new HashSet<>(Arrays.asList(Thing.PIN, Thing.POLL, Thing.VOTE, Thing.JOB, Thing.SHOP, Thing.BIN, Thing.ROLE, Thing.RIGHTS, Thing.PERSON, Thing.HOME, Thing.KEY, Thing.CARE, Thing.ECHO, Thing.SETUP, Thing.TRIP, Thing.GEAR, Thing.DATE, Thing.BIRTH, Thing.BUDGET, Thing.COST, Thing.FIXED, Thing.DINNER, Thing.RECIPE, Thing.TRAIT,
             Thing.ORG, Thing.GROUP, Thing.PUPIL, Thing.SHEET, Thing.REPLY, Thing.LINK, Thing.LETTER));
     private static final int[] COLORS = {0xFF5CCFB8, 0xFF7DB8FF, 0xFFFFD166, 0xFFC9B3FF, 0xFFFF9EC4};
 
@@ -415,9 +415,10 @@ final class Homes {
     /** Je Familie Name, Kinder und Einträge. index nennt die Stelle eines Kindes in der Sicherung. Codes und Handys bleiben draußen. */
     static JSONArray backup(Context c) throws JSONException {
         JSONArray a = new JSONArray();
-        List<Integer> all = Children.own(c);
+        List<Integer> all = Children.saved(c);
         List<Integer> homes = new ArrayList<>();
-        for (int f : ids(c)) homes.add(f);
+        // In Familien ohne die Rolle Eltern sichert dieses Handy nichts.
+        for (int f : ids(c)) if (Sync.role(c, f) == Role.PARENT) homes.add(f);
         // Das Team hat die Daten der Organisation nur auf dem Gerät, sichern dürfen sie Admins.
         if (org(c) >= 0 && Sync.role(c, org(c)) == Role.PARENT) homes.add(org(c));
         for (int f : homes) {

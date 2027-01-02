@@ -121,6 +121,10 @@ final class FindPage {
         ParentLock.guard(a, area(h), () -> {
             if (Homes.is(h.store.id)) Homes.select(a, h.store.id);
             else if (h.store.id != a.store.id) a.choose(h.store.id);
+            if (h.item instanceof Thing) {
+                a.dinner.find((Thing) h.item);
+                a.about.find(h.store, (Thing) h.item);
+            }
             if (h.tab >= 0) {
                 a.open(h.tab);
                 return;

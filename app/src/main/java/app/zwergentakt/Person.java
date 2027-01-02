@@ -64,6 +64,27 @@ final class Person {
         t.count = JOINED;
     }
 
+    /** Nur der öffentliche Schlüssel kommt dazu, Code und Handy bleiben. So wissen alle voneinander, bevor die Datei umgestellt wird. */
+    static void tag(Thing t, byte[] pub) {
+        t.log = code(t) + "\n" + phone(t) + "\n" + part(t, 2) + "\n" + java.util.Base64.getEncoder().encodeToString(pub);
+    }
+
+    /** Einladung mit eigenem Schlüsselpaar: Der geheime Teil liegt in box, und die öffnet nur der Code. Der Code selbst steht nicht hier. */
+    static void ticket(Thing t, byte[] pub, byte[] box, long until) {
+        t.log = "\n\n\n" + Vault.text(pub) + "\n" + Vault.text(box) + "\n" + until;
+        t.count = INVITED;
+    }
+
+    static byte[] box(Thing t) {
+        return Place.bytes(part(t, 4));
+    }
+
+    /** Bis wann die Einladung gilt, 0 = ohne Ende. */
+    static long until(Thing t) {
+        String s = part(t, 5);
+        return s.matches("\\d{1,15}") ? Long.parseLong(s) : 0;
+    }
+
     static byte[] pub(Thing t) {
         try {
             return java.util.Base64.getDecoder().decode(part(t, 3));
@@ -81,8 +102,9 @@ final class Person {
     static void renew(List<Thing> things) {
         for (Thing t : things) {
             if (!t.kind.equals(Thing.PERSON)) continue;
+            if (t.count == JOINED && code(t).isEmpty() && Pact.valid(pub(t))) continue;
             if (t.count == JOINED && !renews(t)) t.log = code(t) + "\n" + phone(t) + "\n" + RENEW;
-            else if (t.count == INVITED && !code(t).isEmpty()) invite(t);
+            else if (t.count == INVITED && (!code(t).isEmpty() || !part(t, 4).isEmpty())) invite(t);
         }
     }
 
@@ -112,7 +134,7 @@ final class Person {
     }
 
     static Thing byCode(List<Thing> things, String code) {
-        for (Thing t : things) if (t.kind.equals(Thing.PERSON) && !code.isEmpty() && code(t).equals(code)) return t;
+        for (Thing t : things) if (t.kind.equals(Thing.PERSON) && !code.isEmpty() && (code(t).equals(code) || t.count == INVITED && !part(t, 4).isEmpty() && Vault.unbox(code, box(t)) != null)) return t;
         return null;
     }
 

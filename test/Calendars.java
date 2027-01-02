@@ -37,6 +37,30 @@ public class Calendars {
     }
 
     /** Ein Eintrag je Schließzeit und Ferien, Notizen nur auf Wunsch. */
+    static void feasts() {
+        int[][] easter = {{2024, 3, 31}, {2025, 4, 20}, {2026, 4, 5}, {2027, 3, 28}, {2028, 4, 16}, {2029, 4, 1}, {2035, 3, 25}, {2038, 4, 25}, {2049, 4, 18}, {2076, 4, 19}};
+        for (int[] x : easter) check(Feast.easter(x[0]).equals(LocalDate.of(x[0], x[1], x[2])), "Ostern " + x[0] + ": " + Feast.easter(x[0]));
+        // Anzahl 2027 je Land samt Oster- und Pfingstsonntag, nach der Übersicht des DGB.
+        String[] n = {"BW 14", "BY 16", "BE 12", "BB 12", "HB 12", "HH 12", "HE 12", "MV 13", "NI 12", "NW 13", "RP 13", "SL 14", "SN 14", "ST 13", "SH 12", "TH 14"};
+        for (String x : n) check(Feast.year(x.substring(0, 2), 2027).size() == Integer.parseInt(x.substring(3)), x + ": " + Feast.year(x.substring(0, 2), 2027).size());
+        check(Feast.year("", 2027).size() == 11, "bundesweit neun und zwei Sonntage");
+        check(Feast.on("SN", day(2027, 11, 17)) != null && Feast.on("SN", day(2028, 11, 22)) != null && Feast.on("SN", day(2029, 11, 21)) != null, "Buß- und Bettag");
+        check(Feast.on("NW", day(2027, 5, 27)).name.equals("Fronleichnam") && Feast.on("NW", day(2028, 6, 15)) != null && Feast.on("TH", day(2027, 5, 27)) == null && Feast.on("", day(2027, 1, 1)) == null, "Fronleichnam, teilweise zählt nicht als frei");
+        check(Feast.on("BE", day(2028, 6, 17)) != null && Feast.on("BE", day(2027, 6, 17)) == null && Feast.on("BE", day(2025, 5, 8)) != null, "Berlin einmalig");
+        java.util.Map<Long, Feast.Day> m = Feast.between(Arrays.asList("BY", "HE"), day(2026, 12, 20), day(2027, 8, 31));
+        check(m.get(day(2026, 12, 25)).name.equals("1. Weihnachtstag") && m.get(day(2027, 1, 6)).name.equals("Heilige Drei Könige (Bayern)") && m.get(day(2027, 5, 27)).name.equals("Fronleichnam") && m.get(day(2027, 8, 15)).name.equals("Mariä Himmelfahrt (Bayern), nicht überall"), "zwei Länder: " + m.get(day(2027, 8, 15)).name);
+        List<Agenda.Line> l = new ArrayList<>();
+        Agenda.feasts(l, m);
+        check(l.size() == m.size() && Agenda.ics(l, 0).contains("DTSTART;VALUE=DATE:20270106") && Agenda.csv(l).contains("\"Ostermontag\";\"Feiertag\""), "Feiertage im Export");
+        Thing land = thing(Thing.LAND, "", 0), lesson = thing(Thing.SCHOOL, "", 0);
+        land.text = "NW";
+        lesson.text = "Mathe";
+        lesson.state = 4;
+        // Donnerstag, 27.5.2027 ist Fronleichnam.
+        check(Life.nextSchool(Arrays.asList(land, lesson), day(2027, 5, 26)) == -1, "kein Packen vor dem Feiertag");
+        check(Life.nextSchool(Arrays.asList(lesson), day(2027, 5, 26)) == day(2027, 5, 27), "ohne Bundesland wie bisher");
+    }
+
     static void exports() {
         Store kid = store(0), home = store(Homes.BASE);
         Thing shut = thing(Thing.CLOSED, "Brückentage", day(2027, 1, 4)), oma = thing(Thing.BIRTH, "Oma", day(1950, 1, 3)), date = thing(Thing.DATE, "=Möbel; holen", time(2027, 1, 12, 15));
@@ -89,6 +113,7 @@ public class Calendars {
     }
 
     public static void main(String[] args) {
+        feasts();
         LocalDate now = LocalDate.of(2026, 12, 29);
         check(Dates.first(now).equals(LocalDate.of(2023, 1, 1)) && Dates.last(now).equals(LocalDate.of(2036, 12, 31)), "drei Jahre zurück, zehn voraus");
         for (int mode = 1; mode <= 4; mode++) {
@@ -188,8 +213,39 @@ public class Calendars {
         check(!Role.may(Role.CHILD, null, "Mila", null, g) && Role.may(Role.CARER, null, "Oma", null, g), "nur Eltern und Großeltern tragen ein");
         check(!Hand.gives(new HashSet<>(Arrays.asList("diary", "dates", "school", "chores", "")), g), "Betreuung bekommt keine Geschenke");
         check(ParentLock.GIFTS.equals(ParentLock.area(MainActivity.GIFTS)), "eigene Sperre");
+        about();
         exports();
         silence();
         System.out.println("Fehler: " + bad);
+    }
+
+    /** Vorlieben und Notizen: beim Kind, bei Personen der Familie, mit eigenem Recht. */
+    private static void about() {
+        Thing oma = Person.make("Oma", Role.CARER, ""), tim = Person.make("Tim", Role.CHILD, "");
+        List<Thing> home = new ArrayList<>(java.util.Arrays.asList(oma, tim, note(Thing.TRAIT, "Garten", oma.id), note(Thing.TRAIT, "Kaffee oder Tee", oma.id), note(Thing.TRAIT, "Lieblingsfarbe", tim.id)));
+        List<Thing> l = AboutPage.of(home, oma);
+        check(l.size() == 2 && l.get(0).title.equals("Kaffee oder Tee") && AboutPage.of(home, tim).size() == 1 && AboutPage.ideas(tim) == AboutPage.KIDS, "Notizen je Person, Vorschläge zuerst");
+        check(AboutPage.emoji("Garten").equals("📝") && AboutPage.emoji("Lieblingsblumen").equals("💐"), "Bild zur Notiz");
+        Thing kid = note(Thing.LIKES, "Das tröstet", ""), food = note(Thing.LIKES, "Lieblingsfarbe", "");
+        Store s = store(1);
+        s.things.addAll(java.util.Arrays.asList(food, kid));
+        check(AboutPage.sitter(s).isEmpty() && !Hand.gives(java.util.Collections.singleton(Hand.DIARY), kid), "ohne Freigabe sieht die Betreuung nichts");
+        kid.state = AboutPage.SHARED;
+        check(AboutPage.sitter(s).size() == 1 && AboutPage.sitter(s).get(0).startsWith("Das tröstet: "), "Babysitter-Ansicht");
+        java.util.Set<String> diary = java.util.Collections.singleton(Hand.DIARY), school = java.util.Collections.singleton(Hand.SCHOOL);
+        check(Hand.gives(diary, kid) && !Hand.gives(school, kid) && !Hand.gives(diary, home.get(2)), "Übergabe nur mit dem Tagebuch, nie Notizen zu Erwachsenen");
+        check(Hand.rights(diary).levels[Rights.ABOUT] == Rights.SEE && Hand.rights(diary).levels[Rights.NOTE] == Rights.EDIT && !Hand.takes(diary, Thing.LIKES), "Betreuung liest nur");
+        check(Rights.standard(Role.CHILD).levels[Rights.ABOUT] == Rights.HIDE && !Role.may(Role.CARER, "Oma", null, kid) && Role.may(Role.PARENT, "Mama", null, kid), "Wer notieren darf");
+        check(Rights.read("sleep=0").levels[Rights.ABOUT] == Rights.HIDE && Rights.read("about=3").levels[Rights.ABOUT] == Rights.EDIT, "Recht lesen");
+    }
+
+    private static Thing note(String kind, String title, String who) {
+        Thing t = new Thing();
+        t.kind = kind;
+        t.id = title + who;
+        t.title = title;
+        t.text = "x";
+        t.log = who;
+        return t;
     }
 }

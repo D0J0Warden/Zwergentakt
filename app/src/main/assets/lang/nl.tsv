@@ -182,7 +182,7 @@ Bayerisches Landesamt für Gesundheit	Beierse dienst voor gezondheid
 Bundesinstitut für Öffentliche Gesundheit	Duits federaal instituut voor volksgezondheid
 Niemals schütteln	Nooit schudden
 Auf dem Rücken schlafen	Slapen op de rug
-Lege dein Baby zum Schlafen immer auf den Rücken, auch tagsüber. Das ist der wichtigste Schutz vor dem plötzlichen Kindstod. Wach darf es unter Aufsicht gern auf dem Bauch liegen.	Leg je baby altijd op de rug te slapen, ook overdag. Dat is de belangrijkste bescherming tegen wiegendood. Wakker mag je baby graag op de buik liggen, onder toezicht.
+Lege dein Baby zum Schlafen immer auf den Rücken, auch tagsüber. Das ist der wichtigste Schutz vor dem plötzlichen Kindstod. Wach darf dein Baby unter Aufsicht gern auf dem Bauch liegen.	Leg je baby altijd op de rug te slapen, ook overdag. Dat is de belangrijkste bescherming tegen wiegendood. Wakker mag je baby graag op de buik liggen, onder toezicht.
 Eigenes Bett im Elternzimmer	Eigen bed in de slaapkamer van de ouders
 Im ersten Jahr schläft dein Baby am sichersten im eigenen Bett bei euch im Zimmer, auf einer festen Matratze. Schlaft nicht zusammen auf dem Sofa.	In het eerste jaar slaapt je baby het veiligst in een eigen bedje in jullie slaapkamer, op een stevig matras. Slaap niet samen op de bank.
 Schlafsack statt Decke	Slaapzak in plaats van deken
@@ -194,7 +194,7 @@ Halte die Umgebung deines Babys rauchfrei. Rauch gehört zu den größten Risike
 Schnuller zum Schlafen	Speen bij het slapen
 Bei Babys, die regelmäßig einen Schnuller nehmen, scheint er das Risiko zu senken. Biete ihn an, sobald sich das Stillen eingespielt hat.	Bij baby’s die regelmatig een speen gebruiken lijkt die het risico te verlagen. Bied hem aan als de borstvoeding goed loopt.
 Müdigkeit erkennen	Vermoeidheid herkennen
-Gähnt dein Baby oder wendet es den Kopf ab, ist es Zeit fürs Bett. Übermüdet fällt das Einschlafen schwerer.	Als je baby gaapt of het hoofd wegdraait, is het tijd voor bed. Wie oververmoeid is, valt moeilijker in slaap.
+Gähnt dein Baby oder dreht den Kopf weg, ist Zeit fürs Bett. Übermüdet fällt das Einschlafen schwerer.	Als je baby gaapt of het hoofd wegdraait, is het tijd voor bed. Wie oververmoeid is, valt moeilijker in slaap.
 Gleiche Zeit, gleicher Ort	Zelfde tijd, zelfde plek
 Lege dein Kind möglichst zur gleichen Zeit, am gleichen Ort und mit demselben Ritual schlafen.	Leg je baby zo veel mogelijk op dezelfde tijd, op dezelfde plek en met hetzelfde ritueel te slapen.
 Tag und Nacht lernen	Dag en nacht leren
@@ -202,7 +202,7 @@ Nach etwa vier bis sechs Wochen wird der Schlaf regelmäßiger. Feste Zeiten fü
 Nachts aufwachen ist normal	’s Nachts wakker worden is normaal
 In den ersten sechs Monaten wachen Babys nachts normalerweise auf. Durchschlafen heißt in diesem Alter höchstens sechs bis acht Stunden am Stück.	In de eerste zes maanden is het normaal dat baby’s ’s nachts wakker worden. Doorslapen betekent op deze leeftijd hooguit zes tot acht uur achter elkaar.
 Erst mal danebensetzen	Eerst ernaast zitten
-Liegt dein Baby unruhig im Bett, musst du es nicht sofort hochnehmen. Setz dich dazu, halte sein Händchen oder streichle seinen Kopf.	Is je baby onrustig in bed, dan hoef je je baby niet meteen op te pakken. Ga ernaast zitten, houd het handje vast of streel het hoofdje.
+Liegt dein Baby unruhig im Bett, warte mit dem Hochnehmen ruhig einen Moment. Setz dich dazu, halte eine kleine Hand oder streichle den Kopf.	Is je baby onrustig in bed, dan hoef je je baby niet meteen op te pakken. Ga ernaast zitten, houd het handje vast of streel het hoofdje.
 Abends ruhig werden	’s Avonds rustig
 Tagsüber viel freies Spiel, kurz vor dem Schlafen nichts Aufregendes mehr.	Overdag veel vrij spelen, kort voor het slapen niets spannends meer.
 Fieber in den ersten drei Monaten	Koorts in de eerste drie maanden
@@ -680,7 +680,7 @@ Code eintippen	Code intypen
 Code scannen	Code scannen
 Code: {0}	Code: {0}
 Dafür braucht es das gemeinsame Profil auf beiden Handys. Die Stunden daneben gehen auch ohne.	Daarvoor is het gedeelde profiel op beide telefoons nodig. De uren ernaast werken ook zonder.
-Dafür wäre Aufwachen bis {0} Uhr günstig. Das ist kein Muss: Schläft dein Baby länger, wird es abends einfach später müde.	Daarvoor zou wakker worden voor {0} uur gunstig zijn. Het hoeft niet: slaapt je baby langer, dan is je baby ’s avonds gewoon later moe.
+Dafür wäre Aufwachen bis {0} Uhr günstig. Das ist kein Muss: Schläft dein Baby länger, kommt die Müdigkeit abends einfach später.	Daarvoor zou wakker worden voor {0} uur gunstig zijn. Het hoeft niet: slaapt je baby langer, dan is je baby ’s avonds gewoon later moe.
 Das Ende muss nach dem Beginn liegen.	Het einde moet na het begin liggen.
 Das Foto konnte nicht gelesen werden.	De foto kon niet worden gelezen.
 Das Foto konnte nicht gespeichert werden.	De foto kon niet worden opgeslagen.
@@ -1047,7 +1047,7 @@ Soll es mit dem Schlafen gegen {0} Uhr klappen, wäre jetzt sanftes Wecken gut. 
 Spieluhr zum Einschlafen	Speeldoos om bij in te slapen
 Sprachnotiz gespeichert	Spraaknotitie opgeslagen
 Später	Later
-Startet euer letztes Geräusch, zuletzt {0}, kurz vor der errechneten Aufwachzeit ganz sanft wieder. Vielleicht schläft dein Baby dann weiter. Es endet nach der erwarteten Zeit oder wenn du Aufgewacht tippst.	Start jullie laatste geluid, het laatst {0}, heel zachtjes opnieuw, vlak voor de berekende tijd van wakker worden. Misschien slaapt je baby dan verder. Het stopt na de verwachte tijd of als je op Wakker tikt.
+Startet euer letztes Geräusch, zuletzt {0}, kurz vor der errechneten Aufwachzeit ganz sanft wieder. Vielleicht schläft dein Baby dann weiter. Das Geräusch endet nach der erwarteten Zeit oder wenn du Aufgewacht tippst.	Start jullie laatste geluid, het laatst {0}, heel zachtjes opnieuw, vlak voor de berekende tijd van wakker worden. Misschien slaapt je baby dan verder. Het stopt na de verwachte tijd of als je op Wakker tikt.
 Statistik	Statistiek
 Std	uur
 Sticker ist fertig: {0}	Sticker is klaar: {0}
@@ -1079,7 +1079,7 @@ Tippe einen Zahn an, sobald er zu sehen oder zu fühlen ist. Rechts und links ge
 Tippe nach dem Aufwachen auf der Seite Heute eine Stimmung an, dann erscheint hier die Auswertung.	Tik na het wakker worden op de pagina Vandaag een stemming aan, dan verschijnt hier het overzicht.
 Tippe, sobald dein Baby schläft oder aufwacht	Tik zodra je baby slaapt of wakker wordt
 Tippe, um die erste Packung einzutragen	Tik om de eerste verpakking in te voeren
-Tippen, wenn es schläft	Tik als je baby slaapt
+Beim Einschlafen antippen	Tik als je baby slaapt
 Trage beim Geburtstag das echte Datum ein. Kam dein Baby mehr als drei Wochen zu früh, rechnet die App Schlaf und Tipps bis zum zweiten Geburtstag ab dem errechneten Termin. U-Untersuchungen und Impfungen richten sich nach dem Geburtstag. Mädchen oder Junge braucht nur die Wachstumskurve. Die Daten bleiben auf diesem Handy, außer du teilst sie selbst.	Vul bij de geboortedatum de echte datum in. Kwam je baby meer dan drie weken te vroeg, dan rekent de app slaap en tips tot de tweede verjaardag vanaf de uitgerekende datum. U-onderzoeken en vaccinaties volgen de geboortedatum. Meisje of jongen is alleen nodig voor de groeicurve. De gegevens blijven op deze telefoon, tenzij je ze zelf deelt.
 Trage die erste Flasche bitte in der App ein, danach reicht ein Tipp.	Voer de eerste fles in de app in, daarna is één tik genoeg.
 Trage ein, was du probiert hast. Mit der Zeit siehst du hier, was am häufigsten hilft.	Voer in wat je hebt geprobeerd. Na verloop van tijd zie je hier wat het vaakst helpt.
@@ -1337,7 +1337,7 @@ Handys entfernen	Telefoons verwijderen
 Anderes Handy: Version 1.10 oder älter	Andere telefoon: versie 1.10 of ouder
 Entfernt. Einträge bleiben erhalten. Benutzt jemand die App dort weiter, erscheint das Handy wieder.	Verwijderd. Wat is ingevoerd blijft bewaard. Gebruikt iemand de app daar verder, dan verschijnt de telefoon weer.
 Könnte jetzt müde sein	Kan nu moe zijn
-Die Wachzeit ist nur ein Richtwert, auch nach der Nacht. Die App rechnet mit, wie lange dein Baby zuletzt geschlafen hat und um welche Uhrzeit es sonst einschläft. Achte immer auch auf Zeichen von Müdigkeit.	De wakkertijd is maar een richtwaarde, ook na de nacht. De app rekent mee hoelang je baby het laatst heeft geslapen en hoe laat je baby anders in slaap valt. Let altijd ook op tekenen van vermoeidheid.
+Die Wachzeit ist nur ein Richtwert, auch nach der Nacht. Die App rechnet mit, wie lange dein Baby zuletzt geschlafen hat und wann sonst Schlafenszeit ist. Achte immer auch auf Zeichen von Müdigkeit.	De wakkertijd is maar een richtwaarde, ook na de nacht. De app rekent mee hoelang je baby het laatst heeft geslapen en hoe laat je baby anders in slaap valt. Let altijd ook op tekenen van vermoeidheid.
 , erledigt	, gedaan
 , offen	, open
 112 anrufen	112 bellen
@@ -1394,7 +1394,7 @@ Die ersten Wörter und alles, worüber ihr später noch lachen wollt.	De eerste 
 Du siehst alles, unabhängig vom Alter.	Je ziet alles, ongeacht de leeftijd.
 Eigene Karte, gern mit Emoji davor	Eigen kaart, graag met emoji ervoor
 Eigenes	Eigen
-Ein Bild je Schritt. Dein Kind sieht, was als Nächstes kommt, und tippt es selbst an.	Eén plaatje per stap. Je kind ziet wat er daarna komt en tikt het zelf aan.
+Ein Bild je Schritt. Dein Kind sieht, was als Nächstes kommt, und tippt das Bild selbst an.	Eén plaatje per stap. Je kind ziet wat er daarna komt en tikt het zelf aan.
 Eine eingelöste Belohnung bleibt in der Liste, damit die Sterne stimmen.	Een ingewisselde beloning blijft in de lijst, zodat de sterren kloppen.
 Einlösen	Inwisselen
 Einpacken für {0}	Inpakken voor {0}
@@ -1445,7 +1445,7 @@ Letztes Gewicht	Laatste gewicht
 Mathe\nDeutsch\nSport	Rekenen\nNederlands\nGym
 Matschhose	Regenbroek
 Medienzeit	Schermtijd
-Medikamente, die es regelmäßig nimmt	Medicijnen die je kind regelmatig neemt
+Medikamente, die regelmäßig nötig sind	Medicijnen die je kind regelmatig neemt
 Menge ohne Stoppuhr eintragen	Hoeveelheid zonder stopwatch invoeren
 Mit Erinnerung am Tag davor	Met herinnering de dag ervoor
 Mit Packliste für den nächsten Tag	Met paklijst voor de volgende dag
@@ -1510,7 +1510,7 @@ Von wem oder wofür (optional)	Van wie of waarvoor (optioneel)
 War fällig: {0}	Was aan de beurt: {0}
 Was dein Kind hat, bekommen und ausgegeben hat.	Wat je kind heeft, heeft gekregen en heeft uitgegeven.
 Was die Kita braucht	Wat de opvang nodig heeft
-Was es damit meint (optional)	Wat ermee bedoeld wordt (optioneel)
+Was damit gemeint ist (optional)	Wat ermee bedoeld wordt (optioneel)
 Was hat dein Kind gesagt?	Wat heeft je kind gezegd?
 Was in der Kita liegen soll, wann sie zu hat und wer abholen darf.	Wat er op de opvang moet liggen, wanneer die dicht is en wie mag ophalen.
 Was ist jeden Tag dran?	Wat is er elke dag aan de beurt?
@@ -1575,7 +1575,7 @@ Neu anfangen	Opnieuw beginnen
 Noch keine Sicherung	Nog geen back-up
 Ohne Sicherung weiter	Zonder back-up verder
 Reiter Orga	Tabblad Orga
-Schläft dein Kind ein, tippe auf „Eingeschlafen“. Wacht es auf, tippe auf „Aufgewacht“. Den Rest berechnet die App.	Valt je kind in slaap, tik dan op ‘In slaap’. Wordt je kind wakker, tik dan op ‘Wakker’. De rest berekent de app.
+Tippe beim Einschlafen auf „Eingeschlafen“ und beim Aufwachen auf „Aufgewacht“. Den Rest berechnet die App.	Valt je kind in slaap, tik dan op ‘In slaap’. Wordt je kind wakker, tik dan op ‘Wakker’. De rest berekent de app.
 Schritt {0} von {1}	Stap {0} van {1}
 Sicherung, Erinnerungen und wie die App funktioniert	Back-up, herinneringen en hoe de app werkt
 Sie meldet sich 10 Minuten, bevor dein Kind wohl müde wird.	Die meldt zich 10 minuten voordat je kind waarschijnlijk moe wordt.
@@ -2078,7 +2078,7 @@ Mitteilung, wenn der Tiefschlaf beginnt	Melding als de diepe slaap begint
 Kommt einmal je Schlaf, ohne Ton und Vibration, und weckt kurz das Display. Gilt nur auf diesem Handy und schweigt im Arbeitsmodus.	Komt één keer per slaap, zonder geluid en trilling, en zet het scherm kort aan. Geldt alleen op deze telefoon en zwijgt in de werkmodus.
 Vermutlich Tiefschlaf	Waarschijnlijk diepe slaap
 Geschätzt nach Alter und Schlafdauer. Vielleicht ein guter Moment zum Ablegen oder Rausschleichen.	Geschat op basis van leeftijd en slaapduur. Misschien een goed moment om neer te leggen of weg te sluipen.
-Wie schläft es gerade?	Hoe slaapt je kind nu?
+Wie ist der Schlaf gerade?	Hoe slaapt je kind nu?
 Nur hinschauen, bitte nicht wecken.	Alleen kijken, niet wekken.
 Tief: liegt still, atmet gleichmäßig	Diep: ligt stil, ademt regelmatig
 Leicht: zuckt, Augen oder Gesicht bewegen sich	Licht: schokt, ogen of gezicht bewegen
@@ -2180,7 +2180,7 @@ Erst leichter, dann schwerer	Eerst lichter, dan zwaarder
 In den ersten Tagen nehmen Babys etwas ab. Nach etwa einer Woche, spätestens um den zehnten Tag, ist das Geburtsgewicht meist wieder erreicht.	In de eerste dagen vallen baby’s iets af. Na ongeveer een week, uiterlijk rond de tiende dag, is het geboortegewicht meestal weer bereikt.
 So viel Zunahme ist üblich	Zoveel toename is gebruikelijk
 In den ersten beiden Monaten sind es etwa 170 bis 330 Gramm pro Woche.	In de eerste twee maanden is het ongeveer 170 tot 330 gram per week.
-Trinkt es genug?	Drinkt je baby genoeg?
+Trinkt dein Baby genug?	Drinkt je baby genoeg?
 Fünf oder mehr nasse Windeln am Tag und heller Urin sind ein gutes Zeichen, sobald genug Milch fließt.	Vijf of meer natte luiers per dag en lichte urine zijn een goed teken, zodra er genoeg melk stroomt.
 Der Nabel	De navel
 Der Rest der Nabelschnur trocknet ein und fällt nach etwa zwei Wochen ab. Halte ihn sauber und trocken und klappe die Windel darunter um.	Het restje navelstreng droogt in en valt na ongeveer twee weken af. Houd het schoon en droog en vouw de luier eronder om.
@@ -2191,7 +2191,7 @@ Der Körper braucht etwa sechs bis acht Wochen. Der Abwasch zählt nicht zur Rü
 Frühe Hilfen	Vroege hulp (Frühe Hilfen)
 Kostenlose Unterstützung für Familien von der Schwangerschaft bis zum dritten Geburtstag. Niemand muss dafür ein Problem beweisen.	Gratis steun in Duitsland voor gezinnen van de zwangerschap tot de derde verjaardag. Niemand hoeft daarvoor een probleem te bewijzen.
 Beim Baby gleich in die Praxis	Met de baby meteen naar de praktijk
-Fieber ab 38 Grad, es trinkt nicht, ist schlapp oder kaum zu wecken, hat einen Ausschlag oder kaum nasse Windeln. Ist die Praxis zu: 116 117.	Koorts vanaf 38 graden, drinkt niet, is slap of nauwelijks wakker te krijgen, heeft uitslag of nauwelijks natte luiers. Is de praktijk dicht: 116 117.
+Fieber ab 38 Grad, dein Baby trinkt nicht, ist schlapp oder kaum zu wecken, hat einen Ausschlag oder kaum nasse Windeln. Ist die Praxis zu: 116 117.	Koorts vanaf 38 graden, drinkt niet, is slap of nauwelijks wakker te krijgen, heeft uitslag of nauwelijks natte luiers. Is de praktijk dicht: 116 117.
 Beim Nabel nachfragen	Bij de navel navragen
 Er ist gerötet oder geschwollen oder es tritt Flüssigkeit aus. Zeig ihn der Hebamme oder der Praxis.	De navel is rood of gezwollen of er komt vocht uit. Laat het zien aan de verloskundige of de praktijk.
 Bei der Mutter gleich in die Praxis	Met de moeder meteen naar de praktijk
@@ -2242,7 +2242,7 @@ Schwere Atemnot oder bläuliche Lippen.	Ernstige benauwdheid of blauwachtige lip
 Schwere Atemnot, das Kind ringt nach Luft.	Ernstige benauwdheid, het kind hapt naar adem.
 Sehr starke Schmerzen, das Kind ist blass und schreit ununterbrochen.	Zeer hevige pijn, het kind is bleek en schreeuwt onophoudelijk.
 Selbst helfen	Zelf helpen
-Spielt es ganz normal weiter: 24 Stunden gut beobachten, denn Beschwerden können später kommen.	Speelt je kind gewoon verder: 24 uur goed in de gaten houden, want klachten kunnen later komen.
+Spielt das Kind ganz normal weiter: 24 Stunden gut beobachten, denn Beschwerden können später kommen.	Speelt je kind gewoon verder: 24 uur goed in de gaten houden, want klachten kunnen later komen.
 Sturz auf den Kopf	Val op het hoofd
 Unter drei Monaten gilt: bei Fieber ab 38 Grad, bei Husten oder wenn das Baby nicht trinkt, immer gleich ärztlich untersuchen lassen.	Onder drie maanden geldt: bij koorts vanaf 38 graden, bij hoesten of als de baby niet drinkt, altijd meteen door een arts laten onderzoeken.
 Unter zwei Jahren immer. Später: länger als zwei Tage, wirkt krank, hohes Fieber oder gelbe Punkte auf den Mandeln.	Onder twee jaar altijd. Later: langer dan twee dagen, lijkt ziek, hoge koorts of gele puntjes op de amandelen.
@@ -2251,7 +2251,7 @@ Viel trinken lassen, Ruhe, leicht anziehen. Fiebersaft nur, wenn es dem Kind sch
 Viel trinken, Ruhe, feuchte Luft im Zimmer, Kochsalztropfen für die Nase. Keine Öle mit Menthol oder Eukalyptus.	Veel drinken, rust, vochtige lucht in de kamer, zoutoplossing als neusdruppels. Geen oliën met menthol of eucalyptus.
 War bewusstlos, auch nur kurz. Krampft, erbricht, ist verwirrt oder ungewöhnlich müde, sieht doppelt oder schreit ununterbrochen.	Was bewusteloos, ook maar kort. Heeft stuipen, geeft over, is verward of ongewoon moe, ziet dubbel of schreeuwt onophoudelijk.
 Was hat dein Kind?	Wat heeft je kind?
-Wirkt es noch gesund: sofort den Giftnotruf eures Bundeslands anrufen und erst danach etwas tun.	Lijkt je kind nog gezond: bel meteen het antigifcentrum van jullie regio en doe pas daarna iets.
+Wirkt das Kind noch gesund: sofort den Giftnotruf eures Bundeslands anrufen und erst danach etwas tun.	Lijkt je kind nog gezond: bel meteen het antigifcentrum van jullie regio en doe pas daarna iets.
 Wohin bei Beschwerden?	Waarheen bij klachten?
 Wann zum Arzt (BIÖG)	Wanneer naar de arts (BIÖG)
 Anlaufstellen bei Krankheit (gesund.bund.de)	Waar terecht bij ziekte (gesund.bund.de)
@@ -2388,7 +2388,7 @@ Der laufende Schlaf läuft weiter. Beenden kannst du ihn im Tagebuch.	De huidige
 Medikamente und Krankheit	Medicijnen en ziekte
 Wachstum und Entwicklung	Groei en ontwikkeling
 Schule und Aufgaben	School en taken
-Eingeschlafen, aufgewacht und wann es wieder müde wird	In slaap gevallen, wakker geworden en wanneer je kind weer moe wordt
+Eingeschlafen, aufgewacht und wann die nächste Müdigkeit kommt	In slaap gevallen, wakker geworden en wanneer je kind weer moe wordt
 Flasche, Stillen und Abpumpen	Fles, borstvoeding en kolven
 Mahlzeiten und was vertragen wird	Maaltijden en wat goed valt
 Windeln und Töpfchen	Luiers en potje
@@ -2406,7 +2406,7 @@ Alle Werte sind nur Richtwerte, nehmt sie nicht zu ernst. Tippe, um mehr zu lese
 Nur Richtwerte. Jedes Kind ist anders, nehmt die Zahlen nicht zu ernst.	Alleen richtwaarden. Elk kind is anders, neem de cijfers niet te serieus.
 Warum die Werte nur Richtwerte sind	Waarom de waarden alleen richtwaarden zijn
 Infos zu Krankheit und Unfall	Informatie over ziekte en ongevallen
-Allgemeine Informationen öffentlicher Stellen zum Nachlesen. Die App beurteilt nicht, was dein Kind hat. Wirkt es schwer krank oder bist du unsicher, hol immer Hilfe.	Algemene informatie van overheidsinstanties om na te lezen. De app beoordeelt niet wat je kind heeft. Lijkt het ernstig ziek of twijfel je, zoek dan altijd hulp.
+Allgemeine Informationen öffentlicher Stellen zum Nachlesen. Die App beurteilt nicht, was dein Kind hat. Wirkt dein Kind schwer krank oder bist du unsicher, hol immer Hilfe.	Algemene informatie van overheidsinstanties om na te lezen. De app beoordeelt niet wat je kind heeft. Lijkt het ernstig ziek of twijfel je, zoek dan altijd hulp.
 Warnzeichen für den Notruf 112	Alarmsignalen om 112 te bellen
 Babys unter drei Monaten	Baby’s jonger dan drie maanden
 Themen zum Nachlesen	Onderwerpen om na te lezen
@@ -2629,7 +2629,7 @@ Eine Woche weiter	Een week verder
 Gericht, zum Beispiel Nudeln mit Tomatensoße	Gerecht, bijvoorbeeld pasta met tomatensaus
 Notiz (optional), zum Beispiel ohne Nüsse	Notitie (optioneel), bijvoorbeeld zonder noten
 Schulferien	Schoolvakanties
-Für jedes Kind eigene, falls es in einem anderen Bundesland zur Schule geht. In den Ferien erinnert der Stundenplan nicht ans Packen.	Voor elk kind apart, als het in een andere deelstaat naar school gaat. In de vakantie herinnert het lesrooster niet aan het inpakken.
+Für jedes Kind eigene, falls die Schule in einem anderen Bundesland liegt. In den Ferien erinnert der Stundenplan nicht ans Packen.	Voor elk kind apart, als het in een andere deelstaat naar school gaat. In de vakantie herinnert het lesrooster niet aan het inpakken.
 Bundesland wählen	Deelstaat kiezen
 Bundesland: {0}	Deelstaat: {0}
 noch {0} Tage	nog {0} dagen
@@ -2909,7 +2909,7 @@ Gerade bei den Eltern	Nu bij de ouders
 Notfallkarte und Nummern	Noodkaart en nummers
 Du sollst übernehmen: {0}. Bitte bestätigen.	Je wordt gevraagd over te nemen: {0}. Bevestig dit.
 Tagesplan	Dagplan
-Sobald dir ein Kind übergeben ist, erscheint es hier mit Notfallkarte und Tagesplan.	Zodra een kind aan jou is overgedragen, verschijnt het hier met noodkaart en dagplan.
+Übergebene Kinder erscheinen hier mit Notfallkarte und Tagesplan.	Zodra een kind aan jou is overgedragen, verschijnt het hier met noodkaart en dagplan.
 Eigenes Kind eintragen	Eigen kind toevoegen
 Angeboten. {0} bekommt eine Nachricht und bestätigt in der App.	Aangeboden. {0} krijgt een bericht en bevestigt in de app.
 Wieder bei euch. Auf dem anderen Handy verschwinden die Einträge beim nächsten Abgleich.	Weer bij jullie. Op de andere telefoon verdwijnen de gegevens bij de volgende synchronisatie.
@@ -3019,7 +3019,7 @@ alle Kategorien	alle categorieën
 {0} Kategorien	{0} categorieën
 Betreust du selbst Kinder, nimmst du hier die Einladung der Eltern an.	Pas je zelf op kinderen, dan accepteer je hier de uitnodiging van de ouders.
 Damit trägst du Schlaf ein: ein Tipp beim Einschlafen, einer beim Aufwachen.	Zo noteer je slaap: één tik bij het inslapen, één bij het wakker worden.
-Der Bogen zeigt, wie lange dein Kind wach ist oder schläft und wann es wohl müde wird. Alle Zeiten sind Schätzungen.	De boog laat zien hoelang je kind wakker is of slaapt en wanneer het waarschijnlijk moe wordt. Alle tijden zijn schattingen.
+Der Bogen zeigt, wie lange dein Kind wach ist oder schläft und wann die nächste Müdigkeit zu erwarten ist. Alle Zeiten sind Schätzungen.	De boog laat zien hoelang je kind wakker is of slaapt en wanneer het waarschijnlijk moe wordt. Alle tijden zijn schattingen.
 Der Stern holt einen Punkt ganz nach oben. So findest du ihn schnell wieder.	De ster zet een onderdeel helemaal bovenaan. Zo vind je het snel terug.
 Die Statistik fasst eure Einträge zusammen. Tippe auf den Reiter.	De statistiek vat jullie notities samen. Tik op het tabblad.
 Die fertige Karte kannst du ausdrucken oder jemandem schicken.	Je kunt de kaart afdrukken of naar iemand sturen.
@@ -3098,7 +3098,6 @@ Musik, Abendritual, Bildkarten, Sanduhr und Hobbys	Muziek, avondritueel, plaatje
 Pinne eine kurze Nachricht an, getippt, gesprochen oder als Aufnahme. Einkaufslisten, Aufgaben und Abstimmungen findest du im Reiter Orga.	Prik een kort bericht op, getypt, ingesproken of opgenomen. Boodschappenlijsten, taken en stemmingen vind je op het tabblad Orga.
 Pinnwand, Aufgabenverteilung, Abstimmungen und Übergabe	Prikbord, taakverdeling, stemmingen en overdracht
 Schule, Kita, Haushalt oder Pinnwand: Blendet aus, was ihr nicht braucht. Dann bleibt die App übersichtlich.	School, opvang, huishouden of prikbord: verberg wat jullie niet nodig hebben. Zo blijft de app overzichtelijk.
-Schulferien, Speiseplan, Elternabende und Fristen	Schoolvakanties, menu, ouderavonden en deadlines
 Speichere ab und zu eine Sicherung in einem Cloud-Speicher, zum Beispiel Google Drive. Das geht in den Einstellungen unter „Daten und Sicherung“.	Sla af en toe een back-up op in Google Drive (bijvoorbeeld). Dat kan in de instellingen onder ‘Gegevens en back-up’.
 Spielen und Rituale	Spelen en rituelen
 Sprachnachricht	Spraakbericht
@@ -3134,7 +3133,6 @@ Zuletzt abgeglichen am {0} Uhr	Laatst gesynchroniseerd op {0}
 Zwergentakt gleicht im WLAN und im Mobilfunk ab. Die Datei überträgt aber die App eures Speicherorts, zum Beispiel Google Drive, und die wartet oft auf WLAN. Stellt das bitte auf jedem Handy der Familie um:	Zwergentakt synchroniseert via wifi en mobiele data. Maar Google Drive (bijvoorbeeld) verstuurt het bestand, en dat wacht vaak op wifi. Pas dit aan op elke telefoon in het gezin:
 Bei geschlossener App wird etwa alle 15 Minuten abgeglichen, im Mobilfunk etwa alle 30 Minuten, im Stromsparmodus seltener.	Als de app gesloten is, wordt er ongeveer elke 15 minuten gesynchroniseerd, via mobiele data ongeveer elke 30 minuten, in de energiebesparing minder vaak.
 Im Mobilfunk spart Zwergentakt Daten: Eigene Einträge gehen gebündelt raus, höchstens einmal pro Minute. Neues von den anderen holt die App alle 5 Minuten, bei geschlossener App etwa alle 30 Minuten. Ein Tipp auf die Leiste gleicht sofort ab.	Via mobiele data gaat Zwergentakt zuinig met data om: je eigen notities worden gebundeld verstuurd, hooguit één keer per minuut. Nieuws van de anderen haalt de app elke 5 minuten op, en ongeveer elke 30 minuten als ze gesloten is. Een tik op de balk synchroniseert meteen.
-Pinnwand, Abstimmungen, Einkaufslisten, Übergaben und Abgleich	Prikbord, stemmingen, boodschappenlijsten, overdrachten en synchronisatie
 Wenn der Abgleich nicht klappt	Als het synchroniseren niet lukt
 Hinweis schließen	Melding sluiten
 Seit {0} nicht abgeglichen	Al {0} niet gesynchroniseerd
@@ -3280,11 +3278,11 @@ Hinweis bei ungewöhnlich viel Schlaf	Melding bij ongewoon veel slaap
 Schläft ein Kind deutlich mehr als sonst, erklärt die App mögliche Gründe und wann ihr Hilfe holen solltet.	Slaapt een kind duidelijk meer dan anders, dan legt de app mogelijke redenen uit en wanneer je hulp moet zoeken.
 Schläft mehr als sonst	Slaapt meer dan anders
 In den letzten 24 Stunden {0} mehr als an den Tagen davor.	In de laatste 24 uur {0} meer dan op de dagen ervoor.
-Schon {0} am Stück. Ist dein Kind längst wach, trage es nach.	Al {0} achter elkaar. Is je kind allang wakker, vul het dan aan.
+Schon {0} am Stück. Ist dein Kind längst wach, trage das nach.	Al {0} achter elkaar. Is je kind allang wakker, vul het dan aan.
 Tippe, um zu lesen, worauf du achten solltest.	Tik om te lezen waar je op moet letten.
-Lässt sich kaum oder gar nicht wecken, ist schlaff, atmet schwer oder sehr schnell, hat blaue, graue oder sehr blasse Haut. Auch wenn es nach einem Sturz auf den Kopf ungewöhnlich müde ist.	Is nauwelijks of niet wakker te krijgen, is slap, ademt moeilijk of heel snel, heeft een blauwe, grijze of heel bleke huid. Ook als je kind na een val op het hoofd ongewoon moe is.
+Lässt sich kaum oder gar nicht wecken, ist schlaff, atmet schwer oder sehr schnell, hat blaue, graue oder sehr blasse Haut. Auch bei ungewöhnlicher Müdigkeit nach einem Sturz auf den Kopf.	Is nauwelijks of niet wakker te krijgen, is slap, ademt moeilijk of heel snel, heeft een blauwe, grijze of heel bleke huid. Ook als je kind na een val op het hoofd ongewoon moe is.
 Wirkt auch wach teilnahmslos oder auffällig ruhig, trinkt nicht, hat kaum nasse Windeln oder Fieber dazu.	Lijkt ook wakker lusteloos of opvallend stil, drinkt niet, heeft nauwelijks natte luiers of ook koorts.
-Lässt es sich gut wecken, ist danach wach und trinkt normal, ist ein Tag mit mehr Schlaf oft harmlos. Nach einer Impfung ist Müdigkeit für ein bis drei Tage bekannt. Auch ein Wachstumsschub, ein Infekt oder eine kurze Nacht davor können dahinterstecken. Miss Fieber und sieh öfter nach deinem Kind.	Wordt je kind goed wakker, is het daarna alert en drinkt het normaal, dan is een dag met meer slaap vaak onschuldig. Na een vaccinatie is vermoeidheid gedurende één tot drie dagen bekend. Ook een groeispurt, een infectie of een korte nacht ervoor kan erachter zitten. Meet de temperatuur en kijk vaker bij je kind.
+Lässt sich dein Kind gut wecken, ist danach wach und trinkt normal, ist ein Tag mit mehr Schlaf oft harmlos. Nach einer Impfung ist Müdigkeit für ein bis drei Tage bekannt. Auch ein Wachstumsschub, ein Infekt oder eine kurze Nacht davor können dahinterstecken. Miss Fieber und sieh öfter nach deinem Kind.	Wordt je kind goed wakker, is het daarna alert en drinkt het normaal, dan is een dag met meer slaap vaak onschuldig. Na een vaccinatie is vermoeidheid gedurende één tot drie dagen bekend. Ook een groeispurt, een infectie of een korte nacht ervoor kan erachter zitten. Meet de temperatuur en kijk vaker bij je kind.
 Nur Richtwerte. Hast du ein ungutes Gefühl, hol dir Hilfe.	Alleen richtwaarden. Heb je er geen goed gevoel bij, zoek dan hulp.
 Reaktionen nach Impfungen (gesundheit.gv.at)	Reacties na vaccinaties (gesundheit.gv.at)
 Warnzeichen bei Kindern unter fünf (NHS)	Waarschuwingssignalen bij kinderen onder de vijf (NHS)
@@ -3470,7 +3468,7 @@ Die ganze Packliste wird bei allen in der Familie gelöscht.	De hele paklijst wo
 Die gemeinsame Datei wird kleiner und bleibt auch nach Jahren schnell. Die App stellt von selbst um, sobald alle Handys der Familie 6.0 haben, und legt vorher eine Kopie an. Du musst nichts tun.	Het gedeelde bestand wordt kleiner en blijft ook na jaren snel. De app schakelt vanzelf over zodra alle telefoons van het gezin 6.0 hebben, en maakt eerst een kopie. Je hoeft niets te doen.
 Diese Datei ist nicht verschlüsselt. Jeder, der sie öffnet, kann alles lesen. Zum Sichern nimm besser „Sicherung speichern“.	Dit bestand is niet versleuteld. Iedereen die het opent, kan alles lezen. Gebruik voor een back-up liever ‘Back-up opslaan’.
 Dieser Eintrag lässt sich nicht mehr lesen.	Dit item is niet meer leesbaar.
-Drei Minuten ohne Ton zeigen das Wichtigste. Du findest es unter „Mehr“, es lädt erst auf deinen Tipp.	Drie minuten zonder geluid tonen het belangrijkste. Je vindt de video onder ‘Meer’, hij laadt pas als je erop tikt.
+Vier Minuten ohne Ton zeigen das Wichtigste. Du findest es unter „Mehr“, es lädt erst auf deinen Tipp.	Vier minuten zonder geluid tonen het belangrijkste. Je vindt de video onder ‘Meer’, hij laadt pas als je erop tikt.
 Vier Minuten, ohne Ton: die wichtigsten Stellen der App. Das Video wird einmal von GitHub geladen, etwa 4 MB. GitHub sieht dabei die IP-Adresse, Einträge werden nicht übertragen. Familie und Namen im Video sind erfunden.	Vier minuten, zonder geluid: de belangrijkste plekken van de app. De video wordt één keer van GitHub geladen, ongeveer 4 MB. GitHub ziet daarbij het IP-adres, items worden niet verstuurd. Het gezin en de namen in de video zijn verzonnen.
 Ein Tipp auf das Mikrofon genügt	Eén tik op de microfoon is genoeg
 Ein Tipp auf das Mikrofon macht eine Pause.	Tik op de microfoon om te pauzeren.
@@ -3773,10 +3771,8 @@ Archiv	Archief
 Hier stehen die neuesten {0} erledigten Termine. Ältere findet die Suche unter „Mehr“.	Hier staan de {0} nieuwste afgeronde afspraken. Oudere vind je met zoeken onder ‘Meer’.
 Erledigte Termine, für alle in der Familie.	Afgeronde afspraken, voor iedereen in het gezin.
 Was passiert nach einem Termin?	Wat gebeurt er na een afspraak?
-Sechs Stunden nach dem Beginn fragt die App in einem Fenster, ob der Termin erledigt ist. „Erledigt“ legt ihn ins Archiv, „Verschieben“ gibt ihm einen neuen Tag, und bei „Später“ fragt sie am nächsten Tag noch einmal. Das Archiv steht unten bei den Terminen. Gefragt wird nur, wer den Termin ändern darf, und nur bei einmaligen Terminen der letzten zwei Wochen.\n\nMit „Gelesen“ verschwindet ein Termin von „Heute“, aber nur auf diesem Handy. Die Erinnerung kommt trotzdem.	Zes uur na het begin vraagt een venster of de afspraak klaar is. ‘Afgerond’ legt hem in het archief, ‘Verplaatsen’ geeft hem een nieuwe dag en bij ‘Later’ vraagt de app het de volgende dag nog eens. Het archief staat onderaan bij de afspraken. Alleen wie de afspraak mag wijzigen krijgt de vraag, en alleen bij eenmalige afspraken van de laatste twee weken.\n\nMet ‘Gelezen’ verdwijnt een afspraak van ‘Vandaag’, maar alleen op deze telefoon. De herinnering komt gewoon.
 Nach dem Termin	Na de afspraak
 Sechs Stunden danach fragt die App, ob er erledigt ist oder verschoben werden soll. Erledigtes liegt im Archiv, und „Gelesen“ räumt Termine von „Heute“ weg.	Zes uur later vraagt de app of hij klaar is of verplaatst moet worden. Wat klaar is staat in het archief, en ‘Gelezen’ haalt afspraken van ‘Vandaag’.
-Im Archiv liegen erledigte Termine. Die App fragt sechs Stunden nach einem Termin, ob er erledigt ist.	In het archief staan afgeronde afspraken. De app vraagt zes uur na een afspraak of hij klaar is.
 Ab wann gilt die Änderung?	Vanaf wanneer geldt de wijziging?
 Ab {0} beenden	Stoppen vanaf {0}
 Alle 3 Monate	Elke 3 maanden
@@ -3958,7 +3954,6 @@ Kita oder Schule wartet auf eine Antwort.	Opvang of school wacht op een antwoord
 Kita oder Schule wartet auf {0} Antworten.	Opvang of school wacht op {0} antwoorden.
 Kita und Schule per QR-Code (Beta)	Opvang en school via QR-code (bèta)
 Kita, Schule oder Verein bekommt nur, was du auswählst, und gibt dir Elternbriefe und Termine zurück. Alles wandert als verschlüsselter QR-Code von Bildschirm zu Kamera. Das ist noch eine Beta, und die Einrichtung braucht Zwergentakt auch.	Opvang, school of vereniging krijgt alleen wat jij kiest en geeft je ouderbrieven en afspraken terug. Alles gaat als versleutelde QR-code van scherm naar camera. Dit is nog een bèta, en de organisatie heeft ook Zwergentakt nodig.
-Kita, Übergabe per QR-Code, Babysitter und Tagesmutter	Opvang, overdracht via QR-code, oppas en gastouder
 Kontakte und weitere Angaben trägst du auf der Notfallkarte ein, Abholberechtigte unter „Kita“.	Contacten en andere gegevens vul je in op de noodkaart, wie mag ophalen onder ‘Opvang’.
 Langsamer	Langzamer
 Lesen kann sie nur, wer die Datei und einen gültigen Code hat. Jede Person hat einen eigenen. Der Einladungscode gilt einmal, danach bekommt das Handy einen neuen. Google Drive oder ein anderer Speicherort sieht nur eine verschlüsselte Datei (AES-256) mit Name, Größe und Zeit.	Alleen wie het bestand en een geldige code heeft, kan het lezen. Iedereen heeft een eigen code. De uitnodigingscode geldt één keer, daarna krijgt de telefoon een nieuwe. Google Drive of een andere opslag ziet alleen een versleuteld bestand (AES-256) met naam, grootte en tijd.
@@ -3974,7 +3969,7 @@ Nachricht der Familie	Bericht van het gezin
 Name, zum Beispiel Kita Sonnenschein	Naam, bijvoorbeeld Opvang Zonnestraal
 Name, zum Beispiel Tablet Marienkäfer	Naam, bijvoorbeeld Tablet Lieveheersbeestjes
 Neue Codes für alle anderen	Nieuwe codes voor alle anderen
-Noch kein Kind. Sobald eine Familie ihren Code zeigt und du ihn scannst, steht es hier.	Nog geen kind. Zodra een gezin zijn code toont en jij die scant, staat het hier.
+Noch kein Kind. Sobald du den Code einer Familie scannst, steht das Kind hier.	Nog geen kind. Zodra een gezin zijn code toont en jij die scant, staat het hier.
 Noch keine Angaben gezeigt	Nog geen gegevens getoond
 Ohne eigenes Gerät	Zonder eigen apparaat
 Organisation	Organisatie
@@ -4584,7 +4579,6 @@ Abgeholt: {0}	Opgehaald: {0}
 Bei Übergaben zeigt die App nur noch einen Code. Ist es viel, verbindet er die beiden Android-Handys direkt, ohne Internet und verschlüsselt.	Bij overdrachten toont de app nog maar één code. Is het veel, dan verbindt die de twee Android-telefoons rechtstreeks, versleuteld en zonder internet.
 Beide Geräte müssen im selben WLAN sein. Das andere verbindet sich nach dem Scannen von selbst.	Beide apparaten moeten op dezelfde wifi zitten. Het andere verbindt na het scannen vanzelf.
 Der Code verbindet die beiden Handys, die Angaben gehen dann direkt hinüber. Dafür öffnet dieses Handy kurz ein eigenes WLAN, das nicht ins Internet führt. Android fragt deshalb nach „Geräte in der Nähe“. Deinen Standort nutzt die App nicht.	De code verbindt de twee telefoons, daarna gaan de gegevens rechtstreeks over. Daarvoor opent deze telefoon even een eigen wifi die niet naar internet leidt. Daarom vraagt Android naar ‘Apparaten in de buurt’. De app gebruikt je locatie niet.
-Der Termin wiederholt sich. Gelöscht werden alle Tage.	De afspraak wordt herhaald. Alle dagen worden verwijderd.
 Die Geräte haben sich nicht gefunden. Lass den Code auf dem anderen Gerät offen, schalte hier WLAN ein, scanne noch einmal und tippe bei der Frage von Android auf „Verbinden“. Klappt es nicht, tippe dort auf „Klappt nicht?“.	De apparaten hebben elkaar niet gevonden. Laat de code op het andere apparaat open, zet hier wifi aan, scan opnieuw en tik op ‘Verbinden’ als Android het vraagt. Lukt het niet, tik daar dan op ‘Lukt het niet?’.
 Dieses Handy ist in keinem WLAN und kann gerade keines öffnen. Schalte WLAN ein und den Flugmodus oder einen eigenen Hotspot aus. Oder lass viele kleine Codes nacheinander durchlaufen.	Deze telefoon zit op geen enkele wifi en kan er nu geen openen. Zet wifi aan en de vliegtuigmodus of je eigen hotspot uit. Of laat veel kleine codes na elkaar voorbijkomen.
 Direkt abgeglichen: {0}	Rechtstreeks gesynchroniseerd: {0}
@@ -4626,9 +4620,9 @@ Drei passen in die Leiste. Nimm zuerst einen Eintrag heraus.	Er passen er drie i
 Darf ich die App auch geschäftlich nutzen?	Mag ik de app ook zakelijk gebruiken?
 Ja. Private und geschäftliche Nutzung sind gleichgestellt. Familien, Kitas, Tagespflege, Hebammen, Schulen, Vereine und Firmen nutzen die aktuellen Versionen kostenlos. Spätere Versionen können kostenpflichtige Teile enthalten, die sind dann gekennzeichnet. Die App verkaufen oder kommerziell anbieten darf niemand.	Ja. Privégebruik en zakelijk gebruik worden gelijk behandeld. Gezinnen, kinderopvang, gastouders, verloskundigen, scholen, verenigingen en bedrijven gebruiken de huidige versies gratis. Latere versies kunnen betaalde onderdelen bevatten, die worden dan aangegeven. Niemand mag de app verkopen of commercieel aanbieden.
 Darf ich den Quellcode verändern?	Mag ik de broncode wijzigen?
-Ja, aber nur für dich privat. Veränderte Fassungen darfst du nicht veröffentlichen, weitergeben oder kommerziell anbieten. Offen ist der Quellcode, damit alle nachsehen können, was die App mit ihren Daten macht. Die unveränderte App darfst du gern kostenlos weitergeben.	Ja, maar alleen privé voor jezelf. Gewijzigde versies mag je niet publiceren, doorgeven of commercieel aanbieden. De broncode is open zodat iedereen kan nagaan wat de app met de gegevens doet. De ongewijzigde app mag je graag gratis doorgeven.
+Ja, privat: für dich, deine Familie, Freunde und private Elterngruppen. Auch Kitas, Schulen, gemeinnützige Vereine und Ehrenamtliche dürfen ihn für den eigenen Bedarf verändern. Veränderte Fassungen darfst du nicht veröffentlichen, darüber hinaus weitergeben oder kommerziell anbieten. Offen ist der Quellcode, damit alle nachsehen können, was die App mit ihren Daten macht. Die unveränderte App darfst du gern kostenlos weitergeben.	Ja, privé: voor jezelf, je gezin, vrienden en besloten oudergroepen. Ook kinderopvang, scholen, verenigingen zonder winstoogmerk en vrijwilligers mogen hem voor eigen gebruik wijzigen. Gewijzigde versies mag je niet publiceren, daarbuiten doorgeven of commercieel aanbieden. De broncode is open zodat iedereen kan nagaan wat de app met de gegevens doet. De ongewijzigde app mag je graag gratis doorgeven.
 Private und geschäftliche Nutzung sind gleichgestellt: Auch Einrichtungen nutzen die aktuellen Versionen kostenlos.	Privégebruik en zakelijk gebruik worden gelijk behandeld: ook instellingen gebruiken de huidige versies gratis.
-Die aktuellen Versionen sind kostenlos, privat wie geschäftlich. Den Quellcode darf jeder ansehen und für sich privat verändern. Veränderte Fassungen zu veröffentlichen oder die App kommerziell anzubieten ist nicht erlaubt.	De huidige versies zijn gratis, privé en zakelijk. Iedereen mag de broncode bekijken en privé voor zichzelf wijzigen. Gewijzigde versies publiceren of de app commercieel aanbieden is niet toegestaan.
+Die aktuellen Versionen sind kostenlos, privat wie geschäftlich. Den Quellcode darf jeder ansehen und privat, für die eigene Kita oder ein Ehrenamt verändern. Veränderte Fassungen zu veröffentlichen oder die App kommerziell anzubieten ist nicht erlaubt.	De huidige versies zijn gratis, privé en zakelijk. Iedereen mag de broncode bekijken en wijzigen privé, voor de eigen opvang of vrijwilligerswerk. Gewijzigde versies publiceren of de app commercieel aanbieden is niet toegestaan.
 Schlaf unter 5 Minuten zählt nicht und wird nicht gespeichert.	Slaap korter dan 5 minuten telt niet mee en wordt niet opgeslagen.
 Den Guide findest du jederzeit ganz unten im Reiter „Mehr“.	De gids vind je altijd helemaal onderaan op het tabblad ‘Meer’.
 Von Seite zu Seite: Heute, Tagebuch, Orga, Statistik und Mehr liegen nebeneinander, nach links kommt die nächste. Auf allen anderen Seiten geht es nach rechts zurück.\n\nZum Blättern: auf „Heute“ auf Datum, Bogen und der Karte darunter von Tag zu Tag, dazu im Kalender, bei Hobbys, Speiseplan und Budgetplaner, beim Nachtragen im Tagebuch und bei Fotos im Album.\n\nZum Abhaken: Aufgaben, Gewohnheiten, Hausaufgaben und Einkäufe nach rechts wischen. Zum Löschen: Termine in „Alle Termine“, Nachrichten an der Familienpinnwand und Einkäufe nach links wischen. „Rückgängig“ oder eine Nachfrage schützt vor Versehen.\n\nVon oben nach unten gewischt, gleicht die App ab. Für alles gibt es weiter einen Knopf. Mit der Maus am Computer lässt sich nicht wischen, mit dem Finger auf einem Touchscreen schon. Auch Gerichte im Speiseplan löschst du mit einem Wisch nach links.	Van pagina naar pagina: Vandaag, Dagboek, Orga, Statistiek, Meer liggen naast elkaar, naar links komt de volgende. Op alle andere pagina’s ga je met een veeg naar rechts terug.\n\nOm te bladeren: veeg op ‘Vandaag’ over de datum, de boog of de kaart eronder om van dag tot dag te gaan. Het werkt ook in de kalender, bij hobby’s, het weekmenu en de budgetplanner, bij het later invullen in het dagboek en bij foto’s in het album.\n\nOm af te vinken: veeg taken, gewoonten, huiswerk en boodschappen naar rechts. Om te verwijderen: veeg afspraken in ‘Alle afspraken’, berichten op het familieprikbord en boodschappen naar links. Een knop om ongedaan te maken of een vraag beschermt tegen vergissingen.\n\nVan boven naar beneden vegen synchroniseert de app. Voor alles blijft er een knop. Met de muis op de computer kun je niet vegen, met een vinger op een touchscreen wel. Ook gerechten in het menu verwijder je door naar links te vegen.
@@ -4763,3 +4757,697 @@ Das entscheidest du für jede Person einzeln, auch bei Großeltern. Beides zusam
 Wie soll die Person dabei sein?	Hoe moet de persoon meedoen?
 In welche Familie?	In welk gezin?
 Eine Rolle wirkt erst, wenn die Person mit einer Einladung auf dem eigenen Handy zur Familie gehört. Wer nur über „Betreuung“ verbunden ist, sieht außerhalb einer Übergabe nichts.	Een rol werkt pas als de persoon met een uitnodiging op de eigen telefoon bij het gezin hoort. Wie alleen via “Opvang” verbonden is, ziet buiten een overdracht niets.
+2 Std vorher	2 uur ervoor
+Alle Termine aus dieser Datei sind schon eingetragen.	Alle afspraken uit dit bestand staan er al in.
+Alle abwählen	Alles deselecteren
+Alle auswählen	Alles selecteren
+Alle löschen	Alles verwijderen
+Alle zwei Wochen	Om de twee weken
+Als Bild versenden	Als afbeelding versturen
+Angaben für Kita oder Schule, Babysitter und Tagesmutter	Gegevens voor opvang of school, oppas en gastouder
+Das Bild konnte nicht erstellt werden.	De afbeelding kon niet worden gemaakt.
+Das Einlesen ist einmalig und kein Abgleich. Höchstens 500 Termine gehen auf einmal. Wiederholungen, die Zwergentakt nicht kennt, werden für ein Jahr einzeln eingetragen.	Het inlezen gebeurt eenmalig en is geen synchronisatie. Hoogstens 500 afspraken per keer. Herhalingen die Zwergentakt niet kent, worden voor een jaar los ingevoerd.
+Das ist keine Kalenderdatei. Sie endet meist auf .ics.	Dit is geen kalenderbestand. Het eindigt meestal op .ics.
+Der Kalender beginnt immer beim aktuellen Monat, und „Was möchtet ihr festhalten?“ fragt jetzt auch nach der Kita. Im Browser und unter Windows stimmt jetzt die Sommerzeit. Prüft dort eingetragene Termine für den Sommer, sie können um eine Stunde verschoben sein.	De kalender begint altijd bij de huidige maand, en ‘Wat willen jullie bijhouden?’ vraagt nu ook naar de opvang. In de browser en op Windows klopt nu de zomertijd. Controleer daar ingevoerde zomerafspraken, ze kunnen een uur verschoven zijn.
+Der Termin dauert länger als der Abstand bis zum nächsten Mal.	De afspraak duurt langer dan de tijd tot de volgende keer.
+Der Termin wiederholt sich. Soll er nur einmal ausfallen oder ganz weg?	De afspraak wordt herhaald. Moet hij één keer uitvallen of helemaal weg?
+Diese Woche	Deze week
+Dieser Monat	Deze maand
+Einmal ausfallen lassen	Eén keer overslaan
+Eltern übernehmen Termine aus Dateien mit der Endung .ics, zum Beispiel vom Verein oder vom Abfallkalender. Vorher siehst du alles und wählst aus.	Ouders lezen afspraken in uit bestanden die eindigen op .ics, bijvoorbeeld van de vereniging of de afvalkalender. Je ziet eerst alles en kiest dan.
+Ende hinzufügen	Einde toevoegen
+Ende ändern	Einde wijzigen
+Fällt am {0} aus. Zurück geht es im Termin unter „Mehr“.	Valt uit op {0}. Terugzetten kan in de afspraak onder ‘Meer’.
+Fällt aus am {0}	Valt uit op {0}
+Gelesen wird nur auf diesem Gerät. Vergangenes fehlt hier. Tippe an, was nicht übernommen werden soll.	Het bestand wordt alleen op dit apparaat gelezen. Wat voorbij is, staat hier niet. Tik aan wat niet moet worden overgenomen.
+Im Archiv liegen erledigte Termine. Hier verschickst du den Kalender auch als Bild und liest Kalenderdateien ein.	In het archief staan afgeronde afspraken. Hier verstuur je de kalender ook als afbeelding en lees je kalenderbestanden in.
+In dieser Datei stehen keine kommenden Termine.	In dit bestand staan geen komende afspraken.
+Ja, aus einer Kalenderdatei mit der Endung .ics. Viele Kalender, Schulen, Vereine und Abfallbetriebe bieten sie an. Eltern lesen sie unter „Alle Termine“, „Archiv, Export und mehr“ ein und wählen vorher aus, was übernommen wird. Gelesen wird nur auf diesem Gerät. Ändert sich der andere Kalender, liest du die Datei neu ein. Was schon eingetragen ist, kommt nicht doppelt.	Ja, uit een kalenderbestand dat eindigt op .ics. Veel kalenders, scholen, verenigingen en afvalbedrijven bieden ze aan. Ouders lezen het in onder ‘Alle afspraken’, ‘Archief, export en meer’ en kiezen eerst wat wordt overgenomen. Het bestand wordt alleen op dit apparaat gelezen. Verandert de andere kalender, lees het bestand dan opnieuw in. Wat er al in staat, komt niet dubbel.
+Jährlich	Jaarlijks
+Kalender als Bild versenden	Kalender als afbeelding versturen
+Kalender versenden	Kalender versturen
+Kalenderdatei einlesen (.ics)	Kalenderbestand inlezen (.ics)
+Kalenderdateien (.ics)	Kalenderbestanden (.ics)
+Kalenderdateien einlesen	Kalenderbestanden inlezen
+Kann ich Termine aus einem anderen Kalender übernehmen?	Kan ik afspraken uit een andere kalender overnemen?
+Kleine Korrekturen	Kleine verbeteringen
+Länger als ein Jahr geht nicht.	Langer dan een jaar kan niet.
+Mehr: Wiederholen, Erinnern, Notiz	Meer: herhalen, herinneren, notitie
+Mit Terminliste	Met lijst van afspraken
+Mitbringliste, Schließtage, Speiseplan und wer abholen darf	Meeneemlijst, sluitingsdagen, menu en wie mag ophalen
+Neue Wiederholungen	Nieuwe herhalingen
+Nur Kalenderansicht	Alleen kalenderweergave
+Nur am {0}	Alleen op {0}
+Ohne Ende	Zonder einde
+Ohne Liste, Orte und Notizen. Private Termine stehen nur als „Privater Termin“ darin. Wer die Datei bekommt, kann sie lesen.	Zonder lijst, plaatsen en notities. Privéafspraken staan er alleen in als ‘Privéafspraak’. Wie het bestand krijgt, kan het lezen.
+Schulferien, Elternabende und Fristen	Schoolvakanties, ouderavonden en deadlines
+Sechs Stunden nach dem Beginn, bei Terminen mit Ende nach dem Ende, fragt die App in einem Fenster, ob der Termin erledigt ist. „Erledigt“ legt ihn ins Archiv, „Verschieben“ gibt ihm einen neuen Tag, und bei „Später“ fragt sie am nächsten Tag noch einmal. Das Archiv steht unten bei den Terminen. Gefragt wird nur, wer den Termin ändern darf, und nur bei einmaligen Terminen der letzten zwei Wochen.\n\nMit „Gelesen“ verschwindet ein Termin von „Heute“, aber nur auf diesem Handy. Die Erinnerung kommt trotzdem.	Zes uur na het begin, of na het einde als dat er is, vraagt een venster of de afspraak klaar is. ‘Afgerond’ legt hem in het archief, ‘Verplaatsen’ geeft hem een nieuwe dag en bij ‘Later’ vraagt de app het de volgende dag nog eens. Het archief staat onderaan bij de afspraken. Alleen wie de afspraak mag wijzigen krijgt de vraag, en alleen bij eenmalige afspraken van de laatste twee weken.\n\nMet ‘Gelezen’ verdwijnt een afspraak van ‘Vandaag’, maar alleen op deze telefoon. De herinnering komt gewoon.
+Termine aus der Datei	Afspraken uit het bestand
+Termine mit Ende und über mehrere Tage	Afspraken met een einde en over meerdere dagen
+Termine wiederholen sich auch alle zwei Wochen oder jährlich. Fällt einer einmal aus, bleibt der Rest der Reihe stehen.	Afspraken herhalen zich ook om de twee weken of jaarlijks. Valt er één uit, dan blijft de rest van de reeks staan.
+Tippe am Termin auf den Papierkorb und dann auf „Nur am“ mit dem Tag. Oder öffne den Termin und tippe unter „Mehr“ auf „Einmal ausfallen lassen“. Dort holst du den Tag auch wieder zurück.	Tik bij de afspraak op de prullenbak en dan op ‘Alleen op’ met de dag. Of open de afspraak en tik onder ‘Meer’ op ‘Eén keer overslaan’. Daar zet je de dag ook weer terug.
+Vom Elternabend bis zur Klassenfahrt: Beim Eintragen wählst du jetzt auch ein Ende oder ganze Tage. Das Formular ist kürzer, Seltenes steht hinter „Mehr“.	Van ouderavond tot schoolreis: je kiest nu ook een einde of hele dagen. Het formulier is korter, wat je zelden nodig hebt staat onder ‘Meer’.
+Was soll darauf sein?	Wat moet erop staan?
+Welches Mal fällt aus?	Welke keer valt uit?
+Wie lasse ich einen Termin einmal ausfallen?	Hoe laat ik een afspraak één keer uitvallen?
+Woche, Monat oder Jahr ohne Terminliste, als PDF oder als Bild zum direkten Verschicken.	Week, maand of jaar zonder lijst van afspraken, als pdf of als afbeelding om direct te versturen.
+Wähle mindestens einen Termin aus.	Kies minstens één afspraak.
+weitere bitte später neu einlesen	lees de rest later opnieuw in
+{0} Termine	{0} data
+Übernommen: {0}	Overgenomen: {0}
+{0} bis {1} Uhr	{0} tot {1}
+Alles, was danach in die Datei geschrieben wird, nicht mehr. Die App nimmt den Schlüssel der Person heraus und verschlüsselt alles Weitere mit einem neuen. Was die Person schon auf dem Handy hat, bleibt dort, und ältere Fassungen der Datei kann sie weiterhin öffnen, wenn sie eine hat. Nimm ihr deshalb auch am Speicherort den Zugriff, zum Beispiel in Google Drive. Alles Genaue steht unter „Mehr“, „Zugriff und Übertragung“.	Alles wat daarna in het bestand wordt geschreven niet meer. De app haalt de sleutel van de persoon eruit en versleutelt al het volgende met een nieuwe. Wat de persoon al op de telefoon heeft, blijft daar, en oudere versies van het bestand gaan nog open als de persoon er een heeft. Neem daarom ook in Google Drive (bijvoorbeeld) de toegang af. Alle details staan onder ‘Meer’, ‘Toegang en overdracht’.
+Andere Einrichtung	Andere instelling
+Aus früheren Gerichten wählen	Kiezen uit eerdere gerechten
+Bitte erst aktualisieren	Eerst bijwerken
+Bitte nimm mindestens Version 6.0.32.	Gebruik minstens versie 6.0.32.
+Code abgelaufen	Code verlopen
+Code für die Sicherung aus Zwergentakt: {0}	Code voor de back-up van Zwergentakt: {0}
+Code für diese Sicherung	Code voor deze back-up
+Damit ein neues Handy nicht mit allem auf einmal beginnt. Ausgewählt ist, was im Alter deines Kindes die meisten brauchen. Alles andere ist da und nur ausgeblendet: Unten auf der Seite „Orga“ steht, was fehlt und wo du es einblendest, und die Suche unter „Mehr“ findet alles.	Zodat een nieuwe telefoon niet met alles tegelijk begint. Gekozen is wat de meesten op de leeftijd van je kind nodig hebben. Al het andere is er gewoon, alleen verborgen: onderaan de pagina “Orga” staat wat ontbreekt en waar je het toont, en het zoeken onder “Meer” vindt alles.
+Das entfernte Gerät kennt euren bisherigen Schlüssel noch. Mit einem neuen kann es nichts mehr lesen, was Familien euch ab jetzt schicken.\n\nDanach zeigt ihr den anderen Geräten euren Stand, und jede Familie scannt euren Verbindungscode einmal neu. Kinder und Dokumente bleiben.	Het verwijderde apparaat kent jullie huidige sleutel nog. Met een nieuwe kan het niets meer lezen van wat gezinnen jullie vanaf nu sturen.\n\nDaarna tonen jullie de andere apparaten jullie stand, en elk gezin scant jullie verbindingscode nog één keer. Kinderen en documenten blijven.
+Das sind neue Eltern. Vergleiche die Prüfzahl mit der auf ihrem Handy:\n\n{0}	Dit zijn nieuwe ouders. Vergelijk het controlegetal met dat op hun telefoon:\n\n{0}
+Der Code kommt aus einer älteren Version. Aktualisiere Zwergentakt auf dem anderen Handy und zeige den Code dort noch einmal.	De code komt uit een oudere versie. Werk Zwergentakt op de andere telefoon bij en toon de code daar opnieuw.
+Die .ics-Datei lesen zum Beispiel Google Kalender, Outlook und Apple ein. Private Termine fehlen darin ganz. Spätere Änderungen kommen dort nicht von selbst an.	Het .ics-bestand is te lezen met bijvoorbeeld Google Agenda, Outlook en Apple. Privéafspraken ontbreken er helemaal in. Latere wijzigingen komen daar niet vanzelf aan.
+Die Einladung gilt 7 Tage. Auf dem anderen Handy muss mindestens Version 6.0.32 installiert sein.	De uitnodiging is 7 dagen geldig. Op de andere telefoon moet minstens versie 6.0.32 staan.
+Die Rolle bestimmt, was jemand sehen und ändern darf. Jede Person hat einen eigenen Schlüssel, und jedes Handy prüft, von wem eine Änderung kommt. Bereiche, die jemand nicht sehen soll, liegen für diese Person unlesbar in der Datei. Das gilt, sobald alle Handys mindestens Version 6.0.32 haben. Wer die Familie verlässt, kann Neues nicht mehr lesen, behält aber, was schon auf dem Handy war.	De rol bepaalt wat iemand mag zien en wijzigen. Elke persoon heeft een eigen sleutel, en elke telefoon controleert van wie een wijziging komt. Onderdelen die iemand niet mag zien, zijn voor die persoon onleesbaar in het bestand. Dat geldt zodra alle telefoons minstens versie 6.0.32 hebben. Wie het gezin verlaat, kan niets nieuws meer lezen, maar houdt wat al op de telefoon stond.
+Die gemeinsame Datei kommt nicht von Eltern eurer Familie. Sobald ein Elternteil abgleicht, geht es weiter.	Het gedeelde bestand komt niet van ouders uit jullie gezin. Zodra een ouder synchroniseert, gaat het verder.
+Die Übersicht aller Zähne lässt sich als Bild versenden oder ausdrucken.	Het overzicht van alle tanden kun je als afbeelding versturen of afdrukken.
+Diese Rückgabe gilt nicht mehr. Jeder Code zählt nur einmal. Eure Einträge bleiben, wie sie sind.	Deze teruggave is niet meer geldig. Elke code telt maar één keer. Jullie gegevens blijven zoals ze zijn.
+Diese Übergabe gilt nicht mehr, jeder Code zählt nur einmal. Lass dir von den Eltern einen neuen zeigen.	Deze overdracht is niet meer geldig, elke code telt maar één keer. Laat de ouders een nieuwe tonen.
+Dieser Code öffnet deine Sicherungen auf einem anderen Handy. Ohne ihn kommt auch dort niemand an deine Einträge, auch du nicht. Er gilt für alle Sicherungen ab jetzt.	Deze code opent je back-ups op een andere telefoon. Zonder deze code kan daar niemand bij je gegevens, jij ook niet. Hij geldt voor alle back-ups vanaf nu.
+Dieses Gerät kann nicht prüfen, von wem der Code kommt. Zeigt ihn noch einmal neu, er gilt eine Stunde. Ist das andere Gerät neu im Team oder hat es eine ältere Version, gleicht euch zuerst mit dem Gerät eines Admins ab.	Dit apparaat kan niet controleren van wie de code komt. Toon hem opnieuw, hij is een uur geldig. Is het andere apparaat nieuw in het team of heeft het een oudere versie, synchroniseer dan eerst met het apparaat van een admin.
+Du bestimmst, wer was sieht	Jij bepaalt wie wat ziet
+Eigene Rechte	Eigen rechten
+Eigene Schlüssel für jede Person kommen beim nächsten Abgleich eines Elternteils.	Eigen sleutels voor elke persoon komen bij de volgende synchronisatie van een ouder.
+Eigene Schlüssel für jede Person kommen, sobald alle mindestens Version 6.0.32 haben. Es fehlt noch: {0}	Eigen sleutels voor elke persoon komen zodra iedereen minstens versie 6.0.32 heeft. Nog niet zover: {0}
+Ein Code gilt nur eine Stunde. Lass ihn auf dem anderen Handy noch einmal zeigen. Hilft das nicht, geht auf einem der beiden Handys die Uhr falsch.	Een code is maar één uur geldig. Laat hem op de andere telefoon opnieuw tonen. Helpt dat niet, dan loopt op een van beide telefoons de klok verkeerd.
+Ein Code zur Übergabe gilt eine Stunde und nur einmal, eine Einladung 7 Tage. Für jede Übergabe gibt es neue Schlüssel.	Een code voor overdracht is één uur en maar één keer geldig, een uitnodiging 7 dagen. Voor elke overdracht zijn er nieuwe sleutels.
+Ein Code, der alles öffnet, entfällt. Jedes Handy prüft selbst, wer was ändern durfte, und verborgene Bereiche kann niemand sonst lesen. Die App stellt von selbst um, sobald alle Handys der Familie diese Version haben.	Er is geen code meer die alles opent. Elke telefoon controleert zelf wie wat mocht wijzigen, en verborgen onderdelen kan niemand anders lezen. De app stapt vanzelf over zodra alle telefoons van het gezin deze versie hebben.
+Einkaufslisten, Essensplan, To-do-Liste, Budget, Vorrat und Packlisten	Boodschappenlijsten, maaltijdplan, to-dolijst, budget, voorraad en paklijsten
+Entfernt es im Team und sagt sofort eurem Träger Bescheid. Eine Meldung an die Datenschutzaufsicht kann innerhalb von 72 Stunden nötig sein. Das verlorene Gerät behält den bisherigen Schlüssel eurer Organisation. Nehmt danach einen neuen, die App fragt beim Entfernen. Dann scannen die Familien euren Verbindungscode einmal neu.	Verwijder het uit het team en meld het direct bij jullie bestuur. Een melding bij de toezichthouder voor privacy kan binnen 72 uur nodig zijn. Het verloren apparaat houdt de huidige sleutel van jullie organisatie. Neem daarna een nieuwe, de app vraagt het bij het verwijderen. Daarna scannen de gezinnen jullie verbindingscode nog één keer.
+Essen eintragen: {0}	Eten invullen: {0}
+Essensplan	Maaltijdplan
+Essensplan für zu Hause	Maaltijdplan voor thuis
+Freiwillig. Deine Sicherungen öffnet nur dein Wiederherstellungscode.	Vrijwillig. Alleen je herstelcode opent je back-ups.
+Frühere Gerichte	Eerdere gerechten
+Für andere Kalender (.ics)	Voor andere agenda’s (.ics)
+Für den Anfang genügt wenig, der Rest bleibt ausgeblendet. Tippe an, was ihr sonst noch braucht. In den Einstellungen könnt ihr das jederzeit ändern.	Voor het begin is weinig genoeg, de rest blijft verborgen. Tik aan wat jullie verder nodig hebben. In de instellingen kun je dat altijd wijzigen.
+Für den Anfang ist ausgewählt, was zum Alter passt. Tippe an, was dazukommt oder weg soll. In den Einstellungen könnt ihr das jederzeit ändern.	Voor het begin is gekozen wat bij de leeftijd past. Tik aan wat erbij komt of weg mag. In de instellingen kun je dat altijd wijzigen.
+Gelten die Rechte auch, wenn jemand trickst?	Gelden de rechten ook als iemand vals speelt?
+Gerade ausgeblendet, zurück unter „Menüs anpassen“: {0}	Nu verborgen, terug te halen onder “Menu’s aanpassen”: {0}
+Gesichert. Nur er öffnet deine Sicherungen auf einem anderen Handy.	Beveiligd. Alleen deze code opent je back-ups op een andere telefoon.
+Gib den Code ein, den du zu dieser Sicherung notiert oder bekommen hast. Ältere Sicherungen öffnet ein Code aus eurer Familie, der damals auf dem Handy eines anderen Elternteils bei deinem Namen stand.	Voer de code in die je voor deze back-up hebt genoteerd of gekregen. Oudere back-ups open je met een code uit jullie gezin die toen bij je naam stond op de telefoon van de andere ouder.
+Hat jede Person ihren eigenen Schlüssel, kann das Handy nicht gezeigte Bereiche auch in der Datei nicht lesen. Den Stand zeigt die Seite „Familie“ beim Abgleich.	Heeft elke persoon een eigen sleutel, dan kan de telefoon niet getoonde onderdelen ook in het bestand niet lezen. De stand staat op de pagina “Familie” bij de synchronisatie.
+Heute zu Hause	Vandaag thuis
+Ihr seid schon mit einer Einrichtung dieses Namens verbunden, aber der Schlüssel ist ein anderer. Das ist richtig, wenn sie ihn erneuert hat. Frag dort nach und vergleiche die Prüfzahl:\n\n{0}	Jullie zijn al verbonden met een instelling met deze naam, maar de sleutel is anders. Dat klopt als zij hem heeft vernieuwd. Vraag het daar na en vergelijk het controlegetal:\n\n{0}
+Ja, sobald alle Handys der Familie mindestens Version 6.0.32 haben. Dann hat jede Person einen eigenen Schlüssel und unterschreibt damit, was sie einträgt. Jedes Handy prüft selbst, ob die Person das durfte, und übergeht alles andere. Bereiche, die jemand nicht sehen soll, liegen für diese Person unlesbar in der Datei. Einen Code, der alles öffnet, gibt es nicht mehr.\n\nEine Einladung gilt für eine Person, ein Handy und 7 Tage. Ein QR-Code zur Übergabe gilt eine Stunde und nur einmal. Was jemand schon gesehen hat, kann auch ein neuer Schlüssel nicht zurückholen.	Ja, zodra alle telefoons van het gezin minstens versie 6.0.32 hebben. Dan heeft elke persoon een eigen sleutel en ondertekent daarmee wat hij of zij invult. Elke telefoon controleert zelf of de persoon dat mocht en negeert al het andere. Onderdelen die iemand niet mag zien, zijn voor die persoon onleesbaar in het bestand. Een code die alles opent, bestaat niet meer.\n\nEen uitnodiging geldt voor één persoon, één telefoon en 7 dagen. Een QR-code voor overdracht is één uur en maar één keer geldig. Wat iemand al heeft gezien, haalt ook een nieuwe sleutel niet terug.
+Ja. Unter „Alle Termine“, „Archiv, Export und mehr“, „Kalender exportieren“ speicherst du eine Kalenderdatei mit der Endung .ics. Google Kalender, Outlook, Apple und viele andere lesen sie ein. Private Termine fehlen darin ganz. Die Datei ist eine Momentaufnahme: Ändert sich bei euch etwas, speicherst du sie neu.	Ja. Onder “Alle afspraken”, “Archief, export en meer”, “Kalender exporteren” bewaar je een agendabestand met de extensie .ics. Google Agenda, Outlook, Apple en vele andere lezen het. Privéafspraken ontbreken er helemaal in. Het bestand is een momentopname: verandert er iets, bewaar het dan opnieuw.
+Jede Person hat ihren eigenen Schlüssel. Rechte gelten auch, wenn jemand eine veränderte App benutzt.	Elke persoon heeft een eigen sleutel. Rechten gelden ook als iemand een aangepaste app gebruikt.
+Jede Person mit eigenem Schlüssel	Elke persoon met een eigen sleutel
+Jedes Handy prüft selbst, ob eine Änderung erlaubt war, auch wenn jemand eine veränderte App benutzt. Das gilt, sobald alle Handys mindestens Version 6.0.32 haben und jede Person ihren eigenen Schlüssel hat. Vorher verhindern die Rollen nur versehentliche Änderungen.	Elke telefoon controleert zelf of een wijziging mocht, ook als iemand een aangepaste app gebruikt. Dat geldt zodra alle telefoons minstens versie 6.0.32 hebben en elke persoon een eigen sleutel heeft. Daarvoor voorkomen de rollen alleen wijzigingen per ongeluk.
+Kann ich unsere Termine in einen anderen Kalender mitnehmen?	Kan ik onze afspraken meenemen naar een andere agenda?
+Mit Code	Met code
+Mit einem Code, den du dir einmal aufschreibst, oder mit einem eigenen Passwort. Beides öffnet die Sicherung auch auf einem neuen Handy. Auf diesem Handy fragt die App nicht danach.	Met een code die je één keer opschrijft, of met een eigen wachtwoord. Beide openen de back-up ook op een nieuwe telefoon. Op deze telefoon vraagt de app er niet naar.
+Neuer Schlüssel	Nieuwe sleutel
+Neuer Schlüssel für die Organisation?	Nieuwe sleutel voor de organisatie?
+Neuer Schlüssel gilt	Nieuwe sleutel geldt
+Neuer Schlüssel von {0}?	Nieuwe sleutel van {0}?
+Nicht auf einem Handy mit der Rolle „Kind“, auch nicht über Suche, Sicherung oder Papierkorb. Auf deinem eigenen Handy hält die Elternsperre die Seite geschlossen. Eltern sowie Großeltern und Betreuung sehen und ändern sie, für andere Rollen gibst du sie frei.\n\nHat in der Familie jede Person ihren eigenen Schlüssel, liegt die Liste in der gemeinsamen Datei so verschlüsselt, dass ein Handy ohne dieses Recht sie nicht lesen kann. Fotos und Aufnahmen bleiben auf dem Handy, auf dem du sie gemacht hast.	Niet op een telefoon met de rol ‘Kind’, ook niet via zoeken, back-up of prullenbak. Op je eigen telefoon houdt het ouderslot de pagina gesloten. Ouders, grootouders en oppas zien en wijzigen de lijst, voor andere rollen geef je hem vrij.\n\nHeeft in het gezin elke persoon een eigen sleutel, dan is de lijst in het gedeelde bestand zo versleuteld dat een telefoon zonder dit recht hem niet kan lezen. Foto’s en opnamen blijven op de telefoon waarmee je ze hebt gemaakt.
+Noch nicht notiert. Bis dahin öffnet deine Sicherungen jeder mit dieser App.	Nog niet genoteerd. Tot die tijd kan iedereen met deze app je back-ups openen.
+Noch ungeschützt: Jeder mit dieser App kann deine Sicherung öffnen. Notiere den Wiederherstellungscode oder lege ein Passwort fest.	Nog niet beveiligd: iedereen met deze app kan je back-up openen. Noteer de herstelcode of stel een wachtwoord in.
+Nur dieser Code öffnet die Datei auf einem anderen Handy:\n\n{0}\n\nGibst du die Datei weiter, schick den Code getrennt davon. Auf diesem Handy brauchst du ihn nicht.	Alleen deze code opent het bestand op een andere telefoon:\n\n{0}\n\nGeef je het bestand door, stuur de code dan apart. Op deze telefoon heb je hem niet nodig.
+Nur für {0}	Alleen voor {0}
+Ob ein Gericht zu Alter und Allergien passt, entscheidet ihr. Die App prüft das nicht.	Of een gerecht bij leeftijd en allergieën past, beslissen jullie. De app controleert dat niet.
+Plane die Woche, sieh gleich, was es in Kita oder Schule gibt, und setze die Zutaten mit einem Tipp auf die Einkaufsliste. Zu finden unter „Orga“.	Plan de week, zie meteen wat er op de opvang of school is en zet de ingrediënten met één tik op de boodschappenlijst. Te vinden onder “Orga”.
+QR-Codes gelten nur kurz	QR-codes gelden maar kort
+Rollen brauchen eigene Schlüssel	Rollen hebben eigen sleutels nodig
+Schon beim Einladen legst du für jede Person einzeln fest, was sie sehen und ändern darf.	Al bij het uitnodigen bepaal je voor elke persoon wat die mag zien en wijzigen.
+Schon benutzt	Al gebruikt
+Schon eingelesen	Al ingelezen
+Selbst festlegen, was zu sehen ist	Zelf bepalen wat te zien is
+Sicher gelten Rollen erst, wenn alle Handys der Familie mindestens Version 6.0.32 haben. Bis dahin blendet die App nur aus. Was ein Handy früher schon bekommen hat, lässt sich nicht zurückholen.	Rollen zijn pas veilig als alle telefoons van het gezin minstens versie 6.0.32 hebben. Tot die tijd verbergt de app alleen. Wat een telefoon al eerder heeft gekregen, is niet terug te halen.
+Speichere den Kalender als .ics-Datei, zum Beispiel für Google Kalender oder Outlook. Private Termine fehlen darin.	Bewaar de kalender als .ics-bestand, bijvoorbeeld voor Google Agenda of Outlook. Privéafspraken ontbreken erin.
+Stand	Stand
+Steht auf der Einkaufsliste	Staat op de boodschappenlijst
+Stimmt, erneuern	Klopt, vernieuwen
+Termine für andere Kalender	Afspraken voor andere agenda’s
+Tippe auf einen Tag und trage ein, was es gibt. Die Zutaten kommen auf Wunsch auf die Einkaufsliste.	Tik op een dag en vul in wat er te eten is. De ingrediënten komen desgewenst op de boodschappenlijst.
+Von Anfang an nur Eltern. Unter „Familie“, „Rollen und Berechtigungen“ gibst du ihn für andere frei, zum Ansehen oder zum Ändern. Jede Familie hat einen eigenen. Zusätzlich lässt er sich mit der Elternsperre schützen.\n\nDie Beträge stehen verschlüsselt in der gemeinsamen Datei der Familie. Hat jede Person ihren eigenen Schlüssel, kann sie dort nur lesen, wer das Recht dazu hat. Mit einer Bank verbindet sich die App nicht, und sie gibt keinen Rat zu Geldanlagen oder Krediten.	In het begin alleen ouders. Onder ‘Familie’, ‘Rollen en rechten’ deel je hem met anderen, om te bekijken of te wijzigen. Elk gezin heeft een eigen planner. Je kunt hem ook met het ouderslot beveiligen.\n\nDe bedragen staan versleuteld in het gedeelde bestand van het gezin. Heeft elke persoon een eigen sleutel, dan kan alleen wie het recht heeft ze daar lezen. De app maakt geen verbinding met een bank en geeft geen advies over beleggingen of leningen.
+Warum sehe ich am Anfang nicht alles?	Waarom zie ik in het begin niet alles?
+Was darf die Person sehen und ändern?	Wat mag deze persoon zien en wijzigen?
+Was es bei euch zu Hause gibt, für alle in dieser Familie. Dazu steht, was es an dem Tag in Kita oder Schule gibt.	Wat er bij jullie thuis te eten is, voor iedereen in dit gezin. Daarnaast staat wat er die dag op de opvang of school is.
+Was es zu Hause gibt, mit Zutaten für die Einkaufsliste	Wat er thuis te eten is, met ingrediënten voor de boodschappenlijst
+Was kommt auf die Liste „{0}“?	Wat komt er op de lijst “{0}”?
+Wie soll deine Sicherung geschützt sein?	Hoe wil je je back-up beveiligen?
+Wiederherstellungscode für Zwergentakt: {0}\n\nEr öffnet deine Sicherungen: Mehr, Daten und Sicherung, Sicherung einlesen. Fragt die App nach einem Passwort, tippe auf „Passwort vergessen“.	Herstelcode voor Zwergentakt: {0}\n\nHij opent je back-ups: Meer, Gegevens en back-up, Back-up inlezen. Vraagt de app om een wachtwoord, tik dan op “Wachtwoord vergeten”.
+Zahnkalender als Bild	Tandenkalender als afbeelding
+Zahnkalender versenden	Tandenkalender versturen
+Zahnkalender von {0}	Tandenkalender van {0}
+Zeigt jetzt allen Geräten im Team euren Stand und den Familien beim nächsten Mal den Verbindungscode.	Toon nu alle apparaten in het team jullie stand, en de gezinnen de volgende keer de verbindingscode.
+Zutaten (optional), je Zeile eine	Ingrediënten (optioneel), één per regel
+Zutaten auf die Einkaufsliste ({0})	Ingrediënten op de boodschappenlijst ({0})
+Zutaten: {0}	Ingrediënten: {0}
+{0} in Kita oder Schule: {1}	{0} op de opvang of school: {1}
+{0} tippt auf „Code der Eltern scannen“ und hält die Kamera hierauf. Nur dieses eine Handy kann den Code öffnen, und er gilt eine Stunde. Bestätige erst, wenn die Kinder dort zu sehen sind.	{0} tikt op “Code van de ouders scannen” en richt de camera hierop. Alleen die ene telefoon kan de code openen, en hij is één uur geldig. Bevestig pas als de kinderen daar te zien zijn.
+Frühstück	Ontbijt
+Mittagessen	Lunch
+Abendessen	Avondeten
+Zwischendurch	Tussendoor
+Alle in dieser Familie sehen die Rezepte. Gib nur eigene weiter oder solche, die du weitergeben darfst.	Iedereen in dit gezin ziet de recepten. Deel alleen eigen recepten of recepten die je mag doorgeven.
+An welchem Tag?	Op welke dag?
+Andere Liste	Andere lijst
+Auch als Rezept speichern	Ook als recept opslaan
+Aus Rezepten und früheren Gerichten wählen	Kiezen uit recepten en eerdere gerechten
+Eine Person mehr	Eén persoon meer
+Eine Person weniger	Eén persoon minder
+Für wie viele Personen? (optional)	Voor hoeveel personen? (optioneel)
+Für {0} Personen	Voor {0} personen
+In den Essensplan	In het maaltijdplan zetten
+In „Alle Termine“ zeigen	Tonen in ‘Alle afspraken’
+Kalender öffnen	Kalender openen
+Mehrere Rezepte einkaufen	Boodschappen voor meerdere recepten
+Name des Rezepts	Naam van het recept
+Noch keine Rezepte. Beim Eintragen in den Essensplan lässt sich ein Gericht auch gleich als Rezept speichern.	Nog geen recepten. Als je een gerecht in het maaltijdplan zet, kun je het ook meteen als recept opslaan.
+Rezept ansehen	Recept bekijken
+Rezept hinzufügen	Recept toevoegen
+Rezept: {0}	Recept: {0}
+Rezepte	Recepten
+Speichere eure Rezepte im Essensplan, rechne sie auf mehr Personen um und setze die Zutaten auf die Einkaufsliste. Rezepte und die ganze Woche lassen sich als Bild versenden.	Bewaar jullie recepten in het maaltijdplan, reken ze om naar meer personen en zet de ingrediënten op de boodschappenlijst. Recepten en de hele week kun je als afbeelding versturen.
+Steht im Essensplan	Staat in het maaltijdplan
+Steht schon alles auf der Einkaufsliste	Alles staat al op de boodschappenlijst
+Von der Einkaufsliste übernehmen	Overnemen van de boodschappenlijst
+Was soll es geben?	Wat eten jullie?
+Welche Rezepte?	Welke recepten?
+Woche als Bild versenden	Week als afbeelding versturen
+Zu welcher Mahlzeit?	Voor welke maaltijd?
+Zubereitung	Bereiding
+Zubereitung (optional)	Bereiding (optioneel)
+Zutaten	Ingrediënten
+Zutaten, je Zeile eine, zum Beispiel 200 g Nudeln	Ingrediënten, één per regel, bijvoorbeeld 200 g pasta
+Aus dem Internet übernehmen	Van internet overnemen
+Darin stehen keine Zutaten, die die App erkennt. Kopiere am besten nur die Zutaten.	De app herkent hierin geen ingrediënten. Kopieer het liefst alleen de ingrediënten.
+Das ist kein Link zu einer öffentlichen Seite.	Dit is geen link naar een openbare pagina.
+Die Seite ließ sich nicht laden. Kopiere dort die Zutaten und füge sie hier ein.	De pagina kon niet worden geladen. Kopieer daar de ingrediënten en plak ze hier.
+Die Seite wird geladen …	De pagina wordt geladen …
+Füge bitte noch den kopierten Text mit den Zutaten ein.	Plak ook nog de gekopieerde tekst met de ingrediënten.
+Im Browser kann die App fremde Seiten nicht selbst lesen. Markiere auf der Seite die Zutaten, kopiere sie und füge sie hier ein.	In de browser kan de app andere websites niet zelf lezen. Selecteer de ingrediënten op de pagina, kopieer ze en plak ze hier.
+Kopierter Text mit den Zutaten	Gekopieerde tekst met de ingrediënten
+Link zum Rezept	Link naar het recept
+Link zum Rezept (optional)	Link naar het recept (optioneel)
+Mit dem Link lädt die App einmal diese Seite. Deren Betreiber sieht dabei die IP-Adresse, eure Einträge nicht.	Met de link laadt de app deze pagina één keer. De beheerder ziet het IP-adres, maar niet jullie gegevens.
+Oder kopierter Text mit den Zutaten	Of gekopieerde tekst met de ingrediënten
+Prüfe die Zutaten bitte, bevor du speicherst.	Controleer de ingrediënten voordat je opslaat.
+Rezept	Recept
+Rezepte aus dem Internet	Recepten van internet
+Seite mit dem Rezept öffnen	Pagina met het recept openen
+Unter „Essensplan“, „Rezepte“ übernimmst du Zutaten aus einem Link oder aus kopiertem Text. Die Anleitung bleibt auf der Seite, der Link steht im Rezept.	Onder ‘Maaltijdplan’, ‘Recepten’ neem je ingrediënten over uit een link of gekopieerde tekst. De bereiding blijft op de pagina, de link staat in het recept.
+Übernommen werden Name, Personen und Zutaten. Die Anleitung bleibt auf der Seite, der Link dorthin steht im Rezept.	Naam, aantal personen en ingrediënten worden overgenomen. De bereiding blijft op de pagina, de link staat in het recept.
+Abholungen: {0}, die nächste am {1}	Ophaaldagen: {0}, de volgende op {1}
+Alle {0} Wochen	Elke {0} weken
+Am Abend vorher erinnern, nur auf diesem Handy	De avond ervoor herinneren, alleen op deze telefoon
+Auf einen anderen Tag verschieben	Naar een andere dag verplaatsen
+Aus einer Kalenderdatei (.ics)	Uit een kalenderbestand (.ics)
+Biotonne	Gft-afval
+Bis {0} Uhr	Tot {0} uur
+Einkaufslisten, Essensplan, Müllkalender, To-do-Liste, Budget, Vorrat und Packlisten	Boodschappenlijsten, maaltijdplan, afvalkalender, to-dolijst, budget, voorraad en paklijsten
+Einzelne Tage, der letzte am {0}	Losse dagen, de laatste op {0}
+Ende (optional)	Einde (optioneel)
+Eure Tonnen	Jullie bakken
+Fällt aus	Gaat niet door
+Geht es über mehrere Tage? Dann tippe noch den letzten Tag an.	Duurt het meerdere dagen? Tik dan ook de laatste dag aan.
+Gelbe Tonne oder Gelber Sack	Gele bak of gele zak
+Grünschnitt	Tuinafval
+Hier trägst du ein, wann welche Tonne abgeholt wird. Mit einer Datei vom Abfallkalender eurer Stadt geht es auf einmal.	Hier vul je in wanneer welke bak wordt opgehaald. Met een bestand van de afvalkalender van jullie gemeente gaat het in één keer.
+In den nächsten Wochen ist keine Abholung bekannt. Trag einen Rhythmus ein oder lies die Datei für das neue Jahr ein.	Voor de komende weken is geen ophaaldag bekend. Vul een ritme in of lees het bestand voor het nieuwe jaar in.
+Keine Abholung mehr bekannt	Geen ophaaldag meer bekend
+Kommt dazu: {0}	Komt erbij: {0}
+Letzter Tag	Laatste dag
+Maßgeblich ist der Kalender eures Entsorgers. An Feiertagen verschiebt sich die Abholung oft, das trägst du hier selbst nach.	De kalender van jullie afvalbedrijf is bepalend. Rond feestdagen verschuift het ophalen vaak, dat pas je hier zelf aan.
+Morgen wird abgeholt: {0}	Morgen wordt opgehaald: {0}
+Müll rausstellen	Afval buiten zetten
+Müllabfuhr	Afval ophalen
+Müllkalender	Afvalkalender
+Noch keine Tonne eingetragen. Viele Städte und Entsorger bieten ihren Abfallkalender als Datei mit der Endung .ics an.	Nog geen bak ingevuld. Veel gemeenten en afvalbedrijven bieden hun afvalkalender aan als bestand dat eindigt op .ics.
+Noch rausstellen	Moet nog naar buiten
+Nur einzelne Tage	Alleen losse dagen
+Nächste Abholung: {0}	Volgende ophaaldag: {0}
+Nächste Abholungen	Volgende ophaaldagen
+Papier	Papier
+Restmüll	Restafval
+Schadstoffe	Gevaarlijk afval
+Sieh, welche Tonne wann dran ist, und lass dich am Abend vorher erinnern. Trag einen Rhythmus ein oder lies die Datei vom Abfallkalender eurer Stadt ein. Zu finden unter „Orga“.	Zie welke bak wanneer aan de beurt is, met een herinnering de avond ervoor. Vul een ritme in of lees het bestand van de afvalkalender van jullie gemeente in. Te vinden onder “Orga”.
+Sperrmüll	Grofvuil
+Steht draußen	Staat buiten
+Steht im Müllkalender	Staat in de afvalkalender
+Tag und Uhrzeit ändern	Dag en tijd wijzigen
+Tag: {0}	Dag: {0}
+Tippe den ersten Tag an, danach den letzten.	Tik de eerste dag aan, daarna de laatste.
+Tonne hinzufügen	Bak toevoegen
+Tonne ändern	Bak wijzigen
+Verschobene und ausgefallene Tage zurücksetzen	Verplaatste en vervallen dagen terugzetten
+Vom Elternabend bis zur Klassenfahrt: Den ersten und den letzten Tag tippst du direkt im Kalender an, darunter stehen die Uhrzeiten. Das Formular ist kürzer, Seltenes steht hinter „Mehr“.	Van ouderavond tot schoolreis: je tikt de eerste en de laatste dag direct in de kalender aan, daaronder staan de tijden. Het formulier is korter, wat je zelden nodig hebt staat onder ‘Meer’.
+Von {0} Uhr	Van {0} uur
+Wann ist der Termin?	Wanneer is de afspraak?
+Was soll in den Müllkalender?	Wat moet er in de afvalkalender?
+Weiteren Tag hinzufügen	Nog een dag toevoegen
+Welche Tonne wann abgeholt wird, für alle in dieser Familie.	Welke bak wanneer wordt opgehaald, voor iedereen in dit gezin.
+Welche Tonne wann dran ist, mit Erinnerung am Abend vorher	Welke bak wanneer aan de beurt is, met herinnering de avond ervoor
+Welcher Monat?	Welke maand?
+Termine suchen, zum Beispiel Müllabfuhr	Afspraken zoeken, bijvoorbeeld afval ophalen
+Gesucht wird ein Jahr zurück und zwei Jahre voraus. Der Filter darüber gilt auch hier.	Er wordt een jaar terug en twee jaar vooruit gezocht. Het filter erboven geldt ook hier.
+Tippe auf ein Zeichen, um nur das zu sehen. Noch ein Tipp zeigt wieder alles.	Tik op een symbool om alleen dat te zien. Nog een tik toont weer alles.
+Als Termine	Als afspraken
+Das sieht nach einem Abfallkalender aus. Im Müllkalender erinnert dich die App am Abend vorher, und es kommt keine Nachfrage danach.	Dit lijkt op een afvalkalender. In de afvalkalender herinnert de app je de avond ervoor en krijg je achteraf geen vraag.
+In den Müllkalender	Naar de afvalkalender
+Nicht abgeholt? Tippe für einen neuen Tag.	Niet opgehaald? Tik om een nieuwe dag te kiezen.
+Zuletzt abgeholt	Laatst opgehaald
+Zurückholen und verschieben	Terughalen en verplaatsen
+Termine zur Müllabfuhr hakt die App ohne Frage ab.	Afspraken voor het ophalen van afval vinkt de app af zonder te vragen.
+Ab November jede Woche an den neuen Abfallkalender erinnern	Vanaf november elke week aan de nieuwe afvalkalender herinneren
+Das ist keine Internetadresse.	Dat is geen internetadres.
+Der Hinweis kommt samstags, nur auf diesem Handy, und hört auf, sobald die Tage für das neue Jahr eingetragen sind. Ein fester Rhythmus läuft ohne neue Datei weiter.	De melding komt op zaterdag, alleen op deze telefoon, en stopt zodra de dagen voor het nieuwe jaar zijn ingevuld. Een vast ritme loopt door zonder nieuw bestand.
+Dort gibt es jedes Jahr die neue Datei. Die Adresse bleibt nur auf diesem Handy.	Daar staat elk jaar het nieuwe bestand. Het adres blijft alleen op deze telefoon.
+Für {0} fehlen noch die Abholungen. Tippe, um den Kalender einzulesen.	De ophaaldagen voor {0} ontbreken nog. Tik om de kalender in te lezen.
+Für {0} ist noch keine Abholung eingetragen. Lies die neue Datei eures Entsorgers ein oder trage die Tage von Hand ein.	Voor {0} is nog geen ophaaldag ingevuld. Lees het nieuwe bestand van jullie afvalbedrijf in of vul de dagen zelf in.
+Internetseite eures Entsorgers	Website van jullie afvalbedrijf
+Internetseite eures Entsorgers merken	Website van jullie afvalbedrijf onthouden
+Lies den Abfallkalender eures Entsorgers ein, dann erinnert dich die App am Abend vor der Abholung.	Lees de kalender van jullie afvalbedrijf in, dan herinnert de app je de avond vooraf.
+Lies die neue Datei eures Entsorgers im Müllkalender ein. Die App findet eure Tonnen wieder und ergänzt die Tage, was vom alten Jahr noch fehlt, bleibt stehen. Ab November erinnert sie dich jeden Samstag daran, bis die neuen Tage da sind. Auf der Seite schaltest du das ab und merkst dir die Internetseite eures Entsorgers. Ein fester Rhythmus läuft ohne neue Datei weiter.	Lees het nieuwe bestand van jullie afvalbedrijf in bij de afvalkalender. De app herkent jullie bakken en vult de dagen aan, wat er van het oude jaar nog over is blijft staan. Vanaf november herinnert ze je elke zaterdag eraan, tot de nieuwe dagen er zijn. Op de pagina zet je dat uit en bewaar je de website van jullie afvalbedrijf. Een vast ritme loopt door zonder nieuw bestand.
+Lies einmal im Jahr die Kalenderdatei eures Entsorgers ein. Dann steht die Abholung in „Alle Termine“, und die App erinnert dich am Abend vorher. Ab November sagt sie jede Woche Bescheid, bis der Kalender für das neue Jahr da ist. Das lässt sich auf der Seite abschalten.	Lees één keer per jaar het kalenderbestand van jullie afvalbedrijf in. Dan staan de ophaaldagen in ‘Alle afspraken’ en herinnert de app je de avond vooraf. Vanaf november meldt ze het elke week, tot de kalender voor het nieuwe jaar er is. Op de pagina kun je dat uitzetten.
+Müllkalender öffnen	Afvalkalender openen
+Noch hinbringen	Nog wegbrengen
+Ort, Uhrzeit oder Hinweis	Plaats, tijd of opmerking
+Seite eures Entsorgers öffnen	Website van jullie afvalbedrijf openen
+Tage, die schon drin sind, bleiben erhalten.	Dagen die er al in staan, blijven behouden.
+Tippe auf „Aus einer Kalenderdatei“ oder auf „Tonne hinzufügen“. Habt ihr die Datei gerade nicht, geh einfach weiter.	Tik op ‘Uit een kalenderbestand’ of op ‘Bak toevoegen’. Hebben jullie het bestand nu niet, ga dan gewoon verder.
+Was mache ich mit dem Abfallkalender im neuen Jahr?	Wat doe ik met de afvalkalender in het nieuwe jaar?
+Neuer Abfallkalender	Nieuwe afvalkalender
+Nur für Familienadmins	Alleen voor gezinsbeheerders
+Wer darf Sicherungen anlegen?	Wie mag back-ups maken?
+Anlegen und einlesen können sie nur Handys mit der Rolle „Eltern“. Private Termine auf anderen Handys haben deshalb keine Sicherung.	Alleen telefoons met de rol ‘Ouders’ kunnen ze maken en inlezen. Privéafspraken op andere telefoons hebben daarom geen back-up.
+Abgelehnt	Geweigerd
+Alle anderen sichern ihre eigenen Dinge, also private Termine und Einstellungen. Termine anderer exportieren sie nur mit Zustimmung der Eltern.	Alle anderen bewaren hun eigen dingen, dus privéafspraken en instellingen. Afspraken van anderen exporteren ze alleen met toestemming van de ouders.
+Anfrage an die Eltern	Verzoek aan de ouders
+Anfrage zurückziehen	Verzoek intrekken
+Anfragen an die Eltern	Verzoeken aan de ouders
+Darin stehen deine privaten Termine und die Einstellungen dieses Handys. Die gemeinsamen Einträge liegen in der Familien-Datei, sichern können sie die Eltern.	Hierin staan je privéafspraken en de instellingen van deze telefoon. De gezamenlijke gegevens staan in het gezinsbestand, de ouders kunnen daar een back-up van maken.
+Dazu kommen deine Einstellungen. Alles andere auf diesem Handy bleibt, wie es ist.	Ook je instellingen komen erbij. Al het andere op deze telefoon blijft zoals het is.
+Die Anfrage geht mit dem nächsten Abgleich an die Eltern.	Het verzoek gaat bij de volgende synchronisatie naar de ouders.
+Die Eltern haben abgelehnt: {0}.	De ouders hebben geweigerd: {0}.
+Die Eltern haben zugestimmt. Das gilt bis {0}.	De ouders hebben toestemming gegeven. Dat geldt tot {0}.
+Die Eltern sind gefragt: {0}. Ihre Antwort kommt mit dem Abgleich.	Gevraagd aan de ouders: {0}. Hun antwoord komt met de synchronisatie.
+Eigene Sicherung	Eigen back-up
+Eigene Sicherung eingelesen	Eigen back-up ingelezen
+Eigene Sicherung einlesen?	Eigen back-up inlezen?
+Eltern exportieren alles, was sie sehen. Bei allen anderen kommen nur eigene Termine und die Müllabfuhr in die Datei. Für Termine anderer bitten sie unter „Kalender exportieren“ die Eltern um Zustimmung. Die Anfrage und die Antwort kommen mit dem Abgleich. Eine Erlaubnis gilt 24 Stunden und nur für den angefragten Zeitraum. Ein Foto vom Bildschirm kann die App nicht verhindern.	Ouders exporteren alles wat ze zien. Bij alle anderen komen alleen eigen afspraken en de afvalinzameling in het bestand. Voor afspraken van anderen vragen ze de ouders om toestemming onder ‘Kalender exporteren’. Het verzoek en het antwoord komen met de synchronisatie. Toestemming geldt 24 uur en alleen voor de gevraagde periode. Een foto van het scherm kan de app niet voorkomen.
+Eltern um Zustimmung bitten	Ouders om toestemming vragen
+Erlauben	Toestaan
+Erlaubt für 24 Stunden	24 uur toegestaan
+Ganze Familien sichern nur Eltern	Alleen ouders bewaren hele gezinnen
+In der Datei stehen dann auch Termine anderer aus der Familie, mit Orten und Notizen, soweit {0} sie in der App sehen darf. Die Erlaubnis gilt 24 Stunden. Eine gespeicherte Datei lässt sich nicht zurückholen.	In het bestand staan dan ook afspraken van anderen uit het gezin, met plaatsen en notities, voor zover {0} ze in de app mag zien. De toestemming geldt 24 uur. Een opgeslagen bestand kun je niet terughalen.
+Jemand aus der Familie	Iemand uit het gezin
+Neue private Termine: {0}	Nieuwe privéafspraken: {0}
+Ohne Zustimmung der Eltern kommen nur deine eigenen Termine und die Müllabfuhr in die Datei.	Zonder toestemming van de ouders komen alleen je eigen afspraken en de afvalinzameling in het bestand.
+Ohne passendes Kind oder passende Familie auf diesem Handy: {0}. Nimm zuerst die Einladung deiner Familie an und lies die Datei danach noch einmal ein.	Zonder passend kind of gezin op deze telefoon: {0}. Neem eerst de uitnodiging van je gezin aan en lees het bestand daarna opnieuw in.
+Pinnwand, Abstimmungen, Einkaufslisten, Übergaben, Abgleich und Anfragen	Prikbord, stemmingen, boodschappenlijsten, overdrachten, synchronisatie en verzoeken
+Schon eingetragen: {0}	Al ingevoerd: {0}
+Termine anderer	Afspraken van anderen
+Tippe, um zu antworten.	Tik om te antwoorden.
+Trage zuerst unter „Familie“ deinen Namen ein.	Vul eerst onder ‘Familie’ je naam in.
+Wer darf den Kalender exportieren?	Wie mag de kalender exporteren?
+Wo du nicht die Rolle „Eltern“ hast, kommt nur mit, was zu deinen eigenen Einträgen gehört.	Waar je niet de rol ‘Ouders’ hebt, gaat alleen mee wat bij je eigen gegevens hoort.
+Zeitraum: {0}	Periode: {0}
+die Person	deze persoon
+{0} möchte den Kalender exportieren.	{0} wil de kalender exporteren.
+Deine privaten Termine und Einstellungen	Je privéafspraken en instellingen
+Alle Einträge einer Familie sichern nur Familienadmins, also alle mit der Rolle „Eltern“. Nur sie lesen eine solche Sicherung wieder ein und speichern die lesbare Kopie. Alle anderen sichern ihre eigenen Dinge: private Termine, die Einstellungen ihres Handys und im Album Fotos und Aufnahmen zu eigenen Einträgen. Ein neues Handy ohne Familie kann jede Sicherung einlesen.	Alleen gezinsbeheerders, dus iedereen met de rol ‘Ouders’, maken een back-up van alle gegevens van een gezin. Alleen zij lezen zo’n back-up weer in en bewaren de leesbare kopie. Alle anderen bewaren hun eigen dingen: privéafspraken, de instellingen van hun telefoon en in het album foto’s en opnames bij eigen gegevens. Een nieuwe telefoon zonder gezin kan elke back-up inlezen.
+An andere App geben	Naar een andere app sturen
+Jede Sache steht in einer eigenen Zeile, ohne Überschrift. „Teilen“ zeigt die Apps auf deinem Handy, die Text annehmen. Fehlt eine, wähle „Kopieren“ und füge die Liste dort ein.	Alles staat op een eigen regel, zonder kop. ‘Delen’ toont de apps op je telefoon die tekst aannemen. Ontbreekt er een, kies dan ‘Kopiëren’ en plak de lijst daar.
+Liste kopiert	Lijst gekopieerd
+Kann ich die Einkaufsliste an eine Supermarkt-App geben?	Kan ik de boodschappenlijst naar een supermarkt-app sturen?
+Direkt leider nicht. Für die Apps der Supermärkte ist kein Weg bekannt, auf dem sie eine fertige Liste annehmen (Stand Januar 2027). Bring! übernimmt nur Rezepte von öffentlichen Internetseiten. In Listonic fügst du die kopierte Liste im Assistenten ein. Auch viele Notiz-Apps nehmen den Text an. Tippe dafür auf der Einkaufsliste auf „An andere App geben“.	Helaas niet rechtstreeks. Er is geen manier bekend waarop supermarkt-apps een kant-en-klare lijst aannemen (januari 2027). Bring! neemt alleen recepten van openbare websites over. In Listonic plak je de gekopieerde lijst in de assistent. Ook veel notitie-apps nemen de tekst aan. Tik daarvoor op de boodschappenlijst op ‘Naar een andere app sturen’.
+Alles Weitere ist freiwillig. Klappe auf, was dich interessiert.	Al het andere is vrijwillig. Open wat je interesseert.
+Diese Bereiche funktionieren, werden aber noch erprobt. Prüfe Wichtiges deshalb selbst noch einmal. Dazu gehören auch Vorrat, Kaufratgeber, Zeitumstellung, Album und Organisation.	Deze onderdelen werken, maar worden nog getest. Controleer belangrijke dingen daarom zelf. Ook voorraad, koopgids, zomertijd, album en organisatie horen erbij.
+Essensplan und Rezepte	Maaltijdplan en recepten
+Fotografiere den Plan, und die App verteilt ihn auf die Tage. Was es heute gibt, steht dann auf der Seite „Heute“. Lies den Text vor dem Speichern noch einmal durch.	Fotografeer het menu en de app verdeelt het over de dagen. Wat er vandaag is, staat daarna op de pagina ‘Vandaag’. Lees de tekst voor het opslaan nog eens door.
+Fünf kurze Themen genügen für den Anfang. Alles Weitere ist freiwillig.	Vijf korte onderwerpen zijn genoeg om te beginnen. Al het andere is vrijwillig.
+Gerade ausgeblendet: {0}	Nu verborgen: {0}
+Hier legst du fest, wer dazugehört, auch ohne eigenes Handy. Wen du einlädst, der bekommt einen eigenen Code. Ihr braucht kein Konto bei der App, nur eine gemeinsame Datei in einem Cloud-Speicher, zum Beispiel Google Drive.	Hier bepaal je wie erbij hoort, ook zonder eigen telefoon. Wie je uitnodigt, krijgt een eigen code. Jullie hebben geen account bij de app nodig, alleen een gezamenlijk bestand in cloudopslag, bijvoorbeeld Google Drive.
+Häufig gebraucht	Vaak gebruikt
+Im Reiter Orga steht alles davon unter „Beta-Module“. Sieh dich dort um.	Op het tabblad Orga staat dit allemaal onder ‘Bètamodules’. Kijk daar eens rond.
+Lies einmal im Jahr die Kalenderdatei eures Entsorgers ein. Dann steht die Abholung in „Alle Termine“, und die App erinnert dich am Abend vorher. Ab November erinnert sie auch an den Kalender für das neue Jahr.	Lees één keer per jaar het kalenderbestand van jullie afvalbedrijf in. De ophaaldagen staan dan in ‘Alle afspraken’ en de app herinnert je de avond ervoor. Vanaf november herinnert ze je ook aan de kalender voor het nieuwe jaar.
+Mit dem Stern bei einem Eintrag bestimmst du selbst, was hier oben steht.	Met de ster bij een regel bepaal je zelf wat hierboven staat.
+Pinne eine kurze Nachricht an, getippt oder gesprochen. Einkaufslisten, Aufgaben und Abstimmungen findest du im Reiter Orga.	Prik een kort bericht op, getypt of gesproken. Boodschappenlijsten, taken en stemmingen vind je op het tabblad Orga.
+Plane, was es zu Hause gibt, und speichere eure Rezepte, auch von einer Internetseite. Was fehlt, kommt mit einem Tipp auf die Einkaufsliste.	Plan wat jullie thuis eten en bewaar jullie recepten, ook van een website. Wat ontbreekt, komt met één tik op de boodschappenlijst.
+Plant Einnahmen, Ausgaben und Grenzen je Kategorie. Das sehen nur Eltern, bis du es für andere freigibst. Mit einer Bank verbindet sich die App nicht.	Plan inkomsten, uitgaven en grenzen per categorie. Alleen ouders zien dit, tot je het voor anderen vrijgeeft. De app maakt geen verbinding met een bank.
+Speiseplan von Kita und Schule	Menu van opvang en school
+Tippe auf die Kamera oder trage ein Essen von Hand ein. Braucht ihr das nicht, geh einfach weiter.	Tik op de camera of vul een maaltijd met de hand in. Hebben jullie dit niet nodig, ga dan gewoon verder.
+Tippe bei einem Tag auf das Plus und trage ein Gericht ein. Braucht ihr das nicht, geh einfach weiter.	Tik bij een dag op de plus en vul een gerecht in. Hebben jullie dit niet nodig, ga dan gewoon verder.
+Was alle angeht, steht hier und nicht bei einem einzelnen Kind. Lebt ein Kind in zwei Familien, bleiben beide getrennt.	Wat iedereen aangaat, staat hier en niet bij één kind. Woont een kind in twee gezinnen, dan blijven die gescheiden.
+Was heißt Beta?	Wat betekent bèta?
+Wenn du magst	Als je wilt
+Wische zur Seite, um den Reiter zu wechseln. In Listen heißt nach rechts erledigt und nach links löschen.\n\nLinks am Rand wartet die Favoritenleiste, rechts die Helferleiste mit Hilfe und Einstellungen.	Veeg opzij om van tabblad te wisselen. In lijsten betekent naar rechts klaar en naar links verwijderen.\n\nAan de linkerrand staat de favorietenbalk, rechts de hulpbalk met hulp en instellingen.
+Das Wichtigste	Het belangrijkste
+App anpassen	App aanpassen
+Mehr entdecken	Meer ontdekken
+Weitere Bereiche	Meer onderdelen
+Die Feiertage in Deutschland, auf dem Gerät berechnet und ohne Internet. Ohne weitere Auswahl gilt das Bundesland, das ihr bei den Schulferien eingestellt habt, sonst stehen nur die bundesweiten da. Ändern oder abschalten lässt es sich unter „Alle Termine“, „Archiv, Export und mehr“, „Feiertage“, für jedes Gerät einzeln. Steht „nicht überall“ dabei, gilt der Tag nur in manchen Gemeinden. Ostersonntag und Pfingstsonntag sind nur in Brandenburg gesetzliche Feiertage.	De feestdagen in Duitsland, berekend op het apparaat en zonder internet. Kies je niets, dan geldt de deelstaat die jullie bij de schoolvakanties hebben ingesteld, anders staan alleen de landelijke feestdagen er. Wijzigen of uitzetten kan onder ‘Alle afspraken’, ‘Archief, export en meer’, ‘Feestdagen’, per apparaat apart. Staat er ‘niet overal’ bij, dan geldt de dag maar in sommige gemeenten. Eerste paasdag en eerste pinksterdag zijn alleen in Brandenburg wettelijke feestdagen.
+Feiertag	Feestdag
+Feiertage: {0}	Feestdagen: {0}
+Gerade stehen hier nur die bundesweiten Feiertage. Wähle dein Bundesland, damit keiner fehlt.	Nu staan hier alleen de landelijke feestdagen. Kies je deelstaat, dan ontbreekt er geen.
+Keine anzeigen	Geen tonen
+Nur bundesweite	Alleen landelijke
+Welche Feiertage stehen im Kalender?	Welke feestdagen staan in de kalender?
+Welche Feiertage?	Welke feestdagen?
+Wie bei den Schulferien der Kinder	Zoals bij de schoolvakanties van de kinderen
+{0}, nicht überall	{0}, niet overal
+Feiertage	Feestdagen
+Neujahr	Nieuwjaarsdag
+Heilige Drei Könige	Driekoningen
+Internationaler Frauentag	Internationale Vrouwendag
+Karfreitag	Goede Vrijdag
+Ostersonntag	Eerste paasdag
+Ostermontag	Tweede paasdag
+Tag der Arbeit	Dag van de Arbeid
+Christi Himmelfahrt	Hemelvaartsdag
+Pfingstsonntag	Eerste pinksterdag
+Pfingstmontag	Tweede pinksterdag
+Fronleichnam	Sacramentsdag
+Augsburger Friedensfest	Augsburgs Vredesfeest
+Mariä Himmelfahrt	Maria-Hemelvaart
+Weltkindertag	Wereldkinderdag
+Tag der Deutschen Einheit	Dag van de Duitse eenheid
+Reformationstag	Hervormingsdag
+Allerheiligen	Allerheiligen
+Buß- und Bettag	Boete- en gebedsdag
+1. Weihnachtstag	Eerste kerstdag
+2. Weihnachtstag	Tweede kerstdag
+80. Jahrestag der Befreiung	80 jaar bevrijding
+75. Jahrestag des Volksaufstands	75 jaar volksopstand van 1953
+Nur aufnehmen, ohne Text	Alleen opnemen, zonder tekst
+Allergien und Medikamente gehören auf die Notfallkarte.	Allergieën en medicijnen horen op de noodkaart.
+Beste Freunde	Beste vrienden
+Bitte fülle alles aus.	Vul alles in.
+Das sehen alle in dieser Familie, deren Rolle es erlaubt, auch {0}.	Iedereen in dit gezin met een rol die het toestaat ziet dit, ook {0}.
+Das tröstet	Wat troost
+Eigene Notiz	Eigen notitie
+Ein paar Worte	Een paar woorden
+Einschlafritual	Slaapritueel
+Kaffee oder Tee	Koffie of thee
+Kleidergröße	Kledingmaat
+Lieblingsblumen	Lievelingsbloemen
+Lieblingsbuch	Lievelingsboek
+Lieblingsessen	Lievelingseten
+Lieblingsessen, Lieblingsfarbe, was tröstet: für Kinder und Familie	Lievelingseten, lievelingskleur, wat troost: voor kinderen en gezin
+Lieblingsfarbe	Lievelingskleur
+Lieblingslied	Lievelingsliedje
+Lieblingsmusik	Lievelingsmuziek
+Lieblingsspielzeug	Lievelingsspeelgoed
+Lieblingstier	Lievelingsdier
+Macht Angst	Wat bang maakt
+Macht Freude	Wat blij maakt
+Mag nicht essen	Eet niet graag
+Noch nichts notiert.	Nog niets genoteerd.
+Noch nichts notiert. Tippe unten auf einen Vorschlag.	Nog niets genoteerd. Tik hieronder op een suggestie.
+Notiere Lieblingsessen, Lieblingsfarbe, was tröstet und mehr, für jedes Kind und jede Person der Familie. Zu finden unter „Orga“.	Noteer lievelingseten, lievelingskleur, wat troost en meer, voor elk kind en elke persoon in het gezin. Te vinden onder ‘Orga’.
+Notizen zu {0}:	Notities over {0}:
+Schuhgröße	Schoenmaat
+Unter „Orga“, „Vorlieben und Notizen“, oder in der Familie mit einem Tipp auf ein Kind oder eine Person. Vorschläge wie Lieblingsessen, Lieblingsfarbe, Kuscheltier oder Schuhgröße stehen bereit, eigene Überschriften gehen auch. Wer es sehen und ändern darf, legst du unter „Rollen und Berechtigungen“ fest.	Onder ‘Orga’, ‘Voorkeuren en notities’, of in het gezin met een tik op een kind of persoon. Suggesties zoals lievelingseten, lievelingskleur, knuffel of schoenmaat staan klaar, eigen kopjes kunnen ook. Wie het mag zien en wijzigen, stel je in onder ‘Rollen en rechten’.
+Vorlieben und Notizen	Voorkeuren en notities
+Was {0} mag, braucht oder gar nicht leiden kann. So wissen es alle in der Familie.	Wat {0} leuk vindt, nodig heeft of echt niet kan uitstaan. Zo weet iedereen in het gezin het.
+Wo notiere ich Lieblingsessen oder was tröstet?	Waar noteer ik lievelingseten of wat troost?
+Worum geht es?	Waar gaat het over?
+Auch Betreuung	Ook de oppas
+Auch für Babysitter und Betreuung	Ook voor babysitter en opvang
+Babysitter und Betreuung sehen nur Notizen, die du einzeln dafür freigibst.	Babysitter en opvang zien alleen notities die je daarvoor een voor een vrijgeeft.
+Die Kalenderdatei wird nur auf diesem Gerät gelesen. Die App lädt dafür nichts herunter.	Het agendabestand wordt alleen op dit apparaat gelezen. De app downloadt daarvoor niets.
+Feiertage berechnet nach den Gesetzen der Länder, Stand Januar 2027, ohne Gewähr.	Feestdagen berekend volgens de wetten van de deelstaten, stand januari 2027, zonder garantie.
+Nur Familie	Alleen gezin
+Rezepte gehören ihren Autorinnen und Autoren. Nutze nur Seiten, deren Bedingungen das erlauben, und gib die Rezepte nur in deiner Familie weiter.	Recepten zijn van hun makers. Gebruik alleen pagina’s waarvan de voorwaarden dat toestaan en deel de recepten alleen in je gezin.
+Schreib nur auf, was im Alltag hilft. Wer es in der Familie liest, legst du unter „Rollen und Berechtigungen“ fest.	Schrijf alleen op wat in het dagelijks leven helpt. Wie in het gezin het leest, stel je in onder ‘Rollen en rechten’.
+Es gibt noch keine Fotos oder Aufnahmen zum Sichern.	Er zijn nog geen foto’s of opnames om te bewaren.
+Abfallkalender: {0}	Afvalkalender: {0}
+Alle Tonnen dieses Abfallkalenders werden für die ganze Familie gelöscht.	Alle bakken van deze afvalkalender worden voor het hele gezin verwijderd.
+Alle auf dem Bauernhof wissen: Wer nicht schlafen kann, zählt Schafe. Aber was macht ein Schaf, das nicht schlafen kann?	Op de boerderij weet iedereen: wie niet kan slapen, telt schaapjes. Maar wat doet een schaap dat niet kan slapen?
+Also gehen sie zusammen. Einen kleinen Schritt. Und noch einen kleinen Schritt. Sie hören die Grillen. Sie riechen das Gras.	Dus gaan ze samen. Een klein stapje. En nog een klein stapje. Ze horen de krekels. Ze ruiken het gras.
+Am Waldrand steht ein Schneemann. Tagsüber haben Kinder mit ihm gespielt. Jetzt ist es Abend, und er ist allein.	Aan de rand van het bos staat een sneeuwpop. Overdag hebben kinderen met hem gespeeld. Nu is het avond en is hij alleen.
+An der Ecke sitzt der Hund. „Ich finde meine Tür nicht“, jault er. „Im Dunkeln sehen alle Häuser gleich aus.“	Op de hoek zit de hond. ‘Ik kan mijn deur niet vinden’, jankt hij. ‘In het donker zien alle huizen er hetzelfde uit.’
+An der ersten Haltestelle steht ein Kind. „Guten Abend, Bus!“, sagt es und steigt ein. Die Tür macht: Pfff.	Bij de eerste halte staat een kind. ‘Goedenavond, bus!’, zegt het en stapt in. De deur doet: pfff.
+An der zweiten Haltestelle wartet der Hund. Er ist heute viel gerannt. Auch er darf mit. Pfff, macht die Tür.	Bij de tweede halte wacht de hond. Hij heeft vandaag veel gerend. Ook hij mag mee. Pfff, doet de deur.
+Auf dem Bauernhof, ab etwa 2 Jahren	Op de boerderij, vanaf ongeveer 2 jaar
+Auf dem Bauernhof, ab etwa 3 Jahren	Op de boerderij, vanaf ongeveer 3 jaar
+Auf dem Mond steht jemand und winkt. „Da bist du ja! Ich habe dir einen Platz freigehalten.“	Op de maan staat iemand te zwaaien. ‘Daar ben je! Ik heb een plekje voor je vrijgehouden.’
+Auf der Wiese schlafen schon alle. Nur der Elefant ist noch unterwegs. Bumm, machen seine Füße. Bumm. Bumm.	In de wei slaapt iedereen al. Alleen de olifant is nog op pad. Boem, doen zijn voeten. Boem. Boem.
+Auf der Wiese, ab etwa 2 Jahren	In de wei, vanaf ongeveer 2 jaar
+Auf diesem Handy ausblenden	Op deze telefoon verbergen
+Auf diesem Handy ausgeblendet, ohne Erinnerung	Verborgen op deze telefoon, zonder herinnering
+Auf diesem Handy wieder zeigen	Op deze telefoon weer tonen
+Auf seinem Platz sitzt das Huhn. „Hier ist es gemütlich“, gackert es. „Hier bleibe ich.“	Op zijn plek zit de kip. ‘Het is hier gezellig’, kakelt ze. ‘Hier blijf ik.’
+Auf und ab schwebt die kleine Qualle. Auf und ab. Immer langsamer. Schhh, singt das Meer. Schlaf gut.	De kleine kwal zweeft op en neer. Op en neer. Steeds langzamer. Sssj, zingt de zee. Slaap lekker.
+Bauernhof	Boerderij
+Brumm, macht der kleine Bus. Es ist seine letzte Runde für heute. Alle sollen gut nach Hause kommen.	Broem, doet de kleine bus. Het is zijn laatste ronde voor vandaag. Iedereen moet goed thuiskomen.
+Da blinzelt ein kleiner Stern. „Siehst du das Licht dort unten? Da wartet jemand auf dich.“	Een klein sterretje knippert. ‘Zie je dat licht daar beneden? Daar wacht iemand op je.’
+Da fliegt leise die Eule herbei. „Kleiner Igel“, flüstert sie, „was raschelt denn da unter dem großen Busch?“	Dan komt zachtjes de uil aangevlogen. ‘Kleine egel’, fluistert ze, ‘wat ritselt daar onder die grote struik?’
+Da hat der Elefant eine Idee. Er bleibt einfach stehen. Ganz still. Kein Bumm mehr. Nur die Grillen zirpen.	Dan krijgt de olifant een idee. Hij blijft gewoon staan. Heel stil. Geen boem meer. Alleen de krekels tsjirpen.
+Da hört er ein tiefes Brummen. Es ist der große Wal. Er sieht gar nicht fröhlich aus.	Dan hoort hij een diep gebrom. Het is de grote walvis. Die ziet er helemaal niet vrolijk uit.
+Da ist {0}!	Daar is {0}!
+Da kommt das Eichhörnchen. „Ist dir nicht kalt?“, fragt es. Der Schneemann lacht. „Kalt ist mein Lieblingswetter!“	Daar komt de eekhoorn. ‘Heb je het niet koud?’, vraagt hij. De sneeuwpop lacht. ‘Koud is mijn lievelingsweer!’
+Da macht es leise „Haaach“. Wer hat denn da gegähnt? Hinter dem Mondauto blitzt eine kleine Zacke hervor.	Dan klinkt er zachtjes ‘Haaah’. Wie gaapte daar? Achter de maanauto piept een klein puntje tevoorschijn.
+Da steht etwas Großes, Schwarzes! Der Fuchs geht einen Schritt näher. Und noch einen. Es ist nur der alte Busch. Den kennt er vom Tag.	Daar staat iets groots en zwarts! De vos zet een stap dichterbij. En nog een. Het is maar de oude struik. Die kent hij van overdag.
+Dann leuchtet sie auf eine gelbe Tür. Dort klebt ein kleiner Pfotenabdruck. „Ja!“, bellt der Hund. „Das ist meine!“	Dan schijnt hij op een gele deur. Daar zit een klein pootafdrukje op. ‘Ja!’, blaft de hond. ‘Dat is de mijne!’
+Dann wird es dunkel. Alle müssen noch nach Hause laufen. Nur die Schnecke nicht.	Dan wordt het donker. Iedereen moet nog naar huis lopen. Alleen de slak niet.
+Dann wird es still. Der kleine Fisch schläft neben dem großen Wal. Und der passt auf, die ganze Nacht.	Dan wordt het stil. Het visje slaapt naast de grote walvis. En die waakt, de hele nacht.
+Das Feuerwehrauto rollt langsam vorbei. Es hat kein Licht und kein Tatütata an. Es fährt auch nach Hause.	De brandweerauto rijdt langzaam voorbij. Zonder zwaailicht en zonder sirene. Hij gaat ook naar huis.
+Das Huhn und der müde Traktor	De kip en de moede tractor
+Das Kind liegt im Bett, der Hund im Korb. Und der kleine Bus steht in seiner Garage und träumt von morgen. Gute Nacht, Stadt.	Het kind ligt in bed, de hond in zijn mand. En de kleine bus staat in zijn garage en droomt van morgen. Welterusten, stad.
+Das Mondauto leuchtet in jeden Krater. Eins, zwei, drei. Alle leer. Wo steckt er nur?	De maanauto schijnt in elke krater. Een, twee, drie. Allemaal leeg. Waar zou hij toch zitten?
+Das Schaf überlegt. Die Sonne war warm. Das Gras war grün. Und der Schmetterling saß genau auf seiner Nase.	Het schaap denkt na. De zon was warm. Het gras was groen. En de vlinder zat precies op zijn neus.
+Das Schaf, das nicht schlafen konnte	Het schaap dat niet kon slapen
+Das Schwein liegt schon im Stroh. „Ich zähle nie“, grunzt es. „Ich denke an etwas Schönes von heute.“	Het varken ligt al in het stro. ‘Ik tel nooit’, knort het. ‘Ik denk aan iets moois van vandaag.’
+Das war schön, denkt das Schaf. Und noch bevor ihm das Nächste einfällt, schläft es ein. Und was war heute bei dir schön?	Dat was mooi, denkt het schaap. En nog voor het iets anders kan bedenken, valt het in slaap. En wat was er vandaag mooi bij jou?
+Denn ihr Haus ist schon da. Sie zieht erst einen Fühler ein, dann den anderen. Gute Nacht, kleine Schnecke.	Want haar huis is er al. Ze trekt eerst de ene voelspriet in, dan de andere. Welterusten, kleine slak.
+Der Elefant, der leise sein wollte	De olifant die zachtjes wilde doen
+Der Fuchs und die Dunkelheit	De vos en het donker
+Der Hase hüpft vorbei. „Komm, Schnecke, lauf schneller!“ „Warum denn?“, fragt die Schnecke. Das weiß der Hase auch nicht.	De haas huppelt voorbij. ‘Kom op, slak, loop eens sneller!’ ‘Waarom dan?’, vraagt de slak. Dat weet de haas ook niet.
+Der Hase schaut lange auf die Möhre im Gesicht. Sie duftet so gut. „Die brauche ich noch zum Riechen“, sagt der Schneemann.	De haas kijkt lang naar de wortel in zijn gezicht. Die ruikt zo lekker. ‘Die heb ik nog nodig om te ruiken’, zegt de sneeuwpop.
+Der Hund wedelt zum Abschied und verschwindet in seinem Haus. Das Kind winkt. Es ist nicht mehr weit.	De hond kwispelt ten afscheid en verdwijnt in zijn huis. Het kind zwaait. Het is niet ver meer.
+Der Igel fragt das Eichhörnchen. „Schlaf doch bei mir oben im Baum!“, sagt es. Der Igel schaut hinauf. Das ist viel zu hoch für kurze Igelbeine.	De egel vraagt het aan de eekhoorn. ‘Slaap toch bij mij boven in de boom!’, zegt die. De egel kijkt omhoog. Dat is veel te hoog voor korte egelpootjes.
+Der Igel fragt den Bären. „Komm in meine Höhle!“, brummt der. Doch der Bär schnarcht so laut, dass die Blätter zittern. Nein, hier kann ein Igel nicht schlafen.	De egel vraagt het aan de beer. ‘Kom in mijn hol!’, bromt die. Maar de beer snurkt zo hard dat de blaadjes trillen. Nee, hier kan een egel niet slapen.
+Der Igel schnuppert. Es sind Blätter! Weiche, trockene Blätter, ein ganzer Haufen. Er kriecht hinein, erst die Nase, dann den Bauch, dann die Füße.	De egel snuffelt. Het zijn blaadjes! Zachte, droge blaadjes, een hele hoop. Hij kruipt erin, eerst zijn neus, dan zijn buik, dan zijn pootjes.
+Der Komet saust einmal ringsherum. Husch! „Bei mir ist auch kein Stern“, ruft er.	De komeet suist één keer rond. Woesj! ‘Bij mij is ook geen ster’, roept hij.
+Der Krake klatscht mit acht Armen den Takt. Das macht Spaß! Aber müde wird man davon kein bisschen.	De octopus klapt de maat met acht armen. Dat is leuk! Maar je wordt er helemaal niet moe van.
+Der Planet mit dem Ring dreht sich gemütlich. „Dreh dich eine Runde mit mir“, sagt er. Das ist schön. Aber einen Schlafplatz hat er nicht.	De planeet met de ring draait rustig rond. ‘Draai een rondje met me mee’, zegt hij. Dat is fijn. Maar een slaapplek heeft hij niet.
+Der Planet mit dem Ring schaut nach links. Er schaut nach rechts. „Hier ist kein Stern“, brummt er.	De planeet met de ring kijkt naar links. Hij kijkt naar rechts. ‘Hier is geen ster’, bromt hij.
+Der Schneemann bekommt Besuch	De sneeuwpop krijgt bezoek
+Der Stern, der Verstecken spielte	De ster die verstoppertje speelde
+Der kleine Fisch ist sehr klein. „Ich bin zu klein für alles“, sagt er und lässt die Flossen hängen.	Het visje is heel klein. ‘Ik ben overal te klein voor’, zegt het en laat zijn vinnen hangen.
+Der kleine Fisch schwimmt hinauf und kitzelt den Wal genau an der richtigen Stelle. Hin und her. „Ahhh“, macht der Wal. Viele Blasen steigen auf.	Het visje zwemt omhoog en kietelt de walvis precies op de goede plek. Heen en weer. ‘Aaah’, doet de walvis. Er stijgen veel belletjes op.
+Der kleine Fisch und der große Wal	Het visje en de grote walvis
+Der kleine Fuchs mag den Tag. Aber wenn es dunkel wird, zieht er den Schwanz ein. „Im Dunkeln ist alles so anders“, sagt er.	De kleine vos houdt van de dag. Maar als het donker wordt, trekt hij zijn staart in. ‘In het donker is alles zo anders’, zegt hij.
+Der kleine Igel sucht sein Bett	De kleine egel zoekt zijn bed
+Der letzte Bus	De laatste bus
+Die Figuren kommen von selbst. Tipp sie an, dann hüpfen sie. Ein Tipp daneben schickt eine neue los.	De figuren komen vanzelf. Tik ze aan, dan springen ze. Een tik ernaast stuurt een nieuwe.
+Die Finger liegen gestreckt aneinander, der Daumen gestreckt darunter. Geht der Daumen auf und zu, schnappt das Krokodil. Ein gekrümmter Zeigefinger wird zum Auge.	De vingers liggen gestrekt tegen elkaar, de duim gestrekt eronder. Gaat de duim open en dicht, dan hapt de krokodil. Een gebogen wijsvinger wordt het oog.
+Die Katze schleicht heran. „Hast du die Blume dort gesehen?“, fragt die Schnecke. „Nein“, sagt die Katze. „Ich war zu schnell.“	De kat sluipt dichterbij. ‘Heb je die bloem gezien?’, vraagt de slak. ‘Nee’, zegt de kat. ‘Ik ging te snel.’
+Die Kuh muht. Das Pferd wiehert. Aber das Huhn bleibt sitzen.	De koe loeit. Het paard hinnikt. Maar de kip blijft zitten.
+Die Laterne hängt nun neben dem Bett. Ihr Stern leuchtet noch ein bisschen, dann geht auch er schlafen. Gute Nacht.	De lampion hangt nu naast het bed. Zijn ster straalt nog even, dan gaat ook die slapen. Welterusten.
+Die Laterne kennt den Weg	De lampion kent de weg
+Die Qualle ist still. Und wirklich: Schhh, macht eine Welle. Schhh, macht die nächste. Von weit her brummt der große Wal dazu.	De kwal is stil. En echt: sssj, doet een golf. Sssj, doet de volgende. Van ver bromt de grote walvis mee.
+Die Rakete, die nach Hause wollte	De raket die naar huis wilde
+Die Schnecke hat es nicht eilig	De slak heeft geen haast
+Die Schnecke ist auf dem Weg nach Hause. Ganz langsam. Noch langsamer. So gehen Schnecken eben.	De slak is op weg naar huis. Heel langzaam. Nog langzamer. Zo lopen slakken nu eenmaal.
+Die alte Schildkröte hat zugehört. „Schließ die Augen“, sagt sie. „Das Meer singt jeden Abend. Du musst nur ganz still sein.“	De oude schildpad heeft meegeluisterd. ‘Doe je ogen dicht’, zegt ze. ‘De zee zingt elke avond. Je moet alleen heel stil zijn.’
+Die kleine Qualle und das Schlaflied	De kleine kwal en het slaapliedje
+Die kleine Rakete ist heute weit geflogen. Am Mond vorbei und immer weiter. Jetzt sind ihre Flügel schwer.	De kleine raket heeft vandaag ver gevlogen. Langs de maan en steeds verder. Nu zijn haar vleugels zwaar.
+Diesen Abfallkalender löschen	Deze afvalkalender verwijderen
+Dreh beide Handflächen zu dir und hak die Daumen ineinander, sie sind der Kopf. Die Finger sind die Flügel. Bewegst du sie langsam vor und zurück, fliegt der Vogel.	Draai beide handpalmen naar je toe en haak je duimen in elkaar, dat is de kop. De vingers zijn de vleugels. Beweeg ze langzaam heen en weer en de vogel vliegt.
+Dschungel	Jungle
+Ein kleiner Stern will noch nicht schlafen. „Ich verstecke mich“, kichert er. „Wer findet mich?“	Een klein sterretje wil nog niet slapen. ‘Ik verstop me’, giechelt het. ‘Wie vindt mij?’
+Eis und Schnee	IJs en sneeuw
+Er rollt sich zusammen und legt den Schwanz über die Nase. Der Mond passt auf. Gute Nacht, mutiger Fuchs.	Hij rolt zich op en legt zijn staart over zijn neus. De maan past op. Welterusten, dappere vos.
+Es wird Abend im Wald. Der kleine Igel gähnt so breit, dass alle seine Stacheln wackeln. „Ich bin müde“, sagt er. „Aber wo ist mein Bett?“	Het wordt avond in het bos. De kleine egel gaapt zo breed dat al zijn stekels wiebelen. ‘Ik ben moe’, zegt hij. ‘Maar waar is mijn bed?’
+Etwas lauter	Iets harder
+Frühling	Lente
+Für Zuhause, Oma und die Ferienwohnung: Lies für jede Adresse eine eigene Datei ein und wähle auf jedem Handy, welche zu sehen sind.	Voor thuis, oma en het vakantiehuis: lees voor elk adres een eigen bestand in en kies op elke telefoon welke te zien zijn.
+Für eine zweite Adresse, zum Beispiel bei Oma oder in der Ferienwohnung, lies einfach die nächste Datei ein und wähle „Weiterer Abfallkalender“.	Voor een tweede adres, bijvoorbeeld bij oma of in het vakantiehuis, lees je gewoon het volgende bestand in en kies je ‘Nog een afvalkalender’.
+Ganz sanft setzt die Rakete auf. Der Motor wird leise, dann still. Über ihr leuchten alle Sterne. Gute Nacht, kleine Rakete.	Heel zacht landt de raket. De motor wordt zachter en dan stil. Boven haar schijnen alle sterren. Welterusten, kleine raket.
+Geräusche	Geluiden
+Geschichten	Verhalen
+Größe der Figuren	Grootte van de figuren
+Halte die Hand flach wie zum Händeschütteln, die Finger zeigen zur Seite. Der Daumen steht nach oben, das ist das Ohr. Klappt der kleine Finger nach unten und wieder hoch, bellt der Hund.	Houd je hand plat alsof je iemand een hand geeft, de vingers wijzen opzij. De duim staat omhoog, dat is het oor. Gaat de pink naar beneden en weer omhoog, dan blaft de hond.
+Hase	Haas
+Herbst	Herfst
+Heute durfte das Kind seine Laterne tragen. Sie hat einen Stern in der Mitte. Jetzt ist das Fest vorbei, und es geht nach Hause.	Vandaag mocht het kind zijn lampion dragen. Er zit een ster in het midden. Nu is het feest voorbij en gaan ze naar huis.
+Heute: {0}. Am Geburtstag eines Kindes gibt es Torte und Luftballons.	Vandaag: {0}. Op de verjaardag van een kind zijn er taart en ballonnen.
+Hier kann jede Figur etwas. Tippt auf das Maul von Drache, Frosch und Wolf, den Po von Einhorn und Gans, den Kopf von Prinzessin, Eule und Gespenst, die Krone vom König, den Hut vom Zauberer, den Bart vom Zwerg, das Schild vom Ritter, den Zauberstab der Fee, den Besen der Hexe und mitten auf die Kutsche.	Hier kan elke figuur iets. Tik op de bek van de draak, de kikker en de wolf, de billen van de eenhoorn en de gans, het hoofd van de prinses, de uil en het spook, de kroon van de koning, de hoed van de tovenaar, de baard van de dwerg, het schild van de ridder, de toverstaf van de fee, de bezem van de heks en het midden van de koets.
+Hoch oben brummt noch ein Flugzeug. In den Häusern geht ein Fenster nach dem anderen aus.	Hoog boven bromt nog een vliegtuig. In de huizen gaat het ene raam na het andere uit.
+Hund	Hond
+Huuu! „Und was war das?“ Über ihm kreist die Eule. „Das bin ich“, ruft sie. „Ich sage dir nur Guten Abend.“	Oehoe! ‘En wat was dat?’ Boven hem cirkelt de uil. ‘Dat ben ik’, roept ze. ‘Ik zeg alleen maar goedenavond.’
+Im Meer, ab etwa 2 Jahren	In de zee, vanaf ongeveer 2 jaar
+Im Meer, ab etwa 3 Jahren	In de zee, vanaf ongeveer 3 jaar
+Im Meer, im Weltall und im Dschungel ist nur der Geburtstag zu sehen, in „Eis und Schnee“ ist immer Winter.	In de zee, in de ruimte en in de jungle is alleen de verjaardag te zien, in ‘IJs en sneeuw’ is het altijd winter.
+Im Wald, ab etwa 2 Jahren	In het bos, vanaf ongeveer 2 jaar
+Im Wald, ab etwa 3 Jahren	In het bos, vanaf ongeveer 3 jaar
+Im Weltall, ab etwa 2 Jahren	In de ruimte, vanaf ongeveer 2 jaar
+Im Weltall, ab etwa 3 Jahren	In de ruimte, vanaf ongeveer 3 jaar
+Im Winterwald, ab etwa 3 Jahren	In het winterbos, vanaf ongeveer 3 jaar
+In der Stadt, ab etwa 2 Jahren	In de stad, vanaf ongeveer 2 jaar
+Internetseite ändern	Website wijzigen
+Ja, zum Beispiel für Oma oder die Ferienwohnung. Lies die zweite Datei ein und wähle „Weiterer Abfallkalender“, dann bekommt sie einen eigenen Namen. Der steht danach bei jeder ihrer Tonnen. Unter „Eure Tonnen“ benennst du einen Abfallkalender um, merkst dir seine Internetseite oder blendest ihn auf deinem Handy aus. Ausgeblendet erinnert er dich auch nicht.	Ja, bijvoorbeeld voor oma of het vakantiehuis. Lees het tweede bestand in en kies ‘Nog een afvalkalender’, dan krijgt het een eigen naam. Die staat daarna bij elk van zijn bakken. Onder ‘Jullie bakken’ hernoem je een afvalkalender, bewaar je de website of verberg je hem op je telefoon. Verborgen herinnert hij je ook niet.
+Jahreszeit	Seizoen
+Jahreszeit und Geräusche	Seizoen en geluiden
+Kann ich mehrere Abfallkalender nutzen?	Kan ik meerdere afvalkalenders gebruiken?
+Klein	Klein
+Knack! „Was war das?“, flüstert der Fuchs. Aus dem Gebüsch kommt das Reh. „Das war ich“, sagt es. „Ich bin auf einen Zweig getreten.“	Krak! ‘Wat was dat?’, fluistert de vos. Uit de struiken komt het ree. ‘Dat was ik’, zegt het. ‘Ik stapte op een takje.’
+Krokodil	Krokodil
+Laternenzeit	Lampionnentijd
+Laternenzeit in der Stadt, ab etwa 3 Jahren	Lampionnentijd in de stad, vanaf ongeveer 3 jaar
+Leg eine Hand flach hin, sie ist der Körper. Zwei Finger davon stehen leicht nach oben, das sind die Fühler. Die andere Hand sitzt als Faust darauf, das ist das Haus.	Leg één hand plat neer, dat is het lijf. Twee vingers staan een beetje omhoog, dat zijn de voelsprieten. De andere hand zit er als vuist bovenop, dat is het huisje.
+Leicht, ab etwa 2 Jahren	Makkelijk, vanaf ongeveer 2 jaar
+Leise	Zacht
+Leise Geräusche passend zur Welt	Zachte geluiden die bij de wereld passen
+Leuchtet nie jemandem in die Augen, auch nicht kurz.	Schijn nooit iemand in de ogen, ook niet even.
+Mach eine lockere Faust und streck Zeigefinger und Mittelfinger nach oben, das sind die Ohren. Der Daumen hält die anderen Finger fest. Knick die Ohren abwechselnd ein.	Maak een losse vuist en steek je wijsvinger en middelvinger omhoog, dat zijn de oren. De duim houdt de andere vingers vast. Buig de oren om de beurt.
+Mehrere Abfallkalender	Meerdere afvalkalenders
+Mittel	Middel
+Märchenland	Sprookjesland
+Name, zum Beispiel Oma oder Ferienwohnung	Naam, bijvoorbeeld Oma of Vakantiehuis
+Neue Datei einlesen	Nieuw bestand inlezen
+Noch einmal	Nog een keer
+Ohne	Geen
+Passend zum Datum	Passend bij de datum
+Satt und müde lehnen sich die beiden an den Schneemann. Leise fallen die Flocken, eine nach der anderen.	Met een volle buik en moe leunen ze samen tegen de sneeuwpop. Zacht vallen de vlokken, de ene na de andere.
+Schalte das Nachtlicht ein und tippe auf das Zahnrad. Im Schattentheater warten neun Welten, Geschichten zum Vorlesen und Figuren mit kleinen Kunststücken. Was der Drache kann, findet ihr am besten selbst heraus.	Zet het nachtlampje aan en tik op het tandwiel. In het schaduwtheater wachten negen werelden, verhalen om voor te lezen en figuren met kleine kunstjes. Wat de draak kan, ontdekken jullie het best zelf.
+Schatten mit der Hand	Schaduwen met je hand
+Schnecke	Slak
+So wird der Schatten scharf: Macht das Zimmer dunkel und legt eine kleine Lampe oder das Handy mit eingeschalteter LED zwei bis drei Meter vor die Wand. Haltet die Hände näher an die Wand als an das Licht.	Zo wordt de schaduw scherp: maak de kamer donker en leg een kleine lamp of de telefoon met de led aan op twee tot drie meter van de muur. Houd je handen dichter bij de muur dan bij het licht.
+Sommer	Zomer
+Stadt	Stad
+Suchspiel	Zoekspel
+Theater spielen	Theater spelen
+Tief unten im Meer schwebt eine kleine Qualle. Auf und ab, auf und ab. Alle anderen werden schon müde, nur sie noch nicht.	Diep in de zee zweeft een kleine kwal. Op en neer, op en neer. Alle anderen worden al moe, alleen zij nog niet.
+Tuck, tuck, tuck. Der Traktor hat den ganzen Tag gearbeitet. Jetzt rollt er langsam auf den Hof.	Toek, toek, toek. De tractor heeft de hele dag gewerkt. Nu rolt hij langzaam het erf op.
+Tuck. Tuck. Und dann ist es still. Der Motor ist noch warm. So warm wie ein Ofen.	Toek. Toek. En dan is het stil. De motor is nog warm. Zo warm als een kachel.
+Umbenennen	Hernoemen
+Umbenennen, Internetseite oder ausblenden	Hernoemen, website of verbergen
+Versteckt, ab etwa 3 Jahren	Verstopt, vanaf ongeveer 3 jaar
+Vogel	Vogel
+Wald	Bos
+Weiterer Abfallkalender	Nog een afvalkalender
+Weltall	Ruimte
+Wiese	Wei
+Winter	Winter
+Wo ist {0}?	Waar is {0}?
+Zu welchem Abfallkalender gehört die Tonne?	Bij welke afvalkalender hoort de bak?
+Zu welchem Abfallkalender gehört diese Datei?	Bij welke afvalkalender hoort dit bestand?
+Zuerst eure Hände, daneben oder darunter der Schatten an der Wand	Eerst jullie handen, ernaast of eronder de schaduw op de muur
+Zuhause	Thuis
+Zum Nachmachen an der Wand. Zuschauen ab dem Babyalter, mitmachen ab etwa 4 Jahren.	Om na te doen op de muur. Kijken vanaf de babytijd, meedoen vanaf ongeveer 4 jaar.
+Zum Vorlesen, die Schatten spielen dazu.	Om voor te lezen, de schaduwen spelen mee.
+Zuschauen	Kijken
+das Auto	de auto
+das Bett	het bed
+das Eichhörnchen	de eekhoorn
+das Einhorn	de eenhoorn
+das Fahrrad	de fiets
+das Feuerwehrauto	de brandweerauto
+das Flugzeug	het vliegtuig
+das Haus	het huis
+das Hochhaus	de torenflat
+das Huhn	de kip
+das Iglu	de iglo
+das Kind	het kind
+das Krokodil	de krokodil
+das Laternenkind	het lampionkind
+das Mondauto	de maanauto
+das Osterkörbchen	het paasmandje
+das Pferd	het paard
+das Reh	het ree
+das Schaf	het schaap
+das Schloss	het kasteel
+das Schlossgespenst	het kasteelspook
+das Schwein	het varken
+das Seepferdchen	het zeepaardje
+der Affe	de aap
+der Baum	de boom
+der Bus	de bus
+der Busch	de struik
+der Bär	de beer
+der Drache	de draak
+der Eisberg	de ijsberg
+der Eisbär	de ijsbeer
+der Elefant	de olifant
+der Farn	de varen
+der Fisch	de vis
+der Froschkönig	de kikkerkoning
+der Fuchs	de vos
+der Hase	de haas
+der Heißluftballon	de luchtballon
+der Hund	de hond
+der Igel	de egel
+der Komet	de komeet
+der Krake	de octopus
+der Krater	de krater
+der König	de koning
+der Mensch im Raumanzug	de mens in ruimtepak
+der Mond	de maan
+der Papagei	de papegaai
+der Pilz	de paddenstoel
+der Pinguin	de pinguïn
+der Planet	de planeet
+der Ritter	de ridder
+der Schmetterling	de vlinder
+der Schneemann	de sneeuwpop
+der Stern	de ster
+der Tiger	de tijger
+der Traktor	de tractor
+der Vogel	de vogel
+der Wal	de walvis
+der Wolf	de wolf
+der Zauberer	de tovenaar
+der Zwerg	de dwerg
+die Eule	de uil
+die Fee	de fee
+die Geburtstagstorte	de verjaardagstaart
+die Hexe	de heks
+die Katze	de kat
+die Kuh	de koe
+die Kürbiskutsche	de pompoenkoets
+die Luftballons	de ballonnen
+die Palme	de palm
+die Prinzessin	de prinses
+die Qualle	de kwal
+die Rakete	de raket
+die Robbe	de zeehond
+die Scheune	de schuur
+die Schildkröte	de schildpad
+die Schlange	de slang
+die Schnecke	de slak
+die Tanne	de dennenboom
+die Wasserpflanze	de waterplant
+die fliegende Untertasse	de vliegende schotel
+die goldene Gans	de gouden gans
+Überraschung im Nachtlicht	Verrassing in het nachtlampje
+„Aber unter dem Schnee liegen Eicheln“, sagt er. „Die hat der Herbst vergessen.“ Da graben der Hase und das Eichhörnchen und finden ganz viele.	‘Maar onder de sneeuw liggen eikels’, zegt hij. ‘Die is de herfst vergeten.’ Dan graven de haas en de eekhoorn en vinden er heel veel.
+„Ach, ist das schön“, gluckst das Huhn und kuschelt sich an das große Rad. Gute Nacht, Traktor. Gute Nacht, Huhn.	‘Ach, wat is dit fijn’, klokt de kip en kruipt tegen het grote wiel aan. Welterusten, tractor. Welterusten, kip.
+„Darf ich mich neben dich stellen?“, fragt der Traktor ganz leise. Das Huhn rückt ein Stück. „Na gut. Wenn du nicht mehr tuckerst.“	‘Mag ik naast je komen staan?’, vraagt de tractor heel zachtjes. De kip schuift een stukje op. ‘Goed dan. Als je niet meer toek-toek doet.’
+„Das ist mein Bett“, murmelt der Igel. Die Eule macht ganz leise: Hu-hu. Das heißt in der Eulensprache: Gute Nacht.	‘Dit is mijn bed’, mompelt de egel. De uil doet heel zachtjes: oe-hoe. Dat betekent in uilentaal: welterusten.
+„Das war leise“, flüstert der Igel. Aber der Elefant hört es nicht mehr. Er ist im Stehen eingeschlafen.	‘Dat was zacht’, fluistert de egel. Maar de olifant hoort het niet meer. Hij is staand in slaap gevallen.
+„Ein großer Fisch hätte das nicht gekonnt“, sagt der Wal. Der kleine Fisch wird vor Freude fast ein bisschen größer.	‘Een grote vis had dat niet gekund’, zegt de walvis. Van blijdschap wordt het visje bijna een beetje groter.
+„Gefunden!“, rufen alle. Der Stern klettert an seinen Platz am Himmel. Da leuchtet er jetzt. Mach die Augen zu, er ist morgen noch da.	‘Gevonden!’, roepen ze allemaal. De ster klimt naar zijn plek aan de hemel. Daar straalt hij nu. Doe je ogen dicht, morgen is hij er nog.
+„Ich brauche ein Schlaflied“, sagt die Qualle. Der Fisch will gern eins singen. Er macht: Blubb. Und noch einmal: Blubb. Mehr Lieder kennt er nicht.	‘Ik heb een slaapliedje nodig’, zegt de kwal. De vis wil er graag een zingen. Hij doet: blub. En nog eens: blub. Meer liedjes kent hij niet.
+„Im Dunkeln ist gar nichts anders“, sagt der Fuchs. „Es hat nur jemand das Licht ausgemacht.“	‘In het donker is helemaal niets anders’, zegt de vos. ‘Er heeft alleen iemand het licht uitgedaan.’
+„Jetzt bin ich nicht mehr allein“, flüstert der Schneemann. Und wenn es heute Nacht schneit, schläft der ganze Wald unter einer weichen Decke.	‘Nu ben ik niet meer alleen’, fluistert de sneeuwpop. En als het vannacht sneeuwt, slaapt het hele bos onder een zachte deken.
+„Komm mit“, sagt das Kind und hält die Laterne hoch. Erst leuchtet sie auf eine blaue Tür. „Nein“, sagt der Hund.	‘Kom mee’, zegt het kind en houdt de lampion omhoog. Eerst schijnt hij op een blauwe deur. ‘Nee’, zegt de hond.
+„Mach es wie ich“, sagt der Schmetterling und schwebt davon. Der Elefant hebt die Ohren. Nein, fliegen kann er nicht.	‘Doe het zoals ik’, zegt de vlinder en zweeft weg. De olifant tilt zijn oren op. Nee, vliegen kan hij niet.
+„Mach es wie ich“, sagt die Katze und setzt eine Pfote vor die andere. Der Elefant versucht es. Bumm. Schon ein bisschen leiser.	‘Doe het zoals ik’, zegt de kat en zet de ene poot voor de andere. De olifant probeert het. Boem. Al een beetje zachter.
+„Mich juckt es am Rücken“, brummt der Wal. „Aber meine Flossen reichen nicht hin. Ich bin zu groß.“	‘Mijn rug jeukt’, bromt de walvis. ‘Maar mijn vinnen kunnen er niet bij. Ik ben te groot.’
+„Psst!“, macht der Igel. „Du weckst ja alle auf.“ „Oh“, sagt der Elefant. „Wie geht denn leise?“	‘Ssst!’, doet de egel. ‘Je maakt iedereen wakker.’ ‘O’, zegt de olifant. ‘Hoe doe je dat, zachtjes?’
+„Willst du mit mir um die Wette sausen?“, ruft der Komet und zieht seinen langen Schweif hinter sich her. „Morgen wieder“, sagt die Rakete. „Heute will ich nach Hause.“	‘Zullen we een wedstrijdje doen?’, roept de komeet en trekt zijn lange staart achter zich aan. ‘Morgen’, zegt de raket. ‘Vandaag wil ik naar huis.’
+„Wo ist der Igel?“ Lest die Frage vor, euer Kind tippt. Das Alter ist nur ein Anhaltspunkt.	‘Waar is de egel?’ Lees de vraag voor, jullie kind tikt. De leeftijd is maar een richtlijn.
+„Zähl doch Kühe“, sagt die Kuh. Das Schaf zählt: eins. Es gibt nur eine Kuh. Das ging schnell.	‘Tel dan koeien’, zegt de koe. Het schaap telt: een. Er is maar één koe. Dat ging snel.
+„Zähl meine Federn“, gackert das Huhn. Das Schaf zählt: eins, zwei, drei, viele. Weiter kann es nicht zählen.	‘Tel mijn veren’, kakelt de kip. Het schaap telt: een, twee, drie, veel. Verder kan het niet tellen.
+Zum Vorspielen: Zieht die Figuren aus der Kiste und führt sie mit dem Finger. Zurück in der Kiste sind sie aufgeräumt. Ein Tipp auf den geschlossenen Vorhang öffnet ihn, ein Tipp auf den Rand schließt ihn.	Om voor te spelen: trek de figuren uit de kist en leid ze met je vinger. Terug in de kist zijn ze opgeruimd. Een tik op het gesloten gordijn opent het, een tik op de rand sluit het.
+Selbst spielen können Kinder ab etwa 3 Jahren.	Kinderen kunnen zelf spelen vanaf ongeveer 3 jaar.
+Geräusche der Figuren	Geluiden van de figuren

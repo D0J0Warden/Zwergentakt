@@ -30,17 +30,17 @@ final class Guide {
 
     static final String SHAKE = "Niemals schütteln";
     private static final Tip[] EVERY = {
-            new Tip(0, 12, "Auf dem Rücken schlafen", "Lege dein Baby zum Schlafen immer auf den Rücken, auch tagsüber. Das ist der wichtigste Schutz vor dem plötzlichen Kindstod. Wach darf es unter Aufsicht gern auf dem Bauch liegen.", LGL, SAFE),
+            new Tip(0, 12, "Auf dem Rücken schlafen", "Lege dein Baby zum Schlafen immer auf den Rücken, auch tagsüber. Das ist der wichtigste Schutz vor dem plötzlichen Kindstod. Wach darf dein Baby unter Aufsicht gern auf dem Bauch liegen.", LGL, SAFE),
             new Tip(0, 12, "Eigenes Bett im Elternzimmer", "Im ersten Jahr schläft dein Baby am sichersten im eigenen Bett bei euch im Zimmer, auf einer festen Matratze. Schlaft nicht zusammen auf dem Sofa.", LGL, SAFE),
             new Tip(0, 12, "Schlafsack statt Decke", "Ein passender Schlafsack ist sicherer als eine Decke. Kissen, Nestchen und dicke Decken gehören nicht ins Bett.", LGL, SAFE),
             new Tip(0, 24, "Nicht zu warm", "Im Schlafzimmer reichen im Winter etwa 18 Grad. Fühle im Nacken oder zwischen den Schulterblättern: warm und trocken ist richtig, verschwitzt ist zu warm.", LGL, SAFE),
             new Tip(0, 24, "Rauchfrei", "Halte die Umgebung deines Babys rauchfrei. Rauch gehört zu den größten Risiken für den plötzlichen Kindstod.", LGL, SAFE),
             new Tip(1, 12, "Schnuller zum Schlafen", "Bei Babys, die regelmäßig einen Schnuller nehmen, scheint er das Risiko zu senken. Biete ihn an, sobald sich das Stillen eingespielt hat.", LGL, SAFE),
-            new Tip(0, 36, "Müdigkeit erkennen", "Gähnt dein Baby oder wendet es den Kopf ab, ist es Zeit fürs Bett. Übermüdet fällt das Einschlafen schwerer.", BI, SLEEP),
+            new Tip(0, 36, "Müdigkeit erkennen", "Gähnt dein Baby oder dreht den Kopf weg, ist Zeit fürs Bett. Übermüdet fällt das Einschlafen schwerer.", BI, SLEEP),
             new Tip(0, 48, "Gleiche Zeit, gleicher Ort", "Lege dein Kind möglichst zur gleichen Zeit, am gleichen Ort und mit demselben Ritual schlafen.", BI, SLEEP),
             new Tip(0, 4, "Tag und Nacht lernen", "Nach etwa vier bis sechs Wochen wird der Schlaf regelmäßiger. Feste Zeiten für Essen, Spielen und Spazierengehen helfen dabei.", BI, SLEEP),
             new Tip(0, 12, "Nachts aufwachen ist normal", "In den ersten sechs Monaten wachen Babys nachts normalerweise auf. Durchschlafen heißt in diesem Alter höchstens sechs bis acht Stunden am Stück.", BI, SLEEP),
-            new Tip(1, 12, "Erst mal danebensetzen", "Liegt dein Baby unruhig im Bett, musst du es nicht sofort hochnehmen. Setz dich dazu, halte sein Händchen oder streichle seinen Kopf.", BI, SLEEP),
+            new Tip(1, 12, "Erst mal danebensetzen", "Liegt dein Baby unruhig im Bett, warte mit dem Hochnehmen ruhig einen Moment. Setz dich dazu, halte eine kleine Hand oder streichle den Kopf.", BI, SLEEP),
             new Tip(3, 48, "Abends ruhig werden", "Tagsüber viel freies Spiel, kurz vor dem Schlafen nichts Aufregendes mehr.", BI, SLEEP),
             new Tip(0, 3, "Fieber in den ersten drei Monaten", "Ab etwa 38 Grad gehört ein so junges Baby in ärztliche Behandlung. Warte damit nicht ab.", BI, FEVER),
             new Tip(3, 72, "Mit Fieber zum Kinderarzt", "Unter zwei Jahren, wenn das Fieber länger als einen Tag dauert, danach ab drei Tagen. Früher bei Durchfall, Erbrechen, Ausschlag, Teilnahmslosigkeit, nach einem Fieberkrampf oder wenn du dir Sorgen machst.", BI, FEVER),

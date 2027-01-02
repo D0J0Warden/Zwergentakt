@@ -41,8 +41,11 @@ final class Find {
         put("Abstimmungen", MainActivity.POLLS, Thing.POLL);
         put("Elternabende und Fristen", MainActivity.EVENINGS, Thing.EVENING, Thing.DUE);
         put("Einkaufslisten", MainActivity.SHOP, Thing.SHOP);
+        put(DinnerPage.NAME, MainActivity.DINNER, Thing.DINNER, Thing.RECIPE);
+        put(BinPage.NAME, MainActivity.BINS, Thing.BIN);
         put("Speiseplan", MainActivity.MEALS, Thing.MEAL);
         put("Schulferien", MainActivity.HOLIDAYS, Thing.OFF);
+        put(AboutPage.NAME, MainActivity.ABOUT, Thing.LIKES, Thing.TRAIT);
         put("Notfallkarte", MainActivity.EMERGENCY, Thing.INFO);
         put("Alle Termine", MainActivity.DATES, Thing.DATE, Thing.BIRTH);
         put(GiftPage.NAME, MainActivity.GIFTS, Thing.GIFT);
@@ -134,6 +137,17 @@ final class Find {
             case Thing.SHOP:
                 below = T.t(x.log);
                 break;
+            case Thing.RECIPE:
+                title = T.t("Rezept: {0}", x.title);
+                below = join(x.log.replace("\n", ", "), x.text);
+                break;
+            case Thing.BIN:
+                title = Bins.name(x);
+                below = "";
+                break;
+            case Thing.DINNER:
+                below = join(x.text, x.log.replace("\n", ", "));
+                break;
             case Thing.POLL:
                 below = x.text.replace("\n", ", ");
                 break;
@@ -156,6 +170,12 @@ final class Find {
             case Thing.BIRTH:
                 title = T.t("Geburtstag: {0}", x.title);
                 below = join(LocalDate.ofEpochDay(x.at).format(T.date(Birthdays.year(x) ? "d. MMMM yyyy" : "d. MMMM")), s.role == Role.CHILD ? "" : Birthdays.note(x));
+                break;
+            case Thing.TRAIT:
+                Thing who = null;
+                for (Thing t : s.things) if (t.kind.equals(Thing.PERSON) && t.id.equals(x.log)) who = t;
+                if (who == null) return null;
+                title = T.t("{0}: {1}", who.title, title);
                 break;
             case Thing.GIFT:
                 below = join(T.t(x.text), x.log.trim().replace("\n", ", "));

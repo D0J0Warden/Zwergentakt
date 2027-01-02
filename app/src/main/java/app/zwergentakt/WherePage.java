@@ -18,7 +18,7 @@ final class WherePage {
     }
 
     void draw(LinearLayout page) {
-        a.life.head(page, "Infos zu Krankheit und Unfall", T.t("Allgemeine Informationen öffentlicher Stellen zum Nachlesen. Die App beurteilt nicht, was dein Kind hat. Wirkt es schwer krank oder bist du unsicher, hol immer Hilfe."));
+        a.life.head(page, "Infos zu Krankheit und Unfall", T.t("Allgemeine Informationen öffentlicher Stellen zum Nachlesen. Die App beurteilt nicht, was dein Kind hat. Wirkt dein Kind schwer krank oder bist du unsicher, hol immer Hilfe."));
         LinearLayout calls = Ui.row(a);
         calls.addView(Ui.button(a, "112", true, v -> a.more.dial("112")), Ui.share(a, 0));
         calls.addView(Ui.button(a, "116 117", false, v -> a.more.dial("116117")), Ui.share(a, 8));

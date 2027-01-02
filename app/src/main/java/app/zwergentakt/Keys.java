@@ -12,7 +12,8 @@ import java.util.Set;
 /**
  * Die Schlüssel auf diesem Handy: Einladungscodes der gemeinsamen Profile und das freiwillige Passwort für Sicherungen.
  * Das Passwort selbst wird nie gespeichert, nur der daraus berechnete Schlüssel für die automatische Sicherung.
- * Zum Passwort gehört ein Wiederherstellungscode, der dieselben Sicherungen öffnet, ähnlich der PUK einer SIM-Karte.
+ * Ohne Passwort schützt ein Wiederherstellungscode die Sicherungen. Bis er notiert ist, öffnet sie auch jede andere Zwergentakt-App, damit niemand sich aussperrt.
+ * Auch zum Passwort gehört ein Wiederherstellungscode, der dieselben Sicherungen öffnet, ähnlich der PUK einer SIM-Karte.
  */
 final class Keys {
     private Keys() {}
@@ -62,11 +63,7 @@ final class Keys {
 
     /** Ob die Frage nach einem Passwort schon beantwortet ist. */
     static boolean asked(Context c) {
-        return prefs(c).getBoolean("asked", false) || password(c) || invited(c);
-    }
-
-    static void noPassword(Context c) {
-        prefs(c).edit().putBoolean("asked", true).apply();
+        return password(c) || kept(c) || invited(c) || prefs(c).getBoolean("asked", false);
     }
 
     /** Merkt sich auch frühere Codes, damit sich ältere Sicherungen auf diesem Handy ohne Nachfrage öffnen. */
@@ -100,15 +97,18 @@ final class Keys {
         return !codes(c).isEmpty();
     }
 
-    /** Ein Passwort geht vor. Ohne Passwort zählt der Einladungscode, ohne beides bleibt die Sicherung für jede App lesbar. */
+    /** Ein Passwort geht vor. Ohne Passwort zählen der eigene Wiederherstellungscode und frühere Einladungscodes. Erst wenn er notiert ist, fällt das Schloss weg, das jede App öffnet. */
     private static List<Vault.Lock> locks(Context c, List<String> codes) {
         List<Vault.Lock> l = new ArrayList<>();
         if (password(c)) {
             // Dieselbe Art Schloss wie bei der Einladung, damit auch Version 3.2 den Code annimmt. Steht vorn, weil es schneller geprüft ist.
             if (!recovery(c).isEmpty()) l.add(Vault.code(recovery(c)));
             l.add(lock(c));
-        } else for (String code : codes) l.add(Vault.code(code));
-        if (l.isEmpty()) l.add(Vault.open());
+        } else {
+            if (!recovery(c).isEmpty()) l.add(Vault.code(recovery(c)));
+            for (String code : codes) l.add(Vault.code(code));
+            if (codes.isEmpty() && !kept(c)) l.add(Vault.open());
+        }
         return l;
     }
 
@@ -116,11 +116,13 @@ final class Keys {
         return Zwergenfile.seal(Store.APP, password(c) ? backup : Place.closed(backup), locks(c, codes(c)));
     }
 
-    /** Sicherung mit nur einem Kind: Codes anderer Kinder öffnen sie nicht. */
-    static String seal(Context c, String backup, int child) {
-        List<String> codes = new ArrayList<>();
-        for (int f : Homes.of(c, child)) if (!Sync.code(c, f).isEmpty() && !Sync.locked(c, f)) codes.add(Sync.code(c, f));
-        return Zwergenfile.seal(Store.APP, backup, locks(c, codes));
+    /** Sicherung mit nur einem Kind, auch zum Weitergeben. Sie bekommt einen eigenen Code, der sonst nichts öffnet. */
+    static String single(Context c, String backup, String code) {
+        remember(c, code);
+        List<Vault.Lock> l = new ArrayList<>();
+        l.add(Vault.code(code));
+        if (password(c)) l.add(lock(c));
+        return Zwergenfile.seal(Store.APP, backup, l);
     }
 
     static String open(Context c, String text) throws org.json.JSONException, Vault.Locked {

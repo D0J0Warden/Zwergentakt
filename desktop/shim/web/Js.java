@@ -107,12 +107,19 @@ public final class Js {
     @JSBody(params = "e", script = "e.remove();")
     public static native void remove(JSObject e);
 
+    /** schneller.py legt zwInside in app.js an. */
+    @JSBody(script = "return globalThis.zwInside();")
+    public static native boolean inside();
+
     @JSBody(params = {"e", "name", "h"}, script = "e.addEventListener(name, h);")
     public static native void on(JSObject e, String name, Event h);
 
     @JSBody(params = {"e", "h"}, script = "e.tabIndex = 0; e.onclick = function(v) { v.stopPropagation(); h(v); };"
             + "e.onkeydown = function(v) { if ((v.key === 'Enter' || v.key === ' ') && v.target === e) { v.preventDefault(); v.stopPropagation(); h(v); } };")
     public static native void click(JSObject e, Event h);
+
+    @JSBody(params = "e", script = "e.onclick = function(v) { v.stopPropagation(); };")
+    public static native void hush(JSObject e);
 
     @JSBody(params = "e", script = "e.onclick = null; e.onkeydown = null; e.removeAttribute('tabindex');")
     public static native void unclick(JSObject e);

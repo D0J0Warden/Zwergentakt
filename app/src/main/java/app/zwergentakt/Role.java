@@ -7,7 +7,7 @@ import java.util.Set;
 
 /**
  * Was eine Person im gemeinsamen Profil ändern darf. Die Rolle gehört zum Handy und steht als Thing.ROLE in der gemeinsamen Datei.
- * Die App hält sich daran, verschlüsselt aber nichts: Wer den Einladungscode hat, könnte die Datei auch anders lesen.
+ * Durchgesetzt wird das beim Abgleich, siehe Guard: Jedes Handy prüft die Unterschriften selbst, und verborgene Bereiche liegen verschlüsselt in der Datei.
  */
 final class Role {
     static final int PARENT = 0, CARER = 1, CHILD = 2, VIEWER = 3, OWN = 4;
@@ -16,7 +16,7 @@ final class Role {
             "Sieht nur eine einfache Ansicht mit eigenen Aufgaben, Schule, Pinnwand und Abstimmungen", "Sieht alles außer Budgetplaner und Geschenkliste, ändert aber nichts"};
 
     /** Hier hakt ein Kind nur ab. */
-    private static final Set<String> TICKS = new HashSet<>(Arrays.asList(Thing.JOB, Thing.CHORE, Thing.HABIT, Thing.HOBBY, Thing.GEAR));
+    private static final Set<String> TICKS = new HashSet<>(Arrays.asList(Thing.JOB, Thing.CHORE, Thing.HABIT, Thing.HOBBY, Thing.GEAR, Thing.BIN));
 
     private Role() {}
 
@@ -98,6 +98,7 @@ final class Role {
         String kind = x.kind;
         // Ob der Abgleich ankommt und wie es eingerichtet ist, meldet jedes Handy.
         if (x.own()) return true;
+        if (kind.equals(Thing.ASK)) return Asks.may(me, before, after);
         if (role == VIEWER) return false;
         // Einzelne Rechte im Team einer Organisation prüft Store.
         if (Place.staff(kind)) return role == CARER && Place.may(Place.TEAM, before, after);

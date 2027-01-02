@@ -80,6 +80,11 @@ final class Speech {
      * @param done läuft bei jeder Pause und am Ende, null = nichts
      */
     static Mic mic(MainActivity a, int size, String name, TextView info, Supplier<String> before, BiConsumer<String, String> live, Runnable done) {
+        return mic(a, size, name, info, before, live, done, () -> {});
+    }
+
+    /** @param no läuft, wenn jemand das Zuhören oder das Mikrofon ablehnt. Gefragt wird beim nächsten Mal wieder */
+    static Mic mic(MainActivity a, int size, String name, TextView info, Supplier<String> before, BiConsumer<String, String> live, Runnable done, Runnable no) {
         Mic[] m = {null};
         m[0] = new Mic(a, size, name, () -> {
             Talk t = now != null && now.mic == m[0] ? now : null;
@@ -89,7 +94,7 @@ final class Speech {
                 Talk n = now != null ? now : new Talk(a, m[0], info, before, live, done);
                 now = n;
                 n.listen();
-            });
+            }, no);
         });
         return m[0];
     }
@@ -189,11 +194,11 @@ final class Speech {
     private static Talk now;
 
     /** Beim ersten Mal erklären, dann das Mikrofon erlauben, danach geht es ohne weiteren Tipp los. */
-    private static void ready(MainActivity a, Runnable then) {
+    private static void ready(MainActivity a, Runnable then, Runnable no) {
         android.content.SharedPreferences p = a.getSharedPreferences("speech", Context.MODE_PRIVATE);
         Runnable go = () -> {
             // Das Fenster der Spracheingabe braucht das Recht nicht.
-            if (Hear.here(a)) Voice.allow(a, then, () -> {});
+            if (Hear.here(a)) Voice.allow(a, then, no);
             else then.run();
         };
         if (p.getBoolean("told", false)) {
@@ -202,7 +207,7 @@ final class Speech {
         }
         new Popup(a).setTitle(T.t("Sprechen statt tippen"))
                 .setMessage(T.t("Das Zuhören übernimmt die Spracheingabe von Handy oder Browser, meist die von Google. Sie kann deine Stimme dafür über das Internet an ihren Anbieter senden. Zwergentakt bekommt nur den fertigen Text und speichert keinen Ton.\n\nPrüfe den Text, bevor du speicherst."))
-                .setNegativeButton(T.t("Abbrechen"), null).setPositiveButton(T.t("Einverstanden"), (d, w) -> {
+                .setOnCancelListener(d -> no.run()).setNegativeButton(T.t("Abbrechen"), (d, w) -> no.run()).setPositiveButton(T.t("Einverstanden"), (d, w) -> {
                     p.edit().putBoolean("told", true).apply();
                     go.run();
                 }).show();

@@ -800,10 +800,7 @@ final class TeamPage {
         a.life.head(page, "Einkaufslisten", T.t("Eine Liste je Geschäft, für alle in dieser Familie. Im Laden antippen, was im Wagen liegt."));
         clean();
         List<Thing> all = Life.of(all(), Thing.SHOP);
-        Set<String> lists = new LinkedHashSet<>(Arrays.asList(LISTS));
-        for (Thing t : all) lists.add(t.log);
-        lists.add(shop);
-        List<String> names = new ArrayList<>(lists), shown = new ArrayList<>();
+        List<String> names = lists(), shown = new ArrayList<>();
         for (String n : names) {
             int open = 0;
             for (Thing t : all) if (t.log.equals(n) && t.state == 0) open++;
@@ -833,6 +830,7 @@ final class TeamPage {
             List<String> l = new ArrayList<>();
             for (Thing t : open) l.add("• " + t.title);
             page.addView(Ui.button(a, T.t("Als Nachricht teilen"), false, v -> a.share(T.t(shop) + "\n\n" + String.join("\n", l), T.t("Einkaufsliste teilen"))), Ui.full(a, 10));
+            page.addView(Ui.button(a, "📤  " + T.t("An andere App geben"), false, v -> give(open)), Ui.full(a, 8));
         }
         if (!done.isEmpty()) {
             page.addView(Ui.title(a, T.t("Gekauft")));
@@ -843,12 +841,24 @@ final class TeamPage {
         history(page, may);
     }
 
+    /** Für andere Einkaufs-Apps: nur die Sachen, je Zeile eine. Mit Überschrift oder Punkten davor landete beides dort als Ware. */
+    private void give(List<Thing> open) {
+        List<String> l = new ArrayList<>();
+        for (Thing t : open) l.add(t.title.replace('\n', ' ').trim());
+        String text = String.join("\n", l);
+        new Popup(a).setTitle(T.t("An andere App geben")).setMessage(T.t("Jede Sache steht in einer eigenen Zeile, ohne Überschrift. „Teilen“ zeigt die Apps auf deinem Handy, die Text annehmen. Fehlt eine, wähle „Kopieren“ und füge die Liste dort ein."))
+                .setNeutralButton(T.t("Abbrechen"), null).setNegativeButton(T.t("Kopieren"), (d, w) -> {
+                    a.getSystemService(android.content.ClipboardManager.class).setPrimaryClip(android.content.ClipData.newPlainText(T.t("Einkaufsliste teilen"), text));
+                    a.toast(T.t("Liste kopiert"));
+                }).setPositiveButton(T.t("Teilen"), (d, w) -> a.share(text, T.t("Einkaufsliste teilen"))).show();
+    }
+
     private void good(LinearLayout page, Thing t, boolean may) {
         a.life.tick(page, t.title, t.state == 1 && !t.text.isEmpty() ? T.t("Abgehakt von {0}", t.text) : "", t.state == 1, () -> edit(t, x -> Team.buy(home().things, x, me(), System.currentTimeMillis())), may ? () -> ask(t, t.title) : null);
         if (may) Slide.row(page.getChildAt(page.getChildCount() - 1), t.state == 1 ? Ui.SURFACE : Ui.RAISED, () -> ask(t, t.title), () -> edit(t, x -> Team.buy(home().things, x, me(), System.currentTimeMillis())), t.state == 1);
     }
 
-    private List<Store> kids() {
+    List<Store> kids() {
         List<Store> l = new ArrayList<>();
         for (int id : Homes.kids(a, Homes.current(a))) l.add(id == a.store.id ? a.store : new Store(a, id));
         return l;
@@ -866,6 +876,30 @@ final class TeamPage {
         Thing t = a.life.make(Thing.SHOP, title);
         t.log = shop;
         add(t);
+    }
+
+    /** Aus dem Essensplan, ohne was schon offen auf einer Liste steht. */
+    void goods(List<String> names, String list) {
+        Store s = home();
+        for (String x : names) {
+            Thing t = a.life.make(Thing.SHOP, x);
+            t.log = list;
+            t.by = s.me;
+            s.things.add(t);
+        }
+        a.changed(s);
+    }
+
+    String list() {
+        return shop;
+    }
+
+    /** Alle Einkaufslisten dieser Familie, auch leere. */
+    List<String> lists() {
+        Set<String> l = new LinkedHashSet<>(Arrays.asList(LISTS));
+        for (Thing t : Life.of(all(), Thing.SHOP)) l.add(t.log);
+        l.add(shop);
+        return new ArrayList<>(l);
     }
 
     void goods(Store to, String list) {
@@ -1128,7 +1162,7 @@ final class TeamPage {
             a.life.hint(page, T.t("Sollen Großeltern zum Beispiel die Einkaufsliste nicht sehen, tippe auf die Rolle und wähle dort „Nicht zeigen“. Für einzelne Personen legst du eine eigene Rolle an."));
             page.addView(Ui.button(a, T.t("Eigene Rolle anlegen"), false, v -> edit(null, Role.OWN)), Ui.full(a, 10));
         }
-        a.life.hint(page, T.t("Die Rollen verhindern versehentliche Änderungen in der App, sie sind keine Verschlüsselung. Wer einen Einladungscode hat, könnte die Datei auch anders öffnen. Soll jemand sicher nichts ändern können, gib die Datei am Speicherort, zum Beispiel in Google Drive, nur zum Ansehen frei."));
+        a.life.hint(page, T.t("Jedes Handy prüft selbst, ob eine Änderung erlaubt war, auch wenn jemand eine veränderte App benutzt. Das gilt, sobald alle Handys mindestens Version 6.0.32 haben und jede Person ihren eigenen Schlüssel hat. Vorher verhindern die Rollen nur versehentliche Änderungen."));
     }
 
     /** Selbst angelegte Rollen, ohne angepasste feste. */
@@ -1258,8 +1292,12 @@ final class TeamPage {
 
     /** Legt eine eigene Rolle an, ändert sie oder passt eine feste an. t == null legt an. */
     private void edit(Thing t, int role) {
+        edit(t, role, t != null ? Rights.read(t.log) : role != Role.OWN ? Rights.standard(role) : new Rights(), "", null);
+    }
+
+    /** then bekommt die Kennung nach dem Speichern, called ist der Vorschlag für den Namen. */
+    private void edit(Thing t, int role, Rights r, String called, Consumer<String> then) {
         boolean fixed = role != Role.OWN;
-        Rights r = t != null ? Rights.read(t.log) : fixed ? Rights.standard(role) : new Rights();
         LinearLayout box = Ui.column(a);
         int pad = Ui.dp(a, 20);
         box.setPadding(pad, Ui.dp(a, 8), pad, Ui.dp(a, 8));
@@ -1268,11 +1306,11 @@ final class TeamPage {
         name.setTextSize(16);
         name.setSingleLine();
         name.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
-        if (t != null) name.setText(t.title);
+        name.setText(t != null ? t.title : called);
         if (!fixed) box.addView(name);
         box.addView(Ui.text(a, T.t("Aussehen"), 15, Ui.TEXT), Ui.full(a, 16));
         box.addView(Ui.choice(a, new String[] {T.t("Alle Seiten"), T.t("Nur Kacheln")}, r.plain ? 1 : 0, k -> r.plain = k == 1), Ui.full(a, 6));
-        box.addView(Ui.text(a, T.t("Angaben zum Kind, Elternabende und Rollen ändern immer nur Eltern.") + " " + T.t("Nicht gezeigte Bereiche sind nur ausgeblendet, ihre Einträge liegen trotzdem auf dem Handy."), 13, Ui.DIM), Ui.full(a, 12));
+        box.addView(Ui.text(a, T.t("Angaben zum Kind, Elternabende und Rollen ändern immer nur Eltern.") + " " + T.t("Hat jede Person ihren eigenen Schlüssel, kann das Handy nicht gezeigte Bereiche auch in der Datei nicht lesen. Den Stand zeigt die Seite „Familie“ beim Abgleich."), 13, Ui.DIM), Ui.full(a, 12));
         levels(box, r);
         android.widget.ScrollView scroll = new android.widget.ScrollView(a);
         scroll.addView(box);
@@ -1283,10 +1321,12 @@ final class TeamPage {
                         a.toast(T.t("Bitte gib der Rolle einen Namen."));
                         return;
                     }
-                    change(t == null ? null : t.id, fixed ? Role.standard(role) : "", x -> {
+                    String id = t != null ? t.id : fixed ? Role.standard(role) : java.util.UUID.randomUUID().toString();
+                    change(t == null ? null : id, id, x -> {
                         x.title = s;
                         x.log = r.text();
                     });
+                    if (then != null) then.accept(id);
                 });
         if (t != null && fixed) b.setNeutralButton(T.t("Zurücksetzen"), (d, w) -> change(t.id, "", null));
         else if (t != null) b.setNeutralButton(T.t("Löschen"), (d, w) -> new Popup(a).setTitle(T.t("{0} löschen?", t.title)).setMessage(T.t("Personen mit dieser Rolle können danach nur noch ansehen, bis du ihnen eine andere gibst."))
@@ -1314,7 +1354,18 @@ final class TeamPage {
         void set(int role, String own);
     }
 
-    void pick(LinearLayout box, Store s, Thing now, Picked done) {
+    /** name liefert den Namen, wie er gerade im Formular steht. */
+    void pick(LinearLayout box, Store s, Thing now, java.util.function.Supplier<String> name, Picked done) {
+        LinearLayout inside = Ui.column(a);
+        box.addView(inside);
+        choose(inside, now, name, done);
+    }
+
+    private void choose(LinearLayout box, Thing now, java.util.function.Supplier<String> name, Picked done) {
+        box.removeAllViews();
+        Store s = home();
+        int[] role = {now.state};
+        String[] mine = {now.text};
         List<Integer> l = choices();
         List<Thing> own = own();
         String[] names = new String[l.size() + own.size()];
@@ -1322,12 +1373,32 @@ final class TeamPage {
         int at = l.indexOf(now.state);
         for (int i = 0; now.state == Role.OWN && i < own.size(); i++) if (own.get(i).id.equals(now.text)) at = l.size() + i;
         TextView text = Ui.text(a, at < 0 ? "" : explain(s, l, own, at), 14, Ui.DIM);
-        box.addView(Ui.text(a, T.t("Rolle"), 14, Ui.DIM), Ui.full(a, 14));
+        TextView single = Ui.button(a, "🎚️  " + T.t("Selbst festlegen, was zu sehen ist"), false, null);
+        box.addView(Ui.text(a, T.t("Was darf die Person sehen und ändern?"), 14, Ui.DIM), Ui.full(a, 14));
         box.addView(Ui.grid(a, names, at, i -> {
             text.setText(explain(s, l, own, i));
-            done.set(i < l.size() ? l.get(i) : Role.OWN, i < l.size() ? "" : own.get(i - l.size()).id);
+            role[0] = i < l.size() ? l.get(i) : Role.OWN;
+            mine[0] = i < l.size() ? "" : own.get(i - l.size()).id;
+            single.setVisibility(role[0] == Role.PARENT ? android.view.View.GONE : android.view.View.VISIBLE);
+            done.set(role[0], mine[0]);
         }), Ui.full(a, 6));
         box.addView(text, Ui.full(a, 6));
+        box.addView(single, Ui.full(a, 8));
+        single.setVisibility(role[0] == Role.PARENT ? android.view.View.GONE : android.view.View.VISIBLE);
+        single.setOnClickListener(v -> {
+            Thing own1 = role[0] == Role.OWN ? Rights.of(s.things, mine[0]) : null, base = own1 != null ? own1 : Rights.of(s.things, Role.standard(role[0]));
+            // Gilt die eigene Rolle auch für andere, bekommt diese Person eine eigene Kopie.
+            boolean shared = false;
+            for (Thing p : Person.all(s.things)) shared |= own1 != null && !p.id.equals(now.id) && p.state == Role.OWN && p.text.equals(own1.id);
+            Rights r = base != null ? Rights.read(base.log) : Rights.standard(role[0] == Role.OWN ? Role.VIEWER : role[0]);
+            String called = name.get().isEmpty() ? T.t("Eigene Rechte") : T.t("Nur für {0}", name.get());
+            edit(shared ? null : own1, Role.OWN, r, called, id -> {
+                now.state = Role.OWN;
+                now.text = id;
+                done.set(Role.OWN, id);
+                choose(box, now, name, done);
+            });
+        });
     }
 
     private static String explain(Store s, List<Integer> l, List<Thing> own, int i) {

@@ -356,7 +356,7 @@ public class Teams {
         check(Need.KEYS.length == Need.ITEMS.length && Need.NAMES.length == Need.ITEMS.length && Need.TEXTS.length == Need.ITEMS.length && Need.EMOJI.length == Need.ITEMS.length, "Bereiche vollständig");
         for (String n : Menus.ORGA) check(Need.has(n, new ArrayList<>(), 5), "ohne Auswahl alles");
         List<String> home = java.util.Collections.singletonList("home");
-        check(Need.has("Einkaufslisten", home, 5) && !Need.has("Kita", home, 5) && Need.has("Notfallkarte", home, 5) && Need.has("Flasche", home, 5), "nur Haushalt");
+        check(Need.has("Einkaufslisten", home, 5) && !Need.has("Betreuung", home, 5) && Need.has("Kita", home, 5) && Need.has("Notfallkarte", home, 5) && Need.has("Flasche", home, 5), "nur Haushalt");
         for (String[] l : Need.ITEMS) for (String n : l) for (String[] t : Track.ITEMS) check(!java.util.Arrays.asList(t).contains(n), "doppelt gefragt: " + n);
     }
 

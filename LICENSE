@@ -9,8 +9,10 @@ This licence applies to Zwergentakt from version 4.1. It consists of the unmodif
 
 - Der Quellcode ist für alle einsehbar.
 - Du darfst die App in der veröffentlichten Fassung kostenlos nutzen und unverändert weitergeben. Private und geschäftliche Nutzung sind dabei gleichgestellt.
-- Den Quellcode darfst du nur für dich privat verändern. Veränderte Fassungen darfst du weder veröffentlichen noch weitergeben.
+- Den Quellcode darfst du privat verändern, also für dich, deine Familie, deinen Freundeskreis und private Eltern- oder Krabbelgruppen. Das dürfen auch Kitas, Schulen, gemeinnützige und ehrenamtliche Organisationen für ihren eigenen Bedarf. Veränderte Fassungen darfst du weder veröffentlichen noch darüber hinaus weitergeben.
+- Den Quellcode gibt es nur an einer Stelle, im Repository des Rechteinhabers. Gib bitte den Link weiter, keine öffentliche Kopie.
 - Du darfst weder die App noch veränderte Fassungen verkaufen oder auf andere Weise kommerziell anbieten.
+- Kostenpflichtige Teile gibt es derzeit nicht. Kommen welche dazu, darfst du sie nur nach Bezahlung nutzen und die Bezahlung nicht umgehen.
 - Funktionen können sich in späteren Versionen ändern oder etwas kosten. Was du bis dahin damit gemacht hast, bleibt dir erhalten.
 
 Diese Zusammenfassung dient nur der Übersicht. Es gelten die Texte darunter.
@@ -21,10 +23,11 @@ Zusätzlich zur PolyForm Strict License 1.0.0 erlaubt der Rechteinhaber jeder Pe
 
 1. die veröffentlichte, unveränderte App für jeden Zweck zu nutzen. Private, berufliche und geschäftliche Nutzung sind gleichgestellt, zum Beispiel in der Familie, in der Kita, in einem Unternehmen, als Tagespflegeperson oder als Hebamme,
 2. den Quellcode zu lesen und ihn unverändert zu übersetzen, um ihn zu prüfen,
-3. die App und den Quellcode vollständig, unverändert und kostenlos weiterzugeben, wenn diese Lizenz und die Hinweise in NOTICE.md dabei sind,
-4. den Quellcode für den eigenen privaten Gebrauch zu verändern und die veränderte Fassung selbst privat zu nutzen. Diese Erlaubnis gilt ab Version 6.0.
+3. die veröffentlichte App vollständig, unverändert und kostenlos weiterzugeben. Den Quellcode weiterzugeben ist ab Version 6.0.32 nicht mehr erlaubt, auch nicht unverändert. Dafür genügt der Link zum Repository des Rechteinhabers,
+4. den Quellcode für den eigenen privaten Gebrauch zu verändern und die veränderte Fassung selbst privat zu nutzen. Diese Erlaubnis gilt ab Version 6.0. Was privater Gebrauch ist, steht unten bei den ergänzenden Regeln,
+5. den Quellcode für den eigenen Bedarf einer begünstigten Einrichtung zu verändern und die veränderte Fassung dort intern zu nutzen. Diese Erlaubnis gilt ab Version 6.0.32. Welche Einrichtungen das sind und was dabei gilt, steht unten bei den ergänzenden Regeln.
 
-Nicht erlaubt ist es, veränderte Fassungen des Quellcodes oder der App zu veröffentlichen, weiterzugeben oder geschäftlich zu nutzen. Nicht erlaubt ist es außerdem, die App oder eine veränderte Fassung zu verkaufen, zu vermieten oder auf andere Weise kommerziell anzubieten, sie unter eigenem Namen anzubieten oder sie über ein eigenes Konto in einen App-Store zu stellen. Wer die unveränderte App bei der eigenen Arbeit nutzt, bietet sie damit nicht kommerziell an. Name, Symbol und Bilder von Zwergentakt dürfen nur zusammen mit der unveränderten App verwendet werden.
+Nicht erlaubt ist es, veränderte Fassungen des Quellcodes oder der App zu veröffentlichen, weiterzugeben oder geschäftlich zu nutzen, soweit die Erlaubnisse 4 und 5 nichts anderes sagen. Nicht erlaubt ist es außerdem, die App oder eine veränderte Fassung zu verkaufen, zu vermieten oder auf andere Weise kommerziell anzubieten, sie unter eigenem Namen anzubieten oder sie über ein eigenes Konto in einen App-Store zu stellen. Wer die unveränderte App bei der eigenen Arbeit nutzt, bietet sie damit nicht kommerziell an. Name, Symbol und Bilder von Zwergentakt dürfen nur zusammen mit der unveränderten App verwendet werden. In einer nach Erlaubnis 4 oder 5 veränderten Fassung dürfen sie bleiben, solange diese privat oder intern genutzt wird.
 
 ### Spätere Versionen und kostenpflichtige Funktionen
 
@@ -32,7 +35,38 @@ Es gibt keine Zusage, dass Funktionen dauerhaft kostenlos bleiben. Der Rechteinh
 
 Zugesagt ist: Alles, was du bis dahin mit einer solchen Funktion eingetragen oder erstellt hast, bleibt dir erhalten.
 
-Für jede veröffentlichte Version gilt die Fassung dieser Lizenz, mit der sie erschienen ist. Dieser Abschnitt gilt ab Version 5.8.
+Ab Version 6.0.32 gilt außerdem:
+
+- Für Teile, die als kostenpflichtig gekennzeichnet sind, gelten weder die PolyForm Strict License 1.0.0 noch die zusätzlichen Erlaubnisse. Ihr Quellcode darf gelesen werden, soweit er veröffentlicht ist. Genutzt werden dürfen sie nur nach Bezahlung und zu den Bedingungen, die dort genannt sind. Ihr Quellcode kann auch ganz fehlen.
+- Den übrigen Quellcode nach den Erlaubnissen 4 und 5 zu verändern bleibt erlaubt. Diese Erlaubnisse umfassen aber nicht, kostenpflichtige Teile ohne Bezahlung freizuschalten, eine Prüfung der Bezahlung zu entfernen oder zu umgehen oder eigene Bezahlfunktionen einzubauen.
+
+Zwingende gesetzliche Rechte bleiben unberührt.
+
+Für jede veröffentlichte Version gilt die Fassung dieser Lizenz, mit der sie erschienen ist. Dieser Abschnitt gilt ab Version 5.8, die Regeln zu gekennzeichneten kostenpflichtigen Teilen ab Version 6.0.32.
+
+### Ergänzende Regeln ab Version 6.0.32
+
+Vorrang: Widersprechen sich die PolyForm Strict License 1.0.0 und die Regeln für gekennzeichnete kostenpflichtige Teile, gelten die Regeln für die kostenpflichtigen Teile. Die Regeln zur Haftung in diesem Abschnitt gehen dem Abschnitt „No Liability“ der PolyForm Strict License 1.0.0 vor.
+
+Veränderungen im privaten Gebrauch: Privat ist der Gebrauch durch dich, deinen Haushalt und deine Familie, auch wenn sie an mehreren Orten wohnt, durch Personen, die eure Kinder privat betreuen, durch deinen Freundeskreis und durch private Elterngruppen, Krabbelgruppen und ähnliche private Gruppen. Privat ist eine Gruppe, wenn sich ihre Mitglieder persönlich kennen, sie nicht für jeden offen ist und niemand damit Geld verdient. Ihr dürft die veränderte Fassung auf euren eigenen Geräten nutzen und sie euch dafür untereinander kostenlos geben. In der App muss dann gut sichtbar stehen, dass sie verändert wurde und nicht vom Rechteinhaber stammt. Nicht mehr privat ist es, sie darüber hinaus weiterzugeben, zum Beispiel in einer offenen Gruppe im Internet, über einen öffentlichen Link oder zum Herunterladen, oder sie für einen Betrieb oder gegen Bezahlung zu nutzen.
+
+Veränderungen in begünstigten Einrichtungen: Begünstigt sind Kitas, Kindertagespflege, Schulen und andere Einrichtungen der Betreuung und Bildung von Kindern und Jugendlichen, unabhängig von ihrem Träger, außerdem gemeinnützige Organisationen und ehrenamtliche Gruppen und Vereine ohne Gewinnabsicht. Wer dort arbeitet oder ehrenamtlich mithilft, darf den Quellcode mit Zustimmung der Einrichtung für deren eigenen Bedarf verändern. Dabei gilt:
+
+- Die veränderte Fassung darf nur innerhalb dieser Einrichtung und von den Personen genutzt werden, die dort arbeiten oder mithelfen. Familien und andere Einrichtungen, auch solche desselben Trägers, bekommen die unveränderte App.
+- Für die veränderte Fassung und ihre Nutzung darf kein Geld verlangt werden. Die üblichen Beiträge der Einrichtung, zum Beispiel für die Betreuung, sind davon nicht betroffen.
+- In der App muss gut sichtbar stehen, dass sie verändert wurde und nicht vom Rechteinhaber stammt.
+- Für die Veränderungen, den Datenschutz und die Sicherheit der veränderten Fassung ist die Einrichtung selbst verantwortlich.
+- Endet die Mitarbeit einer Person, darf sie die veränderte Fassung nicht mitnehmen oder anderswo verwenden.
+
+Für andere Unternehmen und für alles darüber hinaus ist vorher eine schriftliche Erlaubnis des Rechteinhabers nötig.
+
+Kopien des Quellcodes: Den Quellcode darfst du herunterladen und nicht öffentlich aufbewahren, soweit du das zum Lesen, zum Prüfen oder für eine erlaubte Veränderung brauchst. Nicht erlaubt ist es, den Quellcode oder Teile davon an anderer Stelle öffentlich zugänglich zu machen, ob verändert oder unverändert, zum Beispiel als Spiegelung, als neues Repository oder als Datei zum Herunterladen. Ein Fork innerhalb von GitHub ist nur so weit erlaubt, wie die Nutzungsbedingungen von GitHub dieses Recht geben. Veränderungen dürfen darin nicht öffentlich sein. Ausgenommen ist eine Kopie, die nur dazu dient, dem Rechteinhaber eine Änderung vorzuschlagen, solange dieser Vorschlag offen ist.
+
+Beiträge: Wer dem Rechteinhaber einen Beitrag zur Aufnahme in Zwergentakt schickt, zum Beispiel Code, Übersetzungen, Texte oder Bilder, behält das Urheberrecht daran. Der Rechteinhaber erhält daran kostenlos das nicht ausschließliche, weltweite, zeitlich unbegrenzte, unwiderrufliche und übertragbare Recht, den Beitrag für jeden Zweck zu nutzen, zu verändern, zu veröffentlichen, weiterzugeben und unter anderen Bedingungen zu lizenzieren, auch in kostenpflichtigen Teilen. Wer einen Beitrag schickt, versichert, dass er dazu berechtigt ist. Ein Anspruch auf Aufnahme oder Bezahlung besteht nicht.
+
+Haftung: Die kostenlose App wird so bereitgestellt, wie sie ist. Der Rechteinhaber haftet nach den gesetzlichen Vorschriften bei Vorsatz und grober Fahrlässigkeit, bei der Verletzung von Leben, Körper oder Gesundheit, nach dem Produkthaftungsgesetz und überall dort, wo das Gesetz eine Haftung zwingend vorschreibt. Darüber hinaus ist die Haftung ausgeschlossen, soweit das Gesetz es erlaubt.
+
+Nur Richtwerte: Angaben zu Schlaf, Entwicklung, Ernährung und Gesundheit sind Richtwerte und können falsch oder veraltet sein. Sie sind keine Diagnose und ersetzen keinen ärztlichen Rat. Im Notfall gilt der Notruf 112.
 
 ## Additional permissions
 
@@ -40,10 +74,11 @@ In addition to the PolyForm Strict License 1.0.0, the licensor allows everyone, 
 
 1. to use the published, unmodified app for any purpose. Private, professional and business use are treated equally, for example in a family, in daycare, in a company or as a midwife,
 2. to read the source code and to compile it unmodified in order to review it,
-3. to pass on the app and the source code completely, unmodified and free of charge, provided this licence and the notices in NOTICE.md are included,
-4. to modify the source code for their own private use and to use the modified version privately themselves. This permission applies from version 6.0.
+3. to pass on the published app completely, unmodified and free of charge. From version 6.0.32, passing on the source code is no longer permitted, not even unmodified. The link to the licensor's repository serves that purpose,
+4. to modify the source code for their own private use and to use the modified version privately themselves. This permission applies from version 6.0. What counts as private use is set out below in the supplementary rules,
+5. to modify the source code for the own needs of an eligible organisation and to use the modified version internally there. This permission applies from version 6.0.32. Which organisations are eligible and what applies is set out below in the supplementary rules.
 
-You may not publish, pass on or use for business any modified version of the source code or the app. You also may not sell, rent out or otherwise commercially offer the app or a modified version, offer it under your own name or publish it in an app store through your own account. Using the unmodified app in your own work does not count as offering it commercially. The name, icon and images of Zwergentakt may only be used together with the unmodified app.
+You may not publish, pass on or use for business any modified version of the source code or the app, except as far as permissions 4 and 5 say otherwise. You also may not sell, rent out or otherwise commercially offer the app or a modified version, offer it under your own name or publish it in an app store through your own account. Using the unmodified app in your own work does not count as offering it commercially. The name, icon and images of Zwergentakt may only be used together with the unmodified app. They may remain in a version modified under permission 4 or 5 as long as it is used privately or internally.
 
 ### Later versions and paid features
 
@@ -51,7 +86,38 @@ There is no promise that features will stay free of charge permanently. In later
 
 What is promised: everything you have entered or created with such a feature up to then remains yours and is kept.
 
-Each published version is covered by the wording of this licence it was released with. This section applies from version 5.8.
+From version 6.0.32 the following also applies:
+
+- Neither the PolyForm Strict License 1.0.0 nor the additional permissions apply to parts that are marked as paid. Their source code may be read as far as it is published. They may only be used after payment and under the terms stated there. Their source code may also be left out entirely.
+- Modifying the remaining source code under permissions 4 and 5 stays permitted. These permissions do not, however, include unlocking paid parts without payment, removing or bypassing a payment check, or adding payment features of your own.
+
+Mandatory statutory rights remain unaffected.
+
+Each published version is covered by the wording of this licence it was released with. This section applies from version 5.8, the rules on parts marked as paid from version 6.0.32.
+
+### Supplementary rules from version 6.0.32
+
+Precedence: If the PolyForm Strict License 1.0.0 and the rules for parts marked as paid conflict, the rules for paid parts apply. The liability rules in this section take precedence over the “No Liability” section of the PolyForm Strict License 1.0.0.
+
+Modifications for private use: Private use means use by you, your household and your family, even if it lives in several places, by people who look after your children privately, by your circle of friends and by private parents' groups, playgroups and similar private groups. A group is private if its members know each other personally, it is not open to everyone and nobody makes money from it. You may use the modified version on your own devices and give it to each other free of charge for that purpose. The app must then clearly show that it has been modified and does not come from the licensor. It is no longer private to pass it on beyond that, for example in an open group on the internet, through a public link or for download, or to use it for a business or for payment.
+
+Modifications in eligible organisations: Eligible are daycare centres, childminders, schools and other institutions for the care and education of children and young people, regardless of who runs them, as well as charitable organisations and volunteer groups and associations that do not aim to make a profit. Anyone who works or volunteers there may, with the organisation's consent, modify the source code for its own needs. The following applies:
+
+- The modified version may only be used within this organisation and by the people who work or volunteer there. Families and other organisations, including those run by the same body, receive the unmodified app.
+- No money may be charged for the modified version or its use. The organisation's usual fees, for example for childcare, are not affected.
+- The app must clearly show that it has been modified and does not come from the licensor.
+- The organisation itself is responsible for the modifications and for the data protection and security of the modified version.
+- When a person stops working or volunteering there, they may not take the modified version with them or use it elsewhere.
+
+Other companies, and anyone who wants to go beyond this, need prior written permission from the licensor.
+
+Copies of the source code: You may download the source code and keep it non-publicly as far as you need it for reading, for reviewing or for a permitted modification. You may not make the source code or parts of it publicly accessible elsewhere, whether modified or unmodified, for example as a mirror, as a new repository or as a file for download. A fork within GitHub is only permitted as far as the GitHub Terms of Service grant that right. Modifications in it must not be public. This does not apply to a copy that only serves to propose a change to the licensor, for as long as that proposal is open.
+
+Contributions: Anyone who sends the licensor a contribution for inclusion in Zwergentakt, for example code, translations, texts or images, keeps the copyright in it. The licensor receives, free of charge, the non-exclusive, worldwide, perpetual, irrevocable and transferable right to use, modify, publish and distribute the contribution for any purpose and to license it under other terms, including in paid parts. Anyone who sends a contribution confirms that they are entitled to do so. There is no claim to inclusion or payment.
+
+Liability: The free app is provided as it is. The licensor is liable under the statutory provisions for intent and gross negligence, for injury to life, body or health, under the German Product Liability Act and wherever the law makes liability mandatory. Any further liability is excluded as far as the law allows.
+
+Guide values only: Information on sleep, development, nutrition and health consists of guide values and may be wrong or out of date. It is not a diagnosis and does not replace medical advice. In an emergency in Europe, call 112.
 
 If the German and the English text of these additional permissions differ, the German text applies.
 

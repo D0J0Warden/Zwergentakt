@@ -30,6 +30,11 @@ final class Almanac {
     private final MainActivity a;
     private final DatesPage dates;
     private LocalDate at, picked;
+    /** Der Tag, an dem zuletzt gezeichnet wurde, und ob der Kalender absichtlich an einem anderen Tag aufgeht. */
+    private LocalDate drawn;
+    private boolean kept;
+    /** Die Feiertage des gezeigten Zeitraums. */
+    private Map<Long, Feast.Day> feasts = new HashMap<>();
 
     Almanac(MainActivity a, DatesPage dates) {
         this.a = a;
@@ -45,13 +50,16 @@ final class Almanac {
     }
 
     private void mode(int m) {
-        // Beim Wechsel bleibt der gewählte Tag im Blick, sonst heute.
-        if (at != null && mode() != LIST) {
-            LocalDate[] r = range(mode(), at);
-            for (LocalDate d : new LocalDate[] {today(), picked}) if (d != null && !d.isBefore(r[0]) && !d.isAfter(r[1])) at = d;
-        }
+        // Jede Ansicht beginnt bei heute, auch nach dem Blättern.
+        at = picked = null;
         prefs().edit().putInt("view", m).apply();
         a.render();
+    }
+
+    /** Beim Öffnen der Seite: heute, außer die Suche hat einen Tag gewählt. */
+    void fresh() {
+        if (!kept) at = picked = null;
+        kept = false;
     }
 
     boolean on() {
@@ -93,12 +101,16 @@ final class Almanac {
     /** true = darunter stehen schon Knöpfe zum Eintragen an dem gewählten Tag. */
     boolean draw(LinearLayout page) {
         LocalDate today = today();
+        // Lief die App über Mitternacht weiter, gilt der neue Tag.
+        if (drawn != null && !drawn.equals(today)) at = picked = null;
+        drawn = today;
         if (at == null || at.isBefore(Dates.first(today)) || at.isAfter(Dates.last(today))) at = today;
         int mode = mode();
         LocalDate[] r = range(mode, at);
         head(page, mode, r, today);
         List<Dates.Row> rows = dates.span(r[0].toEpochDay(), r[1].toEpochDay());
         List<Object[]> free = dates.free(r[0].toEpochDay(), r[1].toEpochDay());
+        feasts = dates.feasts(r[0].toEpochDay(), r[1].toEpochDay());
         Map<Long, List<Dates.Row>> days = new HashMap<>();
         for (Dates.Row x : rows) days.computeIfAbsent(x.epoch(a.zone), k -> new ArrayList<>()).add(x);
         Set<Long> off = new HashSet<>();
@@ -112,7 +124,8 @@ final class Almanac {
         }
         if (mode == YEAR) {
             year(page, r[0], days, off, today);
-            legend(page, days, true);
+            legend(page, r, true);
+            if (dates.filtered()) dates.find.range(page, r[0].toEpochDay(), r[1].toEpochDay());
             a.life.hint(page, T.t("Tippe auf einen Monat, um ihn groß zu sehen."));
             return false;
         }
@@ -122,9 +135,13 @@ final class Almanac {
             if (mode == QUARTER) page.addView(Ui.title(a, m.format(T.date("LLLL yyyy"))));
             month(page, m, days, off, today);
         }
-        legend(page, days, false);
+        legend(page, r, false);
+        // Mit Filter steht hier alles davon. Ein angetippter Tag bleibt darüber, sonst sähe man ihn nicht.
+        boolean all = dates.filtered(), low = all && today.equals(picked);
+        if (all && low) dates.find.range(page, r[0].toEpochDay(), r[1].toEpochDay());
         if (picked == null) a.life.hint(page, T.t("Tippe auf einen Tag, um seine Termine zu sehen."));
         else day(page, picked, days, free, today, true);
+        if (all && !low) dates.find.range(page, r[0].toEpochDay(), r[1].toEpochDay());
         if (Holidays.known() < r[1].toEpochDay() && !free.isEmpty()) a.life.hint(page, T.t("Amtliche Schulferien kennt die App erst bis {0}.", LifePage.date(Holidays.known())));
         return picked != null;
     }
@@ -158,6 +175,8 @@ final class Almanac {
     void pick(LocalDate d) {
         prefs().edit().putInt("view", MONTH).apply();
         at = picked = d;
+        kept = true;
+        drawn = today();
     }
 
     private void go(LocalDate d) {
@@ -215,8 +234,9 @@ final class Almanac {
     private View cell(LocalDate d, List<Dates.Row> rows, boolean free, LocalDate today) {
         LinearLayout c = Ui.column(a), marks = Ui.row(a);
         boolean on = d.equals(picked);
+        Feast.Day feast = feasts.get(d.toEpochDay());
         c.setGravity(Gravity.CENTER);
-        android.graphics.drawable.RippleDrawable back = Ui.box(a, on ? Ui.RAISED : free ? Ui.TODO : Ui.SURFACE, 10);
+        android.graphics.drawable.RippleDrawable back = Ui.box(a, on ? Ui.RAISED : feast != null && !feast.partly ? Ui.FEAST : free ? Ui.TODO : Ui.SURFACE, 10);
         // Der gewählte Tag bekommt einen Rand statt einer Füllung, sonst gingen die Farben der Personen unter.
         if (on) ((android.graphics.drawable.GradientDrawable) back.getDrawable(0)).setStroke(Ui.dp(a, 2), Ui.ACCENT);
         c.setBackground(back);
@@ -228,15 +248,28 @@ final class Almanac {
         boolean cake = false;
         if (rows != null) for (Dates.Row r : rows) cake |= r.kind.equals(Birthdays.NAME);
         List<Object[]> l = marks(rows);
+        List<Thing> bins = dates.bins(d.toEpochDay());
         int room = MONTHLY - (cake ? 1 : 0);
         if (cake) marks.addView(Ui.text(a, "🎂", 10, Ui.TEXT));
         // Reicht der Platz nicht, steht statt des letzten Dreiecks ein Plus.
         for (int k = 0; k < (l.size() > room ? room - 1 : l.size()); k++) marks.addView(new Tri(a, dates.color((String) l.get(k)[0]), (Integer) l.get(k)[1]), size());
         if (l.size() > room) marks.addView(Ui.text(a, "+", 11, Ui.TEXT));
         c.addView(marks, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, Ui.dp(a, 16)));
+        if (!bins.isEmpty()) {
+            // Je Tonne ein Stück Balken am unteren Rand.
+            LinearLayout bar = Ui.row(a);
+            for (Thing t : bins) {
+                LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, Ui.dp(a, 6), 1);
+                p.setMargins(Ui.dp(a, 1), 0, Ui.dp(a, 1), 0);
+                bar.addView(strip(Bins.COLORS[Bins.kind(t)]), p);
+            }
+            LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, Ui.dp(a, 6));
+            p.setMargins(Ui.dp(a, 5), 0, Ui.dp(a, 5), 0);
+            c.addView(bar, p);
+        }
         c.setSelected(on);
         // Vorgelesen wird der ganze Tag, die Dreiecke allein sagen nichts.
-        c.setContentDescription(d.format(T.date("EEEE, d. MMMM")) + ", " + count(rows) + (l.isEmpty() ? "" : ", " + T.t("Für: {0}", who(l))) + (cake ? ", " + T.t("Geburtstag") : "") + (free ? ", " + T.t("Schulferien") : ""));
+        c.setContentDescription(d.format(T.date("EEEE, d. MMMM")) + (feast == null ? "" : ", " + feast.name) + ", " + count(rows) + (l.isEmpty() ? "" : ", " + T.t("Für: {0}", who(l))) + (cake ? ", " + T.t("Geburtstag") : "") + (free ? ", " + T.t("Schulferien") : "") + (bins.isEmpty() ? "" : ", " + T.t("Müllabfuhr") + ": " + Bins.names(bins)));
         for (int i = 0; i < c.getChildCount(); i++) c.getChildAt(i).setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
         c.setOnClickListener(v -> {
             picked = d;
@@ -262,6 +295,12 @@ final class Almanac {
         return v;
     }
 
+    private View strip(int color) {
+        View v = new View(a);
+        v.setBackground(Ui.box(a, color, 3));
+        return v;
+    }
+
     private LinearLayout.LayoutParams size() {
         LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(Ui.dp(a, 9), Ui.dp(a, 9));
         p.setMargins(Ui.dp(a, 1), 0, Ui.dp(a, 1), 0);
@@ -269,53 +308,65 @@ final class Almanac {
     }
 
     /** Erst wer, dann was. */
-    private void legend(LinearLayout page, Map<Long, List<Dates.Row>> days, boolean year) {
-        Set<String> there = new HashSet<>();
-        for (List<Dates.Row> l : days.values()) for (Object[] x : marks(l)) there.add((String) x[0]);
-        List<View> icons = new ArrayList<>();
-        List<String> names = new ArrayList<>();
+    private void legend(LinearLayout page, LocalDate[] r, boolean year) {
+        Set<String> there = dates.there(r[0].toEpochDay(), r[1].toEpochDay());
+        List<View> cells = new ArrayList<>();
         List<String> all = new ArrayList<>(dates.names());
         all.add(0, "");
         for (String n : there) if (!all.contains(n)) all.add(n);
-        for (String n : all) if (there.contains(n)) {
-            icons.add(new Tri(a, dates.color(n), Tri.UP));
-            names.add(n.isEmpty() ? T.t("Alle") : n);
-        }
-        rows(page, icons, names, 10);
-        icons.clear();
-        names.clear();
-        int[] ways = {Tri.UP, Tri.DOWN, Tri.SIDE};
-        String[] kinds = {T.t("Termin"), T.t("Schule und Kita"), T.t("Schließtag")};
-        for (int i = 0; i < 3; i++) {
-            icons.add(new Tri(a, Ui.DIM, ways[i]));
-            names.add(kinds[i]);
-        }
-        icons.add(year ? new Tri(a, Ui.NOTE_TITLE, Tri.UP) : Ui.text(a, "🎂", 11, Ui.TEXT));
-        names.add(T.t("Geburtstag"));
-        icons.add(dot(Ui.TODO));
-        names.add(T.t("Schulferien"));
-        rows(page, icons, names, 8);
+        for (String n : all) if (there.contains(n)) cells.add(sign(new Tri(a, dates.color(n), Tri.UP), n.isEmpty() ? T.t("Alle") : n, dates.picked(n), () -> dates.pick(n)));
+        rows(page, cells, 8);
+        cells.clear();
+        cells.add(sign(new Tri(a, Ui.DIM, Tri.UP), T.t("Termin"), DatesPage.OWN));
+        cells.add(sign(new Tri(a, Ui.DIM, Tri.DOWN), T.t("Schule und Kita"), DatesPage.SCHOOL));
+        cells.add(sign(new Tri(a, Ui.DIM, Tri.SIDE), T.t("Schließtag"), DatesPage.CLOSED));
+        cells.add(sign(year ? new Tri(a, Ui.NOTE_TITLE, Tri.UP) : Ui.text(a, "🎂", 11, Ui.TEXT), T.t("Geburtstag"), DatesPage.CAKES));
+        cells.add(sign(dot(Ui.TODO), T.t("Schulferien"), DatesPage.FREE));
+        if (dates.feasting()) cells.add(sign(dot(Ui.FEAST), T.t("Feiertag"), DatesPage.FEAST));
+        boolean bins = a.bins.linked() || dates.bins();
+        if (bins) cells.add(sign(Ui.text(a, "🗑️", 11, Ui.TEXT), T.t("Müllabfuhr"), DatesPage.BINS));
+        rows(page, cells, 6);
+        cells.clear();
+        // Welcher Balken welche Tonne ist. Jeder davon filtert auf diese eine Tonne.
+        Set<String> seen = new HashSet<>();
+        if (bins) for (Thing t : Bins.all(a.bins.things())) if (seen.add(Bins.key(t))) cells.add(sign(strip(Bins.COLORS[Bins.kind(t)]), Bins.label(t), dates.picked(t), () -> dates.pick(t)));
+        rows(page, cells, 6);
+        a.life.hint(page, T.t("Tippe auf ein Zeichen, um nur das zu sehen. Noch ein Tipp zeigt wieder alles."));
     }
 
     /** Drei je Zeile, untereinander ausgerichtet. */
-    private void rows(LinearLayout page, List<View> icons, List<String> names, int top) {
+    private void rows(LinearLayout page, List<View> cells, int top) {
         LinearLayout row = null;
-        for (int i = 0; i < icons.size(); i++) {
+        for (int i = 0; i < cells.size(); i++) {
             if (i % 3 == 0) page.addView(row = Ui.row(a), Ui.full(a, i == 0 ? top : 4));
-            LinearLayout one = Ui.row(a);
-            one.setGravity(Gravity.CENTER_VERTICAL);
-            mark(one, icons.get(i), icons.get(i) instanceof TextView ? 0 : 11, names.get(i));
-            row.addView(one, Ui.share(a, i % 3 == 0 ? 0 : 6));
+            row.addView(cells.get(i), Ui.share(a, i % 3 == 0 ? 0 : 4));
         }
-        for (int i = icons.size(); i % 3 != 0; i++) row.addView(new View(a), Ui.share(a, 6));
+        for (int i = cells.size(); i % 3 != 0; i++) row.addView(new View(a), Ui.share(a, 4));
     }
 
-    private void mark(LinearLayout row, View v, int side, String name) {
-        LinearLayout.LayoutParams p = side == 0 ? new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT) : new LinearLayout.LayoutParams(Ui.dp(a, side), Ui.dp(a, side));
+    private View sign(View v, String name, int kind) {
+        return sign(v, name, dates.picked(kind), () -> dates.pick(kind));
+    }
+
+    /** Zeichen und Name, zum Filtern antippbar. */
+    private View sign(View v, String name, boolean on, Runnable tap) {
+        LinearLayout one = Ui.row(a);
+        one.setGravity(Gravity.CENTER_VERTICAL);
+        one.setMinimumHeight(Ui.dp(a, 44));
+        one.setPadding(Ui.dp(a, 8), Ui.dp(a, 4), Ui.dp(a, 6), Ui.dp(a, 4));
+        android.graphics.drawable.RippleDrawable back = Ui.box(a, on ? Ui.RAISED : Ui.SURFACE, 10);
+        // Die Farbe des Zeichens bleibt erkennbar, deshalb ein Rand statt einer Füllung.
+        if (on) ((android.graphics.drawable.GradientDrawable) back.getDrawable(0)).setStroke(Ui.dp(a, 2), Ui.ACCENT);
+        one.setBackground(back);
+        LinearLayout.LayoutParams p = v instanceof TextView ? new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT) : new LinearLayout.LayoutParams(Ui.dp(a, 11), Ui.dp(a, 11));
         p.setMarginEnd(Ui.dp(a, 6));
-        row.addView(v, p);
-        TextView t = Ui.text(a, name, 13, Ui.DIM);
-        row.addView(t, Ui.share(a, 0));
+        one.addView(v, p);
+        one.addView(Ui.text(a, name, 13, on ? Ui.TEXT : Ui.DIM), Ui.share(a, 0));
+        for (int i = 0; i < one.getChildCount(); i++) one.getChildAt(i).setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
+        one.setSelected(on);
+        one.setContentDescription(T.t("Filter: {0}", name) + ", " + (on ? T.t("An") : T.t("Aus")));
+        one.setOnClickListener(x -> tap.run());
+        return one;
     }
 
     // ---------------------------------------------------------------- Ein Tag
@@ -329,6 +380,7 @@ final class Almanac {
         Map<String, List<String>> off = new LinkedHashMap<>();
         for (Object[] f : free) if (((Holidays.Span) f[0]).has(e)) off.computeIfAbsent(T.t(((Holidays.Span) f[0]).title), k -> new ArrayList<>()).add((String) f[1]);
         for (Map.Entry<String, List<String>> f : off.entrySet()) page.addView(Ui.text(a, "🏖️ " + f.getKey() + " (" + dates.who(f.getValue()) + ")", 14, Ui.DIM), Ui.full(a, 4));
+        dates.meals(page, e);
         List<Dates.Row> l = days.get(e);
         if (l != null) for (Dates.Row r : l) dates.row(page, r);
         else page.addView(Ui.text(a, T.t("Nichts eingetragen"), 14, Ui.DIM), Ui.full(a, 4));
@@ -341,10 +393,11 @@ final class Almanac {
 
     private void year(LinearLayout page, LocalDate first, Map<Long, List<Dates.Row>> days, Set<Long> off, LocalDate today) {
         LinearLayout row = null;
+        Map<Long, List<Thing>> bins = dates.binned(first.toEpochDay(), first.plusYears(1).toEpochDay() - 1);
         for (int i = 0; i < 12; i++) {
             if (i % 3 == 0) page.addView(row = Ui.row(a), Ui.full(a, 8));
             YearMonth m = YearMonth.from(first).plusMonths(i);
-            Small v = new Small(a, m, days, off, today, dates);
+            Small v = new Small(a, m, days, bins, off, feasts, today, dates);
             v.setOnClickListener(x -> {
                 at = m.atDay(1);
                 prefs().edit().putInt("view", MONTH).apply();
@@ -359,13 +412,17 @@ final class Almanac {
         private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final YearMonth month;
         private final Set<Long> off;
+        private final Map<Long, Feast.Day> feasts;
         private final LocalDate today;
         /** Je Tag die Farben und Richtungen, einmal ausgerechnet und nicht bei jedem Zeichnen. */
         private final int[][] tris = new int[32][];
         private final boolean[] cakes = new boolean[32];
+        private final Map<Long, List<Thing>> bins;
 
-        Small(Context c, YearMonth month, Map<Long, List<Dates.Row>> days, Set<Long> off, LocalDate today, DatesPage dates) {
+        Small(Context c, YearMonth month, Map<Long, List<Dates.Row>> days, Map<Long, List<Thing>> bins, Set<Long> off, Map<Long, Feast.Day> feasts, LocalDate today, DatesPage dates) {
             super(c);
+            this.feasts = feasts;
+            this.bins = bins;
             this.month = month;
             this.off = off;
             this.today = today;
@@ -404,13 +461,22 @@ final class Almanac {
                 int at = first + n - 1, col = T.rtl() ? 6 - at % 7 : at % 7;
                 float x = pad + (col + 0.5f) * wide, y = top + (at / 7 + 0.5f) * high;
                 LocalDate day = month.atDay(n);
-                if (off.contains(day.toEpochDay())) {
-                    paint.setColor(Ui.TODO);
+                Feast.Day feast = feasts.get(day.toEpochDay());
+                boolean red = feast != null && !feast.partly;
+                if (red || off.contains(day.toEpochDay())) {
+                    paint.setColor(red ? Ui.FEAST : Ui.TODO);
                     c.drawRect(x - wide / 2, y - high / 2 + d, x + wide / 2, y + high / 2 - d, paint);
                 }
                 int count = tris[n].length / 2 + (cakes[n] ? 1 : 0);
                 paint.setColor(day.equals(today) ? Ui.ACCENT : count > 0 ? Ui.TEXT : Ui.DIM);
                 c.drawText(n + "", x, y + (count > 0 ? 0 : 3.5f * d), paint);
+                // Nur mit dem Filter „Müllabfuhr“, sonst wäre es zu voll.
+                List<Thing> out = bins.getOrDefault(day.toEpochDay(), java.util.Collections.emptyList());
+                float piece = (wide - 3 * d) / Math.max(1, out.size());
+                for (int k = 0; k < out.size(); k++) {
+                    paint.setColor(Bins.COLORS[Bins.kind(out.get(k))]);
+                    c.drawRect(x - wide / 2 + 1.5f * d + k * piece, y + 5.5f * d, x - wide / 2 + 1.5f * d + (k + 1) * piece, y + 8.5f * d, paint);
+                }
                 // Darunter wer an dem Tag etwas hat. Geburtstage stehen vorn und sind gelb.
                 float gap = 0.3f * d, half = Math.min(2.4f * d, (wide - 2.4f * d - 2 * gap * (count - 1)) / (2 * count)), left = x - (count - 1) * (half + gap);
                 for (int k = 0; k < count; k++) {

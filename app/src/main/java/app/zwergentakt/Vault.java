@@ -87,6 +87,46 @@ final class Vault {
         return new Lock(OPEN, salt, 0, mac(OPEN, salt));
     }
 
+    /** So steht das Schlüsselpaar eines Geräts unter den bekannten Codes, nur im Speicher der App. */
+    private static final String PAIR = "paar ";
+    static final String OWN = "own", INVITE = "invite";
+
+    static String pair(byte[][] pair) {
+        return PAIR + text(pair[0]);
+    }
+
+    /** Schloss für ein Gerät: Zumachen kann es jeder, aufmachen nur der geheime Schlüssel dazu. */
+    static Lock own(byte[] pub) throws GeneralSecurityException {
+        byte[][] once = Curve.pair();
+        return new Lock(OWN, once[1], 0, Pact.derive(Pact.shared(once, pub), once[1], "Datei"));
+    }
+
+    /** Dasselbe für eine offene Einladung. box enthält deren geheimen Schlüssel, und den öffnet der Code. */
+    static Lock invite(byte[] pub, byte[] box) throws GeneralSecurityException {
+        Lock l = own(pub);
+        return new Lock(INVITE, Pact.join(l.salt, box), 0, l.key);
+    }
+
+    private static byte[] own(byte[] priv, byte[] once) throws GeneralSecurityException {
+        return Pact.derive(Pact.shared(new byte[][] {priv}, once), once, "Datei");
+    }
+
+    /** Verschlossen mit einem Einladungscode: Zufall und Inhalt. */
+    static byte[] box(String code, byte[] data) throws GeneralSecurityException {
+        byte[] salt = random(16);
+        return Pact.join(salt, encrypt(mac(code, salt), new byte[12], data));
+    }
+
+    /** null = falscher Code. */
+    static byte[] unbox(String code, byte[] box) {
+        if (box.length < 32) return null;
+        try {
+            return decrypt(mac(code, Arrays.copyOf(box, 16)), new byte[12], Arrays.copyOfRange(box, 16, box.length));
+        } catch (GeneralSecurityException e) {
+            return null;
+        }
+    }
+
     static byte[] stretch(String password, byte[] salt, int rounds) {
         // Dasselbe Zeichen kann je nach Tastatur verschieden gespeichert sein, etwa ä.
         char[] p = java.text.Normalizer.normalize(password, java.text.Normalizer.Form.NFC).toCharArray();
@@ -203,7 +243,7 @@ final class Vault {
         boolean parts = Zwergenfile.is(text);
         JSONObject o = parts ? Zwergenfile.head(text) : new JSONObject(text);
         if (!o.has("vault")) return text;
-        if (o.getInt("vault") > (parts ? 3 : 2)) throw new JSONException("Neuere Version");
+        if (o.getInt("vault") > (parts ? 4 : 2)) throw new JSONException("Neuere Version");
         boolean askPassword = false, askCode = false;
         try {
             JSONArray locks = o.getJSONArray("locks");
@@ -216,6 +256,15 @@ final class Vault {
                 } else if (type.equals(CODE)) {
                     askCode = true;
                     for (String c : codes) if (key == null && !c.isEmpty()) key = unlock(l, mac(c, salt));
+                } else if (type.equals(OWN)) {
+                    askCode = true;
+                    for (String c : codes) if (key == null && c.startsWith(PAIR)) key = unlock(l, own(Base64.getDecoder().decode(c.substring(PAIR.length())), salt));
+                } else if (type.equals(INVITE)) {
+                    askCode = true;
+                    for (String c : codes) {
+                        byte[] priv = key != null || c.isEmpty() || c.startsWith(PAIR) ? null : unbox(c, Arrays.copyOfRange(salt, 64, salt.length));
+                        if (priv != null) key = unlock(l, own(Arrays.copyOf(priv, 32), Arrays.copyOf(salt, 64)));
+                    }
                 } else if (type.equals(PASSWORD)) {
                     askPassword = true;
                     int rounds = l.getInt("rounds");
@@ -261,7 +310,7 @@ final class Vault {
         return Base64.getDecoder().decode(o.getString(name));
     }
 
-    private static byte[] zip(String s) throws IOException {
+    static byte[] zip(String s) throws IOException {
         ByteArrayOutputStream out = new ByteArrayOutputStream();
         try (GZIPOutputStream z = new GZIPOutputStream(out)) {
             z.write(s.getBytes(StandardCharsets.UTF_8));
@@ -269,7 +318,7 @@ final class Vault {
         return out.toByteArray();
     }
 
-    private static String unzip(byte[] b) throws IOException {
+    static String unzip(byte[] b) throws IOException {
         ByteArrayOutputStream out = new ByteArrayOutputStream();
         try (GZIPInputStream z = new GZIPInputStream(new ByteArrayInputStream(b))) {
             byte[] part = new byte[16384];

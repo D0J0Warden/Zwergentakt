@@ -182,7 +182,7 @@ Bayerisches Landesamt für Gesundheit	Bavarian Health Authority (Germany)
 Bundesinstitut für Öffentliche Gesundheit	Federal Institute of Public Health (Germany)
 Niemals schütteln	Never shake
 Auf dem Rücken schlafen	Sleeping on the back
-Lege dein Baby zum Schlafen immer auf den Rücken, auch tagsüber. Das ist der wichtigste Schutz vor dem plötzlichen Kindstod. Wach darf es unter Aufsicht gern auf dem Bauch liegen.	Always put your baby down to sleep on their back, during the day too. This is the most important protection against sudden infant death. While awake and supervised, tummy time is fine.
+Lege dein Baby zum Schlafen immer auf den Rücken, auch tagsüber. Das ist der wichtigste Schutz vor dem plötzlichen Kindstod. Wach darf dein Baby unter Aufsicht gern auf dem Bauch liegen.	Always put your baby down to sleep on their back, during the day too. This is the most important protection against sudden infant death. While awake and supervised, tummy time is fine.
 Eigenes Bett im Elternzimmer	Own bed in the parents’ room
 Im ersten Jahr schläft dein Baby am sichersten im eigenen Bett bei euch im Zimmer, auf einer festen Matratze. Schlaft nicht zusammen auf dem Sofa.	In the first year your baby sleeps most safely in their own bed in your room, on a firm mattress. Do not sleep together on the sofa.
 Schlafsack statt Decke	Sleeping bag instead of a blanket
@@ -194,7 +194,7 @@ Halte die Umgebung deines Babys rauchfrei. Rauch gehört zu den größten Risike
 Schnuller zum Schlafen	Dummy for sleeping
 Bei Babys, die regelmäßig einen Schnuller nehmen, scheint er das Risiko zu senken. Biete ihn an, sobald sich das Stillen eingespielt hat.	For babies who regularly take a dummy it seems to lower the risk. Offer it once breastfeeding is well established.
 Müdigkeit erkennen	Recognising tiredness
-Gähnt dein Baby oder wendet es den Kopf ab, ist es Zeit fürs Bett. Übermüdet fällt das Einschlafen schwerer.	If your baby yawns or turns their head away, it is time for bed. Falling asleep is harder when overtired.
+Gähnt dein Baby oder dreht den Kopf weg, ist Zeit fürs Bett. Übermüdet fällt das Einschlafen schwerer.	If your baby yawns or turns their head away, it is time for bed. Falling asleep is harder when overtired.
 Gleiche Zeit, gleicher Ort	Same time, same place
 Lege dein Kind möglichst zur gleichen Zeit, am gleichen Ort und mit demselben Ritual schlafen.	Put your child to bed at the same time, in the same place and with the same ritual whenever you can.
 Tag und Nacht lernen	Learning day and night
@@ -202,7 +202,7 @@ Nach etwa vier bis sechs Wochen wird der Schlaf regelmäßiger. Feste Zeiten fü
 Nachts aufwachen ist normal	Waking at night is normal
 In den ersten sechs Monaten wachen Babys nachts normalerweise auf. Durchschlafen heißt in diesem Alter höchstens sechs bis acht Stunden am Stück.	In the first six months babies normally wake at night. At this age, sleeping through means six to eight hours in a row at most.
 Erst mal danebensetzen	Sit beside them first
-Liegt dein Baby unruhig im Bett, musst du es nicht sofort hochnehmen. Setz dich dazu, halte sein Händchen oder streichle seinen Kopf.	If your baby is restless in bed, you do not have to pick them up at once. Sit with them, hold their hand or stroke their head.
+Liegt dein Baby unruhig im Bett, warte mit dem Hochnehmen ruhig einen Moment. Setz dich dazu, halte eine kleine Hand oder streichle den Kopf.	If your baby is restless in bed, you do not have to pick them up at once. Sit with them, hold their hand or stroke their head.
 Abends ruhig werden	Winding down in the evening
 Tagsüber viel freies Spiel, kurz vor dem Schlafen nichts Aufregendes mehr.	Plenty of free play during the day, nothing exciting shortly before sleep.
 Fieber in den ersten drei Monaten	Fever in the first three months
@@ -680,7 +680,7 @@ Code eintippen	Type in code
 Code scannen	Scan code
 Code: {0}	Code: {0}
 Dafür braucht es das gemeinsame Profil auf beiden Handys. Die Stunden daneben gehen auch ohne.	This needs the shared profile on both phones. The hours next to it work without it.
-Dafür wäre Aufwachen bis {0} Uhr günstig. Das ist kein Muss: Schläft dein Baby länger, wird es abends einfach später müde.	Waking by {0} would help with that. It is not a must: if your baby sleeps longer, they will simply get tired later in the evening.
+Dafür wäre Aufwachen bis {0} Uhr günstig. Das ist kein Muss: Schläft dein Baby länger, kommt die Müdigkeit abends einfach später.	Waking by {0} would help with that. It is not a must: if your baby sleeps longer, they will simply get tired later in the evening.
 Das Ende muss nach dem Beginn liegen.	The end must be after the start.
 Das Foto konnte nicht gelesen werden.	The photo could not be read.
 Das Foto konnte nicht gespeichert werden.	The photo could not be saved.
@@ -1047,7 +1047,7 @@ Soll es mit dem Schlafen gegen {0} Uhr klappen, wäre jetzt sanftes Wecken gut. 
 Spieluhr zum Einschlafen	Music box for falling asleep
 Sprachnotiz gespeichert	Voice note saved
 Später	Later
-Startet euer letztes Geräusch, zuletzt {0}, kurz vor der errechneten Aufwachzeit ganz sanft wieder. Vielleicht schläft dein Baby dann weiter. Es endet nach der erwarteten Zeit oder wenn du Aufgewacht tippst.	Gently restarts your last sound, most recently {0}, shortly before the calculated wake-up time. Your baby may then sleep on. It ends after the expected time or when you tap Woke up.
+Startet euer letztes Geräusch, zuletzt {0}, kurz vor der errechneten Aufwachzeit ganz sanft wieder. Vielleicht schläft dein Baby dann weiter. Das Geräusch endet nach der erwarteten Zeit oder wenn du Aufgewacht tippst.	Gently restarts your last sound, most recently {0}, shortly before the calculated wake-up time. Your baby may then sleep on. The sound ends after the expected time or when you tap Woke up.
 Statistik	Statistics
 Std	h
 Sticker ist fertig: {0}	Sticker is ready: {0}
@@ -1079,7 +1079,7 @@ Tippe einen Zahn an, sobald er zu sehen oder zu fühlen ist. Rechts und links ge
 Tippe nach dem Aufwachen auf der Seite Heute eine Stimmung an, dann erscheint hier die Auswertung.	Tap a mood on the Today page after waking, then the evaluation appears here.
 Tippe, sobald dein Baby schläft oder aufwacht	Tap as soon as your baby is asleep or wakes up
 Tippe, um die erste Packung einzutragen	Tap to enter the first pack
-Tippen, wenn es schläft	Tap when asleep
+Beim Einschlafen antippen	Tap when asleep
 Trage beim Geburtstag das echte Datum ein. Kam dein Baby mehr als drei Wochen zu früh, rechnet die App Schlaf und Tipps bis zum zweiten Geburtstag ab dem errechneten Termin. U-Untersuchungen und Impfungen richten sich nach dem Geburtstag. Mädchen oder Junge braucht nur die Wachstumskurve. Die Daten bleiben auf diesem Handy, außer du teilst sie selbst.	Enter the real date as the date of birth. If your baby came more than three weeks early, the app counts sleep and tips from the due date until the second birthday. Check-ups and vaccinations go by the date of birth. Only the growth chart needs girl or boy. The data stays on this phone unless you share it yourself.
 Trage die erste Flasche bitte in der App ein, danach reicht ein Tipp.	Please record the first bottle in the app, after that one tap is enough.
 Trage ein, was du probiert hast. Mit der Zeit siehst du hier, was am häufigsten hilft.	Record what you tried. Over time you will see here what helps most often.
@@ -1337,7 +1337,7 @@ Handys entfernen	Remove phones
 Anderes Handy: Version 1.10 oder älter	Other phone: version 1.10 or older
 Entfernt. Einträge bleiben erhalten. Benutzt jemand die App dort weiter, erscheint das Handy wieder.	Removed. Entries are kept. If someone keeps using the app there, the phone will reappear.
 Könnte jetzt müde sein	May be tired now
-Die Wachzeit ist nur ein Richtwert, auch nach der Nacht. Die App rechnet mit, wie lange dein Baby zuletzt geschlafen hat und um welche Uhrzeit es sonst einschläft. Achte immer auch auf Zeichen von Müdigkeit.	The wake window is only a guide, also after the night. The app also considers how long your baby last slept and what time it usually falls asleep. Always watch for signs of tiredness too.
+Die Wachzeit ist nur ein Richtwert, auch nach der Nacht. Die App rechnet mit, wie lange dein Baby zuletzt geschlafen hat und wann sonst Schlafenszeit ist. Achte immer auch auf Zeichen von Müdigkeit.	The wake window is only a guide, also after the night. The app also considers how long your baby last slept and what time they usually fall asleep. Always watch for signs of tiredness too.
 , erledigt	, done
 , offen	, open
 112 anrufen	Call 112
@@ -1394,7 +1394,7 @@ Die ersten Wörter und alles, worüber ihr später noch lachen wollt.	First word
 Du siehst alles, unabhängig vom Alter.	You see everything, regardless of age.
 Eigene Karte, gern mit Emoji davor	Your own card, ideally starting with an emoji
 Eigenes	Your own
-Ein Bild je Schritt. Dein Kind sieht, was als Nächstes kommt, und tippt es selbst an.	One picture per step. Your child sees what comes next and taps it.
+Ein Bild je Schritt. Dein Kind sieht, was als Nächstes kommt, und tippt das Bild selbst an.	One picture per step. Your child sees what comes next and taps it.
 Eine eingelöste Belohnung bleibt in der Liste, damit die Sterne stimmen.	A redeemed reward stays in the list so the stars add up.
 Einlösen	Redeem
 Einpacken für {0}	Pack for: {0}
@@ -1445,7 +1445,7 @@ Letztes Gewicht	Last weight
 Mathe\nDeutsch\nSport	Maths\nEnglish\nPE
 Matschhose	Waterproof trousers
 Medienzeit	Screen time
-Medikamente, die es regelmäßig nimmt	Medicines taken regularly
+Medikamente, die regelmäßig nötig sind	Medicines taken regularly
 Menge ohne Stoppuhr eintragen	Enter an amount without the stopwatch
 Mit Erinnerung am Tag davor	With a reminder the day before
 Mit Packliste für den nächsten Tag	With a packing list for the next day
@@ -1510,7 +1510,7 @@ Von wem oder wofür (optional)	From whom or what for (optional)
 War fällig: {0}	Was due: {0}
 Was dein Kind hat, bekommen und ausgegeben hat.	What your child has, received and spent.
 Was die Kita braucht	What the nursery needs
-Was es damit meint (optional)	What it means (optional)
+Was damit gemeint ist (optional)	What it means (optional)
 Was hat dein Kind gesagt?	What did your child say?
 Was in der Kita liegen soll, wann sie zu hat und wer abholen darf.	What should be at the nursery, when it is closed and who may pick up.
 Was ist jeden Tag dran?	What is due every day?
@@ -1574,7 +1574,7 @@ Neu anfangen	Start fresh
 Noch keine Sicherung	No backup yet
 Ohne Sicherung weiter	Continue without a backup
 Reiter Orga	Plan tab
-Schläft dein Kind ein, tippe auf „Eingeschlafen“. Wacht es auf, tippe auf „Aufgewacht“. Den Rest berechnet die App.	When your child falls asleep, tap “Fell asleep”. When they wake up, tap “Woke up”. The app works out the rest.
+Tippe beim Einschlafen auf „Eingeschlafen“ und beim Aufwachen auf „Aufgewacht“. Den Rest berechnet die App.	When your child falls asleep, tap “Fell asleep”. When they wake up, tap “Woke up”. The app works out the rest.
 Schritt {0} von {1}	Step {0} of {1}
 Sicherung, Erinnerungen und wie die App funktioniert	Backup, reminders and how the app works
 Sie meldet sich 10 Minuten, bevor dein Kind wohl müde wird.	It lets you know 10 minutes before your child will probably get tired.
@@ -2076,7 +2076,7 @@ Mitteilung, wenn der Tiefschlaf beginnt	Notice when deep sleep begins
 Kommt einmal je Schlaf, ohne Ton und Vibration, und weckt kurz das Display. Gilt nur auf diesem Handy und schweigt im Arbeitsmodus.	Appears once per sleep, without sound or vibration, and briefly wakes the screen. Applies only to this phone and stays quiet in work mode.
 Vermutlich Tiefschlaf	Probably deep sleep
 Geschätzt nach Alter und Schlafdauer. Vielleicht ein guter Moment zum Ablegen oder Rausschleichen.	Estimated from age and time asleep. Perhaps a good moment to put the baby down or sneak out.
-Wie schläft es gerade?	How is your child sleeping right now?
+Wie ist der Schlaf gerade?	How is your child sleeping right now?
 Nur hinschauen, bitte nicht wecken.	Just look, please don’t wake them.
 Tief: liegt still, atmet gleichmäßig	Deep: lies still, breathes evenly
 Leicht: zuckt, Augen oder Gesicht bewegen sich	Light: twitches, eyes or face move
@@ -2178,7 +2178,7 @@ Erst leichter, dann schwerer	Lighter first, then heavier
 In den ersten Tagen nehmen Babys etwas ab. Nach etwa einer Woche, spätestens um den zehnten Tag, ist das Geburtsgewicht meist wieder erreicht.	Babies lose a little weight in the first days. After about a week, by around day ten at the latest, most are back to their birth weight.
 So viel Zunahme ist üblich	How much gain is usual
 In den ersten beiden Monaten sind es etwa 170 bis 330 Gramm pro Woche.	In the first two months it is about 170 to 330 grams a week.
-Trinkt es genug?	Are they drinking enough?
+Trinkt dein Baby genug?	Are they drinking enough?
 Fünf oder mehr nasse Windeln am Tag und heller Urin sind ein gutes Zeichen, sobald genug Milch fließt.	Five or more wet nappies a day and pale urine are a good sign once the milk is flowing well.
 Der Nabel	The belly button
 Der Rest der Nabelschnur trocknet ein und fällt nach etwa zwei Wochen ab. Halte ihn sauber und trocken und klappe die Windel darunter um.	The cord stump dries up and falls off after about two weeks. Keep it clean and dry and fold the nappy below it.
@@ -2189,7 +2189,7 @@ Der Körper braucht etwa sechs bis acht Wochen. Der Abwasch zählt nicht zur Rü
 Frühe Hilfen	Early support (Frühe Hilfen)
 Kostenlose Unterstützung für Familien von der Schwangerschaft bis zum dritten Geburtstag. Niemand muss dafür ein Problem beweisen.	Free support for families from pregnancy until the third birthday. Nobody has to prove a problem.
 Beim Baby gleich in die Praxis	Baby: see a doctor right away
-Fieber ab 38 Grad, es trinkt nicht, ist schlapp oder kaum zu wecken, hat einen Ausschlag oder kaum nasse Windeln. Ist die Praxis zu: 116 117.	Fever from 38 °C, not drinking, limp or hard to wake, a rash or hardly any wet nappies. If the practice is closed: 116 117.
+Fieber ab 38 Grad, dein Baby trinkt nicht, ist schlapp oder kaum zu wecken, hat einen Ausschlag oder kaum nasse Windeln. Ist die Praxis zu: 116 117.	Fever from 38 °C, not drinking, limp or hard to wake, a rash or hardly any wet nappies. If the practice is closed: 116 117.
 Beim Nabel nachfragen	Ask about the belly button
 Er ist gerötet oder geschwollen oder es tritt Flüssigkeit aus. Zeig ihn der Hebamme oder der Praxis.	It is red or swollen or fluid comes out. Show it to your midwife or doctor.
 Bei der Mutter gleich in die Praxis	Mother: see a doctor right away
@@ -2240,7 +2240,7 @@ Schwere Atemnot oder bläuliche Lippen.	Severe trouble breathing or bluish lips.
 Schwere Atemnot, das Kind ringt nach Luft.	Severe trouble breathing, the child is gasping for air.
 Sehr starke Schmerzen, das Kind ist blass und schreit ununterbrochen.	Very severe pain, the child is pale and screams without stopping.
 Selbst helfen	What you can do
-Spielt es ganz normal weiter: 24 Stunden gut beobachten, denn Beschwerden können später kommen.	If they carry on playing normally: watch closely for 24 hours, as symptoms can appear later.
+Spielt das Kind ganz normal weiter: 24 Stunden gut beobachten, denn Beschwerden können später kommen.	If they carry on playing normally: watch closely for 24 hours, as symptoms can appear later.
 Sturz auf den Kopf	Fall on the head
 Unter drei Monaten gilt: bei Fieber ab 38 Grad, bei Husten oder wenn das Baby nicht trinkt, immer gleich ärztlich untersuchen lassen.	Under three months: with a fever from 38 °C, a cough or if the baby won’t drink, always see a doctor right away.
 Unter zwei Jahren immer. Später: länger als zwei Tage, wirkt krank, hohes Fieber oder gelbe Punkte auf den Mandeln.	Always under two years. Later: longer than two days, seems ill, high fever or yellow spots on the tonsils.
@@ -2249,7 +2249,7 @@ Viel trinken lassen, Ruhe, leicht anziehen. Fiebersaft nur, wenn es dem Kind sch
 Viel trinken, Ruhe, feuchte Luft im Zimmer, Kochsalztropfen für die Nase. Keine Öle mit Menthol oder Eukalyptus.	Plenty to drink, rest, humid air in the room, saline drops for the nose. No oils with menthol or eucalyptus.
 War bewusstlos, auch nur kurz. Krampft, erbricht, ist verwirrt oder ungewöhnlich müde, sieht doppelt oder schreit ununterbrochen.	Was unconscious, even briefly. Has a seizure, vomits, is confused or unusually tired, sees double or screams without stopping.
 Was hat dein Kind?	What is wrong with your child?
-Wirkt es noch gesund: sofort den Giftnotruf eures Bundeslands anrufen und erst danach etwas tun.	If they still seem fine: call your regional poison centre at once and only then act.
+Wirkt das Kind noch gesund: sofort den Giftnotruf eures Bundeslands anrufen und erst danach etwas tun.	If they still seem fine: call your regional poison centre at once and only then act.
 Wohin bei Beschwerden?	Where to go when ill?
 Wann zum Arzt (BIÖG)	When to see a doctor (BIÖG)
 Anlaufstellen bei Krankheit (gesund.bund.de)	Where to get help when ill (gesund.bund.de)
@@ -2386,7 +2386,7 @@ Der laufende Schlaf läuft weiter. Beenden kannst du ihn im Tagebuch.	The curren
 Medikamente und Krankheit	Medicines and illness
 Wachstum und Entwicklung	Growth and development
 Schule und Aufgaben	School and chores
-Eingeschlafen, aufgewacht und wann es wieder müde wird	Fell asleep, woke up and when your child will be tired again
+Eingeschlafen, aufgewacht und wann die nächste Müdigkeit kommt	Fell asleep, woke up and when your child will be tired again
 Flasche, Stillen und Abpumpen	Bottle, breastfeeding and pumping
 Mahlzeiten und was vertragen wird	Meals and what agrees with your child
 Windeln und Töpfchen	Nappies and potty
@@ -2405,7 +2405,7 @@ Alle Werte sind nur Richtwerte, nehmt sie nicht zu ernst. Tippe, um mehr zu lese
 Nur Richtwerte. Jedes Kind ist anders, nehmt die Zahlen nicht zu ernst.	Guide values only. Every child is different, don’t take the numbers too seriously.
 Warum die Werte nur Richtwerte sind	Why the values are only a guide
 Infos zu Krankheit und Unfall	Illness and accident information
-Allgemeine Informationen öffentlicher Stellen zum Nachlesen. Die App beurteilt nicht, was dein Kind hat. Wirkt es schwer krank oder bist du unsicher, hol immer Hilfe.	General information from public bodies to look up. The app does not judge what your child has. If your child seems very ill or you are unsure, always get help.
+Allgemeine Informationen öffentlicher Stellen zum Nachlesen. Die App beurteilt nicht, was dein Kind hat. Wirkt dein Kind schwer krank oder bist du unsicher, hol immer Hilfe.	General information from public bodies to look up. The app does not judge what your child has. If your child seems very ill or you are unsure, always get help.
 Warnzeichen für den Notruf 112	Warning signs for calling 112
 Babys unter drei Monaten	Babies under three months
 Themen zum Nachlesen	Topics to look up
@@ -2628,7 +2628,7 @@ Eine Woche weiter	One week forward
 Gericht, zum Beispiel Nudeln mit Tomatensoße	Dish, for example pasta with tomato sauce
 Notiz (optional), zum Beispiel ohne Nüsse	Note (optional), for example no nuts
 Schulferien	School holidays
-Für jedes Kind eigene, falls es in einem anderen Bundesland zur Schule geht. In den Ferien erinnert der Stundenplan nicht ans Packen.	Separate for each child, in case one goes to school in another federal state. During the holidays the timetable does not remind you to pack.
+Für jedes Kind eigene, falls die Schule in einem anderen Bundesland liegt. In den Ferien erinnert der Stundenplan nicht ans Packen.	Separate for each child, in case one goes to school in another federal state. During the holidays the timetable does not remind you to pack.
 Bundesland wählen	Choose federal state
 Bundesland: {0}	Federal state: {0}
 noch {0} Tage	{0} days left
@@ -2908,7 +2908,7 @@ Gerade bei den Eltern	Currently with the parents
 Notfallkarte und Nummern	Emergency card and numbers
 Du sollst übernehmen: {0}. Bitte bestätigen.	You are asked to take over: {0}. Please confirm.
 Tagesplan	Day plan
-Sobald dir ein Kind übergeben ist, erscheint es hier mit Notfallkarte und Tagesplan.	As soon as a child is handed over to you, it appears here with emergency card and day plan.
+Übergebene Kinder erscheinen hier mit Notfallkarte und Tagesplan.	Children handed over to you appear here with emergency card and day plan.
 Eigenes Kind eintragen	Add your own child
 Angeboten. {0} bekommt eine Nachricht und bestätigt in der App.	Offered. {0} gets a message and confirms in the app.
 Wieder bei euch. Auf dem anderen Handy verschwinden die Einträge beim nächsten Abgleich.	Back with you. The entries disappear from the other phone at the next sync.
@@ -3018,7 +3018,7 @@ alle Kategorien	all categories
 {0} Kategorien	{0} categories
 Betreust du selbst Kinder, nimmst du hier die Einladung der Eltern an.	If you look after children yourself, accept the parents’ invitation here.
 Damit trägst du Schlaf ein: ein Tipp beim Einschlafen, einer beim Aufwachen.	This is how you record sleep: one tap when your child falls asleep, one when they wake up.
-Der Bogen zeigt, wie lange dein Kind wach ist oder schläft und wann es wohl müde wird. Alle Zeiten sind Schätzungen.	The arc shows how long your child has been awake or asleep and when they will probably get tired. All times are estimates.
+Der Bogen zeigt, wie lange dein Kind wach ist oder schläft und wann die nächste Müdigkeit zu erwarten ist. Alle Zeiten sind Schätzungen.	The arc shows how long your child has been awake or asleep and when they will probably get tired. All times are estimates.
 Der Stern holt einen Punkt ganz nach oben. So findest du ihn schnell wieder.	The star moves an item to the very top, so you can find it again quickly.
 Die Statistik fasst eure Einträge zusammen. Tippe auf den Reiter.	Statistics sum up your entries. Tap the tab.
 Die fertige Karte kannst du ausdrucken oder jemandem schicken.	You can print the finished card or send it to someone.
@@ -3097,7 +3097,6 @@ Musik, Abendritual, Bildkarten, Sanduhr und Hobbys	Music, bedtime ritual, pictur
 Pinne eine kurze Nachricht an, getippt, gesprochen oder als Aufnahme. Einkaufslisten, Aufgaben und Abstimmungen findest du im Reiter Orga.	Pin a short message, typed, spoken or recorded. You will find shopping lists, tasks and polls in the Plan tab.
 Pinnwand, Aufgabenverteilung, Abstimmungen und Übergabe	Board, who does what, polls and handover
 Schule, Kita, Haushalt oder Pinnwand: Blendet aus, was ihr nicht braucht. Dann bleibt die App übersichtlich.	School, nursery, household or board: hide what you do not need. That keeps the app clear.
-Schulferien, Speiseplan, Elternabende und Fristen	School holidays, meal plan, parents’ evenings and deadlines
 Speichere ab und zu eine Sicherung in einem Cloud-Speicher, zum Beispiel Google Drive. Das geht in den Einstellungen unter „Daten und Sicherung“.	Save a backup to Google Drive (for example) now and then. You can do this in the settings under “Data and backup”.
 Spielen und Rituale	Play and rituals
 Sprachnachricht	Voice message
@@ -3133,7 +3132,6 @@ Zuletzt abgeglichen am {0} Uhr	Last synced on {0}
 Zwergentakt gleicht im WLAN und im Mobilfunk ab. Die Datei überträgt aber die App eures Speicherorts, zum Beispiel Google Drive, und die wartet oft auf WLAN. Stellt das bitte auf jedem Handy der Familie um:	Zwergentakt syncs over Wi-Fi and mobile data. But Google Drive (for example) transfers the file, and it often waits for Wi-Fi. Please change this on every phone in the family:
 Bei geschlossener App wird etwa alle 15 Minuten abgeglichen, im Mobilfunk etwa alle 30 Minuten, im Stromsparmodus seltener.	While the app is closed it syncs about every 15 minutes, over mobile data about every 30 minutes, less often in battery saver mode.
 Im Mobilfunk spart Zwergentakt Daten: Eigene Einträge gehen gebündelt raus, höchstens einmal pro Minute. Neues von den anderen holt die App alle 5 Minuten, bei geschlossener App etwa alle 30 Minuten. Ein Tipp auf die Leiste gleicht sofort ab.	Over mobile data Zwergentakt saves data: your own entries are sent in bundles, at most once a minute. The app fetches news from the others every 5 minutes, and about every 30 minutes while it is closed. A tap on the bar syncs right away.
-Pinnwand, Abstimmungen, Einkaufslisten, Übergaben und Abgleich	Board, polls, shopping lists, handovers and syncing
 Wenn der Abgleich nicht klappt	When syncing fails
 Hinweis schließen	Close hint
 Seit {0} nicht abgeglichen	Not synced for {0}
@@ -3280,11 +3278,11 @@ Hinweis bei ungewöhnlich viel Schlaf	Note on unusually long sleep
 Schläft ein Kind deutlich mehr als sonst, erklärt die App mögliche Gründe und wann ihr Hilfe holen solltet.	If a child sleeps much more than usual, the app explains possible reasons and when to get help.
 Schläft mehr als sonst	Sleeping more than usual
 In den letzten 24 Stunden {0} mehr als an den Tagen davor.	{0} more in the last 24 hours than on the days before.
-Schon {0} am Stück. Ist dein Kind längst wach, trage es nach.	{0} in one go already. If your child has been awake for a while, add it.
+Schon {0} am Stück. Ist dein Kind längst wach, trage das nach.	{0} in one go already. If your child has been awake for a while, add it.
 Tippe, um zu lesen, worauf du achten solltest.	Tap to read what to look out for.
-Lässt sich kaum oder gar nicht wecken, ist schlaff, atmet schwer oder sehr schnell, hat blaue, graue oder sehr blasse Haut. Auch wenn es nach einem Sturz auf den Kopf ungewöhnlich müde ist.	Can hardly be woken or not at all, is floppy, has trouble breathing or breathes very fast, has blue, grey or very pale skin. Also if your child is unusually tired after a fall on the head.
+Lässt sich kaum oder gar nicht wecken, ist schlaff, atmet schwer oder sehr schnell, hat blaue, graue oder sehr blasse Haut. Auch bei ungewöhnlicher Müdigkeit nach einem Sturz auf den Kopf.	Can hardly be woken or not at all, is floppy, has trouble breathing or breathes very fast, has blue, grey or very pale skin. Also if your child is unusually tired after a fall on the head.
 Wirkt auch wach teilnahmslos oder auffällig ruhig, trinkt nicht, hat kaum nasse Windeln oder Fieber dazu.	Seems listless or strikingly quiet even when awake, doesn’t drink, has hardly any wet nappies or a fever as well.
-Lässt es sich gut wecken, ist danach wach und trinkt normal, ist ein Tag mit mehr Schlaf oft harmlos. Nach einer Impfung ist Müdigkeit für ein bis drei Tage bekannt. Auch ein Wachstumsschub, ein Infekt oder eine kurze Nacht davor können dahinterstecken. Miss Fieber und sieh öfter nach deinem Kind.	If your child wakes easily, is alert afterwards and drinks normally, a day with more sleep is often harmless. After a vaccination, tiredness for one to three days is known. A growth spurt, an infection or a short night before can also be the reason. Take their temperature and check on your child more often.
+Lässt sich dein Kind gut wecken, ist danach wach und trinkt normal, ist ein Tag mit mehr Schlaf oft harmlos. Nach einer Impfung ist Müdigkeit für ein bis drei Tage bekannt. Auch ein Wachstumsschub, ein Infekt oder eine kurze Nacht davor können dahinterstecken. Miss Fieber und sieh öfter nach deinem Kind.	If your child wakes easily, is alert afterwards and drinks normally, a day with more sleep is often harmless. After a vaccination, tiredness for one to three days is known. A growth spurt, an infection or a short night before can also be the reason. Take their temperature and check on your child more often.
 Nur Richtwerte. Hast du ein ungutes Gefühl, hol dir Hilfe.	Guide values only. If something feels wrong, get help.
 Reaktionen nach Impfungen (gesundheit.gv.at)	Reactions after vaccinations (gesundheit.gv.at)
 Warnzeichen bei Kindern unter fünf (NHS)	Warning signs in children under five (NHS)
@@ -3470,7 +3468,7 @@ Die ganze Packliste wird bei allen in der Familie gelöscht.	The whole packing l
 Die gemeinsame Datei wird kleiner und bleibt auch nach Jahren schnell. Die App stellt von selbst um, sobald alle Handys der Familie 6.0 haben, und legt vorher eine Kopie an. Du musst nichts tun.	The shared file gets smaller and stays fast even after years. The app switches by itself as soon as all phones in the family have 6.0, and makes a copy first. You don’t have to do anything.
 Diese Datei ist nicht verschlüsselt. Jeder, der sie öffnet, kann alles lesen. Zum Sichern nimm besser „Sicherung speichern“.	This file is not encrypted. Anyone who opens it can read everything. For a backup, better use “Save backup”.
 Dieser Eintrag lässt sich nicht mehr lesen.	This entry can no longer be read.
-Drei Minuten ohne Ton zeigen das Wichtigste. Du findest es unter „Mehr“, es lädt erst auf deinen Tipp.	Three minutes without sound show the most important things. You’ll find it under “More”, it only loads when you tap it.
+Vier Minuten ohne Ton zeigen das Wichtigste. Du findest es unter „Mehr“, es lädt erst auf deinen Tipp.	Four minutes without sound show the most important things. You’ll find it under “More”, it only loads when you tap it.
 Vier Minuten, ohne Ton: die wichtigsten Stellen der App. Das Video wird einmal von GitHub geladen, etwa 4 MB. GitHub sieht dabei die IP-Adresse, Einträge werden nicht übertragen. Familie und Namen im Video sind erfunden.	Four minutes, without sound: the most important parts of the app. The video is loaded once from GitHub, about 4 MB. GitHub sees the IP address, entries are not transmitted. The family and names in the video are made up.
 Ein Tipp auf das Mikrofon genügt	One tap on the microphone is enough
 Ein Tipp auf das Mikrofon macht eine Pause.	Tap the microphone to pause.
@@ -3773,10 +3771,8 @@ Archiv	Archive
 Hier stehen die neuesten {0} erledigten Termine. Ältere findet die Suche unter „Mehr“.	These are the {0} most recent completed appointments. Search under “More” finds older ones.
 Erledigte Termine, für alle in der Familie.	Completed appointments, for everyone in the family.
 Was passiert nach einem Termin?	What happens after an appointment?
-Sechs Stunden nach dem Beginn fragt die App in einem Fenster, ob der Termin erledigt ist. „Erledigt“ legt ihn ins Archiv, „Verschieben“ gibt ihm einen neuen Tag, und bei „Später“ fragt sie am nächsten Tag noch einmal. Das Archiv steht unten bei den Terminen. Gefragt wird nur, wer den Termin ändern darf, und nur bei einmaligen Terminen der letzten zwei Wochen.\n\nMit „Gelesen“ verschwindet ein Termin von „Heute“, aber nur auf diesem Handy. Die Erinnerung kommt trotzdem.	Six hours after the start, a window asks whether the appointment is done. “Done” moves it to the archive, “Reschedule” gives it a new day, and with “Later” the app asks again the next day. The archive is at the bottom of the appointments. Only people who may change the appointment are asked, and only about one-off appointments from the last two weeks.\n\n“Read” removes an appointment from “Today”, but only on this phone. The reminder still comes.
 Nach dem Termin	After the appointment
 Sechs Stunden danach fragt die App, ob er erledigt ist oder verschoben werden soll. Erledigtes liegt im Archiv, und „Gelesen“ räumt Termine von „Heute“ weg.	Six hours later the app asks whether it is done or should be moved. Completed ones go to the archive, and “Read” clears appointments from “Today”.
-Im Archiv liegen erledigte Termine. Die App fragt sechs Stunden nach einem Termin, ob er erledigt ist.	The archive holds completed appointments. The app asks six hours after an appointment whether it is done.
 Ab wann gilt die Änderung?	From when does the change apply?
 Ab {0} beenden	End from {0}
 Alle 3 Monate	Every 3 months
@@ -3958,7 +3954,6 @@ Kita oder Schule wartet auf eine Antwort.	Nursery or school is waiting for a rep
 Kita oder Schule wartet auf {0} Antworten.	Nursery or school is waiting for {0} replies.
 Kita und Schule per QR-Code (Beta)	Nursery and school by QR code (Beta)
 Kita, Schule oder Verein bekommt nur, was du auswählst, und gibt dir Elternbriefe und Termine zurück. Alles wandert als verschlüsselter QR-Code von Bildschirm zu Kamera. Das ist noch eine Beta, und die Einrichtung braucht Zwergentakt auch.	A nursery, school or club only gets what you choose, and gives you letters and dates in return. Everything travels as an encrypted QR code from screen to camera. This is still a beta, and the organisation needs Zwergentakt too.
-Kita, Übergabe per QR-Code, Babysitter und Tagesmutter	Nursery, handover by QR code, babysitter and childminder
 Kontakte und weitere Angaben trägst du auf der Notfallkarte ein, Abholberechtigte unter „Kita“.	Enter contacts and other details on the emergency card, and people allowed to pick up under “Nursery”.
 Langsamer	Slower
 Lesen kann sie nur, wer die Datei und einen gültigen Code hat. Jede Person hat einen eigenen. Der Einladungscode gilt einmal, danach bekommt das Handy einen neuen. Google Drive oder ein anderer Speicherort sieht nur eine verschlüsselte Datei (AES-256) mit Name, Größe und Zeit.	It can only be read by someone who has the file and a valid code. Each person has their own. The invitation code works once, then the phone gets a new one. Google Drive or another storage only sees an encrypted file (AES-256) with name, size and time.
@@ -3974,7 +3969,7 @@ Nachricht der Familie	Message from the family
 Name, zum Beispiel Kita Sonnenschein	Name, for example Sunshine Nursery
 Name, zum Beispiel Tablet Marienkäfer	Name, for example Ladybird tablet
 Neue Codes für alle anderen	New codes for everyone else
-Noch kein Kind. Sobald eine Familie ihren Code zeigt und du ihn scannst, steht es hier.	No child yet. As soon as a family shows its code and you scan it, the child appears here.
+Noch kein Kind. Sobald du den Code einer Familie scannst, steht das Kind hier.	No child yet. As soon as a family shows its code and you scan it, the child appears here.
 Noch keine Angaben gezeigt	No details shown yet
 Ohne eigenes Gerät	Without own device
 Organisation	Organisation
@@ -4584,7 +4579,6 @@ Abgeholt: {0}	Collected: {0}
 Bei Übergaben zeigt die App nur noch einen Code. Ist es viel, verbindet er die beiden Android-Handys direkt, ohne Internet und verschlüsselt.	For handovers the app now shows just one code. If there is a lot, it connects the two Android phones directly, encrypted and without internet.
 Beide Geräte müssen im selben WLAN sein. Das andere verbindet sich nach dem Scannen von selbst.	Both devices must be on the same Wi-Fi. The other one connects by itself after scanning.
 Der Code verbindet die beiden Handys, die Angaben gehen dann direkt hinüber. Dafür öffnet dieses Handy kurz ein eigenes WLAN, das nicht ins Internet führt. Android fragt deshalb nach „Geräte in der Nähe“. Deinen Standort nutzt die App nicht.	The code connects the two phones, then the details go across directly. For this, this phone briefly opens its own Wi-Fi that does not lead to the internet. That is why Android asks about “Nearby devices”. The app does not use your location.
-Der Termin wiederholt sich. Gelöscht werden alle Tage.	This appointment repeats. All dates will be deleted.
 Die Geräte haben sich nicht gefunden. Lass den Code auf dem anderen Gerät offen, schalte hier WLAN ein, scanne noch einmal und tippe bei der Frage von Android auf „Verbinden“. Klappt es nicht, tippe dort auf „Klappt nicht?“.	The devices did not find each other. Keep the code open on the other device, switch on Wi-Fi here, scan again and tap “Connect” when Android asks. If it still fails, tap “Not working?” there.
 Dieses Handy ist in keinem WLAN und kann gerade keines öffnen. Schalte WLAN ein und den Flugmodus oder einen eigenen Hotspot aus. Oder lass viele kleine Codes nacheinander durchlaufen.	This phone is not on any Wi-Fi and cannot open one right now. Switch on Wi-Fi and switch off flight mode or your own hotspot. Or let many small codes run one after another.
 Direkt abgeglichen: {0}	Synced directly: {0}
@@ -4626,9 +4620,9 @@ Drei passen in die Leiste. Nimm zuerst einen Eintrag heraus.	The bar holds three
 Darf ich die App auch geschäftlich nutzen?	May I use the app for business too?
 Ja. Private und geschäftliche Nutzung sind gleichgestellt. Familien, Kitas, Tagespflege, Hebammen, Schulen, Vereine und Firmen nutzen die aktuellen Versionen kostenlos. Spätere Versionen können kostenpflichtige Teile enthalten, die sind dann gekennzeichnet. Die App verkaufen oder kommerziell anbieten darf niemand.	Yes. Private and business use are treated equally. Families, daycare centres, childminders, midwives, schools, clubs and companies use the current versions free of charge. Later versions may contain paid parts, which will then be marked. Nobody may sell the app or offer it commercially.
 Darf ich den Quellcode verändern?	May I change the source code?
-Ja, aber nur für dich privat. Veränderte Fassungen darfst du nicht veröffentlichen, weitergeben oder kommerziell anbieten. Offen ist der Quellcode, damit alle nachsehen können, was die App mit ihren Daten macht. Die unveränderte App darfst du gern kostenlos weitergeben.	Yes, but only privately for yourself. You may not publish modified versions, pass them on or offer them commercially. The source code is open so that everyone can check what the app does with their data. You are welcome to pass on the unmodified app free of charge.
+Ja, privat: für dich, deine Familie, Freunde und private Elterngruppen. Auch Kitas, Schulen, gemeinnützige Vereine und Ehrenamtliche dürfen ihn für den eigenen Bedarf verändern. Veränderte Fassungen darfst du nicht veröffentlichen, darüber hinaus weitergeben oder kommerziell anbieten. Offen ist der Quellcode, damit alle nachsehen können, was die App mit ihren Daten macht. Die unveränderte App darfst du gern kostenlos weitergeben.	Yes, privately: for yourself, your family, friends and private parents' groups. Daycare centres, schools, charitable associations and volunteers may also change it for their own needs. You may not publish modified versions, pass them on beyond that or offer them commercially. The source code is open so that everyone can check what the app does with their data. You are welcome to pass on the unmodified app free of charge.
 Private und geschäftliche Nutzung sind gleichgestellt: Auch Einrichtungen nutzen die aktuellen Versionen kostenlos.	Private and business use are treated equally: organisations also use the current versions free of charge.
-Die aktuellen Versionen sind kostenlos, privat wie geschäftlich. Den Quellcode darf jeder ansehen und für sich privat verändern. Veränderte Fassungen zu veröffentlichen oder die App kommerziell anzubieten ist nicht erlaubt.	The current versions are free of charge, for private and business use alike. Everyone may view the source code and change it privately for themselves. Publishing modified versions or offering the app commercially is not allowed.
+Die aktuellen Versionen sind kostenlos, privat wie geschäftlich. Den Quellcode darf jeder ansehen und privat, für die eigene Kita oder ein Ehrenamt verändern. Veränderte Fassungen zu veröffentlichen oder die App kommerziell anzubieten ist nicht erlaubt.	The current versions are free of charge, for private and business use alike. Everyone may view the source code and change it privately, for their own daycare or for voluntary work. Publishing modified versions or offering the app commercially is not allowed.
 Schlaf unter 5 Minuten zählt nicht und wird nicht gespeichert.	Sleep under 5 minutes does not count and is not saved.
 Den Guide findest du jederzeit ganz unten im Reiter „Mehr“.	You can find the guide any time at the very bottom of the “More” tab.
 Von Seite zu Seite: Heute, Tagebuch, Orga, Statistik und Mehr liegen nebeneinander, nach links kommt die nächste. Auf allen anderen Seiten geht es nach rechts zurück.\n\nZum Blättern: auf „Heute“ auf Datum, Bogen und der Karte darunter von Tag zu Tag, dazu im Kalender, bei Hobbys, Speiseplan und Budgetplaner, beim Nachtragen im Tagebuch und bei Fotos im Album.\n\nZum Abhaken: Aufgaben, Gewohnheiten, Hausaufgaben und Einkäufe nach rechts wischen. Zum Löschen: Termine in „Alle Termine“, Nachrichten an der Familienpinnwand und Einkäufe nach links wischen. „Rückgängig“ oder eine Nachfrage schützt vor Versehen.\n\nVon oben nach unten gewischt, gleicht die App ab. Für alles gibt es weiter einen Knopf. Mit der Maus am Computer lässt sich nicht wischen, mit dem Finger auf einem Touchscreen schon. Auch Gerichte im Speiseplan löschst du mit einem Wisch nach links.	From page to page: Today, Diary, Plan, Statistics, More sit side by side, swipe left for the next one. On all other pages, swiping right goes back.\n\nTo turn pages: on “Today”, swipe on the date, the arc or the card below to go from day to day. It also works in the calendar, in hobbies, the meal plan and the budget planner, when adding past entries in the diary, and in album photos.\n\nTo tick off: swipe tasks, habits, homework and shopping items to the right. To delete: swipe appointments in “All appointments”, messages on the family pinboard and shopping items to the left. An undo button or a question protects you from mistakes.\n\nSwiping down from the top syncs the app. There is still a button for everything. You cannot swipe with a mouse on a computer, but you can with a finger on a touchscreen. You also delete meals in the meal plan by swiping left.
@@ -4763,3 +4757,697 @@ Das entscheidest du für jede Person einzeln, auch bei Großeltern. Beides zusam
 Wie soll die Person dabei sein?	How should the person take part?
 In welche Familie?	Into which family?
 Eine Rolle wirkt erst, wenn die Person mit einer Einladung auf dem eigenen Handy zur Familie gehört. Wer nur über „Betreuung“ verbunden ist, sieht außerhalb einer Übergabe nichts.	A role only takes effect once the person has joined the family on their own phone with an invitation. Anyone connected only through “Care” sees nothing outside a handover.
+2 Std vorher	2 h before
+Alle Termine aus dieser Datei sind schon eingetragen.	All appointments from this file are already entered.
+Alle abwählen	Deselect all
+Alle auswählen	Select all
+Alle löschen	Delete all
+Alle zwei Wochen	Every two weeks
+Als Bild versenden	Send as image
+Angaben für Kita oder Schule, Babysitter und Tagesmutter	Information for nursery or school, babysitter and childminder
+Das Bild konnte nicht erstellt werden.	The image could not be created.
+Das Einlesen ist einmalig und kein Abgleich. Höchstens 500 Termine gehen auf einmal. Wiederholungen, die Zwergentakt nicht kennt, werden für ein Jahr einzeln eingetragen.	The import happens once and does not sync. At most 500 appointments can be imported at a time. Repeats that Zwergentakt does not know are entered one by one for a year.
+Das ist keine Kalenderdatei. Sie endet meist auf .ics.	This is not a calendar file. Its name usually ends in .ics.
+Der Kalender beginnt immer beim aktuellen Monat, und „Was möchtet ihr festhalten?“ fragt jetzt auch nach der Kita. Im Browser und unter Windows stimmt jetzt die Sommerzeit. Prüft dort eingetragene Termine für den Sommer, sie können um eine Stunde verschoben sein.	The calendar always starts with the current month, and “What would you like to track?” now also asks about nursery. In the browser and on Windows, daylight saving time is now correct. Check summer appointments entered there, they may be off by one hour.
+Der Termin dauert länger als der Abstand bis zum nächsten Mal.	The appointment lasts longer than the gap until the next time.
+Der Termin wiederholt sich. Soll er nur einmal ausfallen oder ganz weg?	This appointment repeats. Should it be skipped just once or removed completely?
+Diese Woche	This week
+Dieser Monat	This month
+Einmal ausfallen lassen	Skip once
+Eltern übernehmen Termine aus Dateien mit der Endung .ics, zum Beispiel vom Verein oder vom Abfallkalender. Vorher siehst du alles und wählst aus.	Parents can import appointments from files ending in .ics, for example from a club or for waste collection. You see everything first and choose.
+Ende hinzufügen	Add end
+Ende ändern	Change end
+Fällt am {0} aus. Zurück geht es im Termin unter „Mehr“.	Skipped on {0}. You can undo this in the appointment under “More”.
+Fällt aus am {0}	Skipped on {0}
+Gelesen wird nur auf diesem Gerät. Vergangenes fehlt hier. Tippe an, was nicht übernommen werden soll.	The file is only read on this device. Past appointments are left out. Tap anything that should not be imported.
+Im Archiv liegen erledigte Termine. Hier verschickst du den Kalender auch als Bild und liest Kalenderdateien ein.	The archive holds completed appointments. Here you can also send the calendar as an image and import calendar files.
+In dieser Datei stehen keine kommenden Termine.	There are no upcoming appointments in this file.
+Ja, aus einer Kalenderdatei mit der Endung .ics. Viele Kalender, Schulen, Vereine und Abfallbetriebe bieten sie an. Eltern lesen sie unter „Alle Termine“, „Archiv, Export und mehr“ ein und wählen vorher aus, was übernommen wird. Gelesen wird nur auf diesem Gerät. Ändert sich der andere Kalender, liest du die Datei neu ein. Was schon eingetragen ist, kommt nicht doppelt.	Yes, from a calendar file ending in .ics. Many calendars, schools, clubs and waste services offer them. Parents import them under “All appointments”, “Archive, export and more” and first choose what to import. The file is only read on this device. If the other calendar changes, import the file again. Anything already entered is not added twice.
+Jährlich	Yearly
+Kalender als Bild versenden	Send calendar as image
+Kalender versenden	Send calendar
+Kalenderdatei einlesen (.ics)	Import calendar file (.ics)
+Kalenderdateien (.ics)	Calendar files (.ics)
+Kalenderdateien einlesen	Import calendar files
+Kann ich Termine aus einem anderen Kalender übernehmen?	Can I import appointments from another calendar?
+Kleine Korrekturen	Small fixes
+Länger als ein Jahr geht nicht.	It cannot last longer than a year.
+Mehr: Wiederholen, Erinnern, Notiz	More: repeat, reminder, note
+Mit Terminliste	With list of appointments
+Mitbringliste, Schließtage, Speiseplan und wer abholen darf	Things to bring, closing days, meal plan and who may pick up
+Neue Wiederholungen	New repeats
+Nur Kalenderansicht	Calendar view only
+Nur am {0}	Only on {0}
+Ohne Ende	No end
+Ohne Liste, Orte und Notizen. Private Termine stehen nur als „Privater Termin“ darin. Wer die Datei bekommt, kann sie lesen.	Without list, places and notes. Private appointments only appear as “Private appointment”. Anyone who receives the file can read it.
+Schulferien, Elternabende und Fristen	School holidays, parents’ evenings and deadlines
+Sechs Stunden nach dem Beginn, bei Terminen mit Ende nach dem Ende, fragt die App in einem Fenster, ob der Termin erledigt ist. „Erledigt“ legt ihn ins Archiv, „Verschieben“ gibt ihm einen neuen Tag, und bei „Später“ fragt sie am nächsten Tag noch einmal. Das Archiv steht unten bei den Terminen. Gefragt wird nur, wer den Termin ändern darf, und nur bei einmaligen Terminen der letzten zwei Wochen.\n\nMit „Gelesen“ verschwindet ein Termin von „Heute“, aber nur auf diesem Handy. Die Erinnerung kommt trotzdem.	Six hours after the start, or after the end if there is one, a window asks whether the appointment is done. “Done” moves it to the archive, “Reschedule” gives it a new day, and with “Later” the app asks again the next day. The archive is at the bottom of the appointments. Only people who may change the appointment are asked, and only about one-off appointments from the last two weeks.\n\n“Read” removes an appointment from “Today”, but only on this phone. The reminder still comes.
+Termine aus der Datei	Appointments from the file
+Termine mit Ende und über mehrere Tage	Appointments with an end and over several days
+Termine wiederholen sich auch alle zwei Wochen oder jährlich. Fällt einer einmal aus, bleibt der Rest der Reihe stehen.	Appointments can now also repeat every two weeks or yearly. If one is skipped, the rest of the series stays.
+Tippe am Termin auf den Papierkorb und dann auf „Nur am“ mit dem Tag. Oder öffne den Termin und tippe unter „Mehr“ auf „Einmal ausfallen lassen“. Dort holst du den Tag auch wieder zurück.	Tap the bin on the appointment and then “Only on” with the day. Or open the appointment and tap “Skip once” under “More”. You can bring the day back there too.
+Vom Elternabend bis zur Klassenfahrt: Beim Eintragen wählst du jetzt auch ein Ende oder ganze Tage. Das Formular ist kürzer, Seltenes steht hinter „Mehr“.	From a parents’ evening to a class trip: you can now also choose an end or whole days. The form is shorter, and what you rarely need is under “More”.
+Was soll darauf sein?	What should it show?
+Welches Mal fällt aus?	Which date is skipped?
+Wie lasse ich einen Termin einmal ausfallen?	How do I skip an appointment once?
+Woche, Monat oder Jahr ohne Terminliste, als PDF oder als Bild zum direkten Verschicken.	Week, month or year without the list of appointments, as a PDF or as an image you can send right away.
+Wähle mindestens einen Termin aus.	Select at least one appointment.
+weitere bitte später neu einlesen	import the rest later
+{0} Termine	{0} dates
+Übernommen: {0}	Imported: {0}
+{0} bis {1} Uhr	{0} to {1}
+Alles, was danach in die Datei geschrieben wird, nicht mehr. Die App nimmt den Schlüssel der Person heraus und verschlüsselt alles Weitere mit einem neuen. Was die Person schon auf dem Handy hat, bleibt dort, und ältere Fassungen der Datei kann sie weiterhin öffnen, wenn sie eine hat. Nimm ihr deshalb auch am Speicherort den Zugriff, zum Beispiel in Google Drive. Alles Genaue steht unter „Mehr“, „Zugriff und Übertragung“.	Not anything that is written to the file afterwards. The app removes the person’s key and encrypts everything after that with a new one. What the person already has on their phone stays there, and they can still open older versions of the file if they have one. So also remove their access in Google Drive (for example). All details are under “More”, “Access and transfer”.
+Andere Einrichtung	Different facility
+Aus früheren Gerichten wählen	Choose from earlier dishes
+Bitte erst aktualisieren	Please update first
+Bitte nimm mindestens Version 6.0.32.	Please use version 6.0.32 or later.
+Code abgelaufen	Code expired
+Code für die Sicherung aus Zwergentakt: {0}	Code for the Zwergentakt backup: {0}
+Code für diese Sicherung	Code for this backup
+Damit ein neues Handy nicht mit allem auf einmal beginnt. Ausgewählt ist, was im Alter deines Kindes die meisten brauchen. Alles andere ist da und nur ausgeblendet: Unten auf der Seite „Orga“ steht, was fehlt und wo du es einblendest, und die Suche unter „Mehr“ findet alles.	So that a new phone does not start with everything at once. Selected is what most families need at your child’s age. Everything else is there, just hidden: at the bottom of the “Plan” page you can see what is missing and where to show it, and the search under “More” finds everything.
+Das entfernte Gerät kennt euren bisherigen Schlüssel noch. Mit einem neuen kann es nichts mehr lesen, was Familien euch ab jetzt schicken.\n\nDanach zeigt ihr den anderen Geräten euren Stand, und jede Familie scannt euren Verbindungscode einmal neu. Kinder und Dokumente bleiben.	The removed device still knows your current key. With a new one it can no longer read anything families send you from now on.\n\nAfterwards you show your status to the other devices, and every family scans your connection code once more. Children and documents stay.
+Das sind neue Eltern. Vergleiche die Prüfzahl mit der auf ihrem Handy:\n\n{0}	These are new parents. Compare the check number with the one on their phone:\n\n{0}
+Der Code kommt aus einer älteren Version. Aktualisiere Zwergentakt auf dem anderen Handy und zeige den Code dort noch einmal.	The code comes from an older version. Update Zwergentakt on the other phone and show the code there again.
+Die .ics-Datei lesen zum Beispiel Google Kalender, Outlook und Apple ein. Private Termine fehlen darin ganz. Spätere Änderungen kommen dort nicht von selbst an.	The .ics file can be read by Google Calendar, Outlook and Apple, for example. Private appointments are left out completely. Later changes do not arrive there by themselves.
+Die Einladung gilt 7 Tage. Auf dem anderen Handy muss mindestens Version 6.0.32 installiert sein.	The invitation is valid for 7 days. The other phone needs version 6.0.32 or later.
+Die Rolle bestimmt, was jemand sehen und ändern darf. Jede Person hat einen eigenen Schlüssel, und jedes Handy prüft, von wem eine Änderung kommt. Bereiche, die jemand nicht sehen soll, liegen für diese Person unlesbar in der Datei. Das gilt, sobald alle Handys mindestens Version 6.0.32 haben. Wer die Familie verlässt, kann Neues nicht mehr lesen, behält aber, was schon auf dem Handy war.	The role decides what someone may see and change. Each person has their own key, and every phone checks who a change comes from. Areas someone should not see are unreadable for that person in the file. This applies as soon as all phones have version 6.0.32 or later. Anyone who leaves the family can no longer read anything new, but keeps what was already on their phone.
+Die gemeinsame Datei kommt nicht von Eltern eurer Familie. Sobald ein Elternteil abgleicht, geht es weiter.	The shared file does not come from parents in your family. As soon as a parent syncs, things continue.
+Die Übersicht aller Zähne lässt sich als Bild versenden oder ausdrucken.	The overview of all teeth can be sent or printed as a picture.
+Diese Rückgabe gilt nicht mehr. Jeder Code zählt nur einmal. Eure Einträge bleiben, wie sie sind.	This return is no longer valid. Each code counts only once. Your entries stay as they are.
+Diese Übergabe gilt nicht mehr, jeder Code zählt nur einmal. Lass dir von den Eltern einen neuen zeigen.	This handover is no longer valid, each code counts only once. Ask the parents to show you a new one.
+Dieser Code öffnet deine Sicherungen auf einem anderen Handy. Ohne ihn kommt auch dort niemand an deine Einträge, auch du nicht. Er gilt für alle Sicherungen ab jetzt.	This code opens your backups on another phone. Without it nobody can get at your entries there, not even you. It applies to all backups from now on.
+Dieses Gerät kann nicht prüfen, von wem der Code kommt. Zeigt ihn noch einmal neu, er gilt eine Stunde. Ist das andere Gerät neu im Team oder hat es eine ältere Version, gleicht euch zuerst mit dem Gerät eines Admins ab.	This device cannot check who the code comes from. Show it again, it is valid for one hour. If the other device is new in the team or has an older version, sync with an admin’s device first.
+Du bestimmst, wer was sieht	You decide who sees what
+Eigene Rechte	Own permissions
+Eigene Schlüssel für jede Person kommen beim nächsten Abgleich eines Elternteils.	Own keys for each person arrive the next time a parent syncs.
+Eigene Schlüssel für jede Person kommen, sobald alle mindestens Version 6.0.32 haben. Es fehlt noch: {0}	Own keys for each person arrive as soon as everyone has version 6.0.32 or later. Still missing: {0}
+Ein Code gilt nur eine Stunde. Lass ihn auf dem anderen Handy noch einmal zeigen. Hilft das nicht, geht auf einem der beiden Handys die Uhr falsch.	A code is valid for only one hour. Have it shown again on the other phone. If that does not help, the clock is wrong on one of the two phones.
+Ein Code zur Übergabe gilt eine Stunde und nur einmal, eine Einladung 7 Tage. Für jede Übergabe gibt es neue Schlüssel.	A handover code is valid for one hour and only once, an invitation for 7 days. Every handover uses new keys.
+Ein Code, der alles öffnet, entfällt. Jedes Handy prüft selbst, wer was ändern durfte, und verborgene Bereiche kann niemand sonst lesen. Die App stellt von selbst um, sobald alle Handys der Familie diese Version haben.	There is no longer one code that opens everything. Every phone checks for itself who was allowed to change what, and nobody else can read hidden areas. The app switches over by itself as soon as all phones in the family have this version.
+Einkaufslisten, Essensplan, To-do-Liste, Budget, Vorrat und Packlisten	Shopping lists, home meal plan, to-do list, budget, supplies and packing lists
+Entfernt es im Team und sagt sofort eurem Träger Bescheid. Eine Meldung an die Datenschutzaufsicht kann innerhalb von 72 Stunden nötig sein. Das verlorene Gerät behält den bisherigen Schlüssel eurer Organisation. Nehmt danach einen neuen, die App fragt beim Entfernen. Dann scannen die Familien euren Verbindungscode einmal neu.	Remove it from the team and tell your organisation’s management at once. A report to the data protection authority may be needed within 72 hours. The lost device keeps your organisation’s current key. Take a new one afterwards, the app asks when you remove the device. Families then scan your connection code once more.
+Essen eintragen: {0}	Add a meal: {0}
+Essensplan	Home meal plan
+Essensplan für zu Hause	Home meal plan
+Freiwillig. Deine Sicherungen öffnet nur dein Wiederherstellungscode.	Optional. Only your recovery code opens your backups.
+Frühere Gerichte	Earlier dishes
+Für andere Kalender (.ics)	For other calendars (.ics)
+Für den Anfang genügt wenig, der Rest bleibt ausgeblendet. Tippe an, was ihr sonst noch braucht. In den Einstellungen könnt ihr das jederzeit ändern.	A little is enough to start with, the rest stays hidden. Tap what else you need. You can change this in the settings at any time.
+Für den Anfang ist ausgewählt, was zum Alter passt. Tippe an, was dazukommt oder weg soll. In den Einstellungen könnt ihr das jederzeit ändern.	To start with, what suits the age is selected. Tap what you want to add or remove. You can change this in the settings at any time.
+Gelten die Rechte auch, wenn jemand trickst?	Do permissions hold even if someone cheats?
+Gerade ausgeblendet, zurück unter „Menüs anpassen“: {0}	Hidden right now, bring back under “Customise menus”: {0}
+Gesichert. Nur er öffnet deine Sicherungen auf einem anderen Handy.	Secured. Only this code opens your backups on another phone.
+Gib den Code ein, den du zu dieser Sicherung notiert oder bekommen hast. Ältere Sicherungen öffnet ein Code aus eurer Familie, der damals auf dem Handy eines anderen Elternteils bei deinem Namen stand.	Enter the code you noted down or were given for this backup. Older backups open with a code from your family that was shown next to your name on the other parent’s phone at the time.
+Hat jede Person ihren eigenen Schlüssel, kann das Handy nicht gezeigte Bereiche auch in der Datei nicht lesen. Den Stand zeigt die Seite „Familie“ beim Abgleich.	If each person has their own key, the phone cannot read hidden areas in the file either. The “Family” page shows the status under sync.
+Heute zu Hause	At home today
+Ihr seid schon mit einer Einrichtung dieses Namens verbunden, aber der Schlüssel ist ein anderer. Das ist richtig, wenn sie ihn erneuert hat. Frag dort nach und vergleiche die Prüfzahl:\n\n{0}	You are already connected to a facility with this name, but the key is different. That is right if they have renewed it. Ask them and compare the check number:\n\n{0}
+Ja, sobald alle Handys der Familie mindestens Version 6.0.32 haben. Dann hat jede Person einen eigenen Schlüssel und unterschreibt damit, was sie einträgt. Jedes Handy prüft selbst, ob die Person das durfte, und übergeht alles andere. Bereiche, die jemand nicht sehen soll, liegen für diese Person unlesbar in der Datei. Einen Code, der alles öffnet, gibt es nicht mehr.\n\nEine Einladung gilt für eine Person, ein Handy und 7 Tage. Ein QR-Code zur Übergabe gilt eine Stunde und nur einmal. Was jemand schon gesehen hat, kann auch ein neuer Schlüssel nicht zurückholen.	Yes, as soon as all phones in the family have version 6.0.32 or later. Each person then has their own key and signs what they enter. Every phone checks for itself whether the person was allowed to do so and ignores everything else. Areas someone should not see are unreadable for that person in the file. There is no longer one code that opens everything.\n\nAn invitation is valid for one person, one phone and 7 days. A QR code for a handover is valid for one hour and only once. What someone has already seen cannot be taken back by a new key either.
+Ja. Unter „Alle Termine“, „Archiv, Export und mehr“, „Kalender exportieren“ speicherst du eine Kalenderdatei mit der Endung .ics. Google Kalender, Outlook, Apple und viele andere lesen sie ein. Private Termine fehlen darin ganz. Die Datei ist eine Momentaufnahme: Ändert sich bei euch etwas, speicherst du sie neu.	Yes. Under “All appointments”, “Archive, export and more”, “Export calendar” you save a calendar file ending in .ics. Google Calendar, Outlook, Apple and many others can read it. Private appointments are left out completely. The file is a snapshot: if something changes, save it again.
+Jede Person hat ihren eigenen Schlüssel. Rechte gelten auch, wenn jemand eine veränderte App benutzt.	Each person has their own key. Permissions hold even if someone uses a modified app.
+Jede Person mit eigenem Schlüssel	Each person with their own key
+Jedes Handy prüft selbst, ob eine Änderung erlaubt war, auch wenn jemand eine veränderte App benutzt. Das gilt, sobald alle Handys mindestens Version 6.0.32 haben und jede Person ihren eigenen Schlüssel hat. Vorher verhindern die Rollen nur versehentliche Änderungen.	Every phone checks for itself whether a change was allowed, even if someone uses a modified app. This applies as soon as all phones have version 6.0.32 or later and each person has their own key. Before that, roles only prevent accidental changes.
+Kann ich unsere Termine in einen anderen Kalender mitnehmen?	Can I take our appointments to another calendar?
+Mit Code	With a code
+Mit einem Code, den du dir einmal aufschreibst, oder mit einem eigenen Passwort. Beides öffnet die Sicherung auch auf einem neuen Handy. Auf diesem Handy fragt die App nicht danach.	With a code you write down once, or with your own password. Either one opens the backup on a new phone too. On this phone the app does not ask for it.
+Neuer Schlüssel	New key
+Neuer Schlüssel für die Organisation?	New key for the organisation?
+Neuer Schlüssel gilt	New key in use
+Neuer Schlüssel von {0}?	New key from {0}?
+Nicht auf einem Handy mit der Rolle „Kind“, auch nicht über Suche, Sicherung oder Papierkorb. Auf deinem eigenen Handy hält die Elternsperre die Seite geschlossen. Eltern sowie Großeltern und Betreuung sehen und ändern sie, für andere Rollen gibst du sie frei.\n\nHat in der Familie jede Person ihren eigenen Schlüssel, liegt die Liste in der gemeinsamen Datei so verschlüsselt, dass ein Handy ohne dieses Recht sie nicht lesen kann. Fotos und Aufnahmen bleiben auf dem Handy, auf dem du sie gemacht hast.	Not on a phone with the role “Child”, not through search, backup or bin either. On your own phone, the parental lock keeps the page closed. Parents, grandparents and carers see and change it, for other roles you can allow it.\n\nIf each person in the family has their own key, the list is encrypted in the shared file so that a phone without this permission cannot read it. Photos and recordings stay on the phone you made them on.
+Noch nicht notiert. Bis dahin öffnet deine Sicherungen jeder mit dieser App.	Not noted down yet. Until then anyone with this app can open your backups.
+Noch ungeschützt: Jeder mit dieser App kann deine Sicherung öffnen. Notiere den Wiederherstellungscode oder lege ein Passwort fest.	Not protected yet: anyone with this app can open your backup. Note down the recovery code or set a password.
+Nur dieser Code öffnet die Datei auf einem anderen Handy:\n\n{0}\n\nGibst du die Datei weiter, schick den Code getrennt davon. Auf diesem Handy brauchst du ihn nicht.	Only this code opens the file on another phone:\n\n{0}\n\nIf you pass the file on, send the code separately. You do not need it on this phone.
+Nur für {0}	Only for {0}
+Ob ein Gericht zu Alter und Allergien passt, entscheidet ihr. Die App prüft das nicht.	Whether a dish suits age and allergies is up to you. The app does not check that.
+Plane die Woche, sieh gleich, was es in Kita oder Schule gibt, und setze die Zutaten mit einem Tipp auf die Einkaufsliste. Zu finden unter „Orga“.	Plan the week, see at once what there is at nursery or school, and put the ingredients on the shopping list with one tap. You find it under “Plan”.
+QR-Codes gelten nur kurz	QR codes are valid only briefly
+Rollen brauchen eigene Schlüssel	Roles need own keys
+Schon beim Einladen legst du für jede Person einzeln fest, was sie sehen und ändern darf.	When inviting, you already decide for each person what they may see and change.
+Schon benutzt	Already used
+Schon eingelesen	Already read
+Selbst festlegen, was zu sehen ist	Decide yourself what is visible
+Sicher gelten Rollen erst, wenn alle Handys der Familie mindestens Version 6.0.32 haben. Bis dahin blendet die App nur aus. Was ein Handy früher schon bekommen hat, lässt sich nicht zurückholen.	Roles are only secure once all phones in the family have version 6.0.32 or later. Until then the app only hides things. What a phone has already received cannot be taken back.
+Speichere den Kalender als .ics-Datei, zum Beispiel für Google Kalender oder Outlook. Private Termine fehlen darin.	Save the calendar as an .ics file, for example for Google Calendar or Outlook. Private appointments are left out.
+Stand	Status
+Steht auf der Einkaufsliste	Added to the shopping list
+Stimmt, erneuern	Correct, renew
+Termine für andere Kalender	Appointments for other calendars
+Tippe auf einen Tag und trage ein, was es gibt. Die Zutaten kommen auf Wunsch auf die Einkaufsliste.	Tap a day and enter what there is to eat. If you like, the ingredients go on the shopping list.
+Von Anfang an nur Eltern. Unter „Familie“, „Rollen und Berechtigungen“ gibst du ihn für andere frei, zum Ansehen oder zum Ändern. Jede Familie hat einen eigenen. Zusätzlich lässt er sich mit der Elternsperre schützen.\n\nDie Beträge stehen verschlüsselt in der gemeinsamen Datei der Familie. Hat jede Person ihren eigenen Schlüssel, kann sie dort nur lesen, wer das Recht dazu hat. Mit einer Bank verbindet sich die App nicht, und sie gibt keinen Rat zu Geldanlagen oder Krediten.	Only parents at first. Under “Family”, “Roles and permissions” you share it with others, to view or to change. Each family has its own. You can also protect it with the parental lock.\n\nThe amounts are stored encrypted in the family’s shared file. If each person has their own key, only those with permission can read them there. The app does not connect to a bank, and it gives no advice on investments or loans.
+Warum sehe ich am Anfang nicht alles?	Why do I not see everything at first?
+Was darf die Person sehen und ändern?	What may this person see and change?
+Was es bei euch zu Hause gibt, für alle in dieser Familie. Dazu steht, was es an dem Tag in Kita oder Schule gibt.	What there is to eat at home, for everyone in this family. Next to it you see what there is at nursery or school that day.
+Was es zu Hause gibt, mit Zutaten für die Einkaufsliste	What there is at home, with ingredients for the shopping list
+Was kommt auf die Liste „{0}“?	What goes on the list “{0}”?
+Wie soll deine Sicherung geschützt sein?	How should your backup be protected?
+Wiederherstellungscode für Zwergentakt: {0}\n\nEr öffnet deine Sicherungen: Mehr, Daten und Sicherung, Sicherung einlesen. Fragt die App nach einem Passwort, tippe auf „Passwort vergessen“.	Recovery code for Zwergentakt: {0}\n\nIt opens your backups: More, Data and backup, Load backup. If the app asks for a password, tap “Forgot password”.
+Zahnkalender als Bild	Teeth calendar as a picture
+Zahnkalender versenden	Send teeth calendar
+Zahnkalender von {0}	Teeth calendar of {0}
+Zeigt jetzt allen Geräten im Team euren Stand und den Familien beim nächsten Mal den Verbindungscode.	Now show your status to all devices in the team, and your connection code to the families next time.
+Zutaten (optional), je Zeile eine	Ingredients (optional), one per line
+Zutaten auf die Einkaufsliste ({0})	Ingredients to the shopping list ({0})
+Zutaten: {0}	Ingredients: {0}
+{0} in Kita oder Schule: {1}	{0} at nursery or school: {1}
+{0} tippt auf „Code der Eltern scannen“ und hält die Kamera hierauf. Nur dieses eine Handy kann den Code öffnen, und er gilt eine Stunde. Bestätige erst, wenn die Kinder dort zu sehen sind.	{0} taps “Scan the parents’ code” and points the camera here. Only that one phone can open the code, and it is valid for one hour. Confirm only once the children can be seen there.
+Frühstück	Breakfast
+Mittagessen	Lunch
+Abendessen	Dinner
+Zwischendurch	Snack
+Alle in dieser Familie sehen die Rezepte. Gib nur eigene weiter oder solche, die du weitergeben darfst.	Everyone in this family can see the recipes. Only share your own or ones you are allowed to pass on.
+An welchem Tag?	On which day?
+Andere Liste	Other list
+Auch als Rezept speichern	Also save as a recipe
+Aus Rezepten und früheren Gerichten wählen	Choose from recipes and earlier dishes
+Eine Person mehr	One person more
+Eine Person weniger	One person fewer
+Für wie viele Personen? (optional)	For how many people? (optional)
+Für {0} Personen	For {0} people
+In den Essensplan	Add to the meal plan
+In „Alle Termine“ zeigen	Show in “All appointments”
+Kalender öffnen	Open calendar
+Mehrere Rezepte einkaufen	Shop for several recipes
+Name des Rezepts	Name of the recipe
+Noch keine Rezepte. Beim Eintragen in den Essensplan lässt sich ein Gericht auch gleich als Rezept speichern.	No recipes yet. When you add a dish to the meal plan, you can also save it as a recipe straight away.
+Rezept ansehen	View recipe
+Rezept hinzufügen	Add recipe
+Rezept: {0}	Recipe: {0}
+Rezepte	Recipes
+Speichere eure Rezepte im Essensplan, rechne sie auf mehr Personen um und setze die Zutaten auf die Einkaufsliste. Rezepte und die ganze Woche lassen sich als Bild versenden.	Save your recipes in the meal plan, scale them for more people and put the ingredients on the shopping list. Recipes and the whole week can be sent as a picture.
+Steht im Essensplan	Added to the meal plan
+Steht schon alles auf der Einkaufsliste	Everything is already on the shopping list
+Von der Einkaufsliste übernehmen	Take from the shopping list
+Was soll es geben?	What would you like to have?
+Welche Rezepte?	Which recipes?
+Woche als Bild versenden	Send the week as a picture
+Zu welcher Mahlzeit?	For which meal?
+Zubereitung	Preparation
+Zubereitung (optional)	Preparation (optional)
+Zutaten	Ingredients
+Zutaten, je Zeile eine, zum Beispiel 200 g Nudeln	Ingredients, one per line, for example 200 g pasta
+Aus dem Internet übernehmen	Take from the internet
+Darin stehen keine Zutaten, die die App erkennt. Kopiere am besten nur die Zutaten.	The app does not recognise any ingredients in this. It is best to copy only the ingredients.
+Das ist kein Link zu einer öffentlichen Seite.	This is not a link to a public page.
+Die Seite ließ sich nicht laden. Kopiere dort die Zutaten und füge sie hier ein.	The page could not be loaded. Copy the ingredients there and paste them here.
+Die Seite wird geladen …	Loading the page …
+Füge bitte noch den kopierten Text mit den Zutaten ein.	Please also paste the copied text with the ingredients.
+Im Browser kann die App fremde Seiten nicht selbst lesen. Markiere auf der Seite die Zutaten, kopiere sie und füge sie hier ein.	In the browser the app cannot read other websites itself. Select the ingredients on the page, copy them and paste them here.
+Kopierter Text mit den Zutaten	Copied text with the ingredients
+Link zum Rezept	Link to the recipe
+Link zum Rezept (optional)	Link to the recipe (optional)
+Mit dem Link lädt die App einmal diese Seite. Deren Betreiber sieht dabei die IP-Adresse, eure Einträge nicht.	With the link, the app loads this page once. Its operator sees the IP address, but not your entries.
+Oder kopierter Text mit den Zutaten	Or copied text with the ingredients
+Prüfe die Zutaten bitte, bevor du speicherst.	Please check the ingredients before you save.
+Rezept	Recipe
+Rezepte aus dem Internet	Recipes from the internet
+Seite mit dem Rezept öffnen	Open the page with the recipe
+Unter „Essensplan“, „Rezepte“ übernimmst du Zutaten aus einem Link oder aus kopiertem Text. Die Anleitung bleibt auf der Seite, der Link steht im Rezept.	Under “Meal plan”, “Recipes” you take ingredients from a link or from copied text. The instructions stay on the page, and the link is saved in the recipe.
+Übernommen werden Name, Personen und Zutaten. Die Anleitung bleibt auf der Seite, der Link dorthin steht im Rezept.	The name, number of people and ingredients are taken over. The instructions stay on the page, and the link to it is saved in the recipe.
+Abholungen: {0}, die nächste am {1}	Collections: {0}, the next on {1}
+Alle {0} Wochen	Every {0} weeks
+Am Abend vorher erinnern, nur auf diesem Handy	Remind the evening before, on this phone only
+Auf einen anderen Tag verschieben	Move to another day
+Aus einer Kalenderdatei (.ics)	From a calendar file (.ics)
+Biotonne	Organic waste
+Bis {0} Uhr	Until {0}
+Einkaufslisten, Essensplan, Müllkalender, To-do-Liste, Budget, Vorrat und Packlisten	Shopping lists, home meal plan, waste calendar, to-do list, budget, supplies and packing lists
+Einzelne Tage, der letzte am {0}	Single days, the last on {0}
+Ende (optional)	End (optional)
+Eure Tonnen	Your bins
+Fällt aus	Is cancelled
+Geht es über mehrere Tage? Dann tippe noch den letzten Tag an.	Does it last several days? Then tap the last day too.
+Gelbe Tonne oder Gelber Sack	Yellow bin or yellow bag
+Grünschnitt	Garden waste
+Hier trägst du ein, wann welche Tonne abgeholt wird. Mit einer Datei vom Abfallkalender eurer Stadt geht es auf einmal.	Here you enter when each bin is collected. With a file from your city’s waste calendar, it all goes in at once.
+In den nächsten Wochen ist keine Abholung bekannt. Trag einen Rhythmus ein oder lies die Datei für das neue Jahr ein.	No collection is known for the coming weeks. Enter a rhythm or import the file for the new year.
+Keine Abholung mehr bekannt	No further collection known
+Kommt dazu: {0}	Will be added: {0}
+Letzter Tag	Last day
+Maßgeblich ist der Kalender eures Entsorgers. An Feiertagen verschiebt sich die Abholung oft, das trägst du hier selbst nach.	Your waste company’s calendar is what counts. Collections often move around public holidays, you enter that here yourself.
+Morgen wird abgeholt: {0}	Collected tomorrow: {0}
+Müll rausstellen	Put the bins out
+Müllabfuhr	Waste collection
+Müllkalender	Waste calendar
+Noch keine Tonne eingetragen. Viele Städte und Entsorger bieten ihren Abfallkalender als Datei mit der Endung .ics an.	No bin entered yet. Many cities and waste companies offer their waste calendar as a file ending in .ics.
+Noch rausstellen	Still to put out
+Nur einzelne Tage	Single days only
+Nächste Abholung: {0}	Next collection: {0}
+Nächste Abholungen	Next collections
+Papier	Paper
+Restmüll	General waste
+Schadstoffe	Hazardous waste
+Sieh, welche Tonne wann dran ist, und lass dich am Abend vorher erinnern. Trag einen Rhythmus ein oder lies die Datei vom Abfallkalender eurer Stadt ein. Zu finden unter „Orga“.	See which bin is due when, and get a reminder the evening before. Enter a rhythm or import the file from your city’s waste calendar. You find it under “Plan”.
+Sperrmüll	Bulky waste
+Steht draußen	Is outside
+Steht im Müllkalender	Is in the waste calendar
+Tag und Uhrzeit ändern	Change day and time
+Tag: {0}	Day: {0}
+Tippe den ersten Tag an, danach den letzten.	Tap the first day, then the last.
+Tonne hinzufügen	Add bin
+Tonne ändern	Change bin
+Verschobene und ausgefallene Tage zurücksetzen	Reset moved and cancelled days
+Vom Elternabend bis zur Klassenfahrt: Den ersten und den letzten Tag tippst du direkt im Kalender an, darunter stehen die Uhrzeiten. Das Formular ist kürzer, Seltenes steht hinter „Mehr“.	From a parents’ evening to a class trip: tap the first and the last day right in the calendar, the times are below. The form is shorter, and what you rarely need is under “More”.
+Von {0} Uhr	From {0}
+Wann ist der Termin?	When is the appointment?
+Was soll in den Müllkalender?	What should go into the waste calendar?
+Weiteren Tag hinzufügen	Add another day
+Welche Tonne wann abgeholt wird, für alle in dieser Familie.	Which bin is collected when, for everyone in this family.
+Welche Tonne wann dran ist, mit Erinnerung am Abend vorher	Which bin is due when, with a reminder the evening before
+Welcher Monat?	Which month?
+Termine suchen, zum Beispiel Müllabfuhr	Search appointments, for example waste collection
+Gesucht wird ein Jahr zurück und zwei Jahre voraus. Der Filter darüber gilt auch hier.	The search covers one year back and two years ahead. The filter above applies here too.
+Tippe auf ein Zeichen, um nur das zu sehen. Noch ein Tipp zeigt wieder alles.	Tap a symbol to see only that. Another tap shows everything again.
+Als Termine	As appointments
+Das sieht nach einem Abfallkalender aus. Im Müllkalender erinnert dich die App am Abend vorher, und es kommt keine Nachfrage danach.	This looks like a waste collection calendar. In the bin calendar, the app reminds you the evening before, and you are not asked about it afterwards.
+In den Müllkalender	Add to the bin calendar
+Nicht abgeholt? Tippe für einen neuen Tag.	Not collected? Tap to choose a new day.
+Zuletzt abgeholt	Recently collected
+Zurückholen und verschieben	Bring back and move
+Termine zur Müllabfuhr hakt die App ohne Frage ab.	The app ticks off waste collection appointments without asking.
+Ab November jede Woche an den neuen Abfallkalender erinnern	Remind about the new waste calendar every week from November
+Das ist keine Internetadresse.	That is not a web address.
+Der Hinweis kommt samstags, nur auf diesem Handy, und hört auf, sobald die Tage für das neue Jahr eingetragen sind. Ein fester Rhythmus läuft ohne neue Datei weiter.	The notice comes on Saturdays, only on this phone, and stops as soon as the days for the new year are entered. A fixed rhythm continues without a new file.
+Dort gibt es jedes Jahr die neue Datei. Die Adresse bleibt nur auf diesem Handy.	The new file is there every year. The address stays on this phone only.
+Für {0} fehlen noch die Abholungen. Tippe, um den Kalender einzulesen.	Collections for {0} are still missing. Tap to import the calendar.
+Für {0} ist noch keine Abholung eingetragen. Lies die neue Datei eures Entsorgers ein oder trage die Tage von Hand ein.	No collection is entered for {0} yet. Import your waste company’s new file or enter the days by hand.
+Internetseite eures Entsorgers	Your waste company’s website
+Internetseite eures Entsorgers merken	Remember your waste company’s website
+Lies den Abfallkalender eures Entsorgers ein, dann erinnert dich die App am Abend vor der Abholung.	Import your waste company’s calendar and the app reminds you the evening before each collection.
+Lies die neue Datei eures Entsorgers im Müllkalender ein. Die App findet eure Tonnen wieder und ergänzt die Tage, was vom alten Jahr noch fehlt, bleibt stehen. Ab November erinnert sie dich jeden Samstag daran, bis die neuen Tage da sind. Auf der Seite schaltest du das ab und merkst dir die Internetseite eures Entsorgers. Ein fester Rhythmus läuft ohne neue Datei weiter.	Import your waste company’s new file in the waste calendar. The app recognises your bins and adds the days, and whatever is left of the old year stays. From November it reminds you every Saturday until the new days are there. On that page you can turn this off and save your waste company’s website. A fixed rhythm continues without a new file.
+Lies einmal im Jahr die Kalenderdatei eures Entsorgers ein. Dann steht die Abholung in „Alle Termine“, und die App erinnert dich am Abend vorher. Ab November sagt sie jede Woche Bescheid, bis der Kalender für das neue Jahr da ist. Das lässt sich auf der Seite abschalten.	Import your waste company’s calendar file once a year. Collections then appear in “All appointments” and the app reminds you the evening before. From November it tells you every week until the calendar for the new year is there. You can turn that off on the page.
+Müllkalender öffnen	Open waste calendar
+Noch hinbringen	Still to drop off
+Ort, Uhrzeit oder Hinweis	Place, time or note
+Seite eures Entsorgers öffnen	Open your waste company’s website
+Tage, die schon drin sind, bleiben erhalten.	Days already entered are kept.
+Tippe auf „Aus einer Kalenderdatei“ oder auf „Tonne hinzufügen“. Habt ihr die Datei gerade nicht, geh einfach weiter.	Tap “From a calendar file” or “Add bin”. If you don’t have the file at hand, just carry on.
+Was mache ich mit dem Abfallkalender im neuen Jahr?	What do I do with the waste calendar in the new year?
+Neuer Abfallkalender	New waste calendar
+Nur für Familienadmins	Family admins only
+Wer darf Sicherungen anlegen?	Who can create backups?
+Anlegen und einlesen können sie nur Handys mit der Rolle „Eltern“. Private Termine auf anderen Handys haben deshalb keine Sicherung.	Only phones with the role “Parents” can create and import them. Private appointments on other phones therefore have no backup.
+Abgelehnt	Declined
+Alle anderen sichern ihre eigenen Dinge, also private Termine und Einstellungen. Termine anderer exportieren sie nur mit Zustimmung der Eltern.	Everyone else backs up their own things, that is private appointments and settings. They export other people’s appointments only with the parents’ consent.
+Anfrage an die Eltern	Request to the parents
+Anfrage zurückziehen	Withdraw request
+Anfragen an die Eltern	Requests to the parents
+Darin stehen deine privaten Termine und die Einstellungen dieses Handys. Die gemeinsamen Einträge liegen in der Familien-Datei, sichern können sie die Eltern.	It contains your private appointments and this phone’s settings. The shared entries are in the family file, and the parents can back them up.
+Dazu kommen deine Einstellungen. Alles andere auf diesem Handy bleibt, wie es ist.	Your settings are added too. Everything else on this phone stays as it is.
+Die Anfrage geht mit dem nächsten Abgleich an die Eltern.	The request goes to the parents with the next sync.
+Die Eltern haben abgelehnt: {0}.	The parents declined: {0}.
+Die Eltern haben zugestimmt. Das gilt bis {0}.	The parents agreed. This is valid until {0}.
+Die Eltern sind gefragt: {0}. Ihre Antwort kommt mit dem Abgleich.	The parents have been asked: {0}. Their answer comes with the sync.
+Eigene Sicherung	Own backup
+Eigene Sicherung eingelesen	Own backup imported
+Eigene Sicherung einlesen?	Import own backup?
+Eltern exportieren alles, was sie sehen. Bei allen anderen kommen nur eigene Termine und die Müllabfuhr in die Datei. Für Termine anderer bitten sie unter „Kalender exportieren“ die Eltern um Zustimmung. Die Anfrage und die Antwort kommen mit dem Abgleich. Eine Erlaubnis gilt 24 Stunden und nur für den angefragten Zeitraum. Ein Foto vom Bildschirm kann die App nicht verhindern.	Parents export everything they can see. For everyone else, only their own appointments and waste collection go into the file. For other people’s appointments, they ask the parents for consent under “Export calendar”. The request and the answer come with the sync. Permission lasts 24 hours and covers only the requested period. The app cannot prevent a photo of the screen.
+Eltern um Zustimmung bitten	Ask the parents for consent
+Erlauben	Allow
+Erlaubt für 24 Stunden	Allowed for 24 hours
+Ganze Familien sichern nur Eltern	Only parents back up whole families
+In der Datei stehen dann auch Termine anderer aus der Familie, mit Orten und Notizen, soweit {0} sie in der App sehen darf. Die Erlaubnis gilt 24 Stunden. Eine gespeicherte Datei lässt sich nicht zurückholen.	The file will then also contain other family members’ appointments, with places and notes, as far as {0} may see them in the app. Permission lasts 24 hours. A saved file cannot be taken back.
+Jemand aus der Familie	Someone in the family
+Neue private Termine: {0}	New private appointments: {0}
+Ohne Zustimmung der Eltern kommen nur deine eigenen Termine und die Müllabfuhr in die Datei.	Without the parents’ consent, only your own appointments and waste collection go into the file.
+Ohne passendes Kind oder passende Familie auf diesem Handy: {0}. Nimm zuerst die Einladung deiner Familie an und lies die Datei danach noch einmal ein.	Without a matching child or family on this phone: {0}. Accept your family’s invitation first, then import the file again.
+Pinnwand, Abstimmungen, Einkaufslisten, Übergaben, Abgleich und Anfragen	Board, polls, shopping lists, handovers, syncing and requests
+Schon eingetragen: {0}	Already entered: {0}
+Termine anderer	Other people’s appointments
+Tippe, um zu antworten.	Tap to answer.
+Trage zuerst unter „Familie“ deinen Namen ein.	First enter your name under “Family”.
+Wer darf den Kalender exportieren?	Who can export the calendar?
+Wo du nicht die Rolle „Eltern“ hast, kommt nur mit, was zu deinen eigenen Einträgen gehört.	Where you do not have the role “Parents”, only what belongs to your own entries is included.
+Zeitraum: {0}	Period: {0}
+die Person	the person
+{0} möchte den Kalender exportieren.	{0} would like to export the calendar.
+Deine privaten Termine und Einstellungen	Your private appointments and settings
+Alle Einträge einer Familie sichern nur Familienadmins, also alle mit der Rolle „Eltern“. Nur sie lesen eine solche Sicherung wieder ein und speichern die lesbare Kopie. Alle anderen sichern ihre eigenen Dinge: private Termine, die Einstellungen ihres Handys und im Album Fotos und Aufnahmen zu eigenen Einträgen. Ein neues Handy ohne Familie kann jede Sicherung einlesen.	Only family admins, that is everyone with the role “Parents”, back up all entries of a family. Only they can import such a backup and save the readable copy. Everyone else backs up their own things: private appointments, their phone’s settings and, in the album, photos and recordings for their own entries. A new phone without a family can import any backup.
+An andere App geben	Send to another app
+Jede Sache steht in einer eigenen Zeile, ohne Überschrift. „Teilen“ zeigt die Apps auf deinem Handy, die Text annehmen. Fehlt eine, wähle „Kopieren“ und füge die Liste dort ein.	Each item is on its own line, without a heading. “Share” shows the apps on your phone that accept text. If one is missing, choose “Copy” and paste the list there.
+Liste kopiert	List copied
+Kann ich die Einkaufsliste an eine Supermarkt-App geben?	Can I send the shopping list to a supermarket app?
+Direkt leider nicht. Für die Apps der Supermärkte ist kein Weg bekannt, auf dem sie eine fertige Liste annehmen (Stand Januar 2027). Bring! übernimmt nur Rezepte von öffentlichen Internetseiten. In Listonic fügst du die kopierte Liste im Assistenten ein. Auch viele Notiz-Apps nehmen den Text an. Tippe dafür auf der Einkaufsliste auf „An andere App geben“.	Unfortunately not directly. No way is known for supermarket apps to accept a finished list (as of January 2027). Bring! only takes recipes from public websites. In Listonic, you paste the copied list into the assistant. Many note apps accept the text too. To do this, tap “Send to another app” on the shopping list.
+Alles Weitere ist freiwillig. Klappe auf, was dich interessiert.	Everything else is optional. Open what interests you.
+Diese Bereiche funktionieren, werden aber noch erprobt. Prüfe Wichtiges deshalb selbst noch einmal. Dazu gehören auch Vorrat, Kaufratgeber, Zeitumstellung, Album und Organisation.	These areas work but are still being tested, so double-check anything important yourself. They also include supplies, buying guide, clock change, album and organisation.
+Essensplan und Rezepte	Meal plan and recipes
+Fotografiere den Plan, und die App verteilt ihn auf die Tage. Was es heute gibt, steht dann auf der Seite „Heute“. Lies den Text vor dem Speichern noch einmal durch.	Photograph the plan and the app spreads it across the days. What’s on today then appears on the “Today” page. Read the text through once more before saving.
+Fünf kurze Themen genügen für den Anfang. Alles Weitere ist freiwillig.	Five short topics are enough to begin with. Everything else is optional.
+Gerade ausgeblendet: {0}	Currently hidden: {0}
+Hier legst du fest, wer dazugehört, auch ohne eigenes Handy. Wen du einlädst, der bekommt einen eigenen Code. Ihr braucht kein Konto bei der App, nur eine gemeinsame Datei in einem Cloud-Speicher, zum Beispiel Google Drive.	Here you decide who belongs, even without their own phone. Anyone you invite gets their own code. You don’t need an account with the app, just a shared file in cloud storage such as Google Drive.
+Häufig gebraucht	Often needed
+Im Reiter Orga steht alles davon unter „Beta-Module“. Sieh dich dort um.	In the Plan tab, all of this is under “Beta modules”. Take a look around there.
+Lies einmal im Jahr die Kalenderdatei eures Entsorgers ein. Dann steht die Abholung in „Alle Termine“, und die App erinnert dich am Abend vorher. Ab November erinnert sie auch an den Kalender für das neue Jahr.	Import your waste company’s calendar file once a year. Collections then appear in “All appointments”, and the app reminds you the evening before. From November it also reminds you about the calendar for the new year.
+Mit dem Stern bei einem Eintrag bestimmst du selbst, was hier oben steht.	With the star on an entry, you decide what appears up here.
+Pinne eine kurze Nachricht an, getippt oder gesprochen. Einkaufslisten, Aufgaben und Abstimmungen findest du im Reiter Orga.	Pin a short message, typed or spoken. You’ll find shopping lists, chores and polls in the Plan tab.
+Plane, was es zu Hause gibt, und speichere eure Rezepte, auch von einer Internetseite. Was fehlt, kommt mit einem Tipp auf die Einkaufsliste.	Plan what you eat at home and save your recipes, also from a website. Whatever is missing goes on the shopping list with one tap.
+Plant Einnahmen, Ausgaben und Grenzen je Kategorie. Das sehen nur Eltern, bis du es für andere freigibst. Mit einer Bank verbindet sich die App nicht.	Plan income, expenses and limits by category. Only parents can see this until you share it with others. The app does not connect to a bank.
+Speiseplan von Kita und Schule	Meal plan from daycare and school
+Tippe auf die Kamera oder trage ein Essen von Hand ein. Braucht ihr das nicht, geh einfach weiter.	Tap the camera or enter a meal by hand. If you don’t need this, just carry on.
+Tippe bei einem Tag auf das Plus und trage ein Gericht ein. Braucht ihr das nicht, geh einfach weiter.	Tap the plus next to a day and enter a dish. If you don’t need this, just carry on.
+Was alle angeht, steht hier und nicht bei einem einzelnen Kind. Lebt ein Kind in zwei Familien, bleiben beide getrennt.	What concerns everyone is here rather than with one child. If a child lives in two families, they stay separate.
+Was heißt Beta?	What does beta mean?
+Wenn du magst	If you like
+Wische zur Seite, um den Reiter zu wechseln. In Listen heißt nach rechts erledigt und nach links löschen.\n\nLinks am Rand wartet die Favoritenleiste, rechts die Helferleiste mit Hilfe und Einstellungen.	Swipe sideways to change tabs. In lists, right means done and left means delete.\n\nThe favourites bar waits on the left edge, the helper bar with help and settings on the right.
+Das Wichtigste	The essentials
+App anpassen	Customise the app
+Mehr entdecken	Discover more
+Weitere Bereiche	More areas
+Die Feiertage in Deutschland, auf dem Gerät berechnet und ohne Internet. Ohne weitere Auswahl gilt das Bundesland, das ihr bei den Schulferien eingestellt habt, sonst stehen nur die bundesweiten da. Ändern oder abschalten lässt es sich unter „Alle Termine“, „Archiv, Export und mehr“, „Feiertage“, für jedes Gerät einzeln. Steht „nicht überall“ dabei, gilt der Tag nur in manchen Gemeinden. Ostersonntag und Pfingstsonntag sind nur in Brandenburg gesetzliche Feiertage.	The public holidays in Germany, calculated on the device and without internet. Unless you choose otherwise, the federal state you set for the school holidays applies; without one, only the nationwide holidays appear. Change this or turn it off under “All appointments”, “Archive, export and more”, “Public holidays”, separately for each device. “Not everywhere” means the day only applies in some municipalities. Easter Sunday and Whit Sunday are official public holidays only in Brandenburg.
+Feiertag	Public holiday
+Feiertage: {0}	Public holidays: {0}
+Gerade stehen hier nur die bundesweiten Feiertage. Wähle dein Bundesland, damit keiner fehlt.	Only the nationwide holidays are shown here at the moment. Choose your federal state so that none are missing.
+Keine anzeigen	Show none
+Nur bundesweite	Nationwide only
+Welche Feiertage stehen im Kalender?	Which public holidays are in the calendar?
+Welche Feiertage?	Which public holidays?
+Wie bei den Schulferien der Kinder	Same as the children’s school holidays
+{0}, nicht überall	{0}, not everywhere
+Feiertage	Public holidays
+Neujahr	New Year’s Day
+Heilige Drei Könige	Epiphany
+Internationaler Frauentag	International Women’s Day
+Karfreitag	Good Friday
+Ostersonntag	Easter Sunday
+Ostermontag	Easter Monday
+Tag der Arbeit	Labour Day
+Christi Himmelfahrt	Ascension Day
+Pfingstsonntag	Whit Sunday
+Pfingstmontag	Whit Monday
+Fronleichnam	Corpus Christi
+Augsburger Friedensfest	Augsburg Peace Festival
+Mariä Himmelfahrt	Assumption Day
+Weltkindertag	World Children’s Day
+Tag der Deutschen Einheit	Day of German Unity
+Reformationstag	Reformation Day
+Allerheiligen	All Saints’ Day
+Buß- und Bettag	Day of Repentance and Prayer
+1. Weihnachtstag	Christmas Day
+2. Weihnachtstag	Second Day of Christmas
+80. Jahrestag der Befreiung	80th anniversary of the liberation
+75. Jahrestag des Volksaufstands	75th anniversary of the 1953 uprising
+Nur aufnehmen, ohne Text	Record only, without text
+Allergien und Medikamente gehören auf die Notfallkarte.	Allergies and medicines belong on the emergency card.
+Beste Freunde	Best friends
+Bitte fülle alles aus.	Please fill in everything.
+Das sehen alle in dieser Familie, deren Rolle es erlaubt, auch {0}.	Everyone in this family whose role allows it can see this, including {0}.
+Das tröstet	What comforts
+Eigene Notiz	Your own note
+Ein paar Worte	A few words
+Einschlafritual	Bedtime ritual
+Kaffee oder Tee	Coffee or tea
+Kleidergröße	Clothing size
+Lieblingsblumen	Favourite flowers
+Lieblingsbuch	Favourite book
+Lieblingsessen	Favourite food
+Lieblingsessen, Lieblingsfarbe, was tröstet: für Kinder und Familie	Favourite food, favourite colour, what comforts: for children and family
+Lieblingsfarbe	Favourite colour
+Lieblingslied	Favourite song
+Lieblingsmusik	Favourite music
+Lieblingsspielzeug	Favourite toy
+Lieblingstier	Favourite animal
+Macht Angst	What scares
+Macht Freude	What brings joy
+Mag nicht essen	Doesn’t like to eat
+Noch nichts notiert.	Nothing noted yet.
+Noch nichts notiert. Tippe unten auf einen Vorschlag.	Nothing noted yet. Tap a suggestion below.
+Notiere Lieblingsessen, Lieblingsfarbe, was tröstet und mehr, für jedes Kind und jede Person der Familie. Zu finden unter „Orga“.	Note down favourite food, favourite colour, what comforts and more, for every child and every person in the family. You’ll find it under “Plan”.
+Notizen zu {0}:	Notes about {0}:
+Schuhgröße	Shoe size
+Unter „Orga“, „Vorlieben und Notizen“, oder in der Familie mit einem Tipp auf ein Kind oder eine Person. Vorschläge wie Lieblingsessen, Lieblingsfarbe, Kuscheltier oder Schuhgröße stehen bereit, eigene Überschriften gehen auch. Wer es sehen und ändern darf, legst du unter „Rollen und Berechtigungen“ fest.	Under “Plan”, “Likes and notes”, or in the family by tapping a child or a person. Suggestions such as favourite food, favourite colour, cuddly toy or shoe size are ready, and you can add your own headings. Who may see and change it is set under “Roles and permissions”.
+Vorlieben und Notizen	Likes and notes
+Was {0} mag, braucht oder gar nicht leiden kann. So wissen es alle in der Familie.	What {0} likes, needs or can’t stand at all. That way everyone in the family knows.
+Wo notiere ich Lieblingsessen oder was tröstet?	Where do I note favourite food or what comforts?
+Worum geht es?	What is it about?
+Auch Betreuung	Carers too
+Auch für Babysitter und Betreuung	Also for babysitters and carers
+Babysitter und Betreuung sehen nur Notizen, die du einzeln dafür freigibst.	Babysitters and carers only see notes you release for them one by one.
+Die Kalenderdatei wird nur auf diesem Gerät gelesen. Die App lädt dafür nichts herunter.	The calendar file is read on this device only. The app downloads nothing for it.
+Feiertage berechnet nach den Gesetzen der Länder, Stand Januar 2027, ohne Gewähr.	Public holidays calculated from the laws of the federal states, as of January 2027, without guarantee.
+Nur Familie	Family only
+Rezepte gehören ihren Autorinnen und Autoren. Nutze nur Seiten, deren Bedingungen das erlauben, und gib die Rezepte nur in deiner Familie weiter.	Recipes belong to their authors. Only use pages whose terms allow it, and share the recipes only within your family.
+Schreib nur auf, was im Alltag hilft. Wer es in der Familie liest, legst du unter „Rollen und Berechtigungen“ fest.	Only write down what helps in everyday life. Who in the family can read it is set under “Roles and permissions”.
+Es gibt noch keine Fotos oder Aufnahmen zum Sichern.	There are no photos or recordings to back up yet.
+Abfallkalender: {0}	Waste calendar: {0}
+Alle Tonnen dieses Abfallkalenders werden für die ganze Familie gelöscht.	All bins in this waste calendar will be deleted for the whole family.
+Alle auf dem Bauernhof wissen: Wer nicht schlafen kann, zählt Schafe. Aber was macht ein Schaf, das nicht schlafen kann?	Everyone on the farm knows: if you can’t sleep, you count sheep. But what does a sheep do when it can’t sleep?
+Also gehen sie zusammen. Einen kleinen Schritt. Und noch einen kleinen Schritt. Sie hören die Grillen. Sie riechen das Gras.	So they walk together. One small step. And another small step. They hear the crickets. They smell the grass.
+Am Waldrand steht ein Schneemann. Tagsüber haben Kinder mit ihm gespielt. Jetzt ist es Abend, und er ist allein.	A snowman stands at the edge of the wood. Children played with him all day. Now it is evening, and he is alone.
+An der Ecke sitzt der Hund. „Ich finde meine Tür nicht“, jault er. „Im Dunkeln sehen alle Häuser gleich aus.“	A dog is sitting at the corner. “I can’t find my door,” he whimpers. “All the houses look the same in the dark.”
+An der ersten Haltestelle steht ein Kind. „Guten Abend, Bus!“, sagt es und steigt ein. Die Tür macht: Pfff.	A child is standing at the first stop. “Good evening, bus!” says the child and climbs in. The door goes: Pfff.
+An der zweiten Haltestelle wartet der Hund. Er ist heute viel gerannt. Auch er darf mit. Pfff, macht die Tür.	The dog is waiting at the second stop. He has run a lot today. He may come along too. Pfff, goes the door.
+Auf dem Bauernhof, ab etwa 2 Jahren	On the farm, from about age 2
+Auf dem Bauernhof, ab etwa 3 Jahren	On the farm, from about age 3
+Auf dem Mond steht jemand und winkt. „Da bist du ja! Ich habe dir einen Platz freigehalten.“	Someone is standing on the moon, waving. “There you are! I’ve kept a place for you.”
+Auf der Wiese schlafen schon alle. Nur der Elefant ist noch unterwegs. Bumm, machen seine Füße. Bumm. Bumm.	In the meadow everyone is already asleep. Only the elephant is still about. Boom, go his feet. Boom. Boom.
+Auf der Wiese, ab etwa 2 Jahren	In the meadow, from about age 2
+Auf diesem Handy ausblenden	Hide on this phone
+Auf diesem Handy ausgeblendet, ohne Erinnerung	Hidden on this phone, no reminders
+Auf diesem Handy wieder zeigen	Show on this phone again
+Auf seinem Platz sitzt das Huhn. „Hier ist es gemütlich“, gackert es. „Hier bleibe ich.“	The hen is sitting in his place. “It’s cosy here,” she clucks. “I’m staying.”
+Auf und ab schwebt die kleine Qualle. Auf und ab. Immer langsamer. Schhh, singt das Meer. Schlaf gut.	The little jellyfish floats up and down. Up and down. Slower and slower. Shhh, sings the sea. Sleep well.
+Bauernhof	Farm
+Brumm, macht der kleine Bus. Es ist seine letzte Runde für heute. Alle sollen gut nach Hause kommen.	Brrrm, goes the little bus. It is his last round for today. Everyone should get home safely.
+Da blinzelt ein kleiner Stern. „Siehst du das Licht dort unten? Da wartet jemand auf dich.“	A little star twinkles. “Can you see the light down there? Someone is waiting for you.”
+Da fliegt leise die Eule herbei. „Kleiner Igel“, flüstert sie, „was raschelt denn da unter dem großen Busch?“	Then the owl glides softly by. “Little hedgehog,” she whispers, “what is rustling there under the big bush?”
+Da hat der Elefant eine Idee. Er bleibt einfach stehen. Ganz still. Kein Bumm mehr. Nur die Grillen zirpen.	Then the elephant has an idea. He simply stands still. Very still. No more boom. Only the crickets are chirping.
+Da hört er ein tiefes Brummen. Es ist der große Wal. Er sieht gar nicht fröhlich aus.	Then he hears a deep rumble. It is the big whale. He doesn’t look happy at all.
+Da ist {0}!	There is {0}!
+Da kommt das Eichhörnchen. „Ist dir nicht kalt?“, fragt es. Der Schneemann lacht. „Kalt ist mein Lieblingswetter!“	Along comes the squirrel. “Aren’t you cold?” it asks. The snowman laughs. “Cold is my favourite weather!”
+Da macht es leise „Haaach“. Wer hat denn da gegähnt? Hinter dem Mondauto blitzt eine kleine Zacke hervor.	Then there is a soft “Haaah”. Who was that yawning? A little point is peeping out from behind the moon buggy.
+Da steht etwas Großes, Schwarzes! Der Fuchs geht einen Schritt näher. Und noch einen. Es ist nur der alte Busch. Den kennt er vom Tag.	Something big and black is standing there! The fox takes a step closer. And another. It is only the old bush. He knows it from the daytime.
+Dann leuchtet sie auf eine gelbe Tür. Dort klebt ein kleiner Pfotenabdruck. „Ja!“, bellt der Hund. „Das ist meine!“	Then it shines on a yellow door. There is a little paw print on it. “Yes!” barks the dog. “That’s mine!”
+Dann wird es dunkel. Alle müssen noch nach Hause laufen. Nur die Schnecke nicht.	Then it gets dark. Everyone still has to walk home. Everyone but the snail.
+Dann wird es still. Der kleine Fisch schläft neben dem großen Wal. Und der passt auf, die ganze Nacht.	Then all is quiet. The little fish sleeps beside the big whale. And he keeps watch, all night long.
+Das Feuerwehrauto rollt langsam vorbei. Es hat kein Licht und kein Tatütata an. Es fährt auch nach Hause.	The fire engine rolls slowly past. Its lights are off and its siren is silent. It is going home too.
+Das Huhn und der müde Traktor	The hen and the tired tractor
+Das Kind liegt im Bett, der Hund im Korb. Und der kleine Bus steht in seiner Garage und träumt von morgen. Gute Nacht, Stadt.	The child is in bed, the dog is in his basket. And the little bus is in his garage, dreaming of tomorrow. Good night, city.
+Das Mondauto leuchtet in jeden Krater. Eins, zwei, drei. Alle leer. Wo steckt er nur?	The moon buggy shines its light into every crater. One, two, three. All empty. Where can he be?
+Das Schaf überlegt. Die Sonne war warm. Das Gras war grün. Und der Schmetterling saß genau auf seiner Nase.	The sheep thinks. The sun was warm. The grass was green. And the butterfly sat right on its nose.
+Das Schaf, das nicht schlafen konnte	The sheep that couldn’t sleep
+Das Schwein liegt schon im Stroh. „Ich zähle nie“, grunzt es. „Ich denke an etwas Schönes von heute.“	The pig is already lying in the straw. “I never count,” it grunts. “I think of something nice from today.”
+Das war schön, denkt das Schaf. Und noch bevor ihm das Nächste einfällt, schläft es ein. Und was war heute bei dir schön?	That was nice, thinks the sheep. And before it can think of the next thing, it falls asleep. And what was nice in your day?
+Denn ihr Haus ist schon da. Sie zieht erst einen Fühler ein, dann den anderen. Gute Nacht, kleine Schnecke.	Because her house is already here. First she pulls in one feeler, then the other. Good night, little snail.
+Der Elefant, der leise sein wollte	The elephant who wanted to be quiet
+Der Fuchs und die Dunkelheit	The fox and the dark
+Der Hase hüpft vorbei. „Komm, Schnecke, lauf schneller!“ „Warum denn?“, fragt die Schnecke. Das weiß der Hase auch nicht.	The hare hops by. “Come on, snail, run faster!” “Why?” asks the snail. The hare doesn’t know either.
+Der Hase schaut lange auf die Möhre im Gesicht. Sie duftet so gut. „Die brauche ich noch zum Riechen“, sagt der Schneemann.	The hare looks at the carrot in his face for a long time. It smells so good. “I still need that for smelling,” says the snowman.
+Der Hund wedelt zum Abschied und verschwindet in seinem Haus. Das Kind winkt. Es ist nicht mehr weit.	The dog wags his tail goodbye and disappears into his house. The child waves. It isn’t far now.
+Der Igel fragt das Eichhörnchen. „Schlaf doch bei mir oben im Baum!“, sagt es. Der Igel schaut hinauf. Das ist viel zu hoch für kurze Igelbeine.	The hedgehog asks the squirrel. “Come and sleep up in the tree with me!” it says. The hedgehog looks up. That is much too high for short hedgehog legs.
+Der Igel fragt den Bären. „Komm in meine Höhle!“, brummt der. Doch der Bär schnarcht so laut, dass die Blätter zittern. Nein, hier kann ein Igel nicht schlafen.	The hedgehog asks the bear. “Come into my cave!” he growls. But the bear snores so loudly that the leaves tremble. No, a hedgehog can’t sleep here.
+Der Igel schnuppert. Es sind Blätter! Weiche, trockene Blätter, ein ganzer Haufen. Er kriecht hinein, erst die Nase, dann den Bauch, dann die Füße.	The hedgehog sniffs. It’s leaves! Soft, dry leaves, a whole heap of them. He crawls in, first his nose, then his tummy, then his feet.
+Der Komet saust einmal ringsherum. Husch! „Bei mir ist auch kein Stern“, ruft er.	The comet whizzes round once. Whoosh! “There’s no star here either,” he calls.
+Der Krake klatscht mit acht Armen den Takt. Das macht Spaß! Aber müde wird man davon kein bisschen.	The octopus claps the beat with eight arms. That’s fun! But it doesn’t make anyone the least bit tired.
+Der Planet mit dem Ring dreht sich gemütlich. „Dreh dich eine Runde mit mir“, sagt er. Das ist schön. Aber einen Schlafplatz hat er nicht.	The planet with the ring turns slowly. “Take a turn with me,” he says. That is lovely. But he has no place to sleep.
+Der Planet mit dem Ring schaut nach links. Er schaut nach rechts. „Hier ist kein Stern“, brummt er.	The planet with the ring looks left. He looks right. “There’s no star here,” he rumbles.
+Der Schneemann bekommt Besuch	The snowman has visitors
+Der Stern, der Verstecken spielte	The star who played hide-and-seek
+Der kleine Fisch ist sehr klein. „Ich bin zu klein für alles“, sagt er und lässt die Flossen hängen.	The little fish is very small. “I’m too small for everything,” he says and lets his fins droop.
+Der kleine Fisch schwimmt hinauf und kitzelt den Wal genau an der richtigen Stelle. Hin und her. „Ahhh“, macht der Wal. Viele Blasen steigen auf.	The little fish swims up and tickles the whale in exactly the right spot. Back and forth. “Ahhh,” goes the whale. Lots of bubbles rise.
+Der kleine Fisch und der große Wal	The little fish and the big whale
+Der kleine Fuchs mag den Tag. Aber wenn es dunkel wird, zieht er den Schwanz ein. „Im Dunkeln ist alles so anders“, sagt er.	The little fox likes the daytime. But when it gets dark, he tucks in his tail. “Everything is so different in the dark,” he says.
+Der kleine Igel sucht sein Bett	The little hedgehog looks for his bed
+Der letzte Bus	The last bus
+Die Figuren kommen von selbst. Tipp sie an, dann hüpfen sie. Ein Tipp daneben schickt eine neue los.	The figures come by themselves. Tap them and they hop. Tap next to them to send a new one.
+Die Finger liegen gestreckt aneinander, der Daumen gestreckt darunter. Geht der Daumen auf und zu, schnappt das Krokodil. Ein gekrümmter Zeigefinger wird zum Auge.	Hold your fingers straight together, with your thumb straight below. Open and close your thumb and the crocodile snaps. A bent index finger becomes the eye.
+Die Katze schleicht heran. „Hast du die Blume dort gesehen?“, fragt die Schnecke. „Nein“, sagt die Katze. „Ich war zu schnell.“	The cat creeps up. “Did you see the flower over there?” asks the snail. “No,” says the cat. “I was too fast.”
+Die Kuh muht. Das Pferd wiehert. Aber das Huhn bleibt sitzen.	The cow moos. The horse neighs. But the hen stays put.
+Die Laterne hängt nun neben dem Bett. Ihr Stern leuchtet noch ein bisschen, dann geht auch er schlafen. Gute Nacht.	Now the lantern hangs beside the bed. Its star glows a little longer, then it goes to sleep too. Good night.
+Die Laterne kennt den Weg	The lantern knows the way
+Die Qualle ist still. Und wirklich: Schhh, macht eine Welle. Schhh, macht die nächste. Von weit her brummt der große Wal dazu.	The jellyfish is quiet. And really: Shhh, goes a wave. Shhh, goes the next. From far away the big whale hums along.
+Die Rakete, die nach Hause wollte	The rocket who wanted to go home
+Die Schnecke hat es nicht eilig	The snail is in no hurry
+Die Schnecke ist auf dem Weg nach Hause. Ganz langsam. Noch langsamer. So gehen Schnecken eben.	The snail is on her way home. Very slowly. Even more slowly. That’s how snails walk.
+Die alte Schildkröte hat zugehört. „Schließ die Augen“, sagt sie. „Das Meer singt jeden Abend. Du musst nur ganz still sein.“	The old turtle has been listening. “Close your eyes,” she says. “The sea sings every evening. You only have to be very quiet.”
+Die kleine Qualle und das Schlaflied	The little jellyfish and the lullaby
+Die kleine Rakete ist heute weit geflogen. Am Mond vorbei und immer weiter. Jetzt sind ihre Flügel schwer.	The little rocket has flown a long way today. Past the moon and on and on. Now her wings are heavy.
+Diesen Abfallkalender löschen	Delete this waste calendar
+Dreh beide Handflächen zu dir und hak die Daumen ineinander, sie sind der Kopf. Die Finger sind die Flügel. Bewegst du sie langsam vor und zurück, fliegt der Vogel.	Turn both palms towards you and hook your thumbs together, they are the head. Your fingers are the wings. Move them slowly back and forth and the bird flies.
+Dschungel	Jungle
+Ein kleiner Stern will noch nicht schlafen. „Ich verstecke mich“, kichert er. „Wer findet mich?“	A little star doesn’t want to sleep yet. “I’m hiding,” he giggles. “Who can find me?”
+Eis und Schnee	Ice and snow
+Er rollt sich zusammen und legt den Schwanz über die Nase. Der Mond passt auf. Gute Nacht, mutiger Fuchs.	He curls up and puts his tail over his nose. The moon keeps watch. Good night, brave fox.
+Es wird Abend im Wald. Der kleine Igel gähnt so breit, dass alle seine Stacheln wackeln. „Ich bin müde“, sagt er. „Aber wo ist mein Bett?“	Evening comes to the wood. The little hedgehog yawns so wide that all his prickles wobble. “I’m tired,” he says. “But where is my bed?”
+Etwas lauter	A little louder
+Frühling	Spring
+Für Zuhause, Oma und die Ferienwohnung: Lies für jede Adresse eine eigene Datei ein und wähle auf jedem Handy, welche zu sehen sind.	For home, grandma and the holiday flat: import a separate file for each address and choose on each phone which ones are shown.
+Für eine zweite Adresse, zum Beispiel bei Oma oder in der Ferienwohnung, lies einfach die nächste Datei ein und wähle „Weiterer Abfallkalender“.	For a second address, such as grandma’s or a holiday flat, just import the next file and choose “Another waste calendar”.
+Ganz sanft setzt die Rakete auf. Der Motor wird leise, dann still. Über ihr leuchten alle Sterne. Gute Nacht, kleine Rakete.	The rocket lands very gently. The engine grows quiet, then silent. All the stars are shining above her. Good night, little rocket.
+Geräusche	Sounds
+Geschichten	Stories
+Größe der Figuren	Size of the figures
+Halte die Hand flach wie zum Händeschütteln, die Finger zeigen zur Seite. Der Daumen steht nach oben, das ist das Ohr. Klappt der kleine Finger nach unten und wieder hoch, bellt der Hund.	Hold your hand flat as if to shake hands, fingers pointing sideways. Your thumb stands up, that is the ear. Move your little finger down and up again and the dog barks.
+Hase	Hare
+Herbst	Autumn
+Heute durfte das Kind seine Laterne tragen. Sie hat einen Stern in der Mitte. Jetzt ist das Fest vorbei, und es geht nach Hause.	Today the child got to carry the lantern. It has a star in the middle. Now the party is over and it is time to go home.
+Heute: {0}. Am Geburtstag eines Kindes gibt es Torte und Luftballons.	Today: {0}. On a child’s birthday there are cake and balloons.
+Hier kann jede Figur etwas. Tippt auf das Maul von Drache, Frosch und Wolf, den Po von Einhorn und Gans, den Kopf von Prinzessin, Eule und Gespenst, die Krone vom König, den Hut vom Zauberer, den Bart vom Zwerg, das Schild vom Ritter, den Zauberstab der Fee, den Besen der Hexe und mitten auf die Kutsche.	Every figure here can do something. Tap the mouth of the dragon, frog and wolf, the bottom of the unicorn and goose, the head of the princess, owl and ghost, the king’s crown, the wizard’s hat, the dwarf’s beard, the knight’s shield, the fairy’s wand, the witch’s broom and the middle of the coach.
+Hoch oben brummt noch ein Flugzeug. In den Häusern geht ein Fenster nach dem anderen aus.	High above an aeroplane is still humming. In the houses one window after another goes dark.
+Hund	Dog
+Huuu! „Und was war das?“ Über ihm kreist die Eule. „Das bin ich“, ruft sie. „Ich sage dir nur Guten Abend.“	Whooo! “And what was that?” The owl is circling above him. “That’s me,” she calls. “I’m only saying good evening.”
+Im Meer, ab etwa 2 Jahren	In the sea, from about age 2
+Im Meer, ab etwa 3 Jahren	In the sea, from about age 3
+Im Meer, im Weltall und im Dschungel ist nur der Geburtstag zu sehen, in „Eis und Schnee“ ist immer Winter.	In the sea, in space and in the jungle only the birthday shows, and in “Ice and snow” it is always winter.
+Im Wald, ab etwa 2 Jahren	In the wood, from about age 2
+Im Wald, ab etwa 3 Jahren	In the wood, from about age 3
+Im Weltall, ab etwa 2 Jahren	In space, from about age 2
+Im Weltall, ab etwa 3 Jahren	In space, from about age 3
+Im Winterwald, ab etwa 3 Jahren	In the winter wood, from about age 3
+In der Stadt, ab etwa 2 Jahren	In the city, from about age 2
+Internetseite ändern	Change website
+Ja, zum Beispiel für Oma oder die Ferienwohnung. Lies die zweite Datei ein und wähle „Weiterer Abfallkalender“, dann bekommt sie einen eigenen Namen. Der steht danach bei jeder ihrer Tonnen. Unter „Eure Tonnen“ benennst du einen Abfallkalender um, merkst dir seine Internetseite oder blendest ihn auf deinem Handy aus. Ausgeblendet erinnert er dich auch nicht.	Yes, for example for grandma or a holiday flat. Import the second file and choose “Another waste calendar”, then it gets its own name. The name is then shown with each of its bins. Under “Your bins” you can rename a waste calendar, save its website or hide it on your phone. While hidden it doesn’t remind you either.
+Jahreszeit	Season
+Jahreszeit und Geräusche	Season and sounds
+Kann ich mehrere Abfallkalender nutzen?	Can I use several waste calendars?
+Klein	Small
+Knack! „Was war das?“, flüstert der Fuchs. Aus dem Gebüsch kommt das Reh. „Das war ich“, sagt es. „Ich bin auf einen Zweig getreten.“	Crack! “What was that?” whispers the fox. The deer steps out of the bushes. “That was me,” it says. “I stepped on a twig.”
+Krokodil	Crocodile
+Laternenzeit	Lantern time
+Laternenzeit in der Stadt, ab etwa 3 Jahren	Lantern time in the city, from about age 3
+Leg eine Hand flach hin, sie ist der Körper. Zwei Finger davon stehen leicht nach oben, das sind die Fühler. Die andere Hand sitzt als Faust darauf, das ist das Haus.	Lay one hand flat, it is the body. Two of its fingers point up slightly, those are the feelers. The other hand sits on top as a fist, that is the shell.
+Leicht, ab etwa 2 Jahren	Easy, from about age 2
+Leise	Quiet
+Leise Geräusche passend zur Welt	Quiet sounds to match the world
+Leuchtet nie jemandem in die Augen, auch nicht kurz.	Never shine a light into anyone’s eyes, not even briefly.
+Mach eine lockere Faust und streck Zeigefinger und Mittelfinger nach oben, das sind die Ohren. Der Daumen hält die anderen Finger fest. Knick die Ohren abwechselnd ein.	Make a loose fist and stretch your index and middle fingers up, those are the ears. Your thumb holds the other fingers. Bend the ears in turn.
+Mehrere Abfallkalender	Several waste calendars
+Mittel	Medium
+Märchenland	Fairyland
+Name, zum Beispiel Oma oder Ferienwohnung	Name, for example Grandma or Holiday flat
+Neue Datei einlesen	Import a new file
+Noch einmal	Once more
+Ohne	None
+Passend zum Datum	To match the date
+Satt und müde lehnen sich die beiden an den Schneemann. Leise fallen die Flocken, eine nach der anderen.	Full and sleepy, the two of them lean against the snowman. The flakes fall softly, one after another.
+Schalte das Nachtlicht ein und tippe auf das Zahnrad. Im Schattentheater warten neun Welten, Geschichten zum Vorlesen und Figuren mit kleinen Kunststücken. Was der Drache kann, findet ihr am besten selbst heraus.	Switch on the night light and tap the gear. Nine worlds, stories to read aloud and figures with little tricks are waiting in the shadow theatre. What the dragon can do is best discovered by yourselves.
+Schatten mit der Hand	Hand shadows
+Schnecke	Snail
+So wird der Schatten scharf: Macht das Zimmer dunkel und legt eine kleine Lampe oder das Handy mit eingeschalteter LED zwei bis drei Meter vor die Wand. Haltet die Hände näher an die Wand als an das Licht.	How to get a sharp shadow: make the room dark and place a small lamp, or the phone with its LED on, two to three metres from the wall. Keep your hands closer to the wall than to the light.
+Sommer	Summer
+Stadt	City
+Suchspiel	Search game
+Theater spielen	Play theatre
+Tief unten im Meer schwebt eine kleine Qualle. Auf und ab, auf und ab. Alle anderen werden schon müde, nur sie noch nicht.	Deep down in the sea floats a little jellyfish. Up and down, up and down. Everyone else is getting tired, but she isn’t yet.
+Tuck, tuck, tuck. Der Traktor hat den ganzen Tag gearbeitet. Jetzt rollt er langsam auf den Hof.	Chug, chug, chug. The tractor has worked all day. Now he rolls slowly into the yard.
+Tuck. Tuck. Und dann ist es still. Der Motor ist noch warm. So warm wie ein Ofen.	Chug. Chug. And then it is quiet. The engine is still warm. As warm as a stove.
+Umbenennen	Rename
+Umbenennen, Internetseite oder ausblenden	Rename, website or hide
+Versteckt, ab etwa 3 Jahren	Hidden, from about age 3
+Vogel	Bird
+Wald	Wood
+Weiterer Abfallkalender	Another waste calendar
+Weltall	Space
+Wiese	Meadow
+Winter	Winter
+Wo ist {0}?	Where is {0}?
+Zu welchem Abfallkalender gehört die Tonne?	Which waste calendar does the bin belong to?
+Zu welchem Abfallkalender gehört diese Datei?	Which waste calendar does this file belong to?
+Zuerst eure Hände, daneben oder darunter der Schatten an der Wand	Your hands first, with the shadow on the wall beside or below
+Zuhause	Home
+Zum Nachmachen an der Wand. Zuschauen ab dem Babyalter, mitmachen ab etwa 4 Jahren.	To copy on the wall. Watching from babyhood, joining in from about age 4.
+Zum Vorlesen, die Schatten spielen dazu.	To read aloud while the shadows act it out.
+Zuschauen	Watch
+das Auto	the car
+das Bett	the bed
+das Eichhörnchen	the squirrel
+das Einhorn	the unicorn
+das Fahrrad	the bicycle
+das Feuerwehrauto	the fire engine
+das Flugzeug	the aeroplane
+das Haus	the house
+das Hochhaus	the tower block
+das Huhn	the hen
+das Iglu	the igloo
+das Kind	the child
+das Krokodil	the crocodile
+das Laternenkind	the lantern child
+das Mondauto	the moon buggy
+das Osterkörbchen	the Easter basket
+das Pferd	the horse
+das Reh	the deer
+das Schaf	the sheep
+das Schloss	the castle
+das Schlossgespenst	the castle ghost
+das Schwein	the pig
+das Seepferdchen	the seahorse
+der Affe	the monkey
+der Baum	the tree
+der Bus	the bus
+der Busch	the bush
+der Bär	the bear
+der Drache	the dragon
+der Eisberg	the iceberg
+der Eisbär	the polar bear
+der Elefant	the elephant
+der Farn	the fern
+der Fisch	the fish
+der Froschkönig	the Frog Prince
+der Fuchs	the fox
+der Hase	the hare
+der Heißluftballon	the hot-air balloon
+der Hund	the dog
+der Igel	the hedgehog
+der Komet	the comet
+der Krake	the octopus
+der Krater	the crater
+der König	the king
+der Mensch im Raumanzug	the person in the spacesuit
+der Mond	the moon
+der Papagei	the parrot
+der Pilz	the mushroom
+der Pinguin	the penguin
+der Planet	the planet
+der Ritter	the knight
+der Schmetterling	the butterfly
+der Schneemann	the snowman
+der Stern	the star
+der Tiger	the tiger
+der Traktor	the tractor
+der Vogel	the bird
+der Wal	the whale
+der Wolf	the wolf
+der Zauberer	the wizard
+der Zwerg	the dwarf
+die Eule	the owl
+die Fee	the fairy
+die Geburtstagstorte	the birthday cake
+die Hexe	the witch
+die Katze	the cat
+die Kuh	the cow
+die Kürbiskutsche	the pumpkin coach
+die Luftballons	the balloons
+die Palme	the palm tree
+die Prinzessin	the princess
+die Qualle	the jellyfish
+die Rakete	the rocket
+die Robbe	the seal
+die Scheune	the barn
+die Schildkröte	the turtle
+die Schlange	the snake
+die Schnecke	the snail
+die Tanne	the fir tree
+die Wasserpflanze	the seaweed
+die fliegende Untertasse	the flying saucer
+die goldene Gans	the golden goose
+Überraschung im Nachtlicht	Surprise in the night light
+„Aber unter dem Schnee liegen Eicheln“, sagt er. „Die hat der Herbst vergessen.“ Da graben der Hase und das Eichhörnchen und finden ganz viele.	“But there are acorns under the snow,” he says. “Autumn forgot them.” So the hare and the squirrel dig and find lots and lots.
+„Ach, ist das schön“, gluckst das Huhn und kuschelt sich an das große Rad. Gute Nacht, Traktor. Gute Nacht, Huhn.	“Oh, this is lovely,” clucks the hen and snuggles up to the big wheel. Good night, tractor. Good night, hen.
+„Darf ich mich neben dich stellen?“, fragt der Traktor ganz leise. Das Huhn rückt ein Stück. „Na gut. Wenn du nicht mehr tuckerst.“	“May I park next to you?” asks the tractor very quietly. The hen moves over a little. “All right. If you stop chugging.”
+„Das ist mein Bett“, murmelt der Igel. Die Eule macht ganz leise: Hu-hu. Das heißt in der Eulensprache: Gute Nacht.	“That is my bed,” murmurs the hedgehog. The owl says very softly: Hoo-hoo. In owl language that means: good night.
+„Das war leise“, flüstert der Igel. Aber der Elefant hört es nicht mehr. Er ist im Stehen eingeschlafen.	“That was quiet,” whispers the hedgehog. But the elephant can’t hear it any more. He has fallen asleep standing up.
+„Ein großer Fisch hätte das nicht gekonnt“, sagt der Wal. Der kleine Fisch wird vor Freude fast ein bisschen größer.	“A big fish couldn’t have done that,” says the whale. The little fish almost grows a bit bigger with joy.
+„Gefunden!“, rufen alle. Der Stern klettert an seinen Platz am Himmel. Da leuchtet er jetzt. Mach die Augen zu, er ist morgen noch da.	“Found you!” they all cry. The star climbs to his place in the sky. There he shines now. Close your eyes, he will still be there tomorrow.
+„Ich brauche ein Schlaflied“, sagt die Qualle. Der Fisch will gern eins singen. Er macht: Blubb. Und noch einmal: Blubb. Mehr Lieder kennt er nicht.	“I need a lullaby,” says the jellyfish. The fish would love to sing one. He goes: Blub. And again: Blub. He doesn’t know any other songs.
+„Im Dunkeln ist gar nichts anders“, sagt der Fuchs. „Es hat nur jemand das Licht ausgemacht.“	“Nothing is different in the dark,” says the fox. “Someone has only switched off the light.”
+„Jetzt bin ich nicht mehr allein“, flüstert der Schneemann. Und wenn es heute Nacht schneit, schläft der ganze Wald unter einer weichen Decke.	“Now I’m not alone any more,” whispers the snowman. And if it snows tonight, the whole wood will sleep under a soft blanket.
+„Komm mit“, sagt das Kind und hält die Laterne hoch. Erst leuchtet sie auf eine blaue Tür. „Nein“, sagt der Hund.	“Come with me,” says the child and lifts the lantern high. First it shines on a blue door. “No,” says the dog.
+„Mach es wie ich“, sagt der Schmetterling und schwebt davon. Der Elefant hebt die Ohren. Nein, fliegen kann er nicht.	“Do it like me,” says the butterfly and floats away. The elephant lifts his ears. No, he can’t fly.
+„Mach es wie ich“, sagt die Katze und setzt eine Pfote vor die andere. Der Elefant versucht es. Bumm. Schon ein bisschen leiser.	“Do it like me,” says the cat and puts one paw in front of the other. The elephant tries. Boom. Already a little quieter.
+„Mich juckt es am Rücken“, brummt der Wal. „Aber meine Flossen reichen nicht hin. Ich bin zu groß.“	“My back itches,” rumbles the whale. “But my fins can’t reach. I’m too big.”
+„Psst!“, macht der Igel. „Du weckst ja alle auf.“ „Oh“, sagt der Elefant. „Wie geht denn leise?“	“Shh!” goes the hedgehog. “You’ll wake everyone up.” “Oh,” says the elephant. “How do you do quiet?”
+„Willst du mit mir um die Wette sausen?“, ruft der Komet und zieht seinen langen Schweif hinter sich her. „Morgen wieder“, sagt die Rakete. „Heute will ich nach Hause.“	“Do you want to race me?” calls the comet, trailing his long tail behind him. “Tomorrow,” says the rocket. “Today I want to go home.”
+„Wo ist der Igel?“ Lest die Frage vor, euer Kind tippt. Das Alter ist nur ein Anhaltspunkt.	“Where is the hedgehog?” Read the question aloud and your child taps. The age is only a rough guide.
+„Zähl doch Kühe“, sagt die Kuh. Das Schaf zählt: eins. Es gibt nur eine Kuh. Das ging schnell.	“Count cows, then,” says the cow. The sheep counts: one. There is only one cow. That was quick.
+„Zähl meine Federn“, gackert das Huhn. Das Schaf zählt: eins, zwei, drei, viele. Weiter kann es nicht zählen.	“Count my feathers,” clucks the hen. The sheep counts: one, two, three, many. It can’t count any further.
+Zum Vorspielen: Zieht die Figuren aus der Kiste und führt sie mit dem Finger. Zurück in der Kiste sind sie aufgeräumt. Ein Tipp auf den geschlossenen Vorhang öffnet ihn, ein Tipp auf den Rand schließt ihn.	To perform for your child: pull the figures out of the box and guide them with your finger. Back in the box they are tidied away. A tap on the closed curtain opens it, a tap on the edge closes it.
+Selbst spielen können Kinder ab etwa 3 Jahren.	Children can play by themselves from about 3 years.
+Geräusche der Figuren	Figure sounds

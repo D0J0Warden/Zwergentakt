@@ -102,7 +102,7 @@ final class Handover {
         }
         Service to = service == null ? new Pickup(a, codes) : service;
         Runnable go = () -> open(a, title, text, codes, label, next, to, service != null, less);
-        if (!Wlan.asks(a) || refused) {
+        if (!Wlan.asks(a)) {
             go.run();
             return;
         }
@@ -114,14 +114,11 @@ final class Handover {
     }
 
     private static Runnable waiting;
-    /** Wer Nein sagt, wird bis zum nächsten Start der App nicht wieder gefragt. */
-    private static boolean refused;
 
-    /** Ja oder Nein: Es geht weiter, ohne Erlaubnis eben nur im gemeinsamen WLAN. */
+    /** Ja oder Nein: Es geht weiter, ohne Erlaubnis eben nur im gemeinsamen WLAN. Beim nächsten Code fragt die App wieder. */
     static void answered() {
         Runnable go = waiting;
         waiting = null;
-        refused = true;
         if (go != null) go.run();
     }
 

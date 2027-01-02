@@ -18,7 +18,7 @@ final class LimitsPage {
         int group = -1;
         for (Limits.Row r : Limits.ROWS) {
             if (r.group != group) page.addView(Ui.title(a, T.t(Limits.GROUPS[group = r.group])));
-            a.start.point(page, r.emoji, T.t(r.title), T.t(r.text));
+            a.start.fold(page, r.emoji, T.t(r.title), T.t(r.text));
         }
     }
 
@@ -35,9 +35,14 @@ final class LimitsPage {
     static void show(MainActivity a) {
         int tab = a.tab;
         List<Limits.Row> l = rows(tab);
+        StartPage.OPEN.clear();
         boolean spots = a.spots.can(tab);
         LinearLayout box = a.life.form();
-        for (Limits.Row r : l) a.start.point(box, r.emoji, T.t(r.title), T.t(r.text));
+        for (Limits.Row r : l) {
+            // Eine einzige Erklärung braucht keinen Tipp extra.
+            if (l.size() == 1) a.start.point(box, r.emoji, T.t(r.title), T.t(r.text));
+            else a.start.fold(box, r.emoji, T.t(r.title), T.t(r.text));
+        }
         AlertDialog[] d = {null};
         if (spots) button(a, box, d, "❓  " + T.t("Diese Seite erklären"), () -> a.spots.page(tab, null));
         String topic = a.start.tour.name(tab);

@@ -12,7 +12,20 @@ import java.util.List;
 final class BackupForm {
     private BackupForm() {}
 
+    /** Ganze Familien sichern nur Eltern. Alle anderen sehen, warum es hier nicht weitergeht. */
+    static void admins(MainActivity a, Runnable then) {
+        if (Children.saves(a)) ParentLock.guard(a, ParentLock.DATA, then);
+        else new Popup(a).setTitle(T.t("Nur für Familienadmins")).setMessage(T.t(WHO)).setPositiveButton(T.t("Gut"), null).show();
+    }
+
+    static final String WHO = "Alle Einträge einer Familie sichern nur Familienadmins, also alle mit der Rolle „Eltern“. Nur sie lesen eine solche Sicherung wieder ein und speichern die lesbare Kopie. Alle anderen sichern ihre eigenen Dinge: private Termine, die Einstellungen ihres Handys und im Album Fotos und Aufnahmen zu eigenen Einträgen. Ein neues Handy ohne Familie kann jede Sicherung einlesen.";
+
     static void save(MainActivity a) {
+        if (!Children.saves(a)) {
+            new Popup(a).setTitle(T.t("Eigene Sicherung")).setMessage(T.t("Darin stehen deine privaten Termine und die Einstellungen dieses Handys. Die gemeinsamen Einträge liegen in der Familien-Datei, sichern können sie die Eltern."))
+                    .setNegativeButton(T.t("Abbrechen"), null).setPositiveButton(T.t("Speichern"), (d, w) -> a.saveBackup(-1)).show();
+            return;
+        }
         if (!Children.several(a)) {
             a.saveBackup(-1);
             return;
@@ -25,7 +38,7 @@ final class BackupForm {
         }));
         box.addView(Ui.text(a, T.t("Diese Sicherung ist nur für dich. Lege sie nicht in einen Ordner, den andere sehen.") + (Keys.mixed(a) ? " " + T.t("Ohne eigenes Passwort öffnet sie jeder eurer Einladungscodes.") : ""), 14, Ui.DIM), Ui.full(a, 6));
         box.addView(Ui.text(a, T.t("Oder nur ein Kind, zum Beispiel zum Weitergeben:"), 15, Ui.TEXT), Ui.full(a, 18));
-        for (int id : Children.own(a)) {
+        for (int id : Children.saved(a)) {
             if (new Store(a, id).hasBirthDay) box.addView(Ui.button(a, T.t("Nur {0}", Children.name(a, id)), false, v -> {
                 shown[0].dismiss();
                 a.saveBackup(id);
@@ -44,6 +57,14 @@ final class BackupForm {
     static void open(MainActivity a, String text) {
         List<Children.Saved> kids;
         try {
+            if (Own.is(text)) {
+                Own.open(a, text);
+                return;
+            }
+            if (!Children.saves(a)) {
+                admins(a, () -> {});
+                return;
+            }
             kids = Children.read(a, text);
         } catch (org.json.JSONException e) {
             bad(a);

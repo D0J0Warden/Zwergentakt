@@ -248,7 +248,7 @@ final class HandPage {
         page.addView(Ui.title(a, T.t("Kinder, die du betreust")));
         for (int f : l) carer(page, f);
         sitting(page, l.isEmpty(), 14);
-        a.life.hint(page, T.t("Sobald dir ein Kind übergeben ist, erscheint es hier mit Notfallkarte und Tagesplan."));
+        a.life.hint(page, T.t("Übergebene Kinder erscheinen hier mit Notfallkarte und Tagesplan."));
         page.addView(Ui.button(a, T.t("Eigenes Kind eintragen"), false, v -> a.editProfile()), Ui.full(a, 18));
         return true;
     }
@@ -337,18 +337,20 @@ final class HandPage {
             a.toast(T.t("Bitte wähle mindestens ein Kind."));
             return;
         }
-        if (t.state == Hand.HOME || Baton.turn(t).isEmpty()) Baton.turn(t, Baton.fresh());
+        if (t.state == Hand.HOME || Baton.turn(t).isEmpty()) Baton.begin(t);
+        // Der volle und der gekürzte Code gehören zusammen und tragen dieselbe Zeit.
+        long at = System.currentTimeMillis();
         Frames.Strip codes;
         Handover.Less less = null;
         try {
-            codes = Frames.split(Baton.GIVE, Baton.give(t, kids));
-            if (codes == null || codes.size() > 1) less = less(t, today, from);
+            codes = Frames.split(Baton.GIVE, Baton.give(t, kids, at));
+            if (codes == null || codes.size() > 1) less = less(t, today, from, at);
         } catch (GeneralSecurityException e) {
             failed();
             return;
         }
         apply(t, Hand.OFFERED);
-        Handover.show(a, T.t("Übergabe an {0}", t.title), T.t("{0} tippt auf „Code der Eltern scannen“ und hält die Kamera hierauf. Nur dieses eine Handy kann den Code öffnen. Bestätige erst, wenn die Kinder dort zu sehen sind.", t.title), codes, T.t("Ist angekommen"), () -> arrived(t), less);
+        Handover.show(a, T.t("Übergabe an {0}", t.title), T.t("{0} tippt auf „Code der Eltern scannen“ und hält die Kamera hierauf. Nur dieses eine Handy kann den Code öffnen, und er gilt eine Stunde. Bestätige erst, wenn die Kinder dort zu sehen sind.", t.title) + "\n\n" + T.t("Prüfzahl zum Vergleichen: {0}", Pact.check(Baton.keys(t)[1])), codes, T.t("Ist angekommen"), () -> arrived(t), less);
     }
 
     private long start(java.time.LocalDate d) {
@@ -371,11 +373,11 @@ final class HandPage {
     }
 
     /** Kürzt nur so weit, bis ein Code genügt. null = auch so nicht zu schaffen. */
-    private Handover.Less less(Thing t, java.time.LocalDate today, long from) throws GeneralSecurityException {
+    private Handover.Less less(Thing t, java.time.LocalDate today, long from, long at) throws GeneralSecurityException {
         for (int step = 0; step < 9; step++) {
             boolean core = step > 3;
             int days = core ? 9 - step : 5 - step;
-            Frames.Strip one = Frames.split(Baton.GIVE, Baton.give(t, kids(t, from, start(today.minusDays(days)), core)));
+            Frames.Strip one = Frames.split(Baton.GIVE, Baton.give(t, kids(t, from, start(today.minusDays(days)), core), at));
             if (one != null && one.size() == 1) return new Handover.Less(one, T.t("Gekürzt, damit ein Code genügt: Schlaf und Tagebuch erst ab {0}.", LifePage.date(today.minusDays(days).toEpochDay())) + (core ? " " + T.t("Gewohnheiten, Sterne, Packliste und Kacheln fehlen.") : ""));
         }
         return null;
@@ -462,12 +464,17 @@ final class HandPage {
         for (Thing t : coded()) {
             Baton.Load l = Baton.read(t, raw);
             if (l == null) continue;
+            if (!timely(l)) return;
+            if (l.at <= Hand.used(a, t.id, true) || !Baton.awaited(t, l)) {
+                new Popup(a).setTitle(T.t("Schon eingelesen")).setMessage(T.t("Diese Rückgabe gilt nicht mehr. Jeder Code zählt nur einmal. Eure Einträge bleiben, wie sie sind.")).setPositiveButton(T.t("Gut"), null).show();
+                return;
+            }
             java.util.Map<Integer, String> in = new java.util.LinkedHashMap<>();
             try {
                 for (java.util.Map.Entry<String, String> e : l.kids.entrySet()) {
                     int k = kid(t, e.getKey());
                     String text = Store.returned(e.getValue(), Hand.areas(t));
-                    if (k >= 0 && Store.fits(text)) text = Baton.widen(text, new Store(a, k).marks());
+                    if (k >= 0 && Store.fits(text)) text = new Store(a, k).guarded(Baton.widen(text, new Store(a, k).marks()), Hand.areas(t), System.currentTimeMillis());
                     if (!Store.fits(text)) throw new org.json.JSONException("");
                     if (k >= 0 && Sync.role(a, k) == Role.PARENT) in.put(k, text);
                 }
@@ -482,6 +489,8 @@ final class HandPage {
             }
             SleepWidget.update(a);
             boolean now = l.turn.equals(Baton.turn(t));
+            Hand.used(a, t.id, true, l.at);
+            Baton.redeem(t, l);
             // Eine frühere Rückgabe bringt nur ihre Einträge mit.
             apply(t, now ? Hand.HOME : t.state);
             new Popup(a).setTitle(now ? T.t("Wieder bei euch") : T.t("Einträge übernommen")).setMessage(now ? T.t("Alle Einträge aus der Betreuung sind da: {0}.\n\nAuf dem anderen Handy jetzt „Wurde eingelesen“ antippen, dann verschwinden die Kinder dort.", Hand.kids(t))
@@ -534,11 +543,39 @@ final class HandPage {
         return -1;
     }
 
+    /** false = abgelaufen oder aus einer App, die das noch nicht kennt. Dann steht schon ein Hinweis da. */
+    private boolean timely(Baton.Load l) {
+        if (l.fresh(System.currentTimeMillis())) return true;
+        new Popup(a).setTitle(l.at == 0 ? T.t("Bitte erst aktualisieren") : T.t("Code abgelaufen")).setMessage(l.at == 0 ? T.t("Der Code kommt aus einer älteren Version. Aktualisiere Zwergentakt auf dem anderen Handy und zeige den Code dort noch einmal.")
+                : T.t("Ein Code gilt nur eine Stunde. Lass ihn auf dem anderen Handy noch einmal zeigen. Hilft das nicht, geht auf einem der beiden Handys die Uhr falsch.")).setPositiveButton(T.t("Gut"), null).show();
+        return false;
+    }
+
+    /** Das Paar, mit dem sich die Übergabe öffnen lässt, null = für ein anderes Handy. */
+    private byte[][] opens(byte[] raw) throws GeneralSecurityException {
+        List<byte[][]> all = new ArrayList<>();
+        for (int f : Homes.cares(a)) {
+            Thing t = Sync.lent(a, f) ? hand(f) : null;
+            if (Baton.is(t)) all.addAll(Baton.pairs(t));
+        }
+        all.addAll(Sync.sitters(a));
+        for (byte[][] k : all) try {
+            Baton.read(k, raw);
+            return k;
+        } catch (Pact.Wrong e) {
+            // Vielleicht das nächste.
+        }
+        return null;
+    }
+
     /** Die Übergabe der Eltern ist gelesen. */
     void take(byte[] raw) {
         Baton.Load l;
+        byte[][] key;
         try {
-            l = Baton.read(Sync.sitter(a), raw);
+            key = opens(raw);
+            if (key == null) throw new Pact.Wrong();
+            l = Baton.read(key, raw);
         } catch (Pact.Wrong e) {
             a.toast(T.t("Diese Übergabe ist für ein anderes Handy. Zeige den Eltern zuerst deinen Code."));
             return;
@@ -546,24 +583,33 @@ final class HandPage {
             failed();
             return;
         }
+        if (!timely(l)) return;
         for (String text : l.kids.values()) if (!Store.fits(text)) {
             a.toast(T.t("Diesen Code kennt die App nicht. Vielleicht braucht sie ein Update."));
             return;
         }
         int f = lent(l);
         Thing now = f < 0 ? null : hand(f);
-        if (now != null && Hand.there(now) && Baton.turn(now).equals(l.turn)) {
-            adopt(l);
+        boolean here = now != null && Hand.there(now) && Baton.turn(now).equals(l.turn);
+        long used = Hand.used(a, l.id, false);
+        if (l.at < used || l.at == used && !here) {
+            new Popup(a).setTitle(T.t("Schon benutzt")).setMessage(T.t("Diese Übergabe gilt nicht mehr, jeder Code zählt nur einmal. Lass dir von den Eltern einen neuen zeigen.")).setPositiveButton(T.t("Gut"), null).show();
+            return;
+        }
+        if (here) {
+            adopt(l, key);
             a.toast(T.t("Angaben aktualisiert."));
             return;
         }
         Thing t = Hand.make("", l.parents);
         Hand.line(t, "areas", l.areas);
-        new Popup(a).setTitle(T.t("Möchtest du übernehmen?")).setMessage(l.names + (l.parents.isEmpty() ? "" : "\n" + T.t("Eltern: {0}", l.parents)) + "\n\n" + T.t("Du siehst: {0}", shares(t)))
-                .setNegativeButton(T.t("Ablehnen"), null).setPositiveButton(T.t("Ja, ich übernehme"), (d, w) -> adopt(l)).show();
+        new Popup(a).setTitle(T.t("Möchtest du übernehmen?")).setMessage(l.names + (l.parents.isEmpty() ? "" : "\n" + T.t("Eltern: {0}", l.parents)) + "\n\n" + T.t("Du siehst: {0}", shares(t))
+                + (f >= 0 ? "" : "\n\n" + T.t("Das sind neue Eltern. Vergleiche die Prüfzahl mit der auf ihrem Handy:\n\n{0}", Pact.check(l.from))))
+                .setNegativeButton(T.t("Ablehnen"), null).setPositiveButton(T.t("Ja, ich übernehme"), (d, w) -> adopt(l, key)).show();
     }
 
-    private void adopt(Baton.Load l) {
+    private void adopt(Baton.Load l, byte[][] key) {
+        Hand.used(a, l.id, false, l.at);
         int f = lent(l);
         if (f < 0) f = Homes.addCare(a, "");
         Store s = new Store(a, f);
@@ -575,6 +621,9 @@ final class HandPage {
             Baton.connect(t, l.from);
             s.things.add(t);
         }
+        // Jede Familie bekommt ein eigenes Paar. Das für neue Familien wird danach ersetzt.
+        Baton.own(t, key, true);
+        Sync.sitterUsed(a, key[1]);
         t.title = l.who;
         t.text = l.parents;
         Hand.line(t, "kids", l.names);
@@ -630,7 +679,8 @@ final class HandPage {
         java.util.Map<String, String> kids = new java.util.TreeMap<>();
         try {
             for (int k : Homes.kids(a, f)) kids.put(Homes.slot(a, f, k), Store.returned(new Store(a, k).share(Hand.areas(t), Baton.since(t)), Hand.areas(t)));
-            Frames.Strip codes = Frames.split(Baton.BACK, Baton.back(t, Sync.sitter(a), kids));
+            Frames.Strip codes = Frames.split(Baton.BACK, Baton.back(t, Baton.own(t) ? Baton.keys(t) : Sync.sitter(a), kids, System.currentTimeMillis()));
+            s.write();
             stay(f, Hand.RETURNING);
             Handover.show(a, T.t("Rückgabe an die Eltern"), T.t("Die Eltern tippen auf „Rückgabe scannen“ und halten ihre Kamera hierauf. Erst wenn ihr Handy die Rückgabe bestätigt, entfernst du die Kinder hier."), codes, T.t("Wurde eingelesen"), () -> finish(f));
         } catch (GeneralSecurityException e) {
@@ -657,6 +707,9 @@ final class HandPage {
                     for (int k : Homes.kids(a, f)) drop(k);
                     a.reload();
                     SleepWidget.update(a);
+                    Store s = new Store(a, f);
+                    Baton.forget(Hand.of(s.things));
+                    s.write();
                     stay(f, Hand.HOME);
                 }).show();
     }

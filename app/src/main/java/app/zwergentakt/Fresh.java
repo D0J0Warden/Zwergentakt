@@ -17,6 +17,23 @@ final class Fresh {
     private static final String GITHUB = "G", FULL = "F", COMPUTER = "C", ANDROID = "A";
     /** Version, für wen, Bild, Überschrift, Satz. Das Neueste zuerst, ältere Versionen dürfen nach einer Weile weg. */
     static final String[][] ALL = {
+            {"6.0.40", "", "🎭", "Überraschung im Nachtlicht", "Schalte das Nachtlicht ein und tippe auf das Zahnrad. Im Schattentheater warten neun Welten, Geschichten zum Vorlesen und Figuren mit kleinen Kunststücken. Was der Drache kann, findet ihr am besten selbst heraus."},
+            {"6.0.40", "", "🔑", "Jede Person mit eigenem Schlüssel", "Ein Code, der alles öffnet, entfällt. Jedes Handy prüft selbst, wer was ändern durfte, und verborgene Bereiche kann niemand sonst lesen. Die App stellt von selbst um, sobald alle Handys der Familie diese Version haben."},
+            {"6.0.40", "", "🎚️", "Du bestimmst, wer was sieht", "Schon beim Einladen legst du für jede Person einzeln fest, was sie sehen und ändern darf."},
+            {"6.0.40", "", "⏳", "QR-Codes gelten nur kurz", "Ein Code zur Übergabe gilt eine Stunde und nur einmal, eine Einladung 7 Tage. Für jede Übergabe gibt es neue Schlüssel."},
+            {"6.0.40", "", "🍲", "Essensplan für zu Hause", "Plane die Woche, sieh gleich, was es in Kita oder Schule gibt, und setze die Zutaten mit einem Tipp auf die Einkaufsliste. Zu finden unter „Orga“."},
+            {"6.0.40", "", "📖", "Rezepte", "Speichere eure Rezepte im Essensplan, rechne sie auf mehr Personen um und setze die Zutaten auf die Einkaufsliste. Rezepte und die ganze Woche lassen sich als Bild versenden."},
+            {"6.0.40", "", "🌐", "Rezepte aus dem Internet", "Unter „Essensplan“, „Rezepte“ übernimmst du Zutaten aus einem Link oder aus kopiertem Text. Die Anleitung bleibt auf der Seite, der Link steht im Rezept."},
+            {"6.0.40", "", "🗑️", "Müllkalender", "Sieh, welche Tonne wann dran ist, und lass dich am Abend vorher erinnern. Trag einen Rhythmus ein oder lies die Datei vom Abfallkalender eurer Stadt ein. Zu finden unter „Orga“."},
+            {"6.0.40", "", "🏠", "Mehrere Abfallkalender", "Für Zuhause, Oma und die Ferienwohnung: Lies für jede Adresse eine eigene Datei ein und wähle auf jedem Handy, welche zu sehen sind."},
+            {"6.0.40", "", "💝", "Vorlieben und Notizen", "Notiere Lieblingsessen, Lieblingsfarbe, was tröstet und mehr, für jedes Kind und jede Person der Familie. Zu finden unter „Orga“."},
+            {"6.0.40", "", "📤", "Termine für andere Kalender", "Speichere den Kalender als .ics-Datei, zum Beispiel für Google Kalender oder Outlook. Private Termine fehlen darin."},
+            {"6.0.40", "", "🦷", "Zahnkalender als Bild", "Die Übersicht aller Zähne lässt sich als Bild versenden oder ausdrucken."},
+            {"6.0.40", "", "📆", "Termine mit Ende und über mehrere Tage", "Vom Elternabend bis zur Klassenfahrt: Den ersten und den letzten Tag tippst du direkt im Kalender an, darunter stehen die Uhrzeiten. Das Formular ist kürzer, Seltenes steht hinter „Mehr“."},
+            {"6.0.40", "", "🔁", "Neue Wiederholungen", "Termine wiederholen sich auch alle zwei Wochen oder jährlich. Fällt einer einmal aus, bleibt der Rest der Reihe stehen."},
+            {"6.0.40", "", "📥", "Kalenderdateien einlesen", "Eltern übernehmen Termine aus Dateien mit der Endung .ics, zum Beispiel vom Verein oder vom Abfallkalender. Vorher siehst du alles und wählst aus."},
+            {"6.0.40", "", "🖼️", "Kalender als Bild versenden", "Woche, Monat oder Jahr ohne Terminliste, als PDF oder als Bild zum direkten Verschicken."},
+            {"6.0.40", "", "🧃", "Kleine Korrekturen", "Der Kalender beginnt immer beim aktuellen Monat, und „Was möchtet ihr festhalten?“ fragt jetzt auch nach der Kita. Im Browser und unter Windows stimmt jetzt die Sommerzeit. Prüft dort eingetragene Termine für den Sommer, sie können um eine Stunde verschoben sein."},
             {"6.0", "", "🗂️", "Neues Dateiformat .zwergenfile", "Die gemeinsame Datei wird kleiner und bleibt auch nach Jahren schnell. Die App stellt von selbst um, sobald alle Handys der Familie 6.0 haben, und legt vorher eine Kopie an. Du musst nichts tun."},
             {"6.0", "", "🎤", "Sprechen und fotografieren bei Kita und Schule", "Speiseplan, Stundenplan, Hausaufgaben, Klassenarbeiten, Schließtage und Termine: Sag alles hintereinander oder fotografiere den Zettel. Die App teilt es auf, du prüfst es vor dem Speichern."},
             {"6.0", "", "🍝", "Speiseplan für den ganzen Monat", "Fotografiere den Plan deiner Kita, auch wenn er vier Wochen umfasst. Die App schreibt jedes Gericht zum richtigen Tag, und das Essen von heute steht groß auf „Heute“."},
@@ -56,7 +73,7 @@ final class Fresh {
             {"6.0", "", "🧳", "Reise-Packlisten", "Aus Dauer, Ziel und Alter der Kinder entsteht ein Vorschlag, den die ganze Familie abhakt."},
             {"6.0", "", "🛒", "Kaufratgeber", "Windelgrößen, Schlafsack, Sternenhimmelprojektor und mehr: worauf es ankommt, ohne Marken und mit Quellen."},
             {"6.0", "", "💌", "Einladung verschicken", "Die Einladung in die Familie geht mit fertiger Nachricht über WhatsApp und andere Apps hinaus, mit Links zur App und zwei Bildern."},
-            {"6.0", "", "🎬", "Einführungsvideo", "Drei Minuten ohne Ton zeigen das Wichtigste. Du findest es unter „Mehr“, es lädt erst auf deinen Tipp."},
+            {"6.0", "", "🎬", "Einführungsvideo", "Vier Minuten ohne Ton zeigen das Wichtigste. Du findest es unter „Mehr“, es lädt erst auf deinen Tipp."},
             {"6.0", "", "🛟", "Notschalter", "Macht eine Funktion Ärger, schaltest du nur sie ab. Eure Einträge bleiben, wie sie sind."},
             {"5.8", "", "📣", "Neu in Zwergentakt", "Nach jedem Update zeigt dieses Fenster einmal, was sich geändert hat. Später findest du es unter „Mehr“."},
             {"5.8", "A", "📱", "Platz für die Android-Leiste", "Hat dein Handy unten eine Leiste mit drei Tasten, richtet sich die App danach. So wird nichts verdeckt."},
@@ -123,6 +140,11 @@ final class Fresh {
         show(a, since("", a.version(), Updates.here(), computer()));
     }
 
+    /** 6.0 heißt in den Neuigkeiten immer 6.0, auch wenn die Dateien dazu eine dritte Stelle haben. */
+    static String name(String version) {
+        return version.startsWith("6.0.") ? "6.0" : version;
+    }
+
     private static LinearLayout own(MainActivity a, LinearLayout box, String version) {
         box.addView(Ui.text(a, T.t("Version {0}", version), 14, Ui.DIM));
         return box;
@@ -154,8 +176,9 @@ final class Fresh {
         LinearLayout part = box;
         for (String[] x : list) {
             // Offen ist nur die eigene Version, sie steht oben. Alles Ältere klappt ein Tipp auf.
-            if (!x[0].equals(version)) part = version.isEmpty() ? own(a, box, x[0]) : older(a, box, x[0]);
-            version = x[0];
+            String name = name(x[0]);
+            if (!name.equals(version)) part = version.isEmpty() ? own(a, box, name) : older(a, box, name);
+            version = name;
             part.addView(Ui.text(a, x[2] + "  " + T.t(x[3]), 17, Ui.ACCENT), Ui.full(a, 12));
             part.addView(Ui.text(a, T.t(x[4]), 15, Ui.TEXT), Ui.full(a, 2));
         }

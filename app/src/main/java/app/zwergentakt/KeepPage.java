@@ -126,6 +126,7 @@ final class KeepPage {
         double months = a.store.hasBirthDay ? SleepMath.age(a.store.settings, System.currentTimeMillis(), a.zone) : -1;
         page.addView(new ToothView(a, there.keySet(), months, t -> tooth(t, there.get(t))), Ui.full(a, 12));
         if (months >= 0) page.addView(Ui.text(a, T.t("Umrandet sind Zähne, die in diesem Alter üblich sind. Ein paar Monate früher oder später sind normal."), 14, Ui.DIM), Ui.full(a, 4));
+        page.addView(Ui.button(a, "🖼️  " + T.t("Als Bild versenden"), false, v -> ParentLock.guard(a, ParentLock.DATA, () -> picture(there, months))), Ui.full(a, 12));
         page.addView(Ui.title(a, T.t("Alle Zähne")));
         int[] order = {71, 81, 51, 61, 52, 62, 72, 82, 54, 64, 74, 84, 53, 63, 73, 83, 55, 65, 75, 85};
         for (int t : order) {
@@ -145,6 +146,27 @@ final class KeepPage {
         }
         page.addView(Ui.text(a, T.t("Den ersten Zahn von Anfang an mit weicher Kinderzahnbürste putzen. Fragen dazu beantwortet die Zahnarztpraxis."), 14, Ui.DIM), Ui.full(a, 12));
         page.addView(Ui.button(a, T.t("Quelle: kindergesundheit-info.de"), false, v -> a.browse(Teeth.URL)), Ui.full(a, 8));
+    }
+
+    /** Die Übersicht als Bild, gleich zum Teilen. */
+    private void picture(Map<Integer, Event> there, double months) {
+        List<Integer> order = new ArrayList<>(there.keySet());
+        order.sort((x, y) -> Long.compare(there.get(x).at, there.get(y).at));
+        List<String> lines = new ArrayList<>();
+        for (int t : order) lines.add(Teeth.name(t) + "\t" + date(there.get(t).at));
+        android.graphics.Bitmap b = null;
+        try {
+            b = ToothView.image(T.t("Zahnkalender von {0}", a.babyName()), T.t("Stand {0}", LocalDate.now(a.zone).format(DATE)), there.keySet(), months, lines);
+            java.io.File f = Media.shared(a, "Zwergentakt-Zahnkalender.png");
+            try (java.io.OutputStream out = new java.io.FileOutputStream(f)) {
+                if (!b.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, out)) throw new java.io.IOException("Bild");
+            }
+            Files.share(a, f, T.t("Zahnkalender versenden"));
+        } catch (java.io.IOException | OutOfMemoryError | android.content.ActivityNotFoundException e) {
+            a.toast(T.t("Das Bild konnte nicht erstellt werden."));
+        } finally {
+            if (b != null) b.recycle();
+        }
     }
 
     private void tooth(int t, Event old) {

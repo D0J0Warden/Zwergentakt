@@ -86,7 +86,7 @@ final class AllPage {
             for (Appointment t : s.seenAppointments()) {
                 long at = Alarm.next(t, now, a.zone);
                 if (at <= now) continue;
-                String below = a.more.when(at) + (t.note.isEmpty() ? "" : "\n" + t.note) + (t.cancelled == 0 ? "" : "\n" + t.cancelText());
+                String below = a.dates.when(t, at) + (t.note.isEmpty() ? "" : "\n" + t.note) + (t.cancelled == 0 ? "" : "\n" + t.cancelText());
                 rows.add(new Row(s, at, Visit.label(t.title), below));
             }
         }
@@ -173,8 +173,8 @@ final class AllPage {
             page.addView(Ui.title(a, d.getDayOfWeek().getDisplayName(TextStyle.FULL_STANDALONE, T.locale()) + (d.toEpochDay() == today() ? ", " + T.t("heute") : "")));
             for (Store s : kids) {
                 Thing t = SchoolPage.meal(s, d.toEpochDay());
-                Holidays.Span off = Holidays.on(s.things, d.toEpochDay());
-                line(page, s, name(s), t != null ? t.title + (t.text.isEmpty() ? "" : "\n" + t.text) : off != null ? T.t(off.title) : T.t("Nichts eingetragen."), "");
+                String off = SchoolPage.free(s, d.toEpochDay());
+                line(page, s, name(s), t != null ? t.title + (t.text.isEmpty() ? "" : "\n" + t.text) : !off.isEmpty() ? off : T.t("Nichts eingetragen."), "");
             }
         }
     }

@@ -98,6 +98,15 @@ final class Hand {
         if (here) prefs(c).edit().putLong(t.id, t.at).apply();
     }
 
+    /** Bis wann ein Code dieser Betreuung schon eingelesen ist, damit ein älterer nicht noch einmal gilt. back = Rückgabe. */
+    static long used(android.content.Context c, String id, boolean back) {
+        return prefs(c).getLong((back ? "back-" : "give-") + id, 0);
+    }
+
+    static void used(android.content.Context c, String id, boolean back, long at) {
+        prefs(c).edit().putLong((back ? "back-" : "give-") + id, at).apply();
+    }
+
     static boolean moved(android.content.Context c, Thing t) {
         return prefs(c).getLong(t.id, 0) == t.at;
     }
@@ -138,7 +147,7 @@ final class Hand {
         Rights r = new Rights();
         for (int i = 0; i < r.levels.length; i++) {
             String share = share(i);
-            r.set(i, !areas.contains(share) ? Rights.HIDE : !share.equals(DATES) || SICK.contains(i) && areas.contains(DIARY) ? Rights.EDIT : Rights.SEE);
+            r.set(i, !areas.contains(share) ? Rights.HIDE : i != Rights.ABOUT && !share.equals(DATES) || SICK.contains(i) && areas.contains(DIARY) ? Rights.EDIT : Rights.SEE);
         }
         return r;
     }
@@ -150,6 +159,8 @@ final class Hand {
 
     static boolean gives(Set<String> areas, Thing t) {
         if (t.kind.equals(Thing.INFO)) return true;
+        // Notizen zum Kind geben Eltern einzeln frei.
+        if (t.kind.equals(Thing.LIKES) && t.state != AboutPage.SHARED) return false;
         if (KEEP.contains(t.kind) || Homes.KINDS.contains(t.kind)) return false;
         // Wer abholen darf und wann die Kita zu ist, gehört zum Bereich Kita.
         return areas.contains(share(Rights.area(t)));
@@ -214,7 +225,7 @@ final class Hand {
             care.state = m.state;
             care.at = m.at;
             // Der andere Elternteil hat per QR-Code übergeben, dann gilt dessen Kennung.
-            if (Baton.is(care) && !Baton.turn(m).isEmpty()) Baton.turn(care, Baton.turn(m));
+            if (Baton.is(care)) Baton.follow(care, m);
         }
         String before = m.content();
         m.title = care.title;

@@ -23,7 +23,7 @@ import java.util.Locale;
 /** Farben, Bausteine und Zeitformate für alle Bildschirme. */
 final class Ui {
     static final int BG = 0xFF0D1932, SURFACE = 0xFF182647, RAISED = 0xFF273861, TEXT = 0xFFEEF2FA,
-            DIM = 0xFFA7B4CF, ACCENT = 0xFFFF9B7A, ON_ACCENT = 0xFF2B120A, SLEEP = 0xFF1FA890, LIGHT_SLEEP = 0xFF9BDDD0, NAP = 0xFFD9713F, TODO = 0xFF17594F, NOTE = 0xFF4A3E1F, NOTE_TITLE = 0xFFFFD166;
+            DIM = 0xFFA7B4CF, ACCENT = 0xFFFF9B7A, ON_ACCENT = 0xFF2B120A, SLEEP = 0xFF1FA890, LIGHT_SLEEP = 0xFF9BDDD0, NAP = 0xFFD9713F, TODO = 0xFF17594F, NOTE = 0xFF4A3E1F, NOTE_TITLE = 0xFFFFD166, FEAST = 0xFF6E2947;
     /** Eckenradius für alle Flächen. */
     static final int ROUND = 18;
     /** Rundliche Schrift Nunito für Text, Knöpfe und Überschriften. Bis zum Laden gilt die Schrift des Handys. */

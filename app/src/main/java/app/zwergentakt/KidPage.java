@@ -18,6 +18,8 @@ final class KidPage {
             case MainActivity.JOBS:
             case MainActivity.POLLS:
             case MainActivity.MEALS:
+            case MainActivity.DINNER:
+            case MainActivity.BINS:
             case MainActivity.HOLIDAYS:
             case MainActivity.EXAMS:
             case MainActivity.SCHOOL:
@@ -61,6 +63,8 @@ final class KidPage {
         tile(a, page, "Hausaufgaben und Arbeiten", "Hausaufgaben", open == 0 ? T.t("Nichts offen.") : T.t("{0} offen", open), MainActivity.TASKS);
         tile(a, page, "Klassenarbeiten und Prüfungen", "Klassenarbeiten und Prüfungen", a.school.learning(), MainActivity.EXAMS);
         tile(a, page, "Speiseplan", "Speiseplan", a.school.mealToday(), MainActivity.MEALS);
+        if (a.dinner.any()) tile(a, page, DinnerPage.NAME, DinnerPage.NAME, a.dinner.today(), MainActivity.DINNER);
+        if (a.bins.any()) tile(a, page, BinPage.NAME, BinPage.NAME, a.bins.next(), MainActivity.BINS);
         tile(a, page, "Schulferien", "Schulferien", a.school.next(), MainActivity.HOLIDAYS);
         tile(a, page, "Familienpinnwand", "Familienpinnwand", a.team.news(), MainActivity.BOARD);
         tile(a, page, DatesPage.NAME, kid ? "Termine" : DatesPage.NAME, a.dates.soon(), MainActivity.DATES);
@@ -90,7 +94,7 @@ final class KidPage {
     }
 
     private static void tile(MainActivity a, LinearLayout page, String look, String name, String text, int tab) {
-        if (tab == MainActivity.BUDGET ? !a.team.opens(tab) : !a.store.opens(tab)) return;
+        if (tab == MainActivity.BUDGET || tab == MainActivity.DINNER || tab == MainActivity.BINS ? !a.team.opens(tab) : !a.store.opens(tab)) return;
         String below = ParentLock.veil(a, tab, text);
         LinearLayout row = Ui.row(a), words = Ui.column(a);
         row.setGravity(Gravity.CENTER_VERTICAL);

@@ -223,6 +223,26 @@ final class Sync {
         return device(c, "sitter");
     }
 
+    /** Das gezeigte Paar und für einen Tag das davor, falls zwei Familien denselben Code gescannt haben. */
+    static java.util.List<byte[][]> sitters(Context c) throws java.security.GeneralSecurityException {
+        java.util.List<byte[][]> l = new ArrayList<>();
+        l.add(sitter(c));
+        SharedPreferences p = c.getSharedPreferences("phone", Context.MODE_PRIVATE);
+        if (p.contains("sitterOldPriv")) {
+            if (System.currentTimeMillis() < p.getLong("sitterOldUntil", 0)) l.add(device(c, "sitterOld"));
+            else p.edit().remove("sitterOldPriv").remove("sitterOldPub").remove("sitterOldUntil").apply();
+        }
+        return l;
+    }
+
+    /** Dieses Paar gehört jetzt einer Familie, die nächste bekommt ein neues. */
+    static void sitterUsed(Context c, byte[] pub) {
+        SharedPreferences p = c.getSharedPreferences("phone", Context.MODE_PRIVATE);
+        if (!p.getString("sitterPub", "").equals(java.util.Base64.getEncoder().encodeToString(pub))) return;
+        p.edit().putString("sitterOldPriv", p.getString("sitterPriv", "")).putString("sitterOldPub", p.getString("sitterPub", "")).putLong("sitterOldUntil", System.currentTimeMillis() + SleepMath.DAY)
+                .remove("sitterPriv").remove("sitterPub").apply();
+    }
+
     private static byte[][] device(Context c, String use) throws java.security.GeneralSecurityException {
         SharedPreferences p = c.getSharedPreferences("phone", Context.MODE_PRIVATE);
         java.util.Base64.Decoder d = java.util.Base64.getDecoder();
@@ -345,6 +365,62 @@ final class Sync {
     /** Gleich nach dem Öffnen steht der erste Abgleich noch bevor. */
     static boolean soon() {
         return lastRevision == -1;
+    }
+
+    // ---------------------------------------------------------------- Eigener Schlüssel je Familie, siehe Guard
+
+    /** Das Schlüsselpaar dieses Handys in einer Familie. Mit der Verbindung zur Datei verschwindet es. */
+    private static byte[][] own(Context c, int home) {
+        SharedPreferences p = prefs(c, home);
+        if (!p.contains("priv")) {
+            try {
+                return fresh(p);
+            } catch (java.security.GeneralSecurityException e) {
+                throw new IllegalStateException(e);
+            }
+        }
+        return new byte[][] {Place.bytes(p.getString("priv", "")), Place.bytes(p.getString("pub", ""))};
+    }
+
+    private static byte[][] fresh(SharedPreferences p) throws java.security.GeneralSecurityException {
+        byte[][] k = Curve.pair();
+        p.edit().putString("priv", Vault.text(k[0])).putString("pub", Vault.text(k[1])).apply();
+        return k;
+    }
+
+    /** Ob in dieser Familie jede Person ihren eigenen Schlüssel hat. */
+    static boolean guarded(Context c, int home) {
+        return prefs(c, home).getBoolean("guard", false);
+    }
+
+    private static java.util.Map<String, String> map(SharedPreferences p, String name) {
+        java.util.Map<String, String> m = new java.util.TreeMap<>();
+        try {
+            org.json.JSONObject o = new org.json.JSONObject(p.getString(name, "{}"));
+            for (java.util.Iterator<String> i = o.keys(); i.hasNext(); ) {
+                String k = i.next();
+                m.put(k, o.getString(k));
+            }
+        } catch (JSONException e) {
+            // Noch nichts gemerkt.
+        }
+        return m;
+    }
+
+    private static String text(java.util.Map<String, String> m) {
+        return new org.json.JSONObject(m).toString();
+    }
+
+    /** Der Code einer offenen Einladung, leer = auf diesem Handy nicht bekannt. */
+    static String invite(Context c, int home, Thing person) {
+        return !Person.code(person).isEmpty() ? Person.code(person) : map(prefs(c, home), "invites").getOrDefault(person.id, "");
+    }
+
+    /** Für die Familienseite: ob schon jede Person ihren eigenen Schlüssel hat, sonst, auf wen es wartet. */
+    static String guard(Context c, int home) {
+        if (guarded(c, home)) return T.t("Jede Person hat ihren eigenen Schlüssel. Rechte gelten auch, wenn jemand eine veränderte App benutzt.");
+        List<String> l = Move.keyless(new Store(c, home).things, codes(c, home), phones(c, home).all, self(c), System.currentTimeMillis());
+        return l.isEmpty() ? T.t("Eigene Schlüssel für jede Person kommen beim nächsten Abgleich eines Elternteils.") : T.t("Eigene Schlüssel für jede Person kommen, sobald alle mindestens Version 6.0.32 haben. Es fehlt noch: {0}", String.join(", ", l));
     }
 
     private static String codes(List<Thing> things) {
@@ -583,6 +659,7 @@ final class Sync {
     private static String known(Context c, String text, String first) {
         java.util.Set<String> all = new java.util.LinkedHashSet<>();
         if (!first.isEmpty()) all.add(first);
+        for (int f : Homes.every(c)) if (prefs(c, f).contains("priv")) all.add(Vault.pair(own(c, f)));
         all.addAll(Keys.known(c));
         // Der leere Code passt zum offenen Schloss.
         all.add("");
@@ -680,6 +757,7 @@ final class Sync {
         for (int k : Homes.kids(c, home)) hidden.put(k, new Store(c, k).hidden());
         prefs(c, home).edit().clear().apply();
         old(c, home).delete();
+        new java.io.File(old(c, home).getParentFile(), home + Zwergenfile.END).delete();
         welcome(c, file);
         SyncJob.plan(c);
         Store s = new Store(c, home);
@@ -861,6 +939,15 @@ final class Sync {
         final Runnable after;
         /** Stand der Datei vor dem Lesen. */
         private volatile long stamp;
+        /** Alles zu Guard: das eigene Schlüsselpaar, die Schlüssel der Fächer und die Codes offener Einladungen. */
+        private final byte[][] pair;
+        private final java.util.Map<String, String> keys = new java.util.TreeMap<>(), invites;
+        private final List<Store> found = new ArrayList<>();
+        private List<Guard.Over> overs = new ArrayList<>();
+        private Guard guard;
+        private Thing person;
+        /** Dieses Handy unterschreibt den Grundstand. */
+        private boolean signer;
 
         Run(Context c, int home, Host host, Runnable after) {
             this.c = c;
@@ -869,6 +956,8 @@ final class Sync {
             this.home = home;
             name = file(c, home);
             file = Uri.parse(name);
+            pair = own(c, home);
+            invites = map(prefs(c, home), "invites");
         }
 
         void start() {
@@ -939,10 +1028,38 @@ final class Sync {
                 }
                 plain = sealed ? Vault.open(text, java.util.Collections.singleton(used), null) : text;
                 phones.read(plain, now);
-                circle = Circle.read(plain);
+                guard = care || Homes.org(c, home) ? null : Guard.read(plain);
+                if (guard != null || guarded(c, home)) {
+                    Thing was = Guard.mine(family.things, pair[1]);
+                    Guard.Ticket ticket = guard == null || was != null ? null : guard.ticket(used, now);
+                    if (guard == null || !guard.trusted(family, ticket == null ? null : ticket.root) && (was == null || guarded(c, home) || !guard.first(family))) {
+                        // Ein fremder oder alter Stand zählt nicht. Eltern stellen den eigenen wieder her, alle anderen warten darauf.
+                        if (was == null || was.state != Role.PARENT || !guarded(c, home)) {
+                            note(x -> x.putString("phones", phones.save()));
+                            done(T.t("Die gemeinsame Datei kommt nicht von Eltern eurer Familie. Sobald ein Elternteil abgleicht, geht es weiter."), false);
+                            return;
+                        }
+                        guard = null;
+                        circle = new Circle();
+                    } else {
+                        if (was != null && !guarded(c, home)) guard.adopt(family);
+                        if (ticket != null) {
+                            org.json.JSONObject join = ticket.join(self(c), pair[1], family.me);
+                            note(x -> x.putString("join", join.toString()));
+                            keys.putAll(guard.keys(ticket.person, ticket.priv, Person.pub(Place.find(guard.people(), ticket.person))));
+                        } else if (was != null) keys.putAll(guard.keys(was.id, pair[0], pair[1]));
+                        circle = guard.circle(keys);
+                    }
+                } else circle = Circle.read(plain);
                 boolean legacy = circle.home.isEmpty() && !circle.kids.isEmpty();
                 String had = entries(family);
                 if (!circle.home.isEmpty()) changed = family.merge(circle.home);
+                if (guard != null) {
+                    changed |= arrive(guard, family, now);
+                    Thing self = Guard.mine(family.things, pair[1]);
+                    overs = guard.overs(family, self == null ? "" : self.id, keys);
+                    for (Guard.Over o : overs) changed |= take(family, o.admitted(family, Guard.HOME, family, now));
+                }
                 got = !entries(family).equals(had);
                 String before = sum(family);
                 if (care) {
@@ -977,7 +1094,9 @@ final class Sync {
                     Store store = shown != null && x == chosen ? shown : new Store(c, x);
                     String theirs = circle.kids.get(Homes.slot(c, home, x));
                     if (theirs != null && giver) theirs = Store.returned(theirs, areas);
-                    if (theirs != null && store.merge(theirs)) {
+                    boolean fresh = theirs != null && store.merge(theirs);
+                    for (Guard.Over o : overs) fresh |= take(store, o.admitted(store, Homes.slot(c, home, x), family, now));
+                    if (fresh) {
                         changed = got = true;
                         ReminderReceiver.schedule(c, store);
                     }
@@ -988,7 +1107,11 @@ final class Sync {
                     }
                     stores.add(store);
                 }
-                Thing me = seat(family, used, legacy, phones);
+                boolean keyed = guard != null || guarded(c, home);
+                Thing me = keyed ? Guard.mine(family.things, pair[1]) : seat(family, used, legacy, phones);
+                if (keyed && me != null) settled(family, me);
+                // Bevor die Datei umgestellt wird, müssen sich alle mit ihrem Schlüssel gezeigt haben.
+                if (!keyed && me != null && !care && !Homes.org(c, home) && !java.util.Arrays.equals(Person.pub(me), pair[1])) Person.tag(me, pair[1]);
                 if (me == null) {
                     note(x -> x.putBoolean("locked", true));
                     done(T.t("Dieser Einladungscode gilt nicht mehr. Bitte lass dir eine neue Einladung geben."), changed);
@@ -1017,6 +1140,11 @@ final class Sync {
                 java.util.Map<String, String> sent = new java.util.TreeMap<>();
                 for (Store s : stores) {
                     changed |= role(s);
+                    // Was die Rolle nicht sehen darf, gehört auch nicht auf dieses Handy. Ist das Kind noch in einer anderen Familie, gilt deren Rolle mit.
+                    if (keyed && me.state != Role.PARENT && Homes.all(c, s.id).size() == 1 && s.shed(Role.effective(family.things, me), Guard.rights(family.things, me))) {
+                        s.write();
+                        changed = true;
+                    }
                     sent.put(Homes.slot(c, home, s.id), care ? s.share(areas) : s.share());
                 }
                 if (!care) circle.kids.putAll(sent);
@@ -1053,6 +1181,13 @@ final class Sync {
                 }
                 if (!care && !added.isEmpty()) Homes.repaired(c, home, added.get(0));
                 changed |= repaired;
+                if (keyed && me.state != Role.PARENT) family.shed(Role.effective(family.things, me), Guard.rights(family.things, me));
+                found.addAll(stores);
+                person = me;
+                if (!care && !Homes.org(c, home) && me.state == Role.PARENT && (guard == null || guard.signs(me, pair[1])) && (keyed || Zwergenfile.is(text) && !legacy && Move.keyless(family.things, Sync.codes(c, home), phones.all, self(c), now).isEmpty())) {
+                    Guard.settle(family.things, pair, invites, now);
+                    signer = true;
+                }
                 if (!sum(family).equals(before)) {
                     family.write();
                     changed = true;
@@ -1077,6 +1212,8 @@ final class Sync {
                 done(prefs(c, home).getBoolean("seated", false) ? T.t("Dieses Handy hat keinen Zugang mehr zu dieser Familie. Mit einer neuen Einladung geht es weiter.")
                         : T.t("Die gemeinsame Datei ist verschlüsselt. Bitte gib den Einladungscode ein."), changed);
                 return;
+            } catch (java.security.GeneralSecurityException e) {
+                throw new IllegalStateException(e);
             } catch (JSONException e) {
                 note(x -> x.putString("phones", phones.save()));
                 // Nicht überschreiben: Es könnte eine fremde Datei oder der Stand einer neueren App sein.
@@ -1092,7 +1229,32 @@ final class Sync {
             }
             android.content.pm.PackageInfo app = app(c);
             phones.me(self(c), family.me, app.versionCode, app.versionName, now / SleepMath.DAY * SleepMath.DAY, AutoBackup.saved(c));
-            String share = circle.write(), out = phones.attach(share);
+            String share = circle.write(), sent = phones.attach(share);
+            boolean keyed = signer || guard != null;
+            if (keyed) {
+                java.util.Map<String, Store> all = new java.util.TreeMap<>();
+                all.put(Guard.HOME, family);
+                for (Store s : found) all.put(Homes.slot(c, home, s.id), s);
+                try {
+                    java.util.Set<String> keep = new java.util.TreeSet<>();
+                    for (Guard.Over o : overs) if (o.refused[0] > 0) keep.add(o.person);
+                    if (keys.isEmpty()) keys.putAll(map(prefs(c, home), "keys"));
+                    if (signer) sent = Guard.parents(guard, sent, family, all, person.id, pair, keys, keep, now);
+                    else {
+                        boolean there = guard.seated(person, pair[1]);
+                        String join = prefs(c, home).getString("join", "");
+                        if (there) note(x -> x.remove("join"));
+                        sent = phones.attach(guard.add(family, all, person, pair, keys, there || join.isEmpty() ? null : new org.json.JSONObject(join), now));
+                    }
+                } catch (JSONException | java.security.GeneralSecurityException e) {
+                    throw new IllegalStateException(e);
+                }
+                note(x -> {
+                    x.putBoolean("guard", true).putString("keys", text(keys)).putString("code", "");
+                    if (signer) x.putString("invites", text(invites));
+                });
+            }
+            String out = sent;
             note(x -> x.putString("versions", remember(Sync.codes(c, home), phones)));
             // Einmal umgestellt, bleibt es dabei. Sonst schrieben zwei Handys abwechselnd alt und neu.
             boolean already = Zwergenfile.is(text) || prefs(c, home).getBoolean("modern", false), neu = already || !Switches.off(c, Switches.FILE) && now - prefs(c, home).getLong(FAILED, 0) > SleepMath.DAY
@@ -1107,27 +1269,35 @@ final class Sync {
             }
             boolean same = !neu && phones.same(self(c), share, plain) && sealed, news = changed;
             if (!step.isEmpty()) Notes.show(c, Notes.CARE, home, java.util.Collections.singletonList(step));
-            if (!care) Notes.show(c, home, Team.fresh(family.things, known, family.me, family.rights, now));
+            if (!care) Notes.tidy(c, home, family.things);
+            Reminders.tidy(c);
+            if (!care) {
+                java.util.Map<String, List<String>> fresh = Team.fresh(family.things, known, family.me, family.rights, now);
+                // Anfragen beantworten nur die Eltern.
+                if (person == null || person.state != Role.PARENT) fresh.remove(Notes.ASK);
+                Notes.show(c, home, fresh);
+            }
             if (!same) phones.wrote = now;
             note(x -> x.putString("phones", phones.save()).remove("locked"));
             fetched |= got;
             if (got) note(x -> x.putLong("got", now));
             Runnable end = leave;
-            String codes = codes(family.things);
+            String codes = codes(family.things) + String.join("\n", invites.values()) + "\n";
             if (same) {
                 note(x -> x.putString("codes", codes));
                 if (end != null) end.run();
                 done("", news);
                 return;
             }
-            List<Vault.Lock> locks = Person.locks(family.things);
+            List<Vault.Lock> locks = keyed ? Guard.locks(family.things, now) : Person.locks(family.things);
+            boolean started = keyed && !guarded(c, home);
             new Thread(() -> {
                 boolean[] written = {false};
-                String problem = "", code = code(c, home);
+                String problem = "", code = keyed ? Vault.pair(pair) : code(c, home);
                 try {
                     // Hier zählt nur der Inhalt, die Reihenfolge ist im neuen Format eine andere.
                     boolean done = Zwergenfile.is(text) && Zwergenfile.same(out, plain);
-                    if (!done && !(neu && modern(c, home, file, text, out, locks, code))) write(c, file, Vault.seal(Store.APP + Store.FAMILY, out, locks, 2));
+                    if (!done && !(neu && modern(c, home, file, text, out, locks, code, keyed))) write(c, file, Vault.seal(Store.APP + Store.FAMILY, out, locks, 2));
                     written[0] = true;
                 } catch (JSONException e) {
                     throw new IllegalStateException(e);
@@ -1142,6 +1312,39 @@ final class Sync {
                     done(result, news || end != null);
                 });
             }).start();
+        }
+
+        /** Nimmt erlaubte Änderungen einer anderen Person. */
+        private boolean take(Store s, String text) throws JSONException {
+            return !text.isEmpty() && s.merge(text);
+        }
+
+        /** Wer der Einladung gefolgt ist, auch dieses Handy selbst. */
+        private boolean arrive(Guard guard, Store family, long now) throws JSONException {
+            boolean news = guard.arrivals(family, now);
+            String join = prefs(c, home).getString("join", "");
+            if (!join.isEmpty() && Guard.mine(family.things, pair[1]) == null) {
+                Thing seat = Place.find(family.things, new org.json.JSONObject(join).getString("person"));
+                if (seat != null && seat.count == Person.INVITED) {
+                    // Den Platz, den dieses Handy vorher für sich allein angelegt hat, braucht es nicht mehr.
+                    family.things.removeIf(x -> x != seat && x.kind.equals(Thing.PERSON) && Person.phone(x).equals(self(c)) && !Pact.valid(Person.pub(x)));
+                    Guard.seat(family.things, seat, self(c), pair[1], family.me);
+                    news = true;
+                }
+            }
+            return news;
+        }
+
+        /** Name und Merker, wie sie seat ohne eigene Schlüssel setzt. */
+        private void settled(Store family, Thing mine) {
+            if (!Person.phone(mine).equals(self(c))) Guard.seat(family.things, mine, self(c), pair[1], family.me);
+            if (!mine.title.isEmpty()) family.me = mine.title;
+            SharedPreferences device = c.getSharedPreferences(Children.file("zwergentakt", 0), Context.MODE_PRIVATE);
+            if (device.getString("me", "").isEmpty() && !mine.title.isEmpty()) {
+                device.edit().putString("me", mine.title).apply();
+                Store.revision++;
+            }
+            note(e -> e.putBoolean("seated", true).remove("fresh"));
         }
 
         private int child(String slot) {
@@ -1357,12 +1560,21 @@ final class Sync {
      * Schreibt den Stand in eine Datei mit dem neuen Format. Kommt sie noch aus der alten Zeit, gilt: erst eine Kopie, dann schreiben, dann vergleichen.
      * Stimmt etwas nicht, steht danach wieder die alte Datei da. false = bitte wie bisher schreiben.
      */
-    private static boolean modern(Context c, int home, Uri file, String before, String json, List<Vault.Lock> locks, String code) throws IOException {
+    private static boolean modern(Context c, int home, Uri file, String before, String json, List<Vault.Lock> locks, String code, boolean keyed) throws IOException {
         boolean first = !Zwergenfile.is(before);
         String safe;
         try {
-            safe = Zwergenfile.seal(Store.APP + Store.FAMILY, json, locks);
-            if (first && !Zwergenfile.same(Vault.open(safe, java.util.Collections.singleton(code), null), json)) throw new JSONException("Vergleich");
+            boolean turn = keyed && !first && Zwergenfile.head(before).optInt("vault") != 4;
+            safe = Zwergenfile.seal(Store.APP + Store.FAMILY, json, locks, keyed ? 4 : 3);
+            if ((first || turn) && !Zwergenfile.same(Vault.open(safe, java.util.Collections.singleton(code), null), json)) throw new JSONException("Vergleich");
+            if (turn) {
+                // Der Stand, bevor jede Person ihren eigenen Schlüssel bekam.
+                java.io.File copy = new java.io.File(old(c, home).getParentFile(), home + Zwergenfile.END);
+                copy.getParentFile().mkdirs();
+                try (OutputStream o = new java.io.FileOutputStream(copy)) {
+                    o.write(Zwergenfile.bytes(before));
+                }
+            }
         } catch (Exception e) {
             if (!first) throw new IOException(e);
             prefs(c, home).edit().putLong(FAILED, System.currentTimeMillis()).apply();

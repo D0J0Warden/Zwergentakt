@@ -15,7 +15,21 @@ public class Build {
         for (int i = 2; i < a.length; i++) path.add(new File(a[i]).toURI().toURL());
         boolean small = a[1].equals("true");
         TeaVMTool t = new TeaVMTool();
-        t.setClassLoader(new URLClassLoader(path.toArray(new URL[0]), Build.class.getClassLoader()));
+        // Eigene Klassen gehen vor, auch vor denen von TeaVM (Zeitzonen).
+        t.setClassLoader(new URLClassLoader(path.toArray(new URL[0]), Build.class.getClassLoader()) {
+            @Override
+            public URL getResource(String name) {
+                URL u = findResource(name);
+                return u != null ? u : super.getResource(name);
+            }
+
+            @Override
+            public java.util.Enumeration<URL> getResources(String name) throws java.io.IOException {
+                List<URL> own = java.util.Collections.list(findResources(name));
+                for (URL u : java.util.Collections.list(super.getResources(name))) if (!own.contains(u)) own.add(u);
+                return java.util.Collections.enumeration(own);
+            }
+        });
         t.setTargetDirectory(new File(a[0]));
         t.setTargetFileName("app.js");
         t.setMainClass("app.zwergentakt.Main");

@@ -43,19 +43,21 @@ final class Limits {
             new Row(0, ALL, "🔄", "Verschiedene Versionen", "Nach großen Updates brauchen alle Handys der Familie die neue Version. Ein älteres Handy gleicht so lange nicht ab.", FAMILIES),
 
             new Row(1, ALL, "⏱️", "Neues kommt nicht sofort an", "Bei geschlossener App gleicht das Handy etwa alle 5 Minuten ab, beim Stromsparen seltener. Der Cloud-Speicher braucht zusätzlich Zeit.", FAMILIES, BOARD, MainActivity.SHOP, MainActivity.JOBS, MainActivity.POLLS),
-            new Row(1, ALL, "👥", "Rollen blenden aus", "Die Rolle bestimmt, was die App zeigt und wer etwas ändert. Eine eigene Verschlüsselung ist sie nicht, denn die Familie teilt sich eine Datei.", ROLES, BUDGET, GIFTS),
+            new Row(1, ALL, "👥", "Rollen brauchen eigene Schlüssel", "Sicher gelten Rollen erst, wenn alle Handys der Familie mindestens Version 6.0.32 haben. Bis dahin blendet die App nur aus. Was ein Handy früher schon bekommen hat, lässt sich nicht zurückholen.", ROLES, BUDGET, GIFTS),
             new Row(1, ALL, "🔒", "Elternsperre", "Sie gilt nur auf diesem Gerät und ersetzt nicht die Bildschirmsperre.", SETTINGS, BUDGET, GIFTS),
             new Row(1, ANDROID, "🔐", "App-Sperre", "Sie gibt es nur auf Android und nur für dieses Handy. Sie verschlüsselt nichts, und Mitteilungen und Widget bleiben sichtbar.", SETTINGS, MainActivity.SHIELD),
             new Row(1, ALL, "🧸", "Betreuung nur mit QR-Codes", "Beide Handys sind bei Übergabe und Rückgabe nebeneinander. Dazwischen seht ihr nicht, was eingetragen wird, und Fotos kommen nicht mit. Aus der Ferne entfernen lassen sich die Kinder dort nicht.", MainActivity.CARE),
 
             new Row(2, ALL, "📷", "Fotos und Aufnahmen bleiben auf dem Gerät", "Abgeglichen wird nur der Text. Andere sehen und hören sie nicht. Ausnahme: Sprachnachrichten an der Familienpinnwand.", DIARY, ALBUM, DATES, GIFTS, WISHES, DAYCARE, SCHOOL, TASKS, MEALS, EXAMS, EVENINGS, BOARD),
             new Row(2, ALL, "💾", "Sicherung ohne Fotos", "In der normalen Sicherung fehlen Fotos und Aufnahmen. Im Album lassen sie sich als ZIP sichern.", ALBUM, SETTINGS, MORE),
+            new Row(2, ALL, "👥", "Ganze Familien sichern nur Eltern", "Alle anderen sichern ihre eigenen Dinge, also private Termine und Einstellungen. Termine anderer exportieren sie nur mit Zustimmung der Eltern.", ALBUM, SETTINGS, MORE),
             new Row(2, ALL, "🎤", "Aus Sprache wird Text", "Das übernimmt die Spracherkennung von Handy oder Browser, meist von Google und über das Internet. Eine Aufnahme gleichzeitig mitschreiben geht ab Android 13, am Computer mit Chrome oder Edge.", DIARY, DATES, DAYCARE, SCHOOL, TASKS, MEALS, EXAMS, EVENINGS, BOARD, GIFTS, WISHES),
             new Row(2, ALL, "🔎", "Text aus Fotos", "Gedrucktes klappt gut, Handschrift meistens nicht. Prüfe alles vor dem Speichern.", DATES, DAYCARE, SCHOOL, TASKS, MEALS, EXAMS, EVENINGS),
             new Row(2, ALL, "🗑️", "Papierkorb", "Der Papierkorb liegt nur auf diesem Handy, nicht in der Familien-Datei und nicht in Sicherungen.", MainActivity.TRASH),
 
             new Row(3, ALL, "🏖️", "Schulferien", "Die App kennt nur die Ferien der deutschen Bundesländer, und nur so weit, wie sie schon feststehen. Alle anderen freien Tage trägst du selbst ein.", DATES, MainActivity.HOLIDAYS),
             new Row(3, ALL, "🔒", "Private Termine", "Sie stehen nur auf diesem Handy und in deiner eigenen Sicherung. Ohne Sicherung fehlen sie nach einem Handywechsel.", DATES, MainActivity.CHECKUPS),
+            new Row(3, ALL, "📥", "Kalenderdateien (.ics)", "Das Einlesen ist einmalig und kein Abgleich. Höchstens 500 Termine gehen auf einmal. Wiederholungen, die Zwergentakt nicht kennt, werden für ein Jahr einzeln eingetragen.", DATES),
             new Row(3, ANDROID, "🔔", "Erinnerungen", "Jedes Handy erinnert für sich. Sind Mitteilungen ausgeschaltet oder spart das Handy stark Strom, kommen sie später oder gar nicht.", TODAY, DATES, MainActivity.HABITS),
 
             new Row(4, ALL, "🏫", "Beide Seiten brauchen Zwergentakt", "Der erste Kontakt geht immer vor Ort per QR-Code. Fotos, Tagebuch und Schlaf lassen sich nicht übergeben.", LINKS, ORG),

@@ -1,5 +1,7 @@
 package android.view;
 
+import web.Js;
+
 /** Helligkeit und Leisten gehören hier dem Betriebssystem. */
 public class Window {
     private final View decor;
@@ -17,7 +19,10 @@ public class Window {
         return params;
     }
 
-    public void setAttributes(WindowManager.LayoutParams p) {}
+    /** Die echte Bildschirmhelligkeit ist vom Browser aus nicht zu ändern. Statt ihrer wird das Bild abgedunkelt, siehe app.css. */
+    public void setAttributes(WindowManager.LayoutParams p) {
+        if (p.screenBrightness >= 0) Js.css(decor.el, "--dim", String.valueOf(0.6 * (1 - Math.min(1, p.screenBrightness))));
+    }
 
     public void addFlags(int f) {}
 

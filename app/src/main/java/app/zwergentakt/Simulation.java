@@ -209,7 +209,7 @@ final class Simulation {
         } catch (Exception e) {
             // Dann eben der Stand vom Handy.
         }
-        if (json == null) json = Children.backup(a);
+        if (json == null) json = Children.saves(a) ? Children.backup(a) : a.store.backup();
         // Ohne eingerichtete Familie bekommt die Kopie ein eigenes Schloss.
         if (code.isEmpty() || locks.isEmpty()) {
             code = Vault.newCode();

@@ -108,7 +108,7 @@ final class FamiliesPage {
         return String.join(", ", l);
     }
 
-    private String called(Thing t) {
+    String called(Thing t) {
         return !t.title.isEmpty() ? t.title : Person.phone(t).equals(Sync.self(a)) ? T.t("Du") : T.t("Person ohne Namen");
     }
 
@@ -141,7 +141,7 @@ final class FamiliesPage {
             phones.add(Person.phone(t));
             boolean me = self != null && t.id.equals(self.id);
             String state = me ? T.t("Dieses Handy") : t.count == Person.JOINED ? T.t("Dabei mit eigenem Handy") : t.count == Person.INVITED ? T.t("Eingeladen, noch nicht dabei") : T.t("Ohne eigenes Handy");
-            a.life.line(page, called(t), Role.name(s.things, t) + "\n" + state, parent || me ? T.t("Ändern") : "", !parent && !me ? null : () -> person(f, t));
+            a.life.line(page, called(t), Role.name(s.things, t) + "\n" + state, parent || me ? T.t("Ändern") : "", parent || me ? () -> person(f, t) : s.sees(Rights.ABOUT) ? () -> a.about.person(f, t.id) : null);
         }
         if (shared) for (Map.Entry<String, String> p : Sync.names(a, f).entrySet()) {
             if (!phones.contains(p.getKey())) a.life.line(page, p.getValue(), T.t("Hat noch eine ältere Version. Ab 5.0 gleicht das Handy wieder ab und bekommt einen eigenen Code."), "", null);
@@ -190,6 +190,7 @@ final class FamiliesPage {
         if (!list.isEmpty()) page.addView(Ui.text(a, list, 14, Ui.DIM), Ui.full(a, 6));
         if (!wrong.isEmpty()) page.addView(Ui.text(a, wrong, 14, Ui.ACCENT), Ui.full(a, 6));
         page.addView(Ui.text(a, T.t("Dateiformat") + " .zwergenfile: " + Sync.format(a, f), 14, Ui.DIM), Ui.full(a, 6));
+        page.addView(Ui.text(a, "🔑 " + Sync.guard(a, f), 14, Ui.DIM), Ui.full(a, 6));
         boolean more = Homes.ids(a).length > 1;
         if (more) a.life.hint(page, T.t(OWN));
         if (!Sync.modern(a, f)) {
@@ -282,6 +283,10 @@ final class FamiliesPage {
                 a.choose(k);
                 a.editProfile();
             });
+        }
+        if (new Store(a, k).sees(Rights.ABOUT)) {
+            names.add(Look.mark(AboutPage.NAME) + T.t(AboutPage.NAME));
+            does.add(() -> a.about.child(k));
         }
         if (Homes.of(a, k).size() > 1) {
             names.add(T.t("Aus dieser Familie nehmen"));
@@ -444,7 +449,7 @@ final class FamiliesPage {
         box.addView(Ui.text(a, T.t("Name"), 14, Ui.DIM));
         box.addView(name, Ui.full(a, 4));
         // Sich selbst nimmt niemand die Verwaltung weg, sonst bliebe vielleicht kein Elternteil übrig.
-        if (parent && !me) a.team.pick(box, s, now, (role, own) -> {
+        if (parent && !me) a.team.pick(box, s, now, () -> LifePage.get(name), (role, own) -> {
             now.state = role;
             now.text = own;
         });
@@ -471,6 +476,11 @@ final class FamiliesPage {
             });
             return t.id;
         };
+        if (t != null && !Homes.org(a, f) && s.sees(Rights.ABOUT)) box.addView(Ui.button(a, Look.mark(AboutPage.NAME) + T.t(AboutPage.NAME), false, v -> {
+            if (save.apply(false) == null) return;
+            shown[0].dismiss();
+            a.about.person(f, t.id);
+        }), Ui.full(a, 16));
         if (parent && !me) {
             int state = t == null ? Person.ALONE : t.count;
             box.addView(Ui.button(a, state == Person.INVITED ? T.t("Einladung zeigen") : state == Person.JOINED ? T.t("Auf ein neues Handy einladen") : T.t("Aufs eigene Handy einladen"), state != Person.JOINED, v -> {
@@ -516,7 +526,7 @@ final class FamiliesPage {
                 .setNegativeButton(T.t("Abbrechen"), null).setPositiveButton(T.t("Entfernen"), (d, w) -> {
                     Store s = new Store(a, f);
                     // Den früheren gemeinsamen Code kennt die Person auch, er fällt deshalb mit weg.
-                    s.things.removeIf(x -> x.id.equals(t.id) || t.count != Person.ALONE && x.kind.equals(Thing.KEY));
+                    s.things.removeIf(x -> x.id.equals(t.id) || x.kind.equals(Thing.TRAIT) && x.log.equals(t.id) || t.count != Person.ALONE && x.kind.equals(Thing.KEY));
                     if (joined && Sync.active(a, f)) {
                         Person.renew(s.things);
                         Sync.forget(a, f, Person.phone(t));
@@ -544,7 +554,7 @@ final class FamiliesPage {
             return;
         }
         change(f, person, t -> {
-            if (again || t.count != Person.INVITED || Person.code(t).isEmpty()) Person.invite(t);
+            if (again || t.count != Person.INVITED || Sync.invite(a, f, t).isEmpty()) Person.invite(t);
         });
         invitation(f, person);
     }
@@ -586,12 +596,13 @@ final class FamiliesPage {
         box.addView(Ui.text(a, Homes.care(a, f) ? T.t("1. Öffne den Speicherort, zum Beispiel Google Drive, und suche „{0}“.\n2. Tippe auf Teilen, gib die Adresse der Person ein und wähle „Mitbearbeiter“.\n3. Auf dem anderen Handy Zwergentakt installieren und „Ich betreue Kinder“ wählen, sonst Orga, Betreuung, Ich betreue Kinder, Einladung mit Datei annehmen. In Google Drive zum Beispiel liegt die Datei unter „Für mich freigegeben“.\n4. Dort den Code scannen oder eintippen.\n\nTeile die Datei nur mit einzelnen Personen und nicht über einen offenen Link.", Sync.fileName(a, f)) : org ? T.t("1. Öffne den Speicherort, zum Beispiel Google Drive, und suche „{0}“. Nutzt ihr überall dasselbe Konto, geht es gleich mit 3 weiter.\n2. Tippe auf Teilen, gib die Adresse der Person ein und wähle „Mitbearbeiter“.\n3. Auf dem anderen Gerät Zwergentakt installieren und „Ich habe eine Einladung“ wählen.\n4. Dort den Code scannen oder eintippen.\n\nTeile die Datei nur mit dem Team, nie mit Familien und nicht über einen offenen Link.", Sync.fileName(a, f)) : T.t("1. Öffne den Speicherort, zum Beispiel Google Drive, und suche „{0}“.\n2. Tippe auf Teilen, gib die Adresse der Person ein und wähle „Mitbearbeiter“.\n3. Auf dem anderen Handy Zwergentakt installieren, dann Mehr, Familie, Einladung annehmen. In Google Drive zum Beispiel liegt die Datei unter „Für mich freigegeben“.\n4. Dort den Code scannen oder eintippen.\n\nTeile die Datei nur mit einzelnen Personen und nicht über einen offenen Link.", Sync.fileName(a, f)), 15, Ui.DIM), Ui.full(a, 10));
         TextView state = Ui.text(a, "", 15, Ui.ACCENT);
         box.addView(state, Ui.full(a, 10));
-        VaultForm.invitation(a, box, Person.code(t), message(f, t));
+        VaultForm.invitation(a, box, Sync.invite(a, f, t), message(f, t));
         if (Sync.older(a, f)) box.addView(Ui.text(a, T.t("Ein Handy in eurer Familie hat noch eine ältere Version. Es gleicht erst wieder ab, wenn dort mindestens Version 5.0 läuft."), 14, Ui.ACCENT), Ui.full(a, 10));
-        if (Sync.modern(a, f)) box.addView(Ui.text(a, T.t("Auf dem anderen Handy muss mindestens Version 6.0 installiert sein."), 14, Ui.DIM), Ui.full(a, 10));
+        if (Sync.guarded(a, f)) box.addView(Ui.text(a, T.t("Die Einladung gilt 7 Tage. Auf dem anderen Handy muss mindestens Version 6.0.32 installiert sein."), 14, Ui.DIM), Ui.full(a, 10));
+        else if (Sync.modern(a, f)) box.addView(Ui.text(a, T.t("Auf dem anderen Handy muss mindestens Version 6.0 installiert sein."), 14, Ui.DIM), Ui.full(a, 10));
         ScrollView scroll = new ScrollView(a);
         scroll.addView(box);
-        deliver(f, person, Person.code(t), state, new Popup(a).setTitle(T.t("Einladen: {0}", called(t))).setView(scroll).setPositiveButton(T.t("Fertig"), null).show());
+        deliver(f, person, Sync.invite(a, f, t), state, new Popup(a).setTitle(T.t("Einladen: {0}", called(t))).setView(scroll).setPositiveButton(T.t("Fertig"), null).show());
     }
 
     /** Fertige Nachricht für WhatsApp, Mail und Co. Die Datei selbst gibt nur Google Drive frei, deshalb steht hier kein Link dazu. */
@@ -600,10 +611,10 @@ final class FamiliesPage {
         String hello = t.title.isEmpty() ? T.t("Hallo!") : T.t("Hallo {0}!", t.title);
         return "👶 " + T.t("Zwergentakt - die Familienapp") + "\n" + T.t("Die App von Klein bis Groß") + "\n\n👋 " + hello + " " + (care ? T.t("Ich möchte dir mit der App Zwergentakt zeigen, was bei der Betreuung wichtig ist.") : Homes.org(a, f) ? T.t("Wir arbeiten im Team mit der App Zwergentakt, damit alle dieselben Kinder und Dokumente sehen.") : T.t("Wir organisieren unseren Familienalltag mit der App Zwergentakt und laden dich in unsere Familie ein."))
                 + "\n\n📲 " + T.t("1. App installieren") + "\n▶️ " + T.t("Google Play: {0}", "https://play.google.com/store/apps/details?id=app.zwergentakt") + "\n💻 " + T.t("GitHub: {0}", Edition.medical ? Edition.URL + "/releases/latest" : Edition.URL)
-                + (Sync.modern(a, f) ? "\nℹ️ " + T.t("Bitte nimm mindestens Version 6.0.") : "")
+                + (Sync.guarded(a, f) ? "\nℹ️ " + T.t("Bitte nimm mindestens Version 6.0.32.") : Sync.modern(a, f) ? "\nℹ️ " + T.t("Bitte nimm mindestens Version 6.0.") : "")
                 + "\n\n💌 " + T.t("2. App öffnen und „Ich habe eine Einladung“ antippen. Nutzt du die App schon, findest du „Einladung annehmen“ unter Mehr.")
                 + "\n\n📂 " + T.t("3. Diese freigegebene Datei öffnen, zum Beispiel in Google Drive unter „Für mich freigegeben“: {0}", Sync.fileName(a, f))
-                + "\n\n🔑 " + T.t("4. Diesen Code eingeben: {0}", Person.code(t))
+                + "\n\n🔑 " + T.t("4. Diesen Code eingeben: {0}", Sync.invite(a, f, t))
                 + "\n\n🔒 " + T.t("Der Code gilt nur für dich und nur einmal. Bitte schick diese Nachricht nicht weiter.");
     }
 

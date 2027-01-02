@@ -82,10 +82,20 @@ final class Thing extends Item {
     static final String SETUP = "setup";
     /** Essen in Kita oder Schule: at = Tag, title = Gericht, text = Notiz. */
     static final String MEAL = "meal";
+    /** Essen zu Hause, siehe DinnerPage: at = Tag, title = Gericht, state = Mahlzeit, text = Notiz, log = Zutaten, je Zeile eine. */
+    static final String DINNER = "dinner";
+    /** Tonne im Müllkalender der Familie, siehe Bins: title, state = Art, value = alle so viele Wochen, 0 = nur einzelne Tage, at = erster Tag,
+     * log = je Zeile „+Tag“ zusätzlich oder „-Tag“ ausgefallen, count = zuletzt rausgestellt für diesen Tag, text = Name in der Kalenderdatei,
+     * in der zweiten Zeile der Abfallkalender, leer = der erste. */
+    static final String BIN = "bin";
+    /** Rezept der Familie, siehe Recipe: title, count = Personen, 0 = ohne Angabe, log = Zutaten, je Zeile eine, text = Zubereitung. */
+    static final String RECIPE = "recipe";
     /** Schulferien: Bundesland, je Kind eines, text = Kürzel aus Holidays. Eigene freie Tage: title, at = erster Tag, count = Anzahl. */
     static final String LAND = "land", OFF = "off";
     /** Zeile der Notfallkarte: text. Selbst angelegte haben title, at = angelegt, state = 1 für die Rückseite. */
     static final String INFO = "info";
+    /** Notiz zum Kind oder zu einer Person der Familie, siehe AboutPage: title = Überschrift, text, state = 1 auch für die Betreuung. Bei einer Person steht in log ihre Kennung. */
+    static final String LIKES = "likes", TRAIT = "trait";
     /** Eine Reise: title = Ziel, at = erster Tag, count = Tage, state = Wetter, text = Extras. GEAR ist eine Sache dafür: log = Kennung der Reise, text = für wen, count = Menge, state = 1 eingepackt, value = Platz in der Liste. */
     static final String TRIP = "trip", GEAR = "gear";
     /** Termin der Familie, siehe Dates: title, at = Beginn, text = für wen, je Zeile ein Name, leer = alle, count = Nummer aus Alarm.REPEATS, state = 1 abgesagt, 2 erledigt,
@@ -106,6 +116,8 @@ final class Thing extends Item {
     static final String LINK = "link", LETTER = "letter";
     /** Rückreise zum Plan in Shift: at = Tag, text = der Plan, zu dem sie gehört. Ein eigener Eintrag, weil Apps vor 6.0 unbekannte Angaben im Profil weglassen, unbekannte Arten aber behalten. */
     static final String RETURN = "return";
+    /** Anfrage an die Eltern, den Kalender zu exportieren, siehe Asks: log = „erster,letzter Tag“, at = gefragt, state = Antwort, value = Zeit der Antwort. */
+    static final String ASK = "ask";
 
     String kind = "", title = "", text = "", log = "";
     /** Zeitpunkt in Millisekunden oder Tag als epochDay, je nach Art. */

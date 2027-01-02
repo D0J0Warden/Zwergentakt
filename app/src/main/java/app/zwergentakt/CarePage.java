@@ -282,6 +282,9 @@ final class CarePage {
             page.addView(Ui.title(a, T.t("Hinweise")));
             page.addView(Ui.text(a, a.store.sitter[3], 17, Ui.TEXT));
         }
+        List<String> about = AboutPage.sitter(a.store);
+        if (!about.isEmpty()) page.addView(Ui.title(a, T.t(AboutPage.NAME)));
+        for (String s : about) page.addView(Ui.text(a, s, 17, Ui.TEXT), Ui.full(a, 4));
         page.addView(Ui.title(a, T.t("Nummern")));
         number(page, T.t("Notruf"), "112");
         String[] short_ = {T.t("Eltern"), T.t("Kinderarztpraxis"), T.t("Giftnotruf")};
@@ -293,6 +296,7 @@ final class CarePage {
             t.add(T.t("Für heute mit {0}:", name));
             t.addAll(plan());
             if (!a.store.sitter[3].isEmpty()) t.add(T.t("Hinweise: {0}", a.store.sitter[3]));
+            t.addAll(about);
             for (int i = 0; i < short_.length; i++) if (!a.store.sitter[i].isEmpty()) t.add(short_[i] + ": " + a.store.sitter[i]);
             t.add(T.t("Notruf: 112, ärztlicher Bereitschaftsdienst: 116 117"));
             a.startActivity(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, String.join("\n", t)), T.t("Plan teilen")));

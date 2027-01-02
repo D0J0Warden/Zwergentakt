@@ -182,7 +182,7 @@ Bayerisches Landesamt für Gesundheit	Office bavarois de la santé (Allemagne)
 Bundesinstitut für Öffentliche Gesundheit	Institut fédéral de santé publique (Allemagne)
 Niemals schütteln	Ne jamais secouer
 Auf dem Rücken schlafen	Dormir sur le dos
-Lege dein Baby zum Schlafen immer auf den Rücken, auch tagsüber. Das ist der wichtigste Schutz vor dem plötzlichen Kindstod. Wach darf es unter Aufsicht gern auf dem Bauch liegen.	Couche toujours ton bébé sur le dos pour dormir, même le jour. C’est la protection la plus importante contre la mort subite du nourrisson. Éveillé et surveillé, il peut volontiers être sur le ventre.
+Lege dein Baby zum Schlafen immer auf den Rücken, auch tagsüber. Das ist der wichtigste Schutz vor dem plötzlichen Kindstod. Wach darf dein Baby unter Aufsicht gern auf dem Bauch liegen.	Couche toujours ton bébé sur le dos pour dormir, même le jour. C’est la protection la plus importante contre la mort subite du nourrisson. Éveillé et surveillé, il peut volontiers être sur le ventre.
 Eigenes Bett im Elternzimmer	Son propre lit dans la chambre des parents
 Im ersten Jahr schläft dein Baby am sichersten im eigenen Bett bei euch im Zimmer, auf einer festen Matratze. Schlaft nicht zusammen auf dem Sofa.	La première année, ton bébé dort le plus en sécurité dans son propre lit dans votre chambre, sur un matelas ferme. Ne dormez pas ensemble sur le canapé.
 Schlafsack statt Decke	Gigoteuse au lieu d’une couverture
@@ -194,7 +194,7 @@ Halte die Umgebung deines Babys rauchfrei. Rauch gehört zu den größten Risike
 Schnuller zum Schlafen	Tétine pour dormir
 Bei Babys, die regelmäßig einen Schnuller nehmen, scheint er das Risiko zu senken. Biete ihn an, sobald sich das Stillen eingespielt hat.	Chez les bébés qui prennent régulièrement une tétine, elle semble réduire le risque. Propose-la une fois l’allaitement bien installé.
 Müdigkeit erkennen	Reconnaître la fatigue
-Gähnt dein Baby oder wendet es den Kopf ab, ist es Zeit fürs Bett. Übermüdet fällt das Einschlafen schwerer.	Si ton bébé bâille ou détourne la tête, c’est l’heure du lit. Trop fatigué, il s’endort plus difficilement.
+Gähnt dein Baby oder dreht den Kopf weg, ist Zeit fürs Bett. Übermüdet fällt das Einschlafen schwerer.	Si ton bébé bâille ou détourne la tête, c’est l’heure du lit. Trop fatigué, il s’endort plus difficilement.
 Gleiche Zeit, gleicher Ort	Même heure, même endroit
 Lege dein Kind möglichst zur gleichen Zeit, am gleichen Ort und mit demselben Ritual schlafen.	Couche ton enfant si possible à la même heure, au même endroit et avec le même rituel.
 Tag und Nacht lernen	Apprendre le jour et la nuit
@@ -202,7 +202,7 @@ Nach etwa vier bis sechs Wochen wird der Schlaf regelmäßiger. Feste Zeiten fü
 Nachts aufwachen ist normal	Se réveiller la nuit est normal
 In den ersten sechs Monaten wachen Babys nachts normalerweise auf. Durchschlafen heißt in diesem Alter höchstens sechs bis acht Stunden am Stück.	Les six premiers mois, les bébés se réveillent normalement la nuit. À cet âge, faire ses nuits veut dire six à huit heures d’affilée au maximum.
 Erst mal danebensetzen	D’abord s’asseoir à côté
-Liegt dein Baby unruhig im Bett, musst du es nicht sofort hochnehmen. Setz dich dazu, halte sein Händchen oder streichle seinen Kopf.	Si ton bébé s’agite dans son lit, tu n’as pas à le prendre tout de suite. Assieds-toi près de lui, tiens sa main ou caresse sa tête.
+Liegt dein Baby unruhig im Bett, warte mit dem Hochnehmen ruhig einen Moment. Setz dich dazu, halte eine kleine Hand oder streichle den Kopf.	Si ton bébé s’agite dans son lit, tu n’as pas à le prendre tout de suite. Assieds-toi près de lui, tiens sa main ou caresse sa tête.
 Abends ruhig werden	Le calme le soir
 Tagsüber viel freies Spiel, kurz vor dem Schlafen nichts Aufregendes mehr.	Beaucoup de jeu libre le jour, plus rien d’excitant juste avant de dormir.
 Fieber in den ersten drei Monaten	Fièvre les trois premiers mois
@@ -680,7 +680,7 @@ Code eintippen	Saisir le code
 Code scannen	Scanner le code
 Code: {0}	Code : {0}
 Dafür braucht es das gemeinsame Profil auf beiden Handys. Die Stunden daneben gehen auch ohne.	Cela nécessite le profil partagé sur les deux téléphones. Les heures à côté marchent sans.
-Dafür wäre Aufwachen bis {0} Uhr günstig. Das ist kein Muss: Schläft dein Baby länger, wird es abends einfach später müde.	Un réveil avant {0} aiderait. Ce n’est pas une obligation : si ton bébé dort plus longtemps, il sera simplement fatigué plus tard le soir.
+Dafür wäre Aufwachen bis {0} Uhr günstig. Das ist kein Muss: Schläft dein Baby länger, kommt die Müdigkeit abends einfach später.	Un réveil avant {0} aiderait. Ce n’est pas une obligation : si ton bébé dort plus longtemps, il sera simplement fatigué plus tard le soir.
 Das Ende muss nach dem Beginn liegen.	La fin doit être après le début.
 Das Foto konnte nicht gelesen werden.	La photo n’a pas pu être lue.
 Das Foto konnte nicht gespeichert werden.	La photo n’a pas pu être enregistrée.
@@ -1047,7 +1047,7 @@ Soll es mit dem Schlafen gegen {0} Uhr klappen, wäre jetzt sanftes Wecken gut. 
 Spieluhr zum Einschlafen	Boîte à musique pour s’endormir
 Sprachnotiz gespeichert	Note vocale enregistrée
 Später	Plus tard
-Startet euer letztes Geräusch, zuletzt {0}, kurz vor der errechneten Aufwachzeit ganz sanft wieder. Vielleicht schläft dein Baby dann weiter. Es endet nach der erwarteten Zeit oder wenn du Aufgewacht tippst.	Relance tout doucement votre dernier son, {0}, peu avant l’heure de réveil calculée. Ton bébé se rendormira peut-être. Il s’arrête après l’heure prévue ou quand tu touches Réveillé.
+Startet euer letztes Geräusch, zuletzt {0}, kurz vor der errechneten Aufwachzeit ganz sanft wieder. Vielleicht schläft dein Baby dann weiter. Das Geräusch endet nach der erwarteten Zeit oder wenn du Aufgewacht tippst.	Relance tout doucement votre dernier son, {0}, peu avant l’heure de réveil calculée. Ton bébé se rendormira peut-être. Il s’arrête après l’heure prévue ou quand tu touches Réveillé.
 Statistik	Statistiques
 Std	h
 Sticker ist fertig: {0}	Autocollant prêt : {0}
@@ -1079,7 +1079,7 @@ Tippe einen Zahn an, sobald er zu sehen oder zu fühlen ist. Rechts und links ge
 Tippe nach dem Aufwachen auf der Seite Heute eine Stimmung an, dann erscheint hier die Auswertung.	Touche une humeur sur la page Aujourd’hui après le réveil, l’analyse apparaîtra ici.
 Tippe, sobald dein Baby schläft oder aufwacht	Touche dès que ton bébé dort ou se réveille
 Tippe, um die erste Packung einzutragen	Touche pour noter le premier paquet
-Tippen, wenn es schläft	Touche quand il dort
+Beim Einschlafen antippen	Touche quand il dort
 Trage beim Geburtstag das echte Datum ein. Kam dein Baby mehr als drei Wochen zu früh, rechnet die App Schlaf und Tipps bis zum zweiten Geburtstag ab dem errechneten Termin. U-Untersuchungen und Impfungen richten sich nach dem Geburtstag. Mädchen oder Junge braucht nur die Wachstumskurve. Die Daten bleiben auf diesem Handy, außer du teilst sie selbst.	Saisis la vraie date de naissance. Si ton bébé est né plus de trois semaines trop tôt, l’appli compte le sommeil et les conseils à partir du terme jusqu’à deux ans. Examens et vaccins suivent la date de naissance. Seule la courbe de croissance a besoin de fille ou garçon. Les données restent sur ce téléphone, sauf si tu les partages.
 Trage die erste Flasche bitte in der App ein, danach reicht ein Tipp.	Note le premier biberon dans l’appli, ensuite un toucher suffit.
 Trage ein, was du probiert hast. Mit der Zeit siehst du hier, was am häufigsten hilft.	Note ce que tu as essayé. Avec le temps, tu verras ici ce qui aide le plus souvent.
@@ -1337,7 +1337,7 @@ Handys entfernen	Retirer des téléphones
 Anderes Handy: Version 1.10 oder älter	Autre téléphone : version 1.10 ou plus ancienne
 Entfernt. Einträge bleiben erhalten. Benutzt jemand die App dort weiter, erscheint das Handy wieder.	Retiré. Les saisies sont conservées. Si quelqu’un continue d’utiliser l’application sur ce téléphone, il réapparaîtra.
 Könnte jetzt müde sein	Pourrait être fatigué maintenant
-Die Wachzeit ist nur ein Richtwert, auch nach der Nacht. Die App rechnet mit, wie lange dein Baby zuletzt geschlafen hat und um welche Uhrzeit es sonst einschläft. Achte immer auch auf Zeichen von Müdigkeit.	Le temps d’éveil n’est qu’un repère, même après la nuit. L’appli tient aussi compte de la durée du dernier sommeil et de l’heure à laquelle ton bébé s’endort d’habitude. Observe toujours aussi les signes de fatigue.
+Die Wachzeit ist nur ein Richtwert, auch nach der Nacht. Die App rechnet mit, wie lange dein Baby zuletzt geschlafen hat und wann sonst Schlafenszeit ist. Achte immer auch auf Zeichen von Müdigkeit.	Le temps d’éveil n’est qu’un repère, même après la nuit. L’appli tient aussi compte de la durée du dernier sommeil et de l’heure à laquelle ton bébé s’endort d’habitude. Observe toujours aussi les signes de fatigue.
 , erledigt	, fait
 , offen	, à faire
 112 anrufen	Appeler le 112
@@ -1394,7 +1394,7 @@ Die ersten Wörter und alles, worüber ihr später noch lachen wollt.	Les premie
 Du siehst alles, unabhängig vom Alter.	Tu vois tout, quel que soit l’âge.
 Eigene Karte, gern mit Emoji davor	Ta propre carte, avec un emoji devant si tu veux
 Eigenes	Personnalisé
-Ein Bild je Schritt. Dein Kind sieht, was als Nächstes kommt, und tippt es selbst an.	Une image par étape. Ton enfant voit ce qui vient ensuite et la touche lui-même.
+Ein Bild je Schritt. Dein Kind sieht, was als Nächstes kommt, und tippt das Bild selbst an.	Une image par étape. Ton enfant voit ce qui vient ensuite et la touche lui-même.
 Eine eingelöste Belohnung bleibt in der Liste, damit die Sterne stimmen.	Une récompense utilisée reste dans la liste pour que le compte d’étoiles soit juste.
 Einlösen	Utiliser
 Einpacken für {0}	À préparer pour : {0}
@@ -1445,7 +1445,7 @@ Letztes Gewicht	Dernier poids
 Mathe\nDeutsch\nSport	Maths\nFrançais\nSport
 Matschhose	Pantalon de pluie
 Medienzeit	Temps d’écran
-Medikamente, die es regelmäßig nimmt	Médicaments pris régulièrement
+Medikamente, die regelmäßig nötig sind	Médicaments pris régulièrement
 Menge ohne Stoppuhr eintragen	Saisir une quantité sans chronomètre
 Mit Erinnerung am Tag davor	Avec un rappel la veille
 Mit Packliste für den nächsten Tag	Avec la liste des affaires pour le lendemain
@@ -1510,7 +1510,7 @@ Von wem oder wofür (optional)	De qui ou pour quoi (facultatif)
 War fällig: {0}	Était pour : {0}
 Was dein Kind hat, bekommen und ausgegeben hat.	Ce que ton enfant a, a reçu et a dépensé.
 Was die Kita braucht	Ce qu’il faut à la crèche
-Was es damit meint (optional)	Ce que cela veut dire (facultatif)
+Was damit gemeint ist (optional)	Ce que cela veut dire (facultatif)
 Was hat dein Kind gesagt?	Qu’a dit ton enfant ?
 Was in der Kita liegen soll, wann sie zu hat und wer abholen darf.	Ce qui doit rester à la crèche, quand elle est fermée et qui peut venir chercher.
 Was ist jeden Tag dran?	Qu’y a-t-il à faire chaque jour ?
@@ -1574,7 +1574,7 @@ Neu anfangen	Commencer
 Noch keine Sicherung	Pas encore de sauvegarde
 Ohne Sicherung weiter	Continuer sans sauvegarde
 Reiter Orga	Onglet Orga
-Schläft dein Kind ein, tippe auf „Eingeschlafen“. Wacht es auf, tippe auf „Aufgewacht“. Den Rest berechnet die App.	Quand ton enfant s’endort, touche « Endormi ». Quand il se réveille, touche « Réveillé ». L’application calcule le reste.
+Tippe beim Einschlafen auf „Eingeschlafen“ und beim Aufwachen auf „Aufgewacht“. Den Rest berechnet die App.	Quand ton enfant s’endort, touche « Endormi ». Quand il se réveille, touche « Réveillé ». L’application calcule le reste.
 Schritt {0} von {1}	Étape {0} sur {1}
 Sicherung, Erinnerungen und wie die App funktioniert	Sauvegarde, rappels et fonctionnement de l’application
 Sie meldet sich 10 Minuten, bevor dein Kind wohl müde wird.	Elle te prévient 10 minutes avant que ton enfant soit probablement fatigué.
@@ -2076,7 +2076,7 @@ Mitteilung, wenn der Tiefschlaf beginnt	Message au début du sommeil profond
 Kommt einmal je Schlaf, ohne Ton und Vibration, und weckt kurz das Display. Gilt nur auf diesem Handy und schweigt im Arbeitsmodus.	Apparaît une fois par sommeil, sans son ni vibration, et allume brièvement l’écran. Vaut seulement pour ce téléphone et se tait en mode travail.
 Vermutlich Tiefschlaf	Sans doute sommeil profond
 Geschätzt nach Alter und Schlafdauer. Vielleicht ein guter Moment zum Ablegen oder Rausschleichen.	Estimé selon l’âge et la durée du sommeil. Peut-être le bon moment pour poser bébé ou filer en douce.
-Wie schläft es gerade?	Comment dort votre enfant en ce moment ?
+Wie ist der Schlaf gerade?	Comment dort votre enfant en ce moment ?
 Nur hinschauen, bitte nicht wecken.	Regardez seulement, sans réveiller.
 Tief: liegt still, atmet gleichmäßig	Profond : immobile, respiration régulière
 Leicht: zuckt, Augen oder Gesicht bewegen sich	Léger : petits sursauts, yeux ou visage bougent
@@ -2178,7 +2178,7 @@ Erst leichter, dann schwerer	D’abord plus léger, puis plus lourd
 In den ersten Tagen nehmen Babys etwas ab. Nach etwa einer Woche, spätestens um den zehnten Tag, ist das Geburtsgewicht meist wieder erreicht.	Les bébés perdent un peu de poids les premiers jours. Après une semaine environ, au plus tard vers le dixième jour, le poids de naissance est en général retrouvé.
 So viel Zunahme ist üblich	Une prise de poids habituelle
 In den ersten beiden Monaten sind es etwa 170 bis 330 Gramm pro Woche.	Les deux premiers mois, c’est environ 170 à 330 grammes par semaine.
-Trinkt es genug?	Boit-il assez ?
+Trinkt dein Baby genug?	Boit-il assez ?
 Fünf oder mehr nasse Windeln am Tag und heller Urin sind ein gutes Zeichen, sobald genug Milch fließt.	Cinq couches mouillées ou plus par jour et une urine claire sont bon signe, dès que le lait coule bien.
 Der Nabel	Le nombril
 Der Rest der Nabelschnur trocknet ein und fällt nach etwa zwei Wochen ab. Halte ihn sauber und trocken und klappe die Windel darunter um.	Le reste du cordon sèche et tombe après deux semaines environ. Gardez-le propre et sec et repliez la couche en dessous.
@@ -2189,7 +2189,7 @@ Der Körper braucht etwa sechs bis acht Wochen. Der Abwasch zählt nicht zur Rü
 Frühe Hilfen	Aides précoces (Frühe Hilfen)
 Kostenlose Unterstützung für Familien von der Schwangerschaft bis zum dritten Geburtstag. Niemand muss dafür ein Problem beweisen.	Un soutien gratuit pour les familles, de la grossesse au troisième anniversaire. Personne n’a à prouver un problème.
 Beim Baby gleich in die Praxis	Bébé : consulter tout de suite
-Fieber ab 38 Grad, es trinkt nicht, ist schlapp oder kaum zu wecken, hat einen Ausschlag oder kaum nasse Windeln. Ist die Praxis zu: 116 117.	Fièvre à partir de 38 °C, refus de boire, bébé mou ou difficile à réveiller, éruption ou presque pas de couches mouillées. Cabinet fermé : 116 117.
+Fieber ab 38 Grad, dein Baby trinkt nicht, ist schlapp oder kaum zu wecken, hat einen Ausschlag oder kaum nasse Windeln. Ist die Praxis zu: 116 117.	Fièvre à partir de 38 °C, refus de boire, bébé mou ou difficile à réveiller, éruption ou presque pas de couches mouillées. Cabinet fermé : 116 117.
 Beim Nabel nachfragen	Demander conseil pour le nombril
 Er ist gerötet oder geschwollen oder es tritt Flüssigkeit aus. Zeig ihn der Hebamme oder der Praxis.	Il est rouge ou gonflé, ou du liquide s’écoule. Montrez-le à la sage-femme ou au médecin.
 Bei der Mutter gleich in die Praxis	Mère : consulter tout de suite
@@ -2240,7 +2240,7 @@ Schwere Atemnot oder bläuliche Lippen.	Grande difficulté à respirer ou lèvre
 Schwere Atemnot, das Kind ringt nach Luft.	Grande difficulté à respirer, l’enfant cherche son air.
 Sehr starke Schmerzen, das Kind ist blass und schreit ununterbrochen.	Douleurs très fortes, l’enfant est pâle et crie sans arrêt.
 Selbst helfen	Ce que vous pouvez faire
-Spielt es ganz normal weiter: 24 Stunden gut beobachten, denn Beschwerden können später kommen.	S’il continue à jouer normalement : bien surveiller pendant 24 heures, des troubles peuvent apparaître plus tard.
+Spielt das Kind ganz normal weiter: 24 Stunden gut beobachten, denn Beschwerden können später kommen.	S’il continue à jouer normalement : bien surveiller pendant 24 heures, des troubles peuvent apparaître plus tard.
 Sturz auf den Kopf	Chute sur la tête
 Unter drei Monaten gilt: bei Fieber ab 38 Grad, bei Husten oder wenn das Baby nicht trinkt, immer gleich ärztlich untersuchen lassen.	Avant trois mois : en cas de fièvre dès 38 °C, de toux ou si le bébé ne boit pas, consulter toujours tout de suite.
 Unter zwei Jahren immer. Später: länger als zwei Tage, wirkt krank, hohes Fieber oder gelbe Punkte auf den Mandeln.	Toujours avant deux ans. Ensuite : plus de deux jours, semble malade, forte fièvre ou points jaunes sur les amygdales.
@@ -2249,7 +2249,7 @@ Viel trinken lassen, Ruhe, leicht anziehen. Fiebersaft nur, wenn es dem Kind sch
 Viel trinken, Ruhe, feuchte Luft im Zimmer, Kochsalztropfen für die Nase. Keine Öle mit Menthol oder Eukalyptus.	Beaucoup boire, repos, air humide dans la chambre, sérum physiologique pour le nez. Pas d’huiles au menthol ou à l’eucalyptus.
 War bewusstlos, auch nur kurz. Krampft, erbricht, ist verwirrt oder ungewöhnlich müde, sieht doppelt oder schreit ununterbrochen.	A perdu connaissance, même brièvement. Convulse, vomit, est confus ou anormalement fatigué, voit double ou crie sans arrêt.
 Was hat dein Kind?	Qu’a votre enfant ?
-Wirkt es noch gesund: sofort den Giftnotruf eures Bundeslands anrufen und erst danach etwas tun.	S’il semble encore bien : appeler tout de suite le centre antipoison de votre région, puis seulement agir.
+Wirkt das Kind noch gesund: sofort den Giftnotruf eures Bundeslands anrufen und erst danach etwas tun.	S’il semble encore bien : appeler tout de suite le centre antipoison de votre région, puis seulement agir.
 Wohin bei Beschwerden?	Où aller en cas de maladie ?
 Wann zum Arzt (BIÖG)	Quand consulter (BIÖG)
 Anlaufstellen bei Krankheit (gesund.bund.de)	Où aller en cas de maladie (gesund.bund.de)
@@ -2386,7 +2386,7 @@ Der laufende Schlaf läuft weiter. Beenden kannst du ihn im Tagebuch.	Le sommeil
 Medikamente und Krankheit	Médicaments et maladie
 Wachstum und Entwicklung	Croissance et développement
 Schule und Aufgaben	École et tâches
-Eingeschlafen, aufgewacht und wann es wieder müde wird	Endormi, réveillé et quand la fatigue reviendra
+Eingeschlafen, aufgewacht und wann die nächste Müdigkeit kommt	Endormi, réveillé et quand la fatigue reviendra
 Flasche, Stillen und Abpumpen	Biberon, allaitement et tire-lait
 Mahlzeiten und was vertragen wird	Repas et ce qui est bien toléré
 Windeln und Töpfchen	Couches et petit pot
@@ -2405,7 +2405,7 @@ Alle Werte sind nur Richtwerte, nehmt sie nicht zu ernst. Tippe, um mehr zu lese
 Nur Richtwerte. Jedes Kind ist anders, nehmt die Zahlen nicht zu ernst.	De simples repères. Chaque enfant est différent, ne prenez pas les chiffres trop au sérieux.
 Warum die Werte nur Richtwerte sind	Pourquoi les valeurs sont de simples repères
 Infos zu Krankheit und Unfall	Infos maladies et accidents
-Allgemeine Informationen öffentlicher Stellen zum Nachlesen. Die App beurteilt nicht, was dein Kind hat. Wirkt es schwer krank oder bist du unsicher, hol immer Hilfe.	Informations générales d’organismes publics, à consulter. L’application ne juge pas ce qu’a ton enfant. S’il semble très malade ou si tu as un doute, demande toujours de l’aide.
+Allgemeine Informationen öffentlicher Stellen zum Nachlesen. Die App beurteilt nicht, was dein Kind hat. Wirkt dein Kind schwer krank oder bist du unsicher, hol immer Hilfe.	Informations générales d’organismes publics, à consulter. L’application ne juge pas ce qu’a ton enfant. S’il semble très malade ou si tu as un doute, demande toujours de l’aide.
 Warnzeichen für den Notruf 112	Signes d’alerte pour appeler le 112
 Babys unter drei Monaten	Bébés de moins de trois mois
 Themen zum Nachlesen	Thèmes à consulter
@@ -2628,7 +2628,7 @@ Eine Woche weiter	Une semaine en avant
 Gericht, zum Beispiel Nudeln mit Tomatensoße	Plat, par exemple pâtes à la sauce tomate
 Notiz (optional), zum Beispiel ohne Nüsse	Note (facultatif), par exemple sans noix
 Schulferien	Vacances scolaires
-Für jedes Kind eigene, falls es in einem anderen Bundesland zur Schule geht. In den Ferien erinnert der Stundenplan nicht ans Packen.	Séparément pour chaque enfant, au cas où l’un va à l’école dans un autre Land. Pendant les vacances, l’emploi du temps ne rappelle pas de préparer le cartable.
+Für jedes Kind eigene, falls die Schule in einem anderen Bundesland liegt. In den Ferien erinnert der Stundenplan nicht ans Packen.	Séparément pour chaque enfant, au cas où l’un va à l’école dans un autre Land. Pendant les vacances, l’emploi du temps ne rappelle pas de préparer le cartable.
 Bundesland wählen	Choisir le Land
 Bundesland: {0}	Land : {0}
 noch {0} Tage	encore {0} jours
@@ -2908,7 +2908,7 @@ Gerade bei den Eltern	Actuellement chez les parents
 Notfallkarte und Nummern	Fiche d’urgence et numéros
 Du sollst übernehmen: {0}. Bitte bestätigen.	On te demande de prendre le relais : {0}. Merci de confirmer.
 Tagesplan	Programme du jour
-Sobald dir ein Kind übergeben ist, erscheint es hier mit Notfallkarte und Tagesplan.	Dès qu’un enfant t’est confié, il apparaît ici avec sa fiche d’urgence et son programme du jour.
+Übergebene Kinder erscheinen hier mit Notfallkarte und Tagesplan.	Dès qu’un enfant t’est confié, il apparaît ici avec sa fiche d’urgence et son programme du jour.
 Eigenes Kind eintragen	Ajouter ton propre enfant
 Angeboten. {0} bekommt eine Nachricht und bestätigt in der App.	Proposé. {0} reçoit un message et confirme dans l’application.
 Wieder bei euch. Auf dem anderen Handy verschwinden die Einträge beim nächsten Abgleich.	De retour chez vous. Les entrées disparaissent de l’autre téléphone à la prochaine synchronisation.
@@ -3018,7 +3018,7 @@ alle Kategorien	toutes les catégories
 {0} Kategorien	{0} catégories
 Betreust du selbst Kinder, nimmst du hier die Einladung der Eltern an.	Si tu gardes toi-même des enfants, accepte ici l’invitation des parents.
 Damit trägst du Schlaf ein: ein Tipp beim Einschlafen, einer beim Aufwachen.	C’est ici que tu notes le sommeil : un appui à l’endormissement, un autre au réveil.
-Der Bogen zeigt, wie lange dein Kind wach ist oder schläft und wann es wohl müde wird. Alle Zeiten sind Schätzungen.	L’arc montre depuis combien de temps ton enfant est éveillé ou dort et quand il sera sans doute fatigué. Toutes les heures sont des estimations.
+Der Bogen zeigt, wie lange dein Kind wach ist oder schläft und wann die nächste Müdigkeit zu erwarten ist. Alle Zeiten sind Schätzungen.	L’arc montre depuis combien de temps ton enfant est éveillé ou dort et quand il sera sans doute fatigué. Toutes les heures sont des estimations.
 Der Stern holt einen Punkt ganz nach oben. So findest du ihn schnell wieder.	L’étoile place un élément tout en haut. Tu le retrouves ainsi rapidement.
 Die Statistik fasst eure Einträge zusammen. Tippe auf den Reiter.	Les statistiques résument vos saisies. Touche l’onglet.
 Die fertige Karte kannst du ausdrucken oder jemandem schicken.	Tu peux imprimer la carte terminée ou l’envoyer à quelqu’un.
@@ -3097,7 +3097,6 @@ Musik, Abendritual, Bildkarten, Sanduhr und Hobbys	Musique, rituel du soir, cart
 Pinne eine kurze Nachricht an, getippt, gesprochen oder als Aufnahme. Einkaufslisten, Aufgaben und Abstimmungen findest du im Reiter Orga.	Épingle un court message, tapé, dicté ou enregistré. Tu trouveras les listes de courses, les tâches et les votes dans l’onglet Orga.
 Pinnwand, Aufgabenverteilung, Abstimmungen und Übergabe	Tableau, répartition des tâches, votes et relais
 Schule, Kita, Haushalt oder Pinnwand: Blendet aus, was ihr nicht braucht. Dann bleibt die App übersichtlich.	École, crèche, maison ou tableau : masquez ce dont vous n’avez pas besoin. L’app reste ainsi claire.
-Schulferien, Speiseplan, Elternabende und Fristen	Vacances scolaires, menu, réunions et échéances
 Speichere ab und zu eine Sicherung in einem Cloud-Speicher, zum Beispiel Google Drive. Das geht in den Einstellungen unter „Daten und Sicherung“.	Enregistre de temps en temps une sauvegarde sur Google Drive (par exemple). C’est dans les réglages, sous « Données et sauvegarde ».
 Spielen und Rituale	Jeux et rituels
 Sprachnachricht	Message vocal
@@ -3133,7 +3132,6 @@ Zuletzt abgeglichen am {0} Uhr	Dernière synchronisation le {0}
 Zwergentakt gleicht im WLAN und im Mobilfunk ab. Die Datei überträgt aber die App eures Speicherorts, zum Beispiel Google Drive, und die wartet oft auf WLAN. Stellt das bitte auf jedem Handy der Familie um:	Zwergentakt se synchronise en Wi-Fi et en données mobiles. Mais c’est Google Drive (par exemple) qui transfère le fichier, et il attend souvent le Wi-Fi. Changez cela sur chaque téléphone de la famille :
 Bei geschlossener App wird etwa alle 15 Minuten abgeglichen, im Mobilfunk etwa alle 30 Minuten, im Stromsparmodus seltener.	Appli fermée, la synchronisation a lieu toutes les 15 minutes environ, en données mobiles toutes les 30 minutes environ, moins souvent en économie d’énergie.
 Im Mobilfunk spart Zwergentakt Daten: Eigene Einträge gehen gebündelt raus, höchstens einmal pro Minute. Neues von den anderen holt die App alle 5 Minuten, bei geschlossener App etwa alle 30 Minuten. Ein Tipp auf die Leiste gleicht sofort ab.	En données mobiles, Zwergentakt économise les données : tes entrées partent groupées, au plus une fois par minute. L’appli récupère les nouveautés des autres toutes les 5 minutes, et toutes les 30 minutes environ quand elle est fermée. Un appui sur la barre synchronise tout de suite.
-Pinnwand, Abstimmungen, Einkaufslisten, Übergaben und Abgleich	Tableau, votes, listes de courses, remises et synchronisation
 Wenn der Abgleich nicht klappt	Quand la synchronisation échoue
 Hinweis schließen	Fermer l’indication
 Seit {0} nicht abgeglichen	Pas synchronisé depuis {0}
@@ -3280,11 +3278,11 @@ Hinweis bei ungewöhnlich viel Schlaf	Indication en cas de sommeil inhabituellem
 Schläft ein Kind deutlich mehr als sonst, erklärt die App mögliche Gründe und wann ihr Hilfe holen solltet.	Si un enfant dort nettement plus que d’habitude, l’app explique les raisons possibles et quand demander de l’aide.
 Schläft mehr als sonst	Dort plus que d’habitude
 In den letzten 24 Stunden {0} mehr als an den Tagen davor.	Ces dernières 24 heures, {0} de plus que les jours précédents.
-Schon {0} am Stück. Ist dein Kind längst wach, trage es nach.	Déjà {0} d’affilée. Si ton enfant est réveillé depuis longtemps, note-le.
+Schon {0} am Stück. Ist dein Kind längst wach, trage das nach.	Déjà {0} d’affilée. Si ton enfant est réveillé depuis longtemps, note-le.
 Tippe, um zu lesen, worauf du achten solltest.	Touche pour lire à quoi faire attention.
-Lässt sich kaum oder gar nicht wecken, ist schlaff, atmet schwer oder sehr schnell, hat blaue, graue oder sehr blasse Haut. Auch wenn es nach einem Sturz auf den Kopf ungewöhnlich müde ist.	Se réveille à peine ou pas du tout, est tout mou, respire difficilement ou très vite, a la peau bleue, grise ou très pâle. Aussi s’il est anormalement fatigué après une chute sur la tête.
+Lässt sich kaum oder gar nicht wecken, ist schlaff, atmet schwer oder sehr schnell, hat blaue, graue oder sehr blasse Haut. Auch bei ungewöhnlicher Müdigkeit nach einem Sturz auf den Kopf.	Se réveille à peine ou pas du tout, est tout mou, respire difficilement ou très vite, a la peau bleue, grise ou très pâle. Aussi s’il est anormalement fatigué après une chute sur la tête.
 Wirkt auch wach teilnahmslos oder auffällig ruhig, trinkt nicht, hat kaum nasse Windeln oder Fieber dazu.	Semble apathique ou étonnamment calme même éveillé, ne boit pas, a très peu de couches mouillées ou aussi de la fièvre.
-Lässt es sich gut wecken, ist danach wach und trinkt normal, ist ein Tag mit mehr Schlaf oft harmlos. Nach einer Impfung ist Müdigkeit für ein bis drei Tage bekannt. Auch ein Wachstumsschub, ein Infekt oder eine kurze Nacht davor können dahinterstecken. Miss Fieber und sieh öfter nach deinem Kind.	S’il se réveille facilement, est bien éveillé ensuite et boit normalement, une journée avec plus de sommeil est souvent sans gravité. Après un vaccin, une fatigue d’un à trois jours est connue. Une poussée de croissance, une infection ou une courte nuit avant peuvent aussi en être la cause. Prends sa température et va voir ton enfant plus souvent.
+Lässt sich dein Kind gut wecken, ist danach wach und trinkt normal, ist ein Tag mit mehr Schlaf oft harmlos. Nach einer Impfung ist Müdigkeit für ein bis drei Tage bekannt. Auch ein Wachstumsschub, ein Infekt oder eine kurze Nacht davor können dahinterstecken. Miss Fieber und sieh öfter nach deinem Kind.	S’il se réveille facilement, est bien éveillé ensuite et boit normalement, une journée avec plus de sommeil est souvent sans gravité. Après un vaccin, une fatigue d’un à trois jours est connue. Une poussée de croissance, une infection ou une courte nuit avant peuvent aussi en être la cause. Prends sa température et va voir ton enfant plus souvent.
 Nur Richtwerte. Hast du ein ungutes Gefühl, hol dir Hilfe.	Valeurs indicatives seulement. Si tu as un mauvais pressentiment, demande de l’aide.
 Reaktionen nach Impfungen (gesundheit.gv.at)	Réactions après les vaccins (gesundheit.gv.at)
 Warnzeichen bei Kindern unter fünf (NHS)	Signes d’alerte chez les moins de cinq ans (NHS)
@@ -3470,7 +3468,7 @@ Die ganze Packliste wird bei allen in der Familie gelöscht.	Toute la liste de b
 Die gemeinsame Datei wird kleiner und bleibt auch nach Jahren schnell. Die App stellt von selbst um, sobald alle Handys der Familie 6.0 haben, und legt vorher eine Kopie an. Du musst nichts tun.	Le fichier commun devient plus petit et reste rapide même après des années. L’appli change de format toute seule dès que tous les téléphones de la famille ont la version 6.0, après avoir fait une copie. Tu n’as rien à faire.
 Diese Datei ist nicht verschlüsselt. Jeder, der sie öffnet, kann alles lesen. Zum Sichern nimm besser „Sicherung speichern“.	Ce fichier n’est pas chiffré. Toute personne qui l’ouvre peut tout lire. Pour une sauvegarde, préfère « Enregistrer une sauvegarde ».
 Dieser Eintrag lässt sich nicht mehr lesen.	Cette entrée n’est plus lisible.
-Drei Minuten ohne Ton zeigen das Wichtigste. Du findest es unter „Mehr“, es lädt erst auf deinen Tipp.	Trois minutes sans son montrent l’essentiel. Tu la trouves sous « Plus », elle ne se charge que si tu la touches.
+Vier Minuten ohne Ton zeigen das Wichtigste. Du findest es unter „Mehr“, es lädt erst auf deinen Tipp.	Quatre minutes sans son montrent l’essentiel. Tu la trouves sous « Plus », elle ne se charge que si tu la touches.
 Vier Minuten, ohne Ton: die wichtigsten Stellen der App. Das Video wird einmal von GitHub geladen, etwa 4 MB. GitHub sieht dabei die IP-Adresse, Einträge werden nicht übertragen. Familie und Namen im Video sind erfunden.	Quatre minutes, sans son : les points forts de l’appli. La vidéo est chargée une fois depuis GitHub, environ 4 Mo. GitHub voit alors l’adresse IP, aucune entrée n’est transmise. La famille et les noms de la vidéo sont inventés.
 Ein Tipp auf das Mikrofon genügt	Il suffit de toucher le micro
 Ein Tipp auf das Mikrofon macht eine Pause.	Touche le micro pour mettre en pause.
@@ -3773,10 +3771,8 @@ Archiv	Archives
 Hier stehen die neuesten {0} erledigten Termine. Ältere findet die Suche unter „Mehr“.	Voici les {0} derniers rendez-vous terminés. La recherche sous « Plus » trouve les plus anciens.
 Erledigte Termine, für alle in der Familie.	Rendez-vous terminés, pour toute la famille.
 Was passiert nach einem Termin?	Que se passe-t-il après un rendez-vous ?
-Sechs Stunden nach dem Beginn fragt die App in einem Fenster, ob der Termin erledigt ist. „Erledigt“ legt ihn ins Archiv, „Verschieben“ gibt ihm einen neuen Tag, und bei „Später“ fragt sie am nächsten Tag noch einmal. Das Archiv steht unten bei den Terminen. Gefragt wird nur, wer den Termin ändern darf, und nur bei einmaligen Terminen der letzten zwei Wochen.\n\nMit „Gelesen“ verschwindet ein Termin von „Heute“, aber nur auf diesem Handy. Die Erinnerung kommt trotzdem.	Six heures après le début, une fenêtre demande si le rendez-vous est terminé. « Fait » le range dans les archives, « Reporter » lui donne un nouveau jour, et avec « Plus tard » l’appli redemande le lendemain. Les archives se trouvent en bas des rendez-vous. La question n’est posée qu’aux personnes qui peuvent modifier le rendez-vous, et seulement pour les rendez-vous uniques des deux dernières semaines.\n\n« Lu » retire un rendez-vous de « Aujourd’hui », mais seulement sur ce téléphone. Le rappel arrive quand même.
 Nach dem Termin	Après le rendez-vous
 Sechs Stunden danach fragt die App, ob er erledigt ist oder verschoben werden soll. Erledigtes liegt im Archiv, und „Gelesen“ räumt Termine von „Heute“ weg.	Six heures plus tard, l’appli demande s’il est terminé ou à reporter. Les rendez-vous terminés sont dans les archives, et « Lu » les retire de « Aujourd’hui ».
-Im Archiv liegen erledigte Termine. Die App fragt sechs Stunden nach einem Termin, ob er erledigt ist.	Les archives contiennent les rendez-vous terminés. Six heures après un rendez-vous, l’appli demande s’il est terminé.
 Ab wann gilt die Änderung?	À partir de quand le changement s’applique-t-il ?
 Ab {0} beenden	Arrêter à partir de {0}
 Alle 3 Monate	Tous les 3 mois
@@ -3958,7 +3954,6 @@ Kita oder Schule wartet auf eine Antwort.	La crèche ou l’école attend une r�
 Kita oder Schule wartet auf {0} Antworten.	La crèche ou l’école attend {0} réponses.
 Kita und Schule per QR-Code (Beta)	Crèche et école par QR code (bêta)
 Kita, Schule oder Verein bekommt nur, was du auswählst, und gibt dir Elternbriefe und Termine zurück. Alles wandert als verschlüsselter QR-Code von Bildschirm zu Kamera. Das ist noch eine Beta, und die Einrichtung braucht Zwergentakt auch.	La crèche, l’école ou l’association ne reçoit que ce que tu choisis et te donne lettres et rendez-vous. Tout passe par QR code chiffré, de l’écran à la caméra. C’est encore une bêta, et l’organisation a aussi besoin de Zwergentakt.
-Kita, Übergabe per QR-Code, Babysitter und Tagesmutter	Crèche, remise par QR code, baby-sitter et assistante maternelle
 Kontakte und weitere Angaben trägst du auf der Notfallkarte ein, Abholberechtigte unter „Kita“.	Note les contacts et autres informations sur la fiche d’urgence, et les personnes autorisées à venir chercher sous « Crèche ».
 Langsamer	Plus lent
 Lesen kann sie nur, wer die Datei und einen gültigen Code hat. Jede Person hat einen eigenen. Der Einladungscode gilt einmal, danach bekommt das Handy einen neuen. Google Drive oder ein anderer Speicherort sieht nur eine verschlüsselte Datei (AES-256) mit Name, Größe und Zeit.	Seule une personne ayant le fichier et un code valable peut le lire. Chacun a le sien. Le code d’invitation sert une fois, puis le téléphone en reçoit un nouveau. Google Drive ou un autre stockage ne voit qu’un fichier chiffré (AES-256) avec nom, taille et date.
@@ -3974,7 +3969,7 @@ Nachricht der Familie	Message de la famille
 Name, zum Beispiel Kita Sonnenschein	Nom, par exemple Crèche Rayon de soleil
 Name, zum Beispiel Tablet Marienkäfer	Nom, par exemple Tablette Coccinelles
 Neue Codes für alle anderen	Nouveaux codes pour tous les autres
-Noch kein Kind. Sobald eine Familie ihren Code zeigt und du ihn scannst, steht es hier.	Pas encore d’enfant. Dès qu’une famille montre son code et que tu le scannes, il apparaît ici.
+Noch kein Kind. Sobald du den Code einer Familie scannst, steht das Kind hier.	Pas encore d’enfant. Dès qu’une famille montre son code et que tu le scannes, il apparaît ici.
 Noch keine Angaben gezeigt	Aucune information montrée pour l’instant
 Ohne eigenes Gerät	Sans appareil propre
 Organisation	Organisation
@@ -4584,7 +4579,6 @@ Abgeholt: {0}	Récupéré : {0}
 Bei Übergaben zeigt die App nur noch einen Code. Ist es viel, verbindet er die beiden Android-Handys direkt, ohne Internet und verschlüsselt.	Pour une remise, l’appli n’affiche plus qu’un seul code. S’il y a beaucoup à transmettre, il relie directement les deux téléphones Android, chiffré et sans internet.
 Beide Geräte müssen im selben WLAN sein. Das andere verbindet sich nach dem Scannen von selbst.	Les deux appareils doivent être sur le même Wi-Fi. L’autre se connecte tout seul après le scan.
 Der Code verbindet die beiden Handys, die Angaben gehen dann direkt hinüber. Dafür öffnet dieses Handy kurz ein eigenes WLAN, das nicht ins Internet führt. Android fragt deshalb nach „Geräte in der Nähe“. Deinen Standort nutzt die App nicht.	Le code relie les deux téléphones, puis les informations passent directement. Pour cela, ce téléphone ouvre brièvement son propre Wi-Fi, qui ne mène pas à internet. C’est pourquoi Android demande l’accès aux « Appareils à proximité ». L’appli n’utilise pas ta position.
-Der Termin wiederholt sich. Gelöscht werden alle Tage.	Ce rendez-vous se répète. Toutes les dates seront supprimées.
 Die Geräte haben sich nicht gefunden. Lass den Code auf dem anderen Gerät offen, schalte hier WLAN ein, scanne noch einmal und tippe bei der Frage von Android auf „Verbinden“. Klappt es nicht, tippe dort auf „Klappt nicht?“.	Les appareils ne se sont pas trouvés. Laisse le code ouvert sur l’autre appareil, active le Wi-Fi ici, scanne encore une fois et touche « Se connecter » quand Android le demande. Si cela échoue, touche là-bas « Ça ne marche pas ? ».
 Dieses Handy ist in keinem WLAN und kann gerade keines öffnen. Schalte WLAN ein und den Flugmodus oder einen eigenen Hotspot aus. Oder lass viele kleine Codes nacheinander durchlaufen.	Ce téléphone n’est sur aucun Wi-Fi et ne peut pas en ouvrir un maintenant. Active le Wi-Fi et désactive le mode avion ou ton propre point d’accès. Ou laisse défiler plusieurs petits codes.
 Direkt abgeglichen: {0}	Synchronisé directement : {0}
@@ -4626,9 +4620,9 @@ Drei passen in die Leiste. Nimm zuerst einen Eintrag heraus.	La barre contient t
 Darf ich die App auch geschäftlich nutzen?	Puis-je aussi utiliser l’appli à titre professionnel ?
 Ja. Private und geschäftliche Nutzung sind gleichgestellt. Familien, Kitas, Tagespflege, Hebammen, Schulen, Vereine und Firmen nutzen die aktuellen Versionen kostenlos. Spätere Versionen können kostenpflichtige Teile enthalten, die sind dann gekennzeichnet. Die App verkaufen oder kommerziell anbieten darf niemand.	Oui. L’usage privé et l’usage professionnel sont traités de la même façon. Familles, crèches, assistantes maternelles, sages-femmes, écoles, associations et entreprises utilisent gratuitement les versions actuelles. Des versions ultérieures peuvent contenir des parties payantes, elles seront alors signalées. Personne n’a le droit de vendre l’appli ni de la proposer commercialement.
 Darf ich den Quellcode verändern?	Puis-je modifier le code source ?
-Ja, aber nur für dich privat. Veränderte Fassungen darfst du nicht veröffentlichen, weitergeben oder kommerziell anbieten. Offen ist der Quellcode, damit alle nachsehen können, was die App mit ihren Daten macht. Die unveränderte App darfst du gern kostenlos weitergeben.	Oui, mais uniquement pour ton usage privé. Tu ne peux ni publier, ni transmettre, ni proposer commercialement des versions modifiées. Le code source est ouvert pour que chacun puisse vérifier ce que l’appli fait de ses données. Tu peux volontiers transmettre gratuitement l’appli non modifiée.
+Ja, privat: für dich, deine Familie, Freunde und private Elterngruppen. Auch Kitas, Schulen, gemeinnützige Vereine und Ehrenamtliche dürfen ihn für den eigenen Bedarf verändern. Veränderte Fassungen darfst du nicht veröffentlichen, darüber hinaus weitergeben oder kommerziell anbieten. Offen ist der Quellcode, damit alle nachsehen können, was die App mit ihren Daten macht. Die unveränderte App darfst du gern kostenlos weitergeben.	Oui, à titre privé : pour toi, ta famille, tes amis et des groupes de parents privés. Les crèches, les écoles, les associations à but non lucratif et les bénévoles peuvent aussi le modifier pour leurs propres besoins. Tu ne peux ni publier, ni transmettre au-delà, ni proposer commercialement des versions modifiées. Le code source est ouvert pour que chacun puisse vérifier ce que l’appli fait de ses données. Tu peux volontiers transmettre gratuitement l’appli non modifiée.
 Private und geschäftliche Nutzung sind gleichgestellt: Auch Einrichtungen nutzen die aktuellen Versionen kostenlos.	L’usage privé et l’usage professionnel sont traités de la même façon : les établissements utilisent aussi gratuitement les versions actuelles.
-Die aktuellen Versionen sind kostenlos, privat wie geschäftlich. Den Quellcode darf jeder ansehen und für sich privat verändern. Veränderte Fassungen zu veröffentlichen oder die App kommerziell anzubieten ist nicht erlaubt.	Les versions actuelles sont gratuites, pour un usage privé comme professionnel. Chacun peut consulter le code source et le modifier pour son usage privé. Publier des versions modifiées ou proposer l’appli commercialement n’est pas autorisé.
+Die aktuellen Versionen sind kostenlos, privat wie geschäftlich. Den Quellcode darf jeder ansehen und privat, für die eigene Kita oder ein Ehrenamt verändern. Veränderte Fassungen zu veröffentlichen oder die App kommerziell anzubieten ist nicht erlaubt.	Les versions actuelles sont gratuites, pour un usage privé comme professionnel. Chacun peut consulter le code source et le modifier à titre privé, pour sa crèche ou son bénévolat. Publier des versions modifiées ou proposer l’appli commercialement n’est pas autorisé.
 Schlaf unter 5 Minuten zählt nicht und wird nicht gespeichert.	Un sommeil de moins de 5 minutes ne compte pas et n’est pas enregistré.
 Den Guide findest du jederzeit ganz unten im Reiter „Mehr“.	Tu retrouves le guide à tout moment tout en bas de l’onglet « Plus ».
 Von Seite zu Seite: Heute, Tagebuch, Orga, Statistik und Mehr liegen nebeneinander, nach links kommt die nächste. Auf allen anderen Seiten geht es nach rechts zurück.\n\nZum Blättern: auf „Heute“ auf Datum, Bogen und der Karte darunter von Tag zu Tag, dazu im Kalender, bei Hobbys, Speiseplan und Budgetplaner, beim Nachtragen im Tagebuch und bei Fotos im Album.\n\nZum Abhaken: Aufgaben, Gewohnheiten, Hausaufgaben und Einkäufe nach rechts wischen. Zum Löschen: Termine in „Alle Termine“, Nachrichten an der Familienpinnwand und Einkäufe nach links wischen. „Rückgängig“ oder eine Nachfrage schützt vor Versehen.\n\nVon oben nach unten gewischt, gleicht die App ab. Für alles gibt es weiter einen Knopf. Mit der Maus am Computer lässt sich nicht wischen, mit dem Finger auf einem Touchscreen schon. Auch Gerichte im Speiseplan löschst du mit einem Wisch nach links.	De page en page : Aujourd’hui, Journal, Orga, Statistiques, Plus sont côte à côte, vers la gauche vient la suivante. Sur toutes les autres pages, balayer vers la droite ramène en arrière.\n\nPour tourner les pages : sur « Aujourd’hui », balayez sur la date, sur l’arc ou sur la carte en dessous pour changer de jour. Cela marche aussi dans le calendrier, les loisirs, le menu de la semaine et le budget, lors de l’ajout d’entrées passées dans le journal et dans les photos de l’album.\n\nPour cocher : balayez les tâches, habitudes, devoirs et courses vers la droite. Pour supprimer : balayez vers la gauche les rendez-vous dans « Tous les rendez-vous », les messages du tableau familial et les courses. Un bouton d’annulation ou une question évite les erreurs.\n\nBalayer de haut en bas synchronise l’application. Il reste un bouton pour tout. On ne peut pas balayer avec la souris d’un ordinateur, mais c’est possible avec le doigt sur un écran tactile. Les plats du menu se suppriment aussi en balayant vers la gauche.
@@ -4763,3 +4757,697 @@ Das entscheidest du für jede Person einzeln, auch bei Großeltern. Beides zusam
 Wie soll die Person dabei sein?	Comment la personne doit-elle participer ?
 In welche Familie?	Dans quelle famille ?
 Eine Rolle wirkt erst, wenn die Person mit einer Einladung auf dem eigenen Handy zur Familie gehört. Wer nur über „Betreuung“ verbunden ist, sieht außerhalb einer Übergabe nichts.	Un rôle ne prend effet que lorsque la personne a rejoint la famille sur son propre téléphone avec une invitation. Qui n’est relié que par « Garde » ne voit rien en dehors d’une remise.
+2 Std vorher	2 h avant
+Alle Termine aus dieser Datei sind schon eingetragen.	Tous les rendez-vous de ce fichier sont déjà inscrits.
+Alle abwählen	Tout désélectionner
+Alle auswählen	Tout sélectionner
+Alle löschen	Tout supprimer
+Alle zwei Wochen	Toutes les deux semaines
+Als Bild versenden	Envoyer en image
+Angaben für Kita oder Schule, Babysitter und Tagesmutter	Informations pour la crèche ou l’école, la baby-sitter et l’assistante maternelle
+Das Bild konnte nicht erstellt werden.	L’image n’a pas pu être créée.
+Das Einlesen ist einmalig und kein Abgleich. Höchstens 500 Termine gehen auf einmal. Wiederholungen, die Zwergentakt nicht kennt, werden für ein Jahr einzeln eingetragen.	L’importation se fait une seule fois, sans synchronisation. 500 rendez-vous au maximum à la fois. Les répétitions que Zwergentakt ne connaît pas sont inscrites une par une pour un an.
+Das ist keine Kalenderdatei. Sie endet meist auf .ics.	Ce n’est pas un fichier de calendrier. Son nom se termine le plus souvent par .ics.
+Der Kalender beginnt immer beim aktuellen Monat, und „Was möchtet ihr festhalten?“ fragt jetzt auch nach der Kita. Im Browser und unter Windows stimmt jetzt die Sommerzeit. Prüft dort eingetragene Termine für den Sommer, sie können um eine Stunde verschoben sein.	Le calendrier commence toujours au mois en cours, et « Que voulez-vous suivre ? » propose maintenant aussi la crèche. Dans le navigateur et sous Windows, l’heure d’été est maintenant correcte. Vérifiez les rendez-vous d’été inscrits là-bas, ils peuvent être décalés d’une heure.
+Der Termin dauert länger als der Abstand bis zum nächsten Mal.	Le rendez-vous dure plus longtemps que l’intervalle jusqu’à la fois suivante.
+Der Termin wiederholt sich. Soll er nur einmal ausfallen oder ganz weg?	Ce rendez-vous se répète. Faut-il l’annuler une seule fois ou le supprimer entièrement ?
+Diese Woche	Cette semaine
+Dieser Monat	Ce mois-ci
+Einmal ausfallen lassen	Annuler une fois
+Eltern übernehmen Termine aus Dateien mit der Endung .ics, zum Beispiel vom Verein oder vom Abfallkalender. Vorher siehst du alles und wählst aus.	Les parents importent des rendez-vous depuis des fichiers en .ics, par exemple d’un club ou pour la collecte des déchets. Tu vois d’abord tout et tu choisis.
+Ende hinzufügen	Ajouter une fin
+Ende ändern	Modifier la fin
+Fällt am {0} aus. Zurück geht es im Termin unter „Mehr“.	Annulé le {0}. Pour revenir en arrière, ouvre le rendez-vous, sous « Plus ».
+Fällt aus am {0}	Annulé le {0}
+Gelesen wird nur auf diesem Gerät. Vergangenes fehlt hier. Tippe an, was nicht übernommen werden soll.	Le fichier est lu uniquement sur cet appareil. Les rendez-vous passés n’apparaissent pas. Touche ce qui ne doit pas être importé.
+Im Archiv liegen erledigte Termine. Hier verschickst du den Kalender auch als Bild und liest Kalenderdateien ein.	Les archives contiennent les rendez-vous terminés. Ici, tu envoies aussi le calendrier en image et tu importes des fichiers de calendrier.
+In dieser Datei stehen keine kommenden Termine.	Ce fichier ne contient aucun rendez-vous à venir.
+Ja, aus einer Kalenderdatei mit der Endung .ics. Viele Kalender, Schulen, Vereine und Abfallbetriebe bieten sie an. Eltern lesen sie unter „Alle Termine“, „Archiv, Export und mehr“ ein und wählen vorher aus, was übernommen wird. Gelesen wird nur auf diesem Gerät. Ändert sich der andere Kalender, liest du die Datei neu ein. Was schon eingetragen ist, kommt nicht doppelt.	Oui, depuis un fichier de calendrier en .ics. Beaucoup de calendriers, d’écoles, de clubs et de services de déchets en proposent. Les parents l’importent sous « Tous les rendez-vous », « Archives, export et plus » et choisissent d’abord ce qui est repris. Le fichier est lu uniquement sur cet appareil. Si l’autre calendrier change, importe de nouveau le fichier. Ce qui est déjà inscrit n’est pas ajouté deux fois.
+Jährlich	Chaque année
+Kalender als Bild versenden	Envoyer le calendrier en image
+Kalender versenden	Envoyer le calendrier
+Kalenderdatei einlesen (.ics)	Importer un fichier de calendrier (.ics)
+Kalenderdateien (.ics)	Fichiers de calendrier (.ics)
+Kalenderdateien einlesen	Importer des fichiers de calendrier
+Kann ich Termine aus einem anderen Kalender übernehmen?	Puis-je reprendre des rendez-vous d’un autre calendrier ?
+Kleine Korrekturen	Petites corrections
+Länger als ein Jahr geht nicht.	Impossible au-delà d’un an.
+Mehr: Wiederholen, Erinnern, Notiz	Plus : répétition, rappel, note
+Mit Terminliste	Avec la liste des rendez-vous
+Mitbringliste, Schließtage, Speiseplan und wer abholen darf	Choses à apporter, jours de fermeture, menu et personnes autorisées à venir chercher l’enfant
+Neue Wiederholungen	Nouvelles répétitions
+Nur Kalenderansicht	Vue calendrier seule
+Nur am {0}	Seulement le {0}
+Ohne Ende	Sans fin
+Ohne Liste, Orte und Notizen. Private Termine stehen nur als „Privater Termin“ darin. Wer die Datei bekommt, kann sie lesen.	Sans liste, lieux ni notes. Les rendez-vous privés n’apparaissent que comme « Rendez-vous privé ». Toute personne qui reçoit le fichier peut le lire.
+Schulferien, Elternabende und Fristen	Vacances scolaires, réunions et échéances
+Sechs Stunden nach dem Beginn, bei Terminen mit Ende nach dem Ende, fragt die App in einem Fenster, ob der Termin erledigt ist. „Erledigt“ legt ihn ins Archiv, „Verschieben“ gibt ihm einen neuen Tag, und bei „Später“ fragt sie am nächsten Tag noch einmal. Das Archiv steht unten bei den Terminen. Gefragt wird nur, wer den Termin ändern darf, und nur bei einmaligen Terminen der letzten zwei Wochen.\n\nMit „Gelesen“ verschwindet ein Termin von „Heute“, aber nur auf diesem Handy. Die Erinnerung kommt trotzdem.	Six heures après le début, ou après la fin s’il y en a une, une fenêtre demande si le rendez-vous est terminé. « Fait » le range dans les archives, « Reporter » lui donne un nouveau jour, et avec « Plus tard » l’appli redemande le lendemain. Les archives se trouvent en bas des rendez-vous. La question n’est posée qu’aux personnes qui peuvent modifier le rendez-vous, et seulement pour les rendez-vous uniques des deux dernières semaines.\n\n« Lu » retire un rendez-vous de « Aujourd’hui », mais seulement sur ce téléphone. Le rappel arrive quand même.
+Termine aus der Datei	Rendez-vous du fichier
+Termine mit Ende und über mehrere Tage	Rendez-vous avec une fin et sur plusieurs jours
+Termine wiederholen sich auch alle zwei Wochen oder jährlich. Fällt einer einmal aus, bleibt der Rest der Reihe stehen.	Les rendez-vous se répètent aussi toutes les deux semaines ou chaque année. Si l’un d’eux est annulé, le reste de la série demeure.
+Tippe am Termin auf den Papierkorb und dann auf „Nur am“ mit dem Tag. Oder öffne den Termin und tippe unter „Mehr“ auf „Einmal ausfallen lassen“. Dort holst du den Tag auch wieder zurück.	Touche la corbeille du rendez-vous, puis « Seulement le » avec le jour. Ou ouvre le rendez-vous et touche « Annuler une fois » sous « Plus ». Tu peux aussi y rétablir ce jour.
+Vom Elternabend bis zur Klassenfahrt: Beim Eintragen wählst du jetzt auch ein Ende oder ganze Tage. Das Formular ist kürzer, Seltenes steht hinter „Mehr“.	De la réunion de parents au voyage scolaire : tu peux maintenant choisir aussi une fin ou des jours entiers. Le formulaire est plus court, ce qui sert rarement se trouve sous « Plus ».
+Was soll darauf sein?	Que doit-il contenir ?
+Welches Mal fällt aus?	Quelle date est annulée ?
+Wie lasse ich einen Termin einmal ausfallen?	Comment annuler un rendez-vous une seule fois ?
+Woche, Monat oder Jahr ohne Terminliste, als PDF oder als Bild zum direkten Verschicken.	Semaine, mois ou année sans la liste des rendez-vous, en PDF ou en image à envoyer directement.
+Wähle mindestens einen Termin aus.	Choisis au moins un rendez-vous.
+weitere bitte später neu einlesen	importe les suivants plus tard
+{0} Termine	{0} dates
+Übernommen: {0}	Importés : {0}
+{0} bis {1} Uhr	{0} à {1}
+Alles, was danach in die Datei geschrieben wird, nicht mehr. Die App nimmt den Schlüssel der Person heraus und verschlüsselt alles Weitere mit einem neuen. Was die Person schon auf dem Handy hat, bleibt dort, und ältere Fassungen der Datei kann sie weiterhin öffnen, wenn sie eine hat. Nimm ihr deshalb auch am Speicherort den Zugriff, zum Beispiel in Google Drive. Alles Genaue steht unter „Mehr“, „Zugriff und Übertragung“.	Rien de ce qui est écrit ensuite dans le fichier. L’appli retire la clé de la personne et chiffre tout ce qui suit avec une nouvelle. Ce que la personne a déjà sur son téléphone y reste, et elle peut toujours ouvrir d’anciennes versions du fichier si elle en a une. Retire-lui donc aussi l’accès dans Google Drive (par exemple). Tous les détails sont sous « Plus », « Accès et transmission ».
+Andere Einrichtung	Autre établissement
+Aus früheren Gerichten wählen	Choisir parmi les plats précédents
+Bitte erst aktualisieren	Mise à jour nécessaire d’abord
+Bitte nimm mindestens Version 6.0.32.	Utilise au moins la version 6.0.32.
+Code abgelaufen	Code expiré
+Code für die Sicherung aus Zwergentakt: {0}	Code de la sauvegarde Zwergentakt : {0}
+Code für diese Sicherung	Code de cette sauvegarde
+Damit ein neues Handy nicht mit allem auf einmal beginnt. Ausgewählt ist, was im Alter deines Kindes die meisten brauchen. Alles andere ist da und nur ausgeblendet: Unten auf der Seite „Orga“ steht, was fehlt und wo du es einblendest, und die Suche unter „Mehr“ findet alles.	Pour qu’un nouveau téléphone ne commence pas avec tout d’un coup. Est sélectionné ce dont la plupart des familles ont besoin à l’âge de ton enfant. Tout le reste est là, simplement masqué : en bas de la page « Orga », tu vois ce qui manque et où l’afficher, et la recherche sous « Plus » trouve tout.
+Das entfernte Gerät kennt euren bisherigen Schlüssel noch. Mit einem neuen kann es nichts mehr lesen, was Familien euch ab jetzt schicken.\n\nDanach zeigt ihr den anderen Geräten euren Stand, und jede Familie scannt euren Verbindungscode einmal neu. Kinder und Dokumente bleiben.	L’appareil retiré connaît encore votre clé actuelle. Avec une nouvelle, il ne pourra plus rien lire de ce que les familles vous envoient désormais.\n\nEnsuite, vous montrez votre état aux autres appareils, et chaque famille scanne une nouvelle fois votre code de liaison. Les enfants et les documents restent.
+Das sind neue Eltern. Vergleiche die Prüfzahl mit der auf ihrem Handy:\n\n{0}	Ce sont de nouveaux parents. Compare le numéro de contrôle avec celui de leur téléphone :\n\n{0}
+Der Code kommt aus einer älteren Version. Aktualisiere Zwergentakt auf dem anderen Handy und zeige den Code dort noch einmal.	Le code vient d’une version plus ancienne. Mets Zwergentakt à jour sur l’autre téléphone et affiche-y le code à nouveau.
+Die .ics-Datei lesen zum Beispiel Google Kalender, Outlook und Apple ein. Private Termine fehlen darin ganz. Spätere Änderungen kommen dort nicht von selbst an.	Le fichier .ics est lu par exemple par Google Agenda, Outlook et Apple. Les rendez-vous privés n’y figurent pas du tout. Les modifications ultérieures n’y arrivent pas d’elles-mêmes.
+Die Einladung gilt 7 Tage. Auf dem anderen Handy muss mindestens Version 6.0.32 installiert sein.	L’invitation est valable 7 jours. L’autre téléphone doit avoir au moins la version 6.0.32.
+Die Rolle bestimmt, was jemand sehen und ändern darf. Jede Person hat einen eigenen Schlüssel, und jedes Handy prüft, von wem eine Änderung kommt. Bereiche, die jemand nicht sehen soll, liegen für diese Person unlesbar in der Datei. Das gilt, sobald alle Handys mindestens Version 6.0.32 haben. Wer die Familie verlässt, kann Neues nicht mehr lesen, behält aber, was schon auf dem Handy war.	Le rôle détermine ce que quelqu’un peut voir et modifier. Chaque personne a sa propre clé, et chaque téléphone vérifie de qui vient une modification. Les rubriques que quelqu’un ne doit pas voir sont illisibles pour cette personne dans le fichier. Cela vaut dès que tous les téléphones ont au moins la version 6.0.32. Qui quitte la famille ne peut plus lire ce qui est nouveau, mais garde ce qui était déjà sur son téléphone.
+Die gemeinsame Datei kommt nicht von Eltern eurer Familie. Sobald ein Elternteil abgleicht, geht es weiter.	Le fichier commun ne vient pas des parents de votre famille. Dès qu’un parent synchronise, cela continue.
+Die Übersicht aller Zähne lässt sich als Bild versenden oder ausdrucken.	La vue de toutes les dents peut être envoyée ou imprimée comme image.
+Diese Rückgabe gilt nicht mehr. Jeder Code zählt nur einmal. Eure Einträge bleiben, wie sie sind.	Ce retour n’est plus valable. Chaque code ne compte qu’une fois. Vos entrées restent telles quelles.
+Diese Übergabe gilt nicht mehr, jeder Code zählt nur einmal. Lass dir von den Eltern einen neuen zeigen.	Cette remise n’est plus valable, chaque code ne compte qu’une fois. Demande aux parents de t’en montrer un nouveau.
+Dieser Code öffnet deine Sicherungen auf einem anderen Handy. Ohne ihn kommt auch dort niemand an deine Einträge, auch du nicht. Er gilt für alle Sicherungen ab jetzt.	Ce code ouvre tes sauvegardes sur un autre téléphone. Sans lui, personne n’y accède à tes entrées, toi non plus. Il vaut pour toutes les sauvegardes à partir de maintenant.
+Dieses Gerät kann nicht prüfen, von wem der Code kommt. Zeigt ihn noch einmal neu, er gilt eine Stunde. Ist das andere Gerät neu im Team oder hat es eine ältere Version, gleicht euch zuerst mit dem Gerät eines Admins ab.	Cet appareil ne peut pas vérifier de qui vient le code. Affichez-le à nouveau, il est valable une heure. Si l’autre appareil est nouveau dans l’équipe ou a une version plus ancienne, synchronisez d’abord avec l’appareil d’un admin.
+Du bestimmst, wer was sieht	Tu décides qui voit quoi
+Eigene Rechte	Droits personnels
+Eigene Schlüssel für jede Person kommen beim nächsten Abgleich eines Elternteils.	Les clés propres à chaque personne arrivent à la prochaine synchronisation d’un parent.
+Eigene Schlüssel für jede Person kommen, sobald alle mindestens Version 6.0.32 haben. Es fehlt noch: {0}	Les clés propres à chaque personne arrivent dès que tous ont au moins la version 6.0.32. Il manque encore : {0}
+Ein Code gilt nur eine Stunde. Lass ihn auf dem anderen Handy noch einmal zeigen. Hilft das nicht, geht auf einem der beiden Handys die Uhr falsch.	Un code n’est valable qu’une heure. Fais-le afficher à nouveau sur l’autre téléphone. Si cela n’aide pas, l’horloge d’un des deux téléphones est fausse.
+Ein Code zur Übergabe gilt eine Stunde und nur einmal, eine Einladung 7 Tage. Für jede Übergabe gibt es neue Schlüssel.	Un code de remise est valable une heure et une seule fois, une invitation 7 jours. Chaque remise utilise de nouvelles clés.
+Ein Code, der alles öffnet, entfällt. Jedes Handy prüft selbst, wer was ändern durfte, und verborgene Bereiche kann niemand sonst lesen. Die App stellt von selbst um, sobald alle Handys der Familie diese Version haben.	Il n’y a plus de code qui ouvre tout. Chaque téléphone vérifie lui-même qui pouvait modifier quoi, et personne d’autre ne peut lire les rubriques masquées. L’appli passe d’elle-même au nouveau système dès que tous les téléphones de la famille ont cette version.
+Einkaufslisten, Essensplan, To-do-Liste, Budget, Vorrat und Packlisten	Listes de courses, menu de la maison, liste de tâches, budget, réserves et listes de bagages
+Entfernt es im Team und sagt sofort eurem Träger Bescheid. Eine Meldung an die Datenschutzaufsicht kann innerhalb von 72 Stunden nötig sein. Das verlorene Gerät behält den bisherigen Schlüssel eurer Organisation. Nehmt danach einen neuen, die App fragt beim Entfernen. Dann scannen die Familien euren Verbindungscode einmal neu.	Retirez-le de l’équipe et prévenez tout de suite votre organisme responsable. Une déclaration à l’autorité de protection des données peut être nécessaire sous 72 heures. L’appareil perdu garde la clé actuelle de votre organisation. Prenez-en ensuite une nouvelle, l’appli le propose lors du retrait. Les familles scannent alors une nouvelle fois votre code de liaison.
+Essen eintragen: {0}	Noter un repas : {0}
+Essensplan	Menu de la maison
+Essensplan für zu Hause	Menu de la maison
+Freiwillig. Deine Sicherungen öffnet nur dein Wiederherstellungscode.	Facultatif. Seul ton code de récupération ouvre tes sauvegardes.
+Frühere Gerichte	Plats précédents
+Für andere Kalender (.ics)	Pour d’autres calendriers (.ics)
+Für den Anfang genügt wenig, der Rest bleibt ausgeblendet. Tippe an, was ihr sonst noch braucht. In den Einstellungen könnt ihr das jederzeit ändern.	Peu suffit pour commencer, le reste reste masqué. Touche ce dont vous avez encore besoin. Vous pouvez changer cela à tout moment dans les réglages.
+Für den Anfang ist ausgewählt, was zum Alter passt. Tippe an, was dazukommt oder weg soll. In den Einstellungen könnt ihr das jederzeit ändern.	Pour commencer, ce qui convient à l’âge est sélectionné. Touche ce que tu veux ajouter ou retirer. Vous pouvez changer cela à tout moment dans les réglages.
+Gelten die Rechte auch, wenn jemand trickst?	Les droits valent-ils aussi si quelqu’un triche ?
+Gerade ausgeblendet, zurück unter „Menüs anpassen“: {0}	Masqué pour l’instant, à rétablir sous « Adapter les menus » : {0}
+Gesichert. Nur er öffnet deine Sicherungen auf einem anderen Handy.	Protégé. Seul ce code ouvre tes sauvegardes sur un autre téléphone.
+Gib den Code ein, den du zu dieser Sicherung notiert oder bekommen hast. Ältere Sicherungen öffnet ein Code aus eurer Familie, der damals auf dem Handy eines anderen Elternteils bei deinem Namen stand.	Saisis le code que tu as noté ou reçu pour cette sauvegarde. Les sauvegardes plus anciennes s’ouvrent avec un code de votre famille, affiché à l’époque à côté de ton nom sur le téléphone de l’autre parent.
+Hat jede Person ihren eigenen Schlüssel, kann das Handy nicht gezeigte Bereiche auch in der Datei nicht lesen. Den Stand zeigt die Seite „Familie“ beim Abgleich.	Si chaque personne a sa propre clé, le téléphone ne peut pas non plus lire dans le fichier les rubriques non affichées. La page « Famille » montre l’état à la synchronisation.
+Heute zu Hause	Aujourd’hui à la maison
+Ihr seid schon mit einer Einrichtung dieses Namens verbunden, aber der Schlüssel ist ein anderer. Das ist richtig, wenn sie ihn erneuert hat. Frag dort nach und vergleiche die Prüfzahl:\n\n{0}	Vous êtes déjà reliés à un établissement de ce nom, mais la clé est différente. C’est normal s’il l’a renouvelée. Demande sur place et compare le numéro de contrôle :\n\n{0}
+Ja, sobald alle Handys der Familie mindestens Version 6.0.32 haben. Dann hat jede Person einen eigenen Schlüssel und unterschreibt damit, was sie einträgt. Jedes Handy prüft selbst, ob die Person das durfte, und übergeht alles andere. Bereiche, die jemand nicht sehen soll, liegen für diese Person unlesbar in der Datei. Einen Code, der alles öffnet, gibt es nicht mehr.\n\nEine Einladung gilt für eine Person, ein Handy und 7 Tage. Ein QR-Code zur Übergabe gilt eine Stunde und nur einmal. Was jemand schon gesehen hat, kann auch ein neuer Schlüssel nicht zurückholen.	Oui, dès que tous les téléphones de la famille ont au moins la version 6.0.32. Chaque personne a alors sa propre clé et signe ce qu’elle note. Chaque téléphone vérifie lui-même si la personne en avait le droit et ignore tout le reste. Les rubriques que quelqu’un ne doit pas voir sont illisibles pour cette personne dans le fichier. Il n’y a plus de code qui ouvre tout.\n\nUne invitation vaut pour une personne, un téléphone et 7 jours. Un QR code de remise est valable une heure et une seule fois. Ce que quelqu’un a déjà vu, une nouvelle clé ne peut pas le reprendre non plus.
+Ja. Unter „Alle Termine“, „Archiv, Export und mehr“, „Kalender exportieren“ speicherst du eine Kalenderdatei mit der Endung .ics. Google Kalender, Outlook, Apple und viele andere lesen sie ein. Private Termine fehlen darin ganz. Die Datei ist eine Momentaufnahme: Ändert sich bei euch etwas, speicherst du sie neu.	Oui. Sous « Tous les rendez-vous », « Archives, export et plus », « Exporter le calendrier », tu enregistres un fichier de calendrier en .ics. Google Agenda, Outlook, Apple et bien d’autres le lisent. Les rendez-vous privés n’y figurent pas du tout. Le fichier est un instantané : si quelque chose change, enregistre-le à nouveau.
+Jede Person hat ihren eigenen Schlüssel. Rechte gelten auch, wenn jemand eine veränderte App benutzt.	Chaque personne a sa propre clé. Les droits valent même si quelqu’un utilise une appli modifiée.
+Jede Person mit eigenem Schlüssel	Chaque personne avec sa propre clé
+Jedes Handy prüft selbst, ob eine Änderung erlaubt war, auch wenn jemand eine veränderte App benutzt. Das gilt, sobald alle Handys mindestens Version 6.0.32 haben und jede Person ihren eigenen Schlüssel hat. Vorher verhindern die Rollen nur versehentliche Änderungen.	Chaque téléphone vérifie lui-même si une modification était autorisée, même si quelqu’un utilise une appli modifiée. Cela vaut dès que tous les téléphones ont au moins la version 6.0.32 et que chaque personne a sa propre clé. Avant, les rôles évitent seulement les modifications par erreur.
+Kann ich unsere Termine in einen anderen Kalender mitnehmen?	Puis-je emporter nos rendez-vous dans un autre calendrier ?
+Mit Code	Avec un code
+Mit einem Code, den du dir einmal aufschreibst, oder mit einem eigenen Passwort. Beides öffnet die Sicherung auch auf einem neuen Handy. Auf diesem Handy fragt die App nicht danach.	Avec un code que tu notes une fois, ou avec ton propre mot de passe. Les deux ouvrent la sauvegarde aussi sur un nouveau téléphone. Sur ce téléphone, l’appli ne le demande pas.
+Neuer Schlüssel	Nouvelle clé
+Neuer Schlüssel für die Organisation?	Nouvelle clé pour l’organisation ?
+Neuer Schlüssel gilt	La nouvelle clé est active
+Neuer Schlüssel von {0}?	Nouvelle clé de {0} ?
+Nicht auf einem Handy mit der Rolle „Kind“, auch nicht über Suche, Sicherung oder Papierkorb. Auf deinem eigenen Handy hält die Elternsperre die Seite geschlossen. Eltern sowie Großeltern und Betreuung sehen und ändern sie, für andere Rollen gibst du sie frei.\n\nHat in der Familie jede Person ihren eigenen Schlüssel, liegt die Liste in der gemeinsamen Datei so verschlüsselt, dass ein Handy ohne dieses Recht sie nicht lesen kann. Fotos und Aufnahmen bleiben auf dem Handy, auf dem du sie gemacht hast.	Pas sur un téléphone ayant le rôle « Enfant », ni par la recherche, la sauvegarde ou la corbeille. Sur ton propre téléphone, le verrou parental garde la page fermée. Les parents, les grands-parents et la garde la voient et la modifient, pour d’autres rôles tu peux l’autoriser.\n\nSi chaque personne de la famille a sa propre clé, la liste est chiffrée dans le fichier commun de sorte qu’un téléphone sans ce droit ne peut pas la lire. Les photos et enregistrements restent sur le téléphone où tu les as faits.
+Noch nicht notiert. Bis dahin öffnet deine Sicherungen jeder mit dieser App.	Pas encore noté. D’ici là, toute personne ayant cette appli peut ouvrir tes sauvegardes.
+Noch ungeschützt: Jeder mit dieser App kann deine Sicherung öffnen. Notiere den Wiederherstellungscode oder lege ein Passwort fest.	Pas encore protégé : toute personne ayant cette appli peut ouvrir ta sauvegarde. Note le code de récupération ou définis un mot de passe.
+Nur dieser Code öffnet die Datei auf einem anderen Handy:\n\n{0}\n\nGibst du die Datei weiter, schick den Code getrennt davon. Auf diesem Handy brauchst du ihn nicht.	Seul ce code ouvre le fichier sur un autre téléphone :\n\n{0}\n\nSi tu transmets le fichier, envoie le code séparément. Sur ce téléphone, tu n’en as pas besoin.
+Nur für {0}	Seulement pour {0}
+Ob ein Gericht zu Alter und Allergien passt, entscheidet ihr. Die App prüft das nicht.	C’est à vous de juger si un plat convient à l’âge et aux allergies. L’appli ne le vérifie pas.
+Plane die Woche, sieh gleich, was es in Kita oder Schule gibt, und setze die Zutaten mit einem Tipp auf die Einkaufsliste. Zu finden unter „Orga“.	Planifie la semaine, vois aussitôt ce qu’il y a à la crèche ou à l’école et mets les ingrédients sur la liste de courses d’un seul geste. À trouver sous « Orga ».
+QR-Codes gelten nur kurz	Les QR codes ne valent que brièvement
+Rollen brauchen eigene Schlüssel	Les rôles ont besoin de clés propres
+Schon beim Einladen legst du für jede Person einzeln fest, was sie sehen und ändern darf.	Dès l’invitation, tu fixes pour chaque personne ce qu’elle peut voir et modifier.
+Schon benutzt	Déjà utilisé
+Schon eingelesen	Déjà lu
+Selbst festlegen, was zu sehen ist	Choisir soi-même ce qui est visible
+Sicher gelten Rollen erst, wenn alle Handys der Familie mindestens Version 6.0.32 haben. Bis dahin blendet die App nur aus. Was ein Handy früher schon bekommen hat, lässt sich nicht zurückholen.	Les rôles ne sont sûrs que lorsque tous les téléphones de la famille ont au moins la version 6.0.32. D’ici là, l’appli ne fait que masquer. Ce qu’un téléphone a déjà reçu ne peut pas être repris.
+Speichere den Kalender als .ics-Datei, zum Beispiel für Google Kalender oder Outlook. Private Termine fehlen darin.	Enregistre le calendrier comme fichier .ics, par exemple pour Google Agenda ou Outlook. Les rendez-vous privés n’y figurent pas.
+Stand	État
+Steht auf der Einkaufsliste	Ajouté à la liste de courses
+Stimmt, erneuern	C’est juste, renouveler
+Termine für andere Kalender	Rendez-vous pour d’autres calendriers
+Tippe auf einen Tag und trage ein, was es gibt. Die Zutaten kommen auf Wunsch auf die Einkaufsliste.	Touche un jour et note ce qu’il y a à manger. Si tu veux, les ingrédients vont sur la liste de courses.
+Von Anfang an nur Eltern. Unter „Familie“, „Rollen und Berechtigungen“ gibst du ihn für andere frei, zum Ansehen oder zum Ändern. Jede Familie hat einen eigenen. Zusätzlich lässt er sich mit der Elternsperre schützen.\n\nDie Beträge stehen verschlüsselt in der gemeinsamen Datei der Familie. Hat jede Person ihren eigenen Schlüssel, kann sie dort nur lesen, wer das Recht dazu hat. Mit einer Bank verbindet sich die App nicht, und sie gibt keinen Rat zu Geldanlagen oder Krediten.	Au départ, seulement les parents. Sous « Famille », « Rôles et autorisations », tu le partages avec d’autres, pour voir ou pour modifier. Chaque famille a le sien. Tu peux aussi le protéger avec le verrou parental.\n\nLes montants sont chiffrés dans le fichier commun de la famille. Si chaque personne a sa propre clé, seules celles qui en ont le droit peuvent les y lire. L’app ne se connecte à aucune banque et ne donne aucun conseil sur les placements ou les crédits.
+Warum sehe ich am Anfang nicht alles?	Pourquoi ne vois-je pas tout au début ?
+Was darf die Person sehen und ändern?	Que peut voir et modifier cette personne ?
+Was es bei euch zu Hause gibt, für alle in dieser Familie. Dazu steht, was es an dem Tag in Kita oder Schule gibt.	Ce qu’on mange chez vous, pour toute cette famille. À côté figure ce qu’il y a ce jour-là à la crèche ou à l’école.
+Was es zu Hause gibt, mit Zutaten für die Einkaufsliste	Ce qu’on mange à la maison, avec les ingrédients pour la liste de courses
+Was kommt auf die Liste „{0}“?	Que mettre sur la liste « {0} » ?
+Wie soll deine Sicherung geschützt sein?	Comment protéger ta sauvegarde ?
+Wiederherstellungscode für Zwergentakt: {0}\n\nEr öffnet deine Sicherungen: Mehr, Daten und Sicherung, Sicherung einlesen. Fragt die App nach einem Passwort, tippe auf „Passwort vergessen“.	Code de récupération de Zwergentakt : {0}\n\nIl ouvre tes sauvegardes : Plus, Données et sauvegarde, Charger une sauvegarde. Si l’appli demande un mot de passe, touche « Mot de passe oublié ».
+Zahnkalender als Bild	Calendrier des dents en image
+Zahnkalender versenden	Envoyer le calendrier des dents
+Zahnkalender von {0}	Calendrier des dents de {0}
+Zeigt jetzt allen Geräten im Team euren Stand und den Familien beim nächsten Mal den Verbindungscode.	Montrez maintenant votre état à tous les appareils de l’équipe, et le code de liaison aux familles la prochaine fois.
+Zutaten (optional), je Zeile eine	Ingrédients (facultatif), un par ligne
+Zutaten auf die Einkaufsliste ({0})	Ingrédients sur la liste de courses ({0})
+Zutaten: {0}	Ingrédients : {0}
+{0} in Kita oder Schule: {1}	{0} à la crèche ou à l’école : {1}
+{0} tippt auf „Code der Eltern scannen“ und hält die Kamera hierauf. Nur dieses eine Handy kann den Code öffnen, und er gilt eine Stunde. Bestätige erst, wenn die Kinder dort zu sehen sind.	{0} touche « Scanner le code des parents » et pointe l’appareil photo ici. Seul ce téléphone peut ouvrir le code, et il est valable une heure. Confirme seulement quand les enfants y sont visibles.
+Frühstück	Petit-déjeuner
+Mittagessen	Déjeuner
+Abendessen	Dîner
+Zwischendurch	Entre les repas
+Alle in dieser Familie sehen die Rezepte. Gib nur eigene weiter oder solche, die du weitergeben darfst.	Toute la famille voit les recettes. Ne partage que les tiennes ou celles que tu as le droit de transmettre.
+An welchem Tag?	Quel jour ?
+Andere Liste	Autre liste
+Auch als Rezept speichern	Enregistrer aussi comme recette
+Aus Rezepten und früheren Gerichten wählen	Choisir parmi les recettes et les plats précédents
+Eine Person mehr	Une personne de plus
+Eine Person weniger	Une personne de moins
+Für wie viele Personen? (optional)	Pour combien de personnes ? (facultatif)
+Für {0} Personen	Pour {0} personnes
+In den Essensplan	Ajouter au menu
+In „Alle Termine“ zeigen	Afficher dans « Tous les rendez-vous »
+Kalender öffnen	Ouvrir le calendrier
+Mehrere Rezepte einkaufen	Faire les courses pour plusieurs recettes
+Name des Rezepts	Nom de la recette
+Noch keine Rezepte. Beim Eintragen in den Essensplan lässt sich ein Gericht auch gleich als Rezept speichern.	Pas encore de recettes. En ajoutant un plat au menu, tu peux aussi l’enregistrer directement comme recette.
+Rezept ansehen	Voir la recette
+Rezept hinzufügen	Ajouter une recette
+Rezept: {0}	Recette : {0}
+Rezepte	Recettes
+Speichere eure Rezepte im Essensplan, rechne sie auf mehr Personen um und setze die Zutaten auf die Einkaufsliste. Rezepte und die ganze Woche lassen sich als Bild versenden.	Enregistrez vos recettes dans le menu, adaptez-les à plus de personnes et mettez les ingrédients sur la liste de courses. Les recettes et la semaine entière peuvent être envoyées en image.
+Steht im Essensplan	Ajouté au menu
+Steht schon alles auf der Einkaufsliste	Tout est déjà sur la liste de courses
+Von der Einkaufsliste übernehmen	Reprendre de la liste de courses
+Was soll es geben?	Qu’est-ce qu’on mange ?
+Welche Rezepte?	Quelles recettes ?
+Woche als Bild versenden	Envoyer la semaine en image
+Zu welcher Mahlzeit?	Pour quel repas ?
+Zubereitung	Préparation
+Zubereitung (optional)	Préparation (facultatif)
+Zutaten	Ingrédients
+Zutaten, je Zeile eine, zum Beispiel 200 g Nudeln	Ingrédients, un par ligne, par exemple 200 g de pâtes
+Aus dem Internet übernehmen	Reprendre depuis Internet
+Darin stehen keine Zutaten, die die App erkennt. Kopiere am besten nur die Zutaten.	L’appli n’y reconnaît aucun ingrédient. Le mieux est de copier seulement les ingrédients.
+Das ist kein Link zu einer öffentlichen Seite.	Ce n’est pas un lien vers une page publique.
+Die Seite ließ sich nicht laden. Kopiere dort die Zutaten und füge sie hier ein.	La page n’a pas pu être chargée. Copie les ingrédients là-bas et colle-les ici.
+Die Seite wird geladen …	Chargement de la page …
+Füge bitte noch den kopierten Text mit den Zutaten ein.	Colle aussi le texte copié avec les ingrédients.
+Im Browser kann die App fremde Seiten nicht selbst lesen. Markiere auf der Seite die Zutaten, kopiere sie und füge sie hier ein.	Dans le navigateur, l’appli ne peut pas lire elle-même d’autres sites. Sélectionne les ingrédients sur la page, copie-les et colle-les ici.
+Kopierter Text mit den Zutaten	Texte copié avec les ingrédients
+Link zum Rezept	Lien vers la recette
+Link zum Rezept (optional)	Lien vers la recette (facultatif)
+Mit dem Link lädt die App einmal diese Seite. Deren Betreiber sieht dabei die IP-Adresse, eure Einträge nicht.	Avec le lien, l’appli charge cette page une seule fois. Son exploitant voit l’adresse IP, mais pas vos données.
+Oder kopierter Text mit den Zutaten	Ou texte copié avec les ingrédients
+Prüfe die Zutaten bitte, bevor du speicherst.	Vérifie les ingrédients avant d’enregistrer.
+Rezept	Recette
+Rezepte aus dem Internet	Recettes d’Internet
+Seite mit dem Rezept öffnen	Ouvrir la page de la recette
+Unter „Essensplan“, „Rezepte“ übernimmst du Zutaten aus einem Link oder aus kopiertem Text. Die Anleitung bleibt auf der Seite, der Link steht im Rezept.	Sous « Menu de la maison », « Recettes », tu reprends les ingrédients depuis un lien ou un texte copié. Les instructions restent sur la page, le lien figure dans la recette.
+Übernommen werden Name, Personen und Zutaten. Die Anleitung bleibt auf der Seite, der Link dorthin steht im Rezept.	Le nom, le nombre de personnes et les ingrédients sont repris. Les instructions restent sur la page, le lien figure dans la recette.
+Abholungen: {0}, die nächste am {1}	Collectes : {0}, la prochaine le {1}
+Alle {0} Wochen	Toutes les {0} semaines
+Am Abend vorher erinnern, nur auf diesem Handy	Rappeler la veille au soir, seulement sur ce téléphone
+Auf einen anderen Tag verschieben	Déplacer à un autre jour
+Aus einer Kalenderdatei (.ics)	Depuis un fichier de calendrier (.ics)
+Biotonne	Déchets organiques
+Bis {0} Uhr	Jusqu’à {0}
+Einkaufslisten, Essensplan, Müllkalender, To-do-Liste, Budget, Vorrat und Packlisten	Listes de courses, menu de la maison, calendrier des poubelles, liste de tâches, budget, réserves et listes de bagages
+Einzelne Tage, der letzte am {0}	Jours isolés, le dernier le {0}
+Ende (optional)	Fin (facultatif)
+Eure Tonnen	Vos poubelles
+Fällt aus	N’a pas lieu
+Geht es über mehrere Tage? Dann tippe noch den letzten Tag an.	Cela dure plusieurs jours ? Touche alors aussi le dernier jour.
+Gelbe Tonne oder Gelber Sack	Poubelle jaune ou sac jaune
+Grünschnitt	Déchets verts
+Hier trägst du ein, wann welche Tonne abgeholt wird. Mit einer Datei vom Abfallkalender eurer Stadt geht es auf einmal.	Ici, tu notes quand chaque poubelle est collectée. Avec un fichier du calendrier des déchets de votre ville, tout se fait en une fois.
+In den nächsten Wochen ist keine Abholung bekannt. Trag einen Rhythmus ein oder lies die Datei für das neue Jahr ein.	Aucune collecte connue pour les prochaines semaines. Saisis un rythme ou importe le fichier de la nouvelle année.
+Keine Abholung mehr bekannt	Plus aucune collecte connue
+Kommt dazu: {0}	S’ajoute : {0}
+Letzter Tag	Dernier jour
+Maßgeblich ist der Kalender eures Entsorgers. An Feiertagen verschiebt sich die Abholung oft, das trägst du hier selbst nach.	Le calendrier de votre service de collecte fait foi. Les jours fériés décalent souvent la collecte, à toi de le noter ici.
+Morgen wird abgeholt: {0}	Collecte demain : {0}
+Müll rausstellen	Sortir les poubelles
+Müllabfuhr	Collecte des déchets
+Müllkalender	Calendrier des poubelles
+Noch keine Tonne eingetragen. Viele Städte und Entsorger bieten ihren Abfallkalender als Datei mit der Endung .ics an.	Aucune poubelle saisie pour l’instant. Beaucoup de villes et de services de collecte proposent leur calendrier sous forme de fichier .ics.
+Noch rausstellen	Encore à sortir
+Nur einzelne Tage	Seulement des jours isolés
+Nächste Abholung: {0}	Prochaine collecte : {0}
+Nächste Abholungen	Prochaines collectes
+Papier	Papier
+Restmüll	Ordures ménagères
+Schadstoffe	Déchets dangereux
+Sieh, welche Tonne wann dran ist, und lass dich am Abend vorher erinnern. Trag einen Rhythmus ein oder lies die Datei vom Abfallkalender eurer Stadt ein. Zu finden unter „Orga“.	Vois quelle poubelle sortir et quand, avec un rappel la veille au soir. Saisis un rythme ou importe le fichier du calendrier des déchets de votre ville. À trouver sous « Orga ».
+Sperrmüll	Encombrants
+Steht draußen	Est dehors
+Steht im Müllkalender	Est dans le calendrier des poubelles
+Tag und Uhrzeit ändern	Modifier le jour et l’heure
+Tag: {0}	Jour : {0}
+Tippe den ersten Tag an, danach den letzten.	Touche le premier jour, puis le dernier.
+Tonne hinzufügen	Ajouter une poubelle
+Tonne ändern	Modifier la poubelle
+Verschobene und ausgefallene Tage zurücksetzen	Réinitialiser les jours déplacés et annulés
+Vom Elternabend bis zur Klassenfahrt: Den ersten und den letzten Tag tippst du direkt im Kalender an, darunter stehen die Uhrzeiten. Das Formular ist kürzer, Seltenes steht hinter „Mehr“.	De la réunion de parents au voyage scolaire : touche le premier et le dernier jour directement dans le calendrier, les heures sont en dessous. Le formulaire est plus court, ce qui sert rarement se trouve sous « Plus ».
+Von {0} Uhr	À partir de {0}
+Wann ist der Termin?	Quand est le rendez-vous ?
+Was soll in den Müllkalender?	Que mettre dans le calendrier des poubelles ?
+Weiteren Tag hinzufügen	Ajouter un autre jour
+Welche Tonne wann abgeholt wird, für alle in dieser Familie.	Quelle poubelle est collectée et quand, pour toute cette famille.
+Welche Tonne wann dran ist, mit Erinnerung am Abend vorher	Quelle poubelle sortir et quand, avec un rappel la veille au soir
+Welcher Monat?	Quel mois ?
+Termine suchen, zum Beispiel Müllabfuhr	Chercher un rendez-vous, par exemple collecte des déchets
+Gesucht wird ein Jahr zurück und zwei Jahre voraus. Der Filter darüber gilt auch hier.	La recherche couvre un an en arrière et deux ans en avant. Le filtre au-dessus s’applique aussi ici.
+Tippe auf ein Zeichen, um nur das zu sehen. Noch ein Tipp zeigt wieder alles.	Touche un symbole pour ne voir que cela. Touche-le encore pour tout revoir.
+Als Termine	Comme rendez-vous
+Das sieht nach einem Abfallkalender aus. Im Müllkalender erinnert dich die App am Abend vorher, und es kommt keine Nachfrage danach.	Cela ressemble à un calendrier de collecte des déchets. Dans le calendrier des poubelles, l’application te le rappelle la veille au soir et ne te pose aucune question ensuite.
+In den Müllkalender	Dans le calendrier des poubelles
+Nicht abgeholt? Tippe für einen neuen Tag.	Pas ramassé ? Touche pour choisir un autre jour.
+Zuletzt abgeholt	Ramassé récemment
+Zurückholen und verschieben	Récupérer et déplacer
+Termine zur Müllabfuhr hakt die App ohne Frage ab.	L’application coche les rendez-vous de collecte des déchets sans poser de question.
+Ab November jede Woche an den neuen Abfallkalender erinnern	Rappeler chaque semaine le nouveau calendrier des déchets dès novembre
+Das ist keine Internetadresse.	Ce n’est pas une adresse Internet.
+Der Hinweis kommt samstags, nur auf diesem Handy, und hört auf, sobald die Tage für das neue Jahr eingetragen sind. Ein fester Rhythmus läuft ohne neue Datei weiter.	Le rappel arrive le samedi, uniquement sur ce téléphone, et s’arrête dès que les jours de la nouvelle année sont saisis. Un rythme fixe continue sans nouveau fichier.
+Dort gibt es jedes Jahr die neue Datei. Die Adresse bleibt nur auf diesem Handy.	Le nouveau fichier s’y trouve chaque année. L’adresse reste uniquement sur ce téléphone.
+Für {0} fehlen noch die Abholungen. Tippe, um den Kalender einzulesen.	Il manque encore les collectes pour {0}. Touche pour importer le calendrier.
+Für {0} ist noch keine Abholung eingetragen. Lies die neue Datei eures Entsorgers ein oder trage die Tage von Hand ein.	Aucune collecte n’est encore saisie pour {0}. Importe le nouveau fichier de votre service de collecte ou saisis les jours à la main.
+Internetseite eures Entsorgers	Site de votre service de collecte
+Internetseite eures Entsorgers merken	Enregistrer le site de votre service de collecte
+Lies den Abfallkalender eures Entsorgers ein, dann erinnert dich die App am Abend vor der Abholung.	Importe le calendrier de votre service de collecte et l’application te prévient la veille au soir.
+Lies die neue Datei eures Entsorgers im Müllkalender ein. Die App findet eure Tonnen wieder und ergänzt die Tage, was vom alten Jahr noch fehlt, bleibt stehen. Ab November erinnert sie dich jeden Samstag daran, bis die neuen Tage da sind. Auf der Seite schaltest du das ab und merkst dir die Internetseite eures Entsorgers. Ein fester Rhythmus läuft ohne neue Datei weiter.	Importe le nouveau fichier de votre service de collecte dans le calendrier des poubelles. L’application reconnaît vos poubelles et ajoute les jours, ce qui reste de l’ancienne année est conservé. À partir de novembre, elle te le rappelle chaque samedi jusqu’à ce que les nouveaux jours soient là. Sur la page, tu peux désactiver ce rappel et enregistrer le site de votre service de collecte. Un rythme fixe continue sans nouveau fichier.
+Lies einmal im Jahr die Kalenderdatei eures Entsorgers ein. Dann steht die Abholung in „Alle Termine“, und die App erinnert dich am Abend vorher. Ab November sagt sie jede Woche Bescheid, bis der Kalender für das neue Jahr da ist. Das lässt sich auf der Seite abschalten.	Importe une fois par an le fichier de calendrier de votre service de collecte. Les collectes figurent alors dans « Tous les rendez-vous » et l’application te prévient la veille au soir. À partir de novembre, elle te le signale chaque semaine jusqu’à ce que le calendrier de la nouvelle année soit là. Tu peux le désactiver sur la page.
+Müllkalender öffnen	Ouvrir le calendrier des poubelles
+Noch hinbringen	Encore à déposer
+Ort, Uhrzeit oder Hinweis	Lieu, heure ou remarque
+Seite eures Entsorgers öffnen	Ouvrir le site de votre service de collecte
+Tage, die schon drin sind, bleiben erhalten.	Les jours déjà saisis sont conservés.
+Tippe auf „Aus einer Kalenderdatei“ oder auf „Tonne hinzufügen“. Habt ihr die Datei gerade nicht, geh einfach weiter.	Touche « Depuis un fichier de calendrier » ou « Ajouter une poubelle ». Si vous n’avez pas le fichier sous la main, continue simplement.
+Was mache ich mit dem Abfallkalender im neuen Jahr?	Que faire du calendrier des déchets à la nouvelle année ?
+Neuer Abfallkalender	Nouveau calendrier des déchets
+Nur für Familienadmins	Réservé aux administrateurs de la famille
+Wer darf Sicherungen anlegen?	Qui peut créer des sauvegardes ?
+Anlegen und einlesen können sie nur Handys mit der Rolle „Eltern“. Private Termine auf anderen Handys haben deshalb keine Sicherung.	Seuls les téléphones avec le rôle « Parents » peuvent les créer et les importer. Les rendez-vous privés sur les autres téléphones n’ont donc pas de sauvegarde.
+Abgelehnt	Refusé
+Alle anderen sichern ihre eigenen Dinge, also private Termine und Einstellungen. Termine anderer exportieren sie nur mit Zustimmung der Eltern.	Les autres sauvegardent ce qui leur appartient, donc les rendez-vous privés et les réglages. Ils n’exportent les rendez-vous des autres qu’avec l’accord des parents.
+Anfrage an die Eltern	Demande aux parents
+Anfrage zurückziehen	Retirer la demande
+Anfragen an die Eltern	Demandes aux parents
+Darin stehen deine privaten Termine und die Einstellungen dieses Handys. Die gemeinsamen Einträge liegen in der Familien-Datei, sichern können sie die Eltern.	Elle contient tes rendez-vous privés et les réglages de ce téléphone. Les entrées communes se trouvent dans le fichier de la famille, les parents peuvent les sauvegarder.
+Dazu kommen deine Einstellungen. Alles andere auf diesem Handy bleibt, wie es ist.	Tes réglages sont aussi ajoutés. Tout le reste sur ce téléphone reste tel quel.
+Die Anfrage geht mit dem nächsten Abgleich an die Eltern.	La demande part aux parents à la prochaine synchronisation.
+Die Eltern haben abgelehnt: {0}.	Les parents ont refusé : {0}.
+Die Eltern haben zugestimmt. Das gilt bis {0}.	Les parents ont accepté. C’est valable jusqu’au {0}.
+Die Eltern sind gefragt: {0}. Ihre Antwort kommt mit dem Abgleich.	Les parents ont reçu la demande : {0}. Leur réponse arrive avec la synchronisation.
+Eigene Sicherung	Sauvegarde personnelle
+Eigene Sicherung eingelesen	Sauvegarde personnelle importée
+Eigene Sicherung einlesen?	Importer la sauvegarde personnelle ?
+Eltern exportieren alles, was sie sehen. Bei allen anderen kommen nur eigene Termine und die Müllabfuhr in die Datei. Für Termine anderer bitten sie unter „Kalender exportieren“ die Eltern um Zustimmung. Die Anfrage und die Antwort kommen mit dem Abgleich. Eine Erlaubnis gilt 24 Stunden und nur für den angefragten Zeitraum. Ein Foto vom Bildschirm kann die App nicht verhindern.	Les parents exportent tout ce qu’ils voient. Pour les autres, seuls leurs propres rendez-vous et la collecte des déchets vont dans le fichier. Pour les rendez-vous des autres, ils demandent l’accord des parents sous « Exporter le calendrier ». La demande et la réponse arrivent avec la synchronisation. Une autorisation vaut 24 heures et seulement pour la période demandée. L’application ne peut pas empêcher une photo de l’écran.
+Eltern um Zustimmung bitten	Demander l’accord des parents
+Erlauben	Autoriser
+Erlaubt für 24 Stunden	Autorisé pendant 24 heures
+Ganze Familien sichern nur Eltern	Seuls les parents sauvegardent toute la famille
+In der Datei stehen dann auch Termine anderer aus der Familie, mit Orten und Notizen, soweit {0} sie in der App sehen darf. Die Erlaubnis gilt 24 Stunden. Eine gespeicherte Datei lässt sich nicht zurückholen.	Le fichier contient alors aussi des rendez-vous d’autres membres de la famille, avec lieux et notes, dans la mesure où {0} peut les voir dans l’application. L’autorisation vaut 24 heures. Un fichier enregistré ne peut pas être repris.
+Jemand aus der Familie	Quelqu’un de la famille
+Neue private Termine: {0}	Nouveaux rendez-vous privés : {0}
+Ohne Zustimmung der Eltern kommen nur deine eigenen Termine und die Müllabfuhr in die Datei.	Sans l’accord des parents, seuls tes propres rendez-vous et la collecte des déchets vont dans le fichier.
+Ohne passendes Kind oder passende Familie auf diesem Handy: {0}. Nimm zuerst die Einladung deiner Familie an und lies die Datei danach noch einmal ein.	Sans enfant ou famille correspondant sur ce téléphone : {0}. Accepte d’abord l’invitation de ta famille, puis importe de nouveau le fichier.
+Pinnwand, Abstimmungen, Einkaufslisten, Übergaben, Abgleich und Anfragen	Tableau, votes, listes de courses, remises, synchronisation et demandes
+Schon eingetragen: {0}	Déjà saisis : {0}
+Termine anderer	Rendez-vous des autres
+Tippe, um zu antworten.	Touche pour répondre.
+Trage zuerst unter „Familie“ deinen Namen ein.	Saisis d’abord ton nom sous « Famille ».
+Wer darf den Kalender exportieren?	Qui peut exporter le calendrier ?
+Wo du nicht die Rolle „Eltern“ hast, kommt nur mit, was zu deinen eigenen Einträgen gehört.	Là où tu n’as pas le rôle « Parents », seul ce qui appartient à tes propres entrées est inclus.
+Zeitraum: {0}	Période : {0}
+die Person	la personne
+{0} möchte den Kalender exportieren.	{0} souhaite exporter le calendrier.
+Deine privaten Termine und Einstellungen	Tes rendez-vous privés et tes réglages
+Alle Einträge einer Familie sichern nur Familienadmins, also alle mit der Rolle „Eltern“. Nur sie lesen eine solche Sicherung wieder ein und speichern die lesbare Kopie. Alle anderen sichern ihre eigenen Dinge: private Termine, die Einstellungen ihres Handys und im Album Fotos und Aufnahmen zu eigenen Einträgen. Ein neues Handy ohne Familie kann jede Sicherung einlesen.	Seuls les administrateurs de la famille, donc toutes les personnes avec le rôle « Parents », sauvegardent toutes les entrées d’une famille. Eux seuls importent une telle sauvegarde et enregistrent la copie lisible. Les autres sauvegardent ce qui leur appartient : rendez-vous privés, réglages de leur téléphone et, dans l’album, photos et enregistrements de leurs propres entrées. Un nouveau téléphone sans famille peut importer n’importe quelle sauvegarde.
+An andere App geben	Envoyer vers une autre application
+Jede Sache steht in einer eigenen Zeile, ohne Überschrift. „Teilen“ zeigt die Apps auf deinem Handy, die Text annehmen. Fehlt eine, wähle „Kopieren“ und füge die Liste dort ein.	Chaque article est sur sa propre ligne, sans titre. « Partager » affiche les applications de ton téléphone qui acceptent du texte. S’il en manque une, choisis « Copier » et colle la liste dedans.
+Liste kopiert	Liste copiée
+Kann ich die Einkaufsliste an eine Supermarkt-App geben?	Puis-je envoyer la liste de courses à une application de supermarché ?
+Direkt leider nicht. Für die Apps der Supermärkte ist kein Weg bekannt, auf dem sie eine fertige Liste annehmen (Stand Januar 2027). Bring! übernimmt nur Rezepte von öffentlichen Internetseiten. In Listonic fügst du die kopierte Liste im Assistenten ein. Auch viele Notiz-Apps nehmen den Text an. Tippe dafür auf der Einkaufsliste auf „An andere App geben“.	Pas directement, malheureusement. On ne connaît aucun moyen pour que les applications des supermarchés acceptent une liste toute prête (janvier 2027). Bring! ne reprend que des recettes de sites publics. Dans Listonic, colle la liste copiée dans l’assistant. Beaucoup d’applications de notes acceptent aussi le texte. Pour cela, touche « Envoyer vers une autre application » sur la liste de courses.
+Alles Weitere ist freiwillig. Klappe auf, was dich interessiert.	Tout le reste est facultatif. Ouvre ce qui t’intéresse.
+Diese Bereiche funktionieren, werden aber noch erprobt. Prüfe Wichtiges deshalb selbst noch einmal. Dazu gehören auch Vorrat, Kaufratgeber, Zeitumstellung, Album und Organisation.	Ces espaces fonctionnent mais sont encore à l’essai. Vérifie donc toi-même ce qui est important. En font aussi partie les réserves, le guide d’achat, le changement d’heure, l’album et l’organisation.
+Essensplan und Rezepte	Menu de la maison et recettes
+Fotografiere den Plan, und die App verteilt ihn auf die Tage. Was es heute gibt, steht dann auf der Seite „Heute“. Lies den Text vor dem Speichern noch einmal durch.	Photographie le menu et l’application le répartit sur les jours. Le repas du jour apparaît ensuite sur la page « Aujourd’hui ». Relis le texte avant d’enregistrer.
+Fünf kurze Themen genügen für den Anfang. Alles Weitere ist freiwillig.	Cinq thèmes courts suffisent pour commencer. Tout le reste est facultatif.
+Gerade ausgeblendet: {0}	Masqués pour l’instant : {0}
+Hier legst du fest, wer dazugehört, auch ohne eigenes Handy. Wen du einlädst, der bekommt einen eigenen Code. Ihr braucht kein Konto bei der App, nur eine gemeinsame Datei in einem Cloud-Speicher, zum Beispiel Google Drive.	Ici, tu définis qui fait partie de la famille, même sans téléphone. Chaque personne invitée reçoit son propre code. Pas besoin de compte, juste d’un fichier commun dans un stockage en ligne, par exemple Google Drive.
+Häufig gebraucht	Souvent utilisé
+Im Reiter Orga steht alles davon unter „Beta-Module“. Sieh dich dort um.	Dans l’onglet Orga, tout cela se trouve sous « Modules bêta ». Jette un œil.
+Lies einmal im Jahr die Kalenderdatei eures Entsorgers ein. Dann steht die Abholung in „Alle Termine“, und die App erinnert dich am Abend vorher. Ab November erinnert sie auch an den Kalender für das neue Jahr.	Importe une fois par an le fichier de calendrier de votre service de collecte. Les collectes figurent alors dans « Tous les rendez-vous » et l’application te prévient la veille au soir. À partir de novembre, elle te rappelle aussi le calendrier de la nouvelle année.
+Mit dem Stern bei einem Eintrag bestimmst du selbst, was hier oben steht.	Avec l’étoile d’une entrée, tu choisis ce qui s’affiche ici en haut.
+Pinne eine kurze Nachricht an, getippt oder gesprochen. Einkaufslisten, Aufgaben und Abstimmungen findest du im Reiter Orga.	Épingle un court message, écrit ou dicté. Les listes de courses, les tâches et les votes se trouvent dans l’onglet Orga.
+Plane, was es zu Hause gibt, und speichere eure Rezepte, auch von einer Internetseite. Was fehlt, kommt mit einem Tipp auf die Einkaufsliste.	Planifie les repas à la maison et enregistre vos recettes, aussi depuis un site Internet. Ce qui manque va sur la liste de courses d’une simple touche.
+Plant Einnahmen, Ausgaben und Grenzen je Kategorie. Das sehen nur Eltern, bis du es für andere freigibst. Mit einer Bank verbindet sich die App nicht.	Planifie revenus, dépenses et limites par catégorie. Seuls les parents le voient, jusqu’à ce que tu le partages. L’application ne se connecte à aucune banque.
+Speiseplan von Kita und Schule	Menu de la crèche et de l’école
+Tippe auf die Kamera oder trage ein Essen von Hand ein. Braucht ihr das nicht, geh einfach weiter.	Touche l’appareil photo ou saisis un repas à la main. Si vous n’en avez pas besoin, continue simplement.
+Tippe bei einem Tag auf das Plus und trage ein Gericht ein. Braucht ihr das nicht, geh einfach weiter.	Touche le plus à côté d’un jour et saisis un plat. Si vous n’en avez pas besoin, continue simplement.
+Was alle angeht, steht hier und nicht bei einem einzelnen Kind. Lebt ein Kind in zwei Familien, bleiben beide getrennt.	Ce qui concerne tout le monde est ici et non chez un seul enfant. Si un enfant vit dans deux familles, elles restent séparées.
+Was heißt Beta?	Que veut dire bêta ?
+Wenn du magst	Si tu veux
+Wische zur Seite, um den Reiter zu wechseln. In Listen heißt nach rechts erledigt und nach links löschen.\n\nLinks am Rand wartet die Favoritenleiste, rechts die Helferleiste mit Hilfe und Einstellungen.	Balaie sur le côté pour changer d’onglet. Dans les listes, vers la droite signifie fait, vers la gauche supprimer.\n\nAu bord gauche se trouve la barre des favoris, à droite la barre d’aide avec l’aide et les réglages.
+Das Wichtigste	L’essentiel
+App anpassen	Adapter l’application
+Mehr entdecken	Découvrir plus
+Weitere Bereiche	Autres espaces
+Die Feiertage in Deutschland, auf dem Gerät berechnet und ohne Internet. Ohne weitere Auswahl gilt das Bundesland, das ihr bei den Schulferien eingestellt habt, sonst stehen nur die bundesweiten da. Ändern oder abschalten lässt es sich unter „Alle Termine“, „Archiv, Export und mehr“, „Feiertage“, für jedes Gerät einzeln. Steht „nicht überall“ dabei, gilt der Tag nur in manchen Gemeinden. Ostersonntag und Pfingstsonntag sind nur in Brandenburg gesetzliche Feiertage.	Les jours fériés en Allemagne, calculés sur l’appareil et sans internet. Sans autre choix, c’est le Land indiqué pour les vacances scolaires qui compte, sinon seuls les jours fériés nationaux apparaissent. Tu peux le changer ou le désactiver sous « Tous les rendez-vous », « Archives, export et plus », « Jours fériés », pour chaque appareil séparément. La mention « pas partout » signifie que le jour n’est férié que dans certaines communes. Les dimanches de Pâques et de Pentecôte ne sont des jours fériés légaux que dans le Brandebourg.
+Feiertag	Jour férié
+Feiertage: {0}	Jours fériés : {0}
+Gerade stehen hier nur die bundesweiten Feiertage. Wähle dein Bundesland, damit keiner fehlt.	Seuls les jours fériés nationaux figurent ici pour l’instant. Choisis ton Land pour qu’il n’en manque aucun.
+Keine anzeigen	N’en afficher aucun
+Nur bundesweite	Nationaux uniquement
+Welche Feiertage stehen im Kalender?	Quels jours fériés figurent dans le calendrier ?
+Welche Feiertage?	Quels jours fériés ?
+Wie bei den Schulferien der Kinder	Comme pour les vacances scolaires des enfants
+{0}, nicht überall	{0}, pas partout
+Feiertage	Jours fériés
+Neujahr	Jour de l’An
+Heilige Drei Könige	Épiphanie
+Internationaler Frauentag	Journée internationale des femmes
+Karfreitag	Vendredi saint
+Ostersonntag	Dimanche de Pâques
+Ostermontag	Lundi de Pâques
+Tag der Arbeit	Fête du Travail
+Christi Himmelfahrt	Ascension
+Pfingstsonntag	Dimanche de Pentecôte
+Pfingstmontag	Lundi de Pentecôte
+Fronleichnam	Fête-Dieu
+Augsburger Friedensfest	Fête de la Paix d’Augsbourg
+Mariä Himmelfahrt	Assomption
+Weltkindertag	Journée mondiale de l’enfance
+Tag der Deutschen Einheit	Jour de l’Unité allemande
+Reformationstag	Fête de la Réformation
+Allerheiligen	Toussaint
+Buß- und Bettag	Jour de pénitence et de prière
+1. Weihnachtstag	Noël
+2. Weihnachtstag	Lendemain de Noël
+80. Jahrestag der Befreiung	80e anniversaire de la libération
+75. Jahrestag des Volksaufstands	75e anniversaire du soulèvement de 1953
+Nur aufnehmen, ohne Text	Enregistrer seulement, sans texte
+Allergien und Medikamente gehören auf die Notfallkarte.	Les allergies et les médicaments ont leur place sur la fiche d’urgence.
+Beste Freunde	Meilleurs amis
+Bitte fülle alles aus.	Merci de tout remplir.
+Das sehen alle in dieser Familie, deren Rolle es erlaubt, auch {0}.	Tous les membres de cette famille dont le rôle le permet le voient, y compris {0}.
+Das tröstet	Ce qui console
+Eigene Notiz	Note personnelle
+Ein paar Worte	Quelques mots
+Einschlafritual	Rituel du coucher
+Kaffee oder Tee	Café ou thé
+Kleidergröße	Taille de vêtements
+Lieblingsblumen	Fleurs préférées
+Lieblingsbuch	Livre préféré
+Lieblingsessen	Plat préféré
+Lieblingsessen, Lieblingsfarbe, was tröstet: für Kinder und Familie	Plat préféré, couleur préférée, ce qui console : pour les enfants et la famille
+Lieblingsfarbe	Couleur préférée
+Lieblingslied	Chanson préférée
+Lieblingsmusik	Musique préférée
+Lieblingsspielzeug	Jouet préféré
+Lieblingstier	Animal préféré
+Macht Angst	Ce qui fait peur
+Macht Freude	Ce qui fait plaisir
+Mag nicht essen	N’aime pas manger
+Noch nichts notiert.	Rien de noté pour l’instant.
+Noch nichts notiert. Tippe unten auf einen Vorschlag.	Rien de noté pour l’instant. Touche une suggestion ci-dessous.
+Notiere Lieblingsessen, Lieblingsfarbe, was tröstet und mehr, für jedes Kind und jede Person der Familie. Zu finden unter „Orga“.	Note le plat préféré, la couleur préférée, ce qui console et plus encore, pour chaque enfant et chaque personne de la famille. À trouver sous « Orga ».
+Notizen zu {0}:	Notes sur {0} :
+Schuhgröße	Pointure
+Unter „Orga“, „Vorlieben und Notizen“, oder in der Familie mit einem Tipp auf ein Kind oder eine Person. Vorschläge wie Lieblingsessen, Lieblingsfarbe, Kuscheltier oder Schuhgröße stehen bereit, eigene Überschriften gehen auch. Wer es sehen und ändern darf, legst du unter „Rollen und Berechtigungen“ fest.	Sous « Orga », « Préférences et notes », ou dans la famille en touchant un enfant ou une personne. Des suggestions comme le plat préféré, la couleur préférée, le doudou ou la pointure sont prêtes, et tu peux ajouter tes propres titres. Tu définis qui peut voir et modifier ces notes sous « Rôles et autorisations ».
+Vorlieben und Notizen	Préférences et notes
+Was {0} mag, braucht oder gar nicht leiden kann. So wissen es alle in der Familie.	Ce que {0} aime, ce qu’il lui faut ou ce qui lui déplaît. Ainsi, toute la famille le sait.
+Wo notiere ich Lieblingsessen oder was tröstet?	Où noter le plat préféré ou ce qui console ?
+Worum geht es?	De quoi s’agit-il ?
+Auch Betreuung	Garde aussi
+Auch für Babysitter und Betreuung	Aussi pour les baby-sitters et la garde
+Babysitter und Betreuung sehen nur Notizen, die du einzeln dafür freigibst.	Les baby-sitters et la garde ne voient que les notes que tu autorises une par une.
+Die Kalenderdatei wird nur auf diesem Gerät gelesen. Die App lädt dafür nichts herunter.	Le fichier de calendrier est lu uniquement sur cet appareil. L’app ne télécharge rien pour cela.
+Feiertage berechnet nach den Gesetzen der Länder, Stand Januar 2027, ohne Gewähr.	Jours fériés calculés d’après les lois des Länder, état janvier 2027, sans garantie.
+Nur Familie	Famille seulement
+Rezepte gehören ihren Autorinnen und Autoren. Nutze nur Seiten, deren Bedingungen das erlauben, und gib die Rezepte nur in deiner Familie weiter.	Les recettes appartiennent à leurs auteurs. N’utilise que des pages dont les conditions le permettent et ne partage les recettes qu’au sein de ta famille.
+Schreib nur auf, was im Alltag hilft. Wer es in der Familie liest, legst du unter „Rollen und Berechtigungen“ fest.	N’écris que ce qui aide au quotidien. Tu définis qui peut le lire dans la famille sous « Rôles et autorisations ».
+Es gibt noch keine Fotos oder Aufnahmen zum Sichern.	Il n’y a pas encore de photos ni d’enregistrements à sauvegarder.
+Abfallkalender: {0}	Calendrier des déchets : {0}
+Alle Tonnen dieses Abfallkalenders werden für die ganze Familie gelöscht.	Toutes les poubelles de ce calendrier seront supprimées pour toute la famille.
+Alle auf dem Bauernhof wissen: Wer nicht schlafen kann, zählt Schafe. Aber was macht ein Schaf, das nicht schlafen kann?	À la ferme, tout le monde le sait : quand on ne dort pas, on compte les moutons. Mais que fait un mouton qui n’arrive pas à dormir ?
+Also gehen sie zusammen. Einen kleinen Schritt. Und noch einen kleinen Schritt. Sie hören die Grillen. Sie riechen das Gras.	Alors ils marchent ensemble. Un petit pas. Et encore un petit pas. Ils écoutent les grillons. Ils sentent l’herbe.
+Am Waldrand steht ein Schneemann. Tagsüber haben Kinder mit ihm gespielt. Jetzt ist es Abend, und er ist allein.	Un bonhomme de neige se tient à l’orée du bois. Dans la journée, des enfants ont joué avec lui. Maintenant c’est le soir, et il est seul.
+An der Ecke sitzt der Hund. „Ich finde meine Tür nicht“, jault er. „Im Dunkeln sehen alle Häuser gleich aus.“	Au coin de la rue, un chien est assis. « Je ne trouve pas ma porte », gémit-il. « Dans le noir, toutes les maisons se ressemblent. »
+An der ersten Haltestelle steht ein Kind. „Guten Abend, Bus!“, sagt es und steigt ein. Die Tür macht: Pfff.	Un enfant attend au premier arrêt. « Bonsoir, bus ! », dit-il en montant. La porte fait : pfff.
+An der zweiten Haltestelle wartet der Hund. Er ist heute viel gerannt. Auch er darf mit. Pfff, macht die Tür.	Le chien attend au deuxième arrêt. Il a beaucoup couru aujourd’hui. Lui aussi peut monter. Pfff, fait la porte.
+Auf dem Bauernhof, ab etwa 2 Jahren	À la ferme, dès 2 ans environ
+Auf dem Bauernhof, ab etwa 3 Jahren	À la ferme, dès 3 ans environ
+Auf dem Mond steht jemand und winkt. „Da bist du ja! Ich habe dir einen Platz freigehalten.“	Sur la lune, quelqu’un fait signe. « Te voilà ! Je t’ai gardé une place. »
+Auf der Wiese schlafen schon alle. Nur der Elefant ist noch unterwegs. Bumm, machen seine Füße. Bumm. Bumm.	Dans le pré, tout le monde dort déjà. Seul l’éléphant est encore en route. Boum, font ses pieds. Boum. Boum.
+Auf der Wiese, ab etwa 2 Jahren	Dans le pré, dès 2 ans environ
+Auf diesem Handy ausblenden	Masquer sur ce téléphone
+Auf diesem Handy ausgeblendet, ohne Erinnerung	Masqué sur ce téléphone, sans rappel
+Auf diesem Handy wieder zeigen	Afficher de nouveau sur ce téléphone
+Auf seinem Platz sitzt das Huhn. „Hier ist es gemütlich“, gackert es. „Hier bleibe ich.“	La poule est assise à sa place. « On est bien ici », caquette-t-elle. « Je reste. »
+Auf und ab schwebt die kleine Qualle. Auf und ab. Immer langsamer. Schhh, singt das Meer. Schlaf gut.	La petite méduse monte et descend. Monte et descend. De plus en plus lentement. Chhh, chante la mer. Dors bien.
+Bauernhof	Ferme
+Brumm, macht der kleine Bus. Es ist seine letzte Runde für heute. Alle sollen gut nach Hause kommen.	Vroum, fait le petit bus. C’est son dernier tour de la journée. Tout le monde doit bien rentrer chez soi.
+Da blinzelt ein kleiner Stern. „Siehst du das Licht dort unten? Da wartet jemand auf dich.“	Une petite étoile scintille. « Tu vois la lumière là-bas ? Quelqu’un t’attend. »
+Da fliegt leise die Eule herbei. „Kleiner Igel“, flüstert sie, „was raschelt denn da unter dem großen Busch?“	La chouette arrive sans bruit. « Petit hérisson », chuchote-t-elle, « qu’est-ce qui bruisse là, sous le grand buisson ? »
+Da hat der Elefant eine Idee. Er bleibt einfach stehen. Ganz still. Kein Bumm mehr. Nur die Grillen zirpen.	Alors l’éléphant a une idée. Il ne bouge plus. Plus du tout. Plus de boum. Seuls les grillons chantent.
+Da hört er ein tiefes Brummen. Es ist der große Wal. Er sieht gar nicht fröhlich aus.	Il entend alors un profond grondement. C’est la grande baleine. Elle n’a pas l’air contente du tout.
+Da ist {0}!	Le voilà : {0} !
+Da kommt das Eichhörnchen. „Ist dir nicht kalt?“, fragt es. Der Schneemann lacht. „Kalt ist mein Lieblingswetter!“	L’écureuil arrive. « Tu n’as pas froid ? », demande-t-il. Le bonhomme de neige rit. « Le froid, c’est mon temps préféré ! »
+Da macht es leise „Haaach“. Wer hat denn da gegähnt? Hinter dem Mondauto blitzt eine kleine Zacke hervor.	On entend alors un petit « Haaah ». Qui a bâillé ? Une petite pointe dépasse derrière la voiture lunaire.
+Da steht etwas Großes, Schwarzes! Der Fuchs geht einen Schritt näher. Und noch einen. Es ist nur der alte Busch. Den kennt er vom Tag.	Il y a là quelque chose de grand et de noir ! Le renard fait un pas. Puis encore un. Ce n’est que le vieux buisson. Il le connaît bien, de jour.
+Dann leuchtet sie auf eine gelbe Tür. Dort klebt ein kleiner Pfotenabdruck. „Ja!“, bellt der Hund. „Das ist meine!“	Puis elle éclaire une porte jaune. Une petite empreinte de patte y est collée. « Oui ! », aboie le chien. « C’est la mienne ! »
+Dann wird es dunkel. Alle müssen noch nach Hause laufen. Nur die Schnecke nicht.	Puis la nuit tombe. Tous doivent encore rentrer chez eux. Sauf l’escargot.
+Dann wird es still. Der kleine Fisch schläft neben dem großen Wal. Und der passt auf, die ganze Nacht.	Puis tout devient calme. Le petit poisson dort à côté de la grande baleine. Et elle veille sur lui, toute la nuit.
+Das Feuerwehrauto rollt langsam vorbei. Es hat kein Licht und kein Tatütata an. Es fährt auch nach Hause.	Le camion de pompiers passe lentement. Pas de gyrophare, pas de pin-pon. Lui aussi rentre chez lui.
+Das Huhn und der müde Traktor	La poule et le tracteur fatigué
+Das Kind liegt im Bett, der Hund im Korb. Und der kleine Bus steht in seiner Garage und träumt von morgen. Gute Nacht, Stadt.	L’enfant est au lit, le chien dans son panier. Et le petit bus, dans son garage, rêve déjà de demain. Bonne nuit, la ville.
+Das Mondauto leuchtet in jeden Krater. Eins, zwei, drei. Alle leer. Wo steckt er nur?	La voiture lunaire éclaire chaque cratère. Un, deux, trois. Tous vides. Où est-elle donc ?
+Das Schaf überlegt. Die Sonne war warm. Das Gras war grün. Und der Schmetterling saß genau auf seiner Nase.	Le mouton réfléchit. Le soleil était chaud. L’herbe était verte. Et le papillon s’est posé juste sur son nez.
+Das Schaf, das nicht schlafen konnte	Le mouton qui n’arrivait pas à dormir
+Das Schwein liegt schon im Stroh. „Ich zähle nie“, grunzt es. „Ich denke an etwas Schönes von heute.“	Le cochon est déjà couché dans la paille. « Moi, je ne compte jamais », grogne-t-il. « Je pense à un beau moment de la journée. »
+Das war schön, denkt das Schaf. Und noch bevor ihm das Nächste einfällt, schläft es ein. Und was war heute bei dir schön?	C’était bien, pense le mouton. Et avant d’avoir trouvé la suite, il s’endort. Et toi, qu’est-ce qui était bien aujourd’hui ?
+Denn ihr Haus ist schon da. Sie zieht erst einen Fühler ein, dann den anderen. Gute Nacht, kleine Schnecke.	Car sa maison est déjà là. Il rentre une antenne, puis l’autre. Bonne nuit, petit escargot.
+Der Elefant, der leise sein wollte	L’éléphant qui voulait faire moins de bruit
+Der Fuchs und die Dunkelheit	Le renard et le noir
+Der Hase hüpft vorbei. „Komm, Schnecke, lauf schneller!“ „Warum denn?“, fragt die Schnecke. Das weiß der Hase auch nicht.	Le lièvre passe en sautant. « Allez, escargot, plus vite ! » « Pourquoi ? », demande l’escargot. Le lièvre ne le sait pas non plus.
+Der Hase schaut lange auf die Möhre im Gesicht. Sie duftet so gut. „Die brauche ich noch zum Riechen“, sagt der Schneemann.	Le lièvre regarde longtemps la carotte sur le visage. Elle sent si bon. « J’en ai encore besoin pour sentir », dit le bonhomme de neige.
+Der Hund wedelt zum Abschied und verschwindet in seinem Haus. Das Kind winkt. Es ist nicht mehr weit.	Le chien remue la queue pour dire au revoir et disparaît dans sa maison. L’enfant fait signe. Ce n’est plus très loin.
+Der Igel fragt das Eichhörnchen. „Schlaf doch bei mir oben im Baum!“, sagt es. Der Igel schaut hinauf. Das ist viel zu hoch für kurze Igelbeine.	Le hérisson demande à l’écureuil. « Viens dormir chez moi, dans l’arbre ! », dit-il. Le hérisson lève les yeux. C’est bien trop haut pour des petites pattes de hérisson.
+Der Igel fragt den Bären. „Komm in meine Höhle!“, brummt der. Doch der Bär schnarcht so laut, dass die Blätter zittern. Nein, hier kann ein Igel nicht schlafen.	Le hérisson demande à l’ours. « Viens dans ma grotte ! », grogne-t-il. Mais l’ours ronfle si fort que les feuilles tremblent. Non, un hérisson ne peut pas dormir ici.
+Der Igel schnuppert. Es sind Blätter! Weiche, trockene Blätter, ein ganzer Haufen. Er kriecht hinein, erst die Nase, dann den Bauch, dann die Füße.	Le hérisson renifle. Des feuilles ! Des feuilles douces et sèches, tout un tas. Il s’y glisse, d’abord le nez, puis le ventre, puis les pattes.
+Der Komet saust einmal ringsherum. Husch! „Bei mir ist auch kein Stern“, ruft er.	La comète fait un tour à toute vitesse. Zoum ! « Pas d’étoile chez moi non plus », crie-t-elle.
+Der Krake klatscht mit acht Armen den Takt. Das macht Spaß! Aber müde wird man davon kein bisschen.	La pieuvre bat la mesure avec ses huit bras. C’est amusant ! Mais ça ne donne pas du tout sommeil.
+Der Planet mit dem Ring dreht sich gemütlich. „Dreh dich eine Runde mit mir“, sagt er. Das ist schön. Aber einen Schlafplatz hat er nicht.	La planète à l’anneau tourne tranquillement. « Fais un tour avec moi », dit-elle. C’est joli. Mais elle n’a pas de place pour dormir.
+Der Planet mit dem Ring schaut nach links. Er schaut nach rechts. „Hier ist kein Stern“, brummt er.	La planète à l’anneau regarde à gauche. Elle regarde à droite. « Pas d’étoile ici », grogne-t-elle.
+Der Schneemann bekommt Besuch	Le bonhomme de neige a de la visite
+Der Stern, der Verstecken spielte	L’étoile qui jouait à cache-cache
+Der kleine Fisch ist sehr klein. „Ich bin zu klein für alles“, sagt er und lässt die Flossen hängen.	Le petit poisson est vraiment petit. « Je suis trop petit pour tout », dit-il en laissant pendre ses nageoires.
+Der kleine Fisch schwimmt hinauf und kitzelt den Wal genau an der richtigen Stelle. Hin und her. „Ahhh“, macht der Wal. Viele Blasen steigen auf.	Le petit poisson monte et chatouille la baleine juste au bon endroit. Dans un sens, dans l’autre. « Aaah », fait la baleine. Beaucoup de bulles montent.
+Der kleine Fisch und der große Wal	Le petit poisson et la grande baleine
+Der kleine Fuchs mag den Tag. Aber wenn es dunkel wird, zieht er den Schwanz ein. „Im Dunkeln ist alles so anders“, sagt er.	Le petit renard aime le jour. Mais quand il fait noir, il rentre la queue. « Dans le noir, tout est si différent », dit-il.
+Der kleine Igel sucht sein Bett	Le petit hérisson cherche son lit
+Der letzte Bus	Le dernier bus
+Die Figuren kommen von selbst. Tipp sie an, dann hüpfen sie. Ein Tipp daneben schickt eine neue los.	Les figures arrivent toutes seules. Touchez-les, elles sautent. Touchez à côté pour en faire venir une autre.
+Die Finger liegen gestreckt aneinander, der Daumen gestreckt darunter. Geht der Daumen auf und zu, schnappt das Krokodil. Ein gekrümmter Zeigefinger wird zum Auge.	Les doigts sont tendus l’un contre l’autre, le pouce tendu en dessous. Quand le pouce s’ouvre et se ferme, le crocodile claque des dents. Un index plié devient l’œil.
+Die Katze schleicht heran. „Hast du die Blume dort gesehen?“, fragt die Schnecke. „Nein“, sagt die Katze. „Ich war zu schnell.“	Le chat s’approche à pas de loup. « Tu as vu la fleur là-bas ? », demande l’escargot. « Non », dit le chat. « J’allais trop vite. »
+Die Kuh muht. Das Pferd wiehert. Aber das Huhn bleibt sitzen.	La vache meugle. Le cheval hennit. Mais la poule reste assise.
+Die Laterne hängt nun neben dem Bett. Ihr Stern leuchtet noch ein bisschen, dann geht auch er schlafen. Gute Nacht.	La lanterne est maintenant accrochée près du lit. Son étoile brille encore un peu, puis elle va dormir aussi. Bonne nuit.
+Die Laterne kennt den Weg	La lanterne connaît le chemin
+Die Qualle ist still. Und wirklich: Schhh, macht eine Welle. Schhh, macht die nächste. Von weit her brummt der große Wal dazu.	La méduse se tait. Et c’est vrai : chhh, fait une vague. Chhh, fait la suivante. Au loin, la grande baleine fredonne avec elles.
+Die Rakete, die nach Hause wollte	La fusée qui voulait rentrer chez elle
+Die Schnecke hat es nicht eilig	L’escargot n’est pas pressé
+Die Schnecke ist auf dem Weg nach Hause. Ganz langsam. Noch langsamer. So gehen Schnecken eben.	L’escargot rentre chez lui. Tout doucement. Encore plus doucement. C’est comme ça que marchent les escargots.
+Die alte Schildkröte hat zugehört. „Schließ die Augen“, sagt sie. „Das Meer singt jeden Abend. Du musst nur ganz still sein.“	La vieille tortue a tout entendu. « Ferme les yeux », dit-elle. « La mer chante chaque soir. Il suffit de ne plus faire de bruit. »
+Die kleine Qualle und das Schlaflied	La petite méduse et la berceuse
+Die kleine Rakete ist heute weit geflogen. Am Mond vorbei und immer weiter. Jetzt sind ihre Flügel schwer.	La petite fusée a volé très loin aujourd’hui. Elle a passé la lune, et encore plus loin. Maintenant, ses ailes sont lourdes.
+Diesen Abfallkalender löschen	Supprimer ce calendrier des déchets
+Dreh beide Handflächen zu dir und hak die Daumen ineinander, sie sind der Kopf. Die Finger sind die Flügel. Bewegst du sie langsam vor und zurück, fliegt der Vogel.	Tourne les deux paumes vers toi et croche les pouces, ils forment la tête. Les doigts sont les ailes. Bouge-les doucement d’avant en arrière, et l’oiseau vole.
+Dschungel	Jungle
+Ein kleiner Stern will noch nicht schlafen. „Ich verstecke mich“, kichert er. „Wer findet mich?“	Une petite étoile ne veut pas encore dormir. « Je me cache », glousse-t-elle. « Qui me trouvera ? »
+Eis und Schnee	Glace et neige
+Er rollt sich zusammen und legt den Schwanz über die Nase. Der Mond passt auf. Gute Nacht, mutiger Fuchs.	Il se roule en boule et pose la queue sur son nez. La lune veille. Bonne nuit, courageux renard.
+Es wird Abend im Wald. Der kleine Igel gähnt so breit, dass alle seine Stacheln wackeln. „Ich bin müde“, sagt er. „Aber wo ist mein Bett?“	Le soir tombe dans la forêt. Le petit hérisson bâille si fort que tous ses piquants tremblent. « Je suis fatigué », dit-il. « Mais où est mon lit ? »
+Etwas lauter	Un peu plus fort
+Frühling	Printemps
+Für Zuhause, Oma und die Ferienwohnung: Lies für jede Adresse eine eigene Datei ein und wähle auf jedem Handy, welche zu sehen sind.	Pour la maison, chez mamie et la maison de vacances : importe un fichier par adresse et choisis sur chaque téléphone ceux qui s’affichent.
+Für eine zweite Adresse, zum Beispiel bei Oma oder in der Ferienwohnung, lies einfach die nächste Datei ein und wähle „Weiterer Abfallkalender“.	Pour une deuxième adresse, par exemple chez mamie ou une maison de vacances, importe simplement le fichier suivant et choisis « Autre calendrier des déchets ».
+Ganz sanft setzt die Rakete auf. Der Motor wird leise, dann still. Über ihr leuchten alle Sterne. Gute Nacht, kleine Rakete.	La fusée se pose tout en douceur. Le moteur baisse, puis se tait. Au-dessus d’elle, toutes les étoiles brillent. Bonne nuit, petite fusée.
+Geräusche	Sons
+Geschichten	Histoires
+Größe der Figuren	Taille des figures
+Halte die Hand flach wie zum Händeschütteln, die Finger zeigen zur Seite. Der Daumen steht nach oben, das ist das Ohr. Klappt der kleine Finger nach unten und wieder hoch, bellt der Hund.	Tiens la main à plat comme pour dire bonjour, les doigts vers le côté. Le pouce est dressé, c’est l’oreille. Quand le petit doigt descend et remonte, le chien aboie.
+Hase	Lièvre
+Herbst	Automne
+Heute durfte das Kind seine Laterne tragen. Sie hat einen Stern in der Mitte. Jetzt ist das Fest vorbei, und es geht nach Hause.	Aujourd’hui, l’enfant a pu porter sa lanterne. Elle a une étoile au milieu. La fête est finie, on rentre à la maison.
+Heute: {0}. Am Geburtstag eines Kindes gibt es Torte und Luftballons.	Aujourd’hui : {0}. Pour l’anniversaire d’un enfant, il y a un gâteau et des ballons.
+Hier kann jede Figur etwas. Tippt auf das Maul von Drache, Frosch und Wolf, den Po von Einhorn und Gans, den Kopf von Prinzessin, Eule und Gespenst, die Krone vom König, den Hut vom Zauberer, den Bart vom Zwerg, das Schild vom Ritter, den Zauberstab der Fee, den Besen der Hexe und mitten auf die Kutsche.	Ici, chaque figure sait faire quelque chose. Touchez la gueule du dragon, de la grenouille et du loup, le derrière de la licorne et de l’oie, la tête de la princesse, de la chouette et du fantôme, la couronne du roi, le chapeau du magicien, la barbe du nain, le bouclier du chevalier, la baguette de la fée, le balai de la sorcière et le milieu du carrosse.
+Hoch oben brummt noch ein Flugzeug. In den Häusern geht ein Fenster nach dem anderen aus.	Tout là-haut, un avion ronronne encore. Dans les maisons, les fenêtres s’éteignent une à une.
+Hund	Chien
+Huuu! „Und was war das?“ Über ihm kreist die Eule. „Das bin ich“, ruft sie. „Ich sage dir nur Guten Abend.“	Houuu ! « Et ça, c’était quoi ? » La chouette tourne au-dessus de lui. « C’est moi », crie-t-elle. « Je te dis juste bonsoir. »
+Im Meer, ab etwa 2 Jahren	Dans la mer, dès 2 ans environ
+Im Meer, ab etwa 3 Jahren	Dans la mer, dès 3 ans environ
+Im Meer, im Weltall und im Dschungel ist nur der Geburtstag zu sehen, in „Eis und Schnee“ ist immer Winter.	Dans la mer, l’espace et la jungle, seul l’anniversaire se voit ; dans « Glace et neige », c’est toujours l’hiver.
+Im Wald, ab etwa 2 Jahren	Dans la forêt, dès 2 ans environ
+Im Wald, ab etwa 3 Jahren	Dans la forêt, dès 3 ans environ
+Im Weltall, ab etwa 2 Jahren	Dans l’espace, dès 2 ans environ
+Im Weltall, ab etwa 3 Jahren	Dans l’espace, dès 3 ans environ
+Im Winterwald, ab etwa 3 Jahren	Dans la forêt en hiver, dès 3 ans environ
+In der Stadt, ab etwa 2 Jahren	En ville, dès 2 ans environ
+Internetseite ändern	Modifier le site
+Ja, zum Beispiel für Oma oder die Ferienwohnung. Lies die zweite Datei ein und wähle „Weiterer Abfallkalender“, dann bekommt sie einen eigenen Namen. Der steht danach bei jeder ihrer Tonnen. Unter „Eure Tonnen“ benennst du einen Abfallkalender um, merkst dir seine Internetseite oder blendest ihn auf deinem Handy aus. Ausgeblendet erinnert er dich auch nicht.	Oui, par exemple pour mamie ou la maison de vacances. Importe le deuxième fichier et choisis « Autre calendrier des déchets », il reçoit alors son propre nom. Ce nom s’affiche ensuite avec chacune de ses poubelles. Sous « Vos poubelles », tu peux renommer un calendrier, enregistrer son site ou le masquer sur ton téléphone. Masqué, il ne t’envoie pas non plus de rappel.
+Jahreszeit	Saison
+Jahreszeit und Geräusche	Saison et sons
+Kann ich mehrere Abfallkalender nutzen?	Puis-je utiliser plusieurs calendriers des déchets ?
+Klein	Petite
+Knack! „Was war das?“, flüstert der Fuchs. Aus dem Gebüsch kommt das Reh. „Das war ich“, sagt es. „Ich bin auf einen Zweig getreten.“	Crac ! « Qu’est-ce que c’était ? », chuchote le renard. Le chevreuil sort des buissons. « C’était moi », dit-il. « J’ai marché sur une branche. »
+Krokodil	Crocodile
+Laternenzeit	Fête des lanternes
+Laternenzeit in der Stadt, ab etwa 3 Jahren	Fête des lanternes en ville, dès 3 ans environ
+Leg eine Hand flach hin, sie ist der Körper. Zwei Finger davon stehen leicht nach oben, das sind die Fühler. Die andere Hand sitzt als Faust darauf, das ist das Haus.	Pose une main à plat, c’est le corps. Deux de ses doigts se lèvent un peu, ce sont les antennes. L’autre main se pose dessus en poing, c’est la coquille.
+Leicht, ab etwa 2 Jahren	Facile, dès 2 ans environ
+Leise	Doux
+Leise Geräusche passend zur Welt	Sons doux assortis au monde
+Leuchtet nie jemandem in die Augen, auch nicht kurz.	N’éclairez jamais les yeux de quelqu’un, même brièvement.
+Mach eine lockere Faust und streck Zeigefinger und Mittelfinger nach oben, das sind die Ohren. Der Daumen hält die anderen Finger fest. Knick die Ohren abwechselnd ein.	Ferme le poing sans serrer et tends l’index et le majeur vers le haut, ce sont les oreilles. Le pouce tient les autres doigts. Plie les oreilles l’une après l’autre.
+Mehrere Abfallkalender	Plusieurs calendriers des déchets
+Mittel	Moyenne
+Märchenland	Pays des contes
+Name, zum Beispiel Oma oder Ferienwohnung	Nom, par exemple Mamie ou Maison de vacances
+Neue Datei einlesen	Importer un nouveau fichier
+Noch einmal	Encore une fois
+Ohne	Aucune
+Passend zum Datum	Selon la date
+Satt und müde lehnen sich die beiden an den Schneemann. Leise fallen die Flocken, eine nach der anderen.	Rassasiés et fatigués, les deux s’appuient contre le bonhomme de neige. Les flocons tombent sans bruit, l’un après l’autre.
+Schalte das Nachtlicht ein und tippe auf das Zahnrad. Im Schattentheater warten neun Welten, Geschichten zum Vorlesen und Figuren mit kleinen Kunststücken. Was der Drache kann, findet ihr am besten selbst heraus.	Allume la veilleuse et touche la roue dentée. Dans le théâtre d’ombres t’attendent neuf mondes, des histoires à lire à voix haute et des figures qui savent faire de petits tours. Ce que sait faire le dragon, découvrez-le vous-mêmes.
+Schatten mit der Hand	Ombres avec les mains
+Schnecke	Escargot
+So wird der Schatten scharf: Macht das Zimmer dunkel und legt eine kleine Lampe oder das Handy mit eingeschalteter LED zwei bis drei Meter vor die Wand. Haltet die Hände näher an die Wand als an das Licht.	Pour une ombre nette : assombrissez la pièce et placez une petite lampe, ou le téléphone avec la LED allumée, à deux ou trois mètres du mur. Tenez les mains plus près du mur que de la lumière.
+Sommer	Été
+Stadt	Ville
+Suchspiel	Cherche et trouve
+Theater spielen	Jouer au théâtre
+Tief unten im Meer schwebt eine kleine Qualle. Auf und ab, auf und ab. Alle anderen werden schon müde, nur sie noch nicht.	Tout au fond de la mer flotte une petite méduse. Monte et descend, monte et descend. Tous les autres ont déjà sommeil, mais pas elle.
+Tuck, tuck, tuck. Der Traktor hat den ganzen Tag gearbeitet. Jetzt rollt er langsam auf den Hof.	Teuf, teuf, teuf. Le tracteur a travaillé toute la journée. Il rentre lentement dans la cour.
+Tuck. Tuck. Und dann ist es still. Der Motor ist noch warm. So warm wie ein Ofen.	Teuf. Teuf. Et puis plus rien. Le moteur est encore chaud. Chaud comme un poêle.
+Umbenennen	Renommer
+Umbenennen, Internetseite oder ausblenden	Renommer, site ou masquer
+Versteckt, ab etwa 3 Jahren	Caché, dès 3 ans environ
+Vogel	Oiseau
+Wald	Forêt
+Weiterer Abfallkalender	Autre calendrier des déchets
+Weltall	Espace
+Wiese	Pré
+Winter	Hiver
+Wo ist {0}?	Où est {0} ?
+Zu welchem Abfallkalender gehört die Tonne?	À quel calendrier des déchets appartient la poubelle ?
+Zu welchem Abfallkalender gehört diese Datei?	À quel calendrier des déchets appartient ce fichier ?
+Zuerst eure Hände, daneben oder darunter der Schatten an der Wand	D’abord vos mains, à côté ou en dessous l’ombre sur le mur
+Zuhause	Maison
+Zum Nachmachen an der Wand. Zuschauen ab dem Babyalter, mitmachen ab etwa 4 Jahren.	À imiter sur le mur. Regarder dès le plus jeune âge, participer dès 4 ans environ.
+Zum Vorlesen, die Schatten spielen dazu.	À lire à voix haute, les ombres jouent l’histoire.
+Zuschauen	Regarder
+das Auto	la voiture
+das Bett	le lit
+das Eichhörnchen	l’écureuil
+das Einhorn	la licorne
+das Fahrrad	le vélo
+das Feuerwehrauto	le camion de pompiers
+das Flugzeug	l’avion
+das Haus	la maison
+das Hochhaus	la tour
+das Huhn	la poule
+das Iglu	l’igloo
+das Kind	l’enfant
+das Krokodil	le crocodile
+das Laternenkind	l’enfant à la lanterne
+das Mondauto	la voiture lunaire
+das Osterkörbchen	le panier de Pâques
+das Pferd	le cheval
+das Reh	le chevreuil
+das Schaf	le mouton
+das Schloss	le château
+das Schlossgespenst	le fantôme du château
+das Schwein	le cochon
+das Seepferdchen	l’hippocampe
+der Affe	le singe
+der Baum	l’arbre
+der Bus	le bus
+der Busch	le buisson
+der Bär	l’ours
+der Drache	le dragon
+der Eisberg	l’iceberg
+der Eisbär	l’ours polaire
+der Elefant	l’éléphant
+der Farn	la fougère
+der Fisch	le poisson
+der Froschkönig	le roi grenouille
+der Fuchs	le renard
+der Hase	le lièvre
+der Heißluftballon	la montgolfière
+der Hund	le chien
+der Igel	le hérisson
+der Komet	la comète
+der Krake	la pieuvre
+der Krater	le cratère
+der König	le roi
+der Mensch im Raumanzug	la personne en combinaison spatiale
+der Mond	la lune
+der Papagei	le perroquet
+der Pilz	le champignon
+der Pinguin	le pingouin
+der Planet	la planète
+der Ritter	le chevalier
+der Schmetterling	le papillon
+der Schneemann	le bonhomme de neige
+der Stern	l’étoile
+der Tiger	le tigre
+der Traktor	le tracteur
+der Vogel	l’oiseau
+der Wal	la baleine
+der Wolf	le loup
+der Zauberer	le magicien
+der Zwerg	le nain
+die Eule	la chouette
+die Fee	la fée
+die Geburtstagstorte	le gâteau d’anniversaire
+die Hexe	la sorcière
+die Katze	le chat
+die Kuh	la vache
+die Kürbiskutsche	le carrosse-citrouille
+die Luftballons	les ballons
+die Palme	le palmier
+die Prinzessin	la princesse
+die Qualle	la méduse
+die Rakete	la fusée
+die Robbe	le phoque
+die Scheune	la grange
+die Schildkröte	la tortue
+die Schlange	le serpent
+die Schnecke	l’escargot
+die Tanne	le sapin
+die Wasserpflanze	l’algue
+die fliegende Untertasse	la soucoupe volante
+die goldene Gans	l’oie d’or
+Überraschung im Nachtlicht	Surprise dans la veilleuse
+„Aber unter dem Schnee liegen Eicheln“, sagt er. „Die hat der Herbst vergessen.“ Da graben der Hase und das Eichhörnchen und finden ganz viele.	« Mais sous la neige, il y a des glands », dit-il. « L’automne les a oubliés. » Alors le lièvre et l’écureuil creusent et en trouvent plein.
+„Ach, ist das schön“, gluckst das Huhn und kuschelt sich an das große Rad. Gute Nacht, Traktor. Gute Nacht, Huhn.	« Ah, que c’est bon », glousse la poule en se blottissant contre la grande roue. Bonne nuit, tracteur. Bonne nuit, poule.
+„Darf ich mich neben dich stellen?“, fragt der Traktor ganz leise. Das Huhn rückt ein Stück. „Na gut. Wenn du nicht mehr tuckerst.“	« Je peux me mettre à côté de toi ? », demande le tracteur tout bas. La poule se pousse un peu. « D’accord. Si tu arrêtes de faire teuf-teuf. »
+„Das ist mein Bett“, murmelt der Igel. Die Eule macht ganz leise: Hu-hu. Das heißt in der Eulensprache: Gute Nacht.	« C’est mon lit », murmure le hérisson. La chouette fait tout doucement : hou-hou. Dans la langue des chouettes, cela veut dire : bonne nuit.
+„Das war leise“, flüstert der Igel. Aber der Elefant hört es nicht mehr. Er ist im Stehen eingeschlafen.	« C’était silencieux », chuchote le hérisson. Mais l’éléphant ne l’entend plus. Il s’est endormi debout.
+„Ein großer Fisch hätte das nicht gekonnt“, sagt der Wal. Der kleine Fisch wird vor Freude fast ein bisschen größer.	« Un grand poisson n’aurait pas pu faire ça », dit la baleine. De joie, le petit poisson grandit presque un peu.
+„Gefunden!“, rufen alle. Der Stern klettert an seinen Platz am Himmel. Da leuchtet er jetzt. Mach die Augen zu, er ist morgen noch da.	« Trouvée ! », crient-ils tous. L’étoile grimpe à sa place dans le ciel. Elle y brille maintenant. Ferme les yeux, elle sera encore là demain.
+„Ich brauche ein Schlaflied“, sagt die Qualle. Der Fisch will gern eins singen. Er macht: Blubb. Und noch einmal: Blubb. Mehr Lieder kennt er nicht.	« Il me faut une berceuse », dit la méduse. Le poisson veut bien en chanter une. Il fait : bloup. Et encore : bloup. Il ne connaît pas d’autres chansons.
+„Im Dunkeln ist gar nichts anders“, sagt der Fuchs. „Es hat nur jemand das Licht ausgemacht.“	« Dans le noir, rien n’est différent », dit le renard. « Quelqu’un a juste éteint la lumière. »
+„Jetzt bin ich nicht mehr allein“, flüstert der Schneemann. Und wenn es heute Nacht schneit, schläft der ganze Wald unter einer weichen Decke.	« Maintenant, je ne suis plus seul », chuchote le bonhomme de neige. Et s’il neige cette nuit, toute la forêt dormira sous une douce couverture.
+„Komm mit“, sagt das Kind und hält die Laterne hoch. Erst leuchtet sie auf eine blaue Tür. „Nein“, sagt der Hund.	« Viens avec moi », dit l’enfant en levant la lanterne. Elle éclaire d’abord une porte bleue. « Non », dit le chien.
+„Mach es wie ich“, sagt der Schmetterling und schwebt davon. Der Elefant hebt die Ohren. Nein, fliegen kann er nicht.	« Fais comme moi », dit le papillon en s’envolant. L’éléphant soulève les oreilles. Non, il ne sait pas voler.
+„Mach es wie ich“, sagt die Katze und setzt eine Pfote vor die andere. Der Elefant versucht es. Bumm. Schon ein bisschen leiser.	« Fais comme moi », dit le chat en posant une patte devant l’autre. L’éléphant essaie. Boum. Déjà un peu moins fort.
+„Mich juckt es am Rücken“, brummt der Wal. „Aber meine Flossen reichen nicht hin. Ich bin zu groß.“	« J’ai le dos qui gratte », gronde la baleine. « Mais mes nageoires n’y arrivent pas. Je suis trop grande. »
+„Psst!“, macht der Igel. „Du weckst ja alle auf.“ „Oh“, sagt der Elefant. „Wie geht denn leise?“	« Chut ! », fait le hérisson. « Tu vas réveiller tout le monde. » « Oh », dit l’éléphant. « Comment on fait pour être silencieux ? »
+„Willst du mit mir um die Wette sausen?“, ruft der Komet und zieht seinen langen Schweif hinter sich her. „Morgen wieder“, sagt die Rakete. „Heute will ich nach Hause.“	« On fait la course ? », crie la comète en traînant sa longue queue. « Demain », dit la fusée. « Aujourd’hui, je veux rentrer chez moi. »
+„Wo ist der Igel?“ Lest die Frage vor, euer Kind tippt. Das Alter ist nur ein Anhaltspunkt.	« Où est le hérisson ? » Lisez la question à voix haute, votre enfant touche l’écran. L’âge n’est qu’un repère.
+„Zähl doch Kühe“, sagt die Kuh. Das Schaf zählt: eins. Es gibt nur eine Kuh. Das ging schnell.	« Compte donc les vaches », dit la vache. Le mouton compte : une. Il n’y a qu’une vache. C’était rapide.
+„Zähl meine Federn“, gackert das Huhn. Das Schaf zählt: eins, zwei, drei, viele. Weiter kann es nicht zählen.	« Compte mes plumes », caquette la poule. Le mouton compte : une, deux, trois, beaucoup. Il ne sait pas compter plus loin.
+Zum Vorspielen: Zieht die Figuren aus der Kiste und führt sie mit dem Finger. Zurück in der Kiste sind sie aufgeräumt. Ein Tipp auf den geschlossenen Vorhang öffnet ihn, ein Tipp auf den Rand schließt ihn.	Pour jouer devant votre enfant : sortez les personnages de la caisse et guidez-les avec le doigt. Remis dans la caisse, ils sont rangés. Touchez le rideau fermé pour l’ouvrir, touchez le bord pour le fermer.
+Selbst spielen können Kinder ab etwa 3 Jahren.	Les enfants peuvent jouer seuls à partir d’environ 3 ans.
+Geräusche der Figuren	Sons des personnages

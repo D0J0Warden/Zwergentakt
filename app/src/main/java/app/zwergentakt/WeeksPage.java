@@ -53,7 +53,7 @@ final class WeeksPage {
             page.addView(Ui.button(a, T.t("Hebamme"), false, v -> a.open(MainActivity.MIDWIFE)), Ui.full(a, 8));
 
             page.addView(Ui.title(a, T.t("Was jetzt normal ist")));
-            for (Weeks.Fact f : Weeks.FACTS) if (day >= f.from && day <= f.to) fact(page, f);
+            for (Weeks.Fact f : Weeks.FACTS) if (day >= f.from && day <= f.to) a.start.fold(page, f.emoji, f.name, f.text, T.t("Quelle: {0}", f.source), () -> a.browse(f.url));
         }
 
         page.addView(Ui.title(a, T.t("Zu erledigen")));

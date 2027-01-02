@@ -82,7 +82,7 @@ final class AutoBackup {
         Context c = context.getApplicationContext();
         SharedPreferences p = prefs(c);
         String today = LocalDate.now().toString();
-        if (!active(c) || today.equals(p.getString("last", "")) || store.sleeps.isEmpty() && store.events.isEmpty() && !Children.several(c)) return;
+        if (!active(c) || today.equals(p.getString("last", "")) || store.sleeps.isEmpty() && store.events.isEmpty() && !Children.several(c) && !Own.any(c)) return;
         String text = Keys.seal(c, Children.backup(c));
         // Sofort merken, damit nicht zwei Läufe zugleich schreiben.
         p.edit().putString("last", today).apply();

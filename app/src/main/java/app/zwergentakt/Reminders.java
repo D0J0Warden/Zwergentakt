@@ -26,7 +26,7 @@ final class Reminders {
     static final String FIRE = "app.zwergentakt.FIRE", DONE = "app.zwergentakt.DONE",
             LATER = "app.zwergentakt.LATER", GIVEN = "app.zwergentakt.GIVEN";
     private static final String QUIET = "dates", LOUD = "alarm", DEEP = "deep";
-    private static final int MISSED = 900, DEEP_ID = 901;
+    private static final int MISSED = 900, DEEP_ID = 901, ALL = Integer.MIN_VALUE, KEPT = 20;
 
     private Reminders() {}
 
@@ -45,6 +45,7 @@ final class Reminders {
                 out.add(new Alarm(o.getLong("at"), o.getString("title"), o.getString("text"), o.getBoolean("loud"), o.getString("medicine")));
                 out.get(i).child = o.optInt("child", 0);
                 out.get(i).open = o.optInt("open", 0);
+                out.get(i).first = o.optLong("first", 0);
                 out.get(i).own = true;
             }
         } catch (JSONException e) {
@@ -57,7 +58,7 @@ final class Reminders {
         JSONArray a = new JSONArray();
         try {
             for (Alarm x : list) {
-                a.put(new JSONObject().put("at", x.at).put("title", x.title).put("text", x.text).put("loud", x.loud).put("medicine", x.medicine).put("child", x.child).put("open", x.open));
+                a.put(new JSONObject().put("at", x.at).put("title", x.title).put("text", x.text).put("loud", x.loud).put("medicine", x.medicine).put("child", x.child).put("open", x.open).put("first", x.first));
             }
         } catch (JSONException e) {
             throw new IllegalStateException(e);
@@ -81,10 +82,23 @@ final class Reminders {
     // ---------------------------------------------------------------- Stellen und Auslösen
 
     private static List<Alarm> after(Context c, Store s, long t) {
+        List<Alarm> l = entered(c, s, ALL, t, new java.util.HashMap<>());
+        // Eigene Wecker werden beim Auslösen gelöscht, ein verpasster zählt deshalb noch.
+        l.addAll(own(c));
+        // Ohne Titel: weckt nur, damit sich zum Beginn und Ende des Arbeitsmodus alles umstellt.
+        long change = WorkMode.load(c).next(t, ZoneId.systemDefault());
+        if (change > 0) l.add(new Alarm(change, "", "", false, ""));
+        l.sort((x, y) -> Long.compare(x.at, y.at));
+        return l;
+    }
+
+    /** Was aus den Einträgen folgt. s ist ein Kind mit dem neuesten Stand oder null, only ein Kind oder eine Familie oder ALL, loaded merkt sich Geladenes für den nächsten Aufruf. */
+    private static List<Alarm> entered(Context c, Store s, int only, long t, java.util.Map<Integer, Store> loaded) {
         List<Alarm> l = new ArrayList<>();
         boolean several = Children.several(c);
         for (int id : Children.ids(c)) {
-            Store x = id == s.id ? s : new Store(c, id);
+            if (only != ALL && only != id) continue;
+            Store x = s != null && id == s.id ? s : loaded.computeIfAbsent(id, i -> new Store(c, i));
             List<Alarm> mine = x.role == Role.CHILD ? new ArrayList<>() : Alarm.upcoming(x.seenAppointments(), x.seenEvents(), x.things, t, ZoneId.systemDefault());
             mine.addAll(planned(x, t));
             for (Alarm a : mine) {
@@ -97,20 +111,21 @@ final class Reminders {
         }
         // Aufgaben gehören zu einer Familie, nicht zu einem Kind.
         for (int f : Homes.ids(c)) {
-            Store x = new Store(c, f);
-            for (Alarm b : Life.alarms(x.things, x.me, x.role, x.rights, t, ZoneId.systemDefault())) {
+            if (only != ALL && only != f) continue;
+            Store x = loaded.computeIfAbsent(f, i -> new Store(c, i));
+            List<Alarm> mine = new ArrayList<>(Life.alarms(x.things, x.me, x.role, x.rights, t, ZoneId.systemDefault()));
+            if (x.sees(Rights.BINS)) mine.addAll(Bins.alarms(Bins.shown(c, x.id, x.things), Bins.time(c, x.role), t, ZoneId.systemDefault()));
+            boolean bins = !Life.of(x.things, Thing.BIN).isEmpty();
+            // Sind alle Abfallkalender ausgeblendet, fehlt hier auch keiner.
+            if (x.can(Rights.BINS) && Bins.yearly(c, x.role, bins) && !(bins && Bins.shown(c, x.id, x.things).isEmpty())) mine.addAll(Bins.yearly(Bins.shown(c, x.id, x.things), t, ZoneId.systemDefault()));
+            for (Alarm b : mine) {
                 Alarm n = Homes.several(c) ? new Alarm(b.at, Homes.name(c, f) + ": " + b.title, b.text, b.loud, b.medicine) : b;
                 n.open = b.open;
                 n.child = f;
                 l.add(n);
             }
         }
-        // Eigene Wecker werden beim Auslösen gelöscht, ein verpasster zählt deshalb noch.
-        l.addAll(own(c));
-        // Ohne Titel: weckt nur, damit sich zum Beginn und Ende des Arbeitsmodus alles umstellt.
-        long change = WorkMode.load(c).next(t, ZoneId.systemDefault());
-        if (change > 0) l.add(new Alarm(change, "", "", false, ""));
-        l.sort((x, y) -> Long.compare(x.at, y.at));
+        for (Alarm a : l) a.first = a.at;
         return l;
     }
 
@@ -153,6 +168,7 @@ final class Reminders {
 
     static void schedule(Context c, Store s) {
         if (!s.asleep()) awake(c);
+        tidy(c, s);
         long now = System.currentTimeMillis();
         // Eine Minute Luft, falls der Wecker gerade fällig, aber noch nicht zugestellt ist.
         schedule(c, after(c, s, Math.max(last(c, now), now - SleepMath.MIN)));
@@ -181,87 +197,129 @@ final class Reminders {
         long now = System.currentTimeMillis();
         List<Alarm> list = after(c, s, Math.max(last(c, now), now - 12 * 60 * SleepMath.MIN));
         List<Alarm> left = own(c);
-        List<Alarm> silent = new ArrayList<>();
+        List<Alarm> silent = new ArrayList<>(), shown = new ArrayList<>();
+        java.util.Map<Integer, Store> loaded = new java.util.HashMap<>();
         Work work = WorkMode.load(c);
         boolean quiet = work.quiet(now + 1000, ZoneId.systemDefault()) > 0;
         for (Alarm a : list) {
             if (a.at > now + 1000) break;
             if (a.title.isEmpty()) continue;
+            if (a.own && a.first != 0 && !a.stands(entered(c, s, a.child, a.since(), loaded), now, ZoneId.systemDefault())) {
+                // „In 10 Min“ und inzwischen erledigt.
+                left.removeIf(x -> x.at == a.at && x.title.equals(a.title));
+                continue;
+            }
             if (a.glance) {
                 // Nach einem Neustart oder einer Verspätung stimmt die Schätzung nicht mehr.
                 if (!quiet && now - a.at < 5 * SleepMath.MIN) glance(c, a);
             } else if (quiet && !a.own && (a.medicine.isEmpty() || !work.medicine)) silent.add(a);
-            else show(c, a);
+            else {
+                show(c, a);
+                if (a.first != 0) shown.add(a);
+            }
             left.removeIf(x -> x.at == a.at && x.title.equals(a.title));
         }
         own(c, left);
         prefs(c).edit().putLong("last", now + 1000).apply();
-        keep(c, silent);
+        keep(c, "missed", silent);
+        keep(c, "shown", shown);
+        tidy(c, s);
         if (!quiet) missed(c);
         schedule(c, after(c, s, now + 1000));
     }
 
-    /** Merkt sich, was im Arbeitsmodus still blieb. */
-    private static void keep(Context c, List<Alarm> list) {
-        if (list.isEmpty()) return;
-        try {
-            JSONArray a = new JSONArray(prefs(c).getString("missed", "[]"));
-            for (Alarm x : list) a.put(new JSONObject().put("at", x.at).put("title", x.title).put("medicine", x.medicine).put("child", x.child).put("open", x.open));
-            prefs(c).edit().putString("missed", a.toString()).apply();
-        } catch (JSONException e) {
-            throw new IllegalStateException(e);
-        }
-    }
+    // ---------------------------------------------------------------- Erledigtes verschwindet
 
-    /** Zeigt nach dem Arbeitsmodus gesammelt, was still blieb und noch offen ist. */
-    static void missed(Context c) {
-        String text = prefs(c).getString("missed", "");
-        if (text.isEmpty() || WorkMode.quiet(c) > 0) return;
-        prefs(c).edit().remove("missed").apply();
-        java.util.Map<String, String> lines = new java.util.LinkedHashMap<>();
+    /** Was im Arbeitsmodus still blieb („missed“), danach gesammelt steht („gathered“) oder einzeln gezeigt wird („shown“). */
+    private static synchronized List<Alarm> kept(Context c, String key) {
+        List<Alarm> l = new ArrayList<>();
         try {
-            JSONArray a = new JSONArray(text);
+            JSONArray a = new JSONArray(prefs(c).getString(key, "[]"));
             for (int i = 0; i < a.length(); i++) {
                 JSONObject o = a.getJSONObject(i);
-                String title = T.t(o.getString("title"));
-                if (settled(c, o.getInt("child"), title, o.getString("medicine"), o.getInt("open"))) continue;
-                lines.put(title, T.t("{0} Uhr: {1}", Ui.clock(o.getLong("at")), title));
+                Alarm x = new Alarm(o.getLong("at"), o.getString("title"), "", false, o.getString("medicine"));
+                x.child = o.getInt("child");
+                x.open = o.getInt("open");
+                x.first = o.optLong("first", x.at);
+                l.add(x);
             }
         } catch (JSONException e) {
             throw new IllegalStateException(e);
         }
-        if (lines.isEmpty()) return;
+        return l;
+    }
+
+    private static synchronized void put(Context c, String key, List<Alarm> l) {
+        JSONArray a = new JSONArray();
+        try {
+            for (Alarm x : l) a.put(new JSONObject().put("at", x.at).put("title", x.title).put("medicine", x.medicine).put("child", x.child).put("open", x.open).put("first", x.first));
+        } catch (JSONException e) {
+            throw new IllegalStateException(e);
+        }
+        if (l.isEmpty()) prefs(c).edit().remove(key).apply();
+        else prefs(c).edit().putString(key, a.toString()).apply();
+    }
+
+    private static synchronized void keep(Context c, String key, List<Alarm> more) {
+        if (more.isEmpty()) return;
+        List<Alarm> l = kept(c, key);
+        l.addAll(more);
+        // Ältere hat längst jemand gesehen oder weggewischt.
+        l.removeIf(x -> x.at < System.currentTimeMillis() - 3 * SleepMath.DAY);
+        if (l.size() > KEPT) l = new ArrayList<>(l.subList(l.size() - KEPT, l.size()));
+        put(c, key, l);
+    }
+
+    static void tidy(Context c) {
+        tidy(c, null);
+    }
+
+    /** Nimmt Benachrichtigungen weg, deren Anlass erledigt ist, auch wenn das ein anderes Handy war. s wie bei entered. */
+    private static synchronized void tidy(Context c, Store s) {
+        List<Alarm> shown = kept(c, "shown"), gathered = kept(c, "gathered");
+        if (shown.isEmpty() && gathered.isEmpty()) return;
+        java.util.Map<Integer, Store> loaded = new java.util.HashMap<>();
+        NotificationManager nm = c.getSystemService(NotificationManager.class);
+        List<Alarm> left = open(c, s, shown, loaded);
+        if (left.size() < shown.size()) {
+            for (Alarm a : shown) if (!left.contains(a)) nm.cancel(id(a));
+            put(c, "shown", left);
+        }
+        // Die gesammelte verschwindet erst, wenn alles darin erledigt ist. Neu zeigen käme ungelegen, falls sie schon weggewischt ist.
+        if (!gathered.isEmpty() && open(c, s, gathered, loaded).isEmpty()) {
+            nm.cancel(MISSED);
+            put(c, "gathered", new ArrayList<>());
+        }
+    }
+
+    private static List<Alarm> open(Context c, Store s, List<Alarm> all, java.util.Map<Integer, Store> loaded) {
+        long now = System.currentTimeMillis();
+        java.util.Map<String, List<Alarm>> fresh = new java.util.HashMap<>();
+        List<Alarm> l = new ArrayList<>();
+        for (Alarm a : all) if (a.stands(fresh.computeIfAbsent(a.child + "," + a.since(), t -> entered(c, s, a.child, a.since(), loaded)), now, ZoneId.systemDefault())) l.add(a);
+        return l;
+    }
+
+    private static int id(Alarm a) {
+        return 1000 + ((a.title + a.at).hashCode() & 0xFFFFF);
+    }
+
+    /** Zeigt nach dem Arbeitsmodus gesammelt, was still blieb und noch offen ist. */
+    static void missed(Context c) {
+        List<Alarm> missed = kept(c, "missed");
+        if (missed.isEmpty() || WorkMode.quiet(c) > 0) return;
+        put(c, "missed", new ArrayList<>());
+        List<Alarm> open = open(c, null, missed, new java.util.HashMap<>());
+        if (open.isEmpty()) return;
+        put(c, "gathered", open);
+        java.util.Map<String, String> lines = new java.util.LinkedHashMap<>();
+        for (Alarm a : open) lines.put(a.title, T.t("{0} Uhr: {1}", Ui.clock(a.at), T.t(a.title)));
         String all = String.join("\n", lines.values());
         NotificationManager nm = c.getSystemService(NotificationManager.class);
         channel(nm);
         nm.notify(MISSED, new Notification.Builder(c, QUIET).setSmallIcon(R.drawable.ic_day).setContentTitle(T.t("Während der Arbeit war dran"))
                 .setContentText(all.replace("\n", ", ")).setStyle(new Notification.BigTextStyle().bigText(all)).setAutoCancel(true)
                 .setContentIntent(PendingIntent.getActivity(c, 0, new Intent(c, MainActivity.class), PendingIntent.FLAG_IMMUTABLE)).build());
-    }
-
-    /** Schon abgehakt oder gegeben, etwa auf einem anderen Handy. */
-    private static boolean settled(Context c, int child, String title, String medicine, int open) {
-        boolean known = false;
-        for (int id : Children.ids(c)) known |= id == child;
-        for (int f : Homes.ids(c)) known |= f == child;
-        if (!known) return true;
-        Store s = new Store(c, child);
-        if (open == MainActivity.HABITS) {
-            long today = java.time.LocalDate.now().toEpochDay();
-            // Bei mehreren Kindern steht der Name vor dem Titel.
-            for (Thing t : s.things) if (t.kind.equals(Thing.HABIT) && title.endsWith(T.t(t.title)) && !Life.due(t, today)) return true;
-        }
-        if (open == MainActivity.JOBS) {
-            long today = java.time.LocalDate.now().toEpochDay();
-            for (Thing t : s.things) if (t.kind.equals(Thing.JOB) && title.endsWith(t.title) && !Life.due(t, today)) return true;
-        }
-        if (medicine.isEmpty()) return false;
-        for (Event e : s.events) {
-            if (!e.id.equals(medicine)) continue;
-            for (Event x : s.events) if (x.type == Event.MEDICINE && x.text.equals(e.text) && x.at > e.at) return true;
-            return false;
-        }
-        return true;
     }
 
     private static void channel(NotificationManager nm) {
@@ -276,7 +334,7 @@ final class Reminders {
                 .setUsage(AudioAttributes.USAGE_ALARM).setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build());
         ring.enableVibration(true);
         nm.createNotificationChannel(ring);
-        int id = 1000 + ((a.title + a.at).hashCode() & 0xFFFFF);
+        int id = id(a);
         Intent open = new Intent(c, a.loud ? AlarmActivity.class : MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         fill(open, a, id);
         PendingIntent pi = PendingIntent.getActivity(c, id, open, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
@@ -322,7 +380,7 @@ final class Reminders {
     }
 
     private static void fill(Intent i, Alarm a, int id) {
-        i.putExtra("id", id).putExtra("title", a.title).putExtra("text", a.text).putExtra("loud", a.loud).putExtra("medicine", a.medicine).putExtra("child", a.child).putExtra("open", a.open);
+        i.putExtra("id", id).putExtra("title", a.title).putExtra("text", a.text).putExtra("loud", a.loud).putExtra("medicine", a.medicine).putExtra("child", a.child).putExtra("open", a.open).putExtra("first", a.first);
     }
 
     /** Antwort auf eine Erinnerung, aus der Benachrichtigung oder dem Weckerbildschirm. */
@@ -338,6 +396,7 @@ final class Reminders {
                     i.getBooleanExtra("loud", false), medicine);
             later.child = child;
             later.open = i.getIntExtra("open", 0);
+            later.first = i.getLongExtra("first", 0);
             add(c, later);
         } else if (GIVEN.equals(what) && Quick.medicine(s, medicine) != null) {
             s.save();

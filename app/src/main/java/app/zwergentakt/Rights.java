@@ -55,6 +55,8 @@ final class Rights {
     static final int HANDOVER = area("handover", "Übergabe", HOME, "sleep", VIEW, 21);
     static final int SITTER = area("sitter", "Babysitter-Ansicht", HOME, "sleep", VIEW, 16);
     static final int WEEK = area("week", "Wochenrückblick", HOME, "sleep", VIEW, 22);
+    /** Gehört bei einer Übergabe zum Tagebuch, siehe Hand.share. */
+    static final int ABOUT = area("about", AboutPage.NAME, HOME, "sleep", FULL, 80);
     static final int PAUSE = area("pause", "Auszeit", HOME, "sleep", FULL, 46);
 
     static final int INFO = area("info", "Notfallkarte", HEALTH, "dates", ALWAYS);
@@ -89,6 +91,8 @@ final class Rights {
     static final int BOARD = area("board", "Familienpinnwand", TEAM, "family", FULL, 55);
     static final int POLLS = area("polls", "Abstimmungen", TEAM, "family", FULL, 57);
     static final int SHOP = area("shop", "Einkaufslisten", TEAM, "shop", FULL, 62);
+    static final int DINNER = area("dinner", DinnerPage.NAME, TEAM, "shop", FULL, 78);
+    static final int BINS = area("bins", BinPage.NAME, TEAM, "family", TICKS, 79);
     static final int TRIPS = area("trips", "Reise-Packlisten", TEAM, "family", TICKS, 69);
 
     static final int FAMILY_DATES = area("familydates", "Alle Termine", TEAM, "family", FULL, 71);
@@ -126,6 +130,7 @@ final class Rights {
         kinds(TILE, Thing.TILE);
         kinds(PAUSE, Thing.TREAT, Thing.PAUSE);
         kinds(INFO, Thing.INFO);
+        kinds(ABOUT, Thing.LIKES, Thing.TRAIT);
         kinds(PASS, Thing.SHOT, Thing.PASS);
         kinds(MIDWIFE, Thing.MIDWIFE, Thing.QUESTION, Thing.ADVICE);
         kinds(FIRST, Thing.FIRST);
@@ -143,6 +148,8 @@ final class Rights {
         kinds(BOARD, Thing.PIN);
         kinds(POLLS, Thing.POLL, Thing.VOTE);
         kinds(SHOP, Thing.SHOP);
+        kinds(DINNER, Thing.DINNER, Thing.RECIPE);
+        kinds(BINS, Thing.BIN);
         kinds(TRIPS, Thing.TRIP, Thing.GEAR);
         kinds(FAMILY_DATES, Thing.DATE, Thing.BIRTH);
         kinds(BUDGET, Thing.BUDGET, Thing.COST, Thing.FIXED);
@@ -187,8 +194,8 @@ final class Rights {
         if (role == Role.CARER) r.levels[SLEEP] = r.levels[GIFTS] = EDIT;
         if (role == Role.CHILD) {
             for (int i = 0; i < r.levels.length; i++) r.set(i, HIDE);
-            for (int i : new int[] {TIMETABLE, MEALS, HOLIDAYS, FAMILY_DATES}) r.levels[i] = SEE;
-            for (int i : new int[] {HABITS, CHORES, JOBS, HOBBIES, TRIPS}) r.levels[i] = TICK;
+            for (int i : new int[] {TIMETABLE, MEALS, DINNER, HOLIDAYS, FAMILY_DATES}) r.levels[i] = SEE;
+            for (int i : new int[] {HABITS, CHORES, JOBS, HOBBIES, TRIPS, BINS}) r.levels[i] = TICK;
             for (int i : new int[] {HOMEWORK, EXAMS, BOARD, POLLS, WISHES}) r.levels[i] = EDIT;
             r.plain = true;
         }
@@ -302,8 +309,8 @@ final class Rights {
     }
 
     /** Diese Angaben verwalten nur Eltern, und jeder darf sie lesen, denn die App braucht sie. */
-    private static boolean system(String kind) {
-        return kind.equals(Thing.ROLE) || kind.equals(Thing.RIGHTS) || kind.equals(Thing.HOME) || kind.equals(Thing.PERSON) || kind.equals(Thing.KEY) || kind.equals(Thing.ORG) || kind.equals(Thing.LINK);
+    static boolean system(String kind) {
+        return kind.equals(Thing.ROLE) || kind.equals(Thing.RIGHTS) || kind.equals(Thing.HOME) || kind.equals(Thing.PERSON) || kind.equals(Thing.KEY) || kind.equals(Thing.ORG) || kind.equals(Thing.LINK) || kind.equals(Thing.ASK);
     }
 
     int level(String kind) {
@@ -344,11 +351,11 @@ final class Rights {
 
     /** Diese Seiten und Menüpunkte gehören zu einer Familie, alle anderen zu einem Kind. */
     static boolean team(int tab) {
-        return tab == 55 || tab == 56 || tab == 57 || tab == 62 || tab == 69 || tab == 71 || tab == 72 || tab == 73 || tab == 74;
+        return tab == 55 || tab == 56 || tab == 57 || tab == 62 || tab == 69 || tab == 71 || tab == 72 || tab == 73 || tab == 74 || tab == 78 || tab == 79;
     }
 
     static boolean team(String name) {
-        return name.equals(Place.NAME) || name.equals(Place.FAMILY) || name.equals("Familienpinnwand") || name.equals("Aufgabenverteilung") || name.equals("Abstimmungen") || name.equals("Einkaufslisten") || name.equals("Reise-Packlisten") || name.equals("Alle Termine") || name.equals("Budgetplaner");
+        return name.equals(Place.NAME) || name.equals(Place.FAMILY) || name.equals("Familienpinnwand") || name.equals("Aufgabenverteilung") || name.equals("Abstimmungen") || name.equals("Einkaufslisten") || name.equals(DinnerPage.NAME) || name.equals(BinPage.NAME) || name.equals("Reise-Packlisten") || name.equals("Alle Termine") || name.equals("Budgetplaner");
     }
 
     /** Die Beschreibung einer selbst angelegten Rolle, null = gelöscht. */

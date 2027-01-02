@@ -292,15 +292,15 @@ final class PlacePage {
     /** Was die App nicht abnehmen kann. Quellen stehen in INFOBLATT-DATENSCHUTZ.md. */
     private void privacy() {
         LinearLayout box = a.life.form();
-        a.start.point(box, "🏛️", T.t("Wer verantwortlich ist"), T.t("Eure Organisation, bei Kitas und Schulen meist der Träger. Der Entwickler der App bekommt keine Daten. Klärt den Einsatz vorher mit Leitung, Träger und Datenschutzbeauftragten, auch ob eine Datenschutz-Folgenabschätzung nötig ist."));
-        a.start.point(box, "📝", T.t("Familien informieren"), T.t("Sagt den Familien vorher, wer die Angaben bekommt, wofür und wie lange. Mitmachen ist freiwillig, Papier muss weiter möglich sein. Für Angaben zur Gesundheit klärt die Rechtsgrundlage, je nach Träger braucht ihr eine ausdrückliche Einwilligung."));
-        a.start.point(box, "🔎", T.t("Nur, was nötig ist"), T.t("Fragt nur nach Angaben, die ihr wirklich braucht. Gebt im Team jeder Person nur die Rechte, die sie für ihre Arbeit braucht."));
-        a.start.point(box, "📱", T.t("Eigene Geräte der Organisation"), T.t("Nehmt keine privaten Handys. Schützt die Geräte mit einer Bildschirmsperre und Zwergentakt zusätzlich mit der Elternsperre."));
-        a.start.point(box, "🔳", T.t("Am sparsamsten ohne Datei"), T.t("Gleicht ihr euch per QR-Code oder direkt im selben WLAN ab, bleibt alles auf euren Geräten. Bei einer gemeinsamen Datei liegt sie verschlüsselt bei dem Anbieter, den ihr aussucht. Klärt, ob ihr mit ihm einen Vertrag zur Auftragsverarbeitung braucht."));
-        a.start.point(box, "📮", T.t("Post von zu Hause"), T.t("Bleibt aus, bis ihr sie einschaltet. Eure Cloud oder euer Matrix-Server sieht Zeit, Größe und Absenderadresse, aber keinen Inhalt. Nehmt nur Anbieter, mit denen ihr einen Vertrag habt, und nennt den Weg in eurer Information für die Familien."));
-        a.start.point(box, "🗑️", T.t("Löschen"), T.t("Löscht Kinder, die nicht mehr kommen, und erledigte Dokumente. Sie landen nicht im Papierkorb und verschwinden beim nächsten Abgleich auch auf den anderen Geräten. Nach einem Jahr ohne neue Angaben fragt die App nach."));
-        a.start.point(box, "💾", T.t("Sicherungen"), T.t("Eure Organisation steht nur in Sicherungen mit eigenem Passwort. In der lesbaren Kopie fehlt sie immer."));
-        a.start.point(box, "🚨", T.t("Wenn ein Gerät verloren geht"), T.t("Entfernt es im Team und sagt sofort eurem Träger Bescheid. Eine Meldung an die Datenschutzaufsicht kann innerhalb von 72 Stunden nötig sein. Das verlorene Gerät behält den Schlüssel eurer Organisation. Ist es nicht sicher gesperrt, legt die Organisation neu an und verbindet die Familien noch einmal."));
+        a.start.fold(box, "🏛️", T.t("Wer verantwortlich ist"), T.t("Eure Organisation, bei Kitas und Schulen meist der Träger. Der Entwickler der App bekommt keine Daten. Klärt den Einsatz vorher mit Leitung, Träger und Datenschutzbeauftragten, auch ob eine Datenschutz-Folgenabschätzung nötig ist."));
+        a.start.fold(box, "📝", T.t("Familien informieren"), T.t("Sagt den Familien vorher, wer die Angaben bekommt, wofür und wie lange. Mitmachen ist freiwillig, Papier muss weiter möglich sein. Für Angaben zur Gesundheit klärt die Rechtsgrundlage, je nach Träger braucht ihr eine ausdrückliche Einwilligung."));
+        a.start.fold(box, "🔎", T.t("Nur, was nötig ist"), T.t("Fragt nur nach Angaben, die ihr wirklich braucht. Gebt im Team jeder Person nur die Rechte, die sie für ihre Arbeit braucht."));
+        a.start.fold(box, "📱", T.t("Eigene Geräte der Organisation"), T.t("Nehmt keine privaten Handys. Schützt die Geräte mit einer Bildschirmsperre und Zwergentakt zusätzlich mit der Elternsperre."));
+        a.start.fold(box, "🔳", T.t("Am sparsamsten ohne Datei"), T.t("Gleicht ihr euch per QR-Code oder direkt im selben WLAN ab, bleibt alles auf euren Geräten. Bei einer gemeinsamen Datei liegt sie verschlüsselt bei dem Anbieter, den ihr aussucht. Klärt, ob ihr mit ihm einen Vertrag zur Auftragsverarbeitung braucht."));
+        a.start.fold(box, "📮", T.t("Post von zu Hause"), T.t("Bleibt aus, bis ihr sie einschaltet. Eure Cloud oder euer Matrix-Server sieht Zeit, Größe und Absenderadresse, aber keinen Inhalt. Nehmt nur Anbieter, mit denen ihr einen Vertrag habt, und nennt den Weg in eurer Information für die Familien."));
+        a.start.fold(box, "🗑️", T.t("Löschen"), T.t("Löscht Kinder, die nicht mehr kommen, und erledigte Dokumente. Sie landen nicht im Papierkorb und verschwinden beim nächsten Abgleich auch auf den anderen Geräten. Nach einem Jahr ohne neue Angaben fragt die App nach."));
+        a.start.fold(box, "💾", T.t("Sicherungen"), T.t("Eure Organisation steht nur in Sicherungen mit eigenem Passwort. In der lesbaren Kopie fehlt sie immer."));
+        a.start.fold(box, "🚨", T.t("Wenn ein Gerät verloren geht"), T.t("Entfernt es im Team und sagt sofort eurem Träger Bescheid. Eine Meldung an die Datenschutzaufsicht kann innerhalb von 72 Stunden nötig sein. Das verlorene Gerät behält den bisherigen Schlüssel eurer Organisation. Nehmt danach einen neuen, die App fragt beim Entfernen. Dann scannen die Familien euren Verbindungscode einmal neu."));
         a.life.hint(box, T.t("Diese Hinweise ersetzen keine Rechtsberatung."));
         android.widget.ScrollView scroll = new android.widget.ScrollView(a);
         scroll.addView(box);
@@ -524,7 +524,7 @@ final class PlacePage {
     private void kids(LinearLayout page, Store s) {
         page.addView(Ui.title(a, T.t("Kinder")));
         List<Thing> all = Place.pupils(s.things);
-        if (all.isEmpty()) a.life.hint(page, T.t("Noch kein Kind. Sobald eine Familie ihren Code zeigt und du ihn scannst, steht es hier."));
+        if (all.isEmpty()) a.life.hint(page, T.t("Noch kein Kind. Sobald du den Code einer Familie scannst, steht das Kind hier."));
         Map<String, List<Thing>> by = Place.sorted(s.things);
         if (all.size() > MANY) {
             LinearLayout list = Ui.column(a);
@@ -666,6 +666,10 @@ final class PlacePage {
         }
         if (r.what == Place.Result.LOCKED) {
             locked();
+            return;
+        }
+        if (r.what == Place.Result.LATE) {
+            new Popup(a).setTitle(T.t("Code abgelaufen")).setMessage(T.t("Ein Code gilt nur eine Stunde. Lass ihn auf dem anderen Handy noch einmal zeigen. Hilft das nicht, geht auf einem der beiden Handys die Uhr falsch.")).setPositiveButton(T.t("Gut"), null).show();
             return;
         }
         if (r.what == Place.Result.UNKNOWN || r.what == Place.Result.OLD) {
@@ -1191,7 +1195,7 @@ final class PlacePage {
         Store s = new Store(a, f);
         Thing me = Homes.self(a, s);
         Known k = Sync.known(a, f);
-        byte[] b = me == null ? new byte[0] : Place.stand(s, k, me.id, only);
+        byte[] b = me == null ? new byte[0] : Place.stand(s, k, me.id, only, Sync.device(a), System.currentTimeMillis());
         Sync.known(a, f, k);
         return b;
     }
@@ -1281,10 +1285,16 @@ final class PlacePage {
         try {
             Store s = h.fresh ? null : new Store(a, f);
             byte[] org = Pact.sender(raw);
-            if (!h.fresh && (Place.org(s.things) == null || !java.util.Arrays.equals(org, Place.keys(Place.org(s.things))[1]) || !Sync.paired(a, f))) throw new Stop(() -> a.toast(T.t("Dieser Code gehört zu einem anderen Team.")));
+            if (!h.fresh && (Place.org(s.things) == null || !Sync.paired(a, f))) throw new Stop(() -> a.toast(T.t("Dieser Code gehört zu einem anderen Team.")));
             org.json.JSONObject o = Pact.hear(Sync.device(a), raw);
             h.from = o.optString("from");
             if (!h.fresh && s.gone(h.from)) throw new Stop(() -> a.toast(T.t("Dieses Gerät habt ihr aus dem Team entfernt.")));
+            if (!h.fresh) {
+                Thing me = Person.mine(s.things, Sync.self(a));
+                boolean same = java.util.Arrays.equals(org, Place.keys(Place.org(s.things))[1]);
+                if (me == null || !Place.proven(s.things, o, org, Sync.device(a), me.id, System.currentTimeMillis())) throw new Stop(() -> new Popup(a).setTitle(T.t("Das hat nicht geklappt")).setMessage(same || !o.has("seals") ? T.t("Dieses Gerät kann nicht prüfen, von wem der Code kommt. Zeigt ihn noch einmal neu, er gilt eine Stunde. Ist das andere Gerät neu im Team oder hat es eine ältere Version, gleicht euch zuerst mit dem Gerät eines Admins ab.")
+                        : T.t("Dieser Code gehört zu einem anderen Team.")).setPositiveButton(T.t("Gut"), null).show());
+            }
             if (h.fresh) {
                 // Erst prüfen, dann anlegen.
                 Store.checkShared(o.getJSONObject("all").toString());
@@ -1406,7 +1416,25 @@ final class PlacePage {
                         Sync.forget(a, f, Person.phone(old));
                     }
                     changed(s);
+                    if (old.count == Person.JOINED) renewed(f);
                 }).show());
+    }
+
+    /** Ein entferntes Gerät kennt den Schlüssel der Organisation noch. */
+    private void renewed(int f) {
+        new Popup(a).setTitle(T.t("Neuer Schlüssel für die Organisation?")).setMessage(T.t("Das entfernte Gerät kennt euren bisherigen Schlüssel noch. Mit einem neuen kann es nichts mehr lesen, was Familien euch ab jetzt schicken.\n\nDanach zeigt ihr den anderen Geräten euren Stand, und jede Familie scannt euren Verbindungscode einmal neu. Kinder und Dokumente bleiben."))
+                .setNegativeButton(T.t("Später"), null).setPositiveButton(T.t("Neuer Schlüssel"), (d, w) -> renew(f)).show();
+    }
+
+    private void renew(int f) {
+        try {
+            Store s = new Store(a, f);
+            Place.renew(s.things);
+            changed(s);
+            new Popup(a).setTitle(T.t("Neuer Schlüssel gilt")).setMessage(T.t("Zeigt jetzt allen Geräten im Team euren Stand und den Familien beim nächsten Mal den Verbindungscode.")).setPositiveButton(T.t("Gut"), null).show();
+        } catch (GeneralSecurityException e) {
+            a.toast(T.t("Dieses Gerät kann die Verschlüsselung nicht einrichten."));
+        }
     }
 
     /** Einladung in das Team: erst nach dem Namen fragen. name = was in der Einladung steht. */

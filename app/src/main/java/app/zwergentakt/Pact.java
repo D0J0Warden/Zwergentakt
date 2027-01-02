@@ -65,6 +65,11 @@ final class Pact {
         return Curve.secret(mine, theirs);
     }
 
+    /** Nur diese beiden Schlüssel kommen auf dasselbe Geheimnis, zum Nachweis des Absenders. */
+    static byte[] shared(byte[][] mine, byte[] other) throws GeneralSecurityException {
+        return secret(mine[0], other);
+    }
+
     static byte[] hash(byte[] b) {
         try {
             return MessageDigest.getInstance("SHA-256").digest(b);

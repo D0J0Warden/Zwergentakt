@@ -17,8 +17,8 @@ final class Menus {
     /** Alles, was auf „Heute“ stehen kann, in der üblichen Reihenfolge. */
     static final String[] TODAY = {"Flasche", "Stillen", "Windel", "Windel nass", "Windel voll", "Essen", "Medikament", "Krankheit", "Gewicht", "Größe", "Mehr eintragen", "Weinen", "Notiz", "Scannen", "Musik", "Licht", "Nachtmodus",
             "Abpumpen", "Töpfchen", "Bildkarten", "Sanduhr", "Stundenplan", "Hausaufgaben und Arbeiten", "Aufgaben und Sterne", "Medienzeit", "Taschengeld", "Hobbys", "Kita", Place.FAMILY,
-            "Klassenarbeiten und Prüfungen", "Speiseplan", "Schulferien", "Elternabende und Fristen", "Familienpinnwand", "Aufgabenverteilung", "Einkaufslisten", "Alle Termine", "Budgetplaner", "Reise-Packlisten", "Abstimmungen",
-            "Wörter und Sprüche", "Termine und U-Untersuchungen", "Notfallkarte", "Album",
+            "Klassenarbeiten und Prüfungen", "Speiseplan", "Schulferien", "Elternabende und Fristen", "Familienpinnwand", "Aufgabenverteilung", "Einkaufslisten", DinnerPage.NAME, BinPage.NAME, "Alle Termine", "Budgetplaner", "Reise-Packlisten", "Abstimmungen",
+            "Wörter und Sprüche", "Termine und U-Untersuchungen", "Notfallkarte", AboutPage.NAME, "Album",
             "Stimmung", "Hinweise", "Nachtdienst", "Abendritual", "Trinken", "Ablauf", "Tipp des Tages"};
 
     /** Die Knöpfe oben im Tagebuch. */
@@ -26,11 +26,12 @@ final class Menus {
             "Weinen", "Abpumpen", "Töpfchen", "Wörter und Sprüche", "Hobbys", "Hausaufgaben und Arbeiten", "Medienzeit", "Taschengeld"};
 
     /** Alles im Reiter Orga. */
-    static final String[] ORGA = {"Die ersten Wochen", "Hebamme", "Notfallkarte", "Termine und U-Untersuchungen", "Impfkalender", "Impfausweis", "Zahnkalender", "Wachstumskurven",
-            "Beikost-Liste", "Bericht für die Kinderarztpraxis", "Einkaufslisten", "To-do-Liste", "Budgetplaner", "Vorrat und Inventar", "Eigene Kacheln", "Reise-Packlisten", "Kaufratgeber", "Abpumpen", "Zeitumstellung und Reise",
-            "Alle Termine", "Familienpinnwand", "Aufgabenverteilung", "Abstimmungen", "Nachtdienst", "Übergabe", "Kita", "Betreuung", Place.FAMILY, Place.NAME, "Babysitter-Ansicht", "Musik und Geräusche", "Abendritual",
-            "Bildkarten", "Sanduhr", "Hobbys", "Töpfchen", "Wörter und Sprüche", "Stundenplan", "Hausaufgaben und Arbeiten", "Klassenarbeiten und Prüfungen", "Schulferien", "Speiseplan",
-            "Elternabende und Fristen", "Aufgaben und Sterne", "Taschengeld", "Medienzeit", "Album", "Wunschliste", "Geschenkliste", "Wochenrückblick"};
+    static final String[] ORGA = {"Alle Termine", "Familienpinnwand", "Aufgabenverteilung", "Abstimmungen", "Nachtdienst", "Übergabe", AboutPage.NAME, "Babysitter-Ansicht",
+            "Einkaufslisten", DinnerPage.NAME, BinPage.NAME, "To-do-Liste", "Budgetplaner", "Vorrat und Inventar", "Eigene Kacheln", "Reise-Packlisten", "Kaufratgeber", "Abpumpen", "Zeitumstellung und Reise",
+            "Die ersten Wochen", "Hebamme", "Notfallkarte", "Termine und U-Untersuchungen", "Impfkalender", "Impfausweis", "Zahnkalender", "Wachstumskurven", "Beikost-Liste", "Bericht für die Kinderarztpraxis",
+            "Kita", "Betreuung", Place.FAMILY, Place.NAME, "Stundenplan", "Hausaufgaben und Arbeiten", "Klassenarbeiten und Prüfungen", "Schulferien", "Speiseplan",
+            "Elternabende und Fristen", "Aufgaben und Sterne", "Taschengeld", "Medienzeit", "Musik und Geräusche", "Abendritual", "Bildkarten", "Sanduhr", "Hobbys", "Töpfchen", "Wörter und Sprüche",
+            "Album", "Wunschliste", "Geschenkliste", "Wochenrückblick"};
 
     private static final String[][] TODAY_FOR = {
             {"Flasche", "Stillen", "Windel", "Windel nass", "Windel voll", "Essen", "Mehr eintragen", "Hinweise", "Nachtdienst", "Ablauf", "Tipp des Tages"},

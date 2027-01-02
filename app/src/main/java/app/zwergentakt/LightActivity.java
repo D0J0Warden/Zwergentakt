@@ -27,14 +27,15 @@ public class LightActivity extends Activity {
     private SharedPreferences prefs;
     private FrameLayout root;
     private View panel;
+    /** Liegt bei offener Bedienung über dem Schattentheater, damit ein Tipp daneben sie nur schließt. */
+    private View cover;
     private FrameLayout timerBox;
     private LinearLayout colors;
     private TextView status, led;
     private int color, bright, power, minutes;
     private long endsAt;
     private ImageView gear;
-    private ShadowView shadow;
-    private boolean play;
+    private Theater theater;
 
     private final Runnable tick = new Runnable() {
         @Override
@@ -76,8 +77,11 @@ public class LightActivity extends Activity {
                     in.getSystemWindowInsetRight(), in.getSystemWindowInsetBottom());
             return in;
         });
-        shadow = new ShadowView(this);
-        root.addView(shadow, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        FrameLayout stage = new FrameLayout(this);
+        root.addView(stage, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        cover = new View(this);
+        cover.setOnClickListener(v -> open(false));
+        root.addView(cover, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         // Neben das Zahnrad getippt, geht nur etwas zu, nie etwas auf: Kleine Finger sollen nichts verstellen.
         root.setOnClickListener(v -> open(false));
 
@@ -99,14 +103,8 @@ public class LightActivity extends Activity {
             bright = p;
             apply();
         }), Ui.full(this, 0));
-        play = prefs.getBoolean("play", false);
-        box.addView(Ui.text(this, T.t("Schattentheater"), 15, Ui.TEXT), Ui.full(this, 8));
-        box.addView(Ui.choice(this, new String[] {T.t("Aus"), T.t("An")}, play ? 1 : 0, i -> {
-            play = i == 1;
-            save();
-            shadow.run(play);
-        }), Ui.full(this, 6));
-        box.addView(Ui.text(this, T.t("Tiere ziehen als Schatten vorbei. Tipp sie an, dann hüpfen sie. Für Schattenfiguren mit der Hand an der Wand nimm die LED, sie macht scharfe Schatten."), 13, Ui.DIM), Ui.full(this, 6));
+        LinearLayout options = Ui.column(this);
+        box.addView(options, Ui.full(this, 8));
         box.addView(Ui.text(this, T.t("Timer in Minuten"), 15, Ui.TEXT), Ui.full(this, 8));
         timerBox = new FrameLayout(this);
         box.addView(timerBox, Ui.full(this, 8));
@@ -144,9 +142,9 @@ public class LightActivity extends Activity {
         g.setMargins(m, m, m, m);
         root.addView(gear, g);
         setContentView(root);
+        theater = new Theater(this, stage, options, COLORS[color], () -> open(false));
         apply();
         open(false);
-        shadow.run(play);
         setTimer(minutes);
     }
 
@@ -154,6 +152,7 @@ public class LightActivity extends Activity {
 
     private void open(boolean on) {
         panel.setVisibility(on ? View.VISIBLE : View.GONE);
+        cover.setVisibility(on ? View.VISIBLE : View.GONE);
         gear.setImageResource(on ? R.drawable.ic_check : R.drawable.ic_cog);
         gear.setContentDescription(T.t(on ? "Schließen" : "Einstellungen"));
         gear.setImageTintList(android.content.res.ColorStateList.valueOf(on ? Ui.TEXT : 0xFFFFFFFF));
@@ -192,7 +191,7 @@ public class LightActivity extends Activity {
 
     private void apply() {
         root.setBackgroundColor(COLORS[color]);
-        shadow.light(COLORS[color]);
+        theater.light(COLORS[color]);
         WindowManager.LayoutParams p = getWindow().getAttributes();
         p.screenBrightness = Math.max(0.01f, bright / 100f);
         getWindow().setAttributes(p);
@@ -225,6 +224,7 @@ public class LightActivity extends Activity {
         endsAt = m > 0 ? SystemClock.elapsedRealtime() + m * SleepMath.MIN : 0;
         if (m == 0) status.setText(T.t("Das Licht bleibt an, bis du es ausschaltest"));
         if (Torch.on) Torch.setDuration(m * SleepMath.MIN);
+        theater.timer(left());
         timerBox.removeAllViews();
         timerBox.addView(Ui.timerRow(this, m, x -> {
             setTimer(x);
@@ -233,8 +233,13 @@ public class LightActivity extends Activity {
         tick.run();
     }
 
+    /** So lange bleibt das Licht noch an, 0 = ohne Ende. */
+    long left() {
+        return endsAt > 0 ? Math.max(1, endsAt - SystemClock.elapsedRealtime()) : 0;
+    }
+
     private void save() {
-        prefs.edit().putInt("color", color).putInt("bright", bright).putInt("power", power).putInt("minutes", minutes).putBoolean("play", play).apply();
+        prefs.edit().putInt("color", color).putInt("bright", bright).putInt("power", power).putInt("minutes", minutes).apply();
     }
 
     private void showLed() {
@@ -246,20 +251,21 @@ public class LightActivity extends Activity {
     @Override
     protected void onStart() {
         super.onStart();
-        shadow.run(play);
+        theater.run(true);
         Torch.listener = this::showLed;
         showLed();
     }
 
     @Override
     protected void onStop() {
+        theater.run(false);
         Torch.listener = null;
-        shadow.run(false);
         super.onStop();
     }
 
     @Override
     protected void onDestroy() {
+        theater.end();
         handler.removeCallbacksAndMessages(null);
         super.onDestroy();
     }

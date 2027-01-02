@@ -61,14 +61,15 @@ public class MainActivity extends Activity {
     /** Unterseiten von Tagebuch und Mehr, ab RITUAL von Heute. */
     static final int CATCH_UP = 10, TIPS = 11, CHECKUPS = 12, VACCINES = 13, GROWTH = 14, FOODS = 15, SITTER = 16, SHIFT = 17,
             STOCK = 18, TEETH = 19, ALBUM = 20, HANDOVER = 21, WEEK = 22, SOURCES = 23, SETTINGS = 24, RITUAL = 25, CALM = 26, DUTY = 27,
-            HABITS = 28, PUMP = 29, POTTY = 30, CARDS = 31, WORDS = 32, DAYCARE = 33, SCHOOL = 34, TASKS = 35, CHORES = 36, MONEY = 37, MEDIA = 38, EMERGENCY = 39, SAND = 40, START = 41, WISHES = 42, WHY = 43, GRAND = 44, HOBBIES = 45, ME = 46, PASS = 47, WEEKS = 48, MIDWIFE = 49, WHERE = 50, MENUS = 51, TRACK = 52, TILES = 53, FAMILIES = 54, BOARD = 55, JOBS = 56, POLLS = 57, MEALS = 58, HOLIDAYS = 59, EXAMS = 60, ROLES = 61, SHOP = 62, EVENINGS = 63, CARE = 64, NEED = 65, FAQ = 66, SEARCH = 67, TRASH = 68, TRIP = 69, BUY = 70, DATES = 71, BUDGET = 72, ORG = 73, LINKS = 74, SHIELD = 75, GIFTS = 76, LIMITS = 77;
+            HABITS = 28, PUMP = 29, POTTY = 30, CARDS = 31, WORDS = 32, DAYCARE = 33, SCHOOL = 34, TASKS = 35, CHORES = 36, MONEY = 37, MEDIA = 38, EMERGENCY = 39, SAND = 40, START = 41, WISHES = 42, WHY = 43, GRAND = 44, HOBBIES = 45, ME = 46, PASS = 47, WEEKS = 48, MIDWIFE = 49, WHERE = 50, MENUS = 51, TRACK = 52, TILES = 53, FAMILIES = 54, BOARD = 55, JOBS = 56, POLLS = 57, MEALS = 58, HOLIDAYS = 59, EXAMS = 60, ROLES = 61, SHOP = 62, EVENINGS = 63, CARE = 64, NEED = 65, FAQ = 66, SEARCH = 67, TRASH = 68, TRIP = 69, BUY = 70, DATES = 71, BUDGET = 72, ORG = 73, LINKS = 74, SHIELD = 75, GIFTS = 76, LIMITS = 77, DINNER = 78, BINS = 79, ABOUT = 80;
     /** Angabe im Intent: Diese Seite öffnen. */
     static final String OPEN = "open", CHILD = "child";
     private static final int SAVE_BACKUP = 10, OPEN_BACKUP = 11, SAVE_CSV = 12, FOLDER = 13, MUSIC = 14;
     static final int NEW_FAMILY = 15, OPEN_FAMILY = 16;
     private static final int REPORT = 17, CAMERA = 18, GALLERY = 19, SCAN = 20, SAVE_MEDIA = 21, PDF = 91, OPEN_MEDIA = 22;
     static final int FORGOT = 23, SPEECH = 24;
-    private static final int SAVE_RECOVERY = 27, PHOTOS = 25, SAVE_BOOK = 26, SAVE_JSON = 28, PARTS = 29, SAVE_DATES = 30, SAVE_PLAN = 31;
+    private static final int SAVE_RECOVERY = 27, PHOTOS = 25, SAVE_BOOK = 26, SAVE_JSON = 28, PARTS = 29, SAVE_DATES = 30, SAVE_PLAN = 31, SAVE_ICS = 32;
+    static final int OPEN_DATES = 33, OPEN_BINS = 34;
 
     interface TimeCallback {
         void set(long millis);
@@ -109,6 +110,9 @@ public class MainActivity extends Activity {
     LinkPage links;
     DatesPage dates;
     private GiftPage gifts;
+    AboutPage about;
+    DinnerPage dinner;
+    BinPage bins;
     After after;
     AlbumPage album;
     MePage me;
@@ -228,6 +232,9 @@ public class MainActivity extends Activity {
         links = new LinkPage(this);
         dates = new DatesPage(this);
         gifts = new GiftPage(this);
+        about = new AboutPage(this);
+        dinner = new DinnerPage(this);
+        bins = new BinPage(this);
         album = new AlbumPage(this);
         me = new MePage(this);
         pass = new PassPage(this);
@@ -383,6 +390,7 @@ public class MainActivity extends Activity {
     }
 
     private void show(int t) {
+        if (t != tab) StartPage.OPEN.clear();
         if (t != tab && ParentLock.closed(this, ParentLock.area(t))) {
             ParentLock.guard(this, ParentLock.area(t), () -> show(t));
             return;
@@ -401,10 +409,12 @@ public class MainActivity extends Activity {
         if (t != tab) edit.stop();
         more.close();
         find.close();
+        dates.find.close();
         refresh();
         tab = t;
         today.reset();
         if (stop == null) diary.fresh();
+        if (stop == null && t == DATES) dates.fresh();
         render();
         scroll.scrollTo(0, 0);
         if (stop != null) settle(stop[1]);
@@ -478,6 +488,9 @@ public class MainActivity extends Activity {
         else if (tab == TRIP) trips.draw(page);
         else if (tab == BUDGET) budget.draw(page);
         else if (tab == GIFTS) gifts.draw(page);
+        else if (tab == ABOUT) about.draw(page);
+        else if (tab == DINNER) dinner.draw(page);
+        else if (tab == BINS) bins.draw(page);
         else if (tab == ORG) place.draw(page);
         else if (tab == LINKS) links.draw(page);
         else if (tab == DATES) dates.draw(page);
@@ -693,7 +706,7 @@ public class MainActivity extends Activity {
 
     /** Beim Tippen in einem Suchfeld darf die Seite nicht neu aufgebaut werden. */
     boolean typing() {
-        return more.typing() || find.typing();
+        return more.typing() || find.typing() || dates.find.typing();
     }
 
     /** Dasselbe für ein anderes Kind oder eine Familie. */
@@ -1197,7 +1210,7 @@ public class MainActivity extends Activity {
         note(T.t("Kinderärzte raten zu höchstens 50 Dezibel, etwa so laut wie ein leises Gespräch. Lege das Handy mit Abstand zum Bett hin und lass den Ton nicht die ganze Nacht laufen."));
 
         page.addView(Ui.title(this, T.t("Leise kurz vor dem Aufwachen")));
-        page.addView(Ui.text(this, T.t("Startet euer letztes Geräusch, zuletzt {0}, kurz vor der errechneten Aufwachzeit ganz sanft wieder. Vielleicht schläft dein Baby dann weiter. Es endet nach der erwarteten Zeit oder wenn du Aufgewacht tippst.", Synth.NAMES[store.lastSound]), 15, Ui.DIM));
+        page.addView(Ui.text(this, T.t("Startet euer letztes Geräusch, zuletzt {0}, kurz vor der errechneten Aufwachzeit ganz sanft wieder. Vielleicht schläft dein Baby dann weiter. Das Geräusch endet nach der erwarteten Zeit oder wenn du Aufgewacht tippst.", Synth.NAMES[store.lastSound]), 15, Ui.DIM));
         page.addView(Ui.text(this, T.t("Das klappt nur, wenn die App dann offen ist, zum Beispiel im Nachtmodus."), 15, Ui.DIM), Ui.full(this, 4));
         page.addView(Ui.choice(this, new String[] {T.t("Aus"), T.t("An")}, store.soundAgain ? 1 : 0, i -> {
             store.soundAgain = i == 1;
@@ -1774,6 +1787,11 @@ public class MainActivity extends Activity {
     }
 
     void saveMedia() {
+        // Eine leere ZIP-Datei sähe aus wie eine Sicherung.
+        if (!Media.any(this)) {
+            toast(T.t("Es gibt noch keine Fotos oder Aufnahmen zum Sichern."));
+            return;
+        }
         ParentLock.guard(this, ParentLock.DATA, () -> pickFile(new Intent(Intent.ACTION_CREATE_DOCUMENT).setType("application/zip")
                 .putExtra(Intent.EXTRA_TITLE, "Zwergentakt Fotos " + LocalDate.now(zone) + ".zip"), SAVE_MEDIA));
     }
@@ -1808,6 +1826,15 @@ public class MainActivity extends Activity {
                 render();
             });
         }).start();
+    }
+
+    /** Ein Tag in diesem Zeitraum, alles als epochDay. */
+    void pickDay(long current, long from, long to, TimeCallback done) {
+        LocalDate c = LocalDate.ofEpochDay(Math.max(from, Math.min(to, current)));
+        DatePickerDialog d = new DatePickerDialog(this, (w, y, m, day) -> done.set(LocalDate.of(y, m + 1, day).toEpochDay()), c.getYear(), c.getMonthValue() - 1, c.getDayOfMonth());
+        d.getDatePicker().setMinDate(LocalDate.ofEpochDay(from).atStartOfDay(zone).toInstant().toEpochMilli());
+        d.getDatePicker().setMaxDate(LocalDate.ofEpochDay(to).atStartOfDay(zone).toInstant().toEpochMilli());
+        d.show();
     }
 
     /** clear == null: Das Datum lässt sich nicht entfernen. */
@@ -1931,13 +1958,14 @@ public class MainActivity extends Activity {
     }
 
     /** Was in die Datei kommt, hat DatesPage sich schon gemerkt. */
-    void saveDates(boolean pdf, String name) {
-        pickFile(new Intent(Intent.ACTION_CREATE_DOCUMENT).setType(pdf ? "application/pdf" : "text/csv").putExtra(Intent.EXTRA_TITLE, name + (pdf ? ".pdf" : ".csv")), pdf ? SAVE_PLAN : SAVE_DATES);
+    /** form wie in DatesPage. */
+    void saveDates(int form, String name) {
+        pickFile(new Intent(Intent.ACTION_CREATE_DOCUMENT).setType(new String[] {"application/pdf", "text/csv", "text/calendar"}[form]).putExtra(Intent.EXTRA_TITLE, name + new String[] {".pdf", ".csv", ".ics"}[form]), new int[] {SAVE_PLAN, SAVE_DATES, SAVE_ICS}[form]);
     }
 
     /** Alle Einträge zum Lesen in anderen Programmen, ohne Verschlüsselung. */
     void saveJson() {
-        ParentLock.guard(this, ParentLock.DATA, () -> new Popup(this).setTitle(T.t("Lesbare Kopie speichern?"))
+        BackupForm.admins(this, () -> new Popup(this).setTitle(T.t("Lesbare Kopie speichern?"))
                 .setMessage(T.t("Diese Datei ist nicht verschlüsselt. Jeder, der sie öffnet, kann alles lesen. Zum Sichern nimm besser „Sicherung speichern“."))
                 .setNegativeButton(T.t("Abbrechen"), null).setPositiveButton(T.t("Speichern"), (d, w) -> pickFile(new Intent(Intent.ACTION_CREATE_DOCUMENT).setType("application/json")
                         .putExtra(Intent.EXTRA_TITLE, "Zwergentakt " + LocalDate.now(zone) + ".json"), SAVE_JSON)).show());
@@ -2021,9 +2049,11 @@ public class MainActivity extends Activity {
         }
         try {
             if (request == SAVE_BACKUP) {
+                String own = backupOf < 0 ? "" : Vault.newCode();
                 try (java.io.OutputStream out = getContentResolver().openOutputStream(uri, "wt")) {
-                    out.write(Zwergenfile.bytes(backupOf < 0 ? Keys.seal(this, Children.backup(this)) : Keys.seal(this, Children.single(this, backupOf), backupOf)));
+                    out.write(Zwergenfile.bytes(own.isEmpty() ? Keys.seal(this, Children.backup(this)) : Keys.single(this, Children.single(this, backupOf), own)));
                 }
+                if (!own.isEmpty()) VaultForm.single(this, own);
                 if (backupOf < 0 || !Children.several(this)) AutoBackup.savedByHand(this);
                 toast(T.t("Sicherung gespeichert"));
             } else if (request == SAVE_RECOVERY) {
@@ -2032,21 +2062,25 @@ public class MainActivity extends Activity {
                 }
                 toast(T.t("Code gespeichert"));
             } else if (request == SAVE_JSON) {
-                String copy = Place.plain(Children.backup(this));
+                String copy = Place.plain(Children.full(this));
                 try (java.io.OutputStream out = getContentResolver().openOutputStream(uri, "wt")) {
                     out.write(copy.getBytes("UTF-8"));
                 }
                 toast(T.t("Kopie gespeichert"));
             } else if (request == SAVE_CSV) {
                 try (java.io.OutputStream out = getContentResolver().openOutputStream(uri, "wt")) {
-                    out.write(Csv.write(store.sleeps, Done.shown(store.events), Dates.veil(store.appointments), store.settings, zone).getBytes("UTF-8"));
+                    out.write(Csv.write(store.sleeps, Done.shown(store.events), Dates.veil(Asks.free(this, store.id) ? store.appointments : secret(store.appointments)), store.settings, zone).getBytes("UTF-8"));
                 }
                 toast(T.t("Tabelle gespeichert"));
-            } else if (request == SAVE_DATES || request == SAVE_PLAN) {
+            } else if (request == SAVE_DATES || request == SAVE_PLAN || request == SAVE_ICS) {
                 try (java.io.OutputStream out = getContentResolver().openOutputStream(uri, "wt")) {
-                    dates.write(out, request == SAVE_PLAN);
+                    dates.write(out, request == SAVE_PLAN ? DatesPage.PDF : request == SAVE_ICS ? DatesPage.ICS : DatesPage.CSV);
                 }
                 toast(T.t("Kalender gespeichert"));
+            } else if (request == OPEN_DATES) {
+                dates.ics.open(uri);
+            } else if (request == OPEN_BINS) {
+                bins.open(uri);
             } else if (request == REPORT) {
                 try (java.io.OutputStream out = getContentResolver().openOutputStream(uri, "wt")) {
                     Report.write(out, store, reportDays == 0 ? 14 : reportDays, System.currentTimeMillis(), zone);
@@ -2065,6 +2099,13 @@ public class MainActivity extends Activity {
         } catch (java.io.IOException | RuntimeException e) {
             toast(T.t("Die Datei konnte nicht gelesen oder geschrieben werden."));
         }
+    }
+
+    /** Termine anderer gehen nur mit Zustimmung der Eltern hinaus, siehe Asks. */
+    private static List<Appointment> secret(List<Appointment> all) {
+        List<Appointment> l = new ArrayList<>(all);
+        l.removeIf(t -> !t.secret);
+        return l;
     }
 
     void exportSound() {

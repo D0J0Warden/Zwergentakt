@@ -27,7 +27,7 @@ final class Csv {
         }
         for (Appointment d : dates) {
             String text = d.title.replace(" + ", ", ") + (d.cancelled == 0 ? "" : ". " + d.cancelText()) + (d.note.isEmpty() ? "" : ". " + d.note);
-            rows.add(new Object[] {d.at, "Termin;" + time(d.at, z) + ";;;;;" + quote(text)});
+            rows.add(new Object[] {d.at, "Termin;" + time(d.at, z) + ";" + (d.span == 0 && !d.whole ? "" : time(Dates.end(d, d.at, z), z)) + ";;;;" + quote(text)});
         }
         Collections.sort(rows, (a, b) -> Long.compare((Long) a[0], (Long) b[0]));
         StringBuilder b = new StringBuilder("\uFEFF" + T.t("Art;Beginn;Ende;Dauer in Minuten;Wert;Einheit;Text") + "\r\n");

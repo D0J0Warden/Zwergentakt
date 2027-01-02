@@ -310,7 +310,7 @@ final class TodayPage {
         if (!Edition.medical || !store.tracks(Track.SLEEP) || !store.sees(Rights.SICK) || now - read.getLong("sleepy_" + store.id, 0) < SleepMath.DAY) return;
         long piece = Insights.longest(store.sleeps, store.settings, now, a.zone), more = Insights.more(store.sleeps, now);
         if (piece == 0 && more == 0) return;
-        String what = piece > 0 ? T.t("Schon {0} am Stück. Ist dein Kind längst wach, trage es nach.", Ui.span(piece)) : T.t("In den letzten 24 Stunden {0} mehr als an den Tagen davor.", Ui.span(more));
+        String what = piece > 0 ? T.t("Schon {0} am Stück. Ist dein Kind längst wach, trage das nach.", Ui.span(piece)) : T.t("In den letzten 24 Stunden {0} mehr als an den Tagen davor.", Ui.span(more));
         a.card(T.t(Where.LONG), what + " " + T.t("Tippe, um zu lesen, worauf du achten solltest."), () -> {
             for (Where.Topic t : Where.TOPICS) if (t.name.equals(Where.LONG)) new Popup(a).setTitle(t.emoji + "  " + T.t(t.name))
                     .setMessage(T.t(t.home) + "\n\n" + T.t("Notruf 112 und Notaufnahme") + "\n" + T.t(t.now) + "\n\n" + T.t("Kinderarztpraxis oder 116 117") + "\n" + T.t(t.doctor) + (store.hasBirthDay && store.months() < 3 ? " " + T.t(Where.SMALL) : "") + "\n\n" + T.t("Nur Richtwerte. Hast du ein ungutes Gefühl, hol dir Hilfe."))
@@ -442,7 +442,10 @@ final class TodayPage {
         l.add(page("Familienpinnwand", "Kurze Nachrichten für die ganze Familie", MainActivity.BOARD));
         l.add(page("Aufgabenverteilung", "Wer macht was, auf Wunsch immer abwechselnd", MainActivity.JOBS));
         l.add(page("Alle Termine", "Für Mama, Papa, die Kinder oder alle, mit Übersicht", MainActivity.DATES));
+        l.add(page("Vorlieben und Notizen", "Lieblingsessen, Lieblingsfarbe, was tröstet: für Kinder und Familie", MainActivity.ABOUT));
         l.add(page("Einkaufslisten", "Gemeinsam einkaufen, je Geschäft eine Liste", MainActivity.SHOP));
+        l.add(page("Essensplan", "Was es zu Hause gibt, mit Zutaten für die Einkaufsliste", MainActivity.DINNER));
+        l.add(page("Müllkalender", "Welche Tonne wann dran ist, mit Erinnerung am Abend vorher", MainActivity.BINS));
         l.add(page("Budgetplaner", "Einnahmen, Ausgaben und Grenzen je Kategorie", MainActivity.BUDGET));
         l.add(page("Reise-Packlisten", "Vorschläge nach Alter und Dauer, gemeinsam abhaken", MainActivity.TRIP));
         l.add(page("Abstimmungen", "Gemeinsam entscheiden, zum Beispiel über den Ausflug", MainActivity.POLLS));
@@ -500,7 +503,7 @@ final class TodayPage {
         int[] need = SleepMath.dailySleep(SleepMath.age(store.settings, now, z));
         if (f.napless) return T.t("Empfohlen sind {0} bis {1} Stunden.", need[0], need[1]) + "\n\n" + T.t("Ohne Schläfchen am Tag rechnet die App nur noch die Nacht, nach der Uhrzeit, zu der dein Kind sonst einschläft.");
         String s = T.t("Empfohlen sind {0} bis {1} Stunden, Schläfchen eingerechnet.\n\nÜbliche Wachzeit in diesem Alter: {2} bis {3}. Gerechnet wird mit {4}{5}", need[0], need[1], Ui.span(f.min * SleepMath.MIN), Ui.span(f.max * SleepMath.MIN), Ui.span(f.typical * SleepMath.MIN), f.samples > 0 ? T.t(", angepasst an {0} eigene Wachzeiten.", f.samples) : T.t(". Nach einigen Einträgen passt sich der Wert an dein Baby an."))
-                + "\n\n" + T.t("Die Wachzeit ist nur ein Richtwert, auch nach der Nacht. Die App rechnet mit, wie lange dein Baby zuletzt geschlafen hat und um welche Uhrzeit es sonst einschläft. Achte immer auch auf Zeichen von Müdigkeit.");
+                + "\n\n" + T.t("Die Wachzeit ist nur ein Richtwert, auch nach der Nacht. Die App rechnet mit, wie lange dein Baby zuletzt geschlafen hat und wann sonst Schlafenszeit ist. Achte immer auch auf Zeichen von Müdigkeit.");
         if (!store.asleep()) return s;
         return s + "\n\n" + (f.wakeSamples > 0 ? SleepMath.isNight(last, store.settings, z) ? T.t("Die Aufwachzeit stammt aus {0} eigenen Morgen.", f.wakeSamples) : T.t("Die Aufwachzeit stammt aus {0} eigenen Schläfchen.", f.wakeSamples)
                 : T.t("Die Aufwachzeit ist noch ein Richtwert. Ab vier eigenen Einträgen rechnet die App mit euren Zeiten."));
@@ -532,7 +535,7 @@ final class TodayPage {
         if (sick != null && store.sees(Rights.SICK)) hint(texts, actions, T.t("Krank, {0}. Tag", sick.days(now, z)), T.t("{0}Tippe, um etwas zu ergänzen oder wenn es wieder gut ist.", sick.detail().isEmpty() ? "" : sick.detail() + ". "), () -> a.diary.edit(Event.SICK, sick));
         boolean sleep = store.tracks(Track.SLEEP);
         if (sleep && f.wakeBy > 0 && f.wakeAt + f.wakeSpread > f.wakeBy - 15 * SleepMath.MIN) {
-            hint(texts, actions, T.t("Gewünschte Schlafenszeit {0}", Ui.clockOf(store.settings.bed)), T.t("Dafür wäre Aufwachen bis {0} Uhr günstig. Das ist kein Muss: Schläft dein Baby länger, wird es abends einfach später müde.", Ui.clock(f.wakeBy)), MainActivity.SETTINGS);
+            hint(texts, actions, T.t("Gewünschte Schlafenszeit {0}", Ui.clockOf(store.settings.bed)), T.t("Dafür wäre Aufwachen bis {0} Uhr günstig. Das ist kein Muss: Schläft dein Baby länger, kommt die Müdigkeit abends einfach später.", Ui.clock(f.wakeBy)), MainActivity.SETTINGS);
         }
         if (StartPage.backupOpen(a, store)) {
             long saved = AutoBackup.saved(a);
@@ -545,6 +548,9 @@ final class TodayPage {
         String other = Sync.versions(a, store.id);
         if (!other.isEmpty()) hint(texts, actions, T.t("Verschiedene App-Versionen"), other, a::family);
         hint(texts, actions, T.t("Neu vom anderen Elternteil"), a.keep.news(), MainActivity.HANDOVER);
+        // Darauf wartet jemand, das soll nicht zwischen anderen Hinweisen untergehen.
+        if (a.dates.asks.waits()) a.card(T.t("Kalender exportieren"), a.dates.asks.news(), a.dates.asks::tap);
+        else hint(texts, actions, T.t("Kalender exportieren"), a.dates.asks.news(), a.dates.asks::tap);
         hint(texts, actions, T.t("Betreuung"), a.hands.news(), MainActivity.CARE);
         if (!a.team.card(MainActivity.BOARD)) hint(texts, actions, T.t("Familienpinnwand"), ParentLock.veil(a, MainActivity.BOARD, a.team.news()), MainActivity.BOARD);
         if (!a.team.card(MainActivity.JOBS)) hint(texts, actions, T.t("Du bist dran"), ParentLock.veil(a, MainActivity.JOBS, a.team.myJobs()), MainActivity.JOBS);
@@ -553,6 +559,9 @@ final class TodayPage {
         hint(texts, actions, T.t("Schulferien"), a.school.holidaySoon(), MainActivity.HOLIDAYS);
         hint(texts, actions, T.t("Elternabende und Fristen"), a.parents.soon(), MainActivity.EVENINGS);
         if (!food()) hint(texts, actions, T.t("Heute gibt es"), a.school.mealToday(), MainActivity.MEALS);
+        hint(texts, actions, T.t("Heute zu Hause"), ParentLock.veil(a, MainActivity.DINNER, a.dinner.today()), MainActivity.DINNER);
+        hint(texts, actions, T.t("Müllabfuhr"), ParentLock.veil(a, MainActivity.BINS, a.bins.soon()), MainActivity.BINS);
+        hint(texts, actions, T.t(Bins.NEW), a.bins.fresh(), MainActivity.BINS);
         hint(texts, actions, T.t("Reise-Packlisten"), ParentLock.veil(a, MainActivity.TRIP, a.trips.soon()), MainActivity.TRIP);
         hint(texts, actions, T.t("Hausaufgaben und Arbeiten"), a.life.tasksDue(), MainActivity.TASKS);
         hint(texts, actions, T.t("Stundenplan"), a.life.schoolBag(), MainActivity.SCHOOL);

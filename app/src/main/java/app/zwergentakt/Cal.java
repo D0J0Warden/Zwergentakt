@@ -16,7 +16,7 @@ import java.time.ZoneOffset;
 final class Cal {
     static final String NAME = "In den Handykalender übernehmen";
     /** Wiederholungen aus Alarm.REPEATS in der Schreibweise von RFC 5545. */
-    private static final String[] RULES = {"", "FREQ=DAILY", "FREQ=WEEKLY", "FREQ=MONTHLY"};
+    private static final String[] RULES = {"", "FREQ=DAILY", "FREQ=WEEKLY", "FREQ=MONTHLY", "FREQ=WEEKLY;INTERVAL=2", "FREQ=YEARLY"};
 
     private Cal() {}
 
@@ -30,6 +30,13 @@ final class Cal {
 
     static String rule(int repeat) {
         return repeat > 0 && repeat < RULES.length ? RULES[repeat] : "";
+    }
+
+    /** Ein Termin mit seiner Dauer, at = welches Mal. Ohne Ende gilt eine Stunde. */
+    static void add(MainActivity a, String title, String child, Appointment t, long at) {
+        String name = child.isEmpty() ? title : title + " (" + child + ")";
+        if (t.whole) add(a, title, child, at, 0, t.span / 1440 + 1, "", t.note, t.repeat);
+        else open(a, name, at, t.span == 0 ? at + 60 * SleepMath.MIN : Dates.end(t, at, a.zone), false, "", t.note, rule(t.repeat));
     }
 
     /** minutes = 0 heißt den ganzen Tag, dann zählt days. */

@@ -34,6 +34,24 @@ final class Children {
         return l;
     }
 
+    /** Was in eine Sicherung darf: nur Kinder, bei denen dieses Handy die Rolle Eltern hat. */
+    static java.util.List<Integer> saved(Context c) {
+        java.util.List<Integer> l = own(c);
+        l.removeIf(id -> Sync.role(c, id) != Role.PARENT);
+        return l;
+    }
+
+    /** Ob dieses Handy ganze Familien sichern und einlesen darf, alle anderen sichern nur Eigenes, siehe Own. Ein neues Handy ohne Familie darf es, damit ein Umzug geht. */
+    static boolean saves(Context c) {
+        if (!own(c).isEmpty()) return !saved(c).isEmpty();
+        boolean any = false;
+        for (int f : Homes.ids(c)) {
+            if (Sync.role(c, f) == Role.PARENT) return true;
+            any = true;
+        }
+        return !any;
+    }
+
     /** Ein leerer Platz, etwa auf einem neuen Handy, sonst -1. */
     static int blank(Context c) {
         for (int id : ids(c)) if (!Sync.active(c, id) && !new Store(c, id).hasBirthDay) return id;
@@ -98,7 +116,7 @@ final class Children {
         SharedPreferences p = c.getSharedPreferences(file("zwergentakt", id), Context.MODE_PRIVATE);
         SharedPreferences.Editor e = p.edit();
         // In der Datei des ersten Kindes stehen auch die Angaben zum Handy.
-        for (String k : p.getAll().keySet()) if (!java.util.Arrays.asList("timer", "volume", "loop", "youTubeApp", "tubeMusic", "soundAgain", "favorites", "home", "nightFields", "simple", "autoMenu", "diary", "shown", "hidden", "allAges", "track", "need", "sleepNote", "watch", "phases", "deepNote", "asks", "asksOff", "moodAsks", "moodOff", "lang", "letters", "lastSound", "videos", "tags", "me").contains(k)) e.remove(k);
+        for (String k : p.getAll().keySet()) if (!java.util.Arrays.asList("timer", "volume", "loop", "youTubeApp", "tubeMusic", "soundAgain", "favorites", "home", "nightFields", "simple", "autoMenu", "diary", "shown", "hidden", "allAges", "track", "trackKita", "need", "sleepNote", "watch", "phases", "deepNote", "asks", "asksOff", "moodAsks", "moodOff", "lang", "letters", "lastSound", "videos", "tags", "me").contains(k)) e.remove(k);
         e.apply();
         select(c, active(c));
     }
@@ -124,11 +142,11 @@ final class Children {
     /** Einstellungen dieses Handys: Ablage, Schlüssel und ein Wert der erlaubten Art. */
     private static final Object[][] PHONE = {
             {"zwergentakt", "timer", 0}, {"zwergentakt", "volume", 0}, {"zwergentakt", "loop", true}, {"zwergentakt", "youTubeApp", true}, {"zwergentakt", "tubeMusic", true},
-            {"zwergentakt", "soundAgain", true}, {"zwergentakt", "favorites", ""}, {"zwergentakt", "home", ""}, {"zwergentakt", "nightFields", ""}, {"zwergentakt", "simple", true}, {"zwergentakt", "autoMenu", true}, {"zwergentakt", "diary", ""}, {"zwergentakt", "shown", ""}, {"zwergentakt", "hidden", ""}, {"zwergentakt", "allAges", true}, {"zwergentakt", "track", ""}, {"zwergentakt", "need", ""},
+            {"zwergentakt", "soundAgain", true}, {"zwergentakt", "favorites", ""}, {"zwergentakt", "home", ""}, {"zwergentakt", "nightFields", ""}, {"zwergentakt", "simple", true}, {"zwergentakt", "autoMenu", true}, {"zwergentakt", "diary", ""}, {"zwergentakt", "shown", ""}, {"zwergentakt", "hidden", ""}, {"zwergentakt", "allAges", true}, {"zwergentakt", "track", ""}, {"zwergentakt", "trackKita", true}, {"zwergentakt", "need", ""},
             {"zwergentakt", "sleepNote", true}, {"zwergentakt", "watch", true}, {"zwergentakt", "phases", true}, {"zwergentakt", "deepNote", false}, {"zwergentakt", "asks", true}, {"zwergentakt", "moodAsks", true}, {"zwergentakt", "lang", ""}, {"zwergentakt", "letters", 0}, {"zwergentakt", "lastSound", 0},
             {"ritual", "steps", ""}, {"light", "color", 0}, {"light", "bright", 0}, {"light", "power", 0}, {"light", "minutes", 0}};
 
-    private static JSONObject phone(Context c) throws JSONException {
+    static JSONObject phone(Context c) throws JSONException {
         JSONObject o = new JSONObject();
         for (Object[] k : PHONE) {
             Object v = c.getSharedPreferences((String) k[0], Context.MODE_PRIVATE).getAll().get(k[1]);
@@ -138,7 +156,7 @@ final class Children {
     }
 
     /** Fehlt in Sicherungen bis Version 1.20, dann bleiben die Einstellungen. Werte der falschen Art werden übergangen. */
-    private static void phone(Context c, JSONObject o) {
+    static void phone(Context c, JSONObject o) {
         for (Object[] k : PHONE) {
             Object v = o == null ? null : o.opt(k[0] + "." + k[1]);
             if (v == null || v.getClass() != k[2].getClass()) continue;
@@ -148,11 +166,19 @@ final class Children {
             else e.putString((String) k[1], (String) v);
             e.apply();
         }
+        // Eine Sicherung bis 6.0 kennt die Frage nach der Kita noch nicht.
+        if (o != null && o.has("zwergentakt.track") && !o.has("zwergentakt.trackKita")) c.getSharedPreferences("zwergentakt", Context.MODE_PRIVATE).edit().remove("trackKita").apply();
+    }
+
+    /** Für Eltern alles, für alle anderen nur Eigenes. */
+    static String backup(Context c) {
+        return saves(c) ? full(c) : Own.backup(c);
     }
 
     /** Alle Kinder und die Einstellungen in einer Datei. */
-    static String backup(Context c) {
-        java.util.List<Integer> ids = own(c);
+    static String full(Context c) {
+        if (!saves(c)) throw new IllegalStateException("Nur Eltern");
+        java.util.List<Integer> ids = saved(c);
         // Nur Kinder in Betreuung auf dem Handy: Dann stehen nur Familie und Einstellungen in der Sicherung.
         if (ids.isEmpty()) {
             ids.add(append(c));
@@ -160,6 +186,7 @@ final class Children {
         }
         try {
             JSONObject o = new JSONObject(new Store(c, ids.get(0)).backup()).put("phone", phone(c)).put("homes", Homes.backup(c));
+            Own.attach(c, o);
             if (ids.size() == 1) return o.toString(1);
             JSONArray others = new JSONArray();
             for (int i = 1; i < ids.size(); i++) others.put(new JSONObject(new Store(c, ids.get(i)).backup()));
@@ -202,6 +229,7 @@ final class Children {
         o.remove("others");
         Homes.check(o.optJSONArray("homes"));
         o.remove("homes");
+        o.remove("own");
         java.util.List<Saved> out = new java.util.ArrayList<>();
         java.util.Set<Integer> used = new java.util.HashSet<>();
         for (JSONObject k : kids) {
@@ -222,7 +250,7 @@ final class Children {
         return out;
     }
 
-    private static int same(Context c, String name, long birthDay, java.util.Set<Integer> used) {
+    static int same(Context c, String name, long birthDay, java.util.Set<Integer> used) {
         int found = -1;
         for (int id : own(c)) {
             Store s = new Store(c, id);
@@ -270,6 +298,7 @@ final class Children {
             Homes.settle(c);
             Homes.collect(c, new Store(c, id), Homes.of(c, id).get(0));
         }
+        Own.restore(c, o, false);
         if (phone) phone(c, o.optJSONObject("phone"));
         if (first >= 0) select(c, first);
     }

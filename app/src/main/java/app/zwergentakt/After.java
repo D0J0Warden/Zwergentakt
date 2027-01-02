@@ -102,6 +102,7 @@ final class After {
         if (shown != null && shown.isShowing() || Sync.child(a) || revision == Store.revision && Math.abs(now - looked) < EVERY) return;
         revision = Store.revision;
         looked = now;
+        if (waste(now)) return;
         Open o = next(now);
         if (o == null) return;
         shown = new Popup(a).setTitle(T.t("Ist der Termin erledigt?"))
@@ -110,6 +111,32 @@ final class After {
                 .setNegativeButton(T.t("Verschieben"), (d, w) -> move(o))
                 .setNeutralButton(T.t("Später"), (d, w) -> later(o)).show();
         shown.setOnCancelListener(d -> later(o));
+    }
+
+    /** Nach der Müllabfuhr fragt niemand: Solche Termine sind danach von selbst erledigt. */
+    private boolean waste(long now) {
+        boolean any = false;
+        for (int id : Children.ids(a)) {
+            Store s = store(id);
+            boolean one = false;
+            for (Appointment t : s.appointments) if (Bins.waste(t.title) && Dates.asks(t, now) && s.edits(t)) {
+                Dates.done(t, true);
+                one = true;
+            }
+            if (one) a.changed(s);
+            any |= one;
+        }
+        for (int f : Homes.ids(a)) {
+            Store s = store(f);
+            boolean one = false;
+            if (s.can(Thing.DATE)) for (Thing t : s.things) if (t.kind.equals(Thing.DATE) && Bins.waste(t.title) && Dates.asks(Dates.plain(t), now) && Dates.sees(t, s.me, s.role)) {
+                Dates.done(t, true);
+                one = true;
+            }
+            if (one) a.changed(s);
+            any |= one;
+        }
+        return any;
     }
 
     /** Morgen noch einmal. */
@@ -143,7 +170,13 @@ final class After {
                 revision = -1;
                 return;
             }
-            change(o.store, o.item.id, t -> t.at = x, t -> t.at = x);
+            change(o.store, o.item.id, t -> {
+                Dates.done(t, false);
+                t.at = x;
+            }, t -> {
+                Dates.done(t, false);
+                t.at = x;
+            });
             a.toast(T.t("Verschoben auf {0}", a.more.when(x)));
         });
     }
@@ -151,12 +184,15 @@ final class After {
     /** Ein Tipp auf einen Termin aus dem Archiv. */
     void menu(int id, Item item, Runnable edit) {
         boolean may = item instanceof Appointment ? store(id).edits((Appointment) item) : store(id).can(Thing.DATE);
-        if (may) new Popup(a).setItems(new String[] {T.t("Doch nicht erledigt"), T.t("Ändern")}, (d, i) -> {
+        long then = item instanceof Appointment ? ((Appointment) item).at : ((Thing) item).at;
+        // Am alten Tag wäre die Müllabfuhr gleich wieder von selbst erledigt.
+        boolean waste = Bins.waste(item instanceof Appointment ? ((Appointment) item).title : ((Thing) item).title);
+        if (may) new Popup(a).setItems(new String[] {waste ? T.t("Zurückholen und verschieben") : T.t("Doch nicht erledigt"), T.t("Ändern")}, (d, i) -> {
             if (i == 1) edit.run();
+            else if (waste) move(new Open(id, item, then, "", ""));
             else {
                 // Sonst käme gleich wieder die Frage.
-                long at = item instanceof Appointment ? ((Appointment) item).at : ((Thing) item).at;
-                prefs(a).edit().putLong("later_" + key(item.id, at), System.currentTimeMillis() + 20 * 60 * SleepMath.MIN).apply();
+                prefs(a).edit().putLong("later_" + key(item.id, then), System.currentTimeMillis() + 20 * 60 * SleepMath.MIN).apply();
                 done(id, item.id, false);
             }
         }).show();
@@ -173,22 +209,26 @@ final class After {
         if (!archive) return;
         a.life.hint(page, l.size() > MOST ? T.t("Hier stehen die neuesten {0} erledigten Termine. Ältere findet die Suche unter „Mehr“.", MOST) : T.t("Erledigte Termine, für alle in der Familie."));
         for (Dates.Row r : l.subList(0, Math.min(MOST, l.size()))) {
-            a.life.line(page, (r.veiled() ? "🔒 " : "✓ ") + r.title, a.more.when(r.at) + (r.veiled() ? "" : "\n" + T.t("Für: {0}", r.who.isEmpty() ? T.t("Alle") : String.join(", ", r.who)) + (r.below.isEmpty() ? "" : "\n" + r.below)), "",
+            a.life.line(page, (r.veiled() ? "🔒 " : "✓ ") + r.title, a.dates.when(r) + (r.veiled() ? "" : "\n" + T.t("Für: {0}", r.who.isEmpty() ? T.t("Alle") : String.join(", ", r.who)) + (r.below.isEmpty() ? "" : "\n" + r.below)), "",
                 () -> menu(r.store.id, r.item, () -> a.dates.change(r)));
             if (!r.veiled()) Attach.show(a, page, r.store.id, r.item);
         }
     }
 
+    private static java.time.ZoneId z() {
+        return java.time.ZoneId.systemDefault();
+    }
+
     static List<Dates.Row> kid(Store s, String name) {
         List<Dates.Row> l = new ArrayList<>();
-        for (Appointment t : s.seenAppointments()) if (Dates.done(t)) l.add(new Dates.Row(s, t, t.at, false, Visit.label(t.title), "", t.note, java.util.Collections.singletonList(name), false));
+        for (Appointment t : s.seenAppointments()) if (Dates.done(t)) l.add(new Dates.Row(s, t, t, t.at, Dates.epoch(t.at, z()), Visit.label(t.title), t.note, java.util.Collections.singletonList(name), z()));
         return l;
     }
 
     static List<Dates.Row> home(Store s) {
         List<Dates.Row> l = new ArrayList<>();
         if (s.rights != null && !s.sees(Rights.FAMILY_DATES)) return l;
-        for (Thing t : s.things) if (t.kind.equals(Thing.DATE) && Dates.done(t) && Dates.sees(t, s.me, s.role)) l.add(new Dates.Row(s, t, t.at, false, t.title, "", Dates.note(t), Dates.people(t), false));
+        for (Thing t : s.things) if (t.kind.equals(Thing.DATE) && Dates.done(t) && Dates.sees(t, s.me, s.role)) l.add(new Dates.Row(s, t, Dates.plain(t), t.at, Dates.epoch(t.at, z()), t.title, Dates.note(t), Dates.people(t), z()));
         return l;
     }
 }

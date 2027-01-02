@@ -182,7 +182,7 @@ Bayerisches Landesamt für Gesundheit	Oficina de Salud de Baviera (Alemania)
 Bundesinstitut für Öffentliche Gesundheit	Instituto Federal de Salud Pública (Alemania)
 Niemals schütteln	Nunca sacudir
 Auf dem Rücken schlafen	Dormir boca arriba
-Lege dein Baby zum Schlafen immer auf den Rücken, auch tagsüber. Das ist der wichtigste Schutz vor dem plötzlichen Kindstod. Wach darf es unter Aufsicht gern auf dem Bauch liegen.	Acuesta siempre a tu bebé boca arriba para dormir, también de día. Es la protección más importante contra la muerte súbita. Despierto y vigilado puede estar boca abajo.
+Lege dein Baby zum Schlafen immer auf den Rücken, auch tagsüber. Das ist der wichtigste Schutz vor dem plötzlichen Kindstod. Wach darf dein Baby unter Aufsicht gern auf dem Bauch liegen.	Acuesta siempre a tu bebé boca arriba para dormir, también de día. Es la protección más importante contra la muerte súbita. Despierto y vigilado puede estar boca abajo.
 Eigenes Bett im Elternzimmer	Su propia cama en la habitación de los padres
 Im ersten Jahr schläft dein Baby am sichersten im eigenen Bett bei euch im Zimmer, auf einer festen Matratze. Schlaft nicht zusammen auf dem Sofa.	En el primer año tu bebé duerme más seguro en su propia cama en vuestra habitación, sobre un colchón firme. No durmáis juntos en el sofá.
 Schlafsack statt Decke	Saco de dormir en lugar de manta
@@ -194,7 +194,7 @@ Halte die Umgebung deines Babys rauchfrei. Rauch gehört zu den größten Risike
 Schnuller zum Schlafen	Chupete para dormir
 Bei Babys, die regelmäßig einen Schnuller nehmen, scheint er das Risiko zu senken. Biete ihn an, sobald sich das Stillen eingespielt hat.	En bebés que usan chupete con regularidad parece reducir el riesgo. Ofrécelo cuando la lactancia esté bien establecida.
 Müdigkeit erkennen	Reconocer el sueño
-Gähnt dein Baby oder wendet es den Kopf ab, ist es Zeit fürs Bett. Übermüdet fällt das Einschlafen schwerer.	Si tu bebé bosteza o gira la cabeza, es hora de dormir. Con demasiado cansancio cuesta más dormirse.
+Gähnt dein Baby oder dreht den Kopf weg, ist Zeit fürs Bett. Übermüdet fällt das Einschlafen schwerer.	Si tu bebé bosteza o gira la cabeza, es hora de dormir. Con demasiado cansancio cuesta más dormirse.
 Gleiche Zeit, gleicher Ort	Misma hora, mismo lugar
 Lege dein Kind möglichst zur gleichen Zeit, am gleichen Ort und mit demselben Ritual schlafen.	Acuesta a tu hijo, si puedes, a la misma hora, en el mismo lugar y con el mismo ritual.
 Tag und Nacht lernen	Aprender el día y la noche
@@ -202,7 +202,7 @@ Nach etwa vier bis sechs Wochen wird der Schlaf regelmäßiger. Feste Zeiten fü
 Nachts aufwachen ist normal	Despertarse de noche es normal
 In den ersten sechs Monaten wachen Babys nachts normalerweise auf. Durchschlafen heißt in diesem Alter höchstens sechs bis acht Stunden am Stück.	En los primeros seis meses los bebés se despiertan normalmente por la noche. A esta edad, dormir del tirón significa como máximo seis a ocho horas seguidas.
 Erst mal danebensetzen	Primero siéntate a su lado
-Liegt dein Baby unruhig im Bett, musst du es nicht sofort hochnehmen. Setz dich dazu, halte sein Händchen oder streichle seinen Kopf.	Si tu bebé está inquieto en la cama, no tienes que cogerlo enseguida. Siéntate con él, dale la mano o acaríciale la cabeza.
+Liegt dein Baby unruhig im Bett, warte mit dem Hochnehmen ruhig einen Moment. Setz dich dazu, halte eine kleine Hand oder streichle den Kopf.	Si tu bebé está inquieto en la cama, no tienes que cogerlo enseguida. Siéntate con él, dale la mano o acaríciale la cabeza.
 Abends ruhig werden	Calma por la noche
 Tagsüber viel freies Spiel, kurz vor dem Schlafen nichts Aufregendes mehr.	Mucho juego libre durante el día y nada emocionante justo antes de dormir.
 Fieber in den ersten drei Monaten	Fiebre en los primeros tres meses
@@ -680,7 +680,7 @@ Code eintippen	Escribir código
 Code scannen	Escanear código
 Code: {0}	Código: {0}
 Dafür braucht es das gemeinsame Profil auf beiden Handys. Die Stunden daneben gehen auch ohne.	Para esto hace falta el perfil compartido en ambos móviles. Las horas de al lado funcionan sin él.
-Dafür wäre Aufwachen bis {0} Uhr günstig. Das ist kein Muss: Schläft dein Baby länger, wird es abends einfach später müde.	Para eso convendría despertar antes de las {0}. No es obligatorio: si tu bebé duerme más, por la noche simplemente tendrá sueño más tarde.
+Dafür wäre Aufwachen bis {0} Uhr günstig. Das ist kein Muss: Schläft dein Baby länger, kommt die Müdigkeit abends einfach später.	Para eso convendría despertar antes de las {0}. No es obligatorio: si tu bebé duerme más, por la noche simplemente tendrá sueño más tarde.
 Das Ende muss nach dem Beginn liegen.	El final debe ser posterior al inicio.
 Das Foto konnte nicht gelesen werden.	No se pudo leer la foto.
 Das Foto konnte nicht gespeichert werden.	No se pudo guardar la foto.
@@ -1047,7 +1047,7 @@ Soll es mit dem Schlafen gegen {0} Uhr klappen, wäre jetzt sanftes Wecken gut. 
 Spieluhr zum Einschlafen	Caja de música para dormir
 Sprachnotiz gespeichert	Nota de voz guardada
 Später	Más tarde
-Startet euer letztes Geräusch, zuletzt {0}, kurz vor der errechneten Aufwachzeit ganz sanft wieder. Vielleicht schläft dein Baby dann weiter. Es endet nach der erwarteten Zeit oder wenn du Aufgewacht tippst.	Vuelve a poner muy suave vuestro último sonido, {0}, poco antes de la hora de despertar calculada. Quizá tu bebé siga durmiendo. Termina pasada la hora prevista o cuando tocas Se despertó.
+Startet euer letztes Geräusch, zuletzt {0}, kurz vor der errechneten Aufwachzeit ganz sanft wieder. Vielleicht schläft dein Baby dann weiter. Das Geräusch endet nach der erwarteten Zeit oder wenn du Aufgewacht tippst.	Vuelve a poner muy suave vuestro último sonido, {0}, poco antes de la hora de despertar calculada. Quizá tu bebé siga durmiendo. Termina pasada la hora prevista o cuando tocas Se despertó.
 Statistik	Estadísticas
 Std	h
 Sticker ist fertig: {0}	Pegatina lista: {0}
@@ -1079,7 +1079,7 @@ Tippe einen Zahn an, sobald er zu sehen oder zu fühlen ist. Rechts und links ge
 Tippe nach dem Aufwachen auf der Seite Heute eine Stimmung an, dann erscheint hier die Auswertung.	Toca un ánimo en la página Hoy tras despertar y aquí aparecerá el análisis.
 Tippe, sobald dein Baby schläft oder aufwacht	Toca en cuanto tu bebé se duerma o despierte
 Tippe, um die erste Packung einzutragen	Toca para anotar el primer paquete
-Tippen, wenn es schläft	Toca cuando duerma
+Beim Einschlafen antippen	Toca cuando duerma
 Trage beim Geburtstag das echte Datum ein. Kam dein Baby mehr als drei Wochen zu früh, rechnet die App Schlaf und Tipps bis zum zweiten Geburtstag ab dem errechneten Termin. U-Untersuchungen und Impfungen richten sich nach dem Geburtstag. Mädchen oder Junge braucht nur die Wachstumskurve. Die Daten bleiben auf diesem Handy, außer du teilst sie selbst.	Introduce la fecha real de nacimiento. Si tu bebé nació más de tres semanas antes, la app cuenta sueño y consejos desde la fecha prevista hasta los dos años. Revisiones y vacunas van por la fecha de nacimiento. Niña o niño solo hace falta para la curva de crecimiento. Los datos se quedan en este móvil salvo que los compartas tú.
 Trage die erste Flasche bitte in der App ein, danach reicht ein Tipp.	Anota el primer biberón en la app, después basta un toque.
 Trage ein, was du probiert hast. Mit der Zeit siehst du hier, was am häufigsten hilft.	Anota lo que has probado. Con el tiempo verás aquí qué ayuda más.
@@ -1337,7 +1337,7 @@ Handys entfernen	Quitar móviles
 Anderes Handy: Version 1.10 oder älter	Otro móvil: versión 1.10 o anterior
 Entfernt. Einträge bleiben erhalten. Benutzt jemand die App dort weiter, erscheint das Handy wieder.	Quitado. Los registros se conservan. Si alguien sigue usando la app allí, el móvil volverá a aparecer.
 Könnte jetzt müde sein	Puede que tenga sueño ya
-Die Wachzeit ist nur ein Richtwert, auch nach der Nacht. Die App rechnet mit, wie lange dein Baby zuletzt geschlafen hat und um welche Uhrzeit es sonst einschläft. Achte immer auch auf Zeichen von Müdigkeit.	El tiempo despierto es solo una orientación, también después de la noche. La app también tiene en cuenta cuánto durmió tu bebé la última vez y a qué hora suele dormirse. Fíjate siempre también en las señales de sueño.
+Die Wachzeit ist nur ein Richtwert, auch nach der Nacht. Die App rechnet mit, wie lange dein Baby zuletzt geschlafen hat und wann sonst Schlafenszeit ist. Achte immer auch auf Zeichen von Müdigkeit.	El tiempo despierto es solo una orientación, también después de la noche. La app también tiene en cuenta cuánto durmió tu bebé la última vez y a qué hora suele dormirse. Fíjate siempre también en las señales de sueño.
 , erledigt	, hecho
 , offen	, pendiente
 112 anrufen	Llamar al 112
@@ -1394,7 +1394,7 @@ Die ersten Wörter und alles, worüber ihr später noch lachen wollt.	Las primer
 Du siehst alles, unabhängig vom Alter.	Ves todo, sin importar la edad.
 Eigene Karte, gern mit Emoji davor	Tu propia tarjeta, si quieres con un emoji delante
 Eigenes	Propio
-Ein Bild je Schritt. Dein Kind sieht, was als Nächstes kommt, und tippt es selbst an.	Un dibujo por paso. Tu hijo ve lo que viene después y lo toca.
+Ein Bild je Schritt. Dein Kind sieht, was als Nächstes kommt, und tippt das Bild selbst an.	Un dibujo por paso. Tu hijo ve lo que viene después y lo toca.
 Eine eingelöste Belohnung bleibt in der Liste, damit die Sterne stimmen.	Una recompensa canjeada se queda en la lista para que cuadren las estrellas.
 Einlösen	Canjear
 Einpacken für {0}	Preparar para: {0}
@@ -1445,7 +1445,7 @@ Letztes Gewicht	Último peso
 Mathe\nDeutsch\nSport	Mates\nLengua\nDeporte
 Matschhose	Pantalón impermeable
 Medienzeit	Tiempo de pantalla
-Medikamente, die es regelmäßig nimmt	Medicamentos que toma con regularidad
+Medikamente, die regelmäßig nötig sind	Medicamentos que toma con regularidad
 Menge ohne Stoppuhr eintragen	Anotar la cantidad sin cronómetro
 Mit Erinnerung am Tag davor	Con aviso el día anterior
 Mit Packliste für den nächsten Tag	Con la lista de cosas para el día siguiente
@@ -1510,7 +1510,7 @@ Von wem oder wofür (optional)	De quién o para qué (opcional)
 War fällig: {0}	Era para: {0}
 Was dein Kind hat, bekommen und ausgegeben hat.	Lo que tu hijo tiene, ha recibido y ha gastado.
 Was die Kita braucht	Lo que necesita la guardería
-Was es damit meint (optional)	Qué quiere decir (opcional)
+Was damit gemeint ist (optional)	Qué quiere decir (opcional)
 Was hat dein Kind gesagt?	¿Qué ha dicho tu hijo?
 Was in der Kita liegen soll, wann sie zu hat und wer abholen darf.	Qué debe haber en la guardería, cuándo cierra y quién puede recoger.
 Was ist jeden Tag dran?	¿Qué toca cada día?
@@ -1574,7 +1574,7 @@ Neu anfangen	Empezar de cero
 Noch keine Sicherung	Aún no hay copia de seguridad
 Ohne Sicherung weiter	Seguir sin copia de seguridad
 Reiter Orga	Pestaña Orga
-Schläft dein Kind ein, tippe auf „Eingeschlafen“. Wacht es auf, tippe auf „Aufgewacht“. Den Rest berechnet die App.	Cuando tu hijo se duerma, toca «Se durmió». Cuando se despierte, toca «Se despertó». La app calcula el resto.
+Tippe beim Einschlafen auf „Eingeschlafen“ und beim Aufwachen auf „Aufgewacht“. Den Rest berechnet die App.	Cuando tu hijo se duerma, toca «Se durmió». Cuando se despierte, toca «Se despertó». La app calcula el resto.
 Schritt {0} von {1}	Paso {0} de {1}
 Sicherung, Erinnerungen und wie die App funktioniert	Copia de seguridad, avisos y cómo funciona la app
 Sie meldet sich 10 Minuten, bevor dein Kind wohl müde wird.	Te avisa 10 minutos antes de que tu hijo probablemente tenga sueño.
@@ -2076,7 +2076,7 @@ Mitteilung, wenn der Tiefschlaf beginnt	Aviso cuando empieza el sueño profundo
 Kommt einmal je Schlaf, ohne Ton und Vibration, und weckt kurz das Display. Gilt nur auf diesem Handy und schweigt im Arbeitsmodus.	Aparece una vez por sueño, sin sonido ni vibración, y enciende un momento la pantalla. Solo en este móvil y en silencio en el modo trabajo.
 Vermutlich Tiefschlaf	Probablemente sueño profundo
 Geschätzt nach Alter und Schlafdauer. Vielleicht ein guter Moment zum Ablegen oder Rausschleichen.	Estimado según la edad y el tiempo dormido. Quizá un buen momento para acostar al bebé o salir de puntillas.
-Wie schläft es gerade?	¿Cómo duerme ahora mismo?
+Wie ist der Schlaf gerade?	¿Cómo duerme ahora mismo?
 Nur hinschauen, bitte nicht wecken.	Solo mirar, sin despertar.
 Tief: liegt still, atmet gleichmäßig	Profundo: quieto, respira de forma regular
 Leicht: zuckt, Augen oder Gesicht bewegen sich	Ligero: se sacude, mueve los ojos o la cara
@@ -2178,7 +2178,7 @@ Erst leichter, dann schwerer	Primero menos peso, luego más
 In den ersten Tagen nehmen Babys etwas ab. Nach etwa einer Woche, spätestens um den zehnten Tag, ist das Geburtsgewicht meist wieder erreicht.	Los bebés pierden algo de peso los primeros días. Tras una semana, como muy tarde hacia el décimo día, suelen recuperar el peso al nacer.
 So viel Zunahme ist üblich	Cuánto aumento es habitual
 In den ersten beiden Monaten sind es etwa 170 bis 330 Gramm pro Woche.	En los dos primeros meses son unos 170 a 330 gramos por semana.
-Trinkt es genug?	¿Bebe lo suficiente?
+Trinkt dein Baby genug?	¿Bebe lo suficiente?
 Fünf oder mehr nasse Windeln am Tag und heller Urin sind ein gutes Zeichen, sobald genug Milch fließt.	Cinco o más pañales mojados al día y orina clara son buena señal cuando ya fluye suficiente leche.
 Der Nabel	El ombligo
 Der Rest der Nabelschnur trocknet ein und fällt nach etwa zwei Wochen ab. Halte ihn sauber und trocken und klappe die Windel darunter um.	El resto del cordón se seca y cae tras unas dos semanas. Mantenlo limpio y seco y dobla el pañal por debajo.
@@ -2189,7 +2189,7 @@ Der Körper braucht etwa sechs bis acht Wochen. Der Abwasch zählt nicht zur Rü
 Frühe Hilfen	Ayudas tempranas (Frühe Hilfen)
 Kostenlose Unterstützung für Familien von der Schwangerschaft bis zum dritten Geburtstag. Niemand muss dafür ein Problem beweisen.	Apoyo gratuito para familias desde el embarazo hasta el tercer cumpleaños. Nadie tiene que demostrar un problema.
 Beim Baby gleich in die Praxis	Bebé: al médico enseguida
-Fieber ab 38 Grad, es trinkt nicht, ist schlapp oder kaum zu wecken, hat einen Ausschlag oder kaum nasse Windeln. Ist die Praxis zu: 116 117.	Fiebre desde 38 °C, no bebe, está decaído o cuesta despertarlo, tiene erupción o casi no moja pañales. Si la consulta está cerrada: 116 117.
+Fieber ab 38 Grad, dein Baby trinkt nicht, ist schlapp oder kaum zu wecken, hat einen Ausschlag oder kaum nasse Windeln. Ist die Praxis zu: 116 117.	Fiebre desde 38 °C, no bebe, está decaído o cuesta despertarlo, tiene erupción o casi no moja pañales. Si la consulta está cerrada: 116 117.
 Beim Nabel nachfragen	Consultar por el ombligo
 Er ist gerötet oder geschwollen oder es tritt Flüssigkeit aus. Zeig ihn der Hebamme oder der Praxis.	Está rojo o hinchado, o sale líquido. Enséñaselo a la matrona o al médico.
 Bei der Mutter gleich in die Praxis	Madre: al médico enseguida
@@ -2240,7 +2240,7 @@ Schwere Atemnot oder bläuliche Lippen.	Mucha dificultad para respirar o labios 
 Schwere Atemnot, das Kind ringt nach Luft.	Mucha dificultad para respirar, el niño se queda sin aire.
 Sehr starke Schmerzen, das Kind ist blass und schreit ununterbrochen.	Dolor muy fuerte, el niño está pálido y grita sin parar.
 Selbst helfen	Qué podéis hacer
-Spielt es ganz normal weiter: 24 Stunden gut beobachten, denn Beschwerden können später kommen.	Si sigue jugando con normalidad: observar bien 24 horas, los síntomas pueden aparecer más tarde.
+Spielt das Kind ganz normal weiter: 24 Stunden gut beobachten, denn Beschwerden können später kommen.	Si sigue jugando con normalidad: observar bien 24 horas, los síntomas pueden aparecer más tarde.
 Sturz auf den Kopf	Caída de cabeza
 Unter drei Monaten gilt: bei Fieber ab 38 Grad, bei Husten oder wenn das Baby nicht trinkt, immer gleich ärztlich untersuchen lassen.	Antes de los tres meses: con fiebre desde 38 °C, tos o si el bebé no bebe, siempre al médico enseguida.
 Unter zwei Jahren immer. Später: länger als zwei Tage, wirkt krank, hohes Fieber oder gelbe Punkte auf den Mandeln.	Siempre antes de los dos años. Después: más de dos días, parece enfermo, fiebre alta o puntos amarillos en las amígdalas.
@@ -2249,7 +2249,7 @@ Viel trinken lassen, Ruhe, leicht anziehen. Fiebersaft nur, wenn es dem Kind sch
 Viel trinken, Ruhe, feuchte Luft im Zimmer, Kochsalztropfen für die Nase. Keine Öle mit Menthol oder Eukalyptus.	Beber mucho, descanso, aire húmedo en la habitación, suero para la nariz. Nada de aceites con mentol o eucalipto.
 War bewusstlos, auch nur kurz. Krampft, erbricht, ist verwirrt oder ungewöhnlich müde, sieht doppelt oder schreit ununterbrochen.	Perdió el conocimiento, aunque sea un momento. Convulsiona, vomita, está confuso o muy cansado, ve doble o grita sin parar.
 Was hat dein Kind?	¿Qué le pasa a tu hijo?
-Wirkt es noch gesund: sofort den Giftnotruf eures Bundeslands anrufen und erst danach etwas tun.	Si aún parece sano: llamar enseguida al centro de toxicología de vuestra región y solo después actuar.
+Wirkt das Kind noch gesund: sofort den Giftnotruf eures Bundeslands anrufen und erst danach etwas tun.	Si aún parece sano: llamar enseguida al centro de toxicología de vuestra región y solo después actuar.
 Wohin bei Beschwerden?	¿Adónde ir si está enfermo?
 Wann zum Arzt (BIÖG)	Cuándo ir al médico (BIÖG)
 Anlaufstellen bei Krankheit (gesund.bund.de)	Dónde acudir en caso de enfermedad (gesund.bund.de)
@@ -2386,7 +2386,7 @@ Der laufende Schlaf läuft weiter. Beenden kannst du ihn im Tagebuch.	El sueño 
 Medikamente und Krankheit	Medicamentos y enfermedad
 Wachstum und Entwicklung	Crecimiento y desarrollo
 Schule und Aufgaben	Escuela y tareas
-Eingeschlafen, aufgewacht und wann es wieder müde wird	Dormido, despierto y cuándo volverá a tener sueño
+Eingeschlafen, aufgewacht und wann die nächste Müdigkeit kommt	Dormido, despierto y cuándo volverá a tener sueño
 Flasche, Stillen und Abpumpen	Biberón, pecho y extracción
 Mahlzeiten und was vertragen wird	Comidas y lo que sienta bien
 Windeln und Töpfchen	Pañales y orinal
@@ -2405,7 +2405,7 @@ Alle Werte sind nur Richtwerte, nehmt sie nicht zu ernst. Tippe, um mehr zu lese
 Nur Richtwerte. Jedes Kind ist anders, nehmt die Zahlen nicht zu ernst.	Solo valores orientativos. Cada niño es diferente, no toméis los números demasiado en serio.
 Warum die Werte nur Richtwerte sind	Por qué los valores son solo orientativos
 Infos zu Krankheit und Unfall	Información sobre enfermedades y accidentes
-Allgemeine Informationen öffentlicher Stellen zum Nachlesen. Die App beurteilt nicht, was dein Kind hat. Wirkt es schwer krank oder bist du unsicher, hol immer Hilfe.	Información general de organismos públicos para consultar. La app no valora qué tiene tu hijo. Si parece muy enfermo o tienes dudas, busca siempre ayuda.
+Allgemeine Informationen öffentlicher Stellen zum Nachlesen. Die App beurteilt nicht, was dein Kind hat. Wirkt dein Kind schwer krank oder bist du unsicher, hol immer Hilfe.	Información general de organismos públicos para consultar. La app no valora qué tiene tu hijo. Si parece muy enfermo o tienes dudas, busca siempre ayuda.
 Warnzeichen für den Notruf 112	Señales de alarma para llamar al 112
 Babys unter drei Monaten	Bebés de menos de tres meses
 Themen zum Nachlesen	Temas para consultar
@@ -2628,7 +2628,7 @@ Eine Woche weiter	Una semana adelante
 Gericht, zum Beispiel Nudeln mit Tomatensoße	Plato, por ejemplo pasta con salsa de tomate
 Notiz (optional), zum Beispiel ohne Nüsse	Nota (opcional), por ejemplo sin nueces
 Schulferien	Vacaciones escolares
-Für jedes Kind eigene, falls es in einem anderen Bundesland zur Schule geht. In den Ferien erinnert der Stundenplan nicht ans Packen.	Propias para cada niño, por si uno va a la escuela en otro estado federado. En vacaciones, el horario no recuerda preparar la mochila.
+Für jedes Kind eigene, falls die Schule in einem anderen Bundesland liegt. In den Ferien erinnert der Stundenplan nicht ans Packen.	Propias para cada niño, por si uno va a la escuela en otro estado federado. En vacaciones, el horario no recuerda preparar la mochila.
 Bundesland wählen	Elegir estado federado
 Bundesland: {0}	Estado federado: {0}
 noch {0} Tage	quedan {0} días
@@ -2908,7 +2908,7 @@ Gerade bei den Eltern	Ahora con los padres
 Notfallkarte und Nummern	Ficha de emergencia y números
 Du sollst übernehmen: {0}. Bitte bestätigen.	Te piden que te encargues de: {0}. Confirma, por favor.
 Tagesplan	Plan del día
-Sobald dir ein Kind übergeben ist, erscheint es hier mit Notfallkarte und Tagesplan.	En cuanto te entreguen un niño, aparecerá aquí con su ficha de emergencia y su plan del día.
+Übergebene Kinder erscheinen hier mit Notfallkarte und Tagesplan.	En cuanto te entreguen un niño, aparecerá aquí con su ficha de emergencia y su plan del día.
 Eigenes Kind eintragen	Añadir un hijo propio
 Angeboten. {0} bekommt eine Nachricht und bestätigt in der App.	Ofrecido. {0} recibe un aviso y confirma en la app.
 Wieder bei euch. Auf dem anderen Handy verschwinden die Einträge beim nächsten Abgleich.	De vuelta con vosotros. Las entradas desaparecen del otro móvil en la próxima sincronización.
@@ -3018,7 +3018,7 @@ alle Kategorien	todas las categorías
 {0} Kategorien	{0} categorías
 Betreust du selbst Kinder, nimmst du hier die Einladung der Eltern an.	Si tú también cuidas niños, acepta aquí la invitación de los padres.
 Damit trägst du Schlaf ein: ein Tipp beim Einschlafen, einer beim Aufwachen.	Así anotas el sueño: un toque al dormirse y otro al despertarse.
-Der Bogen zeigt, wie lange dein Kind wach ist oder schläft und wann es wohl müde wird. Alle Zeiten sind Schätzungen.	El arco muestra cuánto tiempo lleva tu hijo despierto o dormido y cuándo es probable que tenga sueño. Todas las horas son estimaciones.
+Der Bogen zeigt, wie lange dein Kind wach ist oder schläft und wann die nächste Müdigkeit zu erwarten ist. Alle Zeiten sind Schätzungen.	El arco muestra cuánto tiempo lleva tu hijo despierto o dormido y cuándo es probable que tenga sueño. Todas las horas son estimaciones.
 Der Stern holt einen Punkt ganz nach oben. So findest du ihn schnell wieder.	La estrella coloca un elemento arriba del todo. Así lo encuentras rápido.
 Die Statistik fasst eure Einträge zusammen. Tippe auf den Reiter.	Las estadísticas resumen vuestras anotaciones. Toca la pestaña.
 Die fertige Karte kannst du ausdrucken oder jemandem schicken.	Puedes imprimir la tarjeta terminada o enviársela a alguien.
@@ -3097,7 +3097,6 @@ Musik, Abendritual, Bildkarten, Sanduhr und Hobbys	Música, ritual de noche, tar
 Pinne eine kurze Nachricht an, getippt, gesprochen oder als Aufnahme. Einkaufslisten, Aufgaben und Abstimmungen findest du im Reiter Orga.	Cuelga un mensaje corto, escrito, dictado o grabado. Las listas de la compra, las tareas y las votaciones están en la pestaña Orga.
 Pinnwand, Aufgabenverteilung, Abstimmungen und Übergabe	Tablón, reparto de tareas, votaciones y relevo
 Schule, Kita, Haushalt oder Pinnwand: Blendet aus, was ihr nicht braucht. Dann bleibt die App übersichtlich.	Escuela, guardería, casa o tablón: ocultad lo que no necesitéis. Así la app queda clara.
-Schulferien, Speiseplan, Elternabende und Fristen	Vacaciones escolares, menú, reuniones y plazos
 Speichere ab und zu eine Sicherung in einem Cloud-Speicher, zum Beispiel Google Drive. Das geht in den Einstellungen unter „Daten und Sicherung“.	Guarda de vez en cuando una copia de seguridad en Google Drive (por ejemplo). Se hace en los ajustes, en «Datos y copia de seguridad».
 Spielen und Rituale	Juegos y rituales
 Sprachnachricht	Mensaje de voz
@@ -3133,7 +3132,6 @@ Zuletzt abgeglichen am {0} Uhr	Última sincronización: {0}
 Zwergentakt gleicht im WLAN und im Mobilfunk ab. Die Datei überträgt aber die App eures Speicherorts, zum Beispiel Google Drive, und die wartet oft auf WLAN. Stellt das bitte auf jedem Handy der Familie um:	Zwergentakt se sincroniza por wifi y con datos móviles. Pero el archivo lo transfiere Google Drive (por ejemplo), que a menudo espera al wifi. Cambiadlo en cada móvil de la familia:
 Bei geschlossener App wird etwa alle 15 Minuten abgeglichen, im Mobilfunk etwa alle 30 Minuten, im Stromsparmodus seltener.	Con la app cerrada se sincroniza cada 15 minutos aproximadamente, con datos móviles cada 30 minutos, menos en modo ahorro.
 Im Mobilfunk spart Zwergentakt Daten: Eigene Einträge gehen gebündelt raus, höchstens einmal pro Minute. Neues von den anderen holt die App alle 5 Minuten, bei geschlossener App etwa alle 30 Minuten. Ein Tipp auf die Leiste gleicht sofort ab.	Con datos móviles, Zwergentakt ahorra datos: tus entradas salen agrupadas, como mucho una vez por minuto. La app busca novedades de los demás cada 5 minutos y, si está cerrada, cada 30 minutos aproximadamente. Un toque en la barra sincroniza al momento.
-Pinnwand, Abstimmungen, Einkaufslisten, Übergaben und Abgleich	Tablón, votaciones, listas de la compra, entregas y sincronización
 Wenn der Abgleich nicht klappt	Cuando falla la sincronización
 Hinweis schließen	Cerrar el aviso
 Seit {0} nicht abgeglichen	Sin sincronizar desde hace {0}
@@ -3280,11 +3278,11 @@ Hinweis bei ungewöhnlich viel Schlaf	Aviso si duerme más de lo habitual
 Schläft ein Kind deutlich mehr als sonst, erklärt die App mögliche Gründe und wann ihr Hilfe holen solltet.	Si un niño duerme bastante más de lo habitual, la app explica posibles motivos y cuándo pedir ayuda.
 Schläft mehr als sonst	Duerme más de lo habitual
 In den letzten 24 Stunden {0} mehr als an den Tagen davor.	En las últimas 24 horas, {0} más que en los días anteriores.
-Schon {0} am Stück. Ist dein Kind längst wach, trage es nach.	Ya {0} seguidas. Si hace tiempo que está despierto, anótalo.
+Schon {0} am Stück. Ist dein Kind längst wach, trage das nach.	Ya {0} seguidas. Si hace tiempo que está despierto, anótalo.
 Tippe, um zu lesen, worauf du achten solltest.	Toca para leer en qué fijarte.
-Lässt sich kaum oder gar nicht wecken, ist schlaff, atmet schwer oder sehr schnell, hat blaue, graue oder sehr blasse Haut. Auch wenn es nach einem Sturz auf den Kopf ungewöhnlich müde ist.	Apenas se despierta o no se despierta, está flácido, respira con dificultad o muy rápido, tiene la piel azul, gris o muy pálida. También si está inusualmente cansado tras un golpe en la cabeza.
+Lässt sich kaum oder gar nicht wecken, ist schlaff, atmet schwer oder sehr schnell, hat blaue, graue oder sehr blasse Haut. Auch bei ungewöhnlicher Müdigkeit nach einem Sturz auf den Kopf.	Apenas se despierta o no se despierta, está flácido, respira con dificultad o muy rápido, tiene la piel azul, gris o muy pálida. También si está inusualmente cansado tras un golpe en la cabeza.
 Wirkt auch wach teilnahmslos oder auffällig ruhig, trinkt nicht, hat kaum nasse Windeln oder Fieber dazu.	Parece apático o llamativamente tranquilo incluso despierto, no bebe, apenas moja pañales o además tiene fiebre.
-Lässt es sich gut wecken, ist danach wach und trinkt normal, ist ein Tag mit mehr Schlaf oft harmlos. Nach einer Impfung ist Müdigkeit für ein bis drei Tage bekannt. Auch ein Wachstumsschub, ein Infekt oder eine kurze Nacht davor können dahinterstecken. Miss Fieber und sieh öfter nach deinem Kind.	Si se despierta bien, después está espabilado y bebe con normalidad, un día con más sueño suele ser inofensivo. Tras una vacuna es conocido el cansancio durante uno a tres días. También puede deberse a un estirón, una infección o una noche corta. Tómale la temperatura y ve a verlo más a menudo.
+Lässt sich dein Kind gut wecken, ist danach wach und trinkt normal, ist ein Tag mit mehr Schlaf oft harmlos. Nach einer Impfung ist Müdigkeit für ein bis drei Tage bekannt. Auch ein Wachstumsschub, ein Infekt oder eine kurze Nacht davor können dahinterstecken. Miss Fieber und sieh öfter nach deinem Kind.	Si se despierta bien, después está espabilado y bebe con normalidad, un día con más sueño suele ser inofensivo. Tras una vacuna es conocido el cansancio durante uno a tres días. También puede deberse a un estirón, una infección o una noche corta. Tómale la temperatura y ve a verlo más a menudo.
 Nur Richtwerte. Hast du ein ungutes Gefühl, hol dir Hilfe.	Solo valores orientativos. Si algo no te da buena espina, busca ayuda.
 Reaktionen nach Impfungen (gesundheit.gv.at)	Reacciones tras las vacunas (gesundheit.gv.at)
 Warnzeichen bei Kindern unter fünf (NHS)	Señales de alerta en menores de cinco años (NHS)
@@ -3470,7 +3468,7 @@ Die ganze Packliste wird bei allen in der Familie gelöscht.	Toda la lista de eq
 Die gemeinsame Datei wird kleiner und bleibt auch nach Jahren schnell. Die App stellt von selbst um, sobald alle Handys der Familie 6.0 haben, und legt vorher eine Kopie an. Du musst nichts tun.	El archivo común se hace más pequeño y sigue rápido incluso tras años. La app cambia sola en cuanto todos los móviles de la familia tengan la 6.0, y antes hace una copia. No tienes que hacer nada.
 Diese Datei ist nicht verschlüsselt. Jeder, der sie öffnet, kann alles lesen. Zum Sichern nimm besser „Sicherung speichern“.	Este archivo no está cifrado. Quien lo abra puede leerlo todo. Para una copia usa mejor «Guardar copia de seguridad».
 Dieser Eintrag lässt sich nicht mehr lesen.	Esta entrada ya no se puede leer.
-Drei Minuten ohne Ton zeigen das Wichtigste. Du findest es unter „Mehr“, es lädt erst auf deinen Tipp.	Tres minutos sin sonido muestran lo más importante. Lo encuentras en «Más», solo se carga si lo tocas.
+Vier Minuten ohne Ton zeigen das Wichtigste. Du findest es unter „Mehr“, es lädt erst auf deinen Tipp.	Cuatro minutos sin sonido muestran lo más importante. Lo encuentras en «Más», solo se carga si lo tocas.
 Vier Minuten, ohne Ton: die wichtigsten Stellen der App. Das Video wird einmal von GitHub geladen, etwa 4 MB. GitHub sieht dabei die IP-Adresse, Einträge werden nicht übertragen. Familie und Namen im Video sind erfunden.	Cuatro minutos, sin sonido: lo más importante de la app. El vídeo se carga una vez desde GitHub, unos 4 MB. GitHub ve la dirección IP, no se transmiten entradas. La familia y los nombres del vídeo son inventados.
 Ein Tipp auf das Mikrofon genügt	Basta un toque en el micrófono
 Ein Tipp auf das Mikrofon macht eine Pause.	Toca el micrófono para hacer una pausa.
@@ -3773,10 +3771,8 @@ Archiv	Archivo
 Hier stehen die neuesten {0} erledigten Termine. Ältere findet die Suche unter „Mehr“.	Aquí están las {0} citas hechas más recientes. La búsqueda en «Más» encuentra las anteriores.
 Erledigte Termine, für alle in der Familie.	Citas hechas, para toda la familia.
 Was passiert nach einem Termin?	¿Qué pasa después de una cita?
-Sechs Stunden nach dem Beginn fragt die App in einem Fenster, ob der Termin erledigt ist. „Erledigt“ legt ihn ins Archiv, „Verschieben“ gibt ihm einen neuen Tag, und bei „Später“ fragt sie am nächsten Tag noch einmal. Das Archiv steht unten bei den Terminen. Gefragt wird nur, wer den Termin ändern darf, und nur bei einmaligen Terminen der letzten zwei Wochen.\n\nMit „Gelesen“ verschwindet ein Termin von „Heute“, aber nur auf diesem Handy. Die Erinnerung kommt trotzdem.	Seis horas después del inicio, una ventana pregunta si la cita está hecha. «Hecho» la guarda en el archivo, «Aplazar» le da un nuevo día y con «Más tarde» la app vuelve a preguntar al día siguiente. El archivo está al final de las citas. Solo se pregunta a quien puede cambiar la cita, y solo por citas únicas de las últimas dos semanas.\n\nCon «Leído» una cita desaparece de «Hoy», pero solo en este móvil. El recordatorio llega igualmente.
 Nach dem Termin	Después de la cita
 Sechs Stunden danach fragt die App, ob er erledigt ist oder verschoben werden soll. Erledigtes liegt im Archiv, und „Gelesen“ räumt Termine von „Heute“ weg.	Seis horas después, la app pregunta si está hecha o hay que aplazarla. Lo hecho está en el archivo, y «Leído» quita citas de «Hoy».
-Im Archiv liegen erledigte Termine. Die App fragt sechs Stunden nach einem Termin, ob er erledigt ist.	En el archivo están las citas hechas. La app pregunta seis horas después de una cita si está hecha.
 Ab wann gilt die Änderung?	¿Desde cuándo vale el cambio?
 Ab {0} beenden	Terminar desde {0}
 Alle 3 Monate	Cada 3 meses
@@ -3958,7 +3954,6 @@ Kita oder Schule wartet auf eine Antwort.	La guardería o escuela espera una res
 Kita oder Schule wartet auf {0} Antworten.	La guardería o escuela espera {0} respuestas.
 Kita und Schule per QR-Code (Beta)	Guardería y escuela por código QR (beta)
 Kita, Schule oder Verein bekommt nur, was du auswählst, und gibt dir Elternbriefe und Termine zurück. Alles wandert als verschlüsselter QR-Code von Bildschirm zu Kamera. Das ist noch eine Beta, und die Einrichtung braucht Zwergentakt auch.	La guardería, escuela o club solo recibe lo que eliges y te da cartas y citas. Todo pasa como código QR cifrado de pantalla a cámara. Todavía es una beta, y la organización también necesita Zwergentakt.
-Kita, Übergabe per QR-Code, Babysitter und Tagesmutter	Guardería, entrega por código QR, canguro y cuidadora
 Kontakte und weitere Angaben trägst du auf der Notfallkarte ein, Abholberechtigte unter „Kita“.	Los contactos y otros datos se anotan en la ficha de emergencia, y quién puede recoger, en «Guardería».
 Langsamer	Más lento
 Lesen kann sie nur, wer die Datei und einen gültigen Code hat. Jede Person hat einen eigenen. Der Einladungscode gilt einmal, danach bekommt das Handy einen neuen. Google Drive oder ein anderer Speicherort sieht nur eine verschlüsselte Datei (AES-256) mit Name, Größe und Zeit.	Solo puede leerlo quien tenga el archivo y un código válido. Cada persona tiene el suyo. El código de invitación vale una vez, después el móvil recibe uno nuevo. Google Drive u otro lugar solo ve un archivo cifrado (AES-256) con nombre, tamaño y hora.
@@ -3974,7 +3969,7 @@ Nachricht der Familie	Mensaje de la familia
 Name, zum Beispiel Kita Sonnenschein	Nombre, por ejemplo Guardería Sol
 Name, zum Beispiel Tablet Marienkäfer	Nombre, por ejemplo Tableta Mariquitas
 Neue Codes für alle anderen	Códigos nuevos para todos los demás
-Noch kein Kind. Sobald eine Familie ihren Code zeigt und du ihn scannst, steht es hier.	Aún no hay niños. En cuanto una familia muestre su código y lo escanees, aparecerá aquí.
+Noch kein Kind. Sobald du den Code einer Familie scannst, steht das Kind hier.	Aún no hay niños. En cuanto una familia muestre su código y lo escanees, aparecerá aquí.
 Noch keine Angaben gezeigt	Aún no se han mostrado datos
 Ohne eigenes Gerät	Sin dispositivo propio
 Organisation	Organización
@@ -4584,7 +4579,6 @@ Abgeholt: {0}	Recogido: {0}
 Bei Übergaben zeigt die App nur noch einen Code. Ist es viel, verbindet er die beiden Android-Handys direkt, ohne Internet und verschlüsselt.	En las entregas la app solo muestra un código. Si hay mucho, conecta directamente los dos móviles Android, cifrado y sin internet.
 Beide Geräte müssen im selben WLAN sein. Das andere verbindet sich nach dem Scannen von selbst.	Los dos dispositivos deben estar en la misma Wi-Fi. El otro se conecta solo después de escanear.
 Der Code verbindet die beiden Handys, die Angaben gehen dann direkt hinüber. Dafür öffnet dieses Handy kurz ein eigenes WLAN, das nicht ins Internet führt. Android fragt deshalb nach „Geräte in der Nähe“. Deinen Standort nutzt die App nicht.	El código conecta los dos móviles y los datos pasan directamente. Para ello este móvil abre un momento su propia Wi-Fi, que no lleva a internet. Por eso Android pregunta por los «Dispositivos cercanos». La app no usa tu ubicación.
-Der Termin wiederholt sich. Gelöscht werden alle Tage.	La cita se repite. Se borrarán todos los días.
 Die Geräte haben sich nicht gefunden. Lass den Code auf dem anderen Gerät offen, schalte hier WLAN ein, scanne noch einmal und tippe bei der Frage von Android auf „Verbinden“. Klappt es nicht, tippe dort auf „Klappt nicht?“.	Los dispositivos no se han encontrado. Deja el código abierto en el otro dispositivo, activa aquí la Wi-Fi, escanea otra vez y toca «Conectar» cuando Android pregunte. Si no funciona, toca allí «¿No funciona?».
 Dieses Handy ist in keinem WLAN und kann gerade keines öffnen. Schalte WLAN ein und den Flugmodus oder einen eigenen Hotspot aus. Oder lass viele kleine Codes nacheinander durchlaufen.	Este móvil no está en ninguna Wi-Fi y ahora no puede abrir una. Activa la Wi-Fi y desactiva el modo avión o tu propio punto de acceso. O deja pasar muchos códigos pequeños uno tras otro.
 Direkt abgeglichen: {0}	Sincronizado directamente: {0}
@@ -4626,9 +4620,9 @@ Drei passen in die Leiste. Nimm zuerst einen Eintrag heraus.	En la barra caben t
 Darf ich die App auch geschäftlich nutzen?	¿Puedo usar la app también en el trabajo o la empresa?
 Ja. Private und geschäftliche Nutzung sind gleichgestellt. Familien, Kitas, Tagespflege, Hebammen, Schulen, Vereine und Firmen nutzen die aktuellen Versionen kostenlos. Spätere Versionen können kostenpflichtige Teile enthalten, die sind dann gekennzeichnet. Die App verkaufen oder kommerziell anbieten darf niemand.	Sí. El uso privado y el profesional se tratan por igual. Familias, guarderías, cuidadoras, matronas, escuelas, clubes y empresas usan gratis las versiones actuales. Las versiones posteriores pueden incluir partes de pago, que estarán señaladas. Nadie puede vender la app ni ofrecerla comercialmente.
 Darf ich den Quellcode verändern?	¿Puedo modificar el código fuente?
-Ja, aber nur für dich privat. Veränderte Fassungen darfst du nicht veröffentlichen, weitergeben oder kommerziell anbieten. Offen ist der Quellcode, damit alle nachsehen können, was die App mit ihren Daten macht. Die unveränderte App darfst du gern kostenlos weitergeben.	Sí, pero solo para tu uso privado. No puedes publicar, pasar a otros ni ofrecer comercialmente versiones modificadas. El código fuente está abierto para que todos puedan ver qué hace la app con sus datos. Puedes compartir gratis la app sin modificar.
+Ja, privat: für dich, deine Familie, Freunde und private Elterngruppen. Auch Kitas, Schulen, gemeinnützige Vereine und Ehrenamtliche dürfen ihn für den eigenen Bedarf verändern. Veränderte Fassungen darfst du nicht veröffentlichen, darüber hinaus weitergeben oder kommerziell anbieten. Offen ist der Quellcode, damit alle nachsehen können, was die App mit ihren Daten macht. Die unveränderte App darfst du gern kostenlos weitergeben.	Sí, de forma privada: para ti, tu familia, tus amigos y grupos privados de padres. También las guarderías, los colegios, las asociaciones sin ánimo de lucro y los voluntarios pueden modificarlo para sus propias necesidades. No puedes publicar, pasar fuera de ese círculo ni ofrecer comercialmente versiones modificadas. El código fuente está abierto para que todos puedan ver qué hace la app con sus datos. Puedes compartir gratis la app sin modificar.
 Private und geschäftliche Nutzung sind gleichgestellt: Auch Einrichtungen nutzen die aktuellen Versionen kostenlos.	El uso privado y el profesional se tratan por igual: también las instituciones usan gratis las versiones actuales.
-Die aktuellen Versionen sind kostenlos, privat wie geschäftlich. Den Quellcode darf jeder ansehen und für sich privat verändern. Veränderte Fassungen zu veröffentlichen oder die App kommerziell anzubieten ist nicht erlaubt.	Las versiones actuales son gratuitas, tanto para uso privado como profesional. Cualquiera puede ver el código fuente y modificarlo para su uso privado. No se permite publicar versiones modificadas ni ofrecer la app comercialmente.
+Die aktuellen Versionen sind kostenlos, privat wie geschäftlich. Den Quellcode darf jeder ansehen und privat, für die eigene Kita oder ein Ehrenamt verändern. Veränderte Fassungen zu veröffentlichen oder die App kommerziell anzubieten ist nicht erlaubt.	Las versiones actuales son gratuitas, tanto para uso privado como profesional. Cualquiera puede ver el código fuente y modificarlo de forma privada, para su guardería o su voluntariado. No se permite publicar versiones modificadas ni ofrecer la app comercialmente.
 Schlaf unter 5 Minuten zählt nicht und wird nicht gespeichert.	El sueño de menos de 5 minutos no cuenta y no se guarda.
 Den Guide findest du jederzeit ganz unten im Reiter „Mehr“.	Encuentras la guía en cualquier momento abajo del todo en la pestaña «Más».
 Von Seite zu Seite: Heute, Tagebuch, Orga, Statistik und Mehr liegen nebeneinander, nach links kommt die nächste. Auf allen anderen Seiten geht es nach rechts zurück.\n\nZum Blättern: auf „Heute“ auf Datum, Bogen und der Karte darunter von Tag zu Tag, dazu im Kalender, bei Hobbys, Speiseplan und Budgetplaner, beim Nachtragen im Tagebuch und bei Fotos im Album.\n\nZum Abhaken: Aufgaben, Gewohnheiten, Hausaufgaben und Einkäufe nach rechts wischen. Zum Löschen: Termine in „Alle Termine“, Nachrichten an der Familienpinnwand und Einkäufe nach links wischen. „Rückgängig“ oder eine Nachfrage schützt vor Versehen.\n\nVon oben nach unten gewischt, gleicht die App ab. Für alles gibt es weiter einen Knopf. Mit der Maus am Computer lässt sich nicht wischen, mit dem Finger auf einem Touchscreen schon. Auch Gerichte im Speiseplan löschst du mit einem Wisch nach links.	De página en página: Hoy, Diario, Orga, Estadísticas, Más están una al lado de otra, hacia la izquierda viene la siguiente. En todas las demás páginas, deslizar a la derecha vuelve atrás.\n\nPara pasar página: en «Hoy», desliza sobre la fecha, el arco o la tarjeta de debajo para ir de un día a otro. También funciona en el calendario, las aficiones, el menú semanal y el presupuesto, al añadir entradas pasadas en el diario y en las fotos del álbum.\n\nPara marcar: desliza a la derecha tareas, hábitos, deberes y compras. Para eliminar: desliza a la izquierda las citas en «Todas las citas», los mensajes del tablón familiar y las compras. Un botón para deshacer o una pregunta evita errores.\n\nAl deslizar de arriba abajo, la app se sincroniza. Sigue habiendo un botón para todo. Con el ratón del ordenador no se puede deslizar, pero sí con el dedo en una pantalla táctil. Los platos del menú también se borran deslizando a la izquierda.
@@ -4763,3 +4757,697 @@ Das entscheidest du für jede Person einzeln, auch bei Großeltern. Beides zusam
 Wie soll die Person dabei sein?	¿Cómo debe participar la persona?
 In welche Familie?	¿En qué familia?
 Eine Rolle wirkt erst, wenn die Person mit einer Einladung auf dem eigenen Handy zur Familie gehört. Wer nur über „Betreuung“ verbunden ist, sieht außerhalb einer Übergabe nichts.	Un rol solo tiene efecto cuando la persona se ha unido a la familia en su propio móvil con una invitación. Quien solo está conectado mediante «Cuidado» no ve nada fuera de una entrega.
+2 Std vorher	2 h antes
+Alle Termine aus dieser Datei sind schon eingetragen.	Todas las citas de este archivo ya están anotadas.
+Alle abwählen	Deseleccionar todo
+Alle auswählen	Seleccionar todo
+Alle löschen	Borrar todas
+Alle zwei Wochen	Cada dos semanas
+Als Bild versenden	Enviar como imagen
+Angaben für Kita oder Schule, Babysitter und Tagesmutter	Información para la guardería o la escuela, canguro y cuidadora
+Das Bild konnte nicht erstellt werden.	No se pudo crear la imagen.
+Das Einlesen ist einmalig und kein Abgleich. Höchstens 500 Termine gehen auf einmal. Wiederholungen, die Zwergentakt nicht kennt, werden für ein Jahr einzeln eingetragen.	La importación se hace una sola vez y no sincroniza. Como máximo 500 citas a la vez. Las repeticiones que Zwergentakt no conoce se anotan una a una durante un año.
+Das ist keine Kalenderdatei. Sie endet meist auf .ics.	Este no es un archivo de calendario. Suele terminar en .ics.
+Der Kalender beginnt immer beim aktuellen Monat, und „Was möchtet ihr festhalten?“ fragt jetzt auch nach der Kita. Im Browser und unter Windows stimmt jetzt die Sommerzeit. Prüft dort eingetragene Termine für den Sommer, sie können um eine Stunde verschoben sein.	El calendario empieza siempre en el mes actual, y «¿Qué queréis registrar?» pregunta ahora también por la guardería. En el navegador y en Windows el horario de verano ya es correcto. Revisad las citas de verano anotadas allí, pueden estar desplazadas una hora.
+Der Termin dauert länger als der Abstand bis zum nächsten Mal.	La cita dura más que el intervalo hasta la próxima vez.
+Der Termin wiederholt sich. Soll er nur einmal ausfallen oder ganz weg?	La cita se repite. ¿Debe saltarse solo una vez o borrarse del todo?
+Diese Woche	Esta semana
+Dieser Monat	Este mes
+Einmal ausfallen lassen	Saltar una vez
+Eltern übernehmen Termine aus Dateien mit der Endung .ics, zum Beispiel vom Verein oder vom Abfallkalender. Vorher siehst du alles und wählst aus.	Los padres importan citas de archivos que terminan en .ics, por ejemplo del club o de la recogida de basuras. Antes lo ves todo y eliges.
+Ende hinzufügen	Añadir fin
+Ende ändern	Cambiar fin
+Fällt am {0} aus. Zurück geht es im Termin unter „Mehr“.	Se salta el {0}. Puedes deshacerlo en la cita, en «Más».
+Fällt aus am {0}	Se salta el {0}
+Gelesen wird nur auf diesem Gerät. Vergangenes fehlt hier. Tippe an, was nicht übernommen werden soll.	El archivo solo se lee en este dispositivo. Lo pasado no aparece. Toca lo que no se deba importar.
+Im Archiv liegen erledigte Termine. Hier verschickst du den Kalender auch als Bild und liest Kalenderdateien ein.	En el archivo están las citas hechas. Aquí también envías el calendario como imagen e importas archivos de calendario.
+In dieser Datei stehen keine kommenden Termine.	En este archivo no hay citas próximas.
+Ja, aus einer Kalenderdatei mit der Endung .ics. Viele Kalender, Schulen, Vereine und Abfallbetriebe bieten sie an. Eltern lesen sie unter „Alle Termine“, „Archiv, Export und mehr“ ein und wählen vorher aus, was übernommen wird. Gelesen wird nur auf diesem Gerät. Ändert sich der andere Kalender, liest du die Datei neu ein. Was schon eingetragen ist, kommt nicht doppelt.	Sí, desde un archivo de calendario que termina en .ics. Muchos calendarios, escuelas, clubes y servicios de basuras los ofrecen. Los padres los importan en «Todas las citas», «Archivo, exportación y más» y eligen antes qué se importa. El archivo solo se lee en este dispositivo. Si el otro calendario cambia, vuelve a importar el archivo. Lo que ya está anotado no se duplica.
+Jährlich	Cada año
+Kalender als Bild versenden	Enviar calendario como imagen
+Kalender versenden	Enviar calendario
+Kalenderdatei einlesen (.ics)	Importar archivo de calendario (.ics)
+Kalenderdateien (.ics)	Archivos de calendario (.ics)
+Kalenderdateien einlesen	Importar archivos de calendario
+Kann ich Termine aus einem anderen Kalender übernehmen?	¿Puedo importar citas de otro calendario?
+Kleine Korrekturen	Pequeñas correcciones
+Länger als ein Jahr geht nicht.	No puede durar más de un año.
+Mehr: Wiederholen, Erinnern, Notiz	Más: repetir, recordar, nota
+Mit Terminliste	Con lista de citas
+Mitbringliste, Schließtage, Speiseplan und wer abholen darf	Cosas para traer, días de cierre, menú y quién puede recoger
+Neue Wiederholungen	Nuevas repeticiones
+Nur Kalenderansicht	Solo la vista de calendario
+Nur am {0}	Solo el {0}
+Ohne Ende	Sin fin
+Ohne Liste, Orte und Notizen. Private Termine stehen nur als „Privater Termin“ darin. Wer die Datei bekommt, kann sie lesen.	Sin lista, lugares ni notas. Las citas privadas solo aparecen como «Cita privada». Quien reciba el archivo puede leerlo.
+Schulferien, Elternabende und Fristen	Vacaciones escolares, reuniones y plazos
+Sechs Stunden nach dem Beginn, bei Terminen mit Ende nach dem Ende, fragt die App in einem Fenster, ob der Termin erledigt ist. „Erledigt“ legt ihn ins Archiv, „Verschieben“ gibt ihm einen neuen Tag, und bei „Später“ fragt sie am nächsten Tag noch einmal. Das Archiv steht unten bei den Terminen. Gefragt wird nur, wer den Termin ändern darf, und nur bei einmaligen Terminen der letzten zwei Wochen.\n\nMit „Gelesen“ verschwindet ein Termin von „Heute“, aber nur auf diesem Handy. Die Erinnerung kommt trotzdem.	Seis horas después del inicio, o del final si lo hay, una ventana pregunta si la cita está hecha. «Hecho» la guarda en el archivo, «Aplazar» le da un nuevo día y con «Más tarde» la app vuelve a preguntar al día siguiente. El archivo está al final de las citas. Solo se pregunta a quien puede cambiar la cita, y solo por citas únicas de las últimas dos semanas.\n\nCon «Leído» una cita desaparece de «Hoy», pero solo en este móvil. El recordatorio llega igualmente.
+Termine aus der Datei	Citas del archivo
+Termine mit Ende und über mehrere Tage	Citas con fin y de varios días
+Termine wiederholen sich auch alle zwei Wochen oder jährlich. Fällt einer einmal aus, bleibt der Rest der Reihe stehen.	Las citas también se repiten cada dos semanas o cada año. Si una se salta, el resto de la serie se mantiene.
+Tippe am Termin auf den Papierkorb und dann auf „Nur am“ mit dem Tag. Oder öffne den Termin und tippe unter „Mehr“ auf „Einmal ausfallen lassen“. Dort holst du den Tag auch wieder zurück.	Toca la papelera de la cita y luego «Solo el» con el día. O abre la cita y toca «Saltar una vez» en «Más». Allí también recuperas el día.
+Vom Elternabend bis zur Klassenfahrt: Beim Eintragen wählst du jetzt auch ein Ende oder ganze Tage. Das Formular ist kürzer, Seltenes steht hinter „Mehr“.	Desde la reunión de padres hasta la excursión de clase: al anotar eliges ahora también un fin o días enteros. El formulario es más corto, lo que se usa poco está en «Más».
+Was soll darauf sein?	¿Qué debe incluir?
+Welches Mal fällt aus?	¿Qué fecha se salta?
+Wie lasse ich einen Termin einmal ausfallen?	¿Cómo salto una cita una sola vez?
+Woche, Monat oder Jahr ohne Terminliste, als PDF oder als Bild zum direkten Verschicken.	Semana, mes o año sin la lista de citas, en PDF o como imagen para enviar directamente.
+Wähle mindestens einen Termin aus.	Elige al menos una cita.
+weitere bitte später neu einlesen	importa el resto más adelante
+{0} Termine	{0} fechas
+Übernommen: {0}	Importadas: {0}
+{0} bis {1} Uhr	{0} a {1}
+Alles, was danach in die Datei geschrieben wird, nicht mehr. Die App nimmt den Schlüssel der Person heraus und verschlüsselt alles Weitere mit einem neuen. Was die Person schon auf dem Handy hat, bleibt dort, und ältere Fassungen der Datei kann sie weiterhin öffnen, wenn sie eine hat. Nimm ihr deshalb auch am Speicherort den Zugriff, zum Beispiel in Google Drive. Alles Genaue steht unter „Mehr“, „Zugriff und Übertragung“.	Nada de lo que se escriba después en el archivo. La app retira la clave de la persona y cifra todo lo siguiente con una nueva. Lo que la persona ya tiene en su móvil se queda allí, y puede seguir abriendo versiones antiguas del archivo si tiene alguna. Quítale por eso también el acceso en Google Drive (por ejemplo). Todos los detalles están en «Más», «Acceso y transmisión».
+Andere Einrichtung	Otro centro
+Aus früheren Gerichten wählen	Elegir de platos anteriores
+Bitte erst aktualisieren	Primero hay que actualizar
+Bitte nimm mindestens Version 6.0.32.	Usa al menos la versión 6.0.32.
+Code abgelaufen	Código caducado
+Code für die Sicherung aus Zwergentakt: {0}	Código de la copia de seguridad de Zwergentakt: {0}
+Code für diese Sicherung	Código de esta copia de seguridad
+Damit ein neues Handy nicht mit allem auf einmal beginnt. Ausgewählt ist, was im Alter deines Kindes die meisten brauchen. Alles andere ist da und nur ausgeblendet: Unten auf der Seite „Orga“ steht, was fehlt und wo du es einblendest, und die Suche unter „Mehr“ findet alles.	Para que un móvil nuevo no empiece con todo de golpe. Está seleccionado lo que más se necesita a la edad de tu hijo o hija. Todo lo demás está ahí, solo oculto: abajo en la página «Orga» ves qué falta y dónde mostrarlo, y la búsqueda en «Más» lo encuentra todo.
+Das entfernte Gerät kennt euren bisherigen Schlüssel noch. Mit einem neuen kann es nichts mehr lesen, was Familien euch ab jetzt schicken.\n\nDanach zeigt ihr den anderen Geräten euren Stand, und jede Familie scannt euren Verbindungscode einmal neu. Kinder und Dokumente bleiben.	El dispositivo retirado todavía conoce vuestra clave actual. Con una nueva ya no podrá leer nada de lo que las familias os envíen a partir de ahora.\n\nDespués mostráis vuestro estado a los demás dispositivos, y cada familia escanea una vez más vuestro código de conexión. Los niños y los documentos se conservan.
+Das sind neue Eltern. Vergleiche die Prüfzahl mit der auf ihrem Handy:\n\n{0}	Son padres nuevos. Compara el número de control con el de su móvil:\n\n{0}
+Der Code kommt aus einer älteren Version. Aktualisiere Zwergentakt auf dem anderen Handy und zeige den Code dort noch einmal.	El código viene de una versión anterior. Actualiza Zwergentakt en el otro móvil y vuelve a mostrar allí el código.
+Die .ics-Datei lesen zum Beispiel Google Kalender, Outlook und Apple ein. Private Termine fehlen darin ganz. Spätere Änderungen kommen dort nicht von selbst an.	El archivo .ics lo leen, por ejemplo, Google Calendar, Outlook y Apple. Las citas privadas no aparecen en él. Los cambios posteriores no llegan allí por sí solos.
+Die Einladung gilt 7 Tage. Auf dem anderen Handy muss mindestens Version 6.0.32 installiert sein.	La invitación vale 7 días. El otro móvil necesita al menos la versión 6.0.32.
+Die Rolle bestimmt, was jemand sehen und ändern darf. Jede Person hat einen eigenen Schlüssel, und jedes Handy prüft, von wem eine Änderung kommt. Bereiche, die jemand nicht sehen soll, liegen für diese Person unlesbar in der Datei. Das gilt, sobald alle Handys mindestens Version 6.0.32 haben. Wer die Familie verlässt, kann Neues nicht mehr lesen, behält aber, was schon auf dem Handy war.	El rol determina qué puede ver y cambiar alguien. Cada persona tiene su propia clave, y cada móvil comprueba de quién viene un cambio. Las áreas que alguien no debe ver están en el archivo de forma ilegible para esa persona. Esto se aplica en cuanto todos los móviles tengan al menos la versión 6.0.32. Quien deja la familia ya no puede leer nada nuevo, pero conserva lo que ya tenía en el móvil.
+Die gemeinsame Datei kommt nicht von Eltern eurer Familie. Sobald ein Elternteil abgleicht, geht es weiter.	El archivo compartido no viene de los padres de vuestra familia. En cuanto uno de los padres sincronice, se sigue.
+Die Übersicht aller Zähne lässt sich als Bild versenden oder ausdrucken.	La vista de todos los dientes se puede enviar o imprimir como imagen.
+Diese Rückgabe gilt nicht mehr. Jeder Code zählt nur einmal. Eure Einträge bleiben, wie sie sind.	Esta devolución ya no es válida. Cada código cuenta una sola vez. Vuestras entradas se quedan como están.
+Diese Übergabe gilt nicht mehr, jeder Code zählt nur einmal. Lass dir von den Eltern einen neuen zeigen.	Esta entrega ya no es válida, cada código cuenta una sola vez. Pide a los padres que te muestren uno nuevo.
+Dieser Code öffnet deine Sicherungen auf einem anderen Handy. Ohne ihn kommt auch dort niemand an deine Einträge, auch du nicht. Er gilt für alle Sicherungen ab jetzt.	Este código abre tus copias de seguridad en otro móvil. Sin él, nadie accede allí a tus entradas, tampoco tú. Vale para todas las copias a partir de ahora.
+Dieses Gerät kann nicht prüfen, von wem der Code kommt. Zeigt ihn noch einmal neu, er gilt eine Stunde. Ist das andere Gerät neu im Team oder hat es eine ältere Version, gleicht euch zuerst mit dem Gerät eines Admins ab.	Este dispositivo no puede comprobar de quién viene el código. Volved a mostrarlo, vale una hora. Si el otro dispositivo es nuevo en el equipo o tiene una versión anterior, sincronizad primero con el dispositivo de un administrador.
+Du bestimmst, wer was sieht	Tú decides quién ve qué
+Eigene Rechte	Permisos propios
+Eigene Schlüssel für jede Person kommen beim nächsten Abgleich eines Elternteils.	Las claves propias de cada persona llegan la próxima vez que sincronice uno de los padres.
+Eigene Schlüssel für jede Person kommen, sobald alle mindestens Version 6.0.32 haben. Es fehlt noch: {0}	Las claves propias de cada persona llegan en cuanto todos tengan al menos la versión 6.0.32. Falta todavía: {0}
+Ein Code gilt nur eine Stunde. Lass ihn auf dem anderen Handy noch einmal zeigen. Hilft das nicht, geht auf einem der beiden Handys die Uhr falsch.	Un código vale solo una hora. Pide que lo muestren de nuevo en el otro móvil. Si no ayuda, el reloj de uno de los dos móviles va mal.
+Ein Code zur Übergabe gilt eine Stunde und nur einmal, eine Einladung 7 Tage. Für jede Übergabe gibt es neue Schlüssel.	Un código de entrega vale una hora y una sola vez, una invitación 7 días. Cada entrega usa claves nuevas.
+Ein Code, der alles öffnet, entfällt. Jedes Handy prüft selbst, wer was ändern durfte, und verborgene Bereiche kann niemand sonst lesen. Die App stellt von selbst um, sobald alle Handys der Familie diese Version haben.	Ya no hay un código que lo abra todo. Cada móvil comprueba por sí mismo quién podía cambiar qué, y nadie más puede leer las áreas ocultas. La app hace el cambio sola en cuanto todos los móviles de la familia tengan esta versión.
+Einkaufslisten, Essensplan, To-do-Liste, Budget, Vorrat und Packlisten	Listas de la compra, menú de casa, lista de tareas, presupuesto, reservas y listas de equipaje
+Entfernt es im Team und sagt sofort eurem Träger Bescheid. Eine Meldung an die Datenschutzaufsicht kann innerhalb von 72 Stunden nötig sein. Das verlorene Gerät behält den bisherigen Schlüssel eurer Organisation. Nehmt danach einen neuen, die App fragt beim Entfernen. Dann scannen die Familien euren Verbindungscode einmal neu.	Retiradlo del equipo y avisad enseguida a la entidad responsable. Puede ser necesario avisar a la autoridad de protección de datos en 72 horas. El dispositivo perdido conserva la clave actual de vuestra organización. Tomad después una nueva, la app lo pregunta al retirarlo. Entonces las familias escanean una vez más vuestro código de conexión.
+Essen eintragen: {0}	Anotar comida: {0}
+Essensplan	Menú de casa
+Essensplan für zu Hause	Menú de casa
+Freiwillig. Deine Sicherungen öffnet nur dein Wiederherstellungscode.	Opcional. Solo tu código de recuperación abre tus copias de seguridad.
+Frühere Gerichte	Platos anteriores
+Für andere Kalender (.ics)	Para otros calendarios (.ics)
+Für den Anfang genügt wenig, der Rest bleibt ausgeblendet. Tippe an, was ihr sonst noch braucht. In den Einstellungen könnt ihr das jederzeit ändern.	Para empezar basta con poco, el resto queda oculto. Toca lo que necesitéis además. Podéis cambiarlo en los ajustes cuando queráis.
+Für den Anfang ist ausgewählt, was zum Alter passt. Tippe an, was dazukommt oder weg soll. In den Einstellungen könnt ihr das jederzeit ändern.	Para empezar está seleccionado lo adecuado a la edad. Toca lo que quieras añadir o quitar. Podéis cambiarlo en los ajustes cuando queráis.
+Gelten die Rechte auch, wenn jemand trickst?	¿Valen los permisos aunque alguien haga trampa?
+Gerade ausgeblendet, zurück unter „Menüs anpassen“: {0}	Oculto ahora, se recupera en «Personalizar los menús»: {0}
+Gesichert. Nur er öffnet deine Sicherungen auf einem anderen Handy.	Protegido. Solo este código abre tus copias de seguridad en otro móvil.
+Gib den Code ein, den du zu dieser Sicherung notiert oder bekommen hast. Ältere Sicherungen öffnet ein Code aus eurer Familie, der damals auf dem Handy eines anderen Elternteils bei deinem Namen stand.	Introduce el código que anotaste o recibiste para esta copia. Las copias antiguas se abren con un código de vuestra familia que entonces aparecía junto a tu nombre en el móvil del otro padre o madre.
+Hat jede Person ihren eigenen Schlüssel, kann das Handy nicht gezeigte Bereiche auch in der Datei nicht lesen. Den Stand zeigt die Seite „Familie“ beim Abgleich.	Si cada persona tiene su propia clave, el móvil tampoco puede leer en el archivo las áreas no mostradas. La página «Familia» indica el estado en la sincronización.
+Heute zu Hause	Hoy en casa
+Ihr seid schon mit einer Einrichtung dieses Namens verbunden, aber der Schlüssel ist ein anderer. Das ist richtig, wenn sie ihn erneuert hat. Frag dort nach und vergleiche die Prüfzahl:\n\n{0}	Ya estáis conectados con un centro de este nombre, pero la clave es otra. Es correcto si la ha renovado. Pregunta allí y compara el número de control:\n\n{0}
+Ja, sobald alle Handys der Familie mindestens Version 6.0.32 haben. Dann hat jede Person einen eigenen Schlüssel und unterschreibt damit, was sie einträgt. Jedes Handy prüft selbst, ob die Person das durfte, und übergeht alles andere. Bereiche, die jemand nicht sehen soll, liegen für diese Person unlesbar in der Datei. Einen Code, der alles öffnet, gibt es nicht mehr.\n\nEine Einladung gilt für eine Person, ein Handy und 7 Tage. Ein QR-Code zur Übergabe gilt eine Stunde und nur einmal. Was jemand schon gesehen hat, kann auch ein neuer Schlüssel nicht zurückholen.	Sí, en cuanto todos los móviles de la familia tengan al menos la versión 6.0.32. Entonces cada persona tiene su propia clave y firma con ella lo que anota. Cada móvil comprueba por sí mismo si la persona podía hacerlo e ignora todo lo demás. Las áreas que alguien no debe ver están en el archivo de forma ilegible para esa persona. Ya no hay un código que lo abra todo.\n\nUna invitación vale para una persona, un móvil y 7 días. Un código QR de entrega vale una hora y una sola vez. Lo que alguien ya ha visto tampoco lo recupera una clave nueva.
+Ja. Unter „Alle Termine“, „Archiv, Export und mehr“, „Kalender exportieren“ speicherst du eine Kalenderdatei mit der Endung .ics. Google Kalender, Outlook, Apple und viele andere lesen sie ein. Private Termine fehlen darin ganz. Die Datei ist eine Momentaufnahme: Ändert sich bei euch etwas, speicherst du sie neu.	Sí. En «Todas las citas», «Archivo, exportación y más», «Exportar calendario» guardas un archivo de calendario terminado en .ics. Lo leen Google Calendar, Outlook, Apple y muchos otros. Las citas privadas no aparecen en él. El archivo es una instantánea: si algo cambia, guárdalo de nuevo.
+Jede Person hat ihren eigenen Schlüssel. Rechte gelten auch, wenn jemand eine veränderte App benutzt.	Cada persona tiene su propia clave. Los permisos valen aunque alguien use una app modificada.
+Jede Person mit eigenem Schlüssel	Cada persona con su propia clave
+Jedes Handy prüft selbst, ob eine Änderung erlaubt war, auch wenn jemand eine veränderte App benutzt. Das gilt, sobald alle Handys mindestens Version 6.0.32 haben und jede Person ihren eigenen Schlüssel hat. Vorher verhindern die Rollen nur versehentliche Änderungen.	Cada móvil comprueba por sí mismo si un cambio estaba permitido, aunque alguien use una app modificada. Esto se aplica en cuanto todos los móviles tengan al menos la versión 6.0.32 y cada persona su propia clave. Antes, los roles solo evitan cambios por error.
+Kann ich unsere Termine in einen anderen Kalender mitnehmen?	¿Puedo llevar nuestras citas a otro calendario?
+Mit Code	Con código
+Mit einem Code, den du dir einmal aufschreibst, oder mit einem eigenen Passwort. Beides öffnet die Sicherung auch auf einem neuen Handy. Auf diesem Handy fragt die App nicht danach.	Con un código que anotas una vez o con una contraseña propia. Ambos abren la copia también en un móvil nuevo. En este móvil la app no lo pide.
+Neuer Schlüssel	Clave nueva
+Neuer Schlüssel für die Organisation?	¿Clave nueva para la organización?
+Neuer Schlüssel gilt	La clave nueva ya vale
+Neuer Schlüssel von {0}?	¿Clave nueva de {0}?
+Nicht auf einem Handy mit der Rolle „Kind“, auch nicht über Suche, Sicherung oder Papierkorb. Auf deinem eigenen Handy hält die Elternsperre die Seite geschlossen. Eltern sowie Großeltern und Betreuung sehen und ändern sie, für andere Rollen gibst du sie frei.\n\nHat in der Familie jede Person ihren eigenen Schlüssel, liegt die Liste in der gemeinsamen Datei so verschlüsselt, dass ein Handy ohne dieses Recht sie nicht lesen kann. Fotos und Aufnahmen bleiben auf dem Handy, auf dem du sie gemacht hast.	No en un móvil con el rol «Niño», tampoco a través de la búsqueda, la copia de seguridad o la papelera. En tu propio móvil, el bloqueo parental mantiene cerrada la página. Padres, abuelos y cuidadores la ven y la cambian, para otros roles la puedes permitir.\n\nSi en la familia cada persona tiene su propia clave, la lista está cifrada en el archivo compartido de modo que un móvil sin este permiso no puede leerla. Las fotos y grabaciones se quedan en el móvil con el que las hiciste.
+Noch nicht notiert. Bis dahin öffnet deine Sicherungen jeder mit dieser App.	Todavía sin anotar. Hasta entonces, cualquiera con esta app puede abrir tus copias.
+Noch ungeschützt: Jeder mit dieser App kann deine Sicherung öffnen. Notiere den Wiederherstellungscode oder lege ein Passwort fest.	Todavía sin protección: cualquiera con esta app puede abrir tu copia. Anota el código de recuperación o pon una contraseña.
+Nur dieser Code öffnet die Datei auf einem anderen Handy:\n\n{0}\n\nGibst du die Datei weiter, schick den Code getrennt davon. Auf diesem Handy brauchst du ihn nicht.	Solo este código abre el archivo en otro móvil:\n\n{0}\n\nSi pasas el archivo a alguien, envía el código por separado. En este móvil no lo necesitas.
+Nur für {0}	Solo para {0}
+Ob ein Gericht zu Alter und Allergien passt, entscheidet ihr. Die App prüft das nicht.	Si un plato es adecuado para la edad y las alergias lo decidís vosotros. La app no lo comprueba.
+Plane die Woche, sieh gleich, was es in Kita oder Schule gibt, und setze die Zutaten mit einem Tipp auf die Einkaufsliste. Zu finden unter „Orga“.	Planifica la semana, mira a la vez qué hay en la guardería o la escuela y pon los ingredientes en la lista de la compra con un toque. Está en «Orga».
+QR-Codes gelten nur kurz	Los códigos QR valen poco tiempo
+Rollen brauchen eigene Schlüssel	Los roles necesitan claves propias
+Schon beim Einladen legst du für jede Person einzeln fest, was sie sehen und ändern darf.	Ya al invitar decides para cada persona qué puede ver y cambiar.
+Schon benutzt	Ya usado
+Schon eingelesen	Ya leído
+Selbst festlegen, was zu sehen ist	Decidir qué se ve
+Sicher gelten Rollen erst, wenn alle Handys der Familie mindestens Version 6.0.32 haben. Bis dahin blendet die App nur aus. Was ein Handy früher schon bekommen hat, lässt sich nicht zurückholen.	Los roles solo son seguros cuando todos los móviles de la familia tienen al menos la versión 6.0.32. Hasta entonces la app solo oculta. Lo que un móvil ya recibió no se puede recuperar.
+Speichere den Kalender als .ics-Datei, zum Beispiel für Google Kalender oder Outlook. Private Termine fehlen darin.	Guarda el calendario como archivo .ics, por ejemplo para Google Calendar u Outlook. Las citas privadas no aparecen.
+Stand	Estado
+Steht auf der Einkaufsliste	Está en la lista de la compra
+Stimmt, erneuern	Correcto, renovar
+Termine für andere Kalender	Citas para otros calendarios
+Tippe auf einen Tag und trage ein, was es gibt. Die Zutaten kommen auf Wunsch auf die Einkaufsliste.	Toca un día y anota qué hay de comer. Si quieres, los ingredientes pasan a la lista de la compra.
+Von Anfang an nur Eltern. Unter „Familie“, „Rollen und Berechtigungen“ gibst du ihn für andere frei, zum Ansehen oder zum Ändern. Jede Familie hat einen eigenen. Zusätzlich lässt er sich mit der Elternsperre schützen.\n\nDie Beträge stehen verschlüsselt in der gemeinsamen Datei der Familie. Hat jede Person ihren eigenen Schlüssel, kann sie dort nur lesen, wer das Recht dazu hat. Mit einer Bank verbindet sich die App nicht, und sie gibt keinen Rat zu Geldanlagen oder Krediten.	Al principio solo los padres. En «Familia», «Roles y permisos» lo compartes con otros, para ver o para cambiar. Cada familia tiene el suyo. Además puedes protegerlo con el bloqueo parental.\n\nLos importes están cifrados en el archivo común de la familia. Si cada persona tiene su propia clave, allí solo los lee quien tiene permiso. La app no se conecta a ningún banco ni da consejos sobre inversiones o créditos.
+Warum sehe ich am Anfang nicht alles?	¿Por qué no veo todo al principio?
+Was darf die Person sehen und ändern?	¿Qué puede ver y cambiar esta persona?
+Was es bei euch zu Hause gibt, für alle in dieser Familie. Dazu steht, was es an dem Tag in Kita oder Schule gibt.	Qué se come en casa, para todos en esta familia. Al lado ves qué hay ese día en la guardería o la escuela.
+Was es zu Hause gibt, mit Zutaten für die Einkaufsliste	Qué se come en casa, con ingredientes para la lista de la compra
+Was kommt auf die Liste „{0}“?	¿Qué va a la lista «{0}»?
+Wie soll deine Sicherung geschützt sein?	¿Cómo quieres proteger tu copia de seguridad?
+Wiederherstellungscode für Zwergentakt: {0}\n\nEr öffnet deine Sicherungen: Mehr, Daten und Sicherung, Sicherung einlesen. Fragt die App nach einem Passwort, tippe auf „Passwort vergessen“.	Código de recuperación de Zwergentakt: {0}\n\nAbre tus copias de seguridad: Más, Datos y copia de seguridad, Cargar copia de seguridad. Si la app pide una contraseña, toca «He olvidado la contraseña».
+Zahnkalender als Bild	Calendario dental como imagen
+Zahnkalender versenden	Enviar calendario dental
+Zahnkalender von {0}	Calendario dental de {0}
+Zeigt jetzt allen Geräten im Team euren Stand und den Familien beim nächsten Mal den Verbindungscode.	Mostrad ahora vuestro estado a todos los dispositivos del equipo y, la próxima vez, el código de conexión a las familias.
+Zutaten (optional), je Zeile eine	Ingredientes (opcional), uno por línea
+Zutaten auf die Einkaufsliste ({0})	Ingredientes a la lista de la compra ({0})
+Zutaten: {0}	Ingredientes: {0}
+{0} in Kita oder Schule: {1}	{0} en la guardería o la escuela: {1}
+{0} tippt auf „Code der Eltern scannen“ und hält die Kamera hierauf. Nur dieses eine Handy kann den Code öffnen, und er gilt eine Stunde. Bestätige erst, wenn die Kinder dort zu sehen sind.	{0} toca «Escanear el código de los padres» y apunta la cámara aquí. Solo ese móvil puede abrir el código, y vale una hora. Confirma solo cuando se vean allí los niños.
+Frühstück	Desayuno
+Mittagessen	Almuerzo
+Abendessen	Cena
+Zwischendurch	Entre horas
+Alle in dieser Familie sehen die Rezepte. Gib nur eigene weiter oder solche, die du weitergeben darfst.	Todos en esta familia ven las recetas. Comparte solo las tuyas o las que tengas permiso para pasar.
+An welchem Tag?	¿Qué día?
+Andere Liste	Otra lista
+Auch als Rezept speichern	Guardar también como receta
+Aus Rezepten und früheren Gerichten wählen	Elegir entre recetas y platos anteriores
+Eine Person mehr	Una persona más
+Eine Person weniger	Una persona menos
+Für wie viele Personen? (optional)	¿Para cuántas personas? (opcional)
+Für {0} Personen	Para {0} personas
+In den Essensplan	Añadir al menú
+In „Alle Termine“ zeigen	Mostrar en «Todas las citas»
+Kalender öffnen	Abrir calendario
+Mehrere Rezepte einkaufen	Comprar para varias recetas
+Name des Rezepts	Nombre de la receta
+Noch keine Rezepte. Beim Eintragen in den Essensplan lässt sich ein Gericht auch gleich als Rezept speichern.	Aún no hay recetas. Al añadir un plato al menú, también puedes guardarlo directamente como receta.
+Rezept ansehen	Ver receta
+Rezept hinzufügen	Añadir receta
+Rezept: {0}	Receta: {0}
+Rezepte	Recetas
+Speichere eure Rezepte im Essensplan, rechne sie auf mehr Personen um und setze die Zutaten auf die Einkaufsliste. Rezepte und die ganze Woche lassen sich als Bild versenden.	Guardad vuestras recetas en el menú, adaptadlas a más personas y poned los ingredientes en la lista de la compra. Las recetas y la semana entera se pueden enviar como imagen.
+Steht im Essensplan	Añadido al menú
+Steht schon alles auf der Einkaufsliste	Ya está todo en la lista de la compra
+Von der Einkaufsliste übernehmen	Tomar de la lista de la compra
+Was soll es geben?	¿Qué vais a comer?
+Welche Rezepte?	¿Qué recetas?
+Woche als Bild versenden	Enviar la semana como imagen
+Zu welcher Mahlzeit?	¿Para qué comida?
+Zubereitung	Preparación
+Zubereitung (optional)	Preparación (opcional)
+Zutaten	Ingredientes
+Zutaten, je Zeile eine, zum Beispiel 200 g Nudeln	Ingredientes, uno por línea, por ejemplo 200 g de pasta
+Aus dem Internet übernehmen	Tomar de internet
+Darin stehen keine Zutaten, die die App erkennt. Kopiere am besten nur die Zutaten.	La app no reconoce ingredientes ahí. Lo mejor es copiar solo los ingredientes.
+Das ist kein Link zu einer öffentlichen Seite.	Esto no es un enlace a una página pública.
+Die Seite ließ sich nicht laden. Kopiere dort die Zutaten und füge sie hier ein.	No se pudo cargar la página. Copia allí los ingredientes y pégalos aquí.
+Die Seite wird geladen …	Cargando la página …
+Füge bitte noch den kopierten Text mit den Zutaten ein.	Pega también el texto copiado con los ingredientes.
+Im Browser kann die App fremde Seiten nicht selbst lesen. Markiere auf der Seite die Zutaten, kopiere sie und füge sie hier ein.	En el navegador, la app no puede leer por sí misma otras páginas. Selecciona los ingredientes en la página, cópialos y pégalos aquí.
+Kopierter Text mit den Zutaten	Texto copiado con los ingredientes
+Link zum Rezept	Enlace a la receta
+Link zum Rezept (optional)	Enlace a la receta (opcional)
+Mit dem Link lädt die App einmal diese Seite. Deren Betreiber sieht dabei die IP-Adresse, eure Einträge nicht.	Con el enlace, la app carga esta página una sola vez. Su responsable ve la dirección IP, pero no vuestros datos.
+Oder kopierter Text mit den Zutaten	O texto copiado con los ingredientes
+Prüfe die Zutaten bitte, bevor du speicherst.	Revisa los ingredientes antes de guardar.
+Rezept	Receta
+Rezepte aus dem Internet	Recetas de internet
+Seite mit dem Rezept öffnen	Abrir la página de la receta
+Unter „Essensplan“, „Rezepte“ übernimmst du Zutaten aus einem Link oder aus kopiertem Text. Die Anleitung bleibt auf der Seite, der Link steht im Rezept.	En «Menú de casa», «Recetas», tomas los ingredientes de un enlace o de un texto copiado. Las instrucciones se quedan en la página y el enlace figura en la receta.
+Übernommen werden Name, Personen und Zutaten. Die Anleitung bleibt auf der Seite, der Link dorthin steht im Rezept.	Se toman el nombre, las personas y los ingredientes. Las instrucciones se quedan en la página y el enlace figura en la receta.
+Abholungen: {0}, die nächste am {1}	Recogidas: {0}, la próxima el {1}
+Alle {0} Wochen	Cada {0} semanas
+Am Abend vorher erinnern, nur auf diesem Handy	Recordar la tarde anterior, solo en este móvil
+Auf einen anderen Tag verschieben	Mover a otro día
+Aus einer Kalenderdatei (.ics)	Desde un archivo de calendario (.ics)
+Biotonne	Residuos orgánicos
+Bis {0} Uhr	Hasta las {0}
+Einkaufslisten, Essensplan, Müllkalender, To-do-Liste, Budget, Vorrat und Packlisten	Listas de la compra, menú de casa, calendario de basura, lista de tareas, presupuesto, reservas y listas de equipaje
+Einzelne Tage, der letzte am {0}	Días sueltos, el último el {0}
+Ende (optional)	Fin (opcional)
+Eure Tonnen	Vuestros cubos
+Fällt aus	No se hace
+Geht es über mehrere Tage? Dann tippe noch den letzten Tag an.	¿Dura varios días? Entonces toca también el último día.
+Gelbe Tonne oder Gelber Sack	Cubo amarillo o bolsa amarilla
+Grünschnitt	Restos de jardín
+Hier trägst du ein, wann welche Tonne abgeholt wird. Mit einer Datei vom Abfallkalender eurer Stadt geht es auf einmal.	Aquí anotas cuándo se recoge cada cubo. Con un archivo del calendario de basura de vuestra ciudad se hace de una vez.
+In den nächsten Wochen ist keine Abholung bekannt. Trag einen Rhythmus ein oder lies die Datei für das neue Jahr ein.	No se conoce ninguna recogida en las próximas semanas. Anota un ritmo o importa el archivo del año nuevo.
+Keine Abholung mehr bekannt	No se conoce ninguna recogida más
+Kommt dazu: {0}	Se añade: {0}
+Letzter Tag	Último día
+Maßgeblich ist der Kalender eures Entsorgers. An Feiertagen verschiebt sich die Abholung oft, das trägst du hier selbst nach.	Lo que vale es el calendario de vuestra empresa de recogida. En festivos la recogida suele cambiar de día, eso lo anotas aquí.
+Morgen wird abgeholt: {0}	Mañana se recoge: {0}
+Müll rausstellen	Sacar la basura
+Müllabfuhr	Recogida de basura
+Müllkalender	Calendario de basura
+Noch keine Tonne eingetragen. Viele Städte und Entsorger bieten ihren Abfallkalender als Datei mit der Endung .ics an.	Todavía no hay ningún cubo. Muchas ciudades y empresas ofrecen su calendario de basura como archivo terminado en .ics.
+Noch rausstellen	Falta sacarlo
+Nur einzelne Tage	Solo días sueltos
+Nächste Abholung: {0}	Próxima recogida: {0}
+Nächste Abholungen	Próximas recogidas
+Papier	Papel
+Restmüll	Resto
+Schadstoffe	Residuos peligrosos
+Sieh, welche Tonne wann dran ist, und lass dich am Abend vorher erinnern. Trag einen Rhythmus ein oder lies die Datei vom Abfallkalender eurer Stadt ein. Zu finden unter „Orga“.	Mira qué cubo toca y cuándo, con un recordatorio la tarde anterior. Anota un ritmo o importa el archivo del calendario de basura de vuestra ciudad. Está en «Orga».
+Sperrmüll	Muebles y enseres
+Steht draußen	Está fuera
+Steht im Müllkalender	Está en el calendario de basura
+Tag und Uhrzeit ändern	Cambiar día y hora
+Tag: {0}	Día: {0}
+Tippe den ersten Tag an, danach den letzten.	Toca el primer día y después el último.
+Tonne hinzufügen	Añadir cubo
+Tonne ändern	Cambiar cubo
+Verschobene und ausgefallene Tage zurücksetzen	Restablecer los días movidos y cancelados
+Vom Elternabend bis zur Klassenfahrt: Den ersten und den letzten Tag tippst du direkt im Kalender an, darunter stehen die Uhrzeiten. Das Formular ist kürzer, Seltenes steht hinter „Mehr“.	Desde la reunión de padres hasta la excursión de clase: toca el primer y el último día directamente en el calendario, debajo están las horas. El formulario es más corto, lo que se usa poco está en «Más».
+Von {0} Uhr	Desde las {0}
+Wann ist der Termin?	¿Cuándo es la cita?
+Was soll in den Müllkalender?	¿Qué va al calendario de basura?
+Weiteren Tag hinzufügen	Añadir otro día
+Welche Tonne wann abgeholt wird, für alle in dieser Familie.	Qué cubo se recoge y cuándo, para toda esta familia.
+Welche Tonne wann dran ist, mit Erinnerung am Abend vorher	Qué cubo toca y cuándo, con recordatorio la tarde anterior
+Welcher Monat?	¿Qué mes?
+Termine suchen, zum Beispiel Müllabfuhr	Buscar citas, por ejemplo recogida de basura
+Gesucht wird ein Jahr zurück und zwei Jahre voraus. Der Filter darüber gilt auch hier.	Se busca un año atrás y dos años adelante. El filtro de arriba también vale aquí.
+Tippe auf ein Zeichen, um nur das zu sehen. Noch ein Tipp zeigt wieder alles.	Toca un símbolo para ver solo eso. Otro toque vuelve a mostrar todo.
+Als Termine	Como citas
+Das sieht nach einem Abfallkalender aus. Im Müllkalender erinnert dich die App am Abend vorher, und es kommt keine Nachfrage danach.	Esto parece un calendario de recogida de basura. En el calendario de basura, la aplicación te avisa la tarde anterior y después no te pregunta nada.
+In den Müllkalender	Al calendario de basura
+Nicht abgeholt? Tippe für einen neuen Tag.	¿No se ha recogido? Toca para elegir otro día.
+Zuletzt abgeholt	Recogido recientemente
+Zurückholen und verschieben	Recuperar y mover
+Termine zur Müllabfuhr hakt die App ohne Frage ab.	La aplicación marca como hechas las citas de recogida de basura sin preguntar.
+Ab November jede Woche an den neuen Abfallkalender erinnern	Desde noviembre, recordar cada semana el nuevo calendario de basura
+Das ist keine Internetadresse.	Eso no es una dirección de Internet.
+Der Hinweis kommt samstags, nur auf diesem Handy, und hört auf, sobald die Tage für das neue Jahr eingetragen sind. Ein fester Rhythmus läuft ohne neue Datei weiter.	El aviso llega los sábados, solo en este móvil, y termina en cuanto están anotados los días del nuevo año. Un ritmo fijo sigue sin archivo nuevo.
+Dort gibt es jedes Jahr die neue Datei. Die Adresse bleibt nur auf diesem Handy.	Allí está cada año el archivo nuevo. La dirección se queda solo en este móvil.
+Für {0} fehlen noch die Abholungen. Tippe, um den Kalender einzulesen.	Faltan todavía las recogidas de {0}. Toca para importar el calendario.
+Für {0} ist noch keine Abholung eingetragen. Lies die neue Datei eures Entsorgers ein oder trage die Tage von Hand ein.	Para {0} todavía no hay ninguna recogida. Importa el archivo nuevo de vuestra empresa de recogida o anota los días a mano.
+Internetseite eures Entsorgers	Web de vuestra empresa de recogida
+Internetseite eures Entsorgers merken	Guardar la web de vuestra empresa de recogida
+Lies den Abfallkalender eures Entsorgers ein, dann erinnert dich die App am Abend vor der Abholung.	Importa el calendario de vuestra empresa de recogida y la app te avisa la noche antes.
+Lies die neue Datei eures Entsorgers im Müllkalender ein. Die App findet eure Tonnen wieder und ergänzt die Tage, was vom alten Jahr noch fehlt, bleibt stehen. Ab November erinnert sie dich jeden Samstag daran, bis die neuen Tage da sind. Auf der Seite schaltest du das ab und merkst dir die Internetseite eures Entsorgers. Ein fester Rhythmus läuft ohne neue Datei weiter.	Importa el archivo nuevo de vuestra empresa de recogida en el calendario de basura. La app reconoce vuestros cubos y añade los días, lo que queda del año anterior se conserva. Desde noviembre te lo recuerda cada sábado hasta que estén los días nuevos. En la página puedes desactivarlo y guardar la web de vuestra empresa de recogida. Un ritmo fijo sigue sin archivo nuevo.
+Lies einmal im Jahr die Kalenderdatei eures Entsorgers ein. Dann steht die Abholung in „Alle Termine“, und die App erinnert dich am Abend vorher. Ab November sagt sie jede Woche Bescheid, bis der Kalender für das neue Jahr da ist. Das lässt sich auf der Seite abschalten.	Importa una vez al año el archivo de calendario de vuestra empresa de recogida. Las recogidas aparecen entonces en «Todas las citas» y la app te avisa la noche antes. Desde noviembre te lo dice cada semana hasta que esté el calendario del nuevo año. Se puede desactivar en la página.
+Müllkalender öffnen	Abrir el calendario de basura
+Noch hinbringen	Falta llevarlo
+Ort, Uhrzeit oder Hinweis	Lugar, hora o nota
+Seite eures Entsorgers öffnen	Abrir la web de vuestra empresa de recogida
+Tage, die schon drin sind, bleiben erhalten.	Los días ya anotados se conservan.
+Tippe auf „Aus einer Kalenderdatei“ oder auf „Tonne hinzufügen“. Habt ihr die Datei gerade nicht, geh einfach weiter.	Toca «Desde un archivo de calendario» o «Añadir cubo». Si ahora no tenéis el archivo, sigue sin más.
+Was mache ich mit dem Abfallkalender im neuen Jahr?	¿Qué hago con el calendario de basura en el nuevo año?
+Neuer Abfallkalender	Nuevo calendario de basura
+Nur für Familienadmins	Solo para administradores de la familia
+Wer darf Sicherungen anlegen?	¿Quién puede crear copias de seguridad?
+Anlegen und einlesen können sie nur Handys mit der Rolle „Eltern“. Private Termine auf anderen Handys haben deshalb keine Sicherung.	Solo los móviles con el rol «Padres» pueden crearlas e importarlas. Por eso las citas privadas en otros móviles no tienen copia.
+Abgelehnt	Rechazado
+Alle anderen sichern ihre eigenen Dinge, also private Termine und Einstellungen. Termine anderer exportieren sie nur mit Zustimmung der Eltern.	Los demás guardan lo suyo, es decir, citas privadas y ajustes. Solo exportan las citas de otros con el permiso de los padres.
+Anfrage an die Eltern	Solicitud a los padres
+Anfrage zurückziehen	Retirar solicitud
+Anfragen an die Eltern	Solicitudes a los padres
+Darin stehen deine privaten Termine und die Einstellungen dieses Handys. Die gemeinsamen Einträge liegen in der Familien-Datei, sichern können sie die Eltern.	Contiene tus citas privadas y los ajustes de este móvil. Las entradas comunes están en el archivo de la familia y pueden guardarlas los padres.
+Dazu kommen deine Einstellungen. Alles andere auf diesem Handy bleibt, wie es ist.	También se añaden tus ajustes. Todo lo demás en este móvil queda como está.
+Die Anfrage geht mit dem nächsten Abgleich an die Eltern.	La solicitud llega a los padres con la próxima sincronización.
+Die Eltern haben abgelehnt: {0}.	Los padres lo han rechazado: {0}.
+Die Eltern haben zugestimmt. Das gilt bis {0}.	Los padres han dado permiso. Vale hasta {0}.
+Die Eltern sind gefragt: {0}. Ihre Antwort kommt mit dem Abgleich.	Se ha preguntado a los padres: {0}. Su respuesta llega con la sincronización.
+Eigene Sicherung	Copia propia
+Eigene Sicherung eingelesen	Copia propia importada
+Eigene Sicherung einlesen?	¿Importar la copia propia?
+Eltern exportieren alles, was sie sehen. Bei allen anderen kommen nur eigene Termine und die Müllabfuhr in die Datei. Für Termine anderer bitten sie unter „Kalender exportieren“ die Eltern um Zustimmung. Die Anfrage und die Antwort kommen mit dem Abgleich. Eine Erlaubnis gilt 24 Stunden und nur für den angefragten Zeitraum. Ein Foto vom Bildschirm kann die App nicht verhindern.	Los padres exportan todo lo que ven. En el caso de los demás, al archivo solo van sus propias citas y la recogida de basura. Para las citas de otros piden permiso a los padres en «Exportar calendario». La solicitud y la respuesta llegan con la sincronización. El permiso vale 24 horas y solo para el periodo solicitado. La aplicación no puede impedir una foto de la pantalla.
+Eltern um Zustimmung bitten	Pedir permiso a los padres
+Erlauben	Permitir
+Erlaubt für 24 Stunden	Permitido durante 24 horas
+Ganze Familien sichern nur Eltern	Solo los padres guardan familias enteras
+In der Datei stehen dann auch Termine anderer aus der Familie, mit Orten und Notizen, soweit {0} sie in der App sehen darf. Die Erlaubnis gilt 24 Stunden. Eine gespeicherte Datei lässt sich nicht zurückholen.	El archivo incluirá también citas de otras personas de la familia, con lugares y notas, en la medida en que {0} pueda verlas en la aplicación. El permiso vale 24 horas. Un archivo guardado no se puede recuperar.
+Jemand aus der Familie	Alguien de la familia
+Neue private Termine: {0}	Citas privadas nuevas: {0}
+Ohne Zustimmung der Eltern kommen nur deine eigenen Termine und die Müllabfuhr in die Datei.	Sin el permiso de los padres, al archivo solo van tus propias citas y la recogida de basura.
+Ohne passendes Kind oder passende Familie auf diesem Handy: {0}. Nimm zuerst die Einladung deiner Familie an und lies die Datei danach noch einmal ein.	Sin un niño o una familia que coincida en este móvil: {0}. Acepta primero la invitación de tu familia y vuelve a importar el archivo después.
+Pinnwand, Abstimmungen, Einkaufslisten, Übergaben, Abgleich und Anfragen	Tablón, votaciones, listas de la compra, entregas, sincronización y solicitudes
+Schon eingetragen: {0}	Ya anotadas: {0}
+Termine anderer	Citas de otros
+Tippe, um zu antworten.	Toca para responder.
+Trage zuerst unter „Familie“ deinen Namen ein.	Escribe primero tu nombre en «Familia».
+Wer darf den Kalender exportieren?	¿Quién puede exportar el calendario?
+Wo du nicht die Rolle „Eltern“ hast, kommt nur mit, was zu deinen eigenen Einträgen gehört.	Donde no tienes el rol «Padres», solo se incluye lo que pertenece a tus propias entradas.
+Zeitraum: {0}	Periodo: {0}
+die Person	la persona
+{0} möchte den Kalender exportieren.	{0} quiere exportar el calendario.
+Deine privaten Termine und Einstellungen	Tus citas privadas y tus ajustes
+Alle Einträge einer Familie sichern nur Familienadmins, also alle mit der Rolle „Eltern“. Nur sie lesen eine solche Sicherung wieder ein und speichern die lesbare Kopie. Alle anderen sichern ihre eigenen Dinge: private Termine, die Einstellungen ihres Handys und im Album Fotos und Aufnahmen zu eigenen Einträgen. Ein neues Handy ohne Familie kann jede Sicherung einlesen.	Solo los administradores de la familia, es decir, quienes tienen el rol «Padres», guardan todas las entradas de una familia. Solo ellos importan una copia así y guardan la copia legible. Los demás guardan lo suyo: citas privadas, los ajustes de su móvil y, en el álbum, fotos y grabaciones de sus propias entradas. Un móvil nuevo sin familia puede importar cualquier copia.
+An andere App geben	Enviar a otra aplicación
+Jede Sache steht in einer eigenen Zeile, ohne Überschrift. „Teilen“ zeigt die Apps auf deinem Handy, die Text annehmen. Fehlt eine, wähle „Kopieren“ und füge die Liste dort ein.	Cada cosa va en su propia línea, sin título. «Compartir» muestra las aplicaciones del móvil que aceptan texto. Si falta alguna, elige «Copiar» y pega allí la lista.
+Liste kopiert	Lista copiada
+Kann ich die Einkaufsliste an eine Supermarkt-App geben?	¿Puedo enviar la lista de la compra a una aplicación de supermercado?
+Direkt leider nicht. Für die Apps der Supermärkte ist kein Weg bekannt, auf dem sie eine fertige Liste annehmen (Stand Januar 2027). Bring! übernimmt nur Rezepte von öffentlichen Internetseiten. In Listonic fügst du die kopierte Liste im Assistenten ein. Auch viele Notiz-Apps nehmen den Text an. Tippe dafür auf der Einkaufsliste auf „An andere App geben“.	Por desgracia, no directamente. No se conoce ninguna forma de que las aplicaciones de los supermercados acepten una lista ya hecha (enero de 2027). Bring! solo toma recetas de páginas públicas. En Listonic pegas la lista copiada en el asistente. Muchas aplicaciones de notas también aceptan el texto. Para ello, toca «Enviar a otra aplicación» en la lista de la compra.
+Alles Weitere ist freiwillig. Klappe auf, was dich interessiert.	Todo lo demás es opcional. Abre lo que te interese.
+Diese Bereiche funktionieren, werden aber noch erprobt. Prüfe Wichtiges deshalb selbst noch einmal. Dazu gehören auch Vorrat, Kaufratgeber, Zeitumstellung, Album und Organisation.	Estas áreas funcionan, pero aún están a prueba. Por eso, comprueba tú lo importante. También incluyen provisiones, guía de compra, cambio de hora, álbum y organización.
+Essensplan und Rezepte	Menú de casa y recetas
+Fotografiere den Plan, und die App verteilt ihn auf die Tage. Was es heute gibt, steht dann auf der Seite „Heute“. Lies den Text vor dem Speichern noch einmal durch.	Fotografía el menú y la aplicación lo reparte por días. Lo de hoy aparece después en la página «Hoy». Repasa el texto antes de guardar.
+Fünf kurze Themen genügen für den Anfang. Alles Weitere ist freiwillig.	Cinco temas cortos bastan para empezar. Todo lo demás es opcional.
+Gerade ausgeblendet: {0}	Ocultas ahora: {0}
+Hier legst du fest, wer dazugehört, auch ohne eigenes Handy. Wen du einlädst, der bekommt einen eigenen Code. Ihr braucht kein Konto bei der App, nur eine gemeinsame Datei in einem Cloud-Speicher, zum Beispiel Google Drive.	Aquí decides quién forma parte de la familia, también sin móvil propio. Quien invites recibe su propio código. No necesitáis cuenta en la aplicación, solo un archivo común en la nube, por ejemplo Google Drive.
+Häufig gebraucht	Uso frecuente
+Im Reiter Orga steht alles davon unter „Beta-Module“. Sieh dich dort um.	En la pestaña Orga, todo esto está en «Módulos beta». Echa un vistazo.
+Lies einmal im Jahr die Kalenderdatei eures Entsorgers ein. Dann steht die Abholung in „Alle Termine“, und die App erinnert dich am Abend vorher. Ab November erinnert sie auch an den Kalender für das neue Jahr.	Importa una vez al año el archivo de calendario de vuestra empresa de basuras. Las recogidas aparecen en «Todas las citas» y la aplicación te avisa la noche anterior. Desde noviembre también te recuerda el calendario del nuevo año.
+Mit dem Stern bei einem Eintrag bestimmst du selbst, was hier oben steht.	Con la estrella de una entrada decides qué aparece aquí arriba.
+Pinne eine kurze Nachricht an, getippt oder gesprochen. Einkaufslisten, Aufgaben und Abstimmungen findest du im Reiter Orga.	Fija un mensaje corto, escrito o hablado. Las listas de la compra, las tareas y las votaciones están en la pestaña Orga.
+Plane, was es zu Hause gibt, und speichere eure Rezepte, auch von einer Internetseite. Was fehlt, kommt mit einem Tipp auf die Einkaufsliste.	Planifica las comidas de casa y guarda vuestras recetas, también de una página web. Lo que falta va a la lista de la compra con un toque.
+Plant Einnahmen, Ausgaben und Grenzen je Kategorie. Das sehen nur Eltern, bis du es für andere freigibst. Mit einer Bank verbindet sich die App nicht.	Planifica ingresos, gastos y límites por categoría. Solo lo ven los padres, hasta que lo compartas. La aplicación no se conecta con ningún banco.
+Speiseplan von Kita und Schule	Menú de la guardería y el colegio
+Tippe auf die Kamera oder trage ein Essen von Hand ein. Braucht ihr das nicht, geh einfach weiter.	Toca la cámara o escribe una comida a mano. Si no lo necesitáis, sigue adelante.
+Tippe bei einem Tag auf das Plus und trage ein Gericht ein. Braucht ihr das nicht, geh einfach weiter.	Toca el signo más junto a un día y escribe un plato. Si no lo necesitáis, sigue adelante.
+Was alle angeht, steht hier und nicht bei einem einzelnen Kind. Lebt ein Kind in zwei Familien, bleiben beide getrennt.	Lo que afecta a todos está aquí y no en un solo niño. Si un niño vive en dos familias, ambas quedan separadas.
+Was heißt Beta?	¿Qué significa beta?
+Wenn du magst	Si te apetece
+Wische zur Seite, um den Reiter zu wechseln. In Listen heißt nach rechts erledigt und nach links löschen.\n\nLinks am Rand wartet die Favoritenleiste, rechts die Helferleiste mit Hilfe und Einstellungen.	Desliza hacia un lado para cambiar de pestaña. En las listas, a la derecha es hecho y a la izquierda borrar.\n\nEn el borde izquierdo está la barra de favoritos y en el derecho la barra de ayuda con ayuda y ajustes.
+Das Wichtigste	Lo más importante
+App anpassen	Adaptar la aplicación
+Mehr entdecken	Descubrir más
+Weitere Bereiche	Más áreas
+Die Feiertage in Deutschland, auf dem Gerät berechnet und ohne Internet. Ohne weitere Auswahl gilt das Bundesland, das ihr bei den Schulferien eingestellt habt, sonst stehen nur die bundesweiten da. Ändern oder abschalten lässt es sich unter „Alle Termine“, „Archiv, Export und mehr“, „Feiertage“, für jedes Gerät einzeln. Steht „nicht überall“ dabei, gilt der Tag nur in manchen Gemeinden. Ostersonntag und Pfingstsonntag sind nur in Brandenburg gesetzliche Feiertage.	Los festivos de Alemania, calculados en el dispositivo y sin internet. Si no eliges otra cosa, vale el estado federado indicado para las vacaciones escolares; si no hay ninguno, solo aparecen los festivos nacionales. Puedes cambiarlo o desactivarlo en «Todas las citas», «Archivo, exportación y más», «Festivos», en cada dispositivo por separado. Si pone «no en todas partes», el día solo rige en algunos municipios. El Domingo de Pascua y el de Pentecostés solo son festivos oficiales en Brandeburgo.
+Feiertag	Festivo
+Feiertage: {0}	Festivos: {0}
+Gerade stehen hier nur die bundesweiten Feiertage. Wähle dein Bundesland, damit keiner fehlt.	Por ahora aquí solo están los festivos nacionales. Elige tu estado federado para que no falte ninguno.
+Keine anzeigen	No mostrar ninguno
+Nur bundesweite	Solo nacionales
+Welche Feiertage stehen im Kalender?	¿Qué festivos aparecen en el calendario?
+Welche Feiertage?	¿Qué festivos?
+Wie bei den Schulferien der Kinder	Como en las vacaciones escolares de los niños
+{0}, nicht überall	{0}, no en todas partes
+Feiertage	Festivos
+Neujahr	Año Nuevo
+Heilige Drei Könige	Reyes Magos
+Internationaler Frauentag	Día Internacional de la Mujer
+Karfreitag	Viernes Santo
+Ostersonntag	Domingo de Pascua
+Ostermontag	Lunes de Pascua
+Tag der Arbeit	Día del Trabajo
+Christi Himmelfahrt	Ascensión
+Pfingstsonntag	Domingo de Pentecostés
+Pfingstmontag	Lunes de Pentecostés
+Fronleichnam	Corpus Christi
+Augsburger Friedensfest	Fiesta de la Paz de Augsburgo
+Mariä Himmelfahrt	Asunción de María
+Weltkindertag	Día Mundial del Niño
+Tag der Deutschen Einheit	Día de la Unidad Alemana
+Reformationstag	Día de la Reforma
+Allerheiligen	Todos los Santos
+Buß- und Bettag	Día de Penitencia y Oración
+1. Weihnachtstag	Navidad
+2. Weihnachtstag	Segundo día de Navidad
+80. Jahrestag der Befreiung	80.º aniversario de la liberación
+75. Jahrestag des Volksaufstands	75.º aniversario del levantamiento de 1953
+Nur aufnehmen, ohne Text	Solo grabar, sin texto
+Allergien und Medikamente gehören auf die Notfallkarte.	Las alergias y los medicamentos van en la ficha de emergencia.
+Beste Freunde	Mejores amigos
+Bitte fülle alles aus.	Rellena todos los campos.
+Das sehen alle in dieser Familie, deren Rolle es erlaubt, auch {0}.	Lo ven todas las personas de esta familia cuyo rol lo permita, también {0}.
+Das tröstet	Lo que consuela
+Eigene Notiz	Nota propia
+Ein paar Worte	Unas palabras
+Einschlafritual	Ritual para dormir
+Kaffee oder Tee	Café o té
+Kleidergröße	Talla de ropa
+Lieblingsblumen	Flores favoritas
+Lieblingsbuch	Libro favorito
+Lieblingsessen	Comida favorita
+Lieblingsessen, Lieblingsfarbe, was tröstet: für Kinder und Familie	Comida favorita, color favorito, lo que consuela: para niños y familia
+Lieblingsfarbe	Color favorito
+Lieblingslied	Canción favorita
+Lieblingsmusik	Música favorita
+Lieblingsspielzeug	Juguete favorito
+Lieblingstier	Animal favorito
+Macht Angst	Lo que da miedo
+Macht Freude	Lo que alegra
+Mag nicht essen	No le gusta comer
+Noch nichts notiert.	Aún no hay nada anotado.
+Noch nichts notiert. Tippe unten auf einen Vorschlag.	Aún no hay nada anotado. Toca una sugerencia abajo.
+Notiere Lieblingsessen, Lieblingsfarbe, was tröstet und mehr, für jedes Kind und jede Person der Familie. Zu finden unter „Orga“.	Anota la comida favorita, el color favorito, lo que consuela y más, para cada niño y cada persona de la familia. Está en «Orga».
+Notizen zu {0}:	Notas sobre {0}:
+Schuhgröße	Número de zapato
+Unter „Orga“, „Vorlieben und Notizen“, oder in der Familie mit einem Tipp auf ein Kind oder eine Person. Vorschläge wie Lieblingsessen, Lieblingsfarbe, Kuscheltier oder Schuhgröße stehen bereit, eigene Überschriften gehen auch. Wer es sehen und ändern darf, legst du unter „Rollen und Berechtigungen“ fest.	En «Orga», «Gustos y notas», o en la familia tocando a un niño o a una persona. Hay sugerencias como comida favorita, color favorito, peluche o número de zapato, y también puedes poner títulos propios. Quién puede verlo y cambiarlo lo decides en «Roles y permisos».
+Vorlieben und Notizen	Gustos y notas
+Was {0} mag, braucht oder gar nicht leiden kann. So wissen es alle in der Familie.	Lo que le gusta a {0}, lo que necesita o lo que no soporta. Así lo sabe toda la familia.
+Wo notiere ich Lieblingsessen oder was tröstet?	¿Dónde anoto la comida favorita o lo que consuela?
+Worum geht es?	¿De qué se trata?
+Auch Betreuung	También cuidadores
+Auch für Babysitter und Betreuung	También para canguros y cuidadores
+Babysitter und Betreuung sehen nur Notizen, die du einzeln dafür freigibst.	Los canguros y cuidadores solo ven las notas que autorices una a una.
+Die Kalenderdatei wird nur auf diesem Gerät gelesen. Die App lädt dafür nichts herunter.	El archivo de calendario se lee solo en este dispositivo. La app no descarga nada para ello.
+Feiertage berechnet nach den Gesetzen der Länder, Stand Januar 2027, ohne Gewähr.	Festivos calculados según las leyes de los estados federados, a enero de 2027, sin garantía.
+Nur Familie	Solo familia
+Rezepte gehören ihren Autorinnen und Autoren. Nutze nur Seiten, deren Bedingungen das erlauben, und gib die Rezepte nur in deiner Familie weiter.	Las recetas pertenecen a sus autores. Usa solo páginas cuyas condiciones lo permitan y comparte las recetas solo en tu familia.
+Schreib nur auf, was im Alltag hilft. Wer es in der Familie liest, legst du unter „Rollen und Berechtigungen“ fest.	Escribe solo lo que ayude en el día a día. Quién puede leerlo en la familia lo decides en «Roles y permisos».
+Es gibt noch keine Fotos oder Aufnahmen zum Sichern.	Aún no hay fotos ni grabaciones que guardar.
+Abfallkalender: {0}	Calendario de basura: {0}
+Alle Tonnen dieses Abfallkalenders werden für die ganze Familie gelöscht.	Se borrarán todos los cubos de este calendario para toda la familia.
+Alle auf dem Bauernhof wissen: Wer nicht schlafen kann, zählt Schafe. Aber was macht ein Schaf, das nicht schlafen kann?	En la granja lo sabe todo el mundo: quien no puede dormir, cuenta ovejas. Pero ¿qué hace una oveja que no puede dormir?
+Also gehen sie zusammen. Einen kleinen Schritt. Und noch einen kleinen Schritt. Sie hören die Grillen. Sie riechen das Gras.	Así que van juntos. Un pasito. Y otro pasito. Oyen los grillos. Huelen la hierba.
+Am Waldrand steht ein Schneemann. Tagsüber haben Kinder mit ihm gespielt. Jetzt ist es Abend, und er ist allein.	Junto al bosque hay un muñeco de nieve. Durante el día han jugado niños con él. Ahora es de noche y está solo.
+An der Ecke sitzt der Hund. „Ich finde meine Tür nicht“, jault er. „Im Dunkeln sehen alle Häuser gleich aus.“	En la esquina está sentado el perro. «No encuentro mi puerta», gimotea. «A oscuras todas las casas parecen iguales.»
+An der ersten Haltestelle steht ein Kind. „Guten Abend, Bus!“, sagt es und steigt ein. Die Tür macht: Pfff.	En la primera parada hay un niño. «¡Buenas noches, autobús!», dice, y sube. La puerta hace: pfff.
+An der zweiten Haltestelle wartet der Hund. Er ist heute viel gerannt. Auch er darf mit. Pfff, macht die Tür.	En la segunda parada espera el perro. Hoy ha corrido mucho. Él también puede subir. Pfff, hace la puerta.
+Auf dem Bauernhof, ab etwa 2 Jahren	En la granja, desde unos 2 años
+Auf dem Bauernhof, ab etwa 3 Jahren	En la granja, desde unos 3 años
+Auf dem Mond steht jemand und winkt. „Da bist du ja! Ich habe dir einen Platz freigehalten.“	En la Luna hay alguien que saluda con la mano. «¡Por fin estás aquí! Te he guardado un sitio.»
+Auf der Wiese schlafen schon alle. Nur der Elefant ist noch unterwegs. Bumm, machen seine Füße. Bumm. Bumm.	En el prado ya duermen todos. Solo el elefante sigue de camino. Bum, hacen sus patas. Bum. Bum.
+Auf der Wiese, ab etwa 2 Jahren	En el prado, desde unos 2 años
+Auf diesem Handy ausblenden	Ocultar en este móvil
+Auf diesem Handy ausgeblendet, ohne Erinnerung	Oculto en este móvil, sin recordatorios
+Auf diesem Handy wieder zeigen	Volver a mostrar en este móvil
+Auf seinem Platz sitzt das Huhn. „Hier ist es gemütlich“, gackert es. „Hier bleibe ich.“	En su sitio está sentada la gallina. «Aquí se está muy a gusto», cacarea. «Aquí me quedo.»
+Auf und ab schwebt die kleine Qualle. Auf und ab. Immer langsamer. Schhh, singt das Meer. Schlaf gut.	La pequeña medusa flota arriba y abajo. Arriba y abajo. Cada vez más despacio. Shhh, canta el mar. Que duermas bien.
+Bauernhof	Granja
+Brumm, macht der kleine Bus. Es ist seine letzte Runde für heute. Alle sollen gut nach Hause kommen.	Brum, hace el pequeño autobús. Es su última vuelta de hoy. Todos tienen que llegar bien a casa.
+Da blinzelt ein kleiner Stern. „Siehst du das Licht dort unten? Da wartet jemand auf dich.“	Una estrellita parpadea. «¿Ves esa luz de ahí abajo? Alguien te está esperando.»
+Da fliegt leise die Eule herbei. „Kleiner Igel“, flüstert sie, „was raschelt denn da unter dem großen Busch?“	Entonces llega volando en silencio el búho. «Pequeño erizo», susurra, «¿qué es eso que cruje bajo el arbusto grande?»
+Da hat der Elefant eine Idee. Er bleibt einfach stehen. Ganz still. Kein Bumm mehr. Nur die Grillen zirpen.	Entonces el elefante tiene una idea. Se queda quieto. Muy quieto. Ya no hay ningún bum. Solo cantan los grillos.
+Da hört er ein tiefes Brummen. Es ist der große Wal. Er sieht gar nicht fröhlich aus.	Entonces oye un ruido muy grave. Es la gran ballena. No parece nada contenta.
+Da ist {0}!	¡Ahí está {0}!
+Da kommt das Eichhörnchen. „Ist dir nicht kalt?“, fragt es. Der Schneemann lacht. „Kalt ist mein Lieblingswetter!“	Llega la ardilla. «¿No tienes frío?», pregunta. El muñeco de nieve se ríe. «¡El frío es mi tiempo favorito!»
+Da macht es leise „Haaach“. Wer hat denn da gegähnt? Hinter dem Mondauto blitzt eine kleine Zacke hervor.	De pronto se oye un suave «Aaah». ¿Quién ha bostezado? Detrás del coche lunar asoma una puntita.
+Da steht etwas Großes, Schwarzes! Der Fuchs geht einen Schritt näher. Und noch einen. Es ist nur der alte Busch. Den kennt er vom Tag.	¡Ahí hay algo grande y negro! El zorro da un paso. Y otro más. Solo es el viejo arbusto. Lo conoce de día.
+Dann leuchtet sie auf eine gelbe Tür. Dort klebt ein kleiner Pfotenabdruck. „Ja!“, bellt der Hund. „Das ist meine!“	Luego ilumina una puerta amarilla. Tiene pegada una pequeña huella de pata. «¡Sí!», ladra el perro. «¡Es la mía!»
+Dann wird es dunkel. Alle müssen noch nach Hause laufen. Nur die Schnecke nicht.	Luego se hace de noche. Todos tienen que volver a casa. Todos menos el caracol.
+Dann wird es still. Der kleine Fisch schläft neben dem großen Wal. Und der passt auf, die ganze Nacht.	Luego todo queda en silencio. El pececito duerme junto a la gran ballena. Y ella vigila toda la noche.
+Das Feuerwehrauto rollt langsam vorbei. Es hat kein Licht und kein Tatütata an. Es fährt auch nach Hause.	El camión de bomberos pasa despacio. No lleva luces ni sirena. También se va a casa.
+Das Huhn und der müde Traktor	La gallina y el tractor cansado
+Das Kind liegt im Bett, der Hund im Korb. Und der kleine Bus steht in seiner Garage und träumt von morgen. Gute Nacht, Stadt.	El niño está en la cama y el perro en su cesta. Y el pequeño autobús está en su garaje y sueña con mañana. Buenas noches, ciudad.
+Das Mondauto leuchtet in jeden Krater. Eins, zwei, drei. Alle leer. Wo steckt er nur?	El coche lunar ilumina cada cráter. Uno, dos, tres. Todos vacíos. ¿Dónde se habrá metido?
+Das Schaf überlegt. Die Sonne war warm. Das Gras war grün. Und der Schmetterling saß genau auf seiner Nase.	La oveja piensa. El sol calentaba. La hierba estaba verde. Y la mariposa se posó justo en su nariz.
+Das Schaf, das nicht schlafen konnte	La oveja que no podía dormir
+Das Schwein liegt schon im Stroh. „Ich zähle nie“, grunzt es. „Ich denke an etwas Schönes von heute.“	El cerdo ya está tumbado en la paja. «Yo nunca cuento», gruñe. «Pienso en algo bonito de hoy.»
+Das war schön, denkt das Schaf. Und noch bevor ihm das Nächste einfällt, schläft es ein. Und was war heute bei dir schön?	Eso fue bonito, piensa la oveja. Y antes de que se le ocurra lo siguiente, se duerme. ¿Y qué ha sido bonito hoy para ti?
+Denn ihr Haus ist schon da. Sie zieht erst einen Fühler ein, dann den anderen. Gute Nacht, kleine Schnecke.	Porque su casa ya está aquí. Primero esconde una antena y luego la otra. Buenas noches, pequeño caracol.
+Der Elefant, der leise sein wollte	El elefante que quería no hacer ruido
+Der Fuchs und die Dunkelheit	El zorro y la oscuridad
+Der Hase hüpft vorbei. „Komm, Schnecke, lauf schneller!“ „Warum denn?“, fragt die Schnecke. Das weiß der Hase auch nicht.	La liebre pasa saltando. «¡Vamos, caracol, corre más!» «¿Por qué?», pregunta el caracol. La liebre tampoco lo sabe.
+Der Hase schaut lange auf die Möhre im Gesicht. Sie duftet so gut. „Die brauche ich noch zum Riechen“, sagt der Schneemann.	La liebre mira un buen rato la zanahoria de su cara. Huele tan bien. «Todavía la necesito para oler», dice el muñeco de nieve.
+Der Hund wedelt zum Abschied und verschwindet in seinem Haus. Das Kind winkt. Es ist nicht mehr weit.	El perro mueve la cola para despedirse y entra en su casa. El niño saluda con la mano. Ya no queda mucho.
+Der Igel fragt das Eichhörnchen. „Schlaf doch bei mir oben im Baum!“, sagt es. Der Igel schaut hinauf. Das ist viel zu hoch für kurze Igelbeine.	El erizo pregunta a la ardilla. «¡Duerme conmigo arriba en el árbol!», dice. El erizo mira hacia arriba. Está demasiado alto para unas patitas de erizo.
+Der Igel fragt den Bären. „Komm in meine Höhle!“, brummt der. Doch der Bär schnarcht so laut, dass die Blätter zittern. Nein, hier kann ein Igel nicht schlafen.	El erizo pregunta al oso. «¡Ven a mi cueva!», gruñe. Pero el oso ronca tan fuerte que tiemblan las hojas. No, aquí un erizo no puede dormir.
+Der Igel schnuppert. Es sind Blätter! Weiche, trockene Blätter, ein ganzer Haufen. Er kriecht hinein, erst die Nase, dann den Bauch, dann die Füße.	El erizo olisquea. ¡Son hojas! Hojas blandas y secas, un montón entero. Se mete dentro, primero la nariz, luego la barriga y luego las patas.
+Der Komet saust einmal ringsherum. Husch! „Bei mir ist auch kein Stern“, ruft er.	El cometa da una vuelta a toda velocidad. ¡Zas! «Aquí tampoco hay ninguna estrella», grita.
+Der Krake klatscht mit acht Armen den Takt. Das macht Spaß! Aber müde wird man davon kein bisschen.	El pulpo marca el ritmo con ocho brazos. ¡Qué divertido! Pero así no entra nada de sueño.
+Der Planet mit dem Ring dreht sich gemütlich. „Dreh dich eine Runde mit mir“, sagt er. Das ist schön. Aber einen Schlafplatz hat er nicht.	El planeta del anillo gira tranquilo. «Da una vuelta conmigo», dice. Es bonito. Pero no tiene sitio para dormir.
+Der Planet mit dem Ring schaut nach links. Er schaut nach rechts. „Hier ist kein Stern“, brummt er.	El planeta del anillo mira a la izquierda. Mira a la derecha. «Aquí no hay ninguna estrella», refunfuña.
+Der Schneemann bekommt Besuch	El muñeco de nieve tiene visita
+Der Stern, der Verstecken spielte	La estrella que jugaba al escondite
+Der kleine Fisch ist sehr klein. „Ich bin zu klein für alles“, sagt er und lässt die Flossen hängen.	El pececito es muy pequeño. «Soy demasiado pequeño para todo», dice, y deja caer las aletas.
+Der kleine Fisch schwimmt hinauf und kitzelt den Wal genau an der richtigen Stelle. Hin und her. „Ahhh“, macht der Wal. Viele Blasen steigen auf.	El pececito sube y le hace cosquillas a la ballena justo en el sitio. De un lado a otro. «Aaah», hace la ballena. Suben muchas burbujas.
+Der kleine Fisch und der große Wal	El pececito y la gran ballena
+Der kleine Fuchs mag den Tag. Aber wenn es dunkel wird, zieht er den Schwanz ein. „Im Dunkeln ist alles so anders“, sagt er.	Al pequeño zorro le gusta el día. Pero cuando oscurece, esconde la cola. «A oscuras todo es muy distinto», dice.
+Der kleine Igel sucht sein Bett	El pequeño erizo busca su cama
+Der letzte Bus	El último autobús
+Die Figuren kommen von selbst. Tipp sie an, dann hüpfen sie. Ein Tipp daneben schickt eine neue los.	Las figuras vienen solas. Tocadlas y saltan. Si tocáis al lado, sale una nueva.
+Die Finger liegen gestreckt aneinander, der Daumen gestreckt darunter. Geht der Daumen auf und zu, schnappt das Krokodil. Ein gekrümmter Zeigefinger wird zum Auge.	Los dedos van estirados y juntos, con el pulgar estirado debajo. Si el pulgar se abre y se cierra, el cocodrilo muerde. Un índice doblado hace de ojo.
+Die Katze schleicht heran. „Hast du die Blume dort gesehen?“, fragt die Schnecke. „Nein“, sagt die Katze. „Ich war zu schnell.“	El gato se acerca sin ruido. «¿Has visto esa flor?», pregunta el caracol. «No», dice el gato. «Iba demasiado rápido.»
+Die Kuh muht. Das Pferd wiehert. Aber das Huhn bleibt sitzen.	La vaca muge. El caballo relincha. Pero la gallina sigue sentada.
+Die Laterne hängt nun neben dem Bett. Ihr Stern leuchtet noch ein bisschen, dann geht auch er schlafen. Gute Nacht.	El farolillo cuelga ahora junto a la cama. Su estrella brilla un poco más y luego también se va a dormir. Buenas noches.
+Die Laterne kennt den Weg	El farolillo conoce el camino
+Die Qualle ist still. Und wirklich: Schhh, macht eine Welle. Schhh, macht die nächste. Von weit her brummt der große Wal dazu.	La medusa se queda callada. Y es verdad: shhh, hace una ola. Shhh, hace la siguiente. A lo lejos, la gran ballena canta con ellas.
+Die Rakete, die nach Hause wollte	El cohete que quería volver a casa
+Die Schnecke hat es nicht eilig	El caracol no tiene prisa
+Die Schnecke ist auf dem Weg nach Hause. Ganz langsam. Noch langsamer. So gehen Schnecken eben.	El caracol va camino de casa. Muy despacio. Más despacio todavía. Así andan los caracoles.
+Die alte Schildkröte hat zugehört. „Schließ die Augen“, sagt sie. „Das Meer singt jeden Abend. Du musst nur ganz still sein.“	La vieja tortuga lo ha oído todo. «Cierra los ojos», dice. «El mar canta cada noche. Solo tienes que estar muy callada.»
+Die kleine Qualle und das Schlaflied	La pequeña medusa y la nana
+Die kleine Rakete ist heute weit geflogen. Am Mond vorbei und immer weiter. Jetzt sind ihre Flügel schwer.	El pequeño cohete ha volado hoy muy lejos. Ha pasado la Luna y ha seguido y seguido. Ahora le pesan las alas.
+Diesen Abfallkalender löschen	Borrar este calendario de basura
+Dreh beide Handflächen zu dir und hak die Daumen ineinander, sie sind der Kopf. Die Finger sind die Flügel. Bewegst du sie langsam vor und zurück, fliegt der Vogel.	Gira las dos palmas hacia ti y engancha los pulgares, serán la cabeza. Los dedos son las alas. Si las mueves despacio adelante y atrás, el pájaro vuela.
+Dschungel	Selva
+Ein kleiner Stern will noch nicht schlafen. „Ich verstecke mich“, kichert er. „Wer findet mich?“	Una estrellita no quiere dormir todavía. «Me escondo», dice riendo. «¿Quién me encuentra?»
+Eis und Schnee	Hielo y nieve
+Er rollt sich zusammen und legt den Schwanz über die Nase. Der Mond passt auf. Gute Nacht, mutiger Fuchs.	Se enrosca y se pone la cola sobre la nariz. La Luna vigila. Buenas noches, zorro valiente.
+Es wird Abend im Wald. Der kleine Igel gähnt so breit, dass alle seine Stacheln wackeln. „Ich bin müde“, sagt er. „Aber wo ist mein Bett?“	Anochece en el bosque. El pequeño erizo bosteza tanto que le tiemblan todas las púas. «Tengo sueño», dice. «Pero ¿dónde está mi cama?»
+Etwas lauter	Un poco más alto
+Frühling	Primavera
+Für Zuhause, Oma und die Ferienwohnung: Lies für jede Adresse eine eigene Datei ein und wähle auf jedem Handy, welche zu sehen sind.	Para casa, la abuela y el apartamento de vacaciones: lee un archivo para cada dirección y elige en cada móvil cuáles se ven.
+Für eine zweite Adresse, zum Beispiel bei Oma oder in der Ferienwohnung, lies einfach die nächste Datei ein und wähle „Weiterer Abfallkalender“.	Para una segunda dirección, por ejemplo en casa de la abuela o en el apartamento de vacaciones, lee simplemente el siguiente archivo y elige «Otro calendario de basura».
+Ganz sanft setzt die Rakete auf. Der Motor wird leise, dann still. Über ihr leuchten alle Sterne. Gute Nacht, kleine Rakete.	El cohete se posa con mucha suavidad. El motor baja y luego se calla. Sobre él brillan todas las estrellas. Buenas noches, pequeño cohete.
+Geräusche	Sonidos
+Geschichten	Cuentos
+Größe der Figuren	Tamaño de las figuras
+Halte die Hand flach wie zum Händeschütteln, die Finger zeigen zur Seite. Der Daumen steht nach oben, das ist das Ohr. Klappt der kleine Finger nach unten und wieder hoch, bellt der Hund.	Pon la mano plana como para saludar, con los dedos hacia un lado. El pulgar va hacia arriba, es la oreja. Si el meñique baja y vuelve a subir, el perro ladra.
+Hase	Liebre
+Herbst	Otoño
+Heute durfte das Kind seine Laterne tragen. Sie hat einen Stern in der Mitte. Jetzt ist das Fest vorbei, und es geht nach Hause.	Hoy el niño ha podido llevar su farolillo. Tiene una estrella en el centro. La fiesta ha terminado y toca volver a casa.
+Heute: {0}. Am Geburtstag eines Kindes gibt es Torte und Luftballons.	Hoy: {0}. En el cumpleaños de un niño hay tarta y globos.
+Hier kann jede Figur etwas. Tippt auf das Maul von Drache, Frosch und Wolf, den Po von Einhorn und Gans, den Kopf von Prinzessin, Eule und Gespenst, die Krone vom König, den Hut vom Zauberer, den Bart vom Zwerg, das Schild vom Ritter, den Zauberstab der Fee, den Besen der Hexe und mitten auf die Kutsche.	Aquí cada figura sabe hacer algo. Tocad la boca del dragón, la rana y el lobo, el trasero del unicornio y la oca, la cabeza de la princesa, el búho y el fantasma, la corona del rey, el sombrero del mago, la barba del enano, el escudo del caballero, la varita del hada, la escoba de la bruja y el centro de la carroza.
+Hoch oben brummt noch ein Flugzeug. In den Häusern geht ein Fenster nach dem anderen aus.	Muy arriba zumba todavía un avión. En las casas se apaga una ventana tras otra.
+Hund	Perro
+Huuu! „Und was war das?“ Über ihm kreist die Eule. „Das bin ich“, ruft sie. „Ich sage dir nur Guten Abend.“	¡Uuuh! «¿Y eso qué ha sido?» Sobre él vuela en círculos el búho. «Soy yo», dice. «Solo te doy las buenas noches.»
+Im Meer, ab etwa 2 Jahren	En el mar, desde unos 2 años
+Im Meer, ab etwa 3 Jahren	En el mar, desde unos 3 años
+Im Meer, im Weltall und im Dschungel ist nur der Geburtstag zu sehen, in „Eis und Schnee“ ist immer Winter.	En el mar, el espacio y la selva solo se ve el cumpleaños; en «Hielo y nieve» siempre es invierno.
+Im Wald, ab etwa 2 Jahren	En el bosque, desde unos 2 años
+Im Wald, ab etwa 3 Jahren	En el bosque, desde unos 3 años
+Im Weltall, ab etwa 2 Jahren	En el espacio, desde unos 2 años
+Im Weltall, ab etwa 3 Jahren	En el espacio, desde unos 3 años
+Im Winterwald, ab etwa 3 Jahren	En el bosque de invierno, desde unos 3 años
+In der Stadt, ab etwa 2 Jahren	En la ciudad, desde unos 2 años
+Internetseite ändern	Cambiar la web
+Ja, zum Beispiel für Oma oder die Ferienwohnung. Lies die zweite Datei ein und wähle „Weiterer Abfallkalender“, dann bekommt sie einen eigenen Namen. Der steht danach bei jeder ihrer Tonnen. Unter „Eure Tonnen“ benennst du einen Abfallkalender um, merkst dir seine Internetseite oder blendest ihn auf deinem Handy aus. Ausgeblendet erinnert er dich auch nicht.	Sí, por ejemplo para la abuela o el apartamento de vacaciones. Lee el segundo archivo y elige «Otro calendario de basura»; así recibe su propio nombre. Ese nombre aparece después en cada uno de sus cubos. En «Vuestros cubos» puedes cambiar el nombre de un calendario, guardar su web u ocultarlo en tu móvil. Oculto, tampoco te avisa.
+Jahreszeit	Estación del año
+Jahreszeit und Geräusche	Estación y sonidos
+Kann ich mehrere Abfallkalender nutzen?	¿Puedo usar varios calendarios de basura?
+Klein	Pequeño
+Knack! „Was war das?“, flüstert der Fuchs. Aus dem Gebüsch kommt das Reh. „Das war ich“, sagt es. „Ich bin auf einen Zweig getreten.“	¡Crac! «¿Qué ha sido eso?», susurra el zorro. De entre los arbustos sale el corzo. «He sido yo», dice. «He pisado una rama.»
+Krokodil	Cocodrilo
+Laternenzeit	Fiesta de los farolillos
+Laternenzeit in der Stadt, ab etwa 3 Jahren	Fiesta de los farolillos en la ciudad, desde unos 3 años
+Leg eine Hand flach hin, sie ist der Körper. Zwei Finger davon stehen leicht nach oben, das sind die Fühler. Die andere Hand sitzt als Faust darauf, das ist das Haus.	Pon una mano plana, es el cuerpo. Dos de sus dedos se levantan un poco, son las antenas. La otra mano va encima cerrada en un puño, es la concha.
+Leicht, ab etwa 2 Jahren	Fácil, desde unos 2 años
+Leise	Bajo
+Leise Geräusche passend zur Welt	Sonidos suaves según el mundo
+Leuchtet nie jemandem in die Augen, auch nicht kurz.	No alumbréis nunca a nadie a los ojos, ni siquiera un momento.
+Mach eine lockere Faust und streck Zeigefinger und Mittelfinger nach oben, das sind die Ohren. Der Daumen hält die anderen Finger fest. Knick die Ohren abwechselnd ein.	Cierra el puño sin apretar y estira hacia arriba el índice y el corazón, son las orejas. El pulgar sujeta los demás dedos. Dobla las orejas por turnos.
+Mehrere Abfallkalender	Varios calendarios de basura
+Mittel	Mediano
+Märchenland	País de los cuentos
+Name, zum Beispiel Oma oder Ferienwohnung	Nombre, por ejemplo Abuela o Apartamento
+Neue Datei einlesen	Leer un archivo nuevo
+Noch einmal	Otra vez
+Ohne	Ninguna
+Passend zum Datum	Según la fecha
+Satt und müde lehnen sich die beiden an den Schneemann. Leise fallen die Flocken, eine nach der anderen.	Llenos y cansados, los dos se apoyan en el muñeco de nieve. Los copos caen en silencio, uno tras otro.
+Schalte das Nachtlicht ein und tippe auf das Zahnrad. Im Schattentheater warten neun Welten, Geschichten zum Vorlesen und Figuren mit kleinen Kunststücken. Was der Drache kann, findet ihr am besten selbst heraus.	Enciende la luz nocturna y toca la rueda dentada. En el teatro de sombras esperan nueve mundos, cuentos para leer en voz alta y figuras con pequeños trucos. Lo que sabe hacer el dragón es mejor que lo descubráis vosotros.
+Schatten mit der Hand	Sombras con las manos
+Schnecke	Caracol
+So wird der Schatten scharf: Macht das Zimmer dunkel und legt eine kleine Lampe oder das Handy mit eingeschalteter LED zwei bis drei Meter vor die Wand. Haltet die Hände näher an die Wand als an das Licht.	Así la sombra sale nítida: oscureced la habitación y poned una lámpara pequeña, o el móvil con el LED encendido, a dos o tres metros de la pared. Tened las manos más cerca de la pared que de la luz.
+Sommer	Verano
+Stadt	Ciudad
+Suchspiel	Busca y encuentra
+Theater spielen	Hacer teatro
+Tief unten im Meer schwebt eine kleine Qualle. Auf und ab, auf und ab. Alle anderen werden schon müde, nur sie noch nicht.	En lo más hondo del mar flota una pequeña medusa. Arriba y abajo, arriba y abajo. A todos les entra sueño, menos a ella.
+Tuck, tuck, tuck. Der Traktor hat den ganzen Tag gearbeitet. Jetzt rollt er langsam auf den Hof.	Tuc, tuc, tuc. El tractor ha trabajado todo el día. Ahora entra despacio en el patio.
+Tuck. Tuck. Und dann ist es still. Der Motor ist noch warm. So warm wie ein Ofen.	Tuc. Tuc. Y luego, silencio. El motor aún está caliente. Caliente como una estufa.
+Umbenennen	Cambiar nombre
+Umbenennen, Internetseite oder ausblenden	Cambiar nombre, web u ocultar
+Versteckt, ab etwa 3 Jahren	Escondido, desde unos 3 años
+Vogel	Pájaro
+Wald	Bosque
+Weiterer Abfallkalender	Otro calendario de basura
+Weltall	Espacio
+Wiese	Prado
+Winter	Invierno
+Wo ist {0}?	¿Dónde está {0}?
+Zu welchem Abfallkalender gehört die Tonne?	¿A qué calendario de basura pertenece el cubo?
+Zu welchem Abfallkalender gehört diese Datei?	¿A qué calendario de basura pertenece este archivo?
+Zuerst eure Hände, daneben oder darunter der Schatten an der Wand	Primero vuestras manos, al lado o debajo la sombra en la pared
+Zuhause	Casa
+Zum Nachmachen an der Wand. Zuschauen ab dem Babyalter, mitmachen ab etwa 4 Jahren.	Para imitar en la pared. Mirar desde bebés, participar desde unos 4 años.
+Zum Vorlesen, die Schatten spielen dazu.	Para leer en voz alta mientras las sombras lo representan.
+Zuschauen	Mirar
+das Auto	el coche
+das Bett	la cama
+das Eichhörnchen	la ardilla
+das Einhorn	el unicornio
+das Fahrrad	la bicicleta
+das Feuerwehrauto	el camión de bomberos
+das Flugzeug	el avión
+das Haus	la casa
+das Hochhaus	el rascacielos
+das Huhn	la gallina
+das Iglu	el iglú
+das Kind	el niño
+das Krokodil	el cocodrilo
+das Laternenkind	el niño del farolillo
+das Mondauto	el coche lunar
+das Osterkörbchen	la cesta de Pascua
+das Pferd	el caballo
+das Reh	el corzo
+das Schaf	la oveja
+das Schloss	el castillo
+das Schlossgespenst	el fantasma del castillo
+das Schwein	el cerdo
+das Seepferdchen	el caballito de mar
+der Affe	el mono
+der Baum	el árbol
+der Bus	el autobús
+der Busch	el arbusto
+der Bär	el oso
+der Drache	el dragón
+der Eisberg	el iceberg
+der Eisbär	el oso polar
+der Elefant	el elefante
+der Farn	el helecho
+der Fisch	el pez
+der Froschkönig	el rey rana
+der Fuchs	el zorro
+der Hase	la liebre
+der Heißluftballon	el globo aerostático
+der Hund	el perro
+der Igel	el erizo
+der Komet	el cometa
+der Krake	el pulpo
+der Krater	el cráter
+der König	el rey
+der Mensch im Raumanzug	la persona con traje espacial
+der Mond	la Luna
+der Papagei	el papagayo
+der Pilz	la seta
+der Pinguin	el pingüino
+der Planet	el planeta
+der Ritter	el caballero
+der Schmetterling	la mariposa
+der Schneemann	el muñeco de nieve
+der Stern	la estrella
+der Tiger	el tigre
+der Traktor	el tractor
+der Vogel	el pájaro
+der Wal	la ballena
+der Wolf	el lobo
+der Zauberer	el mago
+der Zwerg	el enano
+die Eule	el búho
+die Fee	el hada
+die Geburtstagstorte	la tarta de cumpleaños
+die Hexe	la bruja
+die Katze	el gato
+die Kuh	la vaca
+die Kürbiskutsche	la carroza de calabaza
+die Luftballons	los globos
+die Palme	la palmera
+die Prinzessin	la princesa
+die Qualle	la medusa
+die Rakete	el cohete
+die Robbe	la foca
+die Scheune	el granero
+die Schildkröte	la tortuga
+die Schlange	la serpiente
+die Schnecke	el caracol
+die Tanne	el abeto
+die Wasserpflanze	el alga
+die fliegende Untertasse	el platillo volante
+die goldene Gans	la oca de oro
+Überraschung im Nachtlicht	Sorpresa en la luz nocturna
+„Aber unter dem Schnee liegen Eicheln“, sagt er. „Die hat der Herbst vergessen.“ Da graben der Hase und das Eichhörnchen und finden ganz viele.	«Pero bajo la nieve hay bellotas», dice. «El otoño las olvidó.» Entonces la liebre y la ardilla cavan y encuentran muchísimas.
+„Ach, ist das schön“, gluckst das Huhn und kuschelt sich an das große Rad. Gute Nacht, Traktor. Gute Nacht, Huhn.	«Ay, qué bien se está», cloquea la gallina y se acurruca junto a la gran rueda. Buenas noches, tractor. Buenas noches, gallina.
+„Darf ich mich neben dich stellen?“, fragt der Traktor ganz leise. Das Huhn rückt ein Stück. „Na gut. Wenn du nicht mehr tuckerst.“	«¿Puedo ponerme a tu lado?», pregunta el tractor muy bajito. La gallina se aparta un poco. «Bueno. Si dejas de hacer tuc, tuc.»
+„Das ist mein Bett“, murmelt der Igel. Die Eule macht ganz leise: Hu-hu. Das heißt in der Eulensprache: Gute Nacht.	«Esta es mi cama», murmura el erizo. El búho hace muy bajito: uh-uh. En el idioma de los búhos significa: buenas noches.
+„Das war leise“, flüstert der Igel. Aber der Elefant hört es nicht mehr. Er ist im Stehen eingeschlafen.	«Eso ha sido silencioso», susurra el erizo. Pero el elefante ya no lo oye. Se ha dormido de pie.
+„Ein großer Fisch hätte das nicht gekonnt“, sagt der Wal. Der kleine Fisch wird vor Freude fast ein bisschen größer.	«Un pez grande no habría podido hacerlo», dice la ballena. De la alegría, el pececito casi crece un poco.
+„Gefunden!“, rufen alle. Der Stern klettert an seinen Platz am Himmel. Da leuchtet er jetzt. Mach die Augen zu, er ist morgen noch da.	«¡Encontrada!», gritan todos. La estrella sube a su sitio en el cielo. Allí brilla ahora. Cierra los ojos, mañana seguirá ahí.
+„Ich brauche ein Schlaflied“, sagt die Qualle. Der Fisch will gern eins singen. Er macht: Blubb. Und noch einmal: Blubb. Mehr Lieder kennt er nicht.	«Necesito una nana», dice la medusa. Al pez le gustaría cantar una. Hace: glup. Y otra vez: glup. No se sabe más canciones.
+„Im Dunkeln ist gar nichts anders“, sagt der Fuchs. „Es hat nur jemand das Licht ausgemacht.“	«A oscuras no hay nada distinto», dice el zorro. «Solo que alguien ha apagado la luz.»
+„Jetzt bin ich nicht mehr allein“, flüstert der Schneemann. Und wenn es heute Nacht schneit, schläft der ganze Wald unter einer weichen Decke.	«Ahora ya no estoy solo», susurra el muñeco de nieve. Y si esta noche nieva, todo el bosque dormirá bajo una manta suave.
+„Komm mit“, sagt das Kind und hält die Laterne hoch. Erst leuchtet sie auf eine blaue Tür. „Nein“, sagt der Hund.	«Ven conmigo», dice el niño y levanta el farolillo. Primero ilumina una puerta azul. «No», dice el perro.
+„Mach es wie ich“, sagt der Schmetterling und schwebt davon. Der Elefant hebt die Ohren. Nein, fliegen kann er nicht.	«Hazlo como yo», dice la mariposa y se va flotando. El elefante levanta las orejas. No, volar no sabe.
+„Mach es wie ich“, sagt die Katze und setzt eine Pfote vor die andere. Der Elefant versucht es. Bumm. Schon ein bisschen leiser.	«Hazlo como yo», dice el gato y pone una pata delante de la otra. El elefante lo intenta. Bum. Ya suena un poco menos.
+„Mich juckt es am Rücken“, brummt der Wal. „Aber meine Flossen reichen nicht hin. Ich bin zu groß.“	«Me pica la espalda», retumba la ballena. «Pero no llego con las aletas. Soy demasiado grande.»
+„Psst!“, macht der Igel. „Du weckst ja alle auf.“ „Oh“, sagt der Elefant. „Wie geht denn leise?“	«¡Chist!», hace el erizo. «Vas a despertar a todos.» «Oh», dice el elefante. «¿Y cómo se hace para no hacer ruido?»
+„Willst du mit mir um die Wette sausen?“, ruft der Komet und zieht seinen langen Schweif hinter sich her. „Morgen wieder“, sagt die Rakete. „Heute will ich nach Hause.“	«¿Hacemos una carrera?», grita el cometa arrastrando su larga cola. «Mañana», dice el cohete. «Hoy quiero irme a casa.»
+„Wo ist der Igel?“ Lest die Frage vor, euer Kind tippt. Das Alter ist nur ein Anhaltspunkt.	«¿Dónde está el erizo?» Leed la pregunta en voz alta y vuestro hijo toca. La edad es solo orientativa.
+„Zähl doch Kühe“, sagt die Kuh. Das Schaf zählt: eins. Es gibt nur eine Kuh. Das ging schnell.	«Pues cuenta vacas», dice la vaca. La oveja cuenta: una. Solo hay una vaca. Qué rápido.
+„Zähl meine Federn“, gackert das Huhn. Das Schaf zählt: eins, zwei, drei, viele. Weiter kann es nicht zählen.	«Cuenta mis plumas», cacarea la gallina. La oveja cuenta: una, dos, tres, muchas. No sabe contar más.
+Zum Vorspielen: Zieht die Figuren aus der Kiste und führt sie mit dem Finger. Zurück in der Kiste sind sie aufgeräumt. Ein Tipp auf den geschlossenen Vorhang öffnet ihn, ein Tipp auf den Rand schließt ihn.	Para representar ante vuestro hijo: sacad las figuras de la caja y guiadlas con el dedo. De vuelta en la caja quedan recogidas. Un toque en el telón cerrado lo abre, un toque en el borde lo cierra.
+Selbst spielen können Kinder ab etwa 3 Jahren.	Los niños pueden jugar solos desde unos 3 años.
+Geräusche der Figuren	Sonidos de las figuras

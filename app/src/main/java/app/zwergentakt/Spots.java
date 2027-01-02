@@ -45,7 +45,7 @@ final class Spots {
 
     private static final Spot[] ALL = {
             look(0, "Das Wichtigste zuerst: Zieh oben auf der Seite mit dem Finger nach unten und lass los. Dann holt die App sofort, was die anderen eingetragen haben. Das geht auf jeder Seite.", PULL),
-            look(0, "Der Bogen zeigt, wie lange dein Kind wach ist oder schläft und wann es wohl müde wird. Alle Zeiten sind Schätzungen.", ARC),
+            look(0, "Der Bogen zeigt, wie lange dein Kind wach ist oder schläft und wann die nächste Müdigkeit zu erwarten ist. Alle Zeiten sind Schätzungen.", ARC),
             look(0, "Mit den Pfeilen oder einem Wisch zur Seite siehst du andere Tage: was war und was die App für morgen schätzt.", DAYS),
             look(0, "Damit trägst du Schlaf ein: ein Tipp beim Einschlafen, einer beim Aufwachen.", "Eingeschlafen", "Aufgewacht"),
             look(0, "Ein Tipp auf so einen Knopf trägt etwas ein. Hältst du ihn gedrückt, kannst du genauere Angaben machen.", "Trinken", "Essen", "Windel", "Windel nass", "Mehr eintragen"),
@@ -79,9 +79,11 @@ final class Spots {
             look(MainActivity.SETTINGS, "Hier stellst du ein, ob die App Aufnahmen gleich als Text mitschreibt.", "Aufnahmen mitschreiben"),
             act(MainActivity.SETTINGS, "Tippe auf „Morgens wach gegen“ und stelle ein, wann ihr meistens aufsteht.", "Morgens wach gegen"),
             look(MainActivity.DATES, "Hier trägst du alles mit einem Datum ein: Termine für Mama, Papa, ein Kind oder alle, Elternabende, Fristen, Klassenarbeiten und Geburtstage.", "Termin eintragen"),
-            look(MainActivity.DATES, "Im Archiv liegen erledigte Termine. Die App fragt sechs Stunden nach einem Termin, ob er erledigt ist.", "Archiv, Export und mehr"),
+            look(MainActivity.DATES, "Im Archiv liegen erledigte Termine. Hier verschickst du den Kalender auch als Bild und liest Kalenderdateien ein.", "Archiv, Export und mehr"),
             look(MainActivity.BUDGET, "Oben siehst du, was in diesem Monat noch übrig ist. Hier trägst du eine Ausgabe ein.", "Ausgabe eintragen"),
             look(MainActivity.BUDGET, "Miete, Gehalt, Kindergeld oder Kitabeitrag trägst du einmal ein. Danach zählen sie in jedem Monat von selbst mit.", "Regelmäßiges eintragen"),
+            act(MainActivity.DINNER, "Tippe auf einen Tag und trage ein, was es gibt. Die Zutaten kommen auf Wunsch auf die Einkaufsliste.", "+"),
+            look(MainActivity.BINS, "Hier trägst du ein, wann welche Tonne abgeholt wird. Mit einer Datei vom Abfallkalender eurer Stadt geht es auf einmal.", "Tonne hinzufügen"),
             act(MainActivity.TRIP, "Lege eine Reise an, dann schlägt die App die Packliste vor.", "Neue Reise"),
             look(MainActivity.LINKS, "Hier scannst du jeden Code, den dir Kita oder Schule zeigt: erst den zum Verbinden, später ihre Dokumente.", "Code scannen"),
             look(MainActivity.ORG, "Zeigt eine Familie ihren QR-Code, scannst du ihn hier. Das Kind steht danach in der Liste.", "Code einer Familie scannen"),
@@ -183,6 +185,11 @@ final class Spots {
         List<Spot> l = new ArrayList<>();
         for (Spot s : ALL) if (s.tab == tab && s.names[0].equals(name)) l.add(s);
         start(l, null);
+    }
+
+    /** Ein einzelnes Thema zum Aufklappen. */
+    void topic(int tab, String name) {
+        start(new ArrayList<>(java.util.Collections.singletonList(look(tab, "Alles ist nach Themen sortiert. Ein Tipp klappt ein Thema auf oder zu.", name))), null);
     }
 
     /** Der Rundgang durch alle fünf Reiter. */

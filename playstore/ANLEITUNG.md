@@ -1,6 +1,6 @@
 # Zwergentakt bei Google Play
 
-Stand: 30. Dezember 2026, für Version 6.0. Google ändert die Formulare gelegentlich, im Zweifel gilt der Text in der Play Console.
+Stand: 2. Januar 2027, für Version 6.0 (in der App 6.0.40). Google ändert die Formulare gelegentlich, im Zweifel gilt der Text in der Play Console.
 
 ## Zwei Fassungen
 
@@ -31,7 +31,7 @@ Was fehlt, steht in `Edition.java`. In der Play Console nur die `.aab` hochladen
 |---|---|
 | Werbung | Nein |
 | App-Zugriff | Alle Funktionen ohne Anmeldung nutzbar. Das YouTube-Konto ist freiwillig. |
-| Zielgruppe | Ab 18 Jahren. Die App richtet sich an Eltern, nicht an Kinder. Die Rolle „Kind“ und ihre Ansicht fehlen in dieser Fassung (`TeamPage.choices`, `KidPage`). Selbst angelegte Rollen gibt es auch hier, sie sind allgemein gehalten, etwa für Babysitter. Keine Bilder oder Texte im Eintrag, die Kinder als Nutzer zeigen, sonst gälten die [Regeln für Familien](https://support.google.com/googleplay/android-developer/answer/9893335). |
+| Zielgruppe | Ab 18 Jahren. Die App richtet sich an Eltern, nicht an Kinder. Die Rolle „Kind“ und ihre Ansicht fehlen in dieser Fassung (`TeamPage.choices`, `KidPage`). Selbst angelegte Rollen gibt es auch hier, sie sind allgemein gehalten, etwa für Babysitter. Im Schattentheater fehlt das „Suchspiel“, weil dort das Kind selbst tippt (`Theater.OFFERED`). „Theater spielen“ ist dabei und als Vorführung durch die Eltern beschrieben. Keine Bilder oder Texte im Eintrag, die Kinder als Nutzer zeigen, sonst gälten die [Regeln für Familien](https://support.google.com/googleplay/android-developer/answer/9893335). |
 | Einstufung | Fragebogen „Dienstprogramme“: keine Gewalt, kein Kauf. Ab 4.0 bei Kontakt oder Austausch zwischen Nutzern „Ja“, weil es Pinnwand und Abstimmungen gibt. Zusatz: nur im selbst eingeladenen Kreis, mit Regeln, Melden und Löschen. |
 | Kategorie | Eltern (Parenting). Nicht „Medizin“. |
 | Gesundheits-Apps | „Schlafanalyse“, „Ernährungs- und Gewichtskontrolle“ (Mahlzeiten, Gewicht, Wachstumskurven) und „Stressmanagement, Entspannung“ (Zeit für mich). Unter „Medizin“ und „Forschung am Menschen“ nichts. Das gilt nur für die Fassung ab 3.13, bei 3.12 und älter wäre es falsch. |
@@ -61,6 +61,11 @@ Nicht anzugeben: Fotos und Text aus Bildern (bleiben auf dem Handy), Einträge, 
 - **YouTube:** Links zu Nutzungsbedingungen und Datenschutz stehen unter dem Player, wie es die [Regeln für Entwickler](https://developers.google.com/youtube/terms/developer-policies) verlangen. Beim Verlassen der App pausiert der Player.
 - **Organisationen (Beta):** Angaben gehen nur auf Tipp des Nutzers und von sich aus nur als verschlüsselter QR-Code von Bildschirm zu Kamera, der Entwickler und Dritte können ihn nicht lesen. Nach Googles Text zur [Datensicherheit](https://support.google.com/googleplay/android-developer/answer/10787469) sind Ende-zu-Ende verschlüsselte und vom Nutzer ausgelöste Übertragungen nicht als „erhoben“ oder „geteilt“ anzugeben. In der Fassung für Google Play stehen keine Gesundheitsangaben zur Auswahl (`Edition.medical` in `LinkPage.facts`), empfangene werden dort nur als vorhanden gemeldet. Nutzer sind Eltern und Fachkräfte, die Zielgruppe bleibt ab 18 Jahren. Der Hinweis „Beta“ steht in Menü, Einrichtung und auf den Seiten.
 - **Post von zu Hause (Beta, ab Werk aus):** Schaltet die Organisation es ein und stimmt die Familie zu, gehen dieselben Ende-zu-Ende verschlüsselten Briefe über die Nextcloud, den Matrix-Server oder eine Tor-Verbindung zum Gerät der Organisation. Lesen können sie nur Absender und Empfänger, deshalb ändert sich an den Angaben zur Datensicherheit nichts. Die [Regel zu Proxys](https://support.google.com/googleplay/android-developer/answer/16559646) betrifft Apps, die anderen einen Proxy anbieten. Tor ist hier ohne das Modul zum Weiterleiten gebaut und dient nur der eigenen Verbindung. Einen Dienst im Vordergrund gibt es nicht: Der Briefkasten arbeitet nur, solange sein Fenster offen ist. Vor jeder Veröffentlichung die beiden Google-Seiten noch einmal lesen.
+- **Kalenderdateien (.ics) und Kalenderbild:** Die Datei wählt der Nutzer über die Dateiauswahl von Android, gelesen wird nur auf dem Gerät. Das Bild verschickt er selbst über „Teilen“. Keine neue Berechtigung, an den Angaben zur Datensicherheit ändert sich nichts. Auch beim Exportieren als `.ics` wählt der Nutzer den Speicherort, private Termine fehlen darin.
+- **Essensplan für Zuhause:** Gerichte, Zutaten und eigene Rezepte, dazu auf einen Tipp die Zutaten einer Rezeptseite aus dem Internet (ein einzelner Aufruf ohne Daten über Nutzende), keine Gesundheitsangaben und keine Bewertung von Gerichten. Keine neue Berechtigung und keine neue Datenart für die Datensicherheit.
+- **Vorlieben und Notizen:** Freie Notizen zu Kind und Familie wie Lieblingsessen oder Schuhgröße, nur auf dem Gerät und verschlüsselt in der Familiendatei. In der Fassung für Google Play fehlen der Vorschlag „Macht Angst“ und der Hinweis auf Allergien. Keine neue Berechtigung und keine neue Datenart.
+- **Müllkalender:** Abholtage trägt der Nutzer ein oder wählt dafür eine Kalenderdatei aus. Kein Abruf aus dem Internet, kein Standort, keine neue Berechtigung und keine neue Datenart. Die Erinnerung nutzt die vorhandenen Benachrichtigungen. Die App gibt sich nicht als Angebot einer Stadt oder Behörde aus.
+- **Eigene Schlüssel je Person:** Nur andere Verschlüsselung der gemeinsamen Datei, kein Dienst und keine Übertragung an den Entwickler. Übliche Verfahren (P-256, AES-256-GCM) aus Android.
 - **Infoblatt:** „Zugriff und Übertragung“ steht in der App unter „Mehr“ und auf GitHub, der Store-Text nennt es.
 - **Lokales Netzwerk:** Die App zielt auf Android 16 (API 36), wie es Google Play seit 31. August 2026 verlangt. Erst mit API 37 braucht die direkte Übertragung im WLAN die [Berechtigung `ACCESS_LOCAL_NETWORK`](https://developer.android.com/privacy-and-security/local-network-permission) und eine [Erklärung in der Play Console](https://support.google.com/googleplay/android-developer/answer/18100766). Vor dem Wechsel auf API 37 prüfen.
 - **Fristen 2027, die nicht betreffen:** Kontakte, Standort, SMS, Abos und die Pflicht zur Verkleinerung ab 10 MB Programmcode (die App hat rund 2 MB). Ab 15. Februar 2027 gelten [Grenzen für den Speicherverbrauch](https://support.google.com/googleplay/android-developer/table/12921780), Warnungen dazu stehen in der Play Console.
@@ -87,6 +92,6 @@ Nicht anzugeben: Fotos und Text aus Bildern (bleiben auf dem Handy), Einträge, 
 
 ## Bilder
 
-`symbol-512.png` (weitere Größen in `symbol/`), `titelbild-1024x500.png` und die Bildschirmfotos in `bilder/`. Für Deutsch sind es 19, `de-1` bis `de-19`, alle mit erfundenen Einträgen und aus der Fassung von GitHub.
+`symbol-512.png` (weitere Größen in `symbol/`), `titelbild-1024x500.png` und die Bildschirmfotos in `bilder/`. Für Deutsch sind es 23, `de-1` bis `de-23`, alle mit erfundenen Einträgen und aus der Fassung von GitHub.
 
 Google Play nimmt höchstens acht Bilder für Handys. Die acht im Ordner `google-play/` sind dafür fertig, im Format 9:16 und nummeriert in der vorgeschlagenen Reihenfolge. Sie zeigen die Fassung für Google Play ohne medizinische Teile. Dieselben Bildschirme einzeln liegen in `google-play/einzeln/`.

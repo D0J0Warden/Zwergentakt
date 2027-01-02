@@ -72,6 +72,11 @@ final class Zwergenfile {
     // ---------------------------------------------------------------- Verschlüsselte Datei
 
     static String seal(String app, String json, List<Vault.Lock> locks) {
+        return seal(app, json, locks, 3);
+    }
+
+    /** kind 4: Familie mit eigenem Schlüssel je Person, siehe Guard. */
+    static String seal(String app, String json, List<Vault.Lock> locks, int kind) {
         try {
             byte[] key = Vault.random(32);
             ByteArrayOutputStream body = new ByteArrayOutputStream();
@@ -84,7 +89,7 @@ final class Zwergenfile {
             Out list = new Out();
             list.value(index);
             byte[] iv = Vault.random(12), dir = Vault.encrypt(key, iv, deflate(list.bytes()));
-            byte[] head = Vault.head(app, VERSION, 3, locks, key).put("iv", Vault.text(iv)).put("dir", dir.length).put("size", list.bytes().length).toString().getBytes(StandardCharsets.UTF_8);
+            byte[] head = Vault.head(app, VERSION, kind, locks, key).put("iv", Vault.text(iv)).put("dir", dir.length).put("size", list.bytes().length).toString().getBytes(StandardCharsets.UTF_8);
             ByteArrayOutputStream out = new ByteArrayOutputStream();
             byte[] m = MAGIC.getBytes(StandardCharsets.UTF_8);
             out.write(m, 0, m.length);
@@ -358,6 +363,13 @@ final class Zwergenfile {
 
     private static final java.util.regex.Pattern ID = java.util.regex.Pattern.compile("[1-9a-f][0-9a-f]{0,15}");
 
+    /** Eine ganze Zahl bleibt dieselbe, auch wenn sie als Kommazahl gelesen wurde. Sonst gälte ein unveränderter Stand als neu. */
+    private static Object even(Object v) {
+        if (!(v instanceof Number) || whole(v)) return v;
+        double d = ((Number) v).doubleValue();
+        return d == Math.rint(d) && Math.abs(d) < 1e15 ? (Object) (long) d : v;
+    }
+
     private static void table(Out o, Table t) {
         TreeSet<String> names = new TreeSet<>();
         for (Row r : t.rows) names.addAll(r.values.keySet());
@@ -372,7 +384,7 @@ final class Zwergenfile {
             boolean ids = true, whole = true, big = false;
             for (int i = 0; i < t.rows.size(); i++) {
                 if (!t.rows.get(i).values.containsKey(n)) continue;
-                Object v = t.rows.get(i).values.get(n);
+                Object v = even(t.rows.get(i).values.get(n));
                 at.add(i - last);
                 last = i;
                 values.add(v);

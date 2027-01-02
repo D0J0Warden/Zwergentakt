@@ -45,7 +45,7 @@ ONLY = {'T.java': [(r's == null \|\| words\.isEmpty\(\) \? s :', 's == null || w
 ], 'Cal.java': [
     (r'import android\.provider\.CalendarContract;\n', ''),
 ], 'Film.java': [
-    (r'(?s)    private static void fetch\(.*?\n    }\n', '    private static void fetch(File to) throws IOException {}\n'),
+    (r'(?s)    private static boolean fetch\(.*?\n    }\n', '    private static boolean fetch(File to, String where) throws IOException { return false; }\n'),
     (r'(?s)    /\*\* Bildschirmfüllend.*\Z', '    private static void play(MainActivity a, File f) {}\n}\n'),
 ], 'Switches.java': [
     # Teilen aus anderen Apps gibt es nur unter Android.
@@ -63,7 +63,7 @@ ONLY = {'T.java': [(r's == null \|\| words\.isEmpty\(\) \? s :', 's == null || w
         (r'return store\(home\)\.can', 'return look(home).can'),
         (r'    Store store\(int id\) \{', '    private Store look(int id) {\n        return id == a.store.id ? a.store : Shelf.at(a, id);\n    }\n\n    Store store(int id) {'),
     ],
-    'Reminders.java': [(r': new Store\(c, id\);', ': Shelf.at(c, id);'), (r'new Store\(c, f\);', 'Shelf.at(c, f);')],
+    'Reminders.java': [(r'loaded\.computeIfAbsent\((id|f), i -> new Store\(c, i\)\)', r'Shelf.at(c, \1)')],
     'ReminderReceiver.java': [(r'schedule\(c, new Store\(c, id\)\)', 'schedule(c, Shelf.at(c, id))')],
     'SleepNote.java': [(r'update\(c, new Store\(c, id\)\)', 'update(c, Shelf.at(c, id))')],
     'Sync.java': [(r'new Store\(c, (f|home)\)\.things', r'Shelf.at(c, \1).things')],
@@ -126,7 +126,7 @@ body('Film.java', 'static void ask(MainActivity a) {', '''
             a.toast(T.t("Das Video ist gerade abgeschaltet, siehe „Notschalter“."));
             return;
         }
-        new AlertDialog.Builder(a).setTitle(T.t(TITLE)).setMessage(T.t(ABOUT)).setPositiveButton(T.t("Laden und ansehen"), (d, w) -> web.Js.film(address(), T.t("Schließen"), T.t(TITLE), T.t("Das Video ließ sich nicht laden. Bitte prüfe das Internet und versuche es später noch einmal.")))
+        new AlertDialog.Builder(a).setTitle(T.t(TITLE)).setMessage(T.t(ABOUT)).setPositiveButton(T.t("Laden und ansehen"), (d, w) -> web.Js.film(address("V" + a.version()) + " " + address("main"), T.t("Schließen"), T.t(TITLE), T.t("Das Video ließ sich nicht laden. Bitte prüfe das Internet und versuche es später noch einmal.")))
                 .setNegativeButton(T.t("Abbrechen"), null).show();
     ''')
 # Am Computer gibt es weder Mobilfunk noch die Drive-App.

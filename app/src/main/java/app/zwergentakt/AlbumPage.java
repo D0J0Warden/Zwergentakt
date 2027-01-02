@@ -83,6 +83,7 @@ final class AlbumPage {
         }), Ui.full(a, 10));
         page.addView(Ui.title(a, T.t("Fotos und Sprachnotizen sichern")));
         page.addView(Ui.text(a, T.t("Für ein neues Handy: zuerst die normale Sicherung einlesen, danach diese ZIP-Datei."), 14, Ui.DIM));
+        if (Asks.limited(a)) page.addView(Ui.text(a, T.t("Wo du nicht die Rolle „Eltern“ hast, kommt nur mit, was zu deinen eigenen Einträgen gehört."), 14, Ui.DIM), Ui.full(a, 4));
         LinearLayout row = Ui.row(a);
         row.addView(Ui.button(a, T.t("Speichern"), false, v -> a.saveMedia()), Ui.share(a, 0));
         row.addView(Ui.button(a, T.t("Einlesen"), false, v -> a.openMedia()), Ui.share(a, 8));

@@ -1,17 +1,5 @@
 # Zwergentakt - die Familienapp
 
-## 👀 Vorschau: Das ist neu in Version 6.0
-
-Eine Minute, ohne Ton: die wichtigsten Neuerungen seit 5.8, vom Kalender mit privaten Terminen bis zum Schattentheater für die Nacht. Ein Tipp auf das Bild lädt das Video (1 MB), danach öffnen und ansehen.
-
-<a href="https://github.com/D0J0Warden/Zwergentakt/raw/main/video/Vorschau-6.0.mp4"><img src="video/vorschau-6.0.jpg" width="240" alt="Video mit den Neuerungen in Version 6.0 herunterladen"></a>
-
-Version 6.0 gibt es noch nicht zum Herunterladen, und bis dahin kann sich etwas ändern. Aktuell ist das [neueste Release](https://github.com/D0J0Warden/Zwergentakt/releases/latest). Familie und Einträge im Video sind erfunden.
-
-**English:** Version 6.0 is on its way. [Download the one-minute preview](https://github.com/D0J0Warden/Zwergentakt/raw/main/video/Vorschau-6.0-EN.mp4) of the main new features (1 MB, no sound). Some features are made for Germany.
-
----
-
 **Die App von Klein bis Groß**
 
 🌍 **In 13 Sprachen:** Deutsch · English · Français · Español · Italiano · Polski · Čeština · Nederlands · Português · Türkçe · Українська · Русский · العربية
@@ -20,11 +8,11 @@ Die App startet in der Sprache des Handys oder Browsers. Umstellen lässt sie si
 
 ## Herunterladen
 
-Ein Tipp auf einen Knopf öffnet die neueste Version, die passende Datei steht dort unten unter „Assets“. Ein Konto bei GitHub brauchst du dafür nicht. Version 6.0 erscheint in Kürze.
+Ein Tipp auf einen Knopf lädt sofort die neueste Version. Ein Konto bei GitHub brauchst du dafür nicht.
 
-<a href="https://github.com/D0J0Warden/Zwergentakt/releases/latest"><img src="release/knoepfe/android.png" width="260" alt="Android"></a>
-<a href="https://github.com/D0J0Warden/Zwergentakt/releases/latest"><img src="release/knoepfe/browser.png" width="260" alt="Browser"></a>
-<a href="https://github.com/D0J0Warden/Zwergentakt/releases/latest"><img src="release/knoepfe/windows.png" width="260" alt="Windows"></a>
+<a href="https://github.com/D0J0Warden/Zwergentakt/releases/download/V6.0.40/Zwergentakt-6.0.40.apk"><img src="release/knoepfe/android.png" width="260" alt="Android"></a>
+<a href="https://github.com/D0J0Warden/Zwergentakt/releases/download/V6.0.40/Zwergentakt-Browser-6.0.40.html"><img src="release/knoepfe/browser.png" width="260" alt="Browser"></a>
+<a href="https://github.com/D0J0Warden/Zwergentakt/releases/download/V6.0.40/Zwergentakt-Windows-6.0.40.msi"><img src="release/knoepfe/windows.png" width="260" alt="Windows"></a>
 
 **So geht es danach weiter:**
 
@@ -38,11 +26,11 @@ Alle Dateien und was neu ist: [neuestes Release](https://github.com/D0J0Warden/Z
 
 <details><summary><b>English: download the latest version</b></summary>
 
-<a href="https://github.com/D0J0Warden/Zwergentakt/releases/latest"><img src="release/knoepfe/android-en.png" width="260" alt="Android"></a>
-<a href="https://github.com/D0J0Warden/Zwergentakt/releases/latest"><img src="release/knoepfe/browser-en.png" width="260" alt="Browser"></a>
-<a href="https://github.com/D0J0Warden/Zwergentakt/releases/latest"><img src="release/knoepfe/windows-en.png" width="260" alt="Windows"></a>
+<a href="https://github.com/D0J0Warden/Zwergentakt/releases/download/V6.0.40/Zwergentakt-6.0.40.apk"><img src="release/knoepfe/android-en.png" width="260" alt="Android"></a>
+<a href="https://github.com/D0J0Warden/Zwergentakt/releases/download/V6.0.40/Zwergentakt-Browser-6.0.40.html"><img src="release/knoepfe/browser-en.png" width="260" alt="Browser"></a>
+<a href="https://github.com/D0J0Warden/Zwergentakt/releases/download/V6.0.40/Zwergentakt-Windows-6.0.40.msi"><img src="release/knoepfe/windows-en.png" width="260" alt="Windows"></a>
 
-Each button opens the latest version, you find the files there under “Assets”. Version 6.0 is coming soon. The app speaks 13 languages and starts in the language of your phone or browser. All except German are machine translated.
+The app speaks 13 languages and starts in the language of your phone or browser. All except German are machine translated.
 
 - **Android:** open the downloaded file and tap “Install”. The first time, your phone asks whether the browser may install apps. Allow it once.
 - **Browser:** open the file on your computer, ideally with Chrome or Edge. Nothing to install.
@@ -54,13 +42,13 @@ Each button opens the latest version, you find the files there under “Assets�
 
 Was sich je Version geändert hat, steht in [CHANGELOG.md](CHANGELOG.md). Wer eure Daten sehen kann, erklärt das [Infoblatt „Zugriff und Übertragung“](INFOBLATT-DATENSCHUTZ.md). Warum manches so gelöst ist, zum Beispiel warum sich die App bei Google Play von der auf GitHub unterscheidet, steht in den [Fragen und Antworten](FAQ.md).
 
-**Einführungsvideo** (rund 4 Minuten, ohne Ton): die ersten Schritte, ein gemeinsames Profil, gezeigt am Beispiel Google Drive, Sicherung, Termine für alle mit privaten Terminen und Kalender, Smartwatch, Schule, die Leisten am Rand und das Schattentheater. Ein Tipp auf das Bild oder auf [Video herunterladen](https://github.com/D0J0Warden/Zwergentakt/raw/main/video/Zwergentakt-Einfuehrung.mp4) lädt es (4 MB), danach öffnen und ansehen.
+**Einführungsvideo** (gut 4½ Minuten, ohne Ton): die ersten Schritte, ein gemeinsames Profil, gezeigt am Beispiel Google Drive, Sicherung, Termine für alle mit privaten Terminen und Kalender, Essensplan mit Rezepten, Müllkalender, Notizen zu Kindern, Smartwatch, Schule, die Leisten am Rand und das Schattentheater. Ein Tipp auf das Bild oder auf [Video herunterladen](https://github.com/D0J0Warden/Zwergentakt/raw/main/video/Zwergentakt-Einfuehrung.mp4) lädt es (4 MB), danach öffnen und ansehen.
 
 <a href="https://github.com/D0J0Warden/Zwergentakt/raw/main/video/Zwergentakt-Einfuehrung.mp4"><img src="video/vorschau.jpg" width="200" alt="Einführungsvideo herunterladen"></a>
 
 Das Video zeigt Version 6.0 in der vollständigen Fassung von GitHub mit erfundenen Einträgen. Google Drive und Uhr sind vereinfacht gezeichnet. Google Drive ist dabei nur ein Beispiel, andere Cloud-Speicher gehen auch, solange sich Dateien darin für andere freigeben lassen.
 
-**English version:** [Download the introduction video](https://github.com/D0J0Warden/Zwergentakt/raw/main/video/Zwergentakt-Einfuehrung-EN.mp4) (about 4 minutes, no sound). Some features are made for Germany, such as school holidays and help lines. Google Drive is just an example.
+**English version:** [Download the introduction video](https://github.com/D0J0Warden/Zwergentakt/raw/main/video/Zwergentakt-Einfuehrung-EN.mp4) (about 4½ minutes, no sound). Some features are made for Germany, such as school holidays and help lines. Google Drive is just an example.
 
 **Am Computer:** Zwergentakt gibt es als Windows-App (MSI) und als Datei für den Browser, beide hängen am [neuesten Release](https://github.com/D0J0Warden/Zwergentakt/releases/latest). Für den vollen Funktionsumfang im Browser:
 
@@ -83,6 +71,13 @@ Das Video zeigt Version 6.0 in der vollständigen Fassung von GitHub mit erfunde
 <img src="playstore/bilder/de-5-aufgabenverteilung.png" width="200" alt="Aufgabenverteilung">
 <img src="playstore/bilder/de-6-pinnwand.png" width="200" alt="Familienpinnwand">
 <img src="playstore/bilder/de-19-gemeinsames-profil.png" width="200" alt="Gemeinsames Profil mit Personen, Abgleich und .zwergenfile">
+
+**Zuhause**
+
+<img src="playstore/bilder/de-20-essensplan.png" width="200" alt="Essensplan für die Woche mit Gerichten aus Kita und Schule">
+<img src="playstore/bilder/de-21-rezept.png" width="200" alt="Rezept mit Zutaten">
+<img src="playstore/bilder/de-22-muellkalender.png" width="200" alt="Müllkalender mit den nächsten Abholungen">
+<img src="playstore/bilder/de-23-vorlieben-notizen.png" width="200" alt="Vorlieben und Notizen zu einem Kind">
 
 **Kita und Schule**
 
@@ -131,10 +126,10 @@ Die Bilder zeigen erfundene Einträge und die vollständige Fassung von GitHub. 
 - **Album und Fotobuch** (`AlbumPage`, `AlbumBook`, `Album`, `PdfBook`): Fotos mit Ereignis, Geschichte und Aufnahmetag, mehrere auf einmal. Das Fotobuch entsteht auf dem Handy als PDF in A4, quadratisch oder als Heft zum Falten auf A4. `PdfBook` schreibt die Datei selbst, weil `PdfDocument` Fotos unkomprimiert ablegt.
 - **Hobbys** (`Hobby`, `HobbyPage`): Monatskalender, Termine mit Wiederholung und Erinnerung, je Hobby eine Packliste. Die Haken gelten bis zum nächsten Termin, was noch fehlt, steht auf „Heute“ und in der Erinnerung. Ein Termin gehört zum Hobby, wenn er genauso heißt.
 - **Familien** (`Homes`, `Person`, `FamiliesPage`, `Circle`, `Sync`): Eine Familie hat Kinder, Personen (auch ohne Handy), Pinnwand, Aufgaben, Listen und Rollen. Je Familie gibt es eine gemeinsame Datei. Ein Kind kann in mehreren Familien sein, zum Beispiel in Patchwork-Familien. Jede Person hat einen eigenen Code für ein Handy, der sich einzeln zurücknehmen lässt. Alle Handys brauchen dafür Version 5.0. Alle Kinder stehen zum Wechseln oben auf den Seiten (`KidsBar`).
-- **Rollen** (`Role`, `TeamPage`, `KidPage`): Eltern, Großeltern und Betreuung, Kind, Nur ansehen, dazu selbst angelegte Rollen, alle mit einer eigenen Stufe für jede der 56 Kategorien (`Rights`). Die Rolle gehört zum Handy und steht in der gemeinsamen Datei, `Store.limit` nimmt unerlaubte Änderungen zurück. Das schützt vor Versehen und ist keine Verschlüsselung. Die Rolle „Kind“ mit eigener Ansicht gibt es nur in der Fassung von GitHub, weil sich die Fassung für Google Play nur an Erwachsene richtet.
+- **Rollen** (`Role`, `TeamPage`, `KidPage`): Eltern, Großeltern und Betreuung, Kind, Nur ansehen, dazu selbst angelegte Rollen, alle mit einer eigenen Stufe für jede der 57 Kategorien (`Rights`). Die Rolle gehört zum Handy und steht in der gemeinsamen Datei, `Store.limit` nimmt unerlaubte Änderungen zurück. Haben alle Handys der Familie mindestens Version 6.0.32, hat jede Person ein eigenes Schlüsselpaar (`Guard`): Den Grundstand unterschreiben nur Eltern, alle anderen legen unterschriebene Änderungen daneben, und jedes Handy prüft sie gegen die Rolle. Verborgene Bereiche liegen in eigenen verschlüsselten Fächern. Vorher schützen Rollen nur vor Versehen. Schon beim Einladen lässt sich je Person festlegen, was zu sehen ist. Die Rolle „Kind“ mit eigener Ansicht gibt es nur in der Fassung von GitHub, weil sich die Fassung für Google Play nur an Erwachsene richtet.
 - **Budgetplaner** (`Budget`, `BudgetPage`): Einnahmen, Ausgaben, Regelmäßiges und Grenzen je Kategorie, je Familie eigene. Als einziger Bereich in `Rights` beginnt er für alle außer Eltern verborgen, auch in älteren Rollen ohne diese Angabe. Suche, Papierkorb, Sicherung und das Trennen der Familie halten sich daran.
 - **Familie** (`Team`, `TeamPage`): Pinnwand, Aufgabenverteilung (im Wechsel, wer Zeit hat oder feste Tage je Person), Einkaufslisten je Geschäft und Abstimmungen. Abgeschlossene Einkäufe stehen 14 Tage im Verlauf, mit Datum und wer abgehakt hat. Alle Einkaufslisten zusammen zeigt ein Fenster zum Abhaken (`Shopping`), das sich bei Neuem auch von selbst öffnet. Vor dem ersten Beitrag stehen kurze Regeln, Beiträge lassen sich melden und von Eltern löschen.
-- **Betreuung** (`Hand`, `HandPage`, `Baton`): Kinder an Babysitter, Tagesmutter oder Großeltern übergeben, nur mit verschlüsselten QR-Codes oder über eine gemeinsame Datei, dann bestätigen beide Seiten. Je Betreuung gibt es eine eigene Datei mit einem Auszug, nur solange die Kinder dort sind. Welche Bereiche er enthält, legen die Eltern fest.
+- **Betreuung** (`Hand`, `HandPage`, `Baton`): Kinder an Babysitter, Tagesmutter oder Großeltern übergeben, nur mit verschlüsselten QR-Codes oder über eine gemeinsame Datei, dann bestätigen beide Seiten. Ein Code gilt eine Stunde und nur einmal, jede Übergabe hat neue Schlüssel, und der Absender wird geprüft. Je Betreuung gibt es eine eigene Datei mit einem Auszug, nur solange die Kinder dort sind. Welche Bereiche er enthält, legen die Eltern fest.
 - **Organisationen, Beta** (`Place`, `PlacePage`, `LinkPage`, `Handover`, `Pact`, `Curve`, `Frames`, `Known`, `Direct`): Kitas, Schulen und Vereine richten Zwergentakt für mehrere Geräte ein. Kinder lassen sich in Gruppen mit Namen und Icon einteilen. Das Team gleicht sich per QR-Code ab (`Pact.ask`, `Pact.team`, je Gerät ein Schlüsselpaar), im selben WLAN direkt (`Direct`, gleiche Verschlüsselung) oder über eine eigene verschlüsselte Datei. Admins vergeben sechs einzelne Rechte (`Place.RIGHTS`, geprüft in `Store`), und erst ab zwei Admins nimmt eine Organisation Kinder auf. Familien übergeben ausgewählte Angaben, zurück kommen Dokumente und Antworten, ausschließlich als verschlüsselte QR-Codes von Bildschirm zu Kamera. Jede Verbindung hat ein eigenes Schlüsselpaar (ECDH auf P-256, AES-256-GCM), vorher sehr klein gepackt (`Pack`) und mit eigenem Leser für sehr feine Codes (`Dense`), ist es trotzdem zu viel für einen Code, verbindet er zwei Android-Geräte direkt (`Near`, `Wlan`: gleiches WLAN oder ab Android 13 ein kurzes eigenes, ohne Internet). Nur im Browser, unter Windows und als Ausweg laufen wechselnde Codes durch.
 - **Zugriff und Übertragung** (`ShieldPage`, [INFOBLATT-DATENSCHUTZ.md](INFOBLATT-DATENSCHUTZ.md)): wer die Daten lesen kann, auch nach dem Entfernen einer Person. Beide Stellen gemeinsam ändern. Entfernte Personen verlieren ihren Code, alle anderen Handys bekommen neue (`Person.renew`).
 - **Benachrichtigungen** (`Notes`): Neues an der Pinnwand, bei Abstimmungen, Einkaufslisten und Übergaben, je Handy einstellbar. Im Hintergrund prüft die App etwa alle 15 Minuten oder seltener, ohne Google-Bausteine.
@@ -172,7 +167,9 @@ Die Bilder zeigen erfundene Einträge und die vollständige Fassung von GitHub. 
 - **Alle Termine** (`Dates`, `DatesPage`): Termine der Familie für ausgewählte Personen oder alle, dazu eine Übersicht über alle Kinder und Familien auf dem Handy. Gespeichert in der Familie als `Thing.DATE`.
 - **Dateiformat `.zwergenfile`** (`Zwergenfile`, `Move`): ein Verzeichnis, dahinter Fächer je Kind und Jahr, einzeln komprimiert und mit AES-256-GCM verschlüsselt, innen CBOR (RFC 8949). Umgestellt wird erst, wenn alle Handys der Familie es lesen können, mit Kopie vorher und Vergleich danach. JSON bleibt als lesbare Kopie und zum Einlesen alter Sicherungen.
 - **Suche, Papierkorb, Packlisten, Kaufratgeber** (`Find`, `Trash`, `Trip`, `BuyPage`): alles auf dem Handy, der Papierkorb für 30 Tage.
-- **Handykalender** (`Cal`, `Ics`): öffnet die Kalender-App mit ausgefülltem Termin, ohne Berechtigung. Im Browser entsteht eine `.ics`-Datei.
+- **Handykalender** (`Cal`, `Ics`): öffnet die Kalender-App mit ausgefülltem Termin, ohne Berechtigung. Im Browser entsteht eine `.ics`-Datei. „Kalender exportieren“ (`Agenda.ics`) schreibt alle Termine in eine `.ics`-Datei, private fehlen darin immer.
+- **Essensplan für Zuhause** (`DinnerPage`, `Recipe`): je Familie, mit Rezepten, Umrechnen auf Personen, zusammengezählten Zutaten für die Einkaufsliste, dem Speiseplan von Kita oder Schule daneben und einer Zeile je Tag in „Alle Termine“. Woche und Rezepte gibt es als Bild. Rezepte aus dem Internet (`WebRecipe`, `WebPage`): liest auf Wunsch eine Seite oder kopierten Text und übernimmt nur Name, Personen, Zutaten und den Link.
+- **Müllkalender** (`Bins`, `BinPage`): je Familie ein oder mehrere Abfallkalender, Tonnen mit Rhythmus oder einzelnen Tagen, auch aus einer `.ics`-Datei, die nur auf dem Gerät gelesen wird. Erinnerung am Abend vorher je Gerät, Abhaken geht auch mit der Stufe „nur abhaken“.
 - **Teilen an Zwergentakt** (`Take`): nimmt Text, Bilder und PDF aus anderen Apps an, erst nach Auswahl und Prüfung wird etwas gespeichert.
 - **Notschalter** (`Switches`, `Halt`): einzelne Funktionen abschalten, ohne Einträge zu verlieren. Nur die Fassung von GitHub liest dazu `release/schalter.json`, normal steht dort `{}`.
 - **Aufnahmen mitschreiben** (`Scribe`, `Tape`, `Listen`): wandelt Sprachnotizen und Sprachnachrichten auf Wunsch schon beim Sprechen in Text um, mit der Spracherkennung von Android (ab 13), Chrome oder Edge, ohne eigenen Baustein.
@@ -182,7 +179,7 @@ Die Bilder zeigen erfundene Einträge und die vollständige Fassung von GitHub. 
 - **Leicht- und Tiefschlaf**: Schätzung nach Alter und Schlafdauer (`Phases`), keine Messung, in den Einstellungen abschaltbar. Zykluslänge und Anteile: Louis u. a. 1997 (https://pubmed.ncbi.nlm.nih.gov/9381053/), unter 3 Monaten Grigg-Damberger 2016 (https://pmc.ncbi.nlm.nih.gov/articles/PMC4773630), ab 2 Jahren Lopp u. a. 2017 (https://pmc.ncbi.nlm.nih.gov/articles/PMC5584621). Der Beginn des Tiefschlafs im Zyklus ist eine eigene Annahme.
 - **Schlaf über Mitternacht**: Ein Tag endet mit der Nacht, nicht um 0 Uhr (`Stats.today`). Zeiten über Mitternacht stehen mit Datum.
 - **Sprachen** (`T`, `App`, `assets/lang`): Deutsch, Englisch, Französisch, Spanisch, Italienisch, Polnisch, Tschechisch, Niederländisch, Portugiesisch, Türkisch, Ukrainisch, Russisch und Arabisch (von rechts nach links), umstellbar in den Einstellungen. Der deutsche Text im Quelltext ist der Schlüssel. Gespeichert wird immer Deutsch, damit sich Handys mit verschiedenen Sprachen ein Profil teilen können. Die Übersetzungen sind maschinell entstanden und nicht von Muttersprachlern geprüft.
-- **Verschlüsselung** (`Vault`, `Keys`, `VaultForm`): Sicherungen und gemeinsame Dateien sind verschlüsselt (AES-256-GCM, zufälliger Schlüssel je Datei). Ihn öffnen „Schlösser“ in der Datei: Passwort (PBKDF2, 600.000 Runden) mit Wiederherstellungscode für den Fall, dass es vergessen wird, die eigenen Codes der Personen oder, ohne beides, ein offenes Schloss, das jede Zwergentakt-App kennt. Lesbare Dateien von früher lassen sich weiter einlesen. Gemeinsame Dateien von früher werden erst nach einem Tipp auf „Verschlüsseln“ umgestellt, weil dann alle Handys Version 3.2 brauchen.
+- **Verschlüsselung** (`Vault`, `Keys`, `VaultForm`): Sicherungen und gemeinsame Dateien sind verschlüsselt (AES-256-GCM, zufälliger Schlüssel je Datei). Ihn öffnen „Schlösser“ in der Datei: Passwort (PBKDF2, 600.000 Runden) mit Wiederherstellungscode für den Fall, dass es vergessen wird, die eigenen Codes der Personen (ab Dateiart 4 ein Schlüsselpaar je Person, ECDH auf P-256) oder, solange weder Passwort noch notierter Wiederherstellungscode da ist, ein offenes Schloss, das jede Zwergentakt-App kennt. Die App fragt vor der ersten Sicherung danach. Lesbare Dateien von früher lassen sich weiter einlesen. Gemeinsame Dateien von früher werden erst nach einem Tipp auf „Verschlüsseln“ umgestellt, weil dann alle Handys Version 3.2 brauchen.
 - **Notfallkarte teilen** (`EmergencyCard`): als PDF mit Karten zum Ausschneiden, als Bild im Scheckkartenformat oder als Nachricht. Eigene Felder mit Name und Angabe stehen wahlweise vorn oder hinten auf der Karte. Der Knopf „Idee senden“ (`IdeaForm`, `IdeaTime`) erscheint nach 14 Tagen Nutzung.
 - **Wieso kostet die App nichts?** (`StartPage.why`): die Geschichte hinter der App, unter Mehr.
 - **Fragen und Antworten** (`StartPage.faq`, [FAQ.md](FAQ.md)): warum manches so gelöst ist. Beide Stellen gemeinsam ändern.
@@ -211,7 +208,7 @@ Die Bilder zeigen erfundene Einträge und die vollständige Fassung von GitHub. 
 - **Beikost-Liste** und **Babysitter-Ansicht** zum Teilen.
 - **YouTube im Hintergrund**: Der eingebettete Player darf laut [Richtlinie III.I.9](https://developers.google.com/youtube/terms/developer-policies) nicht im Hintergrund spielen. Lieder lassen sich deshalb wahlweise in der YouTube-App öffnen, die das mit Premium kann, mit Timer.
 - **Statistik**: 7, 14 oder 30 Tage mit Durchschnitten, Woche auf einen Blick, mehrere Tage nachtragen.
-- **Mehr**: Nachtlicht und LED mit Timer, Widget, Tipps mit Quellen, Seite „Für Oma und Opa“ mit eigenen Texten, U-Untersuchungen, CSV-Export, Sicherung, tägliche automatische Sicherung in einen Ordner, 7 bis 30 Tage aufbewahrt.
+- **Mehr**: Nachtlicht mit Schattentheater und LED mit Timer, Widget, Tipps mit Quellen, Seite „Für Oma und Opa“ mit eigenen Texten, U-Untersuchungen, CSV-Export, Sicherung, tägliche automatische Sicherung in einen Ordner, 7 bis 30 Tage aufbewahrt.
 
 Schlafdaten bleiben auf dem Handy, außer man exportiert oder teilt sie selbst.
 
@@ -234,6 +231,6 @@ Rechentests: `test/V.java`, `S.java`, `Y.java`, `D.java`, `M.java`, `N.java`, `G
 
 ## Lizenz
 
-Der Quellcode ist für alle einsehbar („source available“). Private und geschäftliche Nutzung sind gleichgestellt: Die aktuellen Versionen darfst du kostenlos nutzen und unverändert weitergeben. Den Quellcode darfst du nur für dich privat verändern. Veränderte Fassungen zu veröffentlichen oder weiterzugeben ist nicht erlaubt, ebenso wenig, die App oder eine veränderte Fassung zu verkaufen oder kommerziell anzubieten. Maßgeblich ist die [Zwergentakt-Lizenz](LICENSE), sie beruht auf der PolyForm Strict License 1.0.0. Eine Zusage, dass alle Funktionen dauerhaft kostenlos bleiben, gibt es nicht: Spätere Versionen können Funktionen ändern oder nur gegen Bezahlung anbieten. Was bis dahin damit gemacht wurde, bleibt erhalten. Versionen bis 4.0 bleiben unter der GNU GPL 3. Fremde Bestandteile stehen in [NOTICE.md](NOTICE.md), der Datenschutz in [PRIVACY.md](PRIVACY.md).
+Der Quellcode ist für alle einsehbar („source available“). Private und geschäftliche Nutzung sind gleichgestellt: Die aktuellen Versionen der App darfst du kostenlos nutzen und unverändert weitergeben. Den Quellcode darfst du privat verändern, also für dich, deine Familie, deinen Freundeskreis und private Elterngruppen, und Kitas, Schulen, gemeinnützige und ehrenamtliche Organisationen dürfen das für ihren eigenen Bedarf. Veränderte Fassungen zu veröffentlichen oder darüber hinaus weiterzugeben ist nicht erlaubt. Auch unveränderte Kopien des Quellcodes an anderer Stelle sind nicht erlaubt, bitte verlinke stattdessen dieses Repository. Nicht erlaubt ist es außerdem, die App oder eine veränderte Fassung zu verkaufen oder kommerziell anzubieten. Maßgeblich ist die [Zwergentakt-Lizenz](LICENSE), sie beruht auf der PolyForm Strict License 1.0.0. Eine Zusage, dass alle Funktionen dauerhaft kostenlos bleiben, gibt es nicht: Spätere Versionen können Funktionen ändern oder nur gegen Bezahlung anbieten. Gekennzeichnete kostenpflichtige Teile dürfen dann nur nach Bezahlung genutzt werden, und ihr Quellcode kann fehlen. Was bis dahin damit gemacht wurde, bleibt erhalten. Versionen bis 4.0 bleiben unter der GNU GPL 3. Fremde Bestandteile stehen in [NOTICE.md](NOTICE.md), der Datenschutz in [PRIVACY.md](PRIVACY.md).
 
 Die App ist kein Medizinprodukt. Sie diagnostiziert, behandelt, heilt und verhindert keine Krankheiten und ersetzt keine ärztliche Beratung.

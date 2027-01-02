@@ -43,6 +43,14 @@ public class L {
                 }
                 check(found > 30, "Texte der geführten Erklärung gefunden: " + found);
             }
+            // Zwei gleiche Nummern ließen „Einlesen“ einmal die gewählte Datei überschreiben.
+            if (p.endsWith("MainActivity.java") && !p.toString().contains("desktop")) {
+                m = Pattern.compile("= (\\d+)").matcher(text.substring(text.indexOf("SAVE_BACKUP = "), text.indexOf("interface TimeCallback")));
+                Set<String> codes = new HashSet<>();
+                int n = 0;
+                for (; m.find(); n++) codes.add(m.group(1));
+                check(n > 20 && codes.size() == n, "jede Dateiauswahl hat ihre eigene Nummer: " + codes.size() + " von " + n);
+            }
             if (p.endsWith("SettingsPage.java")) {
                 m = Pattern.compile("\"([^\"]*)\"").matcher(text.substring(text.indexOf("TOPICS = {"), text.indexOf("}};")));
                 while (m.find()) used.add(m.group(1));
@@ -52,9 +60,9 @@ public class L {
                 while (m.find()) used.add(m.group(1));
             }
             // Hier steht vieles in Listen, die erst die Zeile oder das Fenster übersetzt.
-            if (Pattern.matches("(BuyPage|Budget|BudgetPage|Dates|DatesPage|Trip|TripPage|Take|Capture|Attach|Switches|FindPage|Film|Cal|Find|Place|PlacePage|LinkPage|Handover|ShieldPage)\\.java", p.getFileName().toString()) && !p.toString().contains("desktop")) {
+            if (Pattern.matches("(BuyPage|Theater|BinPage|Budget|BudgetPage|Dates|DatesPage|Trip|TripPage|Take|Capture|Attach|Switches|FindPage|Film|Cal|Find|Place|PlacePage|LinkPage|Handover|ShieldPage)\\.java", p.getFileName().toString()) && !p.toString().contains("desktop")) {
                 m = Pattern.compile("(?<!T\\.t\\()\"((?=[A-ZÄÖÜ„])[^\"\\\\]*[a-zäöü][^\"\\\\]*)\"").matcher(text);
-                while (m.find()) if (!m.group(1).matches("PRODID.*|KEY.*")) used.add(m.group(1));
+                while (m.find()) if (!m.group(1).matches("PRODID.*|KEY.*|HH:mm|Zwergentakt-.*")) used.add(m.group(1));
             }
             if (p.endsWith("StartPage.java")) {
                 m = Pattern.compile("String [A-Z]+ = \"([^\"]*)\"").matcher(text);
@@ -88,8 +96,22 @@ public class L {
         }
         for (String[] s : new String[][] {Event.NAMES, Event.SYMPTOMS, Event.MEASURES, Stock.KINDS, Stock.PLACES, Synth.NAMES, Alarm.REPEATS, Mood.NAMES})
             for (String x : s) if (!x.isEmpty()) used.add(x);
+        Collections.addAll(used, DinnerPage.SLOTS);
+        Collections.addAll(used, Bins.KINDS);
+        used.add(Bins.HOME);
+        Collections.addAll(used, Theater.MODES);
+        Collections.addAll(used, World.SEASONS);
+        Collections.addAll(used, Shade.NAMES);
+        Collections.addAll(used, HandView.NAMES);
+        Collections.addAll(used, HandView.HOW);
+        for (World x : World.ALL) used.add(x.name);
+        for (Tales.Tale x : Tales.ALL) {
+            Collections.addAll(used, x.title, x.about);
+            for (Tales.Page y : x.pages) used.add(y.text);
+        }
         Collections.addAll(used, Album.EVENTS);
         Collections.addAll(used, Hand.NAMES);
+        for (String[][] l : new String[][][] {AboutPage.KIDS, AboutPage.ADULTS}) for (String[] x : l) used.add(x[0]);
         for (Rights.Area x : Rights.AREAS) Collections.addAll(used, x.name, x.group);
         Collections.addAll(used, Role.NAMES);
         Collections.addAll(used, Role.TEXTS);

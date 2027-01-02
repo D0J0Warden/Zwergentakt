@@ -51,7 +51,7 @@ final class SleepNote {
                 if (f.through > 0) text += T.t(", falls schon Nacht {0} Uhr", Ui.clock(f.through));
             } else if (!f.plan.isEmpty()) text = T.t("Müde etwa {0} bis {1}", Ui.clock(f.plan.get(0).from), Ui.clock(f.plan.get(0).to));
         }
-        String title = last == null ? T.t("Tippen, wenn es schläft") : asleep ? T.t("{0} seit {1}", Children.several(c) ? T.t("{0} schläft", Children.name(c, s.id)) : T.t("Schläft"), Ui.clock(last.start))
+        String title = last == null ? T.t("Beim Einschlafen antippen") : asleep ? T.t("{0} seit {1}", Children.several(c) ? T.t("{0} schläft", Children.name(c, s.id)) : T.t("Schläft"), Ui.clock(last.start))
                 : who + T.t("Wach seit {0}", Ui.clock(last.end));
         PendingIntent open = PendingIntent.getActivity(c, 0, new Intent(c, MainActivity.class), PendingIntent.FLAG_IMMUTABLE);
         Notification.Builder b = new Notification.Builder(c, s.watch ? WATCH : CHANNEL).setSmallIcon(R.drawable.ic_day).setContentTitle(title)

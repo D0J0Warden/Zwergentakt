@@ -36,22 +36,19 @@ final class VaultForm {
     static String state(MainActivity a) {
         if (Keys.password(a)) return T.t("Eingeschaltet. Neue Sicherungen sind mit deinem Passwort geschützt.");
         if (Keys.invited(a)) return T.t("Nicht nötig. Sicherungen öffnen die Codes eurer Familie.");
-        return T.t("Freiwillig. Ohne Passwort kann jeder mit dieser App deine Sicherung öffnen.");
+        return Keys.kept(a) ? T.t("Freiwillig. Deine Sicherungen öffnet nur dein Wiederherstellungscode.") : T.t("Noch ungeschützt: Jeder mit dieser App kann deine Sicherung öffnen. Notiere den Wiederherstellungscode oder lege ein Passwort fest.");
     }
 
-    /** Vor der ersten Sicherung einmal fragen. */
+    /** Vor einer Sicherung fragen, bis sie wirklich geschützt ist. Abbrechen sichert nichts. */
     static void before(MainActivity a, Runnable then) {
         if (Keys.asked(a)) {
             then.run();
             return;
         }
-        new Popup(a).setTitle(T.t("Sicherung mit Passwort schützen?"))
-                .setMessage(T.t("Die Sicherung wird immer verschlüsselt. Mit einem Passwort kannst nur du sie öffnen. Ohne Passwort kann sie jeder öffnen, der die Datei und diese App hat."))
+        new Popup(a).setTitle(T.t("Wie soll deine Sicherung geschützt sein?"))
+                .setMessage(T.t("Mit einem Code, den du dir einmal aufschreibst, oder mit einem eigenen Passwort. Beides öffnet die Sicherung auch auf einem neuen Handy. Auf diesem Handy fragt die App nicht danach."))
                 .setPositiveButton(T.t("Passwort festlegen"), (d, w) -> password(a, then))
-                .setNegativeButton(T.t("Ohne Passwort"), (d, w) -> {
-                    Keys.noPassword(a);
-                    then.run();
-                }).show();
+                .setNeutralButton(T.t("Abbrechen"), null).setNegativeButton(T.t("Mit Code"), (d, w) -> recovery(a, then)).show();
     }
 
     private static LinearLayout box(MainActivity a) {
@@ -142,6 +139,7 @@ final class VaultForm {
     // ---------------------------------------------------------------- Wiederherstellungscode
 
     static String recoveryState(MainActivity a) {
+        if (!Keys.password(a)) return Keys.kept(a) ? T.t("Gesichert. Nur er öffnet deine Sicherungen auf einem anderen Handy.") : T.t("Noch nicht notiert. Bis dahin öffnet deine Sicherungen jeder mit dieser App.");
         return Keys.kept(a) ? T.t("Gesichert. Er öffnet deine Sicherungen, falls du das Passwort vergisst.") : T.t("Noch nicht gesichert. Tippe hier und speichere ihn ab.");
     }
 
@@ -156,7 +154,7 @@ final class VaultForm {
         }
         String code = Keys.recovery(a);
         LinearLayout box = box(a);
-        box.addView(Ui.text(a, T.t("Passwort vergessen? Dann öffnet dieser Code deine Sicherungen, ähnlich wie die PUK beim Handy. Er gilt für alle Sicherungen ab jetzt."), 15, Ui.DIM));
+        box.addView(Ui.text(a, !Keys.password(a) ? T.t("Dieser Code öffnet deine Sicherungen auf einem anderen Handy. Ohne ihn kommt auch dort niemand an deine Einträge, auch du nicht. Er gilt für alle Sicherungen ab jetzt.") : T.t("Passwort vergessen? Dann öffnet dieser Code deine Sicherungen, ähnlich wie die PUK beim Handy. Er gilt für alle Sicherungen ab jetzt."), 15, Ui.DIM));
         TextView t = Ui.head(a, code, 19);
         t.setGravity(Gravity.CENTER);
         t.setTextIsSelectable(true);
@@ -170,6 +168,8 @@ final class VaultForm {
         new Popup(a).setTitle(T.t("Dein Wiederherstellungscode")).setView(scroll(a, box)).setCancelable(false)
                 .setPositiveButton(T.t("Ist gesichert"), (d, w) -> {
                     Keys.kept(a, true);
+                    // Damit auch die letzte Sicherung das Schloss verliert, das jede App öffnet.
+                    if (!Keys.password(a)) AutoBackup.again(a, a.store);
                     a.render();
                     then.run();
                 }).setNegativeButton(T.t("Später"), (d, w) -> {
@@ -178,8 +178,14 @@ final class VaultForm {
                 }).show();
     }
 
+    /** Nach dem Speichern eines einzelnen Kindes: Wer die Datei bekommt, braucht den Code dazu. */
+    static void single(MainActivity a, String code) {
+        new Popup(a).setTitle(T.t("Code für diese Sicherung")).setMessage(T.t("Nur dieser Code öffnet die Datei auf einem anderen Handy:\n\n{0}\n\nGibst du die Datei weiter, schick den Code getrennt davon. Auf diesem Handy brauchst du ihn nicht.", code))
+                .setNeutralButton(T.t("Kopieren"), (d, w) -> copy(a, code)).setNegativeButton(T.t("Teilen"), (d, w) -> a.share(T.t("Code für die Sicherung aus Zwergentakt: {0}", code), T.t("Code für diese Sicherung"))).setPositiveButton(T.t("Fertig"), null).show();
+    }
+
     static String recoveryText(String code) {
-        return T.t("Wiederherstellungscode für Zwergentakt: {0}\n\nEr öffnet deine Sicherungen, falls du das Passwort vergisst: Mehr, Daten und Sicherung, Sicherung einlesen, dann „Passwort vergessen“.", code);
+        return T.t("Wiederherstellungscode für Zwergentakt: {0}\n\nEr öffnet deine Sicherungen: Mehr, Daten und Sicherung, Sicherung einlesen. Fragt die App nach einem Passwort, tippe auf „Passwort vergessen“.", code);
     }
 
     private static void copy(MainActivity a, String code) {
@@ -229,8 +235,8 @@ final class VaultForm {
         boolean password = need.password && !forgot;
         box.addView(Ui.text(a, forgot ? T.t("Gib den Wiederherstellungscode ein, den du beim Festlegen des Passworts gespeichert hast. Danach kannst du ein neues Passwort wählen.")
                 : password ? T.t("Gib das Passwort ein, mit dem du diese Sicherung geschützt hast.")
-                : T.t("Diese Sicherung öffnet ein Code aus eurer Familie. Er steht auf dem Handy eines anderen Elternteils unter Mehr, Familie bei deinem Namen."), 15, Ui.DIM));
-        EditText field = a.field(password ? T.t("Passwort") : forgot ? T.t("Wiederherstellungscode") : T.t("Einladungscode"), "");
+                : T.t("Gib den Code ein, den du zu dieser Sicherung notiert oder bekommen hast. Ältere Sicherungen öffnet ein Code aus eurer Familie, der damals auf dem Handy eines anderen Elternteils bei deinem Namen stand."), 15, Ui.DIM));
+        EditText field = a.field(password ? T.t("Passwort") : forgot ? T.t("Wiederherstellungscode") : T.t("Code"), "");
         box.addView(field, Ui.full(a, 10));
         if (password) reveal(a, box, field);
         else letters(field);

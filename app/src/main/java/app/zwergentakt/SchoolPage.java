@@ -97,11 +97,12 @@ final class SchoolPage {
         a.life.hint(page, T.t("Ein Foto vom Speiseplan kannst du unter Kita bei „Fotos und Dokumente“ ablegen."));
     }
 
-    /** Ferien oder Schließtag, leer = nichts davon. */
+    /** Feiertag, Ferien oder Schließtag, leer = nichts davon. */
     static String free(Store s, long day) {
         Holidays.Span off = Holidays.on(s.things, day);
         Thing closed = Life.closed(s.things, day);
-        return off != null ? T.t(off.title) : closed != null ? closed.title : "";
+        Feast.Day feast = Feast.on(Holidays.land(s.things), day);
+        return feast != null ? T.t(feast.name) : off != null ? T.t(off.title) : closed != null ? closed.title : "";
     }
 
     private void drop(Thing t) {
@@ -198,7 +199,7 @@ final class SchoolPage {
     // ---------------------------------------------------------------- Schulferien
 
     private void holidays(LinearLayout page) {
-        a.life.head(page, "Schulferien", T.t("Für jedes Kind eigene, falls es in einem anderen Bundesland zur Schule geht. In den Ferien erinnert der Stundenplan nicht ans Packen."));
+        a.life.head(page, "Schulferien", T.t("Für jedes Kind eigene, falls die Schule in einem anderen Bundesland liegt. In den Ferien erinnert der Stundenplan nicht ans Packen."));
         a.dates.link(page);
         String land = Holidays.land(a.store.things);
         boolean parent = a.store.role == Role.PARENT;

@@ -11,12 +11,12 @@ import java.util.List;
  * Die Namen der Punkte sind dieselben wie in Menus.
  */
 final class Track {
-    static final String SLEEP = "sleep", DRINK = "drink", FOOD = "food", DIAPER = "diaper", HEALTH = "health", GROWTH = "growth", SCHOOL = "school";
-    static final String[] KEYS = {SLEEP, DRINK, FOOD, DIAPER, HEALTH, GROWTH, SCHOOL};
-    static final String[] EMOJI = {"😴", "🍼", "🥣", "🧷", "💊", "📏", "🎒"};
-    static final String[] NAMES = {"Schlaf", "Trinken", "Essen", "Windeln", "Medikamente und Krankheit", "Wachstum und Entwicklung", "Schule und Aufgaben"};
-    static final String[] TEXTS = {"Eingeschlafen, aufgewacht und wann es wieder müde wird", "Flasche, Stillen und Abpumpen", "Mahlzeiten und was vertragen wird", "Windeln und Töpfchen",
-            "Medikamente, Temperatur und Krankheiten", "Gewicht, Größe, Zähne und erste Male", "Hausaufgaben, Stundenplan, Sterne, Taschengeld und Medienzeit"};
+    static final String SLEEP = "sleep", DRINK = "drink", FOOD = "food", DIAPER = "diaper", HEALTH = "health", GROWTH = "growth", KITA = "kita", SCHOOL = "school";
+    static final String[] KEYS = {SLEEP, DRINK, FOOD, DIAPER, HEALTH, GROWTH, KITA, SCHOOL};
+    static final String[] EMOJI = {"😴", "🍼", "🥣", "🧷", "💊", "📏", "🧃", "🎒"};
+    static final String[] NAMES = {"Schlaf", "Trinken", "Essen", "Windeln", "Medikamente und Krankheit", "Wachstum und Entwicklung", "Kita", "Schule und Aufgaben"};
+    static final String[] TEXTS = {"Eingeschlafen, aufgewacht und wann die nächste Müdigkeit kommt", "Flasche, Stillen und Abpumpen", "Mahlzeiten und was vertragen wird", "Windeln und Töpfchen",
+            "Medikamente, Temperatur und Krankheiten", "Gewicht, Größe, Zähne und erste Male", "Mitbringliste, Schließtage, Speiseplan und wer abholen darf", "Hausaufgaben, Stundenplan, Sterne, Taschengeld und Medienzeit"};
 
     /** Welche Punkte zu einem Bereich gehören. Was hier fehlt, bleibt immer sichtbar. */
     static final String[][] ITEMS = {
@@ -26,10 +26,13 @@ final class Track {
             {"Windel", "Windel nass", "Windel voll", "Töpfchen"},
             {"Krankheit", "Medikament", "Temperatur"},
             {"Gewicht", "Größe", "Kopfumfang", "Wachstumskurven", "Zahn", "Zahnkalender", "Meilenstein", "Wörter und Sprüche"},
+            {"Kita", "Speiseplan"},
             {"Stundenplan", "Hausaufgaben und Arbeiten", "Klassenarbeiten und Prüfungen", "Aufgaben und Sterne", "Taschengeld", "Medienzeit"}};
 
     /** Kommt bei einer Auswahl von selbst als Knopf dazu, wenn die Empfehlung zum Alter ihn nicht hat. */
-    private static final String[][] BUTTONS = {{}, {"Flasche"}, {"Essen", "Beikost"}, {}, {"Medikament", "Krankheit"}, {"Gewicht", "Größe"}, {}};
+    private static final String[][] BUTTONS = {{}, {"Flasche"}, {"Essen", "Beikost"}, {}, {"Medikament", "Krankheit"}, {"Gewicht", "Größe"}, {"Kita"}, {}};
+    /** So lange wird nach der Kita gefragt, in Monaten. Davor und danach richtet sich der Speiseplan allein nach dem Alter. */
+    private static final int NURSERY = 84;
 
     private Track() {}
 
@@ -39,7 +42,8 @@ final class Track {
         for (int i = 0; i < KEYS.length; i++) {
             if (!Edition.medical && KEYS[i].equals(HEALTH)) continue;
             boolean any = months < 0;
-            for (String name : ITEMS[i]) any |= Life.fits(name, months);
+            if (KEYS[i].equals(KITA)) any |= months < NURSERY;
+            else for (String name : ITEMS[i]) any |= Life.fits(name, months);
             // Einschlafen und Aufwachen gibt es in jedem Alter.
             if (any || i == 0) out.add(KEYS[i]);
         }
@@ -72,8 +76,23 @@ final class Track {
     /** Ob ein Punkt zur Auswahl gehört. */
     static boolean has(String name, Collection<String> all, double months) {
         if (!Edition.has(name)) return false;
-        for (int i = 0; i < KEYS.length; i++) if (Arrays.asList(ITEMS[i]).contains(name)) return on(KEYS[i], all, months);
+        for (int i = 0; i < KEYS.length; i++) if (Arrays.asList(ITEMS[i]).contains(name)) return on(KEYS[i], all, months) || KEYS[i].equals(KITA) && months >= NURSERY;
         return true;
+    }
+
+    /** Bis 6.0 fragte Need nach der Kita. Was zu sehen war, bleibt zu sehen, was ausgeblendet war, bleibt es. */
+    static void moved(List<String> track, List<String> need, List<String> hidden) {
+        if (!track.isEmpty() && !track.contains(KITA)) track.add(KITA);
+        if (need.isEmpty()) return;
+        if (!need.contains("care") && !hidden.contains("Kita")) hidden.add("Kita");
+        if (!need.contains("school") && !hidden.contains("Speiseplan")) hidden.add("Speiseplan");
+    }
+
+    /** Was im Alter des Kindes die meisten festhalten, als Vorschlag für den Anfang. Ohne Geburtstag bleibt alles. Die Grenzen sind eigene Annahmen. */
+    static List<String> start(double months) {
+        if (months < 0) return new ArrayList<>();
+        return chosen(months < 5 ? Arrays.asList(SLEEP, DRINK, DIAPER, HEALTH) : months < 12 ? Arrays.asList(SLEEP, DRINK, FOOD, DIAPER, HEALTH)
+                : months < 36 ? Arrays.asList(SLEEP, FOOD, HEALTH, KITA) : months < 72 ? Arrays.asList(HEALTH, GROWTH, KITA) : Arrays.asList(HEALTH, SCHOOL), months);
     }
 
     /** Ergänzt die Knöpfe der gewählten Bereiche, vor „Mehr eintragen“ oder am Ende. */

@@ -182,7 +182,7 @@ Bayerisches Landesamt für Gesundheit	Bavorský úřad pro zdraví (Německo)
 Bundesinstitut für Öffentliche Gesundheit	Spolkový institut veřejného zdraví (Německo)
 Niemals schütteln	Nikdy netřást
 Auf dem Rücken schlafen	Spát na zádech
-Lege dein Baby zum Schlafen immer auf den Rücken, auch tagsüber. Das ist der wichtigste Schutz vor dem plötzlichen Kindstod. Wach darf es unter Aufsicht gern auf dem Bauch liegen.	Dítě ukládej ke spánku vždy na záda, i přes den. Je to nejdůležitější ochrana před syndromem náhlého úmrtí. Když je vzhůru a pod dohledem, může být na bříšku.
+Lege dein Baby zum Schlafen immer auf den Rücken, auch tagsüber. Das ist der wichtigste Schutz vor dem plötzlichen Kindstod. Wach darf dein Baby unter Aufsicht gern auf dem Bauch liegen.	Dítě ukládej ke spánku vždy na záda, i přes den. Je to nejdůležitější ochrana před syndromem náhlého úmrtí. Když je vzhůru a pod dohledem, může být na bříšku.
 Eigenes Bett im Elternzimmer	Vlastní postýlka v ložnici rodičů
 Im ersten Jahr schläft dein Baby am sichersten im eigenen Bett bei euch im Zimmer, auf einer festen Matratze. Schlaft nicht zusammen auf dem Sofa.	V prvním roce je nejbezpečnější vlastní postýlka u vás v pokoji s pevnou matrací. Nespěte spolu na pohovce.
 Schlafsack statt Decke	Spací pytel místo deky
@@ -194,7 +194,7 @@ Halte die Umgebung deines Babys rauchfrei. Rauch gehört zu den größten Risike
 Schnuller zum Schlafen	Dudlík na spaní
 Bei Babys, die regelmäßig einen Schnuller nehmen, scheint er das Risiko zu senken. Biete ihn an, sobald sich das Stillen eingespielt hat.	U dětí, které dudlík pravidelně používají, zřejmě riziko snižuje. Nabídni ho, až se kojení ustálí.
 Müdigkeit erkennen	Poznat únavu
-Gähnt dein Baby oder wendet es den Kopf ab, ist es Zeit fürs Bett. Übermüdet fällt das Einschlafen schwerer.	Když dítě zívá nebo odvrací hlavu, je čas do postýlky. Přetaženému se usíná hůř.
+Gähnt dein Baby oder dreht den Kopf weg, ist Zeit fürs Bett. Übermüdet fällt das Einschlafen schwerer.	Když dítě zívá nebo odvrací hlavu, je čas do postýlky. Přetaženému se usíná hůř.
 Gleiche Zeit, gleicher Ort	Stejný čas, stejné místo
 Lege dein Kind möglichst zur gleichen Zeit, am gleichen Ort und mit demselben Ritual schlafen.	Ukládej dítě pokud možno ve stejnou dobu, na stejném místě a se stejným rituálem.
 Tag und Nacht lernen	Učit se den a noc
@@ -202,7 +202,7 @@ Nach etwa vier bis sechs Wochen wird der Schlaf regelmäßiger. Feste Zeiten fü
 Nachts aufwachen ist normal	Buzení v noci je normální
 In den ersten sechs Monaten wachen Babys nachts normalerweise auf. Durchschlafen heißt in diesem Alter höchstens sechs bis acht Stunden am Stück.	V prvních šesti měsících se děti v noci běžně budí. Prospat noc v tomto věku znamená nanejvýš šest až osm hodin v kuse.
 Erst mal danebensetzen	Nejdřív si přisednout
-Liegt dein Baby unruhig im Bett, musst du es nicht sofort hochnehmen. Setz dich dazu, halte sein Händchen oder streichle seinen Kopf.	Když je dítě v postýlce neklidné, nemusíš ho hned zvedat. Přisedni si, drž ho za ručičku nebo ho hlaď po hlavě.
+Liegt dein Baby unruhig im Bett, warte mit dem Hochnehmen ruhig einen Moment. Setz dich dazu, halte eine kleine Hand oder streichle den Kopf.	Když je dítě v postýlce neklidné, nemusíš ho hned zvedat. Přisedni si, drž ho za ručičku nebo ho hlaď po hlavě.
 Abends ruhig werden	Večer zklidnit
 Tagsüber viel freies Spiel, kurz vor dem Schlafen nichts Aufregendes mehr.	Přes den hodně volného hraní, těsně před spaním už nic vzrušujícího.
 Fieber in den ersten drei Monaten	Horečka v prvních třech měsících
@@ -680,7 +680,7 @@ Code eintippen	Zadat kód
 Code scannen	Skenovat kód
 Code: {0}	Kód: {0}
 Dafür braucht es das gemeinsame Profil auf beiden Handys. Die Stunden daneben gehen auch ohne.	K tomu je potřeba společný profil v obou telefonech. Hodiny vedle fungují i bez něj.
-Dafür wäre Aufwachen bis {0} Uhr günstig. Das ist kein Muss: Schläft dein Baby länger, wird es abends einfach später müde.	Hodilo by se probuzení do {0}. Není to nutné: když dítě spí déle, bude večer prostě unavené později.
+Dafür wäre Aufwachen bis {0} Uhr günstig. Das ist kein Muss: Schläft dein Baby länger, kommt die Müdigkeit abends einfach später.	Hodilo by se probuzení do {0}. Není to nutné: když dítě spí déle, bude večer prostě unavené později.
 Das Ende muss nach dem Beginn liegen.	Konec musí být po začátku.
 Das Foto konnte nicht gelesen werden.	Fotku nešlo přečíst.
 Das Foto konnte nicht gespeichert werden.	Fotku nešlo uložit.
@@ -1047,7 +1047,7 @@ Soll es mit dem Schlafen gegen {0} Uhr klappen, wäre jetzt sanftes Wecken gut. 
 Spieluhr zum Einschlafen	Hrací skříňka na usínání
 Sprachnotiz gespeichert	Hlasová poznámka uložena
 Später	Později
-Startet euer letztes Geräusch, zuletzt {0}, kurz vor der errechneten Aufwachzeit ganz sanft wieder. Vielleicht schläft dein Baby dann weiter. Es endet nach der erwarteten Zeit oder wenn du Aufgewacht tippst.	Krátce před vypočteným probuzením zase jemně spustí poslední zvuk ({0}). Dítě pak možná spí dál. Skončí po očekávaném čase nebo když klepneš na Vzbudilo se.
+Startet euer letztes Geräusch, zuletzt {0}, kurz vor der errechneten Aufwachzeit ganz sanft wieder. Vielleicht schläft dein Baby dann weiter. Das Geräusch endet nach der erwarteten Zeit oder wenn du Aufgewacht tippst.	Krátce před vypočteným probuzením zase jemně spustí poslední zvuk ({0}). Dítě pak možná spí dál. Skončí po očekávaném čase nebo když klepneš na Vzbudilo se.
 Statistik	Statistiky
 Std	h
 Sticker ist fertig: {0}	Samolepka je hotová: {0}
@@ -1079,7 +1079,7 @@ Tippe einen Zahn an, sobald er zu sehen oder zu fühlen ist. Rechts und links ge
 Tippe nach dem Aufwachen auf der Seite Heute eine Stimmung an, dann erscheint hier die Auswertung.	Po probuzení vyber na stránce Dnes náladu, pak se tady objeví vyhodnocení.
 Tippe, sobald dein Baby schläft oder aufwacht	Klepni, jakmile dítě usne nebo se vzbudí
 Tippe, um die erste Packung einzutragen	Klepnutím zapíšeš první balení
-Tippen, wenn es schläft	Klepni, když spí
+Beim Einschlafen antippen	Klepni, když spí
 Trage beim Geburtstag das echte Datum ein. Kam dein Baby mehr als drei Wochen zu früh, rechnet die App Schlaf und Tipps bis zum zweiten Geburtstag ab dem errechneten Termin. U-Untersuchungen und Impfungen richten sich nach dem Geburtstag. Mädchen oder Junge braucht nur die Wachstumskurve. Die Daten bleiben auf diesem Handy, außer du teilst sie selbst.	Zadej skutečné datum narození. Pokud dítě přišlo o víc než tři týdny dříve, počítá aplikace spánek a tipy do dvou let od termínu porodu. Prohlídky a očkování se řídí datem narození. Dívka nebo chlapec je potřeba jen pro růstový graf. Data zůstávají v tomto telefonu, pokud je sám(sama) nesdílíš.
 Trage die erste Flasche bitte in der App ein, danach reicht ein Tipp.	První lahvičku zapiš v aplikaci, potom stačí klepnout.
 Trage ein, was du probiert hast. Mit der Zeit siehst du hier, was am häufigsten hilft.	Zapisuj, co zkoušíš. Časem tu uvidíš, co pomáhá nejčastěji.
@@ -1337,7 +1337,7 @@ Handys entfernen	Odebrat telefony
 Anderes Handy: Version 1.10 oder älter	Jiný telefon: verze 1.10 nebo starší
 Entfernt. Einträge bleiben erhalten. Benutzt jemand die App dort weiter, erscheint das Handy wieder.	Odebráno. Záznamy zůstávají. Pokud tam někdo aplikaci dál používá, telefon se znovu objeví.
 Könnte jetzt müde sein	Teď může být unavené
-Die Wachzeit ist nur ein Richtwert, auch nach der Nacht. Die App rechnet mit, wie lange dein Baby zuletzt geschlafen hat und um welche Uhrzeit es sonst einschläft. Achte immer auch auf Zeichen von Müdigkeit.	Doba bdění je jen orientační, i po noci. Aplikace počítá i s tím, jak dlouho dítě naposledy spalo a v kolik hodin obvykle usíná. Vždy sleduj také známky únavy.
+Die Wachzeit ist nur ein Richtwert, auch nach der Nacht. Die App rechnet mit, wie lange dein Baby zuletzt geschlafen hat und wann sonst Schlafenszeit ist. Achte immer auch auf Zeichen von Müdigkeit.	Doba bdění je jen orientační, i po noci. Aplikace počítá i s tím, jak dlouho dítě naposledy spalo a v kolik hodin obvykle usíná. Vždy sleduj také známky únavy.
 , erledigt	, hotovo
 , offen	, zbývá
 112 anrufen	Zavolat 112
@@ -1394,7 +1394,7 @@ Die ersten Wörter und alles, worüber ihr später noch lachen wollt.	První slo
 Du siehst alles, unabhängig vom Alter.	Vidíš všechno bez ohledu na věk.
 Eigene Karte, gern mit Emoji davor	Vlastní karta, klidně s emoji na začátku
 Eigenes	Vlastní
-Ein Bild je Schritt. Dein Kind sieht, was als Nächstes kommt, und tippt es selbst an.	Jeden obrázek na krok. Dítě vidí, co přijde dál, a samo na něj klepne.
+Ein Bild je Schritt. Dein Kind sieht, was als Nächstes kommt, und tippt das Bild selbst an.	Jeden obrázek na krok. Dítě vidí, co přijde dál, a samo na něj klepne.
 Eine eingelöste Belohnung bleibt in der Liste, damit die Sterne stimmen.	Uplatněná odměna zůstává v seznamu, aby hvězdičky seděly.
 Einlösen	Uplatnit
 Einpacken für {0}	Sbalit na: {0}
@@ -1445,7 +1445,7 @@ Letztes Gewicht	Poslední váha
 Mathe\nDeutsch\nSport	Matematika\nČeština\nTělocvik
 Matschhose	Nepromokavé kalhoty
 Medienzeit	Čas u obrazovky
-Medikamente, die es regelmäßig nimmt	Pravidelně užívané léky
+Medikamente, die regelmäßig nötig sind	Pravidelně užívané léky
 Menge ohne Stoppuhr eintragen	Zapsat množství bez stopek
 Mit Erinnerung am Tag davor	S připomenutím den předem
 Mit Packliste für den nächsten Tag	Se seznamem věcí na další den
@@ -1510,7 +1510,7 @@ Von wem oder wofür (optional)	Od koho nebo za co (nepovinné)
 War fällig: {0}	Mělo být: {0}
 Was dein Kind hat, bekommen und ausgegeben hat.	Kolik dítě má, dostalo a utratilo.
 Was die Kita braucht	Co jesle potřebují
-Was es damit meint (optional)	Co tím myslí (nepovinné)
+Was damit gemeint ist (optional)	Co tím myslí (nepovinné)
 Was hat dein Kind gesagt?	Co dítě řeklo?
 Was in der Kita liegen soll, wann sie zu hat und wer abholen darf.	Co má být v jeslích, kdy mají zavřeno a kdo smí vyzvednout.
 Was ist jeden Tag dran?	Co je potřeba každý den?
@@ -1574,7 +1574,7 @@ Neu anfangen	Začít od začátku
 Noch keine Sicherung	Zatím žádná záloha
 Ohne Sicherung weiter	Pokračovat bez zálohy
 Reiter Orga	Karta Orga
-Schläft dein Kind ein, tippe auf „Eingeschlafen“. Wacht es auf, tippe auf „Aufgewacht“. Den Rest berechnet die App.	Když dítě usne, klepni na „Usnulo“. Když se vzbudí, klepni na „Vzbudilo se“. Zbytek spočítá aplikace.
+Tippe beim Einschlafen auf „Eingeschlafen“ und beim Aufwachen auf „Aufgewacht“. Den Rest berechnet die App.	Když dítě usne, klepni na „Usnulo“. Když se vzbudí, klepni na „Vzbudilo se“. Zbytek spočítá aplikace.
 Schritt {0} von {1}	Krok {0} z {1}
 Sicherung, Erinnerungen und wie die App funktioniert	Záloha, připomenutí a jak aplikace funguje
 Sie meldet sich 10 Minuten, bevor dein Kind wohl müde wird.	Ozve se 10 minut předtím, než bude dítě nejspíš unavené.
@@ -2076,7 +2076,7 @@ Mitteilung, wenn der Tiefschlaf beginnt	Upozornění na začátku hlubokého sp�
 Kommt einmal je Schlaf, ohne Ton und Vibration, und weckt kurz das Display. Gilt nur auf diesem Handy und schweigt im Arbeitsmodus.	Objeví se jednou za spánek, bez zvuku a vibrací, a krátce rozsvítí displej. Platí jen v tomto telefonu a v pracovním režimu mlčí.
 Vermutlich Tiefschlaf	Pravděpodobně hluboký spánek
 Geschätzt nach Alter und Schlafdauer. Vielleicht ein guter Moment zum Ablegen oder Rausschleichen.	Odhad podle věku a délky spánku. Možná vhodná chvíle dítě odložit nebo se vyplížit.
-Wie schläft es gerade?	Jak dítě právě spí?
+Wie ist der Schlaf gerade?	Jak dítě právě spí?
 Nur hinschauen, bitte nicht wecken.	Jen se podívejte, prosím nebuďte.
 Tief: liegt still, atmet gleichmäßig	Hluboce: leží klidně, dýchá pravidelně
 Leicht: zuckt, Augen oder Gesicht bewegen sich	Lehce: cuká sebou, hýbou se oči nebo obličej
@@ -2178,7 +2178,7 @@ Erst leichter, dann schwerer	Nejdřív lehčí, pak těžší
 In den ersten Tagen nehmen Babys etwas ab. Nach etwa einer Woche, spätestens um den zehnten Tag, ist das Geburtsgewicht meist wieder erreicht.	V prvních dnech miminka trochu zhubnou. Asi po týdnu, nejpozději kolem desátého dne, mají většinou zase porodní váhu.
 So viel Zunahme ist üblich	Jaký přírůstek je obvyklý
 In den ersten beiden Monaten sind es etwa 170 bis 330 Gramm pro Woche.	V prvních dvou měsících je to asi 170 až 330 gramů týdně.
-Trinkt es genug?	Pije dost?
+Trinkt dein Baby genug?	Pije dost?
 Fünf oder mehr nasse Windeln am Tag und heller Urin sind ein gutes Zeichen, sobald genug Milch fließt.	Pět a více mokrých plenek denně a světlá moč jsou dobré znamení, jakmile mléko dobře teče.
 Der Nabel	Pupík
 Der Rest der Nabelschnur trocknet ein und fällt nach etwa zwei Wochen ab. Halte ihn sauber und trocken und klappe die Windel darunter um.	Pahýl pupečníku zaschne a asi po dvou týdnech odpadne. Udržujte ho čistý a suchý a plenku pod ním ohrňte.
@@ -2189,7 +2189,7 @@ Der Körper braucht etwa sechs bis acht Wochen. Der Abwasch zählt nicht zur Rü
 Frühe Hilfen	Včasná pomoc (Frühe Hilfen)
 Kostenlose Unterstützung für Familien von der Schwangerschaft bis zum dritten Geburtstag. Niemand muss dafür ein Problem beweisen.	Bezplatná podpora pro rodiny od těhotenství do třetích narozenin. Nikdo nemusí dokazovat problém.
 Beim Baby gleich in die Praxis	Miminko: hned k lékaři
-Fieber ab 38 Grad, es trinkt nicht, ist schlapp oder kaum zu wecken, hat einen Ausschlag oder kaum nasse Windeln. Ist die Praxis zu: 116 117.	Horečka od 38 °C, nepije, je malátné nebo se těžko budí, má vyrážku nebo skoro žádné mokré plenky. Je-li ordinace zavřená: 116 117.
+Fieber ab 38 Grad, dein Baby trinkt nicht, ist schlapp oder kaum zu wecken, hat einen Ausschlag oder kaum nasse Windeln. Ist die Praxis zu: 116 117.	Horečka od 38 °C, nepije, je malátné nebo se těžko budí, má vyrážku nebo skoro žádné mokré plenky. Je-li ordinace zavřená: 116 117.
 Beim Nabel nachfragen	Zeptat se na pupík
 Er ist gerötet oder geschwollen oder es tritt Flüssigkeit aus. Zeig ihn der Hebamme oder der Praxis.	Je zarudlý nebo oteklý nebo z něj vytéká tekutina. Ukažte ho porodní asistentce nebo lékaři.
 Bei der Mutter gleich in die Praxis	Maminka: hned k lékaři
@@ -2240,7 +2240,7 @@ Schwere Atemnot oder bläuliche Lippen.	Těžká dušnost nebo namodralé rty.
 Schwere Atemnot, das Kind ringt nach Luft.	Těžká dušnost, dítě lapá po dechu.
 Sehr starke Schmerzen, das Kind ist blass und schreit ununterbrochen.	Velmi silná bolest, dítě je bledé a bez přestání křičí.
 Selbst helfen	Co můžete udělat
-Spielt es ganz normal weiter: 24 Stunden gut beobachten, denn Beschwerden können später kommen.	Pokud si dál normálně hraje: 24 hodin ho dobře sledujte, potíže mohou přijít později.
+Spielt das Kind ganz normal weiter: 24 Stunden gut beobachten, denn Beschwerden können später kommen.	Pokud si dál normálně hraje: 24 hodin ho dobře sledujte, potíže mohou přijít později.
 Sturz auf den Kopf	Pád na hlavu
 Unter drei Monaten gilt: bei Fieber ab 38 Grad, bei Husten oder wenn das Baby nicht trinkt, immer gleich ärztlich untersuchen lassen.	Do tří měsíců platí: při horečce od 38 °C, kašli nebo když miminko nepije, vždy hned k lékaři.
 Unter zwei Jahren immer. Später: länger als zwei Tage, wirkt krank, hohes Fieber oder gelbe Punkte auf den Mandeln.	Do dvou let vždy. Později: déle než dva dny, působí nemocně, vysoká horečka nebo žluté tečky na mandlích.
@@ -2249,7 +2249,7 @@ Viel trinken lassen, Ruhe, leicht anziehen. Fiebersaft nur, wenn es dem Kind sch
 Viel trinken, Ruhe, feuchte Luft im Zimmer, Kochsalztropfen für die Nase. Keine Öle mit Menthol oder Eukalyptus.	Hodně pít, klid, vlhký vzduch v pokoji, fyziologický roztok do nosu. Žádné oleje s mentolem nebo eukalyptem.
 War bewusstlos, auch nur kurz. Krampft, erbricht, ist verwirrt oder ungewöhnlich müde, sieht doppelt oder schreit ununterbrochen.	Bylo v bezvědomí, i jen krátce. Má křeče, zvrací, je zmatené nebo neobvykle unavené, vidí dvojitě nebo bez přestání křičí.
 Was hat dein Kind?	Co vašemu dítěti je?
-Wirkt es noch gesund: sofort den Giftnotruf eures Bundeslands anrufen und erst danach etwas tun.	Pokud ještě působí zdravě: hned zavolejte toxikologické středisko a teprve pak něco dělejte.
+Wirkt das Kind noch gesund: sofort den Giftnotruf eures Bundeslands anrufen und erst danach etwas tun.	Pokud ještě působí zdravě: hned zavolejte toxikologické středisko a teprve pak něco dělejte.
 Wohin bei Beschwerden?	Kam při potížích?
 Wann zum Arzt (BIÖG)	Kdy k lékaři (BIÖG)
 Anlaufstellen bei Krankheit (gesund.bund.de)	Kam se obrátit při nemoci (gesund.bund.de)
@@ -2386,7 +2386,7 @@ Der laufende Schlaf läuft weiter. Beenden kannst du ihn im Tagebuch.	Probíhaj�
 Medikamente und Krankheit	Léky a nemoc
 Wachstum und Entwicklung	Růst a vývoj
 Schule und Aufgaben	Škola a úkoly
-Eingeschlafen, aufgewacht und wann es wieder müde wird	Usnutí, probuzení a kdy zase přijde únava
+Eingeschlafen, aufgewacht und wann die nächste Müdigkeit kommt	Usnutí, probuzení a kdy zase přijde únava
 Flasche, Stillen und Abpumpen	Lahvička, kojení a odsávání
 Mahlzeiten und was vertragen wird	Jídlo a co dítě dobře snáší
 Windeln und Töpfchen	Plenky a nočník
@@ -2405,7 +2405,7 @@ Alle Werte sind nur Richtwerte, nehmt sie nicht zu ernst. Tippe, um mehr zu lese
 Nur Richtwerte. Jedes Kind ist anders, nehmt die Zahlen nicht zu ernst.	Jen orientační hodnoty. Každé dítě je jiné, neberte čísla příliš vážně.
 Warum die Werte nur Richtwerte sind	Proč jsou hodnoty jen orientační
 Infos zu Krankheit und Unfall	Informace o nemocech a úrazech
-Allgemeine Informationen öffentlicher Stellen zum Nachlesen. Die App beurteilt nicht, was dein Kind hat. Wirkt es schwer krank oder bist du unsicher, hol immer Hilfe.	Obecné informace veřejných institucí k přečtení. Aplikace neposuzuje, co tvému dítěti je. Pokud působí vážně nemocně nebo si nejsi jistý či jistá, vždy vyhledej pomoc.
+Allgemeine Informationen öffentlicher Stellen zum Nachlesen. Die App beurteilt nicht, was dein Kind hat. Wirkt dein Kind schwer krank oder bist du unsicher, hol immer Hilfe.	Obecné informace veřejných institucí k přečtení. Aplikace neposuzuje, co tvému dítěti je. Pokud působí vážně nemocně nebo si nejsi jistý či jistá, vždy vyhledej pomoc.
 Warnzeichen für den Notruf 112	Varovné příznaky pro volání na 112
 Babys unter drei Monaten	Miminka do tří měsíců
 Themen zum Nachlesen	Témata k přečtení
@@ -2628,7 +2628,7 @@ Eine Woche weiter	O týden dál
 Gericht, zum Beispiel Nudeln mit Tomatensoße	Jídlo, například těstoviny s rajskou omáčkou
 Notiz (optional), zum Beispiel ohne Nüsse	Poznámka (nepovinné), například bez ořechů
 Schulferien	Školní prázdniny
-Für jedes Kind eigene, falls es in einem anderen Bundesland zur Schule geht. In den Ferien erinnert der Stundenplan nicht ans Packen.	Pro každé dítě zvlášť, kdyby chodilo do školy v jiné spolkové zemi. O prázdninách rozvrh nepřipomíná balení.
+Für jedes Kind eigene, falls die Schule in einem anderen Bundesland liegt. In den Ferien erinnert der Stundenplan nicht ans Packen.	Pro každé dítě zvlášť, kdyby chodilo do školy v jiné spolkové zemi. O prázdninách rozvrh nepřipomíná balení.
 Bundesland wählen	Vybrat spolkovou zemi
 Bundesland: {0}	Spolková země: {0}
 noch {0} Tage	ještě {0} dní
@@ -2908,7 +2908,7 @@ Gerade bei den Eltern	Právě u rodičů
 Notfallkarte und Nummern	Karta pro nouzi a čísla
 Du sollst übernehmen: {0}. Bitte bestätigen.	Máš převzít: {0}. Potvrď to prosím.
 Tagesplan	Denní plán
-Sobald dir ein Kind übergeben ist, erscheint es hier mit Notfallkarte und Tagesplan.	Jakmile ti někdo předá dítě, objeví se tady s kartou pro nouzi a denním plánem.
+Übergebene Kinder erscheinen hier mit Notfallkarte und Tagesplan.	Jakmile ti někdo předá dítě, objeví se tady s kartou pro nouzi a denním plánem.
 Eigenes Kind eintragen	Přidat vlastní dítě
 Angeboten. {0} bekommt eine Nachricht und bestätigt in der App.	Nabídnuto. {0} dostane zprávu a potvrdí to v aplikaci.
 Wieder bei euch. Auf dem anderen Handy verschwinden die Einträge beim nächsten Abgleich.	Zase u vás. Na druhém telefonu záznamy zmizí při příští synchronizaci.
@@ -3018,7 +3018,7 @@ alle Kategorien	všechny kategorie
 {0} Kategorien	kategorie: {0}
 Betreust du selbst Kinder, nimmst du hier die Einladung der Eltern an.	Pokud hlídáš děti ty, přijmi tady pozvánku od rodičů.
 Damit trägst du Schlaf ein: ein Tipp beim Einschlafen, einer beim Aufwachen.	Takhle zapisuješ spánek: jedno klepnutí při usnutí, druhé při probuzení.
-Der Bogen zeigt, wie lange dein Kind wach ist oder schläft und wann es wohl müde wird. Alle Zeiten sind Schätzungen.	Oblouk ukazuje, jak dlouho je dítě vzhůru nebo spí a kdy bude asi unavené. Všechny časy jsou odhady.
+Der Bogen zeigt, wie lange dein Kind wach ist oder schläft und wann die nächste Müdigkeit zu erwarten ist. Alle Zeiten sind Schätzungen.	Oblouk ukazuje, jak dlouho je dítě vzhůru nebo spí a kdy bude asi unavené. Všechny časy jsou odhady.
 Der Stern holt einen Punkt ganz nach oben. So findest du ihn schnell wieder.	Hvězdička přesune položku úplně nahoru. Tak ji rychle najdeš.
 Die Statistik fasst eure Einträge zusammen. Tippe auf den Reiter.	Statistiky shrnují vaše záznamy. Klepni na kartu.
 Die fertige Karte kannst du ausdrucken oder jemandem schicken.	Hotovou kartičku můžeš vytisknout nebo někomu poslat.
@@ -3097,7 +3097,6 @@ Musik, Abendritual, Bildkarten, Sanduhr und Hobbys	Hudba, večerní rituál, obr
 Pinne eine kurze Nachricht an, getippt, gesprochen oder als Aufnahme. Einkaufslisten, Aufgaben und Abstimmungen findest du im Reiter Orga.	Připni krátkou zprávu, napsanou, nadiktovanou nebo nahranou. Nákupní seznamy, úkoly a hlasování najdeš na kartě Orga.
 Pinnwand, Aufgabenverteilung, Abstimmungen und Übergabe	Nástěnka, rozdělení úkolů, hlasování a předání
 Schule, Kita, Haushalt oder Pinnwand: Blendet aus, was ihr nicht braucht. Dann bleibt die App übersichtlich.	Škola, jesle, domácnost nebo nástěnka: skryjte, co nepotřebujete. Aplikace tak zůstane přehledná.
-Schulferien, Speiseplan, Elternabende und Fristen	Školní prázdniny, jídelníček, schůzky a termíny
 Speichere ab und zu eine Sicherung in einem Cloud-Speicher, zum Beispiel Google Drive. Das geht in den Einstellungen unter „Daten und Sicherung“.	Občas ulož zálohu na Google Drive (například). Jde to v nastavení v části „Data a zálohování“.
 Spielen und Rituale	Hraní a rituály
 Sprachnachricht	Hlasová zpráva
@@ -3133,7 +3132,6 @@ Zuletzt abgeglichen am {0} Uhr	Naposledy synchronizováno {0}
 Zwergentakt gleicht im WLAN und im Mobilfunk ab. Die Datei überträgt aber die App eures Speicherorts, zum Beispiel Google Drive, und die wartet oft auf WLAN. Stellt das bitte auf jedem Handy der Familie um:	Zwergentakt synchronizuje přes Wi-Fi i mobilní data. Soubor ale přenáší Disk Google (například) a ten často čeká na Wi-Fi. Změňte to prosím na každém telefonu v rodině:
 Bei geschlossener App wird etwa alle 15 Minuten abgeglichen, im Mobilfunk etwa alle 30 Minuten, im Stromsparmodus seltener.	Při zavřené aplikaci se synchronizuje asi každých 15 minut, přes mobilní data asi každých 30 minut, v úsporném režimu méně často.
 Im Mobilfunk spart Zwergentakt Daten: Eigene Einträge gehen gebündelt raus, höchstens einmal pro Minute. Neues von den anderen holt die App alle 5 Minuten, bei geschlossener App etwa alle 30 Minuten. Ein Tipp auf die Leiste gleicht sofort ab.	Na mobilních datech Zwergentakt šetří: tvoje záznamy odcházejí najednou, nejvýš jednou za minutu. Novinky od ostatních aplikace stahuje každých 5 minut, zavřená asi každých 30 minut. Klepnutí na lištu synchronizuje hned.
-Pinnwand, Abstimmungen, Einkaufslisten, Übergaben und Abgleich	Nástěnka, hlasování, nákupní seznamy, předání a synchronizace
 Wenn der Abgleich nicht klappt	Když se synchronizace nedaří
 Hinweis schließen	Zavřít upozornění
 Seit {0} nicht abgeglichen	Bez synchronizace už {0}
@@ -3280,11 +3278,11 @@ Hinweis bei ungewöhnlich viel Schlaf	Upozornění při neobvykle dlouhém spán
 Schläft ein Kind deutlich mehr als sonst, erklärt die App mögliche Gründe und wann ihr Hilfe holen solltet.	Spí-li dítě výrazně víc než obvykle, aplikace vysvětlí možné důvody a kdy vyhledat pomoc.
 Schläft mehr als sonst	Spí víc než obvykle
 In den letzten 24 Stunden {0} mehr als an den Tagen davor.	Za posledních 24 hodin o {0} víc než v předchozích dnech.
-Schon {0} am Stück. Ist dein Kind längst wach, trage es nach.	Už {0} v kuse. Je-li dítě dávno vzhůru, doplň to.
+Schon {0} am Stück. Ist dein Kind längst wach, trage das nach.	Už {0} v kuse. Je-li dítě dávno vzhůru, doplň to.
 Tippe, um zu lesen, worauf du achten solltest.	Klepni a přečti si, na co dávat pozor.
-Lässt sich kaum oder gar nicht wecken, ist schlaff, atmet schwer oder sehr schnell, hat blaue, graue oder sehr blasse Haut. Auch wenn es nach einem Sturz auf den Kopf ungewöhnlich müde ist.	Dá se jen těžko nebo vůbec probudit, je ochablé, dýchá těžce nebo velmi rychle, má modrou, šedou nebo velmi bledou kůži. Také když je po pádu na hlavu neobvykle unavené.
+Lässt sich kaum oder gar nicht wecken, ist schlaff, atmet schwer oder sehr schnell, hat blaue, graue oder sehr blasse Haut. Auch bei ungewöhnlicher Müdigkeit nach einem Sturz auf den Kopf.	Dá se jen těžko nebo vůbec probudit, je ochablé, dýchá těžce nebo velmi rychle, má modrou, šedou nebo velmi bledou kůži. Také když je po pádu na hlavu neobvykle unavené.
 Wirkt auch wach teilnahmslos oder auffällig ruhig, trinkt nicht, hat kaum nasse Windeln oder Fieber dazu.	I vzhůru působí netečně nebo nápadně klidně, nepije, má jen málo mokrých plen nebo k tomu horečku.
-Lässt es sich gut wecken, ist danach wach und trinkt normal, ist ein Tag mit mehr Schlaf oft harmlos. Nach einer Impfung ist Müdigkeit für ein bis drei Tage bekannt. Auch ein Wachstumsschub, ein Infekt oder eine kurze Nacht davor können dahinterstecken. Miss Fieber und sieh öfter nach deinem Kind.	Pokud se dá dobře probudit, pak je čilé a pije normálně, den s delším spánkem bývá často neškodný. Po očkování je známá únava jeden až tři dny. Důvodem může být i růstový skok, infekce nebo krátká předchozí noc. Změř teplotu a choď se na dítě dívat častěji.
+Lässt sich dein Kind gut wecken, ist danach wach und trinkt normal, ist ein Tag mit mehr Schlaf oft harmlos. Nach einer Impfung ist Müdigkeit für ein bis drei Tage bekannt. Auch ein Wachstumsschub, ein Infekt oder eine kurze Nacht davor können dahinterstecken. Miss Fieber und sieh öfter nach deinem Kind.	Pokud se dá dobře probudit, pak je čilé a pije normálně, den s delším spánkem bývá často neškodný. Po očkování je známá únava jeden až tři dny. Důvodem může být i růstový skok, infekce nebo krátká předchozí noc. Změř teplotu a choď se na dítě dívat častěji.
 Nur Richtwerte. Hast du ein ungutes Gefühl, hol dir Hilfe.	Jen orientační hodnoty. Máš-li špatný pocit, vyhledej pomoc.
 Reaktionen nach Impfungen (gesundheit.gv.at)	Reakce po očkování (gesundheit.gv.at)
 Warnzeichen bei Kindern unter fünf (NHS)	Varovné příznaky u dětí do pěti let (NHS)
@@ -3470,7 +3468,7 @@ Die ganze Packliste wird bei allen in der Familie gelöscht.	Celý seznam na bal
 Die gemeinsame Datei wird kleiner und bleibt auch nach Jahren schnell. Die App stellt von selbst um, sobald alle Handys der Familie 6.0 haben, und legt vorher eine Kopie an. Du musst nichts tun.	Společný soubor se zmenší a zůstane rychlý i po letech. Aplikace přejde sama, jakmile mají všechny telefony rodiny 6.0, a předtím udělá kopii. Nemusíš nic dělat.
 Diese Datei ist nicht verschlüsselt. Jeder, der sie öffnet, kann alles lesen. Zum Sichern nimm besser „Sicherung speichern“.	Tento soubor není šifrovaný. Kdo ho otevře, přečte všechno. Na zálohu raději použij „Uložit zálohu“.
 Dieser Eintrag lässt sich nicht mehr lesen.	Tento záznam už nejde přečíst.
-Drei Minuten ohne Ton zeigen das Wichtigste. Du findest es unter „Mehr“, es lädt erst auf deinen Tipp.	Tři minuty bez zvuku ukážou to hlavní. Video najdeš pod „Více“, načte se až po ťuknutí.
+Vier Minuten ohne Ton zeigen das Wichtigste. Du findest es unter „Mehr“, es lädt erst auf deinen Tipp.	Čtyři minuty bez zvuku ukážou to hlavní. Video najdeš pod „Více“, načte se až po ťuknutí.
 Vier Minuten, ohne Ton: die wichtigsten Stellen der App. Das Video wird einmal von GitHub geladen, etwa 4 MB. GitHub sieht dabei die IP-Adresse, Einträge werden nicht übertragen. Familie und Namen im Video sind erfunden.	Čtyři minuty, bez zvuku: nejdůležitější místa aplikace. Video se jednou načte z GitHubu, asi 4 MB. GitHub přitom vidí IP adresu, záznamy se nepřenášejí. Rodina a jména ve videu jsou vymyšlené.
 Ein Tipp auf das Mikrofon genügt	Stačí ťuknout na mikrofon
 Ein Tipp auf das Mikrofon macht eine Pause.	Ťuknutím na mikrofon dáš pauzu.
@@ -3773,10 +3771,8 @@ Archiv	Archiv
 Hier stehen die neuesten {0} erledigten Termine. Ältere findet die Suche unter „Mehr“.	Tady jsou nejnovější vyřízené termíny, nejvýš {0}. Starší najde hledání v „Více“.
 Erledigte Termine, für alle in der Familie.	Vyřízené termíny, pro celou rodinu.
 Was passiert nach einem Termin?	Co se děje po termínu?
-Sechs Stunden nach dem Beginn fragt die App in einem Fenster, ob der Termin erledigt ist. „Erledigt“ legt ihn ins Archiv, „Verschieben“ gibt ihm einen neuen Tag, und bei „Später“ fragt sie am nächsten Tag noch einmal. Das Archiv steht unten bei den Terminen. Gefragt wird nur, wer den Termin ändern darf, und nur bei einmaligen Terminen der letzten zwei Wochen.\n\nMit „Gelesen“ verschwindet ein Termin von „Heute“, aber nur auf diesem Handy. Die Erinnerung kommt trotzdem.	Šest hodin po začátku se okno zeptá, zda je termín vyřízený. „Hotovo“ ho uloží do archivu, „Přesunout“ mu dá nový den a při „Později“ se aplikace zeptá znovu další den. Archiv je dole u termínů. Ptá se jen těch, kdo smí termín měnit, a jen na jednorázové termíny z posledních dvou týdnů.\n\nPo „Přečteno“ termín zmizí z „Dnes“, ale jen na tomto telefonu. Připomínka přijde i tak.
 Nach dem Termin	Po termínu
 Sechs Stunden danach fragt die App, ob er erledigt ist oder verschoben werden soll. Erledigtes liegt im Archiv, und „Gelesen“ räumt Termine von „Heute“ weg.	O šest hodin později se aplikace zeptá, zda je vyřízený, nebo ho přesunout. Vyřízené jsou v archivu a „Přečteno“ odklidí termíny z „Dnes“.
-Im Archiv liegen erledigte Termine. Die App fragt sechs Stunden nach einem Termin, ob er erledigt ist.	V archivu jsou vyřízené termíny. Šest hodin po termínu se aplikace zeptá, zda je vyřízený.
 Ab wann gilt die Änderung?	Odkdy změna platí?
 Ab {0} beenden	Ukončit od: {0}
 Alle 3 Monate	Každé 3 měsíce
@@ -3958,7 +3954,6 @@ Kita oder Schule wartet auf eine Antwort.	Jesle nebo škola čekají na odpově�
 Kita oder Schule wartet auf {0} Antworten.	Jesle nebo škola čekají na odpovědi: {0}.
 Kita und Schule per QR-Code (Beta)	Jesle a škola QR kódem (beta)
 Kita, Schule oder Verein bekommt nur, was du auswählst, und gibt dir Elternbriefe und Termine zurück. Alles wandert als verschlüsselter QR-Code von Bildschirm zu Kamera. Das ist noch eine Beta, und die Einrichtung braucht Zwergentakt auch.	Jesle, škola nebo spolek dostanou jen to, co vybereš, a dají ti dopisy a termíny. Vše putuje jako šifrovaný QR kód z obrazovky do kamery. Je to ještě beta a organizace také potřebuje Zwergentakt.
-Kita, Übergabe per QR-Code, Babysitter und Tagesmutter	Jesle, předání QR kódem, hlídání a denní péče
 Kontakte und weitere Angaben trägst du auf der Notfallkarte ein, Abholberechtigte unter „Kita“.	Kontakty a další údaje zapíšeš na kartu pro nouzi, kdo smí vyzvednout v „Jesle“.
 Langsamer	Pomaleji
 Lesen kann sie nur, wer die Datei und einen gültigen Code hat. Jede Person hat einen eigenen. Der Einladungscode gilt einmal, danach bekommt das Handy einen neuen. Google Drive oder ein anderer Speicherort sieht nur eine verschlüsselte Datei (AES-256) mit Name, Größe und Zeit.	Přečte ho jen ten, kdo má soubor a platný kód. Každá osoba má vlastní. Kód pozvánky platí jednou, pak telefon dostane nový. Google Disk nebo jiné úložiště vidí jen šifrovaný soubor (AES-256) s názvem, velikostí a časem.
@@ -3974,7 +3969,7 @@ Nachricht der Familie	Vzkaz od rodiny
 Name, zum Beispiel Kita Sonnenschein	Název, například Jesle Sluníčko
 Name, zum Beispiel Tablet Marienkäfer	Název, například Tablet Berušky
 Neue Codes für alle anderen	Nové kódy pro všechny ostatní
-Noch kein Kind. Sobald eine Familie ihren Code zeigt und du ihn scannst, steht es hier.	Zatím žádné dítě. Jakmile rodina ukáže svůj kód a ty ho naskenuješ, objeví se tady.
+Noch kein Kind. Sobald du den Code einer Familie scannst, steht das Kind hier.	Zatím žádné dítě. Jakmile rodina ukáže svůj kód a ty ho naskenuješ, objeví se tady.
 Noch keine Angaben gezeigt	Zatím žádné ukázané údaje
 Ohne eigenes Gerät	Bez vlastního zařízení
 Organisation	Organizace
@@ -4584,7 +4579,6 @@ Abgeholt: {0}	Vyzvednuto: {0}
 Bei Übergaben zeigt die App nur noch einen Code. Ist es viel, verbindet er die beiden Android-Handys direkt, ohne Internet und verschlüsselt.	Při předání ukazuje aplikace už jen jeden kód. Je-li toho hodně, propojí oba telefony s Androidem přímo, šifrovaně a bez internetu.
 Beide Geräte müssen im selben WLAN sein. Das andere verbindet sich nach dem Scannen von selbst.	Obě zařízení musí být ve stejné síti Wi-Fi. Druhé se po naskenování připojí samo.
 Der Code verbindet die beiden Handys, die Angaben gehen dann direkt hinüber. Dafür öffnet dieses Handy kurz ein eigenes WLAN, das nicht ins Internet führt. Android fragt deshalb nach „Geräte in der Nähe“. Deinen Standort nutzt die App nicht.	Kód propojí oba telefony a údaje pak přejdou přímo. Tento telefon k tomu na chvíli otevře vlastní Wi-Fi, která nevede na internet. Proto se Android ptá na „Zařízení v okolí“. Tvou polohu aplikace nepoužívá.
-Der Termin wiederholt sich. Gelöscht werden alle Tage.	Termín se opakuje. Smažou se všechny dny.
 Die Geräte haben sich nicht gefunden. Lass den Code auf dem anderen Gerät offen, schalte hier WLAN ein, scanne noch einmal und tippe bei der Frage von Android auf „Verbinden“. Klappt es nicht, tippe dort auf „Klappt nicht?“.	Zařízení se nenašla. Nech kód na druhém zařízení otevřený, zapni tady Wi-Fi, naskenuj ho znovu a při dotazu Androidu klepni na „Připojit“. Když to nepůjde, klepni tam na „Nejde to?“.
 Dieses Handy ist in keinem WLAN und kann gerade keines öffnen. Schalte WLAN ein und den Flugmodus oder einen eigenen Hotspot aus. Oder lass viele kleine Codes nacheinander durchlaufen.	Tento telefon není v žádné síti Wi-Fi a teď ji nemůže otevřít. Zapni Wi-Fi a vypni režim letadlo nebo vlastní hotspot. Nebo nech proběhnout mnoho malých kódů za sebou.
 Direkt abgeglichen: {0}	Synchronizováno přímo: {0}
@@ -4626,9 +4620,9 @@ Drei passen in die Leiste. Nimm zuerst einen Eintrag heraus.	Do lišty se vejdou
 Darf ich die App auch geschäftlich nutzen?	Smím aplikaci používat i pracovně?
 Ja. Private und geschäftliche Nutzung sind gleichgestellt. Familien, Kitas, Tagespflege, Hebammen, Schulen, Vereine und Firmen nutzen die aktuellen Versionen kostenlos. Spätere Versionen können kostenpflichtige Teile enthalten, die sind dann gekennzeichnet. Die App verkaufen oder kommerziell anbieten darf niemand.	Ano. Soukromé a pracovní použití je postaveno naroveň. Rodiny, jesle, chůvy, porodní asistentky, školy, spolky i firmy používají současné verze zdarma. Pozdější verze mohou obsahovat placené části, ty pak budou označené. Nikdo nesmí aplikaci prodávat ani komerčně nabízet.
 Darf ich den Quellcode verändern?	Smím zdrojový kód měnit?
-Ja, aber nur für dich privat. Veränderte Fassungen darfst du nicht veröffentlichen, weitergeben oder kommerziell anbieten. Offen ist der Quellcode, damit alle nachsehen können, was die App mit ihren Daten macht. Die unveränderte App darfst du gern kostenlos weitergeben.	Ano, ale jen soukromě pro sebe. Upravené verze nesmíš zveřejňovat, předávat dál ani komerčně nabízet. Zdrojový kód je otevřený, aby si každý mohl ověřit, co aplikace s daty dělá. Nezměněnou aplikaci můžeš zdarma předávat dál.
+Ja, privat: für dich, deine Familie, Freunde und private Elterngruppen. Auch Kitas, Schulen, gemeinnützige Vereine und Ehrenamtliche dürfen ihn für den eigenen Bedarf verändern. Veränderte Fassungen darfst du nicht veröffentlichen, darüber hinaus weitergeben oder kommerziell anbieten. Offen ist der Quellcode, damit alle nachsehen können, was die App mit ihren Daten macht. Die unveränderte App darfst du gern kostenlos weitergeben.	Ano, soukromě: pro sebe, svou rodinu, přátele a soukromé rodičovské skupiny. Pro vlastní potřebu ho smějí upravovat i školky, školy, neziskové spolky a dobrovolníci. Upravené verze nesmíš zveřejňovat, předávat mimo tento okruh ani komerčně nabízet. Zdrojový kód je otevřený, aby si každý mohl ověřit, co aplikace s daty dělá. Nezměněnou aplikaci můžeš zdarma předávat dál.
 Private und geschäftliche Nutzung sind gleichgestellt: Auch Einrichtungen nutzen die aktuellen Versionen kostenlos.	Soukromé a pracovní použití je postaveno naroveň: i zařízení používají současné verze zdarma.
-Die aktuellen Versionen sind kostenlos, privat wie geschäftlich. Den Quellcode darf jeder ansehen und für sich privat verändern. Veränderte Fassungen zu veröffentlichen oder die App kommerziell anzubieten ist nicht erlaubt.	Současné verze jsou zdarma, soukromě i pracovně. Zdrojový kód si může každý prohlédnout a soukromě pro sebe upravit. Zveřejňovat upravené verze nebo aplikaci komerčně nabízet není dovoleno.
+Die aktuellen Versionen sind kostenlos, privat wie geschäftlich. Den Quellcode darf jeder ansehen und privat, für die eigene Kita oder ein Ehrenamt verändern. Veränderte Fassungen zu veröffentlichen oder die App kommerziell anzubieten ist nicht erlaubt.	Současné verze jsou zdarma, soukromě i pracovně. Zdrojový kód si může každý prohlédnout a upravit soukromě, pro vlastní školku nebo dobrovolnou činnost. Zveřejňovat upravené verze nebo aplikaci komerčně nabízet není dovoleno.
 Schlaf unter 5 Minuten zählt nicht und wird nicht gespeichert.	Spánek kratší než 5 minut se nepočítá a neukládá.
 Den Guide findest du jederzeit ganz unten im Reiter „Mehr“.	Průvodce najdeš kdykoli úplně dole na kartě „Více“.
 Von Seite zu Seite: Heute, Tagebuch, Orga, Statistik und Mehr liegen nebeneinander, nach links kommt die nächste. Auf allen anderen Seiten geht es nach rechts zurück.\n\nZum Blättern: auf „Heute“ auf Datum, Bogen und der Karte darunter von Tag zu Tag, dazu im Kalender, bei Hobbys, Speiseplan und Budgetplaner, beim Nachtragen im Tagebuch und bei Fotos im Album.\n\nZum Abhaken: Aufgaben, Gewohnheiten, Hausaufgaben und Einkäufe nach rechts wischen. Zum Löschen: Termine in „Alle Termine“, Nachrichten an der Familienpinnwand und Einkäufe nach links wischen. „Rückgängig“ oder eine Nachfrage schützt vor Versehen.\n\nVon oben nach unten gewischt, gleicht die App ab. Für alles gibt es weiter einen Knopf. Mit der Maus am Computer lässt sich nicht wischen, mit dem Finger auf einem Touchscreen schon. Auch Gerichte im Speiseplan löschst du mit einem Wisch nach links.	Ze stránky na stránku: Dnes, Deník, Orga, Statistiky, Více leží vedle sebe, doleva přijde další. Na všech ostatních stránkách vede přejetí doprava zpět.\n\nK listování: v „Dnes“ přejeďte po datu, oblouku nebo kartě pod ním a přecházejte den po dni. Funguje to i v kalendáři, u koníčků, jídelníčku a rozpočtu, při doplňování deníku a u fotek v albu.\n\nK odškrtnutí: úkoly, návyky, domácí úkoly a nákupy přejeďte doprava. Ke smazání: termíny v „Všechny termíny“, zprávy na rodinné nástěnce a nákupy přejeďte doleva. Před omylem chrání tlačítko zpět nebo dotaz.\n\nPřejetí shora dolů aplikaci synchronizuje. Na všechno zůstává i tlačítko. Myší na počítači přejíždět nejde, prstem na dotykové obrazovce ano. I jídla v jídelníčku smažeš přejetím doleva.
@@ -4763,3 +4757,697 @@ Das entscheidest du für jede Person einzeln, auch bei Großeltern. Beides zusam
 Wie soll die Person dabei sein?	Jak se má osoba zapojit?
 In welche Familie?	Do které rodiny?
 Eine Rolle wirkt erst, wenn die Person mit einer Einladung auf dem eigenen Handy zur Familie gehört. Wer nur über „Betreuung“ verbunden ist, sieht außerhalb einer Übergabe nichts.	Role začne platit, až když osoba díky pozvánce patří do rodiny na vlastním telefonu. Kdo je připojen jen přes „Hlídání“, mimo předání nic nevidí.
+2 Std vorher	2 h předem
+Alle Termine aus dieser Datei sind schon eingetragen.	Všechny termíny z tohoto souboru už jsou zapsané.
+Alle abwählen	Zrušit výběr
+Alle auswählen	Vybrat vše
+Alle löschen	Smazat všechny
+Alle zwei Wochen	Každé dva týdny
+Als Bild versenden	Odeslat jako obrázek
+Angaben für Kita oder Schule, Babysitter und Tagesmutter	Údaje pro jesle nebo školu, hlídání a denní péči
+Das Bild konnte nicht erstellt werden.	Obrázek se nepodařilo vytvořit.
+Das Einlesen ist einmalig und kein Abgleich. Höchstens 500 Termine gehen auf einmal. Wiederholungen, die Zwergentakt nicht kennt, werden für ein Jahr einzeln eingetragen.	Načtení je jednorázové a nesynchronizuje se. Najednou jde nejvýše 500 termínů. Opakování, která Zwergentakt nezná, se zapíší jednotlivě na rok.
+Das ist keine Kalenderdatei. Sie endet meist auf .ics.	Toto není soubor kalendáře. Většinou končí na .ics.
+Der Kalender beginnt immer beim aktuellen Monat, und „Was möchtet ihr festhalten?“ fragt jetzt auch nach der Kita. Im Browser und unter Windows stimmt jetzt die Sommerzeit. Prüft dort eingetragene Termine für den Sommer, sie können um eine Stunde verschoben sein.	Kalendář vždy začíná aktuálním měsícem a „Co chcete zaznamenávat?“ se teď ptá i na jesle. V prohlížeči a ve Windows teď souhlasí letní čas. Zkontrolujte tam zapsané letní termíny, mohou být posunuté o hodinu.
+Der Termin dauert länger als der Abstand bis zum nächsten Mal.	Termín trvá déle než doba do dalšího opakování.
+Der Termin wiederholt sich. Soll er nur einmal ausfallen oder ganz weg?	Termín se opakuje. Má odpadnout jen jednou, nebo zmizet úplně?
+Diese Woche	Tento týden
+Dieser Monat	Tento měsíc
+Einmal ausfallen lassen	Jednou vynechat
+Eltern übernehmen Termine aus Dateien mit der Endung .ics, zum Beispiel vom Verein oder vom Abfallkalender. Vorher siehst du alles und wählst aus.	Rodiče načtou termíny ze souborů s koncovkou .ics, například z klubu nebo z kalendáře svozu odpadu. Nejdřív vše uvidíš a vybereš.
+Ende hinzufügen	Přidat konec
+Ende ändern	Změnit konec
+Fällt am {0} aus. Zurück geht es im Termin unter „Mehr“.	Odpadá {0}. Zpět to vrátíš v termínu pod „Více“.
+Fällt aus am {0}	Odpadá {0}
+Gelesen wird nur auf diesem Gerät. Vergangenes fehlt hier. Tippe an, was nicht übernommen werden soll.	Soubor se čte jen na tomto zařízení. Minulé termíny tu nejsou. Klepni na to, co se nemá převzít.
+Im Archiv liegen erledigte Termine. Hier verschickst du den Kalender auch als Bild und liest Kalenderdateien ein.	V archivu jsou vyřízené termíny. Tady také odešleš kalendář jako obrázek a načteš soubory kalendáře.
+In dieser Datei stehen keine kommenden Termine.	V tomto souboru nejsou žádné nadcházející termíny.
+Ja, aus einer Kalenderdatei mit der Endung .ics. Viele Kalender, Schulen, Vereine und Abfallbetriebe bieten sie an. Eltern lesen sie unter „Alle Termine“, „Archiv, Export und mehr“ ein und wählen vorher aus, was übernommen wird. Gelesen wird nur auf diesem Gerät. Ändert sich der andere Kalender, liest du die Datei neu ein. Was schon eingetragen ist, kommt nicht doppelt.	Ano, ze souboru kalendáře s koncovkou .ics. Nabízí je mnoho kalendářů, škol, klubů a svozových firem. Rodiče je načtou v „Všechny termíny“, „Archiv, export a další“ a předem vyberou, co se převezme. Soubor se čte jen na tomto zařízení. Když se druhý kalendář změní, načti soubor znovu. Co už je zapsané, se nezdvojí.
+Jährlich	Ročně
+Kalender als Bild versenden	Odeslat kalendář jako obrázek
+Kalender versenden	Odeslat kalendář
+Kalenderdatei einlesen (.ics)	Načíst soubor kalendáře (.ics)
+Kalenderdateien (.ics)	Soubory kalendáře (.ics)
+Kalenderdateien einlesen	Načítání souborů kalendáře
+Kann ich Termine aus einem anderen Kalender übernehmen?	Mohu převzít termíny z jiného kalendáře?
+Kleine Korrekturen	Drobné opravy
+Länger als ein Jahr geht nicht.	Déle než rok to nejde.
+Mehr: Wiederholen, Erinnern, Notiz	Více: opakování, připomenutí, poznámka
+Mit Terminliste	Se seznamem termínů
+Mitbringliste, Schließtage, Speiseplan und wer abholen darf	Co přinést, zavřené dny, jídelníček a kdo smí vyzvednout
+Neue Wiederholungen	Nová opakování
+Nur Kalenderansicht	Jen zobrazení kalendáře
+Nur am {0}	Jen {0}
+Ohne Ende	Bez konce
+Ohne Liste, Orte und Notizen. Private Termine stehen nur als „Privater Termin“ darin. Wer die Datei bekommt, kann sie lesen.	Bez seznamu, míst a poznámek. Soukromé termíny jsou uvedené jen jako „Soukromý termín“. Kdo soubor dostane, může ho číst.
+Schulferien, Elternabende und Fristen	Školní prázdniny, schůzky a termíny
+Sechs Stunden nach dem Beginn, bei Terminen mit Ende nach dem Ende, fragt die App in einem Fenster, ob der Termin erledigt ist. „Erledigt“ legt ihn ins Archiv, „Verschieben“ gibt ihm einen neuen Tag, und bei „Später“ fragt sie am nächsten Tag noch einmal. Das Archiv steht unten bei den Terminen. Gefragt wird nur, wer den Termin ändern darf, und nur bei einmaligen Terminen der letzten zwei Wochen.\n\nMit „Gelesen“ verschwindet ein Termin von „Heute“, aber nur auf diesem Handy. Die Erinnerung kommt trotzdem.	Šest hodin po začátku, u termínů s koncem po konci, se okno zeptá, zda je termín vyřízený. „Hotovo“ ho uloží do archivu, „Přesunout“ mu dá nový den a při „Později“ se aplikace zeptá znovu další den. Archiv je dole u termínů. Ptá se jen těch, kdo smí termín měnit, a jen na jednorázové termíny z posledních dvou týdnů.\n\nPo „Přečteno“ termín zmizí z „Dnes“, ale jen na tomto telefonu. Připomínka přijde i tak.
+Termine aus der Datei	Termíny ze souboru
+Termine mit Ende und über mehrere Tage	Termíny s koncem a na více dní
+Termine wiederholen sich auch alle zwei Wochen oder jährlich. Fällt einer einmal aus, bleibt der Rest der Reihe stehen.	Termíny se opakují i každé dva týdny nebo ročně. Když jeden odpadne, zbytek řady zůstane.
+Tippe am Termin auf den Papierkorb und dann auf „Nur am“ mit dem Tag. Oder öffne den Termin und tippe unter „Mehr“ auf „Einmal ausfallen lassen“. Dort holst du den Tag auch wieder zurück.	Klepni u termínu na koš a pak na „Jen“ s dnem. Nebo termín otevři a pod „Více“ klepni na „Jednou vynechat“. Tam den také vrátíš zpět.
+Vom Elternabend bis zur Klassenfahrt: Beim Eintragen wählst du jetzt auch ein Ende oder ganze Tage. Das Formular ist kürzer, Seltenes steht hinter „Mehr“.	Od třídní schůzky po školní výlet: teď vybereš i konec nebo celé dny. Formulář je kratší, méně časté věci jsou pod „Více“.
+Was soll darauf sein?	Co má obsahovat?
+Welches Mal fällt aus?	Který den odpadá?
+Wie lasse ich einen Termin einmal ausfallen?	Jak nechám termín jednou odpadnout?
+Woche, Monat oder Jahr ohne Terminliste, als PDF oder als Bild zum direkten Verschicken.	Týden, měsíc nebo rok bez seznamu termínů, jako PDF nebo jako obrázek k okamžitému odeslání.
+Wähle mindestens einen Termin aus.	Vyber alespoň jeden termín.
+weitere bitte später neu einlesen	další načti později znovu
+{0} Termine	Termíny: {0}
+Übernommen: {0}	Převzato: {0}
+{0} bis {1} Uhr	{0} až {1}
+Alles, was danach in die Datei geschrieben wird, nicht mehr. Die App nimmt den Schlüssel der Person heraus und verschlüsselt alles Weitere mit einem neuen. Was die Person schon auf dem Handy hat, bleibt dort, und ältere Fassungen der Datei kann sie weiterhin öffnen, wenn sie eine hat. Nimm ihr deshalb auch am Speicherort den Zugriff, zum Beispiel in Google Drive. Alles Genaue steht unter „Mehr“, „Zugriff und Übertragung“.	Nic z toho, co se do souboru zapíše potom. Aplikace klíč té osoby odstraní a vše další zašifruje novým. Co už osoba v telefonu má, tam zůstane, a starší verze souboru může dál otevřít, pokud nějakou má. Odeber jí proto přístup i na Google Disku (například). Všechny podrobnosti jsou v „Více“, „Přístup a přenos“.
+Andere Einrichtung	Jiné zařízení
+Aus früheren Gerichten wählen	Vybrat z dřívějších jídel
+Bitte erst aktualisieren	Nejdřív prosím aktualizuj
+Bitte nimm mindestens Version 6.0.32.	Použij prosím alespoň verzi 6.0.32.
+Code abgelaufen	Platnost kódu vypršela
+Code für die Sicherung aus Zwergentakt: {0}	Kód k záloze Zwergentakt: {0}
+Code für diese Sicherung	Kód k této záloze
+Damit ein neues Handy nicht mit allem auf einmal beginnt. Ausgewählt ist, was im Alter deines Kindes die meisten brauchen. Alles andere ist da und nur ausgeblendet: Unten auf der Seite „Orga“ steht, was fehlt und wo du es einblendest, und die Suche unter „Mehr“ findet alles.	Aby nový telefon nezačínal vším najednou. Vybráno je to, co ve věku tvého dítěte většina potřebuje. Všechno ostatní tu je, jen skryté: dole na stránce „Orga“ vidíš, co chybí a kde to zobrazíš, a hledání pod „Více“ najde všechno.
+Das entfernte Gerät kennt euren bisherigen Schlüssel noch. Mit einem neuen kann es nichts mehr lesen, was Familien euch ab jetzt schicken.\n\nDanach zeigt ihr den anderen Geräten euren Stand, und jede Familie scannt euren Verbindungscode einmal neu. Kinder und Dokumente bleiben.	Odebrané zařízení zná váš dosavadní klíč. S novým už nepřečte nic, co vám rodiny odteď pošlou.\n\nPotom ukážete ostatním zařízením svůj stav a každá rodina jednou znovu naskenuje váš propojovací kód. Děti a dokumenty zůstanou.
+Das sind neue Eltern. Vergleiche die Prüfzahl mit der auf ihrem Handy:\n\n{0}	Jsou to noví rodiče. Porovnej kontrolní číslo s tím na jejich telefonu:\n\n{0}
+Der Code kommt aus einer älteren Version. Aktualisiere Zwergentakt auf dem anderen Handy und zeige den Code dort noch einmal.	Kód pochází ze starší verze. Aktualizuj Zwergentakt na druhém telefonu a ukaž tam kód ještě jednou.
+Die .ics-Datei lesen zum Beispiel Google Kalender, Outlook und Apple ein. Private Termine fehlen darin ganz. Spätere Änderungen kommen dort nicht von selbst an.	Soubor .ics načte například Kalendář Google, Outlook a Apple. Soukromé termíny v něm vůbec nejsou. Pozdější změny se tam samy nedostanou.
+Die Einladung gilt 7 Tage. Auf dem anderen Handy muss mindestens Version 6.0.32 installiert sein.	Pozvánka platí 7 dní. Na druhém telefonu musí být alespoň verze 6.0.32.
+Die Rolle bestimmt, was jemand sehen und ändern darf. Jede Person hat einen eigenen Schlüssel, und jedes Handy prüft, von wem eine Änderung kommt. Bereiche, die jemand nicht sehen soll, liegen für diese Person unlesbar in der Datei. Das gilt, sobald alle Handys mindestens Version 6.0.32 haben. Wer die Familie verlässt, kann Neues nicht mehr lesen, behält aber, was schon auf dem Handy war.	Role určuje, co kdo smí vidět a měnit. Každá osoba má vlastní klíč a každý telefon ověřuje, od koho změna je. Oblasti, které někdo nemá vidět, jsou pro něj v souboru nečitelné. Platí to, jakmile mají všechny telefony alespoň verzi 6.0.32. Kdo rodinu opustí, nové věci už nepřečte, ale co už v telefonu měl, mu zůstane.
+Die gemeinsame Datei kommt nicht von Eltern eurer Familie. Sobald ein Elternteil abgleicht, geht es weiter.	Společný soubor není od rodičů vaší rodiny. Jakmile některý rodič synchronizuje, půjde to dál.
+Die Übersicht aller Zähne lässt sich als Bild versenden oder ausdrucken.	Přehled všech zoubků lze poslat nebo vytisknout jako obrázek.
+Diese Rückgabe gilt nicht mehr. Jeder Code zählt nur einmal. Eure Einträge bleiben, wie sie sind.	Toto vrácení už neplatí. Každý kód platí jen jednou. Vaše záznamy zůstávají, jak jsou.
+Diese Übergabe gilt nicht mehr, jeder Code zählt nur einmal. Lass dir von den Eltern einen neuen zeigen.	Toto předání už neplatí, každý kód platí jen jednou. Nech si od rodičů ukázat nový.
+Dieser Code öffnet deine Sicherungen auf einem anderen Handy. Ohne ihn kommt auch dort niemand an deine Einträge, auch du nicht. Er gilt für alle Sicherungen ab jetzt.	Tento kód otevře tvé zálohy na jiném telefonu. Bez něj se tam k tvým záznamům nikdo nedostane, ani ty. Platí pro všechny zálohy od této chvíle.
+Dieses Gerät kann nicht prüfen, von wem der Code kommt. Zeigt ihn noch einmal neu, er gilt eine Stunde. Ist das andere Gerät neu im Team oder hat es eine ältere Version, gleicht euch zuerst mit dem Gerät eines Admins ab.	Toto zařízení nemůže ověřit, od koho kód je. Ukažte ho znovu, platí hodinu. Je-li druhé zařízení v týmu nové nebo má starší verzi, synchronizujte se nejdřív se zařízením správce.
+Du bestimmst, wer was sieht	Ty určuješ, kdo co vidí
+Eigene Rechte	Vlastní oprávnění
+Eigene Schlüssel für jede Person kommen beim nächsten Abgleich eines Elternteils.	Vlastní klíče pro každou osobu přijdou při příští synchronizaci některého rodiče.
+Eigene Schlüssel für jede Person kommen, sobald alle mindestens Version 6.0.32 haben. Es fehlt noch: {0}	Vlastní klíče pro každou osobu přijdou, jakmile budou mít všichni alespoň verzi 6.0.32. Ještě chybí: {0}
+Ein Code gilt nur eine Stunde. Lass ihn auf dem anderen Handy noch einmal zeigen. Hilft das nicht, geht auf einem der beiden Handys die Uhr falsch.	Kód platí jen hodinu. Nech ho na druhém telefonu ukázat znovu. Pokud to nepomůže, jdou na jednom z telefonů špatně hodiny.
+Ein Code zur Übergabe gilt eine Stunde und nur einmal, eine Einladung 7 Tage. Für jede Übergabe gibt es neue Schlüssel.	Kód k předání platí hodinu a jen jednou, pozvánka 7 dní. Každé předání má nové klíče.
+Ein Code, der alles öffnet, entfällt. Jedes Handy prüft selbst, wer was ändern durfte, und verborgene Bereiche kann niemand sonst lesen. Die App stellt von selbst um, sobald alle Handys der Familie diese Version haben.	Kód, který otevře všechno, už není. Každý telefon sám ověřuje, kdo co směl změnit, a skryté oblasti nikdo jiný nepřečte. Aplikace se přepne sama, jakmile budou mít všechny telefony v rodině tuto verzi.
+Einkaufslisten, Essensplan, To-do-Liste, Budget, Vorrat und Packlisten	Nákupní seznamy, domácí jídelníček, seznam úkolů, rozpočet, zásoby a seznamy na balení
+Entfernt es im Team und sagt sofort eurem Träger Bescheid. Eine Meldung an die Datenschutzaufsicht kann innerhalb von 72 Stunden nötig sein. Das verlorene Gerät behält den bisherigen Schlüssel eurer Organisation. Nehmt danach einen neuen, die App fragt beim Entfernen. Dann scannen die Familien euren Verbindungscode einmal neu.	Odeberte ho z týmu a hned informujte svého zřizovatele. Do 72 hodin může být nutné ohlášení úřadu pro ochranu osobních údajů. Ztracené zařízení si ponechá dosavadní klíč vaší organizace. Pořiďte si potom nový, aplikace se při odebrání zeptá. Rodiny pak jednou znovu naskenují váš propojovací kód.
+Essen eintragen: {0}	Zapsat jídlo: {0}
+Essensplan	Domácí jídelníček
+Essensplan für zu Hause	Domácí jídelníček
+Freiwillig. Deine Sicherungen öffnet nur dein Wiederherstellungscode.	Dobrovolné. Tvé zálohy otevře jen tvůj kód pro obnovení.
+Frühere Gerichte	Dřívější jídla
+Für andere Kalender (.ics)	Pro jiné kalendáře (.ics)
+Für den Anfang genügt wenig, der Rest bleibt ausgeblendet. Tippe an, was ihr sonst noch braucht. In den Einstellungen könnt ihr das jederzeit ändern.	Pro začátek stačí málo, zbytek zůstává skrytý. Klepni na to, co ještě potřebujete. V nastavení to můžete kdykoli změnit.
+Für den Anfang ist ausgewählt, was zum Alter passt. Tippe an, was dazukommt oder weg soll. In den Einstellungen könnt ihr das jederzeit ändern.	Pro začátek je vybráno, co se hodí k věku. Klepni na to, co chceš přidat nebo odebrat. V nastavení to můžete kdykoli změnit.
+Gelten die Rechte auch, wenn jemand trickst?	Platí oprávnění, i když někdo podvádí?
+Gerade ausgeblendet, zurück unter „Menüs anpassen“: {0}	Teď skryté, zpět přes „Upravit nabídky“: {0}
+Gesichert. Nur er öffnet deine Sicherungen auf einem anderen Handy.	Zabezpečeno. Tvé zálohy na jiném telefonu otevře jen tento kód.
+Gib den Code ein, den du zu dieser Sicherung notiert oder bekommen hast. Ältere Sicherungen öffnet ein Code aus eurer Familie, der damals auf dem Handy eines anderen Elternteils bei deinem Namen stand.	Zadej kód, který máš k této záloze zapsaný nebo jsi ho dostal(a). Starší zálohy otevře kód z vaší rodiny, který byl tehdy u tvého jména v telefonu druhého rodiče.
+Hat jede Person ihren eigenen Schlüssel, kann das Handy nicht gezeigte Bereiche auch in der Datei nicht lesen. Den Stand zeigt die Seite „Familie“ beim Abgleich.	Má-li každá osoba vlastní klíč, telefon nezobrazené oblasti nepřečte ani v souboru. Stav ukazuje stránka „Rodina“ u synchronizace.
+Heute zu Hause	Dnes doma
+Ihr seid schon mit einer Einrichtung dieses Namens verbunden, aber der Schlüssel ist ein anderer. Das ist richtig, wenn sie ihn erneuert hat. Frag dort nach und vergleiche die Prüfzahl:\n\n{0}	Se zařízením tohoto jména už jste propojeni, ale klíč je jiný. To je v pořádku, pokud ho obnovilo. Zeptej se tam a porovnej kontrolní číslo:\n\n{0}
+Ja, sobald alle Handys der Familie mindestens Version 6.0.32 haben. Dann hat jede Person einen eigenen Schlüssel und unterschreibt damit, was sie einträgt. Jedes Handy prüft selbst, ob die Person das durfte, und übergeht alles andere. Bereiche, die jemand nicht sehen soll, liegen für diese Person unlesbar in der Datei. Einen Code, der alles öffnet, gibt es nicht mehr.\n\nEine Einladung gilt für eine Person, ein Handy und 7 Tage. Ein QR-Code zur Übergabe gilt eine Stunde und nur einmal. Was jemand schon gesehen hat, kann auch ein neuer Schlüssel nicht zurückholen.	Ano, jakmile mají všechny telefony v rodině alespoň verzi 6.0.32. Každá osoba má pak vlastní klíč a podepisuje jím, co zapíše. Každý telefon sám ověří, zda to ta osoba směla, a vše ostatní ignoruje. Oblasti, které někdo nemá vidět, jsou pro něj v souboru nečitelné. Kód, který otevře všechno, už neexistuje.\n\nPozvánka platí pro jednu osobu, jeden telefon a 7 dní. QR kód k předání platí hodinu a jen jednou. Co už někdo viděl, nevrátí ani nový klíč.
+Ja. Unter „Alle Termine“, „Archiv, Export und mehr“, „Kalender exportieren“ speicherst du eine Kalenderdatei mit der Endung .ics. Google Kalender, Outlook, Apple und viele andere lesen sie ein. Private Termine fehlen darin ganz. Die Datei ist eine Momentaufnahme: Ändert sich bei euch etwas, speicherst du sie neu.	Ano. V „Všechny termíny“, „Archiv, export a další“, „Exportovat kalendář“ uložíš soubor kalendáře s příponou .ics. Načte ho Kalendář Google, Outlook, Apple a mnoho dalších. Soukromé termíny v něm vůbec nejsou. Soubor je okamžitý stav: když se něco změní, ulož ho znovu.
+Jede Person hat ihren eigenen Schlüssel. Rechte gelten auch, wenn jemand eine veränderte App benutzt.	Každá osoba má vlastní klíč. Oprávnění platí, i když někdo používá upravenou aplikaci.
+Jede Person mit eigenem Schlüssel	Každá osoba s vlastním klíčem
+Jedes Handy prüft selbst, ob eine Änderung erlaubt war, auch wenn jemand eine veränderte App benutzt. Das gilt, sobald alle Handys mindestens Version 6.0.32 haben und jede Person ihren eigenen Schlüssel hat. Vorher verhindern die Rollen nur versehentliche Änderungen.	Každý telefon sám ověřuje, zda byla změna povolená, i když někdo používá upravenou aplikaci. Platí to, jakmile mají všechny telefony alespoň verzi 6.0.32 a každá osoba vlastní klíč. Předtím role brání jen změnám omylem.
+Kann ich unsere Termine in einen anderen Kalender mitnehmen?	Můžu naše termíny převést do jiného kalendáře?
+Mit Code	S kódem
+Mit einem Code, den du dir einmal aufschreibst, oder mit einem eigenen Passwort. Beides öffnet die Sicherung auch auf einem neuen Handy. Auf diesem Handy fragt die App nicht danach.	Kódem, který si jednou zapíšeš, nebo vlastním heslem. Obojí otevře zálohu i na novém telefonu. Na tomto telefonu se na to aplikace neptá.
+Neuer Schlüssel	Nový klíč
+Neuer Schlüssel für die Organisation?	Nový klíč pro organizaci?
+Neuer Schlüssel gilt	Nový klíč platí
+Neuer Schlüssel von {0}?	Nový klíč od {0}?
+Nicht auf einem Handy mit der Rolle „Kind“, auch nicht über Suche, Sicherung oder Papierkorb. Auf deinem eigenen Handy hält die Elternsperre die Seite geschlossen. Eltern sowie Großeltern und Betreuung sehen und ändern sie, für andere Rollen gibst du sie frei.\n\nHat in der Familie jede Person ihren eigenen Schlüssel, liegt die Liste in der gemeinsamen Datei so verschlüsselt, dass ein Handy ohne dieses Recht sie nicht lesen kann. Fotos und Aufnahmen bleiben auf dem Handy, auf dem du sie gemacht hast.	Ne na telefonu s rolí „Dítě“, ani přes hledání, zálohu nebo koš. Na tvém vlastním telefonu drží stránku zavřenou rodičovský zámek. Rodiče, prarodiče a hlídání ji vidí a mění, pro jiné role ji můžeš povolit.\n\nMá-li v rodině každá osoba vlastní klíč, je seznam ve společném souboru zašifrovaný tak, že ho telefon bez tohoto oprávnění nepřečte. Fotky a nahrávky zůstávají v telefonu, kterým vznikly.
+Noch nicht notiert. Bis dahin öffnet deine Sicherungen jeder mit dieser App.	Zatím nezapsáno. Do té doby otevře tvé zálohy každý, kdo má tuto aplikaci.
+Noch ungeschützt: Jeder mit dieser App kann deine Sicherung öffnen. Notiere den Wiederherstellungscode oder lege ein Passwort fest.	Zatím nechráněno: tvou zálohu může otevřít každý, kdo má tuto aplikaci. Zapiš si kód pro obnovení nebo nastav heslo.
+Nur dieser Code öffnet die Datei auf einem anderen Handy:\n\n{0}\n\nGibst du die Datei weiter, schick den Code getrennt davon. Auf diesem Handy brauchst du ihn nicht.	Soubor na jiném telefonu otevře jen tento kód:\n\n{0}\n\nKdyž soubor předáš dál, pošli kód zvlášť. Na tomto telefonu ho nepotřebuješ.
+Nur für {0}	Jen pro: {0}
+Ob ein Gericht zu Alter und Allergien passt, entscheidet ihr. Die App prüft das nicht.	Zda se jídlo hodí k věku a alergiím, rozhodujete vy. Aplikace to nekontroluje.
+Plane die Woche, sieh gleich, was es in Kita oder Schule gibt, und setze die Zutaten mit einem Tipp auf die Einkaufsliste. Zu finden unter „Orga“.	Naplánuj týden, hned uvidíš, co je v jeslích, školce nebo škole, a suroviny dáš jedním klepnutím na nákupní seznam. Najdeš to pod „Orga“.
+QR-Codes gelten nur kurz	QR kódy platí jen krátce
+Rollen brauchen eigene Schlüssel	Role potřebují vlastní klíče
+Schon beim Einladen legst du für jede Person einzeln fest, was sie sehen und ändern darf.	Už při pozvání určíš pro každou osobu zvlášť, co smí vidět a měnit.
+Schon benutzt	Už použito
+Schon eingelesen	Už načteno
+Selbst festlegen, was zu sehen ist	Určit, co bude vidět
+Sicher gelten Rollen erst, wenn alle Handys der Familie mindestens Version 6.0.32 haben. Bis dahin blendet die App nur aus. Was ein Handy früher schon bekommen hat, lässt sich nicht zurückholen.	Role jsou bezpečné až ve chvíli, kdy mají všechny telefony v rodině alespoň verzi 6.0.32. Do té doby aplikace jen skrývá. Co telefon už dřív dostal, nelze vzít zpět.
+Speichere den Kalender als .ics-Datei, zum Beispiel für Google Kalender oder Outlook. Private Termine fehlen darin.	Ulož kalendář jako soubor .ics, například pro Kalendář Google nebo Outlook. Soukromé termíny v něm nejsou.
+Stand	Stav
+Steht auf der Einkaufsliste	Je na nákupním seznamu
+Stimmt, erneuern	Souhlasí, obnovit
+Termine für andere Kalender	Termíny pro jiné kalendáře
+Tippe auf einen Tag und trage ein, was es gibt. Die Zutaten kommen auf Wunsch auf die Einkaufsliste.	Klepni na den a zapiš, co bude k jídlu. Suroviny se na přání přidají na nákupní seznam.
+Von Anfang an nur Eltern. Unter „Familie“, „Rollen und Berechtigungen“ gibst du ihn für andere frei, zum Ansehen oder zum Ändern. Jede Familie hat einen eigenen. Zusätzlich lässt er sich mit der Elternsperre schützen.\n\nDie Beträge stehen verschlüsselt in der gemeinsamen Datei der Familie. Hat jede Person ihren eigenen Schlüssel, kann sie dort nur lesen, wer das Recht dazu hat. Mit einer Bank verbindet sich die App nicht, und sie gibt keinen Rat zu Geldanlagen oder Krediten.	Na začátku jen rodiče. V „Rodina“, „Role a oprávnění“ ho povolíš ostatním k prohlížení nebo ke změnám. Každá rodina má vlastní. Můžeš ho také chránit rodičovským zámkem.\n\nČástky jsou zašifrované ve společném souboru rodiny. Má-li každá osoba vlastní klíč, přečte je tam jen ten, kdo k tomu má oprávnění. Aplikace se nepřipojuje k bance a neradí s investicemi ani úvěry.
+Warum sehe ich am Anfang nicht alles?	Proč na začátku nevidím všechno?
+Was darf die Person sehen und ändern?	Co smí tato osoba vidět a měnit?
+Was es bei euch zu Hause gibt, für alle in dieser Familie. Dazu steht, was es an dem Tag in Kita oder Schule gibt.	Co je u vás doma k jídlu, pro všechny v této rodině. Vedle vidíš, co je ten den v jeslích, školce nebo škole.
+Was es zu Hause gibt, mit Zutaten für die Einkaufsliste	Co je doma k jídlu, se surovinami na nákupní seznam
+Was kommt auf die Liste „{0}“?	Co přijde na seznam „{0}“?
+Wie soll deine Sicherung geschützt sein?	Jak má být tvá záloha chráněná?
+Wiederherstellungscode für Zwergentakt: {0}\n\nEr öffnet deine Sicherungen: Mehr, Daten und Sicherung, Sicherung einlesen. Fragt die App nach einem Passwort, tippe auf „Passwort vergessen“.	Kód pro obnovení Zwergentakt: {0}\n\nOtevře tvé zálohy: Více, Data a zálohování, Načíst zálohu. Když se aplikace zeptá na heslo, klepni na „Zapomenuté heslo“.
+Zahnkalender als Bild	Kalendář zoubků jako obrázek
+Zahnkalender versenden	Poslat kalendář zoubků
+Zahnkalender von {0}	Kalendář zoubků: {0}
+Zeigt jetzt allen Geräten im Team euren Stand und den Familien beim nächsten Mal den Verbindungscode.	Ukažte teď svůj stav všem zařízením v týmu a rodinám příště propojovací kód.
+Zutaten (optional), je Zeile eine	Suroviny (nepovinné), každá na řádek
+Zutaten auf die Einkaufsliste ({0})	Suroviny na nákupní seznam ({0})
+Zutaten: {0}	Suroviny: {0}
+{0} in Kita oder Schule: {1}	{0} v jeslích, školce nebo škole: {1}
+{0} tippt auf „Code der Eltern scannen“ und hält die Kamera hierauf. Nur dieses eine Handy kann den Code öffnen, und er gilt eine Stunde. Bestätige erst, wenn die Kinder dort zu sehen sind.	{0} klepne na „Skenovat kód rodičů“ a namíří sem fotoaparát. Kód otevře jen tento jeden telefon a platí hodinu. Potvrď až ve chvíli, kdy tam budou děti vidět.
+Frühstück	Snídaně
+Mittagessen	Oběd
+Abendessen	Večeře
+Zwischendurch	Svačina
+Alle in dieser Familie sehen die Rezepte. Gib nur eigene weiter oder solche, die du weitergeben darfst.	Recepty vidí všichni v této rodině. Sdílej jen vlastní nebo takové, které smíš předávat dál.
+An welchem Tag?	Který den?
+Andere Liste	Jiný seznam
+Auch als Rezept speichern	Uložit také jako recept
+Aus Rezepten und früheren Gerichten wählen	Vybrat z receptů a dřívějších jídel
+Eine Person mehr	O jednu osobu více
+Eine Person weniger	O jednu osobu méně
+Für wie viele Personen? (optional)	Pro kolik osob? (nepovinné)
+Für {0} Personen	Počet osob: {0}
+In den Essensplan	Přidat do jídelníčku
+In „Alle Termine“ zeigen	Zobrazit ve „Všechny termíny“
+Kalender öffnen	Otevřít kalendář
+Mehrere Rezepte einkaufen	Nakoupit na více receptů
+Name des Rezepts	Název receptu
+Noch keine Rezepte. Beim Eintragen in den Essensplan lässt sich ein Gericht auch gleich als Rezept speichern.	Zatím žádné recepty. Při zápisu jídla do jídelníčku ho lze rovnou uložit i jako recept.
+Rezept ansehen	Zobrazit recept
+Rezept hinzufügen	Přidat recept
+Rezept: {0}	Recept: {0}
+Rezepte	Recepty
+Speichere eure Rezepte im Essensplan, rechne sie auf mehr Personen um und setze die Zutaten auf die Einkaufsliste. Rezepte und die ganze Woche lassen sich als Bild versenden.	Ukládejte si recepty v jídelníčku, přepočítejte je na více osob a přidejte suroviny na nákupní seznam. Recepty i celý týden lze poslat jako obrázek.
+Steht im Essensplan	Přidáno do jídelníčku
+Steht schon alles auf der Einkaufsliste	Vše už je na nákupním seznamu
+Von der Einkaufsliste übernehmen	Převzít z nákupního seznamu
+Was soll es geben?	Co bude k jídlu?
+Welche Rezepte?	Které recepty?
+Woche als Bild versenden	Poslat týden jako obrázek
+Zu welcher Mahlzeit?	Ke kterému jídlu dne?
+Zubereitung	Postup
+Zubereitung (optional)	Postup (nepovinné)
+Zutaten	Suroviny
+Zutaten, je Zeile eine, zum Beispiel 200 g Nudeln	Suroviny, každá na nový řádek, například 200 g těstovin
+Aus dem Internet übernehmen	Převzít z internetu
+Darin stehen keine Zutaten, die die App erkennt. Kopiere am besten nur die Zutaten.	Aplikace v tom nepoznala žádné suroviny. Nejlepší je zkopírovat jen suroviny.
+Das ist kein Link zu einer öffentlichen Seite.	Toto není odkaz na veřejnou stránku.
+Die Seite ließ sich nicht laden. Kopiere dort die Zutaten und füge sie hier ein.	Stránku se nepodařilo načíst. Zkopíruj tam suroviny a vlož je sem.
+Die Seite wird geladen …	Stránka se načítá …
+Füge bitte noch den kopierten Text mit den Zutaten ein.	Vlož ještě zkopírovaný text se surovinami.
+Im Browser kann die App fremde Seiten nicht selbst lesen. Markiere auf der Seite die Zutaten, kopiere sie und füge sie hier ein.	V prohlížeči aplikace nemůže sama číst cizí stránky. Označ na stránce suroviny, zkopíruj je a vlož sem.
+Kopierter Text mit den Zutaten	Zkopírovaný text se surovinami
+Link zum Rezept	Odkaz na recept
+Link zum Rezept (optional)	Odkaz na recept (nepovinné)
+Mit dem Link lädt die App einmal diese Seite. Deren Betreiber sieht dabei die IP-Adresse, eure Einträge nicht.	S odkazem aplikace tuto stránku jednou načte. Její provozovatel vidí IP adresu, vaše záznamy ne.
+Oder kopierter Text mit den Zutaten	Nebo zkopírovaný text se surovinami
+Prüfe die Zutaten bitte, bevor du speicherst.	Před uložením prosím zkontroluj suroviny.
+Rezept	Recept
+Rezepte aus dem Internet	Recepty z internetu
+Seite mit dem Rezept öffnen	Otevřít stránku s receptem
+Unter „Essensplan“, „Rezepte“ übernimmst du Zutaten aus einem Link oder aus kopiertem Text. Die Anleitung bleibt auf der Seite, der Link steht im Rezept.	V „Jídelníček“, „Recepty“ převezmeš suroviny z odkazu nebo zkopírovaného textu. Postup zůstává na stránce, odkaz je v receptu.
+Übernommen werden Name, Personen und Zutaten. Die Anleitung bleibt auf der Seite, der Link dorthin steht im Rezept.	Převezme se název, počet osob a suroviny. Postup zůstává na stránce, odkaz na ni je v receptu.
+Abholungen: {0}, die nächste am {1}	Svozy: {0}, nejbližší {1}
+Alle {0} Wochen	Každé {0} týdny
+Am Abend vorher erinnern, nur auf diesem Handy	Připomenout večer předem, jen v tomto telefonu
+Auf einen anderen Tag verschieben	Přesunout na jiný den
+Aus einer Kalenderdatei (.ics)	Ze souboru kalendáře (.ics)
+Biotonne	Bioodpad
+Bis {0} Uhr	Do {0}
+Einkaufslisten, Essensplan, Müllkalender, To-do-Liste, Budget, Vorrat und Packlisten	Nákupní seznamy, domácí jídelníček, kalendář odpadu, seznam úkolů, rozpočet, zásoby a seznamy na balení
+Einzelne Tage, der letzte am {0}	Jednotlivé dny, poslední {0}
+Ende (optional)	Konec (nepovinné)
+Eure Tonnen	Vaše popelnice
+Fällt aus	Nekoná se
+Geht es über mehrere Tage? Dann tippe noch den letzten Tag an.	Trvá to více dní? Pak klepni ještě na poslední den.
+Gelbe Tonne oder Gelber Sack	Žlutá popelnice nebo žlutý pytel
+Grünschnitt	Zahradní odpad
+Hier trägst du ein, wann welche Tonne abgeholt wird. Mit einer Datei vom Abfallkalender eurer Stadt geht es auf einmal.	Tady zapíšeš, kdy se která popelnice vyváží. Se souborem z kalendáře odpadu vašeho města to jde najednou.
+In den nächsten Wochen ist keine Abholung bekannt. Trag einen Rhythmus ein oder lies die Datei für das neue Jahr ein.	Na nejbližší týdny není známý žádný svoz. Zapiš rytmus nebo načti soubor na nový rok.
+Keine Abholung mehr bekannt	Žádný další svoz není známý
+Kommt dazu: {0}	Přibude: {0}
+Letzter Tag	Poslední den
+Maßgeblich ist der Kalender eures Entsorgers. An Feiertagen verschiebt sich die Abholung oft, das trägst du hier selbst nach.	Platí kalendář vaší svozové firmy. O svátcích se svoz často posouvá, to si tady upravíš.
+Morgen wird abgeholt: {0}	Zítra se vyváží: {0}
+Müll rausstellen	Vystavit popelnice
+Müllabfuhr	Svoz odpadu
+Müllkalender	Kalendář odpadu
+Noch keine Tonne eingetragen. Viele Städte und Entsorger bieten ihren Abfallkalender als Datei mit der Endung .ics an.	Zatím žádná popelnice. Mnoho měst a svozových firem nabízí kalendář odpadu jako soubor s koncovkou .ics.
+Noch rausstellen	Ještě vystavit
+Nur einzelne Tage	Jen jednotlivé dny
+Nächste Abholung: {0}	Nejbližší svoz: {0}
+Nächste Abholungen	Nejbližší svozy
+Papier	Papír
+Restmüll	Směsný odpad
+Schadstoffe	Nebezpečný odpad
+Sieh, welche Tonne wann dran ist, und lass dich am Abend vorher erinnern. Trag einen Rhythmus ein oder lies die Datei vom Abfallkalender eurer Stadt ein. Zu finden unter „Orga“.	Podívej se, kdy je která popelnice na řadě, s připomínkou večer předem. Zapiš rytmus nebo načti soubor z kalendáře odpadu vašeho města. Najdeš to pod „Orga“.
+Sperrmüll	Objemný odpad
+Steht draußen	Stojí venku
+Steht im Müllkalender	Je v kalendáři odpadu
+Tag und Uhrzeit ändern	Změnit den a čas
+Tag: {0}	Den: {0}
+Tippe den ersten Tag an, danach den letzten.	Klepni na první den a potom na poslední.
+Tonne hinzufügen	Přidat popelnici
+Tonne ändern	Upravit popelnici
+Verschobene und ausgefallene Tage zurücksetzen	Vrátit přesunuté a zrušené dny
+Vom Elternabend bis zur Klassenfahrt: Den ersten und den letzten Tag tippst du direkt im Kalender an, darunter stehen die Uhrzeiten. Das Formular ist kürzer, Seltenes steht hinter „Mehr“.	Od třídní schůzky po školní výlet: na první a poslední den klepneš přímo v kalendáři, pod ním jsou časy. Formulář je kratší, méně časté věci jsou pod „Více“.
+Von {0} Uhr	Od {0}
+Wann ist der Termin?	Kdy je termín?
+Was soll in den Müllkalender?	Co má být v kalendáři odpadu?
+Weiteren Tag hinzufügen	Přidat další den
+Welche Tonne wann abgeholt wird, für alle in dieser Familie.	Která popelnice se kdy vyváží, pro všechny v této rodině.
+Welche Tonne wann dran ist, mit Erinnerung am Abend vorher	Kdy je která popelnice na řadě, s připomínkou večer předem
+Welcher Monat?	Který měsíc?
+Termine suchen, zum Beispiel Müllabfuhr	Hledat termíny, například svoz odpadu
+Gesucht wird ein Jahr zurück und zwei Jahre voraus. Der Filter darüber gilt auch hier.	Hledá se rok zpět a dva roky dopředu. Filtr nahoře platí i tady.
+Tippe auf ein Zeichen, um nur das zu sehen. Noch ein Tipp zeigt wieder alles.	Klepni na symbol a uvidíš jen to. Dalším klepnutím se znovu zobrazí vše.
+Als Termine	Jako termíny
+Das sieht nach einem Abfallkalender aus. Im Müllkalender erinnert dich die App am Abend vorher, und es kommt keine Nachfrage danach.	Vypadá to jako kalendář svozu odpadu. V kalendáři odpadu ti aplikace dá vědět večer předem a potom se už na nic neptá.
+In den Müllkalender	Do kalendáře odpadu
+Nicht abgeholt? Tippe für einen neuen Tag.	Neodvezeno? Klepni a vyber nový den.
+Zuletzt abgeholt	Naposledy odvezeno
+Zurückholen und verschieben	Vrátit a přesunout
+Termine zur Müllabfuhr hakt die App ohne Frage ab.	Termíny svozu odpadu aplikace odškrtne bez ptaní.
+Ab November jede Woche an den neuen Abfallkalender erinnern	Od listopadu každý týden připomínat nový kalendář odpadu
+Das ist keine Internetadresse.	To není internetová adresa.
+Der Hinweis kommt samstags, nur auf diesem Handy, und hört auf, sobald die Tage für das neue Jahr eingetragen sind. Ein fester Rhythmus läuft ohne neue Datei weiter.	Upozornění přichází v sobotu, jen na tomto telefonu, a skončí, jakmile jsou zapsané dny pro nový rok. Pevný rytmus běží dál bez nového souboru.
+Dort gibt es jedes Jahr die neue Datei. Die Adresse bleibt nur auf diesem Handy.	Každý rok je tam nový soubor. Adresa zůstává jen v tomto telefonu.
+Für {0} fehlen noch die Abholungen. Tippe, um den Kalender einzulesen.	Pro rok {0} ještě chybí svozy. Klepni a načti kalendář.
+Für {0} ist noch keine Abholung eingetragen. Lies die neue Datei eures Entsorgers ein oder trage die Tage von Hand ein.	Pro rok {0} ještě není zapsaný žádný svoz. Načti nový soubor vaší svozové firmy nebo zapiš dny ručně.
+Internetseite eures Entsorgers	Stránka vaší svozové firmy
+Internetseite eures Entsorgers merken	Zapamatovat stránku vaší svozové firmy
+Lies den Abfallkalender eures Entsorgers ein, dann erinnert dich die App am Abend vor der Abholung.	Načti kalendář vaší svozové firmy a aplikace ti svoz připomene večer předem.
+Lies die neue Datei eures Entsorgers im Müllkalender ein. Die App findet eure Tonnen wieder und ergänzt die Tage, was vom alten Jahr noch fehlt, bleibt stehen. Ab November erinnert sie dich jeden Samstag daran, bis die neuen Tage da sind. Auf der Seite schaltest du das ab und merkst dir die Internetseite eures Entsorgers. Ein fester Rhythmus läuft ohne neue Datei weiter.	Načti nový soubor vaší svozové firmy v kalendáři odpadu. Aplikace pozná vaše popelnice a doplní dny, co zbývá ze starého roku, zůstane. Od listopadu to připomíná každou sobotu, dokud tam nové dny nejsou. Na stránce to vypneš a uložíš si web vaší svozové firmy. Pevný rytmus běží dál bez nového souboru.
+Lies einmal im Jahr die Kalenderdatei eures Entsorgers ein. Dann steht die Abholung in „Alle Termine“, und die App erinnert dich am Abend vorher. Ab November sagt sie jede Woche Bescheid, bis der Kalender für das neue Jahr da ist. Das lässt sich auf der Seite abschalten.	Jednou za rok načti soubor kalendáře vaší svozové firmy. Svozy pak budou ve „Všechny termíny“ a aplikace ti je připomene večer předem. Od listopadu se ozve každý týden, dokud tam není kalendář pro nový rok. Na stránce se to dá vypnout.
+Müllkalender öffnen	Otevřít kalendář odpadu
+Noch hinbringen	Ještě odvézt
+Ort, Uhrzeit oder Hinweis	Místo, čas nebo poznámka
+Seite eures Entsorgers öffnen	Otevřít stránku vaší svozové firmy
+Tage, die schon drin sind, bleiben erhalten.	Dny, které už tam jsou, zůstanou.
+Tippe auf „Aus einer Kalenderdatei“ oder auf „Tonne hinzufügen“. Habt ihr die Datei gerade nicht, geh einfach weiter.	Klepni na „Ze souboru kalendáře“ nebo na „Přidat popelnici“. Nemáte-li soubor po ruce, prostě pokračuj.
+Was mache ich mit dem Abfallkalender im neuen Jahr?	Co mám dělat s kalendářem odpadu v novém roce?
+Neuer Abfallkalender	Nový kalendář odpadu
+Nur für Familienadmins	Jen pro správce rodiny
+Wer darf Sicherungen anlegen?	Kdo smí vytvářet zálohy?
+Anlegen und einlesen können sie nur Handys mit der Rolle „Eltern“. Private Termine auf anderen Handys haben deshalb keine Sicherung.	Vytvářet a načítat je mohou jen telefony s rolí „Rodiče“. Soukromé termíny na jiných telefonech proto nemají zálohu.
+Abgelehnt	Zamítnuto
+Alle anderen sichern ihre eigenen Dinge, also private Termine und Einstellungen. Termine anderer exportieren sie nur mit Zustimmung der Eltern.	Všichni ostatní zálohují své vlastní věci, tedy soukromé termíny a nastavení. Termíny ostatních exportují jen se souhlasem rodičů.
+Anfrage an die Eltern	Žádost rodičům
+Anfrage zurückziehen	Stáhnout žádost
+Anfragen an die Eltern	Žádosti rodičům
+Darin stehen deine privaten Termine und die Einstellungen dieses Handys. Die gemeinsamen Einträge liegen in der Familien-Datei, sichern können sie die Eltern.	Obsahuje tvé soukromé termíny a nastavení tohoto telefonu. Společné záznamy jsou v rodinném souboru, zálohovat je mohou rodiče.
+Dazu kommen deine Einstellungen. Alles andere auf diesem Handy bleibt, wie es ist.	Přidá se i tvé nastavení. Vše ostatní na tomto telefonu zůstane, jak je.
+Die Anfrage geht mit dem nächsten Abgleich an die Eltern.	Žádost odejde rodičům při příští synchronizaci.
+Die Eltern haben abgelehnt: {0}.	Rodiče zamítli: {0}.
+Die Eltern haben zugestimmt. Das gilt bis {0}.	Rodiče souhlasili. Platí do {0}.
+Die Eltern sind gefragt: {0}. Ihre Antwort kommt mit dem Abgleich.	Rodiče byli požádáni: {0}. Jejich odpověď přijde se synchronizací.
+Eigene Sicherung	Vlastní záloha
+Eigene Sicherung eingelesen	Vlastní záloha načtena
+Eigene Sicherung einlesen?	Načíst vlastní zálohu?
+Eltern exportieren alles, was sie sehen. Bei allen anderen kommen nur eigene Termine und die Müllabfuhr in die Datei. Für Termine anderer bitten sie unter „Kalender exportieren“ die Eltern um Zustimmung. Die Anfrage und die Antwort kommen mit dem Abgleich. Eine Erlaubnis gilt 24 Stunden und nur für den angefragten Zeitraum. Ein Foto vom Bildschirm kann die App nicht verhindern.	Rodiče exportují vše, co vidí. U všech ostatních jdou do souboru jen vlastní termíny a svoz odpadu. O termíny ostatních žádají rodiče o souhlas v „Exportovat kalendář“. Žádost i odpověď přijdou se synchronizací. Povolení platí 24 hodin a jen pro požadované období. Fotce obrazovky aplikace zabránit nemůže.
+Eltern um Zustimmung bitten	Požádat rodiče o souhlas
+Erlauben	Povolit
+Erlaubt für 24 Stunden	Povoleno na 24 hodin
+Ganze Familien sichern nur Eltern	Celé rodiny zálohují jen rodiče
+In der Datei stehen dann auch Termine anderer aus der Familie, mit Orten und Notizen, soweit {0} sie in der App sehen darf. Die Erlaubnis gilt 24 Stunden. Eine gespeicherte Datei lässt sich nicht zurückholen.	V souboru pak budou i termíny ostatních z rodiny, s místy a poznámkami, pokud je {0} v aplikaci smí vidět. Povolení platí 24 hodin. Uložený soubor už nelze vzít zpět.
+Jemand aus der Familie	Někdo z rodiny
+Neue private Termine: {0}	Nové soukromé termíny: {0}
+Ohne Zustimmung der Eltern kommen nur deine eigenen Termine und die Müllabfuhr in die Datei.	Bez souhlasu rodičů jdou do souboru jen tvé vlastní termíny a svoz odpadu.
+Ohne passendes Kind oder passende Familie auf diesem Handy: {0}. Nimm zuerst die Einladung deiner Familie an und lies die Datei danach noch einmal ein.	Bez odpovídajícího dítěte nebo rodiny na tomto telefonu: {0}. Nejdřív přijmi pozvání své rodiny a pak soubor načti znovu.
+Pinnwand, Abstimmungen, Einkaufslisten, Übergaben, Abgleich und Anfragen	Nástěnka, hlasování, nákupní seznamy, předání, synchronizace a žádosti
+Schon eingetragen: {0}	Už zapsáno: {0}
+Termine anderer	Termíny ostatních
+Tippe, um zu antworten.	Klepni a odpověz.
+Trage zuerst unter „Familie“ deinen Namen ein.	Nejdřív zapiš své jméno v „Rodina“.
+Wer darf den Kalender exportieren?	Kdo smí exportovat kalendář?
+Wo du nicht die Rolle „Eltern“ hast, kommt nur mit, was zu deinen eigenen Einträgen gehört.	Kde nemáš roli „Rodiče“, přidá se jen to, co patří k tvým vlastním záznamům.
+Zeitraum: {0}	Období: {0}
+die Person	tato osoba
+{0} möchte den Kalender exportieren.	{0} chce exportovat kalendář.
+Deine privaten Termine und Einstellungen	Tvé soukromé termíny a nastavení
+Alle Einträge einer Familie sichern nur Familienadmins, also alle mit der Rolle „Eltern“. Nur sie lesen eine solche Sicherung wieder ein und speichern die lesbare Kopie. Alle anderen sichern ihre eigenen Dinge: private Termine, die Einstellungen ihres Handys und im Album Fotos und Aufnahmen zu eigenen Einträgen. Ein neues Handy ohne Familie kann jede Sicherung einlesen.	Všechny záznamy rodiny zálohují jen správci rodiny, tedy všichni s rolí „Rodiče“. Jen oni takovou zálohu načítají a ukládají čitelnou kopii. Všichni ostatní zálohují své vlastní věci: soukromé termíny, nastavení svého telefonu a v albu fotky a nahrávky k vlastním záznamům. Nový telefon bez rodiny může načíst jakoukoli zálohu.
+An andere App geben	Předat jiné aplikaci
+Jede Sache steht in einer eigenen Zeile, ohne Überschrift. „Teilen“ zeigt die Apps auf deinem Handy, die Text annehmen. Fehlt eine, wähle „Kopieren“ und füge die Liste dort ein.	Každá věc je na vlastním řádku, bez nadpisu. „Sdílet“ ukáže aplikace v telefonu, které přijímají text. Pokud některá chybí, zvol „Kopírovat“ a seznam tam vlož.
+Liste kopiert	Seznam zkopírován
+Kann ich die Einkaufsliste an eine Supermarkt-App geben?	Můžu nákupní seznam předat aplikaci supermarketu?
+Direkt leider nicht. Für die Apps der Supermärkte ist kein Weg bekannt, auf dem sie eine fertige Liste annehmen (Stand Januar 2027). Bring! übernimmt nur Rezepte von öffentlichen Internetseiten. In Listonic fügst du die kopierte Liste im Assistenten ein. Auch viele Notiz-Apps nehmen den Text an. Tippe dafür auf der Einkaufsliste auf „An andere App geben“.	Přímo bohužel ne. Není znám způsob, jak by aplikace supermarketů přijaly hotový seznam (leden 2027). Bring! přebírá jen recepty z veřejných stránek. V Listonic vložíš zkopírovaný seznam do asistenta. Text přijímá i mnoho poznámkových aplikací. Klepni k tomu na nákupním seznamu na „Předat jiné aplikaci“.
+Alles Weitere ist freiwillig. Klappe auf, was dich interessiert.	Vše ostatní je dobrovolné. Rozbal, co tě zajímá.
+Diese Bereiche funktionieren, werden aber noch erprobt. Prüfe Wichtiges deshalb selbst noch einmal. Dazu gehören auch Vorrat, Kaufratgeber, Zeitumstellung, Album und Organisation.	Tyto oblasti fungují, ale ještě se zkoušejí. Důležité věci proto zkontroluj. Patří sem i zásoby, rádce při nákupu, změna času, album a organizace.
+Essensplan und Rezepte	Jídelníček a recepty
+Fotografiere den Plan, und die App verteilt ihn auf die Tage. Was es heute gibt, steht dann auf der Seite „Heute“. Lies den Text vor dem Speichern noch einmal durch.	Vyfoť jídelníček a aplikace ho rozdělí na dny. Co je dnes, najdeš na stránce „Dnes“. Před uložením si text ještě jednou přečti.
+Fünf kurze Themen genügen für den Anfang. Alles Weitere ist freiwillig.	Pro začátek stačí pět krátkých témat. Vše ostatní je dobrovolné.
+Gerade ausgeblendet: {0}	Nyní skryto: {0}
+Hier legst du fest, wer dazugehört, auch ohne eigenes Handy. Wen du einlädst, der bekommt einen eigenen Code. Ihr braucht kein Konto bei der App, nur eine gemeinsame Datei in einem Cloud-Speicher, zum Beispiel Google Drive.	Tady určíš, kdo patří do rodiny, i bez vlastního telefonu. Kdo dostane pozvánku, má vlastní kód. Účet v aplikaci nepotřebujete, jen společný soubor v cloudu, například Google Drive.
+Häufig gebraucht	Často používané
+Im Reiter Orga steht alles davon unter „Beta-Module“. Sieh dich dort um.	Na kartě Orga je to všechno v „Beta moduly“. Porozhlédni se tam.
+Lies einmal im Jahr die Kalenderdatei eures Entsorgers ein. Dann steht die Abholung in „Alle Termine“, und die App erinnert dich am Abend vorher. Ab November erinnert sie auch an den Kalender für das neue Jahr.	Jednou za rok načti soubor kalendáře vaší svozové firmy. Svoz pak je ve „Všechny termíny“ a aplikace připomene večer předem. Od listopadu připomíná i kalendář na nový rok.
+Mit dem Stern bei einem Eintrag bestimmst du selbst, was hier oben steht.	Hvězdičkou u položky určíš, co je tady nahoře.
+Pinne eine kurze Nachricht an, getippt oder gesprochen. Einkaufslisten, Aufgaben und Abstimmungen findest du im Reiter Orga.	Připni krátkou zprávu, napsanou nebo namluvenou. Nákupní seznamy, úkoly a hlasování najdeš na kartě Orga.
+Plane, was es zu Hause gibt, und speichere eure Rezepte, auch von einer Internetseite. Was fehlt, kommt mit einem Tipp auf die Einkaufsliste.	Plánuj, co bude doma k jídlu, a ukládej recepty, i z webové stránky. Co chybí, přidáš na nákupní seznam jedním klepnutím.
+Plant Einnahmen, Ausgaben und Grenzen je Kategorie. Das sehen nur Eltern, bis du es für andere freigibst. Mit einer Bank verbindet sich die App nicht.	Plánuj příjmy, výdaje a limity podle kategorií. Vidí to jen rodiče, dokud to nezpřístupníš ostatním. S bankou se aplikace nespojuje.
+Speiseplan von Kita und Schule	Jídelníček ze školky a školy
+Tippe auf die Kamera oder trage ein Essen von Hand ein. Braucht ihr das nicht, geh einfach weiter.	Klepni na fotoaparát nebo zapiš jídlo ručně. Pokud to nepotřebujete, jdi prostě dál.
+Tippe bei einem Tag auf das Plus und trage ein Gericht ein. Braucht ihr das nicht, geh einfach weiter.	Klepni u dne na plus a zapiš jídlo. Pokud to nepotřebujete, jdi prostě dál.
+Was alle angeht, steht hier und nicht bei einem einzelnen Kind. Lebt ein Kind in zwei Familien, bleiben beide getrennt.	Co se týká všech, je tady, a ne u jednoho dítěte. Žije-li dítě ve dvou rodinách, zůstávají oddělené.
+Was heißt Beta?	Co znamená beta?
+Wenn du magst	Pokud chceš
+Wische zur Seite, um den Reiter zu wechseln. In Listen heißt nach rechts erledigt und nach links löschen.\n\nLinks am Rand wartet die Favoritenleiste, rechts die Helferleiste mit Hilfe und Einstellungen.	Přejetím do strany změníš kartu. V seznamech znamená doprava hotovo a doleva smazat.\n\nU levého okraje je lišta oblíbených, u pravého pomocná lišta s nápovědou a nastavením.
+Das Wichtigste	To nejdůležitější
+App anpassen	Přizpůsobit aplikaci
+Mehr entdecken	Objevit více
+Weitere Bereiche	Další oblasti
+Die Feiertage in Deutschland, auf dem Gerät berechnet und ohne Internet. Ohne weitere Auswahl gilt das Bundesland, das ihr bei den Schulferien eingestellt habt, sonst stehen nur die bundesweiten da. Ändern oder abschalten lässt es sich unter „Alle Termine“, „Archiv, Export und mehr“, „Feiertage“, für jedes Gerät einzeln. Steht „nicht überall“ dabei, gilt der Tag nur in manchen Gemeinden. Ostersonntag und Pfingstsonntag sind nur in Brandenburg gesetzliche Feiertage.	Státní svátky v Německu, vypočtené v zařízení a bez internetu. Pokud nic nevybereš, platí spolková země nastavená u školních prázdnin, jinak se zobrazí jen celostátní svátky. Změnit nebo vypnout to jde v „Všechny termíny“, „Archiv, export a další“, „Svátky“, na každém zařízení zvlášť. Dovětek „ne všude“ znamená, že den platí jen v některých obcích. Velikonoční a svatodušní neděle jsou zákonným svátkem jen v Braniborsku.
+Feiertag	Svátek
+Feiertage: {0}	Svátky: {0}
+Gerade stehen hier nur die bundesweiten Feiertage. Wähle dein Bundesland, damit keiner fehlt.	Zatím jsou tu jen celostátní svátky. Vyber svou spolkovou zemi, ať žádný nechybí.
+Keine anzeigen	Nezobrazovat žádné
+Nur bundesweite	Jen celostátní
+Welche Feiertage stehen im Kalender?	Které svátky jsou v kalendáři?
+Welche Feiertage?	Které svátky?
+Wie bei den Schulferien der Kinder	Jako u školních prázdnin dětí
+{0}, nicht überall	{0}, ne všude
+Feiertage	Svátky
+Neujahr	Nový rok
+Heilige Drei Könige	Tři králové
+Internationaler Frauentag	Mezinárodní den žen
+Karfreitag	Velký pátek
+Ostersonntag	Velikonoční neděle
+Ostermontag	Velikonoční pondělí
+Tag der Arbeit	Svátek práce
+Christi Himmelfahrt	Nanebevstoupení Páně
+Pfingstsonntag	Svatodušní neděle
+Pfingstmontag	Svatodušní pondělí
+Fronleichnam	Boží tělo
+Augsburger Friedensfest	Augsburský svátek míru
+Mariä Himmelfahrt	Nanebevzetí Panny Marie
+Weltkindertag	Světový den dětí
+Tag der Deutschen Einheit	Den německé jednoty
+Reformationstag	Den reformace
+Allerheiligen	Svátek Všech svatých
+Buß- und Bettag	Den pokání a modliteb
+1. Weihnachtstag	1. svátek vánoční
+2. Weihnachtstag	2. svátek vánoční
+80. Jahrestag der Befreiung	80. výročí osvobození
+75. Jahrestag des Volksaufstands	75. výročí povstání z roku 1953
+Nur aufnehmen, ohne Text	Jen nahrát, bez textu
+Allergien und Medikamente gehören auf die Notfallkarte.	Alergie a léky patří na kartu pro nouzi.
+Beste Freunde	Nejlepší kamarádi
+Bitte fülle alles aus.	Vyplň prosím vše.
+Das sehen alle in dieser Familie, deren Rolle es erlaubt, auch {0}.	Vidí to všichni v této rodině, kterým to role dovoluje, také {0}.
+Das tröstet	Co utěší
+Eigene Notiz	Vlastní poznámka
+Ein paar Worte	Pár slov
+Einschlafritual	Rituál před spaním
+Kaffee oder Tee	Káva nebo čaj
+Kleidergröße	Velikost oblečení
+Lieblingsblumen	Oblíbené květiny
+Lieblingsbuch	Oblíbená kniha
+Lieblingsessen	Oblíbené jídlo
+Lieblingsessen, Lieblingsfarbe, was tröstet: für Kinder und Familie	Oblíbené jídlo, oblíbená barva, co utěší: pro děti a rodinu
+Lieblingsfarbe	Oblíbená barva
+Lieblingslied	Oblíbená písnička
+Lieblingsmusik	Oblíbená hudba
+Lieblingsspielzeug	Oblíbená hračka
+Lieblingstier	Oblíbené zvíře
+Macht Angst	Co nahání strach
+Macht Freude	Co udělá radost
+Mag nicht essen	Nerad(a) jí
+Noch nichts notiert.	Zatím nic poznamenáno.
+Noch nichts notiert. Tippe unten auf einen Vorschlag.	Zatím nic poznamenáno. Klepni dole na návrh.
+Notiere Lieblingsessen, Lieblingsfarbe, was tröstet und mehr, für jedes Kind und jede Person der Familie. Zu finden unter „Orga“.	Poznamenej si oblíbené jídlo, oblíbenou barvu, co utěší a další, pro každé dítě a každou osobu v rodině. Najdeš to v části „Orga“.
+Notizen zu {0}:	Poznámky, {0}:
+Schuhgröße	Velikost bot
+Unter „Orga“, „Vorlieben und Notizen“, oder in der Familie mit einem Tipp auf ein Kind oder eine Person. Vorschläge wie Lieblingsessen, Lieblingsfarbe, Kuscheltier oder Schuhgröße stehen bereit, eigene Überschriften gehen auch. Wer es sehen und ändern darf, legst du unter „Rollen und Berechtigungen“ fest.	V části „Orga“, „Záliby a poznámky“, nebo v rodině klepnutím na dítě či osobu. Návrhy jako oblíbené jídlo, oblíbená barva, plyšák nebo velikost bot jsou připravené, vlastní nadpisy jdou také. Kdo to smí vidět a měnit, nastavíš v části „Role a oprávnění“.
+Vorlieben und Notizen	Záliby a poznámky
+Was {0} mag, braucht oder gar nicht leiden kann. So wissen es alle in der Familie.	{0}: co má v oblibě, co potřebuje a co nesnáší. Tak to ví celá rodina.
+Wo notiere ich Lieblingsessen oder was tröstet?	Kam si poznamenám oblíbené jídlo nebo co utěší?
+Worum geht es?	Čeho se to týká?
+Auch Betreuung	I pečující
+Auch für Babysitter und Betreuung	Také pro chůvu a pečující osoby
+Babysitter und Betreuung sehen nur Notizen, die du einzeln dafür freigibst.	Chůva a pečující osoby vidí jen poznámky, které jim jednotlivě povolíš.
+Die Kalenderdatei wird nur auf diesem Gerät gelesen. Die App lädt dafür nichts herunter.	Soubor kalendáře se čte jen na tomto zařízení. Aplikace kvůli tomu nic nestahuje.
+Feiertage berechnet nach den Gesetzen der Länder, Stand Januar 2027, ohne Gewähr.	Svátky vypočtené podle zákonů spolkových zemí, stav leden 2027, bez záruky.
+Nur Familie	Jen rodina
+Rezepte gehören ihren Autorinnen und Autoren. Nutze nur Seiten, deren Bedingungen das erlauben, und gib die Rezepte nur in deiner Familie weiter.	Recepty patří svým autorům. Používej jen stránky, jejichž podmínky to dovolují, a recepty sdílej jen v rodině.
+Schreib nur auf, was im Alltag hilft. Wer es in der Familie liest, legst du unter „Rollen und Berechtigungen“ fest.	Zapisuj jen to, co pomáhá v běžném dni. Kdo to v rodině smí číst, nastavíš v části „Role a oprávnění“.
+Es gibt noch keine Fotos oder Aufnahmen zum Sichern.	Zatím nejsou žádné fotky ani nahrávky k zálohování.
+Abfallkalender: {0}	Kalendář odpadu: {0}
+Alle Tonnen dieses Abfallkalenders werden für die ganze Familie gelöscht.	Všechny popelnice z tohoto kalendáře se smažou pro celou rodinu.
+Alle auf dem Bauernhof wissen: Wer nicht schlafen kann, zählt Schafe. Aber was macht ein Schaf, das nicht schlafen kann?	Na statku všichni vědí: kdo nemůže usnout, počítá ovečky. Ale co dělá ovečka, která nemůže usnout?
+Also gehen sie zusammen. Einen kleinen Schritt. Und noch einen kleinen Schritt. Sie hören die Grillen. Sie riechen das Gras.	A tak jdou spolu. Jeden malý krok. A ještě jeden malý krok. Slyší cvrčky. Cítí trávu.
+Am Waldrand steht ein Schneemann. Tagsüber haben Kinder mit ihm gespielt. Jetzt ist es Abend, und er ist allein.	Na kraji lesa stojí sněhulák. Přes den si s ním hrály děti. Teď je večer a je sám.
+An der Ecke sitzt der Hund. „Ich finde meine Tür nicht“, jault er. „Im Dunkeln sehen alle Häuser gleich aus.“	Na rohu sedí pes. „Nemůžu najít svoje dveře,“ kňučí. „Ve tmě vypadají všechny domy stejně.“
+An der ersten Haltestelle steht ein Kind. „Guten Abend, Bus!“, sagt es und steigt ein. Die Tür macht: Pfff.	Na první zastávce stojí dítě. „Dobrý večer, autobuse!“ řekne a nastoupí. Dveře udělají: pfff.
+An der zweiten Haltestelle wartet der Hund. Er ist heute viel gerannt. Auch er darf mit. Pfff, macht die Tür.	Na druhé zastávce čeká pes. Dnes se hodně naběhal. Také smí jet. Pfff, udělají dveře.
+Auf dem Bauernhof, ab etwa 2 Jahren	Na statku, asi od 2 let
+Auf dem Bauernhof, ab etwa 3 Jahren	Na statku, asi od 3 let
+Auf dem Mond steht jemand und winkt. „Da bist du ja! Ich habe dir einen Platz freigehalten.“	Na Měsíci někdo stojí a mává. „Tady jsi! Držel jsem ti místo.“
+Auf der Wiese schlafen schon alle. Nur der Elefant ist noch unterwegs. Bumm, machen seine Füße. Bumm. Bumm.	Na louce už všichni spí. Jen slon je ještě na cestě. Dup, dělají jeho nohy. Dup. Dup.
+Auf der Wiese, ab etwa 2 Jahren	Na louce, asi od 2 let
+Auf diesem Handy ausblenden	Skrýt v tomto telefonu
+Auf diesem Handy ausgeblendet, ohne Erinnerung	V tomto telefonu skrytý, bez připomínek
+Auf diesem Handy wieder zeigen	Znovu zobrazit v tomto telefonu
+Auf seinem Platz sitzt das Huhn. „Hier ist es gemütlich“, gackert es. „Hier bleibe ich.“	Na jeho místě sedí slepice. „Tady je útulno,“ kdáká. „Tady zůstanu.“
+Auf und ab schwebt die kleine Qualle. Auf und ab. Immer langsamer. Schhh, singt das Meer. Schlaf gut.	Malá medúza se vznáší nahoru a dolů. Nahoru a dolů. Pořád pomaleji. Ššš, zpívá moře. Dobře se vyspi.
+Bauernhof	Statek
+Brumm, macht der kleine Bus. Es ist seine letzte Runde für heute. Alle sollen gut nach Hause kommen.	Brum, dělá malý autobus. Je to jeho poslední jízda pro dnešek. Všichni mají dobře dojet domů.
+Da blinzelt ein kleiner Stern. „Siehst du das Licht dort unten? Da wartet jemand auf dich.“	Mrkne malá hvězdička. „Vidíš to světlo tam dole? Někdo tam na tebe čeká.“
+Da fliegt leise die Eule herbei. „Kleiner Igel“, flüstert sie, „was raschelt denn da unter dem großen Busch?“	Tiše přilétá sova. „Malý ježku,“ šeptá, „copak to tam šustí pod tím velkým keřem?“
+Da hat der Elefant eine Idee. Er bleibt einfach stehen. Ganz still. Kein Bumm mehr. Nur die Grillen zirpen.	Vtom má slon nápad. Prostě zůstane stát. Úplně tiše. Už žádné dup. Cvrkají jen cvrčci.
+Da hört er ein tiefes Brummen. Es ist der große Wal. Er sieht gar nicht fröhlich aus.	Vtom uslyší hluboké bručení. Je to velká velryba. Vůbec nevypadá vesele.
+Da ist {0}!	Tady je {0}!
+Da kommt das Eichhörnchen. „Ist dir nicht kalt?“, fragt es. Der Schneemann lacht. „Kalt ist mein Lieblingswetter!“	Přiběhne veverka. „Není ti zima?“ ptá se. Sněhulák se směje. „Zima je moje oblíbené počasí!“
+Da macht es leise „Haaach“. Wer hat denn da gegähnt? Hinter dem Mondauto blitzt eine kleine Zacke hervor.	Vtom se tiše ozve „Ááách“. Kdopak to zívl? Za měsíčním vozítkem vykukuje malý cíp.
+Da steht etwas Großes, Schwarzes! Der Fuchs geht einen Schritt näher. Und noch einen. Es ist nur der alte Busch. Den kennt er vom Tag.	Stojí tam něco velkého a černého! Liška udělá krok blíž. A ještě jeden. Je to jen starý keř. Zná ho ze dne.
+Dann leuchtet sie auf eine gelbe Tür. Dort klebt ein kleiner Pfotenabdruck. „Ja!“, bellt der Hund. „Das ist meine!“	Pak posvítí na žluté dveře. Je na nich malý otisk tlapky. „Ano!“ štěká pes. „To jsou moje!“
+Dann wird es dunkel. Alle müssen noch nach Hause laufen. Nur die Schnecke nicht.	Pak se setmí. Všichni musí ještě dojít domů. Jen šnek ne.
+Dann wird es still. Der kleine Fisch schläft neben dem großen Wal. Und der passt auf, die ganze Nacht.	Pak se rozhostí ticho. Malá rybka spí vedle velké velryby. A ta hlídá, celou noc.
+Das Feuerwehrauto rollt langsam vorbei. Es hat kein Licht und kein Tatütata an. Es fährt auch nach Hause.	Hasičské auto jede pomalu kolem. Nemá zapnuté světlo ani houkačku. Také jede domů.
+Das Huhn und der müde Traktor	Slepice a unavený traktor
+Das Kind liegt im Bett, der Hund im Korb. Und der kleine Bus steht in seiner Garage und träumt von morgen. Gute Nacht, Stadt.	Dítě leží v posteli, pes v košíku. A malý autobus stojí v garáži a zdá se mu o zítřku. Dobrou noc, město.
+Das Mondauto leuchtet in jeden Krater. Eins, zwei, drei. Alle leer. Wo steckt er nur?	Měsíční vozítko svítí do každého kráteru. Jedna, dva, tři. Všechny prázdné. Kdepak jen je?
+Das Schaf überlegt. Die Sonne war warm. Das Gras war grün. Und der Schmetterling saß genau auf seiner Nase.	Ovečka přemýšlí. Sluníčko hřálo. Tráva byla zelená. A motýl seděl přímo na jejím nose.
+Das Schaf, das nicht schlafen konnte	Ovečka, která nemohla usnout
+Das Schwein liegt schon im Stroh. „Ich zähle nie“, grunzt es. „Ich denke an etwas Schönes von heute.“	Prase už leží ve slámě. „Já nikdy nepočítám,“ chrochtá. „Myslím na něco hezkého z dneška.“
+Das war schön, denkt das Schaf. Und noch bevor ihm das Nächste einfällt, schläft es ein. Und was war heute bei dir schön?	To bylo hezké, myslí si ovečka. A dřív, než ji napadne něco dalšího, usne. A co bylo dnes hezké u tebe?
+Denn ihr Haus ist schon da. Sie zieht erst einen Fühler ein, dann den anderen. Gute Nacht, kleine Schnecke.	Protože jeho domeček už je tady. Zatáhne nejdřív jedno tykadlo, pak druhé. Dobrou noc, malý šneku.
+Der Elefant, der leise sein wollte	Slon, který chtěl být tichý
+Der Fuchs und die Dunkelheit	Liška a tma
+Der Hase hüpft vorbei. „Komm, Schnecke, lauf schneller!“ „Warum denn?“, fragt die Schnecke. Das weiß der Hase auch nicht.	Kolem hopsá zajíc. „Pojď, šneku, běž rychleji!“ „A proč?“ ptá se šnek. To zajíc také neví.
+Der Hase schaut lange auf die Möhre im Gesicht. Sie duftet so gut. „Die brauche ich noch zum Riechen“, sagt der Schneemann.	Zajíc se dlouho dívá na mrkev v obličeji. Tak krásně voní. „Tu ještě potřebuji na čichání,“ říká sněhulák.
+Der Hund wedelt zum Abschied und verschwindet in seinem Haus. Das Kind winkt. Es ist nicht mehr weit.	Pes zavrtí na rozloučenou ocasem a zmizí ve svém domě. Dítě mává. Už to není daleko.
+Der Igel fragt das Eichhörnchen. „Schlaf doch bei mir oben im Baum!“, sagt es. Der Igel schaut hinauf. Das ist viel zu hoch für kurze Igelbeine.	Ježek se ptá veverky. „Spi u mě nahoře na stromě!“ řekne. Ježek se podívá nahoru. To je moc vysoko pro krátké ježčí nožky.
+Der Igel fragt den Bären. „Komm in meine Höhle!“, brummt der. Doch der Bär schnarcht so laut, dass die Blätter zittern. Nein, hier kann ein Igel nicht schlafen.	Ježek se ptá medvěda. „Pojď do mé jeskyně!“ bručí. Ale medvěd chrápe tak nahlas, až se listí třese. Ne, tady ježek spát nemůže.
+Der Igel schnuppert. Es sind Blätter! Weiche, trockene Blätter, ein ganzer Haufen. Er kriecht hinein, erst die Nase, dann den Bauch, dann die Füße.	Ježek čenichá. Je to listí! Měkké, suché listí, celá hromada. Zaleze dovnitř, nejdřív čumák, pak bříško, pak nožky.
+Der Komet saust einmal ringsherum. Husch! „Bei mir ist auch kein Stern“, ruft er.	Kometa prosviští jednou dokola. Fíí! „U mě taky žádná hvězdička není,“ volá.
+Der Krake klatscht mit acht Armen den Takt. Das macht Spaß! Aber müde wird man davon kein bisschen.	Chobotnice tleská osmi chapadly do rytmu. To je zábava! Ale vůbec se po tom nechce spát.
+Der Planet mit dem Ring dreht sich gemütlich. „Dreh dich eine Runde mit mir“, sagt er. Das ist schön. Aber einen Schlafplatz hat er nicht.	Planeta s prstencem se pohodlně otáčí. „Zatoč se jednou se mnou,“ říká. To je hezké. Ale místo na spaní nemá.
+Der Planet mit dem Ring schaut nach links. Er schaut nach rechts. „Hier ist kein Stern“, brummt er.	Planeta s prstencem se dívá doleva. Dívá se doprava. „Tady žádná hvězdička není,“ bručí.
+Der Schneemann bekommt Besuch	Sněhulák má návštěvu
+Der Stern, der Verstecken spielte	Hvězdička, která si hrála na schovávanou
+Der kleine Fisch ist sehr klein. „Ich bin zu klein für alles“, sagt er und lässt die Flossen hängen.	Malá rybka je moc malá. „Jsem na všechno moc malá,“ říká a svěsí ploutve.
+Der kleine Fisch schwimmt hinauf und kitzelt den Wal genau an der richtigen Stelle. Hin und her. „Ahhh“, macht der Wal. Viele Blasen steigen auf.	Malá rybka vyplave nahoru a polechtá velrybu přesně na správném místě. Sem a tam. „Ááá,“ dělá velryba. Nahoru stoupá spousta bublin.
+Der kleine Fisch und der große Wal	Malá rybka a velká velryba
+Der kleine Fuchs mag den Tag. Aber wenn es dunkel wird, zieht er den Schwanz ein. „Im Dunkeln ist alles so anders“, sagt er.	Malá liška má ráda den. Ale když se setmí, stáhne ocas. „Ve tmě je všechno tak jiné,“ říká.
+Der kleine Igel sucht sein Bett	Malý ježek hledá svou postel
+Der letzte Bus	Poslední autobus
+Die Figuren kommen von selbst. Tipp sie an, dann hüpfen sie. Ein Tipp daneben schickt eine neue los.	Figury přicházejí samy. Ťukněte na ně a poskočí. Ťuknutí vedle pošle novou.
+Die Finger liegen gestreckt aneinander, der Daumen gestreckt darunter. Geht der Daumen auf und zu, schnappt das Krokodil. Ein gekrümmter Zeigefinger wird zum Auge.	Prsty jsou natažené u sebe, palec natažený pod nimi. Když se palec otvírá a zavírá, krokodýl chňape. Ohnutý ukazováček je oko.
+Die Katze schleicht heran. „Hast du die Blume dort gesehen?“, fragt die Schnecke. „Nein“, sagt die Katze. „Ich war zu schnell.“	Připlíží se kočka. „Viděla jsi tamtu kytičku?“ ptá se šnek. „Ne,“ říká kočka. „Šla jsem moc rychle.“
+Die Kuh muht. Das Pferd wiehert. Aber das Huhn bleibt sitzen.	Kráva bučí. Kůň řehtá. Ale slepice sedí dál.
+Die Laterne hängt nun neben dem Bett. Ihr Stern leuchtet noch ein bisschen, dann geht auch er schlafen. Gute Nacht.	Lampion teď visí vedle postele. Jeho hvězdička ještě chvilku svítí, pak jde také spát. Dobrou noc.
+Die Laterne kennt den Weg	Lampion zná cestu
+Die Qualle ist still. Und wirklich: Schhh, macht eine Welle. Schhh, macht die nächste. Von weit her brummt der große Wal dazu.	Medúza je zticha. A opravdu: ššš, dělá vlna. Ššš, dělá další. Zdálky si s nimi brouká velká velryba.
+Die Rakete, die nach Hause wollte	Raketa, která chtěla domů
+Die Schnecke hat es nicht eilig	Šnek nikam nespěchá
+Die Schnecke ist auf dem Weg nach Hause. Ganz langsam. Noch langsamer. So gehen Schnecken eben.	Šnek je na cestě domů. Úplně pomalu. Ještě pomaleji. Tak už šneci chodí.
+Die alte Schildkröte hat zugehört. „Schließ die Augen“, sagt sie. „Das Meer singt jeden Abend. Du musst nur ganz still sein.“	Stará želva poslouchala. „Zavři oči,“ říká. „Moře zpívá každý večer. Jen musíš být úplně potichu.“
+Die kleine Qualle und das Schlaflied	Malá medúza a ukolébavka
+Die kleine Rakete ist heute weit geflogen. Am Mond vorbei und immer weiter. Jetzt sind ihre Flügel schwer.	Malá raketa dnes letěla daleko. Kolem Měsíce a pořád dál. Teď má těžká křídla.
+Diesen Abfallkalender löschen	Smazat tento kalendář odpadu
+Dreh beide Handflächen zu dir und hak die Daumen ineinander, sie sind der Kopf. Die Finger sind die Flügel. Bewegst du sie langsam vor und zurück, fliegt der Vogel.	Otoč obě dlaně k sobě a zahákni palce do sebe, to je hlava. Prsty jsou křídla. Když jimi pomalu hýbeš sem a tam, pták letí.
+Dschungel	Džungle
+Ein kleiner Stern will noch nicht schlafen. „Ich verstecke mich“, kichert er. „Wer findet mich?“	Malé hvězdičce se ještě nechce spát. „Schovám se,“ chichotá se. „Kdo mě najde?“
+Eis und Schnee	Led a sníh
+Er rollt sich zusammen und legt den Schwanz über die Nase. Der Mond passt auf. Gute Nacht, mutiger Fuchs.	Stočí se do klubíčka a položí si ocas přes čumák. Měsíc dává pozor. Dobrou noc, statečná liško.
+Es wird Abend im Wald. Der kleine Igel gähnt so breit, dass alle seine Stacheln wackeln. „Ich bin müde“, sagt er. „Aber wo ist mein Bett?“	V lese se stmívá. Malý ježek zívá tak široce, že se mu třesou všechny bodliny. „Jsem unavený,“ říká. „Ale kde je moje postel?“
+Etwas lauter	Trochu hlasitěji
+Frühling	Jaro
+Für Zuhause, Oma und die Ferienwohnung: Lies für jede Adresse eine eigene Datei ein und wähle auf jedem Handy, welche zu sehen sind.	Pro domov, babičku a chatu: načti pro každou adresu vlastní soubor a v každém telefonu vyber, které mají být vidět.
+Für eine zweite Adresse, zum Beispiel bei Oma oder in der Ferienwohnung, lies einfach die nächste Datei ein und wähle „Weiterer Abfallkalender“.	Pro druhou adresu, třeba u babičky nebo na chatě, prostě načti další soubor a vyber „Další kalendář odpadu“.
+Ganz sanft setzt die Rakete auf. Der Motor wird leise, dann still. Über ihr leuchten alle Sterne. Gute Nacht, kleine Rakete.	Raketa dosedá úplně zlehka. Motor se ztiší a pak umlkne. Nad ní svítí všechny hvězdy. Dobrou noc, malá raketo.
+Geräusche	Zvuky
+Geschichten	Příběhy
+Größe der Figuren	Velikost figur
+Halte die Hand flach wie zum Händeschütteln, die Finger zeigen zur Seite. Der Daumen steht nach oben, das ist das Ohr. Klappt der kleine Finger nach unten und wieder hoch, bellt der Hund.	Drž ruku rovně jako při podání ruky, prsty míří do strany. Palec trčí nahoru, to je ucho. Když malíček klesne a zase se zvedne, pes štěká.
+Hase	Zajíc
+Herbst	Podzim
+Heute durfte das Kind seine Laterne tragen. Sie hat einen Stern in der Mitte. Jetzt ist das Fest vorbei, und es geht nach Hause.	Dnes dítě smělo nést svůj lampion. Uprostřed má hvězdičku. Slavnost skončila a jde se domů.
+Heute: {0}. Am Geburtstag eines Kindes gibt es Torte und Luftballons.	Dnes: {0}. O narozeninách dítěte je dort a balonky.
+Hier kann jede Figur etwas. Tippt auf das Maul von Drache, Frosch und Wolf, den Po von Einhorn und Gans, den Kopf von Prinzessin, Eule und Gespenst, die Krone vom König, den Hut vom Zauberer, den Bart vom Zwerg, das Schild vom Ritter, den Zauberstab der Fee, den Besen der Hexe und mitten auf die Kutsche.	Tady každá figura něco umí. Ťukněte na tlamu draka, žáby a vlka, na zadek jednorožce a husy, na hlavu princezny, sovy a strašidla, na královu korunu, čarodějův klobouk, trpaslíkův vous, rytířův štít, hůlku víly, koště čarodějnice a doprostřed kočáru.
+Hoch oben brummt noch ein Flugzeug. In den Häusern geht ein Fenster nach dem anderen aus.	Vysoko nahoře ještě bručí letadlo. V domech zhasíná jedno okno za druhým.
+Hund	Pes
+Huuu! „Und was war das?“ Über ihm kreist die Eule. „Das bin ich“, ruft sie. „Ich sage dir nur Guten Abend.“	Húúú! „A co bylo tohle?“ Nad ní krouží sova. „To jsem já,“ volá. „Jen ti přeji dobrý večer.“
+Im Meer, ab etwa 2 Jahren	V moři, asi od 2 let
+Im Meer, ab etwa 3 Jahren	V moři, asi od 3 let
+Im Meer, im Weltall und im Dschungel ist nur der Geburtstag zu sehen, in „Eis und Schnee“ ist immer Winter.	V moři, ve vesmíru a v džungli jsou vidět jen narozeniny, ve světě „Led a sníh“ je vždycky zima.
+Im Wald, ab etwa 2 Jahren	V lese, asi od 2 let
+Im Wald, ab etwa 3 Jahren	V lese, asi od 3 let
+Im Weltall, ab etwa 2 Jahren	Ve vesmíru, asi od 2 let
+Im Weltall, ab etwa 3 Jahren	Ve vesmíru, asi od 3 let
+Im Winterwald, ab etwa 3 Jahren	V zimním lese, asi od 3 let
+In der Stadt, ab etwa 2 Jahren	Ve městě, asi od 2 let
+Internetseite ändern	Změnit stránku
+Ja, zum Beispiel für Oma oder die Ferienwohnung. Lies die zweite Datei ein und wähle „Weiterer Abfallkalender“, dann bekommt sie einen eigenen Namen. Der steht danach bei jeder ihrer Tonnen. Unter „Eure Tonnen“ benennst du einen Abfallkalender um, merkst dir seine Internetseite oder blendest ihn auf deinem Handy aus. Ausgeblendet erinnert er dich auch nicht.	Ano, třeba pro babičku nebo chatu. Načti druhý soubor a vyber „Další kalendář odpadu“, pak dostane vlastní název. Ten je potom vidět u každé jeho popelnice. V části „Vaše popelnice“ kalendář přejmenuješ, uložíš si jeho stránku nebo ho v telefonu skryješ. Skrytý ti také nic nepřipomíná.
+Jahreszeit	Roční období
+Jahreszeit und Geräusche	Roční období a zvuky
+Kann ich mehrere Abfallkalender nutzen?	Můžu používat více kalendářů odpadu?
+Klein	Malé
+Knack! „Was war das?“, flüstert der Fuchs. Aus dem Gebüsch kommt das Reh. „Das war ich“, sagt es. „Ich bin auf einen Zweig getreten.“	Křup! „Co to bylo?“ šeptá liška. Z křoví vychází srnka. „To jsem byla já,“ říká. „Šlápla jsem na větvičku.“
+Krokodil	Krokodýl
+Laternenzeit	Čas lampionů
+Laternenzeit in der Stadt, ab etwa 3 Jahren	Čas lampionů ve městě, asi od 3 let
+Leg eine Hand flach hin, sie ist der Körper. Zwei Finger davon stehen leicht nach oben, das sind die Fühler. Die andere Hand sitzt als Faust darauf, das ist das Haus.	Polož jednu ruku naplocho, to je tělo. Dva prsty trčí trochu nahoru, to jsou tykadla. Druhá ruka sedí nahoře jako pěst, to je ulita.
+Leicht, ab etwa 2 Jahren	Lehké, asi od 2 let
+Leise	Tiše
+Leise Geräusche passend zur Welt	Tiché zvuky podle světa
+Leuchtet nie jemandem in die Augen, auch nicht kurz.	Nikdy nikomu nesviťte do očí, ani na chvilku.
+Mach eine lockere Faust und streck Zeigefinger und Mittelfinger nach oben, das sind die Ohren. Der Daumen hält die anderen Finger fest. Knick die Ohren abwechselnd ein.	Udělej volnou pěst a natáhni ukazováček a prostředníček nahoru, to jsou uši. Palec drží ostatní prsty. Ohýbej uši střídavě.
+Mehrere Abfallkalender	Více kalendářů odpadu
+Mittel	Střední
+Märchenland	Pohádková země
+Name, zum Beispiel Oma oder Ferienwohnung	Název, třeba Babička nebo Chata
+Neue Datei einlesen	Načíst nový soubor
+Noch einmal	Ještě jednou
+Ohne	Žádné
+Passend zum Datum	Podle data
+Satt und müde lehnen sich die beiden an den Schneemann. Leise fallen die Flocken, eine nach der anderen.	Najedení a unavení se oba opírají o sněhuláka. Tiše padají vločky, jedna za druhou.
+Schalte das Nachtlicht ein und tippe auf das Zahnrad. Im Schattentheater warten neun Welten, Geschichten zum Vorlesen und Figuren mit kleinen Kunststücken. Was der Drache kann, findet ihr am besten selbst heraus.	Zapni noční světlo a ťukni na ozubené kolo. Ve stínovém divadle čeká devět světů, příběhy k předčítání a figury s malými kousky. Co umí drak, to nejlépe zjistíte sami.
+Schatten mit der Hand	Stíny rukou
+Schnecke	Šnek
+So wird der Schatten scharf: Macht das Zimmer dunkel und legt eine kleine Lampe oder das Handy mit eingeschalteter LED zwei bis drei Meter vor die Wand. Haltet die Hände näher an die Wand als an das Licht.	Takhle bude stín ostrý: zatemněte pokoj a dejte malou lampu nebo telefon s rozsvícenou LED dva až tři metry před stěnu. Ruce držte blíž ke stěně než ke světlu.
+Sommer	Léto
+Stadt	Město
+Suchspiel	Hledačka
+Theater spielen	Hrát divadlo
+Tief unten im Meer schwebt eine kleine Qualle. Auf und ab, auf und ab. Alle anderen werden schon müde, nur sie noch nicht.	Hluboko v moři se vznáší malá medúza. Nahoru a dolů, nahoru a dolů. Všichni ostatní už jsou unavení, jen ona ještě ne.
+Tuck, tuck, tuck. Der Traktor hat den ganzen Tag gearbeitet. Jetzt rollt er langsam auf den Hof.	Tuk, tuk, tuk. Traktor pracoval celý den. Teď pomalu vjíždí na dvůr.
+Tuck. Tuck. Und dann ist es still. Der Motor ist noch warm. So warm wie ein Ofen.	Tuk. Tuk. A pak je ticho. Motor je ještě teplý. Teplý jako kamna.
+Umbenennen	Přejmenovat
+Umbenennen, Internetseite oder ausblenden	Přejmenovat, stránka nebo skrýt
+Versteckt, ab etwa 3 Jahren	Schované, asi od 3 let
+Vogel	Pták
+Wald	Les
+Weiterer Abfallkalender	Další kalendář odpadu
+Weltall	Vesmír
+Wiese	Louka
+Winter	Zima
+Wo ist {0}?	Kde je {0}?
+Zu welchem Abfallkalender gehört die Tonne?	Ke kterému kalendáři odpadu popelnice patří?
+Zu welchem Abfallkalender gehört diese Datei?	Ke kterému kalendáři odpadu patří tento soubor?
+Zuerst eure Hände, daneben oder darunter der Schatten an der Wand	Nejdřív vaše ruce, vedle nebo pod nimi stín na stěně
+Zuhause	Doma
+Zum Nachmachen an der Wand. Zuschauen ab dem Babyalter, mitmachen ab etwa 4 Jahren.	K napodobení na stěně. Dívat se lze od miminka, zapojit se asi od 4 let.
+Zum Vorlesen, die Schatten spielen dazu.	K předčítání, stíny k tomu hrají.
+Zuschauen	Dívat se
+das Auto	auto
+das Bett	postel
+das Eichhörnchen	veverka
+das Einhorn	jednorožec
+das Fahrrad	kolo
+das Feuerwehrauto	hasičské auto
+das Flugzeug	letadlo
+das Haus	dům
+das Hochhaus	věžák
+das Huhn	slepice
+das Iglu	iglú
+das Kind	dítě
+das Krokodil	krokodýl
+das Laternenkind	dítě s lampionem
+das Mondauto	měsíční vozítko
+das Osterkörbchen	velikonoční košíček
+das Pferd	kůň
+das Reh	srnka
+das Schaf	ovečka
+das Schloss	zámek
+das Schlossgespenst	zámecké strašidlo
+das Schwein	prase
+das Seepferdchen	mořský koník
+der Affe	opice
+der Baum	strom
+der Bus	autobus
+der Busch	keř
+der Bär	medvěd
+der Drache	drak
+der Eisberg	ledovec
+der Eisbär	lední medvěd
+der Elefant	slon
+der Farn	kapradina
+der Fisch	ryba
+der Froschkönig	žabí král
+der Fuchs	liška
+der Hase	zajíc
+der Heißluftballon	horkovzdušný balon
+der Hund	pes
+der Igel	ježek
+der Komet	kometa
+der Krake	chobotnice
+der Krater	kráter
+der König	král
+der Mensch im Raumanzug	člověk ve skafandru
+der Mond	Měsíc
+der Papagei	papoušek
+der Pilz	houba
+der Pinguin	tučňák
+der Planet	planeta
+der Ritter	rytíř
+der Schmetterling	motýl
+der Schneemann	sněhulák
+der Stern	hvězdička
+der Tiger	tygr
+der Traktor	traktor
+der Vogel	pták
+der Wal	velryba
+der Wolf	vlk
+der Zauberer	čaroděj
+der Zwerg	trpaslík
+die Eule	sova
+die Fee	víla
+die Geburtstagstorte	narozeninový dort
+die Hexe	čarodějnice
+die Katze	kočka
+die Kuh	kráva
+die Kürbiskutsche	dýňový kočár
+die Luftballons	balonky
+die Palme	palma
+die Prinzessin	princezna
+die Qualle	medúza
+die Rakete	raketa
+die Robbe	tuleň
+die Scheune	stodola
+die Schildkröte	želva
+die Schlange	had
+die Schnecke	šnek
+die Tanne	jedle
+die Wasserpflanze	vodní rostlina
+die fliegende Untertasse	létající talíř
+die goldene Gans	zlatá husa
+Überraschung im Nachtlicht	Překvapení v nočním světle
+„Aber unter dem Schnee liegen Eicheln“, sagt er. „Die hat der Herbst vergessen.“ Da graben der Hase und das Eichhörnchen und finden ganz viele.	„Ale pod sněhem jsou žaludy,“ říká. „Ty tu zapomněl podzim.“ Zajíc a veverka začnou hrabat a najdou jich spoustu.
+„Ach, ist das schön“, gluckst das Huhn und kuschelt sich an das große Rad. Gute Nacht, Traktor. Gute Nacht, Huhn.	„Ach, to je krása,“ kvoká slepice a přitulí se k velkému kolu. Dobrou noc, traktore. Dobrou noc, slepičko.
+„Darf ich mich neben dich stellen?“, fragt der Traktor ganz leise. Das Huhn rückt ein Stück. „Na gut. Wenn du nicht mehr tuckerst.“	„Můžu si stoupnout vedle tebe?“ ptá se traktor úplně tiše. Slepice se kousek posune. „Tak dobře. Když už nebudeš ťukat.“
+„Das ist mein Bett“, murmelt der Igel. Die Eule macht ganz leise: Hu-hu. Das heißt in der Eulensprache: Gute Nacht.	„Tohle je moje postel,“ mumlá ježek. Sova úplně tiše udělá: hú-hú. V soví řeči to znamená: dobrou noc.
+„Das war leise“, flüstert der Igel. Aber der Elefant hört es nicht mehr. Er ist im Stehen eingeschlafen.	„To bylo tiché,“ šeptá ježek. Ale slon už ho neslyší. Usnul vestoje.
+„Ein großer Fisch hätte das nicht gekonnt“, sagt der Wal. Der kleine Fisch wird vor Freude fast ein bisschen größer.	„Velká ryba by to nedokázala,“ říká velryba. Malá rybka radostí skoro o kousek povyroste.
+„Gefunden!“, rufen alle. Der Stern klettert an seinen Platz am Himmel. Da leuchtet er jetzt. Mach die Augen zu, er ist morgen noch da.	„Máme tě!“ volají všichni. Hvězdička vyšplhá na své místo na nebi. Teď tam svítí. Zavři oči, zítra tam bude zas.
+„Ich brauche ein Schlaflied“, sagt die Qualle. Der Fisch will gern eins singen. Er macht: Blubb. Und noch einmal: Blubb. Mehr Lieder kennt er nicht.	„Potřebuji ukolébavku,“ říká medúza. Ryba by jí moc ráda nějakou zazpívala. Udělá: blub. A ještě jednou: blub. Víc písniček nezná.
+„Im Dunkeln ist gar nichts anders“, sagt der Fuchs. „Es hat nur jemand das Licht ausgemacht.“	„Ve tmě není vůbec nic jiné,“ říká liška. „Jen někdo zhasl světlo.“
+„Jetzt bin ich nicht mehr allein“, flüstert der Schneemann. Und wenn es heute Nacht schneit, schläft der ganze Wald unter einer weichen Decke.	„Teď už nejsem sám,“ šeptá sněhulák. A když bude dnes v noci sněžit, celý les bude spát pod měkkou peřinou.
+„Komm mit“, sagt das Kind und hält die Laterne hoch. Erst leuchtet sie auf eine blaue Tür. „Nein“, sagt der Hund.	„Pojď se mnou,“ říká dítě a zvedne lampion. Nejdřív posvítí na modré dveře. „Ne,“ říká pes.
+„Mach es wie ich“, sagt der Schmetterling und schwebt davon. Der Elefant hebt die Ohren. Nein, fliegen kann er nicht.	„Dělej to jako já,“ říká motýl a odletí. Slon zvedne uši. Ne, létat neumí.
+„Mach es wie ich“, sagt die Katze und setzt eine Pfote vor die andere. Der Elefant versucht es. Bumm. Schon ein bisschen leiser.	„Dělej to jako já,“ říká kočka a klade tlapku před tlapku. Slon to zkouší. Dup. Už je to trochu tišší.
+„Mich juckt es am Rücken“, brummt der Wal. „Aber meine Flossen reichen nicht hin. Ich bin zu groß.“	„Svědí mě záda,“ bručí velryba. „Ale ploutvemi tam nedosáhnu. Jsem moc velká.“
+„Psst!“, macht der Igel. „Du weckst ja alle auf.“ „Oh“, sagt der Elefant. „Wie geht denn leise?“	„Pst!“ dělá ježek. „Vždyť všechny vzbudíš.“ „Ach,“ říká slon. „A jak se dělá ticho?“
+„Willst du mit mir um die Wette sausen?“, ruft der Komet und zieht seinen langen Schweif hinter sich her. „Morgen wieder“, sagt die Rakete. „Heute will ich nach Hause.“	„Dáme si závod?“ volá kometa a táhne za sebou dlouhý ohon. „Zítra,“ říká raketa. „Dnes chci domů.“
+„Wo ist der Igel?“ Lest die Frage vor, euer Kind tippt. Das Alter ist nur ein Anhaltspunkt.	„Kde je ježek?“ Přečtěte otázku nahlas, vaše dítě ťuká. Věk je jen orientační.
+„Zähl doch Kühe“, sagt die Kuh. Das Schaf zählt: eins. Es gibt nur eine Kuh. Das ging schnell.	„Tak počítej krávy,“ říká kráva. Ovečka počítá: jedna. Je tu jen jedna kráva. To bylo rychlé.
+„Zähl meine Federn“, gackert das Huhn. Das Schaf zählt: eins, zwei, drei, viele. Weiter kann es nicht zählen.	„Spočítej moje peříčka,“ kdáká slepice. Ovečka počítá: jedna, dvě, tři, hodně. Dál počítat neumí.
+Zum Vorspielen: Zieht die Figuren aus der Kiste und führt sie mit dem Finger. Zurück in der Kiste sind sie aufgeräumt. Ein Tipp auf den geschlossenen Vorhang öffnet ihn, ein Tipp auf den Rand schließt ihn.	K předvádění: vytáhněte figury z bedny a veďte je prstem. Zpátky v bedně jsou uklizené. Ťuknutí na zavřenou oponu ji otevře, ťuknutí na okraj ji zavře.
+Selbst spielen können Kinder ab etwa 3 Jahren.	Děti si mohou hrát samy asi od 3 let.
+Geräusche der Figuren	Zvuky figur

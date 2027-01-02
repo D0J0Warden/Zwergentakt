@@ -182,7 +182,7 @@ Bayerisches Landesamt für Gesundheit	Ufficio bavarese per la salute
 Bundesinstitut für Öffentliche Gesundheit	Istituto federale tedesco per la salute pubblica
 Niemals schütteln	Mai scuotere
 Auf dem Rücken schlafen	Dormire sulla schiena
-Lege dein Baby zum Schlafen immer auf den Rücken, auch tagsüber. Das ist der wichtigste Schutz vor dem plötzlichen Kindstod. Wach darf es unter Aufsicht gern auf dem Bauch liegen.	Metti sempre il tuo bambino a dormire sulla schiena, anche di giorno. È la protezione più importante contro la morte in culla. Da sveglio può stare volentieri a pancia in giù, sotto sorveglianza.
+Lege dein Baby zum Schlafen immer auf den Rücken, auch tagsüber. Das ist der wichtigste Schutz vor dem plötzlichen Kindstod. Wach darf dein Baby unter Aufsicht gern auf dem Bauch liegen.	Metti sempre il tuo bambino a dormire sulla schiena, anche di giorno. È la protezione più importante contro la morte in culla. Da sveglio può stare volentieri a pancia in giù, sotto sorveglianza.
 Eigenes Bett im Elternzimmer	Lettino proprio nella camera dei genitori
 Im ersten Jahr schläft dein Baby am sichersten im eigenen Bett bei euch im Zimmer, auf einer festen Matratze. Schlaft nicht zusammen auf dem Sofa.	Nel primo anno il tuo bambino dorme più al sicuro nel proprio lettino in camera vostra, su un materasso rigido. Non dormite insieme sul divano.
 Schlafsack statt Decke	Sacco nanna invece della coperta
@@ -194,7 +194,7 @@ Halte die Umgebung deines Babys rauchfrei. Rauch gehört zu den größten Risike
 Schnuller zum Schlafen	Ciuccio per dormire
 Bei Babys, die regelmäßig einen Schnuller nehmen, scheint er das Risiko zu senken. Biete ihn an, sobald sich das Stillen eingespielt hat.	Nei bambini che usano regolarmente il ciuccio sembra ridurre il rischio. Offrilo quando l’allattamento è ben avviato.
 Müdigkeit erkennen	Riconoscere la stanchezza
-Gähnt dein Baby oder wendet es den Kopf ab, ist es Zeit fürs Bett. Übermüdet fällt das Einschlafen schwerer.	Se il tuo bambino sbadiglia o gira la testa, è ora di andare a letto. Se è troppo stanco, fa più fatica ad addormentarsi.
+Gähnt dein Baby oder dreht den Kopf weg, ist Zeit fürs Bett. Übermüdet fällt das Einschlafen schwerer.	Se il tuo bambino sbadiglia o gira la testa, è ora di andare a letto. Se è troppo stanco, fa più fatica ad addormentarsi.
 Gleiche Zeit, gleicher Ort	Stessa ora, stesso posto
 Lege dein Kind möglichst zur gleichen Zeit, am gleichen Ort und mit demselben Ritual schlafen.	Metti il tuo bambino a dormire possibilmente alla stessa ora, nello stesso posto e con lo stesso rituale.
 Tag und Nacht lernen	Imparare il giorno e la notte
@@ -202,7 +202,7 @@ Nach etwa vier bis sechs Wochen wird der Schlaf regelmäßiger. Feste Zeiten fü
 Nachts aufwachen ist normal	Svegliarsi di notte è normale
 In den ersten sechs Monaten wachen Babys nachts normalerweise auf. Durchschlafen heißt in diesem Alter höchstens sechs bis acht Stunden am Stück.	Nei primi sei mesi è normale che i bambini si sveglino di notte. A questa età dormire tutta la notte significa al massimo sei-otto ore di fila.
 Erst mal danebensetzen	Prima siediti accanto
-Liegt dein Baby unruhig im Bett, musst du es nicht sofort hochnehmen. Setz dich dazu, halte sein Händchen oder streichle seinen Kopf.	Se il tuo bambino è inquieto nel lettino, non devi prenderlo subito in braccio. Siediti accanto, tienigli la manina o accarezzagli la testa.
+Liegt dein Baby unruhig im Bett, warte mit dem Hochnehmen ruhig einen Moment. Setz dich dazu, halte eine kleine Hand oder streichle den Kopf.	Se il tuo bambino è inquieto nel lettino, non devi prenderlo subito in braccio. Siediti accanto, tienigli la manina o accarezzagli la testa.
 Abends ruhig werden	La sera con calma
 Tagsüber viel freies Spiel, kurz vor dem Schlafen nichts Aufregendes mehr.	Di giorno molto gioco libero, poco prima di dormire niente di eccitante.
 Fieber in den ersten drei Monaten	Febbre nei primi tre mesi
@@ -680,7 +680,7 @@ Code eintippen	Digita il codice
 Code scannen	Scansiona codice
 Code: {0}	Codice: {0}
 Dafür braucht es das gemeinsame Profil auf beiden Handys. Die Stunden daneben gehen auch ohne.	Serve il profilo condiviso su entrambi i telefoni. Le ore qui accanto funzionano anche senza.
-Dafür wäre Aufwachen bis {0} Uhr günstig. Das ist kein Muss: Schläft dein Baby länger, wird es abends einfach später müde.	Per questo sarebbe meglio il risveglio entro le {0}. Non è un obbligo: se il tuo bambino dorme di più, la sera sarà semplicemente stanco più tardi.
+Dafür wäre Aufwachen bis {0} Uhr günstig. Das ist kein Muss: Schläft dein Baby länger, kommt die Müdigkeit abends einfach später.	Per questo sarebbe meglio il risveglio entro le {0}. Non è un obbligo: se il tuo bambino dorme di più, la sera sarà semplicemente stanco più tardi.
 Das Ende muss nach dem Beginn liegen.	La fine deve essere dopo l’inizio.
 Das Foto konnte nicht gelesen werden.	Non è stato possibile leggere la foto.
 Das Foto konnte nicht gespeichert werden.	Non è stato possibile salvare la foto.
@@ -1047,7 +1047,7 @@ Soll es mit dem Schlafen gegen {0} Uhr klappen, wäre jetzt sanftes Wecken gut. 
 Spieluhr zum Einschlafen	Carillon per addormentarsi
 Sprachnotiz gespeichert	Nota vocale salvata
 Später	Più tardi
-Startet euer letztes Geräusch, zuletzt {0}, kurz vor der errechneten Aufwachzeit ganz sanft wieder. Vielleicht schläft dein Baby dann weiter. Es endet nach der erwarteten Zeit oder wenn du Aufgewacht tippst.	Riavvia molto dolcemente il vostro ultimo suono, di recente {0}, poco prima dell’ora calcolata del risveglio. Forse il tuo bambino continua a dormire. Si ferma dopo il tempo previsto o quando tocchi Sveglio.
+Startet euer letztes Geräusch, zuletzt {0}, kurz vor der errechneten Aufwachzeit ganz sanft wieder. Vielleicht schläft dein Baby dann weiter. Das Geräusch endet nach der erwarteten Zeit oder wenn du Aufgewacht tippst.	Riavvia molto dolcemente il vostro ultimo suono, di recente {0}, poco prima dell’ora calcolata del risveglio. Forse il tuo bambino continua a dormire. Si ferma dopo il tempo previsto o quando tocchi Sveglio.
 Statistik	Statistica
 Std	h
 Sticker ist fertig: {0}	L’adesivo è pronto: {0}
@@ -1079,7 +1079,7 @@ Tippe einen Zahn an, sobald er zu sehen oder zu fühlen ist. Rechts und links ge
 Tippe nach dem Aufwachen auf der Seite Heute eine Stimmung an, dann erscheint hier die Auswertung.	Dopo il risveglio tocca un umore sulla pagina Oggi, poi qui appare l’analisi.
 Tippe, sobald dein Baby schläft oder aufwacht	Tocca appena il tuo bambino si addormenta o si sveglia
 Tippe, um die erste Packung einzutragen	Tocca per inserire la prima confezione
-Tippen, wenn es schläft	Tocca quando dorme
+Beim Einschlafen antippen	Tocca quando dorme
 Trage beim Geburtstag das echte Datum ein. Kam dein Baby mehr als drei Wochen zu früh, rechnet die App Schlaf und Tipps bis zum zweiten Geburtstag ab dem errechneten Termin. U-Untersuchungen und Impfungen richten sich nach dem Geburtstag. Mädchen oder Junge braucht nur die Wachstumskurve. Die Daten bleiben auf diesem Handy, außer du teilst sie selbst.	Come data di nascita inserisci quella reale. Se il tuo bambino è nato con più di tre settimane di anticipo, l’app calcola sonno e consigli dalla data presunta del parto fino al secondo compleanno. Visite U e vaccini seguono la data di nascita. Bambina o bambino serve solo per la curva di crescita. I dati restano su questo telefono, a meno che tu non li condivida.
 Trage die erste Flasche bitte in der App ein, danach reicht ein Tipp.	Inserisci il primo biberon nell’app, poi basta un tocco.
 Trage ein, was du probiert hast. Mit der Zeit siehst du hier, was am häufigsten hilft.	Inserisci cosa hai provato. Con il tempo vedrai qui cosa aiuta più spesso.
@@ -1337,7 +1337,7 @@ Handys entfernen	Rimuovi telefoni
 Anderes Handy: Version 1.10 oder älter	Altro telefono: versione 1.10 o precedente
 Entfernt. Einträge bleiben erhalten. Benutzt jemand die App dort weiter, erscheint das Handy wieder.	Rimosso. Le voci restano. Se qualcuno continua a usare l’app lì, il telefono riappare.
 Könnte jetzt müde sein	Potrebbe essere stanco ora
-Die Wachzeit ist nur ein Richtwert, auch nach der Nacht. Die App rechnet mit, wie lange dein Baby zuletzt geschlafen hat und um welche Uhrzeit es sonst einschläft. Achte immer auch auf Zeichen von Müdigkeit.	Il tempo di veglia è solo indicativo, anche dopo la notte. L’app considera quanto ha dormito da ultimo il tuo bambino e a che ora si addormenta di solito. Fai sempre attenzione anche ai segni di stanchezza.
+Die Wachzeit ist nur ein Richtwert, auch nach der Nacht. Die App rechnet mit, wie lange dein Baby zuletzt geschlafen hat und wann sonst Schlafenszeit ist. Achte immer auch auf Zeichen von Müdigkeit.	Il tempo di veglia è solo indicativo, anche dopo la notte. L’app considera quanto ha dormito da ultimo il tuo bambino e a che ora si addormenta di solito. Fai sempre attenzione anche ai segni di stanchezza.
 , erledigt	, fatto
 , offen	, da fare
 112 anrufen	Chiama il 112
@@ -1394,7 +1394,7 @@ Die ersten Wörter und alles, worüber ihr später noch lachen wollt.	Le prime p
 Du siehst alles, unabhängig vom Alter.	Vedi tutto, indipendentemente dall’età.
 Eigene Karte, gern mit Emoji davor	Carta personale, volendo con un’emoji davanti
 Eigenes	Personale
-Ein Bild je Schritt. Dein Kind sieht, was als Nächstes kommt, und tippt es selbst an.	Un’immagine per ogni passo. Il tuo bambino vede cosa viene dopo e lo tocca da solo.
+Ein Bild je Schritt. Dein Kind sieht, was als Nächstes kommt, und tippt das Bild selbst an.	Un’immagine per ogni passo. Il tuo bambino vede cosa viene dopo e lo tocca da solo.
 Eine eingelöste Belohnung bleibt in der Liste, damit die Sterne stimmen.	Un premio riscattato resta nella lista, così le stelle tornano.
 Einlösen	Riscatta
 Einpacken für {0}	Da mettere nello zaino per {0}
@@ -1445,7 +1445,7 @@ Letztes Gewicht	Ultimo peso
 Mathe\nDeutsch\nSport	Matematica\nItaliano\nGinnastica
 Matschhose	Pantaloni impermeabili
 Medienzeit	Tempo davanti agli schermi
-Medikamente, die es regelmäßig nimmt	Medicinali che prende regolarmente
+Medikamente, die regelmäßig nötig sind	Medicinali che prende regolarmente
 Menge ohne Stoppuhr eintragen	Inserisci la quantità senza cronometro
 Mit Erinnerung am Tag davor	Con promemoria il giorno prima
 Mit Packliste für den nächsten Tag	Con lista dello zaino per il giorno dopo
@@ -1510,7 +1510,7 @@ Von wem oder wofür (optional)	Da chi o per cosa (facoltativo)
 War fällig: {0}	Scadeva: {0}
 Was dein Kind hat, bekommen und ausgegeben hat.	Cosa ha, ha ricevuto e ha speso il tuo bambino.
 Was die Kita braucht	Cosa serve al nido o all’asilo
-Was es damit meint (optional)	Cosa intende dire (facoltativo)
+Was damit gemeint ist (optional)	Cosa intende dire (facoltativo)
 Was hat dein Kind gesagt?	Cosa ha detto il tuo bambino?
 Was in der Kita liegen soll, wann sie zu hat und wer abholen darf.	Cosa deve esserci al nido, quando è chiuso e chi può venire a prenderlo.
 Was ist jeden Tag dran?	Cosa c’è da fare ogni giorno?
@@ -1575,7 +1575,7 @@ Neu anfangen	Ricomincia
 Noch keine Sicherung	Ancora nessun backup
 Ohne Sicherung weiter	Continua senza backup
 Reiter Orga	Scheda Orga
-Schläft dein Kind ein, tippe auf „Eingeschlafen“. Wacht es auf, tippe auf „Aufgewacht“. Den Rest berechnet die App.	Se il tuo bambino si addormenta, tocca «Addormentato». Se si sveglia, tocca «Sveglio». Il resto lo calcola l’app.
+Tippe beim Einschlafen auf „Eingeschlafen“ und beim Aufwachen auf „Aufgewacht“. Den Rest berechnet die App.	Se il tuo bambino si addormenta, tocca «Addormentato». Se si sveglia, tocca «Sveglio». Il resto lo calcola l’app.
 Schritt {0} von {1}	Passo {0} di {1}
 Sicherung, Erinnerungen und wie die App funktioniert	Backup, promemoria e come funziona l’app
 Sie meldet sich 10 Minuten, bevor dein Kind wohl müde wird.	Ti avvisa 10 minuti prima che il tuo bambino sia probabilmente stanco.
@@ -2078,7 +2078,7 @@ Mitteilung, wenn der Tiefschlaf beginnt	Avviso quando inizia il sonno profondo
 Kommt einmal je Schlaf, ohne Ton und Vibration, und weckt kurz das Display. Gilt nur auf diesem Handy und schweigt im Arbeitsmodus.	Arriva una volta per ogni sonno, senza suono né vibrazione, e accende brevemente il display. Vale solo su questo telefono e tace in modalità lavoro.
 Vermutlich Tiefschlaf	Probabilmente sonno profondo
 Geschätzt nach Alter und Schlafdauer. Vielleicht ein guter Moment zum Ablegen oder Rausschleichen.	Stima in base all’età e alla durata del sonno. Forse è un buon momento per metterlo giù o uscire in punta di piedi.
-Wie schläft es gerade?	Come dorme adesso?
+Wie ist der Schlaf gerade?	Come dorme adesso?
 Nur hinschauen, bitte nicht wecken.	Solo guardare, per favore non svegliarlo.
 Tief: liegt still, atmet gleichmäßig	Profondo: è fermo, respira regolarmente
 Leicht: zuckt, Augen oder Gesicht bewegen sich	Leggero: si muove a scatti, occhi o viso si muovono
@@ -2180,7 +2180,7 @@ Erst leichter, dann schwerer	Prima più leggero, poi più pesante
 In den ersten Tagen nehmen Babys etwas ab. Nach etwa einer Woche, spätestens um den zehnten Tag, ist das Geburtsgewicht meist wieder erreicht.	Nei primi giorni i bambini perdono un po’ di peso. Dopo circa una settimana, al più tardi verso il decimo giorno, di solito hanno di nuovo il peso della nascita.
 So viel Zunahme ist üblich	Un aumento così è normale
 In den ersten beiden Monaten sind es etwa 170 bis 330 Gramm pro Woche.	Nei primi due mesi sono circa da 170 a 330 grammi a settimana.
-Trinkt es genug?	Beve abbastanza?
+Trinkt dein Baby genug?	Beve abbastanza?
 Fünf oder mehr nasse Windeln am Tag und heller Urin sind ein gutes Zeichen, sobald genug Milch fließt.	Cinque o più pannolini bagnati al giorno e urina chiara sono un buon segno, non appena arriva abbastanza latte.
 Der Nabel	L’ombelico
 Der Rest der Nabelschnur trocknet ein und fällt nach etwa zwei Wochen ab. Halte ihn sauber und trocken und klappe die Windel darunter um.	Il resto del cordone si secca e cade dopo circa due settimane. Tienilo pulito e asciutto e ripiega il pannolino sotto di esso.
@@ -2191,7 +2191,7 @@ Der Körper braucht etwa sechs bis acht Wochen. Der Abwasch zählt nicht zur Rü
 Frühe Hilfen	Aiuti precoci (Frühe Hilfen)
 Kostenlose Unterstützung für Familien von der Schwangerschaft bis zum dritten Geburtstag. Niemand muss dafür ein Problem beweisen.	Sostegno gratuito in Germania per le famiglie dalla gravidanza al terzo compleanno. Nessuno deve dimostrare di avere un problema.
 Beim Baby gleich in die Praxis	Con il neonato subito dal medico
-Fieber ab 38 Grad, es trinkt nicht, ist schlapp oder kaum zu wecken, hat einen Ausschlag oder kaum nasse Windeln. Ist die Praxis zu: 116 117.	Febbre da 38 gradi, non beve, è fiacco o si sveglia a fatica, ha un’eruzione cutanea o quasi nessun pannolino bagnato. Se lo studio è chiuso: 116 117.
+Fieber ab 38 Grad, dein Baby trinkt nicht, ist schlapp oder kaum zu wecken, hat einen Ausschlag oder kaum nasse Windeln. Ist die Praxis zu: 116 117.	Febbre da 38 gradi, non beve, è fiacco o si sveglia a fatica, ha un’eruzione cutanea o quasi nessun pannolino bagnato. Se lo studio è chiuso: 116 117.
 Beim Nabel nachfragen	Chiedere per l’ombelico
 Er ist gerötet oder geschwollen oder es tritt Flüssigkeit aus. Zeig ihn der Hebamme oder der Praxis.	È arrossato o gonfio o esce del liquido. Mostralo all’ostetrica o allo studio.
 Bei der Mutter gleich in die Praxis	Con la mamma subito dal medico
@@ -2242,7 +2242,7 @@ Schwere Atemnot oder bläuliche Lippen.	Grave difficoltà a respirare o labbra b
 Schwere Atemnot, das Kind ringt nach Luft.	Grave difficoltà a respirare, il bambino lotta per prendere aria.
 Sehr starke Schmerzen, das Kind ist blass und schreit ununterbrochen.	Dolore molto forte, il bambino è pallido e urla senza sosta.
 Selbst helfen	Aiutare a casa
-Spielt es ganz normal weiter: 24 Stunden gut beobachten, denn Beschwerden können später kommen.	Se continua a giocare normalmente: osservatelo bene per 24 ore, perché i disturbi possono arrivare dopo.
+Spielt das Kind ganz normal weiter: 24 Stunden gut beobachten, denn Beschwerden können später kommen.	Se continua a giocare normalmente: osservatelo bene per 24 ore, perché i disturbi possono arrivare dopo.
 Sturz auf den Kopf	Caduta sulla testa
 Unter drei Monaten gilt: bei Fieber ab 38 Grad, bei Husten oder wenn das Baby nicht trinkt, immer gleich ärztlich untersuchen lassen.	Sotto i tre mesi vale: con febbre da 38 gradi, con tosse o se il bambino non beve, farlo visitare sempre subito da un medico.
 Unter zwei Jahren immer. Später: länger als zwei Tage, wirkt krank, hohes Fieber oder gelbe Punkte auf den Mandeln.	Sotto i due anni sempre. Dopo: più di due giorni, sembra malato, febbre alta o puntini gialli sulle tonsille.
@@ -2251,7 +2251,7 @@ Viel trinken lassen, Ruhe, leicht anziehen. Fiebersaft nur, wenn es dem Kind sch
 Viel trinken, Ruhe, feuchte Luft im Zimmer, Kochsalztropfen für die Nase. Keine Öle mit Menthol oder Eukalyptus.	Bere molto, riposo, aria umida in camera, gocce di soluzione salina per il naso. Niente oli con mentolo o eucalipto.
 War bewusstlos, auch nur kurz. Krampft, erbricht, ist verwirrt oder ungewöhnlich müde, sieht doppelt oder schreit ununterbrochen.	È stato privo di sensi, anche solo per poco. Ha convulsioni, vomita, è confuso o insolitamente stanco, vede doppio o urla senza sosta.
 Was hat dein Kind?	Cos’ha il tuo bambino?
-Wirkt es noch gesund: sofort den Giftnotruf eures Bundeslands anrufen und erst danach etwas tun.	Se sembra ancora in salute: chiama subito il centro antiveleni della tua regione e solo dopo fai qualcosa.
+Wirkt das Kind noch gesund: sofort den Giftnotruf eures Bundeslands anrufen und erst danach etwas tun.	Se sembra ancora in salute: chiama subito il centro antiveleni della tua regione e solo dopo fai qualcosa.
 Wohin bei Beschwerden?	Dove andare con i disturbi?
 Wann zum Arzt (BIÖG)	Quando andare dal medico (BIÖG)
 Anlaufstellen bei Krankheit (gesund.bund.de)	A chi rivolgersi in caso di malattia (gesund.bund.de)
@@ -2388,7 +2388,7 @@ Der laufende Schlaf läuft weiter. Beenden kannst du ihn im Tagebuch.	Il sonno i
 Medikamente und Krankheit	Medicinali e malattia
 Wachstum und Entwicklung	Crescita e sviluppo
 Schule und Aufgaben	Scuola e compiti
-Eingeschlafen, aufgewacht und wann es wieder müde wird	Addormentato, sveglio e quando avrà di nuovo sonno
+Eingeschlafen, aufgewacht und wann die nächste Müdigkeit kommt	Addormentato, sveglio e quando avrà di nuovo sonno
 Flasche, Stillen und Abpumpen	Biberon, allattamento e tiralatte
 Mahlzeiten und was vertragen wird	Pasti e cosa viene tollerato
 Windeln und Töpfchen	Pannolini e vasino
@@ -2406,7 +2406,7 @@ Alle Werte sind nur Richtwerte, nehmt sie nicht zu ernst. Tippe, um mehr zu lese
 Nur Richtwerte. Jedes Kind ist anders, nehmt die Zahlen nicht zu ernst.	Solo valori indicativi. Ogni bambino è diverso, non prendete i numeri troppo sul serio.
 Warum die Werte nur Richtwerte sind	Perché i valori sono solo indicativi
 Infos zu Krankheit und Unfall	Informazioni su malattie e incidenti
-Allgemeine Informationen öffentlicher Stellen zum Nachlesen. Die App beurteilt nicht, was dein Kind hat. Wirkt es schwer krank oder bist du unsicher, hol immer Hilfe.	Informazioni generali di enti pubblici da consultare. L’app non valuta che cosa ha il tuo bambino. Se sembra molto malato o hai dubbi, chiedi sempre aiuto.
+Allgemeine Informationen öffentlicher Stellen zum Nachlesen. Die App beurteilt nicht, was dein Kind hat. Wirkt dein Kind schwer krank oder bist du unsicher, hol immer Hilfe.	Informazioni generali di enti pubblici da consultare. L’app non valuta che cosa ha il tuo bambino. Se sembra molto malato o hai dubbi, chiedi sempre aiuto.
 Warnzeichen für den Notruf 112	Segnali d’allarme per chiamare il 112
 Babys unter drei Monaten	Neonati sotto i tre mesi
 Themen zum Nachlesen	Argomenti da consultare
@@ -2629,7 +2629,7 @@ Eine Woche weiter	Una settimana avanti
 Gericht, zum Beispiel Nudeln mit Tomatensoße	Piatto, per esempio pasta al pomodoro
 Notiz (optional), zum Beispiel ohne Nüsse	Nota (facoltativa), per esempio senza noci
 Schulferien	Vacanze scolastiche
-Für jedes Kind eigene, falls es in einem anderen Bundesland zur Schule geht. In den Ferien erinnert der Stundenplan nicht ans Packen.	Separate per ogni bambino, se uno va a scuola in un altro Land. Durante le vacanze l’orario non ricorda di preparare lo zaino.
+Für jedes Kind eigene, falls die Schule in einem anderen Bundesland liegt. In den Ferien erinnert der Stundenplan nicht ans Packen.	Separate per ogni bambino, se uno va a scuola in un altro Land. Durante le vacanze l’orario non ricorda di preparare lo zaino.
 Bundesland wählen	Scegli il Land
 Bundesland: {0}	Land: {0}
 noch {0} Tage	ancora {0} giorni
@@ -2909,7 +2909,7 @@ Gerade bei den Eltern	Ora dai genitori
 Notfallkarte und Nummern	Scheda di emergenza e numeri
 Du sollst übernehmen: {0}. Bitte bestätigen.	Ti chiedono di occuparti di: {0}. Conferma, per favore.
 Tagesplan	Programma del giorno
-Sobald dir ein Kind übergeben ist, erscheint es hier mit Notfallkarte und Tagesplan.	Appena ti viene affidato un bambino, appare qui con scheda di emergenza e programma del giorno.
+Übergebene Kinder erscheinen hier mit Notfallkarte und Tagesplan.	Appena ti viene affidato un bambino, appare qui con scheda di emergenza e programma del giorno.
 Eigenes Kind eintragen	Aggiungi un figlio tuo
 Angeboten. {0} bekommt eine Nachricht und bestätigt in der App.	Proposto. {0} riceve un messaggio e conferma nell’app.
 Wieder bei euch. Auf dem anderen Handy verschwinden die Einträge beim nächsten Abgleich.	Di nuovo da voi. Sull’altro telefono le voci scompaiono alla prossima sincronizzazione.
@@ -3019,7 +3019,7 @@ alle Kategorien	tutte le categorie
 {0} Kategorien	{0} categorie
 Betreust du selbst Kinder, nimmst du hier die Einladung der Eltern an.	Se sei tu a occuparti di bambini, accetta qui l’invito dei genitori.
 Damit trägst du Schlaf ein: ein Tipp beim Einschlafen, einer beim Aufwachen.	Così registri il sonno: un tocco quando si addormenta, uno quando si sveglia.
-Der Bogen zeigt, wie lange dein Kind wach ist oder schläft und wann es wohl müde wird. Alle Zeiten sind Schätzungen.	L’arco mostra da quanto tempo il tuo bambino è sveglio o dorme e quando probabilmente avrà sonno. Tutti gli orari sono stime.
+Der Bogen zeigt, wie lange dein Kind wach ist oder schläft und wann die nächste Müdigkeit zu erwarten ist. Alle Zeiten sind Schätzungen.	L’arco mostra da quanto tempo il tuo bambino è sveglio o dorme e quando probabilmente avrà sonno. Tutti gli orari sono stime.
 Der Stern holt einen Punkt ganz nach oben. So findest du ihn schnell wieder.	La stella porta una voce in cima. Così la ritrovi subito.
 Die Statistik fasst eure Einträge zusammen. Tippe auf den Reiter.	La statistica riassume le vostre annotazioni. Tocca la scheda.
 Die fertige Karte kannst du ausdrucken oder jemandem schicken.	Puoi stampare la tessera finita o inviarla a qualcuno.
@@ -3098,7 +3098,6 @@ Musik, Abendritual, Bildkarten, Sanduhr und Hobbys	Musica, rituale della sera, c
 Pinne eine kurze Nachricht an, getippt, gesprochen oder als Aufnahme. Einkaufslisten, Aufgaben und Abstimmungen findest du im Reiter Orga.	Appendi un breve messaggio, scritto, dettato o registrato. Liste della spesa, compiti e votazioni sono nella scheda Orga.
 Pinnwand, Aufgabenverteilung, Abstimmungen und Übergabe	Bacheca, divisione dei compiti, votazioni e passaggio di consegne
 Schule, Kita, Haushalt oder Pinnwand: Blendet aus, was ihr nicht braucht. Dann bleibt die App übersichtlich.	Scuola, asilo, casa o bacheca: nascondete ciò che non vi serve. Così l’app resta chiara.
-Schulferien, Speiseplan, Elternabende und Fristen	Vacanze scolastiche, menu, riunioni e scadenze
 Speichere ab und zu eine Sicherung in einem Cloud-Speicher, zum Beispiel Google Drive. Das geht in den Einstellungen unter „Daten und Sicherung“.	Ogni tanto salva un backup su Google Drive (per esempio). Si fa nelle impostazioni, in «Dati e backup».
 Spielen und Rituale	Giochi e rituali
 Sprachnachricht	Messaggio vocale
@@ -3134,7 +3133,6 @@ Zuletzt abgeglichen am {0} Uhr	Ultima sincronizzazione: {0}
 Zwergentakt gleicht im WLAN und im Mobilfunk ab. Die Datei überträgt aber die App eures Speicherorts, zum Beispiel Google Drive, und die wartet oft auf WLAN. Stellt das bitte auf jedem Handy der Familie um:	Zwergentakt si sincronizza con il Wi-Fi e con i dati mobili. Ma il file lo trasferisce Google Drive (per esempio), che spesso aspetta il Wi-Fi. Cambiatelo su ogni telefono della famiglia:
 Bei geschlossener App wird etwa alle 15 Minuten abgeglichen, im Mobilfunk etwa alle 30 Minuten, im Stromsparmodus seltener.	Con l’app chiusa la sincronizzazione avviene circa ogni 15 minuti, con i dati mobili circa ogni 30, più raramente in risparmio energetico.
 Im Mobilfunk spart Zwergentakt Daten: Eigene Einträge gehen gebündelt raus, höchstens einmal pro Minute. Neues von den anderen holt die App alle 5 Minuten, bei geschlossener App etwa alle 30 Minuten. Ein Tipp auf die Leiste gleicht sofort ab.	Con i dati mobili Zwergentakt risparmia dati: le tue voci partono raggruppate, al massimo una volta al minuto. L’app cerca le novità degli altri ogni 5 minuti e, quando è chiusa, circa ogni 30. Un tocco sulla barra sincronizza subito.
-Pinnwand, Abstimmungen, Einkaufslisten, Übergaben und Abgleich	Bacheca, votazioni, liste della spesa, affidamenti e sincronizzazione
 Wenn der Abgleich nicht klappt	Quando la sincronizzazione non riesce
 Hinweis schließen	Chiudi l’avviso
 Seit {0} nicht abgeglichen	Non sincronizzato da {0}
@@ -3280,11 +3278,11 @@ Hinweis bei ungewöhnlich viel Schlaf	Avviso se dorme insolitamente tanto
 Schläft ein Kind deutlich mehr als sonst, erklärt die App mögliche Gründe und wann ihr Hilfe holen solltet.	Se un bambino dorme molto più del solito, l’app spiega i possibili motivi e quando chiedere aiuto.
 Schläft mehr als sonst	Dorme più del solito
 In den letzten 24 Stunden {0} mehr als an den Tagen davor.	Nelle ultime 24 ore {0} in più rispetto ai giorni precedenti.
-Schon {0} am Stück. Ist dein Kind längst wach, trage es nach.	Già {0} di fila. Se è sveglio da tempo, annotalo.
+Schon {0} am Stück. Ist dein Kind längst wach, trage das nach.	Già {0} di fila. Se è sveglio da tempo, annotalo.
 Tippe, um zu lesen, worauf du achten solltest.	Tocca per leggere a cosa fare attenzione.
-Lässt sich kaum oder gar nicht wecken, ist schlaff, atmet schwer oder sehr schnell, hat blaue, graue oder sehr blasse Haut. Auch wenn es nach einem Sturz auf den Kopf ungewöhnlich müde ist.	Si sveglia a fatica o per niente, è floscio, respira con difficoltà o molto in fretta, ha la pelle blu, grigia o molto pallida. Anche se dopo una caduta sulla testa è insolitamente stanco.
+Lässt sich kaum oder gar nicht wecken, ist schlaff, atmet schwer oder sehr schnell, hat blaue, graue oder sehr blasse Haut. Auch bei ungewöhnlicher Müdigkeit nach einem Sturz auf den Kopf.	Si sveglia a fatica o per niente, è floscio, respira con difficoltà o molto in fretta, ha la pelle blu, grigia o molto pallida. Anche se dopo una caduta sulla testa è insolitamente stanco.
 Wirkt auch wach teilnahmslos oder auffällig ruhig, trinkt nicht, hat kaum nasse Windeln oder Fieber dazu.	Anche da sveglio sembra apatico o stranamente tranquillo, non beve, ha pochissimi pannolini bagnati o anche febbre.
-Lässt es sich gut wecken, ist danach wach und trinkt normal, ist ein Tag mit mehr Schlaf oft harmlos. Nach einer Impfung ist Müdigkeit für ein bis drei Tage bekannt. Auch ein Wachstumsschub, ein Infekt oder eine kurze Nacht davor können dahinterstecken. Miss Fieber und sieh öfter nach deinem Kind.	Se si sveglia bene, poi è vigile e beve normalmente, un giorno con più sonno è spesso innocuo. Dopo una vaccinazione è nota una stanchezza di uno o tre giorni. Possono esserci dietro anche uno scatto di crescita, un’infezione o una notte corta. Misura la febbre e controlla il bambino più spesso.
+Lässt sich dein Kind gut wecken, ist danach wach und trinkt normal, ist ein Tag mit mehr Schlaf oft harmlos. Nach einer Impfung ist Müdigkeit für ein bis drei Tage bekannt. Auch ein Wachstumsschub, ein Infekt oder eine kurze Nacht davor können dahinterstecken. Miss Fieber und sieh öfter nach deinem Kind.	Se si sveglia bene, poi è vigile e beve normalmente, un giorno con più sonno è spesso innocuo. Dopo una vaccinazione è nota una stanchezza di uno o tre giorni. Possono esserci dietro anche uno scatto di crescita, un’infezione o una notte corta. Misura la febbre e controlla il bambino più spesso.
 Nur Richtwerte. Hast du ein ungutes Gefühl, hol dir Hilfe.	Solo valori indicativi. Se hai un brutto presentimento, chiedi aiuto.
 Reaktionen nach Impfungen (gesundheit.gv.at)	Reazioni dopo le vaccinazioni (gesundheit.gv.at)
 Warnzeichen bei Kindern unter fünf (NHS)	Segnali d’allarme nei bambini sotto i cinque anni (NHS)
@@ -3470,7 +3468,7 @@ Die ganze Packliste wird bei allen in der Familie gelöscht.	Tutta la lista dei 
 Die gemeinsame Datei wird kleiner und bleibt auch nach Jahren schnell. Die App stellt von selbst um, sobald alle Handys der Familie 6.0 haben, und legt vorher eine Kopie an. Du musst nichts tun.	Il file comune diventa più piccolo e resta veloce anche dopo anni. L’app passa da sola al nuovo formato appena tutti i telefoni della famiglia hanno la 6.0 e prima fa una copia. Non devi fare nulla.
 Diese Datei ist nicht verschlüsselt. Jeder, der sie öffnet, kann alles lesen. Zum Sichern nimm besser „Sicherung speichern“.	Questo file non è cifrato. Chiunque lo apra può leggere tutto. Per un backup usa piuttosto «Salva backup».
 Dieser Eintrag lässt sich nicht mehr lesen.	Questa voce non è più leggibile.
-Drei Minuten ohne Ton zeigen das Wichtigste. Du findest es unter „Mehr“, es lädt erst auf deinen Tipp.	Tre minuti senza audio mostrano le cose più importanti. Lo trovi in «Altro», si carica solo se lo tocchi.
+Vier Minuten ohne Ton zeigen das Wichtigste. Du findest es unter „Mehr“, es lädt erst auf deinen Tipp.	Quattro minuti senza audio mostrano le cose più importanti. Lo trovi in «Altro», si carica solo se lo tocchi.
 Vier Minuten, ohne Ton: die wichtigsten Stellen der App. Das Video wird einmal von GitHub geladen, etwa 4 MB. GitHub sieht dabei die IP-Adresse, Einträge werden nicht übertragen. Familie und Namen im Video sind erfunden.	Quattro minuti, senza audio: i punti più importanti dell’app. Il video viene caricato una volta da GitHub, circa 4 MB. GitHub vede l’indirizzo IP, le voci non vengono trasmesse. Famiglia e nomi nel video sono inventati.
 Ein Tipp auf das Mikrofon genügt	Basta un tocco sul microfono
 Ein Tipp auf das Mikrofon macht eine Pause.	Tocca il microfono per mettere in pausa.
@@ -3773,10 +3771,8 @@ Archiv	Archivio
 Hier stehen die neuesten {0} erledigten Termine. Ältere findet die Suche unter „Mehr“.	Qui ci sono i {0} appuntamenti conclusi più recenti. La ricerca in «Altro» trova quelli più vecchi.
 Erledigte Termine, für alle in der Familie.	Appuntamenti conclusi, per tutta la famiglia.
 Was passiert nach einem Termin?	Cosa succede dopo un appuntamento?
-Sechs Stunden nach dem Beginn fragt die App in einem Fenster, ob der Termin erledigt ist. „Erledigt“ legt ihn ins Archiv, „Verschieben“ gibt ihm einen neuen Tag, und bei „Später“ fragt sie am nächsten Tag noch einmal. Das Archiv steht unten bei den Terminen. Gefragt wird nur, wer den Termin ändern darf, und nur bei einmaligen Terminen der letzten zwei Wochen.\n\nMit „Gelesen“ verschwindet ein Termin von „Heute“, aber nur auf diesem Handy. Die Erinnerung kommt trotzdem.	Sei ore dopo l’inizio una finestra chiede se l’appuntamento è concluso. «Fatto» lo mette in archivio, «Sposta» gli dà un nuovo giorno e con «Più tardi» l’app lo chiede di nuovo il giorno dopo. L’archivio è in fondo agli appuntamenti. Viene chiesto solo a chi può modificare l’appuntamento, e solo per appuntamenti singoli delle ultime due settimane.\n\nCon «Letto» un appuntamento sparisce da «Oggi», ma solo su questo telefono. Il promemoria arriva comunque.
 Nach dem Termin	Dopo l’appuntamento
 Sechs Stunden danach fragt die App, ob er erledigt ist oder verschoben werden soll. Erledigtes liegt im Archiv, und „Gelesen“ räumt Termine von „Heute“ weg.	Sei ore dopo l’app chiede se è concluso o da spostare. Quelli conclusi sono in archivio, e «Letto» toglie gli appuntamenti da «Oggi».
-Im Archiv liegen erledigte Termine. Die App fragt sechs Stunden nach einem Termin, ob er erledigt ist.	In archivio ci sono gli appuntamenti conclusi. Sei ore dopo un appuntamento l’app chiede se è concluso.
 Ab wann gilt die Änderung?	Da quando vale la modifica?
 Ab {0} beenden	Termina da {0}
 Alle 3 Monate	Ogni 3 mesi
@@ -3958,7 +3954,6 @@ Kita oder Schule wartet auf eine Antwort.	Asilo o scuola aspetta una risposta.
 Kita oder Schule wartet auf {0} Antworten.	Asilo o scuola aspetta {0} risposte.
 Kita und Schule per QR-Code (Beta)	Asilo e scuola tramite codice QR (beta)
 Kita, Schule oder Verein bekommt nur, was du auswählst, und gibt dir Elternbriefe und Termine zurück. Alles wandert als verschlüsselter QR-Code von Bildschirm zu Kamera. Das ist noch eine Beta, und die Einrichtung braucht Zwergentakt auch.	Asilo, scuola o associazione riceve solo ciò che scegli e ti dà lettere e appuntamenti. Tutto passa come codice QR cifrato da schermo a fotocamera. È ancora una beta, e anche l’organizzazione ha bisogno di Zwergentakt.
-Kita, Übergabe per QR-Code, Babysitter und Tagesmutter	Asilo, consegna tramite codice QR, babysitter e tagesmutter
 Kontakte und weitere Angaben trägst du auf der Notfallkarte ein, Abholberechtigte unter „Kita“.	Contatti e altri dati si inseriscono nella scheda di emergenza, chi può venire a prendere in «Nido o asilo».
 Langsamer	Più lento
 Lesen kann sie nur, wer die Datei und einen gültigen Code hat. Jede Person hat einen eigenen. Der Einladungscode gilt einmal, danach bekommt das Handy einen neuen. Google Drive oder ein anderer Speicherort sieht nur eine verschlüsselte Datei (AES-256) mit Name, Größe und Zeit.	Può leggerlo solo chi ha il file e un codice valido. Ogni persona ha il suo. Il codice d’invito vale una volta, poi il telefono ne riceve uno nuovo. Google Drive o un altro luogo vede solo un file cifrato (AES-256) con nome, dimensione e ora.
@@ -3974,7 +3969,7 @@ Nachricht der Familie	Messaggio della famiglia
 Name, zum Beispiel Kita Sonnenschein	Nome, per esempio Asilo Raggio di sole
 Name, zum Beispiel Tablet Marienkäfer	Nome, per esempio Tablet Coccinelle
 Neue Codes für alle anderen	Codici nuovi per tutti gli altri
-Noch kein Kind. Sobald eine Familie ihren Code zeigt und du ihn scannst, steht es hier.	Ancora nessun bambino. Appena una famiglia mostra il suo codice e lo scansioni, compare qui.
+Noch kein Kind. Sobald du den Code einer Familie scannst, steht das Kind hier.	Ancora nessun bambino. Appena una famiglia mostra il suo codice e lo scansioni, compare qui.
 Noch keine Angaben gezeigt	Nessun dato ancora mostrato
 Ohne eigenes Gerät	Senza dispositivo proprio
 Organisation	Organizzazione
@@ -4584,7 +4579,6 @@ Abgeholt: {0}	Ritirato: {0}
 Bei Übergaben zeigt die App nur noch einen Code. Ist es viel, verbindet er die beiden Android-Handys direkt, ohne Internet und verschlüsselt.	Per le consegne l’app mostra ora un solo codice. Se i dati sono molti, collega direttamente i due telefoni Android, cifrato e senza internet.
 Beide Geräte müssen im selben WLAN sein. Das andere verbindet sich nach dem Scannen von selbst.	I due dispositivi devono essere nella stessa rete Wi-Fi. L’altro si collega da solo dopo la scansione.
 Der Code verbindet die beiden Handys, die Angaben gehen dann direkt hinüber. Dafür öffnet dieses Handy kurz ein eigenes WLAN, das nicht ins Internet führt. Android fragt deshalb nach „Geräte in der Nähe“. Deinen Standort nutzt die App nicht.	Il codice collega i due telefoni, poi i dati passano direttamente. Per questo il telefono apre per poco una propria rete Wi-Fi che non porta a internet. Perciò Android chiede dei «Dispositivi nelle vicinanze». L’app non usa la tua posizione.
-Der Termin wiederholt sich. Gelöscht werden alle Tage.	L’appuntamento si ripete. Verranno eliminati tutti i giorni.
 Die Geräte haben sich nicht gefunden. Lass den Code auf dem anderen Gerät offen, schalte hier WLAN ein, scanne noch einmal und tippe bei der Frage von Android auf „Verbinden“. Klappt es nicht, tippe dort auf „Klappt nicht?“.	I dispositivi non si sono trovati. Lascia aperto il codice sull’altro dispositivo, attiva qui il Wi-Fi, scansiona di nuovo e tocca «Connetti» quando Android lo chiede. Se non funziona, tocca lì «Non funziona?».
 Dieses Handy ist in keinem WLAN und kann gerade keines öffnen. Schalte WLAN ein und den Flugmodus oder einen eigenen Hotspot aus. Oder lass viele kleine Codes nacheinander durchlaufen.	Questo telefono non è in nessuna rete Wi-Fi e ora non può aprirne una. Attiva il Wi-Fi e disattiva la modalità aereo o il tuo hotspot. Oppure lascia scorrere molti piccoli codici.
 Direkt abgeglichen: {0}	Sincronizzato direttamente: {0}
@@ -4626,9 +4620,9 @@ Drei passen in die Leiste. Nimm zuerst einen Eintrag heraus.	Nella barra ci stan
 Darf ich die App auch geschäftlich nutzen?	Posso usare l’app anche per lavoro?
 Ja. Private und geschäftliche Nutzung sind gleichgestellt. Familien, Kitas, Tagespflege, Hebammen, Schulen, Vereine und Firmen nutzen die aktuellen Versionen kostenlos. Spätere Versionen können kostenpflichtige Teile enthalten, die sind dann gekennzeichnet. Die App verkaufen oder kommerziell anbieten darf niemand.	Sì. L’uso privato e quello professionale sono trattati allo stesso modo. Famiglie, asili, tagesmutter, ostetriche, scuole, associazioni e aziende usano gratis le versioni attuali. Le versioni future potranno contenere parti a pagamento, che saranno indicate. Nessuno può vendere l’app o offrirla a fini commerciali.
 Darf ich den Quellcode verändern?	Posso modificare il codice sorgente?
-Ja, aber nur für dich privat. Veränderte Fassungen darfst du nicht veröffentlichen, weitergeben oder kommerziell anbieten. Offen ist der Quellcode, damit alle nachsehen können, was die App mit ihren Daten macht. Die unveränderte App darfst du gern kostenlos weitergeben.	Sì, ma solo per uso privato. Non puoi pubblicare, cedere ad altri o offrire a fini commerciali versioni modificate. Il codice sorgente è aperto perché tutti possano vedere che cosa fa l’app con i loro dati. Puoi condividere gratis l’app non modificata.
+Ja, privat: für dich, deine Familie, Freunde und private Elterngruppen. Auch Kitas, Schulen, gemeinnützige Vereine und Ehrenamtliche dürfen ihn für den eigenen Bedarf verändern. Veränderte Fassungen darfst du nicht veröffentlichen, darüber hinaus weitergeben oder kommerziell anbieten. Offen ist der Quellcode, damit alle nachsehen können, was die App mit ihren Daten macht. Die unveränderte App darfst du gern kostenlos weitergeben.	Sì, in privato: per te, la tua famiglia, gli amici e i gruppi privati di genitori. Anche asili, scuole, associazioni senza scopo di lucro e volontari possono modificarlo per le proprie esigenze. Non puoi pubblicare, cedere al di fuori di questa cerchia o offrire a fini commerciali versioni modificate. Il codice sorgente è aperto perché tutti possano vedere che cosa fa l’app con i loro dati. Puoi condividere gratis l’app non modificata.
 Private und geschäftliche Nutzung sind gleichgestellt: Auch Einrichtungen nutzen die aktuellen Versionen kostenlos.	L’uso privato e quello professionale sono trattati allo stesso modo: anche le strutture usano gratis le versioni attuali.
-Die aktuellen Versionen sind kostenlos, privat wie geschäftlich. Den Quellcode darf jeder ansehen und für sich privat verändern. Veränderte Fassungen zu veröffentlichen oder die App kommerziell anzubieten ist nicht erlaubt.	Le versioni attuali sono gratuite, per uso privato e professionale. Tutti possono vedere il codice sorgente e modificarlo per uso privato. Non è consentito pubblicare versioni modificate né offrire l’app a fini commerciali.
+Die aktuellen Versionen sind kostenlos, privat wie geschäftlich. Den Quellcode darf jeder ansehen und privat, für die eigene Kita oder ein Ehrenamt verändern. Veränderte Fassungen zu veröffentlichen oder die App kommerziell anzubieten ist nicht erlaubt.	Le versioni attuali sono gratuite, per uso privato e professionale. Tutti possono vedere il codice sorgente e modificarlo in privato, per il proprio asilo o il volontariato. Non è consentito pubblicare versioni modificate né offrire l’app a fini commerciali.
 Schlaf unter 5 Minuten zählt nicht und wird nicht gespeichert.	Il sonno sotto i 5 minuti non conta e non viene salvato.
 Den Guide findest du jederzeit ganz unten im Reiter „Mehr“.	Trovi la guida in ogni momento in fondo alla scheda «Altro».
 Von Seite zu Seite: Heute, Tagebuch, Orga, Statistik und Mehr liegen nebeneinander, nach links kommt die nächste. Auf allen anderen Seiten geht es nach rechts zurück.\n\nZum Blättern: auf „Heute“ auf Datum, Bogen und der Karte darunter von Tag zu Tag, dazu im Kalender, bei Hobbys, Speiseplan und Budgetplaner, beim Nachtragen im Tagebuch und bei Fotos im Album.\n\nZum Abhaken: Aufgaben, Gewohnheiten, Hausaufgaben und Einkäufe nach rechts wischen. Zum Löschen: Termine in „Alle Termine“, Nachrichten an der Familienpinnwand und Einkäufe nach links wischen. „Rückgängig“ oder eine Nachfrage schützt vor Versehen.\n\nVon oben nach unten gewischt, gleicht die App ab. Für alles gibt es weiter einen Knopf. Mit der Maus am Computer lässt sich nicht wischen, mit dem Finger auf einem Touchscreen schon. Auch Gerichte im Speiseplan löschst du mit einem Wisch nach links.	Da una pagina all’altra: Oggi, Diario, Orga, Statistica, Altro sono affiancate, verso sinistra arriva la successiva. In tutte le altre pagine, scorrere verso destra torna indietro.\n\nPer cambiare pagina: su «Oggi» scorri sulla data, sull’arco o sulla scheda sotto per passare da un giorno all’altro. Funziona anche nel calendario, negli hobby, nel menù settimanale e nel budget, quando aggiungi voci passate nel diario e nelle foto dell’album.\n\nPer spuntare: scorri verso destra compiti, abitudini, compiti di scuola e spesa. Per eliminare: scorri verso sinistra gli appuntamenti in «Tutti gli appuntamenti», i messaggi della bacheca di famiglia e la spesa. Un pulsante per annullare o una domanda evita errori.\n\nScorrendo dall’alto verso il basso l’app si sincronizza. C’è sempre un pulsante per tutto. Con il mouse del computer non si può scorrere, con il dito su uno schermo touch sì. Anche i piatti del menù si eliminano scorrendo verso sinistra.
@@ -4763,3 +4757,697 @@ Das entscheidest du für jede Person einzeln, auch bei Großeltern. Beides zusam
 Wie soll die Person dabei sein?	Come deve partecipare la persona?
 In welche Familie?	In quale famiglia?
 Eine Rolle wirkt erst, wenn die Person mit einer Einladung auf dem eigenen Handy zur Familie gehört. Wer nur über „Betreuung“ verbunden ist, sieht außerhalb einer Übergabe nichts.	Un ruolo ha effetto solo quando la persona fa parte della famiglia sul suo telefono grazie a un invito. Chi è collegato solo tramite «Assistenza» non vede nulla al di fuori di una consegna.
+2 Std vorher	2 h prima
+Alle Termine aus dieser Datei sind schon eingetragen.	Tutti gli appuntamenti di questo file sono già inseriti.
+Alle abwählen	Deseleziona tutto
+Alle auswählen	Seleziona tutto
+Alle löschen	Elimina tutti
+Alle zwei Wochen	Ogni due settimane
+Als Bild versenden	Invia come immagine
+Angaben für Kita oder Schule, Babysitter und Tagesmutter	Informazioni per asilo o scuola, babysitter e tagesmutter
+Das Bild konnte nicht erstellt werden.	Non è stato possibile creare l’immagine.
+Das Einlesen ist einmalig und kein Abgleich. Höchstens 500 Termine gehen auf einmal. Wiederholungen, die Zwergentakt nicht kennt, werden für ein Jahr einzeln eingetragen.	L’importazione avviene una sola volta e non sincronizza. Al massimo 500 appuntamenti alla volta. Le ripetizioni che Zwergentakt non conosce vengono inserite una per una per un anno.
+Das ist keine Kalenderdatei. Sie endet meist auf .ics.	Questo non è un file di calendario. Di solito termina con .ics.
+Der Kalender beginnt immer beim aktuellen Monat, und „Was möchtet ihr festhalten?“ fragt jetzt auch nach der Kita. Im Browser und unter Windows stimmt jetzt die Sommerzeit. Prüft dort eingetragene Termine für den Sommer, sie können um eine Stunde verschoben sein.	Il calendario inizia sempre dal mese corrente e «Cosa volete annotare?» ora chiede anche dell’asilo. Nel browser e su Windows l’ora legale ora è corretta. Controllate gli appuntamenti estivi inseriti lì, possono essere spostati di un’ora.
+Der Termin dauert länger als der Abstand bis zum nächsten Mal.	L’appuntamento dura più dell’intervallo fino alla volta successiva.
+Der Termin wiederholt sich. Soll er nur einmal ausfallen oder ganz weg?	L’appuntamento si ripete. Deve saltare solo una volta o essere eliminato del tutto?
+Diese Woche	Questa settimana
+Dieser Monat	Questo mese
+Einmal ausfallen lassen	Salta una volta
+Eltern übernehmen Termine aus Dateien mit der Endung .ics, zum Beispiel vom Verein oder vom Abfallkalender. Vorher siehst du alles und wählst aus.	I genitori importano appuntamenti da file che terminano con .ics, per esempio dell’associazione o della raccolta rifiuti. Prima vedi tutto e scegli.
+Ende hinzufügen	Aggiungi fine
+Ende ändern	Modifica fine
+Fällt am {0} aus. Zurück geht es im Termin unter „Mehr“.	Salta il {0}. Puoi annullare nell’appuntamento, sotto «Altro».
+Fällt aus am {0}	Salta il {0}
+Gelesen wird nur auf diesem Gerät. Vergangenes fehlt hier. Tippe an, was nicht übernommen werden soll.	Il file viene letto solo su questo dispositivo. Il passato non compare. Tocca ciò che non va importato.
+Im Archiv liegen erledigte Termine. Hier verschickst du den Kalender auch als Bild und liest Kalenderdateien ein.	In archivio ci sono gli appuntamenti conclusi. Qui invii anche il calendario come immagine e importi file di calendario.
+In dieser Datei stehen keine kommenden Termine.	In questo file non ci sono appuntamenti futuri.
+Ja, aus einer Kalenderdatei mit der Endung .ics. Viele Kalender, Schulen, Vereine und Abfallbetriebe bieten sie an. Eltern lesen sie unter „Alle Termine“, „Archiv, Export und mehr“ ein und wählen vorher aus, was übernommen wird. Gelesen wird nur auf diesem Gerät. Ändert sich der andere Kalender, liest du die Datei neu ein. Was schon eingetragen ist, kommt nicht doppelt.	Sì, da un file di calendario che termina con .ics. Molti calendari, scuole, associazioni e servizi rifiuti li offrono. I genitori li importano sotto «Tutti gli appuntamenti», «Archivio, esportazione e altro» e scelgono prima cosa importare. Il file viene letto solo su questo dispositivo. Se l’altro calendario cambia, importa di nuovo il file. Ciò che è già inserito non viene duplicato.
+Jährlich	Ogni anno
+Kalender als Bild versenden	Invia calendario come immagine
+Kalender versenden	Invia calendario
+Kalenderdatei einlesen (.ics)	Importa file di calendario (.ics)
+Kalenderdateien (.ics)	File di calendario (.ics)
+Kalenderdateien einlesen	Importare file di calendario
+Kann ich Termine aus einem anderen Kalender übernehmen?	Posso importare appuntamenti da un altro calendario?
+Kleine Korrekturen	Piccole correzioni
+Länger als ein Jahr geht nicht.	Non può durare più di un anno.
+Mehr: Wiederholen, Erinnern, Notiz	Altro: ripetizione, promemoria, nota
+Mit Terminliste	Con elenco degli appuntamenti
+Mitbringliste, Schließtage, Speiseplan und wer abholen darf	Cose da portare, giorni di chiusura, menu e chi può ritirare
+Neue Wiederholungen	Nuove ripetizioni
+Nur Kalenderansicht	Solo vista calendario
+Nur am {0}	Solo il {0}
+Ohne Ende	Senza fine
+Ohne Liste, Orte und Notizen. Private Termine stehen nur als „Privater Termin“ darin. Wer die Datei bekommt, kann sie lesen.	Senza elenco, luoghi e note. Gli appuntamenti privati compaiono solo come «Appuntamento privato». Chi riceve il file può leggerlo.
+Schulferien, Elternabende und Fristen	Vacanze scolastiche, riunioni e scadenze
+Sechs Stunden nach dem Beginn, bei Terminen mit Ende nach dem Ende, fragt die App in einem Fenster, ob der Termin erledigt ist. „Erledigt“ legt ihn ins Archiv, „Verschieben“ gibt ihm einen neuen Tag, und bei „Später“ fragt sie am nächsten Tag noch einmal. Das Archiv steht unten bei den Terminen. Gefragt wird nur, wer den Termin ändern darf, und nur bei einmaligen Terminen der letzten zwei Wochen.\n\nMit „Gelesen“ verschwindet ein Termin von „Heute“, aber nur auf diesem Handy. Die Erinnerung kommt trotzdem.	Sei ore dopo l’inizio, o dopo la fine se c’è, una finestra chiede se l’appuntamento è concluso. «Fatto» lo mette in archivio, «Sposta» gli dà un nuovo giorno e con «Più tardi» l’app lo chiede di nuovo il giorno dopo. L’archivio è in fondo agli appuntamenti. Viene chiesto solo a chi può modificare l’appuntamento, e solo per appuntamenti singoli delle ultime due settimane.\n\nCon «Letto» un appuntamento sparisce da «Oggi», ma solo su questo telefono. Il promemoria arriva comunque.
+Termine aus der Datei	Appuntamenti dal file
+Termine mit Ende und über mehrere Tage	Appuntamenti con fine e su più giorni
+Termine wiederholen sich auch alle zwei Wochen oder jährlich. Fällt einer einmal aus, bleibt der Rest der Reihe stehen.	Gli appuntamenti si ripetono anche ogni due settimane o ogni anno. Se uno salta, il resto della serie rimane.
+Tippe am Termin auf den Papierkorb und dann auf „Nur am“ mit dem Tag. Oder öffne den Termin und tippe unter „Mehr“ auf „Einmal ausfallen lassen“. Dort holst du den Tag auch wieder zurück.	Tocca il cestino dell’appuntamento e poi «Solo il» con il giorno. Oppure apri l’appuntamento e tocca «Salta una volta» sotto «Altro». Lì puoi anche ripristinare il giorno.
+Vom Elternabend bis zur Klassenfahrt: Beim Eintragen wählst du jetzt auch ein Ende oder ganze Tage. Das Formular ist kürzer, Seltenes steht hinter „Mehr“.	Dalla riunione dei genitori alla gita scolastica: ora puoi scegliere anche una fine o giorni interi. Il modulo è più breve, ciò che serve di rado sta sotto «Altro».
+Was soll darauf sein?	Cosa deve contenere?
+Welches Mal fällt aus?	Quale data salta?
+Wie lasse ich einen Termin einmal ausfallen?	Come faccio saltare un appuntamento una volta sola?
+Woche, Monat oder Jahr ohne Terminliste, als PDF oder als Bild zum direkten Verschicken.	Settimana, mese o anno senza elenco degli appuntamenti, come PDF o come immagine da inviare subito.
+Wähle mindestens einen Termin aus.	Scegli almeno un appuntamento.
+weitere bitte später neu einlesen	importa gli altri più avanti
+{0} Termine	{0} date
+Übernommen: {0}	Importati: {0}
+{0} bis {1} Uhr	{0} – {1}
+Alles, was danach in die Datei geschrieben wird, nicht mehr. Die App nimmt den Schlüssel der Person heraus und verschlüsselt alles Weitere mit einem neuen. Was die Person schon auf dem Handy hat, bleibt dort, und ältere Fassungen der Datei kann sie weiterhin öffnen, wenn sie eine hat. Nimm ihr deshalb auch am Speicherort den Zugriff, zum Beispiel in Google Drive. Alles Genaue steht unter „Mehr“, „Zugriff und Übertragung“.	Niente di ciò che viene scritto dopo nel file. L’app toglie la chiave della persona e cifra tutto il resto con una nuova. Ciò che la persona ha già sul telefono resta lì, e può ancora aprire versioni precedenti del file se ne ha una. Toglile quindi anche l’accesso in Google Drive (per esempio). Tutti i dettagli sono in «Altro», «Accesso e trasmissione».
+Andere Einrichtung	Altra struttura
+Aus früheren Gerichten wählen	Scegli tra i piatti precedenti
+Bitte erst aktualisieren	Prima aggiorna
+Bitte nimm mindestens Version 6.0.32.	Usa almeno la versione 6.0.32.
+Code abgelaufen	Codice scaduto
+Code für die Sicherung aus Zwergentakt: {0}	Codice del backup di Zwergentakt: {0}
+Code für diese Sicherung	Codice di questo backup
+Damit ein neues Handy nicht mit allem auf einmal beginnt. Ausgewählt ist, was im Alter deines Kindes die meisten brauchen. Alles andere ist da und nur ausgeblendet: Unten auf der Seite „Orga“ steht, was fehlt und wo du es einblendest, und die Suche unter „Mehr“ findet alles.	Perché un telefono nuovo non parta con tutto insieme. È selezionato ciò che serve di più all’età di tuo figlio o tua figlia. Tutto il resto c’è, è solo nascosto: in fondo alla pagina «Orga» vedi che cosa manca e dove mostrarlo, e la ricerca sotto «Altro» trova tutto.
+Das entfernte Gerät kennt euren bisherigen Schlüssel noch. Mit einem neuen kann es nichts mehr lesen, was Familien euch ab jetzt schicken.\n\nDanach zeigt ihr den anderen Geräten euren Stand, und jede Familie scannt euren Verbindungscode einmal neu. Kinder und Dokumente bleiben.	Il dispositivo rimosso conosce ancora la vostra chiave attuale. Con una nuova non potrà più leggere ciò che le famiglie vi inviano da ora in poi.\n\nPoi mostrate il vostro stato agli altri dispositivi e ogni famiglia scansiona ancora una volta il vostro codice di collegamento. Bambini e documenti restano.
+Das sind neue Eltern. Vergleiche die Prüfzahl mit der auf ihrem Handy:\n\n{0}	Sono genitori nuovi. Confronta il numero di controllo con quello sul loro telefono:\n\n{0}
+Der Code kommt aus einer älteren Version. Aktualisiere Zwergentakt auf dem anderen Handy und zeige den Code dort noch einmal.	Il codice viene da una versione precedente. Aggiorna Zwergentakt sull’altro telefono e mostra di nuovo lì il codice.
+Die .ics-Datei lesen zum Beispiel Google Kalender, Outlook und Apple ein. Private Termine fehlen darin ganz. Spätere Änderungen kommen dort nicht von selbst an.	Il file .ics si legge per esempio con Google Calendar, Outlook e Apple. Gli appuntamenti privati non ci sono affatto. Le modifiche successive non arrivano lì da sole.
+Die Einladung gilt 7 Tage. Auf dem anderen Handy muss mindestens Version 6.0.32 installiert sein.	L’invito vale 7 giorni. Sull’altro telefono serve almeno la versione 6.0.32.
+Die Rolle bestimmt, was jemand sehen und ändern darf. Jede Person hat einen eigenen Schlüssel, und jedes Handy prüft, von wem eine Änderung kommt. Bereiche, die jemand nicht sehen soll, liegen für diese Person unlesbar in der Datei. Das gilt, sobald alle Handys mindestens Version 6.0.32 haben. Wer die Familie verlässt, kann Neues nicht mehr lesen, behält aber, was schon auf dem Handy war.	Il ruolo stabilisce che cosa qualcuno può vedere e modificare. Ogni persona ha la propria chiave e ogni telefono controlla da chi viene una modifica. Le aree che qualcuno non deve vedere sono illeggibili per quella persona nel file. Questo vale appena tutti i telefoni hanno almeno la versione 6.0.32. Chi lascia la famiglia non può più leggere le novità, ma conserva ciò che era già sul telefono.
+Die gemeinsame Datei kommt nicht von Eltern eurer Familie. Sobald ein Elternteil abgleicht, geht es weiter.	Il file comune non viene dai genitori della vostra famiglia. Appena un genitore sincronizza, si continua.
+Die Übersicht aller Zähne lässt sich als Bild versenden oder ausdrucken.	La panoramica di tutti i denti si può inviare o stampare come immagine.
+Diese Rückgabe gilt nicht mehr. Jeder Code zählt nur einmal. Eure Einträge bleiben, wie sie sind.	Questa restituzione non è più valida. Ogni codice vale una sola volta. Le vostre voci restano come sono.
+Diese Übergabe gilt nicht mehr, jeder Code zählt nur einmal. Lass dir von den Eltern einen neuen zeigen.	Questa consegna non è più valida, ogni codice vale una sola volta. Fatti mostrare dai genitori un codice nuovo.
+Dieser Code öffnet deine Sicherungen auf einem anderen Handy. Ohne ihn kommt auch dort niemand an deine Einträge, auch du nicht. Er gilt für alle Sicherungen ab jetzt.	Questo codice apre i tuoi backup su un altro telefono. Senza, lì nessuno arriva alle tue voci, nemmeno tu. Vale per tutti i backup da ora in poi.
+Dieses Gerät kann nicht prüfen, von wem der Code kommt. Zeigt ihn noch einmal neu, er gilt eine Stunde. Ist das andere Gerät neu im Team oder hat es eine ältere Version, gleicht euch zuerst mit dem Gerät eines Admins ab.	Questo dispositivo non può controllare da chi viene il codice. Mostratelo di nuovo, vale un’ora. Se l’altro dispositivo è nuovo nel team o ha una versione precedente, sincronizzate prima con il dispositivo di un admin.
+Du bestimmst, wer was sieht	Decidi tu chi vede che cosa
+Eigene Rechte	Permessi propri
+Eigene Schlüssel für jede Person kommen beim nächsten Abgleich eines Elternteils.	Le chiavi proprie di ogni persona arrivano alla prossima sincronizzazione di un genitore.
+Eigene Schlüssel für jede Person kommen, sobald alle mindestens Version 6.0.32 haben. Es fehlt noch: {0}	Le chiavi proprie di ogni persona arrivano appena tutti hanno almeno la versione 6.0.32. Manca ancora: {0}
+Ein Code gilt nur eine Stunde. Lass ihn auf dem anderen Handy noch einmal zeigen. Hilft das nicht, geht auf einem der beiden Handys die Uhr falsch.	Un codice vale solo un’ora. Fallo mostrare di nuovo sull’altro telefono. Se non aiuta, l’orologio di uno dei due telefoni è sbagliato.
+Ein Code zur Übergabe gilt eine Stunde und nur einmal, eine Einladung 7 Tage. Für jede Übergabe gibt es neue Schlüssel.	Un codice di consegna vale un’ora e una sola volta, un invito 7 giorni. Ogni consegna usa chiavi nuove.
+Ein Code, der alles öffnet, entfällt. Jedes Handy prüft selbst, wer was ändern durfte, und verborgene Bereiche kann niemand sonst lesen. Die App stellt von selbst um, sobald alle Handys der Familie diese Version haben.	Non c’è più un codice che apre tutto. Ogni telefono controlla da sé chi poteva modificare che cosa, e nessun altro può leggere le aree nascoste. L’app passa da sola al nuovo sistema appena tutti i telefoni della famiglia hanno questa versione.
+Einkaufslisten, Essensplan, To-do-Liste, Budget, Vorrat und Packlisten	Liste della spesa, menu di casa, lista delle cose da fare, bilancio, scorte e liste dei bagagli
+Entfernt es im Team und sagt sofort eurem Träger Bescheid. Eine Meldung an die Datenschutzaufsicht kann innerhalb von 72 Stunden nötig sein. Das verlorene Gerät behält den bisherigen Schlüssel eurer Organisation. Nehmt danach einen neuen, die App fragt beim Entfernen. Dann scannen die Familien euren Verbindungscode einmal neu.	Rimuovetelo dal team e avvisate subito il vostro ente responsabile. Può essere necessaria una segnalazione all’autorità per la protezione dei dati entro 72 ore. Il dispositivo perso conserva la chiave attuale della vostra organizzazione. Prendetene poi una nuova, l’app lo chiede alla rimozione. Le famiglie scansionano quindi ancora una volta il vostro codice di collegamento.
+Essen eintragen: {0}	Inserisci un pasto: {0}
+Essensplan	Menu di casa
+Essensplan für zu Hause	Menu di casa
+Freiwillig. Deine Sicherungen öffnet nur dein Wiederherstellungscode.	Facoltativo. Solo il tuo codice di recupero apre i tuoi backup.
+Frühere Gerichte	Piatti precedenti
+Für andere Kalender (.ics)	Per altri calendari (.ics)
+Für den Anfang genügt wenig, der Rest bleibt ausgeblendet. Tippe an, was ihr sonst noch braucht. In den Einstellungen könnt ihr das jederzeit ändern.	Per iniziare basta poco, il resto rimane nascosto. Tocca ciò che vi serve in più. Potete cambiarlo in qualsiasi momento nelle impostazioni.
+Für den Anfang ist ausgewählt, was zum Alter passt. Tippe an, was dazukommt oder weg soll. In den Einstellungen könnt ihr das jederzeit ändern.	Per iniziare è selezionato ciò che è adatto all’età. Tocca ciò che vuoi aggiungere o togliere. Potete cambiarlo in qualsiasi momento nelle impostazioni.
+Gelten die Rechte auch, wenn jemand trickst?	I permessi valgono anche se qualcuno imbroglia?
+Gerade ausgeblendet, zurück unter „Menüs anpassen“: {0}	Nascosto al momento, si recupera in «Personalizza menu»: {0}
+Gesichert. Nur er öffnet deine Sicherungen auf einem anderen Handy.	Protetto. Solo questo codice apre i tuoi backup su un altro telefono.
+Gib den Code ein, den du zu dieser Sicherung notiert oder bekommen hast. Ältere Sicherungen öffnet ein Code aus eurer Familie, der damals auf dem Handy eines anderen Elternteils bei deinem Namen stand.	Inserisci il codice che hai annotato o ricevuto per questo backup. I backup più vecchi si aprono con un codice della vostra famiglia che allora era accanto al tuo nome sul telefono dell’altro genitore.
+Hat jede Person ihren eigenen Schlüssel, kann das Handy nicht gezeigte Bereiche auch in der Datei nicht lesen. Den Stand zeigt die Seite „Familie“ beim Abgleich.	Se ogni persona ha la propria chiave, il telefono non può leggere nemmeno nel file le aree non mostrate. La pagina «Famiglia» indica lo stato nella sincronizzazione.
+Heute zu Hause	Oggi a casa
+Ihr seid schon mit einer Einrichtung dieses Namens verbunden, aber der Schlüssel ist ein anderer. Das ist richtig, wenn sie ihn erneuert hat. Frag dort nach und vergleiche die Prüfzahl:\n\n{0}	Siete già collegati a una struttura con questo nome, ma la chiave è diversa. È giusto se l’ha rinnovata. Chiedi lì e confronta il numero di controllo:\n\n{0}
+Ja, sobald alle Handys der Familie mindestens Version 6.0.32 haben. Dann hat jede Person einen eigenen Schlüssel und unterschreibt damit, was sie einträgt. Jedes Handy prüft selbst, ob die Person das durfte, und übergeht alles andere. Bereiche, die jemand nicht sehen soll, liegen für diese Person unlesbar in der Datei. Einen Code, der alles öffnet, gibt es nicht mehr.\n\nEine Einladung gilt für eine Person, ein Handy und 7 Tage. Ein QR-Code zur Übergabe gilt eine Stunde und nur einmal. Was jemand schon gesehen hat, kann auch ein neuer Schlüssel nicht zurückholen.	Sì, appena tutti i telefoni della famiglia hanno almeno la versione 6.0.32. Allora ogni persona ha la propria chiave e firma ciò che inserisce. Ogni telefono controlla da sé se la persona poteva farlo e ignora tutto il resto. Le aree che qualcuno non deve vedere sono illeggibili per quella persona nel file. Non c’è più un codice che apre tutto.\n\nUn invito vale per una persona, un telefono e 7 giorni. Un codice QR di consegna vale un’ora e una sola volta. Ciò che qualcuno ha già visto non si può riprendere nemmeno con una chiave nuova.
+Ja. Unter „Alle Termine“, „Archiv, Export und mehr“, „Kalender exportieren“ speicherst du eine Kalenderdatei mit der Endung .ics. Google Kalender, Outlook, Apple und viele andere lesen sie ein. Private Termine fehlen darin ganz. Die Datei ist eine Momentaufnahme: Ändert sich bei euch etwas, speicherst du sie neu.	Sì. In «Tutti gli appuntamenti», «Archivio, esportazione e altro», «Esporta calendario» salvi un file di calendario con estensione .ics. Lo leggono Google Calendar, Outlook, Apple e molti altri. Gli appuntamenti privati non ci sono affatto. Il file è un’istantanea: se qualcosa cambia, salvalo di nuovo.
+Jede Person hat ihren eigenen Schlüssel. Rechte gelten auch, wenn jemand eine veränderte App benutzt.	Ogni persona ha la propria chiave. I permessi valgono anche se qualcuno usa un’app modificata.
+Jede Person mit eigenem Schlüssel	Ogni persona con la propria chiave
+Jedes Handy prüft selbst, ob eine Änderung erlaubt war, auch wenn jemand eine veränderte App benutzt. Das gilt, sobald alle Handys mindestens Version 6.0.32 haben und jede Person ihren eigenen Schlüssel hat. Vorher verhindern die Rollen nur versehentliche Änderungen.	Ogni telefono controlla da sé se una modifica era permessa, anche se qualcuno usa un’app modificata. Questo vale appena tutti i telefoni hanno almeno la versione 6.0.32 e ogni persona ha la propria chiave. Prima i ruoli evitano solo modifiche per sbaglio.
+Kann ich unsere Termine in einen anderen Kalender mitnehmen?	Posso portare i nostri appuntamenti in un altro calendario?
+Mit Code	Con codice
+Mit einem Code, den du dir einmal aufschreibst, oder mit einem eigenen Passwort. Beides öffnet die Sicherung auch auf einem neuen Handy. Auf diesem Handy fragt die App nicht danach.	Con un codice che annoti una volta o con una tua password. Entrambi aprono il backup anche su un telefono nuovo. Su questo telefono l’app non lo chiede.
+Neuer Schlüssel	Chiave nuova
+Neuer Schlüssel für die Organisation?	Chiave nuova per l’organizzazione?
+Neuer Schlüssel gilt	La chiave nuova è attiva
+Neuer Schlüssel von {0}?	Chiave nuova di {0}?
+Nicht auf einem Handy mit der Rolle „Kind“, auch nicht über Suche, Sicherung oder Papierkorb. Auf deinem eigenen Handy hält die Elternsperre die Seite geschlossen. Eltern sowie Großeltern und Betreuung sehen und ändern sie, für andere Rollen gibst du sie frei.\n\nHat in der Familie jede Person ihren eigenen Schlüssel, liegt die Liste in der gemeinsamen Datei so verschlüsselt, dass ein Handy ohne dieses Recht sie nicht lesen kann. Fotos und Aufnahmen bleiben auf dem Handy, auf dem du sie gemacht hast.	Non su un telefono con il ruolo «Bambino», nemmeno tramite ricerca, backup o cestino. Sul tuo telefono il blocco genitori tiene chiusa la pagina. Genitori, nonni e babysitter la vedono e la modificano, per altri ruoli puoi abilitarla.\n\nSe in famiglia ogni persona ha la propria chiave, la lista è cifrata nel file comune in modo che un telefono senza questo permesso non possa leggerla. Foto e registrazioni restano sul telefono con cui le hai fatte.
+Noch nicht notiert. Bis dahin öffnet deine Sicherungen jeder mit dieser App.	Non ancora annotato. Fino ad allora chiunque abbia questa app può aprire i tuoi backup.
+Noch ungeschützt: Jeder mit dieser App kann deine Sicherung öffnen. Notiere den Wiederherstellungscode oder lege ein Passwort fest.	Non ancora protetto: chiunque abbia questa app può aprire il tuo backup. Annota il codice di recupero o imposta una password.
+Nur dieser Code öffnet die Datei auf einem anderen Handy:\n\n{0}\n\nGibst du die Datei weiter, schick den Code getrennt davon. Auf diesem Handy brauchst du ihn nicht.	Solo questo codice apre il file su un altro telefono:\n\n{0}\n\nSe passi il file a qualcuno, invia il codice separatamente. Su questo telefono non ti serve.
+Nur für {0}	Solo per {0}
+Ob ein Gericht zu Alter und Allergien passt, entscheidet ihr. Die App prüft das nicht.	Se un piatto è adatto a età e allergie lo decidete voi. L’app non lo controlla.
+Plane die Woche, sieh gleich, was es in Kita oder Schule gibt, und setze die Zutaten mit einem Tipp auf die Einkaufsliste. Zu finden unter „Orga“.	Pianifica la settimana, vedi subito che cosa c’è all’asilo o a scuola e metti gli ingredienti nella lista della spesa con un tocco. Lo trovi in «Orga».
+QR-Codes gelten nur kurz	I codici QR valgono poco
+Rollen brauchen eigene Schlüssel	I ruoli hanno bisogno di chiavi proprie
+Schon beim Einladen legst du für jede Person einzeln fest, was sie sehen und ändern darf.	Già con l’invito stabilisci per ogni persona che cosa può vedere e modificare.
+Schon benutzt	Già usato
+Schon eingelesen	Già letto
+Selbst festlegen, was zu sehen ist	Decidi tu che cosa è visibile
+Sicher gelten Rollen erst, wenn alle Handys der Familie mindestens Version 6.0.32 haben. Bis dahin blendet die App nur aus. Was ein Handy früher schon bekommen hat, lässt sich nicht zurückholen.	I ruoli sono sicuri solo quando tutti i telefoni della famiglia hanno almeno la versione 6.0.32. Fino ad allora l’app nasconde soltanto. Ciò che un telefono ha già ricevuto non si può riprendere.
+Speichere den Kalender als .ics-Datei, zum Beispiel für Google Kalender oder Outlook. Private Termine fehlen darin.	Salva il calendario come file .ics, per esempio per Google Calendar o Outlook. Gli appuntamenti privati non ci sono.
+Stand	Stato
+Steht auf der Einkaufsliste	È nella lista della spesa
+Stimmt, erneuern	Corretto, rinnova
+Termine für andere Kalender	Appuntamenti per altri calendari
+Tippe auf einen Tag und trage ein, was es gibt. Die Zutaten kommen auf Wunsch auf die Einkaufsliste.	Tocca un giorno e inserisci che cosa si mangia. Se vuoi, gli ingredienti vanno nella lista della spesa.
+Von Anfang an nur Eltern. Unter „Familie“, „Rollen und Berechtigungen“ gibst du ihn für andere frei, zum Ansehen oder zum Ändern. Jede Familie hat einen eigenen. Zusätzlich lässt er sich mit der Elternsperre schützen.\n\nDie Beträge stehen verschlüsselt in der gemeinsamen Datei der Familie. Hat jede Person ihren eigenen Schlüssel, kann sie dort nur lesen, wer das Recht dazu hat. Mit einer Bank verbindet sich die App nicht, und sie gibt keinen Rat zu Geldanlagen oder Krediten.	All’inizio solo i genitori. In «Famiglia», «Ruoli e autorizzazioni» lo condividi con altri, per vedere o per modificare. Ogni famiglia ha il suo. Puoi anche proteggerlo con il blocco genitori.\n\nGli importi sono cifrati nel file comune della famiglia. Se ogni persona ha la propria chiave, lì può leggerli solo chi ne ha il permesso. L’app non si collega ad alcuna banca e non dà consigli su investimenti o prestiti.
+Warum sehe ich am Anfang nicht alles?	Perché all’inizio non vedo tutto?
+Was darf die Person sehen und ändern?	Che cosa può vedere e modificare questa persona?
+Was es bei euch zu Hause gibt, für alle in dieser Familie. Dazu steht, was es an dem Tag in Kita oder Schule gibt.	Che cosa si mangia a casa vostra, per tutti in questa famiglia. Accanto vedi che cosa c’è quel giorno all’asilo o a scuola.
+Was es zu Hause gibt, mit Zutaten für die Einkaufsliste	Che cosa si mangia a casa, con ingredienti per la lista della spesa
+Was kommt auf die Liste „{0}“?	Che cosa va nella lista «{0}»?
+Wie soll deine Sicherung geschützt sein?	Come vuoi proteggere il tuo backup?
+Wiederherstellungscode für Zwergentakt: {0}\n\nEr öffnet deine Sicherungen: Mehr, Daten und Sicherung, Sicherung einlesen. Fragt die App nach einem Passwort, tippe auf „Passwort vergessen“.	Codice di recupero di Zwergentakt: {0}\n\nApre i tuoi backup: Altro, Dati e backup, Importa backup. Se l’app chiede una password, tocca «Password dimenticata».
+Zahnkalender als Bild	Calendario dei denti come immagine
+Zahnkalender versenden	Invia calendario dei denti
+Zahnkalender von {0}	Calendario dei denti di {0}
+Zeigt jetzt allen Geräten im Team euren Stand und den Familien beim nächsten Mal den Verbindungscode.	Mostrate ora il vostro stato a tutti i dispositivi del team e, la prossima volta, il codice di collegamento alle famiglie.
+Zutaten (optional), je Zeile eine	Ingredienti (facoltativo), uno per riga
+Zutaten auf die Einkaufsliste ({0})	Ingredienti nella lista della spesa ({0})
+Zutaten: {0}	Ingredienti: {0}
+{0} in Kita oder Schule: {1}	{0} all’asilo o a scuola: {1}
+{0} tippt auf „Code der Eltern scannen“ und hält die Kamera hierauf. Nur dieses eine Handy kann den Code öffnen, und er gilt eine Stunde. Bestätige erst, wenn die Kinder dort zu sehen sind.	{0} tocca «Scansiona il codice dei genitori» e inquadra qui. Solo quel telefono può aprire il codice, che vale un’ora. Conferma solo quando lì si vedono i bambini.
+Frühstück	Colazione
+Mittagessen	Pranzo
+Abendessen	Cena
+Zwischendurch	Spuntino
+Alle in dieser Familie sehen die Rezepte. Gib nur eigene weiter oder solche, die du weitergeben darfst.	Tutti in questa famiglia vedono le ricette. Condividi solo le tue o quelle che puoi trasmettere.
+An welchem Tag?	In quale giorno?
+Andere Liste	Altra lista
+Auch als Rezept speichern	Salva anche come ricetta
+Aus Rezepten und früheren Gerichten wählen	Scegli tra ricette e piatti precedenti
+Eine Person mehr	Una persona in più
+Eine Person weniger	Una persona in meno
+Für wie viele Personen? (optional)	Per quante persone? (facoltativo)
+Für {0} Personen	Per {0} persone
+In den Essensplan	Aggiungi al menu
+In „Alle Termine“ zeigen	Mostra in «Tutti gli appuntamenti»
+Kalender öffnen	Apri calendario
+Mehrere Rezepte einkaufen	Fai la spesa per più ricette
+Name des Rezepts	Nome della ricetta
+Noch keine Rezepte. Beim Eintragen in den Essensplan lässt sich ein Gericht auch gleich als Rezept speichern.	Ancora nessuna ricetta. Quando aggiungi un piatto al menu, puoi anche salvarlo subito come ricetta.
+Rezept ansehen	Vedi ricetta
+Rezept hinzufügen	Aggiungi ricetta
+Rezept: {0}	Ricetta: {0}
+Rezepte	Ricette
+Speichere eure Rezepte im Essensplan, rechne sie auf mehr Personen um und setze die Zutaten auf die Einkaufsliste. Rezepte und die ganze Woche lassen sich als Bild versenden.	Salvate le vostre ricette nel menu, adattatele a più persone e mettete gli ingredienti nella lista della spesa. Le ricette e l’intera settimana si possono inviare come immagine.
+Steht im Essensplan	Aggiunto al menu
+Steht schon alles auf der Einkaufsliste	È già tutto nella lista della spesa
+Von der Einkaufsliste übernehmen	Prendi dalla lista della spesa
+Was soll es geben?	Che cosa si mangia?
+Welche Rezepte?	Quali ricette?
+Woche als Bild versenden	Invia la settimana come immagine
+Zu welcher Mahlzeit?	Per quale pasto?
+Zubereitung	Preparazione
+Zubereitung (optional)	Preparazione (facoltativa)
+Zutaten	Ingredienti
+Zutaten, je Zeile eine, zum Beispiel 200 g Nudeln	Ingredienti, uno per riga, per esempio 200 g di pasta
+Aus dem Internet übernehmen	Prendi da Internet
+Darin stehen keine Zutaten, die die App erkennt. Kopiere am besten nur die Zutaten.	L’app non riconosce ingredienti qui. È meglio copiare solo gli ingredienti.
+Das ist kein Link zu einer öffentlichen Seite.	Questo non è un link a una pagina pubblica.
+Die Seite ließ sich nicht laden. Kopiere dort die Zutaten und füge sie hier ein.	Non è stato possibile caricare la pagina. Copia lì gli ingredienti e incollali qui.
+Die Seite wird geladen …	Caricamento della pagina …
+Füge bitte noch den kopierten Text mit den Zutaten ein.	Incolla anche il testo copiato con gli ingredienti.
+Im Browser kann die App fremde Seiten nicht selbst lesen. Markiere auf der Seite die Zutaten, kopiere sie und füge sie hier ein.	Nel browser l’app non può leggere da sola altre pagine. Seleziona gli ingredienti sulla pagina, copiali e incollali qui.
+Kopierter Text mit den Zutaten	Testo copiato con gli ingredienti
+Link zum Rezept	Link alla ricetta
+Link zum Rezept (optional)	Link alla ricetta (facoltativo)
+Mit dem Link lädt die App einmal diese Seite. Deren Betreiber sieht dabei die IP-Adresse, eure Einträge nicht.	Con il link l’app carica questa pagina una sola volta. Il gestore vede l’indirizzo IP, ma non i vostri dati.
+Oder kopierter Text mit den Zutaten	Oppure testo copiato con gli ingredienti
+Prüfe die Zutaten bitte, bevor du speicherst.	Controlla gli ingredienti prima di salvare.
+Rezept	Ricetta
+Rezepte aus dem Internet	Ricette da Internet
+Seite mit dem Rezept öffnen	Apri la pagina della ricetta
+Unter „Essensplan“, „Rezepte“ übernimmst du Zutaten aus einem Link oder aus kopiertem Text. Die Anleitung bleibt auf der Seite, der Link steht im Rezept.	In «Menu di casa», «Ricette» prendi gli ingredienti da un link o da un testo copiato. Le istruzioni restano sulla pagina, il link è nella ricetta.
+Übernommen werden Name, Personen und Zutaten. Die Anleitung bleibt auf der Seite, der Link dorthin steht im Rezept.	Vengono ripresi nome, persone e ingredienti. Le istruzioni restano sulla pagina, il link è nella ricetta.
+Abholungen: {0}, die nächste am {1}	Ritiri: {0}, il prossimo {1}
+Alle {0} Wochen	Ogni {0} settimane
+Am Abend vorher erinnern, nur auf diesem Handy	Ricorda la sera prima, solo su questo telefono
+Auf einen anderen Tag verschieben	Sposta a un altro giorno
+Aus einer Kalenderdatei (.ics)	Da un file di calendario (.ics)
+Biotonne	Organico
+Bis {0} Uhr	Fino alle {0}
+Einkaufslisten, Essensplan, Müllkalender, To-do-Liste, Budget, Vorrat und Packlisten	Liste della spesa, menu di casa, calendario dei rifiuti, lista delle cose da fare, bilancio, scorte e liste dei bagagli
+Einzelne Tage, der letzte am {0}	Giorni singoli, l’ultimo il {0}
+Ende (optional)	Fine (facoltativa)
+Eure Tonnen	I vostri bidoni
+Fällt aus	Non si fa
+Geht es über mehrere Tage? Dann tippe noch den letzten Tag an.	Dura più giorni? Allora tocca anche l’ultimo giorno.
+Gelbe Tonne oder Gelber Sack	Bidone giallo o sacco giallo
+Grünschnitt	Sfalci e potature
+Hier trägst du ein, wann welche Tonne abgeholt wird. Mit einer Datei vom Abfallkalender eurer Stadt geht es auf einmal.	Qui annoti quando viene ritirato ogni bidone. Con un file del calendario dei rifiuti della vostra città si fa tutto in una volta.
+In den nächsten Wochen ist keine Abholung bekannt. Trag einen Rhythmus ein oder lies die Datei für das neue Jahr ein.	Nelle prossime settimane non risulta alcun ritiro. Inserisci un ritmo o importa il file del nuovo anno.
+Keine Abholung mehr bekannt	Nessun altro ritiro noto
+Kommt dazu: {0}	Si aggiunge: {0}
+Letzter Tag	Ultimo giorno
+Maßgeblich ist der Kalender eures Entsorgers. An Feiertagen verschiebt sich die Abholung oft, das trägst du hier selbst nach.	Fa fede il calendario della vostra azienda dei rifiuti. Nei giorni festivi il ritiro spesso si sposta, qui lo correggi tu.
+Morgen wird abgeholt: {0}	Domani si ritira: {0}
+Müll rausstellen	Metti fuori i rifiuti
+Müllabfuhr	Ritiro dei rifiuti
+Müllkalender	Calendario dei rifiuti
+Noch keine Tonne eingetragen. Viele Städte und Entsorger bieten ihren Abfallkalender als Datei mit der Endung .ics an.	Ancora nessun bidone. Molte città e aziende offrono il loro calendario dei rifiuti come file che termina in .ics.
+Noch rausstellen	Ancora da mettere fuori
+Nur einzelne Tage	Solo giorni singoli
+Nächste Abholung: {0}	Prossimo ritiro: {0}
+Nächste Abholungen	Prossimi ritiri
+Papier	Carta
+Restmüll	Indifferenziato
+Schadstoffe	Rifiuti pericolosi
+Sieh, welche Tonne wann dran ist, und lass dich am Abend vorher erinnern. Trag einen Rhythmus ein oder lies die Datei vom Abfallkalender eurer Stadt ein. Zu finden unter „Orga“.	Guarda quale bidone tocca e quando, con un promemoria la sera prima. Inserisci un ritmo o importa il file del calendario dei rifiuti della vostra città. Lo trovi in «Orga».
+Sperrmüll	Ingombranti
+Steht draußen	È fuori
+Steht im Müllkalender	È nel calendario dei rifiuti
+Tag und Uhrzeit ändern	Cambia giorno e ora
+Tag: {0}	Giorno: {0}
+Tippe den ersten Tag an, danach den letzten.	Tocca il primo giorno, poi l’ultimo.
+Tonne hinzufügen	Aggiungi bidone
+Tonne ändern	Modifica bidone
+Verschobene und ausgefallene Tage zurücksetzen	Ripristina i giorni spostati e annullati
+Vom Elternabend bis zur Klassenfahrt: Den ersten und den letzten Tag tippst du direkt im Kalender an, darunter stehen die Uhrzeiten. Das Formular ist kürzer, Seltenes steht hinter „Mehr“.	Dalla riunione dei genitori alla gita scolastica: tocca il primo e l’ultimo giorno direttamente nel calendario, sotto ci sono gli orari. Il modulo è più breve, ciò che serve di rado sta sotto «Altro».
+Von {0} Uhr	Dalle {0}
+Wann ist der Termin?	Quando è l’appuntamento?
+Was soll in den Müllkalender?	Che cosa va nel calendario dei rifiuti?
+Weiteren Tag hinzufügen	Aggiungi un altro giorno
+Welche Tonne wann abgeholt wird, für alle in dieser Familie.	Quale bidone viene ritirato e quando, per tutti in questa famiglia.
+Welche Tonne wann dran ist, mit Erinnerung am Abend vorher	Quale bidone tocca e quando, con promemoria la sera prima
+Welcher Monat?	Quale mese?
+Termine suchen, zum Beispiel Müllabfuhr	Cerca appuntamenti, per esempio ritiro dei rifiuti
+Gesucht wird ein Jahr zurück und zwei Jahre voraus. Der Filter darüber gilt auch hier.	La ricerca copre un anno indietro e due anni avanti. Il filtro sopra vale anche qui.
+Tippe auf ein Zeichen, um nur das zu sehen. Noch ein Tipp zeigt wieder alles.	Tocca un simbolo per vedere solo quello. Un altro tocco mostra di nuovo tutto.
+Als Termine	Come appuntamenti
+Das sieht nach einem Abfallkalender aus. Im Müllkalender erinnert dich die App am Abend vorher, und es kommt keine Nachfrage danach.	Sembra un calendario della raccolta rifiuti. Nel calendario dei rifiuti l’app ti avvisa la sera prima e dopo non ti chiede nulla.
+In den Müllkalender	Nel calendario dei rifiuti
+Nicht abgeholt? Tippe für einen neuen Tag.	Non ritirato? Tocca per scegliere un altro giorno.
+Zuletzt abgeholt	Ritirati di recente
+Zurückholen und verschieben	Recupera e sposta
+Termine zur Müllabfuhr hakt die App ohne Frage ab.	L’app segna come fatti gli appuntamenti della raccolta rifiuti senza chiedere.
+Ab November jede Woche an den neuen Abfallkalender erinnern	Da novembre ricorda ogni settimana il nuovo calendario dei rifiuti
+Das ist keine Internetadresse.	Questo non è un indirizzo Internet.
+Der Hinweis kommt samstags, nur auf diesem Handy, und hört auf, sobald die Tage für das neue Jahr eingetragen sind. Ein fester Rhythmus läuft ohne neue Datei weiter.	L’avviso arriva il sabato, solo su questo telefono, e smette appena sono inseriti i giorni del nuovo anno. Un ritmo fisso continua senza un nuovo file.
+Dort gibt es jedes Jahr die neue Datei. Die Adresse bleibt nur auf diesem Handy.	Lì ogni anno c’è il nuovo file. L’indirizzo resta solo su questo telefono.
+Für {0} fehlen noch die Abholungen. Tippe, um den Kalender einzulesen.	Mancano ancora i ritiri per il {0}. Tocca per importare il calendario.
+Für {0} ist noch keine Abholung eingetragen. Lies die neue Datei eures Entsorgers ein oder trage die Tage von Hand ein.	Per il {0} non è ancora inserito alcun ritiro. Importa il nuovo file della vostra azienda dei rifiuti o inserisci i giorni a mano.
+Internetseite eures Entsorgers	Sito della vostra azienda dei rifiuti
+Internetseite eures Entsorgers merken	Salva il sito della vostra azienda dei rifiuti
+Lies den Abfallkalender eures Entsorgers ein, dann erinnert dich die App am Abend vor der Abholung.	Importa il calendario della vostra azienda dei rifiuti e l’app ti avvisa la sera prima del ritiro.
+Lies die neue Datei eures Entsorgers im Müllkalender ein. Die App findet eure Tonnen wieder und ergänzt die Tage, was vom alten Jahr noch fehlt, bleibt stehen. Ab November erinnert sie dich jeden Samstag daran, bis die neuen Tage da sind. Auf der Seite schaltest du das ab und merkst dir die Internetseite eures Entsorgers. Ein fester Rhythmus läuft ohne neue Datei weiter.	Importa il nuovo file della vostra azienda dei rifiuti nel calendario dei rifiuti. L’app riconosce i vostri bidoni e aggiunge i giorni, ciò che resta del vecchio anno rimane. Da novembre te lo ricorda ogni sabato finché ci sono i nuovi giorni. Nella pagina puoi disattivarlo e salvare il sito della vostra azienda dei rifiuti. Un ritmo fisso continua senza un nuovo file.
+Lies einmal im Jahr die Kalenderdatei eures Entsorgers ein. Dann steht die Abholung in „Alle Termine“, und die App erinnert dich am Abend vorher. Ab November sagt sie jede Woche Bescheid, bis der Kalender für das neue Jahr da ist. Das lässt sich auf der Seite abschalten.	Importa una volta all’anno il file di calendario della vostra azienda dei rifiuti. I ritiri compaiono così in «Tutti gli appuntamenti» e l’app ti avvisa la sera prima. Da novembre te lo segnala ogni settimana finché c’è il calendario del nuovo anno. Puoi disattivarlo nella pagina.
+Müllkalender öffnen	Apri il calendario dei rifiuti
+Noch hinbringen	Ancora da consegnare
+Ort, Uhrzeit oder Hinweis	Luogo, ora o nota
+Seite eures Entsorgers öffnen	Apri il sito della vostra azienda dei rifiuti
+Tage, die schon drin sind, bleiben erhalten.	I giorni già inseriti restano.
+Tippe auf „Aus einer Kalenderdatei“ oder auf „Tonne hinzufügen“. Habt ihr die Datei gerade nicht, geh einfach weiter.	Tocca «Da un file di calendario» o «Aggiungi bidone». Se adesso non avete il file, vai semplicemente avanti.
+Was mache ich mit dem Abfallkalender im neuen Jahr?	Cosa faccio con il calendario dei rifiuti nel nuovo anno?
+Neuer Abfallkalender	Nuovo calendario dei rifiuti
+Nur für Familienadmins	Solo per gli amministratori della famiglia
+Wer darf Sicherungen anlegen?	Chi può creare backup?
+Anlegen und einlesen können sie nur Handys mit der Rolle „Eltern“. Private Termine auf anderen Handys haben deshalb keine Sicherung.	Solo i telefoni con il ruolo «Genitori» possono crearli e importarli. Gli appuntamenti privati su altri telefoni non hanno quindi backup.
+Abgelehnt	Rifiutato
+Alle anderen sichern ihre eigenen Dinge, also private Termine und Einstellungen. Termine anderer exportieren sie nur mit Zustimmung der Eltern.	Tutti gli altri salvano le proprie cose, cioè appuntamenti privati e impostazioni. Esportano gli appuntamenti altrui solo con il consenso dei genitori.
+Anfrage an die Eltern	Richiesta ai genitori
+Anfrage zurückziehen	Ritira richiesta
+Anfragen an die Eltern	Richieste ai genitori
+Darin stehen deine privaten Termine und die Einstellungen dieses Handys. Die gemeinsamen Einträge liegen in der Familien-Datei, sichern können sie die Eltern.	Contiene i tuoi appuntamenti privati e le impostazioni di questo telefono. Le voci comuni sono nel file della famiglia, possono salvarle i genitori.
+Dazu kommen deine Einstellungen. Alles andere auf diesem Handy bleibt, wie es ist.	Si aggiungono le tue impostazioni. Tutto il resto su questo telefono resta com’è.
+Die Anfrage geht mit dem nächsten Abgleich an die Eltern.	La richiesta arriva ai genitori con la prossima sincronizzazione.
+Die Eltern haben abgelehnt: {0}.	I genitori hanno rifiutato: {0}.
+Die Eltern haben zugestimmt. Das gilt bis {0}.	I genitori hanno acconsentito. Vale fino a {0}.
+Die Eltern sind gefragt: {0}. Ihre Antwort kommt mit dem Abgleich.	Richiesta inviata ai genitori: {0}. La risposta arriva con la sincronizzazione.
+Eigene Sicherung	Backup personale
+Eigene Sicherung eingelesen	Backup personale importato
+Eigene Sicherung einlesen?	Importare il backup personale?
+Eltern exportieren alles, was sie sehen. Bei allen anderen kommen nur eigene Termine und die Müllabfuhr in die Datei. Für Termine anderer bitten sie unter „Kalender exportieren“ die Eltern um Zustimmung. Die Anfrage und die Antwort kommen mit dem Abgleich. Eine Erlaubnis gilt 24 Stunden und nur für den angefragten Zeitraum. Ein Foto vom Bildschirm kann die App nicht verhindern.	I genitori esportano tutto ciò che vedono. Per tutti gli altri, nel file vanno solo i propri appuntamenti e la raccolta rifiuti. Per gli appuntamenti altrui chiedono il consenso dei genitori in «Esporta calendario». Richiesta e risposta arrivano con la sincronizzazione. Il permesso vale 24 ore e solo per il periodo richiesto. L’app non può impedire una foto dello schermo.
+Eltern um Zustimmung bitten	Chiedi il consenso dei genitori
+Erlauben	Consenti
+Erlaubt für 24 Stunden	Consentito per 24 ore
+Ganze Familien sichern nur Eltern	Solo i genitori salvano intere famiglie
+In der Datei stehen dann auch Termine anderer aus der Familie, mit Orten und Notizen, soweit {0} sie in der App sehen darf. Die Erlaubnis gilt 24 Stunden. Eine gespeicherte Datei lässt sich nicht zurückholen.	Il file conterrà anche appuntamenti di altri della famiglia, con luoghi e note, per quanto {0} può vederli nell’app. Il permesso vale 24 ore. Un file salvato non si può ritirare.
+Jemand aus der Familie	Qualcuno della famiglia
+Neue private Termine: {0}	Nuovi appuntamenti privati: {0}
+Ohne Zustimmung der Eltern kommen nur deine eigenen Termine und die Müllabfuhr in die Datei.	Senza il consenso dei genitori, nel file vanno solo i tuoi appuntamenti e la raccolta rifiuti.
+Ohne passendes Kind oder passende Familie auf diesem Handy: {0}. Nimm zuerst die Einladung deiner Familie an und lies die Datei danach noch einmal ein.	Senza un bambino o una famiglia corrispondente su questo telefono: {0}. Accetta prima l’invito della tua famiglia, poi importa di nuovo il file.
+Pinnwand, Abstimmungen, Einkaufslisten, Übergaben, Abgleich und Anfragen	Bacheca, votazioni, liste della spesa, affidamenti, sincronizzazione e richieste
+Schon eingetragen: {0}	Già inseriti: {0}
+Termine anderer	Appuntamenti di altri
+Tippe, um zu antworten.	Tocca per rispondere.
+Trage zuerst unter „Familie“ deinen Namen ein.	Inserisci prima il tuo nome in «Famiglia».
+Wer darf den Kalender exportieren?	Chi può esportare il calendario?
+Wo du nicht die Rolle „Eltern“ hast, kommt nur mit, was zu deinen eigenen Einträgen gehört.	Dove non hai il ruolo «Genitori», viene incluso solo ciò che appartiene alle tue voci.
+Zeitraum: {0}	Periodo: {0}
+die Person	la persona
+{0} möchte den Kalender exportieren.	{0} vuole esportare il calendario.
+Deine privaten Termine und Einstellungen	I tuoi appuntamenti privati e le impostazioni
+Alle Einträge einer Familie sichern nur Familienadmins, also alle mit der Rolle „Eltern“. Nur sie lesen eine solche Sicherung wieder ein und speichern die lesbare Kopie. Alle anderen sichern ihre eigenen Dinge: private Termine, die Einstellungen ihres Handys und im Album Fotos und Aufnahmen zu eigenen Einträgen. Ein neues Handy ohne Familie kann jede Sicherung einlesen.	Solo gli amministratori della famiglia, cioè chi ha il ruolo «Genitori», salvano tutte le voci di una famiglia. Solo loro importano un backup di questo tipo e salvano la copia leggibile. Tutti gli altri salvano le proprie cose: appuntamenti privati, impostazioni del proprio telefono e, nell’album, foto e registrazioni delle proprie voci. Un telefono nuovo senza famiglia può importare qualsiasi backup.
+An andere App geben	Invia a un’altra app
+Jede Sache steht in einer eigenen Zeile, ohne Überschrift. „Teilen“ zeigt die Apps auf deinem Handy, die Text annehmen. Fehlt eine, wähle „Kopieren“ und füge die Liste dort ein.	Ogni articolo è su una riga, senza titolo. «Condividi» mostra le app del telefono che accettano testo. Se ne manca una, scegli «Copia» e incolla lì la lista.
+Liste kopiert	Lista copiata
+Kann ich die Einkaufsliste an eine Supermarkt-App geben?	Posso inviare la lista della spesa a un’app del supermercato?
+Direkt leider nicht. Für die Apps der Supermärkte ist kein Weg bekannt, auf dem sie eine fertige Liste annehmen (Stand Januar 2027). Bring! übernimmt nur Rezepte von öffentlichen Internetseiten. In Listonic fügst du die kopierte Liste im Assistenten ein. Auch viele Notiz-Apps nehmen den Text an. Tippe dafür auf der Einkaufsliste auf „An andere App geben“.	Purtroppo non direttamente. Non si conosce un modo in cui le app dei supermercati accettino una lista già pronta (gennaio 2027). Bring! prende solo ricette da siti pubblici. In Listonic incolli la lista copiata nell’assistente. Anche molte app di note accettano il testo. Per farlo, tocca «Invia a un’altra app» nella lista della spesa.
+Alles Weitere ist freiwillig. Klappe auf, was dich interessiert.	Tutto il resto è facoltativo. Apri ciò che ti interessa.
+Diese Bereiche funktionieren, werden aber noch erprobt. Prüfe Wichtiges deshalb selbst noch einmal. Dazu gehören auch Vorrat, Kaufratgeber, Zeitumstellung, Album und Organisation.	Queste aree funzionano ma sono ancora in prova. Controlla quindi di persona le cose importanti. Ne fanno parte anche scorte, guida agli acquisti, cambio dell’ora, album e organizzazione.
+Essensplan und Rezepte	Menù di casa e ricette
+Fotografiere den Plan, und die App verteilt ihn auf die Tage. Was es heute gibt, steht dann auf der Seite „Heute“. Lies den Text vor dem Speichern noch einmal durch.	Fotografa il menù e l’app lo distribuisce sui giorni. Quello di oggi compare poi nella pagina «Oggi». Rileggi il testo prima di salvare.
+Fünf kurze Themen genügen für den Anfang. Alles Weitere ist freiwillig.	Cinque temi brevi bastano per iniziare. Tutto il resto è facoltativo.
+Gerade ausgeblendet: {0}	Ora nascosti: {0}
+Hier legst du fest, wer dazugehört, auch ohne eigenes Handy. Wen du einlädst, der bekommt einen eigenen Code. Ihr braucht kein Konto bei der App, nur eine gemeinsame Datei in einem Cloud-Speicher, zum Beispiel Google Drive.	Qui stabilisci chi fa parte della famiglia, anche senza un telefono. Chi inviti riceve un proprio codice. Non serve un account dell’app, solo un file comune in un archivio cloud, per esempio Google Drive.
+Häufig gebraucht	Usati spesso
+Im Reiter Orga steht alles davon unter „Beta-Module“. Sieh dich dort um.	Nella scheda Orga trovi tutto questo in «Moduli beta». Dai un’occhiata.
+Lies einmal im Jahr die Kalenderdatei eures Entsorgers ein. Dann steht die Abholung in „Alle Termine“, und die App erinnert dich am Abend vorher. Ab November erinnert sie auch an den Kalender für das neue Jahr.	Importa una volta all’anno il file del calendario dell’azienda dei rifiuti. Le raccolte compaiono in «Tutti gli appuntamenti» e l’app ti avvisa la sera prima. Da novembre ti ricorda anche il calendario del nuovo anno.
+Mit dem Stern bei einem Eintrag bestimmst du selbst, was hier oben steht.	Con la stella di una voce decidi tu cosa compare qui in alto.
+Pinne eine kurze Nachricht an, getippt oder gesprochen. Einkaufslisten, Aufgaben und Abstimmungen findest du im Reiter Orga.	Appunta un breve messaggio, scritto o a voce. Liste della spesa, compiti e votazioni sono nella scheda Orga.
+Plane, was es zu Hause gibt, und speichere eure Rezepte, auch von einer Internetseite. Was fehlt, kommt mit einem Tipp auf die Einkaufsliste.	Pianifica i pasti di casa e salva le vostre ricette, anche da un sito. Ciò che manca va sulla lista della spesa con un tocco.
+Plant Einnahmen, Ausgaben und Grenzen je Kategorie. Das sehen nur Eltern, bis du es für andere freigibst. Mit einer Bank verbindet sich die App nicht.	Pianifica entrate, uscite e limiti per categoria. Lo vedono solo i genitori, finché non lo condividi. L’app non si collega a nessuna banca.
+Speiseplan von Kita und Schule	Menù di asilo e scuola
+Tippe auf die Kamera oder trage ein Essen von Hand ein. Braucht ihr das nicht, geh einfach weiter.	Tocca la fotocamera o inserisci un pasto a mano. Se non vi serve, vai semplicemente avanti.
+Tippe bei einem Tag auf das Plus und trage ein Gericht ein. Braucht ihr das nicht, geh einfach weiter.	Tocca il più accanto a un giorno e inserisci un piatto. Se non vi serve, vai semplicemente avanti.
+Was alle angeht, steht hier und nicht bei einem einzelnen Kind. Lebt ein Kind in zwei Familien, bleiben beide getrennt.	Ciò che riguarda tutti sta qui e non presso un singolo bambino. Se un bambino vive in due famiglie, restano separate.
+Was heißt Beta?	Cosa significa beta?
+Wenn du magst	Se vuoi
+Wische zur Seite, um den Reiter zu wechseln. In Listen heißt nach rechts erledigt und nach links löschen.\n\nLinks am Rand wartet die Favoritenleiste, rechts die Helferleiste mit Hilfe und Einstellungen.	Scorri di lato per cambiare scheda. Negli elenchi a destra significa fatto, a sinistra elimina.\n\nSul bordo sinistro c’è la barra dei preferiti, a destra la barra di aiuto con guida e impostazioni.
+Das Wichtigste	L’essenziale
+App anpassen	Adattare l’app
+Mehr entdecken	Scopri di più
+Weitere Bereiche	Altre aree
+Die Feiertage in Deutschland, auf dem Gerät berechnet und ohne Internet. Ohne weitere Auswahl gilt das Bundesland, das ihr bei den Schulferien eingestellt habt, sonst stehen nur die bundesweiten da. Ändern oder abschalten lässt es sich unter „Alle Termine“, „Archiv, Export und mehr“, „Feiertage“, für jedes Gerät einzeln. Steht „nicht überall“ dabei, gilt der Tag nur in manchen Gemeinden. Ostersonntag und Pfingstsonntag sind nur in Brandenburg gesetzliche Feiertage.	I giorni festivi in Germania, calcolati sul dispositivo e senza internet. Senza altra scelta vale il Land impostato per le vacanze scolastiche, altrimenti compaiono solo le festività nazionali. Puoi cambiarlo o disattivarlo in «Tutti gli appuntamenti», «Archivio, esportazione e altro», «Giorni festivi», per ogni dispositivo separatamente. Se c’è scritto «non ovunque», il giorno vale solo in alcuni comuni. La domenica di Pasqua e quella di Pentecoste sono festività legali solo nel Brandeburgo.
+Feiertag	Giorno festivo
+Feiertage: {0}	Giorni festivi: {0}
+Gerade stehen hier nur die bundesweiten Feiertage. Wähle dein Bundesland, damit keiner fehlt.	Al momento qui ci sono solo le festività nazionali. Scegli il tuo Land, così non ne manca nessuna.
+Keine anzeigen	Non mostrarne
+Nur bundesweite	Solo nazionali
+Welche Feiertage stehen im Kalender?	Quali giorni festivi ci sono nel calendario?
+Welche Feiertage?	Quali giorni festivi?
+Wie bei den Schulferien der Kinder	Come per le vacanze scolastiche dei bambini
+{0}, nicht überall	{0}, non ovunque
+Feiertage	Giorni festivi
+Neujahr	Capodanno
+Heilige Drei Könige	Epifania
+Internationaler Frauentag	Giornata internazionale della donna
+Karfreitag	Venerdì santo
+Ostersonntag	Domenica di Pasqua
+Ostermontag	Lunedì dell’Angelo
+Tag der Arbeit	Festa del lavoro
+Christi Himmelfahrt	Ascensione
+Pfingstsonntag	Domenica di Pentecoste
+Pfingstmontag	Lunedì di Pentecoste
+Fronleichnam	Corpus Domini
+Augsburger Friedensfest	Festa della Pace di Augusta
+Mariä Himmelfahrt	Assunzione di Maria
+Weltkindertag	Giornata mondiale dei bambini
+Tag der Deutschen Einheit	Giorno dell’Unità tedesca
+Reformationstag	Festa della Riforma
+Allerheiligen	Ognissanti
+Buß- und Bettag	Giorno di penitenza e preghiera
+1. Weihnachtstag	Natale
+2. Weihnachtstag	Santo Stefano
+80. Jahrestag der Befreiung	80º anniversario della liberazione
+75. Jahrestag des Volksaufstands	75º anniversario della rivolta del 1953
+Nur aufnehmen, ohne Text	Solo registrare, senza testo
+Allergien und Medikamente gehören auf die Notfallkarte.	Allergie e medicine vanno sulla scheda di emergenza.
+Beste Freunde	Migliori amici
+Bitte fülle alles aus.	Compila tutti i campi.
+Das sehen alle in dieser Familie, deren Rolle es erlaubt, auch {0}.	Lo vedono tutti in questa famiglia, se il ruolo lo permette, anche {0}.
+Das tröstet	Cosa consola
+Eigene Notiz	Nota personale
+Ein paar Worte	Qualche parola
+Einschlafritual	Rituale della nanna
+Kaffee oder Tee	Caffè o tè
+Kleidergröße	Taglia dei vestiti
+Lieblingsblumen	Fiori preferiti
+Lieblingsbuch	Libro preferito
+Lieblingsessen	Cibo preferito
+Lieblingsessen, Lieblingsfarbe, was tröstet: für Kinder und Familie	Cibo preferito, colore preferito, cosa consola: per bambini e famiglia
+Lieblingsfarbe	Colore preferito
+Lieblingslied	Canzone preferita
+Lieblingsmusik	Musica preferita
+Lieblingsspielzeug	Giocattolo preferito
+Lieblingstier	Animale preferito
+Macht Angst	Cosa fa paura
+Macht Freude	Cosa dà gioia
+Mag nicht essen	Non mangia volentieri
+Noch nichts notiert.	Ancora niente di annotato.
+Noch nichts notiert. Tippe unten auf einen Vorschlag.	Ancora niente di annotato. Tocca un suggerimento qui sotto.
+Notiere Lieblingsessen, Lieblingsfarbe, was tröstet und mehr, für jedes Kind und jede Person der Familie. Zu finden unter „Orga“.	Annota cibo preferito, colore preferito, cosa consola e altro, per ogni bambino e ogni persona della famiglia. Lo trovi in «Orga».
+Notizen zu {0}:	Note su {0}:
+Schuhgröße	Numero di scarpe
+Unter „Orga“, „Vorlieben und Notizen“, oder in der Familie mit einem Tipp auf ein Kind oder eine Person. Vorschläge wie Lieblingsessen, Lieblingsfarbe, Kuscheltier oder Schuhgröße stehen bereit, eigene Überschriften gehen auch. Wer es sehen und ändern darf, legst du unter „Rollen und Berechtigungen“ fest.	In «Orga», «Preferenze e note», oppure nella famiglia toccando un bambino o una persona. Ci sono suggerimenti come cibo preferito, colore preferito, peluche o numero di scarpe, e puoi aggiungere titoli tuoi. Chi può vedere e modificare lo stabilisci in «Ruoli e autorizzazioni».
+Vorlieben und Notizen	Preferenze e note
+Was {0} mag, braucht oder gar nicht leiden kann. So wissen es alle in der Familie.	Cosa piace a {0}, cosa serve e cosa proprio non va. Così lo sa tutta la famiglia.
+Wo notiere ich Lieblingsessen oder was tröstet?	Dove annoto il cibo preferito o cosa consola?
+Worum geht es?	Di cosa si tratta?
+Auch Betreuung	Anche chi assiste
+Auch für Babysitter und Betreuung	Anche per babysitter e chi assiste
+Babysitter und Betreuung sehen nur Notizen, die du einzeln dafür freigibst.	Babysitter e chi assiste vedono solo le note che autorizzi una per una.
+Die Kalenderdatei wird nur auf diesem Gerät gelesen. Die App lädt dafür nichts herunter.	Il file del calendario viene letto solo su questo dispositivo. L’app non scarica nulla.
+Feiertage berechnet nach den Gesetzen der Länder, Stand Januar 2027, ohne Gewähr.	Giorni festivi calcolati secondo le leggi dei Länder, aggiornati a gennaio 2027, senza garanzia.
+Nur Familie	Solo famiglia
+Rezepte gehören ihren Autorinnen und Autoren. Nutze nur Seiten, deren Bedingungen das erlauben, und gib die Rezepte nur in deiner Familie weiter.	Le ricette appartengono ai loro autori. Usa solo pagine le cui condizioni lo permettono e condividi le ricette solo nella tua famiglia.
+Schreib nur auf, was im Alltag hilft. Wer es in der Familie liest, legst du unter „Rollen und Berechtigungen“ fest.	Scrivi solo ciò che aiuta nella vita di tutti i giorni. Chi può leggerlo in famiglia lo stabilisci in «Ruoli e autorizzazioni».
+Es gibt noch keine Fotos oder Aufnahmen zum Sichern.	Non ci sono ancora foto o registrazioni da salvare.
+Abfallkalender: {0}	Calendario dei rifiuti: {0}
+Alle Tonnen dieses Abfallkalenders werden für die ganze Familie gelöscht.	Tutti i bidoni di questo calendario verranno eliminati per tutta la famiglia.
+Alle auf dem Bauernhof wissen: Wer nicht schlafen kann, zählt Schafe. Aber was macht ein Schaf, das nicht schlafen kann?	Nella fattoria lo sanno tutti: chi non riesce a dormire conta le pecore. Ma che cosa fa una pecora che non riesce a dormire?
+Also gehen sie zusammen. Einen kleinen Schritt. Und noch einen kleinen Schritt. Sie hören die Grillen. Sie riechen das Gras.	Così vanno insieme. Un piccolo passo. E un altro piccolo passo. Sentono i grilli. Annusano l’erba.
+Am Waldrand steht ein Schneemann. Tagsüber haben Kinder mit ihm gespielt. Jetzt ist es Abend, und er ist allein.	Ai margini del bosco c’è un pupazzo di neve. Di giorno i bambini hanno giocato con lui. Ora è sera e lui è solo.
+An der Ecke sitzt der Hund. „Ich finde meine Tür nicht“, jault er. „Im Dunkeln sehen alle Häuser gleich aus.“	All’angolo è seduto il cane. «Non trovo la mia porta», guaisce. «Al buio tutte le case sembrano uguali.»
+An der ersten Haltestelle steht ein Kind. „Guten Abend, Bus!“, sagt es und steigt ein. Die Tür macht: Pfff.	Alla prima fermata c’è un bambino. «Buonasera, autobus!», dice e sale. La porta fa: pfff.
+An der zweiten Haltestelle wartet der Hund. Er ist heute viel gerannt. Auch er darf mit. Pfff, macht die Tür.	Alla seconda fermata aspetta il cane. Oggi ha corso tanto. Può salire anche lui. Pfff, fa la porta.
+Auf dem Bauernhof, ab etwa 2 Jahren	Nella fattoria, da circa 2 anni
+Auf dem Bauernhof, ab etwa 3 Jahren	Nella fattoria, da circa 3 anni
+Auf dem Mond steht jemand und winkt. „Da bist du ja! Ich habe dir einen Platz freigehalten.“	Sulla luna c’è qualcuno che saluta. «Eccoti! Ti ho tenuto un posto.»
+Auf der Wiese schlafen schon alle. Nur der Elefant ist noch unterwegs. Bumm, machen seine Füße. Bumm. Bumm.	Sul prato dormono già tutti. Solo l’elefante è ancora in giro. Bum, fanno i suoi piedi. Bum. Bum.
+Auf der Wiese, ab etwa 2 Jahren	Sul prato, da circa 2 anni
+Auf diesem Handy ausblenden	Nascondi su questo telefono
+Auf diesem Handy ausgeblendet, ohne Erinnerung	Nascosto su questo telefono, senza promemoria
+Auf diesem Handy wieder zeigen	Mostra di nuovo su questo telefono
+Auf seinem Platz sitzt das Huhn. „Hier ist es gemütlich“, gackert es. „Hier bleibe ich.“	Al suo posto è seduta la gallina. «Qui si sta comodi», chioccia. «Io resto qui.»
+Auf und ab schwebt die kleine Qualle. Auf und ab. Immer langsamer. Schhh, singt das Meer. Schlaf gut.	La piccola medusa fluttua su e giù. Su e giù. Sempre più piano. Shhh, canta il mare. Dormi bene.
+Bauernhof	Fattoria
+Brumm, macht der kleine Bus. Es ist seine letzte Runde für heute. Alle sollen gut nach Hause kommen.	Brum, fa il piccolo autobus. È il suo ultimo giro per oggi. Tutti devono arrivare bene a casa.
+Da blinzelt ein kleiner Stern. „Siehst du das Licht dort unten? Da wartet jemand auf dich.“	Una piccola stella ammicca. «Vedi quella luce laggiù? Qualcuno ti aspetta.»
+Da fliegt leise die Eule herbei. „Kleiner Igel“, flüstert sie, „was raschelt denn da unter dem großen Busch?“	Arriva piano in volo il gufo. «Piccolo riccio», sussurra, «che cosa fruscia lì sotto il grande cespuglio?»
+Da hat der Elefant eine Idee. Er bleibt einfach stehen. Ganz still. Kein Bumm mehr. Nur die Grillen zirpen.	Allora l’elefante ha un’idea. Si ferma e basta. Fermo fermo. Nessun bum. Cantano solo i grilli.
+Da hört er ein tiefes Brummen. Es ist der große Wal. Er sieht gar nicht fröhlich aus.	Poi sente un brontolio profondo. È la grande balena. Non sembra per niente contenta.
+Da ist {0}!	Ecco {0}!
+Da kommt das Eichhörnchen. „Ist dir nicht kalt?“, fragt es. Der Schneemann lacht. „Kalt ist mein Lieblingswetter!“	Arriva lo scoiattolo. «Non hai freddo?», chiede. Il pupazzo di neve ride. «Il freddo è il mio tempo preferito!»
+Da macht es leise „Haaach“. Wer hat denn da gegähnt? Hinter dem Mondauto blitzt eine kleine Zacke hervor.	A un tratto si sente un piccolo «Aaah». Chi ha sbadigliato? Dietro l’auto lunare spunta una piccola punta.
+Da steht etwas Großes, Schwarzes! Der Fuchs geht einen Schritt näher. Und noch einen. Es ist nur der alte Busch. Den kennt er vom Tag.	C’è qualcosa di grande e nero! La volpe fa un passo avanti. E poi un altro. È solo il vecchio cespuglio. Di giorno lo conosce bene.
+Dann leuchtet sie auf eine gelbe Tür. Dort klebt ein kleiner Pfotenabdruck. „Ja!“, bellt der Hund. „Das ist meine!“	Poi illumina una porta gialla. C’è attaccata una piccola impronta di zampa. «Sì!», abbaia il cane. «È la mia!»
+Dann wird es dunkel. Alle müssen noch nach Hause laufen. Nur die Schnecke nicht.	Poi viene buio. Tutti devono ancora tornare a casa. Tutti tranne la lumaca.
+Dann wird es still. Der kleine Fisch schläft neben dem großen Wal. Und der passt auf, die ganze Nacht.	Poi tutto tace. Il pesciolino dorme accanto alla grande balena. E lei fa la guardia, per tutta la notte.
+Das Feuerwehrauto rollt langsam vorbei. Es hat kein Licht und kein Tatütata an. Es fährt auch nach Hause.	Il camion dei pompieri passa piano. Ha luci e sirena spente. Anche lui torna a casa.
+Das Huhn und der müde Traktor	La gallina e il trattore stanco
+Das Kind liegt im Bett, der Hund im Korb. Und der kleine Bus steht in seiner Garage und träumt von morgen. Gute Nacht, Stadt.	Il bambino è a letto, il cane nella cuccia. E il piccolo autobus è nel suo garage e sogna domani. Buonanotte, città.
+Das Mondauto leuchtet in jeden Krater. Eins, zwei, drei. Alle leer. Wo steckt er nur?	L’auto lunare illumina ogni cratere. Uno, due, tre. Tutti vuoti. Dove sarà mai?
+Das Schaf überlegt. Die Sonne war warm. Das Gras war grün. Und der Schmetterling saß genau auf seiner Nase.	La pecora ci pensa. Il sole era caldo. L’erba era verde. E la farfalla si è posata proprio sul suo naso.
+Das Schaf, das nicht schlafen konnte	La pecora che non riusciva a dormire
+Das Schwein liegt schon im Stroh. „Ich zähle nie“, grunzt es. „Ich denke an etwas Schönes von heute.“	Il maiale è già sdraiato sulla paglia. «Io non conto mai», grugnisce. «Penso a una cosa bella di oggi.»
+Das war schön, denkt das Schaf. Und noch bevor ihm das Nächste einfällt, schläft es ein. Und was war heute bei dir schön?	Era bello, pensa la pecora. E prima che le venga in mente la prossima, si addormenta. E per te, che cosa è stato bello oggi?
+Denn ihr Haus ist schon da. Sie zieht erst einen Fühler ein, dann den anderen. Gute Nacht, kleine Schnecke.	Perché la sua casa è già qui. Ritira prima un’antenna, poi l’altra. Buonanotte, piccola lumaca.
+Der Elefant, der leise sein wollte	L’elefante che voleva fare piano
+Der Fuchs und die Dunkelheit	La volpe e il buio
+Der Hase hüpft vorbei. „Komm, Schnecke, lauf schneller!“ „Warum denn?“, fragt die Schnecke. Das weiß der Hase auch nicht.	La lepre passa saltellando. «Dai, lumaca, corri più forte!» «Perché?», chiede la lumaca. Non lo sa nemmeno la lepre.
+Der Hase schaut lange auf die Möhre im Gesicht. Sie duftet so gut. „Die brauche ich noch zum Riechen“, sagt der Schneemann.	La lepre guarda a lungo la carota sul viso. Ha un profumo così buono. «Mi serve ancora per annusare», dice il pupazzo di neve.
+Der Hund wedelt zum Abschied und verschwindet in seinem Haus. Das Kind winkt. Es ist nicht mehr weit.	Il cane scodinzola per salutare e sparisce in casa. Il bambino fa ciao. Ormai manca poco.
+Der Igel fragt das Eichhörnchen. „Schlaf doch bei mir oben im Baum!“, sagt es. Der Igel schaut hinauf. Das ist viel zu hoch für kurze Igelbeine.	Il riccio chiede allo scoiattolo. «Dormi da me, lassù sull’albero!», dice. Il riccio guarda in alto. È troppo alto per le zampette di un riccio.
+Der Igel fragt den Bären. „Komm in meine Höhle!“, brummt der. Doch der Bär schnarcht so laut, dass die Blätter zittern. Nein, hier kann ein Igel nicht schlafen.	Il riccio chiede all’orso. «Vieni nella mia grotta!», brontola. Ma l’orso russa così forte che tremano le foglie. No, qui un riccio non può dormire.
+Der Igel schnuppert. Es sind Blätter! Weiche, trockene Blätter, ein ganzer Haufen. Er kriecht hinein, erst die Nase, dann den Bauch, dann die Füße.	Il riccio annusa. Sono foglie! Foglie morbide e secche, un mucchio intero. Ci si infila, prima il naso, poi la pancia, poi le zampe.
+Der Komet saust einmal ringsherum. Husch! „Bei mir ist auch kein Stern“, ruft er.	La cometa sfreccia una volta tutto intorno. Zum! «Nemmeno da me c’è una stella», grida.
+Der Krake klatscht mit acht Armen den Takt. Das macht Spaß! Aber müde wird man davon kein bisschen.	Il polpo batte il tempo con otto braccia. Che divertimento! Ma così non viene per niente sonno.
+Der Planet mit dem Ring dreht sich gemütlich. „Dreh dich eine Runde mit mir“, sagt er. Das ist schön. Aber einen Schlafplatz hat er nicht.	Il pianeta con l’anello gira tranquillo. «Fai un giro con me», dice. È bello. Ma non ha un posto per dormire.
+Der Planet mit dem Ring schaut nach links. Er schaut nach rechts. „Hier ist kein Stern“, brummt er.	Il pianeta con l’anello guarda a sinistra. Guarda a destra. «Qui non c’è nessuna stella», brontola.
+Der Schneemann bekommt Besuch	Il pupazzo di neve riceve visite
+Der Stern, der Verstecken spielte	La stella che giocava a nascondino
+Der kleine Fisch ist sehr klein. „Ich bin zu klein für alles“, sagt er und lässt die Flossen hängen.	Il pesciolino è molto piccolo. «Sono troppo piccolo per tutto», dice e abbassa le pinne.
+Der kleine Fisch schwimmt hinauf und kitzelt den Wal genau an der richtigen Stelle. Hin und her. „Ahhh“, macht der Wal. Viele Blasen steigen auf.	Il pesciolino sale e fa il solletico alla balena proprio nel punto giusto. Avanti e indietro. «Aaah», fa la balena. Salgono tante bolle.
+Der kleine Fisch und der große Wal	Il pesciolino e la grande balena
+Der kleine Fuchs mag den Tag. Aber wenn es dunkel wird, zieht er den Schwanz ein. „Im Dunkeln ist alles so anders“, sagt er.	Alla piccola volpe piace il giorno. Ma quando fa buio abbassa la coda. «Al buio è tutto così diverso», dice.
+Der kleine Igel sucht sein Bett	Il piccolo riccio cerca il suo letto
+Der letzte Bus	L’ultimo autobus
+Die Figuren kommen von selbst. Tipp sie an, dann hüpfen sie. Ein Tipp daneben schickt eine neue los.	Le figure arrivano da sole. Toccatele e saltano. Toccate accanto per farne partire una nuova.
+Die Finger liegen gestreckt aneinander, der Daumen gestreckt darunter. Geht der Daumen auf und zu, schnappt das Krokodil. Ein gekrümmter Zeigefinger wird zum Auge.	Le dita sono tese e unite, il pollice teso sotto. Se il pollice si apre e si chiude, il coccodrillo morde. Un indice piegato diventa l’occhio.
+Die Katze schleicht heran. „Hast du die Blume dort gesehen?“, fragt die Schnecke. „Nein“, sagt die Katze. „Ich war zu schnell.“	Il gatto si avvicina piano piano. «Hai visto quel fiore?», chiede la lumaca. «No», dice il gatto. «Andavo troppo veloce.»
+Die Kuh muht. Das Pferd wiehert. Aber das Huhn bleibt sitzen.	La mucca muggisce. Il cavallo nitrisce. Ma la gallina resta seduta.
+Die Laterne hängt nun neben dem Bett. Ihr Stern leuchtet noch ein bisschen, dann geht auch er schlafen. Gute Nacht.	Ora la lanterna è appesa accanto al letto. La sua stella brilla ancora un po’, poi va a dormire anche lei. Buonanotte.
+Die Laterne kennt den Weg	La lanterna conosce la strada
+Die Qualle ist still. Und wirklich: Schhh, macht eine Welle. Schhh, macht die nächste. Von weit her brummt der große Wal dazu.	La medusa tace. Ed è vero: shhh, fa un’onda. Shhh, fa la prossima. Da lontano la grande balena canticchia con loro.
+Die Rakete, die nach Hause wollte	Il razzo che voleva tornare a casa
+Die Schnecke hat es nicht eilig	La lumaca non ha fretta
+Die Schnecke ist auf dem Weg nach Hause. Ganz langsam. Noch langsamer. So gehen Schnecken eben.	La lumaca sta tornando a casa. Piano piano. Ancora più piano. Le lumache camminano così.
+Die alte Schildkröte hat zugehört. „Schließ die Augen“, sagt sie. „Das Meer singt jeden Abend. Du musst nur ganz still sein.“	La vecchia tartaruga ha ascoltato. «Chiudi gli occhi», dice. «Il mare canta ogni sera. Devi solo stare in silenzio.»
+Die kleine Qualle und das Schlaflied	La piccola medusa e la ninna nanna
+Die kleine Rakete ist heute weit geflogen. Am Mond vorbei und immer weiter. Jetzt sind ihre Flügel schwer.	Oggi il piccolo razzo ha volato lontano. Oltre la luna e sempre più in là. Ora le sue ali sono pesanti.
+Diesen Abfallkalender löschen	Elimina questo calendario dei rifiuti
+Dreh beide Handflächen zu dir und hak die Daumen ineinander, sie sind der Kopf. Die Finger sind die Flügel. Bewegst du sie langsam vor und zurück, fliegt der Vogel.	Gira i due palmi verso di te e aggancia i pollici, sono la testa. Le dita sono le ali. Se le muovi piano avanti e indietro, l’uccello vola.
+Dschungel	Giungla
+Ein kleiner Stern will noch nicht schlafen. „Ich verstecke mich“, kichert er. „Wer findet mich?“	Una piccola stella non vuole ancora dormire. «Mi nascondo», ridacchia. «Chi mi trova?»
+Eis und Schnee	Ghiaccio e neve
+Er rollt sich zusammen und legt den Schwanz über die Nase. Der Mond passt auf. Gute Nacht, mutiger Fuchs.	Si raggomitola e mette la coda sul naso. La luna fa la guardia. Buonanotte, volpe coraggiosa.
+Es wird Abend im Wald. Der kleine Igel gähnt so breit, dass alle seine Stacheln wackeln. „Ich bin müde“, sagt er. „Aber wo ist mein Bett?“	Nel bosco scende la sera. Il piccolo riccio sbadiglia così forte che gli tremano tutti gli aculei. «Ho sonno», dice. «Ma dov’è il mio letto?»
+Etwas lauter	Un po’ più forte
+Frühling	Primavera
+Für Zuhause, Oma und die Ferienwohnung: Lies für jede Adresse eine eigene Datei ein und wähle auf jedem Handy, welche zu sehen sind.	Per casa, la nonna e la casa delle vacanze: leggi un file per ogni indirizzo e scegli su ogni telefono quali vedere.
+Für eine zweite Adresse, zum Beispiel bei Oma oder in der Ferienwohnung, lies einfach die nächste Datei ein und wähle „Weiterer Abfallkalender“.	Per un secondo indirizzo, per esempio dalla nonna o nella casa delle vacanze, leggi semplicemente il file successivo e scegli «Altro calendario dei rifiuti».
+Ganz sanft setzt die Rakete auf. Der Motor wird leise, dann still. Über ihr leuchten alle Sterne. Gute Nacht, kleine Rakete.	Il razzo si posa dolcemente. Il motore si abbassa, poi tace. Sopra di lui brillano tutte le stelle. Buonanotte, piccolo razzo.
+Geräusche	Suoni
+Geschichten	Storie
+Größe der Figuren	Dimensione delle figure
+Halte die Hand flach wie zum Händeschütteln, die Finger zeigen zur Seite. Der Daumen steht nach oben, das ist das Ohr. Klappt der kleine Finger nach unten und wieder hoch, bellt der Hund.	Tieni la mano piatta come per salutare, con le dita di lato. Il pollice sta in alto, è l’orecchio. Se il mignolo si abbassa e si rialza, il cane abbaia.
+Hase	Lepre
+Herbst	Autunno
+Heute durfte das Kind seine Laterne tragen. Sie hat einen Stern in der Mitte. Jetzt ist das Fest vorbei, und es geht nach Hause.	Oggi il bambino ha potuto portare la sua lanterna. Ha una stella al centro. Ora la festa è finita e si torna a casa.
+Heute: {0}. Am Geburtstag eines Kindes gibt es Torte und Luftballons.	Oggi: {0}. Al compleanno di un bambino ci sono torta e palloncini.
+Hier kann jede Figur etwas. Tippt auf das Maul von Drache, Frosch und Wolf, den Po von Einhorn und Gans, den Kopf von Prinzessin, Eule und Gespenst, die Krone vom König, den Hut vom Zauberer, den Bart vom Zwerg, das Schild vom Ritter, den Zauberstab der Fee, den Besen der Hexe und mitten auf die Kutsche.	Qui ogni figura sa fare qualcosa. Toccate la bocca di drago, rana e lupo, il sedere di unicorno e oca, la testa di principessa, gufo e fantasma, la corona del re, il cappello del mago, la barba del nano, lo scudo del cavaliere, la bacchetta della fata, la scopa della strega e il centro della carrozza.
+Hoch oben brummt noch ein Flugzeug. In den Häusern geht ein Fenster nach dem anderen aus.	Lassù ronza ancora un aereo. Nelle case si spegne una finestra dopo l’altra.
+Hund	Cane
+Huuu! „Und was war das?“ Über ihm kreist die Eule. „Das bin ich“, ruft sie. „Ich sage dir nur Guten Abend.“	Uuuh! «E questo che cos’era?» Sopra di lei gira il gufo. «Sono io», dice. «Ti do solo la buonasera.»
+Im Meer, ab etwa 2 Jahren	Nel mare, da circa 2 anni
+Im Meer, ab etwa 3 Jahren	Nel mare, da circa 3 anni
+Im Meer, im Weltall und im Dschungel ist nur der Geburtstag zu sehen, in „Eis und Schnee“ ist immer Winter.	Nel mare, nello spazio e nella giungla si vede solo il compleanno, in «Ghiaccio e neve» è sempre inverno.
+Im Wald, ab etwa 2 Jahren	Nel bosco, da circa 2 anni
+Im Wald, ab etwa 3 Jahren	Nel bosco, da circa 3 anni
+Im Weltall, ab etwa 2 Jahren	Nello spazio, da circa 2 anni
+Im Weltall, ab etwa 3 Jahren	Nello spazio, da circa 3 anni
+Im Winterwald, ab etwa 3 Jahren	Nel bosco d’inverno, da circa 3 anni
+In der Stadt, ab etwa 2 Jahren	In città, da circa 2 anni
+Internetseite ändern	Cambia sito
+Ja, zum Beispiel für Oma oder die Ferienwohnung. Lies die zweite Datei ein und wähle „Weiterer Abfallkalender“, dann bekommt sie einen eigenen Namen. Der steht danach bei jeder ihrer Tonnen. Unter „Eure Tonnen“ benennst du einen Abfallkalender um, merkst dir seine Internetseite oder blendest ihn auf deinem Handy aus. Ausgeblendet erinnert er dich auch nicht.	Sì, per esempio per la nonna o la casa delle vacanze. Leggi il secondo file e scegli «Altro calendario dei rifiuti», così riceve un nome suo. Il nome compare poi accanto a ogni suo bidone. In «I vostri bidoni» rinomini un calendario, ne salvi il sito o lo nascondi sul tuo telefono. Se è nascosto, non ti ricorda nemmeno nulla.
+Jahreszeit	Stagione
+Jahreszeit und Geräusche	Stagione e suoni
+Kann ich mehrere Abfallkalender nutzen?	Posso usare più calendari dei rifiuti?
+Klein	Piccola
+Knack! „Was war das?“, flüstert der Fuchs. Aus dem Gebüsch kommt das Reh. „Das war ich“, sagt es. „Ich bin auf einen Zweig getreten.“	Crac! «Che cos’era?», sussurra la volpe. Dai cespugli esce il capriolo. «Ero io», dice. «Ho pestato un rametto.»
+Krokodil	Coccodrillo
+Laternenzeit	Festa delle lanterne
+Laternenzeit in der Stadt, ab etwa 3 Jahren	Festa delle lanterne in città, da circa 3 anni
+Leg eine Hand flach hin, sie ist der Körper. Zwei Finger davon stehen leicht nach oben, das sind die Fühler. Die andere Hand sitzt als Faust darauf, das ist das Haus.	Metti una mano piatta, è il corpo. Due dita si alzano un po’, sono le antenne. L’altra mano sta sopra chiusa a pugno, è il guscio.
+Leicht, ab etwa 2 Jahren	Facile, da circa 2 anni
+Leise	Piano
+Leise Geräusche passend zur Welt	Suoni leggeri adatti al mondo
+Leuchtet nie jemandem in die Augen, auch nicht kurz.	Non puntate mai la luce negli occhi di nessuno, nemmeno per un attimo.
+Mach eine lockere Faust und streck Zeigefinger und Mittelfinger nach oben, das sind die Ohren. Der Daumen hält die anderen Finger fest. Knick die Ohren abwechselnd ein.	Chiudi la mano in un pugno morbido e alza indice e medio, sono le orecchie. Il pollice tiene ferme le altre dita. Piega le orecchie a turno.
+Mehrere Abfallkalender	Più calendari dei rifiuti
+Mittel	Media
+Märchenland	Mondo delle fiabe
+Name, zum Beispiel Oma oder Ferienwohnung	Nome, per esempio Nonna o Casa delle vacanze
+Neue Datei einlesen	Leggi un nuovo file
+Noch einmal	Ancora una volta
+Ohne	Nessuna
+Passend zum Datum	In base alla data
+Satt und müde lehnen sich die beiden an den Schneemann. Leise fallen die Flocken, eine nach der anderen.	Sazi e stanchi, i due si appoggiano al pupazzo di neve. I fiocchi cadono piano, uno dopo l’altro.
+Schalte das Nachtlicht ein und tippe auf das Zahnrad. Im Schattentheater warten neun Welten, Geschichten zum Vorlesen und Figuren mit kleinen Kunststücken. Was der Drache kann, findet ihr am besten selbst heraus.	Accendi la luce notturna e tocca l’ingranaggio. Nel teatro delle ombre ti aspettano nove mondi, storie da leggere ad alta voce e figure che sanno fare piccoli trucchi. Che cosa sa fare il drago, scopritelo da soli.
+Schatten mit der Hand	Ombre con le mani
+Schnecke	Lumaca
+So wird der Schatten scharf: Macht das Zimmer dunkel und legt eine kleine Lampe oder das Handy mit eingeschalteter LED zwei bis drei Meter vor die Wand. Haltet die Hände näher an die Wand als an das Licht.	Così l’ombra è nitida: fate buio nella stanza e mettete una piccola lampada, o il telefono con il LED acceso, a due o tre metri dalla parete. Tenete le mani più vicine alla parete che alla luce.
+Sommer	Estate
+Stadt	Città
+Suchspiel	Cerca e trova
+Theater spielen	Fare teatro
+Tief unten im Meer schwebt eine kleine Qualle. Auf und ab, auf und ab. Alle anderen werden schon müde, nur sie noch nicht.	In fondo al mare fluttua una piccola medusa. Su e giù, su e giù. Tutti gli altri hanno già sonno, lei invece no.
+Tuck, tuck, tuck. Der Traktor hat den ganzen Tag gearbeitet. Jetzt rollt er langsam auf den Hof.	Tuc, tuc, tuc. Il trattore ha lavorato tutto il giorno. Ora entra piano nel cortile.
+Tuck. Tuck. Und dann ist es still. Der Motor ist noch warm. So warm wie ein Ofen.	Tuc. Tuc. E poi silenzio. Il motore è ancora caldo. Caldo come una stufa.
+Umbenennen	Rinomina
+Umbenennen, Internetseite oder ausblenden	Rinomina, sito o nascondi
+Versteckt, ab etwa 3 Jahren	Nascosto, da circa 3 anni
+Vogel	Uccello
+Wald	Bosco
+Weiterer Abfallkalender	Altro calendario dei rifiuti
+Weltall	Spazio
+Wiese	Prato
+Winter	Inverno
+Wo ist {0}?	Dov’è {0}?
+Zu welchem Abfallkalender gehört die Tonne?	A quale calendario dei rifiuti appartiene il bidone?
+Zu welchem Abfallkalender gehört diese Datei?	A quale calendario dei rifiuti appartiene questo file?
+Zuerst eure Hände, daneben oder darunter der Schatten an der Wand	Prima le vostre mani, accanto o sotto l’ombra sulla parete
+Zuhause	Casa
+Zum Nachmachen an der Wand. Zuschauen ab dem Babyalter, mitmachen ab etwa 4 Jahren.	Da imitare sulla parete. Guardare fin da piccolissimi, partecipare da circa 4 anni.
+Zum Vorlesen, die Schatten spielen dazu.	Da leggere ad alta voce, le ombre recitano la storia.
+Zuschauen	Guardare
+das Auto	l’auto
+das Bett	il letto
+das Eichhörnchen	lo scoiattolo
+das Einhorn	l’unicorno
+das Fahrrad	la bicicletta
+das Feuerwehrauto	il camion dei pompieri
+das Flugzeug	l’aereo
+das Haus	la casa
+das Hochhaus	il grattacielo
+das Huhn	la gallina
+das Iglu	l’igloo
+das Kind	il bambino
+das Krokodil	il coccodrillo
+das Laternenkind	il bambino con la lanterna
+das Mondauto	l’auto lunare
+das Osterkörbchen	il cestino di Pasqua
+das Pferd	il cavallo
+das Reh	il capriolo
+das Schaf	la pecora
+das Schloss	il castello
+das Schlossgespenst	il fantasma del castello
+das Schwein	il maiale
+das Seepferdchen	il cavalluccio marino
+der Affe	la scimmia
+der Baum	l’albero
+der Bus	l’autobus
+der Busch	il cespuglio
+der Bär	l’orso
+der Drache	il drago
+der Eisberg	l’iceberg
+der Eisbär	l’orso polare
+der Elefant	l’elefante
+der Farn	la felce
+der Fisch	il pesce
+der Froschkönig	il principe ranocchio
+der Fuchs	la volpe
+der Hase	la lepre
+der Heißluftballon	la mongolfiera
+der Hund	il cane
+der Igel	il riccio
+der Komet	la cometa
+der Krake	il polpo
+der Krater	il cratere
+der König	il re
+der Mensch im Raumanzug	la persona in tuta spaziale
+der Mond	la luna
+der Papagei	il pappagallo
+der Pilz	il fungo
+der Pinguin	il pinguino
+der Planet	il pianeta
+der Ritter	il cavaliere
+der Schmetterling	la farfalla
+der Schneemann	il pupazzo di neve
+der Stern	la stella
+der Tiger	la tigre
+der Traktor	il trattore
+der Vogel	l’uccello
+der Wal	la balena
+der Wolf	il lupo
+der Zauberer	il mago
+der Zwerg	il nano
+die Eule	il gufo
+die Fee	la fata
+die Geburtstagstorte	la torta di compleanno
+die Hexe	la strega
+die Katze	il gatto
+die Kuh	la mucca
+die Kürbiskutsche	la carrozza di zucca
+die Luftballons	i palloncini
+die Palme	la palma
+die Prinzessin	la principessa
+die Qualle	la medusa
+die Rakete	il razzo
+die Robbe	la foca
+die Scheune	il fienile
+die Schildkröte	la tartaruga
+die Schlange	il serpente
+die Schnecke	la lumaca
+die Tanne	l’abete
+die Wasserpflanze	l’alga
+die fliegende Untertasse	il disco volante
+die goldene Gans	l’oca d’oro
+Überraschung im Nachtlicht	Sorpresa nella luce notturna
+„Aber unter dem Schnee liegen Eicheln“, sagt er. „Die hat der Herbst vergessen.“ Da graben der Hase und das Eichhörnchen und finden ganz viele.	«Ma sotto la neve ci sono le ghiande», dice. «L’autunno le ha dimenticate.» Allora la lepre e lo scoiattolo scavano e ne trovano tantissime.
+„Ach, ist das schön“, gluckst das Huhn und kuschelt sich an das große Rad. Gute Nacht, Traktor. Gute Nacht, Huhn.	«Ah, che bello», chioccia la gallina e si accoccola vicino alla grande ruota. Buonanotte, trattore. Buonanotte, gallina.
+„Darf ich mich neben dich stellen?“, fragt der Traktor ganz leise. Das Huhn rückt ein Stück. „Na gut. Wenn du nicht mehr tuckerst.“	«Posso mettermi accanto a te?», chiede il trattore piano piano. La gallina si sposta un po’. «Va bene. Se smetti di fare tuc tuc.»
+„Das ist mein Bett“, murmelt der Igel. Die Eule macht ganz leise: Hu-hu. Das heißt in der Eulensprache: Gute Nacht.	«Questo è il mio letto», mormora il riccio. Il gufo fa piano piano: uh-uh. Nella lingua dei gufi vuol dire: buonanotte.
+„Das war leise“, flüstert der Igel. Aber der Elefant hört es nicht mehr. Er ist im Stehen eingeschlafen.	«Hai fatto piano», sussurra il riccio. Ma l’elefante non lo sente più. Si è addormentato in piedi.
+„Ein großer Fisch hätte das nicht gekonnt“, sagt der Wal. Der kleine Fisch wird vor Freude fast ein bisschen größer.	«Un pesce grande non ci sarebbe riuscito», dice la balena. Dalla gioia il pesciolino diventa quasi un po’ più grande.
+„Gefunden!“, rufen alle. Der Stern klettert an seinen Platz am Himmel. Da leuchtet er jetzt. Mach die Augen zu, er ist morgen noch da.	«Trovata!», gridano tutti. La stella si arrampica al suo posto nel cielo. Ora brilla lì. Chiudi gli occhi, domani ci sarà ancora.
+„Ich brauche ein Schlaflied“, sagt die Qualle. Der Fisch will gern eins singen. Er macht: Blubb. Und noch einmal: Blubb. Mehr Lieder kennt er nicht.	«Mi serve una ninna nanna», dice la medusa. Il pesce ne canterebbe volentieri una. Fa: blub. E ancora: blub. Altre canzoni non le sa.
+„Im Dunkeln ist gar nichts anders“, sagt der Fuchs. „Es hat nur jemand das Licht ausgemacht.“	«Al buio non c’è niente di diverso», dice la volpe. «Qualcuno ha solo spento la luce.»
+„Jetzt bin ich nicht mehr allein“, flüstert der Schneemann. Und wenn es heute Nacht schneit, schläft der ganze Wald unter einer weichen Decke.	«Ora non sono più solo», sussurra il pupazzo di neve. E se stanotte nevica, tutto il bosco dorme sotto una coperta morbida.
+„Komm mit“, sagt das Kind und hält die Laterne hoch. Erst leuchtet sie auf eine blaue Tür. „Nein“, sagt der Hund.	«Vieni con me», dice il bambino e alza la lanterna. Prima illumina una porta blu. «No», dice il cane.
+„Mach es wie ich“, sagt der Schmetterling und schwebt davon. Der Elefant hebt die Ohren. Nein, fliegen kann er nicht.	«Fai come me», dice la farfalla e vola via. L’elefante alza le orecchie. No, volare non sa.
+„Mach es wie ich“, sagt die Katze und setzt eine Pfote vor die andere. Der Elefant versucht es. Bumm. Schon ein bisschen leiser.	«Fai come me», dice il gatto e mette una zampa davanti all’altra. L’elefante ci prova. Bum. Già un po’ più piano.
+„Mich juckt es am Rücken“, brummt der Wal. „Aber meine Flossen reichen nicht hin. Ich bin zu groß.“	«Mi prude la schiena», brontola la balena. «Ma le mie pinne non ci arrivano. Sono troppo grande.»
+„Psst!“, macht der Igel. „Du weckst ja alle auf.“ „Oh“, sagt der Elefant. „Wie geht denn leise?“	«Psst!», fa il riccio. «Così svegli tutti.» «Oh», dice l’elefante. «Come si fa a fare piano?»
+„Willst du mit mir um die Wette sausen?“, ruft der Komet und zieht seinen langen Schweif hinter sich her. „Morgen wieder“, sagt die Rakete. „Heute will ich nach Hause.“	«Facciamo una gara?», grida la cometa trascinando la sua lunga coda. «Domani», dice il razzo. «Oggi voglio andare a casa.»
+„Wo ist der Igel?“ Lest die Frage vor, euer Kind tippt. Das Alter ist nur ein Anhaltspunkt.	«Dov’è il riccio?» Leggete la domanda ad alta voce e il vostro bambino tocca. L’età è solo indicativa.
+„Zähl doch Kühe“, sagt die Kuh. Das Schaf zählt: eins. Es gibt nur eine Kuh. Das ging schnell.	«Conta le mucche», dice la mucca. La pecora conta: una. C’è una sola mucca. Ha fatto presto.
+„Zähl meine Federn“, gackert das Huhn. Das Schaf zählt: eins, zwei, drei, viele. Weiter kann es nicht zählen.	«Conta le mie piume», chioccia la gallina. La pecora conta: una, due, tre, tante. Di più non sa contare.
+Zum Vorspielen: Zieht die Figuren aus der Kiste und führt sie mit dem Finger. Zurück in der Kiste sind sie aufgeräumt. Ein Tipp auf den geschlossenen Vorhang öffnet ihn, ein Tipp auf den Rand schließt ihn.	Da recitare per il vostro bambino: tirate fuori le figure dalla cassa e guidatele con il dito. Rimesse nella cassa sono a posto. Un tocco sul sipario chiuso lo apre, un tocco sul bordo lo chiude.
+Selbst spielen können Kinder ab etwa 3 Jahren.	I bambini possono giocare da soli da circa 3 anni.
+Geräusche der Figuren	Suoni delle figure

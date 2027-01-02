@@ -223,11 +223,17 @@ final class Place {
      * Leer = kein anderes Gerät.
      */
     static byte[] stand(Store s, Known known, String from, String only) throws GeneralSecurityException {
+        return stand(s, known, from, only, (o, people) -> {});
+    }
+
+    private static byte[] stand(Store s, Known known, String from, String only, Extra extra) throws GeneralSecurityException {
         List<byte[]> to = new ArrayList<>();
+        List<Thing> people = new ArrayList<>();
         List<String> ids = new ArrayList<>();
         for (Thing t : s.things) if (t.kind.equals(Thing.PERSON) && t.count == Person.JOINED && !t.id.equals(from) && (only.isEmpty() || only.equals(t.id)) && Pact.valid(Person.pub(t))) {
             to.add(Person.pub(t));
             ids.add(t.id);
+            people.add(t);
         }
         if (to.isEmpty()) return new byte[0];
         known.note(s.mods(), System.currentTimeMillis());
@@ -235,10 +241,73 @@ final class Place {
         try {
             JSONObject all = new JSONObject(s.part(known.since(base))), o = put(put(put(new JSONObject(), "v", 2), "from", from), "sum", s.sum());
             known.attach(o, new ArrayList<>(Store.mods(all).keySet()), base);
-            return Pact.team(keys(org(s.things)), to, put(o, "all", all));
+            put(o, "all", all);
+            extra.add(o, people);
+            return Pact.team(keys(org(s.things)), to, o);
         } catch (JSONException e) {
             throw new IllegalStateException(e);
         }
+    }
+
+    /** So lange gilt ein gezeigter Code von Familie oder Team. */
+    static final long VALID = 60 * 60_000;
+
+    private static byte[] seal(byte[][] mine, byte[] other, byte[] org, JSONObject o) throws GeneralSecurityException {
+        JSONObject x = put(put(put(put(new JSONObject(), "from", o.optString("from")), "at", o.optLong("at")), "sum", o.optString("sum")), "all", o.opt("all"));
+        return Arrays.copyOf(Pact.derive(Pact.join(Pact.shared(mine, other), Canon.hash(x)), org, "Stand"), 16);
+    }
+
+    /**
+     * Ein Stand, von dem jedes Gerät prüfen kann, wer ihn zeigt. Den Schlüssel der Organisation kennt auch ein entferntes Gerät noch, den eines anderen Geräts nicht.
+     * mine = Paar dieses Geräts.
+     */
+    static byte[] stand(Store s, Known known, String from, String only, byte[][] mine, long now) throws GeneralSecurityException {
+        return stand(s, known, from, only, (o, people) -> {
+            put(o, "at", now);
+            JSONObject seals = new JSONObject();
+            for (Thing t : people) put(seals, t.id, text(seal(mine, Person.pub(t), keys(org(s.things))[1], o)));
+            put(o, "seals", seals);
+        });
+    }
+
+    /** Ob der Stand wirklich vom Gerät einer Person aus unserem Team kommt. Mit einem neuen Schlüssel der Organisation muss es ein Admin sein. me = Kennung der eigenen Person. */
+    static boolean proven(List<Thing> things, JSONObject o, byte[] org, byte[][] mine, String me, long now) {
+        Thing from = find(things, o.optString("from"));
+        if (from == null || !from.kind.equals(Thing.PERSON) || from.count != Person.JOINED || !Pact.valid(Person.pub(from))) return false;
+        if (!Arrays.equals(org, keys(org(things))[1]) && from.state != Role.PARENT) return false;
+        long at = o.optLong("at");
+        if (now > at + VALID + Baton.SKEW || now < at - Baton.SKEW) return false;
+        JSONObject seals = o.optJSONObject("seals");
+        try {
+            return seals != null && java.security.MessageDigest.isEqual(bytes(seals.optString(me)), seal(mine, Person.pub(from), org, o));
+        } catch (GeneralSecurityException | IllegalArgumentException e) {
+            return false;
+        }
+    }
+
+    /** Neues Schlüsselpaar, nachdem ein Gerät das Team verlassen hat. Mit dem alten lässt sich danach nichts Neues mehr lesen, und die Familien scannen den Verbindungscode noch einmal. */
+    static void renew(List<Thing> things) throws GeneralSecurityException {
+        Thing t = org(things);
+        byte[][] k = Curve.pair();
+        t.log = put(put(json(t.log), "priv", text(k[0])), "pub", text(k[1])).toString();
+    }
+
+    /** Eine Verbindung dieser Familie, die zu derselben Organisation mit einem früheren Schlüssel gehören könnte. */
+    static Thing former(List<Thing> things, Pact.Org o) {
+        for (Thing t : Life.of(things, Thing.LINK)) if (Arrays.equals(other(t), o.pub)) return null;
+        for (Thing t : Life.of(things, Thing.LINK)) if (t.title.trim().equalsIgnoreCase(o.name.trim())) return t;
+        return null;
+    }
+
+    /** Dieselbe Organisation hat einen neuen Schlüssel. Kinder, Dokumente und der eigene Schlüssel bleiben, damit sie die Familie wiedererkennt. */
+    static void relink(Thing link, Pact.Org o) {
+        link.text = text(o.pub);
+        if (!o.way.isEmpty()) Post.learn(link, json(o.way));
+    }
+
+    /** Ergänzt einen Stand für die Geräte, die ihn bekommen. */
+    interface Extra {
+        void add(JSONObject o, List<Thing> people) throws GeneralSecurityException;
     }
 
     /** Dasselbe als Codes. Leere Folge = kein anderes Gerät, null = zu viel. */
@@ -365,7 +434,7 @@ final class Place {
 
     /** Was nach dem Einlesen zu sagen ist. */
     static final class Result {
-        static final int NEW = 0, UPDATED = 1, ANSWER = 2, BYE = 3, OLD = 4, UNKNOWN = 5, LOCKED = 6;
+        static final int NEW = 0, UPDATED = 1, ANSWER = 2, BYE = 3, OLD = 4, UNKNOWN = 5, LOCKED = 6, LATE = 7;
         final int what;
         final Thing pupil, extra;
 
@@ -378,6 +447,8 @@ final class Place {
 
     static Result receive(List<Thing> things, byte[] raw, long now) throws Pact.Wrong {
         Pact.Gift g = Pact.take(keys(org(things)), raw);
+        // Ein abfotografierter Code bringt später nichts mehr, auch kein gelöschtes Kind zurück. Post von zu Hause kommt auf einem anderen Weg und darf länger dauern.
+        if (!g.data.optString("child").isEmpty() && now > g.data.optLong("at") + VALID + Baton.SKEW) return new Result(Result.LATE, null, null);
         return receive(things, g.family, g.data, now);
     }
 
@@ -391,7 +462,9 @@ final class Place {
         if (o.has("answer") || o.optBoolean("bye")) {
             if (p == null) return new Result(Result.UNKNOWN, null, null);
             if (o.optBoolean("bye")) {
+                if (p.at > at) return new Result(Result.OLD, p, null);
                 p.count = 1;
+                p.at = at;
                 return new Result(Result.BYE, p, null);
             }
             Thing doc = find(things, o.optString("doc"));

@@ -66,7 +66,7 @@ final class Weeks {
     static final Fact[] FACTS = {
             new Fact("⚖️", "Erst leichter, dann schwerer", "In den ersten Tagen nehmen Babys etwas ab. Nach etwa einer Woche, spätestens um den zehnten Tag, ist das Geburtsgewicht meist wieder erreicht.", 0, 14, CHILD, WEIGHT),
             new Fact("📈", "So viel Zunahme ist üblich", "In den ersten beiden Monaten sind es etwa 170 bis 330 Gramm pro Woche.", 10, 61, CHILD, WEIGHT),
-            new Fact("🧷", "Trinkt es genug?", "Fünf oder mehr nasse Windeln am Tag und heller Urin sind ein gutes Zeichen, sobald genug Milch fließt.", 4, 120, "gesund-ins-leben.de", "https://www.gesund-ins-leben.de/fuer-familien/das-1-lebensjahr/habe-ich-genug-milch-beim-stillen/"),
+            new Fact("🧷", "Trinkt dein Baby genug?", "Fünf oder mehr nasse Windeln am Tag und heller Urin sind ein gutes Zeichen, sobald genug Milch fließt.", 4, 120, "gesund-ins-leben.de", "https://www.gesund-ins-leben.de/fuer-familien/das-1-lebensjahr/habe-ich-genug-milch-beim-stillen/"),
             new Fact("🌱", "Der Nabel", "Der Rest der Nabelschnur trocknet ein und fällt nach etwa zwei Wochen ab. Halte ihn sauber und trocken und klappe die Windel darunter um.", 0, 21, CHILD, "https://www.kindergesundheit-info.de/themen/entwicklung/0-12-monate/babys-pflege/nabelpflege/"),
             new Fact("💧", "Tränen ohne Grund", "Der Babyblues in den ersten Tagen ist häufig und geht von allein vorbei. Bleibt die Traurigkeit länger als zwei Wochen, sprich mit der Hebamme oder einer Praxis.", 0, 42, HEALTH, REST),
             new Fact("🛌", "Wochenbett heißt ausruhen", "Der Körper braucht etwa sechs bis acht Wochen. Der Abwasch zählt nicht zur Rückbildung, den darf der Besuch machen.", 0, 56, HEALTH, REST),
@@ -75,7 +75,7 @@ final class Weeks {
     /** Wann Hilfe nötig ist. */
     static final Fact[] ALARMS = {
             new Fact("🚑", "Sofort die 112", "Brustschmerzen, Atemnot, eine sehr starke Blutung, das Baby atmet schlecht oder jemand ist nicht ansprechbar. Auch wenn du Angst hast, dir oder dem Baby etwas anzutun.", 0, 1095, HEALTH, REST),
-            new Fact("👶", "Beim Baby gleich in die Praxis", "Fieber ab 38 Grad, es trinkt nicht, ist schlapp oder kaum zu wecken, hat einen Ausschlag oder kaum nasse Windeln. Ist die Praxis zu: 116 117.", 0, 91, HEALTH, "https://gesund.bund.de/fieber-bei-kindern"),
+            new Fact("👶", "Beim Baby gleich in die Praxis", "Fieber ab 38 Grad, dein Baby trinkt nicht, ist schlapp oder kaum zu wecken, hat einen Ausschlag oder kaum nasse Windeln. Ist die Praxis zu: 116 117.", 0, 91, HEALTH, "https://gesund.bund.de/fieber-bei-kindern"),
             new Fact("🌱", "Beim Nabel nachfragen", "Er ist gerötet oder geschwollen oder es tritt Flüssigkeit aus. Zeig ihn der Hebamme oder der Praxis.", 0, 42, CHILD, "https://www.kindergesundheit-info.de/themen/entwicklung/0-12-monate/babys-pflege/nabelpflege/"),
             new Fact("🩺", "Bei der Mutter gleich in die Praxis", "Länger als zwei Stunden jede Stunde eine volle Binde, große Blutklumpen, übel riechender Ausfluss, Fieber ab 38 Grad, Schmerzen beim Wasserlassen oder im Bauch, ein geschwollenes schmerzendes Bein, eine rote schmerzende Brust oder eine veränderte Kaiserschnittnarbe.", 0, 84, "MSD Manual", MSD)};
 
