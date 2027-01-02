@@ -41,6 +41,7 @@ final class Find {
         put("Abstimmungen", MainActivity.POLLS, Thing.POLL);
         put("Elternabende und Fristen", MainActivity.EVENINGS, Thing.EVENING, Thing.DUE);
         put("Einkaufslisten", MainActivity.SHOP, Thing.SHOP);
+        put(DinnerPage.NAME, MainActivity.DINNER, Thing.DINNER);
         put("Speiseplan", MainActivity.MEALS, Thing.MEAL);
         put("Schulferien", MainActivity.HOLIDAYS, Thing.OFF);
         put("Notfallkarte", MainActivity.EMERGENCY, Thing.INFO);
@@ -133,6 +134,9 @@ final class Find {
                 break;
             case Thing.SHOP:
                 below = T.t(x.log);
+                break;
+            case Thing.DINNER:
+                below = join(x.text, x.log.replace("\n", ", "));
                 break;
             case Thing.POLL:
                 below = x.text.replace("\n", ", ");

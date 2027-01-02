@@ -248,7 +248,7 @@ final class HandPage {
         page.addView(Ui.title(a, T.t("Kinder, die du betreust")));
         for (int f : l) carer(page, f);
         sitting(page, l.isEmpty(), 14);
-        a.life.hint(page, T.t("Sobald dir ein Kind übergeben ist, erscheint es hier mit Notfallkarte und Tagesplan."));
+        a.life.hint(page, T.t("Übergebene Kinder erscheinen hier mit Notfallkarte und Tagesplan."));
         page.addView(Ui.button(a, T.t("Eigenes Kind eintragen"), false, v -> a.editProfile()), Ui.full(a, 18));
         return true;
     }

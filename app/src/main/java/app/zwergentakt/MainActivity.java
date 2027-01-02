@@ -61,14 +61,14 @@ public class MainActivity extends Activity {
     /** Unterseiten von Tagebuch und Mehr, ab RITUAL von Heute. */
     static final int CATCH_UP = 10, TIPS = 11, CHECKUPS = 12, VACCINES = 13, GROWTH = 14, FOODS = 15, SITTER = 16, SHIFT = 17,
             STOCK = 18, TEETH = 19, ALBUM = 20, HANDOVER = 21, WEEK = 22, SOURCES = 23, SETTINGS = 24, RITUAL = 25, CALM = 26, DUTY = 27,
-            HABITS = 28, PUMP = 29, POTTY = 30, CARDS = 31, WORDS = 32, DAYCARE = 33, SCHOOL = 34, TASKS = 35, CHORES = 36, MONEY = 37, MEDIA = 38, EMERGENCY = 39, SAND = 40, START = 41, WISHES = 42, WHY = 43, GRAND = 44, HOBBIES = 45, ME = 46, PASS = 47, WEEKS = 48, MIDWIFE = 49, WHERE = 50, MENUS = 51, TRACK = 52, TILES = 53, FAMILIES = 54, BOARD = 55, JOBS = 56, POLLS = 57, MEALS = 58, HOLIDAYS = 59, EXAMS = 60, ROLES = 61, SHOP = 62, EVENINGS = 63, CARE = 64, NEED = 65, FAQ = 66, SEARCH = 67, TRASH = 68, TRIP = 69, BUY = 70, DATES = 71, BUDGET = 72, ORG = 73, LINKS = 74, SHIELD = 75, GIFTS = 76, LIMITS = 77;
+            HABITS = 28, PUMP = 29, POTTY = 30, CARDS = 31, WORDS = 32, DAYCARE = 33, SCHOOL = 34, TASKS = 35, CHORES = 36, MONEY = 37, MEDIA = 38, EMERGENCY = 39, SAND = 40, START = 41, WISHES = 42, WHY = 43, GRAND = 44, HOBBIES = 45, ME = 46, PASS = 47, WEEKS = 48, MIDWIFE = 49, WHERE = 50, MENUS = 51, TRACK = 52, TILES = 53, FAMILIES = 54, BOARD = 55, JOBS = 56, POLLS = 57, MEALS = 58, HOLIDAYS = 59, EXAMS = 60, ROLES = 61, SHOP = 62, EVENINGS = 63, CARE = 64, NEED = 65, FAQ = 66, SEARCH = 67, TRASH = 68, TRIP = 69, BUY = 70, DATES = 71, BUDGET = 72, ORG = 73, LINKS = 74, SHIELD = 75, GIFTS = 76, LIMITS = 77, DINNER = 78;
     /** Angabe im Intent: Diese Seite öffnen. */
     static final String OPEN = "open", CHILD = "child";
     private static final int SAVE_BACKUP = 10, OPEN_BACKUP = 11, SAVE_CSV = 12, FOLDER = 13, MUSIC = 14;
     static final int NEW_FAMILY = 15, OPEN_FAMILY = 16;
     private static final int REPORT = 17, CAMERA = 18, GALLERY = 19, SCAN = 20, SAVE_MEDIA = 21, PDF = 91, OPEN_MEDIA = 22;
     static final int FORGOT = 23, SPEECH = 24;
-    private static final int SAVE_RECOVERY = 27, PHOTOS = 25, SAVE_BOOK = 26, SAVE_JSON = 28, PARTS = 29, SAVE_DATES = 30, SAVE_PLAN = 31;
+    private static final int SAVE_RECOVERY = 27, PHOTOS = 25, SAVE_BOOK = 26, SAVE_JSON = 28, PARTS = 29, SAVE_DATES = 30, SAVE_PLAN = 31, SAVE_ICS = 32;
     static final int OPEN_DATES = 32;
 
     interface TimeCallback {
@@ -110,6 +110,7 @@ public class MainActivity extends Activity {
     LinkPage links;
     DatesPage dates;
     private GiftPage gifts;
+    DinnerPage dinner;
     After after;
     AlbumPage album;
     MePage me;
@@ -229,6 +230,7 @@ public class MainActivity extends Activity {
         links = new LinkPage(this);
         dates = new DatesPage(this);
         gifts = new GiftPage(this);
+        dinner = new DinnerPage(this);
         album = new AlbumPage(this);
         me = new MePage(this);
         pass = new PassPage(this);
@@ -480,6 +482,7 @@ public class MainActivity extends Activity {
         else if (tab == TRIP) trips.draw(page);
         else if (tab == BUDGET) budget.draw(page);
         else if (tab == GIFTS) gifts.draw(page);
+        else if (tab == DINNER) dinner.draw(page);
         else if (tab == ORG) place.draw(page);
         else if (tab == LINKS) links.draw(page);
         else if (tab == DATES) dates.draw(page);
@@ -1199,7 +1202,7 @@ public class MainActivity extends Activity {
         note(T.t("Kinderärzte raten zu höchstens 50 Dezibel, etwa so laut wie ein leises Gespräch. Lege das Handy mit Abstand zum Bett hin und lass den Ton nicht die ganze Nacht laufen."));
 
         page.addView(Ui.title(this, T.t("Leise kurz vor dem Aufwachen")));
-        page.addView(Ui.text(this, T.t("Startet euer letztes Geräusch, zuletzt {0}, kurz vor der errechneten Aufwachzeit ganz sanft wieder. Vielleicht schläft dein Baby dann weiter. Es endet nach der erwarteten Zeit oder wenn du Aufgewacht tippst.", Synth.NAMES[store.lastSound]), 15, Ui.DIM));
+        page.addView(Ui.text(this, T.t("Startet euer letztes Geräusch, zuletzt {0}, kurz vor der errechneten Aufwachzeit ganz sanft wieder. Vielleicht schläft dein Baby dann weiter. Das Geräusch endet nach der erwarteten Zeit oder wenn du Aufgewacht tippst.", Synth.NAMES[store.lastSound]), 15, Ui.DIM));
         page.addView(Ui.text(this, T.t("Das klappt nur, wenn die App dann offen ist, zum Beispiel im Nachtmodus."), 15, Ui.DIM), Ui.full(this, 4));
         page.addView(Ui.choice(this, new String[] {T.t("Aus"), T.t("An")}, store.soundAgain ? 1 : 0, i -> {
             store.soundAgain = i == 1;
@@ -1933,8 +1936,9 @@ public class MainActivity extends Activity {
     }
 
     /** Was in die Datei kommt, hat DatesPage sich schon gemerkt. */
-    void saveDates(boolean pdf, String name) {
-        pickFile(new Intent(Intent.ACTION_CREATE_DOCUMENT).setType(pdf ? "application/pdf" : "text/csv").putExtra(Intent.EXTRA_TITLE, name + (pdf ? ".pdf" : ".csv")), pdf ? SAVE_PLAN : SAVE_DATES);
+    /** form wie in DatesPage. */
+    void saveDates(int form, String name) {
+        pickFile(new Intent(Intent.ACTION_CREATE_DOCUMENT).setType(new String[] {"application/pdf", "text/csv", "text/calendar"}[form]).putExtra(Intent.EXTRA_TITLE, name + new String[] {".pdf", ".csv", ".ics"}[form]), new int[] {SAVE_PLAN, SAVE_DATES, SAVE_ICS}[form]);
     }
 
     /** Alle Einträge zum Lesen in anderen Programmen, ohne Verschlüsselung. */
@@ -2046,9 +2050,9 @@ public class MainActivity extends Activity {
                     out.write(Csv.write(store.sleeps, Done.shown(store.events), Dates.veil(store.appointments), store.settings, zone).getBytes("UTF-8"));
                 }
                 toast(T.t("Tabelle gespeichert"));
-            } else if (request == SAVE_DATES || request == SAVE_PLAN) {
+            } else if (request == SAVE_DATES || request == SAVE_PLAN || request == SAVE_ICS) {
                 try (java.io.OutputStream out = getContentResolver().openOutputStream(uri, "wt")) {
-                    dates.write(out, request == SAVE_PLAN);
+                    dates.write(out, request == SAVE_PLAN ? DatesPage.PDF : request == SAVE_ICS ? DatesPage.ICS : DatesPage.CSV);
                 }
                 toast(T.t("Kalender gespeichert"));
             } else if (request == OPEN_DATES) {

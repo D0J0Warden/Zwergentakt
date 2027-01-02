@@ -23,7 +23,7 @@ final class Homes {
     static final int BASE = 1_000_000;
     static final int LENGTH = 24;
     /** Diese Arten gehören der Familie. Bis Version 4.1 lagen sie beim ersten Kind. */
-    static final Set<String> KINDS = new HashSet<>(Arrays.asList(Thing.PIN, Thing.POLL, Thing.VOTE, Thing.JOB, Thing.SHOP, Thing.ROLE, Thing.RIGHTS, Thing.PERSON, Thing.HOME, Thing.KEY, Thing.CARE, Thing.ECHO, Thing.SETUP, Thing.TRIP, Thing.GEAR, Thing.DATE, Thing.BIRTH, Thing.BUDGET, Thing.COST, Thing.FIXED,
+    static final Set<String> KINDS = new HashSet<>(Arrays.asList(Thing.PIN, Thing.POLL, Thing.VOTE, Thing.JOB, Thing.SHOP, Thing.ROLE, Thing.RIGHTS, Thing.PERSON, Thing.HOME, Thing.KEY, Thing.CARE, Thing.ECHO, Thing.SETUP, Thing.TRIP, Thing.GEAR, Thing.DATE, Thing.BIRTH, Thing.BUDGET, Thing.COST, Thing.FIXED, Thing.DINNER,
             Thing.ORG, Thing.GROUP, Thing.PUPIL, Thing.SHEET, Thing.REPLY, Thing.LINK, Thing.LETTER));
     private static final int[] COLORS = {0xFF5CCFB8, 0xFF7DB8FF, 0xFFFFD166, 0xFFC9B3FF, 0xFFFF9EC4};
 

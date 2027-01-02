@@ -182,7 +182,7 @@ Bayerisches Landesamt für Gesundheit	Bavarian Health Authority (Germany)
 Bundesinstitut für Öffentliche Gesundheit	Federal Institute of Public Health (Germany)
 Niemals schütteln	Never shake
 Auf dem Rücken schlafen	Sleeping on the back
-Lege dein Baby zum Schlafen immer auf den Rücken, auch tagsüber. Das ist der wichtigste Schutz vor dem plötzlichen Kindstod. Wach darf es unter Aufsicht gern auf dem Bauch liegen.	Always put your baby down to sleep on their back, during the day too. This is the most important protection against sudden infant death. While awake and supervised, tummy time is fine.
+Lege dein Baby zum Schlafen immer auf den Rücken, auch tagsüber. Das ist der wichtigste Schutz vor dem plötzlichen Kindstod. Wach darf dein Baby unter Aufsicht gern auf dem Bauch liegen.	Always put your baby down to sleep on their back, during the day too. This is the most important protection against sudden infant death. While awake and supervised, tummy time is fine.
 Eigenes Bett im Elternzimmer	Own bed in the parents’ room
 Im ersten Jahr schläft dein Baby am sichersten im eigenen Bett bei euch im Zimmer, auf einer festen Matratze. Schlaft nicht zusammen auf dem Sofa.	In the first year your baby sleeps most safely in their own bed in your room, on a firm mattress. Do not sleep together on the sofa.
 Schlafsack statt Decke	Sleeping bag instead of a blanket
@@ -194,7 +194,7 @@ Halte die Umgebung deines Babys rauchfrei. Rauch gehört zu den größten Risike
 Schnuller zum Schlafen	Dummy for sleeping
 Bei Babys, die regelmäßig einen Schnuller nehmen, scheint er das Risiko zu senken. Biete ihn an, sobald sich das Stillen eingespielt hat.	For babies who regularly take a dummy it seems to lower the risk. Offer it once breastfeeding is well established.
 Müdigkeit erkennen	Recognising tiredness
-Gähnt dein Baby oder wendet es den Kopf ab, ist es Zeit fürs Bett. Übermüdet fällt das Einschlafen schwerer.	If your baby yawns or turns their head away, it is time for bed. Falling asleep is harder when overtired.
+Gähnt dein Baby oder dreht den Kopf weg, ist Zeit fürs Bett. Übermüdet fällt das Einschlafen schwerer.	If your baby yawns or turns their head away, it is time for bed. Falling asleep is harder when overtired.
 Gleiche Zeit, gleicher Ort	Same time, same place
 Lege dein Kind möglichst zur gleichen Zeit, am gleichen Ort und mit demselben Ritual schlafen.	Put your child to bed at the same time, in the same place and with the same ritual whenever you can.
 Tag und Nacht lernen	Learning day and night
@@ -202,7 +202,7 @@ Nach etwa vier bis sechs Wochen wird der Schlaf regelmäßiger. Feste Zeiten fü
 Nachts aufwachen ist normal	Waking at night is normal
 In den ersten sechs Monaten wachen Babys nachts normalerweise auf. Durchschlafen heißt in diesem Alter höchstens sechs bis acht Stunden am Stück.	In the first six months babies normally wake at night. At this age, sleeping through means six to eight hours in a row at most.
 Erst mal danebensetzen	Sit beside them first
-Liegt dein Baby unruhig im Bett, musst du es nicht sofort hochnehmen. Setz dich dazu, halte sein Händchen oder streichle seinen Kopf.	If your baby is restless in bed, you do not have to pick them up at once. Sit with them, hold their hand or stroke their head.
+Liegt dein Baby unruhig im Bett, warte mit dem Hochnehmen ruhig einen Moment. Setz dich dazu, halte eine kleine Hand oder streichle den Kopf.	If your baby is restless in bed, you do not have to pick them up at once. Sit with them, hold their hand or stroke their head.
 Abends ruhig werden	Winding down in the evening
 Tagsüber viel freies Spiel, kurz vor dem Schlafen nichts Aufregendes mehr.	Plenty of free play during the day, nothing exciting shortly before sleep.
 Fieber in den ersten drei Monaten	Fever in the first three months
@@ -680,7 +680,7 @@ Code eintippen	Type in code
 Code scannen	Scan code
 Code: {0}	Code: {0}
 Dafür braucht es das gemeinsame Profil auf beiden Handys. Die Stunden daneben gehen auch ohne.	This needs the shared profile on both phones. The hours next to it work without it.
-Dafür wäre Aufwachen bis {0} Uhr günstig. Das ist kein Muss: Schläft dein Baby länger, wird es abends einfach später müde.	Waking by {0} would help with that. It is not a must: if your baby sleeps longer, they will simply get tired later in the evening.
+Dafür wäre Aufwachen bis {0} Uhr günstig. Das ist kein Muss: Schläft dein Baby länger, kommt die Müdigkeit abends einfach später.	Waking by {0} would help with that. It is not a must: if your baby sleeps longer, they will simply get tired later in the evening.
 Das Ende muss nach dem Beginn liegen.	The end must be after the start.
 Das Foto konnte nicht gelesen werden.	The photo could not be read.
 Das Foto konnte nicht gespeichert werden.	The photo could not be saved.
@@ -1047,7 +1047,7 @@ Soll es mit dem Schlafen gegen {0} Uhr klappen, wäre jetzt sanftes Wecken gut. 
 Spieluhr zum Einschlafen	Music box for falling asleep
 Sprachnotiz gespeichert	Voice note saved
 Später	Later
-Startet euer letztes Geräusch, zuletzt {0}, kurz vor der errechneten Aufwachzeit ganz sanft wieder. Vielleicht schläft dein Baby dann weiter. Es endet nach der erwarteten Zeit oder wenn du Aufgewacht tippst.	Gently restarts your last sound, most recently {0}, shortly before the calculated wake-up time. Your baby may then sleep on. It ends after the expected time or when you tap Woke up.
+Startet euer letztes Geräusch, zuletzt {0}, kurz vor der errechneten Aufwachzeit ganz sanft wieder. Vielleicht schläft dein Baby dann weiter. Das Geräusch endet nach der erwarteten Zeit oder wenn du Aufgewacht tippst.	Gently restarts your last sound, most recently {0}, shortly before the calculated wake-up time. Your baby may then sleep on. The sound ends after the expected time or when you tap Woke up.
 Statistik	Statistics
 Std	h
 Sticker ist fertig: {0}	Sticker is ready: {0}
@@ -1079,7 +1079,7 @@ Tippe einen Zahn an, sobald er zu sehen oder zu fühlen ist. Rechts und links ge
 Tippe nach dem Aufwachen auf der Seite Heute eine Stimmung an, dann erscheint hier die Auswertung.	Tap a mood on the Today page after waking, then the evaluation appears here.
 Tippe, sobald dein Baby schläft oder aufwacht	Tap as soon as your baby is asleep or wakes up
 Tippe, um die erste Packung einzutragen	Tap to enter the first pack
-Tippen, wenn es schläft	Tap when asleep
+Beim Einschlafen antippen	Tap when asleep
 Trage beim Geburtstag das echte Datum ein. Kam dein Baby mehr als drei Wochen zu früh, rechnet die App Schlaf und Tipps bis zum zweiten Geburtstag ab dem errechneten Termin. U-Untersuchungen und Impfungen richten sich nach dem Geburtstag. Mädchen oder Junge braucht nur die Wachstumskurve. Die Daten bleiben auf diesem Handy, außer du teilst sie selbst.	Enter the real date as the date of birth. If your baby came more than three weeks early, the app counts sleep and tips from the due date until the second birthday. Check-ups and vaccinations go by the date of birth. Only the growth chart needs girl or boy. The data stays on this phone unless you share it yourself.
 Trage die erste Flasche bitte in der App ein, danach reicht ein Tipp.	Please record the first bottle in the app, after that one tap is enough.
 Trage ein, was du probiert hast. Mit der Zeit siehst du hier, was am häufigsten hilft.	Record what you tried. Over time you will see here what helps most often.
@@ -1337,7 +1337,7 @@ Handys entfernen	Remove phones
 Anderes Handy: Version 1.10 oder älter	Other phone: version 1.10 or older
 Entfernt. Einträge bleiben erhalten. Benutzt jemand die App dort weiter, erscheint das Handy wieder.	Removed. Entries are kept. If someone keeps using the app there, the phone will reappear.
 Könnte jetzt müde sein	May be tired now
-Die Wachzeit ist nur ein Richtwert, auch nach der Nacht. Die App rechnet mit, wie lange dein Baby zuletzt geschlafen hat und um welche Uhrzeit es sonst einschläft. Achte immer auch auf Zeichen von Müdigkeit.	The wake window is only a guide, also after the night. The app also considers how long your baby last slept and what time it usually falls asleep. Always watch for signs of tiredness too.
+Die Wachzeit ist nur ein Richtwert, auch nach der Nacht. Die App rechnet mit, wie lange dein Baby zuletzt geschlafen hat und wann sonst Schlafenszeit ist. Achte immer auch auf Zeichen von Müdigkeit.	The wake window is only a guide, also after the night. The app also considers how long your baby last slept and what time they usually fall asleep. Always watch for signs of tiredness too.
 , erledigt	, done
 , offen	, open
 112 anrufen	Call 112
@@ -1394,7 +1394,7 @@ Die ersten Wörter und alles, worüber ihr später noch lachen wollt.	First word
 Du siehst alles, unabhängig vom Alter.	You see everything, regardless of age.
 Eigene Karte, gern mit Emoji davor	Your own card, ideally starting with an emoji
 Eigenes	Your own
-Ein Bild je Schritt. Dein Kind sieht, was als Nächstes kommt, und tippt es selbst an.	One picture per step. Your child sees what comes next and taps it.
+Ein Bild je Schritt. Dein Kind sieht, was als Nächstes kommt, und tippt das Bild selbst an.	One picture per step. Your child sees what comes next and taps it.
 Eine eingelöste Belohnung bleibt in der Liste, damit die Sterne stimmen.	A redeemed reward stays in the list so the stars add up.
 Einlösen	Redeem
 Einpacken für {0}	Pack for: {0}
@@ -1445,7 +1445,7 @@ Letztes Gewicht	Last weight
 Mathe\nDeutsch\nSport	Maths\nEnglish\nPE
 Matschhose	Waterproof trousers
 Medienzeit	Screen time
-Medikamente, die es regelmäßig nimmt	Medicines taken regularly
+Medikamente, die regelmäßig nötig sind	Medicines taken regularly
 Menge ohne Stoppuhr eintragen	Enter an amount without the stopwatch
 Mit Erinnerung am Tag davor	With a reminder the day before
 Mit Packliste für den nächsten Tag	With a packing list for the next day
@@ -1510,7 +1510,7 @@ Von wem oder wofür (optional)	From whom or what for (optional)
 War fällig: {0}	Was due: {0}
 Was dein Kind hat, bekommen und ausgegeben hat.	What your child has, received and spent.
 Was die Kita braucht	What the nursery needs
-Was es damit meint (optional)	What it means (optional)
+Was damit gemeint ist (optional)	What it means (optional)
 Was hat dein Kind gesagt?	What did your child say?
 Was in der Kita liegen soll, wann sie zu hat und wer abholen darf.	What should be at the nursery, when it is closed and who may pick up.
 Was ist jeden Tag dran?	What is due every day?
@@ -1574,7 +1574,7 @@ Neu anfangen	Start fresh
 Noch keine Sicherung	No backup yet
 Ohne Sicherung weiter	Continue without a backup
 Reiter Orga	Plan tab
-Schläft dein Kind ein, tippe auf „Eingeschlafen“. Wacht es auf, tippe auf „Aufgewacht“. Den Rest berechnet die App.	When your child falls asleep, tap “Fell asleep”. When they wake up, tap “Woke up”. The app works out the rest.
+Tippe beim Einschlafen auf „Eingeschlafen“ und beim Aufwachen auf „Aufgewacht“. Den Rest berechnet die App.	When your child falls asleep, tap “Fell asleep”. When they wake up, tap “Woke up”. The app works out the rest.
 Schritt {0} von {1}	Step {0} of {1}
 Sicherung, Erinnerungen und wie die App funktioniert	Backup, reminders and how the app works
 Sie meldet sich 10 Minuten, bevor dein Kind wohl müde wird.	It lets you know 10 minutes before your child will probably get tired.
@@ -2076,7 +2076,7 @@ Mitteilung, wenn der Tiefschlaf beginnt	Notice when deep sleep begins
 Kommt einmal je Schlaf, ohne Ton und Vibration, und weckt kurz das Display. Gilt nur auf diesem Handy und schweigt im Arbeitsmodus.	Appears once per sleep, without sound or vibration, and briefly wakes the screen. Applies only to this phone and stays quiet in work mode.
 Vermutlich Tiefschlaf	Probably deep sleep
 Geschätzt nach Alter und Schlafdauer. Vielleicht ein guter Moment zum Ablegen oder Rausschleichen.	Estimated from age and time asleep. Perhaps a good moment to put the baby down or sneak out.
-Wie schläft es gerade?	How is your child sleeping right now?
+Wie ist der Schlaf gerade?	How is your child sleeping right now?
 Nur hinschauen, bitte nicht wecken.	Just look, please don’t wake them.
 Tief: liegt still, atmet gleichmäßig	Deep: lies still, breathes evenly
 Leicht: zuckt, Augen oder Gesicht bewegen sich	Light: twitches, eyes or face move
@@ -2178,7 +2178,7 @@ Erst leichter, dann schwerer	Lighter first, then heavier
 In den ersten Tagen nehmen Babys etwas ab. Nach etwa einer Woche, spätestens um den zehnten Tag, ist das Geburtsgewicht meist wieder erreicht.	Babies lose a little weight in the first days. After about a week, by around day ten at the latest, most are back to their birth weight.
 So viel Zunahme ist üblich	How much gain is usual
 In den ersten beiden Monaten sind es etwa 170 bis 330 Gramm pro Woche.	In the first two months it is about 170 to 330 grams a week.
-Trinkt es genug?	Are they drinking enough?
+Trinkt dein Baby genug?	Are they drinking enough?
 Fünf oder mehr nasse Windeln am Tag und heller Urin sind ein gutes Zeichen, sobald genug Milch fließt.	Five or more wet nappies a day and pale urine are a good sign once the milk is flowing well.
 Der Nabel	The belly button
 Der Rest der Nabelschnur trocknet ein und fällt nach etwa zwei Wochen ab. Halte ihn sauber und trocken und klappe die Windel darunter um.	The cord stump dries up and falls off after about two weeks. Keep it clean and dry and fold the nappy below it.
@@ -2189,7 +2189,7 @@ Der Körper braucht etwa sechs bis acht Wochen. Der Abwasch zählt nicht zur Rü
 Frühe Hilfen	Early support (Frühe Hilfen)
 Kostenlose Unterstützung für Familien von der Schwangerschaft bis zum dritten Geburtstag. Niemand muss dafür ein Problem beweisen.	Free support for families from pregnancy until the third birthday. Nobody has to prove a problem.
 Beim Baby gleich in die Praxis	Baby: see a doctor right away
-Fieber ab 38 Grad, es trinkt nicht, ist schlapp oder kaum zu wecken, hat einen Ausschlag oder kaum nasse Windeln. Ist die Praxis zu: 116 117.	Fever from 38 °C, not drinking, limp or hard to wake, a rash or hardly any wet nappies. If the practice is closed: 116 117.
+Fieber ab 38 Grad, dein Baby trinkt nicht, ist schlapp oder kaum zu wecken, hat einen Ausschlag oder kaum nasse Windeln. Ist die Praxis zu: 116 117.	Fever from 38 °C, not drinking, limp or hard to wake, a rash or hardly any wet nappies. If the practice is closed: 116 117.
 Beim Nabel nachfragen	Ask about the belly button
 Er ist gerötet oder geschwollen oder es tritt Flüssigkeit aus. Zeig ihn der Hebamme oder der Praxis.	It is red or swollen or fluid comes out. Show it to your midwife or doctor.
 Bei der Mutter gleich in die Praxis	Mother: see a doctor right away
@@ -2240,7 +2240,7 @@ Schwere Atemnot oder bläuliche Lippen.	Severe trouble breathing or bluish lips.
 Schwere Atemnot, das Kind ringt nach Luft.	Severe trouble breathing, the child is gasping for air.
 Sehr starke Schmerzen, das Kind ist blass und schreit ununterbrochen.	Very severe pain, the child is pale and screams without stopping.
 Selbst helfen	What you can do
-Spielt es ganz normal weiter: 24 Stunden gut beobachten, denn Beschwerden können später kommen.	If they carry on playing normally: watch closely for 24 hours, as symptoms can appear later.
+Spielt das Kind ganz normal weiter: 24 Stunden gut beobachten, denn Beschwerden können später kommen.	If they carry on playing normally: watch closely for 24 hours, as symptoms can appear later.
 Sturz auf den Kopf	Fall on the head
 Unter drei Monaten gilt: bei Fieber ab 38 Grad, bei Husten oder wenn das Baby nicht trinkt, immer gleich ärztlich untersuchen lassen.	Under three months: with a fever from 38 °C, a cough or if the baby won’t drink, always see a doctor right away.
 Unter zwei Jahren immer. Später: länger als zwei Tage, wirkt krank, hohes Fieber oder gelbe Punkte auf den Mandeln.	Always under two years. Later: longer than two days, seems ill, high fever or yellow spots on the tonsils.
@@ -2249,7 +2249,7 @@ Viel trinken lassen, Ruhe, leicht anziehen. Fiebersaft nur, wenn es dem Kind sch
 Viel trinken, Ruhe, feuchte Luft im Zimmer, Kochsalztropfen für die Nase. Keine Öle mit Menthol oder Eukalyptus.	Plenty to drink, rest, humid air in the room, saline drops for the nose. No oils with menthol or eucalyptus.
 War bewusstlos, auch nur kurz. Krampft, erbricht, ist verwirrt oder ungewöhnlich müde, sieht doppelt oder schreit ununterbrochen.	Was unconscious, even briefly. Has a seizure, vomits, is confused or unusually tired, sees double or screams without stopping.
 Was hat dein Kind?	What is wrong with your child?
-Wirkt es noch gesund: sofort den Giftnotruf eures Bundeslands anrufen und erst danach etwas tun.	If they still seem fine: call your regional poison centre at once and only then act.
+Wirkt das Kind noch gesund: sofort den Giftnotruf eures Bundeslands anrufen und erst danach etwas tun.	If they still seem fine: call your regional poison centre at once and only then act.
 Wohin bei Beschwerden?	Where to go when ill?
 Wann zum Arzt (BIÖG)	When to see a doctor (BIÖG)
 Anlaufstellen bei Krankheit (gesund.bund.de)	Where to get help when ill (gesund.bund.de)
@@ -2386,7 +2386,7 @@ Der laufende Schlaf läuft weiter. Beenden kannst du ihn im Tagebuch.	The curren
 Medikamente und Krankheit	Medicines and illness
 Wachstum und Entwicklung	Growth and development
 Schule und Aufgaben	School and chores
-Eingeschlafen, aufgewacht und wann es wieder müde wird	Fell asleep, woke up and when your child will be tired again
+Eingeschlafen, aufgewacht und wann die nächste Müdigkeit kommt	Fell asleep, woke up and when your child will be tired again
 Flasche, Stillen und Abpumpen	Bottle, breastfeeding and pumping
 Mahlzeiten und was vertragen wird	Meals and what agrees with your child
 Windeln und Töpfchen	Nappies and potty
@@ -2405,7 +2405,7 @@ Alle Werte sind nur Richtwerte, nehmt sie nicht zu ernst. Tippe, um mehr zu lese
 Nur Richtwerte. Jedes Kind ist anders, nehmt die Zahlen nicht zu ernst.	Guide values only. Every child is different, don’t take the numbers too seriously.
 Warum die Werte nur Richtwerte sind	Why the values are only a guide
 Infos zu Krankheit und Unfall	Illness and accident information
-Allgemeine Informationen öffentlicher Stellen zum Nachlesen. Die App beurteilt nicht, was dein Kind hat. Wirkt es schwer krank oder bist du unsicher, hol immer Hilfe.	General information from public bodies to look up. The app does not judge what your child has. If your child seems very ill or you are unsure, always get help.
+Allgemeine Informationen öffentlicher Stellen zum Nachlesen. Die App beurteilt nicht, was dein Kind hat. Wirkt dein Kind schwer krank oder bist du unsicher, hol immer Hilfe.	General information from public bodies to look up. The app does not judge what your child has. If your child seems very ill or you are unsure, always get help.
 Warnzeichen für den Notruf 112	Warning signs for calling 112
 Babys unter drei Monaten	Babies under three months
 Themen zum Nachlesen	Topics to look up
@@ -2628,7 +2628,7 @@ Eine Woche weiter	One week forward
 Gericht, zum Beispiel Nudeln mit Tomatensoße	Dish, for example pasta with tomato sauce
 Notiz (optional), zum Beispiel ohne Nüsse	Note (optional), for example no nuts
 Schulferien	School holidays
-Für jedes Kind eigene, falls es in einem anderen Bundesland zur Schule geht. In den Ferien erinnert der Stundenplan nicht ans Packen.	Separate for each child, in case one goes to school in another federal state. During the holidays the timetable does not remind you to pack.
+Für jedes Kind eigene, falls die Schule in einem anderen Bundesland liegt. In den Ferien erinnert der Stundenplan nicht ans Packen.	Separate for each child, in case one goes to school in another federal state. During the holidays the timetable does not remind you to pack.
 Bundesland wählen	Choose federal state
 Bundesland: {0}	Federal state: {0}
 noch {0} Tage	{0} days left
@@ -2908,7 +2908,7 @@ Gerade bei den Eltern	Currently with the parents
 Notfallkarte und Nummern	Emergency card and numbers
 Du sollst übernehmen: {0}. Bitte bestätigen.	You are asked to take over: {0}. Please confirm.
 Tagesplan	Day plan
-Sobald dir ein Kind übergeben ist, erscheint es hier mit Notfallkarte und Tagesplan.	As soon as a child is handed over to you, it appears here with emergency card and day plan.
+Übergebene Kinder erscheinen hier mit Notfallkarte und Tagesplan.	Children handed over to you appear here with emergency card and day plan.
 Eigenes Kind eintragen	Add your own child
 Angeboten. {0} bekommt eine Nachricht und bestätigt in der App.	Offered. {0} gets a message and confirms in the app.
 Wieder bei euch. Auf dem anderen Handy verschwinden die Einträge beim nächsten Abgleich.	Back with you. The entries disappear from the other phone at the next sync.
@@ -3018,7 +3018,7 @@ alle Kategorien	all categories
 {0} Kategorien	{0} categories
 Betreust du selbst Kinder, nimmst du hier die Einladung der Eltern an.	If you look after children yourself, accept the parents’ invitation here.
 Damit trägst du Schlaf ein: ein Tipp beim Einschlafen, einer beim Aufwachen.	This is how you record sleep: one tap when your child falls asleep, one when they wake up.
-Der Bogen zeigt, wie lange dein Kind wach ist oder schläft und wann es wohl müde wird. Alle Zeiten sind Schätzungen.	The arc shows how long your child has been awake or asleep and when they will probably get tired. All times are estimates.
+Der Bogen zeigt, wie lange dein Kind wach ist oder schläft und wann die nächste Müdigkeit zu erwarten ist. Alle Zeiten sind Schätzungen.	The arc shows how long your child has been awake or asleep and when they will probably get tired. All times are estimates.
 Der Stern holt einen Punkt ganz nach oben. So findest du ihn schnell wieder.	The star moves an item to the very top, so you can find it again quickly.
 Die Statistik fasst eure Einträge zusammen. Tippe auf den Reiter.	Statistics sum up your entries. Tap the tab.
 Die fertige Karte kannst du ausdrucken oder jemandem schicken.	You can print the finished card or send it to someone.
@@ -3279,11 +3279,11 @@ Hinweis bei ungewöhnlich viel Schlaf	Note on unusually long sleep
 Schläft ein Kind deutlich mehr als sonst, erklärt die App mögliche Gründe und wann ihr Hilfe holen solltet.	If a child sleeps much more than usual, the app explains possible reasons and when to get help.
 Schläft mehr als sonst	Sleeping more than usual
 In den letzten 24 Stunden {0} mehr als an den Tagen davor.	{0} more in the last 24 hours than on the days before.
-Schon {0} am Stück. Ist dein Kind längst wach, trage es nach.	{0} in one go already. If your child has been awake for a while, add it.
+Schon {0} am Stück. Ist dein Kind längst wach, trage das nach.	{0} in one go already. If your child has been awake for a while, add it.
 Tippe, um zu lesen, worauf du achten solltest.	Tap to read what to look out for.
-Lässt sich kaum oder gar nicht wecken, ist schlaff, atmet schwer oder sehr schnell, hat blaue, graue oder sehr blasse Haut. Auch wenn es nach einem Sturz auf den Kopf ungewöhnlich müde ist.	Can hardly be woken or not at all, is floppy, has trouble breathing or breathes very fast, has blue, grey or very pale skin. Also if your child is unusually tired after a fall on the head.
+Lässt sich kaum oder gar nicht wecken, ist schlaff, atmet schwer oder sehr schnell, hat blaue, graue oder sehr blasse Haut. Auch bei ungewöhnlicher Müdigkeit nach einem Sturz auf den Kopf.	Can hardly be woken or not at all, is floppy, has trouble breathing or breathes very fast, has blue, grey or very pale skin. Also if your child is unusually tired after a fall on the head.
 Wirkt auch wach teilnahmslos oder auffällig ruhig, trinkt nicht, hat kaum nasse Windeln oder Fieber dazu.	Seems listless or strikingly quiet even when awake, doesn’t drink, has hardly any wet nappies or a fever as well.
-Lässt es sich gut wecken, ist danach wach und trinkt normal, ist ein Tag mit mehr Schlaf oft harmlos. Nach einer Impfung ist Müdigkeit für ein bis drei Tage bekannt. Auch ein Wachstumsschub, ein Infekt oder eine kurze Nacht davor können dahinterstecken. Miss Fieber und sieh öfter nach deinem Kind.	If your child wakes easily, is alert afterwards and drinks normally, a day with more sleep is often harmless. After a vaccination, tiredness for one to three days is known. A growth spurt, an infection or a short night before can also be the reason. Take their temperature and check on your child more often.
+Lässt sich dein Kind gut wecken, ist danach wach und trinkt normal, ist ein Tag mit mehr Schlaf oft harmlos. Nach einer Impfung ist Müdigkeit für ein bis drei Tage bekannt. Auch ein Wachstumsschub, ein Infekt oder eine kurze Nacht davor können dahinterstecken. Miss Fieber und sieh öfter nach deinem Kind.	If your child wakes easily, is alert afterwards and drinks normally, a day with more sleep is often harmless. After a vaccination, tiredness for one to three days is known. A growth spurt, an infection or a short night before can also be the reason. Take their temperature and check on your child more often.
 Nur Richtwerte. Hast du ein ungutes Gefühl, hol dir Hilfe.	Guide values only. If something feels wrong, get help.
 Reaktionen nach Impfungen (gesundheit.gv.at)	Reactions after vaccinations (gesundheit.gv.at)
 Warnzeichen bei Kindern unter fünf (NHS)	Warning signs in children under five (NHS)
@@ -3970,7 +3970,7 @@ Nachricht der Familie	Message from the family
 Name, zum Beispiel Kita Sonnenschein	Name, for example Sunshine Nursery
 Name, zum Beispiel Tablet Marienkäfer	Name, for example Ladybird tablet
 Neue Codes für alle anderen	New codes for everyone else
-Noch kein Kind. Sobald eine Familie ihren Code zeigt und du ihn scannst, steht es hier.	No child yet. As soon as a family shows its code and you scan it, the child appears here.
+Noch kein Kind. Sobald du den Code einer Familie scannst, steht das Kind hier.	No child yet. As soon as a family shows its code and you scan it, the child appears here.
 Noch keine Angaben gezeigt	No details shown yet
 Ohne eigenes Gerät	Without own device
 Organisation	Organisation
@@ -4817,3 +4817,101 @@ weitere bitte später neu einlesen	import the rest later
 {0} Termine	{0} dates
 Übernommen: {0}	Imported: {0}
 {0} bis {1} Uhr	{0} to {1}
+Alles, was danach in die Datei geschrieben wird, nicht mehr. Die App nimmt den Schlüssel der Person heraus und verschlüsselt alles Weitere mit einem neuen. Was die Person schon auf dem Handy hat, bleibt dort, und ältere Fassungen der Datei kann sie weiterhin öffnen, wenn sie eine hat. Nimm ihr deshalb auch am Speicherort den Zugriff, zum Beispiel in Google Drive. Alles Genaue steht unter „Mehr“, „Zugriff und Übertragung“.	Not anything that is written to the file afterwards. The app removes the person’s key and encrypts everything after that with a new one. What the person already has on their phone stays there, and they can still open older versions of the file if they have one. So also remove their access in Google Drive (for example). All details are under “More”, “Access and transfer”.
+Andere Einrichtung	Different facility
+Aus früheren Gerichten wählen	Choose from earlier dishes
+Bitte erst aktualisieren	Please update first
+Bitte nimm mindestens Version 6.0.31.	Please use version 6.0.31 or later.
+Code abgelaufen	Code expired
+Code für die Sicherung aus Zwergentakt: {0}	Code for the Zwergentakt backup: {0}
+Code für diese Sicherung	Code for this backup
+Damit ein neues Handy nicht mit allem auf einmal beginnt. Ausgewählt ist, was im Alter deines Kindes die meisten brauchen. Alles andere ist da und nur ausgeblendet: Unten auf der Seite „Orga“ steht, was fehlt und wo du es einblendest, und die Suche unter „Mehr“ findet alles.	So that a new phone does not start with everything at once. Selected is what most families need at your child’s age. Everything else is there, just hidden: at the bottom of the “Plan” page you can see what is missing and where to show it, and the search under “More” finds everything.
+Das entfernte Gerät kennt euren bisherigen Schlüssel noch. Mit einem neuen kann es nichts mehr lesen, was Familien euch ab jetzt schicken.\n\nDanach zeigt ihr den anderen Geräten euren Stand, und jede Familie scannt euren Verbindungscode einmal neu. Kinder und Dokumente bleiben.	The removed device still knows your current key. With a new one it can no longer read anything families send you from now on.\n\nAfterwards you show your status to the other devices, and every family scans your connection code once more. Children and documents stay.
+Das sind neue Eltern. Vergleiche die Prüfzahl mit der auf ihrem Handy:\n\n{0}	These are new parents. Compare the check number with the one on their phone:\n\n{0}
+Der Code kommt aus einer älteren Version. Aktualisiere Zwergentakt auf dem anderen Handy und zeige den Code dort noch einmal.	The code comes from an older version. Update Zwergentakt on the other phone and show the code there again.
+Die .ics-Datei lesen zum Beispiel Google Kalender, Outlook und Apple ein. Private Termine fehlen darin ganz. Spätere Änderungen kommen dort nicht von selbst an.	The .ics file can be read by Google Calendar, Outlook and Apple, for example. Private appointments are left out completely. Later changes do not arrive there by themselves.
+Die Einladung gilt 7 Tage. Auf dem anderen Handy muss mindestens Version 6.0.31 installiert sein.	The invitation is valid for 7 days. The other phone needs version 6.0.31 or later.
+Die Rolle bestimmt, was jemand sehen und ändern darf. Jede Person hat einen eigenen Schlüssel, und jedes Handy prüft, von wem eine Änderung kommt. Bereiche, die jemand nicht sehen soll, liegen für diese Person unlesbar in der Datei. Das gilt, sobald alle Handys mindestens Version 6.0.31 haben. Wer die Familie verlässt, kann Neues nicht mehr lesen, behält aber, was schon auf dem Handy war.	The role decides what someone may see and change. Each person has their own key, and every phone checks who a change comes from. Areas someone should not see are unreadable for that person in the file. This applies as soon as all phones have version 6.0.31 or later. Anyone who leaves the family can no longer read anything new, but keeps what was already on their phone.
+Die gemeinsame Datei kommt nicht von Eltern eurer Familie. Sobald ein Elternteil abgleicht, geht es weiter.	The shared file does not come from parents in your family. As soon as a parent syncs, things continue.
+Die Übersicht aller Zähne lässt sich als Bild versenden oder ausdrucken.	The overview of all teeth can be sent or printed as a picture.
+Diese Rückgabe gilt nicht mehr. Jeder Code zählt nur einmal. Eure Einträge bleiben, wie sie sind.	This return is no longer valid. Each code counts only once. Your entries stay as they are.
+Diese Übergabe gilt nicht mehr, jeder Code zählt nur einmal. Lass dir von den Eltern einen neuen zeigen.	This handover is no longer valid, each code counts only once. Ask the parents to show you a new one.
+Dieser Code öffnet deine Sicherungen auf einem anderen Handy. Ohne ihn kommt auch dort niemand an deine Einträge, auch du nicht. Er gilt für alle Sicherungen ab jetzt.	This code opens your backups on another phone. Without it nobody can get at your entries there, not even you. It applies to all backups from now on.
+Dieses Gerät kann nicht prüfen, von wem der Code kommt. Zeigt ihn noch einmal neu, er gilt eine Stunde. Ist das andere Gerät neu im Team oder hat es eine ältere Version, gleicht euch zuerst mit dem Gerät eines Admins ab.	This device cannot check who the code comes from. Show it again, it is valid for one hour. If the other device is new in the team or has an older version, sync with an admin’s device first.
+Du bestimmst, wer was sieht	You decide who sees what
+Eigene Rechte	Own permissions
+Eigene Schlüssel für jede Person kommen beim nächsten Abgleich eines Elternteils.	Own keys for each person arrive the next time a parent syncs.
+Eigene Schlüssel für jede Person kommen, sobald alle mindestens Version 6.0.31 haben. Es fehlt noch: {0}	Own keys for each person arrive as soon as everyone has version 6.0.31 or later. Still missing: {0}
+Ein Code gilt nur eine Stunde. Lass ihn auf dem anderen Handy noch einmal zeigen. Hilft das nicht, geht auf einem der beiden Handys die Uhr falsch.	A code is valid for only one hour. Have it shown again on the other phone. If that does not help, the clock is wrong on one of the two phones.
+Ein Code zur Übergabe gilt eine Stunde und nur einmal, eine Einladung 7 Tage. Für jede Übergabe gibt es neue Schlüssel.	A handover code is valid for one hour and only once, an invitation for 7 days. Every handover uses new keys.
+Ein Code, der alles öffnet, entfällt. Jedes Handy prüft selbst, wer was ändern durfte, und verborgene Bereiche kann niemand sonst lesen. Die App stellt von selbst um, sobald alle Handys der Familie diese Version haben.	There is no longer one code that opens everything. Every phone checks for itself who was allowed to change what, and nobody else can read hidden areas. The app switches over by itself as soon as all phones in the family have this version.
+Einkaufslisten, Essensplan, To-do-Liste, Budget, Vorrat und Packlisten	Shopping lists, home meal plan, to-do list, budget, supplies and packing lists
+Entfernt es im Team und sagt sofort eurem Träger Bescheid. Eine Meldung an die Datenschutzaufsicht kann innerhalb von 72 Stunden nötig sein. Das verlorene Gerät behält den bisherigen Schlüssel eurer Organisation. Nehmt danach einen neuen, die App fragt beim Entfernen. Dann scannen die Familien euren Verbindungscode einmal neu.	Remove it from the team and tell your organisation’s management at once. A report to the data protection authority may be needed within 72 hours. The lost device keeps your organisation’s current key. Take a new one afterwards, the app asks when you remove the device. Families then scan your connection code once more.
+Essen eintragen: {0}	Add a meal: {0}
+Essensplan	Home meal plan
+Essensplan für zu Hause (Beta)	Home meal plan (beta)
+Freiwillig. Deine Sicherungen öffnet nur dein Wiederherstellungscode.	Optional. Only your recovery code opens your backups.
+Frühere Gerichte	Earlier dishes
+Für andere Kalender (.ics)	For other calendars (.ics)
+Für den Anfang genügt wenig, der Rest bleibt ausgeblendet. Tippe an, was ihr sonst noch braucht. In den Einstellungen könnt ihr das jederzeit ändern.	A little is enough to start with, the rest stays hidden. Tap what else you need. You can change this in the settings at any time.
+Für den Anfang ist ausgewählt, was zum Alter passt. Tippe an, was dazukommt oder weg soll. In den Einstellungen könnt ihr das jederzeit ändern.	To start with, what suits the age is selected. Tap what you want to add or remove. You can change this in the settings at any time.
+Gelten die Rechte auch, wenn jemand trickst?	Do permissions hold even if someone cheats?
+Gerade ausgeblendet, zurück unter „Menüs anpassen“: {0}	Hidden right now, bring back under “Customise menus”: {0}
+Gesichert. Nur er öffnet deine Sicherungen auf einem anderen Handy.	Secured. Only this code opens your backups on another phone.
+Gib den Code ein, den du zu dieser Sicherung notiert oder bekommen hast. Ältere Sicherungen öffnet ein Code aus eurer Familie, der damals auf dem Handy eines anderen Elternteils bei deinem Namen stand.	Enter the code you noted down or were given for this backup. Older backups open with a code from your family that was shown next to your name on the other parent’s phone at the time.
+Hat jede Person ihren eigenen Schlüssel, kann das Handy nicht gezeigte Bereiche auch in der Datei nicht lesen. Den Stand zeigt die Seite „Familie“ beim Abgleich.	If each person has their own key, the phone cannot read hidden areas in the file either. The “Family” page shows the status under sync.
+Heute zu Hause	At home today
+Ihr seid schon mit einer Einrichtung dieses Namens verbunden, aber der Schlüssel ist ein anderer. Das ist richtig, wenn sie ihn erneuert hat. Frag dort nach und vergleiche die Prüfzahl:\n\n{0}	You are already connected to a facility with this name, but the key is different. That is right if they have renewed it. Ask them and compare the check number:\n\n{0}
+Ja, sobald alle Handys der Familie mindestens Version 6.0.31 haben. Dann hat jede Person einen eigenen Schlüssel und unterschreibt damit, was sie einträgt. Jedes Handy prüft selbst, ob die Person das durfte, und übergeht alles andere. Bereiche, die jemand nicht sehen soll, liegen für diese Person unlesbar in der Datei. Einen Code, der alles öffnet, gibt es nicht mehr.\n\nEine Einladung gilt für eine Person, ein Handy und 7 Tage. Ein QR-Code zur Übergabe gilt eine Stunde und nur einmal. Was jemand schon gesehen hat, kann auch ein neuer Schlüssel nicht zurückholen.	Yes, as soon as all phones in the family have version 6.0.31 or later. Each person then has their own key and signs what they enter. Every phone checks for itself whether the person was allowed to do so and ignores everything else. Areas someone should not see are unreadable for that person in the file. There is no longer one code that opens everything.\n\nAn invitation is valid for one person, one phone and 7 days. A QR code for a handover is valid for one hour and only once. What someone has already seen cannot be taken back by a new key either.
+Ja. Unter „Alle Termine“, „Archiv, Export und mehr“, „Kalender exportieren“ speicherst du eine Kalenderdatei mit der Endung .ics. Google Kalender, Outlook, Apple und viele andere lesen sie ein. Private Termine fehlen darin ganz. Die Datei ist eine Momentaufnahme: Ändert sich bei euch etwas, speicherst du sie neu.	Yes. Under “All appointments”, “Archive, export and more”, “Export calendar” you save a calendar file ending in .ics. Google Calendar, Outlook, Apple and many others can read it. Private appointments are left out completely. The file is a snapshot: if something changes, save it again.
+Jede Person hat ihren eigenen Schlüssel. Rechte gelten auch, wenn jemand eine veränderte App benutzt.	Each person has their own key. Permissions hold even if someone uses a modified app.
+Jede Person mit eigenem Schlüssel	Each person with their own key
+Jedes Handy prüft selbst, ob eine Änderung erlaubt war, auch wenn jemand eine veränderte App benutzt. Das gilt, sobald alle Handys mindestens Version 6.0.31 haben und jede Person ihren eigenen Schlüssel hat. Vorher verhindern die Rollen nur versehentliche Änderungen.	Every phone checks for itself whether a change was allowed, even if someone uses a modified app. This applies as soon as all phones have version 6.0.31 or later and each person has their own key. Before that, roles only prevent accidental changes.
+Kann ich unsere Termine in einen anderen Kalender mitnehmen?	Can I take our appointments to another calendar?
+Mit Code	With a code
+Mit einem Code, den du dir einmal aufschreibst, oder mit einem eigenen Passwort. Beides öffnet die Sicherung auch auf einem neuen Handy. Auf diesem Handy fragt die App nicht danach.	With a code you write down once, or with your own password. Either one opens the backup on a new phone too. On this phone the app does not ask for it.
+Neuer Schlüssel	New key
+Neuer Schlüssel für die Organisation?	New key for the organisation?
+Neuer Schlüssel gilt	New key in use
+Neuer Schlüssel von {0}?	New key from {0}?
+Nicht auf einem Handy mit der Rolle „Kind“, auch nicht über Suche, Sicherung oder Papierkorb. Auf deinem eigenen Handy hält die Elternsperre die Seite geschlossen. Eltern sowie Großeltern und Betreuung sehen und ändern sie, für andere Rollen gibst du sie frei.\n\nHat in der Familie jede Person ihren eigenen Schlüssel, liegt die Liste in der gemeinsamen Datei so verschlüsselt, dass ein Handy ohne dieses Recht sie nicht lesen kann. Fotos und Aufnahmen bleiben auf dem Handy, auf dem du sie gemacht hast.	Not on a phone with the role “Child”, not through search, backup or bin either. On your own phone, the parental lock keeps the page closed. Parents, grandparents and carers see and change it, for other roles you can allow it.\n\nIf each person in the family has their own key, the list is encrypted in the shared file so that a phone without this permission cannot read it. Photos and recordings stay on the phone you made them on.
+Noch nicht notiert. Bis dahin öffnet deine Sicherungen jeder mit dieser App.	Not noted down yet. Until then anyone with this app can open your backups.
+Noch ungeschützt: Jeder mit dieser App kann deine Sicherung öffnen. Notiere den Wiederherstellungscode oder lege ein Passwort fest.	Not protected yet: anyone with this app can open your backup. Note down the recovery code or set a password.
+Nur dieser Code öffnet die Datei auf einem anderen Handy:\n\n{0}\n\nGibst du die Datei weiter, schick den Code getrennt davon. Auf diesem Handy brauchst du ihn nicht.	Only this code opens the file on another phone:\n\n{0}\n\nIf you pass the file on, send the code separately. You do not need it on this phone.
+Nur für {0}	Only for {0}
+Ob ein Gericht zu Alter und Allergien passt, entscheidet ihr. Die App prüft das nicht.	Whether a dish suits age and allergies is up to you. The app does not check that.
+Plane die Woche, sieh gleich, was es in Kita oder Schule gibt, und setze die Zutaten mit einem Tipp auf die Einkaufsliste. Zu finden unter „Orga“.	Plan the week, see at once what there is at nursery or school, and put the ingredients on the shopping list with one tap. You find it under “Plan”.
+QR-Codes gelten nur kurz	QR codes are valid only briefly
+Rollen brauchen eigene Schlüssel	Roles need own keys
+Schon beim Einladen legst du für jede Person einzeln fest, was sie sehen und ändern darf.	When inviting, you already decide for each person what they may see and change.
+Schon benutzt	Already used
+Schon eingelesen	Already read
+Selbst festlegen, was zu sehen ist	Decide yourself what is visible
+Sicher gelten Rollen erst, wenn alle Handys der Familie mindestens Version 6.0.31 haben. Bis dahin blendet die App nur aus. Was ein Handy früher schon bekommen hat, lässt sich nicht zurückholen.	Roles are only secure once all phones in the family have version 6.0.31 or later. Until then the app only hides things. What a phone has already received cannot be taken back.
+Speichere den Kalender als .ics-Datei, zum Beispiel für Google Kalender oder Outlook. Private Termine fehlen darin.	Save the calendar as an .ics file, for example for Google Calendar or Outlook. Private appointments are left out.
+Stand	Status
+Steht auf der Einkaufsliste	Added to the shopping list
+Stimmt, erneuern	Correct, renew
+Termine für andere Kalender	Appointments for other calendars
+Tippe auf einen Tag und trage ein, was es gibt. Die Zutaten kommen auf Wunsch auf die Einkaufsliste.	Tap a day and enter what there is to eat. If you like, the ingredients go on the shopping list.
+Von Anfang an nur Eltern. Unter „Familie“, „Rollen und Berechtigungen“ gibst du ihn für andere frei, zum Ansehen oder zum Ändern. Jede Familie hat einen eigenen. Zusätzlich lässt er sich mit der Elternsperre schützen.\n\nDie Beträge stehen verschlüsselt in der gemeinsamen Datei der Familie. Hat jede Person ihren eigenen Schlüssel, kann sie dort nur lesen, wer das Recht dazu hat. Mit einer Bank verbindet sich die App nicht, und sie gibt keinen Rat zu Geldanlagen oder Krediten.	Only parents at first. Under “Family”, “Roles and permissions” you share it with others, to view or to change. Each family has its own. You can also protect it with the parental lock.\n\nThe amounts are stored encrypted in the family’s shared file. If each person has their own key, only those with permission can read them there. The app does not connect to a bank, and it gives no advice on investments or loans.
+Warum sehe ich am Anfang nicht alles?	Why do I not see everything at first?
+Was darf die Person sehen und ändern?	What may this person see and change?
+Was es bei euch zu Hause gibt, für alle in dieser Familie. Dazu steht, was es an dem Tag in Kita oder Schule gibt.	What there is to eat at home, for everyone in this family. Next to it you see what there is at nursery or school that day.
+Was es zu Hause gibt, mit Zutaten für die Einkaufsliste	What there is at home, with ingredients for the shopping list
+Was kommt auf die Liste „{0}“?	What goes on the list “{0}”?
+Wie soll deine Sicherung geschützt sein?	How should your backup be protected?
+Wiederherstellungscode für Zwergentakt: {0}\n\nEr öffnet deine Sicherungen: Mehr, Daten und Sicherung, Sicherung einlesen. Fragt die App nach einem Passwort, tippe auf „Passwort vergessen“.	Recovery code for Zwergentakt: {0}\n\nIt opens your backups: More, Data and backup, Load backup. If the app asks for a password, tap “Forgot password”.
+Zahnkalender als Bild	Teeth calendar as a picture
+Zahnkalender versenden	Send teeth calendar
+Zahnkalender von {0}	Teeth calendar of {0}
+Zeigt jetzt allen Geräten im Team euren Stand und den Familien beim nächsten Mal den Verbindungscode.	Now show your status to all devices in the team, and your connection code to the families next time.
+Zutaten (optional), je Zeile eine	Ingredients (optional), one per line
+Zutaten auf die Einkaufsliste ({0})	Ingredients to the shopping list ({0})
+Zutaten: {0}	Ingredients: {0}
+{0} in Kita oder Schule: {1}	{0} at nursery or school: {1}
+{0} tippt auf „Code der Eltern scannen“ und hält die Kamera hierauf. Nur dieses eine Handy kann den Code öffnen, und er gilt eine Stunde. Bestätige erst, wenn die Kinder dort zu sehen sind.	{0} taps “Scan the parents’ code” and points the camera here. Only that one phone can open the code, and it is valid for one hour. Confirm only once the children can be seen there.
+Frühstück	Breakfast
+Mittagessen	Lunch
+Abendessen	Dinner
+Zwischendurch	Snack

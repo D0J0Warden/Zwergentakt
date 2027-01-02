@@ -182,7 +182,7 @@ Bayerisches Landesamt für Gesundheit	Beierse dienst voor gezondheid
 Bundesinstitut für Öffentliche Gesundheit	Duits federaal instituut voor volksgezondheid
 Niemals schütteln	Nooit schudden
 Auf dem Rücken schlafen	Slapen op de rug
-Lege dein Baby zum Schlafen immer auf den Rücken, auch tagsüber. Das ist der wichtigste Schutz vor dem plötzlichen Kindstod. Wach darf es unter Aufsicht gern auf dem Bauch liegen.	Leg je baby altijd op de rug te slapen, ook overdag. Dat is de belangrijkste bescherming tegen wiegendood. Wakker mag je baby graag op de buik liggen, onder toezicht.
+Lege dein Baby zum Schlafen immer auf den Rücken, auch tagsüber. Das ist der wichtigste Schutz vor dem plötzlichen Kindstod. Wach darf dein Baby unter Aufsicht gern auf dem Bauch liegen.	Leg je baby altijd op de rug te slapen, ook overdag. Dat is de belangrijkste bescherming tegen wiegendood. Wakker mag je baby graag op de buik liggen, onder toezicht.
 Eigenes Bett im Elternzimmer	Eigen bed in de slaapkamer van de ouders
 Im ersten Jahr schläft dein Baby am sichersten im eigenen Bett bei euch im Zimmer, auf einer festen Matratze. Schlaft nicht zusammen auf dem Sofa.	In het eerste jaar slaapt je baby het veiligst in een eigen bedje in jullie slaapkamer, op een stevig matras. Slaap niet samen op de bank.
 Schlafsack statt Decke	Slaapzak in plaats van deken
@@ -194,7 +194,7 @@ Halte die Umgebung deines Babys rauchfrei. Rauch gehört zu den größten Risike
 Schnuller zum Schlafen	Speen bij het slapen
 Bei Babys, die regelmäßig einen Schnuller nehmen, scheint er das Risiko zu senken. Biete ihn an, sobald sich das Stillen eingespielt hat.	Bij baby’s die regelmatig een speen gebruiken lijkt die het risico te verlagen. Bied hem aan als de borstvoeding goed loopt.
 Müdigkeit erkennen	Vermoeidheid herkennen
-Gähnt dein Baby oder wendet es den Kopf ab, ist es Zeit fürs Bett. Übermüdet fällt das Einschlafen schwerer.	Als je baby gaapt of het hoofd wegdraait, is het tijd voor bed. Wie oververmoeid is, valt moeilijker in slaap.
+Gähnt dein Baby oder dreht den Kopf weg, ist Zeit fürs Bett. Übermüdet fällt das Einschlafen schwerer.	Als je baby gaapt of het hoofd wegdraait, is het tijd voor bed. Wie oververmoeid is, valt moeilijker in slaap.
 Gleiche Zeit, gleicher Ort	Zelfde tijd, zelfde plek
 Lege dein Kind möglichst zur gleichen Zeit, am gleichen Ort und mit demselben Ritual schlafen.	Leg je baby zo veel mogelijk op dezelfde tijd, op dezelfde plek en met hetzelfde ritueel te slapen.
 Tag und Nacht lernen	Dag en nacht leren
@@ -202,7 +202,7 @@ Nach etwa vier bis sechs Wochen wird der Schlaf regelmäßiger. Feste Zeiten fü
 Nachts aufwachen ist normal	’s Nachts wakker worden is normaal
 In den ersten sechs Monaten wachen Babys nachts normalerweise auf. Durchschlafen heißt in diesem Alter höchstens sechs bis acht Stunden am Stück.	In de eerste zes maanden is het normaal dat baby’s ’s nachts wakker worden. Doorslapen betekent op deze leeftijd hooguit zes tot acht uur achter elkaar.
 Erst mal danebensetzen	Eerst ernaast zitten
-Liegt dein Baby unruhig im Bett, musst du es nicht sofort hochnehmen. Setz dich dazu, halte sein Händchen oder streichle seinen Kopf.	Is je baby onrustig in bed, dan hoef je je baby niet meteen op te pakken. Ga ernaast zitten, houd het handje vast of streel het hoofdje.
+Liegt dein Baby unruhig im Bett, warte mit dem Hochnehmen ruhig einen Moment. Setz dich dazu, halte eine kleine Hand oder streichle den Kopf.	Is je baby onrustig in bed, dan hoef je je baby niet meteen op te pakken. Ga ernaast zitten, houd het handje vast of streel het hoofdje.
 Abends ruhig werden	’s Avonds rustig
 Tagsüber viel freies Spiel, kurz vor dem Schlafen nichts Aufregendes mehr.	Overdag veel vrij spelen, kort voor het slapen niets spannends meer.
 Fieber in den ersten drei Monaten	Koorts in de eerste drie maanden
@@ -680,7 +680,7 @@ Code eintippen	Code intypen
 Code scannen	Code scannen
 Code: {0}	Code: {0}
 Dafür braucht es das gemeinsame Profil auf beiden Handys. Die Stunden daneben gehen auch ohne.	Daarvoor is het gedeelde profiel op beide telefoons nodig. De uren ernaast werken ook zonder.
-Dafür wäre Aufwachen bis {0} Uhr günstig. Das ist kein Muss: Schläft dein Baby länger, wird es abends einfach später müde.	Daarvoor zou wakker worden voor {0} uur gunstig zijn. Het hoeft niet: slaapt je baby langer, dan is je baby ’s avonds gewoon later moe.
+Dafür wäre Aufwachen bis {0} Uhr günstig. Das ist kein Muss: Schläft dein Baby länger, kommt die Müdigkeit abends einfach später.	Daarvoor zou wakker worden voor {0} uur gunstig zijn. Het hoeft niet: slaapt je baby langer, dan is je baby ’s avonds gewoon later moe.
 Das Ende muss nach dem Beginn liegen.	Het einde moet na het begin liggen.
 Das Foto konnte nicht gelesen werden.	De foto kon niet worden gelezen.
 Das Foto konnte nicht gespeichert werden.	De foto kon niet worden opgeslagen.
@@ -1047,7 +1047,7 @@ Soll es mit dem Schlafen gegen {0} Uhr klappen, wäre jetzt sanftes Wecken gut. 
 Spieluhr zum Einschlafen	Speeldoos om bij in te slapen
 Sprachnotiz gespeichert	Spraaknotitie opgeslagen
 Später	Later
-Startet euer letztes Geräusch, zuletzt {0}, kurz vor der errechneten Aufwachzeit ganz sanft wieder. Vielleicht schläft dein Baby dann weiter. Es endet nach der erwarteten Zeit oder wenn du Aufgewacht tippst.	Start jullie laatste geluid, het laatst {0}, heel zachtjes opnieuw, vlak voor de berekende tijd van wakker worden. Misschien slaapt je baby dan verder. Het stopt na de verwachte tijd of als je op Wakker tikt.
+Startet euer letztes Geräusch, zuletzt {0}, kurz vor der errechneten Aufwachzeit ganz sanft wieder. Vielleicht schläft dein Baby dann weiter. Das Geräusch endet nach der erwarteten Zeit oder wenn du Aufgewacht tippst.	Start jullie laatste geluid, het laatst {0}, heel zachtjes opnieuw, vlak voor de berekende tijd van wakker worden. Misschien slaapt je baby dan verder. Het stopt na de verwachte tijd of als je op Wakker tikt.
 Statistik	Statistiek
 Std	uur
 Sticker ist fertig: {0}	Sticker is klaar: {0}
@@ -1079,7 +1079,7 @@ Tippe einen Zahn an, sobald er zu sehen oder zu fühlen ist. Rechts und links ge
 Tippe nach dem Aufwachen auf der Seite Heute eine Stimmung an, dann erscheint hier die Auswertung.	Tik na het wakker worden op de pagina Vandaag een stemming aan, dan verschijnt hier het overzicht.
 Tippe, sobald dein Baby schläft oder aufwacht	Tik zodra je baby slaapt of wakker wordt
 Tippe, um die erste Packung einzutragen	Tik om de eerste verpakking in te voeren
-Tippen, wenn es schläft	Tik als je baby slaapt
+Beim Einschlafen antippen	Tik als je baby slaapt
 Trage beim Geburtstag das echte Datum ein. Kam dein Baby mehr als drei Wochen zu früh, rechnet die App Schlaf und Tipps bis zum zweiten Geburtstag ab dem errechneten Termin. U-Untersuchungen und Impfungen richten sich nach dem Geburtstag. Mädchen oder Junge braucht nur die Wachstumskurve. Die Daten bleiben auf diesem Handy, außer du teilst sie selbst.	Vul bij de geboortedatum de echte datum in. Kwam je baby meer dan drie weken te vroeg, dan rekent de app slaap en tips tot de tweede verjaardag vanaf de uitgerekende datum. U-onderzoeken en vaccinaties volgen de geboortedatum. Meisje of jongen is alleen nodig voor de groeicurve. De gegevens blijven op deze telefoon, tenzij je ze zelf deelt.
 Trage die erste Flasche bitte in der App ein, danach reicht ein Tipp.	Voer de eerste fles in de app in, daarna is één tik genoeg.
 Trage ein, was du probiert hast. Mit der Zeit siehst du hier, was am häufigsten hilft.	Voer in wat je hebt geprobeerd. Na verloop van tijd zie je hier wat het vaakst helpt.
@@ -1337,7 +1337,7 @@ Handys entfernen	Telefoons verwijderen
 Anderes Handy: Version 1.10 oder älter	Andere telefoon: versie 1.10 of ouder
 Entfernt. Einträge bleiben erhalten. Benutzt jemand die App dort weiter, erscheint das Handy wieder.	Verwijderd. Wat is ingevoerd blijft bewaard. Gebruikt iemand de app daar verder, dan verschijnt de telefoon weer.
 Könnte jetzt müde sein	Kan nu moe zijn
-Die Wachzeit ist nur ein Richtwert, auch nach der Nacht. Die App rechnet mit, wie lange dein Baby zuletzt geschlafen hat und um welche Uhrzeit es sonst einschläft. Achte immer auch auf Zeichen von Müdigkeit.	De wakkertijd is maar een richtwaarde, ook na de nacht. De app rekent mee hoelang je baby het laatst heeft geslapen en hoe laat je baby anders in slaap valt. Let altijd ook op tekenen van vermoeidheid.
+Die Wachzeit ist nur ein Richtwert, auch nach der Nacht. Die App rechnet mit, wie lange dein Baby zuletzt geschlafen hat und wann sonst Schlafenszeit ist. Achte immer auch auf Zeichen von Müdigkeit.	De wakkertijd is maar een richtwaarde, ook na de nacht. De app rekent mee hoelang je baby het laatst heeft geslapen en hoe laat je baby anders in slaap valt. Let altijd ook op tekenen van vermoeidheid.
 , erledigt	, gedaan
 , offen	, open
 112 anrufen	112 bellen
@@ -1394,7 +1394,7 @@ Die ersten Wörter und alles, worüber ihr später noch lachen wollt.	De eerste 
 Du siehst alles, unabhängig vom Alter.	Je ziet alles, ongeacht de leeftijd.
 Eigene Karte, gern mit Emoji davor	Eigen kaart, graag met emoji ervoor
 Eigenes	Eigen
-Ein Bild je Schritt. Dein Kind sieht, was als Nächstes kommt, und tippt es selbst an.	Eén plaatje per stap. Je kind ziet wat er daarna komt en tikt het zelf aan.
+Ein Bild je Schritt. Dein Kind sieht, was als Nächstes kommt, und tippt das Bild selbst an.	Eén plaatje per stap. Je kind ziet wat er daarna komt en tikt het zelf aan.
 Eine eingelöste Belohnung bleibt in der Liste, damit die Sterne stimmen.	Een ingewisselde beloning blijft in de lijst, zodat de sterren kloppen.
 Einlösen	Inwisselen
 Einpacken für {0}	Inpakken voor {0}
@@ -1445,7 +1445,7 @@ Letztes Gewicht	Laatste gewicht
 Mathe\nDeutsch\nSport	Rekenen\nNederlands\nGym
 Matschhose	Regenbroek
 Medienzeit	Schermtijd
-Medikamente, die es regelmäßig nimmt	Medicijnen die je kind regelmatig neemt
+Medikamente, die regelmäßig nötig sind	Medicijnen die je kind regelmatig neemt
 Menge ohne Stoppuhr eintragen	Hoeveelheid zonder stopwatch invoeren
 Mit Erinnerung am Tag davor	Met herinnering de dag ervoor
 Mit Packliste für den nächsten Tag	Met paklijst voor de volgende dag
@@ -1510,7 +1510,7 @@ Von wem oder wofür (optional)	Van wie of waarvoor (optioneel)
 War fällig: {0}	Was aan de beurt: {0}
 Was dein Kind hat, bekommen und ausgegeben hat.	Wat je kind heeft, heeft gekregen en heeft uitgegeven.
 Was die Kita braucht	Wat de opvang nodig heeft
-Was es damit meint (optional)	Wat ermee bedoeld wordt (optioneel)
+Was damit gemeint ist (optional)	Wat ermee bedoeld wordt (optioneel)
 Was hat dein Kind gesagt?	Wat heeft je kind gezegd?
 Was in der Kita liegen soll, wann sie zu hat und wer abholen darf.	Wat er op de opvang moet liggen, wanneer die dicht is en wie mag ophalen.
 Was ist jeden Tag dran?	Wat is er elke dag aan de beurt?
@@ -1575,7 +1575,7 @@ Neu anfangen	Opnieuw beginnen
 Noch keine Sicherung	Nog geen back-up
 Ohne Sicherung weiter	Zonder back-up verder
 Reiter Orga	Tabblad Orga
-Schläft dein Kind ein, tippe auf „Eingeschlafen“. Wacht es auf, tippe auf „Aufgewacht“. Den Rest berechnet die App.	Valt je kind in slaap, tik dan op ‘In slaap’. Wordt je kind wakker, tik dan op ‘Wakker’. De rest berekent de app.
+Tippe beim Einschlafen auf „Eingeschlafen“ und beim Aufwachen auf „Aufgewacht“. Den Rest berechnet die App.	Valt je kind in slaap, tik dan op ‘In slaap’. Wordt je kind wakker, tik dan op ‘Wakker’. De rest berekent de app.
 Schritt {0} von {1}	Stap {0} van {1}
 Sicherung, Erinnerungen und wie die App funktioniert	Back-up, herinneringen en hoe de app werkt
 Sie meldet sich 10 Minuten, bevor dein Kind wohl müde wird.	Die meldt zich 10 minuten voordat je kind waarschijnlijk moe wordt.
@@ -2078,7 +2078,7 @@ Mitteilung, wenn der Tiefschlaf beginnt	Melding als de diepe slaap begint
 Kommt einmal je Schlaf, ohne Ton und Vibration, und weckt kurz das Display. Gilt nur auf diesem Handy und schweigt im Arbeitsmodus.	Komt één keer per slaap, zonder geluid en trilling, en zet het scherm kort aan. Geldt alleen op deze telefoon en zwijgt in de werkmodus.
 Vermutlich Tiefschlaf	Waarschijnlijk diepe slaap
 Geschätzt nach Alter und Schlafdauer. Vielleicht ein guter Moment zum Ablegen oder Rausschleichen.	Geschat op basis van leeftijd en slaapduur. Misschien een goed moment om neer te leggen of weg te sluipen.
-Wie schläft es gerade?	Hoe slaapt je kind nu?
+Wie ist der Schlaf gerade?	Hoe slaapt je kind nu?
 Nur hinschauen, bitte nicht wecken.	Alleen kijken, niet wekken.
 Tief: liegt still, atmet gleichmäßig	Diep: ligt stil, ademt regelmatig
 Leicht: zuckt, Augen oder Gesicht bewegen sich	Licht: schokt, ogen of gezicht bewegen
@@ -2180,7 +2180,7 @@ Erst leichter, dann schwerer	Eerst lichter, dan zwaarder
 In den ersten Tagen nehmen Babys etwas ab. Nach etwa einer Woche, spätestens um den zehnten Tag, ist das Geburtsgewicht meist wieder erreicht.	In de eerste dagen vallen baby’s iets af. Na ongeveer een week, uiterlijk rond de tiende dag, is het geboortegewicht meestal weer bereikt.
 So viel Zunahme ist üblich	Zoveel toename is gebruikelijk
 In den ersten beiden Monaten sind es etwa 170 bis 330 Gramm pro Woche.	In de eerste twee maanden is het ongeveer 170 tot 330 gram per week.
-Trinkt es genug?	Drinkt je baby genoeg?
+Trinkt dein Baby genug?	Drinkt je baby genoeg?
 Fünf oder mehr nasse Windeln am Tag und heller Urin sind ein gutes Zeichen, sobald genug Milch fließt.	Vijf of meer natte luiers per dag en lichte urine zijn een goed teken, zodra er genoeg melk stroomt.
 Der Nabel	De navel
 Der Rest der Nabelschnur trocknet ein und fällt nach etwa zwei Wochen ab. Halte ihn sauber und trocken und klappe die Windel darunter um.	Het restje navelstreng droogt in en valt na ongeveer twee weken af. Houd het schoon en droog en vouw de luier eronder om.
@@ -2191,7 +2191,7 @@ Der Körper braucht etwa sechs bis acht Wochen. Der Abwasch zählt nicht zur Rü
 Frühe Hilfen	Vroege hulp (Frühe Hilfen)
 Kostenlose Unterstützung für Familien von der Schwangerschaft bis zum dritten Geburtstag. Niemand muss dafür ein Problem beweisen.	Gratis steun in Duitsland voor gezinnen van de zwangerschap tot de derde verjaardag. Niemand hoeft daarvoor een probleem te bewijzen.
 Beim Baby gleich in die Praxis	Met de baby meteen naar de praktijk
-Fieber ab 38 Grad, es trinkt nicht, ist schlapp oder kaum zu wecken, hat einen Ausschlag oder kaum nasse Windeln. Ist die Praxis zu: 116 117.	Koorts vanaf 38 graden, drinkt niet, is slap of nauwelijks wakker te krijgen, heeft uitslag of nauwelijks natte luiers. Is de praktijk dicht: 116 117.
+Fieber ab 38 Grad, dein Baby trinkt nicht, ist schlapp oder kaum zu wecken, hat einen Ausschlag oder kaum nasse Windeln. Ist die Praxis zu: 116 117.	Koorts vanaf 38 graden, drinkt niet, is slap of nauwelijks wakker te krijgen, heeft uitslag of nauwelijks natte luiers. Is de praktijk dicht: 116 117.
 Beim Nabel nachfragen	Bij de navel navragen
 Er ist gerötet oder geschwollen oder es tritt Flüssigkeit aus. Zeig ihn der Hebamme oder der Praxis.	De navel is rood of gezwollen of er komt vocht uit. Laat het zien aan de verloskundige of de praktijk.
 Bei der Mutter gleich in die Praxis	Met de moeder meteen naar de praktijk
@@ -2242,7 +2242,7 @@ Schwere Atemnot oder bläuliche Lippen.	Ernstige benauwdheid of blauwachtige lip
 Schwere Atemnot, das Kind ringt nach Luft.	Ernstige benauwdheid, het kind hapt naar adem.
 Sehr starke Schmerzen, das Kind ist blass und schreit ununterbrochen.	Zeer hevige pijn, het kind is bleek en schreeuwt onophoudelijk.
 Selbst helfen	Zelf helpen
-Spielt es ganz normal weiter: 24 Stunden gut beobachten, denn Beschwerden können später kommen.	Speelt je kind gewoon verder: 24 uur goed in de gaten houden, want klachten kunnen later komen.
+Spielt das Kind ganz normal weiter: 24 Stunden gut beobachten, denn Beschwerden können später kommen.	Speelt je kind gewoon verder: 24 uur goed in de gaten houden, want klachten kunnen later komen.
 Sturz auf den Kopf	Val op het hoofd
 Unter drei Monaten gilt: bei Fieber ab 38 Grad, bei Husten oder wenn das Baby nicht trinkt, immer gleich ärztlich untersuchen lassen.	Onder drie maanden geldt: bij koorts vanaf 38 graden, bij hoesten of als de baby niet drinkt, altijd meteen door een arts laten onderzoeken.
 Unter zwei Jahren immer. Später: länger als zwei Tage, wirkt krank, hohes Fieber oder gelbe Punkte auf den Mandeln.	Onder twee jaar altijd. Later: langer dan twee dagen, lijkt ziek, hoge koorts of gele puntjes op de amandelen.
@@ -2251,7 +2251,7 @@ Viel trinken lassen, Ruhe, leicht anziehen. Fiebersaft nur, wenn es dem Kind sch
 Viel trinken, Ruhe, feuchte Luft im Zimmer, Kochsalztropfen für die Nase. Keine Öle mit Menthol oder Eukalyptus.	Veel drinken, rust, vochtige lucht in de kamer, zoutoplossing als neusdruppels. Geen oliën met menthol of eucalyptus.
 War bewusstlos, auch nur kurz. Krampft, erbricht, ist verwirrt oder ungewöhnlich müde, sieht doppelt oder schreit ununterbrochen.	Was bewusteloos, ook maar kort. Heeft stuipen, geeft over, is verward of ongewoon moe, ziet dubbel of schreeuwt onophoudelijk.
 Was hat dein Kind?	Wat heeft je kind?
-Wirkt es noch gesund: sofort den Giftnotruf eures Bundeslands anrufen und erst danach etwas tun.	Lijkt je kind nog gezond: bel meteen het antigifcentrum van jullie regio en doe pas daarna iets.
+Wirkt das Kind noch gesund: sofort den Giftnotruf eures Bundeslands anrufen und erst danach etwas tun.	Lijkt je kind nog gezond: bel meteen het antigifcentrum van jullie regio en doe pas daarna iets.
 Wohin bei Beschwerden?	Waarheen bij klachten?
 Wann zum Arzt (BIÖG)	Wanneer naar de arts (BIÖG)
 Anlaufstellen bei Krankheit (gesund.bund.de)	Waar terecht bij ziekte (gesund.bund.de)
@@ -2388,7 +2388,7 @@ Der laufende Schlaf läuft weiter. Beenden kannst du ihn im Tagebuch.	De huidige
 Medikamente und Krankheit	Medicijnen en ziekte
 Wachstum und Entwicklung	Groei en ontwikkeling
 Schule und Aufgaben	School en taken
-Eingeschlafen, aufgewacht und wann es wieder müde wird	In slaap gevallen, wakker geworden en wanneer je kind weer moe wordt
+Eingeschlafen, aufgewacht und wann die nächste Müdigkeit kommt	In slaap gevallen, wakker geworden en wanneer je kind weer moe wordt
 Flasche, Stillen und Abpumpen	Fles, borstvoeding en kolven
 Mahlzeiten und was vertragen wird	Maaltijden en wat goed valt
 Windeln und Töpfchen	Luiers en potje
@@ -2406,7 +2406,7 @@ Alle Werte sind nur Richtwerte, nehmt sie nicht zu ernst. Tippe, um mehr zu lese
 Nur Richtwerte. Jedes Kind ist anders, nehmt die Zahlen nicht zu ernst.	Alleen richtwaarden. Elk kind is anders, neem de cijfers niet te serieus.
 Warum die Werte nur Richtwerte sind	Waarom de waarden alleen richtwaarden zijn
 Infos zu Krankheit und Unfall	Informatie over ziekte en ongevallen
-Allgemeine Informationen öffentlicher Stellen zum Nachlesen. Die App beurteilt nicht, was dein Kind hat. Wirkt es schwer krank oder bist du unsicher, hol immer Hilfe.	Algemene informatie van overheidsinstanties om na te lezen. De app beoordeelt niet wat je kind heeft. Lijkt het ernstig ziek of twijfel je, zoek dan altijd hulp.
+Allgemeine Informationen öffentlicher Stellen zum Nachlesen. Die App beurteilt nicht, was dein Kind hat. Wirkt dein Kind schwer krank oder bist du unsicher, hol immer Hilfe.	Algemene informatie van overheidsinstanties om na te lezen. De app beoordeelt niet wat je kind heeft. Lijkt het ernstig ziek of twijfel je, zoek dan altijd hulp.
 Warnzeichen für den Notruf 112	Alarmsignalen om 112 te bellen
 Babys unter drei Monaten	Baby’s jonger dan drie maanden
 Themen zum Nachlesen	Onderwerpen om na te lezen
@@ -2629,7 +2629,7 @@ Eine Woche weiter	Een week verder
 Gericht, zum Beispiel Nudeln mit Tomatensoße	Gerecht, bijvoorbeeld pasta met tomatensaus
 Notiz (optional), zum Beispiel ohne Nüsse	Notitie (optioneel), bijvoorbeeld zonder noten
 Schulferien	Schoolvakanties
-Für jedes Kind eigene, falls es in einem anderen Bundesland zur Schule geht. In den Ferien erinnert der Stundenplan nicht ans Packen.	Voor elk kind apart, als het in een andere deelstaat naar school gaat. In de vakantie herinnert het lesrooster niet aan het inpakken.
+Für jedes Kind eigene, falls die Schule in einem anderen Bundesland liegt. In den Ferien erinnert der Stundenplan nicht ans Packen.	Voor elk kind apart, als het in een andere deelstaat naar school gaat. In de vakantie herinnert het lesrooster niet aan het inpakken.
 Bundesland wählen	Deelstaat kiezen
 Bundesland: {0}	Deelstaat: {0}
 noch {0} Tage	nog {0} dagen
@@ -2909,7 +2909,7 @@ Gerade bei den Eltern	Nu bij de ouders
 Notfallkarte und Nummern	Noodkaart en nummers
 Du sollst übernehmen: {0}. Bitte bestätigen.	Je wordt gevraagd over te nemen: {0}. Bevestig dit.
 Tagesplan	Dagplan
-Sobald dir ein Kind übergeben ist, erscheint es hier mit Notfallkarte und Tagesplan.	Zodra een kind aan jou is overgedragen, verschijnt het hier met noodkaart en dagplan.
+Übergebene Kinder erscheinen hier mit Notfallkarte und Tagesplan.	Zodra een kind aan jou is overgedragen, verschijnt het hier met noodkaart en dagplan.
 Eigenes Kind eintragen	Eigen kind toevoegen
 Angeboten. {0} bekommt eine Nachricht und bestätigt in der App.	Aangeboden. {0} krijgt een bericht en bevestigt in de app.
 Wieder bei euch. Auf dem anderen Handy verschwinden die Einträge beim nächsten Abgleich.	Weer bij jullie. Op de andere telefoon verdwijnen de gegevens bij de volgende synchronisatie.
@@ -3019,7 +3019,7 @@ alle Kategorien	alle categorieën
 {0} Kategorien	{0} categorieën
 Betreust du selbst Kinder, nimmst du hier die Einladung der Eltern an.	Pas je zelf op kinderen, dan accepteer je hier de uitnodiging van de ouders.
 Damit trägst du Schlaf ein: ein Tipp beim Einschlafen, einer beim Aufwachen.	Zo noteer je slaap: één tik bij het inslapen, één bij het wakker worden.
-Der Bogen zeigt, wie lange dein Kind wach ist oder schläft und wann es wohl müde wird. Alle Zeiten sind Schätzungen.	De boog laat zien hoelang je kind wakker is of slaapt en wanneer het waarschijnlijk moe wordt. Alle tijden zijn schattingen.
+Der Bogen zeigt, wie lange dein Kind wach ist oder schläft und wann die nächste Müdigkeit zu erwarten ist. Alle Zeiten sind Schätzungen.	De boog laat zien hoelang je kind wakker is of slaapt en wanneer het waarschijnlijk moe wordt. Alle tijden zijn schattingen.
 Der Stern holt einen Punkt ganz nach oben. So findest du ihn schnell wieder.	De ster zet een onderdeel helemaal bovenaan. Zo vind je het snel terug.
 Die Statistik fasst eure Einträge zusammen. Tippe auf den Reiter.	De statistiek vat jullie notities samen. Tik op het tabblad.
 Die fertige Karte kannst du ausdrucken oder jemandem schicken.	Je kunt de kaart afdrukken of naar iemand sturen.
@@ -3279,11 +3279,11 @@ Hinweis bei ungewöhnlich viel Schlaf	Melding bij ongewoon veel slaap
 Schläft ein Kind deutlich mehr als sonst, erklärt die App mögliche Gründe und wann ihr Hilfe holen solltet.	Slaapt een kind duidelijk meer dan anders, dan legt de app mogelijke redenen uit en wanneer je hulp moet zoeken.
 Schläft mehr als sonst	Slaapt meer dan anders
 In den letzten 24 Stunden {0} mehr als an den Tagen davor.	In de laatste 24 uur {0} meer dan op de dagen ervoor.
-Schon {0} am Stück. Ist dein Kind längst wach, trage es nach.	Al {0} achter elkaar. Is je kind allang wakker, vul het dan aan.
+Schon {0} am Stück. Ist dein Kind längst wach, trage das nach.	Al {0} achter elkaar. Is je kind allang wakker, vul het dan aan.
 Tippe, um zu lesen, worauf du achten solltest.	Tik om te lezen waar je op moet letten.
-Lässt sich kaum oder gar nicht wecken, ist schlaff, atmet schwer oder sehr schnell, hat blaue, graue oder sehr blasse Haut. Auch wenn es nach einem Sturz auf den Kopf ungewöhnlich müde ist.	Is nauwelijks of niet wakker te krijgen, is slap, ademt moeilijk of heel snel, heeft een blauwe, grijze of heel bleke huid. Ook als je kind na een val op het hoofd ongewoon moe is.
+Lässt sich kaum oder gar nicht wecken, ist schlaff, atmet schwer oder sehr schnell, hat blaue, graue oder sehr blasse Haut. Auch bei ungewöhnlicher Müdigkeit nach einem Sturz auf den Kopf.	Is nauwelijks of niet wakker te krijgen, is slap, ademt moeilijk of heel snel, heeft een blauwe, grijze of heel bleke huid. Ook als je kind na een val op het hoofd ongewoon moe is.
 Wirkt auch wach teilnahmslos oder auffällig ruhig, trinkt nicht, hat kaum nasse Windeln oder Fieber dazu.	Lijkt ook wakker lusteloos of opvallend stil, drinkt niet, heeft nauwelijks natte luiers of ook koorts.
-Lässt es sich gut wecken, ist danach wach und trinkt normal, ist ein Tag mit mehr Schlaf oft harmlos. Nach einer Impfung ist Müdigkeit für ein bis drei Tage bekannt. Auch ein Wachstumsschub, ein Infekt oder eine kurze Nacht davor können dahinterstecken. Miss Fieber und sieh öfter nach deinem Kind.	Wordt je kind goed wakker, is het daarna alert en drinkt het normaal, dan is een dag met meer slaap vaak onschuldig. Na een vaccinatie is vermoeidheid gedurende één tot drie dagen bekend. Ook een groeispurt, een infectie of een korte nacht ervoor kan erachter zitten. Meet de temperatuur en kijk vaker bij je kind.
+Lässt sich dein Kind gut wecken, ist danach wach und trinkt normal, ist ein Tag mit mehr Schlaf oft harmlos. Nach einer Impfung ist Müdigkeit für ein bis drei Tage bekannt. Auch ein Wachstumsschub, ein Infekt oder eine kurze Nacht davor können dahinterstecken. Miss Fieber und sieh öfter nach deinem Kind.	Wordt je kind goed wakker, is het daarna alert en drinkt het normaal, dan is een dag met meer slaap vaak onschuldig. Na een vaccinatie is vermoeidheid gedurende één tot drie dagen bekend. Ook een groeispurt, een infectie of een korte nacht ervoor kan erachter zitten. Meet de temperatuur en kijk vaker bij je kind.
 Nur Richtwerte. Hast du ein ungutes Gefühl, hol dir Hilfe.	Alleen richtwaarden. Heb je er geen goed gevoel bij, zoek dan hulp.
 Reaktionen nach Impfungen (gesundheit.gv.at)	Reacties na vaccinaties (gesundheit.gv.at)
 Warnzeichen bei Kindern unter fünf (NHS)	Waarschuwingssignalen bij kinderen onder de vijf (NHS)
@@ -3970,7 +3970,7 @@ Nachricht der Familie	Bericht van het gezin
 Name, zum Beispiel Kita Sonnenschein	Naam, bijvoorbeeld Opvang Zonnestraal
 Name, zum Beispiel Tablet Marienkäfer	Naam, bijvoorbeeld Tablet Lieveheersbeestjes
 Neue Codes für alle anderen	Nieuwe codes voor alle anderen
-Noch kein Kind. Sobald eine Familie ihren Code zeigt und du ihn scannst, steht es hier.	Nog geen kind. Zodra een gezin zijn code toont en jij die scant, staat het hier.
+Noch kein Kind. Sobald du den Code einer Familie scannst, steht das Kind hier.	Nog geen kind. Zodra een gezin zijn code toont en jij die scant, staat het hier.
 Noch keine Angaben gezeigt	Nog geen gegevens getoond
 Ohne eigenes Gerät	Zonder eigen apparaat
 Organisation	Organisatie
@@ -4817,3 +4817,101 @@ weitere bitte später neu einlesen	lees de rest later opnieuw in
 {0} Termine	{0} data
 Übernommen: {0}	Overgenomen: {0}
 {0} bis {1} Uhr	{0} tot {1}
+Alles, was danach in die Datei geschrieben wird, nicht mehr. Die App nimmt den Schlüssel der Person heraus und verschlüsselt alles Weitere mit einem neuen. Was die Person schon auf dem Handy hat, bleibt dort, und ältere Fassungen der Datei kann sie weiterhin öffnen, wenn sie eine hat. Nimm ihr deshalb auch am Speicherort den Zugriff, zum Beispiel in Google Drive. Alles Genaue steht unter „Mehr“, „Zugriff und Übertragung“.	Alles wat daarna in het bestand wordt geschreven niet meer. De app haalt de sleutel van de persoon eruit en versleutelt al het volgende met een nieuwe. Wat de persoon al op de telefoon heeft, blijft daar, en oudere versies van het bestand gaan nog open als de persoon er een heeft. Neem daarom ook in Google Drive (bijvoorbeeld) de toegang af. Alle details staan onder ‘Meer’, ‘Toegang en overdracht’.
+Andere Einrichtung	Andere instelling
+Aus früheren Gerichten wählen	Kiezen uit eerdere gerechten
+Bitte erst aktualisieren	Eerst bijwerken
+Bitte nimm mindestens Version 6.0.31.	Gebruik minstens versie 6.0.31.
+Code abgelaufen	Code verlopen
+Code für die Sicherung aus Zwergentakt: {0}	Code voor de back-up van Zwergentakt: {0}
+Code für diese Sicherung	Code voor deze back-up
+Damit ein neues Handy nicht mit allem auf einmal beginnt. Ausgewählt ist, was im Alter deines Kindes die meisten brauchen. Alles andere ist da und nur ausgeblendet: Unten auf der Seite „Orga“ steht, was fehlt und wo du es einblendest, und die Suche unter „Mehr“ findet alles.	Zodat een nieuwe telefoon niet met alles tegelijk begint. Gekozen is wat de meesten op de leeftijd van je kind nodig hebben. Al het andere is er gewoon, alleen verborgen: onderaan de pagina “Orga” staat wat ontbreekt en waar je het toont, en het zoeken onder “Meer” vindt alles.
+Das entfernte Gerät kennt euren bisherigen Schlüssel noch. Mit einem neuen kann es nichts mehr lesen, was Familien euch ab jetzt schicken.\n\nDanach zeigt ihr den anderen Geräten euren Stand, und jede Familie scannt euren Verbindungscode einmal neu. Kinder und Dokumente bleiben.	Het verwijderde apparaat kent jullie huidige sleutel nog. Met een nieuwe kan het niets meer lezen van wat gezinnen jullie vanaf nu sturen.\n\nDaarna tonen jullie de andere apparaten jullie stand, en elk gezin scant jullie verbindingscode nog één keer. Kinderen en documenten blijven.
+Das sind neue Eltern. Vergleiche die Prüfzahl mit der auf ihrem Handy:\n\n{0}	Dit zijn nieuwe ouders. Vergelijk het controlegetal met dat op hun telefoon:\n\n{0}
+Der Code kommt aus einer älteren Version. Aktualisiere Zwergentakt auf dem anderen Handy und zeige den Code dort noch einmal.	De code komt uit een oudere versie. Werk Zwergentakt op de andere telefoon bij en toon de code daar opnieuw.
+Die .ics-Datei lesen zum Beispiel Google Kalender, Outlook und Apple ein. Private Termine fehlen darin ganz. Spätere Änderungen kommen dort nicht von selbst an.	Het .ics-bestand is te lezen met bijvoorbeeld Google Agenda, Outlook en Apple. Privéafspraken ontbreken er helemaal in. Latere wijzigingen komen daar niet vanzelf aan.
+Die Einladung gilt 7 Tage. Auf dem anderen Handy muss mindestens Version 6.0.31 installiert sein.	De uitnodiging is 7 dagen geldig. Op de andere telefoon moet minstens versie 6.0.31 staan.
+Die Rolle bestimmt, was jemand sehen und ändern darf. Jede Person hat einen eigenen Schlüssel, und jedes Handy prüft, von wem eine Änderung kommt. Bereiche, die jemand nicht sehen soll, liegen für diese Person unlesbar in der Datei. Das gilt, sobald alle Handys mindestens Version 6.0.31 haben. Wer die Familie verlässt, kann Neues nicht mehr lesen, behält aber, was schon auf dem Handy war.	De rol bepaalt wat iemand mag zien en wijzigen. Elke persoon heeft een eigen sleutel, en elke telefoon controleert van wie een wijziging komt. Onderdelen die iemand niet mag zien, zijn voor die persoon onleesbaar in het bestand. Dat geldt zodra alle telefoons minstens versie 6.0.31 hebben. Wie het gezin verlaat, kan niets nieuws meer lezen, maar houdt wat al op de telefoon stond.
+Die gemeinsame Datei kommt nicht von Eltern eurer Familie. Sobald ein Elternteil abgleicht, geht es weiter.	Het gedeelde bestand komt niet van ouders uit jullie gezin. Zodra een ouder synchroniseert, gaat het verder.
+Die Übersicht aller Zähne lässt sich als Bild versenden oder ausdrucken.	Het overzicht van alle tanden kun je als afbeelding versturen of afdrukken.
+Diese Rückgabe gilt nicht mehr. Jeder Code zählt nur einmal. Eure Einträge bleiben, wie sie sind.	Deze teruggave is niet meer geldig. Elke code telt maar één keer. Jullie gegevens blijven zoals ze zijn.
+Diese Übergabe gilt nicht mehr, jeder Code zählt nur einmal. Lass dir von den Eltern einen neuen zeigen.	Deze overdracht is niet meer geldig, elke code telt maar één keer. Laat de ouders een nieuwe tonen.
+Dieser Code öffnet deine Sicherungen auf einem anderen Handy. Ohne ihn kommt auch dort niemand an deine Einträge, auch du nicht. Er gilt für alle Sicherungen ab jetzt.	Deze code opent je back-ups op een andere telefoon. Zonder deze code kan daar niemand bij je gegevens, jij ook niet. Hij geldt voor alle back-ups vanaf nu.
+Dieses Gerät kann nicht prüfen, von wem der Code kommt. Zeigt ihn noch einmal neu, er gilt eine Stunde. Ist das andere Gerät neu im Team oder hat es eine ältere Version, gleicht euch zuerst mit dem Gerät eines Admins ab.	Dit apparaat kan niet controleren van wie de code komt. Toon hem opnieuw, hij is een uur geldig. Is het andere apparaat nieuw in het team of heeft het een oudere versie, synchroniseer dan eerst met het apparaat van een admin.
+Du bestimmst, wer was sieht	Jij bepaalt wie wat ziet
+Eigene Rechte	Eigen rechten
+Eigene Schlüssel für jede Person kommen beim nächsten Abgleich eines Elternteils.	Eigen sleutels voor elke persoon komen bij de volgende synchronisatie van een ouder.
+Eigene Schlüssel für jede Person kommen, sobald alle mindestens Version 6.0.31 haben. Es fehlt noch: {0}	Eigen sleutels voor elke persoon komen zodra iedereen minstens versie 6.0.31 heeft. Nog niet zover: {0}
+Ein Code gilt nur eine Stunde. Lass ihn auf dem anderen Handy noch einmal zeigen. Hilft das nicht, geht auf einem der beiden Handys die Uhr falsch.	Een code is maar één uur geldig. Laat hem op de andere telefoon opnieuw tonen. Helpt dat niet, dan loopt op een van beide telefoons de klok verkeerd.
+Ein Code zur Übergabe gilt eine Stunde und nur einmal, eine Einladung 7 Tage. Für jede Übergabe gibt es neue Schlüssel.	Een code voor overdracht is één uur en maar één keer geldig, een uitnodiging 7 dagen. Voor elke overdracht zijn er nieuwe sleutels.
+Ein Code, der alles öffnet, entfällt. Jedes Handy prüft selbst, wer was ändern durfte, und verborgene Bereiche kann niemand sonst lesen. Die App stellt von selbst um, sobald alle Handys der Familie diese Version haben.	Er is geen code meer die alles opent. Elke telefoon controleert zelf wie wat mocht wijzigen, en verborgen onderdelen kan niemand anders lezen. De app stapt vanzelf over zodra alle telefoons van het gezin deze versie hebben.
+Einkaufslisten, Essensplan, To-do-Liste, Budget, Vorrat und Packlisten	Boodschappenlijsten, maaltijdplan, to-dolijst, budget, voorraad en paklijsten
+Entfernt es im Team und sagt sofort eurem Träger Bescheid. Eine Meldung an die Datenschutzaufsicht kann innerhalb von 72 Stunden nötig sein. Das verlorene Gerät behält den bisherigen Schlüssel eurer Organisation. Nehmt danach einen neuen, die App fragt beim Entfernen. Dann scannen die Familien euren Verbindungscode einmal neu.	Verwijder het uit het team en meld het direct bij jullie bestuur. Een melding bij de toezichthouder voor privacy kan binnen 72 uur nodig zijn. Het verloren apparaat houdt de huidige sleutel van jullie organisatie. Neem daarna een nieuwe, de app vraagt het bij het verwijderen. Daarna scannen de gezinnen jullie verbindingscode nog één keer.
+Essen eintragen: {0}	Eten invullen: {0}
+Essensplan	Maaltijdplan
+Essensplan für zu Hause (Beta)	Maaltijdplan voor thuis (bèta)
+Freiwillig. Deine Sicherungen öffnet nur dein Wiederherstellungscode.	Vrijwillig. Alleen je herstelcode opent je back-ups.
+Frühere Gerichte	Eerdere gerechten
+Für andere Kalender (.ics)	Voor andere agenda’s (.ics)
+Für den Anfang genügt wenig, der Rest bleibt ausgeblendet. Tippe an, was ihr sonst noch braucht. In den Einstellungen könnt ihr das jederzeit ändern.	Voor het begin is weinig genoeg, de rest blijft verborgen. Tik aan wat jullie verder nodig hebben. In de instellingen kun je dat altijd wijzigen.
+Für den Anfang ist ausgewählt, was zum Alter passt. Tippe an, was dazukommt oder weg soll. In den Einstellungen könnt ihr das jederzeit ändern.	Voor het begin is gekozen wat bij de leeftijd past. Tik aan wat erbij komt of weg mag. In de instellingen kun je dat altijd wijzigen.
+Gelten die Rechte auch, wenn jemand trickst?	Gelden de rechten ook als iemand vals speelt?
+Gerade ausgeblendet, zurück unter „Menüs anpassen“: {0}	Nu verborgen, terug te halen onder “Menu’s aanpassen”: {0}
+Gesichert. Nur er öffnet deine Sicherungen auf einem anderen Handy.	Beveiligd. Alleen deze code opent je back-ups op een andere telefoon.
+Gib den Code ein, den du zu dieser Sicherung notiert oder bekommen hast. Ältere Sicherungen öffnet ein Code aus eurer Familie, der damals auf dem Handy eines anderen Elternteils bei deinem Namen stand.	Voer de code in die je voor deze back-up hebt genoteerd of gekregen. Oudere back-ups open je met een code uit jullie gezin die toen bij je naam stond op de telefoon van de andere ouder.
+Hat jede Person ihren eigenen Schlüssel, kann das Handy nicht gezeigte Bereiche auch in der Datei nicht lesen. Den Stand zeigt die Seite „Familie“ beim Abgleich.	Heeft elke persoon een eigen sleutel, dan kan de telefoon niet getoonde onderdelen ook in het bestand niet lezen. De stand staat op de pagina “Familie” bij de synchronisatie.
+Heute zu Hause	Vandaag thuis
+Ihr seid schon mit einer Einrichtung dieses Namens verbunden, aber der Schlüssel ist ein anderer. Das ist richtig, wenn sie ihn erneuert hat. Frag dort nach und vergleiche die Prüfzahl:\n\n{0}	Jullie zijn al verbonden met een instelling met deze naam, maar de sleutel is anders. Dat klopt als zij hem heeft vernieuwd. Vraag het daar na en vergelijk het controlegetal:\n\n{0}
+Ja, sobald alle Handys der Familie mindestens Version 6.0.31 haben. Dann hat jede Person einen eigenen Schlüssel und unterschreibt damit, was sie einträgt. Jedes Handy prüft selbst, ob die Person das durfte, und übergeht alles andere. Bereiche, die jemand nicht sehen soll, liegen für diese Person unlesbar in der Datei. Einen Code, der alles öffnet, gibt es nicht mehr.\n\nEine Einladung gilt für eine Person, ein Handy und 7 Tage. Ein QR-Code zur Übergabe gilt eine Stunde und nur einmal. Was jemand schon gesehen hat, kann auch ein neuer Schlüssel nicht zurückholen.	Ja, zodra alle telefoons van het gezin minstens versie 6.0.31 hebben. Dan heeft elke persoon een eigen sleutel en ondertekent daarmee wat hij of zij invult. Elke telefoon controleert zelf of de persoon dat mocht en negeert al het andere. Onderdelen die iemand niet mag zien, zijn voor die persoon onleesbaar in het bestand. Een code die alles opent, bestaat niet meer.\n\nEen uitnodiging geldt voor één persoon, één telefoon en 7 dagen. Een QR-code voor overdracht is één uur en maar één keer geldig. Wat iemand al heeft gezien, haalt ook een nieuwe sleutel niet terug.
+Ja. Unter „Alle Termine“, „Archiv, Export und mehr“, „Kalender exportieren“ speicherst du eine Kalenderdatei mit der Endung .ics. Google Kalender, Outlook, Apple und viele andere lesen sie ein. Private Termine fehlen darin ganz. Die Datei ist eine Momentaufnahme: Ändert sich bei euch etwas, speicherst du sie neu.	Ja. Onder “Alle afspraken”, “Archief, export en meer”, “Kalender exporteren” bewaar je een agendabestand met de extensie .ics. Google Agenda, Outlook, Apple en vele andere lezen het. Privéafspraken ontbreken er helemaal in. Het bestand is een momentopname: verandert er iets, bewaar het dan opnieuw.
+Jede Person hat ihren eigenen Schlüssel. Rechte gelten auch, wenn jemand eine veränderte App benutzt.	Elke persoon heeft een eigen sleutel. Rechten gelden ook als iemand een aangepaste app gebruikt.
+Jede Person mit eigenem Schlüssel	Elke persoon met een eigen sleutel
+Jedes Handy prüft selbst, ob eine Änderung erlaubt war, auch wenn jemand eine veränderte App benutzt. Das gilt, sobald alle Handys mindestens Version 6.0.31 haben und jede Person ihren eigenen Schlüssel hat. Vorher verhindern die Rollen nur versehentliche Änderungen.	Elke telefoon controleert zelf of een wijziging mocht, ook als iemand een aangepaste app gebruikt. Dat geldt zodra alle telefoons minstens versie 6.0.31 hebben en elke persoon een eigen sleutel heeft. Daarvoor voorkomen de rollen alleen wijzigingen per ongeluk.
+Kann ich unsere Termine in einen anderen Kalender mitnehmen?	Kan ik onze afspraken meenemen naar een andere agenda?
+Mit Code	Met code
+Mit einem Code, den du dir einmal aufschreibst, oder mit einem eigenen Passwort. Beides öffnet die Sicherung auch auf einem neuen Handy. Auf diesem Handy fragt die App nicht danach.	Met een code die je één keer opschrijft, of met een eigen wachtwoord. Beide openen de back-up ook op een nieuwe telefoon. Op deze telefoon vraagt de app er niet naar.
+Neuer Schlüssel	Nieuwe sleutel
+Neuer Schlüssel für die Organisation?	Nieuwe sleutel voor de organisatie?
+Neuer Schlüssel gilt	Nieuwe sleutel geldt
+Neuer Schlüssel von {0}?	Nieuwe sleutel van {0}?
+Nicht auf einem Handy mit der Rolle „Kind“, auch nicht über Suche, Sicherung oder Papierkorb. Auf deinem eigenen Handy hält die Elternsperre die Seite geschlossen. Eltern sowie Großeltern und Betreuung sehen und ändern sie, für andere Rollen gibst du sie frei.\n\nHat in der Familie jede Person ihren eigenen Schlüssel, liegt die Liste in der gemeinsamen Datei so verschlüsselt, dass ein Handy ohne dieses Recht sie nicht lesen kann. Fotos und Aufnahmen bleiben auf dem Handy, auf dem du sie gemacht hast.	Niet op een telefoon met de rol ‘Kind’, ook niet via zoeken, back-up of prullenbak. Op je eigen telefoon houdt het ouderslot de pagina gesloten. Ouders, grootouders en oppas zien en wijzigen de lijst, voor andere rollen geef je hem vrij.\n\nHeeft in het gezin elke persoon een eigen sleutel, dan is de lijst in het gedeelde bestand zo versleuteld dat een telefoon zonder dit recht hem niet kan lezen. Foto’s en opnamen blijven op de telefoon waarmee je ze hebt gemaakt.
+Noch nicht notiert. Bis dahin öffnet deine Sicherungen jeder mit dieser App.	Nog niet genoteerd. Tot die tijd kan iedereen met deze app je back-ups openen.
+Noch ungeschützt: Jeder mit dieser App kann deine Sicherung öffnen. Notiere den Wiederherstellungscode oder lege ein Passwort fest.	Nog niet beveiligd: iedereen met deze app kan je back-up openen. Noteer de herstelcode of stel een wachtwoord in.
+Nur dieser Code öffnet die Datei auf einem anderen Handy:\n\n{0}\n\nGibst du die Datei weiter, schick den Code getrennt davon. Auf diesem Handy brauchst du ihn nicht.	Alleen deze code opent het bestand op een andere telefoon:\n\n{0}\n\nGeef je het bestand door, stuur de code dan apart. Op deze telefoon heb je hem niet nodig.
+Nur für {0}	Alleen voor {0}
+Ob ein Gericht zu Alter und Allergien passt, entscheidet ihr. Die App prüft das nicht.	Of een gerecht bij leeftijd en allergieën past, beslissen jullie. De app controleert dat niet.
+Plane die Woche, sieh gleich, was es in Kita oder Schule gibt, und setze die Zutaten mit einem Tipp auf die Einkaufsliste. Zu finden unter „Orga“.	Plan de week, zie meteen wat er op de opvang of school is en zet de ingrediënten met één tik op de boodschappenlijst. Te vinden onder “Orga”.
+QR-Codes gelten nur kurz	QR-codes gelden maar kort
+Rollen brauchen eigene Schlüssel	Rollen hebben eigen sleutels nodig
+Schon beim Einladen legst du für jede Person einzeln fest, was sie sehen und ändern darf.	Al bij het uitnodigen bepaal je voor elke persoon wat die mag zien en wijzigen.
+Schon benutzt	Al gebruikt
+Schon eingelesen	Al ingelezen
+Selbst festlegen, was zu sehen ist	Zelf bepalen wat te zien is
+Sicher gelten Rollen erst, wenn alle Handys der Familie mindestens Version 6.0.31 haben. Bis dahin blendet die App nur aus. Was ein Handy früher schon bekommen hat, lässt sich nicht zurückholen.	Rollen zijn pas veilig als alle telefoons van het gezin minstens versie 6.0.31 hebben. Tot die tijd verbergt de app alleen. Wat een telefoon al eerder heeft gekregen, is niet terug te halen.
+Speichere den Kalender als .ics-Datei, zum Beispiel für Google Kalender oder Outlook. Private Termine fehlen darin.	Bewaar de kalender als .ics-bestand, bijvoorbeeld voor Google Agenda of Outlook. Privéafspraken ontbreken erin.
+Stand	Stand
+Steht auf der Einkaufsliste	Staat op de boodschappenlijst
+Stimmt, erneuern	Klopt, vernieuwen
+Termine für andere Kalender	Afspraken voor andere agenda’s
+Tippe auf einen Tag und trage ein, was es gibt. Die Zutaten kommen auf Wunsch auf die Einkaufsliste.	Tik op een dag en vul in wat er te eten is. De ingrediënten komen desgewenst op de boodschappenlijst.
+Von Anfang an nur Eltern. Unter „Familie“, „Rollen und Berechtigungen“ gibst du ihn für andere frei, zum Ansehen oder zum Ändern. Jede Familie hat einen eigenen. Zusätzlich lässt er sich mit der Elternsperre schützen.\n\nDie Beträge stehen verschlüsselt in der gemeinsamen Datei der Familie. Hat jede Person ihren eigenen Schlüssel, kann sie dort nur lesen, wer das Recht dazu hat. Mit einer Bank verbindet sich die App nicht, und sie gibt keinen Rat zu Geldanlagen oder Krediten.	In het begin alleen ouders. Onder ‘Familie’, ‘Rollen en rechten’ deel je hem met anderen, om te bekijken of te wijzigen. Elk gezin heeft een eigen planner. Je kunt hem ook met het ouderslot beveiligen.\n\nDe bedragen staan versleuteld in het gedeelde bestand van het gezin. Heeft elke persoon een eigen sleutel, dan kan alleen wie het recht heeft ze daar lezen. De app maakt geen verbinding met een bank en geeft geen advies over beleggingen of leningen.
+Warum sehe ich am Anfang nicht alles?	Waarom zie ik in het begin niet alles?
+Was darf die Person sehen und ändern?	Wat mag deze persoon zien en wijzigen?
+Was es bei euch zu Hause gibt, für alle in dieser Familie. Dazu steht, was es an dem Tag in Kita oder Schule gibt.	Wat er bij jullie thuis te eten is, voor iedereen in dit gezin. Daarnaast staat wat er die dag op de opvang of school is.
+Was es zu Hause gibt, mit Zutaten für die Einkaufsliste	Wat er thuis te eten is, met ingrediënten voor de boodschappenlijst
+Was kommt auf die Liste „{0}“?	Wat komt er op de lijst “{0}”?
+Wie soll deine Sicherung geschützt sein?	Hoe wil je je back-up beveiligen?
+Wiederherstellungscode für Zwergentakt: {0}\n\nEr öffnet deine Sicherungen: Mehr, Daten und Sicherung, Sicherung einlesen. Fragt die App nach einem Passwort, tippe auf „Passwort vergessen“.	Herstelcode voor Zwergentakt: {0}\n\nHij opent je back-ups: Meer, Gegevens en back-up, Back-up inlezen. Vraagt de app om een wachtwoord, tik dan op “Wachtwoord vergeten”.
+Zahnkalender als Bild	Tandenkalender als afbeelding
+Zahnkalender versenden	Tandenkalender versturen
+Zahnkalender von {0}	Tandenkalender van {0}
+Zeigt jetzt allen Geräten im Team euren Stand und den Familien beim nächsten Mal den Verbindungscode.	Toon nu alle apparaten in het team jullie stand, en de gezinnen de volgende keer de verbindingscode.
+Zutaten (optional), je Zeile eine	Ingrediënten (optioneel), één per regel
+Zutaten auf die Einkaufsliste ({0})	Ingrediënten op de boodschappenlijst ({0})
+Zutaten: {0}	Ingrediënten: {0}
+{0} in Kita oder Schule: {1}	{0} op de opvang of school: {1}
+{0} tippt auf „Code der Eltern scannen“ und hält die Kamera hierauf. Nur dieses eine Handy kann den Code öffnen, und er gilt eine Stunde. Bestätige erst, wenn die Kinder dort zu sehen sind.	{0} tikt op “Code van de ouders scannen” en richt de camera hierop. Alleen die ene telefoon kan de code openen, en hij is één uur geldig. Bevestig pas als de kinderen daar te zien zijn.
+Frühstück	Ontbijt
+Mittagessen	Lunch
+Abendessen	Avondeten
+Zwischendurch	Tussendoor

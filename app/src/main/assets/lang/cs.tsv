@@ -182,7 +182,7 @@ Bayerisches Landesamt für Gesundheit	Bavorský úřad pro zdraví (Německo)
 Bundesinstitut für Öffentliche Gesundheit	Spolkový institut veřejného zdraví (Německo)
 Niemals schütteln	Nikdy netřást
 Auf dem Rücken schlafen	Spát na zádech
-Lege dein Baby zum Schlafen immer auf den Rücken, auch tagsüber. Das ist der wichtigste Schutz vor dem plötzlichen Kindstod. Wach darf es unter Aufsicht gern auf dem Bauch liegen.	Dítě ukládej ke spánku vždy na záda, i přes den. Je to nejdůležitější ochrana před syndromem náhlého úmrtí. Když je vzhůru a pod dohledem, může být na bříšku.
+Lege dein Baby zum Schlafen immer auf den Rücken, auch tagsüber. Das ist der wichtigste Schutz vor dem plötzlichen Kindstod. Wach darf dein Baby unter Aufsicht gern auf dem Bauch liegen.	Dítě ukládej ke spánku vždy na záda, i přes den. Je to nejdůležitější ochrana před syndromem náhlého úmrtí. Když je vzhůru a pod dohledem, může být na bříšku.
 Eigenes Bett im Elternzimmer	Vlastní postýlka v ložnici rodičů
 Im ersten Jahr schläft dein Baby am sichersten im eigenen Bett bei euch im Zimmer, auf einer festen Matratze. Schlaft nicht zusammen auf dem Sofa.	V prvním roce je nejbezpečnější vlastní postýlka u vás v pokoji s pevnou matrací. Nespěte spolu na pohovce.
 Schlafsack statt Decke	Spací pytel místo deky
@@ -194,7 +194,7 @@ Halte die Umgebung deines Babys rauchfrei. Rauch gehört zu den größten Risike
 Schnuller zum Schlafen	Dudlík na spaní
 Bei Babys, die regelmäßig einen Schnuller nehmen, scheint er das Risiko zu senken. Biete ihn an, sobald sich das Stillen eingespielt hat.	U dětí, které dudlík pravidelně používají, zřejmě riziko snižuje. Nabídni ho, až se kojení ustálí.
 Müdigkeit erkennen	Poznat únavu
-Gähnt dein Baby oder wendet es den Kopf ab, ist es Zeit fürs Bett. Übermüdet fällt das Einschlafen schwerer.	Když dítě zívá nebo odvrací hlavu, je čas do postýlky. Přetaženému se usíná hůř.
+Gähnt dein Baby oder dreht den Kopf weg, ist Zeit fürs Bett. Übermüdet fällt das Einschlafen schwerer.	Když dítě zívá nebo odvrací hlavu, je čas do postýlky. Přetaženému se usíná hůř.
 Gleiche Zeit, gleicher Ort	Stejný čas, stejné místo
 Lege dein Kind möglichst zur gleichen Zeit, am gleichen Ort und mit demselben Ritual schlafen.	Ukládej dítě pokud možno ve stejnou dobu, na stejném místě a se stejným rituálem.
 Tag und Nacht lernen	Učit se den a noc
@@ -202,7 +202,7 @@ Nach etwa vier bis sechs Wochen wird der Schlaf regelmäßiger. Feste Zeiten fü
 Nachts aufwachen ist normal	Buzení v noci je normální
 In den ersten sechs Monaten wachen Babys nachts normalerweise auf. Durchschlafen heißt in diesem Alter höchstens sechs bis acht Stunden am Stück.	V prvních šesti měsících se děti v noci běžně budí. Prospat noc v tomto věku znamená nanejvýš šest až osm hodin v kuse.
 Erst mal danebensetzen	Nejdřív si přisednout
-Liegt dein Baby unruhig im Bett, musst du es nicht sofort hochnehmen. Setz dich dazu, halte sein Händchen oder streichle seinen Kopf.	Když je dítě v postýlce neklidné, nemusíš ho hned zvedat. Přisedni si, drž ho za ručičku nebo ho hlaď po hlavě.
+Liegt dein Baby unruhig im Bett, warte mit dem Hochnehmen ruhig einen Moment. Setz dich dazu, halte eine kleine Hand oder streichle den Kopf.	Když je dítě v postýlce neklidné, nemusíš ho hned zvedat. Přisedni si, drž ho za ručičku nebo ho hlaď po hlavě.
 Abends ruhig werden	Večer zklidnit
 Tagsüber viel freies Spiel, kurz vor dem Schlafen nichts Aufregendes mehr.	Přes den hodně volného hraní, těsně před spaním už nic vzrušujícího.
 Fieber in den ersten drei Monaten	Horečka v prvních třech měsících
@@ -680,7 +680,7 @@ Code eintippen	Zadat kód
 Code scannen	Skenovat kód
 Code: {0}	Kód: {0}
 Dafür braucht es das gemeinsame Profil auf beiden Handys. Die Stunden daneben gehen auch ohne.	K tomu je potřeba společný profil v obou telefonech. Hodiny vedle fungují i bez něj.
-Dafür wäre Aufwachen bis {0} Uhr günstig. Das ist kein Muss: Schläft dein Baby länger, wird es abends einfach später müde.	Hodilo by se probuzení do {0}. Není to nutné: když dítě spí déle, bude večer prostě unavené později.
+Dafür wäre Aufwachen bis {0} Uhr günstig. Das ist kein Muss: Schläft dein Baby länger, kommt die Müdigkeit abends einfach später.	Hodilo by se probuzení do {0}. Není to nutné: když dítě spí déle, bude večer prostě unavené později.
 Das Ende muss nach dem Beginn liegen.	Konec musí být po začátku.
 Das Foto konnte nicht gelesen werden.	Fotku nešlo přečíst.
 Das Foto konnte nicht gespeichert werden.	Fotku nešlo uložit.
@@ -1047,7 +1047,7 @@ Soll es mit dem Schlafen gegen {0} Uhr klappen, wäre jetzt sanftes Wecken gut. 
 Spieluhr zum Einschlafen	Hrací skříňka na usínání
 Sprachnotiz gespeichert	Hlasová poznámka uložena
 Später	Později
-Startet euer letztes Geräusch, zuletzt {0}, kurz vor der errechneten Aufwachzeit ganz sanft wieder. Vielleicht schläft dein Baby dann weiter. Es endet nach der erwarteten Zeit oder wenn du Aufgewacht tippst.	Krátce před vypočteným probuzením zase jemně spustí poslední zvuk ({0}). Dítě pak možná spí dál. Skončí po očekávaném čase nebo když klepneš na Vzbudilo se.
+Startet euer letztes Geräusch, zuletzt {0}, kurz vor der errechneten Aufwachzeit ganz sanft wieder. Vielleicht schläft dein Baby dann weiter. Das Geräusch endet nach der erwarteten Zeit oder wenn du Aufgewacht tippst.	Krátce před vypočteným probuzením zase jemně spustí poslední zvuk ({0}). Dítě pak možná spí dál. Skončí po očekávaném čase nebo když klepneš na Vzbudilo se.
 Statistik	Statistiky
 Std	h
 Sticker ist fertig: {0}	Samolepka je hotová: {0}
@@ -1079,7 +1079,7 @@ Tippe einen Zahn an, sobald er zu sehen oder zu fühlen ist. Rechts und links ge
 Tippe nach dem Aufwachen auf der Seite Heute eine Stimmung an, dann erscheint hier die Auswertung.	Po probuzení vyber na stránce Dnes náladu, pak se tady objeví vyhodnocení.
 Tippe, sobald dein Baby schläft oder aufwacht	Klepni, jakmile dítě usne nebo se vzbudí
 Tippe, um die erste Packung einzutragen	Klepnutím zapíšeš první balení
-Tippen, wenn es schläft	Klepni, když spí
+Beim Einschlafen antippen	Klepni, když spí
 Trage beim Geburtstag das echte Datum ein. Kam dein Baby mehr als drei Wochen zu früh, rechnet die App Schlaf und Tipps bis zum zweiten Geburtstag ab dem errechneten Termin. U-Untersuchungen und Impfungen richten sich nach dem Geburtstag. Mädchen oder Junge braucht nur die Wachstumskurve. Die Daten bleiben auf diesem Handy, außer du teilst sie selbst.	Zadej skutečné datum narození. Pokud dítě přišlo o víc než tři týdny dříve, počítá aplikace spánek a tipy do dvou let od termínu porodu. Prohlídky a očkování se řídí datem narození. Dívka nebo chlapec je potřeba jen pro růstový graf. Data zůstávají v tomto telefonu, pokud je sám(sama) nesdílíš.
 Trage die erste Flasche bitte in der App ein, danach reicht ein Tipp.	První lahvičku zapiš v aplikaci, potom stačí klepnout.
 Trage ein, was du probiert hast. Mit der Zeit siehst du hier, was am häufigsten hilft.	Zapisuj, co zkoušíš. Časem tu uvidíš, co pomáhá nejčastěji.
@@ -1337,7 +1337,7 @@ Handys entfernen	Odebrat telefony
 Anderes Handy: Version 1.10 oder älter	Jiný telefon: verze 1.10 nebo starší
 Entfernt. Einträge bleiben erhalten. Benutzt jemand die App dort weiter, erscheint das Handy wieder.	Odebráno. Záznamy zůstávají. Pokud tam někdo aplikaci dál používá, telefon se znovu objeví.
 Könnte jetzt müde sein	Teď může být unavené
-Die Wachzeit ist nur ein Richtwert, auch nach der Nacht. Die App rechnet mit, wie lange dein Baby zuletzt geschlafen hat und um welche Uhrzeit es sonst einschläft. Achte immer auch auf Zeichen von Müdigkeit.	Doba bdění je jen orientační, i po noci. Aplikace počítá i s tím, jak dlouho dítě naposledy spalo a v kolik hodin obvykle usíná. Vždy sleduj také známky únavy.
+Die Wachzeit ist nur ein Richtwert, auch nach der Nacht. Die App rechnet mit, wie lange dein Baby zuletzt geschlafen hat und wann sonst Schlafenszeit ist. Achte immer auch auf Zeichen von Müdigkeit.	Doba bdění je jen orientační, i po noci. Aplikace počítá i s tím, jak dlouho dítě naposledy spalo a v kolik hodin obvykle usíná. Vždy sleduj také známky únavy.
 , erledigt	, hotovo
 , offen	, zbývá
 112 anrufen	Zavolat 112
@@ -1394,7 +1394,7 @@ Die ersten Wörter und alles, worüber ihr später noch lachen wollt.	První slo
 Du siehst alles, unabhängig vom Alter.	Vidíš všechno bez ohledu na věk.
 Eigene Karte, gern mit Emoji davor	Vlastní karta, klidně s emoji na začátku
 Eigenes	Vlastní
-Ein Bild je Schritt. Dein Kind sieht, was als Nächstes kommt, und tippt es selbst an.	Jeden obrázek na krok. Dítě vidí, co přijde dál, a samo na něj klepne.
+Ein Bild je Schritt. Dein Kind sieht, was als Nächstes kommt, und tippt das Bild selbst an.	Jeden obrázek na krok. Dítě vidí, co přijde dál, a samo na něj klepne.
 Eine eingelöste Belohnung bleibt in der Liste, damit die Sterne stimmen.	Uplatněná odměna zůstává v seznamu, aby hvězdičky seděly.
 Einlösen	Uplatnit
 Einpacken für {0}	Sbalit na: {0}
@@ -1445,7 +1445,7 @@ Letztes Gewicht	Poslední váha
 Mathe\nDeutsch\nSport	Matematika\nČeština\nTělocvik
 Matschhose	Nepromokavé kalhoty
 Medienzeit	Čas u obrazovky
-Medikamente, die es regelmäßig nimmt	Pravidelně užívané léky
+Medikamente, die regelmäßig nötig sind	Pravidelně užívané léky
 Menge ohne Stoppuhr eintragen	Zapsat množství bez stopek
 Mit Erinnerung am Tag davor	S připomenutím den předem
 Mit Packliste für den nächsten Tag	Se seznamem věcí na další den
@@ -1510,7 +1510,7 @@ Von wem oder wofür (optional)	Od koho nebo za co (nepovinné)
 War fällig: {0}	Mělo být: {0}
 Was dein Kind hat, bekommen und ausgegeben hat.	Kolik dítě má, dostalo a utratilo.
 Was die Kita braucht	Co jesle potřebují
-Was es damit meint (optional)	Co tím myslí (nepovinné)
+Was damit gemeint ist (optional)	Co tím myslí (nepovinné)
 Was hat dein Kind gesagt?	Co dítě řeklo?
 Was in der Kita liegen soll, wann sie zu hat und wer abholen darf.	Co má být v jeslích, kdy mají zavřeno a kdo smí vyzvednout.
 Was ist jeden Tag dran?	Co je potřeba každý den?
@@ -1574,7 +1574,7 @@ Neu anfangen	Začít od začátku
 Noch keine Sicherung	Zatím žádná záloha
 Ohne Sicherung weiter	Pokračovat bez zálohy
 Reiter Orga	Karta Orga
-Schläft dein Kind ein, tippe auf „Eingeschlafen“. Wacht es auf, tippe auf „Aufgewacht“. Den Rest berechnet die App.	Když dítě usne, klepni na „Usnulo“. Když se vzbudí, klepni na „Vzbudilo se“. Zbytek spočítá aplikace.
+Tippe beim Einschlafen auf „Eingeschlafen“ und beim Aufwachen auf „Aufgewacht“. Den Rest berechnet die App.	Když dítě usne, klepni na „Usnulo“. Když se vzbudí, klepni na „Vzbudilo se“. Zbytek spočítá aplikace.
 Schritt {0} von {1}	Krok {0} z {1}
 Sicherung, Erinnerungen und wie die App funktioniert	Záloha, připomenutí a jak aplikace funguje
 Sie meldet sich 10 Minuten, bevor dein Kind wohl müde wird.	Ozve se 10 minut předtím, než bude dítě nejspíš unavené.
@@ -2076,7 +2076,7 @@ Mitteilung, wenn der Tiefschlaf beginnt	Upozornění na začátku hlubokého sp�
 Kommt einmal je Schlaf, ohne Ton und Vibration, und weckt kurz das Display. Gilt nur auf diesem Handy und schweigt im Arbeitsmodus.	Objeví se jednou za spánek, bez zvuku a vibrací, a krátce rozsvítí displej. Platí jen v tomto telefonu a v pracovním režimu mlčí.
 Vermutlich Tiefschlaf	Pravděpodobně hluboký spánek
 Geschätzt nach Alter und Schlafdauer. Vielleicht ein guter Moment zum Ablegen oder Rausschleichen.	Odhad podle věku a délky spánku. Možná vhodná chvíle dítě odložit nebo se vyplížit.
-Wie schläft es gerade?	Jak dítě právě spí?
+Wie ist der Schlaf gerade?	Jak dítě právě spí?
 Nur hinschauen, bitte nicht wecken.	Jen se podívejte, prosím nebuďte.
 Tief: liegt still, atmet gleichmäßig	Hluboce: leží klidně, dýchá pravidelně
 Leicht: zuckt, Augen oder Gesicht bewegen sich	Lehce: cuká sebou, hýbou se oči nebo obličej
@@ -2178,7 +2178,7 @@ Erst leichter, dann schwerer	Nejdřív lehčí, pak těžší
 In den ersten Tagen nehmen Babys etwas ab. Nach etwa einer Woche, spätestens um den zehnten Tag, ist das Geburtsgewicht meist wieder erreicht.	V prvních dnech miminka trochu zhubnou. Asi po týdnu, nejpozději kolem desátého dne, mají většinou zase porodní váhu.
 So viel Zunahme ist üblich	Jaký přírůstek je obvyklý
 In den ersten beiden Monaten sind es etwa 170 bis 330 Gramm pro Woche.	V prvních dvou měsících je to asi 170 až 330 gramů týdně.
-Trinkt es genug?	Pije dost?
+Trinkt dein Baby genug?	Pije dost?
 Fünf oder mehr nasse Windeln am Tag und heller Urin sind ein gutes Zeichen, sobald genug Milch fließt.	Pět a více mokrých plenek denně a světlá moč jsou dobré znamení, jakmile mléko dobře teče.
 Der Nabel	Pupík
 Der Rest der Nabelschnur trocknet ein und fällt nach etwa zwei Wochen ab. Halte ihn sauber und trocken und klappe die Windel darunter um.	Pahýl pupečníku zaschne a asi po dvou týdnech odpadne. Udržujte ho čistý a suchý a plenku pod ním ohrňte.
@@ -2189,7 +2189,7 @@ Der Körper braucht etwa sechs bis acht Wochen. Der Abwasch zählt nicht zur Rü
 Frühe Hilfen	Včasná pomoc (Frühe Hilfen)
 Kostenlose Unterstützung für Familien von der Schwangerschaft bis zum dritten Geburtstag. Niemand muss dafür ein Problem beweisen.	Bezplatná podpora pro rodiny od těhotenství do třetích narozenin. Nikdo nemusí dokazovat problém.
 Beim Baby gleich in die Praxis	Miminko: hned k lékaři
-Fieber ab 38 Grad, es trinkt nicht, ist schlapp oder kaum zu wecken, hat einen Ausschlag oder kaum nasse Windeln. Ist die Praxis zu: 116 117.	Horečka od 38 °C, nepije, je malátné nebo se těžko budí, má vyrážku nebo skoro žádné mokré plenky. Je-li ordinace zavřená: 116 117.
+Fieber ab 38 Grad, dein Baby trinkt nicht, ist schlapp oder kaum zu wecken, hat einen Ausschlag oder kaum nasse Windeln. Ist die Praxis zu: 116 117.	Horečka od 38 °C, nepije, je malátné nebo se těžko budí, má vyrážku nebo skoro žádné mokré plenky. Je-li ordinace zavřená: 116 117.
 Beim Nabel nachfragen	Zeptat se na pupík
 Er ist gerötet oder geschwollen oder es tritt Flüssigkeit aus. Zeig ihn der Hebamme oder der Praxis.	Je zarudlý nebo oteklý nebo z něj vytéká tekutina. Ukažte ho porodní asistentce nebo lékaři.
 Bei der Mutter gleich in die Praxis	Maminka: hned k lékaři
@@ -2240,7 +2240,7 @@ Schwere Atemnot oder bläuliche Lippen.	Těžká dušnost nebo namodralé rty.
 Schwere Atemnot, das Kind ringt nach Luft.	Těžká dušnost, dítě lapá po dechu.
 Sehr starke Schmerzen, das Kind ist blass und schreit ununterbrochen.	Velmi silná bolest, dítě je bledé a bez přestání křičí.
 Selbst helfen	Co můžete udělat
-Spielt es ganz normal weiter: 24 Stunden gut beobachten, denn Beschwerden können später kommen.	Pokud si dál normálně hraje: 24 hodin ho dobře sledujte, potíže mohou přijít později.
+Spielt das Kind ganz normal weiter: 24 Stunden gut beobachten, denn Beschwerden können später kommen.	Pokud si dál normálně hraje: 24 hodin ho dobře sledujte, potíže mohou přijít později.
 Sturz auf den Kopf	Pád na hlavu
 Unter drei Monaten gilt: bei Fieber ab 38 Grad, bei Husten oder wenn das Baby nicht trinkt, immer gleich ärztlich untersuchen lassen.	Do tří měsíců platí: při horečce od 38 °C, kašli nebo když miminko nepije, vždy hned k lékaři.
 Unter zwei Jahren immer. Später: länger als zwei Tage, wirkt krank, hohes Fieber oder gelbe Punkte auf den Mandeln.	Do dvou let vždy. Později: déle než dva dny, působí nemocně, vysoká horečka nebo žluté tečky na mandlích.
@@ -2249,7 +2249,7 @@ Viel trinken lassen, Ruhe, leicht anziehen. Fiebersaft nur, wenn es dem Kind sch
 Viel trinken, Ruhe, feuchte Luft im Zimmer, Kochsalztropfen für die Nase. Keine Öle mit Menthol oder Eukalyptus.	Hodně pít, klid, vlhký vzduch v pokoji, fyziologický roztok do nosu. Žádné oleje s mentolem nebo eukalyptem.
 War bewusstlos, auch nur kurz. Krampft, erbricht, ist verwirrt oder ungewöhnlich müde, sieht doppelt oder schreit ununterbrochen.	Bylo v bezvědomí, i jen krátce. Má křeče, zvrací, je zmatené nebo neobvykle unavené, vidí dvojitě nebo bez přestání křičí.
 Was hat dein Kind?	Co vašemu dítěti je?
-Wirkt es noch gesund: sofort den Giftnotruf eures Bundeslands anrufen und erst danach etwas tun.	Pokud ještě působí zdravě: hned zavolejte toxikologické středisko a teprve pak něco dělejte.
+Wirkt das Kind noch gesund: sofort den Giftnotruf eures Bundeslands anrufen und erst danach etwas tun.	Pokud ještě působí zdravě: hned zavolejte toxikologické středisko a teprve pak něco dělejte.
 Wohin bei Beschwerden?	Kam při potížích?
 Wann zum Arzt (BIÖG)	Kdy k lékaři (BIÖG)
 Anlaufstellen bei Krankheit (gesund.bund.de)	Kam se obrátit při nemoci (gesund.bund.de)
@@ -2386,7 +2386,7 @@ Der laufende Schlaf läuft weiter. Beenden kannst du ihn im Tagebuch.	Probíhaj�
 Medikamente und Krankheit	Léky a nemoc
 Wachstum und Entwicklung	Růst a vývoj
 Schule und Aufgaben	Škola a úkoly
-Eingeschlafen, aufgewacht und wann es wieder müde wird	Usnutí, probuzení a kdy zase přijde únava
+Eingeschlafen, aufgewacht und wann die nächste Müdigkeit kommt	Usnutí, probuzení a kdy zase přijde únava
 Flasche, Stillen und Abpumpen	Lahvička, kojení a odsávání
 Mahlzeiten und was vertragen wird	Jídlo a co dítě dobře snáší
 Windeln und Töpfchen	Plenky a nočník
@@ -2405,7 +2405,7 @@ Alle Werte sind nur Richtwerte, nehmt sie nicht zu ernst. Tippe, um mehr zu lese
 Nur Richtwerte. Jedes Kind ist anders, nehmt die Zahlen nicht zu ernst.	Jen orientační hodnoty. Každé dítě je jiné, neberte čísla příliš vážně.
 Warum die Werte nur Richtwerte sind	Proč jsou hodnoty jen orientační
 Infos zu Krankheit und Unfall	Informace o nemocech a úrazech
-Allgemeine Informationen öffentlicher Stellen zum Nachlesen. Die App beurteilt nicht, was dein Kind hat. Wirkt es schwer krank oder bist du unsicher, hol immer Hilfe.	Obecné informace veřejných institucí k přečtení. Aplikace neposuzuje, co tvému dítěti je. Pokud působí vážně nemocně nebo si nejsi jistý či jistá, vždy vyhledej pomoc.
+Allgemeine Informationen öffentlicher Stellen zum Nachlesen. Die App beurteilt nicht, was dein Kind hat. Wirkt dein Kind schwer krank oder bist du unsicher, hol immer Hilfe.	Obecné informace veřejných institucí k přečtení. Aplikace neposuzuje, co tvému dítěti je. Pokud působí vážně nemocně nebo si nejsi jistý či jistá, vždy vyhledej pomoc.
 Warnzeichen für den Notruf 112	Varovné příznaky pro volání na 112
 Babys unter drei Monaten	Miminka do tří měsíců
 Themen zum Nachlesen	Témata k přečtení
@@ -2628,7 +2628,7 @@ Eine Woche weiter	O týden dál
 Gericht, zum Beispiel Nudeln mit Tomatensoße	Jídlo, například těstoviny s rajskou omáčkou
 Notiz (optional), zum Beispiel ohne Nüsse	Poznámka (nepovinné), například bez ořechů
 Schulferien	Školní prázdniny
-Für jedes Kind eigene, falls es in einem anderen Bundesland zur Schule geht. In den Ferien erinnert der Stundenplan nicht ans Packen.	Pro každé dítě zvlášť, kdyby chodilo do školy v jiné spolkové zemi. O prázdninách rozvrh nepřipomíná balení.
+Für jedes Kind eigene, falls die Schule in einem anderen Bundesland liegt. In den Ferien erinnert der Stundenplan nicht ans Packen.	Pro každé dítě zvlášť, kdyby chodilo do školy v jiné spolkové zemi. O prázdninách rozvrh nepřipomíná balení.
 Bundesland wählen	Vybrat spolkovou zemi
 Bundesland: {0}	Spolková země: {0}
 noch {0} Tage	ještě {0} dní
@@ -2908,7 +2908,7 @@ Gerade bei den Eltern	Právě u rodičů
 Notfallkarte und Nummern	Karta pro nouzi a čísla
 Du sollst übernehmen: {0}. Bitte bestätigen.	Máš převzít: {0}. Potvrď to prosím.
 Tagesplan	Denní plán
-Sobald dir ein Kind übergeben ist, erscheint es hier mit Notfallkarte und Tagesplan.	Jakmile ti někdo předá dítě, objeví se tady s kartou pro nouzi a denním plánem.
+Übergebene Kinder erscheinen hier mit Notfallkarte und Tagesplan.	Jakmile ti někdo předá dítě, objeví se tady s kartou pro nouzi a denním plánem.
 Eigenes Kind eintragen	Přidat vlastní dítě
 Angeboten. {0} bekommt eine Nachricht und bestätigt in der App.	Nabídnuto. {0} dostane zprávu a potvrdí to v aplikaci.
 Wieder bei euch. Auf dem anderen Handy verschwinden die Einträge beim nächsten Abgleich.	Zase u vás. Na druhém telefonu záznamy zmizí při příští synchronizaci.
@@ -3018,7 +3018,7 @@ alle Kategorien	všechny kategorie
 {0} Kategorien	kategorie: {0}
 Betreust du selbst Kinder, nimmst du hier die Einladung der Eltern an.	Pokud hlídáš děti ty, přijmi tady pozvánku od rodičů.
 Damit trägst du Schlaf ein: ein Tipp beim Einschlafen, einer beim Aufwachen.	Takhle zapisuješ spánek: jedno klepnutí při usnutí, druhé při probuzení.
-Der Bogen zeigt, wie lange dein Kind wach ist oder schläft und wann es wohl müde wird. Alle Zeiten sind Schätzungen.	Oblouk ukazuje, jak dlouho je dítě vzhůru nebo spí a kdy bude asi unavené. Všechny časy jsou odhady.
+Der Bogen zeigt, wie lange dein Kind wach ist oder schläft und wann die nächste Müdigkeit zu erwarten ist. Alle Zeiten sind Schätzungen.	Oblouk ukazuje, jak dlouho je dítě vzhůru nebo spí a kdy bude asi unavené. Všechny časy jsou odhady.
 Der Stern holt einen Punkt ganz nach oben. So findest du ihn schnell wieder.	Hvězdička přesune položku úplně nahoru. Tak ji rychle najdeš.
 Die Statistik fasst eure Einträge zusammen. Tippe auf den Reiter.	Statistiky shrnují vaše záznamy. Klepni na kartu.
 Die fertige Karte kannst du ausdrucken oder jemandem schicken.	Hotovou kartičku můžeš vytisknout nebo někomu poslat.
@@ -3279,11 +3279,11 @@ Hinweis bei ungewöhnlich viel Schlaf	Upozornění při neobvykle dlouhém spán
 Schläft ein Kind deutlich mehr als sonst, erklärt die App mögliche Gründe und wann ihr Hilfe holen solltet.	Spí-li dítě výrazně víc než obvykle, aplikace vysvětlí možné důvody a kdy vyhledat pomoc.
 Schläft mehr als sonst	Spí víc než obvykle
 In den letzten 24 Stunden {0} mehr als an den Tagen davor.	Za posledních 24 hodin o {0} víc než v předchozích dnech.
-Schon {0} am Stück. Ist dein Kind längst wach, trage es nach.	Už {0} v kuse. Je-li dítě dávno vzhůru, doplň to.
+Schon {0} am Stück. Ist dein Kind längst wach, trage das nach.	Už {0} v kuse. Je-li dítě dávno vzhůru, doplň to.
 Tippe, um zu lesen, worauf du achten solltest.	Klepni a přečti si, na co dávat pozor.
-Lässt sich kaum oder gar nicht wecken, ist schlaff, atmet schwer oder sehr schnell, hat blaue, graue oder sehr blasse Haut. Auch wenn es nach einem Sturz auf den Kopf ungewöhnlich müde ist.	Dá se jen těžko nebo vůbec probudit, je ochablé, dýchá těžce nebo velmi rychle, má modrou, šedou nebo velmi bledou kůži. Také když je po pádu na hlavu neobvykle unavené.
+Lässt sich kaum oder gar nicht wecken, ist schlaff, atmet schwer oder sehr schnell, hat blaue, graue oder sehr blasse Haut. Auch bei ungewöhnlicher Müdigkeit nach einem Sturz auf den Kopf.	Dá se jen těžko nebo vůbec probudit, je ochablé, dýchá těžce nebo velmi rychle, má modrou, šedou nebo velmi bledou kůži. Také když je po pádu na hlavu neobvykle unavené.
 Wirkt auch wach teilnahmslos oder auffällig ruhig, trinkt nicht, hat kaum nasse Windeln oder Fieber dazu.	I vzhůru působí netečně nebo nápadně klidně, nepije, má jen málo mokrých plen nebo k tomu horečku.
-Lässt es sich gut wecken, ist danach wach und trinkt normal, ist ein Tag mit mehr Schlaf oft harmlos. Nach einer Impfung ist Müdigkeit für ein bis drei Tage bekannt. Auch ein Wachstumsschub, ein Infekt oder eine kurze Nacht davor können dahinterstecken. Miss Fieber und sieh öfter nach deinem Kind.	Pokud se dá dobře probudit, pak je čilé a pije normálně, den s delším spánkem bývá často neškodný. Po očkování je známá únava jeden až tři dny. Důvodem může být i růstový skok, infekce nebo krátká předchozí noc. Změř teplotu a choď se na dítě dívat častěji.
+Lässt sich dein Kind gut wecken, ist danach wach und trinkt normal, ist ein Tag mit mehr Schlaf oft harmlos. Nach einer Impfung ist Müdigkeit für ein bis drei Tage bekannt. Auch ein Wachstumsschub, ein Infekt oder eine kurze Nacht davor können dahinterstecken. Miss Fieber und sieh öfter nach deinem Kind.	Pokud se dá dobře probudit, pak je čilé a pije normálně, den s delším spánkem bývá často neškodný. Po očkování je známá únava jeden až tři dny. Důvodem může být i růstový skok, infekce nebo krátká předchozí noc. Změř teplotu a choď se na dítě dívat častěji.
 Nur Richtwerte. Hast du ein ungutes Gefühl, hol dir Hilfe.	Jen orientační hodnoty. Máš-li špatný pocit, vyhledej pomoc.
 Reaktionen nach Impfungen (gesundheit.gv.at)	Reakce po očkování (gesundheit.gv.at)
 Warnzeichen bei Kindern unter fünf (NHS)	Varovné příznaky u dětí do pěti let (NHS)
@@ -3970,7 +3970,7 @@ Nachricht der Familie	Vzkaz od rodiny
 Name, zum Beispiel Kita Sonnenschein	Název, například Jesle Sluníčko
 Name, zum Beispiel Tablet Marienkäfer	Název, například Tablet Berušky
 Neue Codes für alle anderen	Nové kódy pro všechny ostatní
-Noch kein Kind. Sobald eine Familie ihren Code zeigt und du ihn scannst, steht es hier.	Zatím žádné dítě. Jakmile rodina ukáže svůj kód a ty ho naskenuješ, objeví se tady.
+Noch kein Kind. Sobald du den Code einer Familie scannst, steht das Kind hier.	Zatím žádné dítě. Jakmile rodina ukáže svůj kód a ty ho naskenuješ, objeví se tady.
 Noch keine Angaben gezeigt	Zatím žádné ukázané údaje
 Ohne eigenes Gerät	Bez vlastního zařízení
 Organisation	Organizace
@@ -4817,3 +4817,101 @@ weitere bitte später neu einlesen	další načti později znovu
 {0} Termine	Termíny: {0}
 Übernommen: {0}	Převzato: {0}
 {0} bis {1} Uhr	{0} až {1}
+Alles, was danach in die Datei geschrieben wird, nicht mehr. Die App nimmt den Schlüssel der Person heraus und verschlüsselt alles Weitere mit einem neuen. Was die Person schon auf dem Handy hat, bleibt dort, und ältere Fassungen der Datei kann sie weiterhin öffnen, wenn sie eine hat. Nimm ihr deshalb auch am Speicherort den Zugriff, zum Beispiel in Google Drive. Alles Genaue steht unter „Mehr“, „Zugriff und Übertragung“.	Nic z toho, co se do souboru zapíše potom. Aplikace klíč té osoby odstraní a vše další zašifruje novým. Co už osoba v telefonu má, tam zůstane, a starší verze souboru může dál otevřít, pokud nějakou má. Odeber jí proto přístup i na Google Disku (například). Všechny podrobnosti jsou v „Více“, „Přístup a přenos“.
+Andere Einrichtung	Jiné zařízení
+Aus früheren Gerichten wählen	Vybrat z dřívějších jídel
+Bitte erst aktualisieren	Nejdřív prosím aktualizuj
+Bitte nimm mindestens Version 6.0.31.	Použij prosím alespoň verzi 6.0.31.
+Code abgelaufen	Platnost kódu vypršela
+Code für die Sicherung aus Zwergentakt: {0}	Kód k záloze Zwergentakt: {0}
+Code für diese Sicherung	Kód k této záloze
+Damit ein neues Handy nicht mit allem auf einmal beginnt. Ausgewählt ist, was im Alter deines Kindes die meisten brauchen. Alles andere ist da und nur ausgeblendet: Unten auf der Seite „Orga“ steht, was fehlt und wo du es einblendest, und die Suche unter „Mehr“ findet alles.	Aby nový telefon nezačínal vším najednou. Vybráno je to, co ve věku tvého dítěte většina potřebuje. Všechno ostatní tu je, jen skryté: dole na stránce „Orga“ vidíš, co chybí a kde to zobrazíš, a hledání pod „Více“ najde všechno.
+Das entfernte Gerät kennt euren bisherigen Schlüssel noch. Mit einem neuen kann es nichts mehr lesen, was Familien euch ab jetzt schicken.\n\nDanach zeigt ihr den anderen Geräten euren Stand, und jede Familie scannt euren Verbindungscode einmal neu. Kinder und Dokumente bleiben.	Odebrané zařízení zná váš dosavadní klíč. S novým už nepřečte nic, co vám rodiny odteď pošlou.\n\nPotom ukážete ostatním zařízením svůj stav a každá rodina jednou znovu naskenuje váš propojovací kód. Děti a dokumenty zůstanou.
+Das sind neue Eltern. Vergleiche die Prüfzahl mit der auf ihrem Handy:\n\n{0}	Jsou to noví rodiče. Porovnej kontrolní číslo s tím na jejich telefonu:\n\n{0}
+Der Code kommt aus einer älteren Version. Aktualisiere Zwergentakt auf dem anderen Handy und zeige den Code dort noch einmal.	Kód pochází ze starší verze. Aktualizuj Zwergentakt na druhém telefonu a ukaž tam kód ještě jednou.
+Die .ics-Datei lesen zum Beispiel Google Kalender, Outlook und Apple ein. Private Termine fehlen darin ganz. Spätere Änderungen kommen dort nicht von selbst an.	Soubor .ics načte například Kalendář Google, Outlook a Apple. Soukromé termíny v něm vůbec nejsou. Pozdější změny se tam samy nedostanou.
+Die Einladung gilt 7 Tage. Auf dem anderen Handy muss mindestens Version 6.0.31 installiert sein.	Pozvánka platí 7 dní. Na druhém telefonu musí být alespoň verze 6.0.31.
+Die Rolle bestimmt, was jemand sehen und ändern darf. Jede Person hat einen eigenen Schlüssel, und jedes Handy prüft, von wem eine Änderung kommt. Bereiche, die jemand nicht sehen soll, liegen für diese Person unlesbar in der Datei. Das gilt, sobald alle Handys mindestens Version 6.0.31 haben. Wer die Familie verlässt, kann Neues nicht mehr lesen, behält aber, was schon auf dem Handy war.	Role určuje, co kdo smí vidět a měnit. Každá osoba má vlastní klíč a každý telefon ověřuje, od koho změna je. Oblasti, které někdo nemá vidět, jsou pro něj v souboru nečitelné. Platí to, jakmile mají všechny telefony alespoň verzi 6.0.31. Kdo rodinu opustí, nové věci už nepřečte, ale co už v telefonu měl, mu zůstane.
+Die gemeinsame Datei kommt nicht von Eltern eurer Familie. Sobald ein Elternteil abgleicht, geht es weiter.	Společný soubor není od rodičů vaší rodiny. Jakmile některý rodič synchronizuje, půjde to dál.
+Die Übersicht aller Zähne lässt sich als Bild versenden oder ausdrucken.	Přehled všech zoubků lze poslat nebo vytisknout jako obrázek.
+Diese Rückgabe gilt nicht mehr. Jeder Code zählt nur einmal. Eure Einträge bleiben, wie sie sind.	Toto vrácení už neplatí. Každý kód platí jen jednou. Vaše záznamy zůstávají, jak jsou.
+Diese Übergabe gilt nicht mehr, jeder Code zählt nur einmal. Lass dir von den Eltern einen neuen zeigen.	Toto předání už neplatí, každý kód platí jen jednou. Nech si od rodičů ukázat nový.
+Dieser Code öffnet deine Sicherungen auf einem anderen Handy. Ohne ihn kommt auch dort niemand an deine Einträge, auch du nicht. Er gilt für alle Sicherungen ab jetzt.	Tento kód otevře tvé zálohy na jiném telefonu. Bez něj se tam k tvým záznamům nikdo nedostane, ani ty. Platí pro všechny zálohy od této chvíle.
+Dieses Gerät kann nicht prüfen, von wem der Code kommt. Zeigt ihn noch einmal neu, er gilt eine Stunde. Ist das andere Gerät neu im Team oder hat es eine ältere Version, gleicht euch zuerst mit dem Gerät eines Admins ab.	Toto zařízení nemůže ověřit, od koho kód je. Ukažte ho znovu, platí hodinu. Je-li druhé zařízení v týmu nové nebo má starší verzi, synchronizujte se nejdřív se zařízením správce.
+Du bestimmst, wer was sieht	Ty určuješ, kdo co vidí
+Eigene Rechte	Vlastní oprávnění
+Eigene Schlüssel für jede Person kommen beim nächsten Abgleich eines Elternteils.	Vlastní klíče pro každou osobu přijdou při příští synchronizaci některého rodiče.
+Eigene Schlüssel für jede Person kommen, sobald alle mindestens Version 6.0.31 haben. Es fehlt noch: {0}	Vlastní klíče pro každou osobu přijdou, jakmile budou mít všichni alespoň verzi 6.0.31. Ještě chybí: {0}
+Ein Code gilt nur eine Stunde. Lass ihn auf dem anderen Handy noch einmal zeigen. Hilft das nicht, geht auf einem der beiden Handys die Uhr falsch.	Kód platí jen hodinu. Nech ho na druhém telefonu ukázat znovu. Pokud to nepomůže, jdou na jednom z telefonů špatně hodiny.
+Ein Code zur Übergabe gilt eine Stunde und nur einmal, eine Einladung 7 Tage. Für jede Übergabe gibt es neue Schlüssel.	Kód k předání platí hodinu a jen jednou, pozvánka 7 dní. Každé předání má nové klíče.
+Ein Code, der alles öffnet, entfällt. Jedes Handy prüft selbst, wer was ändern durfte, und verborgene Bereiche kann niemand sonst lesen. Die App stellt von selbst um, sobald alle Handys der Familie diese Version haben.	Kód, který otevře všechno, už není. Každý telefon sám ověřuje, kdo co směl změnit, a skryté oblasti nikdo jiný nepřečte. Aplikace se přepne sama, jakmile budou mít všechny telefony v rodině tuto verzi.
+Einkaufslisten, Essensplan, To-do-Liste, Budget, Vorrat und Packlisten	Nákupní seznamy, domácí jídelníček, seznam úkolů, rozpočet, zásoby a seznamy na balení
+Entfernt es im Team und sagt sofort eurem Träger Bescheid. Eine Meldung an die Datenschutzaufsicht kann innerhalb von 72 Stunden nötig sein. Das verlorene Gerät behält den bisherigen Schlüssel eurer Organisation. Nehmt danach einen neuen, die App fragt beim Entfernen. Dann scannen die Familien euren Verbindungscode einmal neu.	Odeberte ho z týmu a hned informujte svého zřizovatele. Do 72 hodin může být nutné ohlášení úřadu pro ochranu osobních údajů. Ztracené zařízení si ponechá dosavadní klíč vaší organizace. Pořiďte si potom nový, aplikace se při odebrání zeptá. Rodiny pak jednou znovu naskenují váš propojovací kód.
+Essen eintragen: {0}	Zapsat jídlo: {0}
+Essensplan	Domácí jídelníček
+Essensplan für zu Hause (Beta)	Domácí jídelníček (beta)
+Freiwillig. Deine Sicherungen öffnet nur dein Wiederherstellungscode.	Dobrovolné. Tvé zálohy otevře jen tvůj kód pro obnovení.
+Frühere Gerichte	Dřívější jídla
+Für andere Kalender (.ics)	Pro jiné kalendáře (.ics)
+Für den Anfang genügt wenig, der Rest bleibt ausgeblendet. Tippe an, was ihr sonst noch braucht. In den Einstellungen könnt ihr das jederzeit ändern.	Pro začátek stačí málo, zbytek zůstává skrytý. Klepni na to, co ještě potřebujete. V nastavení to můžete kdykoli změnit.
+Für den Anfang ist ausgewählt, was zum Alter passt. Tippe an, was dazukommt oder weg soll. In den Einstellungen könnt ihr das jederzeit ändern.	Pro začátek je vybráno, co se hodí k věku. Klepni na to, co chceš přidat nebo odebrat. V nastavení to můžete kdykoli změnit.
+Gelten die Rechte auch, wenn jemand trickst?	Platí oprávnění, i když někdo podvádí?
+Gerade ausgeblendet, zurück unter „Menüs anpassen“: {0}	Teď skryté, zpět přes „Upravit nabídky“: {0}
+Gesichert. Nur er öffnet deine Sicherungen auf einem anderen Handy.	Zabezpečeno. Tvé zálohy na jiném telefonu otevře jen tento kód.
+Gib den Code ein, den du zu dieser Sicherung notiert oder bekommen hast. Ältere Sicherungen öffnet ein Code aus eurer Familie, der damals auf dem Handy eines anderen Elternteils bei deinem Namen stand.	Zadej kód, který máš k této záloze zapsaný nebo jsi ho dostal(a). Starší zálohy otevře kód z vaší rodiny, který byl tehdy u tvého jména v telefonu druhého rodiče.
+Hat jede Person ihren eigenen Schlüssel, kann das Handy nicht gezeigte Bereiche auch in der Datei nicht lesen. Den Stand zeigt die Seite „Familie“ beim Abgleich.	Má-li každá osoba vlastní klíč, telefon nezobrazené oblasti nepřečte ani v souboru. Stav ukazuje stránka „Rodina“ u synchronizace.
+Heute zu Hause	Dnes doma
+Ihr seid schon mit einer Einrichtung dieses Namens verbunden, aber der Schlüssel ist ein anderer. Das ist richtig, wenn sie ihn erneuert hat. Frag dort nach und vergleiche die Prüfzahl:\n\n{0}	Se zařízením tohoto jména už jste propojeni, ale klíč je jiný. To je v pořádku, pokud ho obnovilo. Zeptej se tam a porovnej kontrolní číslo:\n\n{0}
+Ja, sobald alle Handys der Familie mindestens Version 6.0.31 haben. Dann hat jede Person einen eigenen Schlüssel und unterschreibt damit, was sie einträgt. Jedes Handy prüft selbst, ob die Person das durfte, und übergeht alles andere. Bereiche, die jemand nicht sehen soll, liegen für diese Person unlesbar in der Datei. Einen Code, der alles öffnet, gibt es nicht mehr.\n\nEine Einladung gilt für eine Person, ein Handy und 7 Tage. Ein QR-Code zur Übergabe gilt eine Stunde und nur einmal. Was jemand schon gesehen hat, kann auch ein neuer Schlüssel nicht zurückholen.	Ano, jakmile mají všechny telefony v rodině alespoň verzi 6.0.31. Každá osoba má pak vlastní klíč a podepisuje jím, co zapíše. Každý telefon sám ověří, zda to ta osoba směla, a vše ostatní ignoruje. Oblasti, které někdo nemá vidět, jsou pro něj v souboru nečitelné. Kód, který otevře všechno, už neexistuje.\n\nPozvánka platí pro jednu osobu, jeden telefon a 7 dní. QR kód k předání platí hodinu a jen jednou. Co už někdo viděl, nevrátí ani nový klíč.
+Ja. Unter „Alle Termine“, „Archiv, Export und mehr“, „Kalender exportieren“ speicherst du eine Kalenderdatei mit der Endung .ics. Google Kalender, Outlook, Apple und viele andere lesen sie ein. Private Termine fehlen darin ganz. Die Datei ist eine Momentaufnahme: Ändert sich bei euch etwas, speicherst du sie neu.	Ano. V „Všechny termíny“, „Archiv, export a další“, „Exportovat kalendář“ uložíš soubor kalendáře s příponou .ics. Načte ho Kalendář Google, Outlook, Apple a mnoho dalších. Soukromé termíny v něm vůbec nejsou. Soubor je okamžitý stav: když se něco změní, ulož ho znovu.
+Jede Person hat ihren eigenen Schlüssel. Rechte gelten auch, wenn jemand eine veränderte App benutzt.	Každá osoba má vlastní klíč. Oprávnění platí, i když někdo používá upravenou aplikaci.
+Jede Person mit eigenem Schlüssel	Každá osoba s vlastním klíčem
+Jedes Handy prüft selbst, ob eine Änderung erlaubt war, auch wenn jemand eine veränderte App benutzt. Das gilt, sobald alle Handys mindestens Version 6.0.31 haben und jede Person ihren eigenen Schlüssel hat. Vorher verhindern die Rollen nur versehentliche Änderungen.	Každý telefon sám ověřuje, zda byla změna povolená, i když někdo používá upravenou aplikaci. Platí to, jakmile mají všechny telefony alespoň verzi 6.0.31 a každá osoba vlastní klíč. Předtím role brání jen změnám omylem.
+Kann ich unsere Termine in einen anderen Kalender mitnehmen?	Můžu naše termíny převést do jiného kalendáře?
+Mit Code	S kódem
+Mit einem Code, den du dir einmal aufschreibst, oder mit einem eigenen Passwort. Beides öffnet die Sicherung auch auf einem neuen Handy. Auf diesem Handy fragt die App nicht danach.	Kódem, který si jednou zapíšeš, nebo vlastním heslem. Obojí otevře zálohu i na novém telefonu. Na tomto telefonu se na to aplikace neptá.
+Neuer Schlüssel	Nový klíč
+Neuer Schlüssel für die Organisation?	Nový klíč pro organizaci?
+Neuer Schlüssel gilt	Nový klíč platí
+Neuer Schlüssel von {0}?	Nový klíč od {0}?
+Nicht auf einem Handy mit der Rolle „Kind“, auch nicht über Suche, Sicherung oder Papierkorb. Auf deinem eigenen Handy hält die Elternsperre die Seite geschlossen. Eltern sowie Großeltern und Betreuung sehen und ändern sie, für andere Rollen gibst du sie frei.\n\nHat in der Familie jede Person ihren eigenen Schlüssel, liegt die Liste in der gemeinsamen Datei so verschlüsselt, dass ein Handy ohne dieses Recht sie nicht lesen kann. Fotos und Aufnahmen bleiben auf dem Handy, auf dem du sie gemacht hast.	Ne na telefonu s rolí „Dítě“, ani přes hledání, zálohu nebo koš. Na tvém vlastním telefonu drží stránku zavřenou rodičovský zámek. Rodiče, prarodiče a hlídání ji vidí a mění, pro jiné role ji můžeš povolit.\n\nMá-li v rodině každá osoba vlastní klíč, je seznam ve společném souboru zašifrovaný tak, že ho telefon bez tohoto oprávnění nepřečte. Fotky a nahrávky zůstávají v telefonu, kterým vznikly.
+Noch nicht notiert. Bis dahin öffnet deine Sicherungen jeder mit dieser App.	Zatím nezapsáno. Do té doby otevře tvé zálohy každý, kdo má tuto aplikaci.
+Noch ungeschützt: Jeder mit dieser App kann deine Sicherung öffnen. Notiere den Wiederherstellungscode oder lege ein Passwort fest.	Zatím nechráněno: tvou zálohu může otevřít každý, kdo má tuto aplikaci. Zapiš si kód pro obnovení nebo nastav heslo.
+Nur dieser Code öffnet die Datei auf einem anderen Handy:\n\n{0}\n\nGibst du die Datei weiter, schick den Code getrennt davon. Auf diesem Handy brauchst du ihn nicht.	Soubor na jiném telefonu otevře jen tento kód:\n\n{0}\n\nKdyž soubor předáš dál, pošli kód zvlášť. Na tomto telefonu ho nepotřebuješ.
+Nur für {0}	Jen pro: {0}
+Ob ein Gericht zu Alter und Allergien passt, entscheidet ihr. Die App prüft das nicht.	Zda se jídlo hodí k věku a alergiím, rozhodujete vy. Aplikace to nekontroluje.
+Plane die Woche, sieh gleich, was es in Kita oder Schule gibt, und setze die Zutaten mit einem Tipp auf die Einkaufsliste. Zu finden unter „Orga“.	Naplánuj týden, hned uvidíš, co je v jeslích, školce nebo škole, a suroviny dáš jedním klepnutím na nákupní seznam. Najdeš to pod „Orga“.
+QR-Codes gelten nur kurz	QR kódy platí jen krátce
+Rollen brauchen eigene Schlüssel	Role potřebují vlastní klíče
+Schon beim Einladen legst du für jede Person einzeln fest, was sie sehen und ändern darf.	Už při pozvání určíš pro každou osobu zvlášť, co smí vidět a měnit.
+Schon benutzt	Už použito
+Schon eingelesen	Už načteno
+Selbst festlegen, was zu sehen ist	Určit, co bude vidět
+Sicher gelten Rollen erst, wenn alle Handys der Familie mindestens Version 6.0.31 haben. Bis dahin blendet die App nur aus. Was ein Handy früher schon bekommen hat, lässt sich nicht zurückholen.	Role jsou bezpečné až ve chvíli, kdy mají všechny telefony v rodině alespoň verzi 6.0.31. Do té doby aplikace jen skrývá. Co telefon už dřív dostal, nelze vzít zpět.
+Speichere den Kalender als .ics-Datei, zum Beispiel für Google Kalender oder Outlook. Private Termine fehlen darin.	Ulož kalendář jako soubor .ics, například pro Kalendář Google nebo Outlook. Soukromé termíny v něm nejsou.
+Stand	Stav
+Steht auf der Einkaufsliste	Je na nákupním seznamu
+Stimmt, erneuern	Souhlasí, obnovit
+Termine für andere Kalender	Termíny pro jiné kalendáře
+Tippe auf einen Tag und trage ein, was es gibt. Die Zutaten kommen auf Wunsch auf die Einkaufsliste.	Klepni na den a zapiš, co bude k jídlu. Suroviny se na přání přidají na nákupní seznam.
+Von Anfang an nur Eltern. Unter „Familie“, „Rollen und Berechtigungen“ gibst du ihn für andere frei, zum Ansehen oder zum Ändern. Jede Familie hat einen eigenen. Zusätzlich lässt er sich mit der Elternsperre schützen.\n\nDie Beträge stehen verschlüsselt in der gemeinsamen Datei der Familie. Hat jede Person ihren eigenen Schlüssel, kann sie dort nur lesen, wer das Recht dazu hat. Mit einer Bank verbindet sich die App nicht, und sie gibt keinen Rat zu Geldanlagen oder Krediten.	Na začátku jen rodiče. V „Rodina“, „Role a oprávnění“ ho povolíš ostatním k prohlížení nebo ke změnám. Každá rodina má vlastní. Můžeš ho také chránit rodičovským zámkem.\n\nČástky jsou zašifrované ve společném souboru rodiny. Má-li každá osoba vlastní klíč, přečte je tam jen ten, kdo k tomu má oprávnění. Aplikace se nepřipojuje k bance a neradí s investicemi ani úvěry.
+Warum sehe ich am Anfang nicht alles?	Proč na začátku nevidím všechno?
+Was darf die Person sehen und ändern?	Co smí tato osoba vidět a měnit?
+Was es bei euch zu Hause gibt, für alle in dieser Familie. Dazu steht, was es an dem Tag in Kita oder Schule gibt.	Co je u vás doma k jídlu, pro všechny v této rodině. Vedle vidíš, co je ten den v jeslích, školce nebo škole.
+Was es zu Hause gibt, mit Zutaten für die Einkaufsliste	Co je doma k jídlu, se surovinami na nákupní seznam
+Was kommt auf die Liste „{0}“?	Co přijde na seznam „{0}“?
+Wie soll deine Sicherung geschützt sein?	Jak má být tvá záloha chráněná?
+Wiederherstellungscode für Zwergentakt: {0}\n\nEr öffnet deine Sicherungen: Mehr, Daten und Sicherung, Sicherung einlesen. Fragt die App nach einem Passwort, tippe auf „Passwort vergessen“.	Kód pro obnovení Zwergentakt: {0}\n\nOtevře tvé zálohy: Více, Data a zálohování, Načíst zálohu. Když se aplikace zeptá na heslo, klepni na „Zapomenuté heslo“.
+Zahnkalender als Bild	Kalendář zoubků jako obrázek
+Zahnkalender versenden	Poslat kalendář zoubků
+Zahnkalender von {0}	Kalendář zoubků: {0}
+Zeigt jetzt allen Geräten im Team euren Stand und den Familien beim nächsten Mal den Verbindungscode.	Ukažte teď svůj stav všem zařízením v týmu a rodinám příště propojovací kód.
+Zutaten (optional), je Zeile eine	Suroviny (nepovinné), každá na řádek
+Zutaten auf die Einkaufsliste ({0})	Suroviny na nákupní seznam ({0})
+Zutaten: {0}	Suroviny: {0}
+{0} in Kita oder Schule: {1}	{0} v jeslích, školce nebo škole: {1}
+{0} tippt auf „Code der Eltern scannen“ und hält die Kamera hierauf. Nur dieses eine Handy kann den Code öffnen, und er gilt eine Stunde. Bestätige erst, wenn die Kinder dort zu sehen sind.	{0} klepne na „Skenovat kód rodičů“ a namíří sem fotoaparát. Kód otevře jen tento jeden telefon a platí hodinu. Potvrď až ve chvíli, kdy tam budou děti vidět.
+Frühstück	Snídaně
+Mittagessen	Oběd
+Abendessen	Večeře
+Zwischendurch	Svačina

@@ -6,6 +6,15 @@ Alle Versionen von Zwergentakt, die neueste zuerst. Ab 2.0 installiert sich jede
 
 In der App heißt diese Version 6.0.31. Wer schon 6.0 installiert hat, bekommt sie als Update.
 
+- **Jede Person mit eigenem Schlüssel**: Bisher öffnete jeder Code technisch die ganze Familiendatei. Jetzt hat jede Person ein eigenes Schlüsselpaar und unterschreibt ihre Einträge. Jedes Handy prüft selbst, ob eine Änderung erlaubt war, auch wenn jemand eine veränderte App benutzt. Bereiche, die jemand nicht sehen darf, liegen für diese Person unlesbar in der Datei. Verlässt jemand die Familie, gibt es neue Schlüssel. Umgestellt wird von selbst, sobald alle Handys der Familie diese Version haben.
+- **Rechte schon beim Einladen**: Für jede Person lässt sich einzeln festlegen, was sie sehen und ändern darf.
+- **QR-Codes begrenzt**: Ein Code zur Übergabe gilt eine Stunde und nur einmal, der Absender wird geprüft, und jede Übergabe nutzt neue Schlüssel. Einladungen gelten 7 Tage und für ein Handy. Organisationen können ihren Schlüssel erneuern, wenn sie ein Gerät entfernen.
+- **Sicherungen mit eigenem Code**: Auch ohne Passwort ist eine Sicherung nur noch mit ihrem Code zu öffnen.
+- **Essensplan für zu Hause (Beta)**: Woche planen, Gerichte aus Kita und Schule daneben sehen, Zutaten mit einem Tipp auf die Einkaufsliste setzen.
+- **Kalender für andere Programme**: Export als `.ics`, private Termine fehlen darin ganz.
+- **Zahnkalender als Bild** zum Versenden und Ausdrucken.
+- **Ruhigerer Anfang**: Neue Handys beginnen mit dem, was zum Alter des Kindes passt. Alles andere ist ausgeblendet und leicht dazuzuholen. Auf eingerichteten Handys ändert sich nichts.
+- **Texte über das Kind** sprechen nicht mehr von „es“.
 - **Termine mit Ende und über mehrere Tage**: Unter dem Beginn lässt sich ein Ende wählen, auch an einem anderen Tag, dazu ganze Tage. Im Kalender steht der Termin an jedem seiner Tage. Das Formular zeigt nur noch Titel, Personen, Beginn und Ende, alles Weitere steht hinter „Mehr“.
 - **Neue Wiederholungen**: Termine wiederholen sich auch alle zwei Wochen und jährlich. Ein einzelnes Mal fällt auf Wunsch aus, über den Papierkorb am Termin oder im Formular, und lässt sich zurückholen. Handys mit einer älteren Version zeigen „Alle zwei Wochen“ als wöchentlich, „Jährlich“ als einmalig und ausgefallene Tage weiterhin, bis sie aktualisiert sind.
 - **Kalenderdateien einlesen**: Eltern übernehmen Termine aus Dateien mit der Endung `.ics`, zum Beispiel vom Verein oder vom Abfallkalender. Gelesen wird nur auf dem Gerät, vorher ist alles zu sehen und einzeln abwählbar. Was schon eingetragen ist, kommt nicht doppelt, und das Einlesen lässt sich zehn Minuten lang zurücknehmen.

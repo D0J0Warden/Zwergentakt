@@ -17,6 +17,12 @@ final class Fresh {
     private static final String GITHUB = "G", FULL = "F", COMPUTER = "C", ANDROID = "A";
     /** Version, für wen, Bild, Überschrift, Satz. Das Neueste zuerst, ältere Versionen dürfen nach einer Weile weg. */
     static final String[][] ALL = {
+            {"6.0.31", "", "🔑", "Jede Person mit eigenem Schlüssel", "Ein Code, der alles öffnet, entfällt. Jedes Handy prüft selbst, wer was ändern durfte, und verborgene Bereiche kann niemand sonst lesen. Die App stellt von selbst um, sobald alle Handys der Familie diese Version haben."},
+            {"6.0.31", "", "🎚️", "Du bestimmst, wer was sieht", "Schon beim Einladen legst du für jede Person einzeln fest, was sie sehen und ändern darf."},
+            {"6.0.31", "", "⏳", "QR-Codes gelten nur kurz", "Ein Code zur Übergabe gilt eine Stunde und nur einmal, eine Einladung 7 Tage. Für jede Übergabe gibt es neue Schlüssel."},
+            {"6.0.31", "", "🍲", "Essensplan für zu Hause (Beta)", "Plane die Woche, sieh gleich, was es in Kita oder Schule gibt, und setze die Zutaten mit einem Tipp auf die Einkaufsliste. Zu finden unter „Orga“."},
+            {"6.0.31", "", "📤", "Termine für andere Kalender", "Speichere den Kalender als .ics-Datei, zum Beispiel für Google Kalender oder Outlook. Private Termine fehlen darin."},
+            {"6.0.31", "", "🦷", "Zahnkalender als Bild", "Die Übersicht aller Zähne lässt sich als Bild versenden oder ausdrucken."},
             {"6.0.31", "", "📆", "Termine mit Ende und über mehrere Tage", "Vom Elternabend bis zur Klassenfahrt: Beim Eintragen wählst du jetzt auch ein Ende oder ganze Tage. Das Formular ist kürzer, Seltenes steht hinter „Mehr“."},
             {"6.0.31", "", "🔁", "Neue Wiederholungen", "Termine wiederholen sich auch alle zwei Wochen oder jährlich. Fällt einer einmal aus, bleibt der Rest der Reihe stehen."},
             {"6.0.31", "", "📥", "Kalenderdateien einlesen", "Eltern übernehmen Termine aus Dateien mit der Endung .ics, zum Beispiel vom Verein oder vom Abfallkalender. Vorher siehst du alles und wählst aus."},

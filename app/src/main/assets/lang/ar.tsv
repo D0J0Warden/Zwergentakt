@@ -182,7 +182,7 @@ Bayerisches Landesamt für Gesundheit	مكتب ولاية بافاريا للص�
 Bundesinstitut für Öffentliche Gesundheit	المعهد الاتحادي للصحة العامة
 Niemals schütteln	لا تهزّ الطفل أبدًا
 Auf dem Rücken schlafen	النوم على الظهر
-Lege dein Baby zum Schlafen immer auf den Rücken, auch tagsüber. Das ist der wichtigste Schutz vor dem plötzlichen Kindstod. Wach darf es unter Aufsicht gern auf dem Bauch liegen.	ضع طفلك دائمًا على ظهره للنوم، حتى في النهار. هذه أهم وقاية من موت الرضيع المفاجئ. عندما يكون مستيقظًا يمكنه الاستلقاء على بطنه تحت إشرافك.
+Lege dein Baby zum Schlafen immer auf den Rücken, auch tagsüber. Das ist der wichtigste Schutz vor dem plötzlichen Kindstod. Wach darf dein Baby unter Aufsicht gern auf dem Bauch liegen.	ضع طفلك دائمًا على ظهره للنوم، حتى في النهار. هذه أهم وقاية من موت الرضيع المفاجئ. عندما يكون مستيقظًا يمكنه الاستلقاء على بطنه تحت إشرافك.
 Eigenes Bett im Elternzimmer	سرير خاص في غرفة الوالدين
 Im ersten Jahr schläft dein Baby am sichersten im eigenen Bett bei euch im Zimmer, auf einer festen Matratze. Schlaft nicht zusammen auf dem Sofa.	في السنة الأولى يكون نوم طفلك أكثر أمانًا في سريره الخاص داخل غرفتكم وعلى مرتبة صلبة. لا تناموا معًا على الأريكة.
 Schlafsack statt Decke	كيس نوم بدل الغطاء
@@ -194,7 +194,7 @@ Halte die Umgebung deines Babys rauchfrei. Rauch gehört zu den größten Risike
 Schnuller zum Schlafen	اللهاية عند النوم
 Bei Babys, die regelmäßig einen Schnuller nehmen, scheint er das Risiko zu senken. Biete ihn an, sobald sich das Stillen eingespielt hat.	يبدو أن الخطر أقل عند الأطفال الذين يأخذون اللهاية بانتظام. اعرضها عليه بعد أن تستقر الرضاعة الطبيعية.
 Müdigkeit erkennen	التعرّف على التعب
-Gähnt dein Baby oder wendet es den Kopf ab, ist es Zeit fürs Bett. Übermüdet fällt das Einschlafen schwerer.	إذا تثاءب طفلك أو أدار رأسه بعيدًا فقد حان وقت النوم. الطفل المرهق ينام بصعوبة أكبر.
+Gähnt dein Baby oder dreht den Kopf weg, ist Zeit fürs Bett. Übermüdet fällt das Einschlafen schwerer.	إذا تثاءب طفلك أو أدار رأسه بعيدًا فقد حان وقت النوم. الطفل المرهق ينام بصعوبة أكبر.
 Gleiche Zeit, gleicher Ort	الوقت نفسه والمكان نفسه
 Lege dein Kind möglichst zur gleichen Zeit, am gleichen Ort und mit demselben Ritual schlafen.	ضع طفلك للنوم قدر الإمكان في الوقت نفسه والمكان نفسه وبالطقوس نفسها.
 Tag und Nacht lernen	تعلّم النهار والليل
@@ -202,7 +202,7 @@ Nach etwa vier bis sechs Wochen wird der Schlaf regelmäßiger. Feste Zeiten fü
 Nachts aufwachen ist normal	الاستيقاظ ليلًا طبيعي
 In den ersten sechs Monaten wachen Babys nachts normalerweise auf. Durchschlafen heißt in diesem Alter höchstens sechs bis acht Stunden am Stück.	في الأشهر الستة الأولى يستيقظ الأطفال ليلًا عادةً. النوم المتواصل في هذا العمر يعني ست إلى ثماني ساعات على الأكثر.
 Erst mal danebensetzen	اجلس بجانبه أولًا
-Liegt dein Baby unruhig im Bett, musst du es nicht sofort hochnehmen. Setz dich dazu, halte sein Händchen oder streichle seinen Kopf.	إذا كان طفلك قلقًا في سريره فلا داعي لحمله فورًا. اجلس بجانبه وأمسك يده أو امسح على رأسه.
+Liegt dein Baby unruhig im Bett, warte mit dem Hochnehmen ruhig einen Moment. Setz dich dazu, halte eine kleine Hand oder streichle den Kopf.	إذا كان طفلك قلقًا في سريره فلا داعي لحمله فورًا. اجلس بجانبه وأمسك يده أو امسح على رأسه.
 Abends ruhig werden	الهدوء في المساء
 Tagsüber viel freies Spiel, kurz vor dem Schlafen nichts Aufregendes mehr.	لعب حر كثير في النهار، ولا شيء مثير قبل النوم مباشرة.
 Fieber in den ersten drei Monaten	الحمّى في الأشهر الثلاثة الأولى
@@ -680,7 +680,7 @@ Code eintippen	كتابة الرمز
 Code scannen	مسح الرمز
 Code: {0}	الرمز: {0}
 Dafür braucht es das gemeinsame Profil auf beiden Handys. Die Stunden daneben gehen auch ohne.	يتطلب ذلك الملف العائلي المشترك على الهاتفين. الساعات المجاورة تعمل دونه أيضًا.
-Dafür wäre Aufwachen bis {0} Uhr günstig. Das ist kein Muss: Schläft dein Baby länger, wird es abends einfach später müde.	لذلك من الأفضل الاستيقاظ حتى الساعة {0}. ليس ضروريًا: إذا نام طفلك أطول فسيتعب مساءً في وقت متأخر أكثر.
+Dafür wäre Aufwachen bis {0} Uhr günstig. Das ist kein Muss: Schläft dein Baby länger, kommt die Müdigkeit abends einfach später.	لذلك من الأفضل الاستيقاظ حتى الساعة {0}. ليس ضروريًا: إذا نام طفلك أطول فسيتعب مساءً في وقت متأخر أكثر.
 Das Ende muss nach dem Beginn liegen.	يجب أن تكون النهاية بعد البداية.
 Das Foto konnte nicht gelesen werden.	تعذّرت قراءة الصورة.
 Das Foto konnte nicht gespeichert werden.	تعذّر حفظ الصورة.
@@ -1047,7 +1047,7 @@ Soll es mit dem Schlafen gegen {0} Uhr klappen, wäre jetzt sanftes Wecken gut. 
 Spieluhr zum Einschlafen	صندوق موسيقى للنوم
 Sprachnotiz gespeichert	تم حفظ الملاحظة الصوتية
 Später	لاحقًا
-Startet euer letztes Geräusch, zuletzt {0}, kurz vor der errechneten Aufwachzeit ganz sanft wieder. Vielleicht schläft dein Baby dann weiter. Es endet nach der erwarteten Zeit oder wenn du Aufgewacht tippst.	يعيد تشغيل آخر صوت استخدمتموه، وهو {0}، بلطف شديد قبيل وقت الاستيقاظ المحسوب. ربما يواصل طفلك النوم. ينتهي بعد الوقت المتوقع أو عندما تضغط على «استيقظ».
+Startet euer letztes Geräusch, zuletzt {0}, kurz vor der errechneten Aufwachzeit ganz sanft wieder. Vielleicht schläft dein Baby dann weiter. Das Geräusch endet nach der erwarteten Zeit oder wenn du Aufgewacht tippst.	يعيد تشغيل آخر صوت استخدمتموه، وهو {0}، بلطف شديد قبيل وقت الاستيقاظ المحسوب. ربما يواصل طفلك النوم. ينتهي بعد الوقت المتوقع أو عندما تضغط على «استيقظ».
 Statistik	الإحصاءات
 Std	س
 Sticker ist fertig: {0}	الملصق جاهز: {0}
@@ -1079,7 +1079,7 @@ Tippe einen Zahn an, sobald er zu sehen oder zu fühlen ist. Rechts und links ge
 Tippe nach dem Aufwachen auf der Seite Heute eine Stimmung an, dann erscheint hier die Auswertung.	بعد الاستيقاظ اختر مزاجًا في صفحة «اليوم»، عندها يظهر هنا التحليل.
 Tippe, sobald dein Baby schläft oder aufwacht	اضغط بمجرد أن ينام طفلك أو يستيقظ
 Tippe, um die erste Packung einzutragen	اضغط لإدخال أول عبوة
-Tippen, wenn es schläft	اضغط عندما ينام
+Beim Einschlafen antippen	اضغط عندما ينام
 Trage beim Geburtstag das echte Datum ein. Kam dein Baby mehr als drei Wochen zu früh, rechnet die App Schlaf und Tipps bis zum zweiten Geburtstag ab dem errechneten Termin. U-Untersuchungen und Impfungen richten sich nach dem Geburtstag. Mädchen oder Junge braucht nur die Wachstumskurve. Die Daten bleiben auf diesem Handy, außer du teilst sie selbst.	أدخل تاريخ الميلاد الحقيقي. إذا وُلد طفلك قبل موعده بأكثر من ثلاثة أسابيع يحسب التطبيق النوم والنصائح حتى عيد ميلاده الثاني من موعد الولادة المتوقع. أما فحوصات U والتطعيمات فتُحسب من تاريخ الميلاد. اختيار بنت أو ولد يلزم فقط لمنحنى النمو. تبقى البيانات على هذا الهاتف ما لم تشاركها بنفسك.
 Trage die erste Flasche bitte in der App ein, danach reicht ein Tipp.	أدخل أول زجاجة في التطبيق، بعد ذلك تكفي ضغطة واحدة.
 Trage ein, was du probiert hast. Mit der Zeit siehst du hier, was am häufigsten hilft.	سجّل ما جرّبته. مع الوقت ترى هنا ما يساعد غالبًا.
@@ -1337,7 +1337,7 @@ Handys entfernen	إزالة الهواتف
 Anderes Handy: Version 1.10 oder älter	هاتف آخر: الإصدار 1.10 أو أقدم
 Entfernt. Einträge bleiben erhalten. Benutzt jemand die App dort weiter, erscheint das Handy wieder.	تمت الإزالة. تبقى الإدخالات محفوظة. إذا واصل أحد استخدام التطبيق هناك فسيظهر الهاتف مجددًا.
 Könnte jetzt müde sein	قد يكون متعبًا الآن
-Die Wachzeit ist nur ein Richtwert, auch nach der Nacht. Die App rechnet mit, wie lange dein Baby zuletzt geschlafen hat und um welche Uhrzeit es sonst einschläft. Achte immer auch auf Zeichen von Müdigkeit.	مدة الاستيقاظ قيمة إرشادية فقط، حتى بعد نوم الليل. يحسب التطبيق كم نام طفلك آخر مرة وفي أي ساعة ينام عادةً. انتبه دائمًا إلى علامات التعب أيضًا.
+Die Wachzeit ist nur ein Richtwert, auch nach der Nacht. Die App rechnet mit, wie lange dein Baby zuletzt geschlafen hat und wann sonst Schlafenszeit ist. Achte immer auch auf Zeichen von Müdigkeit.	مدة الاستيقاظ قيمة إرشادية فقط، حتى بعد نوم الليل. يحسب التطبيق كم نام طفلك آخر مرة وفي أي ساعة ينام عادةً. انتبه دائمًا إلى علامات التعب أيضًا.
 , erledigt	، تم
 , offen	، لم يتم
 112 anrufen	الاتصال بـ 112
@@ -1394,7 +1394,7 @@ Die ersten Wörter und alles, worüber ihr später noch lachen wollt.	الكلم
 Du siehst alles, unabhängig vom Alter.	ترى كل شيء بغض النظر عن العمر.
 Eigene Karte, gern mit Emoji davor	بطاقة خاصة، ويمكن أن يسبقها رمز تعبيري
 Eigenes	خاص
-Ein Bild je Schritt. Dein Kind sieht, was als Nächstes kommt, und tippt es selbst an.	صورة لكل خطوة. يرى طفلك ما التالي ويضغط بنفسه.
+Ein Bild je Schritt. Dein Kind sieht, was als Nächstes kommt, und tippt das Bild selbst an.	صورة لكل خطوة. يرى طفلك ما التالي ويضغط بنفسه.
 Eine eingelöste Belohnung bleibt in der Liste, damit die Sterne stimmen.	تبقى المكافأة المستخدمة في القائمة كي يبقى عدد النجوم صحيحًا.
 Einlösen	استخدام
 Einpacken für {0}	تجهيز الحقيبة ليوم {0}
@@ -1445,7 +1445,7 @@ Letztes Gewicht	آخر وزن
 Mathe\nDeutsch\nSport	رياضيات\nلغة\nرياضة
 Matschhose	سروال مقاوم للماء
 Medienzeit	وقت الشاشة
-Medikamente, die es regelmäßig nimmt	الأدوية التي يتناولها بانتظام
+Medikamente, die regelmäßig nötig sind	الأدوية التي يتناولها بانتظام
 Menge ohne Stoppuhr eintragen	إدخال الكمية دون ساعة إيقاف
 Mit Erinnerung am Tag davor	مع تذكير في اليوم السابق
 Mit Packliste für den nächsten Tag	مع قائمة الحقيبة لليوم التالي
@@ -1510,7 +1510,7 @@ Von wem oder wofür (optional)	ممّن أو مقابل ماذا (اختياري
 War fällig: {0}	كان موعده: {0}
 Was dein Kind hat, bekommen und ausgegeben hat.	ما لدى طفلك وما استلمه وما صرفه.
 Was die Kita braucht	ما تحتاجه الحضانة
-Was es damit meint (optional)	ما يقصده بذلك (اختياري)
+Was damit gemeint ist (optional)	ما يقصده بذلك (اختياري)
 Was hat dein Kind gesagt?	ماذا قال طفلك؟
 Was in der Kita liegen soll, wann sie zu hat und wer abholen darf.	ما يجب أن يكون في الحضانة، ومتى تغلق، ومن يُسمح له بأخذ الطفل.
 Was ist jeden Tag dran?	ما المطلوب كل يوم؟
@@ -1575,7 +1575,7 @@ Neu anfangen	البدء من جديد
 Noch keine Sicherung	لا توجد نسخة احتياطية بعد
 Ohne Sicherung weiter	المتابعة دون نسخة احتياطية
 Reiter Orga	تبويب Orga
-Schläft dein Kind ein, tippe auf „Eingeschlafen“. Wacht es auf, tippe auf „Aufgewacht“. Den Rest berechnet die App.	عندما ينام طفلك اضغط على «نام». وعندما يستيقظ اضغط على «استيقظ». الباقي يحسبه التطبيق.
+Tippe beim Einschlafen auf „Eingeschlafen“ und beim Aufwachen auf „Aufgewacht“. Den Rest berechnet die App.	عندما ينام طفلك اضغط على «نام». وعندما يستيقظ اضغط على «استيقظ». الباقي يحسبه التطبيق.
 Schritt {0} von {1}	الخطوة {0} من {1}
 Sicherung, Erinnerungen und wie die App funktioniert	النسخة الاحتياطية والتذكيرات وكيف يعمل التطبيق
 Sie meldet sich 10 Minuten, bevor dein Kind wohl müde wird.	ينبّهك قبل 10 دقائق من تعب طفلك المتوقع.
@@ -2078,7 +2078,7 @@ Mitteilung, wenn der Tiefschlaf beginnt	إشعار عند بدء النوم ال
 Kommt einmal je Schlaf, ohne Ton und Vibration, und weckt kurz das Display. Gilt nur auf diesem Handy und schweigt im Arbeitsmodus.	يأتي مرة واحدة في كل نوم، دون صوت أو اهتزاز، ويضيء الشاشة قليلًا. يسري على هذا الهاتف فقط ويصمت في وضع العمل.
 Vermutlich Tiefschlaf	نوم عميق على الأرجح
 Geschätzt nach Alter und Schlafdauer. Vielleicht ein guter Moment zum Ablegen oder Rausschleichen.	تقدير حسب العمر ومدة النوم. ربما لحظة مناسبة لوضعه في السرير أو للخروج بهدوء.
-Wie schläft es gerade?	كيف ينام الآن؟
+Wie ist der Schlaf gerade?	كيف ينام الآن؟
 Nur hinschauen, bitte nicht wecken.	انظر فقط، ولا توقظه من فضلك.
 Tief: liegt still, atmet gleichmäßig	عميق: ساكن ويتنفس بانتظام
 Leicht: zuckt, Augen oder Gesicht bewegen sich	خفيف: يرتعش، وتتحرك العينان أو الوجه
@@ -2180,7 +2180,7 @@ Erst leichter, dann schwerer	أخف أولًا ثم أثقل
 In den ersten Tagen nehmen Babys etwas ab. Nach etwa einer Woche, spätestens um den zehnten Tag, ist das Geburtsgewicht meist wieder erreicht.	يفقد الرضّع بعض الوزن في الأيام الأولى. بعد نحو أسبوع، وعلى أبعد تقدير نحو اليوم العاشر، يعود وزن الولادة غالبًا.
 So viel Zunahme ist üblich	هذه الزيادة معتادة
 In den ersten beiden Monaten sind es etwa 170 bis 330 Gramm pro Woche.	في الشهرين الأولين نحو 170 إلى 330 غرامًا في الأسبوع.
-Trinkt es genug?	هل يشرب ما يكفي؟
+Trinkt dein Baby genug?	هل يشرب ما يكفي؟
 Fünf oder mehr nasse Windeln am Tag und heller Urin sind ein gutes Zeichen, sobald genug Milch fließt.	خمسة حفاضات مبللة أو أكثر في اليوم وبول فاتح اللون علامة جيدة، متى صار الحليب كافيًا.
 Der Nabel	السرّة
 Der Rest der Nabelschnur trocknet ein und fällt nach etwa zwei Wochen ab. Halte ihn sauber und trocken und klappe die Windel darunter um.	يجف ما تبقى من الحبل السري ويسقط بعد نحو أسبوعين. أبقِه نظيفًا وجافًا واطوِ الحفاض تحته.
@@ -2191,7 +2191,7 @@ Der Körper braucht etwa sechs bis acht Wochen. Der Abwasch zählt nicht zur Rü
 Frühe Hilfen	المساعدة المبكرة (Frühe Hilfen)
 Kostenlose Unterstützung für Familien von der Schwangerschaft bis zum dritten Geburtstag. Niemand muss dafür ein Problem beweisen.	دعم مجاني للعائلات من الحمل حتى عيد الميلاد الثالث. لا يلزم أحدًا إثبات وجود مشكلة.
 Beim Baby gleich in die Praxis	مع الرضيع إلى الطبيب فورًا
-Fieber ab 38 Grad, es trinkt nicht, ist schlapp oder kaum zu wecken, hat einen Ausschlag oder kaum nasse Windeln. Ist die Praxis zu: 116 117.	حمّى من 38 درجة، لا يشرب، خامل أو يصعب إيقاظه، لديه طفح أو تكاد لا توجد حفاضات مبللة. إذا كانت العيادة مغلقة: 116 117.
+Fieber ab 38 Grad, dein Baby trinkt nicht, ist schlapp oder kaum zu wecken, hat einen Ausschlag oder kaum nasse Windeln. Ist die Praxis zu: 116 117.	حمّى من 38 درجة، لا يشرب، خامل أو يصعب إيقاظه، لديه طفح أو تكاد لا توجد حفاضات مبللة. إذا كانت العيادة مغلقة: 116 117.
 Beim Nabel nachfragen	السؤال عن السرّة
 Er ist gerötet oder geschwollen oder es tritt Flüssigkeit aus. Zeig ihn der Hebamme oder der Praxis.	محمرّة أو متورمة أو يخرج منها سائل. أرِها للقابلة أو الطبيب.
 Bei der Mutter gleich in die Praxis	الأم إلى الطبيب فورًا
@@ -2242,7 +2242,7 @@ Schwere Atemnot oder bläuliche Lippen.	ضيق شديد في التنفس أو �
 Schwere Atemnot, das Kind ringt nach Luft.	ضيق شديد في التنفس، الطفل يلهث طلبًا للهواء.
 Sehr starke Schmerzen, das Kind ist blass und schreit ununterbrochen.	آلام شديدة جدًا، الطفل شاحب ويصرخ دون توقف.
 Selbst helfen	المساعدة بأنفسكم
-Spielt es ganz normal weiter: 24 Stunden gut beobachten, denn Beschwerden können später kommen.	إذا واصل اللعب كالمعتاد: راقبوه جيدًا 24 ساعة، فقد تظهر الأعراض لاحقًا.
+Spielt das Kind ganz normal weiter: 24 Stunden gut beobachten, denn Beschwerden können später kommen.	إذا واصل اللعب كالمعتاد: راقبوه جيدًا 24 ساعة، فقد تظهر الأعراض لاحقًا.
 Sturz auf den Kopf	السقوط على الرأس
 Unter drei Monaten gilt: bei Fieber ab 38 Grad, bei Husten oder wenn das Baby nicht trinkt, immer gleich ärztlich untersuchen lassen.	قبل عمر ثلاثة أشهر: عند الحمّى من 38 درجة أو السعال أو إذا كان الرضيع لا يشرب، افحصوه لدى الطبيب فورًا دائمًا.
 Unter zwei Jahren immer. Später: länger als zwei Tage, wirkt krank, hohes Fieber oder gelbe Punkte auf den Mandeln.	قبل عمر سنتين دائمًا. لاحقًا: أكثر من يومين، يبدو مريضًا، حمّى مرتفعة أو نقاط صفراء على اللوزتين.
@@ -2251,7 +2251,7 @@ Viel trinken lassen, Ruhe, leicht anziehen. Fiebersaft nur, wenn es dem Kind sch
 Viel trinken, Ruhe, feuchte Luft im Zimmer, Kochsalztropfen für die Nase. Keine Öle mit Menthol oder Eukalyptus.	شرب كثير وراحة وهواء رطب في الغرفة وقطرة ملحية للأنف. لا زيوت فيها منثول أو أوكالبتوس.
 War bewusstlos, auch nur kurz. Krampft, erbricht, ist verwirrt oder ungewöhnlich müde, sieht doppelt oder schreit ununterbrochen.	فقد الوعي ولو قليلًا. تشنج، قيء، تشوش أو تعب غير عادي، يرى الأشياء مزدوجة أو يصرخ دون توقف.
 Was hat dein Kind?	ما بطفلك؟
-Wirkt es noch gesund: sofort den Giftnotruf eures Bundeslands anrufen und erst danach etwas tun.	إذا كان ما زال يبدو سليمًا: اتصلوا فورًا بمركز السموم (Giftnotruf) في ولايتكم، ولا تفعلوا شيئًا قبل ذلك.
+Wirkt das Kind noch gesund: sofort den Giftnotruf eures Bundeslands anrufen und erst danach etwas tun.	إذا كان ما زال يبدو سليمًا: اتصلوا فورًا بمركز السموم (Giftnotruf) في ولايتكم، ولا تفعلوا شيئًا قبل ذلك.
 Wohin bei Beschwerden?	إلى أين عند الأعراض؟
 Wann zum Arzt (BIÖG)	متى إلى الطبيب (BIÖG)
 Anlaufstellen bei Krankheit (gesund.bund.de)	جهات المساعدة عند المرض (gesund.bund.de)
@@ -2388,7 +2388,7 @@ Der laufende Schlaf läuft weiter. Beenden kannst du ihn im Tagebuch.	النوم
 Medikamente und Krankheit	الأدوية والمرض
 Wachstum und Entwicklung	النمو والتطور
 Schule und Aufgaben	المدرسة والمهام
-Eingeschlafen, aufgewacht und wann es wieder müde wird	النوم والاستيقاظ ومتى يتعب الطفل من جديد
+Eingeschlafen, aufgewacht und wann die nächste Müdigkeit kommt	النوم والاستيقاظ ومتى يتعب الطفل من جديد
 Flasche, Stillen und Abpumpen	الزجاجة والرضاعة الطبيعية وشفط الحليب
 Mahlzeiten und was vertragen wird	الوجبات وما يتقبّله الطفل
 Windeln und Töpfchen	الحفاضات والنونية
@@ -2406,7 +2406,7 @@ Alle Werte sind nur Richtwerte, nehmt sie nicht zu ernst. Tippe, um mehr zu lese
 Nur Richtwerte. Jedes Kind ist anders, nehmt die Zahlen nicht zu ernst.	قيم إرشادية فقط. كل طفل مختلف، فلا تأخذوا الأرقام بجدية زائدة.
 Warum die Werte nur Richtwerte sind	لماذا القيم إرشادية فقط
 Infos zu Krankheit und Unfall	معلومات عن المرض والحوادث
-Allgemeine Informationen öffentlicher Stellen zum Nachlesen. Die App beurteilt nicht, was dein Kind hat. Wirkt es schwer krank oder bist du unsicher, hol immer Hilfe.	معلومات عامة من جهات رسمية للاطلاع. لا يقيّم التطبيق ما يعاني منه طفلك. إذا بدا مريضًا جدًا أو لم تكن متأكدًا فاطلب المساعدة دائمًا.
+Allgemeine Informationen öffentlicher Stellen zum Nachlesen. Die App beurteilt nicht, was dein Kind hat. Wirkt dein Kind schwer krank oder bist du unsicher, hol immer Hilfe.	معلومات عامة من جهات رسمية للاطلاع. لا يقيّم التطبيق ما يعاني منه طفلك. إذا بدا مريضًا جدًا أو لم تكن متأكدًا فاطلب المساعدة دائمًا.
 Warnzeichen für den Notruf 112	علامات تحذيرية للاتصال بالرقم 112
 Babys unter drei Monaten	الرضّع دون ثلاثة أشهر
 Themen zum Nachlesen	مواضيع للاطلاع
@@ -2629,7 +2629,7 @@ Eine Woche weiter	أسبوع إلى الأمام
 Gericht, zum Beispiel Nudeln mit Tomatensoße	الطبق، مثلًا معكرونة بصلصة الطماطم
 Notiz (optional), zum Beispiel ohne Nüsse	ملاحظة (اختيارية)، مثلًا دون مكسرات
 Schulferien	العطل المدرسية
-Für jedes Kind eigene, falls es in einem anderen Bundesland zur Schule geht. In den Ferien erinnert der Stundenplan nicht ans Packen.	لكل طفل على حدة، إذا كان يذهب إلى المدرسة في ولاية أخرى. في العطل لا يذكّر جدول الحصص بتحضير الحقيبة.
+Für jedes Kind eigene, falls die Schule in einem anderen Bundesland liegt. In den Ferien erinnert der Stundenplan nicht ans Packen.	لكل طفل على حدة، إذا كان يذهب إلى المدرسة في ولاية أخرى. في العطل لا يذكّر جدول الحصص بتحضير الحقيبة.
 Bundesland wählen	اختيار الولاية
 Bundesland: {0}	الولاية: {0}
 noch {0} Tage	بقي {0} يوم
@@ -2909,7 +2909,7 @@ Gerade bei den Eltern	لدى الوالدين الآن
 Notfallkarte und Nummern	بطاقة الطوارئ والأرقام
 Du sollst übernehmen: {0}. Bitte bestätigen.	مطلوب منك استلام: {0}. يرجى التأكيد.
 Tagesplan	خطة اليوم
-Sobald dir ein Kind übergeben ist, erscheint es hier mit Notfallkarte und Tagesplan.	بمجرد تسليمك طفلاً، يظهر هنا مع بطاقة الطوارئ وخطة اليوم.
+Übergebene Kinder erscheinen hier mit Notfallkarte und Tagesplan.	بمجرد تسليمك طفلاً، يظهر هنا مع بطاقة الطوارئ وخطة اليوم.
 Eigenes Kind eintragen	إضافة طفل لك
 Angeboten. {0} bekommt eine Nachricht und bestätigt in der App.	تم العرض. تصل رسالة إلى {0} ثم يأتي التأكيد في التطبيق.
 Wieder bei euch. Auf dem anderen Handy verschwinden die Einträge beim nächsten Abgleich.	عادوا إليكم. تختفي الإدخالات من الهاتف الآخر عند المزامنة التالية.
@@ -3019,7 +3019,7 @@ alle Kategorien	كل الفئات
 {0} Kategorien	عدد الفئات: {0}
 Betreust du selbst Kinder, nimmst du hier die Einladung der Eltern an.	إذا كنت ترعى أطفالًا، فاقبل دعوة الوالدين هنا.
 Damit trägst du Schlaf ein: ein Tipp beim Einschlafen, einer beim Aufwachen.	هكذا تسجّل النوم: لمسة عند النوم ولمسة عند الاستيقاظ.
-Der Bogen zeigt, wie lange dein Kind wach ist oder schläft und wann es wohl müde wird. Alle Zeiten sind Schätzungen.	يوضّح القوس منذ متى وطفلك مستيقظ أو نائم ومتى سيتعب على الأرجح. كل الأوقات تقديرية.
+Der Bogen zeigt, wie lange dein Kind wach ist oder schläft und wann die nächste Müdigkeit zu erwarten ist. Alle Zeiten sind Schätzungen.	يوضّح القوس منذ متى وطفلك مستيقظ أو نائم ومتى سيتعب على الأرجح. كل الأوقات تقديرية.
 Der Stern holt einen Punkt ganz nach oben. So findest du ihn schnell wieder.	تنقل النجمة العنصر إلى الأعلى، فتجده بسرعة.
 Die Statistik fasst eure Einträge zusammen. Tippe auf den Reiter.	تلخّص الإحصاءات ما سجّلتموه. المس علامة التبويب.
 Die fertige Karte kannst du ausdrucken oder jemandem schicken.	يمكنك طباعة البطاقة الجاهزة أو إرسالها إلى شخص ما.
@@ -3279,11 +3279,11 @@ Hinweis bei ungewöhnlich viel Schlaf	تنبيه عند النوم الطويل 
 Schläft ein Kind deutlich mehr als sonst, erklärt die App mögliche Gründe und wann ihr Hilfe holen solltet.	إذا نام الطفل أكثر بكثير من المعتاد، يشرح التطبيق الأسباب المحتملة ومتى يجب طلب المساعدة.
 Schläft mehr als sonst	ينام أكثر من المعتاد
 In den letzten 24 Stunden {0} mehr als an den Tagen davor.	في آخر 24 ساعة {0} أكثر من الأيام السابقة.
-Schon {0} am Stück. Ist dein Kind längst wach, trage es nach.	{0} متواصلة حتى الآن. إذا كان طفلك مستيقظًا منذ مدة، فسجّل ذلك.
+Schon {0} am Stück. Ist dein Kind längst wach, trage das nach.	{0} متواصلة حتى الآن. إذا كان طفلك مستيقظًا منذ مدة، فسجّل ذلك.
 Tippe, um zu lesen, worauf du achten solltest.	انقر لقراءة ما يجب الانتباه إليه.
-Lässt sich kaum oder gar nicht wecken, ist schlaff, atmet schwer oder sehr schnell, hat blaue, graue oder sehr blasse Haut. Auch wenn es nach einem Sturz auf den Kopf ungewöhnlich müde ist.	يصعب إيقاظه أو لا يستيقظ، جسمه مرتخٍ، يتنفس بصعوبة أو بسرعة كبيرة، بشرته زرقاء أو رمادية أو شاحبة جدًا. وكذلك إذا كان متعبًا على غير العادة بعد سقوطه على رأسه.
+Lässt sich kaum oder gar nicht wecken, ist schlaff, atmet schwer oder sehr schnell, hat blaue, graue oder sehr blasse Haut. Auch bei ungewöhnlicher Müdigkeit nach einem Sturz auf den Kopf.	يصعب إيقاظه أو لا يستيقظ، جسمه مرتخٍ، يتنفس بصعوبة أو بسرعة كبيرة، بشرته زرقاء أو رمادية أو شاحبة جدًا. وكذلك إذا كان متعبًا على غير العادة بعد سقوطه على رأسه.
 Wirkt auch wach teilnahmslos oder auffällig ruhig, trinkt nicht, hat kaum nasse Windeln oder Fieber dazu.	يبدو حتى وهو مستيقظ غير مبالٍ أو هادئًا بشكل لافت، لا يشرب، حفاضاته المبللة قليلة جدًا أو لديه حمى أيضًا.
-Lässt es sich gut wecken, ist danach wach und trinkt normal, ist ein Tag mit mehr Schlaf oft harmlos. Nach einer Impfung ist Müdigkeit für ein bis drei Tage bekannt. Auch ein Wachstumsschub, ein Infekt oder eine kurze Nacht davor können dahinterstecken. Miss Fieber und sieh öfter nach deinem Kind.	إذا كان يستيقظ بسهولة ويكون بعدها يقظًا ويشرب بشكل طبيعي، فإن يومًا بنوم أكثر غالبًا لا يدعو للقلق. بعد التطعيم يُعرف التعب لمدة يوم إلى ثلاثة أيام. وقد يكون السبب أيضًا طفرة نمو أو عدوى أو ليلة قصيرة سابقة. قِس الحرارة وتفقّد طفلك أكثر.
+Lässt sich dein Kind gut wecken, ist danach wach und trinkt normal, ist ein Tag mit mehr Schlaf oft harmlos. Nach einer Impfung ist Müdigkeit für ein bis drei Tage bekannt. Auch ein Wachstumsschub, ein Infekt oder eine kurze Nacht davor können dahinterstecken. Miss Fieber und sieh öfter nach deinem Kind.	إذا كان يستيقظ بسهولة ويكون بعدها يقظًا ويشرب بشكل طبيعي، فإن يومًا بنوم أكثر غالبًا لا يدعو للقلق. بعد التطعيم يُعرف التعب لمدة يوم إلى ثلاثة أيام. وقد يكون السبب أيضًا طفرة نمو أو عدوى أو ليلة قصيرة سابقة. قِس الحرارة وتفقّد طفلك أكثر.
 Nur Richtwerte. Hast du ein ungutes Gefühl, hol dir Hilfe.	قيم إرشادية فقط. إذا ساورك القلق، فاطلب المساعدة.
 Reaktionen nach Impfungen (gesundheit.gv.at)	ردود الفعل بعد التطعيم (gesundheit.gv.at)
 Warnzeichen bei Kindern unter fünf (NHS)	علامات تحذيرية لدى الأطفال دون الخامسة (NHS)
@@ -3970,7 +3970,7 @@ Nachricht der Familie	رسالة العائلة
 Name, zum Beispiel Kita Sonnenschein	الاسم، مثل حضانة الشمس
 Name, zum Beispiel Tablet Marienkäfer	الاسم، مثل جهاز الدعسوقات اللوحي
 Neue Codes für alle anderen	رموز جديدة لكل الآخرين
-Noch kein Kind. Sobald eine Familie ihren Code zeigt und du ihn scannst, steht es hier.	لا يوجد طفل بعد. عندما تعرض عائلة رمزها وتمسحه، يظهر الطفل هنا.
+Noch kein Kind. Sobald du den Code einer Familie scannst, steht das Kind hier.	لا يوجد طفل بعد. عندما تعرض عائلة رمزها وتمسحه، يظهر الطفل هنا.
 Noch keine Angaben gezeigt	لم تُعرض معلومات بعد
 Ohne eigenes Gerät	بدون جهاز خاص
 Organisation	منظمة
@@ -4817,3 +4817,101 @@ weitere bitte später neu einlesen	استورد البقية لاحقًا
 {0} Termine	عدد المواعيد: {0}
 Übernommen: {0}	تم استيراد: {0}
 {0} bis {1} Uhr	{0} إلى {1}
+Alles, was danach in die Datei geschrieben wird, nicht mehr. Die App nimmt den Schlüssel der Person heraus und verschlüsselt alles Weitere mit einem neuen. Was die Person schon auf dem Handy hat, bleibt dort, und ältere Fassungen der Datei kann sie weiterhin öffnen, wenn sie eine hat. Nimm ihr deshalb auch am Speicherort den Zugriff, zum Beispiel in Google Drive. Alles Genaue steht unter „Mehr“, „Zugriff und Übertragung“.	لا شيء مما يُكتب في الملف بعد ذلك. يزيل التطبيق مفتاح الشخص ويشفّر كل ما يأتي بعد ذلك بمفتاح جديد. ما هو موجود على هاتف الشخص يبقى هناك، ويمكنه فتح النسخ الأقدم من الملف إن كانت لديه. لذلك ألغِ وصوله في Google Drive (مثلًا) أيضًا. كل التفاصيل تحت «المزيد»، «الوصول والنقل».
+Andere Einrichtung	مؤسسة أخرى
+Aus früheren Gerichten wählen	الاختيار من أطباق سابقة
+Bitte erst aktualisieren	يلزم التحديث أولًا
+Bitte nimm mindestens Version 6.0.31.	استخدم الإصدار 6.0.31 على الأقل.
+Code abgelaufen	انتهت صلاحية الرمز
+Code für die Sicherung aus Zwergentakt: {0}	رمز النسخة الاحتياطية من Zwergentakt: {0}
+Code für diese Sicherung	رمز هذه النسخة الاحتياطية
+Damit ein neues Handy nicht mit allem auf einmal beginnt. Ausgewählt ist, was im Alter deines Kindes die meisten brauchen. Alles andere ist da und nur ausgeblendet: Unten auf der Seite „Orga“ steht, was fehlt und wo du es einblendest, und die Suche unter „Mehr“ findet alles.	كي لا يبدأ الهاتف الجديد بكل شيء دفعة واحدة. المحدد هو ما تحتاجه أغلب العائلات في عمر طفلك. كل ما عدا ذلك موجود لكنه مخفي: في أسفل صفحة «Orga» ترى ما ينقص وأين تُظهره، والبحث تحت «المزيد» يجد كل شيء.
+Das entfernte Gerät kennt euren bisherigen Schlüssel noch. Mit einem neuen kann es nichts mehr lesen, was Familien euch ab jetzt schicken.\n\nDanach zeigt ihr den anderen Geräten euren Stand, und jede Familie scannt euren Verbindungscode einmal neu. Kinder und Dokumente bleiben.	ما زال الجهاز المُزال يعرف مفتاحكم الحالي. مع مفتاح جديد لن يستطيع قراءة أي شيء ترسله العائلات إليكم من الآن.\n\nبعد ذلك تعرضون حالتكم على الأجهزة الأخرى، وتمسح كل عائلة رمز الربط الخاص بكم مرة أخرى. يبقى الأطفال والمستندات.
+Das sind neue Eltern. Vergleiche die Prüfzahl mit der auf ihrem Handy:\n\n{0}	هذان والدان جديدان. قارن رقم التحقق بالرقم الموجود على هاتفهما:\n\n{0}
+Der Code kommt aus einer älteren Version. Aktualisiere Zwergentakt auf dem anderen Handy und zeige den Code dort noch einmal.	الرمز من إصدار أقدم. حدّث Zwergentakt على الهاتف الآخر واعرض الرمز هناك مرة أخرى.
+Die .ics-Datei lesen zum Beispiel Google Kalender, Outlook und Apple ein. Private Termine fehlen darin ganz. Spätere Änderungen kommen dort nicht von selbst an.	يمكن قراءة ملف ‎.ics مثلًا في تقويم Google وOutlook وApple. المواعيد الخاصة غير موجودة فيه إطلاقًا. التغييرات اللاحقة لا تصل إلى هناك تلقائيًا.
+Die Einladung gilt 7 Tage. Auf dem anderen Handy muss mindestens Version 6.0.31 installiert sein.	الدعوة صالحة 7 أيام. يجب أن يكون على الهاتف الآخر الإصدار 6.0.31 على الأقل.
+Die Rolle bestimmt, was jemand sehen und ändern darf. Jede Person hat einen eigenen Schlüssel, und jedes Handy prüft, von wem eine Änderung kommt. Bereiche, die jemand nicht sehen soll, liegen für diese Person unlesbar in der Datei. Das gilt, sobald alle Handys mindestens Version 6.0.31 haben. Wer die Familie verlässt, kann Neues nicht mehr lesen, behält aber, was schon auf dem Handy war.	يحدد الدور ما يمكن للشخص رؤيته وتغييره. لكل شخص مفتاحه الخاص، ويتحقق كل هاتف ممن جاء التغيير. الأقسام التي لا ينبغي لشخص رؤيتها غير مقروءة له في الملف. يسري ذلك حالما يكون على كل الهواتف الإصدار 6.0.31 على الأقل. من يغادر العائلة لا يستطيع قراءة أي جديد، لكنه يحتفظ بما كان على هاتفه.
+Die gemeinsame Datei kommt nicht von Eltern eurer Familie. Sobald ein Elternteil abgleicht, geht es weiter.	الملف المشترك ليس من والدي عائلتكم. حالما يُجري أحد الوالدين المزامنة يستمر العمل.
+Die Übersicht aller Zähne lässt sich als Bild versenden oder ausdrucken.	يمكن إرسال نظرة عامة على كل الأسنان كصورة أو طباعتها.
+Diese Rückgabe gilt nicht mehr. Jeder Code zählt nur einmal. Eure Einträge bleiben, wie sie sind.	هذه الإعادة لم تعد صالحة. كل رمز يُحتسب مرة واحدة فقط. تبقى إدخالاتكم كما هي.
+Diese Übergabe gilt nicht mehr, jeder Code zählt nur einmal. Lass dir von den Eltern einen neuen zeigen.	هذا التسليم لم يعد صالحًا، فكل رمز يُحتسب مرة واحدة فقط. اطلب من الوالدين عرض رمز جديد.
+Dieser Code öffnet deine Sicherungen auf einem anderen Handy. Ohne ihn kommt auch dort niemand an deine Einträge, auch du nicht. Er gilt für alle Sicherungen ab jetzt.	يفتح هذا الرمز نسخك الاحتياطية على هاتف آخر. بدونه لا يصل أحد هناك إلى إدخالاتك، ولا حتى أنت. يسري على كل النسخ الاحتياطية من الآن.
+Dieses Gerät kann nicht prüfen, von wem der Code kommt. Zeigt ihn noch einmal neu, er gilt eine Stunde. Ist das andere Gerät neu im Team oder hat es eine ältere Version, gleicht euch zuerst mit dem Gerät eines Admins ab.	لا يستطيع هذا الجهاز التحقق من مصدر الرمز. اعرضوه مرة أخرى، فهو صالح ساعة واحدة. إذا كان الجهاز الآخر جديدًا في الفريق أو لديه إصدار أقدم، فزامنوا أولًا مع جهاز أحد المشرفين.
+Du bestimmst, wer was sieht	أنت تحدد من يرى ماذا
+Eigene Rechte	أذونات خاصة
+Eigene Schlüssel für jede Person kommen beim nächsten Abgleich eines Elternteils.	تصل المفاتيح الخاصة بكل شخص عند المزامنة التالية لأحد الوالدين.
+Eigene Schlüssel für jede Person kommen, sobald alle mindestens Version 6.0.31 haben. Es fehlt noch: {0}	تصل المفاتيح الخاصة بكل شخص حالما يكون لدى الجميع الإصدار 6.0.31 على الأقل. ما زال ينقص: {0}
+Ein Code gilt nur eine Stunde. Lass ihn auf dem anderen Handy noch einmal zeigen. Hilft das nicht, geht auf einem der beiden Handys die Uhr falsch.	الرمز صالح ساعة واحدة فقط. اطلب عرضه مرة أخرى على الهاتف الآخر. إن لم يفد ذلك، فالساعة على أحد الهاتفين غير صحيحة.
+Ein Code zur Übergabe gilt eine Stunde und nur einmal, eine Einladung 7 Tage. Für jede Übergabe gibt es neue Schlüssel.	رمز التسليم صالح ساعة واحدة ومرة واحدة فقط، والدعوة 7 أيام. لكل تسليم مفاتيح جديدة.
+Ein Code, der alles öffnet, entfällt. Jedes Handy prüft selbst, wer was ändern durfte, und verborgene Bereiche kann niemand sonst lesen. Die App stellt von selbst um, sobald alle Handys der Familie diese Version haben.	لم يعد هناك رمز يفتح كل شيء. يتحقق كل هاتف بنفسه ممن كان يحق له تغيير ماذا، ولا يستطيع أحد غير المخوّلين قراءة الأقسام المخفية. ينتقل التطبيق إلى ذلك تلقائيًا حالما يكون هذا الإصدار على كل هواتف العائلة.
+Einkaufslisten, Essensplan, To-do-Liste, Budget, Vorrat und Packlisten	قوائم التسوق وخطة طعام المنزل وقائمة المهام والميزانية والمخزون وقوائم الحقائب
+Entfernt es im Team und sagt sofort eurem Träger Bescheid. Eine Meldung an die Datenschutzaufsicht kann innerhalb von 72 Stunden nötig sein. Das verlorene Gerät behält den bisherigen Schlüssel eurer Organisation. Nehmt danach einen neuen, die App fragt beim Entfernen. Dann scannen die Familien euren Verbindungscode einmal neu.	أزيلوه من الفريق وأبلغوا الجهة المسؤولة عنكم فورًا. قد يلزم إبلاغ هيئة حماية البيانات خلال 72 ساعة. يحتفظ الجهاز المفقود بالمفتاح الحالي لمؤسستكم. خذوا بعد ذلك مفتاحًا جديدًا، فالتطبيق يسأل عند الإزالة. ثم تمسح العائلات رمز الربط الخاص بكم مرة أخرى.
+Essen eintragen: {0}	إدخال وجبة: {0}
+Essensplan	خطة طعام المنزل
+Essensplan für zu Hause (Beta)	خطة طعام المنزل (تجريبي)
+Freiwillig. Deine Sicherungen öffnet nur dein Wiederherstellungscode.	اختياري. لا يفتح نسخك الاحتياطية إلا رمز الاسترداد الخاص بك.
+Frühere Gerichte	أطباق سابقة
+Für andere Kalender (.ics)	لتقاويم أخرى (‎.ics)
+Für den Anfang genügt wenig, der Rest bleibt ausgeblendet. Tippe an, was ihr sonst noch braucht. In den Einstellungen könnt ihr das jederzeit ändern.	يكفي القليل للبداية، ويبقى الباقي مخفيًا. اضغط على ما تحتاجونه أيضًا. يمكنكم تغيير ذلك في الإعدادات في أي وقت.
+Für den Anfang ist ausgewählt, was zum Alter passt. Tippe an, was dazukommt oder weg soll. In den Einstellungen könnt ihr das jederzeit ändern.	للبداية تم تحديد ما يناسب العمر. اضغط على ما تريد إضافته أو إزالته. يمكنكم تغيير ذلك في الإعدادات في أي وقت.
+Gelten die Rechte auch, wenn jemand trickst?	هل تسري الأذونات حتى لو تحايل أحدهم؟
+Gerade ausgeblendet, zurück unter „Menüs anpassen“: {0}	مخفي حاليًا، ويمكن إرجاعه من «ضبط القوائم»: {0}
+Gesichert. Nur er öffnet deine Sicherungen auf einem anderen Handy.	محمي. هذا الرمز وحده يفتح نسخك الاحتياطية على هاتف آخر.
+Gib den Code ein, den du zu dieser Sicherung notiert oder bekommen hast. Ältere Sicherungen öffnet ein Code aus eurer Familie, der damals auf dem Handy eines anderen Elternteils bei deinem Namen stand.	أدخل الرمز الذي دوّنته أو حصلت عليه لهذه النسخة. النسخ الأقدم يفتحها رمز من عائلتكم كان حينها بجانب اسمك على هاتف الوالد الآخر.
+Hat jede Person ihren eigenen Schlüssel, kann das Handy nicht gezeigte Bereiche auch in der Datei nicht lesen. Den Stand zeigt die Seite „Familie“ beim Abgleich.	إذا كان لكل شخص مفتاحه الخاص، فلا يستطيع الهاتف قراءة الأقسام غير المعروضة في الملف أيضًا. تظهر الحالة في صفحة «العائلة» عند المزامنة.
+Heute zu Hause	اليوم في المنزل
+Ihr seid schon mit einer Einrichtung dieses Namens verbunden, aber der Schlüssel ist ein anderer. Das ist richtig, wenn sie ihn erneuert hat. Frag dort nach und vergleiche die Prüfzahl:\n\n{0}	أنتم مرتبطون بالفعل بمؤسسة بهذا الاسم، لكن المفتاح مختلف. هذا صحيح إذا جدّدته. اسأل هناك وقارن رقم التحقق:\n\n{0}
+Ja, sobald alle Handys der Familie mindestens Version 6.0.31 haben. Dann hat jede Person einen eigenen Schlüssel und unterschreibt damit, was sie einträgt. Jedes Handy prüft selbst, ob die Person das durfte, und übergeht alles andere. Bereiche, die jemand nicht sehen soll, liegen für diese Person unlesbar in der Datei. Einen Code, der alles öffnet, gibt es nicht mehr.\n\nEine Einladung gilt für eine Person, ein Handy und 7 Tage. Ein QR-Code zur Übergabe gilt eine Stunde und nur einmal. Was jemand schon gesehen hat, kann auch ein neuer Schlüssel nicht zurückholen.	نعم، حالما يكون على كل هواتف العائلة الإصدار 6.0.31 على الأقل. عندها يكون لكل شخص مفتاحه الخاص ويوقّع به ما يُدخله. يتحقق كل هاتف بنفسه مما إذا كان يحق للشخص ذلك ويتجاهل كل ما عداه. الأقسام التي لا ينبغي لشخص رؤيتها غير مقروءة له في الملف. لم يعد هناك رمز يفتح كل شيء.\n\nالدعوة صالحة لشخص واحد وهاتف واحد و7 أيام. رمز QR للتسليم صالح ساعة واحدة ومرة واحدة فقط. ما رآه شخص من قبل لا يمكن استرجاعه حتى بمفتاح جديد.
+Ja. Unter „Alle Termine“, „Archiv, Export und mehr“, „Kalender exportieren“ speicherst du eine Kalenderdatei mit der Endung .ics. Google Kalender, Outlook, Apple und viele andere lesen sie ein. Private Termine fehlen darin ganz. Die Datei ist eine Momentaufnahme: Ändert sich bei euch etwas, speicherst du sie neu.	نعم. في «كل المواعيد» ثم «الأرشيف والتصدير والمزيد» ثم «تصدير التقويم» تحفظ ملف تقويم ينتهي بـ ‎.ics. يقرؤه تقويم Google وOutlook وApple وغيرها. المواعيد الخاصة غير موجودة فيه إطلاقًا. الملف صورة للحظة: إذا تغيّر شيء فاحفظه من جديد.
+Jede Person hat ihren eigenen Schlüssel. Rechte gelten auch, wenn jemand eine veränderte App benutzt.	لكل شخص مفتاحه الخاص. تسري الأذونات حتى لو استخدم أحدهم تطبيقًا معدّلًا.
+Jede Person mit eigenem Schlüssel	لكل شخص مفتاحه الخاص
+Jedes Handy prüft selbst, ob eine Änderung erlaubt war, auch wenn jemand eine veränderte App benutzt. Das gilt, sobald alle Handys mindestens Version 6.0.31 haben und jede Person ihren eigenen Schlüssel hat. Vorher verhindern die Rollen nur versehentliche Änderungen.	يتحقق كل هاتف بنفسه مما إذا كان التغيير مسموحًا، حتى لو استخدم أحدهم تطبيقًا معدّلًا. يسري ذلك حالما يكون على كل الهواتف الإصدار 6.0.31 على الأقل ولكل شخص مفتاحه الخاص. قبل ذلك تمنع الأدوار التغييرات غير المقصودة فقط.
+Kann ich unsere Termine in einen anderen Kalender mitnehmen?	هل يمكنني نقل مواعيدنا إلى تقويم آخر؟
+Mit Code	برمز
+Mit einem Code, den du dir einmal aufschreibst, oder mit einem eigenen Passwort. Beides öffnet die Sicherung auch auf einem neuen Handy. Auf diesem Handy fragt die App nicht danach.	برمز تدوّنه مرة واحدة أو بكلمة مرور خاصة بك. كلاهما يفتح النسخة على هاتف جديد أيضًا. على هذا الهاتف لا يسأل التطبيق عنه.
+Neuer Schlüssel	مفتاح جديد
+Neuer Schlüssel für die Organisation?	مفتاح جديد للمؤسسة؟
+Neuer Schlüssel gilt	المفتاح الجديد سارٍ
+Neuer Schlüssel von {0}?	مفتاح جديد من {0}؟
+Nicht auf einem Handy mit der Rolle „Kind“, auch nicht über Suche, Sicherung oder Papierkorb. Auf deinem eigenen Handy hält die Elternsperre die Seite geschlossen. Eltern sowie Großeltern und Betreuung sehen und ändern sie, für andere Rollen gibst du sie frei.\n\nHat in der Familie jede Person ihren eigenen Schlüssel, liegt die Liste in der gemeinsamen Datei so verschlüsselt, dass ein Handy ohne dieses Recht sie nicht lesen kann. Fotos und Aufnahmen bleiben auf dem Handy, auf dem du sie gemacht hast.	ليس على هاتف بالدور «طفل»، ولا عبر البحث أو النسخة الاحتياطية أو سلة المحذوفات. على هاتفك يُبقي قفل الوالدين الصفحة مغلقة. يراها الوالدان والأجداد ومقدمو الرعاية ويغيّرونها، ويمكنك السماح بها لأدوار أخرى.\n\nإذا كان لكل شخص في العائلة مفتاحه الخاص، تكون القائمة مشفّرة في الملف المشترك بحيث لا يستطيع هاتف بلا هذا الإذن قراءتها. تبقى الصور والتسجيلات على الهاتف الذي أُنشئت عليه.
+Noch nicht notiert. Bis dahin öffnet deine Sicherungen jeder mit dieser App.	لم يُدوَّن بعد. حتى ذلك الحين يستطيع أي شخص لديه هذا التطبيق فتح نسخك الاحتياطية.
+Noch ungeschützt: Jeder mit dieser App kann deine Sicherung öffnen. Notiere den Wiederherstellungscode oder lege ein Passwort fest.	غير محمي بعد: يستطيع أي شخص لديه هذا التطبيق فتح نسختك الاحتياطية. دوّن رمز الاسترداد أو حدّد كلمة مرور.
+Nur dieser Code öffnet die Datei auf einem anderen Handy:\n\n{0}\n\nGibst du die Datei weiter, schick den Code getrennt davon. Auf diesem Handy brauchst du ihn nicht.	هذا الرمز وحده يفتح الملف على هاتف آخر:\n\n{0}\n\nإذا أعطيت الملف لأحد فأرسل الرمز منفصلًا. على هذا الهاتف لا تحتاج إليه.
+Nur für {0}	فقط من أجل {0}
+Ob ein Gericht zu Alter und Allergien passt, entscheidet ihr. Die App prüft das nicht.	أنتم تقررون ما إذا كان الطبق مناسبًا للعمر والحساسية. التطبيق لا يتحقق من ذلك.
+Plane die Woche, sieh gleich, was es in Kita oder Schule gibt, und setze die Zutaten mit einem Tipp auf die Einkaufsliste. Zu finden unter „Orga“.	خطط للأسبوع، وشاهد فورًا ما يُقدَّم في الحضانة أو المدرسة، وأضف المكونات إلى قائمة التسوق بضغطة واحدة. تجدها تحت «Orga».
+QR-Codes gelten nur kurz	رموز QR صالحة لوقت قصير فقط
+Rollen brauchen eigene Schlüssel	الأدوار تحتاج إلى مفاتيح خاصة
+Schon beim Einladen legst du für jede Person einzeln fest, was sie sehen und ändern darf.	عند الدعوة تحدد لكل شخص على حدة ما يمكنه رؤيته وتغييره.
+Schon benutzt	مستخدم من قبل
+Schon eingelesen	مقروء من قبل
+Selbst festlegen, was zu sehen ist	تحديد ما يظهر بنفسك
+Sicher gelten Rollen erst, wenn alle Handys der Familie mindestens Version 6.0.31 haben. Bis dahin blendet die App nur aus. Was ein Handy früher schon bekommen hat, lässt sich nicht zurückholen.	لا تكون الأدوار آمنة إلا عندما يكون على كل هواتف العائلة الإصدار 6.0.31 على الأقل. حتى ذلك الحين يكتفي التطبيق بالإخفاء. ما حصل عليه هاتف من قبل لا يمكن استرجاعه.
+Speichere den Kalender als .ics-Datei, zum Beispiel für Google Kalender oder Outlook. Private Termine fehlen darin.	احفظ التقويم كملف ‎.ics، مثلًا لتقويم Google أو Outlook. المواعيد الخاصة غير موجودة فيه.
+Stand	الحالة
+Steht auf der Einkaufsliste	أُضيف إلى قائمة التسوق
+Stimmt, erneuern	صحيح، جدّد
+Termine für andere Kalender	مواعيد لتقاويم أخرى
+Tippe auf einen Tag und trage ein, was es gibt. Die Zutaten kommen auf Wunsch auf die Einkaufsliste.	اضغط على يوم وأدخل ما يوجد من طعام. تُضاف المكونات إلى قائمة التسوق إذا أردت.
+Von Anfang an nur Eltern. Unter „Familie“, „Rollen und Berechtigungen“ gibst du ihn für andere frei, zum Ansehen oder zum Ändern. Jede Familie hat einen eigenen. Zusätzlich lässt er sich mit der Elternsperre schützen.\n\nDie Beträge stehen verschlüsselt in der gemeinsamen Datei der Familie. Hat jede Person ihren eigenen Schlüssel, kann sie dort nur lesen, wer das Recht dazu hat. Mit einer Bank verbindet sich die App nicht, und sie gibt keinen Rat zu Geldanlagen oder Krediten.	في البداية الوالدان فقط. تحت «العائلة»، «الأدوار والأذونات» تتيحه للآخرين للعرض أو للتعديل. لكل عائلة مخططها الخاص. ويمكنك أيضًا حمايته بقفل الوالدين.\n\nالمبالغ محفوظة مشفرة في الملف المشترك للعائلة. إذا كان لكل شخص مفتاحه الخاص، فلا يقرؤها هناك إلا من لديه الإذن. لا يتصل التطبيق بأي بنك ولا يقدم نصائح حول الاستثمار أو القروض.
+Warum sehe ich am Anfang nicht alles?	لماذا لا أرى كل شيء في البداية؟
+Was darf die Person sehen und ändern?	ماذا يمكن لهذا الشخص رؤيته وتغييره؟
+Was es bei euch zu Hause gibt, für alle in dieser Familie. Dazu steht, was es an dem Tag in Kita oder Schule gibt.	ما يوجد من طعام في منزلكم، لكل أفراد هذه العائلة. وبجانبه ما يُقدَّم في ذلك اليوم في الحضانة أو المدرسة.
+Was es zu Hause gibt, mit Zutaten für die Einkaufsliste	ما يوجد من طعام في المنزل، مع مكونات لقائمة التسوق
+Was kommt auf die Liste „{0}“?	ماذا يُضاف إلى القائمة «{0}»؟
+Wie soll deine Sicherung geschützt sein?	كيف تُحمى نسختك الاحتياطية؟
+Wiederherstellungscode für Zwergentakt: {0}\n\nEr öffnet deine Sicherungen: Mehr, Daten und Sicherung, Sicherung einlesen. Fragt die App nach einem Passwort, tippe auf „Passwort vergessen“.	رمز الاسترداد لتطبيق Zwergentakt: {0}\n\nيفتح نسخك الاحتياطية: المزيد، البيانات والنسخة الاحتياطية، استعادة نسخة احتياطية. إذا سأل التطبيق عن كلمة مرور فاضغط على «نسيت كلمة المرور».
+Zahnkalender als Bild	تقويم الأسنان كصورة
+Zahnkalender versenden	إرسال تقويم الأسنان
+Zahnkalender von {0}	تقويم أسنان {0}
+Zeigt jetzt allen Geräten im Team euren Stand und den Familien beim nächsten Mal den Verbindungscode.	اعرضوا الآن حالتكم على كل أجهزة الفريق، وفي المرة القادمة رمز الربط على العائلات.
+Zutaten (optional), je Zeile eine	المكونات (اختياري)، واحد في كل سطر
+Zutaten auf die Einkaufsliste ({0})	المكونات إلى قائمة التسوق ({0})
+Zutaten: {0}	المكونات: {0}
+{0} in Kita oder Schule: {1}	{0} في الحضانة أو المدرسة: {1}
+{0} tippt auf „Code der Eltern scannen“ und hält die Kamera hierauf. Nur dieses eine Handy kann den Code öffnen, und er gilt eine Stunde. Bestätige erst, wenn die Kinder dort zu sehen sind.	يضغط {0} على «مسح رمز الوالدين» ويوجّه الكاميرا إلى هنا. هذا الهاتف وحده يستطيع فتح الرمز، وهو صالح ساعة واحدة. لا تؤكد إلا عندما يظهر الأطفال هناك.
+Frühstück	الفطور
+Mittagessen	الغداء
+Abendessen	العشاء
+Zwischendurch	بين الوجبات

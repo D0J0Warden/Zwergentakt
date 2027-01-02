@@ -52,11 +52,15 @@ Tippe am Termin auf den Papierkorb und dann auf „Nur am“ mit dem Tag. Oder �
 
 Ja, aus einer Kalenderdatei mit der Endung .ics. Viele Kalender, Schulen, Vereine und Abfallbetriebe bieten sie an. Eltern lesen sie unter „Alle Termine“, „Archiv, Export und mehr“ ein und wählen vorher aus, was übernommen wird. Gelesen wird nur auf diesem Gerät. Ändert sich der andere Kalender, liest du die Datei neu ein. Was schon eingetragen ist, kommt nicht doppelt.
 
+## Kann ich unsere Termine in einen anderen Kalender mitnehmen?
+
+Ja. Unter „Alle Termine“, „Archiv, Export und mehr“, „Kalender exportieren“ speicherst du eine Kalenderdatei mit der Endung .ics. Google Kalender, Outlook, Apple und viele andere lesen sie ein. Private Termine fehlen darin ganz. Die Datei ist eine Momentaufnahme: Ändert sich bei euch etwas, speicherst du sie neu.
+
 ## Wer sieht den Budgetplaner?
 
 Von Anfang an nur Eltern. Unter „Familie“, „Rollen und Berechtigungen“ gibst du ihn für andere frei, zum Ansehen oder zum Ändern. Jede Familie hat einen eigenen. Zusätzlich lässt er sich mit der Elternsperre schützen.
 
-Die Beträge stehen verschlüsselt in der gemeinsamen Datei der Familie. Die Rolle blendet sie in der App aus, ist aber keine eigene Verschlüsselung. Mit einer Bank verbindet sich die App nicht, und sie gibt keinen Rat zu Geldanlagen oder Krediten.
+Die Beträge stehen verschlüsselt in der gemeinsamen Datei der Familie. Hat jede Person ihren eigenen Schlüssel, kann sie dort nur lesen, wer das Recht dazu hat. Mit einer Bank verbindet sich die App nicht, und sie gibt keinen Rat zu Geldanlagen oder Krediten.
 
 ## Wie kommen Großeltern und andere dazu?
 
@@ -68,11 +72,21 @@ Nur zur Betreuung: Unter „Orga“, „Betreuung“ übergibst du die Kinder f�
 
 Ist jemand bisher nur über die Betreuung verbunden, tippe dort auf „Fest in die Familie aufnehmen“ und schicke die Einladung.
 
+## Gelten die Rechte auch, wenn jemand trickst?
+
+Ja, sobald alle Handys der Familie mindestens Version 6.0.31 haben. Dann hat jede Person einen eigenen Schlüssel und unterschreibt damit, was sie einträgt. Jedes Handy prüft selbst, ob die Person das durfte, und übergeht alles andere. Bereiche, die jemand nicht sehen soll, liegen für diese Person unlesbar in der Datei. Einen Code, der alles öffnet, gibt es nicht mehr.
+
+Eine Einladung gilt für eine Person, ein Handy und 7 Tage. Ein QR-Code zur Übergabe gilt eine Stunde und nur einmal. Was jemand schon gesehen hat, kann auch ein neuer Schlüssel nicht zurückholen.
+
+## Warum sehe ich am Anfang nicht alles?
+
+Damit ein neues Handy nicht mit allem auf einmal beginnt. Ausgewählt ist, was im Alter deines Kindes die meisten brauchen. Alles andere ist da und nur ausgeblendet: Unten auf der Seite „Orga“ steht, was fehlt und wo du es einblendest, und die Suche unter „Mehr“ findet alles.
+
 ## Sieht mein Kind die Geschenkliste?
 
 Nicht auf einem Handy mit der Rolle „Kind“, auch nicht über Suche, Sicherung oder Papierkorb. Auf deinem eigenen Handy hält die Elternsperre die Seite geschlossen. Eltern sowie Großeltern und Betreuung sehen und ändern sie, für andere Rollen gibst du sie frei.
 
-Die Rolle blendet aus, sie ist keine eigene Verschlüsselung: In der gemeinsamen Datei steht die Liste mit. Fotos und Aufnahmen bleiben auf dem Handy, auf dem du sie gemacht hast.
+Hat in der Familie jede Person ihren eigenen Schlüssel, liegt die Liste in der gemeinsamen Datei so verschlüsselt, dass ein Handy ohne dieses Recht sie nicht lesen kann. Fotos und Aufnahmen bleiben auf dem Handy, auf dem du sie gemacht hast.
 
 ## Wie funktioniert das mit Kita, Schule und Verein? (Beta)
 
@@ -82,7 +96,7 @@ Von sich aus geht alles nur über diese verschlüsselten QR-Codes. Bietet die Ei
 
 ## Wer kann unsere Familiendatei noch lesen, wenn ich jemanden entferne?
 
-Alles, was danach in die Datei geschrieben wird, nicht mehr. Die App nimmt den Code der Person heraus, und alle anderen Handys holen sich beim nächsten Abgleich neue Codes. Was die Person schon auf dem Handy hat, bleibt dort, und ältere Fassungen der Datei lassen sich noch öffnen, falls sie eine hat. Nimm ihr deshalb auch am Speicherort den Zugriff, zum Beispiel in Google Drive. Alles Genaue steht im [Infoblatt „Zugriff und Übertragung“](INFOBLATT-DATENSCHUTZ.md).
+Alles, was danach in die Datei geschrieben wird, nicht mehr. Die App nimmt den Schlüssel der Person heraus und verschlüsselt alles Weitere mit einem neuen. Was die Person schon auf dem Handy hat, bleibt dort, und ältere Fassungen der Datei kann sie weiterhin öffnen, wenn sie eine hat. Nimm ihr deshalb auch am Speicherort den Zugriff, zum Beispiel in Google Drive. Alles Genaue steht unter „Mehr“, „Zugriff und Übertragung“.
 
 ## Wo liest die App Text aus Bildern?
 

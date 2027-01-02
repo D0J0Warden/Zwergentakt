@@ -182,7 +182,7 @@ Bayerisches Landesamt für Gesundheit	Баварское земельное ве
 Bundesinstitut für Öffentliche Gesundheit	Федеральный институт общественного здоровья
 Niemals schütteln	Никогда не трясти
 Auf dem Rücken schlafen	Спать на спине
-Lege dein Baby zum Schlafen immer auf den Rücken, auch tagsüber. Das ist der wichtigste Schutz vor dem plötzlichen Kindstod. Wach darf es unter Aufsicht gern auf dem Bauch liegen.	Всегда укладывай малыша спать на спину, и днём тоже. Это самая важная защита от внезапной детской смерти. Когда он не спит, под присмотром ему полезно лежать на животе.
+Lege dein Baby zum Schlafen immer auf den Rücken, auch tagsüber. Das ist der wichtigste Schutz vor dem plötzlichen Kindstod. Wach darf dein Baby unter Aufsicht gern auf dem Bauch liegen.	Всегда укладывай малыша спать на спину, и днём тоже. Это самая важная защита от внезапной детской смерти. Когда он не спит, под присмотром ему полезно лежать на животе.
 Eigenes Bett im Elternzimmer	Своя кроватка в комнате родителей
 Im ersten Jahr schläft dein Baby am sichersten im eigenen Bett bei euch im Zimmer, auf einer festen Matratze. Schlaft nicht zusammen auf dem Sofa.	На первом году малышу безопаснее всего спать в своей кроватке у вас в комнате, на твёрдом матрасе. Не спите вместе на диване.
 Schlafsack statt Decke	Спальный мешок вместо одеяла
@@ -194,7 +194,7 @@ Halte die Umgebung deines Babys rauchfrei. Rauch gehört zu den größten Risike
 Schnuller zum Schlafen	Пустышка для сна
 Bei Babys, die regelmäßig einen Schnuller nehmen, scheint er das Risiko zu senken. Biete ihn an, sobald sich das Stillen eingespielt hat.	У малышей, которые регулярно берут пустышку, риск, по-видимому, ниже. Предложи её, когда грудное вскармливание наладится.
 Müdigkeit erkennen	Распознать усталость
-Gähnt dein Baby oder wendet es den Kopf ab, ist es Zeit fürs Bett. Übermüdet fällt das Einschlafen schwerer.	Если малыш зевает или отворачивается, пора спать. Переутомлённому заснуть труднее.
+Gähnt dein Baby oder dreht den Kopf weg, ist Zeit fürs Bett. Übermüdet fällt das Einschlafen schwerer.	Если малыш зевает или отворачивается, пора спать. Переутомлённому заснуть труднее.
 Gleiche Zeit, gleicher Ort	То же время, то же место
 Lege dein Kind möglichst zur gleichen Zeit, am gleichen Ort und mit demselben Ritual schlafen.	Старайся укладывать ребёнка в одно и то же время, на одном месте и с одним и тем же ритуалом.
 Tag und Nacht lernen	Учиться различать день и ночь
@@ -202,7 +202,7 @@ Nach etwa vier bis sechs Wochen wird der Schlaf regelmäßiger. Feste Zeiten fü
 Nachts aufwachen ist normal	Просыпаться ночью нормально
 In den ersten sechs Monaten wachen Babys nachts normalerweise auf. Durchschlafen heißt in diesem Alter höchstens sechs bis acht Stunden am Stück.	В первые шесть месяцев малыши обычно просыпаются по ночам. Спать всю ночь в этом возрасте означает не больше шести–восьми часов подряд.
 Erst mal danebensetzen	Сначала просто сесть рядом
-Liegt dein Baby unruhig im Bett, musst du es nicht sofort hochnehmen. Setz dich dazu, halte sein Händchen oder streichle seinen Kopf.	Если малыш беспокойно лежит в кроватке, не обязательно сразу брать его на руки. Сядь рядом, возьми его за ручку или погладь по голове.
+Liegt dein Baby unruhig im Bett, warte mit dem Hochnehmen ruhig einen Moment. Setz dich dazu, halte eine kleine Hand oder streichle den Kopf.	Если малыш беспокойно лежит в кроватке, не обязательно сразу брать его на руки. Сядь рядом, возьми его за ручку или погладь по голове.
 Abends ruhig werden	Вечером успокоиться
 Tagsüber viel freies Spiel, kurz vor dem Schlafen nichts Aufregendes mehr.	Днём много свободной игры, а перед сном ничего волнующего.
 Fieber in den ersten drei Monaten	Жар в первые три месяца
@@ -680,7 +680,7 @@ Code eintippen	Ввести код
 Code scannen	Сканировать код
 Code: {0}	Код: {0}
 Dafür braucht es das gemeinsame Profil auf beiden Handys. Die Stunden daneben gehen auch ohne.	Для этого нужен общий профиль на обоих телефонах. Часы рядом работают и без него.
-Dafür wäre Aufwachen bis {0} Uhr günstig. Das ist kein Muss: Schläft dein Baby länger, wird es abends einfach später müde.	Для этого хорошо бы проснуться до {0}. Это не обязательно: если малыш спит дольше, вечером он просто устанет позже.
+Dafür wäre Aufwachen bis {0} Uhr günstig. Das ist kein Muss: Schläft dein Baby länger, kommt die Müdigkeit abends einfach später.	Для этого хорошо бы проснуться до {0}. Это не обязательно: если малыш спит дольше, вечером он просто устанет позже.
 Das Ende muss nach dem Beginn liegen.	Конец должен быть после начала.
 Das Foto konnte nicht gelesen werden.	Не удалось прочитать фото.
 Das Foto konnte nicht gespeichert werden.	Не удалось сохранить фото.
@@ -1047,7 +1047,7 @@ Soll es mit dem Schlafen gegen {0} Uhr klappen, wäre jetzt sanftes Wecken gut. 
 Spieluhr zum Einschlafen	Музыкальная шкатулка для засыпания
 Sprachnotiz gespeichert	Голосовая заметка сохранена
 Später	Позже
-Startet euer letztes Geräusch, zuletzt {0}, kurz vor der errechneten Aufwachzeit ganz sanft wieder. Vielleicht schläft dein Baby dann weiter. Es endet nach der erwarteten Zeit oder wenn du Aufgewacht tippst.	Очень тихо снова включает ваш последний звук, в последний раз {0}, незадолго до расчётного пробуждения. Может быть, малыш поспит ещё. Заканчивается после ожидаемого времени или когда нажмёшь «Проснулся».
+Startet euer letztes Geräusch, zuletzt {0}, kurz vor der errechneten Aufwachzeit ganz sanft wieder. Vielleicht schläft dein Baby dann weiter. Das Geräusch endet nach der erwarteten Zeit oder wenn du Aufgewacht tippst.	Очень тихо снова включает ваш последний звук, в последний раз {0}, незадолго до расчётного пробуждения. Может быть, малыш поспит ещё. Заканчивается после ожидаемого времени или когда нажмёшь «Проснулся».
 Statistik	Статистика
 Std	ч
 Sticker ist fertig: {0}	Наклейка готова: {0}
@@ -1079,7 +1079,7 @@ Tippe einen Zahn an, sobald er zu sehen oder zu fühlen ist. Rechts und links ge
 Tippe nach dem Aufwachen auf der Seite Heute eine Stimmung an, dann erscheint hier die Auswertung.	После пробуждения нажми настроение на странице «Сегодня», тогда здесь появится итог.
 Tippe, sobald dein Baby schläft oder aufwacht	Нажми, как только малыш уснёт или проснётся
 Tippe, um die erste Packung einzutragen	Нажми, чтобы записать первую упаковку
-Tippen, wenn es schläft	Нажми, когда уснёт
+Beim Einschlafen antippen	Нажми, когда уснёт
 Trage beim Geburtstag das echte Datum ein. Kam dein Baby mehr als drei Wochen zu früh, rechnet die App Schlaf und Tipps bis zum zweiten Geburtstag ab dem errechneten Termin. U-Untersuchungen und Impfungen richten sich nach dem Geburtstag. Mädchen oder Junge braucht nur die Wachstumskurve. Die Daten bleiben auf diesem Handy, außer du teilst sie selbst.	Для дня рождения укажи настоящую дату. Если малыш родился больше чем на три недели раньше, до второго дня рождения приложение считает сон и советы от предполагаемой даты родов. Осмотры U и прививки зависят от дня рождения. Пол нужен только для кривой роста. Данные остаются на этом телефоне, если ты ими не поделишься.
 Trage die erste Flasche bitte in der App ein, danach reicht ein Tipp.	Первую бутылочку запиши в приложении, потом хватит одного нажатия.
 Trage ein, was du probiert hast. Mit der Zeit siehst du hier, was am häufigsten hilft.	Записывай, что пробуешь. Со временем здесь будет видно, что помогает чаще всего.
@@ -1337,7 +1337,7 @@ Handys entfernen	Убрать телефоны
 Anderes Handy: Version 1.10 oder älter	Другой телефон: версия 1.10 или старше
 Entfernt. Einträge bleiben erhalten. Benutzt jemand die App dort weiter, erscheint das Handy wieder.	Убрано. Записи сохранены. Если кто-то продолжит пользоваться приложением там, телефон появится снова.
 Könnte jetzt müde sein	Возможно, уже устал
-Die Wachzeit ist nur ein Richtwert, auch nach der Nacht. Die App rechnet mit, wie lange dein Baby zuletzt geschlafen hat und um welche Uhrzeit es sonst einschläft. Achte immer auch auf Zeichen von Müdigkeit.	Время бодрствования — лишь ориентир, даже после ночи. Приложение учитывает, сколько малыш спал в последний раз и во сколько он обычно засыпает. Всегда обращай внимание и на признаки усталости.
+Die Wachzeit ist nur ein Richtwert, auch nach der Nacht. Die App rechnet mit, wie lange dein Baby zuletzt geschlafen hat und wann sonst Schlafenszeit ist. Achte immer auch auf Zeichen von Müdigkeit.	Время бодрствования — лишь ориентир, даже после ночи. Приложение учитывает, сколько малыш спал в последний раз и во сколько он обычно засыпает. Всегда обращай внимание и на признаки усталости.
 , erledigt	, сделано
 , offen	, не сделано
 112 anrufen	Позвонить 112
@@ -1394,7 +1394,7 @@ Die ersten Wörter und alles, worüber ihr später noch lachen wollt.	Первы
 Du siehst alles, unabhängig vom Alter.	Ты видишь всё, независимо от возраста.
 Eigene Karte, gern mit Emoji davor	Своя карточка, можно с эмодзи в начале
 Eigenes	Своё
-Ein Bild je Schritt. Dein Kind sieht, was als Nächstes kommt, und tippt es selbst an.	По одной картинке на шаг. Ребёнок видит, что дальше, и сам нажимает.
+Ein Bild je Schritt. Dein Kind sieht, was als Nächstes kommt, und tippt das Bild selbst an.	По одной картинке на шаг. Ребёнок видит, что дальше, и сам нажимает.
 Eine eingelöste Belohnung bleibt in der Liste, damit die Sterne stimmen.	Использованная награда остаётся в списке, чтобы звёздочки сходились.
 Einlösen	Использовать
 Einpacken für {0}	Собрать на {0}
@@ -1445,7 +1445,7 @@ Letztes Gewicht	Последний вес
 Mathe\nDeutsch\nSport	Математика\nЯзык\nФизкультура
 Matschhose	Непромокаемые штаны
 Medienzeit	Экранное время
-Medikamente, die es regelmäßig nimmt	Лекарства, которые ребёнок принимает регулярно
+Medikamente, die regelmäßig nötig sind	Лекарства, которые ребёнок принимает регулярно
 Menge ohne Stoppuhr eintragen	Записать количество без секундомера
 Mit Erinnerung am Tag davor	С напоминанием накануне
 Mit Packliste für den nächsten Tag	Со списком вещей на следующий день
@@ -1510,7 +1510,7 @@ Von wem oder wofür (optional)	От кого или за что (необяза�
 War fällig: {0}	Был срок: {0}
 Was dein Kind hat, bekommen und ausgegeben hat.	Сколько у ребёнка есть, сколько он получил и потратил.
 Was die Kita braucht	Что нужно детскому саду
-Was es damit meint (optional)	Что это значит (необязательно)
+Was damit gemeint ist (optional)	Что это значит (необязательно)
 Was hat dein Kind gesagt?	Что сказал ребёнок?
 Was in der Kita liegen soll, wann sie zu hat und wer abholen darf.	Что должно лежать в саду, когда он закрыт и кто может забирать.
 Was ist jeden Tag dran?	Что нужно каждый день?
@@ -1575,7 +1575,7 @@ Neu anfangen	Начать заново
 Noch keine Sicherung	Резервной копии ещё нет
 Ohne Sicherung weiter	Дальше без резервной копии
 Reiter Orga	Вкладка Orga
-Schläft dein Kind ein, tippe auf „Eingeschlafen“. Wacht es auf, tippe auf „Aufgewacht“. Den Rest berechnet die App.	Когда ребёнок засыпает, нажми «Уснул». Когда просыпается, нажми «Проснулся». Остальное рассчитает приложение.
+Tippe beim Einschlafen auf „Eingeschlafen“ und beim Aufwachen auf „Aufgewacht“. Den Rest berechnet die App.	Когда ребёнок засыпает, нажми «Уснул». Когда просыпается, нажми «Проснулся». Остальное рассчитает приложение.
 Schritt {0} von {1}	Шаг {0} из {1}
 Sicherung, Erinnerungen und wie die App funktioniert	Резервная копия, напоминания и как работает приложение
 Sie meldet sich 10 Minuten, bevor dein Kind wohl müde wird.	Оно сообщит за 10 минут до того, как ребёнок, наверное, устанет.
@@ -2078,7 +2078,7 @@ Mitteilung, wenn der Tiefschlaf beginnt	Уведомление, когда на�
 Kommt einmal je Schlaf, ohne Ton und Vibration, und weckt kurz das Display. Gilt nur auf diesem Handy und schweigt im Arbeitsmodus.	Приходит один раз за сон, без звука и вибрации, и ненадолго включает экран. Действует только на этом телефоне и молчит в рабочем режиме.
 Vermutlich Tiefschlaf	Вероятно, глубокий сон
 Geschätzt nach Alter und Schlafdauer. Vielleicht ein guter Moment zum Ablegen oder Rausschleichen.	Оценка по возрасту и продолжительности сна. Возможно, удачный момент, чтобы положить малыша или тихонько выйти.
-Wie schläft es gerade?	Как малыш сейчас спит?
+Wie ist der Schlaf gerade?	Как малыш сейчас спит?
 Nur hinschauen, bitte nicht wecken.	Только посмотри, не буди.
 Tief: liegt still, atmet gleichmäßig	Глубоко: лежит тихо, дышит ровно
 Leicht: zuckt, Augen oder Gesicht bewegen sich	Легко: вздрагивает, двигаются глаза или лицо
@@ -2180,7 +2180,7 @@ Erst leichter, dann schwerer	Сначала легче, потом тяжеле�
 In den ersten Tagen nehmen Babys etwas ab. Nach etwa einer Woche, spätestens um den zehnten Tag, ist das Geburtsgewicht meist wieder erreicht.	В первые дни малыши немного теряют вес. Примерно через неделю, самое позднее около десятого дня, вес при рождении обычно восстанавливается.
 So viel Zunahme ist üblich	Столько набирать обычно
 In den ersten beiden Monaten sind es etwa 170 bis 330 Gramm pro Woche.	В первые два месяца это примерно от 170 до 330 граммов в неделю.
-Trinkt es genug?	Достаточно ли пьёт?
+Trinkt dein Baby genug?	Достаточно ли пьёт?
 Fünf oder mehr nasse Windeln am Tag und heller Urin sind ein gutes Zeichen, sobald genug Milch fließt.	Пять или больше мокрых подгузников в день и светлая моча — хороший знак, как только молока становится достаточно.
 Der Nabel	Пупок
 Der Rest der Nabelschnur trocknet ein und fällt nach etwa zwei Wochen ab. Halte ihn sauber und trocken und klappe die Windel darunter um.	Остаток пуповины подсыхает и отпадает примерно через две недели. Держи его чистым и сухим и подворачивай подгузник ниже.
@@ -2191,7 +2191,7 @@ Der Körper braucht etwa sechs bis acht Wochen. Der Abwasch zählt nicht zur Rü
 Frühe Hilfen	Frühe Hilfen (ранняя помощь)
 Kostenlose Unterstützung für Familien von der Schwangerschaft bis zum dritten Geburtstag. Niemand muss dafür ein Problem beweisen.	Бесплатная поддержка для семей от беременности до третьего дня рождения. Никому не нужно доказывать, что есть проблема.
 Beim Baby gleich in die Praxis	С малышом сразу к врачу
-Fieber ab 38 Grad, es trinkt nicht, ist schlapp oder kaum zu wecken, hat einen Ausschlag oder kaum nasse Windeln. Ist die Praxis zu: 116 117.	Жар от 38 градусов, малыш не пьёт, вялый или его трудно разбудить, есть сыпь или почти нет мокрых подгузников. Если врач не принимает: 116 117.
+Fieber ab 38 Grad, dein Baby trinkt nicht, ist schlapp oder kaum zu wecken, hat einen Ausschlag oder kaum nasse Windeln. Ist die Praxis zu: 116 117.	Жар от 38 градусов, малыш не пьёт, вялый или его трудно разбудить, есть сыпь или почти нет мокрых подгузников. Если врач не принимает: 116 117.
 Beim Nabel nachfragen	Спросить о пупке
 Er ist gerötet oder geschwollen oder es tritt Flüssigkeit aus. Zeig ihn der Hebamme oder der Praxis.	Он покраснел, опух или из него выделяется жидкость. Покажи его акушерке или врачу.
 Bei der Mutter gleich in die Praxis	Маме сразу к врачу
@@ -2242,7 +2242,7 @@ Schwere Atemnot oder bläuliche Lippen.	Тяжёлая одышка или си�
 Schwere Atemnot, das Kind ringt nach Luft.	Тяжёлая одышка, ребёнку не хватает воздуха.
 Sehr starke Schmerzen, das Kind ist blass und schreit ununterbrochen.	Очень сильная боль, ребёнок бледный и непрерывно кричит.
 Selbst helfen	Помочь самостоятельно
-Spielt es ganz normal weiter: 24 Stunden gut beobachten, denn Beschwerden können später kommen.	Если дальше играет как обычно: внимательно наблюдать 24 часа, потому что жалобы могут появиться позже.
+Spielt das Kind ganz normal weiter: 24 Stunden gut beobachten, denn Beschwerden können später kommen.	Если дальше играет как обычно: внимательно наблюдать 24 часа, потому что жалобы могут появиться позже.
 Sturz auf den Kopf	Падение на голову
 Unter drei Monaten gilt: bei Fieber ab 38 Grad, bei Husten oder wenn das Baby nicht trinkt, immer gleich ärztlich untersuchen lassen.	До трёх месяцев действует: при жаре от 38 градусов, кашле или если малыш не пьёт, всегда сразу к врачу.
 Unter zwei Jahren immer. Später: länger als zwei Tage, wirkt krank, hohes Fieber oder gelbe Punkte auf den Mandeln.	До двух лет всегда. Позже: дольше двух дней, больной вид, высокий жар или жёлтые точки на миндалинах.
@@ -2251,7 +2251,7 @@ Viel trinken lassen, Ruhe, leicht anziehen. Fiebersaft nur, wenn es dem Kind sch
 Viel trinken, Ruhe, feuchte Luft im Zimmer, Kochsalztropfen für die Nase. Keine Öle mit Menthol oder Eukalyptus.	Много пить, покой, влажный воздух в комнате, солевые капли в нос. Никаких масел с ментолом или эвкалиптом.
 War bewusstlos, auch nur kurz. Krampft, erbricht, ist verwirrt oder ungewöhnlich müde, sieht doppelt oder schreit ununterbrochen.	Терял сознание, даже ненадолго. Судороги, рвота, спутанность или необычная сонливость, двоится в глазах или непрерывно кричит.
 Was hat dein Kind?	Что с ребёнком?
-Wirkt es noch gesund: sofort den Giftnotruf eures Bundeslands anrufen und erst danach etwas tun.	Если ещё кажется здоровым: сразу позвонить в токсикологический центр (Giftnotruf) вашей федеральной земли и только потом что-то делать.
+Wirkt das Kind noch gesund: sofort den Giftnotruf eures Bundeslands anrufen und erst danach etwas tun.	Если ещё кажется здоровым: сразу позвонить в токсикологический центр (Giftnotruf) вашей федеральной земли и только потом что-то делать.
 Wohin bei Beschwerden?	Куда обращаться с жалобами?
 Wann zum Arzt (BIÖG)	Когда к врачу (BIÖG)
 Anlaufstellen bei Krankheit (gesund.bund.de)	Куда обращаться при болезни (gesund.bund.de)
@@ -2388,7 +2388,7 @@ Der laufende Schlaf läuft weiter. Beenden kannst du ihn im Tagebuch.	Текущ
 Medikamente und Krankheit	Лекарства и болезнь
 Wachstum und Entwicklung	Рост и развитие
 Schule und Aufgaben	Школа и задания
-Eingeschlafen, aufgewacht und wann es wieder müde wird	Засыпание, пробуждение и когда снова придёт усталость
+Eingeschlafen, aufgewacht und wann die nächste Müdigkeit kommt	Засыпание, пробуждение и когда снова придёт усталость
 Flasche, Stillen und Abpumpen	Бутылочка, грудное кормление и сцеживание
 Mahlzeiten und was vertragen wird	Еда и что хорошо переносится
 Windeln und Töpfchen	Подгузники и горшок
@@ -2406,7 +2406,7 @@ Alle Werte sind nur Richtwerte, nehmt sie nicht zu ernst. Tippe, um mehr zu lese
 Nur Richtwerte. Jedes Kind ist anders, nehmt die Zahlen nicht zu ernst.	Только ориентировочные значения. Каждый ребёнок особенный, не воспринимайте числа слишком серьёзно.
 Warum die Werte nur Richtwerte sind	Почему значения лишь ориентировочные
 Infos zu Krankheit und Unfall	Информация о болезнях и несчастных случаях
-Allgemeine Informationen öffentlicher Stellen zum Nachlesen. Die App beurteilt nicht, was dein Kind hat. Wirkt es schwer krank oder bist du unsicher, hol immer Hilfe.	Общая информация государственных учреждений для ознакомления. Приложение не оценивает, что с твоим ребёнком. Если он выглядит тяжело больным или есть сомнения, всегда обращайся за помощью.
+Allgemeine Informationen öffentlicher Stellen zum Nachlesen. Die App beurteilt nicht, was dein Kind hat. Wirkt dein Kind schwer krank oder bist du unsicher, hol immer Hilfe.	Общая информация государственных учреждений для ознакомления. Приложение не оценивает, что с твоим ребёнком. Если он выглядит тяжело больным или есть сомнения, всегда обращайся за помощью.
 Warnzeichen für den Notruf 112	Тревожные признаки для вызова 112
 Babys unter drei Monaten	Малыши до трёх месяцев
 Themen zum Nachlesen	Темы для ознакомления
@@ -2629,7 +2629,7 @@ Eine Woche weiter	На неделю вперёд
 Gericht, zum Beispiel Nudeln mit Tomatensoße	Блюдо, например макароны с томатным соусом
 Notiz (optional), zum Beispiel ohne Nüsse	Заметка (необязательно), например без орехов
 Schulferien	Школьные каникулы
-Für jedes Kind eigene, falls es in einem anderen Bundesland zur Schule geht. In den Ferien erinnert der Stundenplan nicht ans Packen.	Для каждого ребёнка отдельно, если он ходит в школу в другой земле. В каникулы расписание не напоминает собирать вещи.
+Für jedes Kind eigene, falls die Schule in einem anderen Bundesland liegt. In den Ferien erinnert der Stundenplan nicht ans Packen.	Для каждого ребёнка отдельно, если он ходит в школу в другой земле. В каникулы расписание не напоминает собирать вещи.
 Bundesland wählen	Выбрать землю
 Bundesland: {0}	Земля: {0}
 noch {0} Tage	ещё {0} дн.
@@ -2909,7 +2909,7 @@ Gerade bei den Eltern	Сейчас у родителей
 Notfallkarte und Nummern	Карточка экстренной помощи и номера
 Du sollst übernehmen: {0}. Bitte bestätigen.	Тебя просят взять на себя: {0}. Подтверди, пожалуйста.
 Tagesplan	План дня
-Sobald dir ein Kind übergeben ist, erscheint es hier mit Notfallkarte und Tagesplan.	Как только тебе передадут ребёнка, он появится здесь с карточкой экстренной помощи и планом дня.
+Übergebene Kinder erscheinen hier mit Notfallkarte und Tagesplan.	Как только тебе передадут ребёнка, он появится здесь с карточкой экстренной помощи и планом дня.
 Eigenes Kind eintragen	Добавить своего ребёнка
 Angeboten. {0} bekommt eine Nachricht und bestätigt in der App.	Предложено. {0} получит сообщение и подтвердит в приложении.
 Wieder bei euch. Auf dem anderen Handy verschwinden die Einträge beim nächsten Abgleich.	Снова у вас. На другом телефоне записи исчезнут при следующей синхронизации.
@@ -3019,7 +3019,7 @@ alle Kategorien	все категории
 {0} Kategorien	категорий: {0}
 Betreust du selbst Kinder, nimmst du hier die Einladung der Eltern an.	Если ты сидишь с детьми, прими здесь приглашение от родителей.
 Damit trägst du Schlaf ein: ein Tipp beim Einschlafen, einer beim Aufwachen.	Так записывают сон: одно касание, когда ребёнок уснул, и одно, когда проснулся.
-Der Bogen zeigt, wie lange dein Kind wach ist oder schläft und wann es wohl müde wird. Alle Zeiten sind Schätzungen.	Дуга показывает, сколько ребёнок бодрствует или спит и когда, вероятно, устанет. Всё время указано приблизительно.
+Der Bogen zeigt, wie lange dein Kind wach ist oder schläft und wann die nächste Müdigkeit zu erwarten ist. Alle Zeiten sind Schätzungen.	Дуга показывает, сколько ребёнок бодрствует или спит и когда, вероятно, устанет. Всё время указано приблизительно.
 Der Stern holt einen Punkt ganz nach oben. So findest du ihn schnell wieder.	Звёздочка поднимает пункт на самый верх. Так его легко найти.
 Die Statistik fasst eure Einträge zusammen. Tippe auf den Reiter.	Статистика подводит итог вашим записям. Коснись вкладки.
 Die fertige Karte kannst du ausdrucken oder jemandem schicken.	Готовую карточку можно распечатать или кому-нибудь отправить.
@@ -3279,11 +3279,11 @@ Hinweis bei ungewöhnlich viel Schlaf	Подсказка при необычно
 Schläft ein Kind deutlich mehr als sonst, erklärt die App mögliche Gründe und wann ihr Hilfe holen solltet.	Если ребёнок спит заметно больше обычного, приложение объясняет возможные причины и когда обращаться за помощью.
 Schläft mehr als sonst	Спит больше обычного
 In den letzten 24 Stunden {0} mehr als an den Tagen davor.	За последние 24 часа на {0} больше, чем в предыдущие дни.
-Schon {0} am Stück. Ist dein Kind längst wach, trage es nach.	Уже {0} подряд. Если ребёнок давно не спит, допиши это.
+Schon {0} am Stück. Ist dein Kind längst wach, trage das nach.	Уже {0} подряд. Если ребёнок давно не спит, допиши это.
 Tippe, um zu lesen, worauf du achten solltest.	Коснись, чтобы прочитать, на что обращать внимание.
-Lässt sich kaum oder gar nicht wecken, ist schlaff, atmet schwer oder sehr schnell, hat blaue, graue oder sehr blasse Haut. Auch wenn es nach einem Sturz auf den Kopf ungewöhnlich müde ist.	Ребёнка трудно или невозможно разбудить, он вялый, дышит тяжело или очень быстро, у него синяя, серая или очень бледная кожа. Также если после падения на голову он необычно уставший.
+Lässt sich kaum oder gar nicht wecken, ist schlaff, atmet schwer oder sehr schnell, hat blaue, graue oder sehr blasse Haut. Auch bei ungewöhnlicher Müdigkeit nach einem Sturz auf den Kopf.	Ребёнка трудно или невозможно разбудить, он вялый, дышит тяжело или очень быстро, у него синяя, серая или очень бледная кожа. Также если после падения на голову он необычно уставший.
 Wirkt auch wach teilnahmslos oder auffällig ruhig, trinkt nicht, hat kaum nasse Windeln oder Fieber dazu.	Даже когда не спит, кажется безучастным или слишком тихим, не пьёт, почти нет мокрых подгузников или есть ещё и температура.
-Lässt es sich gut wecken, ist danach wach und trinkt normal, ist ein Tag mit mehr Schlaf oft harmlos. Nach einer Impfung ist Müdigkeit für ein bis drei Tage bekannt. Auch ein Wachstumsschub, ein Infekt oder eine kurze Nacht davor können dahinterstecken. Miss Fieber und sieh öfter nach deinem Kind.	Если ребёнка легко разбудить, потом он бодрый и нормально пьёт, день с более долгим сном часто безвреден. После прививки известна усталость в течение одного-трёх дней. Причиной могут быть и скачок роста, инфекция или короткая ночь накануне. Измерь температуру и чаще заглядывай к ребёнку.
+Lässt sich dein Kind gut wecken, ist danach wach und trinkt normal, ist ein Tag mit mehr Schlaf oft harmlos. Nach einer Impfung ist Müdigkeit für ein bis drei Tage bekannt. Auch ein Wachstumsschub, ein Infekt oder eine kurze Nacht davor können dahinterstecken. Miss Fieber und sieh öfter nach deinem Kind.	Если ребёнка легко разбудить, потом он бодрый и нормально пьёт, день с более долгим сном часто безвреден. После прививки известна усталость в течение одного-трёх дней. Причиной могут быть и скачок роста, инфекция или короткая ночь накануне. Измерь температуру и чаще заглядывай к ребёнку.
 Nur Richtwerte. Hast du ein ungutes Gefühl, hol dir Hilfe.	Только ориентировочные значения. Если что-то тревожит, обратись за помощью.
 Reaktionen nach Impfungen (gesundheit.gv.at)	Реакции после прививок (gesundheit.gv.at)
 Warnzeichen bei Kindern unter fünf (NHS)	Тревожные признаки у детей до пяти лет (NHS)
@@ -3970,7 +3970,7 @@ Nachricht der Familie	Сообщение семьи
 Name, zum Beispiel Kita Sonnenschein	Название, например Детский сад Солнышко
 Name, zum Beispiel Tablet Marienkäfer	Название, например Планшет Божьи коровки
 Neue Codes für alle anderen	Новые коды для всех остальных
-Noch kein Kind. Sobald eine Familie ihren Code zeigt und du ihn scannst, steht es hier.	Детей пока нет. Как только семья покажет код и ты его отсканируешь, ребёнок появится здесь.
+Noch kein Kind. Sobald du den Code einer Familie scannst, steht das Kind hier.	Детей пока нет. Как только семья покажет код и ты его отсканируешь, ребёнок появится здесь.
 Noch keine Angaben gezeigt	Сведения ещё не показаны
 Ohne eigenes Gerät	Без своего устройства
 Organisation	Организация
@@ -4817,3 +4817,101 @@ weitere bitte später neu einlesen	остальные импортируй по�
 {0} Termine	Дат: {0}
 Übernommen: {0}	Импортировано: {0}
 {0} bis {1} Uhr	{0} – {1}
+Alles, was danach in die Datei geschrieben wird, nicht mehr. Die App nimmt den Schlüssel der Person heraus und verschlüsselt alles Weitere mit einem neuen. Was die Person schon auf dem Handy hat, bleibt dort, und ältere Fassungen der Datei kann sie weiterhin öffnen, wenn sie eine hat. Nimm ihr deshalb auch am Speicherort den Zugriff, zum Beispiel in Google Drive. Alles Genaue steht unter „Mehr“, „Zugriff und Übertragung“.	Ничего из того, что будет записано в файл потом. Приложение убирает ключ этого человека и шифрует всё дальнейшее новым. То, что уже есть на его телефоне, там и останется, а старые версии файла он сможет открыть, если они у него есть. Поэтому забери доступ и на Google Диске (например). Все подробности в «Ещё», «Доступ и передача».
+Andere Einrichtung	Другое учреждение
+Aus früheren Gerichten wählen	Выбрать из прежних блюд
+Bitte erst aktualisieren	Сначала обновите
+Bitte nimm mindestens Version 6.0.31.	Нужна версия не ниже 6.0.31.
+Code abgelaufen	Срок действия кода истёк
+Code für die Sicherung aus Zwergentakt: {0}	Код резервной копии Zwergentakt: {0}
+Code für diese Sicherung	Код этой резервной копии
+Damit ein neues Handy nicht mit allem auf einmal beginnt. Ausgewählt ist, was im Alter deines Kindes die meisten brauchen. Alles andere ist da und nur ausgeblendet: Unten auf der Seite „Orga“ steht, was fehlt und wo du es einblendest, und die Suche unter „Mehr“ findet alles.	Чтобы новый телефон не начинал сразу со всего. Выбрано то, что чаще всего нужно в возрасте вашего ребёнка. Всё остальное на месте, просто скрыто: внизу страницы «Orga» видно, чего не хватает и где это включить, а поиск в разделе «Ещё» находит всё.
+Das entfernte Gerät kennt euren bisherigen Schlüssel noch. Mit einem neuen kann es nichts mehr lesen, was Familien euch ab jetzt schicken.\n\nDanach zeigt ihr den anderen Geräten euren Stand, und jede Familie scannt euren Verbindungscode einmal neu. Kinder und Dokumente bleiben.	Удалённое устройство ещё знает ваш прежний ключ. С новым оно уже не прочитает то, что семьи пришлют вам с этого момента.\n\nПосле этого вы показываете своё состояние другим устройствам, а каждая семья ещё раз сканирует ваш код соединения. Дети и документы остаются.
+Das sind neue Eltern. Vergleiche die Prüfzahl mit der auf ihrem Handy:\n\n{0}	Это новые родители. Сравните контрольное число с числом на их телефоне:\n\n{0}
+Der Code kommt aus einer älteren Version. Aktualisiere Zwergentakt auf dem anderen Handy und zeige den Code dort noch einmal.	Код создан в более старой версии. Обновите Zwergentakt на другом телефоне и покажите там код ещё раз.
+Die .ics-Datei lesen zum Beispiel Google Kalender, Outlook und Apple ein. Private Termine fehlen darin ganz. Spätere Änderungen kommen dort nicht von selbst an.	Файл .ics читают, например, Google Календарь, Outlook и Apple. Личных событий в нём нет совсем. Последующие изменения сами туда не попадают.
+Die Einladung gilt 7 Tage. Auf dem anderen Handy muss mindestens Version 6.0.31 installiert sein.	Приглашение действует 7 дней. На другом телефоне нужна версия не ниже 6.0.31.
+Die Rolle bestimmt, was jemand sehen und ändern darf. Jede Person hat einen eigenen Schlüssel, und jedes Handy prüft, von wem eine Änderung kommt. Bereiche, die jemand nicht sehen soll, liegen für diese Person unlesbar in der Datei. Das gilt, sobald alle Handys mindestens Version 6.0.31 haben. Wer die Familie verlässt, kann Neues nicht mehr lesen, behält aber, was schon auf dem Handy war.	Роль определяет, что человек может видеть и менять. У каждого свой ключ, и каждый телефон проверяет, от кого пришло изменение. Разделы, которые человеку видеть не следует, в файле для него нечитаемы. Это действует, как только на всех телефонах будет версия не ниже 6.0.31. Кто покинул семью, не прочитает ничего нового, но сохранит то, что уже было на телефоне.
+Die gemeinsame Datei kommt nicht von Eltern eurer Familie. Sobald ein Elternteil abgleicht, geht es weiter.	Общий файл создан не родителями вашей семьи. Как только кто-то из родителей выполнит синхронизацию, всё продолжится.
+Die Übersicht aller Zähne lässt sich als Bild versenden oder ausdrucken.	Обзор всех зубов можно отправить или распечатать как картинку.
+Diese Rückgabe gilt nicht mehr. Jeder Code zählt nur einmal. Eure Einträge bleiben, wie sie sind.	Этот возврат больше не действует. Каждый код засчитывается один раз. Ваши записи остаются без изменений.
+Diese Übergabe gilt nicht mehr, jeder Code zählt nur einmal. Lass dir von den Eltern einen neuen zeigen.	Эта передача больше не действует, каждый код засчитывается один раз. Попросите родителей показать новый.
+Dieser Code öffnet deine Sicherungen auf einem anderen Handy. Ohne ihn kommt auch dort niemand an deine Einträge, auch du nicht. Er gilt für alle Sicherungen ab jetzt.	Этот код открывает ваши резервные копии на другом телефоне. Без него там никто не получит доступ к вашим записям, даже вы. Он действует для всех копий с этого момента.
+Dieses Gerät kann nicht prüfen, von wem der Code kommt. Zeigt ihn noch einmal neu, er gilt eine Stunde. Ist das andere Gerät neu im Team oder hat es eine ältere Version, gleicht euch zuerst mit dem Gerät eines Admins ab.	Это устройство не может проверить, от кого код. Покажите его ещё раз, он действует час. Если другое устройство в команде новое или на нём старая версия, сначала синхронизируйтесь с устройством администратора.
+Du bestimmst, wer was sieht	Вы решаете, кто что видит
+Eigene Rechte	Свои права
+Eigene Schlüssel für jede Person kommen beim nächsten Abgleich eines Elternteils.	Свои ключи для каждого появятся при следующей синхронизации кого-то из родителей.
+Eigene Schlüssel für jede Person kommen, sobald alle mindestens Version 6.0.31 haben. Es fehlt noch: {0}	Свои ключи для каждого появятся, как только у всех будет версия не ниже 6.0.31. Ещё не готовы: {0}
+Ein Code gilt nur eine Stunde. Lass ihn auf dem anderen Handy noch einmal zeigen. Hilft das nicht, geht auf einem der beiden Handys die Uhr falsch.	Код действует только час. Попросите показать его на другом телефоне ещё раз. Если не поможет, на одном из телефонов неверно идут часы.
+Ein Code zur Übergabe gilt eine Stunde und nur einmal, eine Einladung 7 Tage. Für jede Übergabe gibt es neue Schlüssel.	Код передачи действует час и только один раз, приглашение 7 дней. Для каждой передачи создаются новые ключи.
+Ein Code, der alles öffnet, entfällt. Jedes Handy prüft selbst, wer was ändern durfte, und verborgene Bereiche kann niemand sonst lesen. Die App stellt von selbst um, sobald alle Handys der Familie diese Version haben.	Кода, который открывает всё, больше нет. Каждый телефон сам проверяет, кто что мог менять, а скрытые разделы никто другой не прочитает. Приложение перейдёт на это само, как только на всех телефонах семьи будет эта версия.
+Einkaufslisten, Essensplan, To-do-Liste, Budget, Vorrat und Packlisten	Списки покупок, домашнее меню, список дел, бюджет, запасы и списки вещей
+Entfernt es im Team und sagt sofort eurem Träger Bescheid. Eine Meldung an die Datenschutzaufsicht kann innerhalb von 72 Stunden nötig sein. Das verlorene Gerät behält den bisherigen Schlüssel eurer Organisation. Nehmt danach einen neuen, die App fragt beim Entfernen. Dann scannen die Familien euren Verbindungscode einmal neu.	Удалите его из команды и сразу сообщите своему руководству. В течение 72 часов может понадобиться уведомление органа по защите данных. Потерянное устройство сохраняет прежний ключ вашей организации. Затем создайте новый, приложение спросит при удалении. После этого семьи ещё раз сканируют ваш код соединения.
+Essen eintragen: {0}	Записать еду: {0}
+Essensplan	Домашнее меню
+Essensplan für zu Hause (Beta)	Домашнее меню (бета)
+Freiwillig. Deine Sicherungen öffnet nur dein Wiederherstellungscode.	По желанию. Ваши резервные копии открывает только ваш код восстановления.
+Frühere Gerichte	Прежние блюда
+Für andere Kalender (.ics)	Для других календарей (.ics)
+Für den Anfang genügt wenig, der Rest bleibt ausgeblendet. Tippe an, was ihr sonst noch braucht. In den Einstellungen könnt ihr das jederzeit ändern.	Для начала хватит немногого, остальное скрыто. Нажмите на то, что вам ещё нужно. В настройках это можно изменить в любой момент.
+Für den Anfang ist ausgewählt, was zum Alter passt. Tippe an, was dazukommt oder weg soll. In den Einstellungen könnt ihr das jederzeit ändern.	Для начала выбрано то, что подходит по возрасту. Нажмите на то, что нужно добавить или убрать. В настройках это можно изменить в любой момент.
+Gelten die Rechte auch, wenn jemand trickst?	Действуют ли права, если кто-то хитрит?
+Gerade ausgeblendet, zurück unter „Menüs anpassen“: {0}	Сейчас скрыто, вернуть можно в «Настроить меню»: {0}
+Gesichert. Nur er öffnet deine Sicherungen auf einem anderen Handy.	Защищено. Ваши резервные копии на другом телефоне открывает только этот код.
+Gib den Code ein, den du zu dieser Sicherung notiert oder bekommen hast. Ältere Sicherungen öffnet ein Code aus eurer Familie, der damals auf dem Handy eines anderen Elternteils bei deinem Namen stand.	Введите код, который вы записали или получили для этой копии. Старые копии открывает код вашей семьи, который тогда был рядом с вашим именем на телефоне второго родителя.
+Hat jede Person ihren eigenen Schlüssel, kann das Handy nicht gezeigte Bereiche auch in der Datei nicht lesen. Den Stand zeigt die Seite „Familie“ beim Abgleich.	Если у каждого свой ключ, телефон не прочитает скрытые разделы и в файле. Состояние видно на странице «Семья» в синхронизации.
+Heute zu Hause	Сегодня дома
+Ihr seid schon mit einer Einrichtung dieses Namens verbunden, aber der Schlüssel ist ein anderer. Das ist richtig, wenn sie ihn erneuert hat. Frag dort nach und vergleiche die Prüfzahl:\n\n{0}	Вы уже связаны с учреждением с таким названием, но ключ другой. Это правильно, если его обновили. Уточните там и сравните контрольное число:\n\n{0}
+Ja, sobald alle Handys der Familie mindestens Version 6.0.31 haben. Dann hat jede Person einen eigenen Schlüssel und unterschreibt damit, was sie einträgt. Jedes Handy prüft selbst, ob die Person das durfte, und übergeht alles andere. Bereiche, die jemand nicht sehen soll, liegen für diese Person unlesbar in der Datei. Einen Code, der alles öffnet, gibt es nicht mehr.\n\nEine Einladung gilt für eine Person, ein Handy und 7 Tage. Ein QR-Code zur Übergabe gilt eine Stunde und nur einmal. Was jemand schon gesehen hat, kann auch ein neuer Schlüssel nicht zurückholen.	Да, как только на всех телефонах семьи будет версия не ниже 6.0.31. Тогда у каждого есть свой ключ, которым подписываются записи. Каждый телефон сам проверяет, имел ли человек на это право, и пропускает всё остальное. Разделы, которые человеку видеть не следует, в файле для него нечитаемы. Кода, который открывает всё, больше нет.\n\nПриглашение действует для одного человека, одного телефона и 7 дней. QR-код передачи действует час и только один раз. То, что кто-то уже видел, не вернуть и новым ключом.
+Ja. Unter „Alle Termine“, „Archiv, Export und mehr“, „Kalender exportieren“ speicherst du eine Kalenderdatei mit der Endung .ics. Google Kalender, Outlook, Apple und viele andere lesen sie ein. Private Termine fehlen darin ganz. Die Datei ist eine Momentaufnahme: Ändert sich bei euch etwas, speicherst du sie neu.	Да. В «Все встречи и сроки», «Архив, экспорт и другое», «Экспортировать календарь» вы сохраняете файл календаря с расширением .ics. Его читают Google Календарь, Outlook, Apple и многие другие. Личных событий в нём нет совсем. Файл показывает состояние на данный момент: если что-то изменится, сохраните его заново.
+Jede Person hat ihren eigenen Schlüssel. Rechte gelten auch, wenn jemand eine veränderte App benutzt.	У каждого свой ключ. Права действуют, даже если кто-то использует изменённое приложение.
+Jede Person mit eigenem Schlüssel	У каждого свой ключ
+Jedes Handy prüft selbst, ob eine Änderung erlaubt war, auch wenn jemand eine veränderte App benutzt. Das gilt, sobald alle Handys mindestens Version 6.0.31 haben und jede Person ihren eigenen Schlüssel hat. Vorher verhindern die Rollen nur versehentliche Änderungen.	Каждый телефон сам проверяет, было ли изменение разрешено, даже если кто-то использует изменённое приложение. Это действует, как только на всех телефонах версия не ниже 6.0.31 и у каждого свой ключ. До этого роли предотвращают только случайные изменения.
+Kann ich unsere Termine in einen anderen Kalender mitnehmen?	Можно ли перенести наши события в другой календарь?
+Mit Code	С кодом
+Mit einem Code, den du dir einmal aufschreibst, oder mit einem eigenen Passwort. Beides öffnet die Sicherung auch auf einem neuen Handy. Auf diesem Handy fragt die App nicht danach.	Кодом, который вы один раз запишете, или своим паролем. И то и другое откроет копию и на новом телефоне. На этом телефоне приложение его не спрашивает.
+Neuer Schlüssel	Новый ключ
+Neuer Schlüssel für die Organisation?	Новый ключ для организации?
+Neuer Schlüssel gilt	Новый ключ действует
+Neuer Schlüssel von {0}?	Новый ключ от {0}?
+Nicht auf einem Handy mit der Rolle „Kind“, auch nicht über Suche, Sicherung oder Papierkorb. Auf deinem eigenen Handy hält die Elternsperre die Seite geschlossen. Eltern sowie Großeltern und Betreuung sehen und ändern sie, für andere Rollen gibst du sie frei.\n\nHat in der Familie jede Person ihren eigenen Schlüssel, liegt die Liste in der gemeinsamen Datei so verschlüsselt, dass ein Handy ohne dieses Recht sie nicht lesen kann. Fotos und Aufnahmen bleiben auf dem Handy, auf dem du sie gemacht hast.	Не на телефоне с ролью «Ребёнок», в том числе через поиск, резервную копию или корзину. На твоём телефоне страницу держит закрытой родительская блокировка. Родители, бабушки, дедушки и няни видят и меняют его, для других ролей ты можешь открыть доступ.\n\nЕсли в семье у каждого свой ключ, список в общем файле зашифрован так, что телефон без этого права его не прочитает. Фото и записи остаются на телефоне, на котором сделаны.
+Noch nicht notiert. Bis dahin öffnet deine Sicherungen jeder mit dieser App.	Ещё не записан. До этого ваши резервные копии откроет любой, у кого есть это приложение.
+Noch ungeschützt: Jeder mit dieser App kann deine Sicherung öffnen. Notiere den Wiederherstellungscode oder lege ein Passwort fest.	Пока без защиты: вашу копию откроет любой, у кого есть это приложение. Запишите код восстановления или задайте пароль.
+Nur dieser Code öffnet die Datei auf einem anderen Handy:\n\n{0}\n\nGibst du die Datei weiter, schick den Code getrennt davon. Auf diesem Handy brauchst du ihn nicht.	Файл на другом телефоне открывает только этот код:\n\n{0}\n\nЕсли передаёте файл, отправьте код отдельно. На этом телефоне он не нужен.
+Nur für {0}	Только для: {0}
+Ob ein Gericht zu Alter und Allergien passt, entscheidet ihr. Die App prüft das nicht.	Подходит ли блюдо по возрасту и аллергиям, решаете вы. Приложение этого не проверяет.
+Plane die Woche, sieh gleich, was es in Kita oder Schule gibt, und setze die Zutaten mit einem Tipp auf die Einkaufsliste. Zu finden unter „Orga“.	Спланируйте неделю, сразу посмотрите, что дают в детском саду или школе, и одним нажатием добавьте продукты в список покупок. Это в разделе «Orga».
+QR-Codes gelten nur kurz	QR-коды действуют недолго
+Rollen brauchen eigene Schlüssel	Ролям нужны свои ключи
+Schon beim Einladen legst du für jede Person einzeln fest, was sie sehen und ändern darf.	Уже при приглашении вы решаете для каждого отдельно, что можно видеть и менять.
+Schon benutzt	Уже использован
+Schon eingelesen	Уже прочитан
+Selbst festlegen, was zu sehen ist	Решить самостоятельно, что видно
+Sicher gelten Rollen erst, wenn alle Handys der Familie mindestens Version 6.0.31 haben. Bis dahin blendet die App nur aus. Was ein Handy früher schon bekommen hat, lässt sich nicht zurückholen.	Роли надёжны, только когда на всех телефонах семьи версия не ниже 6.0.31. До этого приложение лишь скрывает. То, что телефон уже получил раньше, вернуть нельзя.
+Speichere den Kalender als .ics-Datei, zum Beispiel für Google Kalender oder Outlook. Private Termine fehlen darin.	Сохраните календарь как файл .ics, например для Google Календаря или Outlook. Личных событий в нём нет.
+Stand	Состояние
+Steht auf der Einkaufsliste	Добавлено в список покупок
+Stimmt, erneuern	Верно, обновить
+Termine für andere Kalender	События для других календарей
+Tippe auf einen Tag und trage ein, was es gibt. Die Zutaten kommen auf Wunsch auf die Einkaufsliste.	Нажмите на день и запишите, что будет из еды. Продукты по желанию попадут в список покупок.
+Von Anfang an nur Eltern. Unter „Familie“, „Rollen und Berechtigungen“ gibst du ihn für andere frei, zum Ansehen oder zum Ändern. Jede Familie hat einen eigenen. Zusätzlich lässt er sich mit der Elternsperre schützen.\n\nDie Beträge stehen verschlüsselt in der gemeinsamen Datei der Familie. Hat jede Person ihren eigenen Schlüssel, kann sie dort nur lesen, wer das Recht dazu hat. Mit einer Bank verbindet sich die App nicht, und sie gibt keinen Rat zu Geldanlagen oder Krediten.	Сначала только родители. В разделе «Семья», «Роли и разрешения» ты открываешь его другим для просмотра или изменения. У каждой семьи свой. Его можно также защитить родительской блокировкой.\n\nСуммы хранятся в зашифрованном виде в общем файле семьи. Если у каждого свой ключ, прочитать их там может только тот, у кого есть право. К банку приложение не подключается и не даёт советов по вложениям и кредитам.
+Warum sehe ich am Anfang nicht alles?	Почему вначале видно не всё?
+Was darf die Person sehen und ändern?	Что этот человек может видеть и менять?
+Was es bei euch zu Hause gibt, für alle in dieser Familie. Dazu steht, was es an dem Tag in Kita oder Schule gibt.	Что едят у вас дома, для всех в этой семье. Рядом видно, что в этот день дают в детском саду или школе.
+Was es zu Hause gibt, mit Zutaten für die Einkaufsliste	Что едят дома, с продуктами для списка покупок
+Was kommt auf die Liste „{0}“?	Что добавить в список «{0}»?
+Wie soll deine Sicherung geschützt sein?	Как защитить вашу резервную копию?
+Wiederherstellungscode für Zwergentakt: {0}\n\nEr öffnet deine Sicherungen: Mehr, Daten und Sicherung, Sicherung einlesen. Fragt die App nach einem Passwort, tippe auf „Passwort vergessen“.	Код восстановления Zwergentakt: {0}\n\nОн открывает ваши резервные копии: Ещё, Данные и резервная копия, Загрузить резервную копию. Если приложение спросит пароль, нажмите «Не помню пароль».
+Zahnkalender als Bild	Календарь зубов картинкой
+Zahnkalender versenden	Отправить календарь зубов
+Zahnkalender von {0}	Календарь зубов: {0}
+Zeigt jetzt allen Geräten im Team euren Stand und den Familien beim nächsten Mal den Verbindungscode.	Покажите сейчас своё состояние всем устройствам команды, а семьям в следующий раз код соединения.
+Zutaten (optional), je Zeile eine	Продукты (необязательно), каждый с новой строки
+Zutaten auf die Einkaufsliste ({0})	Продукты в список покупок ({0})
+Zutaten: {0}	Продукты: {0}
+{0} in Kita oder Schule: {1}	{0} в детском саду или школе: {1}
+{0} tippt auf „Code der Eltern scannen“ und hält die Kamera hierauf. Nur dieses eine Handy kann den Code öffnen, und er gilt eine Stunde. Bestätige erst, wenn die Kinder dort zu sehen sind.	{0} нажимает «Сканировать код родителей» и наводит камеру сюда. Код откроет только этот телефон, и он действует час. Подтвердите, только когда там видны дети.
+Frühstück	Завтрак
+Mittagessen	Обед
+Abendessen	Ужин
+Zwischendurch	Перекус

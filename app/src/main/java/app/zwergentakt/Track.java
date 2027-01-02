@@ -15,7 +15,7 @@ final class Track {
     static final String[] KEYS = {SLEEP, DRINK, FOOD, DIAPER, HEALTH, GROWTH, KITA, SCHOOL};
     static final String[] EMOJI = {"😴", "🍼", "🥣", "🧷", "💊", "📏", "🧃", "🎒"};
     static final String[] NAMES = {"Schlaf", "Trinken", "Essen", "Windeln", "Medikamente und Krankheit", "Wachstum und Entwicklung", "Kita", "Schule und Aufgaben"};
-    static final String[] TEXTS = {"Eingeschlafen, aufgewacht und wann es wieder müde wird", "Flasche, Stillen und Abpumpen", "Mahlzeiten und was vertragen wird", "Windeln und Töpfchen",
+    static final String[] TEXTS = {"Eingeschlafen, aufgewacht und wann die nächste Müdigkeit kommt", "Flasche, Stillen und Abpumpen", "Mahlzeiten und was vertragen wird", "Windeln und Töpfchen",
             "Medikamente, Temperatur und Krankheiten", "Gewicht, Größe, Zähne und erste Male", "Mitbringliste, Schließtage, Speiseplan und wer abholen darf", "Hausaufgaben, Stundenplan, Sterne, Taschengeld und Medienzeit"};
 
     /** Welche Punkte zu einem Bereich gehören. Was hier fehlt, bleibt immer sichtbar. */
@@ -86,6 +86,13 @@ final class Track {
         if (need.isEmpty()) return;
         if (!need.contains("care") && !hidden.contains("Kita")) hidden.add("Kita");
         if (!need.contains("school") && !hidden.contains("Speiseplan")) hidden.add("Speiseplan");
+    }
+
+    /** Was im Alter des Kindes die meisten festhalten, als Vorschlag für den Anfang. Ohne Geburtstag bleibt alles. Die Grenzen sind eigene Annahmen. */
+    static List<String> start(double months) {
+        if (months < 0) return new ArrayList<>();
+        return chosen(months < 5 ? Arrays.asList(SLEEP, DRINK, DIAPER, HEALTH) : months < 12 ? Arrays.asList(SLEEP, DRINK, FOOD, DIAPER, HEALTH)
+                : months < 36 ? Arrays.asList(SLEEP, FOOD, HEALTH, KITA) : months < 72 ? Arrays.asList(HEALTH, GROWTH, KITA) : Arrays.asList(HEALTH, SCHOOL), months);
     }
 
     /** Ergänzt die Knöpfe der gewählten Bereiche, vor „Mehr eintragen“ oder am Ende. */

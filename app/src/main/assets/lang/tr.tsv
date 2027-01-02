@@ -182,7 +182,7 @@ Bayerisches Landesamt für Gesundheit	Bavyera Sağlık Dairesi
 Bundesinstitut für Öffentliche Gesundheit	Almanya Federal Halk Sağlığı Enstitüsü
 Niemals schütteln	Asla sarsma
 Auf dem Rücken schlafen	Sırtüstü uyutma
-Lege dein Baby zum Schlafen immer auf den Rücken, auch tagsüber. Das ist der wichtigste Schutz vor dem plötzlichen Kindstod. Wach darf es unter Aufsicht gern auf dem Bauch liegen.	Bebeğini uyumak için her zaman sırtüstü yatır, gündüz de. Ani bebek ölümüne karşı en önemli korunma budur. Uyanıkken gözetim altında yüzüstü yatabilir.
+Lege dein Baby zum Schlafen immer auf den Rücken, auch tagsüber. Das ist der wichtigste Schutz vor dem plötzlichen Kindstod. Wach darf dein Baby unter Aufsicht gern auf dem Bauch liegen.	Bebeğini uyumak için her zaman sırtüstü yatır, gündüz de. Ani bebek ölümüne karşı en önemli korunma budur. Uyanıkken gözetim altında yüzüstü yatabilir.
 Eigenes Bett im Elternzimmer	Ebeveyn odasında kendi yatağı
 Im ersten Jahr schläft dein Baby am sichersten im eigenen Bett bei euch im Zimmer, auf einer festen Matratze. Schlaft nicht zusammen auf dem Sofa.	İlk yıl bebeğin en güvenli şekilde sizin odanızda, kendi yatağında ve sert bir minderde uyur. Birlikte kanepede uyumayın.
 Schlafsack statt Decke	Battaniye yerine uyku tulumu
@@ -194,7 +194,7 @@ Halte die Umgebung deines Babys rauchfrei. Rauch gehört zu den größten Risike
 Schnuller zum Schlafen	Uyurken emzik
 Bei Babys, die regelmäßig einen Schnuller nehmen, scheint er das Risiko zu senken. Biete ihn an, sobald sich das Stillen eingespielt hat.	Düzenli emzik kullanan bebeklerde riski azalttığı görülüyor. Emzirme iyi oturduğunda ver.
 Müdigkeit erkennen	Uykusunun geldiğini anlama
-Gähnt dein Baby oder wendet es den Kopf ab, ist es Zeit fürs Bett. Übermüdet fällt das Einschlafen schwerer.	Bebeğin esniyorsa veya başını çeviriyorsa yatma vakti gelmiştir. Aşırı yorulan bebek daha zor uykuya dalar.
+Gähnt dein Baby oder dreht den Kopf weg, ist Zeit fürs Bett. Übermüdet fällt das Einschlafen schwerer.	Bebeğin esniyorsa veya başını çeviriyorsa yatma vakti gelmiştir. Aşırı yorulan bebek daha zor uykuya dalar.
 Gleiche Zeit, gleicher Ort	Aynı saat, aynı yer
 Lege dein Kind möglichst zur gleichen Zeit, am gleichen Ort und mit demselben Ritual schlafen.	Bebeğini mümkünse aynı saatte, aynı yerde ve aynı ritüelle uyut.
 Tag und Nacht lernen	Gece ile gündüzü öğrenme
@@ -202,7 +202,7 @@ Nach etwa vier bis sechs Wochen wird der Schlaf regelmäßiger. Feste Zeiten fü
 Nachts aufwachen ist normal	Gece uyanmak normaldir
 In den ersten sechs Monaten wachen Babys nachts normalerweise auf. Durchschlafen heißt in diesem Alter höchstens sechs bis acht Stunden am Stück.	İlk altı ayda bebeklerin gece uyanması normaldir. Bu yaşta kesintisiz uyku en fazla altı ila sekiz saat demektir.
 Erst mal danebensetzen	Önce yanına otur
-Liegt dein Baby unruhig im Bett, musst du es nicht sofort hochnehmen. Setz dich dazu, halte sein Händchen oder streichle seinen Kopf.	Bebeğin yatakta huzursuzsa onu hemen kucağına almak zorunda değilsin. Yanına otur, elini tut veya başını okşa.
+Liegt dein Baby unruhig im Bett, warte mit dem Hochnehmen ruhig einen Moment. Setz dich dazu, halte eine kleine Hand oder streichle den Kopf.	Bebeğin yatakta huzursuzsa onu hemen kucağına almak zorunda değilsin. Yanına otur, elini tut veya başını okşa.
 Abends ruhig werden	Akşamları sakin
 Tagsüber viel freies Spiel, kurz vor dem Schlafen nichts Aufregendes mehr.	Gündüz bol serbest oyun, uykudan hemen önce heyecanlı bir şey yok.
 Fieber in den ersten drei Monaten	İlk üç ayda ateş
@@ -680,7 +680,7 @@ Code eintippen	Kodu yaz
 Code scannen	Kod tara
 Code: {0}	Kod: {0}
 Dafür braucht es das gemeinsame Profil auf beiden Handys. Die Stunden daneben gehen auch ohne.	Bunun için iki telefonda da ortak profil gerekir. Yandaki saatler onsuz da çalışır.
-Dafür wäre Aufwachen bis {0} Uhr günstig. Das ist kein Muss: Schläft dein Baby länger, wird es abends einfach später müde.	Bunun için en geç {0} uyanmak iyi olur. Zorunlu değil: Bebeğin daha uzun uyursa akşam uykusu sadece daha geç gelir.
+Dafür wäre Aufwachen bis {0} Uhr günstig. Das ist kein Muss: Schläft dein Baby länger, kommt die Müdigkeit abends einfach später.	Bunun için en geç {0} uyanmak iyi olur. Zorunlu değil: Bebeğin daha uzun uyursa akşam uykusu sadece daha geç gelir.
 Das Ende muss nach dem Beginn liegen.	Bitiş, başlangıçtan sonra olmalı.
 Das Foto konnte nicht gelesen werden.	Fotoğraf okunamadı.
 Das Foto konnte nicht gespeichert werden.	Fotoğraf kaydedilemedi.
@@ -1047,7 +1047,7 @@ Soll es mit dem Schlafen gegen {0} Uhr klappen, wäre jetzt sanftes Wecken gut. 
 Spieluhr zum Einschlafen	Uykuya dalmak için müzik kutusu
 Sprachnotiz gespeichert	Sesli not kaydedildi
 Später	Daha sonra
-Startet euer letztes Geräusch, zuletzt {0}, kurz vor der errechneten Aufwachzeit ganz sanft wieder. Vielleicht schläft dein Baby dann weiter. Es endet nach der erwarteten Zeit oder wenn du Aufgewacht tippst.	Son sesinizi (en son {0}), hesaplanan uyanma saatinden hemen önce çok hafifçe yeniden başlatır. Belki bebeğin uyumaya devam eder. Beklenen süreden sonra veya Uyandı’ya dokununca durur.
+Startet euer letztes Geräusch, zuletzt {0}, kurz vor der errechneten Aufwachzeit ganz sanft wieder. Vielleicht schläft dein Baby dann weiter. Das Geräusch endet nach der erwarteten Zeit oder wenn du Aufgewacht tippst.	Son sesinizi (en son {0}), hesaplanan uyanma saatinden hemen önce çok hafifçe yeniden başlatır. Belki bebeğin uyumaya devam eder. Beklenen süreden sonra veya Uyandı’ya dokununca durur.
 Statistik	İstatistik
 Std	sa
 Sticker ist fertig: {0}	Çıkartma hazır: {0}
@@ -1079,7 +1079,7 @@ Tippe einen Zahn an, sobald er zu sehen oder zu fühlen ist. Rechts und links ge
 Tippe nach dem Aufwachen auf der Seite Heute eine Stimmung an, dann erscheint hier die Auswertung.	Uyandıktan sonra Bugün sayfasında bir ruh haline dokun, değerlendirme burada görünür.
 Tippe, sobald dein Baby schläft oder aufwacht	Bebeğin uyuyunca veya uyanınca dokun
 Tippe, um die erste Packung einzutragen	İlk paketi girmek için dokun
-Tippen, wenn es schläft	Uyuyunca dokun
+Beim Einschlafen antippen	Uyuyunca dokun
 Trage beim Geburtstag das echte Datum ein. Kam dein Baby mehr als drei Wochen zu früh, rechnet die App Schlaf und Tipps bis zum zweiten Geburtstag ab dem errechneten Termin. U-Untersuchungen und Impfungen richten sich nach dem Geburtstag. Mädchen oder Junge braucht nur die Wachstumskurve. Die Daten bleiben auf diesem Handy, außer du teilst sie selbst.	Doğum günü olarak gerçek tarihi gir. Bebeğin üç haftadan fazla erken doğduysa uygulama uykuyu ve ipuçlarını ikinci yaş gününe kadar beklenen doğum tarihine göre hesaplar. U muayeneleri ve aşılar doğum gününe göredir. Kız veya erkek bilgisi sadece büyüme eğrisi için gerekir. Sen paylaşmadıkça veriler bu telefonda kalır.
 Trage die erste Flasche bitte in der App ein, danach reicht ein Tipp.	İlk biberonu uygulamada gir, sonra bir dokunuş yeter.
 Trage ein, was du probiert hast. Mit der Zeit siehst du hier, was am häufigsten hilft.	Ne denediğini kaydet. Zamanla en sık neyin yardımcı olduğunu burada görürsün.
@@ -1337,7 +1337,7 @@ Handys entfernen	Telefonları kaldır
 Anderes Handy: Version 1.10 oder älter	Diğer telefon: sürüm 1.10 veya daha eski
 Entfernt. Einträge bleiben erhalten. Benutzt jemand die App dort weiter, erscheint das Handy wieder.	Kaldırıldı. Kayıtlar kalır. Orada biri uygulamayı kullanmaya devam ederse telefon yeniden görünür.
 Könnte jetzt müde sein	Şimdi uykusu gelmiş olabilir
-Die Wachzeit ist nur ein Richtwert, auch nach der Nacht. Die App rechnet mit, wie lange dein Baby zuletzt geschlafen hat und um welche Uhrzeit es sonst einschläft. Achte immer auch auf Zeichen von Müdigkeit.	Uyanıklık süresi sadece yaklaşık bir değerdir, geceden sonra da. Uygulama, bebeğinin son olarak ne kadar uyuduğunu ve genelde saat kaçta uykuya daldığını hesaba katar. Uyku işaretlerine de her zaman dikkat et.
+Die Wachzeit ist nur ein Richtwert, auch nach der Nacht. Die App rechnet mit, wie lange dein Baby zuletzt geschlafen hat und wann sonst Schlafenszeit ist. Achte immer auch auf Zeichen von Müdigkeit.	Uyanıklık süresi sadece yaklaşık bir değerdir, geceden sonra da. Uygulama, bebeğinin son olarak ne kadar uyuduğunu ve genelde saat kaçta uykuya daldığını hesaba katar. Uyku işaretlerine de her zaman dikkat et.
 , erledigt	, tamam
 , offen	, açık
 112 anrufen	112’yi ara
@@ -1394,7 +1394,7 @@ Die ersten Wörter und alles, worüber ihr später noch lachen wollt.	İlk kelim
 Du siehst alles, unabhängig vom Alter.	Yaştan bağımsız olarak her şeyi görürsün.
 Eigene Karte, gern mit Emoji davor	Kendi kartın, istersen başına emoji koy
 Eigenes	Kendi
-Ein Bild je Schritt. Dein Kind sieht, was als Nächstes kommt, und tippt es selbst an.	Her adım için bir resim. Çocuğun sıradakini görür ve kendisi dokunur.
+Ein Bild je Schritt. Dein Kind sieht, was als Nächstes kommt, und tippt das Bild selbst an.	Her adım için bir resim. Çocuğun sıradakini görür ve kendisi dokunur.
 Eine eingelöste Belohnung bleibt in der Liste, damit die Sterne stimmen.	Kullanılan ödül listede kalır, böylece yıldızlar doğru olur.
 Einlösen	Kullan
 Einpacken für {0}	{0} için hazırla
@@ -1445,7 +1445,7 @@ Letztes Gewicht	Son kilo
 Mathe\nDeutsch\nSport	Matematik\nTürkçe\nBeden eğitimi
 Matschhose	Su geçirmez pantolon
 Medienzeit	Ekran süresi
-Medikamente, die es regelmäßig nimmt	Düzenli aldığı ilaçlar
+Medikamente, die regelmäßig nötig sind	Düzenli aldığı ilaçlar
 Menge ohne Stoppuhr eintragen	Miktarı kronometresiz gir
 Mit Erinnerung am Tag davor	Bir gün önce hatırlatmayla
 Mit Packliste für den nächsten Tag	Ertesi gün için çanta listesiyle
@@ -1510,7 +1510,7 @@ Von wem oder wofür (optional)	Kimden veya ne için (isteğe bağlı)
 War fällig: {0}	Günü geçti: {0}
 Was dein Kind hat, bekommen und ausgegeben hat.	Çocuğunun sahip olduğu, aldığı ve harcadığı.
 Was die Kita braucht	Kreşe gerekenler
-Was es damit meint (optional)	Bununla ne demek istiyor (isteğe bağlı)
+Was damit gemeint ist (optional)	Bununla ne demek istiyor (isteğe bağlı)
 Was hat dein Kind gesagt?	Çocuğun ne dedi?
 Was in der Kita liegen soll, wann sie zu hat und wer abholen darf.	Kreşte neler bulunmalı, ne zaman kapalı ve kimin alabileceği.
 Was ist jeden Tag dran?	Her gün ne yapılacak?
@@ -1575,7 +1575,7 @@ Neu anfangen	Yeniden başla
 Noch keine Sicherung	Henüz yedek yok
 Ohne Sicherung weiter	Yedeksiz devam et
 Reiter Orga	Orga sekmesi
-Schläft dein Kind ein, tippe auf „Eingeschlafen“. Wacht es auf, tippe auf „Aufgewacht“. Den Rest berechnet die App.	Çocuğun uyuyunca “Uyudu”ya dokun. Uyanınca “Uyandı”ya dokun. Gerisini uygulama hesaplar.
+Tippe beim Einschlafen auf „Eingeschlafen“ und beim Aufwachen auf „Aufgewacht“. Den Rest berechnet die App.	Çocuğun uyuyunca “Uyudu”ya dokun. Uyanınca “Uyandı”ya dokun. Gerisini uygulama hesaplar.
 Schritt {0} von {1}	Adım {0} / {1}
 Sicherung, Erinnerungen und wie die App funktioniert	Yedekleme, hatırlatmalar ve uygulamanın çalışması
 Sie meldet sich 10 Minuten, bevor dein Kind wohl müde wird.	Çocuğunun uykusu gelmeden 10 dakika önce haber verir.
@@ -2078,7 +2078,7 @@ Mitteilung, wenn der Tiefschlaf beginnt	Derin uyku başlayınca bildirim
 Kommt einmal je Schlaf, ohne Ton und Vibration, und weckt kurz das Display. Gilt nur auf diesem Handy und schweigt im Arbeitsmodus.	Her uykuda bir kez, sessiz ve titreşimsiz gelir ve ekranı kısa süre açar. Sadece bu telefonda geçerlidir, iş modunda susar.
 Vermutlich Tiefschlaf	Muhtemelen derin uyku
 Geschätzt nach Alter und Schlafdauer. Vielleicht ein guter Moment zum Ablegen oder Rausschleichen.	Yaşa ve uyku süresine göre tahmin. Belki yatırmak veya sessizce çıkmak için iyi bir an.
-Wie schläft es gerade?	Şu anda nasıl uyuyor?
+Wie ist der Schlaf gerade?	Şu anda nasıl uyuyor?
 Nur hinschauen, bitte nicht wecken.	Sadece bak, lütfen uyandırma.
 Tief: liegt still, atmet gleichmäßig	Derin: kıpırdamıyor, düzenli nefes alıyor
 Leicht: zuckt, Augen oder Gesicht bewegen sich	Hafif: irkiliyor, gözleri veya yüzü oynuyor
@@ -2180,7 +2180,7 @@ Erst leichter, dann schwerer	Önce hafifler, sonra ağırlaşır
 In den ersten Tagen nehmen Babys etwas ab. Nach etwa einer Woche, spätestens um den zehnten Tag, ist das Geburtsgewicht meist wieder erreicht.	İlk günlerde bebekler biraz kilo verir. Yaklaşık bir hafta sonra, en geç onuncu gün civarında doğum kilosuna genelde yeniden ulaşılır.
 So viel Zunahme ist üblich	Bu kadar kilo alımı normaldir
 In den ersten beiden Monaten sind es etwa 170 bis 330 Gramm pro Woche.	İlk iki ayda haftada yaklaşık 170–330 gramdır.
-Trinkt es genug?	Yeterince içiyor mu?
+Trinkt dein Baby genug?	Yeterince içiyor mu?
 Fünf oder mehr nasse Windeln am Tag und heller Urin sind ein gutes Zeichen, sobald genug Milch fließt.	Yeterli süt geldikten sonra günde beş veya daha fazla ıslak bez ve açık renkli idrar iyi bir işarettir.
 Der Nabel	Göbek
 Der Rest der Nabelschnur trocknet ein und fällt nach etwa zwei Wochen ab. Halte ihn sauber und trocken und klappe die Windel darunter um.	Göbek kordonunun kalan kısmı kurur ve yaklaşık iki hafta sonra düşer. Temiz ve kuru tut, bezi altından katla.
@@ -2191,7 +2191,7 @@ Der Körper braucht etwa sechs bis acht Wochen. Der Abwasch zählt nicht zur Rü
 Frühe Hilfen	Erken destek (Frühe Hilfen)
 Kostenlose Unterstützung für Familien von der Schwangerschaft bis zum dritten Geburtstag. Niemand muss dafür ein Problem beweisen.	Almanya’da gebelikten üçüncü yaş gününe kadar aileler için ücretsiz destek. Bunun için kimsenin bir sorunu kanıtlaması gerekmez.
 Beim Baby gleich in die Praxis	Bebekte hemen doktora
-Fieber ab 38 Grad, es trinkt nicht, ist schlapp oder kaum zu wecken, hat einen Ausschlag oder kaum nasse Windeln. Ist die Praxis zu: 116 117.	38 dereceden itibaren ateş, içmiyor, halsiz veya zor uyanıyor, döküntüsü var ya da neredeyse hiç ıslak bezi yok. Muayenehane kapalıysa: 116 117.
+Fieber ab 38 Grad, dein Baby trinkt nicht, ist schlapp oder kaum zu wecken, hat einen Ausschlag oder kaum nasse Windeln. Ist die Praxis zu: 116 117.	38 dereceden itibaren ateş, içmiyor, halsiz veya zor uyanıyor, döküntüsü var ya da neredeyse hiç ıslak bezi yok. Muayenehane kapalıysa: 116 117.
 Beim Nabel nachfragen	Göbek için danış
 Er ist gerötet oder geschwollen oder es tritt Flüssigkeit aus. Zeig ihn der Hebamme oder der Praxis.	Kızarmış veya şişmiş ya da sıvı geliyor. Ebeye veya doktora göster.
 Bei der Mutter gleich in die Praxis	Annede hemen doktora
@@ -2242,7 +2242,7 @@ Schwere Atemnot oder bläuliche Lippen.	Ağır nefes darlığı veya mavimsi dud
 Schwere Atemnot, das Kind ringt nach Luft.	Ağır nefes darlığı, çocuk nefes almak için çabalıyor.
 Sehr starke Schmerzen, das Kind ist blass und schreit ununterbrochen.	Çok şiddetli ağrı, çocuk solgun ve durmadan bağırıyor.
 Selbst helfen	Kendiniz yardım edin
-Spielt es ganz normal weiter: 24 Stunden gut beobachten, denn Beschwerden können später kommen.	Normal oynamaya devam ediyorsa: 24 saat iyi gözlemle, çünkü şikâyetler sonra gelebilir.
+Spielt das Kind ganz normal weiter: 24 Stunden gut beobachten, denn Beschwerden können später kommen.	Normal oynamaya devam ediyorsa: 24 saat iyi gözlemle, çünkü şikâyetler sonra gelebilir.
 Sturz auf den Kopf	Kafa üstü düşme
 Unter drei Monaten gilt: bei Fieber ab 38 Grad, bei Husten oder wenn das Baby nicht trinkt, immer gleich ärztlich untersuchen lassen.	Üç ayın altında: 38 dereceden itibaren ateşte, öksürükte veya bebek içmiyorsa her zaman hemen doktora muayene ettir.
 Unter zwei Jahren immer. Später: länger als zwei Tage, wirkt krank, hohes Fieber oder gelbe Punkte auf den Mandeln.	İki yaş altında her zaman. Sonra: iki günden uzun, hasta görünüyor, yüksek ateş veya bademciklerde sarı noktalar.
@@ -2251,7 +2251,7 @@ Viel trinken lassen, Ruhe, leicht anziehen. Fiebersaft nur, wenn es dem Kind sch
 Viel trinken, Ruhe, feuchte Luft im Zimmer, Kochsalztropfen für die Nase. Keine Öle mit Menthol oder Eukalyptus.	Bol sıvı, dinlenme, odada nemli hava, burna tuzlu su damlası. Mentollü veya okaliptüslü yağ yok.
 War bewusstlos, auch nur kurz. Krampft, erbricht, ist verwirrt oder ungewöhnlich müde, sieht doppelt oder schreit ununterbrochen.	Kısa süre bile olsa bilincini kaybetti. Havale geçiriyor, kusuyor, şaşkın veya alışılmadık derecede yorgun, çift görüyor ya da durmadan bağırıyor.
 Was hat dein Kind?	Çocuğunun nesi var?
-Wirkt es noch gesund: sofort den Giftnotruf eures Bundeslands anrufen und erst danach etwas tun.	Hâlâ sağlıklı görünüyorsa: hemen bölgenizin zehir danışma merkezini ara, ancak ondan sonra bir şey yap.
+Wirkt das Kind noch gesund: sofort den Giftnotruf eures Bundeslands anrufen und erst danach etwas tun.	Hâlâ sağlıklı görünüyorsa: hemen bölgenizin zehir danışma merkezini ara, ancak ondan sonra bir şey yap.
 Wohin bei Beschwerden?	Şikâyette nereye?
 Wann zum Arzt (BIÖG)	Ne zaman doktora (BIÖG)
 Anlaufstellen bei Krankheit (gesund.bund.de)	Hastalıkta başvuru yerleri (gesund.bund.de)
@@ -2388,7 +2388,7 @@ Der laufende Schlaf läuft weiter. Beenden kannst du ihn im Tagebuch.	Süren uyk
 Medikamente und Krankheit	İlaçlar ve hastalık
 Wachstum und Entwicklung	Büyüme ve gelişim
 Schule und Aufgaben	Okul ve görevler
-Eingeschlafen, aufgewacht und wann es wieder müde wird	Uykuya dalma, uyanma ve ne zaman yeniden yorulacağı
+Eingeschlafen, aufgewacht und wann die nächste Müdigkeit kommt	Uykuya dalma, uyanma ve ne zaman yeniden yorulacağı
 Flasche, Stillen und Abpumpen	Biberon, emzirme ve süt sağma
 Mahlzeiten und was vertragen wird	Öğünler ve neyin iyi geldiği
 Windeln und Töpfchen	Bezler ve lazımlık
@@ -2406,7 +2406,7 @@ Alle Werte sind nur Richtwerte, nehmt sie nicht zu ernst. Tippe, um mehr zu lese
 Nur Richtwerte. Jedes Kind ist anders, nehmt die Zahlen nicht zu ernst.	Yalnızca yaklaşık değerler. Her çocuk farklıdır, sayıları fazla ciddiye almayın.
 Warum die Werte nur Richtwerte sind	Değerler neden yalnızca yaklaşık
 Infos zu Krankheit und Unfall	Hastalık ve kaza bilgileri
-Allgemeine Informationen öffentlicher Stellen zum Nachlesen. Die App beurteilt nicht, was dein Kind hat. Wirkt es schwer krank oder bist du unsicher, hol immer Hilfe.	Okumak için resmi kurumların genel bilgileri. Uygulama çocuğunun nesi olduğunu değerlendirmez. Ağır hasta görünüyorsa ya da emin değilsen her zaman yardım al.
+Allgemeine Informationen öffentlicher Stellen zum Nachlesen. Die App beurteilt nicht, was dein Kind hat. Wirkt dein Kind schwer krank oder bist du unsicher, hol immer Hilfe.	Okumak için resmi kurumların genel bilgileri. Uygulama çocuğunun nesi olduğunu değerlendirmez. Ağır hasta görünüyorsa ya da emin değilsen her zaman yardım al.
 Warnzeichen für den Notruf 112	112’yi aramak için uyarı işaretleri
 Babys unter drei Monaten	Üç aydan küçük bebekler
 Themen zum Nachlesen	Okunacak konular
@@ -2629,7 +2629,7 @@ Eine Woche weiter	Bir hafta ileri
 Gericht, zum Beispiel Nudeln mit Tomatensoße	Yemek, örneğin domates soslu makarna
 Notiz (optional), zum Beispiel ohne Nüsse	Not (isteğe bağlı), örneğin fındıksız
 Schulferien	Okul tatilleri
-Für jedes Kind eigene, falls es in einem anderen Bundesland zur Schule geht. In den Ferien erinnert der Stundenplan nicht ans Packen.	Başka bir eyalette okula giden çocuk olabileceği için her çocuğa ayrı. Tatilde ders programı çanta hazırlamayı hatırlatmaz.
+Für jedes Kind eigene, falls die Schule in einem anderen Bundesland liegt. In den Ferien erinnert der Stundenplan nicht ans Packen.	Başka bir eyalette okula giden çocuk olabileceği için her çocuğa ayrı. Tatilde ders programı çanta hazırlamayı hatırlatmaz.
 Bundesland wählen	Eyalet seç
 Bundesland: {0}	Eyalet: {0}
 noch {0} Tage	{0} gün kaldı
@@ -2909,7 +2909,7 @@ Gerade bei den Eltern	Şu anda ebeveynlerde
 Notfallkarte und Nummern	Acil durum kartı ve numaralar
 Du sollst übernehmen: {0}. Bitte bestätigen.	Devralman isteniyor: {0}. Lütfen onayla.
 Tagesplan	Günlük plan
-Sobald dir ein Kind übergeben ist, erscheint es hier mit Notfallkarte und Tagesplan.	Sana bir çocuk teslim edilir edilmez burada acil durum kartı ve günlük planla görünür.
+Übergebene Kinder erscheinen hier mit Notfallkarte und Tagesplan.	Sana bir çocuk teslim edilir edilmez burada acil durum kartı ve günlük planla görünür.
 Eigenes Kind eintragen	Kendi çocuğunu ekle
 Angeboten. {0} bekommt eine Nachricht und bestätigt in der App.	Teklif edildi. {0} bir mesaj alır ve uygulamada onaylar.
 Wieder bei euch. Auf dem anderen Handy verschwinden die Einträge beim nächsten Abgleich.	Yeniden sizde. Diğer telefondaki kayıtlar bir sonraki eşitlemede kaybolur.
@@ -3019,7 +3019,7 @@ alle Kategorien	tüm kategoriler
 {0} Kategorien	{0} kategori
 Betreust du selbst Kinder, nimmst du hier die Einladung der Eltern an.	Çocuklara sen bakıyorsan ebeveynlerin davetini buradan kabul edebilirsin.
 Damit trägst du Schlaf ein: ein Tipp beim Einschlafen, einer beim Aufwachen.	Uykuyu böyle kaydedersin: uyuyunca bir dokunuş, uyanınca bir dokunuş.
-Der Bogen zeigt, wie lange dein Kind wach ist oder schläft und wann es wohl müde wird. Alle Zeiten sind Schätzungen.	Yay, çocuğunun ne kadar süredir uyanık olduğunu veya uyuduğunu ve ne zaman yorulacağını gösterir. Tüm saatler tahminidir.
+Der Bogen zeigt, wie lange dein Kind wach ist oder schläft und wann die nächste Müdigkeit zu erwarten ist. Alle Zeiten sind Schätzungen.	Yay, çocuğunun ne kadar süredir uyanık olduğunu veya uyuduğunu ve ne zaman yorulacağını gösterir. Tüm saatler tahminidir.
 Der Stern holt einen Punkt ganz nach oben. So findest du ihn schnell wieder.	Yıldız bir öğeyi en üste taşır. Böylece onu hızlıca bulursun.
 Die Statistik fasst eure Einträge zusammen. Tippe auf den Reiter.	İstatistik kayıtlarınızı özetler. Sekmeye dokun.
 Die fertige Karte kannst du ausdrucken oder jemandem schicken.	Hazır kartı yazdırabilir veya birine gönderebilirsin.
@@ -3279,11 +3279,11 @@ Hinweis bei ungewöhnlich viel Schlaf	Alışılmadık uzun uykuda bilgi
 Schläft ein Kind deutlich mehr als sonst, erklärt die App mögliche Gründe und wann ihr Hilfe holen solltet.	Bir çocuk her zamankinden belirgin şekilde fazla uyursa uygulama olası nedenleri ve ne zaman yardım almanız gerektiğini açıklar.
 Schläft mehr als sonst	Her zamankinden fazla uyuyor
 In den letzten 24 Stunden {0} mehr als an den Tagen davor.	Son 24 saatte önceki günlerden {0} daha fazla.
-Schon {0} am Stück. Ist dein Kind längst wach, trage es nach.	Aralıksız {0} oldu. Çocuğun çoktan uyandıysa bunu ekle.
+Schon {0} am Stück. Ist dein Kind längst wach, trage das nach.	Aralıksız {0} oldu. Çocuğun çoktan uyandıysa bunu ekle.
 Tippe, um zu lesen, worauf du achten solltest.	Nelere dikkat etmen gerektiğini okumak için dokun.
-Lässt sich kaum oder gar nicht wecken, ist schlaff, atmet schwer oder sehr schnell, hat blaue, graue oder sehr blasse Haut. Auch wenn es nach einem Sturz auf den Kopf ungewöhnlich müde ist.	Zor uyanıyor ya da hiç uyanmıyor, gevşek, zor ya da çok hızlı nefes alıyor, cildi mavi, gri ya da çok solgun. Başının üstüne düştükten sonra alışılmadık derecede yorgunsa da.
+Lässt sich kaum oder gar nicht wecken, ist schlaff, atmet schwer oder sehr schnell, hat blaue, graue oder sehr blasse Haut. Auch bei ungewöhnlicher Müdigkeit nach einem Sturz auf den Kopf.	Zor uyanıyor ya da hiç uyanmıyor, gevşek, zor ya da çok hızlı nefes alıyor, cildi mavi, gri ya da çok solgun. Başının üstüne düştükten sonra alışılmadık derecede yorgunsa da.
 Wirkt auch wach teilnahmslos oder auffällig ruhig, trinkt nicht, hat kaum nasse Windeln oder Fieber dazu.	Uyanıkken de ilgisiz ya da dikkat çekecek kadar sessiz, içmiyor, neredeyse hiç ıslak bezi yok ya da ayrıca ateşi var.
-Lässt es sich gut wecken, ist danach wach und trinkt normal, ist ein Tag mit mehr Schlaf oft harmlos. Nach einer Impfung ist Müdigkeit für ein bis drei Tage bekannt. Auch ein Wachstumsschub, ein Infekt oder eine kurze Nacht davor können dahinterstecken. Miss Fieber und sieh öfter nach deinem Kind.	Kolay uyanıyor, sonra canlı oluyor ve normal içiyorsa daha çok uyunan bir gün çoğu zaman zararsızdır. Aşıdan sonra bir ila üç gün yorgunluk bilinen bir durumdur. Büyüme atağı, enfeksiyon ya da önceki kısa bir gece de neden olabilir. Ateşini ölç ve çocuğuna daha sık bak.
+Lässt sich dein Kind gut wecken, ist danach wach und trinkt normal, ist ein Tag mit mehr Schlaf oft harmlos. Nach einer Impfung ist Müdigkeit für ein bis drei Tage bekannt. Auch ein Wachstumsschub, ein Infekt oder eine kurze Nacht davor können dahinterstecken. Miss Fieber und sieh öfter nach deinem Kind.	Kolay uyanıyor, sonra canlı oluyor ve normal içiyorsa daha çok uyunan bir gün çoğu zaman zararsızdır. Aşıdan sonra bir ila üç gün yorgunluk bilinen bir durumdur. Büyüme atağı, enfeksiyon ya da önceki kısa bir gece de neden olabilir. Ateşini ölç ve çocuğuna daha sık bak.
 Nur Richtwerte. Hast du ein ungutes Gefühl, hol dir Hilfe.	Yalnızca yaklaşık değerler. İçin rahat değilse yardım al.
 Reaktionen nach Impfungen (gesundheit.gv.at)	Aşı sonrası tepkiler (gesundheit.gv.at)
 Warnzeichen bei Kindern unter fünf (NHS)	Beş yaş altı çocuklarda uyarı işaretleri (NHS)
@@ -3970,7 +3970,7 @@ Nachricht der Familie	Ailenin mesajı
 Name, zum Beispiel Kita Sonnenschein	Ad, örneğin Güneş Kreşi
 Name, zum Beispiel Tablet Marienkäfer	Ad, örneğin Uğur Böcekleri tableti
 Neue Codes für alle anderen	Diğer herkes için yeni kodlar
-Noch kein Kind. Sobald eine Familie ihren Code zeigt und du ihn scannst, steht es hier.	Henüz çocuk yok. Bir aile kodunu gösterip sen tarayınca burada görünür.
+Noch kein Kind. Sobald du den Code einer Familie scannst, steht das Kind hier.	Henüz çocuk yok. Bir aile kodunu gösterip sen tarayınca burada görünür.
 Noch keine Angaben gezeigt	Henüz bilgi gösterilmedi
 Ohne eigenes Gerät	Kendi cihazı yok
 Organisation	Kuruluş
@@ -4817,3 +4817,101 @@ weitere bitte später neu einlesen	kalanları daha sonra yeniden al
 {0} Termine	{0} tarih
 Übernommen: {0}	Alınan: {0}
 {0} bis {1} Uhr	{0} – {1}
+Alles, was danach in die Datei geschrieben wird, nicht mehr. Die App nimmt den Schlüssel der Person heraus und verschlüsselt alles Weitere mit einem neuen. Was die Person schon auf dem Handy hat, bleibt dort, und ältere Fassungen der Datei kann sie weiterhin öffnen, wenn sie eine hat. Nimm ihr deshalb auch am Speicherort den Zugriff, zum Beispiel in Google Drive. Alles Genaue steht unter „Mehr“, „Zugriff und Übertragung“.	Sonradan dosyaya yazılan hiçbir şeyi okuyamaz. Uygulama kişinin anahtarını çıkarır ve sonraki her şeyi yeni bir anahtarla şifreler. Kişinin telefonunda zaten olanlar orada kalır, elinde varsa dosyanın eski sürümlerini açabilir. Bu yüzden Google Drive’daki (örneğin) erişimini de kaldır. Tüm ayrıntılar “Daha fazla”, “Erişim ve aktarım” altında.
+Andere Einrichtung	Başka kurum
+Aus früheren Gerichten wählen	Önceki yemeklerden seç
+Bitte erst aktualisieren	Önce güncelle
+Bitte nimm mindestens Version 6.0.31.	Lütfen en az 6.0.31 sürümünü kullan.
+Code abgelaufen	Kodun süresi doldu
+Code für die Sicherung aus Zwergentakt: {0}	Zwergentakt yedeğinin kodu: {0}
+Code für diese Sicherung	Bu yedeğin kodu
+Damit ein neues Handy nicht mit allem auf einmal beginnt. Ausgewählt ist, was im Alter deines Kindes die meisten brauchen. Alles andere ist da und nur ausgeblendet: Unten auf der Seite „Orga“ steht, was fehlt und wo du es einblendest, und die Suche unter „Mehr“ findet alles.	Yeni bir telefon her şeyle birden başlamasın diye. Çocuğunun yaşında çoğu ailenin ihtiyaç duyduğu şeyler seçili. Diğer her şey yerinde, yalnızca gizli: “Orga” sayfasının altında neyin eksik olduğunu ve nereden göstereceğini görürsün, “Daha fazla” altındaki arama ise her şeyi bulur.
+Das entfernte Gerät kennt euren bisherigen Schlüssel noch. Mit einem neuen kann es nichts mehr lesen, was Familien euch ab jetzt schicken.\n\nDanach zeigt ihr den anderen Geräten euren Stand, und jede Familie scannt euren Verbindungscode einmal neu. Kinder und Dokumente bleiben.	Çıkarılan cihaz şimdiki anahtarınızı hâlâ biliyor. Yeni bir anahtarla, ailelerin bundan sonra size gönderdiği hiçbir şeyi okuyamaz.\n\nSonra diğer cihazlara durumunuzu gösterirsiniz ve her aile bağlantı kodunuzu bir kez daha tarar. Çocuklar ve belgeler kalır.
+Das sind neue Eltern. Vergleiche die Prüfzahl mit der auf ihrem Handy:\n\n{0}	Bunlar yeni ebeveynler. Kontrol numarasını onların telefonundakiyle karşılaştır:\n\n{0}
+Der Code kommt aus einer älteren Version. Aktualisiere Zwergentakt auf dem anderen Handy und zeige den Code dort noch einmal.	Kod daha eski bir sürümden geliyor. Diğer telefonda Zwergentakt’ı güncelle ve kodu orada yeniden göster.
+Die .ics-Datei lesen zum Beispiel Google Kalender, Outlook und Apple ein. Private Termine fehlen darin ganz. Spätere Änderungen kommen dort nicht von selbst an.	.ics dosyasını örneğin Google Takvim, Outlook ve Apple okuyabilir. Özel randevular dosyada hiç yer almaz. Sonraki değişiklikler oraya kendiliğinden ulaşmaz.
+Die Einladung gilt 7 Tage. Auf dem anderen Handy muss mindestens Version 6.0.31 installiert sein.	Davet 7 gün geçerlidir. Diğer telefonda en az 6.0.31 sürümü kurulu olmalı.
+Die Rolle bestimmt, was jemand sehen und ändern darf. Jede Person hat einen eigenen Schlüssel, und jedes Handy prüft, von wem eine Änderung kommt. Bereiche, die jemand nicht sehen soll, liegen für diese Person unlesbar in der Datei. Das gilt, sobald alle Handys mindestens Version 6.0.31 haben. Wer die Familie verlässt, kann Neues nicht mehr lesen, behält aber, was schon auf dem Handy war.	Rol, birinin neyi görebileceğini ve değiştirebileceğini belirler. Her kişinin kendi anahtarı vardır ve her telefon bir değişikliğin kimden geldiğini kontrol eder. Birinin görmemesi gereken alanlar dosyada o kişi için okunamaz durumdadır. Bu, tüm telefonlarda en az 6.0.31 sürümü olduğunda geçerlidir. Aileden ayrılan kişi yeni hiçbir şeyi okuyamaz, ama telefonunda zaten olanlar kalır.
+Die gemeinsame Datei kommt nicht von Eltern eurer Familie. Sobald ein Elternteil abgleicht, geht es weiter.	Ortak dosya ailenizdeki ebeveynlerden gelmiyor. Bir ebeveyn eşitleme yapar yapmaz devam eder.
+Die Übersicht aller Zähne lässt sich als Bild versenden oder ausdrucken.	Tüm dişlerin özeti resim olarak gönderilebilir veya yazdırılabilir.
+Diese Rückgabe gilt nicht mehr. Jeder Code zählt nur einmal. Eure Einträge bleiben, wie sie sind.	Bu geri teslim artık geçerli değil. Her kod yalnızca bir kez sayılır. Kayıtlarınız olduğu gibi kalır.
+Diese Übergabe gilt nicht mehr, jeder Code zählt nur einmal. Lass dir von den Eltern einen neuen zeigen.	Bu teslim artık geçerli değil, her kod yalnızca bir kez sayılır. Ebeveynlerden yeni bir kod göstermelerini iste.
+Dieser Code öffnet deine Sicherungen auf einem anderen Handy. Ohne ihn kommt auch dort niemand an deine Einträge, auch du nicht. Er gilt für alle Sicherungen ab jetzt.	Bu kod yedeklerini başka bir telefonda açar. Onsuz orada kimse kayıtlarına ulaşamaz, sen de. Bundan sonraki tüm yedekler için geçerlidir.
+Dieses Gerät kann nicht prüfen, von wem der Code kommt. Zeigt ihn noch einmal neu, er gilt eine Stunde. Ist das andere Gerät neu im Team oder hat es eine ältere Version, gleicht euch zuerst mit dem Gerät eines Admins ab.	Bu cihaz kodun kimden geldiğini kontrol edemiyor. Kodu yeniden gösterin, bir saat geçerlidir. Diğer cihaz ekipte yeniyse veya eski bir sürümü varsa, önce bir yöneticinin cihazıyla eşitleyin.
+Du bestimmst, wer was sieht	Kimin neyi göreceğine sen karar verirsin
+Eigene Rechte	Kişiye özel izinler
+Eigene Schlüssel für jede Person kommen beim nächsten Abgleich eines Elternteils.	Her kişinin kendi anahtarı, bir ebeveynin bir sonraki eşitlemesinde gelir.
+Eigene Schlüssel für jede Person kommen, sobald alle mindestens Version 6.0.31 haben. Es fehlt noch: {0}	Her kişinin kendi anahtarı, herkeste en az 6.0.31 sürümü olunca gelir. Henüz eksik: {0}
+Ein Code gilt nur eine Stunde. Lass ihn auf dem anderen Handy noch einmal zeigen. Hilft das nicht, geht auf einem der beiden Handys die Uhr falsch.	Bir kod yalnızca bir saat geçerlidir. Diğer telefonda yeniden gösterilmesini iste. İşe yaramazsa iki telefondan birinin saati yanlıştır.
+Ein Code zur Übergabe gilt eine Stunde und nur einmal, eine Einladung 7 Tage. Für jede Übergabe gibt es neue Schlüssel.	Teslim kodu bir saat ve yalnızca bir kez, davet ise 7 gün geçerlidir. Her teslimde yeni anahtarlar kullanılır.
+Ein Code, der alles öffnet, entfällt. Jedes Handy prüft selbst, wer was ändern durfte, und verborgene Bereiche kann niemand sonst lesen. Die App stellt von selbst um, sobald alle Handys der Familie diese Version haben.	Her şeyi açan bir kod artık yok. Her telefon kimin neyi değiştirebileceğini kendisi kontrol eder ve gizli alanları başka kimse okuyamaz. Ailedeki tüm telefonlarda bu sürüm olduğunda uygulama kendiliğinden geçer.
+Einkaufslisten, Essensplan, To-do-Liste, Budget, Vorrat und Packlisten	Alışveriş listeleri, ev yemek planı, yapılacaklar, bütçe, stok ve bavul listeleri
+Entfernt es im Team und sagt sofort eurem Träger Bescheid. Eine Meldung an die Datenschutzaufsicht kann innerhalb von 72 Stunden nötig sein. Das verlorene Gerät behält den bisherigen Schlüssel eurer Organisation. Nehmt danach einen neuen, die App fragt beim Entfernen. Dann scannen die Familien euren Verbindungscode einmal neu.	Cihazı ekipten çıkarın ve kurum yönetimine hemen haber verin. 72 saat içinde veri koruma kurumuna bildirim gerekebilir. Kaybolan cihazda kurumunuzun şimdiki anahtarı kalır. Ardından yeni bir anahtar alın, uygulama çıkarırken sorar. Sonra aileler bağlantı kodunuzu bir kez daha tarar.
+Essen eintragen: {0}	Yemek gir: {0}
+Essensplan	Ev yemek planı
+Essensplan für zu Hause (Beta)	Ev yemek planı (beta)
+Freiwillig. Deine Sicherungen öffnet nur dein Wiederherstellungscode.	İsteğe bağlı. Yedeklerini yalnızca kurtarma kodun açar.
+Frühere Gerichte	Önceki yemekler
+Für andere Kalender (.ics)	Diğer takvimler için (.ics)
+Für den Anfang genügt wenig, der Rest bleibt ausgeblendet. Tippe an, was ihr sonst noch braucht. In den Einstellungen könnt ihr das jederzeit ändern.	Başlangıç için azı yeter, gerisi gizli kalır. Başka neye ihtiyacınız varsa dokun. Bunu ayarlarda istediğiniz zaman değiştirebilirsiniz.
+Für den Anfang ist ausgewählt, was zum Alter passt. Tippe an, was dazukommt oder weg soll. In den Einstellungen könnt ihr das jederzeit ändern.	Başlangıç için yaşa uygun olanlar seçili. Eklemek veya çıkarmak istediğine dokun. Bunu ayarlarda istediğiniz zaman değiştirebilirsiniz.
+Gelten die Rechte auch, wenn jemand trickst?	Biri hile yapsa da izinler geçerli mi?
+Gerade ausgeblendet, zurück unter „Menüs anpassen“: {0}	Şu an gizli, “Menüleri uyarla” altından geri getirilir: {0}
+Gesichert. Nur er öffnet deine Sicherungen auf einem anderen Handy.	Korunuyor. Yedeklerini başka bir telefonda yalnızca bu kod açar.
+Gib den Code ein, den du zu dieser Sicherung notiert oder bekommen hast. Ältere Sicherungen öffnet ein Code aus eurer Familie, der damals auf dem Handy eines anderen Elternteils bei deinem Namen stand.	Bu yedek için not ettiğin veya aldığın kodu gir. Daha eski yedekleri, o zaman diğer ebeveynin telefonunda adının yanında duran aile kodu açar.
+Hat jede Person ihren eigenen Schlüssel, kann das Handy nicht gezeigte Bereiche auch in der Datei nicht lesen. Den Stand zeigt die Seite „Familie“ beim Abgleich.	Her kişinin kendi anahtarı varsa, telefon gösterilmeyen alanları dosyada da okuyamaz. Durumu “Aile” sayfasında eşitleme bölümü gösterir.
+Heute zu Hause	Bugün evde
+Ihr seid schon mit einer Einrichtung dieses Namens verbunden, aber der Schlüssel ist ein anderer. Das ist richtig, wenn sie ihn erneuert hat. Frag dort nach und vergleiche die Prüfzahl:\n\n{0}	Bu adda bir kurumla zaten bağlantınız var, ama anahtar farklı. Kurum anahtarını yenilediyse bu doğrudur. Oraya sor ve kontrol numarasını karşılaştır:\n\n{0}
+Ja, sobald alle Handys der Familie mindestens Version 6.0.31 haben. Dann hat jede Person einen eigenen Schlüssel und unterschreibt damit, was sie einträgt. Jedes Handy prüft selbst, ob die Person das durfte, und übergeht alles andere. Bereiche, die jemand nicht sehen soll, liegen für diese Person unlesbar in der Datei. Einen Code, der alles öffnet, gibt es nicht mehr.\n\nEine Einladung gilt für eine Person, ein Handy und 7 Tage. Ein QR-Code zur Übergabe gilt eine Stunde und nur einmal. Was jemand schon gesehen hat, kann auch ein neuer Schlüssel nicht zurückholen.	Evet, ailedeki tüm telefonlarda en az 6.0.31 sürümü olduğunda. O zaman her kişinin kendi anahtarı olur ve girdiklerini onunla imzalar. Her telefon kişinin buna izni olup olmadığını kendisi kontrol eder ve geri kalan her şeyi yok sayar. Birinin görmemesi gereken alanlar dosyada o kişi için okunamaz durumdadır. Her şeyi açan bir kod artık yok.\n\nBir davet tek kişi, tek telefon ve 7 gün için geçerlidir. Teslim için QR kod bir saat ve yalnızca bir kez geçerlidir. Birinin zaten gördüğünü yeni bir anahtar da geri alamaz.
+Ja. Unter „Alle Termine“, „Archiv, Export und mehr“, „Kalender exportieren“ speicherst du eine Kalenderdatei mit der Endung .ics. Google Kalender, Outlook, Apple und viele andere lesen sie ein. Private Termine fehlen darin ganz. Die Datei ist eine Momentaufnahme: Ändert sich bei euch etwas, speicherst du sie neu.	Evet. “Tüm randevular”, “Arşiv, dışa aktarma ve dahası”, “Takvimi dışa aktar” altında .ics uzantılı bir takvim dosyası kaydedersin. Google Takvim, Outlook, Apple ve daha birçoğu onu okur. Özel randevular dosyada hiç yer almaz. Dosya o anki durumu gösterir: Bir şey değişirse yeniden kaydet.
+Jede Person hat ihren eigenen Schlüssel. Rechte gelten auch, wenn jemand eine veränderte App benutzt.	Her kişinin kendi anahtarı var. Biri değiştirilmiş bir uygulama kullansa da izinler geçerlidir.
+Jede Person mit eigenem Schlüssel	Her kişiye kendi anahtarı
+Jedes Handy prüft selbst, ob eine Änderung erlaubt war, auch wenn jemand eine veränderte App benutzt. Das gilt, sobald alle Handys mindestens Version 6.0.31 haben und jede Person ihren eigenen Schlüssel hat. Vorher verhindern die Rollen nur versehentliche Änderungen.	Her telefon bir değişikliğe izin olup olmadığını kendisi kontrol eder, biri değiştirilmiş bir uygulama kullansa da. Bu, tüm telefonlarda en az 6.0.31 sürümü ve her kişinin kendi anahtarı olduğunda geçerlidir. Öncesinde roller yalnızca yanlışlıkla yapılan değişiklikleri önler.
+Kann ich unsere Termine in einen anderen Kalender mitnehmen?	Randevularımızı başka bir takvime aktarabilir miyim?
+Mit Code	Kod ile
+Mit einem Code, den du dir einmal aufschreibst, oder mit einem eigenen Passwort. Beides öffnet die Sicherung auch auf einem neuen Handy. Auf diesem Handy fragt die App nicht danach.	Bir kez yazacağın bir kodla ya da kendi parolanla. İkisi de yedeği yeni bir telefonda da açar. Bu telefonda uygulama bunu sormaz.
+Neuer Schlüssel	Yeni anahtar
+Neuer Schlüssel für die Organisation?	Kurum için yeni anahtar?
+Neuer Schlüssel gilt	Yeni anahtar geçerli
+Neuer Schlüssel von {0}?	Yeni anahtar: {0}?
+Nicht auf einem Handy mit der Rolle „Kind“, auch nicht über Suche, Sicherung oder Papierkorb. Auf deinem eigenen Handy hält die Elternsperre die Seite geschlossen. Eltern sowie Großeltern und Betreuung sehen und ändern sie, für andere Rollen gibst du sie frei.\n\nHat in der Familie jede Person ihren eigenen Schlüssel, liegt die Liste in der gemeinsamen Datei so verschlüsselt, dass ein Handy ohne dieses Recht sie nicht lesen kann. Fotos und Aufnahmen bleiben auf dem Handy, auf dem du sie gemacht hast.	“Çocuk” rolündeki bir telefonda göremez, arama, yedek veya çöp kutusu üzerinden de göremez. Kendi telefonunda ebeveyn kilidi sayfayı kapalı tutar. Ebeveynler, büyükanne, büyükbaba ve bakıcılar listeyi görür ve değiştirir, diğer roller için sen izin verirsin.\n\nAilede her kişinin kendi anahtarı varsa, liste ortak dosyada bu izni olmayan bir telefonun okuyamayacağı şekilde şifrelidir. Fotoğraflar ve ses kayıtları, yapıldıkları telefonda kalır.
+Noch nicht notiert. Bis dahin öffnet deine Sicherungen jeder mit dieser App.	Henüz not edilmedi. O zamana kadar bu uygulamaya sahip herkes yedeklerini açabilir.
+Noch ungeschützt: Jeder mit dieser App kann deine Sicherung öffnen. Notiere den Wiederherstellungscode oder lege ein Passwort fest.	Henüz korunmuyor: Bu uygulamaya sahip herkes yedeğini açabilir. Kurtarma kodunu not et veya bir parola belirle.
+Nur dieser Code öffnet die Datei auf einem anderen Handy:\n\n{0}\n\nGibst du die Datei weiter, schick den Code getrennt davon. Auf diesem Handy brauchst du ihn nicht.	Dosyayı başka bir telefonda yalnızca bu kod açar:\n\n{0}\n\nDosyayı başkasına verirsen kodu ayrı gönder. Bu telefonda ona ihtiyacın yok.
+Nur für {0}	Yalnızca {0} için
+Ob ein Gericht zu Alter und Allergien passt, entscheidet ihr. Die App prüft das nicht.	Bir yemeğin yaşa ve alerjilere uygun olup olmadığına siz karar verirsiniz. Uygulama bunu kontrol etmez.
+Plane die Woche, sieh gleich, was es in Kita oder Schule gibt, und setze die Zutaten mit einem Tipp auf die Einkaufsliste. Zu finden unter „Orga“.	Haftayı planla, kreşte ya da okulda ne olduğunu hemen gör ve malzemeleri tek dokunuşla alışveriş listesine ekle. “Orga” altında bulursun.
+QR-Codes gelten nur kurz	QR kodlar kısa süre geçerli
+Rollen brauchen eigene Schlüssel	Roller için kişisel anahtarlar gerekir
+Schon beim Einladen legst du für jede Person einzeln fest, was sie sehen und ändern darf.	Daha davet ederken her kişi için neyi görüp değiştirebileceğini ayrı ayrı belirlersin.
+Schon benutzt	Zaten kullanıldı
+Schon eingelesen	Zaten okundu
+Selbst festlegen, was zu sehen ist	Neyin görüneceğini kendin belirle
+Sicher gelten Rollen erst, wenn alle Handys der Familie mindestens Version 6.0.31 haben. Bis dahin blendet die App nur aus. Was ein Handy früher schon bekommen hat, lässt sich nicht zurückholen.	Roller ancak ailedeki tüm telefonlarda en az 6.0.31 sürümü olduğunda güvenlidir. O zamana kadar uygulama yalnızca gizler. Bir telefonun daha önce aldığı şeyler geri alınamaz.
+Speichere den Kalender als .ics-Datei, zum Beispiel für Google Kalender oder Outlook. Private Termine fehlen darin.	Takvimi .ics dosyası olarak kaydet, örneğin Google Takvim veya Outlook için. Özel randevular dosyada yer almaz.
+Stand	Durum
+Steht auf der Einkaufsliste	Alışveriş listesinde
+Stimmt, erneuern	Doğru, yenile
+Termine für andere Kalender	Diğer takvimler için randevular
+Tippe auf einen Tag und trage ein, was es gibt. Die Zutaten kommen auf Wunsch auf die Einkaufsliste.	Bir güne dokun ve ne yemek olduğunu gir. İstersen malzemeler alışveriş listesine eklenir.
+Von Anfang an nur Eltern. Unter „Familie“, „Rollen und Berechtigungen“ gibst du ihn für andere frei, zum Ansehen oder zum Ändern. Jede Familie hat einen eigenen. Zusätzlich lässt er sich mit der Elternsperre schützen.\n\nDie Beträge stehen verschlüsselt in der gemeinsamen Datei der Familie. Hat jede Person ihren eigenen Schlüssel, kann sie dort nur lesen, wer das Recht dazu hat. Mit einer Bank verbindet sich die App nicht, und sie gibt keinen Rat zu Geldanlagen oder Krediten.	Başta yalnızca ebeveynler. “Aile”, “Roller ve izinler” altında başkalarına görüntüleme veya değiştirme izni verirsin. Her ailenin kendi planlayıcısı vardır. Ayrıca ebeveyn kilidiyle koruyabilirsin.\n\nTutarlar ailenin ortak dosyasında şifreli durur. Her kişinin kendi anahtarı varsa, onları orada yalnızca izni olan okuyabilir. Uygulama bir bankaya bağlanmaz ve yatırım ya da kredi konusunda tavsiye vermez.
+Warum sehe ich am Anfang nicht alles?	Başta neden her şeyi görmüyorum?
+Was darf die Person sehen und ändern?	Bu kişi neyi görebilir ve değiştirebilir?
+Was es bei euch zu Hause gibt, für alle in dieser Familie. Dazu steht, was es an dem Tag in Kita oder Schule gibt.	Evinizde ne yemek var, bu ailedeki herkes için. Yanında o gün kreşte ya da okulda ne olduğu yazar.
+Was es zu Hause gibt, mit Zutaten für die Einkaufsliste	Evde ne yemek var, alışveriş listesi için malzemelerle
+Was kommt auf die Liste „{0}“?	“{0}” listesine ne eklensin?
+Wie soll deine Sicherung geschützt sein?	Yedeğin nasıl korunsun?
+Wiederherstellungscode für Zwergentakt: {0}\n\nEr öffnet deine Sicherungen: Mehr, Daten und Sicherung, Sicherung einlesen. Fragt die App nach einem Passwort, tippe auf „Passwort vergessen“.	Zwergentakt kurtarma kodu: {0}\n\nYedeklerini açar: Daha fazla, Veriler ve yedekleme, Yedeği yükle. Uygulama parola sorarsa “Parolayı unuttum” üzerine dokun.
+Zahnkalender als Bild	Diş takvimi resim olarak
+Zahnkalender versenden	Diş takvimini gönder
+Zahnkalender von {0}	Diş takvimi: {0}
+Zeigt jetzt allen Geräten im Team euren Stand und den Familien beim nächsten Mal den Verbindungscode.	Şimdi ekipteki tüm cihazlara durumunuzu, bir dahaki sefere de ailelere bağlantı kodunu gösterin.
+Zutaten (optional), je Zeile eine	Malzemeler (isteğe bağlı), her satıra bir tane
+Zutaten auf die Einkaufsliste ({0})	Malzemeler alışveriş listesine ({0})
+Zutaten: {0}	Malzemeler: {0}
+{0} in Kita oder Schule: {1}	{0}, kreşte ya da okulda: {1}
+{0} tippt auf „Code der Eltern scannen“ und hält die Kamera hierauf. Nur dieses eine Handy kann den Code öffnen, und er gilt eine Stunde. Bestätige erst, wenn die Kinder dort zu sehen sind.	{0} “Ebeveynlerin kodunu tara” üzerine dokunur ve kamerayı buraya tutar. Kodu yalnızca o telefon açabilir ve bir saat geçerlidir. Çocuklar orada görünmeden onaylama.
+Frühstück	Kahvaltı
+Mittagessen	Öğle yemeği
+Abendessen	Akşam yemeği
+Zwischendurch	Ara öğün

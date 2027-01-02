@@ -524,7 +524,7 @@ final class PlacePage {
     private void kids(LinearLayout page, Store s) {
         page.addView(Ui.title(a, T.t("Kinder")));
         List<Thing> all = Place.pupils(s.things);
-        if (all.isEmpty()) a.life.hint(page, T.t("Noch kein Kind. Sobald eine Familie ihren Code zeigt und du ihn scannst, steht es hier."));
+        if (all.isEmpty()) a.life.hint(page, T.t("Noch kein Kind. Sobald du den Code einer Familie scannst, steht das Kind hier."));
         Map<String, List<Thing>> by = Place.sorted(s.things);
         if (all.size() > MANY) {
             LinearLayout list = Ui.column(a);

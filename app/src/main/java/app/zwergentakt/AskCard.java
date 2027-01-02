@@ -21,7 +21,7 @@ final class AskCard {
         String[] answers;
         switch (topic) {
             case Learn.DEEP:
-                question = T.t("Wie schläft es gerade?");
+                question = T.t("Wie ist der Schlaf gerade?");
                 below = T.t("Nur hinschauen, bitte nicht wecken.");
                 answers = new String[] {T.t("Tief: liegt still, atmet gleichmäßig"), T.t("Leicht: zuckt, Augen oder Gesicht bewegen sich")};
                 break;

@@ -24,6 +24,8 @@ final class Agenda {
         final String title, kind, note;
         String who;
         private final Object item;
+        /** Beginn und Ende in Millisekunden, 0 = ganze Tage. Gleich = ohne Ende. */
+        private long begin, end;
 
         Line(int type, long from, long to, String time, String title, String kind, String who, String note, Object item) {
             this.type = type;
@@ -101,8 +103,29 @@ final class Agenda {
 
     private static Line timed(Line x, Dates.Row r, ZoneId z) {
         x.start = r.start;
+        if (r.date != null ? !r.date.whole : !r.day) {
+            x.begin = r.date != null ? r.start : r.at;
+            x.end = r.date != null ? Dates.end(r.date, r.start, z) : x.begin;
+        }
         if (r.date != null && !r.date.whole && r.date.span > 0) x.until = clock(Dates.end(r.date, r.start, z), z);
         return x;
+    }
+
+    /** Für andere Kalender. Private Termine fehlen ganz, auch ihre Zeit. */
+    static String ics(List<Line> l, long now) {
+        StringBuilder b = new StringBuilder();
+        Ics.open(b);
+        for (Line x : l) {
+            Item i = x.item instanceof Item ? (Item) x.item : null;
+            if (i != null && i.secret) continue;
+            // Dieselbe Kennung bei jedem Export, damit ein zweites Einlesen nichts verdoppelt.
+            String id = (i == null || i.id.isEmpty() ? Integer.toHexString((x.kind + x.title).hashCode()) : i.id) + "-" + (x.begin == 0 ? x.from : x.begin / 60_000);
+            String note = x.type == DATE || x.type == BIRTH ? x.note : x.kind + (x.note.isEmpty() ? "" : ": " + x.note);
+            boolean named = !x.who.isEmpty() && !x.who.equals(T.t("Alle"));
+            Ics.event(b, id, x.begin == 0 ? x.from : x.begin, x.begin == 0 ? x.to + 1 : x.end, x.begin == 0, x.type == BIRTH ? T.t("Geburtstag: {0}", x.title) : named ? x.title + " (" + x.who + ")" : x.title, note, now);
+        }
+        Ics.close(b);
+        return b.toString();
     }
 
     static String csv(List<Line> l) {

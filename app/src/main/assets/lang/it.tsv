@@ -182,7 +182,7 @@ Bayerisches Landesamt für Gesundheit	Ufficio bavarese per la salute
 Bundesinstitut für Öffentliche Gesundheit	Istituto federale tedesco per la salute pubblica
 Niemals schütteln	Mai scuotere
 Auf dem Rücken schlafen	Dormire sulla schiena
-Lege dein Baby zum Schlafen immer auf den Rücken, auch tagsüber. Das ist der wichtigste Schutz vor dem plötzlichen Kindstod. Wach darf es unter Aufsicht gern auf dem Bauch liegen.	Metti sempre il tuo bambino a dormire sulla schiena, anche di giorno. È la protezione più importante contro la morte in culla. Da sveglio può stare volentieri a pancia in giù, sotto sorveglianza.
+Lege dein Baby zum Schlafen immer auf den Rücken, auch tagsüber. Das ist der wichtigste Schutz vor dem plötzlichen Kindstod. Wach darf dein Baby unter Aufsicht gern auf dem Bauch liegen.	Metti sempre il tuo bambino a dormire sulla schiena, anche di giorno. È la protezione più importante contro la morte in culla. Da sveglio può stare volentieri a pancia in giù, sotto sorveglianza.
 Eigenes Bett im Elternzimmer	Lettino proprio nella camera dei genitori
 Im ersten Jahr schläft dein Baby am sichersten im eigenen Bett bei euch im Zimmer, auf einer festen Matratze. Schlaft nicht zusammen auf dem Sofa.	Nel primo anno il tuo bambino dorme più al sicuro nel proprio lettino in camera vostra, su un materasso rigido. Non dormite insieme sul divano.
 Schlafsack statt Decke	Sacco nanna invece della coperta
@@ -194,7 +194,7 @@ Halte die Umgebung deines Babys rauchfrei. Rauch gehört zu den größten Risike
 Schnuller zum Schlafen	Ciuccio per dormire
 Bei Babys, die regelmäßig einen Schnuller nehmen, scheint er das Risiko zu senken. Biete ihn an, sobald sich das Stillen eingespielt hat.	Nei bambini che usano regolarmente il ciuccio sembra ridurre il rischio. Offrilo quando l’allattamento è ben avviato.
 Müdigkeit erkennen	Riconoscere la stanchezza
-Gähnt dein Baby oder wendet es den Kopf ab, ist es Zeit fürs Bett. Übermüdet fällt das Einschlafen schwerer.	Se il tuo bambino sbadiglia o gira la testa, è ora di andare a letto. Se è troppo stanco, fa più fatica ad addormentarsi.
+Gähnt dein Baby oder dreht den Kopf weg, ist Zeit fürs Bett. Übermüdet fällt das Einschlafen schwerer.	Se il tuo bambino sbadiglia o gira la testa, è ora di andare a letto. Se è troppo stanco, fa più fatica ad addormentarsi.
 Gleiche Zeit, gleicher Ort	Stessa ora, stesso posto
 Lege dein Kind möglichst zur gleichen Zeit, am gleichen Ort und mit demselben Ritual schlafen.	Metti il tuo bambino a dormire possibilmente alla stessa ora, nello stesso posto e con lo stesso rituale.
 Tag und Nacht lernen	Imparare il giorno e la notte
@@ -202,7 +202,7 @@ Nach etwa vier bis sechs Wochen wird der Schlaf regelmäßiger. Feste Zeiten fü
 Nachts aufwachen ist normal	Svegliarsi di notte è normale
 In den ersten sechs Monaten wachen Babys nachts normalerweise auf. Durchschlafen heißt in diesem Alter höchstens sechs bis acht Stunden am Stück.	Nei primi sei mesi è normale che i bambini si sveglino di notte. A questa età dormire tutta la notte significa al massimo sei-otto ore di fila.
 Erst mal danebensetzen	Prima siediti accanto
-Liegt dein Baby unruhig im Bett, musst du es nicht sofort hochnehmen. Setz dich dazu, halte sein Händchen oder streichle seinen Kopf.	Se il tuo bambino è inquieto nel lettino, non devi prenderlo subito in braccio. Siediti accanto, tienigli la manina o accarezzagli la testa.
+Liegt dein Baby unruhig im Bett, warte mit dem Hochnehmen ruhig einen Moment. Setz dich dazu, halte eine kleine Hand oder streichle den Kopf.	Se il tuo bambino è inquieto nel lettino, non devi prenderlo subito in braccio. Siediti accanto, tienigli la manina o accarezzagli la testa.
 Abends ruhig werden	La sera con calma
 Tagsüber viel freies Spiel, kurz vor dem Schlafen nichts Aufregendes mehr.	Di giorno molto gioco libero, poco prima di dormire niente di eccitante.
 Fieber in den ersten drei Monaten	Febbre nei primi tre mesi
@@ -680,7 +680,7 @@ Code eintippen	Digita il codice
 Code scannen	Scansiona codice
 Code: {0}	Codice: {0}
 Dafür braucht es das gemeinsame Profil auf beiden Handys. Die Stunden daneben gehen auch ohne.	Serve il profilo condiviso su entrambi i telefoni. Le ore qui accanto funzionano anche senza.
-Dafür wäre Aufwachen bis {0} Uhr günstig. Das ist kein Muss: Schläft dein Baby länger, wird es abends einfach später müde.	Per questo sarebbe meglio il risveglio entro le {0}. Non è un obbligo: se il tuo bambino dorme di più, la sera sarà semplicemente stanco più tardi.
+Dafür wäre Aufwachen bis {0} Uhr günstig. Das ist kein Muss: Schläft dein Baby länger, kommt die Müdigkeit abends einfach später.	Per questo sarebbe meglio il risveglio entro le {0}. Non è un obbligo: se il tuo bambino dorme di più, la sera sarà semplicemente stanco più tardi.
 Das Ende muss nach dem Beginn liegen.	La fine deve essere dopo l’inizio.
 Das Foto konnte nicht gelesen werden.	Non è stato possibile leggere la foto.
 Das Foto konnte nicht gespeichert werden.	Non è stato possibile salvare la foto.
@@ -1047,7 +1047,7 @@ Soll es mit dem Schlafen gegen {0} Uhr klappen, wäre jetzt sanftes Wecken gut. 
 Spieluhr zum Einschlafen	Carillon per addormentarsi
 Sprachnotiz gespeichert	Nota vocale salvata
 Später	Più tardi
-Startet euer letztes Geräusch, zuletzt {0}, kurz vor der errechneten Aufwachzeit ganz sanft wieder. Vielleicht schläft dein Baby dann weiter. Es endet nach der erwarteten Zeit oder wenn du Aufgewacht tippst.	Riavvia molto dolcemente il vostro ultimo suono, di recente {0}, poco prima dell’ora calcolata del risveglio. Forse il tuo bambino continua a dormire. Si ferma dopo il tempo previsto o quando tocchi Sveglio.
+Startet euer letztes Geräusch, zuletzt {0}, kurz vor der errechneten Aufwachzeit ganz sanft wieder. Vielleicht schläft dein Baby dann weiter. Das Geräusch endet nach der erwarteten Zeit oder wenn du Aufgewacht tippst.	Riavvia molto dolcemente il vostro ultimo suono, di recente {0}, poco prima dell’ora calcolata del risveglio. Forse il tuo bambino continua a dormire. Si ferma dopo il tempo previsto o quando tocchi Sveglio.
 Statistik	Statistica
 Std	h
 Sticker ist fertig: {0}	L’adesivo è pronto: {0}
@@ -1079,7 +1079,7 @@ Tippe einen Zahn an, sobald er zu sehen oder zu fühlen ist. Rechts und links ge
 Tippe nach dem Aufwachen auf der Seite Heute eine Stimmung an, dann erscheint hier die Auswertung.	Dopo il risveglio tocca un umore sulla pagina Oggi, poi qui appare l’analisi.
 Tippe, sobald dein Baby schläft oder aufwacht	Tocca appena il tuo bambino si addormenta o si sveglia
 Tippe, um die erste Packung einzutragen	Tocca per inserire la prima confezione
-Tippen, wenn es schläft	Tocca quando dorme
+Beim Einschlafen antippen	Tocca quando dorme
 Trage beim Geburtstag das echte Datum ein. Kam dein Baby mehr als drei Wochen zu früh, rechnet die App Schlaf und Tipps bis zum zweiten Geburtstag ab dem errechneten Termin. U-Untersuchungen und Impfungen richten sich nach dem Geburtstag. Mädchen oder Junge braucht nur die Wachstumskurve. Die Daten bleiben auf diesem Handy, außer du teilst sie selbst.	Come data di nascita inserisci quella reale. Se il tuo bambino è nato con più di tre settimane di anticipo, l’app calcola sonno e consigli dalla data presunta del parto fino al secondo compleanno. Visite U e vaccini seguono la data di nascita. Bambina o bambino serve solo per la curva di crescita. I dati restano su questo telefono, a meno che tu non li condivida.
 Trage die erste Flasche bitte in der App ein, danach reicht ein Tipp.	Inserisci il primo biberon nell’app, poi basta un tocco.
 Trage ein, was du probiert hast. Mit der Zeit siehst du hier, was am häufigsten hilft.	Inserisci cosa hai provato. Con il tempo vedrai qui cosa aiuta più spesso.
@@ -1337,7 +1337,7 @@ Handys entfernen	Rimuovi telefoni
 Anderes Handy: Version 1.10 oder älter	Altro telefono: versione 1.10 o precedente
 Entfernt. Einträge bleiben erhalten. Benutzt jemand die App dort weiter, erscheint das Handy wieder.	Rimosso. Le voci restano. Se qualcuno continua a usare l’app lì, il telefono riappare.
 Könnte jetzt müde sein	Potrebbe essere stanco ora
-Die Wachzeit ist nur ein Richtwert, auch nach der Nacht. Die App rechnet mit, wie lange dein Baby zuletzt geschlafen hat und um welche Uhrzeit es sonst einschläft. Achte immer auch auf Zeichen von Müdigkeit.	Il tempo di veglia è solo indicativo, anche dopo la notte. L’app considera quanto ha dormito da ultimo il tuo bambino e a che ora si addormenta di solito. Fai sempre attenzione anche ai segni di stanchezza.
+Die Wachzeit ist nur ein Richtwert, auch nach der Nacht. Die App rechnet mit, wie lange dein Baby zuletzt geschlafen hat und wann sonst Schlafenszeit ist. Achte immer auch auf Zeichen von Müdigkeit.	Il tempo di veglia è solo indicativo, anche dopo la notte. L’app considera quanto ha dormito da ultimo il tuo bambino e a che ora si addormenta di solito. Fai sempre attenzione anche ai segni di stanchezza.
 , erledigt	, fatto
 , offen	, da fare
 112 anrufen	Chiama il 112
@@ -1394,7 +1394,7 @@ Die ersten Wörter und alles, worüber ihr später noch lachen wollt.	Le prime p
 Du siehst alles, unabhängig vom Alter.	Vedi tutto, indipendentemente dall’età.
 Eigene Karte, gern mit Emoji davor	Carta personale, volendo con un’emoji davanti
 Eigenes	Personale
-Ein Bild je Schritt. Dein Kind sieht, was als Nächstes kommt, und tippt es selbst an.	Un’immagine per ogni passo. Il tuo bambino vede cosa viene dopo e lo tocca da solo.
+Ein Bild je Schritt. Dein Kind sieht, was als Nächstes kommt, und tippt das Bild selbst an.	Un’immagine per ogni passo. Il tuo bambino vede cosa viene dopo e lo tocca da solo.
 Eine eingelöste Belohnung bleibt in der Liste, damit die Sterne stimmen.	Un premio riscattato resta nella lista, così le stelle tornano.
 Einlösen	Riscatta
 Einpacken für {0}	Da mettere nello zaino per {0}
@@ -1445,7 +1445,7 @@ Letztes Gewicht	Ultimo peso
 Mathe\nDeutsch\nSport	Matematica\nItaliano\nGinnastica
 Matschhose	Pantaloni impermeabili
 Medienzeit	Tempo davanti agli schermi
-Medikamente, die es regelmäßig nimmt	Medicinali che prende regolarmente
+Medikamente, die regelmäßig nötig sind	Medicinali che prende regolarmente
 Menge ohne Stoppuhr eintragen	Inserisci la quantità senza cronometro
 Mit Erinnerung am Tag davor	Con promemoria il giorno prima
 Mit Packliste für den nächsten Tag	Con lista dello zaino per il giorno dopo
@@ -1510,7 +1510,7 @@ Von wem oder wofür (optional)	Da chi o per cosa (facoltativo)
 War fällig: {0}	Scadeva: {0}
 Was dein Kind hat, bekommen und ausgegeben hat.	Cosa ha, ha ricevuto e ha speso il tuo bambino.
 Was die Kita braucht	Cosa serve al nido o all’asilo
-Was es damit meint (optional)	Cosa intende dire (facoltativo)
+Was damit gemeint ist (optional)	Cosa intende dire (facoltativo)
 Was hat dein Kind gesagt?	Cosa ha detto il tuo bambino?
 Was in der Kita liegen soll, wann sie zu hat und wer abholen darf.	Cosa deve esserci al nido, quando è chiuso e chi può venire a prenderlo.
 Was ist jeden Tag dran?	Cosa c’è da fare ogni giorno?
@@ -1575,7 +1575,7 @@ Neu anfangen	Ricomincia
 Noch keine Sicherung	Ancora nessun backup
 Ohne Sicherung weiter	Continua senza backup
 Reiter Orga	Scheda Orga
-Schläft dein Kind ein, tippe auf „Eingeschlafen“. Wacht es auf, tippe auf „Aufgewacht“. Den Rest berechnet die App.	Se il tuo bambino si addormenta, tocca «Addormentato». Se si sveglia, tocca «Sveglio». Il resto lo calcola l’app.
+Tippe beim Einschlafen auf „Eingeschlafen“ und beim Aufwachen auf „Aufgewacht“. Den Rest berechnet die App.	Se il tuo bambino si addormenta, tocca «Addormentato». Se si sveglia, tocca «Sveglio». Il resto lo calcola l’app.
 Schritt {0} von {1}	Passo {0} di {1}
 Sicherung, Erinnerungen und wie die App funktioniert	Backup, promemoria e come funziona l’app
 Sie meldet sich 10 Minuten, bevor dein Kind wohl müde wird.	Ti avvisa 10 minuti prima che il tuo bambino sia probabilmente stanco.
@@ -2078,7 +2078,7 @@ Mitteilung, wenn der Tiefschlaf beginnt	Avviso quando inizia il sonno profondo
 Kommt einmal je Schlaf, ohne Ton und Vibration, und weckt kurz das Display. Gilt nur auf diesem Handy und schweigt im Arbeitsmodus.	Arriva una volta per ogni sonno, senza suono né vibrazione, e accende brevemente il display. Vale solo su questo telefono e tace in modalità lavoro.
 Vermutlich Tiefschlaf	Probabilmente sonno profondo
 Geschätzt nach Alter und Schlafdauer. Vielleicht ein guter Moment zum Ablegen oder Rausschleichen.	Stima in base all’età e alla durata del sonno. Forse è un buon momento per metterlo giù o uscire in punta di piedi.
-Wie schläft es gerade?	Come dorme adesso?
+Wie ist der Schlaf gerade?	Come dorme adesso?
 Nur hinschauen, bitte nicht wecken.	Solo guardare, per favore non svegliarlo.
 Tief: liegt still, atmet gleichmäßig	Profondo: è fermo, respira regolarmente
 Leicht: zuckt, Augen oder Gesicht bewegen sich	Leggero: si muove a scatti, occhi o viso si muovono
@@ -2180,7 +2180,7 @@ Erst leichter, dann schwerer	Prima più leggero, poi più pesante
 In den ersten Tagen nehmen Babys etwas ab. Nach etwa einer Woche, spätestens um den zehnten Tag, ist das Geburtsgewicht meist wieder erreicht.	Nei primi giorni i bambini perdono un po’ di peso. Dopo circa una settimana, al più tardi verso il decimo giorno, di solito hanno di nuovo il peso della nascita.
 So viel Zunahme ist üblich	Un aumento così è normale
 In den ersten beiden Monaten sind es etwa 170 bis 330 Gramm pro Woche.	Nei primi due mesi sono circa da 170 a 330 grammi a settimana.
-Trinkt es genug?	Beve abbastanza?
+Trinkt dein Baby genug?	Beve abbastanza?
 Fünf oder mehr nasse Windeln am Tag und heller Urin sind ein gutes Zeichen, sobald genug Milch fließt.	Cinque o più pannolini bagnati al giorno e urina chiara sono un buon segno, non appena arriva abbastanza latte.
 Der Nabel	L’ombelico
 Der Rest der Nabelschnur trocknet ein und fällt nach etwa zwei Wochen ab. Halte ihn sauber und trocken und klappe die Windel darunter um.	Il resto del cordone si secca e cade dopo circa due settimane. Tienilo pulito e asciutto e ripiega il pannolino sotto di esso.
@@ -2191,7 +2191,7 @@ Der Körper braucht etwa sechs bis acht Wochen. Der Abwasch zählt nicht zur Rü
 Frühe Hilfen	Aiuti precoci (Frühe Hilfen)
 Kostenlose Unterstützung für Familien von der Schwangerschaft bis zum dritten Geburtstag. Niemand muss dafür ein Problem beweisen.	Sostegno gratuito in Germania per le famiglie dalla gravidanza al terzo compleanno. Nessuno deve dimostrare di avere un problema.
 Beim Baby gleich in die Praxis	Con il neonato subito dal medico
-Fieber ab 38 Grad, es trinkt nicht, ist schlapp oder kaum zu wecken, hat einen Ausschlag oder kaum nasse Windeln. Ist die Praxis zu: 116 117.	Febbre da 38 gradi, non beve, è fiacco o si sveglia a fatica, ha un’eruzione cutanea o quasi nessun pannolino bagnato. Se lo studio è chiuso: 116 117.
+Fieber ab 38 Grad, dein Baby trinkt nicht, ist schlapp oder kaum zu wecken, hat einen Ausschlag oder kaum nasse Windeln. Ist die Praxis zu: 116 117.	Febbre da 38 gradi, non beve, è fiacco o si sveglia a fatica, ha un’eruzione cutanea o quasi nessun pannolino bagnato. Se lo studio è chiuso: 116 117.
 Beim Nabel nachfragen	Chiedere per l’ombelico
 Er ist gerötet oder geschwollen oder es tritt Flüssigkeit aus. Zeig ihn der Hebamme oder der Praxis.	È arrossato o gonfio o esce del liquido. Mostralo all’ostetrica o allo studio.
 Bei der Mutter gleich in die Praxis	Con la mamma subito dal medico
@@ -2242,7 +2242,7 @@ Schwere Atemnot oder bläuliche Lippen.	Grave difficoltà a respirare o labbra b
 Schwere Atemnot, das Kind ringt nach Luft.	Grave difficoltà a respirare, il bambino lotta per prendere aria.
 Sehr starke Schmerzen, das Kind ist blass und schreit ununterbrochen.	Dolore molto forte, il bambino è pallido e urla senza sosta.
 Selbst helfen	Aiutare a casa
-Spielt es ganz normal weiter: 24 Stunden gut beobachten, denn Beschwerden können später kommen.	Se continua a giocare normalmente: osservatelo bene per 24 ore, perché i disturbi possono arrivare dopo.
+Spielt das Kind ganz normal weiter: 24 Stunden gut beobachten, denn Beschwerden können später kommen.	Se continua a giocare normalmente: osservatelo bene per 24 ore, perché i disturbi possono arrivare dopo.
 Sturz auf den Kopf	Caduta sulla testa
 Unter drei Monaten gilt: bei Fieber ab 38 Grad, bei Husten oder wenn das Baby nicht trinkt, immer gleich ärztlich untersuchen lassen.	Sotto i tre mesi vale: con febbre da 38 gradi, con tosse o se il bambino non beve, farlo visitare sempre subito da un medico.
 Unter zwei Jahren immer. Später: länger als zwei Tage, wirkt krank, hohes Fieber oder gelbe Punkte auf den Mandeln.	Sotto i due anni sempre. Dopo: più di due giorni, sembra malato, febbre alta o puntini gialli sulle tonsille.
@@ -2251,7 +2251,7 @@ Viel trinken lassen, Ruhe, leicht anziehen. Fiebersaft nur, wenn es dem Kind sch
 Viel trinken, Ruhe, feuchte Luft im Zimmer, Kochsalztropfen für die Nase. Keine Öle mit Menthol oder Eukalyptus.	Bere molto, riposo, aria umida in camera, gocce di soluzione salina per il naso. Niente oli con mentolo o eucalipto.
 War bewusstlos, auch nur kurz. Krampft, erbricht, ist verwirrt oder ungewöhnlich müde, sieht doppelt oder schreit ununterbrochen.	È stato privo di sensi, anche solo per poco. Ha convulsioni, vomita, è confuso o insolitamente stanco, vede doppio o urla senza sosta.
 Was hat dein Kind?	Cos’ha il tuo bambino?
-Wirkt es noch gesund: sofort den Giftnotruf eures Bundeslands anrufen und erst danach etwas tun.	Se sembra ancora in salute: chiama subito il centro antiveleni della tua regione e solo dopo fai qualcosa.
+Wirkt das Kind noch gesund: sofort den Giftnotruf eures Bundeslands anrufen und erst danach etwas tun.	Se sembra ancora in salute: chiama subito il centro antiveleni della tua regione e solo dopo fai qualcosa.
 Wohin bei Beschwerden?	Dove andare con i disturbi?
 Wann zum Arzt (BIÖG)	Quando andare dal medico (BIÖG)
 Anlaufstellen bei Krankheit (gesund.bund.de)	A chi rivolgersi in caso di malattia (gesund.bund.de)
@@ -2388,7 +2388,7 @@ Der laufende Schlaf läuft weiter. Beenden kannst du ihn im Tagebuch.	Il sonno i
 Medikamente und Krankheit	Medicinali e malattia
 Wachstum und Entwicklung	Crescita e sviluppo
 Schule und Aufgaben	Scuola e compiti
-Eingeschlafen, aufgewacht und wann es wieder müde wird	Addormentato, sveglio e quando avrà di nuovo sonno
+Eingeschlafen, aufgewacht und wann die nächste Müdigkeit kommt	Addormentato, sveglio e quando avrà di nuovo sonno
 Flasche, Stillen und Abpumpen	Biberon, allattamento e tiralatte
 Mahlzeiten und was vertragen wird	Pasti e cosa viene tollerato
 Windeln und Töpfchen	Pannolini e vasino
@@ -2406,7 +2406,7 @@ Alle Werte sind nur Richtwerte, nehmt sie nicht zu ernst. Tippe, um mehr zu lese
 Nur Richtwerte. Jedes Kind ist anders, nehmt die Zahlen nicht zu ernst.	Solo valori indicativi. Ogni bambino è diverso, non prendete i numeri troppo sul serio.
 Warum die Werte nur Richtwerte sind	Perché i valori sono solo indicativi
 Infos zu Krankheit und Unfall	Informazioni su malattie e incidenti
-Allgemeine Informationen öffentlicher Stellen zum Nachlesen. Die App beurteilt nicht, was dein Kind hat. Wirkt es schwer krank oder bist du unsicher, hol immer Hilfe.	Informazioni generali di enti pubblici da consultare. L’app non valuta che cosa ha il tuo bambino. Se sembra molto malato o hai dubbi, chiedi sempre aiuto.
+Allgemeine Informationen öffentlicher Stellen zum Nachlesen. Die App beurteilt nicht, was dein Kind hat. Wirkt dein Kind schwer krank oder bist du unsicher, hol immer Hilfe.	Informazioni generali di enti pubblici da consultare. L’app non valuta che cosa ha il tuo bambino. Se sembra molto malato o hai dubbi, chiedi sempre aiuto.
 Warnzeichen für den Notruf 112	Segnali d’allarme per chiamare il 112
 Babys unter drei Monaten	Neonati sotto i tre mesi
 Themen zum Nachlesen	Argomenti da consultare
@@ -2629,7 +2629,7 @@ Eine Woche weiter	Una settimana avanti
 Gericht, zum Beispiel Nudeln mit Tomatensoße	Piatto, per esempio pasta al pomodoro
 Notiz (optional), zum Beispiel ohne Nüsse	Nota (facoltativa), per esempio senza noci
 Schulferien	Vacanze scolastiche
-Für jedes Kind eigene, falls es in einem anderen Bundesland zur Schule geht. In den Ferien erinnert der Stundenplan nicht ans Packen.	Separate per ogni bambino, se uno va a scuola in un altro Land. Durante le vacanze l’orario non ricorda di preparare lo zaino.
+Für jedes Kind eigene, falls die Schule in einem anderen Bundesland liegt. In den Ferien erinnert der Stundenplan nicht ans Packen.	Separate per ogni bambino, se uno va a scuola in un altro Land. Durante le vacanze l’orario non ricorda di preparare lo zaino.
 Bundesland wählen	Scegli il Land
 Bundesland: {0}	Land: {0}
 noch {0} Tage	ancora {0} giorni
@@ -2909,7 +2909,7 @@ Gerade bei den Eltern	Ora dai genitori
 Notfallkarte und Nummern	Scheda di emergenza e numeri
 Du sollst übernehmen: {0}. Bitte bestätigen.	Ti chiedono di occuparti di: {0}. Conferma, per favore.
 Tagesplan	Programma del giorno
-Sobald dir ein Kind übergeben ist, erscheint es hier mit Notfallkarte und Tagesplan.	Appena ti viene affidato un bambino, appare qui con scheda di emergenza e programma del giorno.
+Übergebene Kinder erscheinen hier mit Notfallkarte und Tagesplan.	Appena ti viene affidato un bambino, appare qui con scheda di emergenza e programma del giorno.
 Eigenes Kind eintragen	Aggiungi un figlio tuo
 Angeboten. {0} bekommt eine Nachricht und bestätigt in der App.	Proposto. {0} riceve un messaggio e conferma nell’app.
 Wieder bei euch. Auf dem anderen Handy verschwinden die Einträge beim nächsten Abgleich.	Di nuovo da voi. Sull’altro telefono le voci scompaiono alla prossima sincronizzazione.
@@ -3019,7 +3019,7 @@ alle Kategorien	tutte le categorie
 {0} Kategorien	{0} categorie
 Betreust du selbst Kinder, nimmst du hier die Einladung der Eltern an.	Se sei tu a occuparti di bambini, accetta qui l’invito dei genitori.
 Damit trägst du Schlaf ein: ein Tipp beim Einschlafen, einer beim Aufwachen.	Così registri il sonno: un tocco quando si addormenta, uno quando si sveglia.
-Der Bogen zeigt, wie lange dein Kind wach ist oder schläft und wann es wohl müde wird. Alle Zeiten sind Schätzungen.	L’arco mostra da quanto tempo il tuo bambino è sveglio o dorme e quando probabilmente avrà sonno. Tutti gli orari sono stime.
+Der Bogen zeigt, wie lange dein Kind wach ist oder schläft und wann die nächste Müdigkeit zu erwarten ist. Alle Zeiten sind Schätzungen.	L’arco mostra da quanto tempo il tuo bambino è sveglio o dorme e quando probabilmente avrà sonno. Tutti gli orari sono stime.
 Der Stern holt einen Punkt ganz nach oben. So findest du ihn schnell wieder.	La stella porta una voce in cima. Così la ritrovi subito.
 Die Statistik fasst eure Einträge zusammen. Tippe auf den Reiter.	La statistica riassume le vostre annotazioni. Tocca la scheda.
 Die fertige Karte kannst du ausdrucken oder jemandem schicken.	Puoi stampare la tessera finita o inviarla a qualcuno.
@@ -3279,11 +3279,11 @@ Hinweis bei ungewöhnlich viel Schlaf	Avviso se dorme insolitamente tanto
 Schläft ein Kind deutlich mehr als sonst, erklärt die App mögliche Gründe und wann ihr Hilfe holen solltet.	Se un bambino dorme molto più del solito, l’app spiega i possibili motivi e quando chiedere aiuto.
 Schläft mehr als sonst	Dorme più del solito
 In den letzten 24 Stunden {0} mehr als an den Tagen davor.	Nelle ultime 24 ore {0} in più rispetto ai giorni precedenti.
-Schon {0} am Stück. Ist dein Kind längst wach, trage es nach.	Già {0} di fila. Se è sveglio da tempo, annotalo.
+Schon {0} am Stück. Ist dein Kind längst wach, trage das nach.	Già {0} di fila. Se è sveglio da tempo, annotalo.
 Tippe, um zu lesen, worauf du achten solltest.	Tocca per leggere a cosa fare attenzione.
-Lässt sich kaum oder gar nicht wecken, ist schlaff, atmet schwer oder sehr schnell, hat blaue, graue oder sehr blasse Haut. Auch wenn es nach einem Sturz auf den Kopf ungewöhnlich müde ist.	Si sveglia a fatica o per niente, è floscio, respira con difficoltà o molto in fretta, ha la pelle blu, grigia o molto pallida. Anche se dopo una caduta sulla testa è insolitamente stanco.
+Lässt sich kaum oder gar nicht wecken, ist schlaff, atmet schwer oder sehr schnell, hat blaue, graue oder sehr blasse Haut. Auch bei ungewöhnlicher Müdigkeit nach einem Sturz auf den Kopf.	Si sveglia a fatica o per niente, è floscio, respira con difficoltà o molto in fretta, ha la pelle blu, grigia o molto pallida. Anche se dopo una caduta sulla testa è insolitamente stanco.
 Wirkt auch wach teilnahmslos oder auffällig ruhig, trinkt nicht, hat kaum nasse Windeln oder Fieber dazu.	Anche da sveglio sembra apatico o stranamente tranquillo, non beve, ha pochissimi pannolini bagnati o anche febbre.
-Lässt es sich gut wecken, ist danach wach und trinkt normal, ist ein Tag mit mehr Schlaf oft harmlos. Nach einer Impfung ist Müdigkeit für ein bis drei Tage bekannt. Auch ein Wachstumsschub, ein Infekt oder eine kurze Nacht davor können dahinterstecken. Miss Fieber und sieh öfter nach deinem Kind.	Se si sveglia bene, poi è vigile e beve normalmente, un giorno con più sonno è spesso innocuo. Dopo una vaccinazione è nota una stanchezza di uno o tre giorni. Possono esserci dietro anche uno scatto di crescita, un’infezione o una notte corta. Misura la febbre e controlla il bambino più spesso.
+Lässt sich dein Kind gut wecken, ist danach wach und trinkt normal, ist ein Tag mit mehr Schlaf oft harmlos. Nach einer Impfung ist Müdigkeit für ein bis drei Tage bekannt. Auch ein Wachstumsschub, ein Infekt oder eine kurze Nacht davor können dahinterstecken. Miss Fieber und sieh öfter nach deinem Kind.	Se si sveglia bene, poi è vigile e beve normalmente, un giorno con più sonno è spesso innocuo. Dopo una vaccinazione è nota una stanchezza di uno o tre giorni. Possono esserci dietro anche uno scatto di crescita, un’infezione o una notte corta. Misura la febbre e controlla il bambino più spesso.
 Nur Richtwerte. Hast du ein ungutes Gefühl, hol dir Hilfe.	Solo valori indicativi. Se hai un brutto presentimento, chiedi aiuto.
 Reaktionen nach Impfungen (gesundheit.gv.at)	Reazioni dopo le vaccinazioni (gesundheit.gv.at)
 Warnzeichen bei Kindern unter fünf (NHS)	Segnali d’allarme nei bambini sotto i cinque anni (NHS)
@@ -3970,7 +3970,7 @@ Nachricht der Familie	Messaggio della famiglia
 Name, zum Beispiel Kita Sonnenschein	Nome, per esempio Asilo Raggio di sole
 Name, zum Beispiel Tablet Marienkäfer	Nome, per esempio Tablet Coccinelle
 Neue Codes für alle anderen	Codici nuovi per tutti gli altri
-Noch kein Kind. Sobald eine Familie ihren Code zeigt und du ihn scannst, steht es hier.	Ancora nessun bambino. Appena una famiglia mostra il suo codice e lo scansioni, compare qui.
+Noch kein Kind. Sobald du den Code einer Familie scannst, steht das Kind hier.	Ancora nessun bambino. Appena una famiglia mostra il suo codice e lo scansioni, compare qui.
 Noch keine Angaben gezeigt	Nessun dato ancora mostrato
 Ohne eigenes Gerät	Senza dispositivo proprio
 Organisation	Organizzazione
@@ -4817,3 +4817,101 @@ weitere bitte später neu einlesen	importa gli altri più avanti
 {0} Termine	{0} date
 Übernommen: {0}	Importati: {0}
 {0} bis {1} Uhr	{0} – {1}
+Alles, was danach in die Datei geschrieben wird, nicht mehr. Die App nimmt den Schlüssel der Person heraus und verschlüsselt alles Weitere mit einem neuen. Was die Person schon auf dem Handy hat, bleibt dort, und ältere Fassungen der Datei kann sie weiterhin öffnen, wenn sie eine hat. Nimm ihr deshalb auch am Speicherort den Zugriff, zum Beispiel in Google Drive. Alles Genaue steht unter „Mehr“, „Zugriff und Übertragung“.	Niente di ciò che viene scritto dopo nel file. L’app toglie la chiave della persona e cifra tutto il resto con una nuova. Ciò che la persona ha già sul telefono resta lì, e può ancora aprire versioni precedenti del file se ne ha una. Toglile quindi anche l’accesso in Google Drive (per esempio). Tutti i dettagli sono in «Altro», «Accesso e trasmissione».
+Andere Einrichtung	Altra struttura
+Aus früheren Gerichten wählen	Scegli tra i piatti precedenti
+Bitte erst aktualisieren	Prima aggiorna
+Bitte nimm mindestens Version 6.0.31.	Usa almeno la versione 6.0.31.
+Code abgelaufen	Codice scaduto
+Code für die Sicherung aus Zwergentakt: {0}	Codice del backup di Zwergentakt: {0}
+Code für diese Sicherung	Codice di questo backup
+Damit ein neues Handy nicht mit allem auf einmal beginnt. Ausgewählt ist, was im Alter deines Kindes die meisten brauchen. Alles andere ist da und nur ausgeblendet: Unten auf der Seite „Orga“ steht, was fehlt und wo du es einblendest, und die Suche unter „Mehr“ findet alles.	Perché un telefono nuovo non parta con tutto insieme. È selezionato ciò che serve di più all’età di tuo figlio o tua figlia. Tutto il resto c’è, è solo nascosto: in fondo alla pagina «Orga» vedi che cosa manca e dove mostrarlo, e la ricerca sotto «Altro» trova tutto.
+Das entfernte Gerät kennt euren bisherigen Schlüssel noch. Mit einem neuen kann es nichts mehr lesen, was Familien euch ab jetzt schicken.\n\nDanach zeigt ihr den anderen Geräten euren Stand, und jede Familie scannt euren Verbindungscode einmal neu. Kinder und Dokumente bleiben.	Il dispositivo rimosso conosce ancora la vostra chiave attuale. Con una nuova non potrà più leggere ciò che le famiglie vi inviano da ora in poi.\n\nPoi mostrate il vostro stato agli altri dispositivi e ogni famiglia scansiona ancora una volta il vostro codice di collegamento. Bambini e documenti restano.
+Das sind neue Eltern. Vergleiche die Prüfzahl mit der auf ihrem Handy:\n\n{0}	Sono genitori nuovi. Confronta il numero di controllo con quello sul loro telefono:\n\n{0}
+Der Code kommt aus einer älteren Version. Aktualisiere Zwergentakt auf dem anderen Handy und zeige den Code dort noch einmal.	Il codice viene da una versione precedente. Aggiorna Zwergentakt sull’altro telefono e mostra di nuovo lì il codice.
+Die .ics-Datei lesen zum Beispiel Google Kalender, Outlook und Apple ein. Private Termine fehlen darin ganz. Spätere Änderungen kommen dort nicht von selbst an.	Il file .ics si legge per esempio con Google Calendar, Outlook e Apple. Gli appuntamenti privati non ci sono affatto. Le modifiche successive non arrivano lì da sole.
+Die Einladung gilt 7 Tage. Auf dem anderen Handy muss mindestens Version 6.0.31 installiert sein.	L’invito vale 7 giorni. Sull’altro telefono serve almeno la versione 6.0.31.
+Die Rolle bestimmt, was jemand sehen und ändern darf. Jede Person hat einen eigenen Schlüssel, und jedes Handy prüft, von wem eine Änderung kommt. Bereiche, die jemand nicht sehen soll, liegen für diese Person unlesbar in der Datei. Das gilt, sobald alle Handys mindestens Version 6.0.31 haben. Wer die Familie verlässt, kann Neues nicht mehr lesen, behält aber, was schon auf dem Handy war.	Il ruolo stabilisce che cosa qualcuno può vedere e modificare. Ogni persona ha la propria chiave e ogni telefono controlla da chi viene una modifica. Le aree che qualcuno non deve vedere sono illeggibili per quella persona nel file. Questo vale appena tutti i telefoni hanno almeno la versione 6.0.31. Chi lascia la famiglia non può più leggere le novità, ma conserva ciò che era già sul telefono.
+Die gemeinsame Datei kommt nicht von Eltern eurer Familie. Sobald ein Elternteil abgleicht, geht es weiter.	Il file comune non viene dai genitori della vostra famiglia. Appena un genitore sincronizza, si continua.
+Die Übersicht aller Zähne lässt sich als Bild versenden oder ausdrucken.	La panoramica di tutti i denti si può inviare o stampare come immagine.
+Diese Rückgabe gilt nicht mehr. Jeder Code zählt nur einmal. Eure Einträge bleiben, wie sie sind.	Questa restituzione non è più valida. Ogni codice vale una sola volta. Le vostre voci restano come sono.
+Diese Übergabe gilt nicht mehr, jeder Code zählt nur einmal. Lass dir von den Eltern einen neuen zeigen.	Questa consegna non è più valida, ogni codice vale una sola volta. Fatti mostrare dai genitori un codice nuovo.
+Dieser Code öffnet deine Sicherungen auf einem anderen Handy. Ohne ihn kommt auch dort niemand an deine Einträge, auch du nicht. Er gilt für alle Sicherungen ab jetzt.	Questo codice apre i tuoi backup su un altro telefono. Senza, lì nessuno arriva alle tue voci, nemmeno tu. Vale per tutti i backup da ora in poi.
+Dieses Gerät kann nicht prüfen, von wem der Code kommt. Zeigt ihn noch einmal neu, er gilt eine Stunde. Ist das andere Gerät neu im Team oder hat es eine ältere Version, gleicht euch zuerst mit dem Gerät eines Admins ab.	Questo dispositivo non può controllare da chi viene il codice. Mostratelo di nuovo, vale un’ora. Se l’altro dispositivo è nuovo nel team o ha una versione precedente, sincronizzate prima con il dispositivo di un admin.
+Du bestimmst, wer was sieht	Decidi tu chi vede che cosa
+Eigene Rechte	Permessi propri
+Eigene Schlüssel für jede Person kommen beim nächsten Abgleich eines Elternteils.	Le chiavi proprie di ogni persona arrivano alla prossima sincronizzazione di un genitore.
+Eigene Schlüssel für jede Person kommen, sobald alle mindestens Version 6.0.31 haben. Es fehlt noch: {0}	Le chiavi proprie di ogni persona arrivano appena tutti hanno almeno la versione 6.0.31. Manca ancora: {0}
+Ein Code gilt nur eine Stunde. Lass ihn auf dem anderen Handy noch einmal zeigen. Hilft das nicht, geht auf einem der beiden Handys die Uhr falsch.	Un codice vale solo un’ora. Fallo mostrare di nuovo sull’altro telefono. Se non aiuta, l’orologio di uno dei due telefoni è sbagliato.
+Ein Code zur Übergabe gilt eine Stunde und nur einmal, eine Einladung 7 Tage. Für jede Übergabe gibt es neue Schlüssel.	Un codice di consegna vale un’ora e una sola volta, un invito 7 giorni. Ogni consegna usa chiavi nuove.
+Ein Code, der alles öffnet, entfällt. Jedes Handy prüft selbst, wer was ändern durfte, und verborgene Bereiche kann niemand sonst lesen. Die App stellt von selbst um, sobald alle Handys der Familie diese Version haben.	Non c’è più un codice che apre tutto. Ogni telefono controlla da sé chi poteva modificare che cosa, e nessun altro può leggere le aree nascoste. L’app passa da sola al nuovo sistema appena tutti i telefoni della famiglia hanno questa versione.
+Einkaufslisten, Essensplan, To-do-Liste, Budget, Vorrat und Packlisten	Liste della spesa, menu di casa, lista delle cose da fare, bilancio, scorte e liste dei bagagli
+Entfernt es im Team und sagt sofort eurem Träger Bescheid. Eine Meldung an die Datenschutzaufsicht kann innerhalb von 72 Stunden nötig sein. Das verlorene Gerät behält den bisherigen Schlüssel eurer Organisation. Nehmt danach einen neuen, die App fragt beim Entfernen. Dann scannen die Familien euren Verbindungscode einmal neu.	Rimuovetelo dal team e avvisate subito il vostro ente responsabile. Può essere necessaria una segnalazione all’autorità per la protezione dei dati entro 72 ore. Il dispositivo perso conserva la chiave attuale della vostra organizzazione. Prendetene poi una nuova, l’app lo chiede alla rimozione. Le famiglie scansionano quindi ancora una volta il vostro codice di collegamento.
+Essen eintragen: {0}	Inserisci un pasto: {0}
+Essensplan	Menu di casa
+Essensplan für zu Hause (Beta)	Menu di casa (beta)
+Freiwillig. Deine Sicherungen öffnet nur dein Wiederherstellungscode.	Facoltativo. Solo il tuo codice di recupero apre i tuoi backup.
+Frühere Gerichte	Piatti precedenti
+Für andere Kalender (.ics)	Per altri calendari (.ics)
+Für den Anfang genügt wenig, der Rest bleibt ausgeblendet. Tippe an, was ihr sonst noch braucht. In den Einstellungen könnt ihr das jederzeit ändern.	Per iniziare basta poco, il resto rimane nascosto. Tocca ciò che vi serve in più. Potete cambiarlo in qualsiasi momento nelle impostazioni.
+Für den Anfang ist ausgewählt, was zum Alter passt. Tippe an, was dazukommt oder weg soll. In den Einstellungen könnt ihr das jederzeit ändern.	Per iniziare è selezionato ciò che è adatto all’età. Tocca ciò che vuoi aggiungere o togliere. Potete cambiarlo in qualsiasi momento nelle impostazioni.
+Gelten die Rechte auch, wenn jemand trickst?	I permessi valgono anche se qualcuno imbroglia?
+Gerade ausgeblendet, zurück unter „Menüs anpassen“: {0}	Nascosto al momento, si recupera in «Personalizza menu»: {0}
+Gesichert. Nur er öffnet deine Sicherungen auf einem anderen Handy.	Protetto. Solo questo codice apre i tuoi backup su un altro telefono.
+Gib den Code ein, den du zu dieser Sicherung notiert oder bekommen hast. Ältere Sicherungen öffnet ein Code aus eurer Familie, der damals auf dem Handy eines anderen Elternteils bei deinem Namen stand.	Inserisci il codice che hai annotato o ricevuto per questo backup. I backup più vecchi si aprono con un codice della vostra famiglia che allora era accanto al tuo nome sul telefono dell’altro genitore.
+Hat jede Person ihren eigenen Schlüssel, kann das Handy nicht gezeigte Bereiche auch in der Datei nicht lesen. Den Stand zeigt die Seite „Familie“ beim Abgleich.	Se ogni persona ha la propria chiave, il telefono non può leggere nemmeno nel file le aree non mostrate. La pagina «Famiglia» indica lo stato nella sincronizzazione.
+Heute zu Hause	Oggi a casa
+Ihr seid schon mit einer Einrichtung dieses Namens verbunden, aber der Schlüssel ist ein anderer. Das ist richtig, wenn sie ihn erneuert hat. Frag dort nach und vergleiche die Prüfzahl:\n\n{0}	Siete già collegati a una struttura con questo nome, ma la chiave è diversa. È giusto se l’ha rinnovata. Chiedi lì e confronta il numero di controllo:\n\n{0}
+Ja, sobald alle Handys der Familie mindestens Version 6.0.31 haben. Dann hat jede Person einen eigenen Schlüssel und unterschreibt damit, was sie einträgt. Jedes Handy prüft selbst, ob die Person das durfte, und übergeht alles andere. Bereiche, die jemand nicht sehen soll, liegen für diese Person unlesbar in der Datei. Einen Code, der alles öffnet, gibt es nicht mehr.\n\nEine Einladung gilt für eine Person, ein Handy und 7 Tage. Ein QR-Code zur Übergabe gilt eine Stunde und nur einmal. Was jemand schon gesehen hat, kann auch ein neuer Schlüssel nicht zurückholen.	Sì, appena tutti i telefoni della famiglia hanno almeno la versione 6.0.31. Allora ogni persona ha la propria chiave e firma ciò che inserisce. Ogni telefono controlla da sé se la persona poteva farlo e ignora tutto il resto. Le aree che qualcuno non deve vedere sono illeggibili per quella persona nel file. Non c’è più un codice che apre tutto.\n\nUn invito vale per una persona, un telefono e 7 giorni. Un codice QR di consegna vale un’ora e una sola volta. Ciò che qualcuno ha già visto non si può riprendere nemmeno con una chiave nuova.
+Ja. Unter „Alle Termine“, „Archiv, Export und mehr“, „Kalender exportieren“ speicherst du eine Kalenderdatei mit der Endung .ics. Google Kalender, Outlook, Apple und viele andere lesen sie ein. Private Termine fehlen darin ganz. Die Datei ist eine Momentaufnahme: Ändert sich bei euch etwas, speicherst du sie neu.	Sì. In «Tutti gli appuntamenti», «Archivio, esportazione e altro», «Esporta calendario» salvi un file di calendario con estensione .ics. Lo leggono Google Calendar, Outlook, Apple e molti altri. Gli appuntamenti privati non ci sono affatto. Il file è un’istantanea: se qualcosa cambia, salvalo di nuovo.
+Jede Person hat ihren eigenen Schlüssel. Rechte gelten auch, wenn jemand eine veränderte App benutzt.	Ogni persona ha la propria chiave. I permessi valgono anche se qualcuno usa un’app modificata.
+Jede Person mit eigenem Schlüssel	Ogni persona con la propria chiave
+Jedes Handy prüft selbst, ob eine Änderung erlaubt war, auch wenn jemand eine veränderte App benutzt. Das gilt, sobald alle Handys mindestens Version 6.0.31 haben und jede Person ihren eigenen Schlüssel hat. Vorher verhindern die Rollen nur versehentliche Änderungen.	Ogni telefono controlla da sé se una modifica era permessa, anche se qualcuno usa un’app modificata. Questo vale appena tutti i telefoni hanno almeno la versione 6.0.31 e ogni persona ha la propria chiave. Prima i ruoli evitano solo modifiche per sbaglio.
+Kann ich unsere Termine in einen anderen Kalender mitnehmen?	Posso portare i nostri appuntamenti in un altro calendario?
+Mit Code	Con codice
+Mit einem Code, den du dir einmal aufschreibst, oder mit einem eigenen Passwort. Beides öffnet die Sicherung auch auf einem neuen Handy. Auf diesem Handy fragt die App nicht danach.	Con un codice che annoti una volta o con una tua password. Entrambi aprono il backup anche su un telefono nuovo. Su questo telefono l’app non lo chiede.
+Neuer Schlüssel	Chiave nuova
+Neuer Schlüssel für die Organisation?	Chiave nuova per l’organizzazione?
+Neuer Schlüssel gilt	La chiave nuova è attiva
+Neuer Schlüssel von {0}?	Chiave nuova di {0}?
+Nicht auf einem Handy mit der Rolle „Kind“, auch nicht über Suche, Sicherung oder Papierkorb. Auf deinem eigenen Handy hält die Elternsperre die Seite geschlossen. Eltern sowie Großeltern und Betreuung sehen und ändern sie, für andere Rollen gibst du sie frei.\n\nHat in der Familie jede Person ihren eigenen Schlüssel, liegt die Liste in der gemeinsamen Datei so verschlüsselt, dass ein Handy ohne dieses Recht sie nicht lesen kann. Fotos und Aufnahmen bleiben auf dem Handy, auf dem du sie gemacht hast.	Non su un telefono con il ruolo «Bambino», nemmeno tramite ricerca, backup o cestino. Sul tuo telefono il blocco genitori tiene chiusa la pagina. Genitori, nonni e babysitter la vedono e la modificano, per altri ruoli puoi abilitarla.\n\nSe in famiglia ogni persona ha la propria chiave, la lista è cifrata nel file comune in modo che un telefono senza questo permesso non possa leggerla. Foto e registrazioni restano sul telefono con cui le hai fatte.
+Noch nicht notiert. Bis dahin öffnet deine Sicherungen jeder mit dieser App.	Non ancora annotato. Fino ad allora chiunque abbia questa app può aprire i tuoi backup.
+Noch ungeschützt: Jeder mit dieser App kann deine Sicherung öffnen. Notiere den Wiederherstellungscode oder lege ein Passwort fest.	Non ancora protetto: chiunque abbia questa app può aprire il tuo backup. Annota il codice di recupero o imposta una password.
+Nur dieser Code öffnet die Datei auf einem anderen Handy:\n\n{0}\n\nGibst du die Datei weiter, schick den Code getrennt davon. Auf diesem Handy brauchst du ihn nicht.	Solo questo codice apre il file su un altro telefono:\n\n{0}\n\nSe passi il file a qualcuno, invia il codice separatamente. Su questo telefono non ti serve.
+Nur für {0}	Solo per {0}
+Ob ein Gericht zu Alter und Allergien passt, entscheidet ihr. Die App prüft das nicht.	Se un piatto è adatto a età e allergie lo decidete voi. L’app non lo controlla.
+Plane die Woche, sieh gleich, was es in Kita oder Schule gibt, und setze die Zutaten mit einem Tipp auf die Einkaufsliste. Zu finden unter „Orga“.	Pianifica la settimana, vedi subito che cosa c’è all’asilo o a scuola e metti gli ingredienti nella lista della spesa con un tocco. Lo trovi in «Orga».
+QR-Codes gelten nur kurz	I codici QR valgono poco
+Rollen brauchen eigene Schlüssel	I ruoli hanno bisogno di chiavi proprie
+Schon beim Einladen legst du für jede Person einzeln fest, was sie sehen und ändern darf.	Già con l’invito stabilisci per ogni persona che cosa può vedere e modificare.
+Schon benutzt	Già usato
+Schon eingelesen	Già letto
+Selbst festlegen, was zu sehen ist	Decidi tu che cosa è visibile
+Sicher gelten Rollen erst, wenn alle Handys der Familie mindestens Version 6.0.31 haben. Bis dahin blendet die App nur aus. Was ein Handy früher schon bekommen hat, lässt sich nicht zurückholen.	I ruoli sono sicuri solo quando tutti i telefoni della famiglia hanno almeno la versione 6.0.31. Fino ad allora l’app nasconde soltanto. Ciò che un telefono ha già ricevuto non si può riprendere.
+Speichere den Kalender als .ics-Datei, zum Beispiel für Google Kalender oder Outlook. Private Termine fehlen darin.	Salva il calendario come file .ics, per esempio per Google Calendar o Outlook. Gli appuntamenti privati non ci sono.
+Stand	Stato
+Steht auf der Einkaufsliste	È nella lista della spesa
+Stimmt, erneuern	Corretto, rinnova
+Termine für andere Kalender	Appuntamenti per altri calendari
+Tippe auf einen Tag und trage ein, was es gibt. Die Zutaten kommen auf Wunsch auf die Einkaufsliste.	Tocca un giorno e inserisci che cosa si mangia. Se vuoi, gli ingredienti vanno nella lista della spesa.
+Von Anfang an nur Eltern. Unter „Familie“, „Rollen und Berechtigungen“ gibst du ihn für andere frei, zum Ansehen oder zum Ändern. Jede Familie hat einen eigenen. Zusätzlich lässt er sich mit der Elternsperre schützen.\n\nDie Beträge stehen verschlüsselt in der gemeinsamen Datei der Familie. Hat jede Person ihren eigenen Schlüssel, kann sie dort nur lesen, wer das Recht dazu hat. Mit einer Bank verbindet sich die App nicht, und sie gibt keinen Rat zu Geldanlagen oder Krediten.	All’inizio solo i genitori. In «Famiglia», «Ruoli e autorizzazioni» lo condividi con altri, per vedere o per modificare. Ogni famiglia ha il suo. Puoi anche proteggerlo con il blocco genitori.\n\nGli importi sono cifrati nel file comune della famiglia. Se ogni persona ha la propria chiave, lì può leggerli solo chi ne ha il permesso. L’app non si collega ad alcuna banca e non dà consigli su investimenti o prestiti.
+Warum sehe ich am Anfang nicht alles?	Perché all’inizio non vedo tutto?
+Was darf die Person sehen und ändern?	Che cosa può vedere e modificare questa persona?
+Was es bei euch zu Hause gibt, für alle in dieser Familie. Dazu steht, was es an dem Tag in Kita oder Schule gibt.	Che cosa si mangia a casa vostra, per tutti in questa famiglia. Accanto vedi che cosa c’è quel giorno all’asilo o a scuola.
+Was es zu Hause gibt, mit Zutaten für die Einkaufsliste	Che cosa si mangia a casa, con ingredienti per la lista della spesa
+Was kommt auf die Liste „{0}“?	Che cosa va nella lista «{0}»?
+Wie soll deine Sicherung geschützt sein?	Come vuoi proteggere il tuo backup?
+Wiederherstellungscode für Zwergentakt: {0}\n\nEr öffnet deine Sicherungen: Mehr, Daten und Sicherung, Sicherung einlesen. Fragt die App nach einem Passwort, tippe auf „Passwort vergessen“.	Codice di recupero di Zwergentakt: {0}\n\nApre i tuoi backup: Altro, Dati e backup, Importa backup. Se l’app chiede una password, tocca «Password dimenticata».
+Zahnkalender als Bild	Calendario dei denti come immagine
+Zahnkalender versenden	Invia calendario dei denti
+Zahnkalender von {0}	Calendario dei denti di {0}
+Zeigt jetzt allen Geräten im Team euren Stand und den Familien beim nächsten Mal den Verbindungscode.	Mostrate ora il vostro stato a tutti i dispositivi del team e, la prossima volta, il codice di collegamento alle famiglie.
+Zutaten (optional), je Zeile eine	Ingredienti (facoltativo), uno per riga
+Zutaten auf die Einkaufsliste ({0})	Ingredienti nella lista della spesa ({0})
+Zutaten: {0}	Ingredienti: {0}
+{0} in Kita oder Schule: {1}	{0} all’asilo o a scuola: {1}
+{0} tippt auf „Code der Eltern scannen“ und hält die Kamera hierauf. Nur dieses eine Handy kann den Code öffnen, und er gilt eine Stunde. Bestätige erst, wenn die Kinder dort zu sehen sind.	{0} tocca «Scansiona il codice dei genitori» e inquadra qui. Solo quel telefono può aprire il codice, che vale un’ora. Conferma solo quando lì si vedono i bambini.
+Frühstück	Colazione
+Mittagessen	Pranzo
+Abendessen	Cena
+Zwischendurch	Spuntino

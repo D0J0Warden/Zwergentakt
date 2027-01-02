@@ -303,7 +303,9 @@ final class DatesPage {
         page.addView(Ui.button(a, "📤  " + T.t("Kalender exportieren"), false, v -> ParentLock.guard(a, ParentLock.DATA, this::export)), Ui.full(a, 16));
     }
 
-    /** Zeitraum und Notizen wählen, dann als PDF oder Tabelle speichern. */
+    static final int PDF = 0, CSV = 1, ICS = 2;
+
+    /** Zeitraum und Notizen wählen, dann als PDF, Tabelle oder Kalenderdatei speichern. */
     private void export() {
         LocalDate first = LocalDate.now(a.zone).withDayOfMonth(1), year = first.withDayOfYear(1);
         List<String> names = new ArrayList<>(java.util.Arrays.asList(T.t("Diese Woche"), T.t("Dieser Monat"), T.t("3 Monate"), T.t("Dieses Jahr"), T.t("Nächstes Jahr")));
@@ -362,17 +364,19 @@ final class DatesPage {
             d[0].dismiss();
             image(spans.get(pick[0]));
         }), Ui.full(a, 14));
-        for (int i = 0; i < 3; i++) {
-            boolean pdf = i < 2, only = i == 0;
-            (only ? view : full).addView(Ui.button(a, pdf ? "🖨️  " + T.t("Als PDF zum Ausdrucken") : "📊  " + T.t("Als Tabelle (CSV)"), i == 1, v -> {
+        for (int i = 0; i < 5; i++) {
+            boolean only = i < 2;
+            int form = i == 0 || i == 2 ? PDF : i == 3 ? CSV : ICS;
+            (only ? view : full).addView(Ui.button(a, form == PDF ? "🖨️  " + T.t("Als PDF zum Ausdrucken") : form == CSV ? "📊  " + T.t("Als Tabelle (CSV)") : "🗓️  " + T.t("Für andere Kalender (.ics)"), i == 2, v -> {
                 d[0].dismiss();
                 LocalDate[] r = spans.get(pick[0]);
                 // Android kann die App schließen, während die Dateiauswahl offen ist.
                 a.getSharedPreferences("dates", android.content.Context.MODE_PRIVATE).edit().putLong("from", r[0].toEpochDay()).putLong("to", r[1].toEpochDay())
                         .putBoolean("notes", !only && pick[1] == 1).putBoolean("list", !only).putInt("kind", kind).putString("who", who).commit();
-                a.saveDates(pdf, (cakes() ? T.t("Geburtstagskalender") : T.t("Kalender")) + " " + r[0] + " " + r[1]);
-            }), Ui.full(a, i == 1 ? 14 : 8));
+                a.saveDates(form, (cakes() ? T.t("Geburtstagskalender") : T.t("Kalender")) + " " + r[0] + " " + r[1]);
+            }), Ui.full(a, i == 2 ? 14 : 8));
         }
+        a.life.hint(box, T.t("Die .ics-Datei lesen zum Beispiel Google Kalender, Outlook und Apple ein. Private Termine fehlen darin ganz. Spätere Änderungen kommen dort nicht von selbst an."));
         android.widget.ScrollView scroll = new android.widget.ScrollView(a);
         scroll.addView(box);
         d[0] = new Popup(a).setTitle(T.t("Kalender exportieren")).setView(scroll).setNegativeButton(T.t("Abbrechen"), null).show();
@@ -406,14 +410,14 @@ final class DatesPage {
     }
 
     /** Schreibt, was in export gewählt wurde. */
-    void write(java.io.OutputStream out, boolean pdf) throws java.io.IOException {
+    void write(java.io.OutputStream out, int form) throws java.io.IOException {
         android.content.SharedPreferences p = a.getSharedPreferences("dates", android.content.Context.MODE_PRIVATE);
         kind = p.getInt("kind", ALL);
         who = p.getString("who", "");
         long from = p.getLong("from", today()), to = p.getLong("to", today());
         List<Agenda.Line> l = Agenda.lines(span(from, to), free(from, to), from, to, p.getBoolean("notes", false), a.zone);
-        if (pdf) AgendaPdf.write(out, l, LocalDate.ofEpochDay(from), LocalDate.ofEpochDay(to), topic(), p.getBoolean("list", true));
-        else out.write(Agenda.csv(l).getBytes("UTF-8"));
+        if (form == PDF) AgendaPdf.write(out, l, LocalDate.ofEpochDay(from), LocalDate.ofEpochDay(to), topic(), p.getBoolean("list", true));
+        else out.write((form == ICS ? Agenda.ics(l, System.currentTimeMillis()) : Agenda.csv(l)).getBytes("UTF-8"));
     }
 
     /** Alles, was einen Tag hat, lässt sich hier eintragen, ohne erst die richtige Seite zu suchen. */

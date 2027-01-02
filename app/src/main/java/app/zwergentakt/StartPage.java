@@ -99,8 +99,25 @@ final class StartPage {
         prefs(a).edit().putBoolean("done", true).remove("step").apply();
     }
 
+    /**
+     * Ein neues Handy beginnt mit dem Wichtigsten für das Alter. Nur einmal und nur, wenn noch niemand etwas ausgewählt oder eingetragen hat.
+     * Was in Erprobung ist, steht am Anfang unter den ausgeblendeten Punkten.
+     */
+    private void calm() {
+        Store s = a.store;
+        if (prefs(a).getBoolean("done", false) || prefs(a).getBoolean("calm", false) || carer(a)) return;
+        prefs(a).edit().putBoolean("calm", true).apply();
+        if (!s.sleeps.isEmpty() || !s.events.isEmpty() || !s.track.isEmpty() || !s.need.isEmpty() || Sync.active(a, s.id)) return;
+        s.track.addAll(Track.start(s.months()));
+        s.need.addAll(Need.start(s.months()));
+        for (String name : Menus.ORGA) if (Beta.is(name) && !s.hidden.contains(name) && !s.favorites.contains(name)) s.hidden.add(name);
+        s.fill();
+        a.changed();
+    }
+
     void end() {
         only = false;
+        calm();
         finish();
         a.open(0);
     }
@@ -148,12 +165,12 @@ final class StartPage {
                 child(page);
                 break;
             case KEEP:
-                head(page, "✏️", T.t("Was möchtet ihr festhalten?"), T.t("Tippe an, was ihr eintragen möchtet. Den Rest blendet die App aus. In den Einstellungen könnt ihr das jederzeit ändern."));
+                head(page, "✏️", T.t("Was möchtet ihr festhalten?"), a.store.track.isEmpty() ? T.t("Tippe an, was ihr eintragen möchtet. Den Rest blendet die App aus. In den Einstellungen könnt ihr das jederzeit ändern.") : T.t("Für den Anfang ist ausgewählt, was zum Alter passt. Tippe an, was dazukommt oder weg soll. In den Einstellungen könnt ihr das jederzeit ändern."));
                 new TrackPage(a).rows(page);
                 button(page, T.t("Weiter"), true, () -> go(NEED));
                 break;
             case NEED:
-                head(page, "🧭", T.t("Welche Bereiche braucht ihr?"), T.t("Tippe an, was ihr nutzen möchtet. Den Rest blendet die App aus, und sie bleibt übersichtlich. In den Einstellungen könnt ihr das jederzeit ändern."));
+                head(page, "🧭", T.t("Welche Bereiche braucht ihr?"), T.t("Für den Anfang genügt wenig, der Rest bleibt ausgeblendet. Tippe an, was ihr sonst noch braucht. In den Einstellungen könnt ihr das jederzeit ändern."));
                 new NeedPage(a).rows(page);
                 button(page, T.t("Weiter"), true, () -> go(BACKUP));
                 break;
@@ -294,10 +311,10 @@ final class StartPage {
     private static final String SWIPE = "Von Seite zu Seite: Heute, Tagebuch, Orga, Statistik und Mehr liegen nebeneinander, nach links kommt die nächste. Auf allen anderen Seiten geht es nach rechts zurück.\n\nZum Blättern: auf „Heute“ auf Datum, Bogen und der Karte darunter von Tag zu Tag, dazu im Kalender, bei Hobbys, Speiseplan und Budgetplaner, beim Nachtragen im Tagebuch und bei Fotos im Album.\n\nZum Abhaken: Aufgaben, Gewohnheiten, Hausaufgaben und Einkäufe nach rechts wischen. Zum Löschen: Termine in „Alle Termine“, Nachrichten an der Familienpinnwand und Einkäufe nach links wischen. „Rückgängig“ oder eine Nachfrage schützt vor Versehen.\n\nVon oben nach unten gewischt, gleicht die App ab. Für alles gibt es weiter einen Knopf. Mit der Maus am Computer lässt sich nicht wischen, mit dem Finger auf einem Touchscreen schon. Auch Gerichte im Speiseplan löschst du mit einem Wisch nach links.";
     private static final String TALK = "Überall, wo du das farbige Mikrofon siehst. Beim Schreiben hört es nach einem Tipp gleich zu, noch ein Tipp macht Pause: Notizen im Tagebuch, Termine, Hobbys, Album, Pinnwand, Aufgaben, Einkauf, Abstimmungen, eigene Kacheln, Packlisten, Fragen an die Hebamme, Elternabende, Lernthemen und die Suche.\n\nMehreres auf einmal sprichst du bei Speiseplan, Stundenplan, Hausaufgaben, Klassenarbeiten, Schließtagen, Terminen, Elternabenden und Fristen. Die App teilt das nach Tagen und Fächern auf, du prüfst es vor dem Speichern.\n\nAls Aufnahme zum Anhören geht es im Tagebuch, in der Nachtansicht, bei den Fragen an die Hebamme, an der Pinnwand und bei Einträgen aus Kita und Schule. Ab Android 13 schreibt die App auf Wunsch gleich mit.";
     private static final String READ = "Bei Speiseplan, Stundenplan, Hausaufgaben, Klassenarbeiten, Schließtagen, Terminen, Elternabenden und Fristen: Tippe auf die Kamera. Das Lesen passiert auf deinem Gerät, das Bild geht an niemanden. Gedrucktes klappt gut, wenn das Foto gerade und hell ist. Handschrift erkennt die App meistens nicht. Alles ist nur ein Vorschlag, den du vor dem Speichern prüfst. Ein Speiseplan darf auch vier Wochen oder einen ganzen Monat umfassen, als Foto, Bildschirmfoto oder als PDF (nicht im Browser). Kürzel für Allergene lässt die App weg, bei einer Allergie gilt immer der Plan der Einrichtung.";
-    private static final String MONEY = "Von Anfang an nur Eltern. Unter „Familie“, „Rollen und Berechtigungen“ gibst du ihn für andere frei, zum Ansehen oder zum Ändern. Jede Familie hat einen eigenen. Zusätzlich lässt er sich mit der Elternsperre schützen.\n\nDie Beträge stehen verschlüsselt in der gemeinsamen Datei der Familie. Die Rolle blendet sie in der App aus, ist aber keine eigene Verschlüsselung. Mit einer Bank verbindet sich die App nicht, und sie gibt keinen Rat zu Geldanlagen oder Krediten.";
-    private static final String GIFTS = "Nicht auf einem Handy mit der Rolle „Kind“, auch nicht über Suche, Sicherung oder Papierkorb. Auf deinem eigenen Handy hält die Elternsperre die Seite geschlossen. Eltern sowie Großeltern und Betreuung sehen und ändern sie, für andere Rollen gibst du sie frei.\n\nDie Rolle blendet aus, sie ist keine eigene Verschlüsselung: In der gemeinsamen Datei steht die Liste mit. Fotos und Aufnahmen bleiben auf dem Handy, auf dem du sie gemacht hast.";
+    private static final String MONEY = "Von Anfang an nur Eltern. Unter „Familie“, „Rollen und Berechtigungen“ gibst du ihn für andere frei, zum Ansehen oder zum Ändern. Jede Familie hat einen eigenen. Zusätzlich lässt er sich mit der Elternsperre schützen.\n\nDie Beträge stehen verschlüsselt in der gemeinsamen Datei der Familie. Hat jede Person ihren eigenen Schlüssel, kann sie dort nur lesen, wer das Recht dazu hat. Mit einer Bank verbindet sich die App nicht, und sie gibt keinen Rat zu Geldanlagen oder Krediten.";
+    private static final String GIFTS = "Nicht auf einem Handy mit der Rolle „Kind“, auch nicht über Suche, Sicherung oder Papierkorb. Auf deinem eigenen Handy hält die Elternsperre die Seite geschlossen. Eltern sowie Großeltern und Betreuung sehen und ändern sie, für andere Rollen gibst du sie frei.\n\nHat in der Familie jede Person ihren eigenen Schlüssel, liegt die Liste in der gemeinsamen Datei so verschlüsselt, dass ein Handy ohne dieses Recht sie nicht lesen kann. Fotos und Aufnahmen bleiben auf dem Handy, auf dem du sie gemacht hast.";
     private static final String PLACE = "Die Einrichtung legt in Zwergentakt eine Organisation an und zeigt ihren Verbindungscode. Du scannst ihn, wählst Kind und Angaben aus und zeigst dafür einen QR-Code. Elternbriefe, Termine und Einverständnisse kommen auf demselben Weg zurück.\n\nVon sich aus geht alles nur über diese verschlüsselten QR-Codes. Bietet die Einrichtung es an und stimmst du zu, geht es genauso verschlüsselt auch von zu Hause. Fotos, Tagebuch und Schlaf lassen sich nicht übergeben. Die Funktion ist eine Beta: Prüfe wichtige Angaben bitte noch einmal im Gespräch.";
-    private static final String GONE = "Alles, was danach in die Datei geschrieben wird, nicht mehr. Die App nimmt den Code der Person heraus, und alle anderen Handys holen sich beim nächsten Abgleich neue Codes. Was die Person schon auf dem Handy hat, bleibt dort, und ältere Fassungen der Datei kann sie weiterhin öffnen, wenn sie eine hat. Nimm ihr deshalb auch am Speicherort den Zugriff, zum Beispiel in Google Drive. Alles Genaue steht unter „Mehr“, „Zugriff und Übertragung“.";
+    private static final String GONE = "Alles, was danach in die Datei geschrieben wird, nicht mehr. Die App nimmt den Schlüssel der Person heraus und verschlüsselt alles Weitere mit einem neuen. Was die Person schon auf dem Handy hat, bleibt dort, und ältere Fassungen der Datei kann sie weiterhin öffnen, wenn sie eine hat. Nimm ihr deshalb auch am Speicherort den Zugriff, zum Beispiel in Google Drive. Alles Genaue steht unter „Mehr“, „Zugriff und Übertragung“.";
     private static final String CLOUD = "Ja, Google Drive ist nur ein Beispiel. Geeignet ist jeder Speicher, der in der Dateiauswahl des Handys erscheint, in dem die App lesen und schreiben darf und den ihr untereinander teilen könnt. Ob euer Anbieter das kann, zeigt ein erster Abgleich mit zwei Handys. Die Hinweise zu Menüs und Schaltern in der App beschreiben Google Drive, bei anderen heißt es ähnlich.";
     private static final String FILE = "Ab Version 6.0 speichert Zwergentakt die gemeinsame Datei und Sicherungen in einem eigenen, sparsameren Format. Die App stellt von selbst um, sobald alle Handys der Familie 6.0 haben. Vorher legt sie eine Kopie an, danach vergleicht sie beide Fassungen. Am Speicherort, zum Beispiel in Google Drive, behält die Datei ihren Namen. Alte Sicherungen mit der Endung .json öffnet die App weiterhin.";
 
@@ -315,8 +332,11 @@ final class StartPage {
         point(page, "🗄️", T.t("Was passiert nach einem Termin?"), T.t("Sechs Stunden nach dem Beginn, bei Terminen mit Ende nach dem Ende, fragt die App in einem Fenster, ob der Termin erledigt ist. „Erledigt“ legt ihn ins Archiv, „Verschieben“ gibt ihm einen neuen Tag, und bei „Später“ fragt sie am nächsten Tag noch einmal. Das Archiv steht unten bei den Terminen. Gefragt wird nur, wer den Termin ändern darf, und nur bei einmaligen Terminen der letzten zwei Wochen.\n\nMit „Gelesen“ verschwindet ein Termin von „Heute“, aber nur auf diesem Handy. Die Erinnerung kommt trotzdem."));
         point(page, "🔁", T.t("Wie lasse ich einen Termin einmal ausfallen?"), T.t("Tippe am Termin auf den Papierkorb und dann auf „Nur am“ mit dem Tag. Oder öffne den Termin und tippe unter „Mehr“ auf „Einmal ausfallen lassen“. Dort holst du den Tag auch wieder zurück."));
         point(page, "📥", T.t("Kann ich Termine aus einem anderen Kalender übernehmen?"), T.t("Ja, aus einer Kalenderdatei mit der Endung .ics. Viele Kalender, Schulen, Vereine und Abfallbetriebe bieten sie an. Eltern lesen sie unter „Alle Termine“, „Archiv, Export und mehr“ ein und wählen vorher aus, was übernommen wird. Gelesen wird nur auf diesem Gerät. Ändert sich der andere Kalender, liest du die Datei neu ein. Was schon eingetragen ist, kommt nicht doppelt."));
+        point(page, "📤", T.t("Kann ich unsere Termine in einen anderen Kalender mitnehmen?"), T.t("Ja. Unter „Alle Termine“, „Archiv, Export und mehr“, „Kalender exportieren“ speicherst du eine Kalenderdatei mit der Endung .ics. Google Kalender, Outlook, Apple und viele andere lesen sie ein. Private Termine fehlen darin ganz. Die Datei ist eine Momentaufnahme: Ändert sich bei euch etwas, speicherst du sie neu."));
         point(page, "💶", T.t("Wer sieht den Budgetplaner?"), T.t(MONEY));
         point(page, "👵", T.t("Wie kommen Großeltern und andere dazu?"), T.t("Das entscheidest du für jede Person.\n\nIn der Familie: Tippe unter „Mehr“, „Familie“ auf „Person hinzufügen“, wähle die Rolle und lade sie auf ihr eigenes Handy ein. Sie sieht dann jederzeit, was die Rolle erlaubt. Das kann auch eine Rolle sein, die du selbst angelegt hast. Ihr braucht dafür eine gemeinsame Datei, zum Beispiel in Google Drive.\n\nNur zur Betreuung: Unter „Orga“, „Betreuung“ übergibst du die Kinder für eine bestimmte Zeit, dafür genügen QR-Codes. Außerhalb einer Übergabe ist dort nichts zu sehen, und Rollen gelten nicht.\n\nIst jemand bisher nur über die Betreuung verbunden, tippe dort auf „Fest in die Familie aufnehmen“ und schicke die Einladung."));
+        point(page, "🔑", T.t("Gelten die Rechte auch, wenn jemand trickst?"), T.t("Ja, sobald alle Handys der Familie mindestens Version 6.0.31 haben. Dann hat jede Person einen eigenen Schlüssel und unterschreibt damit, was sie einträgt. Jedes Handy prüft selbst, ob die Person das durfte, und übergeht alles andere. Bereiche, die jemand nicht sehen soll, liegen für diese Person unlesbar in der Datei. Einen Code, der alles öffnet, gibt es nicht mehr.\n\nEine Einladung gilt für eine Person, ein Handy und 7 Tage. Ein QR-Code zur Übergabe gilt eine Stunde und nur einmal. Was jemand schon gesehen hat, kann auch ein neuer Schlüssel nicht zurückholen."));
+        point(page, "🌱", T.t("Warum sehe ich am Anfang nicht alles?"), T.t("Damit ein neues Handy nicht mit allem auf einmal beginnt. Ausgewählt ist, was im Alter deines Kindes die meisten brauchen. Alles andere ist da und nur ausgeblendet: Unten auf der Seite „Orga“ steht, was fehlt und wo du es einblendest, und die Suche unter „Mehr“ findet alles."));
         point(page, "🎁", T.t("Sieht mein Kind die Geschenkliste?"), T.t(GIFTS));
         point(page, "📷", T.t("Wo liest die App Text aus Bildern?"), T.t(READ));
         point(page, "🗂️", T.t("Was ist die Datei mit der Endung .zwergenfile?"), T.t(FILE) + " " + T.t(Sync.SLOW) + " " + T.t(Sync.NAME));
@@ -507,9 +527,13 @@ final class StartPage {
             a.store.settings.dueDay = due;
             a.store.hasBirthDay = true;
             a.changed();
+            calm();
             go(KEEP);
         });
-        quiet(page, T.t("Später eintragen"), () -> go(KEEP));
+        quiet(page, T.t("Später eintragen"), () -> {
+            calm();
+            go(KEEP);
+        });
     }
 
     private static String date(long day) {
@@ -561,7 +585,7 @@ final class StartPage {
         head(page, "🎉", T.t("So einfach geht es"), T.t("Mehr musst du dir nicht merken."));
         page.addView(new View(a), new LinearLayout.LayoutParams(1, Ui.dp(a, 8)));
         point(page, "🔄", T.t("Neues von den anderen holen"), SyncCorner.here() ? T.t("Der runde Knopf unten in der Ecke gleicht sofort ab.") : T.t("Zieh auf jeder Seite oben mit dem Finger nach unten. Dann ist sofort alles auf dem neuesten Stand."));
-        if (a.store.tracks(Track.SLEEP)) point(page, "💤", T.t("Schlaf"), T.t("Schläft dein Kind ein, tippe auf „Eingeschlafen“. Wacht es auf, tippe auf „Aufgewacht“. Den Rest berechnet die App."));
+        if (a.store.tracks(Track.SLEEP)) point(page, "💤", T.t("Schlaf"), T.t("Tippe beim Einschlafen auf „Eingeschlafen“ und beim Aufwachen auf „Aufgewacht“. Den Rest berechnet die App."));
         point(page, "✏️", a.store.tracks(Track.SLEEP) ? T.t("Alles andere") : T.t("Eintragen"), T.t("Auf der Seite Heute trägst du mit einem Tipp ein, was ihr festhalten möchtet."));
         point(page, "📅", T.t("Reiter Orga"), T.t("Dort findest du Termine, Impfungen, Notfallkarte, Kita und Schule."));
         point(page, "⭐", T.t("Sterne"), T.t("Tippe bei einem Punkt auf den Stern, dann steht er ganz vorn."));

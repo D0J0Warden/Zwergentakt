@@ -249,6 +249,7 @@ final class MorePage {
 
         new Group(page, "Haushalt und Alltag", kind);
         entry("Einkaufslisten", "Gemeinsam einkaufen, je Geschäft eine Liste", () -> a.open(MainActivity.SHOP));
+        entry("Essensplan", "Was es zu Hause gibt, mit Zutaten für die Einkaufsliste", () -> a.open(MainActivity.DINNER));
         entry("To-do-Liste", "Täglich, an festen Tagen oder mehrmals pro Woche, mit Erinnerung", () -> a.open(MainActivity.HABITS));
         entry("Budgetplaner", "Einnahmen, Ausgaben und Grenzen je Kategorie", () -> a.open(MainActivity.BUDGET));
         entry("Vorrat und Inventar", "Windeln, Muttermilch und mehr, mit Verbrauch und Einkaufsliste", a::openStock);
@@ -339,7 +340,7 @@ final class MorePage {
         filter();
         for (Group g : groups) if (g.kind == OPEN && g.names.isEmpty()) g.title.setVisibility(View.GONE);
         page.addView(Ui.button(a, T.t("Menüs anpassen"), false, v -> a.open(MainActivity.MENUS)), Ui.full(a, 20));
-        if (!off.isEmpty()) page.addView(Ui.text(a, T.t("Selbst ausgeblendet: {0}", String.join(", ", T.all(off.toArray(new String[0])))), 14, Ui.DIM), Ui.full(a, 12));
+        if (!off.isEmpty()) page.addView(Ui.text(a, T.t("Gerade ausgeblendet, zurück unter „Menüs anpassen“: {0}", String.join(", ", T.all(off.toArray(new String[0])))), 14, Ui.DIM), Ui.full(a, 12));
         if (!skipped.isEmpty()) {
             page.addView(Ui.text(a, T.t("Haltet ihr gerade nicht fest: {0}", String.join(", ", T.all(skipped.toArray(new String[0])))), 14, Ui.DIM), Ui.full(a, 12));
             page.addView(Ui.button(a, T.t("Was möchtet ihr festhalten?"), false, v -> a.open(MainActivity.TRACK)), Ui.full(a, 8));

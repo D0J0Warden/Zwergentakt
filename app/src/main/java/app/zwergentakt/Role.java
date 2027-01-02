@@ -7,7 +7,7 @@ import java.util.Set;
 
 /**
  * Was eine Person im gemeinsamen Profil ändern darf. Die Rolle gehört zum Handy und steht als Thing.ROLE in der gemeinsamen Datei.
- * Die App hält sich daran, verschlüsselt aber nichts: Wer den Einladungscode hat, könnte die Datei auch anders lesen.
+ * Durchgesetzt wird das beim Abgleich, siehe Guard: Jedes Handy prüft die Unterschriften selbst, und verborgene Bereiche liegen verschlüsselt in der Datei.
  */
 final class Role {
     static final int PARENT = 0, CARER = 1, CHILD = 2, VIEWER = 3, OWN = 4;

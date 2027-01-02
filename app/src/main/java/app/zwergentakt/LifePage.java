@@ -38,7 +38,7 @@ final class LifePage {
     static final String[] OCCASIONS = {"Geburtstag", "Weihnachten", "Nikolaus", "Ostern", "Einschulung"};
     /** Vorschläge für eigene Zeilen der Notfallkarte, der erste nur in der vollständigen Fassung. */
     static final String[] FIELDS = {"Hilfsmittel, zum Beispiel Brille", "Das beruhigt mich", "Sprachen zu Hause", "Adresse", "Darf mich abholen"};
-    static final String[] INFOS = {"Allergien und Unverträglichkeiten", "Erkrankungen", "Medikamente, die es regelmäßig nimmt", "Blutgruppe", "Krankenkasse und Versichertennummer", "Kinderarztpraxis mit Telefon", "Notfallkontakt 1 mit Telefon", "Notfallkontakt 2 mit Telefon"};
+    static final String[] INFOS = {"Allergien und Unverträglichkeiten", "Erkrankungen", "Medikamente, die regelmäßig nötig sind", "Blutgruppe", "Krankenkasse und Versichertennummer", "Kinderarztpraxis mit Telefon", "Notfallkontakt 1 mit Telefon", "Notfallkontakt 2 mit Telefon"};
     private final MainActivity a;
 
     LifePage(MainActivity a) {
@@ -602,7 +602,7 @@ final class LifePage {
     }
 
     private void cards(LinearLayout page) {
-        head(page, "Bildkarten", T.t("Ein Bild je Schritt. Dein Kind sieht, was als Nächstes kommt, und tippt es selbst an."));
+        head(page, "Bildkarten", T.t("Ein Bild je Schritt. Dein Kind sieht, was als Nächstes kommt, und tippt das Bild selbst an."));
         for (Thing r : of(Thing.ROUTINE)) {
             List<String> steps = Life.lines(r.text), done = cardsDone(a, r.id);
             page.addView(Ui.title(a, T.t(r.title)));
@@ -741,7 +741,7 @@ final class LifePage {
         boolean quote = kind.equals(Thing.QUOTE);
         long[] at = {old == null ? System.currentTimeMillis() : old.at};
         LinearLayout box = form();
-        EditText name = a.field(quote ? T.t("Was hat dein Kind gesagt?") : T.t("Das Wort"), old == null ? "" : old.title), text = a.field(quote ? T.t("Was war dabei los? (optional)") : T.t("Was es damit meint (optional)"), old == null ? "" : old.text);
+        EditText name = a.field(quote ? T.t("Was hat dein Kind gesagt?") : T.t("Das Wort"), old == null ? "" : old.title), text = a.field(quote ? T.t("Was war dabei los? (optional)") : T.t("Was damit gemeint ist (optional)"), old == null ? "" : old.text);
         box.addView(name);
         box.addView(text, Ui.full(a, 8));
         TextView time = Ui.button(a, a.stamp(at[0]), false, null);

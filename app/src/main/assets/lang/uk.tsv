@@ -182,7 +182,7 @@ Bayerisches Landesamt für Gesundheit	Баварське відомство ох
 Bundesinstitut für Öffentliche Gesundheit	Федеральний інститут громадського здоров’я Німеччини
 Niemals schütteln	Ніколи не трясти
 Auf dem Rücken schlafen	Спати на спині
-Lege dein Baby zum Schlafen immer auf den Rücken, auch tagsüber. Das ist der wichtigste Schutz vor dem plötzlichen Kindstod. Wach darf es unter Aufsicht gern auf dem Bauch liegen.	Завжди клади дитину спати на спину, і вдень теж. Це найважливіший захист від раптової смерті немовлят. Коли не спить, може лежати на животику під наглядом.
+Lege dein Baby zum Schlafen immer auf den Rücken, auch tagsüber. Das ist der wichtigste Schutz vor dem plötzlichen Kindstod. Wach darf dein Baby unter Aufsicht gern auf dem Bauch liegen.	Завжди клади дитину спати на спину, і вдень теж. Це найважливіший захист від раптової смерті немовлят. Коли не спить, може лежати на животику під наглядом.
 Eigenes Bett im Elternzimmer	Своє ліжечко в батьківській спальні
 Im ersten Jahr schläft dein Baby am sichersten im eigenen Bett bei euch im Zimmer, auf einer festen Matratze. Schlaft nicht zusammen auf dem Sofa.	У перший рік дитина найбезпечніше спить у власному ліжечку у вашій спальні, на твердому матраці. Не спіть разом на дивані.
 Schlafsack statt Decke	Спальний мішок замість ковдри
@@ -194,7 +194,7 @@ Halte die Umgebung deines Babys rauchfrei. Rauch gehört zu den größten Risike
 Schnuller zum Schlafen	Соска під час сну
 Bei Babys, die regelmäßig einen Schnuller nehmen, scheint er das Risiko zu senken. Biete ihn an, sobald sich das Stillen eingespielt hat.	У дітей, які регулярно користуються соскою, вона, схоже, зменшує ризик. Пропонуй її, коли грудне годування вже налагоджене.
 Müdigkeit erkennen	Розпізнати втому
-Gähnt dein Baby oder wendet es den Kopf ab, ist es Zeit fürs Bett. Übermüdet fällt das Einschlafen schwerer.	Якщо дитина позіхає або відвертає голову, час спати. Перевтомлена дитина засинає важче.
+Gähnt dein Baby oder dreht den Kopf weg, ist Zeit fürs Bett. Übermüdet fällt das Einschlafen schwerer.	Якщо дитина позіхає або відвертає голову, час спати. Перевтомлена дитина засинає важче.
 Gleiche Zeit, gleicher Ort	Той самий час, те саме місце
 Lege dein Kind möglichst zur gleichen Zeit, am gleichen Ort und mit demselben Ritual schlafen.	По можливості вкладай дитину в той самий час, у тому самому місці й з тим самим ритуалом.
 Tag und Nacht lernen	Навчитися розрізняти день і ніч
@@ -202,7 +202,7 @@ Nach etwa vier bis sechs Wochen wird der Schlaf regelmäßiger. Feste Zeiten fü
 Nachts aufwachen ist normal	Прокидатися вночі нормально
 In den ersten sechs Monaten wachen Babys nachts normalerweise auf. Durchschlafen heißt in diesem Alter höchstens sechs bis acht Stunden am Stück.	У перші шість місяців нормально, що діти прокидаються вночі. Спати всю ніч у цьому віці означає щонайбільше шість-вісім годин поспіль.
 Erst mal danebensetzen	Спочатку посидіти поруч
-Liegt dein Baby unruhig im Bett, musst du es nicht sofort hochnehmen. Setz dich dazu, halte sein Händchen oder streichle seinen Kopf.	Якщо дитина неспокійна в ліжечку, не обов’язково одразу брати її на руки. Сядь поруч, потримай за ручку або погладь голівку.
+Liegt dein Baby unruhig im Bett, warte mit dem Hochnehmen ruhig einen Moment. Setz dich dazu, halte eine kleine Hand oder streichle den Kopf.	Якщо дитина неспокійна в ліжечку, не обов’язково одразу брати її на руки. Сядь поруч, потримай за ручку або погладь голівку.
 Abends ruhig werden	Увечері спокійно
 Tagsüber viel freies Spiel, kurz vor dem Schlafen nichts Aufregendes mehr.	Удень багато вільної гри, перед сном нічого збудливого.
 Fieber in den ersten drei Monaten	Гарячка в перші три місяці
@@ -680,7 +680,7 @@ Code eintippen	Ввести код
 Code scannen	Сканувати код
 Code: {0}	Код: {0}
 Dafür braucht es das gemeinsame Profil auf beiden Handys. Die Stunden daneben gehen auch ohne.	Для цього потрібен спільний профіль на обох телефонах. Години поруч працюють і без нього.
-Dafür wäre Aufwachen bis {0} Uhr günstig. Das ist kein Muss: Schläft dein Baby länger, wird es abends einfach später müde.	Для цього добре було б прокинутися до {0}. Це не обов’язково: якщо дитина спить довше, увечері вона просто втомиться пізніше.
+Dafür wäre Aufwachen bis {0} Uhr günstig. Das ist kein Muss: Schläft dein Baby länger, kommt die Müdigkeit abends einfach später.	Для цього добре було б прокинутися до {0}. Це не обов’язково: якщо дитина спить довше, увечері вона просто втомиться пізніше.
 Das Ende muss nach dem Beginn liegen.	Кінець має бути після початку.
 Das Foto konnte nicht gelesen werden.	Не вдалося прочитати фото.
 Das Foto konnte nicht gespeichert werden.	Не вдалося зберегти фото.
@@ -1047,7 +1047,7 @@ Soll es mit dem Schlafen gegen {0} Uhr klappen, wäre jetzt sanftes Wecken gut. 
 Spieluhr zum Einschlafen	Музична скринька для засинання
 Sprachnotiz gespeichert	Голосову нотатку збережено
 Später	Пізніше
-Startet euer letztes Geräusch, zuletzt {0}, kurz vor der errechneten Aufwachzeit ganz sanft wieder. Vielleicht schläft dein Baby dann weiter. Es endet nach der erwarteten Zeit oder wenn du Aufgewacht tippst.	Дуже тихо знову вмикає ваш останній звук, востаннє {0}, незадовго до розрахованого пробудження. Можливо, дитина спатиме далі. Закінчується після очікуваного часу або коли торкнешся «Прокинулася».
+Startet euer letztes Geräusch, zuletzt {0}, kurz vor der errechneten Aufwachzeit ganz sanft wieder. Vielleicht schläft dein Baby dann weiter. Das Geräusch endet nach der erwarteten Zeit oder wenn du Aufgewacht tippst.	Дуже тихо знову вмикає ваш останній звук, востаннє {0}, незадовго до розрахованого пробудження. Можливо, дитина спатиме далі. Закінчується після очікуваного часу або коли торкнешся «Прокинулася».
 Statistik	Статистика
 Std	год
 Sticker ist fertig: {0}	Наліпка готова: {0}
@@ -1079,7 +1079,7 @@ Tippe einen Zahn an, sobald er zu sehen oder zu fühlen ist. Rechts und links ge
 Tippe nach dem Aufwachen auf der Seite Heute eine Stimmung an, dann erscheint hier die Auswertung.	Після пробудження торкнись настрою на сторінці «Сьогодні», тоді тут з’явиться підсумок.
 Tippe, sobald dein Baby schläft oder aufwacht	Торкнись, щойно дитина засне або прокинеться
 Tippe, um die erste Packung einzutragen	Торкнись, щоб внести першу упаковку
-Tippen, wenn es schläft	Торкнись, коли засне
+Beim Einschlafen antippen	Торкнись, коли засне
 Trage beim Geburtstag das echte Datum ein. Kam dein Baby mehr als drei Wochen zu früh, rechnet die App Schlaf und Tipps bis zum zweiten Geburtstag ab dem errechneten Termin. U-Untersuchungen und Impfungen richten sich nach dem Geburtstag. Mädchen oder Junge braucht nur die Wachstumskurve. Die Daten bleiben auf diesem Handy, außer du teilst sie selbst.	Для дня народження вкажи справжню дату. Якщо дитина народилася більш ніж на три тижні раніше, до другого дня народження застосунок рахує сон і поради від очікуваної дати. Огляди U та щеплення залежать від дня народження. Стать потрібна лише для кривої росту. Дані лишаються на цьому телефоні, якщо ти не ділишся ними.
 Trage die erste Flasche bitte in der App ein, danach reicht ein Tipp.	Першу пляшечку внеси в застосунку, потім вистачить дотику.
 Trage ein, was du probiert hast. Mit der Zeit siehst du hier, was am häufigsten hilft.	Внось, що пробуєш. Із часом тут буде видно, що допомагає найчастіше.
@@ -1337,7 +1337,7 @@ Handys entfernen	Прибрати телефони
 Anderes Handy: Version 1.10 oder älter	Інший телефон: версія 1.10 або старіша
 Entfernt. Einträge bleiben erhalten. Benutzt jemand die App dort weiter, erscheint das Handy wieder.	Прибрано. Записи збережено. Якщо хтось користуватиметься застосунком там далі, телефон з’явиться знову.
 Könnte jetzt müde sein	Можливо, вже втомилася
-Die Wachzeit ist nur ein Richtwert, auch nach der Nacht. Die App rechnet mit, wie lange dein Baby zuletzt geschlafen hat und um welche Uhrzeit es sonst einschläft. Achte immer auch auf Zeichen von Müdigkeit.	Час неспання є лише орієнтиром, навіть після ночі. Застосунок враховує, скільки дитина спала востаннє і о котрій вона зазвичай засинає. Завжди зважай і на ознаки втоми.
+Die Wachzeit ist nur ein Richtwert, auch nach der Nacht. Die App rechnet mit, wie lange dein Baby zuletzt geschlafen hat und wann sonst Schlafenszeit ist. Achte immer auch auf Zeichen von Müdigkeit.	Час неспання є лише орієнтиром, навіть після ночі. Застосунок враховує, скільки дитина спала востаннє і о котрій вона зазвичай засинає. Завжди зважай і на ознаки втоми.
 , erledigt	, виконано
 , offen	, не виконано
 112 anrufen	Подзвонити 112
@@ -1394,7 +1394,7 @@ Die ersten Wörter und alles, worüber ihr später noch lachen wollt.	Перші
 Du siehst alles, unabhängig vom Alter.	Ти бачиш усе, незалежно від віку.
 Eigene Karte, gern mit Emoji davor	Власна картка, можна з емодзі на початку
 Eigenes	Власне
-Ein Bild je Schritt. Dein Kind sieht, was als Nächstes kommt, und tippt es selbst an.	По одному малюнку на крок. Дитина бачить, що далі, і сама торкається картки.
+Ein Bild je Schritt. Dein Kind sieht, was als Nächstes kommt, und tippt das Bild selbst an.	По одному малюнку на крок. Дитина бачить, що далі, і сама торкається картки.
 Eine eingelöste Belohnung bleibt in der Liste, damit die Sterne stimmen.	Використана винагорода лишається у списку, щоб зірочки сходилися.
 Einlösen	Використати
 Einpacken für {0}	Зібрати на {0}
@@ -1445,7 +1445,7 @@ Letztes Gewicht	Остання вага
 Mathe\nDeutsch\nSport	Математика\nМова\nФізкультура
 Matschhose	Непромокальні штани
 Medienzeit	Екранний час
-Medikamente, die es regelmäßig nimmt	Ліки, які дитина приймає регулярно
+Medikamente, die regelmäßig nötig sind	Ліки, які дитина приймає регулярно
 Menge ohne Stoppuhr eintragen	Внести кількість без секундоміра
 Mit Erinnerung am Tag davor	З нагадуванням напередодні
 Mit Packliste für den nächsten Tag	Зі списком речей на наступний день
@@ -1510,7 +1510,7 @@ Von wem oder wofür (optional)	Від кого або за що (необов’
 War fällig: {0}	Був термін: {0}
 Was dein Kind hat, bekommen und ausgegeben hat.	Скільки дитина має, отримала й витратила.
 Was die Kita braucht	Що потрібно садку
-Was es damit meint (optional)	Що це означає (необов’язково)
+Was damit gemeint ist (optional)	Що це означає (необов’язково)
 Was hat dein Kind gesagt?	Що сказала дитина?
 Was in der Kita liegen soll, wann sie zu hat und wer abholen darf.	Що має бути в садку, коли він зачинений і хто може забирати.
 Was ist jeden Tag dran?	Що треба щодня?
@@ -1575,7 +1575,7 @@ Neu anfangen	Почати заново
 Noch keine Sicherung	Ще немає резервної копії
 Ohne Sicherung weiter	Далі без резервної копії
 Reiter Orga	Вкладка Orga
-Schläft dein Kind ein, tippe auf „Eingeschlafen“. Wacht es auf, tippe auf „Aufgewacht“. Den Rest berechnet die App.	Коли дитина засинає, торкнись «Заснула». Коли прокидається, торкнись «Прокинулася». Решту розрахує застосунок.
+Tippe beim Einschlafen auf „Eingeschlafen“ und beim Aufwachen auf „Aufgewacht“. Den Rest berechnet die App.	Коли дитина засинає, торкнись «Заснула». Коли прокидається, торкнись «Прокинулася». Решту розрахує застосунок.
 Schritt {0} von {1}	Крок {0} з {1}
 Sicherung, Erinnerungen und wie die App funktioniert	Резервна копія, нагадування і як працює застосунок
 Sie meldet sich 10 Minuten, bevor dein Kind wohl müde wird.	Він повідомить за 10 хвилин до того, як дитина, мабуть, утомиться.
@@ -2078,7 +2078,7 @@ Mitteilung, wenn der Tiefschlaf beginnt	Сповіщення, коли почи�
 Kommt einmal je Schlaf, ohne Ton und Vibration, und weckt kurz das Display. Gilt nur auf diesem Handy und schweigt im Arbeitsmodus.	Приходить раз за сон, без звуку й вібрації, і ненадовго вмикає екран. Діє лише на цьому телефоні й мовчить у робочому режимі.
 Vermutlich Tiefschlaf	Імовірно, глибокий сон
 Geschätzt nach Alter und Schlafdauer. Vielleicht ein guter Moment zum Ablegen oder Rausschleichen.	Оцінка за віком і тривалістю сну. Можливо, слушна мить, щоб покласти дитину або тихенько вийти.
-Wie schläft es gerade?	Як зараз спить дитина?
+Wie ist der Schlaf gerade?	Як зараз спить дитина?
 Nur hinschauen, bitte nicht wecken.	Лише подивись, не буди.
 Tief: liegt still, atmet gleichmäßig	Глибоко: лежить тихо, дихає рівно
 Leicht: zuckt, Augen oder Gesicht bewegen sich	Легко: здригається, рухаються очі або обличчя
@@ -2180,7 +2180,7 @@ Erst leichter, dann schwerer	Спершу легша, потім важча
 In den ersten Tagen nehmen Babys etwas ab. Nach etwa einer Woche, spätestens um den zehnten Tag, ist das Geburtsgewicht meist wieder erreicht.	У перші дні немовлята трохи втрачають вагу. Приблизно за тиждень, щонайпізніше близько десятого дня, вага при народженні зазвичай відновлюється.
 So viel Zunahme ist üblich	Стільки набирати зазвичай
 In den ersten beiden Monaten sind es etwa 170 bis 330 Gramm pro Woche.	У перші два місяці це приблизно від 170 до 330 грамів на тиждень.
-Trinkt es genug?	Чи п’є досить?
+Trinkt dein Baby genug?	Чи п’є досить?
 Fünf oder mehr nasse Windeln am Tag und heller Urin sind ein gutes Zeichen, sobald genug Milch fließt.	П’ять або більше мокрих підгузків на день і світла сеча є добрим знаком, щойно молока стає досить.
 Der Nabel	Пупок
 Der Rest der Nabelschnur trocknet ein und fällt nach etwa zwei Wochen ab. Halte ihn sauber und trocken und klappe die Windel darunter um.	Залишок пуповини підсихає й відпадає приблизно за два тижні. Тримай його чистим і сухим та підгортай підгузок нижче.
@@ -2191,7 +2191,7 @@ Der Körper braucht etwa sechs bis acht Wochen. Der Abwasch zählt nicht zur Rü
 Frühe Hilfen	Frühe Hilfen (рання допомога)
 Kostenlose Unterstützung für Familien von der Schwangerschaft bis zum dritten Geburtstag. Niemand muss dafür ein Problem beweisen.	Безкоштовна підтримка для сімей від вагітності до третього дня народження. Нікому не треба доводити, що є проблема.
 Beim Baby gleich in die Praxis	З дитиною одразу до лікаря
-Fieber ab 38 Grad, es trinkt nicht, ist schlapp oder kaum zu wecken, hat einen Ausschlag oder kaum nasse Windeln. Ist die Praxis zu: 116 117.	Гарячка від 38 градусів, дитина не п’є, млява або її важко розбудити, є висип або майже немає мокрих підгузків. Якщо лікар не приймає: 116 117.
+Fieber ab 38 Grad, dein Baby trinkt nicht, ist schlapp oder kaum zu wecken, hat einen Ausschlag oder kaum nasse Windeln. Ist die Praxis zu: 116 117.	Гарячка від 38 градусів, дитина не п’є, млява або її важко розбудити, є висип або майже немає мокрих підгузків. Якщо лікар не приймає: 116 117.
 Beim Nabel nachfragen	Запитати про пупок
 Er ist gerötet oder geschwollen oder es tritt Flüssigkeit aus. Zeig ihn der Hebamme oder der Praxis.	Він почервонів, набряк або з нього виділяється рідина. Покажи його акушерці або лікарю.
 Bei der Mutter gleich in die Praxis	Мамі одразу до лікаря
@@ -2242,7 +2242,7 @@ Schwere Atemnot oder bläuliche Lippen.	Тяжка задишка або син�
 Schwere Atemnot, das Kind ringt nach Luft.	Тяжка задишка, дитині бракує повітря.
 Sehr starke Schmerzen, das Kind ist blass und schreit ununterbrochen.	Дуже сильний біль, дитина бліда й безперервно кричить.
 Selbst helfen	Допомогти самостійно
-Spielt es ganz normal weiter: 24 Stunden gut beobachten, denn Beschwerden können später kommen.	Якщо далі грається як завжди: уважно спостерігати 24 години, бо скарги можуть з’явитися пізніше.
+Spielt das Kind ganz normal weiter: 24 Stunden gut beobachten, denn Beschwerden können später kommen.	Якщо далі грається як завжди: уважно спостерігати 24 години, бо скарги можуть з’явитися пізніше.
 Sturz auf den Kopf	Падіння на голову
 Unter drei Monaten gilt: bei Fieber ab 38 Grad, bei Husten oder wenn das Baby nicht trinkt, immer gleich ärztlich untersuchen lassen.	До трьох місяців діє: при гарячці від 38 градусів, кашлі або якщо дитина не п’є, завжди одразу до лікаря.
 Unter zwei Jahren immer. Später: länger als zwei Tage, wirkt krank, hohes Fieber oder gelbe Punkte auf den Mandeln.	До двох років завжди. Пізніше: довше двох днів, хворий вигляд, висока гарячка або жовті цятки на мигдаликах.
@@ -2251,7 +2251,7 @@ Viel trinken lassen, Ruhe, leicht anziehen. Fiebersaft nur, wenn es dem Kind sch
 Viel trinken, Ruhe, feuchte Luft im Zimmer, Kochsalztropfen für die Nase. Keine Öle mit Menthol oder Eukalyptus.	Багато пити, спокій, вологе повітря в кімнаті, сольові краплі в ніс. Жодних олій з ментолом чи евкаліптом.
 War bewusstlos, auch nur kurz. Krampft, erbricht, ist verwirrt oder ungewöhnlich müde, sieht doppelt oder schreit ununterbrochen.	Знепритомніла, навіть ненадовго. Судоми, блювання, сплутаність або незвична сонливість, двоїться в очах або безперервно кричить.
 Was hat dein Kind?	Що з дитиною?
-Wirkt es noch gesund: sofort den Giftnotruf eures Bundeslands anrufen und erst danach etwas tun.	Якщо ще здається здоровою: одразу подзвонити в токсикологічний центр (Giftnotruf) вашої федеральної землі й лише потім щось робити.
+Wirkt das Kind noch gesund: sofort den Giftnotruf eures Bundeslands anrufen und erst danach etwas tun.	Якщо ще здається здоровою: одразу подзвонити в токсикологічний центр (Giftnotruf) вашої федеральної землі й лише потім щось робити.
 Wohin bei Beschwerden?	Куди звертатися зі скаргами?
 Wann zum Arzt (BIÖG)	Коли до лікаря (BIÖG)
 Anlaufstellen bei Krankheit (gesund.bund.de)	Куди звертатися при хворобі (gesund.bund.de)
@@ -2388,7 +2388,7 @@ Der laufende Schlaf läuft weiter. Beenden kannst du ihn im Tagebuch.	Поточ
 Medikamente und Krankheit	Ліки та хвороба
 Wachstum und Entwicklung	Ріст і розвиток
 Schule und Aufgaben	Школа й завдання
-Eingeschlafen, aufgewacht und wann es wieder müde wird	Засинання, пробудження і коли знову настане втома
+Eingeschlafen, aufgewacht und wann die nächste Müdigkeit kommt	Засинання, пробудження і коли знову настане втома
 Flasche, Stillen und Abpumpen	Пляшечка, грудне годування та зціджування
 Mahlzeiten und was vertragen wird	Їжа та що дитина добре переносить
 Windeln und Töpfchen	Підгузки та горщик
@@ -2406,7 +2406,7 @@ Alle Werte sind nur Richtwerte, nehmt sie nicht zu ernst. Tippe, um mehr zu lese
 Nur Richtwerte. Jedes Kind ist anders, nehmt die Zahlen nicht zu ernst.	Лише орієнтовні значення. Кожна дитина інша, не сприймайте числа надто серйозно.
 Warum die Werte nur Richtwerte sind	Чому значення є лише орієнтирами
 Infos zu Krankheit und Unfall	Інформація про хвороби та нещасні випадки
-Allgemeine Informationen öffentlicher Stellen zum Nachlesen. Die App beurteilt nicht, was dein Kind hat. Wirkt es schwer krank oder bist du unsicher, hol immer Hilfe.	Загальна інформація державних установ для ознайомлення. Застосунок не оцінює, що з твоєю дитиною. Якщо вона здається тяжко хворою або ти маєш сумніви, завжди звертайся по допомогу.
+Allgemeine Informationen öffentlicher Stellen zum Nachlesen. Die App beurteilt nicht, was dein Kind hat. Wirkt dein Kind schwer krank oder bist du unsicher, hol immer Hilfe.	Загальна інформація державних установ для ознайомлення. Застосунок не оцінює, що з твоєю дитиною. Якщо вона здається тяжко хворою або ти маєш сумніви, завжди звертайся по допомогу.
 Warnzeichen für den Notruf 112	Тривожні ознаки для виклику 112
 Babys unter drei Monaten	Немовлята до трьох місяців
 Themen zum Nachlesen	Теми для ознайомлення
@@ -2629,7 +2629,7 @@ Eine Woche weiter	На тиждень уперед
 Gericht, zum Beispiel Nudeln mit Tomatensoße	Страва, наприклад макарони з томатним соусом
 Notiz (optional), zum Beispiel ohne Nüsse	Нотатка (необов’язково), наприклад без горіхів
 Schulferien	Шкільні канікули
-Für jedes Kind eigene, falls es in einem anderen Bundesland zur Schule geht. In den Ferien erinnert der Stundenplan nicht ans Packen.	Для кожної дитини окремо, якщо вона ходить до школи в іншій землі. Під час канікул розклад не нагадує збирати речі.
+Für jedes Kind eigene, falls die Schule in einem anderen Bundesland liegt. In den Ferien erinnert der Stundenplan nicht ans Packen.	Для кожної дитини окремо, якщо вона ходить до школи в іншій землі. Під час канікул розклад не нагадує збирати речі.
 Bundesland wählen	Вибрати землю
 Bundesland: {0}	Земля: {0}
 noch {0} Tage	ще {0} дн.
@@ -2909,7 +2909,7 @@ Gerade bei den Eltern	Зараз у батьків
 Notfallkarte und Nummern	Картка екстреної допомоги та номери
 Du sollst übernehmen: {0}. Bitte bestätigen.	Тебе просять узяти на себе: {0}. Підтверди, будь ласка.
 Tagesplan	План дня
-Sobald dir ein Kind übergeben ist, erscheint es hier mit Notfallkarte und Tagesplan.	Щойно тобі передадуть дитину, вона з’явиться тут із карткою екстреної допомоги та планом дня.
+Übergebene Kinder erscheinen hier mit Notfallkarte und Tagesplan.	Щойно тобі передадуть дитину, вона з’явиться тут із карткою екстреної допомоги та планом дня.
 Eigenes Kind eintragen	Додати власну дитину
 Angeboten. {0} bekommt eine Nachricht und bestätigt in der App.	Запропоновано. {0} отримає повідомлення і підтвердить у застосунку.
 Wieder bei euch. Auf dem anderen Handy verschwinden die Einträge beim nächsten Abgleich.	Знову у вас. На іншому телефоні записи зникнуть під час наступної синхронізації.
@@ -3019,7 +3019,7 @@ alle Kategorien	усі категорії
 {0} Kategorien	категорій: {0}
 Betreust du selbst Kinder, nimmst du hier die Einladung der Eltern an.	Якщо ти доглядаєш за дітьми, прийми тут запрошення від батьків.
 Damit trägst du Schlaf ein: ein Tipp beim Einschlafen, einer beim Aufwachen.	Так записують сон: один дотик, коли дитина заснула, і один, коли прокинулася.
-Der Bogen zeigt, wie lange dein Kind wach ist oder schläft und wann es wohl müde wird. Alle Zeiten sind Schätzungen.	Дуга показує, скільки дитина не спить або спить і коли, ймовірно, втомиться. Усі часи є приблизними.
+Der Bogen zeigt, wie lange dein Kind wach ist oder schläft und wann die nächste Müdigkeit zu erwarten ist. Alle Zeiten sind Schätzungen.	Дуга показує, скільки дитина не спить або спить і коли, ймовірно, втомиться. Усі часи є приблизними.
 Der Stern holt einen Punkt ganz nach oben. So findest du ihn schnell wieder.	Зірочка переносить пункт на самий верх. Так його легко знайти.
 Die Statistik fasst eure Einträge zusammen. Tippe auf den Reiter.	Статистика підсумовує ваші записи. Торкнися вкладки.
 Die fertige Karte kannst du ausdrucken oder jemandem schicken.	Готову картку можна надрукувати або комусь надіслати.
@@ -3279,11 +3279,11 @@ Hinweis bei ungewöhnlich viel Schlaf	Підказка за незвично д�
 Schläft ein Kind deutlich mehr als sonst, erklärt die App mögliche Gründe und wann ihr Hilfe holen solltet.	Якщо дитина спить значно більше, ніж зазвичай, застосунок пояснює можливі причини й коли звертатися по допомогу.
 Schläft mehr als sonst	Спить більше, ніж зазвичай
 In den letzten 24 Stunden {0} mehr als an den Tagen davor.	За останні 24 години на {0} більше, ніж у попередні дні.
-Schon {0} am Stück. Ist dein Kind längst wach, trage es nach.	Уже {0} поспіль. Якщо дитина давно не спить, допиши це.
+Schon {0} am Stück. Ist dein Kind längst wach, trage das nach.	Уже {0} поспіль. Якщо дитина давно не спить, допиши це.
 Tippe, um zu lesen, worauf du achten solltest.	Торкнися, щоб прочитати, на що звертати увагу.
-Lässt sich kaum oder gar nicht wecken, ist schlaff, atmet schwer oder sehr schnell, hat blaue, graue oder sehr blasse Haut. Auch wenn es nach einem Sturz auf den Kopf ungewöhnlich müde ist.	Дитину важко або неможливо розбудити, вона млява, дихає важко чи дуже швидко, має синю, сіру або дуже бліду шкіру. Також якщо після падіння на голову вона незвично втомлена.
+Lässt sich kaum oder gar nicht wecken, ist schlaff, atmet schwer oder sehr schnell, hat blaue, graue oder sehr blasse Haut. Auch bei ungewöhnlicher Müdigkeit nach einem Sturz auf den Kopf.	Дитину важко або неможливо розбудити, вона млява, дихає важко чи дуже швидко, має синю, сіру або дуже бліду шкіру. Також якщо після падіння на голову вона незвично втомлена.
 Wirkt auch wach teilnahmslos oder auffällig ruhig, trinkt nicht, hat kaum nasse Windeln oder Fieber dazu.	Навіть коли не спить, здається байдужою чи надто тихою, не п’є, майже немає мокрих підгузків або є ще й температура.
-Lässt es sich gut wecken, ist danach wach und trinkt normal, ist ein Tag mit mehr Schlaf oft harmlos. Nach einer Impfung ist Müdigkeit für ein bis drei Tage bekannt. Auch ein Wachstumsschub, ein Infekt oder eine kurze Nacht davor können dahinterstecken. Miss Fieber und sieh öfter nach deinem Kind.	Якщо дитину легко розбудити, потім вона бадьора й нормально п’є, день із довшим сном часто безпечний. Після щеплення відома втома протягом одного-трьох днів. Причиною можуть бути й стрибок росту, інфекція або коротка ніч перед цим. Виміряй температуру й частіше заглядай до дитини.
+Lässt sich dein Kind gut wecken, ist danach wach und trinkt normal, ist ein Tag mit mehr Schlaf oft harmlos. Nach einer Impfung ist Müdigkeit für ein bis drei Tage bekannt. Auch ein Wachstumsschub, ein Infekt oder eine kurze Nacht davor können dahinterstecken. Miss Fieber und sieh öfter nach deinem Kind.	Якщо дитину легко розбудити, потім вона бадьора й нормально п’є, день із довшим сном часто безпечний. Після щеплення відома втома протягом одного-трьох днів. Причиною можуть бути й стрибок росту, інфекція або коротка ніч перед цим. Виміряй температуру й частіше заглядай до дитини.
 Nur Richtwerte. Hast du ein ungutes Gefühl, hol dir Hilfe.	Лише орієнтовні значення. Якщо щось тривожить, звернися по допомогу.
 Reaktionen nach Impfungen (gesundheit.gv.at)	Реакції після щеплень (gesundheit.gv.at)
 Warnzeichen bei Kindern unter fünf (NHS)	Тривожні ознаки в дітей до п’яти років (NHS)
@@ -3970,7 +3970,7 @@ Nachricht der Familie	Повідомлення сім’ї
 Name, zum Beispiel Kita Sonnenschein	Назва, наприклад Садок Сонечко
 Name, zum Beispiel Tablet Marienkäfer	Назва, наприклад Планшет Сонечка
 Neue Codes für alle anderen	Нові коди для всіх інших
-Noch kein Kind. Sobald eine Familie ihren Code zeigt und du ihn scannst, steht es hier.	Дітей ще немає. Щойно сім’я покаже код і ти його відскануєш, дитина з’явиться тут.
+Noch kein Kind. Sobald du den Code einer Familie scannst, steht das Kind hier.	Дітей ще немає. Щойно сім’я покаже код і ти його відскануєш, дитина з’явиться тут.
 Noch keine Angaben gezeigt	Відомостей ще не показано
 Ohne eigenes Gerät	Без власного пристрою
 Organisation	Організація
@@ -4817,3 +4817,101 @@ weitere bitte später neu einlesen	решту імпортуй пізніше
 {0} Termine	Дат: {0}
 Übernommen: {0}	Імпортовано: {0}
 {0} bis {1} Uhr	{0} – {1}
+Alles, was danach in die Datei geschrieben wird, nicht mehr. Die App nimmt den Schlüssel der Person heraus und verschlüsselt alles Weitere mit einem neuen. Was die Person schon auf dem Handy hat, bleibt dort, und ältere Fassungen der Datei kann sie weiterhin öffnen, wenn sie eine hat. Nimm ihr deshalb auch am Speicherort den Zugriff, zum Beispiel in Google Drive. Alles Genaue steht unter „Mehr“, „Zugriff und Übertragung“.	Нічого з того, що буде записано у файл потім. Застосунок вилучає ключ цієї людини й шифрує все подальше новим. Те, що вже є на її телефоні, там і залишається, а старіші версії файлу вона ще може відкрити, якщо має їх. Тому забери доступ і на Google Диску (наприклад). Усі подробиці в «Більше», «Доступ і передача».
+Andere Einrichtung	Інший заклад
+Aus früheren Gerichten wählen	Вибрати з попередніх страв
+Bitte erst aktualisieren	Спершу оновіть
+Bitte nimm mindestens Version 6.0.31.	Потрібна версія не нижча за 6.0.31.
+Code abgelaufen	Термін дії коду минув
+Code für die Sicherung aus Zwergentakt: {0}	Код резервної копії Zwergentakt: {0}
+Code für diese Sicherung	Код цієї резервної копії
+Damit ein neues Handy nicht mit allem auf einmal beginnt. Ausgewählt ist, was im Alter deines Kindes die meisten brauchen. Alles andere ist da und nur ausgeblendet: Unten auf der Seite „Orga“ steht, was fehlt und wo du es einblendest, und die Suche unter „Mehr“ findet alles.	Щоб новий телефон не починав одразу з усього. Вибрано те, що найчастіше потрібно у віці вашої дитини. Усе інше на місці, просто приховане: внизу сторінки «Orga» видно, чого бракує і де це ввімкнути, а пошук у розділі «Більше» знаходить усе.
+Das entfernte Gerät kennt euren bisherigen Schlüssel noch. Mit einem neuen kann es nichts mehr lesen, was Familien euch ab jetzt schicken.\n\nDanach zeigt ihr den anderen Geräten euren Stand, und jede Familie scannt euren Verbindungscode einmal neu. Kinder und Dokumente bleiben.	Вилучений пристрій ще знає ваш попередній ключ. З новим він уже не прочитає того, що родини надішлють вам відтепер.\n\nПісля цього ви показуєте свій стан іншим пристроям, а кожна родина ще раз сканує ваш код з’єднання. Діти й документи залишаються.
+Das sind neue Eltern. Vergleiche die Prüfzahl mit der auf ihrem Handy:\n\n{0}	Це нові батьки. Порівняйте контрольне число з тим, що на їхньому телефоні:\n\n{0}
+Der Code kommt aus einer älteren Version. Aktualisiere Zwergentakt auf dem anderen Handy und zeige den Code dort noch einmal.	Код створено у старішій версії. Оновіть Zwergentakt на іншому телефоні й покажіть там код ще раз.
+Die .ics-Datei lesen zum Beispiel Google Kalender, Outlook und Apple ein. Private Termine fehlen darin ganz. Spätere Änderungen kommen dort nicht von selbst an.	Файл .ics читають, наприклад, Google Календар, Outlook і Apple. Особистих подій у ньому зовсім немає. Пізніші зміни самі туди не потрапляють.
+Die Einladung gilt 7 Tage. Auf dem anderen Handy muss mindestens Version 6.0.31 installiert sein.	Запрошення діє 7 днів. На іншому телефоні потрібна версія не нижча за 6.0.31.
+Die Rolle bestimmt, was jemand sehen und ändern darf. Jede Person hat einen eigenen Schlüssel, und jedes Handy prüft, von wem eine Änderung kommt. Bereiche, die jemand nicht sehen soll, liegen für diese Person unlesbar in der Datei. Das gilt, sobald alle Handys mindestens Version 6.0.31 haben. Wer die Familie verlässt, kann Neues nicht mehr lesen, behält aber, was schon auf dem Handy war.	Роль визначає, що людина може бачити й змінювати. Кожен має власний ключ, і кожен телефон перевіряє, від кого надійшла зміна. Розділи, які людині бачити не слід, у файлі для неї нечитабельні. Це діє, щойно на всіх телефонах буде версія не нижча за 6.0.31. Хто покинув сім’ю, не прочитає нічого нового, але збереже те, що вже було на телефоні.
+Die gemeinsame Datei kommt nicht von Eltern eurer Familie. Sobald ein Elternteil abgleicht, geht es weiter.	Спільний файл створили не батьки вашої сім’ї. Щойно хтось із батьків виконає синхронізацію, усе продовжиться.
+Die Übersicht aller Zähne lässt sich als Bild versenden oder ausdrucken.	Огляд усіх зубів можна надіслати або надрукувати як картинку.
+Diese Rückgabe gilt nicht mehr. Jeder Code zählt nur einmal. Eure Einträge bleiben, wie sie sind.	Це повернення вже не діє. Кожен код зараховується лише раз. Ваші записи залишаються без змін.
+Diese Übergabe gilt nicht mehr, jeder Code zählt nur einmal. Lass dir von den Eltern einen neuen zeigen.	Ця передача вже не діє, кожен код зараховується лише раз. Попросіть батьків показати новий.
+Dieser Code öffnet deine Sicherungen auf einem anderen Handy. Ohne ihn kommt auch dort niemand an deine Einträge, auch du nicht. Er gilt für alle Sicherungen ab jetzt.	Цей код відкриває ваші резервні копії на іншому телефоні. Без нього там ніхто не дістанеться до ваших записів, навіть ви. Він діє для всіх копій відтепер.
+Dieses Gerät kann nicht prüfen, von wem der Code kommt. Zeigt ihn noch einmal neu, er gilt eine Stunde. Ist das andere Gerät neu im Team oder hat es eine ältere Version, gleicht euch zuerst mit dem Gerät eines Admins ab.	Цей пристрій не може перевірити, від кого код. Покажіть його ще раз, він діє годину. Якщо інший пристрій у команді новий або має старішу версію, спершу синхронізуйтеся з пристроєм адміністратора.
+Du bestimmst, wer was sieht	Ви вирішуєте, хто що бачить
+Eigene Rechte	Власні права
+Eigene Schlüssel für jede Person kommen beim nächsten Abgleich eines Elternteils.	Власні ключі для кожного з’являться під час наступної синхронізації когось із батьків.
+Eigene Schlüssel für jede Person kommen, sobald alle mindestens Version 6.0.31 haben. Es fehlt noch: {0}	Власні ключі для кожного з’являться, щойно всі матимуть версію не нижчу за 6.0.31. Ще не готові: {0}
+Ein Code gilt nur eine Stunde. Lass ihn auf dem anderen Handy noch einmal zeigen. Hilft das nicht, geht auf einem der beiden Handys die Uhr falsch.	Код діє лише годину. Попросіть показати його на іншому телефоні ще раз. Якщо не допоможе, на одному з телефонів неправильно йде годинник.
+Ein Code zur Übergabe gilt eine Stunde und nur einmal, eine Einladung 7 Tage. Für jede Übergabe gibt es neue Schlüssel.	Код передачі діє годину й лише раз, запрошення 7 днів. Для кожної передачі створюються нові ключі.
+Ein Code, der alles öffnet, entfällt. Jedes Handy prüft selbst, wer was ändern durfte, und verborgene Bereiche kann niemand sonst lesen. Die App stellt von selbst um, sobald alle Handys der Familie diese Version haben.	Коду, який відкриває все, більше немає. Кожен телефон сам перевіряє, хто що міг змінювати, а приховані розділи ніхто інший не прочитає. Застосунок перейде на це сам, щойно на всіх телефонах сім’ї буде ця версія.
+Einkaufslisten, Essensplan, To-do-Liste, Budget, Vorrat und Packlisten	Списки покупок, домашнє меню, список справ, бюджет, запаси та списки речей
+Entfernt es im Team und sagt sofort eurem Träger Bescheid. Eine Meldung an die Datenschutzaufsicht kann innerhalb von 72 Stunden nötig sein. Das verlorene Gerät behält den bisherigen Schlüssel eurer Organisation. Nehmt danach einen neuen, die App fragt beim Entfernen. Dann scannen die Familien euren Verbindungscode einmal neu.	Вилучіть його з команди й одразу повідомте своє керівництво. Протягом 72 годин може знадобитися повідомлення органу із захисту даних. Загублений пристрій зберігає попередній ключ вашої організації. Потім створіть новий, застосунок запитає під час вилучення. Після цього родини ще раз сканують ваш код з’єднання.
+Essen eintragen: {0}	Записати їжу: {0}
+Essensplan	Домашнє меню
+Essensplan für zu Hause (Beta)	Домашнє меню (бета)
+Freiwillig. Deine Sicherungen öffnet nur dein Wiederherstellungscode.	За бажанням. Ваші резервні копії відкриває лише ваш код відновлення.
+Frühere Gerichte	Попередні страви
+Für andere Kalender (.ics)	Для інших календарів (.ics)
+Für den Anfang genügt wenig, der Rest bleibt ausgeblendet. Tippe an, was ihr sonst noch braucht. In den Einstellungen könnt ihr das jederzeit ändern.	Для початку вистачить небагато, решта прихована. Торкніться того, що вам ще потрібно. У налаштуваннях це можна змінити будь-коли.
+Für den Anfang ist ausgewählt, was zum Alter passt. Tippe an, was dazukommt oder weg soll. In den Einstellungen könnt ihr das jederzeit ändern.	Для початку вибрано те, що підходить за віком. Торкніться того, що треба додати або прибрати. У налаштуваннях це можна змінити будь-коли.
+Gelten die Rechte auch, wenn jemand trickst?	Чи діють права, якщо хтось хитрує?
+Gerade ausgeblendet, zurück unter „Menüs anpassen“: {0}	Зараз приховано, повернути можна в «Налаштувати меню»: {0}
+Gesichert. Nur er öffnet deine Sicherungen auf einem anderen Handy.	Захищено. Ваші резервні копії на іншому телефоні відкриває лише цей код.
+Gib den Code ein, den du zu dieser Sicherung notiert oder bekommen hast. Ältere Sicherungen öffnet ein Code aus eurer Familie, der damals auf dem Handy eines anderen Elternteils bei deinem Namen stand.	Введіть код, який ви записали або отримали для цієї копії. Старіші копії відкриває код вашої сім’ї, який тоді був біля вашого імені на телефоні другого з батьків.
+Hat jede Person ihren eigenen Schlüssel, kann das Handy nicht gezeigte Bereiche auch in der Datei nicht lesen. Den Stand zeigt die Seite „Familie“ beim Abgleich.	Якщо кожен має власний ключ, телефон не прочитає приховані розділи й у файлі. Стан видно на сторінці «Сім’я» в синхронізації.
+Heute zu Hause	Сьогодні вдома
+Ihr seid schon mit einer Einrichtung dieses Namens verbunden, aber der Schlüssel ist ein anderer. Das ist richtig, wenn sie ihn erneuert hat. Frag dort nach und vergleiche die Prüfzahl:\n\n{0}	Ви вже з’єднані із закладом з такою назвою, але ключ інший. Це правильно, якщо його оновили. Запитайте там і порівняйте контрольне число:\n\n{0}
+Ja, sobald alle Handys der Familie mindestens Version 6.0.31 haben. Dann hat jede Person einen eigenen Schlüssel und unterschreibt damit, was sie einträgt. Jedes Handy prüft selbst, ob die Person das durfte, und übergeht alles andere. Bereiche, die jemand nicht sehen soll, liegen für diese Person unlesbar in der Datei. Einen Code, der alles öffnet, gibt es nicht mehr.\n\nEine Einladung gilt für eine Person, ein Handy und 7 Tage. Ein QR-Code zur Übergabe gilt eine Stunde und nur einmal. Was jemand schon gesehen hat, kann auch ein neuer Schlüssel nicht zurückholen.	Так, щойно на всіх телефонах сім’ї буде версія не нижча за 6.0.31. Тоді кожен має власний ключ, яким підписуються записи. Кожен телефон сам перевіряє, чи мала людина на це право, і пропускає все інше. Розділи, які людині бачити не слід, у файлі для неї нечитабельні. Коду, який відкриває все, більше немає.\n\nЗапрошення діє для однієї людини, одного телефона й 7 днів. QR-код передачі діє годину й лише раз. Те, що хтось уже бачив, не повернути й новим ключем.
+Ja. Unter „Alle Termine“, „Archiv, Export und mehr“, „Kalender exportieren“ speicherst du eine Kalenderdatei mit der Endung .ics. Google Kalender, Outlook, Apple und viele andere lesen sie ein. Private Termine fehlen darin ganz. Die Datei ist eine Momentaufnahme: Ändert sich bei euch etwas, speicherst du sie neu.	Так. У «Усі зустрічі й терміни», «Архів, експорт та інше», «Експортувати календар» ви зберігаєте файл календаря з розширенням .ics. Його читають Google Календар, Outlook, Apple та багато інших. Особистих подій у ньому зовсім немає. Файл показує стан на цю мить: якщо щось зміниться, збережіть його знову.
+Jede Person hat ihren eigenen Schlüssel. Rechte gelten auch, wenn jemand eine veränderte App benutzt.	Кожен має власний ключ. Права діють, навіть якщо хтось користується зміненим застосунком.
+Jede Person mit eigenem Schlüssel	Кожен має власний ключ
+Jedes Handy prüft selbst, ob eine Änderung erlaubt war, auch wenn jemand eine veränderte App benutzt. Das gilt, sobald alle Handys mindestens Version 6.0.31 haben und jede Person ihren eigenen Schlüssel hat. Vorher verhindern die Rollen nur versehentliche Änderungen.	Кожен телефон сам перевіряє, чи була зміна дозволена, навіть якщо хтось користується зміненим застосунком. Це діє, щойно на всіх телефонах версія не нижча за 6.0.31 і кожен має власний ключ. До того ролі запобігають лише випадковим змінам.
+Kann ich unsere Termine in einen anderen Kalender mitnehmen?	Чи можна перенести наші події в інший календар?
+Mit Code	З кодом
+Mit einem Code, den du dir einmal aufschreibst, oder mit einem eigenen Passwort. Beides öffnet die Sicherung auch auf einem neuen Handy. Auf diesem Handy fragt die App nicht danach.	Кодом, який ви один раз запишете, або власним паролем. І те й інше відкриє копію і на новому телефоні. На цьому телефоні застосунок його не запитує.
+Neuer Schlüssel	Новий ключ
+Neuer Schlüssel für die Organisation?	Новий ключ для організації?
+Neuer Schlüssel gilt	Новий ключ діє
+Neuer Schlüssel von {0}?	Новий ключ від {0}?
+Nicht auf einem Handy mit der Rolle „Kind“, auch nicht über Suche, Sicherung oder Papierkorb. Auf deinem eigenen Handy hält die Elternsperre die Seite geschlossen. Eltern sowie Großeltern und Betreuung sehen und ändern sie, für andere Rollen gibst du sie frei.\n\nHat in der Familie jede Person ihren eigenen Schlüssel, liegt die Liste in der gemeinsamen Datei so verschlüsselt, dass ein Handy ohne dieses Recht sie nicht lesen kann. Fotos und Aufnahmen bleiben auf dem Handy, auf dem du sie gemacht hast.	Не на телефоні з роллю «Дитина», зокрема й через пошук, резервну копію чи кошик. На твоєму телефоні сторінку тримає закритою батьківське блокування. Батьки, бабусі, дідусі та няні бачать і змінюють його, для інших ролей ти можеш відкрити доступ.\n\nЯкщо в сім’ї кожен має власний ключ, список у спільному файлі зашифрований так, що телефон без цього права його не прочитає. Фото й записи залишаються на телефоні, на якому зроблені.
+Noch nicht notiert. Bis dahin öffnet deine Sicherungen jeder mit dieser App.	Ще не записано. Доти ваші резервні копії відкриє будь-хто, хто має цей застосунок.
+Noch ungeschützt: Jeder mit dieser App kann deine Sicherung öffnen. Notiere den Wiederherstellungscode oder lege ein Passwort fest.	Поки без захисту: вашу копію відкриє будь-хто, хто має цей застосунок. Запишіть код відновлення або задайте пароль.
+Nur dieser Code öffnet die Datei auf einem anderen Handy:\n\n{0}\n\nGibst du die Datei weiter, schick den Code getrennt davon. Auf diesem Handy brauchst du ihn nicht.	Файл на іншому телефоні відкриває лише цей код:\n\n{0}\n\nЯкщо передаєте файл, надішліть код окремо. На цьому телефоні він не потрібен.
+Nur für {0}	Лише для: {0}
+Ob ein Gericht zu Alter und Allergien passt, entscheidet ihr. Die App prüft das nicht.	Чи підходить страва за віком та алергіями, вирішуєте ви. Застосунок цього не перевіряє.
+Plane die Woche, sieh gleich, was es in Kita oder Schule gibt, und setze die Zutaten mit einem Tipp auf die Einkaufsliste. Zu finden unter „Orga“.	Сплануйте тиждень, одразу подивіться, що дають у садку або школі, і одним дотиком додайте продукти до списку покупок. Це в розділі «Orga».
+QR-Codes gelten nur kurz	QR-коди діють недовго
+Rollen brauchen eigene Schlüssel	Ролям потрібні власні ключі
+Schon beim Einladen legst du für jede Person einzeln fest, was sie sehen und ändern darf.	Уже під час запрошення ви вирішуєте для кожного окремо, що можна бачити й змінювати.
+Schon benutzt	Уже використано
+Schon eingelesen	Уже прочитано
+Selbst festlegen, was zu sehen ist	Вирішити самостійно, що видно
+Sicher gelten Rollen erst, wenn alle Handys der Familie mindestens Version 6.0.31 haben. Bis dahin blendet die App nur aus. Was ein Handy früher schon bekommen hat, lässt sich nicht zurückholen.	Ролі надійні лише тоді, коли на всіх телефонах сім’ї версія не нижча за 6.0.31. Доти застосунок лише приховує. Те, що телефон уже отримав раніше, повернути не можна.
+Speichere den Kalender als .ics-Datei, zum Beispiel für Google Kalender oder Outlook. Private Termine fehlen darin.	Збережіть календар як файл .ics, наприклад для Google Календаря або Outlook. Особистих подій у ньому немає.
+Stand	Стан
+Steht auf der Einkaufsliste	Додано до списку покупок
+Stimmt, erneuern	Правильно, оновити
+Termine für andere Kalender	Події для інших календарів
+Tippe auf einen Tag und trage ein, was es gibt. Die Zutaten kommen auf Wunsch auf die Einkaufsliste.	Торкніться дня й запишіть, що буде з їжі. Продукти за бажанням потраплять до списку покупок.
+Von Anfang an nur Eltern. Unter „Familie“, „Rollen und Berechtigungen“ gibst du ihn für andere frei, zum Ansehen oder zum Ändern. Jede Familie hat einen eigenen. Zusätzlich lässt er sich mit der Elternsperre schützen.\n\nDie Beträge stehen verschlüsselt in der gemeinsamen Datei der Familie. Hat jede Person ihren eigenen Schlüssel, kann sie dort nur lesen, wer das Recht dazu hat. Mit einer Bank verbindet sich die App nicht, und sie gibt keinen Rat zu Geldanlagen oder Krediten.	Спочатку лише батьки. У розділі «Сім’я», «Ролі та дозволи» ти відкриваєш його іншим для перегляду чи змін. Кожна сім’я має свій. Його також можна захистити батьківським блокуванням.\n\nСуми зберігаються зашифрованими у спільному файлі сім’ї. Якщо кожен має власний ключ, прочитати їх там може лише той, хто має право. До банку застосунок не під’єднується і не дає порад щодо вкладень чи кредитів.
+Warum sehe ich am Anfang nicht alles?	Чому спочатку видно не все?
+Was darf die Person sehen und ändern?	Що ця людина може бачити й змінювати?
+Was es bei euch zu Hause gibt, für alle in dieser Familie. Dazu steht, was es an dem Tag in Kita oder Schule gibt.	Що їдять у вас удома, для всіх у цій сім’ї. Поруч видно, що цього дня дають у садку або школі.
+Was es zu Hause gibt, mit Zutaten für die Einkaufsliste	Що їдять удома, з продуктами для списку покупок
+Was kommt auf die Liste „{0}“?	Що додати до списку «{0}»?
+Wie soll deine Sicherung geschützt sein?	Як захистити вашу резервну копію?
+Wiederherstellungscode für Zwergentakt: {0}\n\nEr öffnet deine Sicherungen: Mehr, Daten und Sicherung, Sicherung einlesen. Fragt die App nach einem Passwort, tippe auf „Passwort vergessen“.	Код відновлення Zwergentakt: {0}\n\nВін відкриває ваші резервні копії: Більше, Дані та резервна копія, Завантажити резервну копію. Якщо застосунок запитає пароль, торкніться «Не пам’ятаю пароль».
+Zahnkalender als Bild	Календар зубів картинкою
+Zahnkalender versenden	Надіслати календар зубів
+Zahnkalender von {0}	Календар зубів: {0}
+Zeigt jetzt allen Geräten im Team euren Stand und den Familien beim nächsten Mal den Verbindungscode.	Покажіть зараз свій стан усім пристроям команди, а родинам наступного разу код з’єднання.
+Zutaten (optional), je Zeile eine	Продукти (необов’язково), кожен з нового рядка
+Zutaten auf die Einkaufsliste ({0})	Продукти до списку покупок ({0})
+Zutaten: {0}	Продукти: {0}
+{0} in Kita oder Schule: {1}	{0} у садку або школі: {1}
+{0} tippt auf „Code der Eltern scannen“ und hält die Kamera hierauf. Nur dieses eine Handy kann den Code öffnen, und er gilt eine Stunde. Bestätige erst, wenn die Kinder dort zu sehen sind.	{0} торкається «Сканувати код батьків» і наводить камеру сюди. Код відкриє лише цей телефон, і він діє годину. Підтвердьте лише тоді, коли там видно дітей.
+Frühstück	Сніданок
+Mittagessen	Обід
+Abendessen	Вечеря
+Zwischendurch	Перекус

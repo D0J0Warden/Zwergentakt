@@ -182,7 +182,7 @@ Bayerisches Landesamt für Gesundheit	Bawarski Urząd Zdrowia (Niemcy)
 Bundesinstitut für Öffentliche Gesundheit	Federalny Instytut Zdrowia Publicznego (Niemcy)
 Niemals schütteln	Nigdy nie potrząsaj
 Auf dem Rücken schlafen	Spanie na plecach
-Lege dein Baby zum Schlafen immer auf den Rücken, auch tagsüber. Das ist der wichtigste Schutz vor dem plötzlichen Kindstod. Wach darf es unter Aufsicht gern auf dem Bauch liegen.	Zawsze kładź dziecko do snu na plecach, także w dzień. To najważniejsza ochrona przed nagłą śmiercią łóżeczkową. Gdy nie śpi i masz je na oku, może leżeć na brzuchu.
+Lege dein Baby zum Schlafen immer auf den Rücken, auch tagsüber. Das ist der wichtigste Schutz vor dem plötzlichen Kindstod. Wach darf dein Baby unter Aufsicht gern auf dem Bauch liegen.	Zawsze kładź dziecko do snu na plecach, także w dzień. To najważniejsza ochrona przed nagłą śmiercią łóżeczkową. Gdy nie śpi i masz je na oku, może leżeć na brzuchu.
 Eigenes Bett im Elternzimmer	Własne łóżeczko w pokoju rodziców
 Im ersten Jahr schläft dein Baby am sichersten im eigenen Bett bei euch im Zimmer, auf einer festen Matratze. Schlaft nicht zusammen auf dem Sofa.	W pierwszym roku najbezpieczniej jest we własnym łóżeczku w waszym pokoju, na twardym materacu. Nie śpijcie razem na kanapie.
 Schlafsack statt Decke	Śpiworek zamiast kołdry
@@ -194,7 +194,7 @@ Halte die Umgebung deines Babys rauchfrei. Rauch gehört zu den größten Risike
 Schnuller zum Schlafen	Smoczek do snu
 Bei Babys, die regelmäßig einen Schnuller nehmen, scheint er das Risiko zu senken. Biete ihn an, sobald sich das Stillen eingespielt hat.	U dzieci, które regularnie używają smoczka, wydaje się on zmniejszać ryzyko. Proponuj go, gdy karmienie piersią już się unormuje.
 Müdigkeit erkennen	Rozpoznaj zmęczenie
-Gähnt dein Baby oder wendet es den Kopf ab, ist es Zeit fürs Bett. Übermüdet fällt das Einschlafen schwerer.	Gdy dziecko ziewa lub odwraca głowę, pora do łóżka. Przemęczonemu trudniej zasnąć.
+Gähnt dein Baby oder dreht den Kopf weg, ist Zeit fürs Bett. Übermüdet fällt das Einschlafen schwerer.	Gdy dziecko ziewa lub odwraca głowę, pora do łóżka. Przemęczonemu trudniej zasnąć.
 Gleiche Zeit, gleicher Ort	Ta sama pora, to samo miejsce
 Lege dein Kind möglichst zur gleichen Zeit, am gleichen Ort und mit demselben Ritual schlafen.	W miarę możliwości kładź dziecko o tej samej porze, w tym samym miejscu i z tym samym rytuałem.
 Tag und Nacht lernen	Nauka dnia i nocy
@@ -202,7 +202,7 @@ Nach etwa vier bis sechs Wochen wird der Schlaf regelmäßiger. Feste Zeiten fü
 Nachts aufwachen ist normal	Nocne pobudki są normalne
 In den ersten sechs Monaten wachen Babys nachts normalerweise auf. Durchschlafen heißt in diesem Alter höchstens sechs bis acht Stunden am Stück.	W pierwszych sześciu miesiącach dzieci zwykle budzą się w nocy. Przesypianie nocy oznacza w tym wieku najwyżej sześć do ośmiu godzin bez przerwy.
 Erst mal danebensetzen	Najpierw usiądź obok
-Liegt dein Baby unruhig im Bett, musst du es nicht sofort hochnehmen. Setz dich dazu, halte sein Händchen oder streichle seinen Kopf.	Gdy dziecko kręci się w łóżeczku, nie musisz go od razu podnosić. Usiądź obok, potrzymaj za rączkę lub pogłaszcz po głowie.
+Liegt dein Baby unruhig im Bett, warte mit dem Hochnehmen ruhig einen Moment. Setz dich dazu, halte eine kleine Hand oder streichle den Kopf.	Gdy dziecko kręci się w łóżeczku, nie musisz go od razu podnosić. Usiądź obok, potrzymaj za rączkę lub pogłaszcz po głowie.
 Abends ruhig werden	Wieczorem spokojnie
 Tagsüber viel freies Spiel, kurz vor dem Schlafen nichts Aufregendes mehr.	W dzień dużo swobodnej zabawy, tuż przed snem nic ekscytującego.
 Fieber in den ersten drei Monaten	Gorączka w pierwszych trzech miesiącach
@@ -680,7 +680,7 @@ Code eintippen	Wpisz kod
 Code scannen	Skanuj kod
 Code: {0}	Kod: {0}
 Dafür braucht es das gemeinsame Profil auf beiden Handys. Die Stunden daneben gehen auch ohne.	Do tego potrzebny jest wspólny profil na obu telefonach. Godziny obok działają bez niego.
-Dafür wäre Aufwachen bis {0} Uhr günstig. Das ist kein Muss: Schläft dein Baby länger, wird es abends einfach später müde.	Dobrze byłoby wstać do {0}. To nie przymus: jeśli dziecko pośpi dłużej, wieczorem po prostu zmęczy się później.
+Dafür wäre Aufwachen bis {0} Uhr günstig. Das ist kein Muss: Schläft dein Baby länger, kommt die Müdigkeit abends einfach später.	Dobrze byłoby wstać do {0}. To nie przymus: jeśli dziecko pośpi dłużej, wieczorem po prostu zmęczy się później.
 Das Ende muss nach dem Beginn liegen.	Koniec musi być po początku.
 Das Foto konnte nicht gelesen werden.	Nie udało się odczytać zdjęcia.
 Das Foto konnte nicht gespeichert werden.	Nie udało się zapisać zdjęcia.
@@ -1047,7 +1047,7 @@ Soll es mit dem Schlafen gegen {0} Uhr klappen, wäre jetzt sanftes Wecken gut. 
 Spieluhr zum Einschlafen	Pozytywka do snu
 Sprachnotiz gespeichert	Notatka głosowa zapisana
 Später	Później
-Startet euer letztes Geräusch, zuletzt {0}, kurz vor der errechneten Aufwachzeit ganz sanft wieder. Vielleicht schläft dein Baby dann weiter. Es endet nach der erwarteten Zeit oder wenn du Aufgewacht tippst.	Delikatnie włącza ponownie ostatni dźwięk ({0}) tuż przed wyliczoną pobudką. Może dziecko pośpi dalej. Kończy się po oczekiwanym czasie lub gdy dotkniesz Obudziło się.
+Startet euer letztes Geräusch, zuletzt {0}, kurz vor der errechneten Aufwachzeit ganz sanft wieder. Vielleicht schläft dein Baby dann weiter. Das Geräusch endet nach der erwarteten Zeit oder wenn du Aufgewacht tippst.	Delikatnie włącza ponownie ostatni dźwięk ({0}) tuż przed wyliczoną pobudką. Może dziecko pośpi dalej. Kończy się po oczekiwanym czasie lub gdy dotkniesz Obudziło się.
 Statistik	Statystyki
 Std	godz.
 Sticker ist fertig: {0}	Naklejka gotowa: {0}
@@ -1079,7 +1079,7 @@ Tippe einen Zahn an, sobald er zu sehen oder zu fühlen ist. Rechts und links ge
 Tippe nach dem Aufwachen auf der Seite Heute eine Stimmung an, dann erscheint hier die Auswertung.	Po pobudce wybierz nastrój na stronie Dziś, wtedy pojawi się tu podsumowanie.
 Tippe, sobald dein Baby schläft oder aufwacht	Dotknij, gdy dziecko zaśnie lub się obudzi
 Tippe, um die erste Packung einzutragen	Dotknij, aby wpisać pierwsze opakowanie
-Tippen, wenn es schläft	Dotknij, gdy śpi
+Beim Einschlafen antippen	Dotknij, gdy śpi
 Trage beim Geburtstag das echte Datum ein. Kam dein Baby mehr als drei Wochen zu früh, rechnet die App Schlaf und Tipps bis zum zweiten Geburtstag ab dem errechneten Termin. U-Untersuchungen und Impfungen richten sich nach dem Geburtstag. Mädchen oder Junge braucht nur die Wachstumskurve. Die Daten bleiben auf diesem Handy, außer du teilst sie selbst.	Wpisz prawdziwą datę urodzenia. Jeśli dziecko przyszło ponad trzy tygodnie za wcześnie, aplikacja liczy sen i porady od terminu porodu aż do drugich urodzin. Badania i szczepienia liczą się od daty urodzenia. Płeć jest potrzebna tylko do siatki centylowej. Dane zostają na tym telefonie, chyba że je udostępnisz.
 Trage die erste Flasche bitte in der App ein, danach reicht ein Tipp.	Pierwszą butelkę wpisz w aplikacji, potem wystarczy jedno dotknięcie.
 Trage ein, was du probiert hast. Mit der Zeit siehst du hier, was am häufigsten hilft.	Zapisuj, czego próbujesz. Z czasem zobaczysz tu, co pomaga najczęściej.
@@ -1337,7 +1337,7 @@ Handys entfernen	Usuń telefony
 Anderes Handy: Version 1.10 oder älter	Inny telefon: wersja 1.10 lub starsza
 Entfernt. Einträge bleiben erhalten. Benutzt jemand die App dort weiter, erscheint das Handy wieder.	Usunięto. Wpisy pozostają. Jeśli ktoś nadal używa tam aplikacji, telefon pojawi się ponownie.
 Könnte jetzt müde sein	Może być teraz śpiące
-Die Wachzeit ist nur ein Richtwert, auch nach der Nacht. Die App rechnet mit, wie lange dein Baby zuletzt geschlafen hat und um welche Uhrzeit es sonst einschläft. Achte immer auch auf Zeichen von Müdigkeit.	Czas czuwania to tylko wskazówka, także po nocy. Aplikacja uwzględnia też, jak długo dziecko ostatnio spało i o której zwykle zasypia. Zawsze zwracaj też uwagę na oznaki zmęczenia.
+Die Wachzeit ist nur ein Richtwert, auch nach der Nacht. Die App rechnet mit, wie lange dein Baby zuletzt geschlafen hat und wann sonst Schlafenszeit ist. Achte immer auch auf Zeichen von Müdigkeit.	Czas czuwania to tylko wskazówka, także po nocy. Aplikacja uwzględnia też, jak długo dziecko ostatnio spało i o której zwykle zasypia. Zawsze zwracaj też uwagę na oznaki zmęczenia.
 , erledigt	, zrobione
 , offen	, do zrobienia
 112 anrufen	Zadzwoń pod 112
@@ -1394,7 +1394,7 @@ Die ersten Wörter und alles, worüber ihr später noch lachen wollt.	Pierwsze s
 Du siehst alles, unabhängig vom Alter.	Widzisz wszystko, niezależnie od wieku.
 Eigene Karte, gern mit Emoji davor	Własna karta, najlepiej z emoji na początku
 Eigenes	Własne
-Ein Bild je Schritt. Dein Kind sieht, was als Nächstes kommt, und tippt es selbst an.	Jeden obrazek na krok. Dziecko widzi, co będzie dalej, i samo go dotyka.
+Ein Bild je Schritt. Dein Kind sieht, was als Nächstes kommt, und tippt das Bild selbst an.	Jeden obrazek na krok. Dziecko widzi, co będzie dalej, i samo go dotyka.
 Eine eingelöste Belohnung bleibt in der Liste, damit die Sterne stimmen.	Odebrana nagroda zostaje na liście, aby liczba gwiazdek się zgadzała.
 Einlösen	Odbierz
 Einpacken für {0}	Do spakowania na: {0}
@@ -1445,7 +1445,7 @@ Letztes Gewicht	Ostatnia waga
 Mathe\nDeutsch\nSport	Matematyka\nPolski\nWF
 Matschhose	Spodnie przeciwdeszczowe
 Medienzeit	Czas przed ekranem
-Medikamente, die es regelmäßig nimmt	Leki przyjmowane na stałe
+Medikamente, die regelmäßig nötig sind	Leki przyjmowane na stałe
 Menge ohne Stoppuhr eintragen	Wpisz ilość bez stopera
 Mit Erinnerung am Tag davor	Z przypomnieniem dzień wcześniej
 Mit Packliste für den nächsten Tag	Z listą rzeczy na następny dzień
@@ -1510,7 +1510,7 @@ Von wem oder wofür (optional)	Od kogo lub za co (opcjonalnie)
 War fällig: {0}	Termin minął: {0}
 Was dein Kind hat, bekommen und ausgegeben hat.	Ile dziecko ma, dostało i wydało.
 Was die Kita braucht	Czego potrzebuje żłobek
-Was es damit meint (optional)	Co to znaczy (opcjonalnie)
+Was damit gemeint ist (optional)	Co to znaczy (opcjonalnie)
 Was hat dein Kind gesagt?	Co powiedziało dziecko?
 Was in der Kita liegen soll, wann sie zu hat und wer abholen darf.	Co ma być w żłobku, kiedy jest zamknięty i kto może odebrać dziecko.
 Was ist jeden Tag dran?	Co trzeba robić codziennie?
@@ -1574,7 +1574,7 @@ Neu anfangen	Zacznij od nowa
 Noch keine Sicherung	Brak kopii zapasowej
 Ohne Sicherung weiter	Dalej bez kopii zapasowej
 Reiter Orga	Karta Orga
-Schläft dein Kind ein, tippe auf „Eingeschlafen“. Wacht es auf, tippe auf „Aufgewacht“. Den Rest berechnet die App.	Gdy dziecko zaśnie, dotknij „Zasnęło”. Gdy się obudzi, dotknij „Obudziło się”. Resztę obliczy aplikacja.
+Tippe beim Einschlafen auf „Eingeschlafen“ und beim Aufwachen auf „Aufgewacht“. Den Rest berechnet die App.	Gdy dziecko zaśnie, dotknij „Zasnęło”. Gdy się obudzi, dotknij „Obudziło się”. Resztę obliczy aplikacja.
 Schritt {0} von {1}	Krok {0} z {1}
 Sicherung, Erinnerungen und wie die App funktioniert	Kopia zapasowa, przypomnienia i działanie aplikacji
 Sie meldet sich 10 Minuten, bevor dein Kind wohl müde wird.	Da znać 10 minut przed tym, jak dziecko pewnie będzie zmęczone.
@@ -2076,7 +2076,7 @@ Mitteilung, wenn der Tiefschlaf beginnt	Powiadomienie na początku głębokiego 
 Kommt einmal je Schlaf, ohne Ton und Vibration, und weckt kurz das Display. Gilt nur auf diesem Handy und schweigt im Arbeitsmodus.	Pojawia się raz na sen, bez dźwięku i wibracji, i na chwilę włącza ekran. Dotyczy tylko tego telefonu i milczy w trybie pracy.
 Vermutlich Tiefschlaf	Prawdopodobnie głęboki sen
 Geschätzt nach Alter und Schlafdauer. Vielleicht ein guter Moment zum Ablegen oder Rausschleichen.	Szacunek według wieku i czasu snu. Może to dobry moment, by odłożyć dziecko lub wymknąć się z pokoju.
-Wie schläft es gerade?	Jak dziecko teraz śpi?
+Wie ist der Schlaf gerade?	Jak dziecko teraz śpi?
 Nur hinschauen, bitte nicht wecken.	Tylko popatrz, proszę nie budzić.
 Tief: liegt still, atmet gleichmäßig	Głęboko: leży spokojnie, oddycha równo
 Leicht: zuckt, Augen oder Gesicht bewegen sich	Lekko: drga, poruszają się oczy lub twarz
@@ -2178,7 +2178,7 @@ Erst leichter, dann schwerer	Najpierw lżej, potem ciężej
 In den ersten Tagen nehmen Babys etwas ab. Nach etwa einer Woche, spätestens um den zehnten Tag, ist das Geburtsgewicht meist wieder erreicht.	W pierwszych dniach dzieci trochę tracą na wadze. Po około tygodniu, najpóźniej około dziesiątego dnia, zwykle wracają do masy urodzeniowej.
 So viel Zunahme ist üblich	Jaki przyrost jest typowy
 In den ersten beiden Monaten sind es etwa 170 bis 330 Gramm pro Woche.	W pierwszych dwóch miesiącach to około 170 do 330 gramów tygodniowo.
-Trinkt es genug?	Czy pije wystarczająco?
+Trinkt dein Baby genug?	Czy pije wystarczająco?
 Fünf oder mehr nasse Windeln am Tag und heller Urin sind ein gutes Zeichen, sobald genug Milch fließt.	Pięć lub więcej mokrych pieluch dziennie i jasny mocz to dobry znak, gdy mleko już dobrze płynie.
 Der Nabel	Pępek
 Der Rest der Nabelschnur trocknet ein und fällt nach etwa zwei Wochen ab. Halte ihn sauber und trocken und klappe die Windel darunter um.	Kikut pępowiny wysycha i odpada po około dwóch tygodniach. Utrzymuj go w czystości i suchości i podwijaj pieluchę poniżej.
@@ -2189,7 +2189,7 @@ Der Körper braucht etwa sechs bis acht Wochen. Der Abwasch zählt nicht zur Rü
 Frühe Hilfen	Wczesna pomoc (Frühe Hilfen)
 Kostenlose Unterstützung für Familien von der Schwangerschaft bis zum dritten Geburtstag. Niemand muss dafür ein Problem beweisen.	Bezpłatne wsparcie dla rodzin od ciąży do trzecich urodzin. Nikt nie musi udowadniać problemu.
 Beim Baby gleich in die Praxis	Dziecko: od razu do lekarza
-Fieber ab 38 Grad, es trinkt nicht, ist schlapp oder kaum zu wecken, hat einen Ausschlag oder kaum nasse Windeln. Ist die Praxis zu: 116 117.	Gorączka od 38 °C, nie pije, jest wiotkie lub trudno je obudzić, ma wysypkę lub prawie brak mokrych pieluch. Gdy gabinet zamknięty: 116 117.
+Fieber ab 38 Grad, dein Baby trinkt nicht, ist schlapp oder kaum zu wecken, hat einen Ausschlag oder kaum nasse Windeln. Ist die Praxis zu: 116 117.	Gorączka od 38 °C, nie pije, jest wiotkie lub trudno je obudzić, ma wysypkę lub prawie brak mokrych pieluch. Gdy gabinet zamknięty: 116 117.
 Beim Nabel nachfragen	Zapytać o pępek
 Er ist gerötet oder geschwollen oder es tritt Flüssigkeit aus. Zeig ihn der Hebamme oder der Praxis.	Jest zaczerwieniony lub spuchnięty albo wycieka płyn. Pokaż go położnej lub lekarzowi.
 Bei der Mutter gleich in die Praxis	Mama: od razu do lekarza
@@ -2240,7 +2240,7 @@ Schwere Atemnot oder bläuliche Lippen.	Silna duszność lub sine usta.
 Schwere Atemnot, das Kind ringt nach Luft.	Silna duszność, dziecko walczy o oddech.
 Sehr starke Schmerzen, das Kind ist blass und schreit ununterbrochen.	Bardzo silny ból, dziecko jest blade i krzyczy bez przerwy.
 Selbst helfen	Co możecie zrobić
-Spielt es ganz normal weiter: 24 Stunden gut beobachten, denn Beschwerden können später kommen.	Jeśli bawi się normalnie: dobrze obserwujcie przez 24 godziny, bo objawy mogą przyjść później.
+Spielt das Kind ganz normal weiter: 24 Stunden gut beobachten, denn Beschwerden können später kommen.	Jeśli bawi się normalnie: dobrze obserwujcie przez 24 godziny, bo objawy mogą przyjść później.
 Sturz auf den Kopf	Upadek na głowę
 Unter drei Monaten gilt: bei Fieber ab 38 Grad, bei Husten oder wenn das Baby nicht trinkt, immer gleich ärztlich untersuchen lassen.	Poniżej trzech miesięcy: przy gorączce od 38 °C, kaszlu lub gdy dziecko nie pije, zawsze od razu do lekarza.
 Unter zwei Jahren immer. Später: länger als zwei Tage, wirkt krank, hohes Fieber oder gelbe Punkte auf den Mandeln.	Poniżej dwóch lat zawsze. Później: dłużej niż dwa dni, wygląda na chore, wysoka gorączka lub żółte punkty na migdałkach.
@@ -2249,7 +2249,7 @@ Viel trinken lassen, Ruhe, leicht anziehen. Fiebersaft nur, wenn es dem Kind sch
 Viel trinken, Ruhe, feuchte Luft im Zimmer, Kochsalztropfen für die Nase. Keine Öle mit Menthol oder Eukalyptus.	Dużo picia, odpoczynek, wilgotne powietrze w pokoju, sól fizjologiczna do nosa. Bez olejków z mentolem lub eukaliptusem.
 War bewusstlos, auch nur kurz. Krampft, erbricht, ist verwirrt oder ungewöhnlich müde, sieht doppelt oder schreit ununterbrochen.	Było nieprzytomne, choćby krótko. Ma drgawki, wymiotuje, jest splątane lub niezwykle senne, widzi podwójnie lub krzyczy bez przerwy.
 Was hat dein Kind?	Co dolega dziecku?
-Wirkt es noch gesund: sofort den Giftnotruf eures Bundeslands anrufen und erst danach etwas tun.	Jeśli wygląda zdrowo: od razu zadzwońcie do regionalnego centrum zatruć i dopiero potem działajcie.
+Wirkt das Kind noch gesund: sofort den Giftnotruf eures Bundeslands anrufen und erst danach etwas tun.	Jeśli wygląda zdrowo: od razu zadzwońcie do regionalnego centrum zatruć i dopiero potem działajcie.
 Wohin bei Beschwerden?	Gdzie po pomoc w chorobie?
 Wann zum Arzt (BIÖG)	Kiedy do lekarza (BIÖG)
 Anlaufstellen bei Krankheit (gesund.bund.de)	Gdzie szukać pomocy w chorobie (gesund.bund.de)
@@ -2386,7 +2386,7 @@ Der laufende Schlaf läuft weiter. Beenden kannst du ihn im Tagebuch.	Trwający 
 Medikamente und Krankheit	Leki i choroba
 Wachstum und Entwicklung	Wzrost i rozwój
 Schule und Aufgaben	Szkoła i zadania
-Eingeschlafen, aufgewacht und wann es wieder müde wird	Zaśnięcie, pobudka i kiedy znów przyjdzie zmęczenie
+Eingeschlafen, aufgewacht und wann die nächste Müdigkeit kommt	Zaśnięcie, pobudka i kiedy znów przyjdzie zmęczenie
 Flasche, Stillen und Abpumpen	Butelka, karmienie piersią i odciąganie
 Mahlzeiten und was vertragen wird	Posiłki i co dziecko dobrze znosi
 Windeln und Töpfchen	Pieluszki i nocnik
@@ -2405,7 +2405,7 @@ Alle Werte sind nur Richtwerte, nehmt sie nicht zu ernst. Tippe, um mehr zu lese
 Nur Richtwerte. Jedes Kind ist anders, nehmt die Zahlen nicht zu ernst.	Tylko wartości orientacyjne. Każde dziecko jest inne, nie bierzcie liczb zbyt poważnie.
 Warum die Werte nur Richtwerte sind	Dlaczego wartości są tylko orientacyjne
 Infos zu Krankheit und Unfall	Informacje o chorobach i wypadkach
-Allgemeine Informationen öffentlicher Stellen zum Nachlesen. Die App beurteilt nicht, was dein Kind hat. Wirkt es schwer krank oder bist du unsicher, hol immer Hilfe.	Ogólne informacje instytucji publicznych do przeczytania. Aplikacja nie ocenia, co dolega dziecku. Jeśli wygląda na ciężko chore lub masz wątpliwości, zawsze szukaj pomocy.
+Allgemeine Informationen öffentlicher Stellen zum Nachlesen. Die App beurteilt nicht, was dein Kind hat. Wirkt dein Kind schwer krank oder bist du unsicher, hol immer Hilfe.	Ogólne informacje instytucji publicznych do przeczytania. Aplikacja nie ocenia, co dolega dziecku. Jeśli wygląda na ciężko chore lub masz wątpliwości, zawsze szukaj pomocy.
 Warnzeichen für den Notruf 112	Objawy alarmowe, przy których dzwoni się pod 112
 Babys unter drei Monaten	Niemowlęta poniżej trzech miesięcy
 Themen zum Nachlesen	Tematy do przeczytania
@@ -2628,7 +2628,7 @@ Eine Woche weiter	Tydzień dalej
 Gericht, zum Beispiel Nudeln mit Tomatensoße	Danie, na przykład makaron z sosem pomidorowym
 Notiz (optional), zum Beispiel ohne Nüsse	Notatka (opcjonalnie), na przykład bez orzechów
 Schulferien	Ferie szkolne
-Für jedes Kind eigene, falls es in einem anderen Bundesland zur Schule geht. In den Ferien erinnert der Stundenplan nicht ans Packen.	Osobno dla każdego dziecka, jeśli chodzi do szkoły w innym landzie. W ferie plan lekcji nie przypomina o pakowaniu.
+Für jedes Kind eigene, falls die Schule in einem anderen Bundesland liegt. In den Ferien erinnert der Stundenplan nicht ans Packen.	Osobno dla każdego dziecka, jeśli chodzi do szkoły w innym landzie. W ferie plan lekcji nie przypomina o pakowaniu.
 Bundesland wählen	Wybierz land
 Bundesland: {0}	Land: {0}
 noch {0} Tage	jeszcze {0} dni
@@ -2908,7 +2908,7 @@ Gerade bei den Eltern	Teraz u rodziców
 Notfallkarte und Nummern	Karta alarmowa i numery
 Du sollst übernehmen: {0}. Bitte bestätigen.	Prośba o przejęcie opieki: {0}. Potwierdź.
 Tagesplan	Plan dnia
-Sobald dir ein Kind übergeben ist, erscheint es hier mit Notfallkarte und Tagesplan.	Gdy tylko przekażą ci dziecko, pojawi się tutaj z kartą alarmową i planem dnia.
+Übergebene Kinder erscheinen hier mit Notfallkarte und Tagesplan.	Gdy tylko przekażą ci dziecko, pojawi się tutaj z kartą alarmową i planem dnia.
 Eigenes Kind eintragen	Dodaj własne dziecko
 Angeboten. {0} bekommt eine Nachricht und bestätigt in der App.	Zaproponowano. {0} dostanie wiadomość i potwierdzi w aplikacji.
 Wieder bei euch. Auf dem anderen Handy verschwinden die Einträge beim nächsten Abgleich.	Znów u was. Na drugim telefonie wpisy znikną przy następnej synchronizacji.
@@ -3018,7 +3018,7 @@ alle Kategorien	wszystkie kategorie
 {0} Kategorien	kategorie: {0}
 Betreust du selbst Kinder, nimmst du hier die Einladung der Eltern an.	Jeśli to ty opiekujesz się dziećmi, przyjmij tutaj zaproszenie od rodziców.
 Damit trägst du Schlaf ein: ein Tipp beim Einschlafen, einer beim Aufwachen.	Tak zapisujesz sen: jedno dotknięcie przy zaśnięciu, drugie przy przebudzeniu.
-Der Bogen zeigt, wie lange dein Kind wach ist oder schläft und wann es wohl müde wird. Alle Zeiten sind Schätzungen.	Łuk pokazuje, jak długo dziecko nie śpi lub śpi i kiedy pewnie będzie zmęczone. Wszystkie godziny to szacunki.
+Der Bogen zeigt, wie lange dein Kind wach ist oder schläft und wann die nächste Müdigkeit zu erwarten ist. Alle Zeiten sind Schätzungen.	Łuk pokazuje, jak długo dziecko nie śpi lub śpi i kiedy pewnie będzie zmęczone. Wszystkie godziny to szacunki.
 Der Stern holt einen Punkt ganz nach oben. So findest du ihn schnell wieder.	Gwiazdka przenosi pozycję na samą górę. Dzięki temu szybko ją znajdziesz.
 Die Statistik fasst eure Einträge zusammen. Tippe auf den Reiter.	Statystyki podsumowują wasze wpisy. Dotknij zakładki.
 Die fertige Karte kannst du ausdrucken oder jemandem schicken.	Gotową kartę możesz wydrukować lub komuś wysłać.
@@ -3279,11 +3279,11 @@ Hinweis bei ungewöhnlich viel Schlaf	Wskazówka przy wyjątkowo długim śnie
 Schläft ein Kind deutlich mehr als sonst, erklärt die App mögliche Gründe und wann ihr Hilfe holen solltet.	Gdy dziecko śpi wyraźnie więcej niż zwykle, aplikacja wyjaśnia możliwe przyczyny i kiedy szukać pomocy.
 Schläft mehr als sonst	Śpi więcej niż zwykle
 In den letzten 24 Stunden {0} mehr als an den Tagen davor.	W ostatnich 24 godzinach o {0} więcej niż w poprzednich dniach.
-Schon {0} am Stück. Ist dein Kind längst wach, trage es nach.	Już {0} bez przerwy. Jeśli dziecko dawno nie śpi, uzupełnij wpis.
+Schon {0} am Stück. Ist dein Kind längst wach, trage das nach.	Już {0} bez przerwy. Jeśli dziecko dawno nie śpi, uzupełnij wpis.
 Tippe, um zu lesen, worauf du achten solltest.	Dotknij, aby przeczytać, na co zwrócić uwagę.
-Lässt sich kaum oder gar nicht wecken, ist schlaff, atmet schwer oder sehr schnell, hat blaue, graue oder sehr blasse Haut. Auch wenn es nach einem Sturz auf den Kopf ungewöhnlich müde ist.	Prawie lub wcale nie daje się obudzić, jest wiotkie, oddycha z trudem albo bardzo szybko, ma siną, szarą lub bardzo bladą skórę. Także gdy po upadku na głowę jest niezwykle zmęczone.
+Lässt sich kaum oder gar nicht wecken, ist schlaff, atmet schwer oder sehr schnell, hat blaue, graue oder sehr blasse Haut. Auch bei ungewöhnlicher Müdigkeit nach einem Sturz auf den Kopf.	Prawie lub wcale nie daje się obudzić, jest wiotkie, oddycha z trudem albo bardzo szybko, ma siną, szarą lub bardzo bladą skórę. Także gdy po upadku na głowę jest niezwykle zmęczone.
 Wirkt auch wach teilnahmslos oder auffällig ruhig, trinkt nicht, hat kaum nasse Windeln oder Fieber dazu.	Także po przebudzeniu jest apatyczne lub uderzająco spokojne, nie pije, ma bardzo mało mokrych pieluch albo do tego gorączkę.
-Lässt es sich gut wecken, ist danach wach und trinkt normal, ist ein Tag mit mehr Schlaf oft harmlos. Nach einer Impfung ist Müdigkeit für ein bis drei Tage bekannt. Auch ein Wachstumsschub, ein Infekt oder eine kurze Nacht davor können dahinterstecken. Miss Fieber und sieh öfter nach deinem Kind.	Jeśli łatwo je obudzić, potem jest rześkie i pije normalnie, dzień z większą ilością snu jest często niegroźny. Po szczepieniu znane jest zmęczenie przez jeden do trzech dni. Przyczyną może być też skok wzrostu, infekcja albo krótka noc wcześniej. Zmierz temperaturę i częściej zaglądaj do dziecka.
+Lässt sich dein Kind gut wecken, ist danach wach und trinkt normal, ist ein Tag mit mehr Schlaf oft harmlos. Nach einer Impfung ist Müdigkeit für ein bis drei Tage bekannt. Auch ein Wachstumsschub, ein Infekt oder eine kurze Nacht davor können dahinterstecken. Miss Fieber und sieh öfter nach deinem Kind.	Jeśli łatwo je obudzić, potem jest rześkie i pije normalnie, dzień z większą ilością snu jest często niegroźny. Po szczepieniu znane jest zmęczenie przez jeden do trzech dni. Przyczyną może być też skok wzrostu, infekcja albo krótka noc wcześniej. Zmierz temperaturę i częściej zaglądaj do dziecka.
 Nur Richtwerte. Hast du ein ungutes Gefühl, hol dir Hilfe.	Tylko wartości orientacyjne. Jeśli coś cię niepokoi, poszukaj pomocy.
 Reaktionen nach Impfungen (gesundheit.gv.at)	Reakcje po szczepieniach (gesundheit.gv.at)
 Warnzeichen bei Kindern unter fünf (NHS)	Sygnały ostrzegawcze u dzieci do pięciu lat (NHS)
@@ -3970,7 +3970,7 @@ Nachricht der Familie	Wiadomość od rodziny
 Name, zum Beispiel Kita Sonnenschein	Nazwa, na przykład Żłobek Słoneczko
 Name, zum Beispiel Tablet Marienkäfer	Nazwa, na przykład Tablet Biedronki
 Neue Codes für alle anderen	Nowe kody dla wszystkich innych
-Noch kein Kind. Sobald eine Familie ihren Code zeigt und du ihn scannst, steht es hier.	Nie ma jeszcze dziecka. Gdy rodzina pokaże swój kod i go zeskanujesz, pojawi się tutaj.
+Noch kein Kind. Sobald du den Code einer Familie scannst, steht das Kind hier.	Nie ma jeszcze dziecka. Gdy rodzina pokaże swój kod i go zeskanujesz, pojawi się tutaj.
 Noch keine Angaben gezeigt	Nie pokazano jeszcze informacji
 Ohne eigenes Gerät	Bez własnego urządzenia
 Organisation	Organizacja
@@ -4817,3 +4817,101 @@ weitere bitte später neu einlesen	kolejne wczytaj później
 {0} Termine	Terminy: {0}
 Übernommen: {0}	Przejęto: {0}
 {0} bis {1} Uhr	{0}–{1}
+Alles, was danach in die Datei geschrieben wird, nicht mehr. Die App nimmt den Schlüssel der Person heraus und verschlüsselt alles Weitere mit einem neuen. Was die Person schon auf dem Handy hat, bleibt dort, und ältere Fassungen der Datei kann sie weiterhin öffnen, wenn sie eine hat. Nimm ihr deshalb auch am Speicherort den Zugriff, zum Beispiel in Google Drive. Alles Genaue steht unter „Mehr“, „Zugriff und Übertragung“.	Niczego, co zostanie zapisane w pliku później. Aplikacja usuwa klucz tej osoby i szyfruje wszystko, co następuje, nowym. To, co ta osoba ma już na telefonie, tam zostaje, a starsze wersje pliku nadal może otworzyć, jeśli je ma. Dlatego odbierz jej też dostęp na Dysku Google (na przykład). Wszystkie szczegóły są w „Więcej”, „Dostęp i przesyłanie”.
+Andere Einrichtung	Inna placówka
+Aus früheren Gerichten wählen	Wybierz z wcześniejszych dań
+Bitte erst aktualisieren	Najpierw zaktualizuj
+Bitte nimm mindestens Version 6.0.31.	Użyj co najmniej wersji 6.0.31.
+Code abgelaufen	Kod wygasł
+Code für die Sicherung aus Zwergentakt: {0}	Kod do kopii zapasowej Zwergentakt: {0}
+Code für diese Sicherung	Kod do tej kopii zapasowej
+Damit ein neues Handy nicht mit allem auf einmal beginnt. Ausgewählt ist, was im Alter deines Kindes die meisten brauchen. Alles andere ist da und nur ausgeblendet: Unten auf der Seite „Orga“ steht, was fehlt und wo du es einblendest, und die Suche unter „Mehr“ findet alles.	Aby nowy telefon nie zaczynał od wszystkiego naraz. Wybrane jest to, czego najczęściej potrzeba w wieku twojego dziecka. Cała reszta jest na miejscu, tylko ukryta: na dole strony „Orga” widać, czego brakuje i gdzie to włączyć, a wyszukiwanie w „Więcej” znajduje wszystko.
+Das entfernte Gerät kennt euren bisherigen Schlüssel noch. Mit einem neuen kann es nichts mehr lesen, was Familien euch ab jetzt schicken.\n\nDanach zeigt ihr den anderen Geräten euren Stand, und jede Familie scannt euren Verbindungscode einmal neu. Kinder und Dokumente bleiben.	Usunięte urządzenie nadal zna wasz dotychczasowy klucz. Z nowym nie odczyta już niczego, co rodziny wyślą wam od teraz.\n\nPotem pokazujecie swój stan pozostałym urządzeniom, a każda rodzina skanuje jeszcze raz wasz kod połączenia. Dzieci i dokumenty zostają.
+Das sind neue Eltern. Vergleiche die Prüfzahl mit der auf ihrem Handy:\n\n{0}	To nowi rodzice. Porównaj liczbę kontrolną z tą na ich telefonie:\n\n{0}
+Der Code kommt aus einer älteren Version. Aktualisiere Zwergentakt auf dem anderen Handy und zeige den Code dort noch einmal.	Kod pochodzi ze starszej wersji. Zaktualizuj Zwergentakt na drugim telefonie i pokaż tam kod jeszcze raz.
+Die .ics-Datei lesen zum Beispiel Google Kalender, Outlook und Apple ein. Private Termine fehlen darin ganz. Spätere Änderungen kommen dort nicht von selbst an.	Plik .ics odczytują na przykład Kalendarz Google, Outlook i Apple. Prywatnych terminów w nim nie ma. Późniejsze zmiany nie trafiają tam same.
+Die Einladung gilt 7 Tage. Auf dem anderen Handy muss mindestens Version 6.0.31 installiert sein.	Zaproszenie jest ważne 7 dni. Na drugim telefonie musi być co najmniej wersja 6.0.31.
+Die Rolle bestimmt, was jemand sehen und ändern darf. Jede Person hat einen eigenen Schlüssel, und jedes Handy prüft, von wem eine Änderung kommt. Bereiche, die jemand nicht sehen soll, liegen für diese Person unlesbar in der Datei. Das gilt, sobald alle Handys mindestens Version 6.0.31 haben. Wer die Familie verlässt, kann Neues nicht mehr lesen, behält aber, was schon auf dem Handy war.	Rola określa, co ktoś może widzieć i zmieniać. Każda osoba ma własny klucz, a każdy telefon sprawdza, od kogo pochodzi zmiana. Obszary, których ktoś nie ma widzieć, są w pliku dla tej osoby nieczytelne. Obowiązuje to, gdy wszystkie telefony mają co najmniej wersję 6.0.31. Kto opuści rodzinę, nie odczyta już niczego nowego, ale zachowa to, co było już na telefonie.
+Die gemeinsame Datei kommt nicht von Eltern eurer Familie. Sobald ein Elternteil abgleicht, geht es weiter.	Wspólny plik nie pochodzi od rodziców z waszej rodziny. Gdy tylko któryś rodzic zsynchronizuje dane, wszystko ruszy dalej.
+Die Übersicht aller Zähne lässt sich als Bild versenden oder ausdrucken.	Przegląd wszystkich ząbków można wysłać lub wydrukować jako obraz.
+Diese Rückgabe gilt nicht mehr. Jeder Code zählt nur einmal. Eure Einträge bleiben, wie sie sind.	Ten zwrot nie jest już ważny. Każdy kod liczy się tylko raz. Wasze wpisy zostają bez zmian.
+Diese Übergabe gilt nicht mehr, jeder Code zählt nur einmal. Lass dir von den Eltern einen neuen zeigen.	To przekazanie nie jest już ważne, każdy kod liczy się tylko raz. Poproś rodziców o nowy.
+Dieser Code öffnet deine Sicherungen auf einem anderen Handy. Ohne ihn kommt auch dort niemand an deine Einträge, auch du nicht. Er gilt für alle Sicherungen ab jetzt.	Ten kod otwiera twoje kopie zapasowe na innym telefonie. Bez niego nikt nie dostanie się tam do twoich wpisów, ty też nie. Dotyczy wszystkich kopii od teraz.
+Dieses Gerät kann nicht prüfen, von wem der Code kommt. Zeigt ihn noch einmal neu, er gilt eine Stunde. Ist das andere Gerät neu im Team oder hat es eine ältere Version, gleicht euch zuerst mit dem Gerät eines Admins ab.	To urządzenie nie może sprawdzić, od kogo pochodzi kod. Pokażcie go jeszcze raz, jest ważny godzinę. Jeśli drugie urządzenie jest nowe w zespole albo ma starszą wersję, najpierw zsynchronizujcie się z urządzeniem administratora.
+Du bestimmst, wer was sieht	Ty decydujesz, kto co widzi
+Eigene Rechte	Własne uprawnienia
+Eigene Schlüssel für jede Person kommen beim nächsten Abgleich eines Elternteils.	Własne klucze dla każdej osoby pojawią się przy następnej synchronizacji jednego z rodziców.
+Eigene Schlüssel für jede Person kommen, sobald alle mindestens Version 6.0.31 haben. Es fehlt noch: {0}	Własne klucze dla każdej osoby pojawią się, gdy wszyscy będą mieć co najmniej wersję 6.0.31. Brakuje jeszcze: {0}
+Ein Code gilt nur eine Stunde. Lass ihn auf dem anderen Handy noch einmal zeigen. Hilft das nicht, geht auf einem der beiden Handys die Uhr falsch.	Kod jest ważny tylko godzinę. Poproś o ponowne pokazanie go na drugim telefonie. Jeśli to nie pomoże, na jednym z telefonów źle chodzi zegar.
+Ein Code zur Übergabe gilt eine Stunde und nur einmal, eine Einladung 7 Tage. Für jede Übergabe gibt es neue Schlüssel.	Kod przekazania jest ważny godzinę i tylko raz, zaproszenie 7 dni. Każde przekazanie ma nowe klucze.
+Ein Code, der alles öffnet, entfällt. Jedes Handy prüft selbst, wer was ändern durfte, und verborgene Bereiche kann niemand sonst lesen. Die App stellt von selbst um, sobald alle Handys der Familie diese Version haben.	Nie ma już kodu, który otwiera wszystko. Każdy telefon sam sprawdza, kto co mógł zmienić, a ukrytych obszarów nie odczyta nikt inny. Aplikacja przestawi się sama, gdy wszystkie telefony w rodzinie będą mieć tę wersję.
+Einkaufslisten, Essensplan, To-do-Liste, Budget, Vorrat und Packlisten	Listy zakupów, domowy jadłospis, lista zadań, budżet, zapasy i listy do spakowania
+Entfernt es im Team und sagt sofort eurem Träger Bescheid. Eine Meldung an die Datenschutzaufsicht kann innerhalb von 72 Stunden nötig sein. Das verlorene Gerät behält den bisherigen Schlüssel eurer Organisation. Nehmt danach einen neuen, die App fragt beim Entfernen. Dann scannen die Familien euren Verbindungscode einmal neu.	Usuńcie je z zespołu i od razu powiadomcie organ prowadzący. W ciągu 72 godzin może być potrzebne zgłoszenie do urzędu ochrony danych. Zgubione urządzenie zachowuje dotychczasowy klucz waszej organizacji. Weźcie potem nowy, aplikacja zapyta przy usuwaniu. Rodziny zeskanują wtedy jeszcze raz wasz kod połączenia.
+Essen eintragen: {0}	Wpisz posiłek: {0}
+Essensplan	Domowy jadłospis
+Essensplan für zu Hause (Beta)	Domowy jadłospis (beta)
+Freiwillig. Deine Sicherungen öffnet nur dein Wiederherstellungscode.	Dobrowolne. Twoje kopie zapasowe otwiera tylko twój kod odzyskiwania.
+Frühere Gerichte	Wcześniejsze dania
+Für andere Kalender (.ics)	Do innych kalendarzy (.ics)
+Für den Anfang genügt wenig, der Rest bleibt ausgeblendet. Tippe an, was ihr sonst noch braucht. In den Einstellungen könnt ihr das jederzeit ändern.	Na początek wystarczy niewiele, reszta pozostaje ukryta. Dotknij tego, czego jeszcze potrzebujecie. W ustawieniach możecie to zmienić w każdej chwili.
+Für den Anfang ist ausgewählt, was zum Alter passt. Tippe an, was dazukommt oder weg soll. In den Einstellungen könnt ihr das jederzeit ändern.	Na początek wybrane jest to, co pasuje do wieku. Dotknij tego, co chcesz dodać lub usunąć. W ustawieniach możecie to zmienić w każdej chwili.
+Gelten die Rechte auch, wenn jemand trickst?	Czy uprawnienia działają także, gdy ktoś oszukuje?
+Gerade ausgeblendet, zurück unter „Menüs anpassen“: {0}	Teraz ukryte, do przywrócenia w „Dostosuj menu”: {0}
+Gesichert. Nur er öffnet deine Sicherungen auf einem anderen Handy.	Zabezpieczone. Tylko ten kod otwiera twoje kopie zapasowe na innym telefonie.
+Gib den Code ein, den du zu dieser Sicherung notiert oder bekommen hast. Ältere Sicherungen öffnet ein Code aus eurer Familie, der damals auf dem Handy eines anderen Elternteils bei deinem Namen stand.	Wpisz kod zanotowany lub otrzymany do tej kopii. Starsze kopie otwiera kod z waszej rodziny, który był wtedy przy twoim imieniu na telefonie drugiego rodzica.
+Hat jede Person ihren eigenen Schlüssel, kann das Handy nicht gezeigte Bereiche auch in der Datei nicht lesen. Den Stand zeigt die Seite „Familie“ beim Abgleich.	Jeśli każda osoba ma własny klucz, telefon nie odczyta niepokazywanych obszarów także w pliku. Stan widać na stronie „Rodzina” przy synchronizacji.
+Heute zu Hause	Dziś w domu
+Ihr seid schon mit einer Einrichtung dieses Namens verbunden, aber der Schlüssel ist ein anderer. Das ist richtig, wenn sie ihn erneuert hat. Frag dort nach und vergleiche die Prüfzahl:\n\n{0}	Macie już połączenie z placówką o tej nazwie, ale klucz jest inny. To w porządku, jeśli go odnowiła. Zapytaj tam i porównaj liczbę kontrolną:\n\n{0}
+Ja, sobald alle Handys der Familie mindestens Version 6.0.31 haben. Dann hat jede Person einen eigenen Schlüssel und unterschreibt damit, was sie einträgt. Jedes Handy prüft selbst, ob die Person das durfte, und übergeht alles andere. Bereiche, die jemand nicht sehen soll, liegen für diese Person unlesbar in der Datei. Einen Code, der alles öffnet, gibt es nicht mehr.\n\nEine Einladung gilt für eine Person, ein Handy und 7 Tage. Ein QR-Code zur Übergabe gilt eine Stunde und nur einmal. Was jemand schon gesehen hat, kann auch ein neuer Schlüssel nicht zurückholen.	Tak, gdy wszystkie telefony w rodzinie mają co najmniej wersję 6.0.31. Każda osoba ma wtedy własny klucz i podpisuje nim swoje wpisy. Każdy telefon sam sprawdza, czy ta osoba mogła to zrobić, i pomija całą resztę. Obszary, których ktoś nie ma widzieć, są w pliku dla tej osoby nieczytelne. Kodu, który otwiera wszystko, już nie ma.\n\nZaproszenie jest ważne dla jednej osoby, jednego telefonu i przez 7 dni. Kod QR przekazania jest ważny godzinę i tylko raz. Tego, co ktoś już widział, nie cofnie także nowy klucz.
+Ja. Unter „Alle Termine“, „Archiv, Export und mehr“, „Kalender exportieren“ speicherst du eine Kalenderdatei mit der Endung .ics. Google Kalender, Outlook, Apple und viele andere lesen sie ein. Private Termine fehlen darin ganz. Die Datei ist eine Momentaufnahme: Ändert sich bei euch etwas, speicherst du sie neu.	Tak. W „Wszystkie terminy”, „Archiwum, eksport i więcej”, „Eksportuj kalendarz” zapiszesz plik kalendarza z końcówką .ics. Odczytują go Kalendarz Google, Outlook, Apple i wiele innych. Prywatnych terminów w nim nie ma. Plik to stan na daną chwilę: gdy coś się zmieni, zapisz go ponownie.
+Jede Person hat ihren eigenen Schlüssel. Rechte gelten auch, wenn jemand eine veränderte App benutzt.	Każda osoba ma własny klucz. Uprawnienia działają także, gdy ktoś używa zmienionej aplikacji.
+Jede Person mit eigenem Schlüssel	Każda osoba z własnym kluczem
+Jedes Handy prüft selbst, ob eine Änderung erlaubt war, auch wenn jemand eine veränderte App benutzt. Das gilt, sobald alle Handys mindestens Version 6.0.31 haben und jede Person ihren eigenen Schlüssel hat. Vorher verhindern die Rollen nur versehentliche Änderungen.	Każdy telefon sam sprawdza, czy zmiana była dozwolona, także gdy ktoś używa zmienionej aplikacji. Obowiązuje to, gdy wszystkie telefony mają co najmniej wersję 6.0.31, a każda osoba własny klucz. Wcześniej role zapobiegają tylko przypadkowym zmianom.
+Kann ich unsere Termine in einen anderen Kalender mitnehmen?	Czy mogę przenieść nasze terminy do innego kalendarza?
+Mit Code	Z kodem
+Mit einem Code, den du dir einmal aufschreibst, oder mit einem eigenen Passwort. Beides öffnet die Sicherung auch auf einem neuen Handy. Auf diesem Handy fragt die App nicht danach.	Kodem, który raz zapiszesz, albo własnym hasłem. Oba otwierają kopię także na nowym telefonie. Na tym telefonie aplikacja o to nie pyta.
+Neuer Schlüssel	Nowy klucz
+Neuer Schlüssel für die Organisation?	Nowy klucz dla organizacji?
+Neuer Schlüssel gilt	Nowy klucz działa
+Neuer Schlüssel von {0}?	Nowy klucz od {0}?
+Nicht auf einem Handy mit der Rolle „Kind“, auch nicht über Suche, Sicherung oder Papierkorb. Auf deinem eigenen Handy hält die Elternsperre die Seite geschlossen. Eltern sowie Großeltern und Betreuung sehen und ändern sie, für andere Rollen gibst du sie frei.\n\nHat in der Familie jede Person ihren eigenen Schlüssel, liegt die Liste in der gemeinsamen Datei so verschlüsselt, dass ein Handy ohne dieses Recht sie nicht lesen kann. Fotos und Aufnahmen bleiben auf dem Handy, auf dem du sie gemacht hast.	Nie na telefonie z rolą „Dziecko”, także nie przez wyszukiwanie, kopię zapasową czy kosz. Na twoim telefonie blokada rodzicielska trzyma stronę zamkniętą. Rodzice, dziadkowie i opiekunowie ją widzą i zmieniają, dla innych ról możesz ją udostępnić.\n\nJeśli w rodzinie każda osoba ma własny klucz, lista jest we wspólnym pliku zaszyfrowana tak, że telefon bez tego uprawnienia jej nie odczyta. Zdjęcia i nagrania zostają na telefonie, na którym powstały.
+Noch nicht notiert. Bis dahin öffnet deine Sicherungen jeder mit dieser App.	Jeszcze nie zanotowano. Do tego czasu twoje kopie otworzy każdy, kto ma tę aplikację.
+Noch ungeschützt: Jeder mit dieser App kann deine Sicherung öffnen. Notiere den Wiederherstellungscode oder lege ein Passwort fest.	Jeszcze bez ochrony: każdy, kto ma tę aplikację, może otworzyć twoją kopię. Zanotuj kod odzyskiwania albo ustaw hasło.
+Nur dieser Code öffnet die Datei auf einem anderen Handy:\n\n{0}\n\nGibst du die Datei weiter, schick den Code getrennt davon. Auf diesem Handy brauchst du ihn nicht.	Tylko ten kod otwiera plik na innym telefonie:\n\n{0}\n\nJeśli przekazujesz plik, wyślij kod osobno. Na tym telefonie go nie potrzebujesz.
+Nur für {0}	Tylko dla: {0}
+Ob ein Gericht zu Alter und Allergien passt, entscheidet ihr. Die App prüft das nicht.	Czy danie pasuje do wieku i alergii, decydujecie wy. Aplikacja tego nie sprawdza.
+Plane die Woche, sieh gleich, was es in Kita oder Schule gibt, und setze die Zutaten mit einem Tipp auf die Einkaufsliste. Zu finden unter „Orga“.	Zaplanuj tydzień, od razu zobacz, co jest w żłobku, przedszkolu lub szkole, i jednym dotknięciem dodaj składniki do listy zakupów. Znajdziesz to w „Orga”.
+QR-Codes gelten nur kurz	Kody QR są ważne tylko krótko
+Rollen brauchen eigene Schlüssel	Role potrzebują własnych kluczy
+Schon beim Einladen legst du für jede Person einzeln fest, was sie sehen und ändern darf.	Już przy zapraszaniu ustalasz dla każdej osoby, co może widzieć i zmieniać.
+Schon benutzt	Już użyty
+Schon eingelesen	Już wczytany
+Selbst festlegen, was zu sehen ist	Samodzielnie ustal, co widać
+Sicher gelten Rollen erst, wenn alle Handys der Familie mindestens Version 6.0.31 haben. Bis dahin blendet die App nur aus. Was ein Handy früher schon bekommen hat, lässt sich nicht zurückholen.	Role są bezpieczne dopiero wtedy, gdy wszystkie telefony w rodzinie mają co najmniej wersję 6.0.31. Do tego czasu aplikacja tylko ukrywa. Tego, co telefon już otrzymał, nie da się cofnąć.
+Speichere den Kalender als .ics-Datei, zum Beispiel für Google Kalender oder Outlook. Private Termine fehlen darin.	Zapisz kalendarz jako plik .ics, na przykład dla Kalendarza Google lub Outlooka. Prywatnych terminów w nim nie ma.
+Stand	Stan
+Steht auf der Einkaufsliste	Jest na liście zakupów
+Stimmt, erneuern	Zgadza się, odnów
+Termine für andere Kalender	Terminy do innych kalendarzy
+Tippe auf einen Tag und trage ein, was es gibt. Die Zutaten kommen auf Wunsch auf die Einkaufsliste.	Dotknij dnia i wpisz, co będzie do jedzenia. Składniki na życzenie trafią na listę zakupów.
+Von Anfang an nur Eltern. Unter „Familie“, „Rollen und Berechtigungen“ gibst du ihn für andere frei, zum Ansehen oder zum Ändern. Jede Familie hat einen eigenen. Zusätzlich lässt er sich mit der Elternsperre schützen.\n\nDie Beträge stehen verschlüsselt in der gemeinsamen Datei der Familie. Hat jede Person ihren eigenen Schlüssel, kann sie dort nur lesen, wer das Recht dazu hat. Mit einer Bank verbindet sich die App nicht, und sie gibt keinen Rat zu Geldanlagen oder Krediten.	Na początku tylko rodzice. W „Rodzina”, „Role i uprawnienia” udostępniasz go innym do podglądu lub zmiany. Każda rodzina ma własny. Możesz go też chronić blokadą rodzicielską.\n\nKwoty są zaszyfrowane we wspólnym pliku rodziny. Jeśli każda osoba ma własny klucz, odczyta je tam tylko ten, kto ma uprawnienie. Aplikacja nie łączy się z bankiem i nie doradza w sprawie inwestycji ani kredytów.
+Warum sehe ich am Anfang nicht alles?	Dlaczego na początku nie widzę wszystkiego?
+Was darf die Person sehen und ändern?	Co ta osoba może widzieć i zmieniać?
+Was es bei euch zu Hause gibt, für alle in dieser Familie. Dazu steht, was es an dem Tag in Kita oder Schule gibt.	Co jecie w domu, dla wszystkich w tej rodzinie. Obok widać, co tego dnia jest w żłobku, przedszkolu lub szkole.
+Was es zu Hause gibt, mit Zutaten für die Einkaufsliste	Co jest do jedzenia w domu, ze składnikami na listę zakupów
+Was kommt auf die Liste „{0}“?	Co trafi na listę „{0}”?
+Wie soll deine Sicherung geschützt sein?	Jak chronić twoją kopię zapasową?
+Wiederherstellungscode für Zwergentakt: {0}\n\nEr öffnet deine Sicherungen: Mehr, Daten und Sicherung, Sicherung einlesen. Fragt die App nach einem Passwort, tippe auf „Passwort vergessen“.	Kod odzyskiwania Zwergentakt: {0}\n\nOtwiera twoje kopie zapasowe: Więcej, Dane i kopia zapasowa, Wczytaj kopię zapasową. Gdy aplikacja zapyta o hasło, dotknij „Nie pamiętam hasła”.
+Zahnkalender als Bild	Kalendarz ząbków jako obraz
+Zahnkalender versenden	Wyślij kalendarz ząbków
+Zahnkalender von {0}	Kalendarz ząbków: {0}
+Zeigt jetzt allen Geräten im Team euren Stand und den Familien beim nächsten Mal den Verbindungscode.	Pokażcie teraz swój stan wszystkim urządzeniom w zespole, a rodzinom następnym razem kod połączenia.
+Zutaten (optional), je Zeile eine	Składniki (opcjonalnie), po jednym w wierszu
+Zutaten auf die Einkaufsliste ({0})	Składniki na listę zakupów ({0})
+Zutaten: {0}	Składniki: {0}
+{0} in Kita oder Schule: {1}	{0} w żłobku, przedszkolu lub szkole: {1}
+{0} tippt auf „Code der Eltern scannen“ und hält die Kamera hierauf. Nur dieses eine Handy kann den Code öffnen, und er gilt eine Stunde. Bestätige erst, wenn die Kinder dort zu sehen sind.	{0} dotyka „Skanuj kod rodziców” i kieruje tu aparat. Kod otworzy tylko ten jeden telefon i jest ważny godzinę. Potwierdź dopiero, gdy widać tam dzieci.
+Frühstück	Śniadanie
+Mittagessen	Obiad
+Abendessen	Kolacja
+Zwischendurch	Przekąska

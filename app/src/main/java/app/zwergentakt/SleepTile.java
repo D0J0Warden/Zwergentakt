@@ -29,7 +29,7 @@ public class SleepTile extends TileService {
         if (t == null) return;
         Store s = new Store(this);
         SleepMath.Sleep last = s.last();
-        String state = last == null ? T.t("Tippen, wenn es schläft") : last.end == 0 ? T.t("Schläft seit {0}", Ui.clock(last.start)) : T.t("Wach seit {0}", Ui.clock(last.end));
+        String state = last == null ? T.t("Beim Einschlafen antippen") : last.end == 0 ? T.t("Schläft seit {0}", Ui.clock(last.start)) : T.t("Wach seit {0}", Ui.clock(last.end));
         t.setState(s.asleep() ? Tile.STATE_ACTIVE : Tile.STATE_INACTIVE);
         t.setLabel(Build.VERSION.SDK_INT >= 29 ? T.t("Babyschlaf") : state);
         if (Build.VERSION.SDK_INT >= 29) t.setSubtitle(state);

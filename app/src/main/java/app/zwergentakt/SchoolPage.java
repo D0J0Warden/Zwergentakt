@@ -198,7 +198,7 @@ final class SchoolPage {
     // ---------------------------------------------------------------- Schulferien
 
     private void holidays(LinearLayout page) {
-        a.life.head(page, "Schulferien", T.t("Für jedes Kind eigene, falls es in einem anderen Bundesland zur Schule geht. In den Ferien erinnert der Stundenplan nicht ans Packen."));
+        a.life.head(page, "Schulferien", T.t("Für jedes Kind eigene, falls die Schule in einem anderen Bundesland liegt. In den Ferien erinnert der Stundenplan nicht ans Packen."));
         a.dates.link(page);
         String land = Holidays.land(a.store.things);
         boolean parent = a.store.role == Role.PARENT;

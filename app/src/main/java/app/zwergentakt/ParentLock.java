@@ -94,6 +94,7 @@ final class ParentLock {
             case MainActivity.JOBS:
             case MainActivity.POLLS:
             case MainActivity.SHOP:
+            case MainActivity.DINNER:
             case MainActivity.TRIP:
             case MainActivity.DATES:
                 return TEAM;

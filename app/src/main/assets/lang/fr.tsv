@@ -182,7 +182,7 @@ Bayerisches Landesamt für Gesundheit	Office bavarois de la santé (Allemagne)
 Bundesinstitut für Öffentliche Gesundheit	Institut fédéral de santé publique (Allemagne)
 Niemals schütteln	Ne jamais secouer
 Auf dem Rücken schlafen	Dormir sur le dos
-Lege dein Baby zum Schlafen immer auf den Rücken, auch tagsüber. Das ist der wichtigste Schutz vor dem plötzlichen Kindstod. Wach darf es unter Aufsicht gern auf dem Bauch liegen.	Couche toujours ton bébé sur le dos pour dormir, même le jour. C’est la protection la plus importante contre la mort subite du nourrisson. Éveillé et surveillé, il peut volontiers être sur le ventre.
+Lege dein Baby zum Schlafen immer auf den Rücken, auch tagsüber. Das ist der wichtigste Schutz vor dem plötzlichen Kindstod. Wach darf dein Baby unter Aufsicht gern auf dem Bauch liegen.	Couche toujours ton bébé sur le dos pour dormir, même le jour. C’est la protection la plus importante contre la mort subite du nourrisson. Éveillé et surveillé, il peut volontiers être sur le ventre.
 Eigenes Bett im Elternzimmer	Son propre lit dans la chambre des parents
 Im ersten Jahr schläft dein Baby am sichersten im eigenen Bett bei euch im Zimmer, auf einer festen Matratze. Schlaft nicht zusammen auf dem Sofa.	La première année, ton bébé dort le plus en sécurité dans son propre lit dans votre chambre, sur un matelas ferme. Ne dormez pas ensemble sur le canapé.
 Schlafsack statt Decke	Gigoteuse au lieu d’une couverture
@@ -194,7 +194,7 @@ Halte die Umgebung deines Babys rauchfrei. Rauch gehört zu den größten Risike
 Schnuller zum Schlafen	Tétine pour dormir
 Bei Babys, die regelmäßig einen Schnuller nehmen, scheint er das Risiko zu senken. Biete ihn an, sobald sich das Stillen eingespielt hat.	Chez les bébés qui prennent régulièrement une tétine, elle semble réduire le risque. Propose-la une fois l’allaitement bien installé.
 Müdigkeit erkennen	Reconnaître la fatigue
-Gähnt dein Baby oder wendet es den Kopf ab, ist es Zeit fürs Bett. Übermüdet fällt das Einschlafen schwerer.	Si ton bébé bâille ou détourne la tête, c’est l’heure du lit. Trop fatigué, il s’endort plus difficilement.
+Gähnt dein Baby oder dreht den Kopf weg, ist Zeit fürs Bett. Übermüdet fällt das Einschlafen schwerer.	Si ton bébé bâille ou détourne la tête, c’est l’heure du lit. Trop fatigué, il s’endort plus difficilement.
 Gleiche Zeit, gleicher Ort	Même heure, même endroit
 Lege dein Kind möglichst zur gleichen Zeit, am gleichen Ort und mit demselben Ritual schlafen.	Couche ton enfant si possible à la même heure, au même endroit et avec le même rituel.
 Tag und Nacht lernen	Apprendre le jour et la nuit
@@ -202,7 +202,7 @@ Nach etwa vier bis sechs Wochen wird der Schlaf regelmäßiger. Feste Zeiten fü
 Nachts aufwachen ist normal	Se réveiller la nuit est normal
 In den ersten sechs Monaten wachen Babys nachts normalerweise auf. Durchschlafen heißt in diesem Alter höchstens sechs bis acht Stunden am Stück.	Les six premiers mois, les bébés se réveillent normalement la nuit. À cet âge, faire ses nuits veut dire six à huit heures d’affilée au maximum.
 Erst mal danebensetzen	D’abord s’asseoir à côté
-Liegt dein Baby unruhig im Bett, musst du es nicht sofort hochnehmen. Setz dich dazu, halte sein Händchen oder streichle seinen Kopf.	Si ton bébé s’agite dans son lit, tu n’as pas à le prendre tout de suite. Assieds-toi près de lui, tiens sa main ou caresse sa tête.
+Liegt dein Baby unruhig im Bett, warte mit dem Hochnehmen ruhig einen Moment. Setz dich dazu, halte eine kleine Hand oder streichle den Kopf.	Si ton bébé s’agite dans son lit, tu n’as pas à le prendre tout de suite. Assieds-toi près de lui, tiens sa main ou caresse sa tête.
 Abends ruhig werden	Le calme le soir
 Tagsüber viel freies Spiel, kurz vor dem Schlafen nichts Aufregendes mehr.	Beaucoup de jeu libre le jour, plus rien d’excitant juste avant de dormir.
 Fieber in den ersten drei Monaten	Fièvre les trois premiers mois
@@ -680,7 +680,7 @@ Code eintippen	Saisir le code
 Code scannen	Scanner le code
 Code: {0}	Code : {0}
 Dafür braucht es das gemeinsame Profil auf beiden Handys. Die Stunden daneben gehen auch ohne.	Cela nécessite le profil partagé sur les deux téléphones. Les heures à côté marchent sans.
-Dafür wäre Aufwachen bis {0} Uhr günstig. Das ist kein Muss: Schläft dein Baby länger, wird es abends einfach später müde.	Un réveil avant {0} aiderait. Ce n’est pas une obligation : si ton bébé dort plus longtemps, il sera simplement fatigué plus tard le soir.
+Dafür wäre Aufwachen bis {0} Uhr günstig. Das ist kein Muss: Schläft dein Baby länger, kommt die Müdigkeit abends einfach später.	Un réveil avant {0} aiderait. Ce n’est pas une obligation : si ton bébé dort plus longtemps, il sera simplement fatigué plus tard le soir.
 Das Ende muss nach dem Beginn liegen.	La fin doit être après le début.
 Das Foto konnte nicht gelesen werden.	La photo n’a pas pu être lue.
 Das Foto konnte nicht gespeichert werden.	La photo n’a pas pu être enregistrée.
@@ -1047,7 +1047,7 @@ Soll es mit dem Schlafen gegen {0} Uhr klappen, wäre jetzt sanftes Wecken gut. 
 Spieluhr zum Einschlafen	Boîte à musique pour s’endormir
 Sprachnotiz gespeichert	Note vocale enregistrée
 Später	Plus tard
-Startet euer letztes Geräusch, zuletzt {0}, kurz vor der errechneten Aufwachzeit ganz sanft wieder. Vielleicht schläft dein Baby dann weiter. Es endet nach der erwarteten Zeit oder wenn du Aufgewacht tippst.	Relance tout doucement votre dernier son, {0}, peu avant l’heure de réveil calculée. Ton bébé se rendormira peut-être. Il s’arrête après l’heure prévue ou quand tu touches Réveillé.
+Startet euer letztes Geräusch, zuletzt {0}, kurz vor der errechneten Aufwachzeit ganz sanft wieder. Vielleicht schläft dein Baby dann weiter. Das Geräusch endet nach der erwarteten Zeit oder wenn du Aufgewacht tippst.	Relance tout doucement votre dernier son, {0}, peu avant l’heure de réveil calculée. Ton bébé se rendormira peut-être. Il s’arrête après l’heure prévue ou quand tu touches Réveillé.
 Statistik	Statistiques
 Std	h
 Sticker ist fertig: {0}	Autocollant prêt : {0}
@@ -1079,7 +1079,7 @@ Tippe einen Zahn an, sobald er zu sehen oder zu fühlen ist. Rechts und links ge
 Tippe nach dem Aufwachen auf der Seite Heute eine Stimmung an, dann erscheint hier die Auswertung.	Touche une humeur sur la page Aujourd’hui après le réveil, l’analyse apparaîtra ici.
 Tippe, sobald dein Baby schläft oder aufwacht	Touche dès que ton bébé dort ou se réveille
 Tippe, um die erste Packung einzutragen	Touche pour noter le premier paquet
-Tippen, wenn es schläft	Touche quand il dort
+Beim Einschlafen antippen	Touche quand il dort
 Trage beim Geburtstag das echte Datum ein. Kam dein Baby mehr als drei Wochen zu früh, rechnet die App Schlaf und Tipps bis zum zweiten Geburtstag ab dem errechneten Termin. U-Untersuchungen und Impfungen richten sich nach dem Geburtstag. Mädchen oder Junge braucht nur die Wachstumskurve. Die Daten bleiben auf diesem Handy, außer du teilst sie selbst.	Saisis la vraie date de naissance. Si ton bébé est né plus de trois semaines trop tôt, l’appli compte le sommeil et les conseils à partir du terme jusqu’à deux ans. Examens et vaccins suivent la date de naissance. Seule la courbe de croissance a besoin de fille ou garçon. Les données restent sur ce téléphone, sauf si tu les partages.
 Trage die erste Flasche bitte in der App ein, danach reicht ein Tipp.	Note le premier biberon dans l’appli, ensuite un toucher suffit.
 Trage ein, was du probiert hast. Mit der Zeit siehst du hier, was am häufigsten hilft.	Note ce que tu as essayé. Avec le temps, tu verras ici ce qui aide le plus souvent.
@@ -1337,7 +1337,7 @@ Handys entfernen	Retirer des téléphones
 Anderes Handy: Version 1.10 oder älter	Autre téléphone : version 1.10 ou plus ancienne
 Entfernt. Einträge bleiben erhalten. Benutzt jemand die App dort weiter, erscheint das Handy wieder.	Retiré. Les saisies sont conservées. Si quelqu’un continue d’utiliser l’application sur ce téléphone, il réapparaîtra.
 Könnte jetzt müde sein	Pourrait être fatigué maintenant
-Die Wachzeit ist nur ein Richtwert, auch nach der Nacht. Die App rechnet mit, wie lange dein Baby zuletzt geschlafen hat und um welche Uhrzeit es sonst einschläft. Achte immer auch auf Zeichen von Müdigkeit.	Le temps d’éveil n’est qu’un repère, même après la nuit. L’appli tient aussi compte de la durée du dernier sommeil et de l’heure à laquelle ton bébé s’endort d’habitude. Observe toujours aussi les signes de fatigue.
+Die Wachzeit ist nur ein Richtwert, auch nach der Nacht. Die App rechnet mit, wie lange dein Baby zuletzt geschlafen hat und wann sonst Schlafenszeit ist. Achte immer auch auf Zeichen von Müdigkeit.	Le temps d’éveil n’est qu’un repère, même après la nuit. L’appli tient aussi compte de la durée du dernier sommeil et de l’heure à laquelle ton bébé s’endort d’habitude. Observe toujours aussi les signes de fatigue.
 , erledigt	, fait
 , offen	, à faire
 112 anrufen	Appeler le 112
@@ -1394,7 +1394,7 @@ Die ersten Wörter und alles, worüber ihr später noch lachen wollt.	Les premie
 Du siehst alles, unabhängig vom Alter.	Tu vois tout, quel que soit l’âge.
 Eigene Karte, gern mit Emoji davor	Ta propre carte, avec un emoji devant si tu veux
 Eigenes	Personnalisé
-Ein Bild je Schritt. Dein Kind sieht, was als Nächstes kommt, und tippt es selbst an.	Une image par étape. Ton enfant voit ce qui vient ensuite et la touche lui-même.
+Ein Bild je Schritt. Dein Kind sieht, was als Nächstes kommt, und tippt das Bild selbst an.	Une image par étape. Ton enfant voit ce qui vient ensuite et la touche lui-même.
 Eine eingelöste Belohnung bleibt in der Liste, damit die Sterne stimmen.	Une récompense utilisée reste dans la liste pour que le compte d’étoiles soit juste.
 Einlösen	Utiliser
 Einpacken für {0}	À préparer pour : {0}
@@ -1445,7 +1445,7 @@ Letztes Gewicht	Dernier poids
 Mathe\nDeutsch\nSport	Maths\nFrançais\nSport
 Matschhose	Pantalon de pluie
 Medienzeit	Temps d’écran
-Medikamente, die es regelmäßig nimmt	Médicaments pris régulièrement
+Medikamente, die regelmäßig nötig sind	Médicaments pris régulièrement
 Menge ohne Stoppuhr eintragen	Saisir une quantité sans chronomètre
 Mit Erinnerung am Tag davor	Avec un rappel la veille
 Mit Packliste für den nächsten Tag	Avec la liste des affaires pour le lendemain
@@ -1510,7 +1510,7 @@ Von wem oder wofür (optional)	De qui ou pour quoi (facultatif)
 War fällig: {0}	Était pour : {0}
 Was dein Kind hat, bekommen und ausgegeben hat.	Ce que ton enfant a, a reçu et a dépensé.
 Was die Kita braucht	Ce qu’il faut à la crèche
-Was es damit meint (optional)	Ce que cela veut dire (facultatif)
+Was damit gemeint ist (optional)	Ce que cela veut dire (facultatif)
 Was hat dein Kind gesagt?	Qu’a dit ton enfant ?
 Was in der Kita liegen soll, wann sie zu hat und wer abholen darf.	Ce qui doit rester à la crèche, quand elle est fermée et qui peut venir chercher.
 Was ist jeden Tag dran?	Qu’y a-t-il à faire chaque jour ?
@@ -1574,7 +1574,7 @@ Neu anfangen	Commencer
 Noch keine Sicherung	Pas encore de sauvegarde
 Ohne Sicherung weiter	Continuer sans sauvegarde
 Reiter Orga	Onglet Orga
-Schläft dein Kind ein, tippe auf „Eingeschlafen“. Wacht es auf, tippe auf „Aufgewacht“. Den Rest berechnet die App.	Quand ton enfant s’endort, touche « Endormi ». Quand il se réveille, touche « Réveillé ». L’application calcule le reste.
+Tippe beim Einschlafen auf „Eingeschlafen“ und beim Aufwachen auf „Aufgewacht“. Den Rest berechnet die App.	Quand ton enfant s’endort, touche « Endormi ». Quand il se réveille, touche « Réveillé ». L’application calcule le reste.
 Schritt {0} von {1}	Étape {0} sur {1}
 Sicherung, Erinnerungen und wie die App funktioniert	Sauvegarde, rappels et fonctionnement de l’application
 Sie meldet sich 10 Minuten, bevor dein Kind wohl müde wird.	Elle te prévient 10 minutes avant que ton enfant soit probablement fatigué.
@@ -2076,7 +2076,7 @@ Mitteilung, wenn der Tiefschlaf beginnt	Message au début du sommeil profond
 Kommt einmal je Schlaf, ohne Ton und Vibration, und weckt kurz das Display. Gilt nur auf diesem Handy und schweigt im Arbeitsmodus.	Apparaît une fois par sommeil, sans son ni vibration, et allume brièvement l’écran. Vaut seulement pour ce téléphone et se tait en mode travail.
 Vermutlich Tiefschlaf	Sans doute sommeil profond
 Geschätzt nach Alter und Schlafdauer. Vielleicht ein guter Moment zum Ablegen oder Rausschleichen.	Estimé selon l’âge et la durée du sommeil. Peut-être le bon moment pour poser bébé ou filer en douce.
-Wie schläft es gerade?	Comment dort votre enfant en ce moment ?
+Wie ist der Schlaf gerade?	Comment dort votre enfant en ce moment ?
 Nur hinschauen, bitte nicht wecken.	Regardez seulement, sans réveiller.
 Tief: liegt still, atmet gleichmäßig	Profond : immobile, respiration régulière
 Leicht: zuckt, Augen oder Gesicht bewegen sich	Léger : petits sursauts, yeux ou visage bougent
@@ -2178,7 +2178,7 @@ Erst leichter, dann schwerer	D’abord plus léger, puis plus lourd
 In den ersten Tagen nehmen Babys etwas ab. Nach etwa einer Woche, spätestens um den zehnten Tag, ist das Geburtsgewicht meist wieder erreicht.	Les bébés perdent un peu de poids les premiers jours. Après une semaine environ, au plus tard vers le dixième jour, le poids de naissance est en général retrouvé.
 So viel Zunahme ist üblich	Une prise de poids habituelle
 In den ersten beiden Monaten sind es etwa 170 bis 330 Gramm pro Woche.	Les deux premiers mois, c’est environ 170 à 330 grammes par semaine.
-Trinkt es genug?	Boit-il assez ?
+Trinkt dein Baby genug?	Boit-il assez ?
 Fünf oder mehr nasse Windeln am Tag und heller Urin sind ein gutes Zeichen, sobald genug Milch fließt.	Cinq couches mouillées ou plus par jour et une urine claire sont bon signe, dès que le lait coule bien.
 Der Nabel	Le nombril
 Der Rest der Nabelschnur trocknet ein und fällt nach etwa zwei Wochen ab. Halte ihn sauber und trocken und klappe die Windel darunter um.	Le reste du cordon sèche et tombe après deux semaines environ. Gardez-le propre et sec et repliez la couche en dessous.
@@ -2189,7 +2189,7 @@ Der Körper braucht etwa sechs bis acht Wochen. Der Abwasch zählt nicht zur Rü
 Frühe Hilfen	Aides précoces (Frühe Hilfen)
 Kostenlose Unterstützung für Familien von der Schwangerschaft bis zum dritten Geburtstag. Niemand muss dafür ein Problem beweisen.	Un soutien gratuit pour les familles, de la grossesse au troisième anniversaire. Personne n’a à prouver un problème.
 Beim Baby gleich in die Praxis	Bébé : consulter tout de suite
-Fieber ab 38 Grad, es trinkt nicht, ist schlapp oder kaum zu wecken, hat einen Ausschlag oder kaum nasse Windeln. Ist die Praxis zu: 116 117.	Fièvre à partir de 38 °C, refus de boire, bébé mou ou difficile à réveiller, éruption ou presque pas de couches mouillées. Cabinet fermé : 116 117.
+Fieber ab 38 Grad, dein Baby trinkt nicht, ist schlapp oder kaum zu wecken, hat einen Ausschlag oder kaum nasse Windeln. Ist die Praxis zu: 116 117.	Fièvre à partir de 38 °C, refus de boire, bébé mou ou difficile à réveiller, éruption ou presque pas de couches mouillées. Cabinet fermé : 116 117.
 Beim Nabel nachfragen	Demander conseil pour le nombril
 Er ist gerötet oder geschwollen oder es tritt Flüssigkeit aus. Zeig ihn der Hebamme oder der Praxis.	Il est rouge ou gonflé, ou du liquide s’écoule. Montrez-le à la sage-femme ou au médecin.
 Bei der Mutter gleich in die Praxis	Mère : consulter tout de suite
@@ -2240,7 +2240,7 @@ Schwere Atemnot oder bläuliche Lippen.	Grande difficulté à respirer ou lèvre
 Schwere Atemnot, das Kind ringt nach Luft.	Grande difficulté à respirer, l’enfant cherche son air.
 Sehr starke Schmerzen, das Kind ist blass und schreit ununterbrochen.	Douleurs très fortes, l’enfant est pâle et crie sans arrêt.
 Selbst helfen	Ce que vous pouvez faire
-Spielt es ganz normal weiter: 24 Stunden gut beobachten, denn Beschwerden können später kommen.	S’il continue à jouer normalement : bien surveiller pendant 24 heures, des troubles peuvent apparaître plus tard.
+Spielt das Kind ganz normal weiter: 24 Stunden gut beobachten, denn Beschwerden können später kommen.	S’il continue à jouer normalement : bien surveiller pendant 24 heures, des troubles peuvent apparaître plus tard.
 Sturz auf den Kopf	Chute sur la tête
 Unter drei Monaten gilt: bei Fieber ab 38 Grad, bei Husten oder wenn das Baby nicht trinkt, immer gleich ärztlich untersuchen lassen.	Avant trois mois : en cas de fièvre dès 38 °C, de toux ou si le bébé ne boit pas, consulter toujours tout de suite.
 Unter zwei Jahren immer. Später: länger als zwei Tage, wirkt krank, hohes Fieber oder gelbe Punkte auf den Mandeln.	Toujours avant deux ans. Ensuite : plus de deux jours, semble malade, forte fièvre ou points jaunes sur les amygdales.
@@ -2249,7 +2249,7 @@ Viel trinken lassen, Ruhe, leicht anziehen. Fiebersaft nur, wenn es dem Kind sch
 Viel trinken, Ruhe, feuchte Luft im Zimmer, Kochsalztropfen für die Nase. Keine Öle mit Menthol oder Eukalyptus.	Beaucoup boire, repos, air humide dans la chambre, sérum physiologique pour le nez. Pas d’huiles au menthol ou à l’eucalyptus.
 War bewusstlos, auch nur kurz. Krampft, erbricht, ist verwirrt oder ungewöhnlich müde, sieht doppelt oder schreit ununterbrochen.	A perdu connaissance, même brièvement. Convulse, vomit, est confus ou anormalement fatigué, voit double ou crie sans arrêt.
 Was hat dein Kind?	Qu’a votre enfant ?
-Wirkt es noch gesund: sofort den Giftnotruf eures Bundeslands anrufen und erst danach etwas tun.	S’il semble encore bien : appeler tout de suite le centre antipoison de votre région, puis seulement agir.
+Wirkt das Kind noch gesund: sofort den Giftnotruf eures Bundeslands anrufen und erst danach etwas tun.	S’il semble encore bien : appeler tout de suite le centre antipoison de votre région, puis seulement agir.
 Wohin bei Beschwerden?	Où aller en cas de maladie ?
 Wann zum Arzt (BIÖG)	Quand consulter (BIÖG)
 Anlaufstellen bei Krankheit (gesund.bund.de)	Où aller en cas de maladie (gesund.bund.de)
@@ -2386,7 +2386,7 @@ Der laufende Schlaf läuft weiter. Beenden kannst du ihn im Tagebuch.	Le sommeil
 Medikamente und Krankheit	Médicaments et maladie
 Wachstum und Entwicklung	Croissance et développement
 Schule und Aufgaben	École et tâches
-Eingeschlafen, aufgewacht und wann es wieder müde wird	Endormi, réveillé et quand la fatigue reviendra
+Eingeschlafen, aufgewacht und wann die nächste Müdigkeit kommt	Endormi, réveillé et quand la fatigue reviendra
 Flasche, Stillen und Abpumpen	Biberon, allaitement et tire-lait
 Mahlzeiten und was vertragen wird	Repas et ce qui est bien toléré
 Windeln und Töpfchen	Couches et petit pot
@@ -2405,7 +2405,7 @@ Alle Werte sind nur Richtwerte, nehmt sie nicht zu ernst. Tippe, um mehr zu lese
 Nur Richtwerte. Jedes Kind ist anders, nehmt die Zahlen nicht zu ernst.	De simples repères. Chaque enfant est différent, ne prenez pas les chiffres trop au sérieux.
 Warum die Werte nur Richtwerte sind	Pourquoi les valeurs sont de simples repères
 Infos zu Krankheit und Unfall	Infos maladies et accidents
-Allgemeine Informationen öffentlicher Stellen zum Nachlesen. Die App beurteilt nicht, was dein Kind hat. Wirkt es schwer krank oder bist du unsicher, hol immer Hilfe.	Informations générales d’organismes publics, à consulter. L’application ne juge pas ce qu’a ton enfant. S’il semble très malade ou si tu as un doute, demande toujours de l’aide.
+Allgemeine Informationen öffentlicher Stellen zum Nachlesen. Die App beurteilt nicht, was dein Kind hat. Wirkt dein Kind schwer krank oder bist du unsicher, hol immer Hilfe.	Informations générales d’organismes publics, à consulter. L’application ne juge pas ce qu’a ton enfant. S’il semble très malade ou si tu as un doute, demande toujours de l’aide.
 Warnzeichen für den Notruf 112	Signes d’alerte pour appeler le 112
 Babys unter drei Monaten	Bébés de moins de trois mois
 Themen zum Nachlesen	Thèmes à consulter
@@ -2628,7 +2628,7 @@ Eine Woche weiter	Une semaine en avant
 Gericht, zum Beispiel Nudeln mit Tomatensoße	Plat, par exemple pâtes à la sauce tomate
 Notiz (optional), zum Beispiel ohne Nüsse	Note (facultatif), par exemple sans noix
 Schulferien	Vacances scolaires
-Für jedes Kind eigene, falls es in einem anderen Bundesland zur Schule geht. In den Ferien erinnert der Stundenplan nicht ans Packen.	Séparément pour chaque enfant, au cas où l’un va à l’école dans un autre Land. Pendant les vacances, l’emploi du temps ne rappelle pas de préparer le cartable.
+Für jedes Kind eigene, falls die Schule in einem anderen Bundesland liegt. In den Ferien erinnert der Stundenplan nicht ans Packen.	Séparément pour chaque enfant, au cas où l’un va à l’école dans un autre Land. Pendant les vacances, l’emploi du temps ne rappelle pas de préparer le cartable.
 Bundesland wählen	Choisir le Land
 Bundesland: {0}	Land : {0}
 noch {0} Tage	encore {0} jours
@@ -2908,7 +2908,7 @@ Gerade bei den Eltern	Actuellement chez les parents
 Notfallkarte und Nummern	Fiche d’urgence et numéros
 Du sollst übernehmen: {0}. Bitte bestätigen.	On te demande de prendre le relais : {0}. Merci de confirmer.
 Tagesplan	Programme du jour
-Sobald dir ein Kind übergeben ist, erscheint es hier mit Notfallkarte und Tagesplan.	Dès qu’un enfant t’est confié, il apparaît ici avec sa fiche d’urgence et son programme du jour.
+Übergebene Kinder erscheinen hier mit Notfallkarte und Tagesplan.	Dès qu’un enfant t’est confié, il apparaît ici avec sa fiche d’urgence et son programme du jour.
 Eigenes Kind eintragen	Ajouter ton propre enfant
 Angeboten. {0} bekommt eine Nachricht und bestätigt in der App.	Proposé. {0} reçoit un message et confirme dans l’application.
 Wieder bei euch. Auf dem anderen Handy verschwinden die Einträge beim nächsten Abgleich.	De retour chez vous. Les entrées disparaissent de l’autre téléphone à la prochaine synchronisation.
@@ -3018,7 +3018,7 @@ alle Kategorien	toutes les catégories
 {0} Kategorien	{0} catégories
 Betreust du selbst Kinder, nimmst du hier die Einladung der Eltern an.	Si tu gardes toi-même des enfants, accepte ici l’invitation des parents.
 Damit trägst du Schlaf ein: ein Tipp beim Einschlafen, einer beim Aufwachen.	C’est ici que tu notes le sommeil : un appui à l’endormissement, un autre au réveil.
-Der Bogen zeigt, wie lange dein Kind wach ist oder schläft und wann es wohl müde wird. Alle Zeiten sind Schätzungen.	L’arc montre depuis combien de temps ton enfant est éveillé ou dort et quand il sera sans doute fatigué. Toutes les heures sont des estimations.
+Der Bogen zeigt, wie lange dein Kind wach ist oder schläft und wann die nächste Müdigkeit zu erwarten ist. Alle Zeiten sind Schätzungen.	L’arc montre depuis combien de temps ton enfant est éveillé ou dort et quand il sera sans doute fatigué. Toutes les heures sont des estimations.
 Der Stern holt einen Punkt ganz nach oben. So findest du ihn schnell wieder.	L’étoile place un élément tout en haut. Tu le retrouves ainsi rapidement.
 Die Statistik fasst eure Einträge zusammen. Tippe auf den Reiter.	Les statistiques résument vos saisies. Touche l’onglet.
 Die fertige Karte kannst du ausdrucken oder jemandem schicken.	Tu peux imprimer la carte terminée ou l’envoyer à quelqu’un.
@@ -3279,11 +3279,11 @@ Hinweis bei ungewöhnlich viel Schlaf	Indication en cas de sommeil inhabituellem
 Schläft ein Kind deutlich mehr als sonst, erklärt die App mögliche Gründe und wann ihr Hilfe holen solltet.	Si un enfant dort nettement plus que d’habitude, l’app explique les raisons possibles et quand demander de l’aide.
 Schläft mehr als sonst	Dort plus que d’habitude
 In den letzten 24 Stunden {0} mehr als an den Tagen davor.	Ces dernières 24 heures, {0} de plus que les jours précédents.
-Schon {0} am Stück. Ist dein Kind längst wach, trage es nach.	Déjà {0} d’affilée. Si ton enfant est réveillé depuis longtemps, note-le.
+Schon {0} am Stück. Ist dein Kind längst wach, trage das nach.	Déjà {0} d’affilée. Si ton enfant est réveillé depuis longtemps, note-le.
 Tippe, um zu lesen, worauf du achten solltest.	Touche pour lire à quoi faire attention.
-Lässt sich kaum oder gar nicht wecken, ist schlaff, atmet schwer oder sehr schnell, hat blaue, graue oder sehr blasse Haut. Auch wenn es nach einem Sturz auf den Kopf ungewöhnlich müde ist.	Se réveille à peine ou pas du tout, est tout mou, respire difficilement ou très vite, a la peau bleue, grise ou très pâle. Aussi s’il est anormalement fatigué après une chute sur la tête.
+Lässt sich kaum oder gar nicht wecken, ist schlaff, atmet schwer oder sehr schnell, hat blaue, graue oder sehr blasse Haut. Auch bei ungewöhnlicher Müdigkeit nach einem Sturz auf den Kopf.	Se réveille à peine ou pas du tout, est tout mou, respire difficilement ou très vite, a la peau bleue, grise ou très pâle. Aussi s’il est anormalement fatigué après une chute sur la tête.
 Wirkt auch wach teilnahmslos oder auffällig ruhig, trinkt nicht, hat kaum nasse Windeln oder Fieber dazu.	Semble apathique ou étonnamment calme même éveillé, ne boit pas, a très peu de couches mouillées ou aussi de la fièvre.
-Lässt es sich gut wecken, ist danach wach und trinkt normal, ist ein Tag mit mehr Schlaf oft harmlos. Nach einer Impfung ist Müdigkeit für ein bis drei Tage bekannt. Auch ein Wachstumsschub, ein Infekt oder eine kurze Nacht davor können dahinterstecken. Miss Fieber und sieh öfter nach deinem Kind.	S’il se réveille facilement, est bien éveillé ensuite et boit normalement, une journée avec plus de sommeil est souvent sans gravité. Après un vaccin, une fatigue d’un à trois jours est connue. Une poussée de croissance, une infection ou une courte nuit avant peuvent aussi en être la cause. Prends sa température et va voir ton enfant plus souvent.
+Lässt sich dein Kind gut wecken, ist danach wach und trinkt normal, ist ein Tag mit mehr Schlaf oft harmlos. Nach einer Impfung ist Müdigkeit für ein bis drei Tage bekannt. Auch ein Wachstumsschub, ein Infekt oder eine kurze Nacht davor können dahinterstecken. Miss Fieber und sieh öfter nach deinem Kind.	S’il se réveille facilement, est bien éveillé ensuite et boit normalement, une journée avec plus de sommeil est souvent sans gravité. Après un vaccin, une fatigue d’un à trois jours est connue. Une poussée de croissance, une infection ou une courte nuit avant peuvent aussi en être la cause. Prends sa température et va voir ton enfant plus souvent.
 Nur Richtwerte. Hast du ein ungutes Gefühl, hol dir Hilfe.	Valeurs indicatives seulement. Si tu as un mauvais pressentiment, demande de l’aide.
 Reaktionen nach Impfungen (gesundheit.gv.at)	Réactions après les vaccins (gesundheit.gv.at)
 Warnzeichen bei Kindern unter fünf (NHS)	Signes d’alerte chez les moins de cinq ans (NHS)
@@ -3970,7 +3970,7 @@ Nachricht der Familie	Message de la famille
 Name, zum Beispiel Kita Sonnenschein	Nom, par exemple Crèche Rayon de soleil
 Name, zum Beispiel Tablet Marienkäfer	Nom, par exemple Tablette Coccinelles
 Neue Codes für alle anderen	Nouveaux codes pour tous les autres
-Noch kein Kind. Sobald eine Familie ihren Code zeigt und du ihn scannst, steht es hier.	Pas encore d’enfant. Dès qu’une famille montre son code et que tu le scannes, il apparaît ici.
+Noch kein Kind. Sobald du den Code einer Familie scannst, steht das Kind hier.	Pas encore d’enfant. Dès qu’une famille montre son code et que tu le scannes, il apparaît ici.
 Noch keine Angaben gezeigt	Aucune information montrée pour l’instant
 Ohne eigenes Gerät	Sans appareil propre
 Organisation	Organisation
@@ -4817,3 +4817,101 @@ weitere bitte später neu einlesen	importe les suivants plus tard
 {0} Termine	{0} dates
 Übernommen: {0}	Importés : {0}
 {0} bis {1} Uhr	{0} à {1}
+Alles, was danach in die Datei geschrieben wird, nicht mehr. Die App nimmt den Schlüssel der Person heraus und verschlüsselt alles Weitere mit einem neuen. Was die Person schon auf dem Handy hat, bleibt dort, und ältere Fassungen der Datei kann sie weiterhin öffnen, wenn sie eine hat. Nimm ihr deshalb auch am Speicherort den Zugriff, zum Beispiel in Google Drive. Alles Genaue steht unter „Mehr“, „Zugriff und Übertragung“.	Rien de ce qui est écrit ensuite dans le fichier. L’appli retire la clé de la personne et chiffre tout ce qui suit avec une nouvelle. Ce que la personne a déjà sur son téléphone y reste, et elle peut toujours ouvrir d’anciennes versions du fichier si elle en a une. Retire-lui donc aussi l’accès dans Google Drive (par exemple). Tous les détails sont sous « Plus », « Accès et transmission ».
+Andere Einrichtung	Autre établissement
+Aus früheren Gerichten wählen	Choisir parmi les plats précédents
+Bitte erst aktualisieren	Mise à jour nécessaire d’abord
+Bitte nimm mindestens Version 6.0.31.	Utilise au moins la version 6.0.31.
+Code abgelaufen	Code expiré
+Code für die Sicherung aus Zwergentakt: {0}	Code de la sauvegarde Zwergentakt : {0}
+Code für diese Sicherung	Code de cette sauvegarde
+Damit ein neues Handy nicht mit allem auf einmal beginnt. Ausgewählt ist, was im Alter deines Kindes die meisten brauchen. Alles andere ist da und nur ausgeblendet: Unten auf der Seite „Orga“ steht, was fehlt und wo du es einblendest, und die Suche unter „Mehr“ findet alles.	Pour qu’un nouveau téléphone ne commence pas avec tout d’un coup. Est sélectionné ce dont la plupart des familles ont besoin à l’âge de ton enfant. Tout le reste est là, simplement masqué : en bas de la page « Orga », tu vois ce qui manque et où l’afficher, et la recherche sous « Plus » trouve tout.
+Das entfernte Gerät kennt euren bisherigen Schlüssel noch. Mit einem neuen kann es nichts mehr lesen, was Familien euch ab jetzt schicken.\n\nDanach zeigt ihr den anderen Geräten euren Stand, und jede Familie scannt euren Verbindungscode einmal neu. Kinder und Dokumente bleiben.	L’appareil retiré connaît encore votre clé actuelle. Avec une nouvelle, il ne pourra plus rien lire de ce que les familles vous envoient désormais.\n\nEnsuite, vous montrez votre état aux autres appareils, et chaque famille scanne une nouvelle fois votre code de liaison. Les enfants et les documents restent.
+Das sind neue Eltern. Vergleiche die Prüfzahl mit der auf ihrem Handy:\n\n{0}	Ce sont de nouveaux parents. Compare le numéro de contrôle avec celui de leur téléphone :\n\n{0}
+Der Code kommt aus einer älteren Version. Aktualisiere Zwergentakt auf dem anderen Handy und zeige den Code dort noch einmal.	Le code vient d’une version plus ancienne. Mets Zwergentakt à jour sur l’autre téléphone et affiche-y le code à nouveau.
+Die .ics-Datei lesen zum Beispiel Google Kalender, Outlook und Apple ein. Private Termine fehlen darin ganz. Spätere Änderungen kommen dort nicht von selbst an.	Le fichier .ics est lu par exemple par Google Agenda, Outlook et Apple. Les rendez-vous privés n’y figurent pas du tout. Les modifications ultérieures n’y arrivent pas d’elles-mêmes.
+Die Einladung gilt 7 Tage. Auf dem anderen Handy muss mindestens Version 6.0.31 installiert sein.	L’invitation est valable 7 jours. L’autre téléphone doit avoir au moins la version 6.0.31.
+Die Rolle bestimmt, was jemand sehen und ändern darf. Jede Person hat einen eigenen Schlüssel, und jedes Handy prüft, von wem eine Änderung kommt. Bereiche, die jemand nicht sehen soll, liegen für diese Person unlesbar in der Datei. Das gilt, sobald alle Handys mindestens Version 6.0.31 haben. Wer die Familie verlässt, kann Neues nicht mehr lesen, behält aber, was schon auf dem Handy war.	Le rôle détermine ce que quelqu’un peut voir et modifier. Chaque personne a sa propre clé, et chaque téléphone vérifie de qui vient une modification. Les rubriques que quelqu’un ne doit pas voir sont illisibles pour cette personne dans le fichier. Cela vaut dès que tous les téléphones ont au moins la version 6.0.31. Qui quitte la famille ne peut plus lire ce qui est nouveau, mais garde ce qui était déjà sur son téléphone.
+Die gemeinsame Datei kommt nicht von Eltern eurer Familie. Sobald ein Elternteil abgleicht, geht es weiter.	Le fichier commun ne vient pas des parents de votre famille. Dès qu’un parent synchronise, cela continue.
+Die Übersicht aller Zähne lässt sich als Bild versenden oder ausdrucken.	La vue de toutes les dents peut être envoyée ou imprimée comme image.
+Diese Rückgabe gilt nicht mehr. Jeder Code zählt nur einmal. Eure Einträge bleiben, wie sie sind.	Ce retour n’est plus valable. Chaque code ne compte qu’une fois. Vos entrées restent telles quelles.
+Diese Übergabe gilt nicht mehr, jeder Code zählt nur einmal. Lass dir von den Eltern einen neuen zeigen.	Cette remise n’est plus valable, chaque code ne compte qu’une fois. Demande aux parents de t’en montrer un nouveau.
+Dieser Code öffnet deine Sicherungen auf einem anderen Handy. Ohne ihn kommt auch dort niemand an deine Einträge, auch du nicht. Er gilt für alle Sicherungen ab jetzt.	Ce code ouvre tes sauvegardes sur un autre téléphone. Sans lui, personne n’y accède à tes entrées, toi non plus. Il vaut pour toutes les sauvegardes à partir de maintenant.
+Dieses Gerät kann nicht prüfen, von wem der Code kommt. Zeigt ihn noch einmal neu, er gilt eine Stunde. Ist das andere Gerät neu im Team oder hat es eine ältere Version, gleicht euch zuerst mit dem Gerät eines Admins ab.	Cet appareil ne peut pas vérifier de qui vient le code. Affichez-le à nouveau, il est valable une heure. Si l’autre appareil est nouveau dans l’équipe ou a une version plus ancienne, synchronisez d’abord avec l’appareil d’un admin.
+Du bestimmst, wer was sieht	Tu décides qui voit quoi
+Eigene Rechte	Droits personnels
+Eigene Schlüssel für jede Person kommen beim nächsten Abgleich eines Elternteils.	Les clés propres à chaque personne arrivent à la prochaine synchronisation d’un parent.
+Eigene Schlüssel für jede Person kommen, sobald alle mindestens Version 6.0.31 haben. Es fehlt noch: {0}	Les clés propres à chaque personne arrivent dès que tous ont au moins la version 6.0.31. Il manque encore : {0}
+Ein Code gilt nur eine Stunde. Lass ihn auf dem anderen Handy noch einmal zeigen. Hilft das nicht, geht auf einem der beiden Handys die Uhr falsch.	Un code n’est valable qu’une heure. Fais-le afficher à nouveau sur l’autre téléphone. Si cela n’aide pas, l’horloge d’un des deux téléphones est fausse.
+Ein Code zur Übergabe gilt eine Stunde und nur einmal, eine Einladung 7 Tage. Für jede Übergabe gibt es neue Schlüssel.	Un code de remise est valable une heure et une seule fois, une invitation 7 jours. Chaque remise utilise de nouvelles clés.
+Ein Code, der alles öffnet, entfällt. Jedes Handy prüft selbst, wer was ändern durfte, und verborgene Bereiche kann niemand sonst lesen. Die App stellt von selbst um, sobald alle Handys der Familie diese Version haben.	Il n’y a plus de code qui ouvre tout. Chaque téléphone vérifie lui-même qui pouvait modifier quoi, et personne d’autre ne peut lire les rubriques masquées. L’appli passe d’elle-même au nouveau système dès que tous les téléphones de la famille ont cette version.
+Einkaufslisten, Essensplan, To-do-Liste, Budget, Vorrat und Packlisten	Listes de courses, menu de la maison, liste de tâches, budget, réserves et listes de bagages
+Entfernt es im Team und sagt sofort eurem Träger Bescheid. Eine Meldung an die Datenschutzaufsicht kann innerhalb von 72 Stunden nötig sein. Das verlorene Gerät behält den bisherigen Schlüssel eurer Organisation. Nehmt danach einen neuen, die App fragt beim Entfernen. Dann scannen die Familien euren Verbindungscode einmal neu.	Retirez-le de l’équipe et prévenez tout de suite votre organisme responsable. Une déclaration à l’autorité de protection des données peut être nécessaire sous 72 heures. L’appareil perdu garde la clé actuelle de votre organisation. Prenez-en ensuite une nouvelle, l’appli le propose lors du retrait. Les familles scannent alors une nouvelle fois votre code de liaison.
+Essen eintragen: {0}	Noter un repas : {0}
+Essensplan	Menu de la maison
+Essensplan für zu Hause (Beta)	Menu de la maison (bêta)
+Freiwillig. Deine Sicherungen öffnet nur dein Wiederherstellungscode.	Facultatif. Seul ton code de récupération ouvre tes sauvegardes.
+Frühere Gerichte	Plats précédents
+Für andere Kalender (.ics)	Pour d’autres calendriers (.ics)
+Für den Anfang genügt wenig, der Rest bleibt ausgeblendet. Tippe an, was ihr sonst noch braucht. In den Einstellungen könnt ihr das jederzeit ändern.	Peu suffit pour commencer, le reste reste masqué. Touche ce dont vous avez encore besoin. Vous pouvez changer cela à tout moment dans les réglages.
+Für den Anfang ist ausgewählt, was zum Alter passt. Tippe an, was dazukommt oder weg soll. In den Einstellungen könnt ihr das jederzeit ändern.	Pour commencer, ce qui convient à l’âge est sélectionné. Touche ce que tu veux ajouter ou retirer. Vous pouvez changer cela à tout moment dans les réglages.
+Gelten die Rechte auch, wenn jemand trickst?	Les droits valent-ils aussi si quelqu’un triche ?
+Gerade ausgeblendet, zurück unter „Menüs anpassen“: {0}	Masqué pour l’instant, à rétablir sous « Adapter les menus » : {0}
+Gesichert. Nur er öffnet deine Sicherungen auf einem anderen Handy.	Protégé. Seul ce code ouvre tes sauvegardes sur un autre téléphone.
+Gib den Code ein, den du zu dieser Sicherung notiert oder bekommen hast. Ältere Sicherungen öffnet ein Code aus eurer Familie, der damals auf dem Handy eines anderen Elternteils bei deinem Namen stand.	Saisis le code que tu as noté ou reçu pour cette sauvegarde. Les sauvegardes plus anciennes s’ouvrent avec un code de votre famille, affiché à l’époque à côté de ton nom sur le téléphone de l’autre parent.
+Hat jede Person ihren eigenen Schlüssel, kann das Handy nicht gezeigte Bereiche auch in der Datei nicht lesen. Den Stand zeigt die Seite „Familie“ beim Abgleich.	Si chaque personne a sa propre clé, le téléphone ne peut pas non plus lire dans le fichier les rubriques non affichées. La page « Famille » montre l’état à la synchronisation.
+Heute zu Hause	Aujourd’hui à la maison
+Ihr seid schon mit einer Einrichtung dieses Namens verbunden, aber der Schlüssel ist ein anderer. Das ist richtig, wenn sie ihn erneuert hat. Frag dort nach und vergleiche die Prüfzahl:\n\n{0}	Vous êtes déjà reliés à un établissement de ce nom, mais la clé est différente. C’est normal s’il l’a renouvelée. Demande sur place et compare le numéro de contrôle :\n\n{0}
+Ja, sobald alle Handys der Familie mindestens Version 6.0.31 haben. Dann hat jede Person einen eigenen Schlüssel und unterschreibt damit, was sie einträgt. Jedes Handy prüft selbst, ob die Person das durfte, und übergeht alles andere. Bereiche, die jemand nicht sehen soll, liegen für diese Person unlesbar in der Datei. Einen Code, der alles öffnet, gibt es nicht mehr.\n\nEine Einladung gilt für eine Person, ein Handy und 7 Tage. Ein QR-Code zur Übergabe gilt eine Stunde und nur einmal. Was jemand schon gesehen hat, kann auch ein neuer Schlüssel nicht zurückholen.	Oui, dès que tous les téléphones de la famille ont au moins la version 6.0.31. Chaque personne a alors sa propre clé et signe ce qu’elle note. Chaque téléphone vérifie lui-même si la personne en avait le droit et ignore tout le reste. Les rubriques que quelqu’un ne doit pas voir sont illisibles pour cette personne dans le fichier. Il n’y a plus de code qui ouvre tout.\n\nUne invitation vaut pour une personne, un téléphone et 7 jours. Un QR code de remise est valable une heure et une seule fois. Ce que quelqu’un a déjà vu, une nouvelle clé ne peut pas le reprendre non plus.
+Ja. Unter „Alle Termine“, „Archiv, Export und mehr“, „Kalender exportieren“ speicherst du eine Kalenderdatei mit der Endung .ics. Google Kalender, Outlook, Apple und viele andere lesen sie ein. Private Termine fehlen darin ganz. Die Datei ist eine Momentaufnahme: Ändert sich bei euch etwas, speicherst du sie neu.	Oui. Sous « Tous les rendez-vous », « Archives, export et plus », « Exporter le calendrier », tu enregistres un fichier de calendrier en .ics. Google Agenda, Outlook, Apple et bien d’autres le lisent. Les rendez-vous privés n’y figurent pas du tout. Le fichier est un instantané : si quelque chose change, enregistre-le à nouveau.
+Jede Person hat ihren eigenen Schlüssel. Rechte gelten auch, wenn jemand eine veränderte App benutzt.	Chaque personne a sa propre clé. Les droits valent même si quelqu’un utilise une appli modifiée.
+Jede Person mit eigenem Schlüssel	Chaque personne avec sa propre clé
+Jedes Handy prüft selbst, ob eine Änderung erlaubt war, auch wenn jemand eine veränderte App benutzt. Das gilt, sobald alle Handys mindestens Version 6.0.31 haben und jede Person ihren eigenen Schlüssel hat. Vorher verhindern die Rollen nur versehentliche Änderungen.	Chaque téléphone vérifie lui-même si une modification était autorisée, même si quelqu’un utilise une appli modifiée. Cela vaut dès que tous les téléphones ont au moins la version 6.0.31 et que chaque personne a sa propre clé. Avant, les rôles évitent seulement les modifications par erreur.
+Kann ich unsere Termine in einen anderen Kalender mitnehmen?	Puis-je emporter nos rendez-vous dans un autre calendrier ?
+Mit Code	Avec un code
+Mit einem Code, den du dir einmal aufschreibst, oder mit einem eigenen Passwort. Beides öffnet die Sicherung auch auf einem neuen Handy. Auf diesem Handy fragt die App nicht danach.	Avec un code que tu notes une fois, ou avec ton propre mot de passe. Les deux ouvrent la sauvegarde aussi sur un nouveau téléphone. Sur ce téléphone, l’appli ne le demande pas.
+Neuer Schlüssel	Nouvelle clé
+Neuer Schlüssel für die Organisation?	Nouvelle clé pour l’organisation ?
+Neuer Schlüssel gilt	La nouvelle clé est active
+Neuer Schlüssel von {0}?	Nouvelle clé de {0} ?
+Nicht auf einem Handy mit der Rolle „Kind“, auch nicht über Suche, Sicherung oder Papierkorb. Auf deinem eigenen Handy hält die Elternsperre die Seite geschlossen. Eltern sowie Großeltern und Betreuung sehen und ändern sie, für andere Rollen gibst du sie frei.\n\nHat in der Familie jede Person ihren eigenen Schlüssel, liegt die Liste in der gemeinsamen Datei so verschlüsselt, dass ein Handy ohne dieses Recht sie nicht lesen kann. Fotos und Aufnahmen bleiben auf dem Handy, auf dem du sie gemacht hast.	Pas sur un téléphone ayant le rôle « Enfant », ni par la recherche, la sauvegarde ou la corbeille. Sur ton propre téléphone, le verrou parental garde la page fermée. Les parents, les grands-parents et la garde la voient et la modifient, pour d’autres rôles tu peux l’autoriser.\n\nSi chaque personne de la famille a sa propre clé, la liste est chiffrée dans le fichier commun de sorte qu’un téléphone sans ce droit ne peut pas la lire. Les photos et enregistrements restent sur le téléphone où tu les as faits.
+Noch nicht notiert. Bis dahin öffnet deine Sicherungen jeder mit dieser App.	Pas encore noté. D’ici là, toute personne ayant cette appli peut ouvrir tes sauvegardes.
+Noch ungeschützt: Jeder mit dieser App kann deine Sicherung öffnen. Notiere den Wiederherstellungscode oder lege ein Passwort fest.	Pas encore protégé : toute personne ayant cette appli peut ouvrir ta sauvegarde. Note le code de récupération ou définis un mot de passe.
+Nur dieser Code öffnet die Datei auf einem anderen Handy:\n\n{0}\n\nGibst du die Datei weiter, schick den Code getrennt davon. Auf diesem Handy brauchst du ihn nicht.	Seul ce code ouvre le fichier sur un autre téléphone :\n\n{0}\n\nSi tu transmets le fichier, envoie le code séparément. Sur ce téléphone, tu n’en as pas besoin.
+Nur für {0}	Seulement pour {0}
+Ob ein Gericht zu Alter und Allergien passt, entscheidet ihr. Die App prüft das nicht.	C’est à vous de juger si un plat convient à l’âge et aux allergies. L’appli ne le vérifie pas.
+Plane die Woche, sieh gleich, was es in Kita oder Schule gibt, und setze die Zutaten mit einem Tipp auf die Einkaufsliste. Zu finden unter „Orga“.	Planifie la semaine, vois aussitôt ce qu’il y a à la crèche ou à l’école et mets les ingrédients sur la liste de courses d’un seul geste. À trouver sous « Orga ».
+QR-Codes gelten nur kurz	Les QR codes ne valent que brièvement
+Rollen brauchen eigene Schlüssel	Les rôles ont besoin de clés propres
+Schon beim Einladen legst du für jede Person einzeln fest, was sie sehen und ändern darf.	Dès l’invitation, tu fixes pour chaque personne ce qu’elle peut voir et modifier.
+Schon benutzt	Déjà utilisé
+Schon eingelesen	Déjà lu
+Selbst festlegen, was zu sehen ist	Choisir soi-même ce qui est visible
+Sicher gelten Rollen erst, wenn alle Handys der Familie mindestens Version 6.0.31 haben. Bis dahin blendet die App nur aus. Was ein Handy früher schon bekommen hat, lässt sich nicht zurückholen.	Les rôles ne sont sûrs que lorsque tous les téléphones de la famille ont au moins la version 6.0.31. D’ici là, l’appli ne fait que masquer. Ce qu’un téléphone a déjà reçu ne peut pas être repris.
+Speichere den Kalender als .ics-Datei, zum Beispiel für Google Kalender oder Outlook. Private Termine fehlen darin.	Enregistre le calendrier comme fichier .ics, par exemple pour Google Agenda ou Outlook. Les rendez-vous privés n’y figurent pas.
+Stand	État
+Steht auf der Einkaufsliste	Ajouté à la liste de courses
+Stimmt, erneuern	C’est juste, renouveler
+Termine für andere Kalender	Rendez-vous pour d’autres calendriers
+Tippe auf einen Tag und trage ein, was es gibt. Die Zutaten kommen auf Wunsch auf die Einkaufsliste.	Touche un jour et note ce qu’il y a à manger. Si tu veux, les ingrédients vont sur la liste de courses.
+Von Anfang an nur Eltern. Unter „Familie“, „Rollen und Berechtigungen“ gibst du ihn für andere frei, zum Ansehen oder zum Ändern. Jede Familie hat einen eigenen. Zusätzlich lässt er sich mit der Elternsperre schützen.\n\nDie Beträge stehen verschlüsselt in der gemeinsamen Datei der Familie. Hat jede Person ihren eigenen Schlüssel, kann sie dort nur lesen, wer das Recht dazu hat. Mit einer Bank verbindet sich die App nicht, und sie gibt keinen Rat zu Geldanlagen oder Krediten.	Au départ, seulement les parents. Sous « Famille », « Rôles et autorisations », tu le partages avec d’autres, pour voir ou pour modifier. Chaque famille a le sien. Tu peux aussi le protéger avec le verrou parental.\n\nLes montants sont chiffrés dans le fichier commun de la famille. Si chaque personne a sa propre clé, seules celles qui en ont le droit peuvent les y lire. L’app ne se connecte à aucune banque et ne donne aucun conseil sur les placements ou les crédits.
+Warum sehe ich am Anfang nicht alles?	Pourquoi ne vois-je pas tout au début ?
+Was darf die Person sehen und ändern?	Que peut voir et modifier cette personne ?
+Was es bei euch zu Hause gibt, für alle in dieser Familie. Dazu steht, was es an dem Tag in Kita oder Schule gibt.	Ce qu’on mange chez vous, pour toute cette famille. À côté figure ce qu’il y a ce jour-là à la crèche ou à l’école.
+Was es zu Hause gibt, mit Zutaten für die Einkaufsliste	Ce qu’on mange à la maison, avec les ingrédients pour la liste de courses
+Was kommt auf die Liste „{0}“?	Que mettre sur la liste « {0} » ?
+Wie soll deine Sicherung geschützt sein?	Comment protéger ta sauvegarde ?
+Wiederherstellungscode für Zwergentakt: {0}\n\nEr öffnet deine Sicherungen: Mehr, Daten und Sicherung, Sicherung einlesen. Fragt die App nach einem Passwort, tippe auf „Passwort vergessen“.	Code de récupération de Zwergentakt : {0}\n\nIl ouvre tes sauvegardes : Plus, Données et sauvegarde, Charger une sauvegarde. Si l’appli demande un mot de passe, touche « Mot de passe oublié ».
+Zahnkalender als Bild	Calendrier des dents en image
+Zahnkalender versenden	Envoyer le calendrier des dents
+Zahnkalender von {0}	Calendrier des dents de {0}
+Zeigt jetzt allen Geräten im Team euren Stand und den Familien beim nächsten Mal den Verbindungscode.	Montrez maintenant votre état à tous les appareils de l’équipe, et le code de liaison aux familles la prochaine fois.
+Zutaten (optional), je Zeile eine	Ingrédients (facultatif), un par ligne
+Zutaten auf die Einkaufsliste ({0})	Ingrédients sur la liste de courses ({0})
+Zutaten: {0}	Ingrédients : {0}
+{0} in Kita oder Schule: {1}	{0} à la crèche ou à l’école : {1}
+{0} tippt auf „Code der Eltern scannen“ und hält die Kamera hierauf. Nur dieses eine Handy kann den Code öffnen, und er gilt eine Stunde. Bestätige erst, wenn die Kinder dort zu sehen sind.	{0} touche « Scanner le code des parents » et pointe l’appareil photo ici. Seul ce téléphone peut ouvrir le code, et il est valable une heure. Confirme seulement quand les enfants y sont visibles.
+Frühstück	Petit-déjeuner
+Mittagessen	Déjeuner
+Abendessen	Dîner
+Zwischendurch	Entre les repas

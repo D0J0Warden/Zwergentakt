@@ -445,7 +445,7 @@ final class FamiliesPage {
         box.addView(Ui.text(a, T.t("Name"), 14, Ui.DIM));
         box.addView(name, Ui.full(a, 4));
         // Sich selbst nimmt niemand die Verwaltung weg, sonst bliebe vielleicht kein Elternteil übrig.
-        if (parent && !me) a.team.pick(box, s, now, (role, own) -> {
+        if (parent && !me) a.team.pick(box, s, now, () -> LifePage.get(name), (role, own) -> {
             now.state = role;
             now.text = own;
         });

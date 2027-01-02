@@ -13,13 +13,13 @@ final class Need {
     static final String[] KEYS = {"dates", "home", "team", "care", "play", "school", "keep"};
     static final String[] EMOJI = {"📅", "🧺", "📌", "🧸", "🎨", "🎒", "📷"};
     static final String[] NAMES = {"Termine und Gesundheit", "Haushalt und Alltag", "Familie gemeinsam", "Kita und Betreuung", "Spielen und Rituale", "Schule und Taschengeld", "Feste und Andenken"};
-    static final String[] TEXTS = {"Termine mit Erinnerung, Vorsorge und die ersten Wochen", "Einkaufslisten, To-do-Liste, Budget, Vorrat und Packlisten", "Pinnwand, Aufgabenverteilung, Abstimmungen und Übergabe",
+    static final String[] TEXTS = {"Termine mit Erinnerung, Vorsorge und die ersten Wochen", "Einkaufslisten, Essensplan, To-do-Liste, Budget, Vorrat und Packlisten", "Pinnwand, Aufgabenverteilung, Abstimmungen und Übergabe",
             "Angaben für Kita oder Schule, Babysitter und Tagesmutter", "Musik, Abendritual, Bildkarten, Sanduhr und Hobbys", "Schulferien, Elternabende und Fristen", "Album, Wunschliste, Geschenkliste und Wochenrückblick"};
 
     /** Was hier fehlt, bleibt immer sichtbar, zum Beispiel die Notfallkarte. */
     static final String[][] ITEMS = {
             {"Termine und U-Untersuchungen", "Impfkalender", "Impfausweis", "Hebamme", "Die ersten Wochen", "Bericht für die Kinderarztpraxis"},
-            {"Einkaufslisten", "To-do-Liste", "Budgetplaner", "Vorrat und Inventar", "Reise-Packlisten"},
+            {"Einkaufslisten", DinnerPage.NAME, "To-do-Liste", "Budgetplaner", "Vorrat und Inventar", "Reise-Packlisten"},
             {"Familienpinnwand", "Aufgabenverteilung", "Abstimmungen", "Übergabe"},
             {"Betreuung", Place.FAMILY, "Babysitter-Ansicht"},
             {"Musik und Geräusche", "Abendritual", "Bildkarten", "Sanduhr", "Hobbys"},
@@ -55,6 +55,11 @@ final class Need {
             return chosen.isEmpty() || chosen.contains(KEYS[i]) || !areas(months).contains(KEYS[i]);
         }
         return true;
+    }
+
+    /** Womit ein neues Handy anfängt, damit nicht alles auf einmal dasteht. Der Rest bleibt über Orga, die Suche und die Einstellungen erreichbar. */
+    static List<String> start(double months) {
+        return chosen(Arrays.asList("dates", "home", "team"), months);
     }
 
     static List<String> names(List<String> keys) {

@@ -182,7 +182,7 @@ Bayerisches Landesamt für Gesundheit	Serviço bávaro de saúde
 Bundesinstitut für Öffentliche Gesundheit	Instituto federal alemão de saúde pública
 Niemals schütteln	Nunca abanar
 Auf dem Rücken schlafen	Dormir de costas
-Lege dein Baby zum Schlafen immer auf den Rücken, auch tagsüber. Das ist der wichtigste Schutz vor dem plötzlichen Kindstod. Wach darf es unter Aufsicht gern auf dem Bauch liegen.	Deita sempre o teu bebé de costas para dormir, também de dia. É a proteção mais importante contra a morte súbita. Acordado pode ficar de barriga para baixo, com vigilância.
+Lege dein Baby zum Schlafen immer auf den Rücken, auch tagsüber. Das ist der wichtigste Schutz vor dem plötzlichen Kindstod. Wach darf dein Baby unter Aufsicht gern auf dem Bauch liegen.	Deita sempre o teu bebé de costas para dormir, também de dia. É a proteção mais importante contra a morte súbita. Acordado pode ficar de barriga para baixo, com vigilância.
 Eigenes Bett im Elternzimmer	Cama própria no quarto dos pais
 Im ersten Jahr schläft dein Baby am sichersten im eigenen Bett bei euch im Zimmer, auf einer festen Matratze. Schlaft nicht zusammen auf dem Sofa.	No primeiro ano, o teu bebé dorme com mais segurança na própria cama no vosso quarto, num colchão firme. Não durmam juntos no sofá.
 Schlafsack statt Decke	Saco de dormir em vez de cobertor
@@ -194,7 +194,7 @@ Halte die Umgebung deines Babys rauchfrei. Rauch gehört zu den größten Risike
 Schnuller zum Schlafen	Chupeta para dormir
 Bei Babys, die regelmäßig einen Schnuller nehmen, scheint er das Risiko zu senken. Biete ihn an, sobald sich das Stillen eingespielt hat.	Em bebés que usam chupeta regularmente, ela parece reduzir o risco. Oferece-a quando a amamentação estiver a correr bem.
 Müdigkeit erkennen	Reconhecer o cansaço
-Gähnt dein Baby oder wendet es den Kopf ab, ist es Zeit fürs Bett. Übermüdet fällt das Einschlafen schwerer.	Se o teu bebé boceja ou vira a cabeça, está na hora de ir para a cama. Quem está cansado demais adormece com mais dificuldade.
+Gähnt dein Baby oder dreht den Kopf weg, ist Zeit fürs Bett. Übermüdet fällt das Einschlafen schwerer.	Se o teu bebé boceja ou vira a cabeça, está na hora de ir para a cama. Quem está cansado demais adormece com mais dificuldade.
 Gleiche Zeit, gleicher Ort	Mesma hora, mesmo lugar
 Lege dein Kind möglichst zur gleichen Zeit, am gleichen Ort und mit demselben Ritual schlafen.	Deita o teu bebé, se possível, à mesma hora, no mesmo lugar e com o mesmo ritual.
 Tag und Nacht lernen	Aprender o dia e a noite
@@ -202,7 +202,7 @@ Nach etwa vier bis sechs Wochen wird der Schlaf regelmäßiger. Feste Zeiten fü
 Nachts aufwachen ist normal	Acordar de noite é normal
 In den ersten sechs Monaten wachen Babys nachts normalerweise auf. Durchschlafen heißt in diesem Alter höchstens sechs bis acht Stunden am Stück.	Nos primeiros seis meses é normal os bebés acordarem de noite. Nesta idade, dormir a noite toda significa no máximo seis a oito horas seguidas.
 Erst mal danebensetzen	Primeiro sentar ao lado
-Liegt dein Baby unruhig im Bett, musst du es nicht sofort hochnehmen. Setz dich dazu, halte sein Händchen oder streichle seinen Kopf.	Se o teu bebé está inquieto na cama, não tens de o pegar logo ao colo. Senta-te ao lado, segura-lhe a mãozinha ou faz-lhe uma festa na cabeça.
+Liegt dein Baby unruhig im Bett, warte mit dem Hochnehmen ruhig einen Moment. Setz dich dazu, halte eine kleine Hand oder streichle den Kopf.	Se o teu bebé está inquieto na cama, não tens de o pegar logo ao colo. Senta-te ao lado, segura-lhe a mãozinha ou faz-lhe uma festa na cabeça.
 Abends ruhig werden	À noite com calma
 Tagsüber viel freies Spiel, kurz vor dem Schlafen nichts Aufregendes mehr.	De dia muita brincadeira livre, pouco antes de dormir nada de excitante.
 Fieber in den ersten drei Monaten	Febre nos primeiros três meses
@@ -680,7 +680,7 @@ Code eintippen	Escrever código
 Code scannen	Ler código
 Code: {0}	Código: {0}
 Dafür braucht es das gemeinsame Profil auf beiden Handys. Die Stunden daneben gehen auch ohne.	Para isso é preciso o perfil partilhado nos dois telemóveis. As horas ao lado funcionam também sem ele.
-Dafür wäre Aufwachen bis {0} Uhr günstig. Das ist kein Muss: Schläft dein Baby länger, wird es abends einfach später müde.	Para isso seria bom acordar até às {0}. Não é obrigatório: se o teu bebé dormir mais, à noite fica simplesmente com sono mais tarde.
+Dafür wäre Aufwachen bis {0} Uhr günstig. Das ist kein Muss: Schläft dein Baby länger, kommt die Müdigkeit abends einfach später.	Para isso seria bom acordar até às {0}. Não é obrigatório: se o teu bebé dormir mais, à noite fica simplesmente com sono mais tarde.
 Das Ende muss nach dem Beginn liegen.	O fim tem de ser depois do início.
 Das Foto konnte nicht gelesen werden.	Não foi possível ler a foto.
 Das Foto konnte nicht gespeichert werden.	Não foi possível guardar a foto.
@@ -1047,7 +1047,7 @@ Soll es mit dem Schlafen gegen {0} Uhr klappen, wäre jetzt sanftes Wecken gut. 
 Spieluhr zum Einschlafen	Caixa de música para adormecer
 Sprachnotiz gespeichert	Nota de voz guardada
 Später	Mais tarde
-Startet euer letztes Geräusch, zuletzt {0}, kurz vor der errechneten Aufwachzeit ganz sanft wieder. Vielleicht schläft dein Baby dann weiter. Es endet nach der erwarteten Zeit oder wenn du Aufgewacht tippst.	Volta a iniciar muito suavemente o vosso último som, da última vez {0}, pouco antes da hora calculada para acordar. Talvez o teu bebé continue a dormir. Termina depois do tempo previsto ou quando tocares em Acordou.
+Startet euer letztes Geräusch, zuletzt {0}, kurz vor der errechneten Aufwachzeit ganz sanft wieder. Vielleicht schläft dein Baby dann weiter. Das Geräusch endet nach der erwarteten Zeit oder wenn du Aufgewacht tippst.	Volta a iniciar muito suavemente o vosso último som, da última vez {0}, pouco antes da hora calculada para acordar. Talvez o teu bebé continue a dormir. Termina depois do tempo previsto ou quando tocares em Acordou.
 Statistik	Estatística
 Std	h
 Sticker ist fertig: {0}	O autocolante está pronto: {0}
@@ -1079,7 +1079,7 @@ Tippe einen Zahn an, sobald er zu sehen oder zu fühlen ist. Rechts und links ge
 Tippe nach dem Aufwachen auf der Seite Heute eine Stimmung an, dann erscheint hier die Auswertung.	Depois de acordar toca num humor na página Hoje, então aparece aqui a análise.
 Tippe, sobald dein Baby schläft oder aufwacht	Toca assim que o teu bebé adormecer ou acordar
 Tippe, um die erste Packung einzutragen	Toca para registar a primeira embalagem
-Tippen, wenn es schläft	Tocar quando adormecer
+Beim Einschlafen antippen	Tocar quando adormecer
 Trage beim Geburtstag das echte Datum ein. Kam dein Baby mehr als drei Wochen zu früh, rechnet die App Schlaf und Tipps bis zum zweiten Geburtstag ab dem errechneten Termin. U-Untersuchungen und Impfungen richten sich nach dem Geburtstag. Mädchen oder Junge braucht nur die Wachstumskurve. Die Daten bleiben auf diesem Handy, außer du teilst sie selbst.	Na data de nascimento introduz a data real. Se o teu bebé nasceu com mais de três semanas de antecedência, a app calcula sono e dicas a partir da data prevista até ao segundo aniversário. Exames U e vacinas seguem a data de nascimento. Menina ou menino só é preciso para a curva de crescimento. Os dados ficam neste telemóvel, a não ser que os partilhes.
 Trage die erste Flasche bitte in der App ein, danach reicht ein Tipp.	Regista o primeiro biberão na app, depois basta um toque.
 Trage ein, was du probiert hast. Mit der Zeit siehst du hier, was am häufigsten hilft.	Regista o que experimentaste. Com o tempo vês aqui o que ajuda mais vezes.
@@ -1337,7 +1337,7 @@ Handys entfernen	Remover telemóveis
 Anderes Handy: Version 1.10 oder älter	Outro telemóvel: versão 1.10 ou anterior
 Entfernt. Einträge bleiben erhalten. Benutzt jemand die App dort weiter, erscheint das Handy wieder.	Removido. Os registos ficam guardados. Se alguém continuar a usar a app lá, o telemóvel volta a aparecer.
 Könnte jetzt müde sein	Pode ter sono agora
-Die Wachzeit ist nur ein Richtwert, auch nach der Nacht. Die App rechnet mit, wie lange dein Baby zuletzt geschlafen hat und um welche Uhrzeit es sonst einschläft. Achte immer auch auf Zeichen von Müdigkeit.	O tempo acordado é só indicativo, também depois da noite. A app tem em conta quanto o teu bebé dormiu da última vez e a que horas costuma adormecer. Repara sempre também nos sinais de cansaço.
+Die Wachzeit ist nur ein Richtwert, auch nach der Nacht. Die App rechnet mit, wie lange dein Baby zuletzt geschlafen hat und wann sonst Schlafenszeit ist. Achte immer auch auf Zeichen von Müdigkeit.	O tempo acordado é só indicativo, também depois da noite. A app tem em conta quanto o teu bebé dormiu da última vez e a que horas costuma adormecer. Repara sempre também nos sinais de cansaço.
 , erledigt	, feito
 , offen	, por fazer
 112 anrufen	Ligar 112
@@ -1394,7 +1394,7 @@ Die ersten Wörter und alles, worüber ihr später noch lachen wollt.	As primeir
 Du siehst alles, unabhängig vom Alter.	Vês tudo, independentemente da idade.
 Eigene Karte, gern mit Emoji davor	Cartão próprio, se quiseres com um emoji à frente
 Eigenes	Próprio
-Ein Bild je Schritt. Dein Kind sieht, was als Nächstes kommt, und tippt es selbst an.	Uma imagem por passo. A criança vê o que vem a seguir e toca ela própria.
+Ein Bild je Schritt. Dein Kind sieht, was als Nächstes kommt, und tippt das Bild selbst an.	Uma imagem por passo. A criança vê o que vem a seguir e toca ela própria.
 Eine eingelöste Belohnung bleibt in der Liste, damit die Sterne stimmen.	Uma recompensa trocada fica na lista, para as estrelas baterem certo.
 Einlösen	Trocar
 Einpacken für {0}	Preparar para {0}
@@ -1445,7 +1445,7 @@ Letztes Gewicht	Último peso
 Mathe\nDeutsch\nSport	Matemática\nPortuguês\nEducação física
 Matschhose	Calças impermeáveis
 Medienzeit	Tempo de ecrã
-Medikamente, die es regelmäßig nimmt	Medicamentos que toma regularmente
+Medikamente, die regelmäßig nötig sind	Medicamentos que toma regularmente
 Menge ohne Stoppuhr eintragen	Introduzir quantidade sem cronómetro
 Mit Erinnerung am Tag davor	Com lembrete no dia anterior
 Mit Packliste für den nächsten Tag	Com lista da mochila para o dia seguinte
@@ -1510,7 +1510,7 @@ Von wem oder wofür (optional)	De quem ou para quê (opcional)
 War fällig: {0}	Era para: {0}
 Was dein Kind hat, bekommen und ausgegeben hat.	O que a criança tem, recebeu e gastou.
 Was die Kita braucht	O que a creche precisa
-Was es damit meint (optional)	O que quer dizer com isso (opcional)
+Was damit gemeint ist (optional)	O que quer dizer com isso (opcional)
 Was hat dein Kind gesagt?	O que disse a criança?
 Was in der Kita liegen soll, wann sie zu hat und wer abholen darf.	O que deve estar na creche, quando está fechada e quem pode ir buscar.
 Was ist jeden Tag dran?	O que há para fazer todos os dias?
@@ -1575,7 +1575,7 @@ Neu anfangen	Começar de novo
 Noch keine Sicherung	Ainda sem cópia de segurança
 Ohne Sicherung weiter	Continuar sem cópia de segurança
 Reiter Orga	Separador Orga
-Schläft dein Kind ein, tippe auf „Eingeschlafen“. Wacht es auf, tippe auf „Aufgewacht“. Den Rest berechnet die App.	Quando a criança adormecer, toca em «Adormeceu». Quando acordar, toca em «Acordou». O resto calcula a app.
+Tippe beim Einschlafen auf „Eingeschlafen“ und beim Aufwachen auf „Aufgewacht“. Den Rest berechnet die App.	Quando a criança adormecer, toca em «Adormeceu». Quando acordar, toca em «Acordou». O resto calcula a app.
 Schritt {0} von {1}	Passo {0} de {1}
 Sicherung, Erinnerungen und wie die App funktioniert	Cópia de segurança, lembretes e como funciona a app
 Sie meldet sich 10 Minuten, bevor dein Kind wohl müde wird.	Avisa 10 minutos antes de a criança ficar provavelmente com sono.
@@ -2078,7 +2078,7 @@ Mitteilung, wenn der Tiefschlaf beginnt	Aviso quando começa o sono profundo
 Kommt einmal je Schlaf, ohne Ton und Vibration, und weckt kurz das Display. Gilt nur auf diesem Handy und schweigt im Arbeitsmodus.	Vem uma vez por sono, sem som nem vibração, e acende o ecrã por um instante. Vale só neste telemóvel e cala-se no modo trabalho.
 Vermutlich Tiefschlaf	Provavelmente sono profundo
 Geschätzt nach Alter und Schlafdauer. Vielleicht ein guter Moment zum Ablegen oder Rausschleichen.	Estimado pela idade e duração do sono. Talvez um bom momento para o deitar ou sair de mansinho.
-Wie schläft es gerade?	Como está a dormir agora?
+Wie ist der Schlaf gerade?	Como está a dormir agora?
 Nur hinschauen, bitte nicht wecken.	Só olhar, por favor não acordar.
 Tief: liegt still, atmet gleichmäßig	Profundo: está quieto, respira regularmente
 Leicht: zuckt, Augen oder Gesicht bewegen sich	Leve: estremece, os olhos ou a cara mexem-se
@@ -2180,7 +2180,7 @@ Erst leichter, dann schwerer	Primeiro mais leve, depois mais pesado
 In den ersten Tagen nehmen Babys etwas ab. Nach etwa einer Woche, spätestens um den zehnten Tag, ist das Geburtsgewicht meist wieder erreicht.	Nos primeiros dias os bebés perdem algum peso. Depois de cerca de uma semana, o mais tardar por volta do décimo dia, costumam voltar ao peso do nascimento.
 So viel Zunahme ist üblich	Este aumento é habitual
 In den ersten beiden Monaten sind es etwa 170 bis 330 Gramm pro Woche.	Nos primeiros dois meses são cerca de 170 a 330 gramas por semana.
-Trinkt es genug?	Bebe o suficiente?
+Trinkt dein Baby genug?	Bebe o suficiente?
 Fünf oder mehr nasse Windeln am Tag und heller Urin sind ein gutes Zeichen, sobald genug Milch fließt.	Cinco ou mais fraldas molhadas por dia e urina clara são um bom sinal, assim que houver leite suficiente.
 Der Nabel	O umbigo
 Der Rest der Nabelschnur trocknet ein und fällt nach etwa zwei Wochen ab. Halte ihn sauber und trocken und klappe die Windel darunter um.	O resto do cordão umbilical seca e cai ao fim de cerca de duas semanas. Mantém-no limpo e seco e dobra a fralda por baixo.
@@ -2191,7 +2191,7 @@ Der Körper braucht etwa sechs bis acht Wochen. Der Abwasch zählt nicht zur Rü
 Frühe Hilfen	Ajudas precoces (Frühe Hilfen)
 Kostenlose Unterstützung für Familien von der Schwangerschaft bis zum dritten Geburtstag. Niemand muss dafür ein Problem beweisen.	Apoio gratuito na Alemanha para famílias desde a gravidez até ao terceiro aniversário. Ninguém tem de provar um problema para isso.
 Beim Baby gleich in die Praxis	Com o bebé logo ao médico
-Fieber ab 38 Grad, es trinkt nicht, ist schlapp oder kaum zu wecken, hat einen Ausschlag oder kaum nasse Windeln. Ist die Praxis zu: 116 117.	Febre a partir de 38 graus, não bebe, está mole ou mal se consegue acordar, tem uma erupção na pele ou quase nenhuma fralda molhada. Se o consultório estiver fechado: 116 117.
+Fieber ab 38 Grad, dein Baby trinkt nicht, ist schlapp oder kaum zu wecken, hat einen Ausschlag oder kaum nasse Windeln. Ist die Praxis zu: 116 117.	Febre a partir de 38 graus, não bebe, está mole ou mal se consegue acordar, tem uma erupção na pele ou quase nenhuma fralda molhada. Se o consultório estiver fechado: 116 117.
 Beim Nabel nachfragen	Perguntar sobre o umbigo
 Er ist gerötet oder geschwollen oder es tritt Flüssigkeit aus. Zeig ihn der Hebamme oder der Praxis.	Está vermelho ou inchado ou sai líquido. Mostra-o à parteira ou ao médico.
 Bei der Mutter gleich in die Praxis	Com a mãe logo ao médico
@@ -2242,7 +2242,7 @@ Schwere Atemnot oder bläuliche Lippen.	Falta de ar grave ou lábios azulados.
 Schwere Atemnot, das Kind ringt nach Luft.	Falta de ar grave, a criança luta por ar.
 Sehr starke Schmerzen, das Kind ist blass und schreit ununterbrochen.	Dores muito fortes, a criança está pálida e grita sem parar.
 Selbst helfen	Ajudar em casa
-Spielt es ganz normal weiter: 24 Stunden gut beobachten, denn Beschwerden können später kommen.	Se continuar a brincar normalmente: observar bem durante 24 horas, porque as queixas podem surgir mais tarde.
+Spielt das Kind ganz normal weiter: 24 Stunden gut beobachten, denn Beschwerden können später kommen.	Se continuar a brincar normalmente: observar bem durante 24 horas, porque as queixas podem surgir mais tarde.
 Sturz auf den Kopf	Queda de cabeça
 Unter drei Monaten gilt: bei Fieber ab 38 Grad, bei Husten oder wenn das Baby nicht trinkt, immer gleich ärztlich untersuchen lassen.	Abaixo dos três meses vale: com febre a partir de 38 graus, com tosse ou se o bebé não beber, mandar sempre observar logo por um médico.
 Unter zwei Jahren immer. Später: länger als zwei Tage, wirkt krank, hohes Fieber oder gelbe Punkte auf den Mandeln.	Antes dos dois anos sempre. Depois: mais de dois dias, parece doente, febre alta ou pontos amarelos nas amígdalas.
@@ -2251,7 +2251,7 @@ Viel trinken lassen, Ruhe, leicht anziehen. Fiebersaft nur, wenn es dem Kind sch
 Viel trinken, Ruhe, feuchte Luft im Zimmer, Kochsalztropfen für die Nase. Keine Öle mit Menthol oder Eukalyptus.	Beber muito, descanso, ar húmido no quarto, gotas de soro fisiológico para o nariz. Nada de óleos com mentol ou eucalipto.
 War bewusstlos, auch nur kurz. Krampft, erbricht, ist verwirrt oder ungewöhnlich müde, sieht doppelt oder schreit ununterbrochen.	Esteve inconsciente, mesmo que por pouco tempo. Tem convulsões, vomita, está confuso ou invulgarmente cansado, vê a dobrar ou grita sem parar.
 Was hat dein Kind?	O que tem a criança?
-Wirkt es noch gesund: sofort den Giftnotruf eures Bundeslands anrufen und erst danach etwas tun.	Se ainda parecer bem: ligar logo para o centro antivenenos da vossa região e só depois fazer alguma coisa.
+Wirkt das Kind noch gesund: sofort den Giftnotruf eures Bundeslands anrufen und erst danach etwas tun.	Se ainda parecer bem: ligar logo para o centro antivenenos da vossa região e só depois fazer alguma coisa.
 Wohin bei Beschwerden?	Onde ir com queixas?
 Wann zum Arzt (BIÖG)	Quando ir ao médico (BIÖG)
 Anlaufstellen bei Krankheit (gesund.bund.de)	Onde ir em caso de doença (gesund.bund.de)
@@ -2388,7 +2388,7 @@ Der laufende Schlaf läuft weiter. Beenden kannst du ihn im Tagebuch.	O sono em 
 Medikamente und Krankheit	Medicamentos e doença
 Wachstum und Entwicklung	Crescimento e desenvolvimento
 Schule und Aufgaben	Escola e tarefas
-Eingeschlafen, aufgewacht und wann es wieder müde wird	Adormeceu, acordou e quando volta a ter sono
+Eingeschlafen, aufgewacht und wann die nächste Müdigkeit kommt	Adormeceu, acordou e quando volta a ter sono
 Flasche, Stillen und Abpumpen	Biberão, amamentação e extração
 Mahlzeiten und was vertragen wird	Refeições e o que é bem tolerado
 Windeln und Töpfchen	Fraldas e bacio
@@ -2406,7 +2406,7 @@ Alle Werte sind nur Richtwerte, nehmt sie nicht zu ernst. Tippe, um mehr zu lese
 Nur Richtwerte. Jedes Kind ist anders, nehmt die Zahlen nicht zu ernst.	Apenas valores de referência. Cada criança é diferente, não levem os números demasiado a sério.
 Warum die Werte nur Richtwerte sind	Porque é que os valores são apenas de referência
 Infos zu Krankheit und Unfall	Informações sobre doenças e acidentes
-Allgemeine Informationen öffentlicher Stellen zum Nachlesen. Die App beurteilt nicht, was dein Kind hat. Wirkt es schwer krank oder bist du unsicher, hol immer Hilfe.	Informações gerais de entidades públicas para consultar. A app não avalia o que o teu filho tem. Se parecer muito doente ou tiveres dúvidas, procura sempre ajuda.
+Allgemeine Informationen öffentlicher Stellen zum Nachlesen. Die App beurteilt nicht, was dein Kind hat. Wirkt dein Kind schwer krank oder bist du unsicher, hol immer Hilfe.	Informações gerais de entidades públicas para consultar. A app não avalia o que o teu filho tem. Se parecer muito doente ou tiveres dúvidas, procura sempre ajuda.
 Warnzeichen für den Notruf 112	Sinais de alarme para ligar 112
 Babys unter drei Monaten	Bebés com menos de três meses
 Themen zum Nachlesen	Temas para consultar
@@ -2629,7 +2629,7 @@ Eine Woche weiter	Uma semana para a frente
 Gericht, zum Beispiel Nudeln mit Tomatensoße	Prato, por exemplo massa com molho de tomate
 Notiz (optional), zum Beispiel ohne Nüsse	Nota (opcional), por exemplo sem nozes
 Schulferien	Férias escolares
-Für jedes Kind eigene, falls es in einem anderen Bundesland zur Schule geht. In den Ferien erinnert der Stundenplan nicht ans Packen.	Próprias para cada criança, caso ande na escola noutro estado federado. Nas férias, o horário não lembra de preparar a mochila.
+Für jedes Kind eigene, falls die Schule in einem anderen Bundesland liegt. In den Ferien erinnert der Stundenplan nicht ans Packen.	Próprias para cada criança, caso ande na escola noutro estado federado. Nas férias, o horário não lembra de preparar a mochila.
 Bundesland wählen	Escolher estado federado
 Bundesland: {0}	Estado federado: {0}
 noch {0} Tage	faltam {0} dias
@@ -2909,7 +2909,7 @@ Gerade bei den Eltern	Agora com os pais
 Notfallkarte und Nummern	Cartão de emergência e números
 Du sollst übernehmen: {0}. Bitte bestätigen.	Pedem-te que assumas: {0}. Confirma, por favor.
 Tagesplan	Plano do dia
-Sobald dir ein Kind übergeben ist, erscheint es hier mit Notfallkarte und Tagesplan.	Assim que te entregarem uma criança, ela aparece aqui com o cartão de emergência e o plano do dia.
+Übergebene Kinder erscheinen hier mit Notfallkarte und Tagesplan.	Assim que te entregarem uma criança, ela aparece aqui com o cartão de emergência e o plano do dia.
 Eigenes Kind eintragen	Adicionar um filho teu
 Angeboten. {0} bekommt eine Nachricht und bestätigt in der App.	Proposto. {0} recebe uma mensagem e confirma na app.
 Wieder bei euch. Auf dem anderen Handy verschwinden die Einträge beim nächsten Abgleich.	De volta convosco. No outro telemóvel, os registos desaparecem na próxima sincronização.
@@ -3019,7 +3019,7 @@ alle Kategorien	todas as categorias
 {0} Kategorien	{0} categorias
 Betreust du selbst Kinder, nimmst du hier die Einladung der Eltern an.	Se és tu que cuidas de crianças, aceita aqui o convite dos pais.
 Damit trägst du Schlaf ein: ein Tipp beim Einschlafen, einer beim Aufwachen.	É assim que registas o sono: um toque ao adormecer, outro ao acordar.
-Der Bogen zeigt, wie lange dein Kind wach ist oder schläft und wann es wohl müde wird. Alle Zeiten sind Schätzungen.	O arco mostra há quanto tempo o teu filho está acordado ou a dormir e quando deve ficar com sono. Todas as horas são estimativas.
+Der Bogen zeigt, wie lange dein Kind wach ist oder schläft und wann die nächste Müdigkeit zu erwarten ist. Alle Zeiten sind Schätzungen.	O arco mostra há quanto tempo o teu filho está acordado ou a dormir e quando deve ficar com sono. Todas as horas são estimativas.
 Der Stern holt einen Punkt ganz nach oben. So findest du ihn schnell wieder.	A estrela coloca um item no topo. Assim encontras tudo depressa.
 Die Statistik fasst eure Einträge zusammen. Tippe auf den Reiter.	A estatística resume os vossos registos. Toca no separador.
 Die fertige Karte kannst du ausdrucken oder jemandem schicken.	Podes imprimir o cartão pronto ou enviá-lo a alguém.
@@ -3279,11 +3279,11 @@ Hinweis bei ungewöhnlich viel Schlaf	Aviso em caso de sono invulgarmente longo
 Schläft ein Kind deutlich mehr als sonst, erklärt die App mögliche Gründe und wann ihr Hilfe holen solltet.	Se uma criança dorme bastante mais do que o habitual, a app explica possíveis razões e quando procurar ajuda.
 Schläft mehr als sonst	Dorme mais do que o habitual
 In den letzten 24 Stunden {0} mehr als an den Tagen davor.	Nas últimas 24 horas, mais {0} do que nos dias anteriores.
-Schon {0} am Stück. Ist dein Kind längst wach, trage es nach.	Já {0} seguidas. Se já está acordada há muito, regista isso.
+Schon {0} am Stück. Ist dein Kind längst wach, trage das nach.	Já {0} seguidas. Se já está acordada há muito, regista isso.
 Tippe, um zu lesen, worauf du achten solltest.	Toca para ler a que deves prestar atenção.
-Lässt sich kaum oder gar nicht wecken, ist schlaff, atmet schwer oder sehr schnell, hat blaue, graue oder sehr blasse Haut. Auch wenn es nach einem Sturz auf den Kopf ungewöhnlich müde ist.	Mal se consegue acordar ou não acorda, está mole, respira com dificuldade ou muito depressa, tem a pele azul, cinzenta ou muito pálida. Também se depois de uma queda sobre a cabeça estiver invulgarmente cansada.
+Lässt sich kaum oder gar nicht wecken, ist schlaff, atmet schwer oder sehr schnell, hat blaue, graue oder sehr blasse Haut. Auch bei ungewöhnlicher Müdigkeit nach einem Sturz auf den Kopf.	Mal se consegue acordar ou não acorda, está mole, respira com dificuldade ou muito depressa, tem a pele azul, cinzenta ou muito pálida. Também se depois de uma queda sobre a cabeça estiver invulgarmente cansada.
 Wirkt auch wach teilnahmslos oder auffällig ruhig, trinkt nicht, hat kaum nasse Windeln oder Fieber dazu.	Mesmo acordada parece apática ou estranhamente calma, não bebe, quase não tem fraldas molhadas ou tem também febre.
-Lässt es sich gut wecken, ist danach wach und trinkt normal, ist ein Tag mit mehr Schlaf oft harmlos. Nach einer Impfung ist Müdigkeit für ein bis drei Tage bekannt. Auch ein Wachstumsschub, ein Infekt oder eine kurze Nacht davor können dahinterstecken. Miss Fieber und sieh öfter nach deinem Kind.	Se acorda bem, depois está desperta e bebe normalmente, um dia com mais sono é muitas vezes inofensivo. Depois de uma vacina é conhecido o cansaço durante um a três dias. Também pode dever-se a um salto de crescimento, uma infeção ou uma noite curta. Mede a febre e vai ver a criança mais vezes.
+Lässt sich dein Kind gut wecken, ist danach wach und trinkt normal, ist ein Tag mit mehr Schlaf oft harmlos. Nach einer Impfung ist Müdigkeit für ein bis drei Tage bekannt. Auch ein Wachstumsschub, ein Infekt oder eine kurze Nacht davor können dahinterstecken. Miss Fieber und sieh öfter nach deinem Kind.	Se acorda bem, depois está desperta e bebe normalmente, um dia com mais sono é muitas vezes inofensivo. Depois de uma vacina é conhecido o cansaço durante um a três dias. Também pode dever-se a um salto de crescimento, uma infeção ou uma noite curta. Mede a febre e vai ver a criança mais vezes.
 Nur Richtwerte. Hast du ein ungutes Gefühl, hol dir Hilfe.	Apenas valores de referência. Se tiveres um mau pressentimento, procura ajuda.
 Reaktionen nach Impfungen (gesundheit.gv.at)	Reações após as vacinas (gesundheit.gv.at)
 Warnzeichen bei Kindern unter fünf (NHS)	Sinais de alerta em crianças com menos de cinco anos (NHS)
@@ -3970,7 +3970,7 @@ Nachricht der Familie	Mensagem da família
 Name, zum Beispiel Kita Sonnenschein	Nome, por exemplo Creche Raio de Sol
 Name, zum Beispiel Tablet Marienkäfer	Nome, por exemplo Tablet Joaninhas
 Neue Codes für alle anderen	Códigos novos para todos os outros
-Noch kein Kind. Sobald eine Familie ihren Code zeigt und du ihn scannst, steht es hier.	Ainda não há crianças. Assim que uma família mostrar o seu código e o leres, aparece aqui.
+Noch kein Kind. Sobald du den Code einer Familie scannst, steht das Kind hier.	Ainda não há crianças. Assim que uma família mostrar o seu código e o leres, aparece aqui.
 Noch keine Angaben gezeigt	Ainda não foram mostrados dados
 Ohne eigenes Gerät	Sem dispositivo próprio
 Organisation	Organização
@@ -4817,3 +4817,101 @@ weitere bitte später neu einlesen	importa os restantes mais tarde
 {0} Termine	{0} datas
 Übernommen: {0}	Importados: {0}
 {0} bis {1} Uhr	{0} a {1}
+Alles, was danach in die Datei geschrieben wird, nicht mehr. Die App nimmt den Schlüssel der Person heraus und verschlüsselt alles Weitere mit einem neuen. Was die Person schon auf dem Handy hat, bleibt dort, und ältere Fassungen der Datei kann sie weiterhin öffnen, wenn sie eine hat. Nimm ihr deshalb auch am Speicherort den Zugriff, zum Beispiel in Google Drive. Alles Genaue steht unter „Mehr“, „Zugriff und Übertragung“.	Nada do que for escrito depois no ficheiro. A app retira a chave da pessoa e encripta tudo o que se segue com uma nova. O que a pessoa já tem no telemóvel fica lá, e ainda pode abrir versões antigas do ficheiro se tiver alguma. Por isso, retira-lhe também o acesso no Google Drive (por exemplo). Todos os detalhes estão em «Mais», «Acesso e transmissão».
+Andere Einrichtung	Outra instituição
+Aus früheren Gerichten wählen	Escolher de pratos anteriores
+Bitte erst aktualisieren	Primeiro atualizar
+Bitte nimm mindestens Version 6.0.31.	Usa pelo menos a versão 6.0.31.
+Code abgelaufen	Código expirado
+Code für die Sicherung aus Zwergentakt: {0}	Código da cópia de segurança do Zwergentakt: {0}
+Code für diese Sicherung	Código desta cópia de segurança
+Damit ein neues Handy nicht mit allem auf einmal beginnt. Ausgewählt ist, was im Alter deines Kindes die meisten brauchen. Alles andere ist da und nur ausgeblendet: Unten auf der Seite „Orga“ steht, was fehlt und wo du es einblendest, und die Suche unter „Mehr“ findet alles.	Para que um telemóvel novo não comece com tudo de uma vez. Está escolhido o que mais faz falta na idade da tua criança. Tudo o resto existe, só está oculto: em baixo na página «Orga» vês o que falta e onde o mostrar, e a pesquisa em «Mais» encontra tudo.
+Das entfernte Gerät kennt euren bisherigen Schlüssel noch. Mit einem neuen kann es nichts mehr lesen, was Familien euch ab jetzt schicken.\n\nDanach zeigt ihr den anderen Geräten euren Stand, und jede Familie scannt euren Verbindungscode einmal neu. Kinder und Dokumente bleiben.	O dispositivo removido ainda conhece a vossa chave atual. Com uma nova já não consegue ler nada do que as famílias vos enviarem a partir de agora.\n\nDepois mostram o vosso estado aos outros dispositivos, e cada família lê mais uma vez o vosso código de ligação. As crianças e os documentos ficam.
+Das sind neue Eltern. Vergleiche die Prüfzahl mit der auf ihrem Handy:\n\n{0}	São pais novos. Compara o número de controlo com o do telemóvel deles:\n\n{0}
+Der Code kommt aus einer älteren Version. Aktualisiere Zwergentakt auf dem anderen Handy und zeige den Code dort noch einmal.	O código vem de uma versão mais antiga. Atualiza o Zwergentakt no outro telemóvel e mostra lá o código outra vez.
+Die .ics-Datei lesen zum Beispiel Google Kalender, Outlook und Apple ein. Private Termine fehlen darin ganz. Spätere Änderungen kommen dort nicht von selbst an.	O ficheiro .ics é lido, por exemplo, pelo Google Calendar, Outlook e Apple. Os compromissos privados não aparecem nele. Alterações posteriores não chegam lá sozinhas.
+Die Einladung gilt 7 Tage. Auf dem anderen Handy muss mindestens Version 6.0.31 installiert sein.	O convite é válido durante 7 dias. O outro telemóvel precisa de ter pelo menos a versão 6.0.31.
+Die Rolle bestimmt, was jemand sehen und ändern darf. Jede Person hat einen eigenen Schlüssel, und jedes Handy prüft, von wem eine Änderung kommt. Bereiche, die jemand nicht sehen soll, liegen für diese Person unlesbar in der Datei. Das gilt, sobald alle Handys mindestens Version 6.0.31 haben. Wer die Familie verlässt, kann Neues nicht mehr lesen, behält aber, was schon auf dem Handy war.	A função determina o que alguém pode ver e alterar. Cada pessoa tem a sua própria chave, e cada telemóvel verifica de quem vem uma alteração. As áreas que alguém não deve ver estão ilegíveis para essa pessoa no ficheiro. Isto aplica-se assim que todos os telemóveis tiverem pelo menos a versão 6.0.31. Quem sai da família já não consegue ler nada de novo, mas fica com o que já estava no telemóvel.
+Die gemeinsame Datei kommt nicht von Eltern eurer Familie. Sobald ein Elternteil abgleicht, geht es weiter.	O ficheiro comum não vem dos pais da vossa família. Assim que um dos pais sincronizar, continua.
+Die Übersicht aller Zähne lässt sich als Bild versenden oder ausdrucken.	A vista de todos os dentes pode ser enviada ou impressa como imagem.
+Diese Rückgabe gilt nicht mehr. Jeder Code zählt nur einmal. Eure Einträge bleiben, wie sie sind.	Esta devolução já não é válida. Cada código só conta uma vez. Os vossos registos ficam como estão.
+Diese Übergabe gilt nicht mehr, jeder Code zählt nur einmal. Lass dir von den Eltern einen neuen zeigen.	Esta entrega já não é válida, cada código só conta uma vez. Pede aos pais que te mostrem um novo.
+Dieser Code öffnet deine Sicherungen auf einem anderen Handy. Ohne ihn kommt auch dort niemand an deine Einträge, auch du nicht. Er gilt für alle Sicherungen ab jetzt.	Este código abre as tuas cópias de segurança noutro telemóvel. Sem ele, ninguém chega lá aos teus registos, nem tu. Vale para todas as cópias a partir de agora.
+Dieses Gerät kann nicht prüfen, von wem der Code kommt. Zeigt ihn noch einmal neu, er gilt eine Stunde. Ist das andere Gerät neu im Team oder hat es eine ältere Version, gleicht euch zuerst mit dem Gerät eines Admins ab.	Este dispositivo não consegue verificar de quem vem o código. Mostrem-no outra vez, é válido durante uma hora. Se o outro dispositivo for novo na equipa ou tiver uma versão mais antiga, sincronizem primeiro com o dispositivo de um administrador.
+Du bestimmst, wer was sieht	Tu decides quem vê o quê
+Eigene Rechte	Permissões próprias
+Eigene Schlüssel für jede Person kommen beim nächsten Abgleich eines Elternteils.	As chaves próprias de cada pessoa chegam na próxima sincronização de um dos pais.
+Eigene Schlüssel für jede Person kommen, sobald alle mindestens Version 6.0.31 haben. Es fehlt noch: {0}	As chaves próprias de cada pessoa chegam assim que todos tiverem pelo menos a versão 6.0.31. Ainda falta: {0}
+Ein Code gilt nur eine Stunde. Lass ihn auf dem anderen Handy noch einmal zeigen. Hilft das nicht, geht auf einem der beiden Handys die Uhr falsch.	Um código só é válido durante uma hora. Pede que o mostrem outra vez no outro telemóvel. Se não ajudar, o relógio de um dos telemóveis está errado.
+Ein Code zur Übergabe gilt eine Stunde und nur einmal, eine Einladung 7 Tage. Für jede Übergabe gibt es neue Schlüssel.	Um código de entrega é válido durante uma hora e só uma vez, um convite durante 7 dias. Cada entrega usa chaves novas.
+Ein Code, der alles öffnet, entfällt. Jedes Handy prüft selbst, wer was ändern durfte, und verborgene Bereiche kann niemand sonst lesen. Die App stellt von selbst um, sobald alle Handys der Familie diese Version haben.	Já não há um código que abre tudo. Cada telemóvel verifica por si quem podia alterar o quê, e mais ninguém consegue ler as áreas ocultas. A app muda sozinha assim que todos os telemóveis da família tiverem esta versão.
+Einkaufslisten, Essensplan, To-do-Liste, Budget, Vorrat und Packlisten	Listas de compras, ementa de casa, lista de tarefas, orçamento, reservas e listas de bagagem
+Entfernt es im Team und sagt sofort eurem Träger Bescheid. Eine Meldung an die Datenschutzaufsicht kann innerhalb von 72 Stunden nötig sein. Das verlorene Gerät behält den bisherigen Schlüssel eurer Organisation. Nehmt danach einen neuen, die App fragt beim Entfernen. Dann scannen die Familien euren Verbindungscode einmal neu.	Retirem-no da equipa e avisem logo a entidade responsável. Pode ser necessária uma comunicação à autoridade de proteção de dados no prazo de 72 horas. O dispositivo perdido fica com a chave atual da vossa organização. Criem depois uma nova, a app pergunta ao remover. As famílias leem então mais uma vez o vosso código de ligação.
+Essen eintragen: {0}	Registar refeição: {0}
+Essensplan	Ementa de casa
+Essensplan für zu Hause (Beta)	Ementa de casa (beta)
+Freiwillig. Deine Sicherungen öffnet nur dein Wiederherstellungscode.	Opcional. Só o teu código de recuperação abre as tuas cópias de segurança.
+Frühere Gerichte	Pratos anteriores
+Für andere Kalender (.ics)	Para outros calendários (.ics)
+Für den Anfang genügt wenig, der Rest bleibt ausgeblendet. Tippe an, was ihr sonst noch braucht. In den Einstellungen könnt ihr das jederzeit ändern.	Para começar basta pouco, o resto fica oculto. Toca no que precisarem mais. Podem alterar isto nas definições a qualquer momento.
+Für den Anfang ist ausgewählt, was zum Alter passt. Tippe an, was dazukommt oder weg soll. In den Einstellungen könnt ihr das jederzeit ändern.	Para começar está escolhido o que é adequado à idade. Toca no que queres acrescentar ou tirar. Podem alterar isto nas definições a qualquer momento.
+Gelten die Rechte auch, wenn jemand trickst?	As permissões valem mesmo que alguém faça batota?
+Gerade ausgeblendet, zurück unter „Menüs anpassen“: {0}	Oculto de momento, volta em «Personalizar menus»: {0}
+Gesichert. Nur er öffnet deine Sicherungen auf einem anderen Handy.	Protegido. Só este código abre as tuas cópias de segurança noutro telemóvel.
+Gib den Code ein, den du zu dieser Sicherung notiert oder bekommen hast. Ältere Sicherungen öffnet ein Code aus eurer Familie, der damals auf dem Handy eines anderen Elternteils bei deinem Namen stand.	Introduz o código que anotaste ou recebeste para esta cópia. As cópias mais antigas abrem com um código da vossa família que então estava junto do teu nome no telemóvel do outro progenitor.
+Hat jede Person ihren eigenen Schlüssel, kann das Handy nicht gezeigte Bereiche auch in der Datei nicht lesen. Den Stand zeigt die Seite „Familie“ beim Abgleich.	Se cada pessoa tiver a sua própria chave, o telemóvel também não consegue ler no ficheiro as áreas não mostradas. A página «Família» mostra o estado na sincronização.
+Heute zu Hause	Hoje em casa
+Ihr seid schon mit einer Einrichtung dieses Namens verbunden, aber der Schlüssel ist ein anderer. Das ist richtig, wenn sie ihn erneuert hat. Frag dort nach und vergleiche die Prüfzahl:\n\n{0}	Já estão ligados a uma instituição com este nome, mas a chave é outra. Está certo se ela a renovou. Pergunta lá e compara o número de controlo:\n\n{0}
+Ja, sobald alle Handys der Familie mindestens Version 6.0.31 haben. Dann hat jede Person einen eigenen Schlüssel und unterschreibt damit, was sie einträgt. Jedes Handy prüft selbst, ob die Person das durfte, und übergeht alles andere. Bereiche, die jemand nicht sehen soll, liegen für diese Person unlesbar in der Datei. Einen Code, der alles öffnet, gibt es nicht mehr.\n\nEine Einladung gilt für eine Person, ein Handy und 7 Tage. Ein QR-Code zur Übergabe gilt eine Stunde und nur einmal. Was jemand schon gesehen hat, kann auch ein neuer Schlüssel nicht zurückholen.	Sim, assim que todos os telemóveis da família tiverem pelo menos a versão 6.0.31. Cada pessoa tem então a sua própria chave e assina o que regista. Cada telemóvel verifica por si se a pessoa o podia fazer e ignora tudo o resto. As áreas que alguém não deve ver estão ilegíveis para essa pessoa no ficheiro. Já não há um código que abre tudo.\n\nUm convite vale para uma pessoa, um telemóvel e 7 dias. Um código QR de entrega é válido durante uma hora e só uma vez. O que alguém já viu, nem uma chave nova consegue recuperar.
+Ja. Unter „Alle Termine“, „Archiv, Export und mehr“, „Kalender exportieren“ speicherst du eine Kalenderdatei mit der Endung .ics. Google Kalender, Outlook, Apple und viele andere lesen sie ein. Private Termine fehlen darin ganz. Die Datei ist eine Momentaufnahme: Ändert sich bei euch etwas, speicherst du sie neu.	Sim. Em «Todos os compromissos», «Arquivo, exportação e mais», «Exportar calendário» guardas um ficheiro de calendário com a extensão .ics. O Google Calendar, Outlook, Apple e muitos outros leem-no. Os compromissos privados não aparecem nele. O ficheiro é um retrato do momento: se algo mudar, guarda-o outra vez.
+Jede Person hat ihren eigenen Schlüssel. Rechte gelten auch, wenn jemand eine veränderte App benutzt.	Cada pessoa tem a sua própria chave. As permissões valem mesmo que alguém use uma app modificada.
+Jede Person mit eigenem Schlüssel	Cada pessoa com a sua própria chave
+Jedes Handy prüft selbst, ob eine Änderung erlaubt war, auch wenn jemand eine veränderte App benutzt. Das gilt, sobald alle Handys mindestens Version 6.0.31 haben und jede Person ihren eigenen Schlüssel hat. Vorher verhindern die Rollen nur versehentliche Änderungen.	Cada telemóvel verifica por si se uma alteração era permitida, mesmo que alguém use uma app modificada. Isto aplica-se assim que todos os telemóveis tiverem pelo menos a versão 6.0.31 e cada pessoa a sua própria chave. Antes disso, as funções só evitam alterações por engano.
+Kann ich unsere Termine in einen anderen Kalender mitnehmen?	Posso levar os nossos compromissos para outro calendário?
+Mit Code	Com código
+Mit einem Code, den du dir einmal aufschreibst, oder mit einem eigenen Passwort. Beides öffnet die Sicherung auch auf einem neuen Handy. Auf diesem Handy fragt die App nicht danach.	Com um código que anotas uma vez ou com uma palavra-passe tua. Ambos abrem a cópia também num telemóvel novo. Neste telemóvel a app não o pede.
+Neuer Schlüssel	Chave nova
+Neuer Schlüssel für die Organisation?	Chave nova para a organização?
+Neuer Schlüssel gilt	A chave nova está ativa
+Neuer Schlüssel von {0}?	Chave nova de {0}?
+Nicht auf einem Handy mit der Rolle „Kind“, auch nicht über Suche, Sicherung oder Papierkorb. Auf deinem eigenen Handy hält die Elternsperre die Seite geschlossen. Eltern sowie Großeltern und Betreuung sehen und ändern sie, für andere Rollen gibst du sie frei.\n\nHat in der Familie jede Person ihren eigenen Schlüssel, liegt die Liste in der gemeinsamen Datei so verschlüsselt, dass ein Handy ohne dieses Recht sie nicht lesen kann. Fotos und Aufnahmen bleiben auf dem Handy, auf dem du sie gemacht hast.	Não num telemóvel com a função «Criança», nem pela pesquisa, cópia de segurança ou lixo. No teu próprio telemóvel, o bloqueio parental mantém a página fechada. Pais, avós e cuidadores veem-na e alteram-na, para outras funções podes permiti-la.\n\nSe na família cada pessoa tiver a sua própria chave, a lista fica encriptada no ficheiro comum de modo que um telemóvel sem esta permissão não a consegue ler. Fotos e gravações ficam no telemóvel em que as fizeste.
+Noch nicht notiert. Bis dahin öffnet deine Sicherungen jeder mit dieser App.	Ainda não anotado. Até lá, qualquer pessoa com esta app consegue abrir as tuas cópias.
+Noch ungeschützt: Jeder mit dieser App kann deine Sicherung öffnen. Notiere den Wiederherstellungscode oder lege ein Passwort fest.	Ainda sem proteção: qualquer pessoa com esta app consegue abrir a tua cópia. Anota o código de recuperação ou define uma palavra-passe.
+Nur dieser Code öffnet die Datei auf einem anderen Handy:\n\n{0}\n\nGibst du die Datei weiter, schick den Code getrennt davon. Auf diesem Handy brauchst du ihn nicht.	Só este código abre o ficheiro noutro telemóvel:\n\n{0}\n\nSe passares o ficheiro a alguém, envia o código em separado. Neste telemóvel não precisas dele.
+Nur für {0}	Só para {0}
+Ob ein Gericht zu Alter und Allergien passt, entscheidet ihr. Die App prüft das nicht.	Se um prato é adequado à idade e às alergias, decidem vocês. A app não o verifica.
+Plane die Woche, sieh gleich, was es in Kita oder Schule gibt, und setze die Zutaten mit einem Tipp auf die Einkaufsliste. Zu finden unter „Orga“.	Planeia a semana, vê logo o que há na creche ou na escola e põe os ingredientes na lista de compras com um toque. Encontras isto em «Orga».
+QR-Codes gelten nur kurz	Os códigos QR valem pouco tempo
+Rollen brauchen eigene Schlüssel	As funções precisam de chaves próprias
+Schon beim Einladen legst du für jede Person einzeln fest, was sie sehen und ändern darf.	Logo ao convidar, defines para cada pessoa o que pode ver e alterar.
+Schon benutzt	Já usado
+Schon eingelesen	Já lido
+Selbst festlegen, was zu sehen ist	Definir o que está visível
+Sicher gelten Rollen erst, wenn alle Handys der Familie mindestens Version 6.0.31 haben. Bis dahin blendet die App nur aus. Was ein Handy früher schon bekommen hat, lässt sich nicht zurückholen.	As funções só são seguras quando todos os telemóveis da família tiverem pelo menos a versão 6.0.31. Até lá, a app apenas oculta. O que um telemóvel já recebeu não se pode recuperar.
+Speichere den Kalender als .ics-Datei, zum Beispiel für Google Kalender oder Outlook. Private Termine fehlen darin.	Guarda o calendário como ficheiro .ics, por exemplo para o Google Calendar ou Outlook. Os compromissos privados não aparecem nele.
+Stand	Estado
+Steht auf der Einkaufsliste	Está na lista de compras
+Stimmt, erneuern	Está certo, renovar
+Termine für andere Kalender	Compromissos para outros calendários
+Tippe auf einen Tag und trage ein, was es gibt. Die Zutaten kommen auf Wunsch auf die Einkaufsliste.	Toca num dia e regista o que há para comer. Se quiseres, os ingredientes vão para a lista de compras.
+Von Anfang an nur Eltern. Unter „Familie“, „Rollen und Berechtigungen“ gibst du ihn für andere frei, zum Ansehen oder zum Ändern. Jede Familie hat einen eigenen. Zusätzlich lässt er sich mit der Elternsperre schützen.\n\nDie Beträge stehen verschlüsselt in der gemeinsamen Datei der Familie. Hat jede Person ihren eigenen Schlüssel, kann sie dort nur lesen, wer das Recht dazu hat. Mit einer Bank verbindet sich die App nicht, und sie gibt keinen Rat zu Geldanlagen oder Krediten.	No início, só os pais. Em «Família», «Funções e permissões» partilhas com outros, para ver ou para alterar. Cada família tem o seu. Também o podes proteger com o bloqueio parental.\n\nOs valores estão encriptados no ficheiro comum da família. Se cada pessoa tiver a sua própria chave, lá só os lê quem tem permissão. A app não se liga a nenhum banco e não dá conselhos sobre investimentos ou créditos.
+Warum sehe ich am Anfang nicht alles?	Porque não vejo tudo no início?
+Was darf die Person sehen und ändern?	O que pode esta pessoa ver e alterar?
+Was es bei euch zu Hause gibt, für alle in dieser Familie. Dazu steht, was es an dem Tag in Kita oder Schule gibt.	O que há para comer em vossa casa, para todos nesta família. Ao lado vês o que há nesse dia na creche ou na escola.
+Was es zu Hause gibt, mit Zutaten für die Einkaufsliste	O que há para comer em casa, com ingredientes para a lista de compras
+Was kommt auf die Liste „{0}“?	O que vai para a lista «{0}»?
+Wie soll deine Sicherung geschützt sein?	Como queres proteger a tua cópia de segurança?
+Wiederherstellungscode für Zwergentakt: {0}\n\nEr öffnet deine Sicherungen: Mehr, Daten und Sicherung, Sicherung einlesen. Fragt die App nach einem Passwort, tippe auf „Passwort vergessen“.	Código de recuperação do Zwergentakt: {0}\n\nAbre as tuas cópias de segurança: Mais, Dados e cópia de segurança, Importar cópia de segurança. Se a app pedir uma palavra-passe, toca em «Esqueci-me da palavra-passe».
+Zahnkalender als Bild	Calendário dos dentes como imagem
+Zahnkalender versenden	Enviar calendário dos dentes
+Zahnkalender von {0}	Calendário dos dentes de {0}
+Zeigt jetzt allen Geräten im Team euren Stand und den Familien beim nächsten Mal den Verbindungscode.	Mostrem agora o vosso estado a todos os dispositivos da equipa e, da próxima vez, o código de ligação às famílias.
+Zutaten (optional), je Zeile eine	Ingredientes (opcional), um por linha
+Zutaten auf die Einkaufsliste ({0})	Ingredientes para a lista de compras ({0})
+Zutaten: {0}	Ingredientes: {0}
+{0} in Kita oder Schule: {1}	{0} na creche ou na escola: {1}
+{0} tippt auf „Code der Eltern scannen“ und hält die Kamera hierauf. Nur dieses eine Handy kann den Code öffnen, und er gilt eine Stunde. Bestätige erst, wenn die Kinder dort zu sehen sind.	{0} toca em «Ler o código dos pais» e aponta a câmara para aqui. Só esse telemóvel consegue abrir o código, e é válido durante uma hora. Confirma só quando as crianças aparecerem lá.
+Frühstück	Pequeno-almoço
+Mittagessen	Almoço
+Abendessen	Jantar
+Zwischendurch	Lanche

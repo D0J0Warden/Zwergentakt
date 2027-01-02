@@ -35,12 +35,16 @@ final class NeedPage {
             boolean any = false;
             for (String name : Need.ITEMS[i]) any |= a.sees(name);
             if (any) TrackPage.row(a, page, Need.EMOJI[i], Need.NAMES[i], Need.TEXTS[i], on.contains(key), () -> {
-                if (!a.store.need.remove(key)) a.store.need.add(key);
+                if (!a.store.need.remove(key)) {
+                    a.store.need.add(key);
+                    a.store.hidden.removeAll(Arrays.asList(Need.ITEMS[i]));
+                }
                 save();
             });
         }
         if (!on.isEmpty()) page.addView(Ui.button(a, T.t("Alles anzeigen"), false, v -> {
             a.store.need.clear();
+            for (String[] l : Need.ITEMS) a.store.hidden.removeAll(Arrays.asList(l));
             save();
         }), Ui.full(a, 14));
     }

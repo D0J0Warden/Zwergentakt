@@ -64,6 +64,35 @@ final class Ics {
         return b.toString();
     }
 
+    static void open(StringBuilder b) {
+        line(b, "BEGIN:VCALENDAR");
+        line(b, "VERSION:2.0");
+        line(b, "PRODID:-//Zwergentakt//DE");
+        line(b, "CALSCALE:GREGORIAN");
+        line(b, "METHOD:PUBLISH");
+    }
+
+    static void close(StringBuilder b) {
+        line(b, "END:VCALENDAR");
+    }
+
+    /** from und to sind Millisekunden, bei all Tage als epochDay. to ist der erste Tag danach. */
+    static void event(StringBuilder b, String id, long from, long to, boolean all, String title, String note, long now) {
+        DateTimeFormatter time = DateTimeFormatter.ofPattern("yyyyMMdd'T'HHmmss'Z'"), day = DateTimeFormatter.ofPattern("yyyyMMdd");
+        java.util.function.LongFunction<String> t = x -> all ? LocalDate.ofEpochDay(x).format(day) : Instant.ofEpochMilli(x).atOffset(ZoneOffset.UTC).format(time);
+        String kind = all ? ";VALUE=DATE:" : ":";
+        line(b, "BEGIN:VEVENT");
+        line(b, "UID:" + id.replaceAll("[^A-Za-z0-9-]", "") + "@zwergentakt");
+        line(b, "DTSTAMP:" + Instant.ofEpochMilli(now).atOffset(ZoneOffset.UTC).format(time));
+        line(b, "DTSTART" + kind + t.apply(from));
+        if (to > from) line(b, "DTEND" + kind + t.apply(to));
+        line(b, "SUMMARY:" + escape(title));
+        if (!note.isEmpty()) line(b, "DESCRIPTION:" + escape(note));
+        // Ferien und Geburtstage sollen niemanden als beschäftigt zeigen.
+        if (all) line(b, "TRANSP:TRANSPARENT");
+        line(b, "END:VEVENT");
+    }
+
     // ---------------------------------------------------------------- Einlesen
 
     /** So viele Termine übernimmt die App höchstens aus einer Datei, und so weit voraus schreibt sie Wiederholungen aus, die sie nicht als solche kennt. */
