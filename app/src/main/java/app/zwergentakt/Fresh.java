@@ -21,6 +21,7 @@ final class Fresh {
             {"6.0.31", "", "🎚️", "Du bestimmst, wer was sieht", "Schon beim Einladen legst du für jede Person einzeln fest, was sie sehen und ändern darf."},
             {"6.0.31", "", "⏳", "QR-Codes gelten nur kurz", "Ein Code zur Übergabe gilt eine Stunde und nur einmal, eine Einladung 7 Tage. Für jede Übergabe gibt es neue Schlüssel."},
             {"6.0.31", "", "🍲", "Essensplan für zu Hause (Beta)", "Plane die Woche, sieh gleich, was es in Kita oder Schule gibt, und setze die Zutaten mit einem Tipp auf die Einkaufsliste. Zu finden unter „Orga“."},
+            {"6.0.31", "", "📖", "Rezepte (Beta)", "Speichere eure Rezepte im Essensplan, rechne sie auf mehr Personen um und setze die Zutaten auf die Einkaufsliste. Rezepte und die ganze Woche lassen sich als Bild versenden."},
             {"6.0.31", "", "📤", "Termine für andere Kalender", "Speichere den Kalender als .ics-Datei, zum Beispiel für Google Kalender oder Outlook. Private Termine fehlen darin."},
             {"6.0.31", "", "🦷", "Zahnkalender als Bild", "Die Übersicht aller Zähne lässt sich als Bild versenden oder ausdrucken."},
             {"6.0.31", "", "📆", "Termine mit Ende und über mehrere Tage", "Vom Elternabend bis zur Klassenfahrt: Beim Eintragen wählst du jetzt auch ein Ende oder ganze Tage. Das Formular ist kürzer, Seltenes steht hinter „Mehr“."},

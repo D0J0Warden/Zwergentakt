@@ -11,6 +11,7 @@ In der App heißt diese Version 6.0.31. Wer schon 6.0 installiert hat, bekommt s
 - **QR-Codes begrenzt**: Ein Code zur Übergabe gilt eine Stunde und nur einmal, der Absender wird geprüft, und jede Übergabe nutzt neue Schlüssel. Einladungen gelten 7 Tage und für ein Handy. Organisationen können ihren Schlüssel erneuern, wenn sie ein Gerät entfernen.
 - **Sicherungen mit eigenem Code**: Auch ohne Passwort ist eine Sicherung nur noch mit ihrem Code zu öffnen.
 - **Essensplan für zu Hause (Beta)**: Woche planen, Gerichte aus Kita und Schule daneben sehen, Zutaten mit einem Tipp auf die Einkaufsliste setzen.
+- **Rezepte (Beta)**: Im Essensplan speichern, auf mehr oder weniger Personen umrechnen, einplanen, mehrere zusammen einkaufen und als Bild versenden. Auch aus einer Einkaufsliste wird ein Rezept. Der Essensplan steht auf Wunsch in „Alle Termine“.
 - **Kalender für andere Programme**: Export als `.ics`, private Termine fehlen darin ganz.
 - **Zahnkalender als Bild** zum Versenden und Ausdrucken.
 - **Ruhigerer Anfang**: Neue Handys beginnen mit dem, was zum Alter des Kindes passt. Alles andere ist ausgeblendet und leicht dazuzuholen. Auf eingerichteten Handys ändert sich nichts.

@@ -144,7 +144,7 @@ final class Rights {
         kinds(BOARD, Thing.PIN);
         kinds(POLLS, Thing.POLL, Thing.VOTE);
         kinds(SHOP, Thing.SHOP);
-        kinds(DINNER, Thing.DINNER);
+        kinds(DINNER, Thing.DINNER, Thing.RECIPE);
         kinds(TRIPS, Thing.TRIP, Thing.GEAR);
         kinds(FAMILY_DATES, Thing.DATE, Thing.BIRTH);
         kinds(BUDGET, Thing.BUDGET, Thing.COST, Thing.FIXED);

@@ -800,10 +800,7 @@ final class TeamPage {
         a.life.head(page, "Einkaufslisten", T.t("Eine Liste je Geschäft, für alle in dieser Familie. Im Laden antippen, was im Wagen liegt."));
         clean();
         List<Thing> all = Life.of(all(), Thing.SHOP);
-        Set<String> lists = new LinkedHashSet<>(Arrays.asList(LISTS));
-        for (Thing t : all) lists.add(t.log);
-        lists.add(shop);
-        List<String> names = new ArrayList<>(lists), shown = new ArrayList<>();
+        List<String> names = lists(), shown = new ArrayList<>();
         for (String n : names) {
             int open = 0;
             for (Thing t : all) if (t.log.equals(n) && t.state == 0) open++;
@@ -869,11 +866,11 @@ final class TeamPage {
     }
 
     /** Aus dem Essensplan, ohne was schon offen auf einer Liste steht. */
-    void goods(List<String> names) {
+    void goods(List<String> names, String list) {
         Store s = home();
         for (String x : names) {
             Thing t = a.life.make(Thing.SHOP, x);
-            t.log = shop;
+            t.log = list;
             t.by = s.me;
             s.things.add(t);
         }
@@ -882,6 +879,14 @@ final class TeamPage {
 
     String list() {
         return shop;
+    }
+
+    /** Alle Einkaufslisten dieser Familie, auch leere. */
+    List<String> lists() {
+        Set<String> l = new LinkedHashSet<>(Arrays.asList(LISTS));
+        for (Thing t : Life.of(all(), Thing.SHOP)) l.add(t.log);
+        l.add(shop);
+        return new ArrayList<>(l);
     }
 
     void goods(Store to, String list) {

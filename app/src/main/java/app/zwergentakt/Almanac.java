@@ -340,6 +340,7 @@ final class Almanac {
         Map<String, List<String>> off = new LinkedHashMap<>();
         for (Object[] f : free) if (((Holidays.Span) f[0]).has(e)) off.computeIfAbsent(T.t(((Holidays.Span) f[0]).title), k -> new ArrayList<>()).add((String) f[1]);
         for (Map.Entry<String, List<String>> f : off.entrySet()) page.addView(Ui.text(a, "🏖️ " + f.getKey() + " (" + dates.who(f.getValue()) + ")", 14, Ui.DIM), Ui.full(a, 4));
+        dates.meals(page, e);
         List<Dates.Row> l = days.get(e);
         if (l != null) for (Dates.Row r : l) dates.row(page, r);
         else page.addView(Ui.text(a, T.t("Nichts eingetragen"), 14, Ui.DIM), Ui.full(a, 4));

@@ -81,6 +81,21 @@ public class Dinners {
             ok(ics.equals(Agenda.ics(Agenda.lines(Dates.span(s, null, day, day + 30, z), new ArrayList<>(), day, day + 30, notes, z), now)), "gleiche Kennung beim nächsten Export");
             if (!notes) System.out.println(ics);
         }
+        // Rezepte und Mengen
+        ok(Recipe.needed(new ArrayList<>(), Arrays.asList("200 g Nudeln", "Salz", "300g nudeln", "salz", "1,5 l Milch", "½ Zitrone", "1/2 Zitrone", "2-3 Eier")).equals(Arrays.asList("500 g Nudeln", "Salz", "1,5 l Milch", "1 Zitrone", "2-3 Eier")), "Mengen zusammengezählt " + Recipe.needed(new ArrayList<>(), Arrays.asList("200 g Nudeln", "300g nudeln", "½ Zitrone", "1/2 Zitrone")));
+        Thing open = new Thing();
+        open.kind = Thing.SHOP;
+        open.title = "200 g Nudeln";
+        ok(Recipe.needed(Arrays.asList(open), Arrays.asList("500 g Nudeln")).equals(Arrays.asList("300 g Nudeln")) && Recipe.needed(Arrays.asList(open), Arrays.asList("200 g Nudeln", "g Nudeln")).isEmpty(), "nur was noch fehlt");
+        ok(Recipe.scale(Arrays.asList("400 g Mehl", "3 Eier", "Salz", "1 1/2 TL Zucker", "2 x 400 g Tomaten"), 4, 6).equals(Arrays.asList("600 g Mehl", "4,5 Eier", "Salz", "2,25 TL Zucker", "2 x 400 g Tomaten")), "umgerechnet " + Recipe.scale(Arrays.asList("400 g Mehl", "3 Eier", "1 1/2 TL Zucker", "2 x 400 g Tomaten"), 4, 6));
+        Thing rec = new Thing();
+        rec.kind = Thing.RECIPE;
+        rec.title = "Pfannkuchen";
+        ok(Recipe.of(Arrays.asList(rec), "Suppe, pfannkuchen") == rec && Recipe.of(Arrays.asList(rec), "Suppe") == null, "Rezept zum Gericht");
+        ok(Homes.KINDS.contains(Thing.RECIPE) && Rights.area(Thing.RECIPE) == Rights.DINNER, "Rezepte gehören der Familie, mit dem Recht am Essensplan");
+        List<Agenda.Line> food = new ArrayList<>();
+        Agenda.meals(food, Arrays.asList(meal(20500, 2, "Reis", "")));
+        ok(Agenda.ics(food, 0).contains("SUMMARY:Abendessen: Reis") && Agenda.ics(food, 0).contains("UID:dinner-20500-2"), "Essensplan im .ics");
         // Ruhiger Anfang: je Alter wenige Bereiche, jeder davon wird in dem Alter auch angeboten.
         for (double m : new double[] {-1, 0, 4, 8, 24, 50, 100, 190}) {
             List<String> track = Track.start(m), need = Need.start(m);

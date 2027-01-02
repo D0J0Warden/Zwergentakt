@@ -97,6 +97,12 @@ final class Agenda {
         return l;
     }
 
+    /** Das Essen zu Hause als ganze Tage dazu, nach Tag einsortiert. */
+    static void meals(List<Line> l, List<Thing> meals) {
+        for (Thing t : meals) l.add(new Line(DATE, t.at, t.at, "", T.t(DinnerPage.SLOTS[DinnerPage.slot(t)]) + ": " + t.title, T.t(DinnerPage.NAME), "", "", t));
+        l.sort((x, y) -> x.from != y.from ? Long.compare(x.from, y.from) : x.time.compareTo(y.time));
+    }
+
     private static String clock(long t, ZoneId z) {
         return java.time.Instant.ofEpochMilli(t).atZone(z).format(TIME);
     }
