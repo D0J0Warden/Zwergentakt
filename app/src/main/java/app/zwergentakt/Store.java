@@ -915,6 +915,43 @@ final class Store {
         return o.put("appointments", new JSONArray()).put("checkups", new JSONArray()).put("stock", new JSONArray()).put("things", things).toString();
     }
 
+    /** So weit darf eine Änderungszeit in der Zukunft liegen. Sonst gewänne ein fremder Eintrag für immer. */
+    static final long AHEAD = 10 * 60_000;
+
+    /**
+     * Was von der Betreuung zurückkommt, darf nur treffen, was sie ändern darf: Kennungen von Einträgen aus anderen Bereichen fallen weg, auch beim Löschen,
+     * und Zeiten aus der Zukunft werden auf jetzt gesetzt.
+     */
+    String guarded(String text, java.util.Set<String> areas, long now) throws JSONException {
+        java.util.Set<String> shut = new java.util.HashSet<>();
+        for (Item i : items()) {
+            boolean free = i instanceof Thing ? Hand.takes(areas, ((Thing) i).kind) : i instanceof Event ? Hand.gives(areas, (Event) i, 0) : i instanceof SleepMath.Sleep && Hand.gives(areas, (SleepMath.Sleep) i, 0);
+            if (!free || i.secret) shut.add(i.id);
+        }
+        JSONObject o = new JSONObject(text), gone = o.optJSONObject("gone"), left = new JSONObject();
+        JSONArray sleeps = o.getJSONArray("sleeps"), s = new JSONArray();
+        for (int i = 0; i < sleeps.length(); i++) if (!shut.contains(sleeps.getJSONArray(i).getString(3)) && areas.contains(Hand.DIARY)) s.put(sleeps.getJSONArray(i).put(4, near(sleeps.getJSONArray(i).getLong(4), now)));
+        o.put("sleeps", s);
+        for (String part : new String[] {"events", "things"}) {
+            JSONArray all = o.getJSONArray(part), out = new JSONArray();
+            for (int i = 0; i < all.length(); i++) {
+                JSONObject x = all.getJSONObject(i);
+                if (shut.contains(x.getString("id")) || part.equals("events") && !areas.contains(Hand.sick(x.getInt("type")) ? Hand.DATES : Hand.DIARY) || part.equals("things") && !Hand.takes(areas, x.getString("kind"))) continue;
+                out.put(x.put("mod", near(x.getLong("mod"), now)));
+            }
+            o.put(part, out);
+        }
+        for (java.util.Iterator<String> i = gone == null ? java.util.Collections.emptyIterator() : gone.keys(); i.hasNext(); ) {
+            String id = i.next();
+            if (!shut.contains(id)) left.put(id, near(gone.getLong(id), now));
+        }
+        return o.put("gone", left).toString();
+    }
+
+    static long near(long mod, long now) {
+        return mod > now + AHEAD ? now : mod;
+    }
+
     private static <T extends Item> List<T> sorted(List<T> list) {
         List<T> l = new ArrayList<>(list);
         Collections.sort(l, (a, b) -> a.id.compareTo(b.id));

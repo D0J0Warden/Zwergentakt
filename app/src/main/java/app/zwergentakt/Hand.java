@@ -98,6 +98,15 @@ final class Hand {
         if (here) prefs(c).edit().putLong(t.id, t.at).apply();
     }
 
+    /** Bis wann ein Code dieser Betreuung schon eingelesen ist, damit ein älterer nicht noch einmal gilt. back = Rückgabe. */
+    static long used(android.content.Context c, String id, boolean back) {
+        return prefs(c).getLong((back ? "back-" : "give-") + id, 0);
+    }
+
+    static void used(android.content.Context c, String id, boolean back, long at) {
+        prefs(c).edit().putLong((back ? "back-" : "give-") + id, at).apply();
+    }
+
     static boolean moved(android.content.Context c, Thing t) {
         return prefs(c).getLong(t.id, 0) == t.at;
     }
@@ -214,7 +223,7 @@ final class Hand {
             care.state = m.state;
             care.at = m.at;
             // Der andere Elternteil hat per QR-Code übergeben, dann gilt dessen Kennung.
-            if (Baton.is(care) && !Baton.turn(m).isEmpty()) Baton.turn(care, Baton.turn(m));
+            if (Baton.is(care)) Baton.follow(care, m);
         }
         String before = m.content();
         m.title = care.title;

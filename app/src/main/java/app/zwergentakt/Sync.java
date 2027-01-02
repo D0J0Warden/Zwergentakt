@@ -223,6 +223,26 @@ final class Sync {
         return device(c, "sitter");
     }
 
+    /** Das gezeigte Paar und für einen Tag das davor, falls zwei Familien denselben Code gescannt haben. */
+    static java.util.List<byte[][]> sitters(Context c) throws java.security.GeneralSecurityException {
+        java.util.List<byte[][]> l = new ArrayList<>();
+        l.add(sitter(c));
+        SharedPreferences p = c.getSharedPreferences("phone", Context.MODE_PRIVATE);
+        if (p.contains("sitterOldPriv")) {
+            if (System.currentTimeMillis() < p.getLong("sitterOldUntil", 0)) l.add(device(c, "sitterOld"));
+            else p.edit().remove("sitterOldPriv").remove("sitterOldPub").remove("sitterOldUntil").apply();
+        }
+        return l;
+    }
+
+    /** Dieses Paar gehört jetzt einer Familie, die nächste bekommt ein neues. */
+    static void sitterUsed(Context c, byte[] pub) {
+        SharedPreferences p = c.getSharedPreferences("phone", Context.MODE_PRIVATE);
+        if (!p.getString("sitterPub", "").equals(java.util.Base64.getEncoder().encodeToString(pub))) return;
+        p.edit().putString("sitterOldPriv", p.getString("sitterPriv", "")).putString("sitterOldPub", p.getString("sitterPub", "")).putLong("sitterOldUntil", System.currentTimeMillis() + SleepMath.DAY)
+                .remove("sitterPriv").remove("sitterPub").apply();
+    }
+
     private static byte[][] device(Context c, String use) throws java.security.GeneralSecurityException {
         SharedPreferences p = c.getSharedPreferences("phone", Context.MODE_PRIVATE);
         java.util.Base64.Decoder d = java.util.Base64.getDecoder();

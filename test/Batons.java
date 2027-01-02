@@ -5,6 +5,7 @@ import java.util.*;
 /** Betreuung nur mit QR-Codes: Übergabe, Rückgabe, fremde und alte Codes. */
 public class Batons {
     static int bad;
+    static final long NOW = 1_800_000_000_000L;
 
     static void is(String what, boolean ok) {
         if (ok) return;
@@ -124,7 +125,70 @@ public class Batons {
         is("Unbekanntes bleibt", Baton.widen(o.toString(), new HashSet<>()).contains("~8053ee"));
     }
 
+    static byte[][] pair(Thing t) {
+        List<byte[][]> l = Baton.pairs(t);
+        return l.get(l.size() - 1);
+    }
+
+    /** Ein Code gilt eine Stunde und einmal, nach der Rückgabe ist der Schlüssel der Betreuung ein anderer. */
+    static void once() throws Exception {
+        byte[][] first = Curve.pair();
+        Map<String, String> kids = new TreeMap<>(Collections.singletonMap("a1", "{\"a\":1}"));
+        Thing t = Hand.make("Tanja", "Papa");
+        Baton.start(t);
+        Baton.connect(t, first[1]);
+        Baton.begin(t);
+        byte[] give = Baton.give(t, kids, NOW);
+        Baton.Load l = Baton.read(first, give);
+        is("gilt", l.fresh(NOW) && l.fresh(NOW + Baton.VALID) && l.fresh(NOW - Baton.SKEW));
+        is("abgelaufen", !l.fresh(NOW + Baton.VALID + Baton.SKEW + 1) && !l.fresh(NOW - Baton.SKEW - 1));
+        Thing lent = Hand.make(l.who, l.parents);
+        lent.id = l.id;
+        Baton.start(lent);
+        Baton.connect(lent, l.from);
+        Baton.turn(lent, l.turn);
+        Baton.own(lent, first, true);
+        byte[] back = Baton.back(lent, Baton.keys(lent), kids, NOW + 5);
+        is("zweimal zeigen, derselbe nächste Schlüssel", Arrays.equals(Baton.read(t, back).next, Baton.read(t, Baton.back(lent, Baton.keys(lent), kids, NOW + 6)).next));
+        Baton.Load r = Baton.read(t, back);
+        is("erwartet", Baton.awaited(t, r) && Pact.valid(r.next));
+        Baton.redeem(t, r);
+        is("nur einmal", !Baton.awaited(t, Baton.read(t, back)));
+        is("neuer Schlüssel", Arrays.equals(Baton.to(t), r.next) && !Arrays.equals(Baton.to(t), first[1]));
+        Baton.forget(lent);
+        is("alter Schlüssel weg", Baton.pairs(lent).size() == 1 && Arrays.equals(Baton.keys(lent)[1], r.next) && wrong(Baton.keys(lent), give));
+        Baton.begin(t);
+        byte[] two = Baton.give(t, kids, NOW + 9);
+        is("nächste Übergabe", Baton.read(pair(lent), two).kids.equals(kids) && wrong(first, two));
+        // Ohne Rückgabe neu übergeben: Die alte Rückgabe darf noch einmal kommen, danach nicht mehr.
+        Baton.turn(lent, Baton.turn(t));
+        byte[] late = Baton.back(lent, Baton.keys(lent), kids, NOW + 10);
+        Baton.begin(t);
+        Baton.Load x = Baton.read(t, late);
+        is("verpasste Rückgabe", x != null && Baton.awaited(t, x) && !x.turn.equals(Baton.turn(t)));
+        Baton.redeem(t, x);
+        is("verpasste Rückgabe nur einmal", !Baton.awaited(t, Baton.read(t, late)));
+        String open = Baton.open(lent.log);
+        is("nächster Schlüssel nicht lesbar", !open.contains("npriv=") && !open.contains("npub="));
+        // Was die Betreuung zurückgibt: nur ihre Bereiche, keine Zeit in der Zukunft.
+        android.content.Context c = new android.content.Context(new android.content.SharedPreferences());
+        Families.child(c, 0, "Mia");
+        Store s = new Store(c, Homes.ids(c)[0]);
+        Thing money = new Thing();
+        money.kind = Thing.BUDGET;
+        money.id = "geld";
+        s.things.add(money);
+        s.write();
+        String in = "{\"sleeps\":[],\"events\":[{\"id\":\"e1\",\"type\":7,\"mod\":" + (NOW * 2) + "}],\"things\":[{\"id\":\"geld\",\"kind\":\"potty\",\"mod\":5},{\"id\":\"neu\",\"kind\":\"" + Thing.BUDGET + "\",\"mod\":5}],\"gone\":{\"geld\":" + NOW + ",\"e9\":" + NOW + "}}";
+        org.json.JSONObject out = new org.json.JSONObject(s.guarded(in, Collections.singleton(Hand.DIARY), NOW));
+        is("fremde Bereiche unberührt", out.getJSONArray("things").length() == 0 && !out.getJSONObject("gone").has("geld") && out.getJSONObject("gone").has("e9"));
+        is("Zeit aus der Zukunft", out.getJSONArray("events").getJSONObject(0).getLong("mod") == NOW);
+        is("nichts im Tagebuch", new org.json.JSONObject(s.guarded(in, Collections.singleton(Hand.DATES), NOW)).getJSONArray("events").length() == 0);
+        is("Zukunft", Store.near(NOW + 10 * 86_400_000L, NOW) < NOW + 2 * 86_400_000L && Store.near(NOW - 5, NOW) == NOW - 5);
+    }
+
     public static void main(String[] args) throws Exception {
+        once();
         byte[][] tanja = Curve.pair(), other = Curve.pair();
         Pact.Seat seat = Pact.seat(camera(Baton.KEY, Pact.ask(tanja[1], "ab12", "")));
         is("Schlüssel ohne Namen", Arrays.equals(seat.pub, tanja[1]) && seat.name.isEmpty());
@@ -143,7 +207,7 @@ public class Batons {
         Map<String, String> kids = new TreeMap<>();
         kids.put("a1", "{\"Mia\":\"ä\"}");
         kids.put("b2", "{}");
-        byte[] raw = camera(Baton.GIVE, Baton.give(t, kids));
+        byte[] raw = camera(Baton.GIVE, Baton.give(t, kids, NOW));
         // Beim Ändern bleibt die Verbindung.
         Hand.set(t, Arrays.asList("Mia", "Ben"), Arrays.asList(Hand.DIARY));
         is("Zeilen bleiben", Baton.ready(t) && Baton.own(t) && Baton.slots(t).size() == 2 && Hand.areas(t).equals(Collections.singleton(Hand.DIARY)));
@@ -162,10 +226,10 @@ public class Batons {
         is("Beginn fehlt", Baton.since(lent) == 0);
         Baton.since(lent, 1234567890123L);
         is("Beginn", Baton.since(lent) == 1234567890123L);
-        byte[] back = camera(Baton.BACK, Baton.back(lent, tanja, kids));
+        byte[] back = camera(Baton.BACK, Baton.back(lent, tanja, kids, NOW));
         Baton.Load r = Baton.read(t, back);
         is("Rückgabe", r != null && r.kids.equals(kids) && r.turn.equals(Baton.turn(t)));
-        is("Rückgabe von Fremden", Baton.read(t, Baton.back(lent, other, kids)) == null);
+        is("Rückgabe von Fremden", Baton.read(t, Baton.back(lent, other, kids, NOW)) == null);
         is("Übergabe ist keine Rückgabe", Baton.read(t, raw) == null);
         Thing second = Hand.make("Oma", "Papa");
         is("andere Betreuung", Baton.read(second, back) == null);
@@ -188,20 +252,20 @@ public class Batons {
         is("lesbare Kopie", !open.contains("priv=") && !open.contains("pub=") && open.contains("kids=Mia, Ben"));
         t.log = open;
         is("ohne Schlüssel", Baton.read(t, back) == null && !Baton.own(t));
-        is("neues Paar", Baton.read(tanja, Baton.give(t, kids)).kids.size() == 2 && Baton.own(t));
+        is("neues Paar", Baton.read(tanja, Baton.give(t, kids, NOW)).kids.size() == 2 && Baton.own(t));
         for (int i = 0; i < 25; i++) kids.put("x" + i, "{}");
-        is("zu viele Kinder", wrong(tanja, Baton.give(t, kids)));
+        is("zu viele Kinder", wrong(tanja, Baton.give(t, kids, NOW)));
 
         // Drei Wochen mit vielen Einträgen passen noch.
         StringBuilder b = new StringBuilder("{");
         Random z = new Random(1);
         for (int i = 0; i < 900; i++) b.append(i == 0 ? "" : ",").append("\"").append(Long.toHexString(z.nextLong())).append("\":{\"at\":").append(1767000000000L + i * 60000L).append(",\"note\":\"Flasche\",\"mod\":").append(1767000000000L + z.nextInt(99999999)).append("}");
         kids = new TreeMap<>(Collections.singletonMap("a1", b.append("}").toString()));
-        Frames.Strip many = Frames.split(Baton.BACK, Baton.back(lent, tanja, kids));
+        Frames.Strip many = Frames.split(Baton.BACK, Baton.back(lent, tanja, kids, NOW));
         System.out.println("900 Einträge: " + many.size() + " Codes");
         is("viele Einträge", many != null);
         // Ein einziger Code verbindet die Geräte, der Inhalt geht direkt hinüber.
-        byte[] big = Baton.back(lent, tanja, kids);
+        byte[] big = Baton.back(lent, tanja, kids, NOW);
         is("viel steckt nicht in einem Code", many.size() > 1 && Frames.split(Baton.BACK, new byte[1196]).size() == 1);
         try (Direct.Host host = new Direct.Host(Collections.singletonList(new byte[] {127, 0, 0, 1}))) {
             Near.Drop out = new Near.Drop(Baton.BACK, big);

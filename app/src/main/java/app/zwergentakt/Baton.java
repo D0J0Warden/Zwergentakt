@@ -14,13 +14,17 @@ import java.util.TreeMap;
 /**
  * Betreuung ganz ohne Datei: Übergabe und Rückgabe als verschlüsselte QR-Codes von Bildschirm zu Kamera, siehe Hand und Pact.
  * Betreuung zeigt einmal ihren Schlüssel (K), Eltern zeigen die Übergabe (B), am Ende zeigt die Betreuung die Rückgabe (R).
+ * Jeder Code gilt eine Stunde und nur einmal. Mit jeder Rückgabe bekommt die Betreuung ein neues Schlüsselpaar, das alte verschwindet: Ein abfotografierter Code lässt sich danach auch mit ihrem Handy nicht mehr öffnen.
  * Die Schlüssel der Eltern stehen beim Eintrag der Betreuung in der Familie, damit auch der andere Elternteil die Rückgabe lesen kann.
  */
 final class Baton {
     static final char KEY = 'K', GIVE = 'B', BACK = 'R';
     private static final int MOST = 16_000_000, KIDS = 20;
     /** Zeilen im Eintrag: Weg, Schlüssel der anderen Seite, eigenes Paar, Plätze der Kinder, Kennung und Beginn der Übergabe. */
-    private static final String WAY = "way", TO = "to", PRIVATE = "priv", PUBLIC = "pub", SLOTS = "slots", TURN = "turn", SINCE = "since";
+    private static final String WAY = "way", TO = "to", PRIVATE = "priv", PUBLIC = "pub", SLOTS = "slots", TURN = "turn", SINCE = "since",
+            NEXT_PRIVATE = "npriv", NEXT_PUBLIC = "npub", WAS = "was", DONE = "done", MISSED = "missed", ROLLS = "rolls";
+    /** So lange gilt ein Code, und so weit dürfen die Uhren zweier Handys auseinandergehen. */
+    static final long VALID = 60 * 60_000, SKEW = 10 * 60_000;
 
     private Baton() {}
 
@@ -55,6 +59,45 @@ final class Baton {
         Hand.line(t, TURN, turn);
     }
 
+    /** Beginnt eine neue Übergabe. Eine frühere ohne Rückgabe bleibt gemerkt, deren Einträge dürfen noch einmal kommen. */
+    static void begin(Thing t) {
+        String old = turn(t);
+        if (!old.isEmpty() && !old.equals(Hand.line(t, DONE))) {
+            List<String> l = missed(t);
+            l.remove(old);
+            l.add(old);
+            Hand.line(t, MISSED, String.join(",", l.subList(Math.max(0, l.size() - 5), l.size())));
+        }
+        turn(t, fresh());
+    }
+
+    private static List<String> missed(Thing t) {
+        List<String> l = new ArrayList<>(java.util.Arrays.asList(Hand.line(t, MISSED).split(",")));
+        l.removeIf(String::isEmpty);
+        return l;
+    }
+
+    /** Ob die Eltern auf diese Rückgabe noch warten. Nach dem Einlesen ist Schluss, sonst könnte das andere Handy jederzeit weiterschreiben. */
+    static boolean awaited(Thing t, Load l) {
+        return l.turn.equals(turn(t)) && !l.turn.equals(Hand.line(t, DONE)) || missed(t).contains(l.turn);
+    }
+
+    /** Die Rückgabe ist eingelesen: Sie gilt kein zweites Mal, und die nächste Übergabe geht an das neue Paar der Betreuung. */
+    static void redeem(Thing t, Load l) {
+        List<String> m = missed(t);
+        if (m.remove(l.turn)) Hand.line(t, MISSED, String.join(",", m));
+        if (l.turn.equals(turn(t))) Hand.line(t, DONE, l.turn);
+        if (Pact.valid(l.next) && java.util.Arrays.equals(l.from, to(t))) {
+            Hand.line(t, WAS, Hand.line(t, TO));
+            connect(t, l.next);
+        }
+    }
+
+    /** Nimmt vom Eintrag des anderen Elternteils, was sich durch dessen Übergabe oder Rückgabe geändert hat. */
+    static void follow(Thing t, Thing other) {
+        for (String k : new String[] {TO, WAS, TURN, DONE, MISSED}) if (!Hand.line(other, k).isEmpty() || k.equals(MISSED) && !Hand.line(t, k).isEmpty()) Hand.line(t, k, Hand.line(other, k));
+    }
+
     /** Seit wann die Kinder bei der Betreuung sind, für den Umfang der Rückgabe. 0 = unbekannt, dann kommt alles zurück. */
     static long since(Thing t) {
         String s = Hand.line(t, SINCE);
@@ -84,10 +127,36 @@ final class Baton {
         return keys(t);
     }
 
+    /** Auf dem Handy der Betreuung: mit diesem Paar hat sich die Übergabe geöffnet, alle anderen verschwinden. */
+    static void own(Thing t, byte[][] pair, boolean rolls) {
+        Hand.line(t, PRIVATE, Place.text(pair[0]));
+        Hand.line(t, PUBLIC, Place.text(pair[1]));
+        Hand.line(t, NEXT_PRIVATE, "");
+        Hand.line(t, NEXT_PUBLIC, "");
+        Hand.line(t, ROLLS, rolls ? "1" : "");
+    }
+
+    private static byte[][] next(Thing t) {
+        return new byte[][] {Place.bytes(Hand.line(t, NEXT_PRIVATE)), Place.bytes(Hand.line(t, NEXT_PUBLIC))};
+    }
+
+    /** Alle Paare, die auf dem Handy der Betreuung gerade gelten. */
+    static List<byte[][]> pairs(Thing t) {
+        List<byte[][]> l = new ArrayList<>();
+        if (own(t)) l.add(keys(t));
+        if (Pact.valid(next(t)[1])) l.add(next(t));
+        return l;
+    }
+
+    /** Die Eltern haben die Rückgabe: Der Schlüssel, mit dem sich die Übergabe öffnen ließ, ist danach weg. */
+    static void forget(Thing t) {
+        if (Hand.line(t, ROLLS).equals("1") && Pact.valid(next(t)[1])) own(t, next(t), true);
+    }
+
     /** In einer lesbaren Kopie steht kein geheimer Schlüssel. */
     static String open(String log) {
         StringBuilder b = new StringBuilder();
-        for (String s : log.split("\n")) if (!s.startsWith(PRIVATE + "=") && !s.startsWith(PUBLIC + "=")) b.append(b.length() == 0 ? "" : "\n").append(s);
+        for (String s : log.split("\n")) if (!s.startsWith(PRIVATE + "=") && !s.startsWith(PUBLIC + "=") && !s.startsWith(NEXT_PRIVATE + "=") && !s.startsWith(NEXT_PUBLIC + "=")) b.append(b.length() == 0 ? "" : "\n").append(s);
         return b.toString();
     }
 
@@ -112,11 +181,18 @@ final class Baton {
     static final class Load {
         /** Schlüssel der Seite, von der es kommt. */
         final byte[] from;
+        /** Nächster Schlüssel der Betreuung, leer = keiner. */
+        final byte[] next;
+        /** Wann der Code entstand und bis wann er gilt, 0 = aus einer App, die das noch nicht kennt. */
+        final long at, until;
         final String id, turn, who, parents, names, areas;
         final Map<String, String> kids = new TreeMap<>();
 
         private Load(Pact.Gift g) throws JSONException, Pact.Wrong {
             from = g.family;
+            next = Place.bytes(g.data.optString("next"));
+            at = g.data.optLong("at");
+            until = g.data.optLong("until");
             id = g.data.getString("id");
             turn = g.data.getString("turn");
             who = Pact.clean(g.data.optString("who"), 60).replace('\n', ' ');
@@ -131,27 +207,41 @@ final class Baton {
             }
             if (!id.matches("care-[0-9A-Za-z-]{1,40}") || !turn.matches("[0-9a-f]{1,32}") || kids.isEmpty() || kids.size() > KIDS) throw new Pact.Wrong();
         }
+
+        /** Ohne Zeit von einer älteren App, sonst nur im eigenen Zeitraum. Die Zeit ist mitverschlüsselt und lässt sich nicht ändern. */
+        boolean fresh(long now) {
+            return at > 0 && until - at <= VALID && now >= at - SKEW && now <= until + SKEW;
+        }
     }
 
-    private static JSONObject pack(Thing t, Map<String, String> kids) throws JSONException {
+    private static JSONObject pack(Thing t, Map<String, String> kids, long at) throws JSONException {
         JSONObject k = new JSONObject();
         for (Map.Entry<String, String> e : kids.entrySet()) k.put(e.getKey(), new JSONObject(e.getValue()));
-        return new JSONObject().put("id", t.id).put("turn", turn(t)).put("kids", k);
+        return new JSONObject().put("id", t.id).put("turn", turn(t)).put("kids", k).put("at", at).put("until", at + VALID);
     }
 
     /** Für die Betreuung. Nur ihr Handy kann es öffnen. */
-    static byte[] give(Thing t, Map<String, String> kids) throws GeneralSecurityException {
+    static byte[] give(Thing t, Map<String, String> kids, long at) throws GeneralSecurityException {
         try {
-            return Pact.give(to(t), pair(t), pack(t, kids).put("who", t.title).put("parents", t.text).put("names", Hand.kids(t)).put("areas", String.join(",", Hand.areas(t))));
+            return Pact.give(to(t), pair(t), pack(t, kids, at).put("who", t.title).put("parents", t.text).put("names", Hand.kids(t)).put("areas", String.join(",", Hand.areas(t))));
         } catch (JSONException e) {
             throw new IllegalStateException(e);
         }
     }
 
     /** Zurück an die Eltern. t ist der Eintrag auf dem Handy der Betreuung. */
-    static byte[] back(Thing t, byte[][] mine, Map<String, String> kids) throws GeneralSecurityException {
+    static byte[] back(Thing t, byte[][] mine, Map<String, String> kids, long at) throws GeneralSecurityException {
         try {
-            return Pact.give(to(t), mine, pack(t, kids));
+            JSONObject o = pack(t, kids, at);
+            if (Hand.line(t, ROLLS).equals("1")) {
+                if (!Pact.valid(next(t)[1])) {
+                    byte[][] k = Curve.pair();
+                    Hand.line(t, NEXT_PRIVATE, Place.text(k[0]));
+                    Hand.line(t, NEXT_PUBLIC, Place.text(k[1]));
+                }
+                o.put("next", Place.text(next(t)[1]));
+            }
+            return Pact.give(to(t), mine, o);
         } catch (JSONException e) {
             throw new IllegalStateException(e);
         }
@@ -170,7 +260,7 @@ final class Baton {
         if (!is(t) || !own(t) || !ready(t)) return null;
         try {
             Load l = read(keys(t), raw);
-            return l.id.equals(t.id) && java.util.Arrays.equals(l.from, to(t)) ? l : null;
+            return l.id.equals(t.id) && (java.util.Arrays.equals(l.from, to(t)) || java.util.Arrays.equals(l.from, Place.bytes(Hand.line(t, WAS)))) ? l : null;
         } catch (Pact.Wrong e) {
             return null;
         }

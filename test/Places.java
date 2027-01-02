@@ -29,6 +29,65 @@ public class Places {
         return Place.receive(org, scan(codes), now);
     }
 
+    /** Das Team prüft, von wem ein Stand kommt. Ein entferntes Gerät kennt den Schlüssel der Organisation, kann sich damit aber nicht als jemand anderes ausgeben. */
+    static void sealed(Pact.Seat ignored) throws Exception {
+        long now = 1_800_000_000_000L;
+        byte[][] a = Curve.pair(), b = Curve.pair(), out = Curve.pair();
+        Context c = new Context(new SharedPreferences());
+        Sync.names.put(c, "siegel");
+        Store s = new Store(c, Homes.addOrg(c, "Kita"));
+        s.things.add(Place.create("Kita", 0, now));
+        Thing pa = Person.make("A", Role.PARENT, ""), pb = Person.make("B", Role.CARER, ""), px = Person.make("X", Role.PARENT, "");
+        Person.pair(pa, "pa", a[1]);
+        Person.pair(pb, "pb", b[1]);
+        Person.pair(px, "px", out[1]);
+        s.things.addAll(Arrays.asList(pa, pb));
+        s.write();
+        byte[] org = Place.keys(Place.org(s.things))[1];
+        JSONObject o = Pact.hear(b, Place.stand(s, new Known(), pa.id, "", a, now));
+        check(Place.proven(s.things, o, org, b, pb.id, now) && Place.proven(s.things, new JSONObject(o.toString()), org, b, pb.id, now + Place.VALID), "Stand vom Admin");
+        check(!Place.proven(s.things, o, org, b, pb.id, now + Place.VALID + Baton.SKEW + 1), "alter Stand");
+        JSONObject x = new JSONObject(o.toString());
+        x.getJSONObject("all").put("neu", 1);
+        check(!Place.proven(s.things, x, org, b, pb.id, now), "veränderter Stand");
+        JSONObject f = Pact.hear(b, Place.stand(s, new Known(), pa.id, "", out, now));
+        check(!Place.proven(s.things, f, org, b, pb.id, now), "entferntes Gerät gibt sich als Admin aus");
+        f = Pact.hear(b, Place.stand(s, new Known(), px.id, "", out, now));
+        check(!Place.proven(s.things, f, org, b, pb.id, now), "entferntes Gerät unter eigenem Namen");
+        // Neuer Schlüssel: nur von einem Admin, Familien erkennen die Organisation wieder.
+        List<Thing> fam = new ArrayList<>();
+        Thing link = Place.link(fam, Pact.org(scan(Place.code(Place.org(s.things)))), now);
+        byte[] mine = Place.keys(link)[1];
+        List<String> alt = Place.seal(link, Place.gift("k1", "Mia", 20_000, Collections.emptyList(), "", now));
+        byte[][] before = Place.keys(Place.org(s.things));
+        // So steht es noch auf den anderen Geräten.
+        List<Thing> left = new Store(c, s.id).things;
+        Place.renew(s.things);
+        byte[] neu = Place.keys(Place.org(s.things))[1];
+        check(!Arrays.equals(org, neu), "neuer Schlüssel");
+        o = Pact.hear(b, Place.stand(s, new Known(), pa.id, "", a, now));
+        check(Place.proven(left, o, neu, b, pb.id, now), "neuer Schlüssel vom Admin");
+        o = Pact.hear(a, Place.stand(s, new Known(), pb.id, "", b, now));
+        check(!Place.proven(left, o, neu, a, pa.id, now), "neuer Schlüssel nicht vom Team");
+        try {
+            receive(s.things, alt, now);
+            check(false, "alter Code mit neuem Schlüssel");
+        } catch (Pact.Wrong e) {
+            check(true, "");
+        }
+        Pact.Org again = Pact.org(scan(Place.code(Place.org(s.things))));
+        check(Place.former(fam, again) == link, "Familie erkennt die Organisation");
+        Place.relink(link, again);
+        check(Place.former(fam, again) == null && fam.size() == 1 && Arrays.equals(Place.keys(link)[1], mine), "Verbindung erneuert");
+        byte[] gift = scan(Place.seal(link, Place.gift("k1", "Mia", 20_000, Collections.emptyList(), "", now)));
+        try {
+            Pact.take(before, gift);
+            check(false, "alter Schlüssel liest Neues");
+        } catch (Pact.Wrong e) {
+            check(true, "");
+        }
+    }
+
     public static void main(String[] a) throws Exception {
         long now = 1_800_000_000_000L;
         List<Thing> kita = new ArrayList<>(), other = new ArrayList<>(), sommer = new ArrayList<>(), winter = new ArrayList<>();
@@ -130,6 +189,11 @@ public class Places {
         check(Place.addressees(kita, doc).size() == 2 && Place.detail(Place.letter(winter, scan(Place.publish(kita, doc)), now + 6), "who").isEmpty(), "an alle, ohne Namen der anderen");
         check(receive(kita, Place.seal(link, Place.answer("k1", "Mia", "fremd", Place.YES, "", now)), now).what == Place.Result.UNKNOWN, "Antwort auf Unbekanntes");
 
+        // Ein Code gilt eine Stunde, eine frühere Bitte um Löschung gilt nach einer neuen Übergabe nicht mehr.
+        check(receive(kita, Place.seal(link, Place.gift("k1", "Mia", 20_000, facts, "", now + 6)), now + 6 + Place.VALID + Baton.SKEW + 1).what == Place.Result.LATE, "abgelaufener Code");
+        List<String> früher = Place.seal(link, Place.bye("k1", "Mia", now + 7));
+        receive(kita, Place.seal(link, Place.gift("k1", "Mia", 20_000, facts, "", now + 8)), now + 8);
+        check(receive(kita, früher, now + 8).what == Place.Result.OLD && mia.count != 1, "alte Bitte um Löschung");
         // Bitte um Löschung.
         check(receive(kita, Place.seal(link, Place.bye("k1", "Mia", now + 9)), now + 9).what == Place.Result.BYE && mia.count == 1 && Place.addressees(kita, doc).size() == 1, "Löschung erbeten, bekommt nichts mehr");
         Place.remove(kita, mia);
@@ -202,6 +266,7 @@ public class Places {
         check(Place.pupils(s1.things).size() == 1, "Kind kommt zurück");
         s1.things.removeIf(x -> x.id.equals(zwei.id));
         s1.write();
+        sealed(seat);
         check(s1.gone(zwei.id) && Place.team(s1, k1, ich1.id, "").isEmpty() && !Place.ready(s1.things), "Ausgeschlossen: kein Empfänger mehr");
         // Eigener Name des Kindes bei der Organisation.
         check(Place.alias(link, "k1").isEmpty(), "ohne eigenen Namen");

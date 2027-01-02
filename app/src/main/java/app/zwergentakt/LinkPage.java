@@ -194,6 +194,24 @@ final class LinkPage {
             a.toast(T.t("Das können in eurer Familie nur Eltern ändern."));
             return;
         }
+        Thing former = Place.former(s.things, o);
+        if (former != null) {
+            new Popup(a).setTitle(T.t("Neuer Schlüssel von {0}?", o.name)).setMessage(T.t("Ihr seid schon mit einer Einrichtung dieses Namens verbunden, aber der Schlüssel ist ein anderer. Das ist richtig, wenn sie ihn erneuert hat. Frag dort nach und vergleiche die Prüfzahl:\n\n{0}", Pact.check(o.pub)))
+                    .setNegativeButton(T.t("Abbrechen"), null).setNeutralButton(T.t("Andere Einrichtung"), (d, w) -> connect(o)).setPositiveButton(T.t("Stimmt, erneuern"), (d, w) -> {
+                        Store now = home();
+                        Thing t = Place.find(now.things, former.id);
+                        if (t == null) return;
+                        Place.relink(t, o);
+                        changed(now);
+                        if (a.tab != MainActivity.LINKS) a.open(MainActivity.LINKS);
+                        choose(now.id, t.id);
+                    }).show();
+            return;
+        }
+        connect(o);
+    }
+
+    private void connect(Pact.Org o) {
         new Popup(a).setTitle(T.t("Mit {0} verbinden?", o.name))
                 .setMessage(T.t("Vergleiche die Prüfzahl mit der auf dem anderen Gerät:\n\n{0}\n\nStimmt sie, kommt der Code wirklich von dort. Noch werden keine Angaben übergeben.", Pact.check(o.pub)))
                 .setNegativeButton(T.t("Abbrechen"), null).setPositiveButton(T.t("Stimmt, verbinden"), (d, w) -> {
