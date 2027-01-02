@@ -140,6 +140,9 @@ public class Zwergen {
             }
             stable &= Zwergenfile.same(json, new JSONObject(o.toString()).toString());
         }
+        boolean even = true;
+        for (long x = 1798918306830L; x < 1798918306850L; x++) even &= Zwergenfile.same("{\"things\":[{\"id\":\"a1\",\"mod\":5,\"value\":" + x + "}]}", "{\"things\":[{\"id\":\"a1\",\"mod\":5,\"value\":" + (double) x + "}]}");
+        check(even, "Eine ganze Zahl bleibt dieselbe, auch als Kommazahl geschrieben");
         check(same, "300 zufällige Familien: jede Angabe kommt genau so zurück");
         check(twice, "Noch einmal gepackt ändert sich nichts");
         check(stable, "Andere Reihenfolge ergibt dieselben Fächer");

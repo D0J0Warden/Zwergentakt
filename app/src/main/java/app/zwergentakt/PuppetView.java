@@ -32,7 +32,10 @@ final class PuppetView extends Scenery {
     private boolean moved, spot;
     /** 0 = zu, 1 = offen. */
     private float curtain;
-    private boolean open = true;
+    private boolean open;
+    private Cry voice;
+    /** Ob die geführte Figur zu hören ist. */
+    private boolean voices = true;
     private int wide, high;
 
     PuppetView(Context c) {
@@ -47,8 +50,33 @@ final class PuppetView extends Scenery {
         fill();
         puppets.clear();
         held = null;
+        // Die Vorstellung beginnt erst mit einem Tipp auf den Vorhang.
         curtain = 0;
-        open = true;
+        open = false;
+        hush();
+    }
+
+    void voices(boolean on) {
+        voices = on;
+        if (!on) hush();
+    }
+
+    private void speak(int kind) {
+        hush();
+        if (!voices) return;
+        voice = new Cry(kind);
+        voice.start();
+    }
+
+    private void hush() {
+        if (voice != null) voice.drop();
+        voice = null;
+    }
+
+    @Override
+    void run(boolean on) {
+        super.run(on);
+        if (!on) hush();
     }
 
     /** Mehr Figuren, als nebeneinander passen, liegen auf mehreren Seiten. */
@@ -126,6 +154,12 @@ final class PuppetView extends Scenery {
                     grabX = 0;
                     grabY = -unit(held) * 0.25f;
                     puppets.add(held);
+                    speak(kind);
+                    return true;
+                }
+                // Vor dem geschlossenen Vorhang gibt es nichts anzufassen.
+                if (!open) {
+                    open = true;
                     return true;
                 }
                 float best = less() * 0.24f;
@@ -146,7 +180,8 @@ final class PuppetView extends Scenery {
                     // Wer angefasst wird, steht vorn.
                     puppets.remove(held);
                     puppets.add(held);
-                } else if (y < getHeight() * 0.13f || x < getWidth() * 0.07f || x > getWidth() * 0.93f || !open) open = !open;
+                    speak(held.kind);
+                } else if (y < getHeight() * 0.13f || x < getWidth() * 0.07f || x > getWidth() * 0.93f) open = false;
                 return true;
             case MotionEvent.ACTION_MOVE:
                 if (held == null) return true;
@@ -158,6 +193,7 @@ final class PuppetView extends Scenery {
                 held.y = Math.max(getHeight() * 0.09f + unit(held) * 0.5f, y + grabY);
                 return true;
             default:
+                hush();
                 if (held == null) return true;
                 // Zurück in die Kiste oder nur kurz angetippt.
                 if (y > floor() && (moved || startY > floor())) {
@@ -218,7 +254,7 @@ final class PuppetView extends Scenery {
     @Override
     void actors(Canvas c, long now) {
         double t = now / 1000.0;
-        float w = getWidth(), h = getHeight(), top = floor();
+        float w = getWidth(), h = getHeight();
         // Bühnenboden.
         fill.setColor(INK);
         path.reset();
@@ -227,22 +263,26 @@ final class PuppetView extends Scenery {
         path.lineTo(w, h);
         path.close();
         c.drawPath(path, fill);
-        for (Puppet p : puppets) {
-            float u = unit(p), y = p.y - jump(p.hop, now) * u * 0.5f;
-            boolean air = Shade.air(p.kind);
-            if (p == held) {
-                fill.setColor(tone(0.7f));
-                c.drawRect(p.x - less() * 0.006f, y, p.x + less() * 0.006f, top, fill);
-            } else if (air) y += (float) Math.sin(t * 1.1 + p.x) * u * 0.06f;
-            // Nur wer geführt wird, bewegt Beine und Räder schnell, die anderen atmen nur.
-            if (!air) y += u * 0.4f;
-            player(c, p.kind, p.x, y, u, p.left, air || p == held ? t : t * 0.25, p.trick, now);
-            trick(c, p.kind, p.x, y, u, p.left, p.trick, now);
-        }
+        for (Puppet p : puppets) puppet(c, p, t, now);
         heaps(c, now);
         air(c, t);
         curtain(c, t);
+        // Wer bei geschlossenem Vorhang aufgestellt wird, bleibt bis zum Loslassen zu sehen.
+        if (held != null && curtain < 0.9f) puppet(c, held, t, now);
         box(c, t);
+    }
+
+    private void puppet(Canvas c, Puppet p, double t, long now) {
+        float u = unit(p), top = floor(), y = p.y - jump(p.hop, now) * u * 0.5f;
+        boolean air = Shade.air(p.kind);
+        if (p == held) {
+            fill.setColor(tone(0.7f));
+            c.drawRect(p.x - less() * 0.006f, y, p.x + less() * 0.006f, top, fill);
+        } else if (air) y += (float) Math.sin(t * 1.1 + p.x) * u * 0.06f;
+        // Nur wer geführt wird, bewegt Beine und Räder schnell, die anderen atmen nur.
+        if (!air) y += u * 0.4f;
+        player(c, p.kind, p.x, y, u, p.left, air || p == held ? t : t * 0.25, p.trick, now);
+        trick(c, p.kind, p.x, y, u, p.left, p.trick, now);
     }
 
     private void curtain(Canvas c, double t) {
@@ -277,6 +317,18 @@ final class PuppetView extends Scenery {
             c.scale(r, getHeight() * (0.035f + 0.003f * (float) Math.sin(t * 0.8 + i)));
             c.drawCircle(0, 0, 1, fill);
             c.restore();
+        }
+        if (curtain > 0.25f) return;
+        // Zwei Pfeile nach außen: Hier antippen, dann geht er auf.
+        float x = w / 2, y = floor() * 0.55f, tip = less() * 0.045f, go = tip * (1.5f + 0.25f * (float) Math.sin(t * 2.2));
+        fill.setColor(Ui.mix(INK, light, 0.85f * (1 - curtain * 4)));
+        for (int side = -1; side <= 1; side += 2) {
+            path.reset();
+            path.moveTo(x + side * (go + tip), y);
+            path.lineTo(x + side * go, y - tip);
+            path.lineTo(x + side * go, y + tip);
+            path.close();
+            c.drawPath(path, fill);
         }
     }
 

@@ -168,7 +168,7 @@ final class Sounds {
         volume = percent * percent / 10_000f;
     }
 
-    private static AudioAttributes attributes() {
+    static AudioAttributes attributes() {
         return new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA)
                 .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build();
     }

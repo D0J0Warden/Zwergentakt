@@ -16,8 +16,8 @@ import java.time.LocalDate;
 final class Theater {
     private static final int OFF = 0, WATCH = 1, PLAY = 2, SEEK = 3, TALE = 4, HANDS = 5;
     static final String[] MODES = {"Aus", "Zuschauen", "Theater spielen", "Suchspiel", "Geschichten", "Schatten mit der Hand"};
-    /** Google Play führt die App „ab 18, für Eltern“. Was ein Kind selbst bedient, fehlt dort deshalb, siehe playstore/ANLEITUNG.md. */
-    private static final int[] OFFERED = Edition.medical ? new int[] {OFF, WATCH, PLAY, SEEK, TALE, HANDS} : new int[] {OFF, WATCH, TALE, HANDS};
+    /** Google Play führt die App „ab 18, für Eltern“. Das Suchspiel, bei dem das Kind tippt, fehlt dort deshalb, das Theater spielen die Eltern vor, siehe playstore/ANLEITUNG.md. */
+    private static final int[] OFFERED = Edition.medical ? new int[] {OFF, WATCH, PLAY, SEEK, TALE, HANDS} : new int[] {OFF, WATCH, PLAY, TALE, HANDS};
     private static final int[] FACES = {Shade.HARE, Shade.FOX, Shade.OCTOPUS, Shade.ROCKET, Shade.COW, Shade.FIRE, Shade.TIGER, Shade.PENGUIN, Shade.CASTLE};
     private static final float[] SCALES = {0.68f, 1, 1.4f};
     private static final int PAPER = 0xFFF3DCC4, WOOD = 0xFF3A261B;
@@ -30,7 +30,7 @@ final class Theater {
     private int mode, world, season, tale, page, hand, light, size;
     /** 0 = aus, 1 = leise, 2 = etwas lauter. */
     private int sound;
-    private boolean hard, more, running;
+    private boolean hard, more, running, voices;
     private final boolean birthday;
     private Scenery scenery;
     private HandView hands;
@@ -56,6 +56,7 @@ final class Theater {
         season = limit(prefs.getInt("season", World.AUTO), World.SEASONS.length);
         sound = limit(prefs.getInt("sound", 0), 3);
         hard = prefs.getBoolean("hard", false);
+        voices = prefs.getBoolean("voices", true);
         size = limit(prefs.getInt("size", 1), SCALES.length);
         birthday = birthday();
         options();
@@ -85,7 +86,7 @@ final class Theater {
     }
 
     private void save() {
-        prefs.edit().putInt("theater", mode).putInt("world", world).putInt("season", season).putInt("sound", sound).putInt("size", size).putBoolean("hard", hard).apply();
+        prefs.edit().putInt("theater", mode).putInt("world", world).putInt("season", season).putInt("sound", sound).putInt("size", size).putBoolean("hard", hard).putBoolean("voices", voices).apply();
     }
 
     private int seasonNow() {
@@ -136,10 +137,19 @@ final class Theater {
         }), Ui.full(a, 6));
         if (mode == OFF) return;
         box.addView(note(T.t(mode == WATCH ? "Die Figuren kommen von selbst. Tipp sie an, dann hüpfen sie. Ein Tipp daneben schickt eine neue los."
-                : mode == PLAY ? "Zieht die Figuren aus der Kiste und führt sie mit dem Finger. Zurück in die Kiste räumt sie weg, ein Tipp auf den Vorhang macht ihn zu und auf. Ab etwa 3 Jahren."
+                : mode == PLAY ? "Zum Vorspielen: Zieht die Figuren aus der Kiste und führt sie mit dem Finger. Zurück in der Kiste sind sie aufgeräumt. Ein Tipp auf den geschlossenen Vorhang öffnet ihn, ein Tipp auf den Rand schließt ihn."
                 : mode == SEEK ? "„Wo ist der Igel?“ Lest die Frage vor, euer Kind tippt. Das Alter ist nur ein Anhaltspunkt."
                 : mode == TALE ? "Zum Vorlesen, die Schatten spielen dazu."
                 : "Zum Nachmachen an der Wand. Zuschauen ab dem Babyalter, mitmachen ab etwa 4 Jahren.")), Ui.full(a, 6));
+        if (mode == PLAY) {
+            if (Edition.medical) box.addView(note(T.t("Selbst spielen können Kinder ab etwa 3 Jahren.")), Ui.full(a, 2));
+            box.addView(label("Geräusche der Figuren"), Ui.full(a, 10));
+            box.addView(Ui.choice(a, new String[] {"Aus", "An"}, voices ? 1 : 0, i -> {
+                voices = i == 1;
+                save();
+                if (scenery instanceof PuppetView) ((PuppetView) scenery).voices(voices);
+            }), Ui.full(a, 6));
+        }
         if (mode == SEEK) box.addView(Ui.choice(a, new String[] {"Leicht, ab etwa 2 Jahren", "Versteckt, ab etwa 3 Jahren"}, hard ? 1 : 0, i -> {
             hard = i == 1;
             save();
@@ -308,7 +318,11 @@ final class Theater {
         line = null;
         quiet();
         if (mode == WATCH) begin(new ShadowView(a), world);
-        else if (mode == PLAY) begin(new PuppetView(a), world);
+        else if (mode == PLAY) {
+            PuppetView v = new PuppetView(a);
+            v.voices(voices);
+            begin(v, world);
+        }
         else if (mode == SEEK) seek();
         else if (mode == TALE) tale();
         else if (mode == HANDS) hands();
