@@ -40,7 +40,7 @@ final class StartPage {
 
     /** Ob an die fehlende Sicherung erinnert werden soll. „Ohne Sicherung weiter“ beendet das. */
     static boolean backupOpen(Context c, Store s) {
-        return !AutoBackup.active(c) && AutoBackup.saved(c) < LocalDate.now().toEpochDay() - 30 && !prefs(c).getBoolean("noBackup", false) && s.sleeps.size() + s.events.size() >= 10;
+        return Children.saves(c) && !AutoBackup.active(c) && AutoBackup.saved(c) < LocalDate.now().toEpochDay() - 30 && !prefs(c).getBoolean("noBackup", false) && s.sleeps.size() + s.events.size() >= 10;
     }
 
     /** Erinnert daran, dass alle Werte nur Richtwerte sind. */
@@ -61,6 +61,9 @@ final class StartPage {
     }
 
     void go(int step) {
+        // Sicherungen sind Sache der Eltern, die Frage danach entfällt auf allen anderen Handys.
+        int now = prefs(a).getInt("step", 0);
+        if (step == BACKUP && !Children.saves(a)) step = now == REMIND || now == HOW ? NEED : a.store.tracks(Track.SLEEP) ? REMIND : HOW;
         tour.trying(-1);
         prefs(a).edit().putInt("step", step).apply();
         a.open(MainActivity.START);
@@ -377,6 +380,7 @@ final class StartPage {
         fold(page, "🗄️", T.t("Was passiert nach einem Termin?"), T.t("Sechs Stunden nach dem Beginn, bei Terminen mit Ende nach dem Ende, fragt die App in einem Fenster, ob der Termin erledigt ist. „Erledigt“ legt ihn ins Archiv, „Verschieben“ gibt ihm einen neuen Tag, und bei „Später“ fragt sie am nächsten Tag noch einmal. Das Archiv steht unten bei den Terminen. Gefragt wird nur, wer den Termin ändern darf, und nur bei einmaligen Terminen der letzten zwei Wochen.\n\nMit „Gelesen“ verschwindet ein Termin von „Heute“, aber nur auf diesem Handy. Die Erinnerung kommt trotzdem.") + "\n\n" + T.t("Termine zur Müllabfuhr hakt die App ohne Frage ab."));
         fold(page, "🔁", T.t("Wie lasse ich einen Termin einmal ausfallen?"), T.t("Tippe am Termin auf den Papierkorb und dann auf „Nur am“ mit dem Tag. Oder öffne den Termin und tippe unter „Mehr“ auf „Einmal ausfallen lassen“. Dort holst du den Tag auch wieder zurück."));
         fold(page, "📥", T.t("Kann ich Termine aus einem anderen Kalender übernehmen?"), T.t("Ja, aus einer Kalenderdatei mit der Endung .ics. Viele Kalender, Schulen, Vereine und Abfallbetriebe bieten sie an. Eltern lesen sie unter „Alle Termine“, „Archiv, Export und mehr“ ein und wählen vorher aus, was übernommen wird. Gelesen wird nur auf diesem Gerät. Ändert sich der andere Kalender, liest du die Datei neu ein. Was schon eingetragen ist, kommt nicht doppelt."));
+        fold(page, "🗑️", T.t("Was mache ich mit dem Abfallkalender im neuen Jahr?"), T.t("Lies die neue Datei eures Entsorgers im Müllkalender ein. Die App findet eure Tonnen wieder und ergänzt die Tage, was vom alten Jahr noch fehlt, bleibt stehen. Ab November erinnert sie dich jeden Samstag daran, bis die neuen Tage da sind. Auf der Seite schaltest du das ab und merkst dir die Internetseite eures Entsorgers. Ein fester Rhythmus läuft ohne neue Datei weiter."));
         fold(page, "📤", T.t("Kann ich unsere Termine in einen anderen Kalender mitnehmen?"), T.t("Ja. Unter „Alle Termine“, „Archiv, Export und mehr“, „Kalender exportieren“ speicherst du eine Kalenderdatei mit der Endung .ics. Google Kalender, Outlook, Apple und viele andere lesen sie ein. Private Termine fehlen darin ganz. Die Datei ist eine Momentaufnahme: Ändert sich bei euch etwas, speicherst du sie neu."));
         fold(page, "💶", T.t("Wer sieht den Budgetplaner?"), T.t(MONEY));
         fold(page, "👵", T.t("Wie kommen Großeltern und andere dazu?"), T.t("Das entscheidest du für jede Person.\n\nIn der Familie: Tippe unter „Mehr“, „Familie“ auf „Person hinzufügen“, wähle die Rolle und lade sie auf ihr eigenes Handy ein. Sie sieht dann jederzeit, was die Rolle erlaubt. Das kann auch eine Rolle sein, die du selbst angelegt hast. Ihr braucht dafür eine gemeinsame Datei, zum Beispiel in Google Drive.\n\nNur zur Betreuung: Unter „Orga“, „Betreuung“ übergibst du die Kinder für eine bestimmte Zeit, dafür genügen QR-Codes. Außerhalb einer Übergabe ist dort nichts zu sehen, und Rollen gelten nicht.\n\nIst jemand bisher nur über die Betreuung verbunden, tippe dort auf „Fest in die Familie aufnehmen“ und schicke die Einladung."));
@@ -386,6 +390,7 @@ final class StartPage {
         fold(page, "📷", T.t("Wo liest die App Text aus Bildern?"), T.t(READ));
         fold(page, "🗂️", T.t("Was ist die Datei mit der Endung .zwergenfile?"), T.t(FILE) + " " + T.t(Sync.SLOW) + " " + T.t(Sync.NAME));
         fold(page, "👨‍👩‍👧", T.t("Wie läuft die Umstellung bei mehreren Familien?"), T.t("Jede Familie hat ihre eigene Datei und stellt für sich um, sobald alle Handys dieser Familie Version 6.0 haben. Nutzt in einer Familie noch jemand eine ältere Version, wartet nur diese Familie. Ihr könnt überall ganz normal weiter eintragen, auch bei einem Kind, das in mehreren Familien ist. Den Stand jeder Familie siehst du unter „Mehr“, „Familie“."));
+        fold(page, "💾", T.t("Wer darf Sicherungen anlegen?"), T.t(BackupForm.WHO));
         fold(page, "🧒", T.t("Wie lösche ich eine Familie samt Kindern?"), T.t("Öffne unter „Mehr“, „Familie“ die Familie, tippe jedes Kind an und wähle „Von diesem Handy entfernen“. Erst danach entfernst du ganz unten die Familie. Das ist Absicht und ein Schutz: Vielleicht hat nur dieses Handy die Einträge des Kindes. Entfernst du die Familie zuerst, bleiben ihre Kinder und kommen in eine andere oder neue Familie. Speichere vorher eine Sicherung, falls du die Einträge noch brauchst.\n\nEine Familie und ein Kind bleiben immer auf dem Handy. Soll die einzige Familie weg, lege vorher eine weitere mit einem neuen Kind an. Auf anderen Handys und in der gemeinsamen Datei ändert sich nichts."));
         fold(page, "🏫", T.t("Wie funktioniert es mit Kita, Schule und Verein? (Beta)"), T.t(PLACE));
         fold(page, "🔐", T.t("Wer kann unsere Familiendatei noch lesen, wenn ich jemanden entferne?"), T.t(GONE));
@@ -635,6 +640,13 @@ final class StartPage {
         point(page, "📅", T.t("Reiter Orga"), T.t("Dort findest du Termine, Impfungen, Notfallkarte, Kita und Schule."));
         point(page, "⭐", T.t("Sterne"), T.t("Tippe bei einem Punkt auf den Stern, dann steht er ganz vorn."));
         point(page, "👆", T.t("Wischen"), T.t("Nach links oder rechts wechselst du zwischen den Seiten. Der grüne Streifen links oben hält deine Favoriten bereit, zieh ihn heraus."));
+        Store home = a.team.home();
+        if (home.role == Role.PARENT && !carer(a)) {
+            point(page, "🗑️", Beta.name(BinPage.NAME), T.t("Lies den Abfallkalender eures Entsorgers ein, dann erinnert dich die App am Abend vor der Abholung."));
+            button(page, T.t("Müllkalender öffnen"), false, () -> a.open(MainActivity.BINS));
+            page.addView(Ui.text(a, T.t("Ab November jede Woche an den neuen Abfallkalender erinnern"), 15, Ui.TEXT), Ui.full(a, 12));
+            page.addView(Ui.choice(a, new String[] {T.t("An"), T.t("Aus")}, Bins.yearly(a, home.role, a.bins.any()) ? 0 : 1, i -> a.bins.yearly(i == 0)), Ui.full(a, 6));
+        }
         point(page, "🤍", T.t("Nur eine Unterstützung"), supportText());
         prefs(a).edit().putBoolean("support", true).apply();
         button(page, T.t("Weiter zum Ausprobieren"), true, () -> go(TOUR));

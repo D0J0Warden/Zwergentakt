@@ -5028,3 +5028,27 @@ Nicht abgeholt? Tippe für einen neuen Tag.	Not collected? Tap to choose a new d
 Zuletzt abgeholt	Recently collected
 Zurückholen und verschieben	Bring back and move
 Termine zur Müllabfuhr hakt die App ohne Frage ab.	The app ticks off waste collection appointments without asking.
+Ab November jede Woche an den neuen Abfallkalender erinnern	Remind about the new waste calendar every week from November
+Das ist keine Internetadresse.	That is not a web address.
+Der Hinweis kommt samstags, nur auf diesem Handy, und hört auf, sobald die Tage für das neue Jahr eingetragen sind. Ein fester Rhythmus läuft ohne neue Datei weiter.	The notice comes on Saturdays, only on this phone, and stops as soon as the days for the new year are entered. A fixed rhythm continues without a new file.
+Dort gibt es jedes Jahr die neue Datei. Die Adresse bleibt nur auf diesem Handy.	The new file is there every year. The address stays on this phone only.
+Für {0} fehlen noch die Abholungen. Tippe, um den Kalender einzulesen.	Collections for {0} are still missing. Tap to import the calendar.
+Für {0} ist noch keine Abholung eingetragen. Lies die neue Datei eures Entsorgers ein oder trage die Tage von Hand ein.	No collection is entered for {0} yet. Import your waste company’s new file or enter the days by hand.
+Internetseite eures Entsorgers	Your waste company’s website
+Internetseite eures Entsorgers merken	Remember your waste company’s website
+Lies den Abfallkalender eures Entsorgers ein, dann erinnert dich die App am Abend vor der Abholung.	Import your waste company’s calendar and the app reminds you the evening before each collection.
+Lies die neue Datei eures Entsorgers im Müllkalender ein. Die App findet eure Tonnen wieder und ergänzt die Tage, was vom alten Jahr noch fehlt, bleibt stehen. Ab November erinnert sie dich jeden Samstag daran, bis die neuen Tage da sind. Auf der Seite schaltest du das ab und merkst dir die Internetseite eures Entsorgers. Ein fester Rhythmus läuft ohne neue Datei weiter.	Import your waste company’s new file in the waste calendar. The app recognises your bins and adds the days, and whatever is left of the old year stays. From November it reminds you every Saturday until the new days are there. On that page you can turn this off and save your waste company’s website. A fixed rhythm continues without a new file.
+Lies einmal im Jahr die Kalenderdatei eures Entsorgers ein. Dann steht die Abholung in „Alle Termine“, und die App erinnert dich am Abend vorher. Ab November sagt sie jede Woche Bescheid, bis der Kalender für das neue Jahr da ist. Das lässt sich auf der Seite abschalten.	Import your waste company’s calendar file once a year. Collections then appear in “All appointments” and the app reminds you the evening before. From November it tells you every week until the calendar for the new year is there. You can turn that off on the page.
+Müllkalender öffnen	Open waste calendar
+Noch hinbringen	Still to drop off
+Ort, Uhrzeit oder Hinweis	Place, time or note
+Seite eures Entsorgers öffnen	Open your waste company’s website
+Tage, die schon drin sind, bleiben erhalten.	Days already entered are kept.
+Tippe auf „Aus einer Kalenderdatei“ oder auf „Tonne hinzufügen“. Habt ihr die Datei gerade nicht, geh einfach weiter.	Tap “From a calendar file” or “Add bin”. If you don’t have the file at hand, just carry on.
+Was mache ich mit dem Abfallkalender im neuen Jahr?	What do I do with the waste calendar in the new year?
+Neuer Abfallkalender	New waste calendar
+Nur für Familienadmins	Family admins only
+Wer darf Sicherungen anlegen?	Who can create backups?
+Sicherungen nur für Familienadmins	Backups for family admins only
+Sicherungen anlegen und einlesen können nur Familienadmins, also alle mit der Rolle „Eltern“. Das gilt auch für die automatische Sicherung, die lesbare Kopie und die ZIP-Datei mit Fotos. Wer in mehreren Familien ist, sichert nur die, in denen die Rolle „Eltern“ gilt. Ein neues Handy ohne Familie kann eine Sicherung einlesen.	Only family admins, that is everyone with the role “Parents”, can create and import backups. This also applies to the automatic backup, the readable copy and the ZIP file with photos. If you are in several families, you back up only those where you have the role “Parents”. A new phone without a family can import a backup.
+Anlegen und einlesen können sie nur Handys mit der Rolle „Eltern“. Private Termine auf anderen Handys haben deshalb keine Sicherung.	Only phones with the role “Parents” can create and import them. Private appointments on other phones therefore have no backup.

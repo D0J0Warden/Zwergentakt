@@ -81,6 +81,7 @@ final class AlbumPage {
             most += STEP;
             a.render();
         }), Ui.full(a, 10));
+        if (!Children.saves(a)) return;
         page.addView(Ui.title(a, T.t("Fotos und Sprachnotizen sichern")));
         page.addView(Ui.text(a, T.t("Für ein neues Handy: zuerst die normale Sicherung einlesen, danach diese ZIP-Datei."), 14, Ui.DIM));
         LinearLayout row = Ui.row(a);

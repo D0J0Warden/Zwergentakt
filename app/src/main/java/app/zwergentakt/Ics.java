@@ -100,7 +100,7 @@ final class Ics {
 
     /** Ein Eintrag der Datei. Kennt die App seine Wiederholung nicht, sind es mehrere Termine. */
     static final class Found {
-        String title = "", note = "";
+        String title = "", note = "", place = "", about = "";
         final List<Appointment> dates = new ArrayList<>();
         /** Die Wiederholung geht weiter, als die App sie übernimmt. */
         boolean partly;
@@ -244,7 +244,10 @@ final class Ics {
         Found f = new Found();
         String title = e.text("SUMMARY").replaceAll("\\s+", " "), place = e.text("LOCATION"), about = e.text("DESCRIPTION");
         f.title = title.isEmpty() ? T.t("Termin") : title.length() > 200 ? title.substring(0, 200) : title;
-        f.note = place.isEmpty() || about.isEmpty() ? place + about : place + "\n" + about;
+        f.place = place.replaceAll("\\s+", " ");
+        f.about = about.length() > 1000 ? about.substring(0, 1000) : about;
+        // Manche Kalender wiederholen den Ort in der Beschreibung.
+        f.note = place.isEmpty() || about.contains(place) ? about : about.isEmpty() ? place : place + "\n" + about;
         if (f.note.length() > 1000) f.note = f.note.substring(0, 1000) + "…";
         int span = (int) length(e, from, z);
         LocalDate first = from.at.toLocalDate();

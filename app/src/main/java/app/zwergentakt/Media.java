@@ -175,8 +175,8 @@ final class Media {
         int n = 0;
         try (ZipOutputStream out = new ZipOutputStream(target)) {
             List<Integer> folders = new ArrayList<>();
-            for (int id : Children.ids(c)) folders.add(id);
-            for (int id : Homes.ids(c)) folders.add(id);
+            for (int id : Children.saved(c)) folders.add(id);
+            for (int id : Homes.ids(c)) if (Sync.role(c, id) == Role.PARENT) folders.add(id);
             for (int id : folders) {
                 for (int k = 0; k < 2; k++) {
                     File[] all = folder(c, id, k == 1).listFiles();

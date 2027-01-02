@@ -65,6 +65,8 @@ final class IcsForm {
             }
         }
         String text = new String(all.toByteArray(), "UTF-8");
+        // Ältere Kalender schreiben Umlaute noch anders.
+        if (text.indexOf('\uFFFD') >= 0) text = new String(all.toByteArray(), "ISO-8859-1");
         if (!Ics.is(text)) {
             a.toast(T.t("Das ist keine Kalenderdatei. Sie endet meist auf .ics."));
             return null;

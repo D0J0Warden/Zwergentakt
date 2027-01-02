@@ -12,6 +12,14 @@ import java.util.List;
 final class BackupForm {
     private BackupForm() {}
 
+    /** Sicherungen sind Sache der Eltern. Alle anderen sehen, warum es hier nicht weitergeht. */
+    static void admins(MainActivity a, Runnable then) {
+        if (Children.saves(a)) ParentLock.guard(a, ParentLock.DATA, then);
+        else new Popup(a).setTitle(T.t("Nur für Familienadmins")).setMessage(T.t(WHO)).setPositiveButton(T.t("Gut"), null).show();
+    }
+
+    static final String WHO = "Sicherungen anlegen und einlesen können nur Familienadmins, also alle mit der Rolle „Eltern“. Das gilt auch für die automatische Sicherung, die lesbare Kopie und die ZIP-Datei mit Fotos. Wer in mehreren Familien ist, sichert nur die, in denen die Rolle „Eltern“ gilt. Ein neues Handy ohne Familie kann eine Sicherung einlesen.";
+
     static void save(MainActivity a) {
         if (!Children.several(a)) {
             a.saveBackup(-1);
@@ -25,7 +33,7 @@ final class BackupForm {
         }));
         box.addView(Ui.text(a, T.t("Diese Sicherung ist nur für dich. Lege sie nicht in einen Ordner, den andere sehen.") + (Keys.mixed(a) ? " " + T.t("Ohne eigenes Passwort öffnet sie jeder eurer Einladungscodes.") : ""), 14, Ui.DIM), Ui.full(a, 6));
         box.addView(Ui.text(a, T.t("Oder nur ein Kind, zum Beispiel zum Weitergeben:"), 15, Ui.TEXT), Ui.full(a, 18));
-        for (int id : Children.own(a)) {
+        for (int id : Children.saved(a)) {
             if (new Store(a, id).hasBirthDay) box.addView(Ui.button(a, T.t("Nur {0}", Children.name(a, id)), false, v -> {
                 shown[0].dismiss();
                 a.saveBackup(id);

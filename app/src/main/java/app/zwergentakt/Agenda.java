@@ -8,7 +8,7 @@ import java.util.List;
 
 /** Der Kalender zum Mitnehmen: die Zeilen für die Tabelle und für das PDF (AgendaPdf). */
 final class Agenda {
-    static final int DATE = 0, SCHOOL = 1, CLOSED = 2, BIRTH = 3, FREE = 4;
+    static final int DATE = 0, SCHOOL = 1, CLOSED = 2, BIRTH = 3, FREE = 4, BIN = 5;
     private static final DateTimeFormatter DAY = DateTimeFormatter.ofPattern("dd.MM.yyyy"), TIME = DateTimeFormatter.ofPattern("HH:mm");
 
     static final class Line {
@@ -23,6 +23,8 @@ final class Agenda {
         private long start;
         final String title, kind, note;
         String who;
+        /** Eigene Farbe auf dem Papier, 0 = die der Art. */
+        int color;
         private final Object item;
         /** Beginn und Ende in Millisekunden, 0 = ganze Tage. Gleich = ohne Ende. */
         private long begin, end;
@@ -100,6 +102,16 @@ final class Agenda {
     /** Das Essen zu Hause als ganze Tage dazu, nach Tag einsortiert. */
     static void meals(List<Line> l, List<Thing> meals) {
         for (Thing t : meals) l.add(new Line(DATE, t.at, t.at, "", T.t(DinnerPage.SLOTS[DinnerPage.slot(t)]) + ": " + t.title, T.t(DinnerPage.NAME), "", "", t));
+        l.sort((x, y) -> x.from != y.from ? Long.compare(x.from, y.from) : x.time.compareTo(y.time));
+    }
+
+    /** Was die Müllabfuhr wann holt, als ganze Tage dazu. */
+    static void bins(List<Line> l, List<Thing> bins, long from, long to) {
+        for (java.util.Map.Entry<Long, List<Thing>> e : Bins.ahead(bins, from, (int) (to - from) + 1).entrySet()) for (Thing t : e.getValue()) {
+            Line x = new Line(BIN, e.getKey(), e.getKey(), "", T.t(t.title), T.t("Müllabfuhr"), "", Bins.note(t, e.getKey()).replace("\n", "; "), t);
+            x.color = Bins.PRINT[Bins.kind(t)];
+            l.add(x);
+        }
         l.sort((x, y) -> x.from != y.from ? Long.compare(x.from, y.from) : x.time.compareTo(y.time));
     }
 

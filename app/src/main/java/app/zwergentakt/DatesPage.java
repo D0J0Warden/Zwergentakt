@@ -261,10 +261,11 @@ final class DatesPage {
         return l;
     }
 
-    /** Die Zeilen für den Export, auf Wunsch mit dem Essensplan. */
-    private List<Agenda.Line> lines(long from, long to, boolean notes, boolean meals) {
+    /** Die Zeilen für den Export, auf Wunsch mit Essensplan und Müllabfuhr. */
+    private List<Agenda.Line> lines(long from, long to, boolean notes, boolean meals, boolean waste) {
         List<Agenda.Line> l = Agenda.lines(span(from, to), free(from, to), from, to, notes, a.zone);
         if (meals && !cakes()) Agenda.meals(l, a.dinner.between(from, to));
+        if (waste && a.bins.here()) Agenda.bins(l, a.bins.things(), from, to);
         return l;
     }
 
@@ -444,7 +445,7 @@ final class DatesPage {
         }
         int start = calendar.shown() == null ? 1 : 0;
         int[] pick = {start, 0};
-        boolean[] list = {false}, food = {false};
+        boolean[] list = {false}, food = {false}, waste = {bins()};
         LinearLayout box = a.life.form(), view = Ui.column(a), full = Ui.column(a);
         TextView days = Ui.text(a, "", 14, Ui.DIM);
         Runnable show = () -> days.setText(T.t("{0} bis {1}", LifePage.date(spans.get(pick[0])[0].toEpochDay()), LifePage.date(spans.get(pick[0])[1].toEpochDay())));
@@ -474,7 +475,11 @@ final class DatesPage {
             view.setVisibility(list[0] ? android.view.View.GONE : android.view.View.VISIBLE);
             full.setVisibility(list[0] ? android.view.View.VISIBLE : android.view.View.GONE);
         }), Ui.full(a, 6));
-        if (!cakes() && a.dinner.any()) {
+        if (kind == ALL && a.bins.here()) {
+            box.addView(Ui.text(a, T.t("Müllabfuhr"), 15, Ui.TEXT), Ui.full(a, 14));
+            box.addView(Ui.choice(a, new String[] {T.t("Weglassen"), T.t("Mitnehmen")}, waste[0] ? 1 : 0, i -> waste[0] = i == 1), Ui.full(a, 6));
+        }
+        if (!cakes() && kind != BINS && a.dinner.any()) {
             box.addView(Ui.text(a, T.t("Essensplan (Beta)"), 15, Ui.TEXT), Ui.full(a, 14));
             box.addView(Ui.choice(a, new String[] {T.t("Weglassen"), T.t("Mitnehmen")}, 0, i -> food[0] = i == 1), Ui.full(a, 6));
         }
@@ -488,7 +493,7 @@ final class DatesPage {
         AlertDialog[] d = {null};
         view.addView(Ui.button(a, "🖼️  " + T.t("Als Bild versenden"), true, v -> {
             d[0].dismiss();
-            image(spans.get(pick[0]), food[0]);
+            image(spans.get(pick[0]), food[0], waste[0]);
         }), Ui.full(a, 14));
         for (int i = 0; i < 5; i++) {
             boolean only = i < 2;
@@ -498,8 +503,8 @@ final class DatesPage {
                 LocalDate[] r = spans.get(pick[0]);
                 // Android kann die App schließen, während die Dateiauswahl offen ist.
                 a.getSharedPreferences("dates", android.content.Context.MODE_PRIVATE).edit().putLong("from", r[0].toEpochDay()).putLong("to", r[1].toEpochDay())
-                        .putBoolean("notes", !only && pick[1] == 1).putBoolean("list", !only).putBoolean("meals", food[0]).putInt("kind", kind).putString("who", who).commit();
-                a.saveDates(form, (cakes() ? T.t("Geburtstagskalender") : T.t("Kalender")) + " " + r[0] + " " + r[1]);
+                        .putBoolean("notes", !only && pick[1] == 1).putBoolean("list", !only).putBoolean("meals", food[0]).putBoolean("waste", waste[0]).putInt("kind", kind).putString("who", who).commit();
+                a.saveDates(form, (cakes() ? T.t("Geburtstagskalender") : kind == BINS ? T.t("Müllkalender") : T.t("Kalender")) + " " + r[0] + " " + r[1]);
             }), Ui.full(a, i == 2 ? 14 : 8));
         }
         a.life.hint(box, T.t("Die .ics-Datei lesen zum Beispiel Google Kalender, Outlook und Apple ein. Private Termine fehlen darin ganz. Spätere Änderungen kommen dort nicht von selbst an."));
@@ -509,11 +514,11 @@ final class DatesPage {
     }
 
     /** Die Kalenderansicht als Bild, gleich zum Teilen. */
-    private void image(LocalDate[] r, boolean meals) {
+    private void image(LocalDate[] r, boolean meals, boolean waste) {
         long from = r[0].toEpochDay(), to = r[1].toEpochDay();
         android.graphics.Bitmap b = null;
         try {
-            b = AgendaPdf.image(lines(from, to, false, meals), r[0], r[1], topic());
+            b = AgendaPdf.image(lines(from, to, false, meals, waste), r[0], r[1], topic());
             java.io.File f = Media.shared(a, "Zwergentakt-Kalender-" + r[0] + ".png");
             try (java.io.OutputStream out = new java.io.FileOutputStream(f)) {
                 if (!b.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, out)) throw new java.io.IOException("Bild");
@@ -528,7 +533,7 @@ final class DatesPage {
 
     /** Überschrift auf jedem Blatt. */
     private String topic() {
-        return cakes() ? T.t("Geburtstagskalender") : who.isEmpty() ? T.t("Alle Termine") : T.t("Für: {0}", who);
+        return cakes() ? T.t("Geburtstagskalender") : kind == BINS ? T.t("Müllkalender") : who.isEmpty() ? T.t("Alle Termine") : T.t("Für: {0}", who);
     }
 
     private String about() {
@@ -541,7 +546,7 @@ final class DatesPage {
         kind = p.getInt("kind", ALL);
         who = p.getString("who", "");
         long from = p.getLong("from", today()), to = p.getLong("to", today());
-        List<Agenda.Line> l = lines(from, to, p.getBoolean("notes", false), p.getBoolean("meals", false));
+        List<Agenda.Line> l = lines(from, to, p.getBoolean("notes", false), p.getBoolean("meals", false), p.getBoolean("waste", false));
         if (form == PDF) AgendaPdf.write(out, l, LocalDate.ofEpochDay(from), LocalDate.ofEpochDay(to), topic(), p.getBoolean("list", true));
         else out.write((form == ICS ? Agenda.ics(l, System.currentTimeMillis()) : Agenda.csv(l)).getBytes("UTF-8"));
     }

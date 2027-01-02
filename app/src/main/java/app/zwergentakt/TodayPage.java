@@ -557,6 +557,7 @@ final class TodayPage {
         if (!food()) hint(texts, actions, T.t("Heute gibt es"), a.school.mealToday(), MainActivity.MEALS);
         hint(texts, actions, T.t("Heute zu Hause"), ParentLock.veil(a, MainActivity.DINNER, a.dinner.today()), MainActivity.DINNER);
         hint(texts, actions, T.t("Müllabfuhr"), ParentLock.veil(a, MainActivity.BINS, a.bins.soon()), MainActivity.BINS);
+        hint(texts, actions, T.t(Bins.NEW), a.bins.fresh(), MainActivity.BINS);
         hint(texts, actions, T.t("Reise-Packlisten"), ParentLock.veil(a, MainActivity.TRIP, a.trips.soon()), MainActivity.TRIP);
         hint(texts, actions, T.t("Hausaufgaben und Arbeiten"), a.life.tasksDue(), MainActivity.TASKS);
         hint(texts, actions, T.t("Stundenplan"), a.life.schoolBag(), MainActivity.SCHOOL);

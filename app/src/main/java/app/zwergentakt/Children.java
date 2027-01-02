@@ -34,6 +34,24 @@ final class Children {
         return l;
     }
 
+    /** Was in eine Sicherung darf: nur Kinder, bei denen dieses Handy die Rolle Eltern hat. */
+    static java.util.List<Integer> saved(Context c) {
+        java.util.List<Integer> l = own(c);
+        l.removeIf(id -> Sync.role(c, id) != Role.PARENT);
+        return l;
+    }
+
+    /** Ob dieses Handy Sicherungen anlegen und einlesen darf. Ein neues Handy ohne Familie darf es, damit ein Umzug geht. */
+    static boolean saves(Context c) {
+        if (!own(c).isEmpty()) return !saved(c).isEmpty();
+        boolean any = false;
+        for (int f : Homes.ids(c)) {
+            if (Sync.role(c, f) == Role.PARENT) return true;
+            any = true;
+        }
+        return !any;
+    }
+
     /** Ein leerer Platz, etwa auf einem neuen Handy, sonst -1. */
     static int blank(Context c) {
         for (int id : ids(c)) if (!Sync.active(c, id) && !new Store(c, id).hasBirthDay) return id;
@@ -154,7 +172,8 @@ final class Children {
 
     /** Alle Kinder und die Einstellungen in einer Datei. */
     static String backup(Context c) {
-        java.util.List<Integer> ids = own(c);
+        if (!saves(c)) throw new IllegalStateException("Nur Eltern");
+        java.util.List<Integer> ids = saved(c);
         // Nur Kinder in Betreuung auf dem Handy: Dann stehen nur Familie und Einstellungen in der Sicherung.
         if (ids.isEmpty()) {
             ids.add(append(c));

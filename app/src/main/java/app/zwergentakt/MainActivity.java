@@ -1784,12 +1784,12 @@ public class MainActivity extends Activity {
     }
 
     void saveMedia() {
-        ParentLock.guard(this, ParentLock.DATA, () -> pickFile(new Intent(Intent.ACTION_CREATE_DOCUMENT).setType("application/zip")
+        BackupForm.admins(this, () -> pickFile(new Intent(Intent.ACTION_CREATE_DOCUMENT).setType("application/zip")
                 .putExtra(Intent.EXTRA_TITLE, "Zwergentakt Fotos " + LocalDate.now(zone) + ".zip"), SAVE_MEDIA));
     }
 
     void openMedia() {
-        ParentLock.guard(this, ParentLock.DATA, () -> pickFile(new Intent(Intent.ACTION_OPEN_DOCUMENT).setType("*/*"), OPEN_MEDIA));
+        BackupForm.admins(this, () -> pickFile(new Intent(Intent.ACTION_OPEN_DOCUMENT).setType("*/*"), OPEN_MEDIA));
     }
 
     private void media(Uri u, boolean save) {
@@ -1917,7 +1917,7 @@ public class MainActivity extends Activity {
     // ---------------------------------------------------------------- Dateien
 
     void saveBackup() {
-        ParentLock.guard(this, ParentLock.DATA, () -> VaultForm.before(this, () -> BackupForm.save(this)));
+        BackupForm.admins(this, () -> VaultForm.before(this, () -> BackupForm.save(this)));
     }
 
     /** child < 0 = alle Kinder und die Einstellungen. */
@@ -1932,7 +1932,7 @@ public class MainActivity extends Activity {
     }
 
     void openBackup() {
-        ParentLock.guard(this, ParentLock.DATA, () -> pickFile(new Intent(Intent.ACTION_OPEN_DOCUMENT).setType("*/*"), OPEN_BACKUP));
+        BackupForm.admins(this, () -> pickFile(new Intent(Intent.ACTION_OPEN_DOCUMENT).setType("*/*"), OPEN_BACKUP));
     }
 
     void saveReport() {
@@ -1957,7 +1957,7 @@ public class MainActivity extends Activity {
 
     /** Alle Einträge zum Lesen in anderen Programmen, ohne Verschlüsselung. */
     void saveJson() {
-        ParentLock.guard(this, ParentLock.DATA, () -> new Popup(this).setTitle(T.t("Lesbare Kopie speichern?"))
+        BackupForm.admins(this, () -> new Popup(this).setTitle(T.t("Lesbare Kopie speichern?"))
                 .setMessage(T.t("Diese Datei ist nicht verschlüsselt. Jeder, der sie öffnet, kann alles lesen. Zum Sichern nimm besser „Sicherung speichern“."))
                 .setNegativeButton(T.t("Abbrechen"), null).setPositiveButton(T.t("Speichern"), (d, w) -> pickFile(new Intent(Intent.ACTION_CREATE_DOCUMENT).setType("application/json")
                         .putExtra(Intent.EXTRA_TITLE, "Zwergentakt " + LocalDate.now(zone) + ".json"), SAVE_JSON)).show());

@@ -115,6 +115,7 @@ final class Reminders {
             Store x = loaded.computeIfAbsent(f, i -> new Store(c, i));
             List<Alarm> mine = new ArrayList<>(Life.alarms(x.things, x.me, x.role, x.rights, t, ZoneId.systemDefault()));
             if (x.sees(Rights.BINS)) mine.addAll(Bins.alarms(x.things, Bins.time(c, x.role), t, ZoneId.systemDefault()));
+            if (x.can(Rights.BINS) && Bins.yearly(c, x.role, !Life.of(x.things, Thing.BIN).isEmpty())) mine.addAll(Bins.yearly(x.things, t, ZoneId.systemDefault()));
             for (Alarm b : mine) {
                 Alarm n = Homes.several(c) ? new Alarm(b.at, Homes.name(c, f) + ": " + b.title, b.text, b.loud, b.medicine) : b;
                 n.open = b.open;

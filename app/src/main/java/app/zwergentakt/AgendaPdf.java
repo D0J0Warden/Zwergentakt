@@ -20,7 +20,7 @@ final class AgendaPdf {
     private static final int SHORT = 595, LONG = 842, M = 30, HEAD = 72, WEEK = 16, FOOT = 34;
     private static final int INK = 0xFF1C2430, GREY = 0xFF5E6670, LINE = 0xFFC9D0D8, HOLIDAY = 0xFFDFF1E6, SHUT = 0xFFECE4FB;
     /** Je Art aus Agenda. */
-    private static final int[] COLORS = {0xFFD9552B, 0xFF2467B5, 0xFF7449C4, 0xFFB07A00, 0xFF2E8B57};
+    private static final int[] COLORS = {0xFFD9552B, 0xFF2467B5, 0xFF7449C4, 0xFFB07A00, 0xFF2E8B57, 0xFF4A4F57};
 
     private final PdfDocument doc = new PdfDocument();
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -86,6 +86,10 @@ final class AgendaPdf {
         return b;
     }
 
+    private static int color(Agenda.Line e) {
+        return e.color != 0 ? e.color : COLORS[e.type];
+    }
+
     private void page(int wide, int high) {
         if (image) {
             w = wide;
@@ -147,8 +151,10 @@ final class AgendaPdf {
 
     private void legend() {
         float x = M;
-        String[] names = {T.t("Termin"), T.t("Schule und Kita"), T.t("Schließtag"), T.t("Geburtstag"), T.t("Schulferien")};
-        for (int i = 0; i < names.length; i++) {
+        String[] names = {T.t("Termin"), T.t("Schule und Kita"), T.t("Schließtag"), T.t("Geburtstag"), T.t("Schulferien"), T.t("Müllabfuhr")};
+        boolean bins = false;
+        for (Agenda.Line e : lines) bins |= e.type == Agenda.BIN;
+        for (int i = 0; i < names.length - (bins ? 0 : 1); i++) {
             fill(x, h - FOOT - 3, x + 7, h - FOOT + 4, COLORS[i]);
             put(names[i], x + 11, h - FOOT + 4, 8, GREY, false);
             font(8, false);
@@ -178,7 +184,7 @@ final class AgendaPdf {
                 return;
             }
             Agenda.Line e = l.get(i);
-            fill(x + 4, at - 6, x + 6, at + 1, COLORS[e.type]);
+            fill(x + 4, at - 6, x + 6, at + 1, color(e));
             String t = (e.time.isEmpty() || e.from != d.toEpochDay() ? "" : e.time + " ") + e.title + (e.type == Agenda.BIRTH && !e.note.isEmpty() ? ", " + e.note : "");
             put(fit(t, wide - 13, 7.5f, false), x + 9, at, 7.5f, INK, false);
         }
@@ -222,7 +228,7 @@ final class AgendaPdf {
                 put(T.t("und {0} mehr", l.size() - i), x + 5, at + 8, 7.5f, GREY, false);
                 return;
             }
-            fill(x + 5, at, x + 7, at + need - 6, COLORS[e.type]);
+            fill(x + 5, at, x + 7, at + need - 6, color(e));
             at += 8;
             if (!time.isEmpty()) {
                 put(time, x + 11, at, 7.5f, GREY, false);
@@ -276,7 +282,7 @@ final class AgendaPdf {
     private void entry(Agenda.Line e) {
         need(16);
         y += 14;
-        fill(M, y - 8, M + 3, y + 2, COLORS[e.type]);
+        fill(M, y - 8, M + 3, y + 2, color(e));
         put(e.time.isEmpty() ? "–" : e.time, M + 9, y, 9.5f, GREY, false);
         String more = e.kind + (e.who.isEmpty() ? "" : ", " + e.who) + (e.to > e.from ? ", " + T.t("bis {0}", LocalDate.ofEpochDay(e.to).format(T.date("d.M.")) + (e.until.isEmpty() ? "" : " " + e.until)) : e.until.isEmpty() ? "" : ", " + T.t("bis {0}", e.until));
         for (String s : wrap(e.title + " (" + more + ")", w - 2 * M - 48, 9.5f)) {

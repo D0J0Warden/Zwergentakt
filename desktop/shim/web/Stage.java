@@ -26,14 +26,13 @@ public final class Stage {
     private static final Context ROOT = new Context();
     private static final List<Activity> pages = new ArrayList<>();
     private static final List<Dialog> dialogs = new ArrayList<>();
-    private static final Thread MAIN = Thread.currentThread();
     private static boolean looking = true;
 
     private Stage() {}
 
     /** Ob der Aufruf aus einem eigenen Thread kommt. Nur dort darf gewartet werden. */
     public static boolean inside() {
-        return Thread.currentThread() != MAIN;
+        return Js.inside();
     }
 
     public static void run(Application a, Intent first) {

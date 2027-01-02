@@ -91,6 +91,9 @@ final class Tour {
                 new Topic("dates", "🗓️", T.t("Alle Termine"), MainActivity.DATES, false,
                         T.t("Diese Übersicht zeigt die Termine aller Kinder und der ganzen Familie, auch Elternabende, Klassenarbeiten, Schließtage und Geburtstage, als Liste oder im Kalender. Oben wählst du, wessen Termine du sehen willst."),
                         T.t("Tippe auf „Termin eintragen“ und wähle, für wen er ist. Steht gerade nichts an, geh einfach weiter.")),
+                new Topic("bins", "🗑️", Beta.name(BinPage.NAME), MainActivity.BINS, false,
+                        T.t("Lies einmal im Jahr die Kalenderdatei eures Entsorgers ein. Dann steht die Abholung in „Alle Termine“, und die App erinnert dich am Abend vorher. Ab November sagt sie jede Woche Bescheid, bis der Kalender für das neue Jahr da ist. Das lässt sich auf der Seite abschalten."),
+                        T.t("Tippe auf „Aus einer Kalenderdatei“ oder auf „Tonne hinzufügen“. Habt ihr die Datei gerade nicht, geh einfach weiter.")),
                 new Topic("talk", "🎤", T.t("Sprechen und fotografieren"), MainActivity.TASKS, false,
                         T.t("Das farbige Mikrofon hört nach einem Tipp gleich zu, noch ein Tipp macht Pause. Bei Kita, Schule und Terminen sagst du mehreres auf einmal oder fotografierst einen Zettel. Die App teilt es nach Tagen und Fächern auf, und du prüfst es vor dem Speichern."),
                         T.t("Probier es bei den Hausaufgaben: Tippe oben in der Zeile auf Mikrofon, Kamera oder Text. Braucht ihr das gerade nicht, geh einfach weiter.")),
@@ -186,6 +189,8 @@ final class Tour {
             case "dates":
                 for (int f : Homes.ids(a)) if (!Life.of(new Store(a, f).things, Thing.DATE).isEmpty()) return true;
                 return false;
+            case "bins":
+                return a.bins.any();
             case "budget":
                 for (int f : Homes.ids(a)) for (Thing t : new Store(a, f).things) if (Budget.is(t)) return true;
                 return false;

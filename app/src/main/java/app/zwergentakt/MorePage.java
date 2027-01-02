@@ -432,13 +432,16 @@ final class MorePage {
     }
 
     void data(Row r) {
-        r.add("Sicherung speichern", Children.several(a) ? "Alle Kinder oder nur eines, auch in der Cloud, zum Beispiel Google Drive" : "Alles in einer Datei, auch in der Cloud, zum Beispiel Google Drive", a::saveBackup);
-        r.add("Sicherung einlesen", "Du siehst vorher, was ersetzt wird und was dazukommt", a::openBackup);
+        boolean may = Children.saves(a);
+        if (may) {
+            r.add("Sicherung speichern", Children.several(a) ? "Alle Kinder oder nur eines, auch in der Cloud, zum Beispiel Google Drive" : "Alles in einer Datei, auch in der Cloud, zum Beispiel Google Drive", a::saveBackup);
+            r.add("Sicherung einlesen", "Du siehst vorher, was ersetzt wird und was dazukommt", a::openBackup);
+        } else r.add("Sicherungen", "Nur für Familienadmins", () -> BackupForm.admins(a, () -> {}));
         r.add(FindPage.TRASH, "Gelöschte Einträge 30 Tage lang zurückholen", () -> a.open(MainActivity.TRASH));
         String auto = AutoBackup.state(a);
-        r.add("Passwort für Sicherungen", VaultForm.state(a), () -> ParentLock.guard(a, ParentLock.DATA, () -> VaultForm.password(a)));
+        if (may) r.add("Passwort für Sicherungen", VaultForm.state(a), () -> ParentLock.guard(a, ParentLock.DATA, () -> VaultForm.password(a)));
         if (Keys.password(a) || !Keys.invited(a)) r.add("Wiederherstellungscode", VaultForm.recoveryState(a), () -> ParentLock.guard(a, ParentLock.DATA, () -> VaultForm.recovery(a)));
-        r.add("Automatische Sicherung", auto, () -> ParentLock.guard(a, ParentLock.DATA, () -> {
+        if (may) r.add("Automatische Sicherung", auto, () -> ParentLock.guard(a, ParentLock.DATA, () -> {
             if (!AutoBackup.active(a)) {
                 a.chooseBackupFolder();
                 return;
@@ -464,7 +467,7 @@ final class MorePage {
                     }).show();
         }));
         r.add("Als Tabelle exportieren (CSV)", "Schlaf und Tagebuch für Excel oder die Kinderarztpraxis", a::saveCsv);
-        r.add("Lesbare Kopie (JSON)", "Alle Einträge unverschlüsselt für andere Programme", a::saveJson);
+        if (may) r.add("Lesbare Kopie (JSON)", "Alle Einträge unverschlüsselt für andere Programme", a::saveJson);
     }
 
     void draw(LinearLayout page) {

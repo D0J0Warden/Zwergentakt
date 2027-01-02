@@ -82,6 +82,13 @@ Ja, aus einer Kalenderdatei mit der Endung .ics. Viele Kalender, Schulen, Verein
 </details>
 
 <details>
+<summary><b>Was mache ich mit dem Abfallkalender im neuen Jahr?</b></summary>
+
+Lies die neue Datei eures Entsorgers im Müllkalender ein. Die App findet eure Tonnen wieder und ergänzt die Tage, was vom alten Jahr noch fehlt, bleibt stehen. Ab November erinnert sie dich jeden Samstag daran, bis die neuen Tage da sind. Auf der Seite schaltest du das ab und merkst dir die Internetseite eures Entsorgers. Ein fester Rhythmus läuft ohne neue Datei weiter.
+
+</details>
+
+<details>
 <summary><b>Kann ich unsere Termine in einen anderen Kalender mitnehmen?</b></summary>
 
 Ja. Unter „Alle Termine“, „Archiv, Export und mehr“, „Kalender exportieren“ speicherst du eine Kalenderdatei mit der Endung .ics. Google Kalender, Outlook, Apple und viele andere lesen sie ein. Private Termine fehlen darin ganz. Die Datei ist eine Momentaufnahme: Ändert sich bei euch etwas, speicherst du sie neu.
@@ -169,6 +176,13 @@ Ab Version 6.0 speichert Zwergentakt die gemeinsame Datei und Sicherungen in ein
 <summary><b>Wie läuft die Umstellung bei mehreren Familien?</b></summary>
 
 Jede Familie hat ihre eigene Datei und stellt für sich um, sobald alle Handys dieser Familie Version 6.0 haben. Nutzt in einer Familie noch jemand eine ältere Version, wartet nur diese Familie. Ihr könnt überall ganz normal weiter eintragen, auch bei einem Kind, das in mehreren Familien ist. Den Stand jeder Familie siehst du unter „Mehr“, „Familie“.
+
+</details>
+
+<details>
+<summary><b>Wer darf Sicherungen anlegen?</b></summary>
+
+Sicherungen anlegen und einlesen können nur Familienadmins, also alle mit der Rolle „Eltern“. Das gilt auch für die automatische Sicherung, die lesbare Kopie und die ZIP-Datei mit Fotos. Wer in mehreren Familien ist, sichert nur die, in denen die Rolle „Eltern“ gilt. Ein neues Handy ohne Familie kann eine Sicherung einlesen.
 
 </details>
 

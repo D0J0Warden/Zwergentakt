@@ -19,14 +19,16 @@ final class Bins {
     static final String[] ICONS = {"⚫", "🟤", "🔵", "🟡", "⚪", "🛋️", "🌿", "🧪"};
     /** Balken im Kalender, hell genug für den dunklen Grund. */
     static final int[] COLORS = {0xFFC3CAD9, 0xFFC68B59, 0xFF5C9DFF, 0xFFFFD93D, 0xFF7FE3D4, 0xFFFF9E80, 0xFF7ED957, 0xFFE58CFF};
+    /** Dieselben Farben, dunkel genug für Papier. */
+    static final int[] PRINT = {0xFF4A4F57, 0xFF8A5A2B, 0xFF2467B5, 0xFFD9A800, 0xFF3E9C8C, 0xFFD9552B, 0xFF4B8F3A, 0xFF9C3FC0};
     /** Woran ein Termin als Müllabfuhr zu erkennen ist. */
     private static final String[] WASTE = {"müll", "tonne", "gelber sack", "gelbe säcke", "gelben sack", "sperrgut", "abfall", "abfuhr", "altpapier", "altglas", "grünschnitt", "grüngut", "schadstoffmobil", "wertstoff", "leichtverpackung", "leichtstoff"};
     /** Woran eine Kalenderdatei die Tonne erkennen lässt, je Zeile die Nummer der Art und Wortteile. */
     private static final Object[][] WORDS = {{7, "schadstoff", "problemm", "sondermüll"}, {5, "sperr"}, {3, "gelb", "leichtverpack", "leichtstoff", "wertstoff", "lvp"}, {1, "bio"}, {2, "papier", "pappe", "blaue"},
             {4, "glas"}, {6, "grünschnitt", "grüngut", "garten", "laub", "baum", "strauch"}};
-    /** So viele Tage im Voraus sucht die App, und so lange bleiben vergangene Ausnahmen stehen. */
-    static final int AHEAD = 400, PAST = 60;
-    static final int OFF = -1, USUAL = 18 * 60;
+    /** Eine Datei vom November reicht bis Ende des nächsten Jahres. So viele Tage im Voraus sucht die App, und so lange bleiben vergangene Ausnahmen stehen. */
+    static final int AHEAD = 500, PAST = 60;
+    static final int OFF = -1, USUAL = 18 * 60, BRING = 7;
 
     private Bins() {}
 
@@ -39,6 +41,7 @@ final class Bins {
     static boolean waste(String title) {
         // Wer zu Familie Müller geht, hat nichts mit dem Müll zu tun.
         String s = title.toLowerCase(Locale.ROOT).replace("müller", "");
+        if (s.trim().matches("papier|pappe|glas|bio|gelb|garten|sperrgut|laub")) return true;
         for (String w : WASTE) if (s.contains(w)) return true;
         return false;
     }
@@ -70,6 +73,28 @@ final class Bins {
         List<String> l = new ArrayList<>();
         for (long d : more) if (d >= today - PAST) l.add("+" + d);
         for (long d : less) if (d >= today - PAST) l.add("-" + d);
+        // Was sonst zu einem Tag dasteht, bleibt.
+        for (long d = today - PAST; d <= today + 2 * AHEAD; d++) if (t.log.contains("=" + d + " ") && !note(t, d).isEmpty()) l.add(line(d, note(t, d)));
+        t.log = String.join("\n", l);
+    }
+
+    private static String line(long day, String note) {
+        return "=" + day + " " + note.replace("\n", "¶");
+    }
+
+    /** Ort, Uhrzeit oder Hinweis für einen Tag, etwa wo das Schadstoffmobil steht. Leer = nichts. */
+    static String note(Thing t, long day) {
+        String head = "=" + day + " ";
+        for (String s : t.log.split("\n")) if (s.startsWith(head)) return s.substring(head.length()).replace("¶", "\n").trim();
+        return "";
+    }
+
+    static void note(Thing t, long day, String note) {
+        List<String> l = new ArrayList<>();
+        for (String s : t.log.split("\n")) if (!s.isEmpty() && !s.startsWith("=" + day + " ")) l.add(s);
+        String clean = note.trim();
+        if (clean.length() > 1000) clean = clean.substring(0, 1000);
+        if (!clean.isEmpty()) l.add(line(day, clean));
         t.log = String.join("\n", l);
     }
 
@@ -104,7 +129,11 @@ final class Bins {
         }
         // Wer die Tonne schon draußen hatte, wird zum neuen Tag wieder erinnert.
         if (t.count == from) t.count = 0;
+        String note = note(t, from);
         days(t, more, less, today);
+        if (note.isEmpty()) return;
+        note(t, from, "");
+        if (to >= 0) note(t, to, note);
     }
 
     /** Die letzte Abholung vor heute, -1 = keine in den vergangenen zwei Wochen. */
@@ -126,7 +155,12 @@ final class Bins {
     static Map<Long, List<Thing>> ahead(List<Thing> things, long from, int days) {
         Map<Long, List<Thing>> m = new LinkedHashMap<>();
         List<Thing> all = all(things);
-        for (long d = from; d < from + days; d++) for (Thing t : all) if (on(t, d)) m.computeIfAbsent(d, k -> new ArrayList<>()).add(t);
+        List<TreeSet<Long>> more = new ArrayList<>(), less = new ArrayList<>();
+        for (Thing t : all) {
+            more.add(days(t, '+'));
+            less.add(days(t, '-'));
+        }
+        for (long d = from; d < from + days; d++) for (int i = 0; i < all.size(); i++) if (more.get(i).contains(d) || regular(all.get(i), d) && !less.get(i).contains(d)) m.computeIfAbsent(d, k -> new ArrayList<>()).add(all.get(i));
         return m;
     }
 
@@ -136,12 +170,46 @@ final class Bins {
         return String.join(", ", s);
     }
 
+    /** Mit dem, was zu diesem Tag dasteht. */
+    static String names(List<Thing> l, long day) {
+        List<String> s = new ArrayList<>();
+        for (Thing t : l) s.add(name(t) + (note(t, day).isEmpty() ? "" : " (" + note(t, day).replace("\n", "; ") + ")"));
+        return String.join(", ", s);
+    }
+
     // ---------------------------------------------------------------- Aus einer Kalenderdatei
+
+    /** Was in der Datei über den Namen hinaus etwas sagt: Ort, Uhrzeit, Hinweis. */
+    private static String detail(Ics.Found f, java.util.Set<String> dull) {
+        String place = dull.contains(f.place) ? "" : brief(f.place), about = f.about;
+        if (dull.contains(about)) about = "";
+        if (about.toLowerCase(Locale.ROOT).startsWith(f.title.toLowerCase(Locale.ROOT))) about = about.substring(f.title.length());
+        about = about.replaceAll("(?i)\\s*(bitte )?nicht vergessen\\s*[!.]*", " ").trim();
+        if (about.matches("(?s)\\([^()]*\\)")) about = about.substring(1, about.length() - 1);
+        about = brief(about.replaceAll("^[\\s:,;.–-]+", "").trim());
+        return place.isEmpty() || about.contains(place) ? about : about.isEmpty() ? place : place + "\n" + about;
+    }
+
+    /** „Musterstadt, Musterstadt“ sagt nicht mehr als „Musterstadt“. */
+    private static String brief(String s) {
+        List<String> l = new ArrayList<>();
+        for (String x : s.split(", ")) if (l.isEmpty() || !l.get(l.size() - 1).equals(x)) l.add(x);
+        return String.join(", ", l);
+    }
+
+    /** Was bei verschiedenen Tonnen gleich dasteht, etwa nur der Name der Stadt, hilft niemandem. */
+    private static java.util.Set<String> dull(List<Ics.Found> found) {
+        Map<String, java.util.Set<String>> seen = new java.util.HashMap<>();
+        for (Ics.Found f : found) for (String s : new String[] {f.place, f.about}) seen.computeIfAbsent(s, k -> new java.util.HashSet<>()).add(f.title.toLowerCase(Locale.ROOT));
+        seen.values().removeIf(x -> x.size() < 2);
+        return seen.keySet();
+    }
 
     /** Je Name in der Datei eine Tonne mit allen Tagen ab heute. */
     static List<Thing> read(List<Ics.Found> found, long today, ZoneId z) {
         Map<String, Thing> out = new LinkedHashMap<>();
         Map<String, TreeSet<Long>> days = new LinkedHashMap<>();
+        java.util.Set<String> dull = dull(found);
         for (Ics.Found f : found) {
             String key = f.title.toLowerCase(Locale.ROOT);
             Thing t = out.computeIfAbsent(key, k -> new Thing());
@@ -149,7 +217,19 @@ final class Bins {
             if (t.title.isEmpty()) t.title = t.text = f.title;
             t.state = guess(f.title);
             TreeSet<Long> l = days.computeIfAbsent(key, k -> new TreeSet<>());
-            for (Appointment a : f.dates) for (long at : Dates.times(a, today, today + AHEAD, z)) l.add(Dates.epoch(at, z));
+            String detail = detail(f, dull);
+            for (Appointment a : f.dates) for (long at : Dates.times(a, today, today + AHEAD, z)) {
+                long day = Dates.epoch(at, z);
+                l.add(day);
+                if (detail.isEmpty()) continue;
+                // Eine Uhrzeit allein sagt meist nur, ab wann die Tonne draußen stehen soll.
+                String clock = a.whole || detail.matches("(?s).*\\d{1,2}[:.]\\d{2}.*") ? "" : Instant.ofEpochMilli(at).atZone(z).toLocalTime() + (a.span > 0 && a.span < 1440 ? "–" + Instant.ofEpochMilli(at + a.span * 60_000L).atZone(z).toLocalTime() : "") + ", ";
+                // Das Schadstoffmobil hält am selben Tag oft an mehreren Orten.
+                java.util.TreeSet<String> all = new TreeSet<>(java.util.Arrays.asList(note(t, day).split("\n")));
+                all.remove("");
+                all.add(clock + detail.replace("\n", ", "));
+                note(t, day, String.join("\n", all));
+            }
         }
         out.keySet().removeIf(k -> days.get(k).isEmpty());
         for (Map.Entry<String, Thing> e : out.entrySet()) {
@@ -167,11 +247,19 @@ final class Bins {
     }
 
     /** Übernimmt die Tage einer neuen Datei in eine vorhandene Tonne. Ihr Name und ihre Art bleiben. */
-    static void renew(Thing t, Thing x) {
+    static void renew(Thing t, Thing x, long today) {
+        // Was schon abgeholt wurde, steht nicht in der Datei und bleibt deshalb stehen. Ist es die Datei für das neue Jahr, bleibt auch der Rest des alten.
+        TreeSet<Long> more = days(x, '+');
+        long till = LocalDate.ofEpochDay(x.at).getYear() > LocalDate.ofEpochDay(today).getYear() ? x.at : today;
+        for (long d = today - PAST; d < till; d++) if (on(t, d)) more.add(d);
         t.text = x.text;
         t.value = 0;
         t.at = x.at;
-        t.log = x.log;
+        for (String s : x.log.split("\n")) if (s.matches("(?s)=\\d{1,6} .*")) {
+            long day = Long.parseLong(s.substring(1, s.indexOf(' ')));
+            note(t, day, note(x, day));
+        }
+        days(t, more, new TreeSet<>(), today);
     }
 
     // ---------------------------------------------------------------- Erinnerung am Abend vorher
@@ -189,6 +277,44 @@ final class Bins {
         prefs(c).edit().putInt("time", minutes).apply();
     }
 
+    static final String NEW = "Neuer Abfallkalender";
+
+    /** An den Kalender für das neue Jahr erinnern, je Handy. Ohne eine Tonne nur, wer es ausdrücklich wollte. */
+    static boolean yearly(Context c, int role, boolean any) {
+        return prefs(c).getBoolean("yearly", any && role == Role.PARENT);
+    }
+
+    static void yearly(Context c, boolean on) {
+        prefs(c).edit().putBoolean("yearly", on).apply();
+    }
+
+    /** Das Jahr, für das noch keine Tage da sind, von November bis Februar, sonst 0. Ein Rhythmus läuft von selbst weiter. */
+    static int missing(List<Thing> things, LocalDate day) {
+        int year = day.getMonthValue() >= 11 ? day.getYear() + 1 : day.getMonthValue() <= 2 ? day.getYear() : 0;
+        List<Thing> all = all(things);
+        if (year == 0 || !all.isEmpty() && all.stream().allMatch(t -> t.value > 0)) return 0;
+        // Manche Dateien reichen noch ein paar Tage in den Januar.
+        long from = LocalDate.of(year, 1, 15).toEpochDay();
+        for (Thing t : all) if (t.value == 0 && !days(t, '+').isEmpty() && days(t, '+').last() >= from) return 0;
+        return year;
+    }
+
+    /** Jeden Samstag um 10 Uhr, solange der neue Kalender fehlt. */
+    static List<Alarm> yearly(List<Thing> things, long t, ZoneId z) {
+        List<Alarm> l = new ArrayList<>();
+        LocalDate d = Instant.ofEpochMilli(t).atZone(z).toLocalDate().with(java.time.temporal.TemporalAdjusters.nextOrSame(java.time.DayOfWeek.SATURDAY));
+        for (int i = 0; i < 54; i++, d = d.plusWeeks(1)) {
+            long at = d.atTime(10, 0).atZone(z).toInstant().toEpochMilli();
+            int year = at > t ? missing(things, d) : 0;
+            if (year == 0) continue;
+            Alarm a = new Alarm(at, T.t(NEW), T.t("Für {0} ist noch keine Abholung eingetragen. Lies die neue Datei eures Entsorgers ein oder trage die Tage von Hand ein.", year + ""), false, "");
+            a.open = MainActivity.BINS;
+            l.add(a);
+            break;
+        }
+        return l;
+    }
+
     /** Die nächste Erinnerung nach t. Was schon draußen steht, zählt nicht. */
     static List<Alarm> alarms(List<Thing> things, int minutes, long t, ZoneId z) {
         List<Alarm> l = new ArrayList<>();
@@ -199,7 +325,9 @@ final class Bins {
             List<Thing> open = new ArrayList<>(e.getValue());
             open.removeIf(x -> out(x, e.getKey()));
             if (at <= t || open.isEmpty()) continue;
-            Alarm a = new Alarm(at, T.t("Müll rausstellen"), T.t("Morgen wird abgeholt: {0}", names(open)), false, "");
+            // Zum Schadstoffmobil bringt man den Müll selbst.
+            boolean bring = open.stream().allMatch(x -> kind(x) == BRING);
+            Alarm a = new Alarm(at, bring ? T.t(KINDS[BRING]) : T.t("Müll rausstellen"), T.t(bring ? "Morgen: {0}" : "Morgen wird abgeholt: {0}", names(open, e.getKey())), false, "");
             a.open = MainActivity.BINS;
             l.add(a);
             break;

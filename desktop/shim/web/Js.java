@@ -107,6 +107,10 @@ public final class Js {
     @JSBody(params = "e", script = "e.remove();")
     public static native void remove(JSObject e);
 
+    /** schneller.py legt zwInside in app.js an. */
+    @JSBody(script = "return globalThis.zwInside();")
+    public static native boolean inside();
+
     @JSBody(params = {"e", "name", "h"}, script = "e.addEventListener(name, h);")
     public static native void on(JSObject e, String name, Event h);
 

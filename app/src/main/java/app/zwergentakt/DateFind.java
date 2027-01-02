@@ -89,7 +89,7 @@ final class DateFind {
             public void afterTextChanged(android.text.Editable s) {
                 if (query.equals(s.toString())) return;
                 query = s.toString();
-                        list.removeCallbacks(again);
+                list.removeCallbacks(again);
                 // Beim schnellen Tippen erst suchen, wenn kurz Ruhe ist.
                 list.postDelayed(again = () -> show(list, body), 200);
             }
