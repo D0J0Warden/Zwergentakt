@@ -105,11 +105,6 @@
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode"
             android:exported="false"
             android:launchMode="singleTop" />
-        <activity
-            android:name=".TheaterActivity"
-            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode"
-            android:exported="false"
-            android:launchMode="singleTop" />
 
         <activity
             android:name=".KidActivity"

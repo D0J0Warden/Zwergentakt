@@ -17,7 +17,7 @@ final class HandView extends View {
             "Leg eine Hand flach hin, sie ist der Körper. Zwei Finger davon stehen leicht nach oben, das sind die Fühler. Die andere Hand sitzt als Faust darauf, das ist das Haus."};
 
     private final Paint fill = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private int pose, skin, edge;
+    private int pose, skin, edge, light = 0xFFFFC98A;
     private boolean running;
     private Canvas c;
     /** Im ersten Durchgang der Rand, im zweiten die Fläche. Der Schatten hat nur eine Fläche. */
@@ -30,6 +30,11 @@ final class HandView extends View {
 
     void pose(int i) {
         pose = i;
+        invalidate();
+    }
+
+    void light(int color) {
+        light = color;
         invalidate();
     }
 
@@ -46,7 +51,7 @@ final class HandView extends View {
         double t = SystemClock.elapsedRealtime() / 1000.0;
         boolean side = w > h;
         float pw = side ? w / 2 : w, ph = side ? h : h / 2, u = Math.min(pw, ph) * 0.92f;
-        fill.setColor(0xFFFFC98A);
+        fill.setColor(light);
         float gap = Ui.dp(getContext(), 4);
         if (side) c.drawRoundRect(pw + gap, 0, w, h, gap * 4, gap * 4, fill);
         else c.drawRoundRect(0, ph + gap, w, h, gap * 4, gap * 4, fill);

@@ -9,10 +9,12 @@ rm -rf $B/src $B/shim $B/app; mkdir -p $B/src $B/shim $B/app $B/web
 cp -r $SZ/app/src/main/java/. $SZ/app/src/play/java/. $B/src/
 cp $SZ/app/src/github/java/app/zwergentakt/{Version,Checks,ChecksForm}.java $B/src/app/zwergentakt/
 cp $SZ/build/voll/gen/app/zwergentakt/*.java $B/src/app/zwergentakt/
-python3 adapt.py $B/src $SZ/app/src/main/AndroidManifest.xml $SZ/build.sh
+cp $SZ/app/src/main/AndroidManifest.xml $B/manifest.xml
+[ "$ONLY" = theater ] && sed -i '0,/<activity/s//<activity android:name=".TheaterTest" android:exported="false" \/>\n        <activity/' $B/manifest.xml
+python3 adapt.py $B/src $B/manifest.xml $SZ/build.sh
 cp -r app/. $B/src/
-# ONLY=theater: Testdatei, die gleich das Schattentheater öffnet und eigene Daten hat.
-[ "$ONLY" = theater ] && sed -i 's/new Intent(null, MainActivity.class)/new Intent(null, TheaterActivity.class).putExtra(TheaterActivity.ALONE, true)/' $B/src/app/zwergentakt/Main.java
+# ONLY=theater: Testdatei, die gleich das Nachtlicht mit dem Schattentheater öffnet und eigene Daten hat.
+[ "$ONLY" = theater ] && cp test/TheaterTest.java $B/src/app/zwergentakt/ && sed -i 's/new Intent(null, MainActivity.class)/new Intent(null, TheaterTest.class)/' $B/src/app/zwergentakt/Main.java
 L="$TV/json-20240303.jar:$SZ/libs/core-3.6.0.jar:$(ls $TV/lib/teavm-{jso,jso-apis,interop,classlib,platform,core}-0*.jar | tr '\n' ':')"
 javac --release 17 -nowarn -Xmaxerrs 400 -encoding UTF-8 -cp "$L:$ANDROID_JAR" -d $B/app $(find shim $B/src -name '*.java') 2>&1 | grep -v "Picked up\|^Note" || true
 mkdir -p $B/lib && rm -f $B/lib/*

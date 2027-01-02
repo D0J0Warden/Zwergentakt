@@ -64,8 +64,13 @@ final class PuppetView extends Scenery {
         return true;
     }
 
+    /** So breit liegen die Figuren in der Kiste. Rechts daneben ist das Zahnrad. */
+    private float shelf() {
+        return getWidth() - Ui.dp(getContext(), 68);
+    }
+
     private float slot(int i) {
-        return getWidth() * (i + 0.5f) / cast.length;
+        return shelf() * (i + 0.5f) / cast.length;
     }
 
     @Override
@@ -92,7 +97,7 @@ final class PuppetView extends Scenery {
                 if (y > floor()) {
                     if (puppets.size() >= MOST || cast.length == 0) return true;
                     held = new Puppet();
-                    held.kind = cast[Math.max(0, Math.min(cast.length - 1, (int) (x / getWidth() * cast.length)))];
+                    held.kind = cast[Math.max(0, Math.min(cast.length - 1, (int) (x / shelf() * cast.length)))];
                     held.x = x;
                     held.y = y;
                     grabX = 0;
@@ -239,7 +244,7 @@ final class PuppetView extends Scenery {
         c.drawRect(0, top, w, h, fill);
         fill.setColor(Ui.mix(INK, light, 0.3f));
         c.drawRect(0, top, w, top + Math.max(2, room * 0.03f), fill);
-        float u = Math.min(w / Math.max(1, cast.length) * 0.82f, room * 0.62f);
+        float u = Math.min(shelf() / Math.max(1, cast.length) * 0.82f, room * 0.62f);
         for (int i = 0; i < cast.length; i++) {
             shade.colors(Ui.mix(INK, light, 0.72f), INK);
             float y = Shade.air(cast[i]) ? top + room * 0.48f : top + room * 0.5f + u * 0.42f, bob = (float) Math.sin(t * 0.7 + i) * room * 0.02f;
