@@ -1032,7 +1032,7 @@ final class Sync {
                 if (guard != null || guarded(c, home)) {
                     Thing was = Guard.mine(family.things, pair[1]);
                     Guard.Ticket ticket = guard == null || was != null ? null : guard.ticket(used, now);
-                    if (guard == null || !guard.trusted(family, ticket == null ? null : ticket.root)) {
+                    if (guard == null || !guard.trusted(family, ticket == null ? null : ticket.root) && (was == null || guarded(c, home) || !guard.first(family))) {
                         // Ein fremder oder alter Stand zählt nicht. Eltern stellen den eigenen wieder her, alle anderen warten darauf.
                         if (was == null || was.state != Role.PARENT || !guarded(c, home)) {
                             note(x -> x.putString("phones", phones.save()));
@@ -1042,6 +1042,7 @@ final class Sync {
                         guard = null;
                         circle = new Circle();
                     } else {
+                        if (was != null && !guarded(c, home)) guard.adopt(family);
                         if (ticket != null) {
                             org.json.JSONObject join = ticket.join(self(c), pair[1], family.me);
                             note(x -> x.putString("join", join.toString()));

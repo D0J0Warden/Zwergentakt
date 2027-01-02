@@ -56,10 +56,11 @@ public class Guards {
             if (g != null) {
                 Thing was = me();
                 Guard.Ticket t = was != null ? null : g.ticket(code, now);
-                if (!g.trusted(family, t == null ? null : t.root)) {
+                if (!g.trusted(family, t == null ? null : t.root) && (was == null || guarded || !g.first(family))) {
                     if (was == null || was.state != Role.PARENT || !guarded) throw new SecurityException("nicht von Eltern");
                     g = null;
                 } else {
+                    if (was != null && !guarded) g.adopt(family);
                     if (t != null) {
                         join = t.join(name, pair[1], name);
                         keys.putAll(g.keys(t.person, t.priv, Person.pub(Place.find(g.people(), t.person))));
@@ -163,6 +164,39 @@ public class Guards {
         for (Phone p : all) is("Ruhe bei " + p.name, !p.sync());
     }
 
+    /** Umstellung durch ein Handy, dessen Schlüssel das andere noch nicht kennt. known: 0 = eingeladen, 1 = dabei ohne Schlüssel, 2 = nur Betreuung, 3 = unbekannt. */
+    static void late(int known) throws Exception {
+        file = "";
+        Phone papa = new Phone("papa"), mama = new Phone("mama");
+        Thing p = Person.make("papa", Role.PARENT, ""), m = Person.make("mama", known == 2 ? Role.CARER : Role.PARENT, "");
+        Person.pair(p, "papa", papa.pair[1]);
+        if (known == 0) Person.invite(m);
+        else {
+            m.count = Person.JOINED;
+            m.log = "\nmama";
+        }
+        for (Phone x : new Phone[] {papa, mama}) for (Thing t : new Thing[] {p, m}) if (x == mama || t == p || known < 3) x.family.things.add(Thing.read(Thing.json(Collections.singletonList(t))).get(0));
+        Thing own = Place.find(mama.family.things, m.id);
+        own.state = Role.PARENT;
+        Person.pair(own, "mama", mama.pair[1]);
+        own.mod = now;
+        papa.family.write();
+        mama.family.write();
+        mama.note("von Mama");
+        mama.sync();
+        if (known > 1) {
+            is("Umstellung von Fremden zählt nicht " + known, papa.blocked());
+            return;
+        }
+        is("schon umgestellt: kein Vertrauen auf den ersten Blick", !Guard.read(mama.last).trusted(papa.family, null));
+        is("Papa nimmt die Umstellung von Mama an " + known, !papa.blocked() && papa.knows("von Mama") && Guard.mine(papa.family.things, mama.pair[1]) != null);
+        quiet(papa, mama);
+        papa.note("von Papa");
+        papa.sync();
+        mama.sync();
+        is("danach geht alles hin und her", mama.knows("von Papa"));
+    }
+
     static Event event(int type, long at) {
         Event e = new Event();
         e.type = type;
@@ -185,6 +219,8 @@ public class Guards {
         sign[9] ^= 1;
         is("falsche Unterschrift", !Curve.signed(k[1], text, sign) && !Curve.signed(Curve.pair()[1], text, Curve.sign(k[0], text)));
 
+        for (int i = 0; i < 4; i++) late(i);
+        file = "";
         Phone papa = new Phone("papa");
         Thing first = Person.make("papa", Role.PARENT, "");
         Person.pair(first, "papa", papa.pair[1]);

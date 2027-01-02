@@ -124,7 +124,7 @@ In der App heißt diese Version 6.0.40. Wer schon 6.0 installiert hat, bekommt s
 - **Was ist Zwergentakt?**: Beim ersten Start erklärt die erste Seite kurz, was die App kann und für wen sie da ist. Erst danach fragt sie, ob du den Guide möchtest.
 - **Gibt es einen Haken?**: Die ehrliche Antwort steht auf der Seite „Wieso kostet die App nichts?“.
 - **Notschalter**: Macht eine Funktion Ärger, schaltest du nur sie ab, Einträge gehen dabei nicht verloren. Nur in der Fassung von GitHub kann auch der Entwickler eine fehlerhafte Funktion anhalten, bis sie repariert ist.
-- **Einführungsvideo in der App**: gut drei Minuten ohne Ton. Es lädt erst auf deinen Tipp von GitHub, etwa 3 MB. Für die Fassung von Google Play gibt es einen eigenen Schnitt.
+- **Einführungsvideo in der App**: gut vier Minuten ohne Ton. Es lädt erst auf deinen Tipp von GitHub, etwa 4 MB. Für die Fassung von Google Play gibt es einen eigenen Schnitt.
 - **Fragen und Antworten ergänzt**: wo du sprechen kannst, wo die App Text aus Bildern liest, wer welche Termine sieht und was die neue Datei ist.
 - **Name**: Die App heißt jetzt überall „Zwergentakt - die Familienapp“. „Die App von Klein bis Groß“ steht als zweite Zeile darunter, zum Beispiel in Einladungen und unter „Mehr“. Unter dem Symbol auf dem Handy steht weiter „Zwergentakt“.
 - **YouTube**: Unter dem Player und beim Verknüpfen eines Kontos stehen jetzt Links zu den Nutzungsbedingungen von YouTube und zur Datenschutzerklärung von Google.

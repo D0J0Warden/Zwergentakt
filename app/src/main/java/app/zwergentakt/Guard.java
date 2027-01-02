@@ -166,6 +166,32 @@ final class Guard {
         }
     }
 
+    /**
+     * Die Familie stellt gerade erst um, und dieses Handy kennt den Schlüssel dessen, der es getan hat, noch nicht: Wer neu dazukommt oder als Letzter die neue App hat,
+     * zeigt ihn erst in derselben Datei. Dann genügt, dass die Person hier schon als Elternteil steht oder eingeladen ist. Bis dahin durfte ohnehin jeder mit dem Code alles ändern.
+     */
+    boolean first(Store family) {
+        try {
+            String id = g.getString("by");
+            Thing t = Place.find(family.things, id);
+            if (t == null || !t.kind.equals(Thing.PERSON) || t.state != Role.PARENT || family.gone(id) || t.count == Person.JOINED && Pact.valid(Person.pub(t))) return false;
+            for (Thing x : people()) if (x.id.equals(id) && x.count == Person.JOINED && x.state == Role.PARENT && Pact.valid(Person.pub(x))) return signed(Person.pub(x), "Familie", base(file, g), g.getString("sig"));
+            return false;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    /** Nach first: Schlüssel, die hier noch fehlen, übernehmen. Sonst ginge einer verloren, wenn die Person hier inzwischen geändert wurde, und sie käme nicht mehr hinein. */
+    void adopt(Store family) throws JSONException {
+        for (Thing x : people()) {
+            Thing t = Place.find(family.things, x.id);
+            if (x.count != Person.JOINED || !Pact.valid(Person.pub(x)) || t == null || !t.kind.equals(Thing.PERSON) || Pact.valid(Person.pub(t)) && t.count == Person.JOINED) continue;
+            t.log = x.log;
+            t.count = x.count;
+        }
+    }
+
     /** Die Personen im Grundstand, noch ungeprüft. */
     List<Thing> people() throws JSONException {
         List<Thing> l = new ArrayList<>();

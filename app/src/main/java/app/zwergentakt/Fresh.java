@@ -71,7 +71,7 @@ final class Fresh {
             {"6.0", "", "🧳", "Reise-Packlisten", "Aus Dauer, Ziel und Alter der Kinder entsteht ein Vorschlag, den die ganze Familie abhakt."},
             {"6.0", "", "🛒", "Kaufratgeber", "Windelgrößen, Schlafsack, Sternenhimmelprojektor und mehr: worauf es ankommt, ohne Marken und mit Quellen."},
             {"6.0", "", "💌", "Einladung verschicken", "Die Einladung in die Familie geht mit fertiger Nachricht über WhatsApp und andere Apps hinaus, mit Links zur App und zwei Bildern."},
-            {"6.0", "", "🎬", "Einführungsvideo", "Drei Minuten ohne Ton zeigen das Wichtigste. Du findest es unter „Mehr“, es lädt erst auf deinen Tipp."},
+            {"6.0", "", "🎬", "Einführungsvideo", "Vier Minuten ohne Ton zeigen das Wichtigste. Du findest es unter „Mehr“, es lädt erst auf deinen Tipp."},
             {"6.0", "", "🛟", "Notschalter", "Macht eine Funktion Ärger, schaltest du nur sie ab. Eure Einträge bleiben, wie sie sind."},
             {"5.8", "", "📣", "Neu in Zwergentakt", "Nach jedem Update zeigt dieses Fenster einmal, was sich geändert hat. Später findest du es unter „Mehr“."},
             {"5.8", "A", "📱", "Platz für die Android-Leiste", "Hat dein Handy unten eine Leiste mit drei Tasten, richtet sich die App danach. So wird nichts verdeckt."},
@@ -138,6 +138,11 @@ final class Fresh {
         show(a, since("", a.version(), Updates.here(), computer()));
     }
 
+    /** 6.0 heißt in den Neuigkeiten immer 6.0, auch wenn die Dateien dazu eine dritte Stelle haben. */
+    static String name(String version) {
+        return version.startsWith("6.0.") ? "6.0" : version;
+    }
+
     private static LinearLayout own(MainActivity a, LinearLayout box, String version) {
         box.addView(Ui.text(a, T.t("Version {0}", version), 14, Ui.DIM));
         return box;
@@ -169,8 +174,9 @@ final class Fresh {
         LinearLayout part = box;
         for (String[] x : list) {
             // Offen ist nur die eigene Version, sie steht oben. Alles Ältere klappt ein Tipp auf.
-            if (!x[0].equals(version)) part = version.isEmpty() ? own(a, box, x[0]) : older(a, box, x[0]);
-            version = x[0];
+            String name = name(x[0]);
+            if (!name.equals(version)) part = version.isEmpty() ? own(a, box, name) : older(a, box, name);
+            version = name;
             part.addView(Ui.text(a, x[2] + "  " + T.t(x[3]), 17, Ui.ACCENT), Ui.full(a, 12));
             part.addView(Ui.text(a, T.t(x[4]), 15, Ui.TEXT), Ui.full(a, 2));
         }
