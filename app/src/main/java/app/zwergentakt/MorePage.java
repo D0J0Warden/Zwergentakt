@@ -435,7 +435,7 @@ final class MorePage {
         r.add(FindPage.TRASH, "Gelöschte Einträge 30 Tage lang zurückholen", () -> a.open(MainActivity.TRASH));
         String auto = AutoBackup.state(a);
         r.add("Passwort für Sicherungen", VaultForm.state(a), () -> ParentLock.guard(a, ParentLock.DATA, () -> VaultForm.password(a)));
-        if (Keys.password(a)) r.add("Wiederherstellungscode", VaultForm.recoveryState(a), () -> ParentLock.guard(a, ParentLock.DATA, () -> VaultForm.recovery(a)));
+        if (Keys.password(a) || !Keys.invited(a)) r.add("Wiederherstellungscode", VaultForm.recoveryState(a), () -> ParentLock.guard(a, ParentLock.DATA, () -> VaultForm.recovery(a)));
         r.add("Automatische Sicherung", auto, () -> ParentLock.guard(a, ParentLock.DATA, () -> {
             if (!AutoBackup.active(a)) {
                 a.chooseBackupFolder();

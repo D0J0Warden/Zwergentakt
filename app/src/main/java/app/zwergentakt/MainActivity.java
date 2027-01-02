@@ -2023,9 +2023,11 @@ public class MainActivity extends Activity {
         }
         try {
             if (request == SAVE_BACKUP) {
+                String own = backupOf < 0 ? "" : Vault.newCode();
                 try (java.io.OutputStream out = getContentResolver().openOutputStream(uri, "wt")) {
-                    out.write(Zwergenfile.bytes(backupOf < 0 ? Keys.seal(this, Children.backup(this)) : Keys.seal(this, Children.single(this, backupOf), backupOf)));
+                    out.write(Zwergenfile.bytes(own.isEmpty() ? Keys.seal(this, Children.backup(this)) : Keys.single(this, Children.single(this, backupOf), own)));
                 }
+                if (!own.isEmpty()) VaultForm.single(this, own);
                 if (backupOf < 0 || !Children.several(this)) AutoBackup.savedByHand(this);
                 toast(T.t("Sicherung gespeichert"));
             } else if (request == SAVE_RECOVERY) {

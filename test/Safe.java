@@ -40,9 +40,21 @@ public class Safe {
         Keys.password(c, Vault.password("ein anderes Passwort"));
         String later = Keys.seal(c, plain);
         ok(Keys.recovery(c).equals(code) && Keys.kept(c) && same(tries(later, code), plain) && tries(later, "Zwölf rote Äpfel").startsWith("zu"), "Neues Passwort, derselbe Code");
+        String one = Vault.newCode(), kid = Keys.single(c, plain, one);
+        ok(same(tries(kid, one), plain) && tries(kid, code).startsWith("zu"), "Ein Kind zum Weitergeben hat einen eigenen Code");
         Keys.password(c, null);
         ok(!Keys.password(c) && Keys.recovery(c).isEmpty() && !Keys.kept(c) && same(Keys.open(c, file), plain), "Ohne Passwort öffnet dieses Handy weiter ältere Sicherungen");
-        ok(same(Keys.open(fresh, Keys.seal(c, plain)), plain), "Danach wieder ohne Schutz");
+        ok(same(Keys.open(fresh, Keys.seal(c, plain)), plain), "Bis der Code notiert ist, sperrt sich niemand aus");
+        Keys.newRecovery(c);
+        Keys.kept(c, true);
+        String shut = Keys.seal(c, plain);
+        boolean closed = false;
+        try {
+            Keys.open(fresh, shut);
+        } catch (Vault.Locked e) {
+            closed = true;
+        }
+        ok(closed && same(tries(shut, Keys.recovery(c)), plain) && same(Keys.open(c, shut), plain), "Ohne Passwort öffnet nur der notierte Code");
         // Passwort aus Version 3.2: Den Code gibt es erst, wenn er zum ersten Mal angezeigt wird.
         Keys.password(c, pw);
         c.getSharedPreferences("vault", 0).edit().remove("recovery").apply();
