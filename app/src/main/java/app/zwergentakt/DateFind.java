@@ -111,6 +111,42 @@ final class DateFind {
         rows(list, l, PAGE, today);
     }
 
+    /** Unter dem Kalender: alles Gewählte im gezeigten Zeitraum, was kommt zuerst. Kommt dort nichts mehr, steht der nächste Tag danach. */
+    void range(LinearLayout page, long from, long to) {
+        long today = LocalDate.now(a.zone).toEpochDay();
+        page.addView(Ui.text(a, T.t("Filter: {0}", dates.label()), 14, Ui.ACCENT), Ui.full(a, 16));
+        List<Hit> next = to < today ? new ArrayList<>() : sorted(Math.max(from, today), to), past = from < today ? sorted(from, Math.min(to, today - 1)) : new ArrayList<>();
+        if (to < today) {
+            next = past;
+            past = new ArrayList<>();
+        }
+        if (next.isEmpty() && to >= today) {
+            next = sorted(to + 1, to + AHEAD);
+            long first = next.isEmpty() ? 0 : next.get(0).day;
+            next.removeIf(h -> h.day != first);
+        }
+        if (next.isEmpty()) a.life.hint(page, to < today ? T.t("Nichts eingetragen") : T.t("Keine kommenden Termine."));
+        LinearLayout list = Ui.column(a), old = Ui.column(a);
+        page.addView(list);
+        rows(list, next, PAGE, today);
+        if (past.isEmpty()) return;
+        List<Hit> gone = past;
+        TextView[] b = new TextView[1];
+        page.addView(b[0] = Ui.button(a, T.t("Vergangene Termine") + " (" + past.size() + ")", false, v -> {
+            boolean open = old.getChildCount() > 0;
+            if (open) old.removeAllViews();
+            else rows(old, gone, PAGE, today);
+            b[0].setText(open ? T.t("Vergangene Termine") + " (" + gone.size() + ")" : T.t("Vergangene ausblenden"));
+        }), Ui.full(a, 12));
+        page.addView(old);
+    }
+
+    private List<Hit> sorted(long from, long to) {
+        List<Hit> l = dates.hits(from, to, true);
+        l.sort((x, y) -> Long.compare(x.day, y.day));
+        return l;
+    }
+
     private void rows(LinearLayout list, List<Hit> l, int most, long today) {
         list.removeAllViews();
         long last = Long.MIN_VALUE;

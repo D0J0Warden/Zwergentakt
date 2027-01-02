@@ -31,6 +31,7 @@ public class BinDays {
         long mon = LocalDate.of(2027, 1, 4).toEpochDay();
         Thing rest = bin("Restmüll", mon + 1, 2), bio = bin("Biotonne", mon + 1, 1);
         ok(Bins.on(rest, mon + 1) && !Bins.on(rest, mon + 8) && Bins.on(rest, mon + 15) && !Bins.on(rest, mon - 13), "alle zwei Wochen, nicht vor dem ersten Tag");
+        ok(Bins.only(Arrays.asList(bio, rest), Bins.key(rest)).equals(Collections.singletonList(rest)) && Bins.only(Arrays.asList(bio, rest), "").size() == 2, "nur die gewählte Tonne, sonst alle");
         ok(Bins.next(rest, mon + 2) == mon + 15 && Bins.next(rest, mon + 1) == mon + 1, "nächste Abholung");
         List<Thing> all = new ArrayList<>(Arrays.asList(bio, rest));
         List<Alarm> l = Bins.alarms(all, Bins.USUAL, at(mon, 9, 0), Z);

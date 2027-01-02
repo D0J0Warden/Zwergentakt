@@ -30,9 +30,9 @@ final class Film {
         return !Switches.off(a, Switches.VIDEO);
     }
 
-    /** Die Fassung für Google Play hat einen eigenen Film, denn dort fehlen Bereiche. Alle anderen Sprachen sehen den englischen. */
-    static String address() {
-        return "https://raw.githubusercontent.com/D0J0Warden/Zwergentakt/main/video/Zwergentakt-Einfuehrung" + (Edition.medical ? "" : "-Play") + (T.lang.equals("de") ? "" : "-EN") + ".mp4";
+    /** Die Fassung für Google Play hat einen eigenen Film, denn dort fehlen Bereiche. Alle anderen Sprachen sehen den englischen. where = Tag der Version oder main. */
+    static String address(String where) {
+        return "https://raw.githubusercontent.com/D0J0Warden/Zwergentakt/" + where + "/video/Zwergentakt-Einfuehrung" + (Edition.medical ? "" : "-Play") + (T.lang.equals("de") ? "" : "-EN") + ".mp4";
     }
 
     private static File file(MainActivity a) {
@@ -60,7 +60,8 @@ final class Film {
             boolean ok = false;
             File part = new File(target.getPath() + ".part");
             try {
-                fetch(part);
+                // Jede Version zeigt ihr eigenes Video, auch wenn es längst eine neuere gibt. Testversionen haben auf GitHub keinen Tag und nehmen das neueste.
+                if (!fetch(part, "V" + a.version()) && !fetch(part, "main")) throw new IOException();
                 ok = part.renameTo(target);
             } catch (IOException e) {
                 part.delete();
@@ -74,11 +75,13 @@ final class Film {
         }).start();
     }
 
-    private static void fetch(File to) throws IOException {
-        HttpURLConnection c = (HttpURLConnection) new URL(address()).openConnection();
+    /** false = dort gibt es kein Video. */
+    private static boolean fetch(File to, String where) throws IOException {
+        HttpURLConnection c = (HttpURLConnection) new URL(address(where)).openConnection();
         c.setConnectTimeout(15_000);
         c.setReadTimeout(20_000);
         try {
+            if (c.getResponseCode() == 404) return false;
             if (c.getResponseCode() != 200) throw new IOException();
             try (InputStream in = c.getInputStream(); FileOutputStream out = new FileOutputStream(to)) {
                 byte[] b = new byte[16_384];
@@ -86,6 +89,7 @@ final class Film {
                 for (int n; (n = in.read(b)) > 0; out.write(b, 0, n)) if ((all += n) > MOST) throw new IOException();
                 if (all == 0) throw new IOException();
             }
+            return true;
         } finally {
             c.disconnect();
         }

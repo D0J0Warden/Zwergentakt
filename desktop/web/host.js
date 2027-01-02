@@ -241,7 +241,9 @@ var host = (function() {
     box.append(t, v, b);
     document.body.append(box);
     box.showModal();
-    fetch(url).then(function(r) { if (!r.ok) throw r.status; return r.arrayBuffer(); }).then(function(d) {
+    // Erst das Video dieser Version, ohne Tag (Testversion) das neueste.
+    var urls = url.split(' ');
+    fetch(urls[0]).then(function(r) { return r.status === 404 && urls[1] ? fetch(urls[1]) : r; }).then(function(r) { if (!r.ok) throw r.status; return r.arrayBuffer(); }).then(function(d) {
       if (src) return;
       src = URL.createObjectURL(new Blob([d], {type: 'video/mp4'}));
       t.style.display = 'none';

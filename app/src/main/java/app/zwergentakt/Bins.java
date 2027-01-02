@@ -54,6 +54,18 @@ final class Bins {
         return ICONS[kind(t)] + " " + T.t(t.title);
     }
 
+    /** Gleiche Tonnen mehrerer Familien zählen als eine. */
+    static String key(Thing t) {
+        return kind(t) + t.title;
+    }
+
+    /** Nur diese Tonne, „“ = alle. */
+    static List<Thing> only(List<Thing> things, String key) {
+        List<Thing> l = all(things);
+        l.removeIf(t -> !key.isEmpty() && !key(t).equals(key));
+        return l;
+    }
+
     static List<Thing> all(List<Thing> things) {
         List<Thing> l = Life.of(things, Thing.BIN);
         l.sort((x, y) -> kind(x) != kind(y) ? kind(x) - kind(y) : x.title.compareToIgnoreCase(y.title));

@@ -125,6 +125,7 @@ final class Almanac {
         if (mode == YEAR) {
             year(page, r[0], days, off, today);
             legend(page, r, true);
+            if (dates.filtered()) dates.find.range(page, r[0].toEpochDay(), r[1].toEpochDay());
             a.life.hint(page, T.t("Tippe auf einen Monat, um ihn groß zu sehen."));
             return false;
         }
@@ -135,8 +136,12 @@ final class Almanac {
             month(page, m, days, off, today);
         }
         legend(page, r, false);
+        // Mit Filter steht hier alles davon. Ein angetippter Tag bleibt darüber, sonst sähe man ihn nicht.
+        boolean all = dates.filtered(), low = all && today.equals(picked);
+        if (all && low) dates.find.range(page, r[0].toEpochDay(), r[1].toEpochDay());
         if (picked == null) a.life.hint(page, T.t("Tippe auf einen Tag, um seine Termine zu sehen."));
         else day(page, picked, days, free, today, true);
+        if (all && !low) dates.find.range(page, r[0].toEpochDay(), r[1].toEpochDay());
         if (Holidays.known() < r[1].toEpochDay() && !free.isEmpty()) a.life.hint(page, T.t("Amtliche Schulferien kennt die App erst bis {0}.", LifePage.date(Holidays.known())));
         return picked != null;
     }
@@ -318,13 +323,13 @@ final class Almanac {
         cells.add(sign(year ? new Tri(a, Ui.NOTE_TITLE, Tri.UP) : Ui.text(a, "🎂", 11, Ui.TEXT), T.t("Geburtstag"), DatesPage.CAKES));
         cells.add(sign(dot(Ui.TODO), T.t("Schulferien"), DatesPage.FREE));
         if (dates.feasting()) cells.add(sign(dot(Ui.FEAST), T.t("Feiertag"), DatesPage.FEAST));
-        boolean bins = !year && (a.bins.linked() || dates.picked(DatesPage.BINS));
+        boolean bins = a.bins.linked() || dates.bins();
         if (bins) cells.add(sign(Ui.text(a, "🗑️", 11, Ui.TEXT), T.t("Müllabfuhr"), DatesPage.BINS));
         rows(page, cells, 6);
         cells.clear();
-        // Welcher Balken welche Tonne ist. Jeder davon filtert auf die Müllabfuhr.
+        // Welcher Balken welche Tonne ist. Jeder davon filtert auf diese eine Tonne.
         Set<String> seen = new HashSet<>();
-        if (bins) for (Thing t : Bins.all(a.bins.things())) if (seen.add(Bins.kind(t) + t.title)) cells.add(sign(strip(Bins.COLORS[Bins.kind(t)]), T.t(t.title), DatesPage.BINS));
+        if (bins) for (Thing t : Bins.all(a.bins.things())) if (seen.add(Bins.key(t))) cells.add(sign(strip(Bins.COLORS[Bins.kind(t)]), T.t(t.title), dates.picked(t), () -> dates.pick(t)));
         rows(page, cells, 6);
         a.life.hint(page, T.t("Tippe auf ein Zeichen, um nur das zu sehen. Noch ein Tipp zeigt wieder alles."));
     }
@@ -388,10 +393,11 @@ final class Almanac {
 
     private void year(LinearLayout page, LocalDate first, Map<Long, List<Dates.Row>> days, Set<Long> off, LocalDate today) {
         LinearLayout row = null;
+        Map<Long, List<Thing>> bins = dates.binned(first.toEpochDay(), first.plusYears(1).toEpochDay() - 1);
         for (int i = 0; i < 12; i++) {
             if (i % 3 == 0) page.addView(row = Ui.row(a), Ui.full(a, 8));
             YearMonth m = YearMonth.from(first).plusMonths(i);
-            Small v = new Small(a, m, days, off, feasts, today, dates);
+            Small v = new Small(a, m, days, bins, off, feasts, today, dates);
             v.setOnClickListener(x -> {
                 at = m.atDay(1);
                 prefs().edit().putInt("view", MONTH).apply();
@@ -411,10 +417,12 @@ final class Almanac {
         /** Je Tag die Farben und Richtungen, einmal ausgerechnet und nicht bei jedem Zeichnen. */
         private final int[][] tris = new int[32][];
         private final boolean[] cakes = new boolean[32];
+        private final Map<Long, List<Thing>> bins;
 
-        Small(Context c, YearMonth month, Map<Long, List<Dates.Row>> days, Set<Long> off, Map<Long, Feast.Day> feasts, LocalDate today, DatesPage dates) {
+        Small(Context c, YearMonth month, Map<Long, List<Dates.Row>> days, Map<Long, List<Thing>> bins, Set<Long> off, Map<Long, Feast.Day> feasts, LocalDate today, DatesPage dates) {
             super(c);
             this.feasts = feasts;
+            this.bins = bins;
             this.month = month;
             this.off = off;
             this.today = today;
@@ -462,6 +470,13 @@ final class Almanac {
                 int count = tris[n].length / 2 + (cakes[n] ? 1 : 0);
                 paint.setColor(day.equals(today) ? Ui.ACCENT : count > 0 ? Ui.TEXT : Ui.DIM);
                 c.drawText(n + "", x, y + (count > 0 ? 0 : 3.5f * d), paint);
+                // Nur mit dem Filter „Müllabfuhr“, sonst wäre es zu voll.
+                List<Thing> out = bins.getOrDefault(day.toEpochDay(), java.util.Collections.emptyList());
+                float piece = (wide - 3 * d) / Math.max(1, out.size());
+                for (int k = 0; k < out.size(); k++) {
+                    paint.setColor(Bins.COLORS[Bins.kind(out.get(k))]);
+                    c.drawRect(x - wide / 2 + 1.5f * d + k * piece, y + 5.5f * d, x - wide / 2 + 1.5f * d + (k + 1) * piece, y + 8.5f * d, paint);
+                }
                 // Darunter wer an dem Tag etwas hat. Geburtstage stehen vorn und sind gelb.
                 float gap = 0.3f * d, half = Math.min(2.4f * d, (wide - 2.4f * d - 2 * gap * (count - 1)) / (2 * count)), left = x - (count - 1) * (half + gap);
                 for (int k = 0; k < count; k++) {

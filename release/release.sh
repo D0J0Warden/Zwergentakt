@@ -32,6 +32,8 @@ for apk in release/Zwergentakt-*.apk; do
   # Mit „Entwurf“ in der Überschrift bleibt alles unsichtbar, bis das Wort wegfällt oder jemand das Release von Hand veröffentlicht.
   hold=false
   if grep -F "## $name (" CHANGELOG.md | grep -q Entwurf; then hold=true; fi
+  # Von einem anderen Zweig aus gestartet wird nie etwas öffentlich, auch wenn alle Dateien schon passen.
+  if [ "${GITHUB_REF:-refs/heads/main}" != refs/heads/main ]; then hold=true; fi
 
   # Liegt schon ein Entwurf bereit, bekommt er unten den übernommenen Stand. Sichtbar wird er wie sonst auch erst mit dem MSI.
   ready=false

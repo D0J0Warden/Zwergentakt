@@ -4,6 +4,8 @@
 
 **Knöpfe in der README**: Jedes Release enthält je Gerät genau eine Datei, mit Version im Namen, dazu die winzige `stand.json`, in der die Handys nach Updates sehen. Die Knöpfe zeigen direkt auf diese Dateien, etwa `releases/download/V6.0.32/Zwergentakt-6.0.32.apk`. Deshalb bei jeder neuen Version die sechs Links in der README mit ändern.
 
+**Einführungsvideo**: Die App lädt es vom Tag ihrer eigenen Version (`V<Version>/video/…`), Testversionen ohne Tag von `main`. Die vier Dateien in `video/` müssen deshalb schon vor dem Übernehmen zur neuen Version passen.
+
 **Entwurf vorab**: Unter „Actions“ erst „Release“, dann „Windows“ mit „Run workflow“ auf dem Zweig der neuen Version starten. Es entsteht ein Entwurf mit allen Dateien, den nur Berechtigte sehen. Nach dem Übernehmen bringt `release.sh` ihn auf den übernommenen Stand, danach wird er wie sonst veröffentlicht.
 
 **Entwurf nach dem Übernehmen**: Steht in der Überschrift im CHANGELOG `Entwurf`, etwa `## 6.0 (31.12.2026, Entwurf)`, bleibt das Release auch mit allen Dateien unsichtbar. Es wird öffentlich, sobald das Wort per Pull Request verschwindet oder jemand im Entwurf auf „Publish release“ tippt. So lange führen die Knöpfe in der README auf die Seite des neuesten Releases.

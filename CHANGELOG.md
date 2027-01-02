@@ -30,7 +30,7 @@ In der App heißt diese Version 6.0.40. Wer schon 6.0 installiert hat, bekommt s
 - **Fehler im Browser behoben**: Beim Tippen auf Einträge mit Fotos konnte die Seite hängen bleiben.
 - **Fragen und Erklärungen zum Aufklappen**: „Fragen und Antworten“, „Was geht wo?“, „Zugriff und Übertragung“ und ähnliche Seiten zeigen zuerst nur die Überschriften. Ein Tipp klappt den Text auf.
 - **Suche in „Alle Termine“**: Findet jeden Termin mit seinem Tag, auch Müllabfuhr, Essensplan, Geburtstage und Ferien, ein Jahr zurück und zwei Jahre voraus.
-- **Zeichen unter dem Kalender filtern**: Ein Tipp auf eine Person, Termin, Schließtag, Geburtstag, Schulferien oder Müllabfuhr zeigt nur das, ein zweiter wieder alles.
+- **Zeichen unter dem Kalender filtern**: Ein Tipp auf eine Person, Termin, Schließtag, Geburtstag, Schulferien oder Müllabfuhr zeigt nur das, ein zweiter wieder alles. Auch jede Tonne lässt sich einzeln wählen. Darunter stehen alle Termine davon aus dem gezeigten Monat, den drei Monaten oder dem Jahr, das Nächste zuerst.
 - **Kalender für andere Programme**: Export als `.ics`, private Termine fehlen darin ganz.
 - **Zahnkalender als Bild** zum Versenden und Ausdrucken.
 - **Ruhigerer Anfang**: Neue Handys beginnen mit dem, was zum Alter des Kindes passt. Alles andere ist ausgeblendet und leicht dazuzuholen. Auf eingerichteten Handys ändert sich nichts.

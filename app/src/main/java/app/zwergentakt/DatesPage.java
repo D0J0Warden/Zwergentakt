@@ -27,6 +27,8 @@ final class DatesPage {
     static final int ALL = 0, OWN = 1, SCHOOL = 2, CAKES = 3, CLOSED = 4, FREE = 5, FEAST = 6, BINS = 7;
     private static final String[] KINDS = {"Alles", "Termine", "Kita und Schule", "Geburtstage", "Schließtage", "Schulferien", Feast.NAME, "Müllabfuhr"};
     private int kind;
+    /** Bei der Müllabfuhr nur diese Tonne (Bins.key), leer = alle. */
+    private String bin = "";
     /** Einmal je Aufbau der Seite gelesen, denn gefragt wird für jeden Tag. */
     private List<String> lands;
     private boolean read;
@@ -101,7 +103,23 @@ final class DatesPage {
     }
 
     boolean picked(int k) {
-        return kind == k;
+        return kind == k && (k != BINS || bin.isEmpty());
+    }
+
+    boolean picked(Thing t) {
+        return kind == BINS && Bins.key(t).equals(bin);
+    }
+
+    /** Ob gerade nur ein Teil zu sehen ist. */
+    boolean filtered() {
+        return kind != ALL || !who.isEmpty();
+    }
+
+    /** Was der Filter zeigt, in Worten. */
+    String label() {
+        if (kind == ALL && !who.isEmpty()) return who;
+        if (kind == BINS && !bin.isEmpty()) for (Thing t : wanted()) return T.t(t.title);
+        return T.t(KINDS[kind]) + (who.isEmpty() || cakes() ? "" : ", " + who);
     }
 
     boolean picked(String name) {
@@ -110,7 +128,25 @@ final class DatesPage {
 
     /** Ein Zeichen unter dem Kalender filtert, noch einmal getippt zeigt es wieder alles. */
     void pick(int k) {
-        kind = kind == k ? ALL : k;
+        kind = picked(k) ? ALL : k;
+        bin = "";
+        alone();
+        a.render();
+    }
+
+    /** Tonnen und Feiertage gehören niemandem, Ferien haben nur Kinder. Eine andere gewählte Person gilt dann nicht weiter, sonst stünde dort nichts. */
+    private void alone() {
+        boolean kid = false;
+        for (int id : Children.ids(a)) kid |= who.equals(Children.name(a, id));
+        if (kind == BINS || kind == FEAST || kind == FREE && !kid) who = "";
+    }
+
+    /** Nur diese eine Tonne. */
+    void pick(Thing t) {
+        boolean on = picked(t);
+        kind = on ? ALL : BINS;
+        bin = on ? "" : Bins.key(t);
+        alone();
         a.render();
     }
 
@@ -225,7 +261,7 @@ final class DatesPage {
     /** Was es an dem Tag zu Hause gibt, als leise Zeile. Ein Tipp führt zum Essensplan. */
     void meals(LinearLayout page, long day) {
         for (Feast.Day f : feasts(day, day).values()) page.addView(Ui.text(a, "🎉 " + f.name, 14, Ui.TEXT), Ui.full(a, 4));
-        if (bins()) a.bins.lines(page, day);
+        if (bins()) a.bins.lines(page, day, bins(day));
         if (kind != ALL || !a.dinner.linked()) return;
         for (String s : a.dinner.plan(day)) {
             TextView t = Ui.text(a, "🍲 " + s, 14, Ui.DIM);
@@ -292,7 +328,19 @@ final class DatesPage {
 
     /** Was an dem Tag abgeholt wird, soweit der Filter es zeigt. */
     List<Thing> bins(long day) {
-        return bins() ? a.bins.on(day) : Collections.emptyList();
+        if (!bins()) return Collections.emptyList();
+        List<Thing> l = a.bins.on(day);
+        return kind == BINS ? Bins.only(l, bin) : l;
+    }
+
+    /** Die Tonnen, die der Filter zeigt. */
+    private List<Thing> wanted() {
+        return Bins.only(a.bins.things(), kind == BINS ? bin : "");
+    }
+
+    /** Für das Jahr: die Abholungen je Tag, nur wenn allein danach gefragt ist. */
+    Map<Long, List<Thing>> binned(long from, long to) {
+        return kind == BINS && bins() ? Bins.ahead(wanted(), from, (int) (to - from) + 1) : Collections.emptyMap();
     }
 
     boolean bins() {
@@ -301,8 +349,16 @@ final class DatesPage {
 
     /** Alles für die Suche, mit dem Filter dieser Seite. Was die Elternsperre schützt, fehlt. */
     List<DateFind.Hit> hits(long from, long to) {
+        return hits(from, to, false);
+    }
+
+    /** only = genau das Gewählte für die Liste unter dem Kalender: auch vergangene Abholungen, Mehrtägiges nur einmal, und bei einer Person nichts, was für alle gilt. */
+    List<DateFind.Hit> hits(long from, long to, boolean only) {
         List<DateFind.Hit> l = new ArrayList<>();
+        Set<String> seen = new java.util.HashSet<>();
+        boolean all = kind == ALL && (!only || who.isEmpty());
         for (Dates.Row r : span(from, to)) {
+            if (only && r.item != null && (r.date != null || r.item instanceof Thing && ((Thing) r.item).kind.equals(Thing.CLOSED)) && !seen.add(r.store.id + "," + r.item.id + (r.date == null ? "" : "," + r.start))) continue;
             boolean cake = r.kind.equals(Birthdays.NAME);
             l.add(new DateFind.Hit(r.epoch(a.zone), r.title + " " + r.below + " " + (cake ? T.t("Geburtstag") : T.t("Termin")) + " " + T.t(r.kind) + " " + (r.veiled() ? "" : who(r.who)), page -> row(page, r)));
         }
@@ -311,6 +367,8 @@ final class DatesPage {
         Map<String, Holidays.Span> spans = new java.util.HashMap<>();
         for (Object[] f : free(from, to)) {
             Holidays.Span x = (Holidays.Span) f[0];
+            // Laufende Ferien stehen schon bei dem, was kommt.
+            if (only && to < today() && x.to >= today()) continue;
             String key = x.title + x.from + "," + x.to;
             spans.put(key, x);
             off.computeIfAbsent(key, k -> new ArrayList<>()).add((String) f[1]);
@@ -318,11 +376,11 @@ final class DatesPage {
         for (Map.Entry<String, List<String>> e : off.entrySet()) {
             Holidays.Span x = spans.get(e.getKey());
             String when = x.to > x.from ? T.t("{0} bis {1}", LifePage.date(x.from), LifePage.date(x.to)) + " · " : "";
-            l.add(new DateFind.Hit(x.from, T.t(x.title) + " " + T.t("Schulferien") + " " + who(e.getValue()), page -> a.life.line(page, "🏖️ " + T.t(x.title), when + who(e.getValue()), "", null)));
+            l.add(new DateFind.Hit(only ? Math.max(from, x.from) : x.from, T.t(x.title) + " " + T.t("Schulferien") + " " + who(e.getValue()), page -> a.life.line(page, "🏖️ " + T.t(x.title), when + who(e.getValue()), "", null)));
         }
-        for (Map.Entry<Long, Feast.Day> e : feasts(from, to).entrySet()) l.add(new DateFind.Hit(e.getKey(), e.getValue().name + " " + T.t("Feiertag"), page -> a.life.line(page, "🎉 " + e.getValue().name, "", "", null)));
-        if ((kind == ALL || kind == BINS) && a.bins.here()) a.bins.hits(l, Math.max(from, today()), to);
-        if (kind == ALL && ParentLock.veil(a, MainActivity.DINNER, "").isEmpty()) for (Thing t : a.dinner.between(from, to)) {
+        if (all || kind == FEAST) for (Map.Entry<Long, Feast.Day> e : feasts(from, to).entrySet()) l.add(new DateFind.Hit(e.getKey(), e.getValue().name + " " + T.t("Feiertag"), page -> a.life.line(page, "🎉 " + e.getValue().name, "", "", null)));
+        if ((all || kind == BINS) && a.bins.here()) a.bins.hits(l, wanted(), only ? from : Math.max(from, today()), to);
+        if (all && ParentLock.veil(a, MainActivity.DINNER, "").isEmpty()) for (Thing t : a.dinner.between(from, to)) {
             String slot = T.t(DinnerPage.SLOTS[DinnerPage.slot(t)]);
             l.add(new DateFind.Hit(t.at, t.title + " " + slot + " " + T.t(DinnerPage.NAME), page -> a.life.line(page, "🍲 " + t.title, slot, "", () -> a.dinner.show(LocalDate.ofEpochDay(t.at)))));
         }
@@ -339,7 +397,7 @@ final class DatesPage {
         for (int id : Children.ids(a)) for (Object[] x : free(from, to, id)) if (gate.open(id, Math.max(from, ((Holidays.Span) x[0]).from))) free.add(x);
         List<Agenda.Line> l = Agenda.lines(rows, free, from, to, notes, a.zone);
         if (meals && !cakes()) Agenda.meals(l, a.dinner.between(from, to, gate));
-        if (waste && a.bins.here()) Agenda.bins(l, a.bins.things(), from, to);
+        if (waste && a.bins.here()) Agenda.bins(l, wanted(), from, to);
         if (feast) Agenda.feasts(l, holidays(from, to));
         return l;
     }
@@ -369,9 +427,11 @@ final class DatesPage {
         List<String> names = new ArrayList<>(names());
         if (!names.contains(who)) who = "";
         if (kind == BINS && !a.bins.here() || kind == FEAST && !feasting()) kind = ALL;
+        // Die Tonne gibt es nicht mehr oder sie heißt jetzt anders.
+        if (kind == BINS && !bin.isEmpty() && wanted().isEmpty()) bin = "";
         TextView filter = Ui.button(a, "", false, v -> filter(names));
         boolean on = kind != ALL || !who.isEmpty();
-        filter.setText(T.t("Filter: {0}", kind == ALL && on ? who : T.t(KINDS[kind]) + (who.isEmpty() || cakes() ? "" : ", " + who)));
+        filter.setText(T.t("Filter: {0}", label()));
         Ui.select(filter, on);
         page.addView(filter, Ui.full(a, 8));
         LinearLayout body = Ui.column(a);
@@ -444,6 +504,8 @@ final class DatesPage {
                 int now = kinds.get(k);
                 TextView b = Ui.button(a, T.t(KINDS[now]), false, v -> {
                     kind = now;
+                    bin = "";
+                    alone();
                     d[0].dismiss();
                     a.render();
                 });
@@ -595,7 +657,7 @@ final class DatesPage {
                 LocalDate[] r = spans.get(pick[0]);
                 // Android kann die App schließen, während die Dateiauswahl offen ist.
                 a.getSharedPreferences("dates", android.content.Context.MODE_PRIVATE).edit().putLong("from", r[0].toEpochDay()).putLong("to", r[1].toEpochDay())
-                        .putBoolean("notes", !only && pick[1] == 1).putBoolean("list", !only).putBoolean("meals", food[0]).putBoolean("waste", waste[0]).putBoolean("holidays", feast[0]).putInt("kind", kind).putString("who", who).commit();
+                        .putBoolean("notes", !only && pick[1] == 1).putBoolean("list", !only).putBoolean("meals", food[0]).putBoolean("waste", waste[0]).putBoolean("holidays", feast[0]).putInt("kind", kind).putString("bin", bin).putString("who", who).commit();
                 a.saveDates(form, (cakes() ? T.t("Geburtstagskalender") : kind == BINS ? T.t("Müllkalender") : T.t("Kalender")) + " " + r[0] + " " + r[1]);
             }), Ui.full(a, i == 2 ? 14 : 8));
         }
@@ -629,7 +691,7 @@ final class DatesPage {
     }
 
     private String about() {
-        return kind == ALL ? who.isEmpty() ? T.t("Alles, was dieses Handy sehen darf") : who : T.t(KINDS[kind]) + (who.isEmpty() || cakes() ? "" : ", " + who);
+        return filtered() ? label() : T.t("Alles, was dieses Handy sehen darf");
     }
 
     /** Schreibt, was in export gewählt wurde. */
@@ -637,6 +699,7 @@ final class DatesPage {
         read = false;
         android.content.SharedPreferences p = a.getSharedPreferences("dates", android.content.Context.MODE_PRIVATE);
         kind = p.getInt("kind", ALL);
+        bin = p.getString("bin", "");
         who = p.getString("who", "");
         long from = p.getLong("from", today()), to = p.getLong("to", today());
         List<Agenda.Line> l = lines(from, to, p.getBoolean("notes", false), p.getBoolean("meals", false), p.getBoolean("waste", false), p.getBoolean("holidays", false));

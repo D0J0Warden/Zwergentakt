@@ -90,13 +90,13 @@ final class BinPage {
         return prefs().getBoolean("bins", true) && here();
     }
 
-    void lines(LinearLayout page, long day) {
-        for (Thing t : on(day)) quiet(page, Bins.name(t) + (Bins.note(t, day).isEmpty() ? "" : "\n" + Bins.note(t, day)));
+    void lines(LinearLayout page, long day, List<Thing> bins) {
+        for (Thing t : bins) quiet(page, Bins.name(t) + (Bins.note(t, day).isEmpty() ? "" : "\n" + Bins.note(t, day)));
     }
 
-    /** Jede Abholung einzeln, für die Suche in „Alle Termine“. */
-    void hits(List<DateFind.Hit> l, long from, long to) {
-        for (Map.Entry<Long, List<Thing>> e : Bins.ahead(things(), from, (int) (to - from) + 1).entrySet()) for (Thing t : e.getValue())
+    /** Jede Abholung dieser Tonnen einzeln, für die Suche und die Listen in „Alle Termine“. */
+    void hits(List<DateFind.Hit> l, List<Thing> bins, long from, long to) {
+        for (Map.Entry<Long, List<Thing>> e : Bins.ahead(bins, from, (int) (to - from) + 1).entrySet()) for (Thing t : e.getValue())
             l.add(new DateFind.Hit(e.getKey(), T.t(t.title) + " " + T.t(Bins.KINDS[Bins.kind(t)]) + " " + T.t("Müllabfuhr") + " " + T.t(NAME) + " " + Bins.note(t, e.getKey()), page -> a.life.line(page, Bins.name(t), Bins.note(t, e.getKey()).isEmpty() ? T.t("Müllabfuhr") : Bins.note(t, e.getKey()), "", () -> a.open(MainActivity.BINS))));
     }
 
