@@ -86,6 +86,10 @@ Ja, aus einer Kalenderdatei mit der Endung .ics. Viele Kalender, Schulen, Verein
 
 Lies die neue Datei eures Entsorgers im Müllkalender ein. Die App findet eure Tonnen wieder und ergänzt die Tage, was vom alten Jahr noch fehlt, bleibt stehen. Ab November erinnert sie dich jeden Samstag daran, bis die neuen Tage da sind. Auf der Seite schaltest du das ab und merkst dir die Internetseite eures Entsorgers. Ein fester Rhythmus läuft ohne neue Datei weiter.
 
+**Kann ich mehrere Abfallkalender nutzen?**
+
+Ja, zum Beispiel für Oma oder die Ferienwohnung. Lies die zweite Datei ein und wähle „Weiterer Abfallkalender“, dann bekommt sie einen eigenen Namen. Der steht danach bei jeder ihrer Tonnen. Unter „Eure Tonnen“ benennst du einen Abfallkalender um, merkst dir seine Internetseite oder blendest ihn auf deinem Handy aus. Ausgeblendet erinnert er dich auch nicht.
+
 </details>
 
 <details>

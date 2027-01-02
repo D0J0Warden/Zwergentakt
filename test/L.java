@@ -60,7 +60,7 @@ public class L {
                 while (m.find()) used.add(m.group(1));
             }
             // Hier steht vieles in Listen, die erst die Zeile oder das Fenster übersetzt.
-            if (Pattern.matches("(BuyPage|Budget|BudgetPage|Dates|DatesPage|Trip|TripPage|Take|Capture|Attach|Switches|FindPage|Film|Cal|Find|Place|PlacePage|LinkPage|Handover|ShieldPage)\\.java", p.getFileName().toString()) && !p.toString().contains("desktop")) {
+            if (Pattern.matches("(BuyPage|Theater|BinPage|Budget|BudgetPage|Dates|DatesPage|Trip|TripPage|Take|Capture|Attach|Switches|FindPage|Film|Cal|Find|Place|PlacePage|LinkPage|Handover|ShieldPage)\\.java", p.getFileName().toString()) && !p.toString().contains("desktop")) {
                 m = Pattern.compile("(?<!T\\.t\\()\"((?=[A-ZÄÖÜ„])[^\"\\\\]*[a-zäöü][^\"\\\\]*)\"").matcher(text);
                 while (m.find()) if (!m.group(1).matches("PRODID.*|KEY.*|HH:mm|Zwergentakt-.*")) used.add(m.group(1));
             }
@@ -98,6 +98,17 @@ public class L {
             for (String x : s) if (!x.isEmpty()) used.add(x);
         Collections.addAll(used, DinnerPage.SLOTS);
         Collections.addAll(used, Bins.KINDS);
+        used.add(Bins.HOME);
+        Collections.addAll(used, Theater.MODES);
+        Collections.addAll(used, World.SEASONS);
+        Collections.addAll(used, Shade.NAMES);
+        Collections.addAll(used, HandView.NAMES);
+        Collections.addAll(used, HandView.HOW);
+        for (World x : World.ALL) used.add(x.name);
+        for (Tales.Tale x : Tales.ALL) {
+            Collections.addAll(used, x.title, x.about);
+            for (Tales.Page y : x.pages) used.add(y.text);
+        }
         Collections.addAll(used, Album.EVENTS);
         Collections.addAll(used, Hand.NAMES);
         for (String[][] l : new String[][][] {AboutPage.KIDS, AboutPage.ADULTS}) for (String[] x : l) used.add(x[0]);

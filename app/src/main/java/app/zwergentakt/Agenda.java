@@ -108,7 +108,7 @@ final class Agenda {
     /** Was die Müllabfuhr wann holt, als ganze Tage dazu. */
     static void bins(List<Line> l, List<Thing> bins, long from, long to) {
         for (java.util.Map.Entry<Long, List<Thing>> e : Bins.ahead(bins, from, (int) (to - from) + 1).entrySet()) for (Thing t : e.getValue()) {
-            Line x = new Line(BIN, e.getKey(), e.getKey(), "", T.t(t.title), T.t("Müllabfuhr"), "", Bins.note(t, e.getKey()).replace("\n", "; "), t);
+            Line x = new Line(BIN, e.getKey(), e.getKey(), "", Bins.label(t), T.t("Müllabfuhr"), "", Bins.note(t, e.getKey()).replace("\n", "; "), t);
             x.color = Bins.PRINT[Bins.kind(t)];
             l.add(x);
         }

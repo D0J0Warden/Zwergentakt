@@ -51,12 +51,98 @@ final class Bins {
     }
 
     static String name(Thing t) {
-        return ICONS[kind(t)] + " " + T.t(t.title);
+        return ICONS[kind(t)] + " " + label(t);
+    }
+
+    /** Ohne Zeichen. Nur bei einem weiteren Abfallkalender steht dabei, zu welchem die Tonne gehört. */
+    static String label(Thing t) {
+        return T.t(t.title) + of(cal(t));
+    }
+
+    // ---------------------------------------------------------------- Mehrere Abfallkalender
+
+    /** So heißt der erste Abfallkalender, solange ihm niemand einen Namen gibt. Gespeichert ist er als „“. */
+    static final String HOME = "Zuhause";
+
+    /** Zu welchem Abfallkalender die Tonne gehört, zweite Zeile von text. */
+    static String cal(Thing t) {
+        int i = t.text.indexOf('\n');
+        return i < 0 ? "" : t.text.substring(i + 1).trim();
+    }
+
+    /** Wie die Tonne in ihrer Kalenderdatei heißt, leer = von Hand eingetragen. */
+    static String source(Thing t) {
+        int i = t.text.indexOf('\n');
+        return i < 0 ? t.text : t.text.substring(0, i);
+    }
+
+    static void cal(Thing t, String cal) {
+        text(t, source(t), cal);
+    }
+
+    private static void text(Thing t, String source, String cal) {
+        String c = cal.replaceAll("\\s+", " ").trim();
+        t.text = source.replaceAll("\\s+", " ").trim() + (c.isEmpty() ? "" : "\n" + c);
+    }
+
+    static String title(String cal) {
+        return cal.isEmpty() ? T.t(HOME) : cal;
+    }
+
+    private static String of(String cal) {
+        return cal.isEmpty() ? "" : " (" + cal + ")";
+    }
+
+    /** Alle Abfallkalender mit mindestens einer Tonne, der ohne Namen zuerst. */
+    static List<String> cals(List<Thing> things) {
+        TreeSet<String> l = new TreeSet<>(String.CASE_INSENSITIVE_ORDER);
+        for (Thing t : all(things)) l.add(cal(t));
+        return new ArrayList<>(l);
+    }
+
+    static List<Thing> of(List<Thing> things, String cal) {
+        List<Thing> l = all(things);
+        l.removeIf(t -> !cal(t).equalsIgnoreCase(cal));
+        return l;
+    }
+
+    /** Ohne die Abfallkalender, die auf diesem Handy ausgeblendet sind. */
+    static List<Thing> shown(Context c, int family, List<Thing> things) {
+        List<Thing> l = all(things);
+        l.removeIf(t -> !shows(c, family, cal(t)));
+        return l;
+    }
+
+    private static String slot(String what, int family, String cal) {
+        return what + "/" + family + "/" + cal.toLowerCase(Locale.ROOT);
+    }
+
+    /** Ob dieses Handy den Abfallkalender auf „Heute“ und in „Alle Termine“ zeigt und an ihn erinnert. */
+    static boolean shows(Context c, int family, String cal) {
+        return prefs(c).getBoolean(slot("show", family, cal), true);
+    }
+
+    static void shows(Context c, int family, String cal, boolean on) {
+        prefs(c).edit().putBoolean(slot("show", family, cal), on).apply();
+    }
+
+    /** Die Internetseite des Entsorgers. Der erste Kalender hat sie dort, wo sie schon immer stand. */
+    static String site(Context c, int family, String cal) {
+        return prefs(c).getString(cal.isEmpty() ? "site" : slot("site", family, cal), "");
+    }
+
+    static void site(Context c, int family, String cal, String site) {
+        prefs(c).edit().putString(cal.isEmpty() ? "site" : slot("site", family, cal), site).apply();
+    }
+
+    /** Gibt einem Abfallkalender einen anderen Namen. Heißt schon einer so, werden beide einer. */
+    static void rename(List<Thing> things, String from, String to) {
+        for (Thing t : of(things, from)) cal(t, to);
     }
 
     /** Gleiche Tonnen mehrerer Familien zählen als eine. */
     static String key(Thing t) {
-        return kind(t) + t.title;
+        return kind(t) + t.title + "\n" + cal(t).toLowerCase(Locale.ROOT);
     }
 
     /** Nur diese Tonne, „“ = alle. */
@@ -226,7 +312,10 @@ final class Bins {
             String key = f.title.toLowerCase(Locale.ROOT);
             Thing t = out.computeIfAbsent(key, k -> new Thing());
             t.kind = Thing.BIN;
-            if (t.title.isEmpty()) t.title = t.text = f.title;
+            if (t.title.isEmpty()) {
+                t.title = f.title;
+                text(t, f.title, "");
+            }
             t.state = guess(f.title);
             TreeSet<Long> l = days.computeIfAbsent(key, k -> new TreeSet<>());
             String detail = detail(f, dull);
@@ -251,10 +340,11 @@ final class Bins {
         return new ArrayList<>(out.values());
     }
 
-    /** Die Tonne, die schon einmal aus so einer Datei kam oder gleich heißt, sonst null. */
+    /** Die Tonne desselben Abfallkalenders, die schon einmal aus so einer Datei kam oder gleich heißt, sonst null. */
     static Thing same(List<Thing> things, Thing x) {
-        for (Thing t : all(things)) if (!t.text.isEmpty() && t.text.equalsIgnoreCase(x.text)) return t;
-        for (Thing t : all(things)) if (t.title.equalsIgnoreCase(x.title)) return t;
+        List<Thing> all = of(things, cal(x));
+        for (Thing t : all) if (!source(t).isEmpty() && source(t).equalsIgnoreCase(source(x))) return t;
+        for (Thing t : all) if (t.title.equalsIgnoreCase(x.title)) return t;
         return null;
     }
 
@@ -264,7 +354,7 @@ final class Bins {
         TreeSet<Long> more = days(x, '+');
         long till = LocalDate.ofEpochDay(x.at).getYear() > LocalDate.ofEpochDay(today).getYear() ? x.at : today;
         for (long d = today - PAST; d < till; d++) if (on(t, d)) more.add(d);
-        t.text = x.text;
+        text(t, source(x), cal(t));
         t.value = 0;
         t.at = x.at;
         for (String s : x.log.split("\n")) if (s.matches("(?s)=\\d{1,6} .*")) {
@@ -317,9 +407,17 @@ final class Bins {
         LocalDate d = Instant.ofEpochMilli(t).atZone(z).toLocalDate().with(java.time.temporal.TemporalAdjusters.nextOrSame(java.time.DayOfWeek.SATURDAY));
         for (int i = 0; i < 54; i++, d = d.plusWeeks(1)) {
             long at = d.atTime(10, 0).atZone(z).toInstant().toEpochMilli();
-            int year = at > t ? missing(things, d) : 0;
+            if (at <= t) continue;
+            int year = 0;
+            List<String> which = new ArrayList<>();
+            for (String cal : all(things).isEmpty() ? java.util.Collections.singletonList("") : cals(things)) {
+                int y = missing(of(things, cal), d);
+                if (y > 0) which.add(title(cal));
+                year = Math.max(year, y);
+            }
             if (year == 0) continue;
-            Alarm a = new Alarm(at, T.t(NEW), T.t("Für {0} ist noch keine Abholung eingetragen. Lies die neue Datei eures Entsorgers ein oder trage die Tage von Hand ein.", year + ""), false, "");
+            // Gibt es nur den einen Kalender, braucht er keinen Namen.
+            Alarm a = new Alarm(at, T.t(NEW) + (cals(things).size() > 1 ? of(String.join(", ", which)) : ""), T.t("Für {0} ist noch keine Abholung eingetragen. Lies die neue Datei eures Entsorgers ein oder trage die Tage von Hand ein.", year + ""), false, "");
             a.open = MainActivity.BINS;
             l.add(a);
             break;

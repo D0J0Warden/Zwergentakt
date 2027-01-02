@@ -329,7 +329,7 @@ final class Almanac {
         cells.clear();
         // Welcher Balken welche Tonne ist. Jeder davon filtert auf diese eine Tonne.
         Set<String> seen = new HashSet<>();
-        if (bins) for (Thing t : Bins.all(a.bins.things())) if (seen.add(Bins.key(t))) cells.add(sign(strip(Bins.COLORS[Bins.kind(t)]), T.t(t.title), dates.picked(t), () -> dates.pick(t)));
+        if (bins) for (Thing t : Bins.all(a.bins.things())) if (seen.add(Bins.key(t))) cells.add(sign(strip(Bins.COLORS[Bins.kind(t)]), Bins.label(t), dates.picked(t), () -> dates.pick(t)));
         rows(page, cells, 6);
         a.life.hint(page, T.t("Tippe auf ein Zeichen, um nur das zu sehen. Noch ein Tipp zeigt wieder alles."));
     }

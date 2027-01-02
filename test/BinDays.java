@@ -27,6 +27,36 @@ public class BinDays {
         return LocalDate.ofEpochDay(day).atTime(h, m).atZone(Z).toInstant().toEpochMilli();
     }
 
+    static void calendars() {
+        long today = LocalDate.of(2027, 1, 4).toEpochDay();
+        Thing home = bin("Restmüll", today + 1, 0), oma = bin("Restmüll", today + 2, 0), file = bin("Restmüll", today + 3, 0);
+        oma.id = "oma";
+        home.text = oma.text = file.text = "Restmüll 120 Liter";
+        Bins.cal(oma, " Oma\nErna ");
+        home.log = "+" + (today + 1);
+        oma.log = "+" + (today + 2);
+        file.log = "+" + (today + 3);
+        List<Thing> all = new ArrayList<>(Arrays.asList(oma, home));
+        ok(Bins.cal(oma).equals("Oma Erna") && Bins.source(oma).equals("Restmüll 120 Liter") && Bins.cal(home).isEmpty() && home.text.equals("Restmüll 120 Liter"), "Name des Kalenders in der zweiten Zeile, der erste bleibt wie bisher");
+        ok(Bins.cals(all).equals(Arrays.asList("", "Oma Erna")) && Bins.of(all, "oma erna").equals(Collections.singletonList(oma)), "zwei Kalender, Zuhause zuerst");
+        ok(!Bins.key(home).equals(Bins.key(oma)) && Bins.name(oma).contains("(Oma Erna)") && !Bins.name(home).contains("("), "gleiche Tonne, zwei Filter: " + Bins.name(oma));
+        ok(Bins.same(all, file) == home, "Datei ohne Namen trifft nur den ersten");
+        Bins.cal(file, "Oma Erna");
+        ok(Bins.same(all, file) == oma, "Datei für Oma trifft nur Oma");
+        Bins.renew(oma, file, today);
+        ok(Bins.on(oma, today + 3) && !Bins.on(oma, today + 2) && Bins.on(home, today + 1) && Bins.cal(oma).equals("Oma Erna"), "neue Datei lässt den anderen Kalender in Ruhe");
+        Bins.cal(file, "Ferienwohnung");
+        ok(Bins.same(all, file) == null, "neuer Kalender überschreibt nichts");
+        long nov = at(LocalDate.of(2027, 11, 8).toEpochDay(), 9, 0);
+        Bins.days(home, new TreeSet<>(Arrays.asList(LocalDate.of(2028, 3, 1).toEpochDay())), new TreeSet<>(), LocalDate.of(2027, 11, 8).toEpochDay());
+        List<Alarm> l = Bins.yearly(all, nov, Z);
+        ok(l.size() == 1 && l.get(0).title.contains("Oma Erna") && !l.get(0).title.contains("Zuhause"), "Jahreshinweis nennt den Kalender, der fehlt: " + l.get(0).title);
+        Bins.rename(all, "Oma Erna", "Opa");
+        ok(Bins.cals(all).equals(Arrays.asList("", "Opa")) && Bins.source(oma).equals("Restmüll 120 Liter"), "umbenannt");
+        Bins.rename(all, "Opa", "");
+        ok(Bins.cals(all).equals(Arrays.asList("")), "zusammengelegt");
+    }
+
     static void bins() throws Exception {
         long mon = LocalDate.of(2027, 1, 4).toEpochDay();
         Thing rest = bin("Restmüll", mon + 1, 2), bio = bin("Biotonne", mon + 1, 1);
@@ -176,6 +206,7 @@ public class BinDays {
     }
 
     public static void main(String[] x) throws Exception {
+        calendars();
         bins();
         spans();
         find();
