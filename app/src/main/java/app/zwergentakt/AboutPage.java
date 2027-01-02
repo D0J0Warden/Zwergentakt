@@ -6,9 +6,7 @@ import android.widget.LinearLayout;
 
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.HashSet;
 import java.util.List;
-import java.util.Set;
 
 /** Notizen zu einem Kind oder einer Person der Familie: Lieblingsessen, Lieblingsfarbe, was tröstet und Eigenes. Felder siehe Thing.LIKES. */
 final class AboutPage {
@@ -18,8 +16,10 @@ final class AboutPage {
             {"Lieblingsbuch", "📖"}, {"Lieblingslied", "🎶"}, {"Das tröstet", "🤗"}, {"Einschlafritual", "🌙"}, {"Macht Angst", "🫣"}, {"Beste Freunde", "👫"}, {"Kleidergröße", "👕"}, {"Schuhgröße", "👟"}};
     static final String[][] ADULTS = {{"Lieblingsessen", "🍝"}, {"Mag nicht essen", "🙅"}, {"Lieblingsfarbe", "🎨"}, {"Kaffee oder Tee", "☕"}, {"Lieblingsblumen", "💐"}, {"Lieblingsmusik", "🎶"},
             {"Lieblingsbuch", "📖"}, {"Macht Freude", "✨"}, {"Kleidergröße", "👕"}, {"Schuhgröße", "👟"}};
-    /** Davon hat auch ein Babysitter etwas. Eigene Überschriften kommen dazu. */
-    private static final Set<String> SKIP = new HashSet<>(Arrays.asList("Lieblingsfarbe", "Lieblingstier", "Beste Freunde", "Kleidergröße", "Schuhgröße"));
+    /** In Thing.state: Das dürfen auch Babysitter und Betreuung lesen. Eltern geben jede Notiz einzeln frei. */
+    static final int SHARED = 1;
+    /** Nicht in der Fassung für Google Play, dort klänge es nach Gesundheitsangaben. */
+    private static final String FEAR = "Macht Angst";
     private final MainActivity a;
     /** Gezeigte Person und ihre Familie, leer = das gewählte Kind. */
     private String person = "";
@@ -66,7 +66,7 @@ final class AboutPage {
     /** Für die Babysitter-Ansicht, je Notiz eine Zeile. */
     static List<String> sitter(Store s) {
         List<String> l = new ArrayList<>();
-        if (s.sees(Rights.ABOUT)) for (Thing t : of(s.things)) if (!SKIP.contains(t.title)) l.add(words(t));
+        if (s.sees(Rights.ABOUT)) for (Thing t : of(s.things)) if (t.state == SHARED) l.add(words(t));
         return l;
     }
 
@@ -125,12 +125,12 @@ final class AboutPage {
         List<Thing> have = who == null ? of(s.things) : of(s.things, who);
         page.addView(Ui.title(a, name));
         if (have.isEmpty()) a.life.hint(page, may ? T.t("Noch nichts notiert. Tippe unten auf einen Vorschlag.") : T.t("Noch nichts notiert."));
-        for (Thing t : have) a.life.line(page, emoji(t.title) + " " + T.t(t.title), t.text, "", may ? () -> edit(t, t.title, false) : null);
+        for (Thing t : have) a.life.line(page, emoji(t.title) + " " + T.t(t.title), t.text + (who == null && t.state == SHARED ? "\n" + T.t("Auch für Babysitter und Betreuung") : ""), "", may ? () -> edit(t, t.title, false) : null);
         if (may) {
             String[][] all = who == null ? KIDS : ideas(who);
-            String[] ideas = new String[all.length];
-            for (int i = 0; i < all.length; i++) ideas[i] = all[i][0];
-            a.life.suggest(page, ideas, have, x -> edit(null, x, false), () -> edit(null, "", true));
+            List<String> ideas = new ArrayList<>();
+            for (String[] x : all) if (Edition.medical || !x[0].equals(FEAR)) ideas.add(x[0]);
+            a.life.suggest(page, ideas.toArray(new String[0]), have, x -> edit(null, x, false), () -> edit(null, "", true));
         }
         if (!have.isEmpty()) page.addView(Ui.button(a, T.t("Als Nachricht teilen"), false, v -> {
             List<String> l = new ArrayList<>();
@@ -138,7 +138,7 @@ final class AboutPage {
             for (Thing t : have) l.add(words(t));
             a.startActivity(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, String.join("\n", l)), T.t("Als Nachricht teilen")));
         }), Ui.full(a, 16));
-        a.life.hint(page, who == null ? T.t("Bei einer Übergabe sieht die Betreuung diese Notizen, wenn du „Schlaf, Essen und Tagebuch“ freigibst.") : T.t("Das sehen alle in dieser Familie, deren Rolle es erlaubt, auch {0}.", name));
+        a.life.hint(page, who == null ? T.t("Babysitter und Betreuung sehen nur Notizen, die du einzeln dafür freigibst.") : T.t("Das sehen alle in dieser Familie, deren Rolle es erlaubt, auch {0}.", name));
         if (Edition.medical) a.life.hint(page, T.t("Allergien und Medikamente gehören auf die Notfallkarte."));
     }
 
@@ -189,8 +189,11 @@ final class AboutPage {
         LinearLayout box = a.life.form();
         EditText name = named ? a.field(T.t("Worum geht es?"), title) : null, text = a.life.lines(T.t("Ein paar Worte"), old == null ? "" : old.text);
         text.setMinLines(2);
-        if (named) box.addView(Speech.field(a, name, false));
-        box.addView(Speech.field(a, text, true), Ui.full(a, named ? 8 : 0));
+        box.addView(Ui.text(a, T.t("Schreib nur auf, was im Alltag hilft. Wer es in der Familie liest, legst du unter „Rollen und Berechtigungen“ fest."), 14, Ui.DIM));
+        int[] open = {old == null ? 0 : old.state == SHARED ? SHARED : 0};
+        if (named) box.addView(Speech.field(a, name, false), Ui.full(a, 8));
+        box.addView(Speech.field(a, text, true), Ui.full(a, 8));
+        if (about.isEmpty()) box.addView(Ui.choice(a, new String[] {T.t("Nur Familie"), T.t("Auch Betreuung")}, open[0], i -> open[0] = i), Ui.full(a, 12));
         a.life.show(named ? T.t("Eigene Notiz") : T.t(title), box, () -> {
             String head = named ? LifePage.get(name) : title, words = LifePage.get(text);
             if (head.isEmpty() || words.isEmpty()) {
@@ -208,6 +211,7 @@ final class AboutPage {
             }
             t.title = head;
             t.text = words;
+            t.state = about.isEmpty() ? open[0] : 0;
             a.changed(s);
         }, old == null ? null : () -> new Popup(a).setTitle(T.t("{0} löschen?", T.t(old.title))).setNegativeButton(T.t("Abbrechen"), null).setPositiveButton(T.t("Löschen"), (d, w) -> {
             Store s = at(id);

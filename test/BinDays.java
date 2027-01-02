@@ -116,7 +116,7 @@ public class BinDays {
         ok(kid.levels[Rights.BINS] == Rights.TICK && Role.may(Role.CHILD, null, "Mia", rest, ticked), "ein Kind darf abhaken");
         ticked.value = 1;
         ok(!Role.may(Role.CHILD, null, "Mia", rest, ticked) && !Role.may(Role.CHILD, null, "Mia", null, ticked), "aber nichts ändern oder eintragen");
-        ok(Homes.KINDS.contains(Thing.BIN) && Rights.area(Thing.BIN) == Rights.BINS && Rights.team(MainActivity.BINS) && Rights.team(BinPage.NAME) && Beta.is(BinPage.NAME), "gehört der Familie, Beta");
+        ok(Homes.KINDS.contains(Thing.BIN) && Rights.area(Thing.BIN) == Rights.BINS && Rights.team(MainActivity.BINS) && Rights.team(BinPage.NAME) && !Beta.is(BinPage.NAME), "gehört der Familie, nicht mehr Beta");
     }
 
     static SpanForm.When when(int day, String from, String to) {

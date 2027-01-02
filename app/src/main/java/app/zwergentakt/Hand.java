@@ -147,7 +147,7 @@ final class Hand {
         Rights r = new Rights();
         for (int i = 0; i < r.levels.length; i++) {
             String share = share(i);
-            r.set(i, !areas.contains(share) ? Rights.HIDE : !share.equals(DATES) || SICK.contains(i) && areas.contains(DIARY) ? Rights.EDIT : Rights.SEE);
+            r.set(i, !areas.contains(share) ? Rights.HIDE : i != Rights.ABOUT && !share.equals(DATES) || SICK.contains(i) && areas.contains(DIARY) ? Rights.EDIT : Rights.SEE);
         }
         return r;
     }
@@ -159,6 +159,8 @@ final class Hand {
 
     static boolean gives(Set<String> areas, Thing t) {
         if (t.kind.equals(Thing.INFO)) return true;
+        // Notizen zum Kind geben Eltern einzeln frei.
+        if (t.kind.equals(Thing.LIKES) && t.state != AboutPage.SHARED) return false;
         if (KEEP.contains(t.kind) || Homes.KINDS.contains(t.kind)) return false;
         // Wer abholen darf und wann die Kita zu ist, gehört zum Bereich Kita.
         return areas.contains(share(Rights.area(t)));

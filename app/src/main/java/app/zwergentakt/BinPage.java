@@ -126,6 +126,7 @@ final class BinPage {
         if (may) {
             page.addView(Ui.button(a, T.t("Tonne hinzufügen"), true, v -> edit(s, null)), Ui.full(a, 14));
             page.addView(Ui.button(a, "📥  " + T.t("Aus einer Kalenderdatei (.ics)"), false, v -> pick()), Ui.full(a, 8));
+            a.life.hint(page, T.t("Die Kalenderdatei wird nur auf diesem Gerät gelesen. Die App lädt dafür nichts herunter."));
         }
         int year = may && Bins.yearly(a, s.role, !all.isEmpty()) ? Bins.missing(all, LocalDate.now(a.zone)) : 0;
         if (year > 0) a.card(T.t(Bins.NEW), T.t("Für {0} ist noch keine Abholung eingetragen. Lies die neue Datei eures Entsorgers ein oder trage die Tage von Hand ein.", year + "") + " " + T.t("Tage, die schon drin sind, bleiben erhalten."), this::pick);

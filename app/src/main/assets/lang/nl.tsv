@@ -4848,7 +4848,7 @@ Einkaufslisten, Essensplan, To-do-Liste, Budget, Vorrat und Packlisten	Boodschap
 Entfernt es im Team und sagt sofort eurem Träger Bescheid. Eine Meldung an die Datenschutzaufsicht kann innerhalb von 72 Stunden nötig sein. Das verlorene Gerät behält den bisherigen Schlüssel eurer Organisation. Nehmt danach einen neuen, die App fragt beim Entfernen. Dann scannen die Familien euren Verbindungscode einmal neu.	Verwijder het uit het team en meld het direct bij jullie bestuur. Een melding bij de toezichthouder voor privacy kan binnen 72 uur nodig zijn. Het verloren apparaat houdt de huidige sleutel van jullie organisatie. Neem daarna een nieuwe, de app vraagt het bij het verwijderen. Daarna scannen de gezinnen jullie verbindingscode nog één keer.
 Essen eintragen: {0}	Eten invullen: {0}
 Essensplan	Maaltijdplan
-Essensplan für zu Hause (Beta)	Maaltijdplan voor thuis (bèta)
+Essensplan für zu Hause	Maaltijdplan voor thuis
 Freiwillig. Deine Sicherungen öffnet nur dein Wiederherstellungscode.	Vrijwillig. Alleen je herstelcode opent je back-ups.
 Frühere Gerichte	Eerdere gerechten
 Für andere Kalender (.ics)	Voor andere agenda’s (.ics)
@@ -4921,7 +4921,6 @@ Auch als Rezept speichern	Ook als recept opslaan
 Aus Rezepten und früheren Gerichten wählen	Kiezen uit recepten en eerdere gerechten
 Eine Person mehr	Eén persoon meer
 Eine Person weniger	Eén persoon minder
-Essensplan (Beta)	Maaltijdplan (bèta)
 Für wie viele Personen? (optional)	Voor hoeveel personen? (optioneel)
 Für {0} Personen	Voor {0} personen
 In den Essensplan	In het maaltijdplan zetten
@@ -4934,7 +4933,6 @@ Rezept ansehen	Recept bekijken
 Rezept hinzufügen	Recept toevoegen
 Rezept: {0}	Recept: {0}
 Rezepte	Recepten
-Rezepte (Beta)	Recepten (bèta)
 Speichere eure Rezepte im Essensplan, rechne sie auf mehr Personen um und setze die Zutaten auf die Einkaufsliste. Rezepte und die ganze Woche lassen sich als Bild versenden.	Bewaar jullie recepten in het maaltijdplan, reken ze om naar meer personen en zet de ingrediënten op de boodschappenlijst. Recepten en de hele week kun je als afbeelding versturen.
 Steht im Essensplan	Staat in het maaltijdplan
 Steht schon alles auf der Einkaufsliste	Alles staat al op de boodschappenlijst
@@ -4947,7 +4945,7 @@ Zubereitung	Bereiding
 Zubereitung (optional)	Bereiding (optioneel)
 Zutaten	Ingrediënten
 Zutaten, je Zeile eine, zum Beispiel 200 g Nudeln	Ingrediënten, één per regel, bijvoorbeeld 200 g pasta
-Aus dem Internet übernehmen (Beta)	Van internet overnemen (bèta)
+Aus dem Internet übernehmen	Van internet overnemen
 Darin stehen keine Zutaten, die die App erkennt. Kopiere am besten nur die Zutaten.	De app herkent hierin geen ingrediënten. Kopieer het liefst alleen de ingrediënten.
 Das ist kein Link zu einer öffentlichen Seite.	Dit is geen link naar een openbare pagina.
 Die Seite ließ sich nicht laden. Kopiere dort die Zutaten und füge sie hier ein.	De pagina kon niet worden geladen. Kopieer daar de ingrediënten en plak ze hier.
@@ -4960,8 +4958,8 @@ Link zum Rezept (optional)	Link naar het recept (optioneel)
 Mit dem Link lädt die App einmal diese Seite. Deren Betreiber sieht dabei die IP-Adresse, eure Einträge nicht.	Met de link laadt de app deze pagina één keer. De beheerder ziet het IP-adres, maar niet jullie gegevens.
 Oder kopierter Text mit den Zutaten	Of gekopieerde tekst met de ingrediënten
 Prüfe die Zutaten bitte, bevor du speicherst.	Controleer de ingrediënten voordat je opslaat.
-Rezept (Beta)	Recept (bèta)
-Rezepte aus dem Internet (Beta)	Recepten van internet (bèta)
+Rezept	Recept
+Rezepte aus dem Internet	Recepten van internet
 Seite mit dem Rezept öffnen	Pagina met het recept openen
 Unter „Essensplan“, „Rezepte“ übernimmst du Zutaten aus einem Link oder aus kopiertem Text. Die Anleitung bleibt auf der Seite, der Link steht im Rezept.	Onder ‘Maaltijdplan’, ‘Recepten’ neem je ingrediënten over uit een link of gekopieerde tekst. De bereiding blijft op de pagina, de link staat in het recept.
 Übernommen werden Name, Personen und Zutaten. Die Anleitung bleibt auf der Seite, der Link dorthin steht im Rezept.	Naam, aantal personen en ingrediënten worden overgenomen. De bereiding blijft op de pagina, de link staat in het recept.
@@ -4990,7 +4988,6 @@ Morgen wird abgeholt: {0}	Morgen wordt opgehaald: {0}
 Müll rausstellen	Afval buiten zetten
 Müllabfuhr	Afval ophalen
 Müllkalender	Afvalkalender
-Müllkalender (Beta)	Afvalkalender (bèta)
 Noch keine Tonne eingetragen. Viele Städte und Entsorger bieten ihren Abfallkalender als Datei mit der Endung .ics an.	Nog geen bak ingevuld. Veel gemeenten en afvalbedrijven bieden hun afvalkalender aan als bestand dat eindigt op .ics.
 Noch rausstellen	Moet nog naar buiten
 Nur einzelne Tage	Alleen losse dagen
@@ -5150,7 +5147,6 @@ Buß- und Bettag	Boete- en gebedsdag
 75. Jahrestag des Volksaufstands	75 jaar volksopstand van 1953
 Nur aufnehmen, ohne Text	Alleen opnemen, zonder tekst
 Allergien und Medikamente gehören auf die Notfallkarte.	Allergieën en medicijnen horen op de noodkaart.
-Bei einer Übergabe sieht die Betreuung diese Notizen, wenn du „Schlaf, Essen und Tagebuch“ freigibst.	Bij een overdracht ziet de oppas deze notities als je ‘Slaap, eten en dagboek’ deelt.
 Beste Freunde	Beste vrienden
 Bitte fülle alles aus.	Vul alles in.
 Das sehen alle in dieser Familie, deren Rolle es erlaubt, auch {0}.	Iedereen in dit gezin met een rol die het toestaat ziet dit, ook {0}.
@@ -5182,3 +5178,12 @@ Vorlieben und Notizen	Voorkeuren en notities
 Was {0} mag, braucht oder gar nicht leiden kann. So wissen es alle in der Familie.	Wat {0} leuk vindt, nodig heeft of echt niet kan uitstaan. Zo weet iedereen in het gezin het.
 Wo notiere ich Lieblingsessen oder was tröstet?	Waar noteer ik lievelingseten of wat troost?
 Worum geht es?	Waar gaat het over?
+Auch Betreuung	Ook de oppas
+Auch für Babysitter und Betreuung	Ook voor babysitter en opvang
+Babysitter und Betreuung sehen nur Notizen, die du einzeln dafür freigibst.	Babysitter en opvang zien alleen notities die je daarvoor een voor een vrijgeeft.
+Die Kalenderdatei wird nur auf diesem Gerät gelesen. Die App lädt dafür nichts herunter.	Het agendabestand wordt alleen op dit apparaat gelezen. De app downloadt daarvoor niets.
+Feiertage berechnet nach den Gesetzen der Länder, Stand Januar 2027, ohne Gewähr.	Feestdagen berekend volgens de wetten van de deelstaten, stand januari 2027, zonder garantie.
+Nur Familie	Alleen gezin
+Rezepte gehören ihren Autorinnen und Autoren. Nutze nur Seiten, deren Bedingungen das erlauben, und gib die Rezepte nur in deiner Familie weiter.	Recepten zijn van hun makers. Gebruik alleen pagina’s waarvan de voorwaarden dat toestaan en deel de recepten alleen in je gezin.
+Schreib nur auf, was im Alltag hilft. Wer es in der Familie liest, legst du unter „Rollen und Berechtigungen“ fest.	Schrijf alleen op wat in het dagelijks leven helpt. Wie in het gezin het leest, stel je in onder ‘Rollen en rechten’.
+Es gibt noch keine Fotos oder Aufnahmen zum Sichern.	Er zijn nog geen foto’s of opnames om te bewaren.

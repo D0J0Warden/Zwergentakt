@@ -4848,7 +4848,7 @@ Einkaufslisten, Essensplan, To-do-Liste, Budget, Vorrat und Packlisten	Shopping 
 Entfernt es im Team und sagt sofort eurem Träger Bescheid. Eine Meldung an die Datenschutzaufsicht kann innerhalb von 72 Stunden nötig sein. Das verlorene Gerät behält den bisherigen Schlüssel eurer Organisation. Nehmt danach einen neuen, die App fragt beim Entfernen. Dann scannen die Familien euren Verbindungscode einmal neu.	Remove it from the team and tell your organisation’s management at once. A report to the data protection authority may be needed within 72 hours. The lost device keeps your organisation’s current key. Take a new one afterwards, the app asks when you remove the device. Families then scan your connection code once more.
 Essen eintragen: {0}	Add a meal: {0}
 Essensplan	Home meal plan
-Essensplan für zu Hause (Beta)	Home meal plan (beta)
+Essensplan für zu Hause	Home meal plan
 Freiwillig. Deine Sicherungen öffnet nur dein Wiederherstellungscode.	Optional. Only your recovery code opens your backups.
 Frühere Gerichte	Earlier dishes
 Für andere Kalender (.ics)	For other calendars (.ics)
@@ -4921,7 +4921,6 @@ Auch als Rezept speichern	Also save as a recipe
 Aus Rezepten und früheren Gerichten wählen	Choose from recipes and earlier dishes
 Eine Person mehr	One person more
 Eine Person weniger	One person fewer
-Essensplan (Beta)	Meal plan (beta)
 Für wie viele Personen? (optional)	For how many people? (optional)
 Für {0} Personen	For {0} people
 In den Essensplan	Add to the meal plan
@@ -4934,7 +4933,6 @@ Rezept ansehen	View recipe
 Rezept hinzufügen	Add recipe
 Rezept: {0}	Recipe: {0}
 Rezepte	Recipes
-Rezepte (Beta)	Recipes (beta)
 Speichere eure Rezepte im Essensplan, rechne sie auf mehr Personen um und setze die Zutaten auf die Einkaufsliste. Rezepte und die ganze Woche lassen sich als Bild versenden.	Save your recipes in the meal plan, scale them for more people and put the ingredients on the shopping list. Recipes and the whole week can be sent as a picture.
 Steht im Essensplan	Added to the meal plan
 Steht schon alles auf der Einkaufsliste	Everything is already on the shopping list
@@ -4947,7 +4945,7 @@ Zubereitung	Preparation
 Zubereitung (optional)	Preparation (optional)
 Zutaten	Ingredients
 Zutaten, je Zeile eine, zum Beispiel 200 g Nudeln	Ingredients, one per line, for example 200 g pasta
-Aus dem Internet übernehmen (Beta)	Take from the internet (beta)
+Aus dem Internet übernehmen	Take from the internet
 Darin stehen keine Zutaten, die die App erkennt. Kopiere am besten nur die Zutaten.	The app does not recognise any ingredients in this. It is best to copy only the ingredients.
 Das ist kein Link zu einer öffentlichen Seite.	This is not a link to a public page.
 Die Seite ließ sich nicht laden. Kopiere dort die Zutaten und füge sie hier ein.	The page could not be loaded. Copy the ingredients there and paste them here.
@@ -4960,8 +4958,8 @@ Link zum Rezept (optional)	Link to the recipe (optional)
 Mit dem Link lädt die App einmal diese Seite. Deren Betreiber sieht dabei die IP-Adresse, eure Einträge nicht.	With the link, the app loads this page once. Its operator sees the IP address, but not your entries.
 Oder kopierter Text mit den Zutaten	Or copied text with the ingredients
 Prüfe die Zutaten bitte, bevor du speicherst.	Please check the ingredients before you save.
-Rezept (Beta)	Recipe (beta)
-Rezepte aus dem Internet (Beta)	Recipes from the internet (beta)
+Rezept	Recipe
+Rezepte aus dem Internet	Recipes from the internet
 Seite mit dem Rezept öffnen	Open the page with the recipe
 Unter „Essensplan“, „Rezepte“ übernimmst du Zutaten aus einem Link oder aus kopiertem Text. Die Anleitung bleibt auf der Seite, der Link steht im Rezept.	Under “Meal plan”, “Recipes” you take ingredients from a link or from copied text. The instructions stay on the page, and the link is saved in the recipe.
 Übernommen werden Name, Personen und Zutaten. Die Anleitung bleibt auf der Seite, der Link dorthin steht im Rezept.	The name, number of people and ingredients are taken over. The instructions stay on the page, and the link to it is saved in the recipe.
@@ -4990,7 +4988,6 @@ Morgen wird abgeholt: {0}	Collected tomorrow: {0}
 Müll rausstellen	Put the bins out
 Müllabfuhr	Waste collection
 Müllkalender	Waste calendar
-Müllkalender (Beta)	Waste calendar (beta)
 Noch keine Tonne eingetragen. Viele Städte und Entsorger bieten ihren Abfallkalender als Datei mit der Endung .ics an.	No bin entered yet. Many cities and waste companies offer their waste calendar as a file ending in .ics.
 Noch rausstellen	Still to put out
 Nur einzelne Tage	Single days only
@@ -5150,7 +5147,6 @@ Buß- und Bettag	Day of Repentance and Prayer
 75. Jahrestag des Volksaufstands	75th anniversary of the 1953 uprising
 Nur aufnehmen, ohne Text	Record only, without text
 Allergien und Medikamente gehören auf die Notfallkarte.	Allergies and medicines belong on the emergency card.
-Bei einer Übergabe sieht die Betreuung diese Notizen, wenn du „Schlaf, Essen und Tagebuch“ freigibst.	During a handover, the carer sees these notes if you share “Sleep, meals and diary”.
 Beste Freunde	Best friends
 Bitte fülle alles aus.	Please fill in everything.
 Das sehen alle in dieser Familie, deren Rolle es erlaubt, auch {0}.	Everyone in this family whose role allows it can see this, including {0}.
@@ -5182,3 +5178,12 @@ Vorlieben und Notizen	Likes and notes
 Was {0} mag, braucht oder gar nicht leiden kann. So wissen es alle in der Familie.	What {0} likes, needs or can’t stand at all. That way everyone in the family knows.
 Wo notiere ich Lieblingsessen oder was tröstet?	Where do I note favourite food or what comforts?
 Worum geht es?	What is it about?
+Auch Betreuung	Carers too
+Auch für Babysitter und Betreuung	Also for babysitters and carers
+Babysitter und Betreuung sehen nur Notizen, die du einzeln dafür freigibst.	Babysitters and carers only see notes you release for them one by one.
+Die Kalenderdatei wird nur auf diesem Gerät gelesen. Die App lädt dafür nichts herunter.	The calendar file is read on this device only. The app downloads nothing for it.
+Feiertage berechnet nach den Gesetzen der Länder, Stand Januar 2027, ohne Gewähr.	Public holidays calculated from the laws of the federal states, as of January 2027, without guarantee.
+Nur Familie	Family only
+Rezepte gehören ihren Autorinnen und Autoren. Nutze nur Seiten, deren Bedingungen das erlauben, und gib die Rezepte nur in deiner Familie weiter.	Recipes belong to their authors. Only use pages whose terms allow it, and share the recipes only within your family.
+Schreib nur auf, was im Alltag hilft. Wer es in der Familie liest, legst du unter „Rollen und Berechtigungen“ fest.	Only write down what helps in everyday life. Who in the family can read it is set under “Roles and permissions”.
+Es gibt noch keine Fotos oder Aufnahmen zum Sichern.	There are no photos or recordings to back up yet.

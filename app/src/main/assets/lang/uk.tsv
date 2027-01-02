@@ -4848,7 +4848,7 @@ Einkaufslisten, Essensplan, To-do-Liste, Budget, Vorrat und Packlisten	Спис�
 Entfernt es im Team und sagt sofort eurem Träger Bescheid. Eine Meldung an die Datenschutzaufsicht kann innerhalb von 72 Stunden nötig sein. Das verlorene Gerät behält den bisherigen Schlüssel eurer Organisation. Nehmt danach einen neuen, die App fragt beim Entfernen. Dann scannen die Familien euren Verbindungscode einmal neu.	Вилучіть його з команди й одразу повідомте своє керівництво. Протягом 72 годин може знадобитися повідомлення органу із захисту даних. Загублений пристрій зберігає попередній ключ вашої організації. Потім створіть новий, застосунок запитає під час вилучення. Після цього родини ще раз сканують ваш код з’єднання.
 Essen eintragen: {0}	Записати їжу: {0}
 Essensplan	Домашнє меню
-Essensplan für zu Hause (Beta)	Домашнє меню (бета)
+Essensplan für zu Hause	Домашнє меню
 Freiwillig. Deine Sicherungen öffnet nur dein Wiederherstellungscode.	За бажанням. Ваші резервні копії відкриває лише ваш код відновлення.
 Frühere Gerichte	Попередні страви
 Für andere Kalender (.ics)	Для інших календарів (.ics)
@@ -4921,7 +4921,6 @@ Auch als Rezept speichern	Зберегти також як рецепт
 Aus Rezepten und früheren Gerichten wählen	Вибрати з рецептів і попередніх страв
 Eine Person mehr	На одну людину більше
 Eine Person weniger	На одну людину менше
-Essensplan (Beta)	Домашнє меню (бета)
 Für wie viele Personen? (optional)	На скільки людей? (необов’язково)
 Für {0} Personen	Кількість людей: {0}
 In den Essensplan	Додати до меню
@@ -4934,7 +4933,6 @@ Rezept ansehen	Переглянути рецепт
 Rezept hinzufügen	Додати рецепт
 Rezept: {0}	Рецепт: {0}
 Rezepte	Рецепти
-Rezepte (Beta)	Рецепти (бета)
 Speichere eure Rezepte im Essensplan, rechne sie auf mehr Personen um und setze die Zutaten auf die Einkaufsliste. Rezepte und die ganze Woche lassen sich als Bild versenden.	Зберігайте свої рецепти в меню, перераховуйте їх на більшу кількість людей і додавайте продукти до списку покупок. Рецепти й увесь тиждень можна надіслати картинкою.
 Steht im Essensplan	Додано до меню
 Steht schon alles auf der Einkaufsliste	Усе вже є у списку покупок
@@ -4947,7 +4945,7 @@ Zubereitung	Приготування
 Zubereitung (optional)	Приготування (необов’язково)
 Zutaten	Інгредієнти
 Zutaten, je Zeile eine, zum Beispiel 200 g Nudeln	Інгредієнти, кожен з нового рядка, наприклад 200 г макаронів
-Aus dem Internet übernehmen (Beta)	Взяти з інтернету (бета)
+Aus dem Internet übernehmen	Взяти з інтернету
 Darin stehen keine Zutaten, die die App erkennt. Kopiere am besten nur die Zutaten.	Застосунок не знайшов тут інгредієнтів. Найкраще скопіюй лише інгредієнти.
 Das ist kein Link zu einer öffentlichen Seite.	Це не посилання на загальнодоступну сторінку.
 Die Seite ließ sich nicht laden. Kopiere dort die Zutaten und füge sie hier ein.	Сторінку не вдалося завантажити. Скопіюй там інгредієнти та встав їх сюди.
@@ -4960,8 +4958,8 @@ Link zum Rezept (optional)	Посилання на рецепт (необов’
 Mit dem Link lädt die App einmal diese Seite. Deren Betreiber sieht dabei die IP-Adresse, eure Einträge nicht.	За посиланням застосунок один раз завантажує цю сторінку. Її власник бачить IP-адресу, але не ваші записи.
 Oder kopierter Text mit den Zutaten	Або скопійований текст з інгредієнтами
 Prüfe die Zutaten bitte, bevor du speicherst.	Перевір інгредієнти перед збереженням.
-Rezept (Beta)	Рецепт (бета)
-Rezepte aus dem Internet (Beta)	Рецепти з інтернету (бета)
+Rezept	Рецепт
+Rezepte aus dem Internet	Рецепти з інтернету
 Seite mit dem Rezept öffnen	Відкрити сторінку з рецептом
 Unter „Essensplan“, „Rezepte“ übernimmst du Zutaten aus einem Link oder aus kopiertem Text. Die Anleitung bleibt auf der Seite, der Link steht im Rezept.	У розділі «Домашнє меню», «Рецепти» можна взяти інгредієнти за посиланням або зі скопійованого тексту. Опис приготування лишається на сторінці, посилання є в рецепті.
 Übernommen werden Name, Personen und Zutaten. Die Anleitung bleibt auf der Seite, der Link dorthin steht im Rezept.	Беруться назва, кількість людей та інгредієнти. Опис приготування лишається на сторінці, посилання на неї є в рецепті.
@@ -4990,7 +4988,6 @@ Morgen wird abgeholt: {0}	Завтра вивозять: {0}
 Müll rausstellen	Виставити сміття
 Müllabfuhr	Вивезення сміття
 Müllkalender	Календар вивезення сміття
-Müllkalender (Beta)	Календар вивезення сміття (бета)
 Noch keine Tonne eingetragen. Viele Städte und Entsorger bieten ihren Abfallkalender als Datei mit der Endung .ics an.	Контейнерів ще немає. Багато міст і компаній пропонують календар вивезення як файл із закінченням .ics.
 Noch rausstellen	Ще треба виставити
 Nur einzelne Tage	Лише окремі дні
@@ -5150,7 +5147,6 @@ Buß- und Bettag	День покаяння та молитви
 75. Jahrestag des Volksaufstands	75-річчя повстання 1953 року
 Nur aufnehmen, ohne Text	Лише записати, без тексту
 Allergien und Medikamente gehören auf die Notfallkarte.	Алергіям і лікам місце на картці екстреної допомоги.
-Bei einer Übergabe sieht die Betreuung diese Notizen, wenn du „Schlaf, Essen und Tagebuch“ freigibst.	Під час передавання дитини няня бачить ці нотатки, якщо ти відкриваєш «Сон, їжа та щоденник».
 Beste Freunde	Найкращі друзі
 Bitte fülle alles aus.	Заповни, будь ласка, усе.
 Das sehen alle in dieser Familie, deren Rolle es erlaubt, auch {0}.	Це бачать усі в цій родині, кому дозволяє роль, зокрема {0}.
@@ -5182,3 +5178,12 @@ Vorlieben und Notizen	Уподобання та нотатки
 Was {0} mag, braucht oder gar nicht leiden kann. So wissen es alle in der Familie.	{0}: що подобається, що потрібно і що зовсім не до душі. Так про це знає вся родина.
 Wo notiere ich Lieblingsessen oder was tröstet?	Де занотувати улюблену їжу або що втішає?
 Worum geht es?	Про що йдеться?
+Auch Betreuung	І няня
+Auch für Babysitter und Betreuung	Також для няні та догляду
+Babysitter und Betreuung sehen nur Notizen, die du einzeln dafür freigibst.	Няня та інші помічники бачать лише ті нотатки, які ти відкриваєш по одній.
+Die Kalenderdatei wird nur auf diesem Gerät gelesen. Die App lädt dafür nichts herunter.	Файл календаря читається лише на цьому пристрої. Застосунок нічого для цього не завантажує.
+Feiertage berechnet nach den Gesetzen der Länder, Stand Januar 2027, ohne Gewähr.	Свята розраховано за законами федеральних земель, станом на січень 2027 року, без гарантії.
+Nur Familie	Лише родина
+Rezepte gehören ihren Autorinnen und Autoren. Nutze nur Seiten, deren Bedingungen das erlauben, und gib die Rezepte nur in deiner Familie weiter.	Рецепти належать їхнім авторам. Користуйся лише сторінками, умови яких це дозволяють, і ділися рецептами лише в родині.
+Schreib nur auf, was im Alltag hilft. Wer es in der Familie liest, legst du unter „Rollen und Berechtigungen“ fest.	Записуй лише те, що допомагає в повсякденні. Хто в родині це читає, визначаєш у розділі «Ролі та дозволи».
+Es gibt noch keine Fotos oder Aufnahmen zum Sichern.	Поки немає фотографій чи записів для збереження.

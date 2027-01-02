@@ -275,6 +275,7 @@ final class DatesPage {
         List<String> names = new ArrayList<>();
         if (l != null) for (String x : l) names.add(Holidays.name(x));
         page.addView(Ui.button(a, "🎉  " + T.t("Feiertage: {0}", l == null ? T.t("Aus") : names.isEmpty() ? T.t("Nur bundesweite") : String.join(", ", names)), false, v -> chooseFeasts()), Ui.full(a, 8));
+        a.life.hint(page, T.t("Feiertage berechnet nach den Gesetzen der Länder, Stand Januar 2027, ohne Gewähr."));
     }
 
     private void chooseFeasts() {
@@ -571,7 +572,7 @@ final class DatesPage {
             box.addView(Ui.choice(a, new String[] {T.t("Weglassen"), T.t("Mitnehmen")}, 1, i -> feast[0] = i == 1), Ui.full(a, 6));
         }
         if (!cakes() && kind != BINS && kind != FEAST && a.dinner.any()) {
-            box.addView(Ui.text(a, T.t("Essensplan (Beta)"), 15, Ui.TEXT), Ui.full(a, 14));
+            box.addView(Ui.text(a, T.t("Essensplan"), 15, Ui.TEXT), Ui.full(a, 14));
             box.addView(Ui.choice(a, new String[] {T.t("Weglassen"), T.t("Mitnehmen")}, 0, i -> food[0] = i == 1), Ui.full(a, 6));
         }
         box.addView(view);

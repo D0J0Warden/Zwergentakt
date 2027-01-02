@@ -4848,7 +4848,7 @@ Einkaufslisten, Essensplan, To-do-Liste, Budget, Vorrat und Packlisten	Listas de
 Entfernt es im Team und sagt sofort eurem Träger Bescheid. Eine Meldung an die Datenschutzaufsicht kann innerhalb von 72 Stunden nötig sein. Das verlorene Gerät behält den bisherigen Schlüssel eurer Organisation. Nehmt danach einen neuen, die App fragt beim Entfernen. Dann scannen die Familien euren Verbindungscode einmal neu.	Retiradlo del equipo y avisad enseguida a la entidad responsable. Puede ser necesario avisar a la autoridad de protección de datos en 72 horas. El dispositivo perdido conserva la clave actual de vuestra organización. Tomad después una nueva, la app lo pregunta al retirarlo. Entonces las familias escanean una vez más vuestro código de conexión.
 Essen eintragen: {0}	Anotar comida: {0}
 Essensplan	Menú de casa
-Essensplan für zu Hause (Beta)	Menú de casa (beta)
+Essensplan für zu Hause	Menú de casa
 Freiwillig. Deine Sicherungen öffnet nur dein Wiederherstellungscode.	Opcional. Solo tu código de recuperación abre tus copias de seguridad.
 Frühere Gerichte	Platos anteriores
 Für andere Kalender (.ics)	Para otros calendarios (.ics)
@@ -4921,7 +4921,6 @@ Auch als Rezept speichern	Guardar también como receta
 Aus Rezepten und früheren Gerichten wählen	Elegir entre recetas y platos anteriores
 Eine Person mehr	Una persona más
 Eine Person weniger	Una persona menos
-Essensplan (Beta)	Menú de casa (beta)
 Für wie viele Personen? (optional)	¿Para cuántas personas? (opcional)
 Für {0} Personen	Para {0} personas
 In den Essensplan	Añadir al menú
@@ -4934,7 +4933,6 @@ Rezept ansehen	Ver receta
 Rezept hinzufügen	Añadir receta
 Rezept: {0}	Receta: {0}
 Rezepte	Recetas
-Rezepte (Beta)	Recetas (beta)
 Speichere eure Rezepte im Essensplan, rechne sie auf mehr Personen um und setze die Zutaten auf die Einkaufsliste. Rezepte und die ganze Woche lassen sich als Bild versenden.	Guardad vuestras recetas en el menú, adaptadlas a más personas y poned los ingredientes en la lista de la compra. Las recetas y la semana entera se pueden enviar como imagen.
 Steht im Essensplan	Añadido al menú
 Steht schon alles auf der Einkaufsliste	Ya está todo en la lista de la compra
@@ -4947,7 +4945,7 @@ Zubereitung	Preparación
 Zubereitung (optional)	Preparación (opcional)
 Zutaten	Ingredientes
 Zutaten, je Zeile eine, zum Beispiel 200 g Nudeln	Ingredientes, uno por línea, por ejemplo 200 g de pasta
-Aus dem Internet übernehmen (Beta)	Tomar de internet (beta)
+Aus dem Internet übernehmen	Tomar de internet
 Darin stehen keine Zutaten, die die App erkennt. Kopiere am besten nur die Zutaten.	La app no reconoce ingredientes ahí. Lo mejor es copiar solo los ingredientes.
 Das ist kein Link zu einer öffentlichen Seite.	Esto no es un enlace a una página pública.
 Die Seite ließ sich nicht laden. Kopiere dort die Zutaten und füge sie hier ein.	No se pudo cargar la página. Copia allí los ingredientes y pégalos aquí.
@@ -4960,8 +4958,8 @@ Link zum Rezept (optional)	Enlace a la receta (opcional)
 Mit dem Link lädt die App einmal diese Seite. Deren Betreiber sieht dabei die IP-Adresse, eure Einträge nicht.	Con el enlace, la app carga esta página una sola vez. Su responsable ve la dirección IP, pero no vuestros datos.
 Oder kopierter Text mit den Zutaten	O texto copiado con los ingredientes
 Prüfe die Zutaten bitte, bevor du speicherst.	Revisa los ingredientes antes de guardar.
-Rezept (Beta)	Receta (beta)
-Rezepte aus dem Internet (Beta)	Recetas de internet (beta)
+Rezept	Receta
+Rezepte aus dem Internet	Recetas de internet
 Seite mit dem Rezept öffnen	Abrir la página de la receta
 Unter „Essensplan“, „Rezepte“ übernimmst du Zutaten aus einem Link oder aus kopiertem Text. Die Anleitung bleibt auf der Seite, der Link steht im Rezept.	En «Menú de casa», «Recetas», tomas los ingredientes de un enlace o de un texto copiado. Las instrucciones se quedan en la página y el enlace figura en la receta.
 Übernommen werden Name, Personen und Zutaten. Die Anleitung bleibt auf der Seite, der Link dorthin steht im Rezept.	Se toman el nombre, las personas y los ingredientes. Las instrucciones se quedan en la página y el enlace figura en la receta.
@@ -4990,7 +4988,6 @@ Morgen wird abgeholt: {0}	Mañana se recoge: {0}
 Müll rausstellen	Sacar la basura
 Müllabfuhr	Recogida de basura
 Müllkalender	Calendario de basura
-Müllkalender (Beta)	Calendario de basura (beta)
 Noch keine Tonne eingetragen. Viele Städte und Entsorger bieten ihren Abfallkalender als Datei mit der Endung .ics an.	Todavía no hay ningún cubo. Muchas ciudades y empresas ofrecen su calendario de basura como archivo terminado en .ics.
 Noch rausstellen	Falta sacarlo
 Nur einzelne Tage	Solo días sueltos
@@ -5150,7 +5147,6 @@ Buß- und Bettag	Día de Penitencia y Oración
 75. Jahrestag des Volksaufstands	75.º aniversario del levantamiento de 1953
 Nur aufnehmen, ohne Text	Solo grabar, sin texto
 Allergien und Medikamente gehören auf die Notfallkarte.	Las alergias y los medicamentos van en la ficha de emergencia.
-Bei einer Übergabe sieht die Betreuung diese Notizen, wenn du „Schlaf, Essen und Tagebuch“ freigibst.	Durante una entrega, quien cuida ve estas notas si compartes «Sueño, comidas y diario».
 Beste Freunde	Mejores amigos
 Bitte fülle alles aus.	Rellena todos los campos.
 Das sehen alle in dieser Familie, deren Rolle es erlaubt, auch {0}.	Lo ven todas las personas de esta familia cuyo rol lo permita, también {0}.
@@ -5182,3 +5178,12 @@ Vorlieben und Notizen	Gustos y notas
 Was {0} mag, braucht oder gar nicht leiden kann. So wissen es alle in der Familie.	Lo que le gusta a {0}, lo que necesita o lo que no soporta. Así lo sabe toda la familia.
 Wo notiere ich Lieblingsessen oder was tröstet?	¿Dónde anoto la comida favorita o lo que consuela?
 Worum geht es?	¿De qué se trata?
+Auch Betreuung	También cuidadores
+Auch für Babysitter und Betreuung	También para canguros y cuidadores
+Babysitter und Betreuung sehen nur Notizen, die du einzeln dafür freigibst.	Los canguros y cuidadores solo ven las notas que autorices una a una.
+Die Kalenderdatei wird nur auf diesem Gerät gelesen. Die App lädt dafür nichts herunter.	El archivo de calendario se lee solo en este dispositivo. La app no descarga nada para ello.
+Feiertage berechnet nach den Gesetzen der Länder, Stand Januar 2027, ohne Gewähr.	Festivos calculados según las leyes de los estados federados, a enero de 2027, sin garantía.
+Nur Familie	Solo familia
+Rezepte gehören ihren Autorinnen und Autoren. Nutze nur Seiten, deren Bedingungen das erlauben, und gib die Rezepte nur in deiner Familie weiter.	Las recetas pertenecen a sus autores. Usa solo páginas cuyas condiciones lo permitan y comparte las recetas solo en tu familia.
+Schreib nur auf, was im Alltag hilft. Wer es in der Familie liest, legst du unter „Rollen und Berechtigungen“ fest.	Escribe solo lo que ayude en el día a día. Quién puede leerlo en la familia lo decides en «Roles y permisos».
+Es gibt noch keine Fotos oder Aufnahmen zum Sichern.	Aún no hay fotos ni grabaciones que guardar.

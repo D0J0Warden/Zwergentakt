@@ -4848,7 +4848,7 @@ Einkaufslisten, Essensplan, To-do-Liste, Budget, Vorrat und Packlisten	Спис�
 Entfernt es im Team und sagt sofort eurem Träger Bescheid. Eine Meldung an die Datenschutzaufsicht kann innerhalb von 72 Stunden nötig sein. Das verlorene Gerät behält den bisherigen Schlüssel eurer Organisation. Nehmt danach einen neuen, die App fragt beim Entfernen. Dann scannen die Familien euren Verbindungscode einmal neu.	Удалите его из команды и сразу сообщите своему руководству. В течение 72 часов может понадобиться уведомление органа по защите данных. Потерянное устройство сохраняет прежний ключ вашей организации. Затем создайте новый, приложение спросит при удалении. После этого семьи ещё раз сканируют ваш код соединения.
 Essen eintragen: {0}	Записать еду: {0}
 Essensplan	Домашнее меню
-Essensplan für zu Hause (Beta)	Домашнее меню (бета)
+Essensplan für zu Hause	Домашнее меню
 Freiwillig. Deine Sicherungen öffnet nur dein Wiederherstellungscode.	По желанию. Ваши резервные копии открывает только ваш код восстановления.
 Frühere Gerichte	Прежние блюда
 Für andere Kalender (.ics)	Для других календарей (.ics)
@@ -4921,7 +4921,6 @@ Auch als Rezept speichern	Сохранить и как рецепт
 Aus Rezepten und früheren Gerichten wählen	Выбрать из рецептов и прежних блюд
 Eine Person mehr	На одного человека больше
 Eine Person weniger	На одного человека меньше
-Essensplan (Beta)	Домашнее меню (бета)
 Für wie viele Personen? (optional)	На сколько человек? (необязательно)
 Für {0} Personen	Количество человек: {0}
 In den Essensplan	Добавить в меню
@@ -4934,7 +4933,6 @@ Rezept ansehen	Посмотреть рецепт
 Rezept hinzufügen	Добавить рецепт
 Rezept: {0}	Рецепт: {0}
 Rezepte	Рецепты
-Rezepte (Beta)	Рецепты (бета)
 Speichere eure Rezepte im Essensplan, rechne sie auf mehr Personen um und setze die Zutaten auf die Einkaufsliste. Rezepte und die ganze Woche lassen sich als Bild versenden.	Сохраняйте свои рецепты в меню, пересчитывайте их на большее число людей и добавляйте продукты в список покупок. Рецепты и всю неделю можно отправить картинкой.
 Steht im Essensplan	Добавлено в меню
 Steht schon alles auf der Einkaufsliste	Всё уже есть в списке покупок
@@ -4947,7 +4945,7 @@ Zubereitung	Приготовление
 Zubereitung (optional)	Приготовление (необязательно)
 Zutaten	Ингредиенты
 Zutaten, je Zeile eine, zum Beispiel 200 g Nudeln	Ингредиенты, каждый с новой строки, например 200 г макарон
-Aus dem Internet übernehmen (Beta)	Взять из интернета (бета)
+Aus dem Internet übernehmen	Взять из интернета
 Darin stehen keine Zutaten, die die App erkennt. Kopiere am besten nur die Zutaten.	Приложение не нашло здесь ингредиентов. Лучше скопируй только ингредиенты.
 Das ist kein Link zu einer öffentlichen Seite.	Это не ссылка на общедоступную страницу.
 Die Seite ließ sich nicht laden. Kopiere dort die Zutaten und füge sie hier ein.	Страницу не удалось загрузить. Скопируй там ингредиенты и вставь их сюда.
@@ -4960,8 +4958,8 @@ Link zum Rezept (optional)	Ссылка на рецепт (необязател�
 Mit dem Link lädt die App einmal diese Seite. Deren Betreiber sieht dabei die IP-Adresse, eure Einträge nicht.	По ссылке приложение один раз загружает эту страницу. Её владелец видит IP-адрес, но не ваши записи.
 Oder kopierter Text mit den Zutaten	Или скопированный текст с ингредиентами
 Prüfe die Zutaten bitte, bevor du speicherst.	Проверь ингредиенты перед сохранением.
-Rezept (Beta)	Рецепт (бета)
-Rezepte aus dem Internet (Beta)	Рецепты из интернета (бета)
+Rezept	Рецепт
+Rezepte aus dem Internet	Рецепты из интернета
 Seite mit dem Rezept öffnen	Открыть страницу с рецептом
 Unter „Essensplan“, „Rezepte“ übernimmst du Zutaten aus einem Link oder aus kopiertem Text. Die Anleitung bleibt auf der Seite, der Link steht im Rezept.	В разделе «Домашнее меню», «Рецепты» можно взять ингредиенты по ссылке или из скопированного текста. Описание приготовления остаётся на странице, ссылка есть в рецепте.
 Übernommen werden Name, Personen und Zutaten. Die Anleitung bleibt auf der Seite, der Link dorthin steht im Rezept.	Берутся название, число человек и ингредиенты. Описание приготовления остаётся на странице, ссылка на неё есть в рецепте.
@@ -4990,7 +4988,6 @@ Morgen wird abgeholt: {0}	Завтра вывозят: {0}
 Müll rausstellen	Выставить мусор
 Müllabfuhr	Вывоз мусора
 Müllkalender	Календарь вывоза мусора
-Müllkalender (Beta)	Календарь вывоза мусора (бета)
 Noch keine Tonne eingetragen. Viele Städte und Entsorger bieten ihren Abfallkalender als Datei mit der Endung .ics an.	Контейнеров пока нет. Многие города и компании предлагают календарь вывоза как файл с окончанием .ics.
 Noch rausstellen	Ещё нужно выставить
 Nur einzelne Tage	Только отдельные дни
@@ -5150,7 +5147,6 @@ Buß- und Bettag	День покаяния и молитвы
 75. Jahrestag des Volksaufstands	75-летие восстания 1953 года
 Nur aufnehmen, ohne Text	Только записать, без текста
 Allergien und Medikamente gehören auf die Notfallkarte.	Аллергиям и лекарствам место на карточке экстренной помощи.
-Bei einer Übergabe sieht die Betreuung diese Notizen, wenn du „Schlaf, Essen und Tagebuch“ freigibst.	При передаче ребёнка няня видит эти заметки, если ты открываешь «Сон, еда и дневник».
 Beste Freunde	Лучшие друзья
 Bitte fülle alles aus.	Заполни, пожалуйста, всё.
 Das sehen alle in dieser Familie, deren Rolle es erlaubt, auch {0}.	Это видят все в этой семье, кому позволяет роль, в том числе {0}.
@@ -5182,3 +5178,12 @@ Vorlieben und Notizen	Предпочтения и заметки
 Was {0} mag, braucht oder gar nicht leiden kann. So wissen es alle in der Familie.	{0}: что нравится, что нужно и что совсем не по душе. Так об этом знает вся семья.
 Wo notiere ich Lieblingsessen oder was tröstet?	Где записать любимую еду или что утешает?
 Worum geht es?	О чём речь?
+Auch Betreuung	И няня
+Auch für Babysitter und Betreuung	Также для няни и ухода
+Babysitter und Betreuung sehen nur Notizen, die du einzeln dafür freigibst.	Няня и другие помощники видят только те заметки, которые ты открываешь по одной.
+Die Kalenderdatei wird nur auf diesem Gerät gelesen. Die App lädt dafür nichts herunter.	Файл календаря читается только на этом устройстве. Приложение ничего для этого не загружает.
+Feiertage berechnet nach den Gesetzen der Länder, Stand Januar 2027, ohne Gewähr.	Праздники рассчитаны по законам федеральных земель, по состоянию на январь 2027 года, без гарантии.
+Nur Familie	Только семья
+Rezepte gehören ihren Autorinnen und Autoren. Nutze nur Seiten, deren Bedingungen das erlauben, und gib die Rezepte nur in deiner Familie weiter.	Рецепты принадлежат их авторам. Используй только страницы, условия которых это разрешают, и делись рецептами только в семье.
+Schreib nur auf, was im Alltag hilft. Wer es in der Familie liest, legst du unter „Rollen und Berechtigungen“ fest.	Записывай только то, что помогает в повседневной жизни. Кто в семье это читает, задаётся в разделе «Роли и разрешения».
+Es gibt noch keine Fotos oder Aufnahmen zum Sichern.	Пока нет фотографий или записей для сохранения.

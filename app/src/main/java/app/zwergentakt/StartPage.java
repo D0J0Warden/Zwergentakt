@@ -647,7 +647,7 @@ final class StartPage {
         point(page, "👆", T.t("Wischen"), T.t("Nach links oder rechts wechselst du zwischen den Seiten. Der grüne Streifen links oben hält deine Favoriten bereit, zieh ihn heraus."));
         Store home = a.team.home();
         if (home.role == Role.PARENT && !carer(a)) {
-            point(page, "🗑️", Beta.name(BinPage.NAME), T.t("Lies den Abfallkalender eures Entsorgers ein, dann erinnert dich die App am Abend vor der Abholung."));
+            point(page, "🗑️", T.t(BinPage.NAME), T.t("Lies den Abfallkalender eures Entsorgers ein, dann erinnert dich die App am Abend vor der Abholung."));
             button(page, T.t("Müllkalender öffnen"), false, () -> a.open(MainActivity.BINS));
             page.addView(Ui.text(a, T.t("Ab November jede Woche an den neuen Abfallkalender erinnern"), 15, Ui.TEXT), Ui.full(a, 12));
             page.addView(Ui.choice(a, new String[] {T.t("An"), T.t("Aus")}, Bins.yearly(a, home.role, a.bins.any()) ? 0 : 1, i -> a.bins.yearly(i == 0)), Ui.full(a, 6));

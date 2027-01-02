@@ -348,7 +348,7 @@ final class DinnerPage {
     private void recipes(LinearLayout page, Store s, boolean may) {
         List<Thing> all = Recipe.all(s.things);
         if (may) page.addView(Ui.button(a, T.t("Rezept hinzufügen"), true, v -> edit(s, null, null)), Ui.full(a, 14));
-        if (may) page.addView(Ui.button(a, "🌐  " + T.t("Aus dem Internet übernehmen (Beta)"), false, v -> web(s, "", "")), Ui.full(a, 8));
+        if (may) page.addView(Ui.button(a, "🌐  " + T.t("Aus dem Internet übernehmen"), false, v -> web(s, "", "")), Ui.full(a, 8));
         if (all.isEmpty()) a.life.hint(page, T.t("Noch keine Rezepte. Beim Eintragen in den Essensplan lässt sich ein Gericht auch gleich als Rezept speichern."));
         for (Thing t : all) {
             List<String> below = new ArrayList<>();
@@ -462,7 +462,8 @@ final class DinnerPage {
         box.addView(at, Ui.full(a, 8));
         box.addView(copied, Ui.full(a, 8));
         box.addView(Ui.text(a, T.t("Übernommen werden Name, Personen und Zutaten. Die Anleitung bleibt auf der Seite, der Link dorthin steht im Rezept."), 14, Ui.DIM), Ui.full(a, 8));
-        new Popup(a).setTitle(T.t("Aus dem Internet übernehmen (Beta)")).setView(box).setNegativeButton(T.t("Abbrechen"), null).setPositiveButton(T.t("Weiter"), (d, w) -> {
+        box.addView(Ui.text(a, T.t("Rezepte gehören ihren Autorinnen und Autoren. Nutze nur Seiten, deren Bedingungen das erlauben, und gib die Rezepte nur in deiner Familie weiter."), 14, Ui.DIM), Ui.full(a, 8));
+        new Popup(a).setTitle(T.t("Aus dem Internet übernehmen")).setView(box).setNegativeButton(T.t("Abbrechen"), null).setPositiveButton(T.t("Weiter"), (d, w) -> {
             String words = LifePage.get(copied), typed = LifePage.get(at), to = WebRecipe.link(typed.isEmpty() || typed.contains("://") ? typed : "https://" + typed);
             if (!words.isEmpty()) {
                 found(s, to, words, WebRecipe.text(words, to));

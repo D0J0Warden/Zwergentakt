@@ -4848,7 +4848,7 @@ Einkaufslisten, Essensplan, To-do-Liste, Budget, Vorrat und Packlisten	Nákupní
 Entfernt es im Team und sagt sofort eurem Träger Bescheid. Eine Meldung an die Datenschutzaufsicht kann innerhalb von 72 Stunden nötig sein. Das verlorene Gerät behält den bisherigen Schlüssel eurer Organisation. Nehmt danach einen neuen, die App fragt beim Entfernen. Dann scannen die Familien euren Verbindungscode einmal neu.	Odeberte ho z týmu a hned informujte svého zřizovatele. Do 72 hodin může být nutné ohlášení úřadu pro ochranu osobních údajů. Ztracené zařízení si ponechá dosavadní klíč vaší organizace. Pořiďte si potom nový, aplikace se při odebrání zeptá. Rodiny pak jednou znovu naskenují váš propojovací kód.
 Essen eintragen: {0}	Zapsat jídlo: {0}
 Essensplan	Domácí jídelníček
-Essensplan für zu Hause (Beta)	Domácí jídelníček (beta)
+Essensplan für zu Hause	Domácí jídelníček
 Freiwillig. Deine Sicherungen öffnet nur dein Wiederherstellungscode.	Dobrovolné. Tvé zálohy otevře jen tvůj kód pro obnovení.
 Frühere Gerichte	Dřívější jídla
 Für andere Kalender (.ics)	Pro jiné kalendáře (.ics)
@@ -4921,7 +4921,6 @@ Auch als Rezept speichern	Uložit také jako recept
 Aus Rezepten und früheren Gerichten wählen	Vybrat z receptů a dřívějších jídel
 Eine Person mehr	O jednu osobu více
 Eine Person weniger	O jednu osobu méně
-Essensplan (Beta)	Jídelníček (beta)
 Für wie viele Personen? (optional)	Pro kolik osob? (nepovinné)
 Für {0} Personen	Počet osob: {0}
 In den Essensplan	Přidat do jídelníčku
@@ -4934,7 +4933,6 @@ Rezept ansehen	Zobrazit recept
 Rezept hinzufügen	Přidat recept
 Rezept: {0}	Recept: {0}
 Rezepte	Recepty
-Rezepte (Beta)	Recepty (beta)
 Speichere eure Rezepte im Essensplan, rechne sie auf mehr Personen um und setze die Zutaten auf die Einkaufsliste. Rezepte und die ganze Woche lassen sich als Bild versenden.	Ukládejte si recepty v jídelníčku, přepočítejte je na více osob a přidejte suroviny na nákupní seznam. Recepty i celý týden lze poslat jako obrázek.
 Steht im Essensplan	Přidáno do jídelníčku
 Steht schon alles auf der Einkaufsliste	Vše už je na nákupním seznamu
@@ -4947,7 +4945,7 @@ Zubereitung	Postup
 Zubereitung (optional)	Postup (nepovinné)
 Zutaten	Suroviny
 Zutaten, je Zeile eine, zum Beispiel 200 g Nudeln	Suroviny, každá na nový řádek, například 200 g těstovin
-Aus dem Internet übernehmen (Beta)	Převzít z internetu (beta)
+Aus dem Internet übernehmen	Převzít z internetu
 Darin stehen keine Zutaten, die die App erkennt. Kopiere am besten nur die Zutaten.	Aplikace v tom nepoznala žádné suroviny. Nejlepší je zkopírovat jen suroviny.
 Das ist kein Link zu einer öffentlichen Seite.	Toto není odkaz na veřejnou stránku.
 Die Seite ließ sich nicht laden. Kopiere dort die Zutaten und füge sie hier ein.	Stránku se nepodařilo načíst. Zkopíruj tam suroviny a vlož je sem.
@@ -4960,8 +4958,8 @@ Link zum Rezept (optional)	Odkaz na recept (nepovinné)
 Mit dem Link lädt die App einmal diese Seite. Deren Betreiber sieht dabei die IP-Adresse, eure Einträge nicht.	S odkazem aplikace tuto stránku jednou načte. Její provozovatel vidí IP adresu, vaše záznamy ne.
 Oder kopierter Text mit den Zutaten	Nebo zkopírovaný text se surovinami
 Prüfe die Zutaten bitte, bevor du speicherst.	Před uložením prosím zkontroluj suroviny.
-Rezept (Beta)	Recept (beta)
-Rezepte aus dem Internet (Beta)	Recepty z internetu (beta)
+Rezept	Recept
+Rezepte aus dem Internet	Recepty z internetu
 Seite mit dem Rezept öffnen	Otevřít stránku s receptem
 Unter „Essensplan“, „Rezepte“ übernimmst du Zutaten aus einem Link oder aus kopiertem Text. Die Anleitung bleibt auf der Seite, der Link steht im Rezept.	V „Jídelníček“, „Recepty“ převezmeš suroviny z odkazu nebo zkopírovaného textu. Postup zůstává na stránce, odkaz je v receptu.
 Übernommen werden Name, Personen und Zutaten. Die Anleitung bleibt auf der Seite, der Link dorthin steht im Rezept.	Převezme se název, počet osob a suroviny. Postup zůstává na stránce, odkaz na ni je v receptu.
@@ -4990,7 +4988,6 @@ Morgen wird abgeholt: {0}	Zítra se vyváží: {0}
 Müll rausstellen	Vystavit popelnice
 Müllabfuhr	Svoz odpadu
 Müllkalender	Kalendář odpadu
-Müllkalender (Beta)	Kalendář odpadu (beta)
 Noch keine Tonne eingetragen. Viele Städte und Entsorger bieten ihren Abfallkalender als Datei mit der Endung .ics an.	Zatím žádná popelnice. Mnoho měst a svozových firem nabízí kalendář odpadu jako soubor s koncovkou .ics.
 Noch rausstellen	Ještě vystavit
 Nur einzelne Tage	Jen jednotlivé dny
@@ -5150,7 +5147,6 @@ Buß- und Bettag	Den pokání a modliteb
 75. Jahrestag des Volksaufstands	75. výročí povstání z roku 1953
 Nur aufnehmen, ohne Text	Jen nahrát, bez textu
 Allergien und Medikamente gehören auf die Notfallkarte.	Alergie a léky patří na kartu pro nouzi.
-Bei einer Übergabe sieht die Betreuung diese Notizen, wenn du „Schlaf, Essen und Tagebuch“ freigibst.	Při předání vidí pečující osoba tyto poznámky, pokud sdílíš „Spánek, jídlo a deník“.
 Beste Freunde	Nejlepší kamarádi
 Bitte fülle alles aus.	Vyplň prosím vše.
 Das sehen alle in dieser Familie, deren Rolle es erlaubt, auch {0}.	Vidí to všichni v této rodině, kterým to role dovoluje, také {0}.
@@ -5182,3 +5178,12 @@ Vorlieben und Notizen	Záliby a poznámky
 Was {0} mag, braucht oder gar nicht leiden kann. So wissen es alle in der Familie.	{0}: co má v oblibě, co potřebuje a co nesnáší. Tak to ví celá rodina.
 Wo notiere ich Lieblingsessen oder was tröstet?	Kam si poznamenám oblíbené jídlo nebo co utěší?
 Worum geht es?	Čeho se to týká?
+Auch Betreuung	I pečující
+Auch für Babysitter und Betreuung	Také pro chůvu a pečující osoby
+Babysitter und Betreuung sehen nur Notizen, die du einzeln dafür freigibst.	Chůva a pečující osoby vidí jen poznámky, které jim jednotlivě povolíš.
+Die Kalenderdatei wird nur auf diesem Gerät gelesen. Die App lädt dafür nichts herunter.	Soubor kalendáře se čte jen na tomto zařízení. Aplikace kvůli tomu nic nestahuje.
+Feiertage berechnet nach den Gesetzen der Länder, Stand Januar 2027, ohne Gewähr.	Svátky vypočtené podle zákonů spolkových zemí, stav leden 2027, bez záruky.
+Nur Familie	Jen rodina
+Rezepte gehören ihren Autorinnen und Autoren. Nutze nur Seiten, deren Bedingungen das erlauben, und gib die Rezepte nur in deiner Familie weiter.	Recepty patří svým autorům. Používej jen stránky, jejichž podmínky to dovolují, a recepty sdílej jen v rodině.
+Schreib nur auf, was im Alltag hilft. Wer es in der Familie liest, legst du unter „Rollen und Berechtigungen“ fest.	Zapisuj jen to, co pomáhá v běžném dni. Kdo to v rodině smí číst, nastavíš v části „Role a oprávnění“.
+Es gibt noch keine Fotos oder Aufnahmen zum Sichern.	Zatím nejsou žádné fotky ani nahrávky k zálohování.

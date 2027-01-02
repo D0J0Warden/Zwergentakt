@@ -55,6 +55,8 @@ final class WebRecipe {
         while (r.goods.isEmpty() && m.find()) {
             try {
                 JSONObject o = find(new JSONTokener(m.group(1).trim()).nextValue(), 0);
+                // Was hinter einer Anmeldung oder Bezahlschranke liegt, bleibt dort.
+                if (o != null && locked(o)) return r;
                 if (o != null) r.take(o);
             } catch (JSONException e) {
                 // Manche Seiten haben fehlerhafte Angaben, dann zählt der nächste Block.
@@ -104,6 +106,11 @@ final class WebRecipe {
     /** Was im Feld „Zubereitung“ steht: nur, woher das Rezept kommt. */
     String source() {
         return link.isEmpty() ? "" : T.t("Quelle: {0}", link);
+    }
+
+    private static boolean locked(JSONObject o) {
+        String free = o.optString("isAccessibleForFree").toLowerCase(java.util.Locale.ROOT);
+        return free.equals("false") || free.endsWith("/false");
     }
 
     private void take(JSONObject o) {

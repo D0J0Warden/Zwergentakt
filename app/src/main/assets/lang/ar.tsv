@@ -4848,7 +4848,7 @@ Einkaufslisten, Essensplan, To-do-Liste, Budget, Vorrat und Packlisten	قوائ�
 Entfernt es im Team und sagt sofort eurem Träger Bescheid. Eine Meldung an die Datenschutzaufsicht kann innerhalb von 72 Stunden nötig sein. Das verlorene Gerät behält den bisherigen Schlüssel eurer Organisation. Nehmt danach einen neuen, die App fragt beim Entfernen. Dann scannen die Familien euren Verbindungscode einmal neu.	أزيلوه من الفريق وأبلغوا الجهة المسؤولة عنكم فورًا. قد يلزم إبلاغ هيئة حماية البيانات خلال 72 ساعة. يحتفظ الجهاز المفقود بالمفتاح الحالي لمؤسستكم. خذوا بعد ذلك مفتاحًا جديدًا، فالتطبيق يسأل عند الإزالة. ثم تمسح العائلات رمز الربط الخاص بكم مرة أخرى.
 Essen eintragen: {0}	إدخال وجبة: {0}
 Essensplan	خطة طعام المنزل
-Essensplan für zu Hause (Beta)	خطة طعام المنزل (تجريبي)
+Essensplan für zu Hause	خطة طعام المنزل
 Freiwillig. Deine Sicherungen öffnet nur dein Wiederherstellungscode.	اختياري. لا يفتح نسخك الاحتياطية إلا رمز الاسترداد الخاص بك.
 Frühere Gerichte	أطباق سابقة
 Für andere Kalender (.ics)	لتقاويم أخرى (‎.ics)
@@ -4921,7 +4921,6 @@ Auch als Rezept speichern	حفظ كوصفة أيضًا
 Aus Rezepten und früheren Gerichten wählen	الاختيار من الوصفات والأطباق السابقة
 Eine Person mehr	شخص إضافي
 Eine Person weniger	شخص أقل
-Essensplan (Beta)	خطة الطعام (تجريبي)
 Für wie viele Personen? (optional)	لكم شخصًا؟ (اختياري)
 Für {0} Personen	عدد الأشخاص: {0}
 In den Essensplan	إضافة إلى خطة الطعام
@@ -4934,7 +4933,6 @@ Rezept ansehen	عرض الوصفة
 Rezept hinzufügen	إضافة وصفة
 Rezept: {0}	وصفة: {0}
 Rezepte	الوصفات
-Rezepte (Beta)	الوصفات (تجريبي)
 Speichere eure Rezepte im Essensplan, rechne sie auf mehr Personen um und setze die Zutaten auf die Einkaufsliste. Rezepte und die ganze Woche lassen sich als Bild versenden.	احفظوا وصفاتكم في خطة الطعام، واحسبوها لعدد أكبر من الأشخاص، وأضيفوا المكونات إلى قائمة التسوق. يمكن إرسال الوصفات والأسبوع كله كصورة.
 Steht im Essensplan	أُضيف إلى خطة الطعام
 Steht schon alles auf der Einkaufsliste	كل شيء موجود بالفعل في قائمة التسوق
@@ -4947,7 +4945,7 @@ Zubereitung	طريقة التحضير
 Zubereitung (optional)	طريقة التحضير (اختياري)
 Zutaten	المكونات
 Zutaten, je Zeile eine, zum Beispiel 200 g Nudeln	المكونات، واحد في كل سطر، مثل 200 غ معكرونة
-Aus dem Internet übernehmen (Beta)	أخذ من الإنترنت (تجريبي)
+Aus dem Internet übernehmen	أخذ من الإنترنت
 Darin stehen keine Zutaten, die die App erkennt. Kopiere am besten nur die Zutaten.	لم يتعرف التطبيق على أي مكونات هنا. الأفضل نسخ المكونات فقط.
 Das ist kein Link zu einer öffentlichen Seite.	هذا ليس رابطًا لصفحة عامة.
 Die Seite ließ sich nicht laden. Kopiere dort die Zutaten und füge sie hier ein.	تعذر تحميل الصفحة. انسخ المكونات هناك وألصقها هنا.
@@ -4960,8 +4958,8 @@ Link zum Rezept (optional)	رابط الوصفة (اختياري)
 Mit dem Link lädt die App einmal diese Seite. Deren Betreiber sieht dabei die IP-Adresse, eure Einträge nicht.	بواسطة الرابط يحمّل التطبيق هذه الصفحة مرة واحدة. يرى مشغلها عنوان IP، لكنه لا يرى بياناتكم.
 Oder kopierter Text mit den Zutaten	أو نص منسوخ يحتوي على المكونات
 Prüfe die Zutaten bitte, bevor du speicherst.	يرجى مراجعة المكونات قبل الحفظ.
-Rezept (Beta)	وصفة (تجريبي)
-Rezepte aus dem Internet (Beta)	وصفات من الإنترنت (تجريبي)
+Rezept	وصفة
+Rezepte aus dem Internet	وصفات من الإنترنت
 Seite mit dem Rezept öffnen	فتح صفحة الوصفة
 Unter „Essensplan“, „Rezepte“ übernimmst du Zutaten aus einem Link oder aus kopiertem Text. Die Anleitung bleibt auf der Seite, der Link steht im Rezept.	ضمن «خطة الطعام» ثم «الوصفات» تأخذ المكونات من رابط أو من نص منسوخ. تبقى طريقة التحضير على الصفحة، ويوجد الرابط في الوصفة.
 Übernommen werden Name, Personen und Zutaten. Die Anleitung bleibt auf der Seite, der Link dorthin steht im Rezept.	يُؤخذ الاسم وعدد الأشخاص والمكونات. تبقى طريقة التحضير على الصفحة، ويوجد رابطها في الوصفة.
@@ -4990,7 +4988,6 @@ Morgen wird abgeholt: {0}	سيُجمع غدًا: {0}
 Müll rausstellen	إخراج النفايات
 Müllabfuhr	جمع النفايات
 Müllkalender	تقويم النفايات
-Müllkalender (Beta)	تقويم النفايات (تجريبي)
 Noch keine Tonne eingetragen. Viele Städte und Entsorger bieten ihren Abfallkalender als Datei mit der Endung .ics an.	لا توجد حاوية بعد. تقدّم مدن وشركات كثيرة تقويم النفايات كملف ينتهي بـ .ics.
 Noch rausstellen	لم تُخرج بعد
 Nur einzelne Tage	أيام متفرقة فقط
@@ -5150,7 +5147,6 @@ Buß- und Bettag	يوم التوبة والصلاة
 75. Jahrestag des Volksaufstands	الذكرى الخامسة والسبعون لانتفاضة 1953
 Nur aufnehmen, ohne Text	تسجيل فقط من دون نص
 Allergien und Medikamente gehören auf die Notfallkarte.	مكان الحساسية والأدوية هو بطاقة الطوارئ.
-Bei einer Übergabe sieht die Betreuung diese Notizen, wenn du „Schlaf, Essen und Tagebuch“ freigibst.	عند تسليم الرعاية يرى مقدّم الرعاية هذه الملاحظات إذا شاركت «النوم والطعام واليوميات».
 Beste Freunde	أفضل الأصدقاء
 Bitte fülle alles aus.	يرجى ملء كل الحقول.
 Das sehen alle in dieser Familie, deren Rolle es erlaubt, auch {0}.	يرى هذا كل من يسمح له دوره في هذه العائلة، بما في ذلك {0}.
@@ -5182,3 +5178,12 @@ Vorlieben und Notizen	التفضيلات والملاحظات
 Was {0} mag, braucht oder gar nicht leiden kann. So wissen es alle in der Familie.	ما يحبه {0} وما يحتاج إليه وما لا يطيقه. هكذا يعرفه كل أفراد العائلة.
 Wo notiere ich Lieblingsessen oder was tröstet?	أين أدوّن الطعام المفضل أو ما يواسي؟
 Worum geht es?	ما الموضوع؟
+Auch Betreuung	الرعاية أيضًا
+Auch für Babysitter und Betreuung	أيضًا لجليسة الأطفال ومقدّمي الرعاية
+Babysitter und Betreuung sehen nur Notizen, die du einzeln dafür freigibst.	لا ترى جليسة الأطفال ومقدّمو الرعاية إلا الملاحظات التي تسمح بها واحدة واحدة.
+Die Kalenderdatei wird nur auf diesem Gerät gelesen. Die App lädt dafür nichts herunter.	يُقرأ ملف التقويم على هذا الجهاز فقط. لا ينزّل التطبيق أي شيء لذلك.
+Feiertage berechnet nach den Gesetzen der Länder, Stand Januar 2027, ohne Gewähr.	حُسبت العطل الرسمية وفق قوانين الولايات، حتى يناير 2027، دون ضمان.
+Nur Familie	العائلة فقط
+Rezepte gehören ihren Autorinnen und Autoren. Nutze nur Seiten, deren Bedingungen das erlauben, und gib die Rezepte nur in deiner Familie weiter.	الوصفات ملك لأصحابها. استخدم فقط الصفحات التي تسمح شروطها بذلك، وشارك الوصفات داخل عائلتك فقط.
+Schreib nur auf, was im Alltag hilft. Wer es in der Familie liest, legst du unter „Rollen und Berechtigungen“ fest.	اكتب فقط ما يساعد في الحياة اليومية. من يقرأه في العائلة تحدده ضمن «الأدوار والأذونات».
+Es gibt noch keine Fotos oder Aufnahmen zum Sichern.	لا توجد بعد صور أو تسجيلات لحفظها.

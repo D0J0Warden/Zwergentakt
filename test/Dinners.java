@@ -52,7 +52,7 @@ public class Dinners {
         ok(Homes.KINDS.contains(Thing.DINNER) && Rights.area(Thing.DINNER) == Rights.DINNER && Rights.team(MainActivity.DINNER) && Rights.team(DinnerPage.NAME), "gehört der Familie");
         ok(Rights.read("shop=0").levels[Rights.DINNER] == Rights.HIDE && Rights.read("").levels[Rights.DINNER] == Rights.SEE, "alte Rollen behalten ihre Grenze");
         ok(Rights.standard(Role.CHILD).levels[Rights.DINNER] == Rights.SEE && Rights.standard(Role.CARER).levels[Rights.DINNER] == Rights.SEE, "andere sehen, Eltern ändern");
-        ok(Beta.is(DinnerPage.NAME) && Need.has(DinnerPage.NAME, Arrays.asList("home"), 40) && !Need.has(DinnerPage.NAME, Arrays.asList("play"), 40), "Beta und in der Auswahl");
+        ok(!Beta.is(DinnerPage.NAME) && Need.has(DinnerPage.NAME, Arrays.asList("home"), 40) && !Need.has(DinnerPage.NAME, Arrays.asList("play"), 40), "nicht mehr Beta, in der Auswahl");
 
         ZoneId z = ZoneId.of("Europe/Berlin");
         long day = LocalDate.of(2027, 7, 1).toEpochDay(), at = ZonedDateTime.of(2027, 7, 2, 15, 0, 0, 0, z).toInstant().toEpochMilli(), now = ZonedDateTime.of(2027, 6, 30, 8, 0, 0, 0, z).toInstant().toEpochMilli();
@@ -107,6 +107,7 @@ public class Dinners {
         w = WebRecipe.text("Nudelsalat\n\nZutaten\nFür 6 Portionen\n500 g\tNudeln\n2 EL\nÖl\n• Salz\n\nZubereitung\n10 Minuten kochen", "https://a.example/n");
         ok(w.name.equals("Nudelsalat") && w.people == 6 && w.goods.equals(Arrays.asList("500 g Nudeln", "2 EL Öl", "Salz")), "kopierter Text " + w.name + w.people + w.goods);
         ok(WebRecipe.text("250 g Mehl\n3 Eier\nviel Spaß", "").goods.equals(Arrays.asList("250 g Mehl", "3 Eier")) && WebRecipe.text("nichts\ndabei", "").goods.isEmpty(), "nur Zeilen mit Mengen");
+        ok(WebRecipe.page("<script type=\"application/ld+json\">{\"@type\":\"Recipe\",\"name\":\"X\",\"isAccessibleForFree\":false,\"recipeIngredient\":[\"1 Ei\"]}</script><li itemprop=recipeIngredient>1 Ei</li>", "").goods.isEmpty(), "Bezahlschranke bleibt zu");
         ok(WebRecipe.page("", "").goods.isEmpty() && WebRecipe.page("<script type=\"application/ld+json\">[[[[[[[[[[[[[[[[1]]]]]]]]]]]]]]]]</script>", "").goods.isEmpty(), "leere Seite");
         ok(WebRecipe.link("Schau mal: http://www.a.example/r?x=1).").equals("https://www.a.example/r?x=1") && WebRecipe.link("ohne").isEmpty(), "Link im Text");
         ok(WebRecipe.open("https://www.a.example/r") && !WebRecipe.open("https://192.168.0.1/") && !WebRecipe.open("https://fritz.box/") && !WebRecipe.open("https://localhost/") && !WebRecipe.open("http://a.example/") && !WebRecipe.open("https://u:p@a.example/") && !WebRecipe.open("https://[::1]/"), "nur öffentliche Seiten");

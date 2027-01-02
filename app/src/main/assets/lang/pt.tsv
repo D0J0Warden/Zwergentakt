@@ -4848,7 +4848,7 @@ Einkaufslisten, Essensplan, To-do-Liste, Budget, Vorrat und Packlisten	Listas de
 Entfernt es im Team und sagt sofort eurem Träger Bescheid. Eine Meldung an die Datenschutzaufsicht kann innerhalb von 72 Stunden nötig sein. Das verlorene Gerät behält den bisherigen Schlüssel eurer Organisation. Nehmt danach einen neuen, die App fragt beim Entfernen. Dann scannen die Familien euren Verbindungscode einmal neu.	Retirem-no da equipa e avisem logo a entidade responsável. Pode ser necessária uma comunicação à autoridade de proteção de dados no prazo de 72 horas. O dispositivo perdido fica com a chave atual da vossa organização. Criem depois uma nova, a app pergunta ao remover. As famílias leem então mais uma vez o vosso código de ligação.
 Essen eintragen: {0}	Registar refeição: {0}
 Essensplan	Ementa de casa
-Essensplan für zu Hause (Beta)	Ementa de casa (beta)
+Essensplan für zu Hause	Ementa de casa
 Freiwillig. Deine Sicherungen öffnet nur dein Wiederherstellungscode.	Opcional. Só o teu código de recuperação abre as tuas cópias de segurança.
 Frühere Gerichte	Pratos anteriores
 Für andere Kalender (.ics)	Para outros calendários (.ics)
@@ -4921,7 +4921,6 @@ Auch als Rezept speichern	Guardar também como receita
 Aus Rezepten und früheren Gerichten wählen	Escolher entre receitas e pratos anteriores
 Eine Person mehr	Mais uma pessoa
 Eine Person weniger	Menos uma pessoa
-Essensplan (Beta)	Ementa de casa (beta)
 Für wie viele Personen? (optional)	Para quantas pessoas? (opcional)
 Für {0} Personen	Para {0} pessoas
 In den Essensplan	Adicionar à ementa
@@ -4934,7 +4933,6 @@ Rezept ansehen	Ver receita
 Rezept hinzufügen	Adicionar receita
 Rezept: {0}	Receita: {0}
 Rezepte	Receitas
-Rezepte (Beta)	Receitas (beta)
 Speichere eure Rezepte im Essensplan, rechne sie auf mehr Personen um und setze die Zutaten auf die Einkaufsliste. Rezepte und die ganze Woche lassen sich als Bild versenden.	Guardem as vossas receitas na ementa, adaptem-nas a mais pessoas e ponham os ingredientes na lista de compras. As receitas e a semana inteira podem ser enviadas como imagem.
 Steht im Essensplan	Adicionado à ementa
 Steht schon alles auf der Einkaufsliste	Já está tudo na lista de compras
@@ -4947,7 +4945,7 @@ Zubereitung	Preparação
 Zubereitung (optional)	Preparação (opcional)
 Zutaten	Ingredientes
 Zutaten, je Zeile eine, zum Beispiel 200 g Nudeln	Ingredientes, um por linha, por exemplo 200 g de massa
-Aus dem Internet übernehmen (Beta)	Trazer da internet (beta)
+Aus dem Internet übernehmen	Trazer da internet
 Darin stehen keine Zutaten, die die App erkennt. Kopiere am besten nur die Zutaten.	A app não reconhece ingredientes aqui. O melhor é copiar apenas os ingredientes.
 Das ist kein Link zu einer öffentlichen Seite.	Isto não é uma ligação para uma página pública.
 Die Seite ließ sich nicht laden. Kopiere dort die Zutaten und füge sie hier ein.	Não foi possível carregar a página. Copia lá os ingredientes e cola-os aqui.
@@ -4960,8 +4958,8 @@ Link zum Rezept (optional)	Ligação para a receita (opcional)
 Mit dem Link lädt die App einmal diese Seite. Deren Betreiber sieht dabei die IP-Adresse, eure Einträge nicht.	Com a ligação, a app carrega esta página uma única vez. O responsável vê o endereço IP, mas não os vossos registos.
 Oder kopierter Text mit den Zutaten	Ou texto copiado com os ingredientes
 Prüfe die Zutaten bitte, bevor du speicherst.	Verifica os ingredientes antes de guardar.
-Rezept (Beta)	Receita (beta)
-Rezepte aus dem Internet (Beta)	Receitas da internet (beta)
+Rezept	Receita
+Rezepte aus dem Internet	Receitas da internet
 Seite mit dem Rezept öffnen	Abrir a página da receita
 Unter „Essensplan“, „Rezepte“ übernimmst du Zutaten aus einem Link oder aus kopiertem Text. Die Anleitung bleibt auf der Seite, der Link steht im Rezept.	Em «Ementa de casa», «Receitas» trazes os ingredientes de uma ligação ou de um texto copiado. As instruções ficam na página e a ligação está na receita.
 Übernommen werden Name, Personen und Zutaten. Die Anleitung bleibt auf der Seite, der Link dorthin steht im Rezept.	São trazidos o nome, as pessoas e os ingredientes. As instruções ficam na página e a ligação está na receita.
@@ -4990,7 +4988,6 @@ Morgen wird abgeholt: {0}	Amanhã é recolhido: {0}
 Müll rausstellen	Pôr o lixo na rua
 Müllabfuhr	Recolha do lixo
 Müllkalender	Calendário do lixo
-Müllkalender (Beta)	Calendário do lixo (beta)
 Noch keine Tonne eingetragen. Viele Städte und Entsorger bieten ihren Abfallkalender als Datei mit der Endung .ics an.	Ainda não há nenhum contentor. Muitas cidades e empresas oferecem o calendário do lixo como ficheiro terminado em .ics.
 Noch rausstellen	Ainda por pôr na rua
 Nur einzelne Tage	Só dias soltos
@@ -5150,7 +5147,6 @@ Buß- und Bettag	Dia de Penitência e Oração
 75. Jahrestag des Volksaufstands	75.º aniversário da revolta de 1953
 Nur aufnehmen, ohne Text	Só gravar, sem texto
 Allergien und Medikamente gehören auf die Notfallkarte.	As alergias e os medicamentos pertencem ao cartão de emergência.
-Bei einer Übergabe sieht die Betreuung diese Notizen, wenn du „Schlaf, Essen und Tagebuch“ freigibst.	Durante uma entrega, quem cuida vê estas notas se partilhares «Sono, refeições e diário».
 Beste Freunde	Melhores amigos
 Bitte fülle alles aus.	Preenche todos os campos.
 Das sehen alle in dieser Familie, deren Rolle es erlaubt, auch {0}.	Todas as pessoas desta família cuja função o permita veem isto, também {0}.
@@ -5182,3 +5178,12 @@ Vorlieben und Notizen	Gostos e notas
 Was {0} mag, braucht oder gar nicht leiden kann. So wissen es alle in der Familie.	Do que {0} gosta, do que precisa ou o que não suporta. Assim toda a família sabe.
 Wo notiere ich Lieblingsessen oder was tröstet?	Onde anoto a comida preferida ou o que consola?
 Worum geht es?	De que se trata?
+Auch Betreuung	Também quem cuida
+Auch für Babysitter und Betreuung	Também para babysitters e quem cuida
+Babysitter und Betreuung sehen nur Notizen, die du einzeln dafür freigibst.	Babysitters e quem cuida só veem as notas que autorizares uma a uma.
+Die Kalenderdatei wird nur auf diesem Gerät gelesen. Die App lädt dafür nichts herunter.	O ficheiro de calendário é lido apenas neste dispositivo. A app não descarrega nada para isso.
+Feiertage berechnet nach den Gesetzen der Länder, Stand Januar 2027, ohne Gewähr.	Feriados calculados segundo as leis dos estados federados, em janeiro de 2027, sem garantia.
+Nur Familie	Só família
+Rezepte gehören ihren Autorinnen und Autoren. Nutze nur Seiten, deren Bedingungen das erlauben, und gib die Rezepte nur in deiner Familie weiter.	As receitas pertencem aos seus autores. Usa apenas páginas cujas condições o permitam e partilha as receitas só na tua família.
+Schreib nur auf, was im Alltag hilft. Wer es in der Familie liest, legst du unter „Rollen und Berechtigungen“ fest.	Escreve só o que ajuda no dia a dia. Quem pode ler na família defines em «Funções e permissões».
+Es gibt noch keine Fotos oder Aufnahmen zum Sichern.	Ainda não há fotos nem gravações para guardar.

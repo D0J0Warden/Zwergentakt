@@ -4848,7 +4848,7 @@ Einkaufslisten, Essensplan, To-do-Liste, Budget, Vorrat und Packlisten	Alışver
 Entfernt es im Team und sagt sofort eurem Träger Bescheid. Eine Meldung an die Datenschutzaufsicht kann innerhalb von 72 Stunden nötig sein. Das verlorene Gerät behält den bisherigen Schlüssel eurer Organisation. Nehmt danach einen neuen, die App fragt beim Entfernen. Dann scannen die Familien euren Verbindungscode einmal neu.	Cihazı ekipten çıkarın ve kurum yönetimine hemen haber verin. 72 saat içinde veri koruma kurumuna bildirim gerekebilir. Kaybolan cihazda kurumunuzun şimdiki anahtarı kalır. Ardından yeni bir anahtar alın, uygulama çıkarırken sorar. Sonra aileler bağlantı kodunuzu bir kez daha tarar.
 Essen eintragen: {0}	Yemek gir: {0}
 Essensplan	Ev yemek planı
-Essensplan für zu Hause (Beta)	Ev yemek planı (beta)
+Essensplan für zu Hause	Ev yemek planı
 Freiwillig. Deine Sicherungen öffnet nur dein Wiederherstellungscode.	İsteğe bağlı. Yedeklerini yalnızca kurtarma kodun açar.
 Frühere Gerichte	Önceki yemekler
 Für andere Kalender (.ics)	Diğer takvimler için (.ics)
@@ -4921,7 +4921,6 @@ Auch als Rezept speichern	Tarif olarak da kaydet
 Aus Rezepten und früheren Gerichten wählen	Tariflerden ve önceki yemeklerden seç
 Eine Person mehr	Bir kişi fazla
 Eine Person weniger	Bir kişi az
-Essensplan (Beta)	Yemek planı (beta)
 Für wie viele Personen? (optional)	Kaç kişilik? (isteğe bağlı)
 Für {0} Personen	{0} kişilik
 In den Essensplan	Yemek planına ekle
@@ -4934,7 +4933,6 @@ Rezept ansehen	Tarifi gör
 Rezept hinzufügen	Tarif ekle
 Rezept: {0}	Tarif: {0}
 Rezepte	Tarifler
-Rezepte (Beta)	Tarifler (beta)
 Speichere eure Rezepte im Essensplan, rechne sie auf mehr Personen um und setze die Zutaten auf die Einkaufsliste. Rezepte und die ganze Woche lassen sich als Bild versenden.	Tariflerinizi yemek planına kaydedin, daha fazla kişiye göre hesaplayın ve malzemeleri alışveriş listesine ekleyin. Tarifler ve tüm hafta resim olarak gönderilebilir.
 Steht im Essensplan	Yemek planına eklendi
 Steht schon alles auf der Einkaufsliste	Her şey zaten alışveriş listesinde
@@ -4947,7 +4945,7 @@ Zubereitung	Hazırlanışı
 Zubereitung (optional)	Hazırlanışı (isteğe bağlı)
 Zutaten	Malzemeler
 Zutaten, je Zeile eine, zum Beispiel 200 g Nudeln	Malzemeler, her satıra bir tane, örneğin 200 g makarna
-Aus dem Internet übernehmen (Beta)	İnternetten al (beta)
+Aus dem Internet übernehmen	İnternetten al
 Darin stehen keine Zutaten, die die App erkennt. Kopiere am besten nur die Zutaten.	Uygulama burada malzeme tanımadı. En iyisi yalnızca malzemeleri kopyalamak.
 Das ist kein Link zu einer öffentlichen Seite.	Bu, herkese açık bir sayfanın bağlantısı değil.
 Die Seite ließ sich nicht laden. Kopiere dort die Zutaten und füge sie hier ein.	Sayfa yüklenemedi. Malzemeleri orada kopyala ve buraya yapıştır.
@@ -4960,8 +4958,8 @@ Link zum Rezept (optional)	Tarifin bağlantısı (isteğe bağlı)
 Mit dem Link lädt die App einmal diese Seite. Deren Betreiber sieht dabei die IP-Adresse, eure Einträge nicht.	Bağlantıyla uygulama bu sayfayı bir kez yükler. Sayfanın işletmecisi IP adresini görür, kayıtlarınızı görmez.
 Oder kopierter Text mit den Zutaten	Ya da malzemelerin olduğu kopyalanmış metin
 Prüfe die Zutaten bitte, bevor du speicherst.	Kaydetmeden önce lütfen malzemeleri kontrol et.
-Rezept (Beta)	Tarif (beta)
-Rezepte aus dem Internet (Beta)	İnternetten tarifler (beta)
+Rezept	Tarif
+Rezepte aus dem Internet	İnternetten tarifler
 Seite mit dem Rezept öffnen	Tarifin sayfasını aç
 Unter „Essensplan“, „Rezepte“ übernimmst du Zutaten aus einem Link oder aus kopiertem Text. Die Anleitung bleibt auf der Seite, der Link steht im Rezept.	“Yemek planı”, “Tarifler” altında malzemeleri bir bağlantıdan veya kopyalanmış metinden alırsın. Yapılışı sayfada kalır, bağlantı tarifte yer alır.
 Übernommen werden Name, Personen und Zutaten. Die Anleitung bleibt auf der Seite, der Link dorthin steht im Rezept.	Ad, kişi sayısı ve malzemeler alınır. Yapılışı sayfada kalır, sayfanın bağlantısı tarifte yer alır.
@@ -4990,7 +4988,6 @@ Morgen wird abgeholt: {0}	Yarın toplanacak: {0}
 Müll rausstellen	Çöpü dışarı çıkar
 Müllabfuhr	Çöp toplama
 Müllkalender	Çöp takvimi
-Müllkalender (Beta)	Çöp takvimi (beta)
 Noch keine Tonne eingetragen. Viele Städte und Entsorger bieten ihren Abfallkalender als Datei mit der Endung .ics an.	Henüz çöp kutusu yok. Birçok şehir ve atık şirketi çöp takvimini .ics uzantılı dosya olarak sunar.
 Noch rausstellen	Henüz çıkarılmadı
 Nur einzelne Tage	Yalnızca tek tek günler
@@ -5150,7 +5147,6 @@ Buß- und Bettag	Tövbe ve Dua Günü
 75. Jahrestag des Volksaufstands	1953 ayaklanmasının 75. yıl dönümü
 Nur aufnehmen, ohne Text	Yalnızca kaydet, metin olmadan
 Allergien und Medikamente gehören auf die Notfallkarte.	Alerjiler ve ilaçlar acil durum kartına yazılır.
-Bei einer Übergabe sieht die Betreuung diese Notizen, wenn du „Schlaf, Essen und Tagebuch“ freigibst.	Devir sırasında “Uyku, yemek ve günlük” alanını paylaşırsan bakıcı bu notları görür.
 Beste Freunde	En iyi arkadaşlar
 Bitte fülle alles aus.	Lütfen her şeyi doldur.
 Das sehen alle in dieser Familie, deren Rolle es erlaubt, auch {0}.	Bu ailede rolü izin veren herkes bunu görür, {0} de dahil.
@@ -5182,3 +5178,12 @@ Vorlieben und Notizen	Sevilenler ve notlar
 Was {0} mag, braucht oder gar nicht leiden kann. So wissen es alle in der Familie.	{0}: neyi sever, neye ihtiyaç duyar, neye hiç katlanamaz. Böylece ailede herkes bilir.
 Wo notiere ich Lieblingsessen oder was tröstet?	En sevdiği yemeği veya neyin teselli ettiğini nereye not ederim?
 Worum geht es?	Konu ne?
+Auch Betreuung	Bakıcı da
+Auch für Babysitter und Betreuung	Bakıcılar için de
+Babysitter und Betreuung sehen nur Notizen, die du einzeln dafür freigibst.	Bakıcılar yalnızca tek tek izin verdiğin notları görür.
+Die Kalenderdatei wird nur auf diesem Gerät gelesen. Die App lädt dafür nichts herunter.	Takvim dosyası yalnızca bu cihazda okunur. Uygulama bunun için hiçbir şey indirmez.
+Feiertage berechnet nach den Gesetzen der Länder, Stand Januar 2027, ohne Gewähr.	Resmî tatiller eyalet yasalarına göre hesaplanmıştır, Ocak 2027 itibarıyla, garanti verilmez.
+Nur Familie	Yalnızca aile
+Rezepte gehören ihren Autorinnen und Autoren. Nutze nur Seiten, deren Bedingungen das erlauben, und gib die Rezepte nur in deiner Familie weiter.	Tarifler yazarlarına aittir. Yalnızca koşulları buna izin veren sayfaları kullan ve tarifleri yalnızca ailende paylaş.
+Schreib nur auf, was im Alltag hilft. Wer es in der Familie liest, legst du unter „Rollen und Berechtigungen“ fest.	Yalnızca günlük hayatta işe yarayanı yaz. Ailede kimin okuyabileceğini “Roller ve izinler” altında belirlersin.
+Es gibt noch keine Fotos oder Aufnahmen zum Sichern.	Henüz yedeklenecek fotoğraf veya kayıt yok.

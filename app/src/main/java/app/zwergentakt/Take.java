@@ -164,7 +164,7 @@ final class Take {
         if (f == null) {
             Store home = a.team.store(Homes.current(a));
             if (home.can(Thing.SHOP) && a.team.opens(MainActivity.SHOP)) add(names, go, Shopping.NAME, () -> page(a, MainActivity.SHOP, () -> a.team.goods(text)));
-            if (home.can(Rights.DINNER) && a.team.opens(MainActivity.DINNER)) add(names, go, "Rezept (Beta)", () -> page(a, MainActivity.DINNER, () -> recipe(a, home, text)));
+            if (home.can(Rights.DINNER) && a.team.opens(MainActivity.DINNER)) add(names, go, "Rezept", () -> page(a, MainActivity.DINNER, () -> recipe(a, home, text)));
             if (s.can(Thing.HABIT)) add(names, go, "To-do-Liste", () -> page(a, MainActivity.HABITS, () -> a.life.habit(null, String.join("\n", Say.things(text, T.lang)))));
             if (home.can(Thing.JOB) && a.team.opens(MainActivity.JOBS)) add(names, go, "Aufgabenverteilung", () -> page(a, MainActivity.JOBS, () -> a.team.job(null, String.join("\n", Say.things(text, T.lang)))));
         }

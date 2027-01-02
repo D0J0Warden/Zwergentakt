@@ -229,9 +229,12 @@ public class Calendars {
         Thing kid = note(Thing.LIKES, "Das tröstet", ""), food = note(Thing.LIKES, "Lieblingsfarbe", "");
         Store s = store(1);
         s.things.addAll(java.util.Arrays.asList(food, kid));
+        check(AboutPage.sitter(s).isEmpty() && !Hand.gives(java.util.Collections.singleton(Hand.DIARY), kid), "ohne Freigabe sieht die Betreuung nichts");
+        kid.state = AboutPage.SHARED;
         check(AboutPage.sitter(s).size() == 1 && AboutPage.sitter(s).get(0).startsWith("Das tröstet: "), "Babysitter-Ansicht");
         java.util.Set<String> diary = java.util.Collections.singleton(Hand.DIARY), school = java.util.Collections.singleton(Hand.SCHOOL);
         check(Hand.gives(diary, kid) && !Hand.gives(school, kid) && !Hand.gives(diary, home.get(2)), "Übergabe nur mit dem Tagebuch, nie Notizen zu Erwachsenen");
+        check(Hand.rights(diary).levels[Rights.ABOUT] == Rights.SEE && Hand.rights(diary).levels[Rights.NOTE] == Rights.EDIT && !Hand.takes(diary, Thing.LIKES), "Betreuung liest nur");
         check(Rights.standard(Role.CHILD).levels[Rights.ABOUT] == Rights.HIDE && !Role.may(Role.CARER, "Oma", null, kid) && Role.may(Role.PARENT, "Mama", null, kid), "Wer notieren darf");
         check(Rights.read("sleep=0").levels[Rights.ABOUT] == Rights.HIDE && Rights.read("about=3").levels[Rights.ABOUT] == Rights.EDIT, "Recht lesen");
     }

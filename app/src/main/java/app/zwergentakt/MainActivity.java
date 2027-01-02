@@ -1787,6 +1787,11 @@ public class MainActivity extends Activity {
     }
 
     void saveMedia() {
+        // Eine leere ZIP-Datei sähe aus wie eine Sicherung.
+        if (!Media.any(this)) {
+            toast(T.t("Es gibt noch keine Fotos oder Aufnahmen zum Sichern."));
+            return;
+        }
         ParentLock.guard(this, ParentLock.DATA, () -> pickFile(new Intent(Intent.ACTION_CREATE_DOCUMENT).setType("application/zip")
                 .putExtra(Intent.EXTRA_TITLE, "Zwergentakt Fotos " + LocalDate.now(zone) + ".zip"), SAVE_MEDIA));
     }

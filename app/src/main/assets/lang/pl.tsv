@@ -4848,7 +4848,7 @@ Einkaufslisten, Essensplan, To-do-Liste, Budget, Vorrat und Packlisten	Listy zak
 Entfernt es im Team und sagt sofort eurem Träger Bescheid. Eine Meldung an die Datenschutzaufsicht kann innerhalb von 72 Stunden nötig sein. Das verlorene Gerät behält den bisherigen Schlüssel eurer Organisation. Nehmt danach einen neuen, die App fragt beim Entfernen. Dann scannen die Familien euren Verbindungscode einmal neu.	Usuńcie je z zespołu i od razu powiadomcie organ prowadzący. W ciągu 72 godzin może być potrzebne zgłoszenie do urzędu ochrony danych. Zgubione urządzenie zachowuje dotychczasowy klucz waszej organizacji. Weźcie potem nowy, aplikacja zapyta przy usuwaniu. Rodziny zeskanują wtedy jeszcze raz wasz kod połączenia.
 Essen eintragen: {0}	Wpisz posiłek: {0}
 Essensplan	Domowy jadłospis
-Essensplan für zu Hause (Beta)	Domowy jadłospis (beta)
+Essensplan für zu Hause	Domowy jadłospis
 Freiwillig. Deine Sicherungen öffnet nur dein Wiederherstellungscode.	Dobrowolne. Twoje kopie zapasowe otwiera tylko twój kod odzyskiwania.
 Frühere Gerichte	Wcześniejsze dania
 Für andere Kalender (.ics)	Do innych kalendarzy (.ics)
@@ -4921,7 +4921,6 @@ Auch als Rezept speichern	Zapisz też jako przepis
 Aus Rezepten und früheren Gerichten wählen	Wybierz z przepisów i wcześniejszych dań
 Eine Person mehr	O jedną osobę więcej
 Eine Person weniger	O jedną osobę mniej
-Essensplan (Beta)	Jadłospis (beta)
 Für wie viele Personen? (optional)	Dla ilu osób? (opcjonalnie)
 Für {0} Personen	Liczba osób: {0}
 In den Essensplan	Dodaj do jadłospisu
@@ -4934,7 +4933,6 @@ Rezept ansehen	Zobacz przepis
 Rezept hinzufügen	Dodaj przepis
 Rezept: {0}	Przepis: {0}
 Rezepte	Przepisy
-Rezepte (Beta)	Przepisy (beta)
 Speichere eure Rezepte im Essensplan, rechne sie auf mehr Personen um und setze die Zutaten auf die Einkaufsliste. Rezepte und die ganze Woche lassen sich als Bild versenden.	Zapisujcie swoje przepisy w jadłospisie, przeliczajcie je na więcej osób i dodawajcie składniki do listy zakupów. Przepisy i cały tydzień można wysłać jako obraz.
 Steht im Essensplan	Dodano do jadłospisu
 Steht schon alles auf der Einkaufsliste	Wszystko jest już na liście zakupów
@@ -4947,7 +4945,7 @@ Zubereitung	Przygotowanie
 Zubereitung (optional)	Przygotowanie (opcjonalnie)
 Zutaten	Składniki
 Zutaten, je Zeile eine, zum Beispiel 200 g Nudeln	Składniki, po jednym w wierszu, na przykład 200 g makaronu
-Aus dem Internet übernehmen (Beta)	Przejmij z internetu (beta)
+Aus dem Internet übernehmen	Przejmij z internetu
 Darin stehen keine Zutaten, die die App erkennt. Kopiere am besten nur die Zutaten.	Aplikacja nie rozpoznaje tu składników. Najlepiej skopiuj same składniki.
 Das ist kein Link zu einer öffentlichen Seite.	To nie jest link do publicznej strony.
 Die Seite ließ sich nicht laden. Kopiere dort die Zutaten und füge sie hier ein.	Nie udało się wczytać strony. Skopiuj tam składniki i wklej je tutaj.
@@ -4960,8 +4958,8 @@ Link zum Rezept (optional)	Link do przepisu (opcjonalnie)
 Mit dem Link lädt die App einmal diese Seite. Deren Betreiber sieht dabei die IP-Adresse, eure Einträge nicht.	Po podaniu linku aplikacja wczytuje tę stronę jeden raz. Jej operator widzi adres IP, ale nie wasze wpisy.
 Oder kopierter Text mit den Zutaten	Lub skopiowany tekst ze składnikami
 Prüfe die Zutaten bitte, bevor du speicherst.	Sprawdź składniki przed zapisaniem.
-Rezept (Beta)	Przepis (beta)
-Rezepte aus dem Internet (Beta)	Przepisy z internetu (beta)
+Rezept	Przepis
+Rezepte aus dem Internet	Przepisy z internetu
 Seite mit dem Rezept öffnen	Otwórz stronę z przepisem
 Unter „Essensplan“, „Rezepte“ übernimmst du Zutaten aus einem Link oder aus kopiertem Text. Die Anleitung bleibt auf der Seite, der Link steht im Rezept.	W „Jadłospis”, „Przepisy” przejmiesz składniki z linku lub skopiowanego tekstu. Instrukcja zostaje na stronie, a link jest w przepisie.
 Übernommen werden Name, Personen und Zutaten. Die Anleitung bleibt auf der Seite, der Link dorthin steht im Rezept.	Przejmowane są nazwa, liczba osób i składniki. Instrukcja zostaje na stronie, a link do niej jest w przepisie.
@@ -4990,7 +4988,6 @@ Morgen wird abgeholt: {0}	Jutro odbiór: {0}
 Müll rausstellen	Wystaw śmieci
 Müllabfuhr	Odbiór śmieci
 Müllkalender	Kalendarz śmieci
-Müllkalender (Beta)	Kalendarz śmieci (beta)
 Noch keine Tonne eingetragen. Viele Städte und Entsorger bieten ihren Abfallkalender als Datei mit der Endung .ics an.	Nie ma jeszcze żadnego pojemnika. Wiele miast i firm udostępnia kalendarz odpadów jako plik z końcówką .ics.
 Noch rausstellen	Jeszcze do wystawienia
 Nur einzelne Tage	Tylko pojedyncze dni
@@ -5150,7 +5147,6 @@ Buß- und Bettag	Dzień Pokuty i Modlitwy
 75. Jahrestag des Volksaufstands	75. rocznica powstania z 1953 roku
 Nur aufnehmen, ohne Text	Tylko nagraj, bez tekstu
 Allergien und Medikamente gehören auf die Notfallkarte.	Alergie i leki należą do karty alarmowej.
-Bei einer Übergabe sieht die Betreuung diese Notizen, wenn du „Schlaf, Essen und Tagebuch“ freigibst.	Podczas przekazania opieki opiekun widzi te notatki, jeśli udostępnisz „Sen, jedzenie i dziennik”.
 Beste Freunde	Najlepsi przyjaciele
 Bitte fülle alles aus.	Wypełnij wszystkie pola.
 Das sehen alle in dieser Familie, deren Rolle es erlaubt, auch {0}.	Widzą to wszyscy w tej rodzinie, którym pozwala na to rola, także {0}.
@@ -5182,3 +5178,12 @@ Vorlieben und Notizen	Upodobania i notatki
 Was {0} mag, braucht oder gar nicht leiden kann. So wissen es alle in der Familie.	{0}: co lubi, czego potrzebuje, a czego nie znosi. Dzięki temu wie to cała rodzina.
 Wo notiere ich Lieblingsessen oder was tröstet?	Gdzie zapiszę ulubione jedzenie albo co pociesza?
 Worum geht es?	Czego to dotyczy?
+Auch Betreuung	Także opieka
+Auch für Babysitter und Betreuung	Także dla niani i opiekunów
+Babysitter und Betreuung sehen nur Notizen, die du einzeln dafür freigibst.	Niania i opiekunowie widzą tylko notatki, które udostępnisz im pojedynczo.
+Die Kalenderdatei wird nur auf diesem Gerät gelesen. Die App lädt dafür nichts herunter.	Plik kalendarza jest odczytywany tylko na tym urządzeniu. Aplikacja niczego w tym celu nie pobiera.
+Feiertage berechnet nach den Gesetzen der Länder, Stand Januar 2027, ohne Gewähr.	Święta obliczone według ustaw krajów związkowych, stan na styczeń 2027, bez gwarancji.
+Nur Familie	Tylko rodzina
+Rezepte gehören ihren Autorinnen und Autoren. Nutze nur Seiten, deren Bedingungen das erlauben, und gib die Rezepte nur in deiner Familie weiter.	Przepisy należą do ich autorów. Korzystaj tylko ze stron, których warunki na to pozwalają, i dziel się przepisami tylko w rodzinie.
+Schreib nur auf, was im Alltag hilft. Wer es in der Familie liest, legst du unter „Rollen und Berechtigungen“ fest.	Zapisuj tylko to, co pomaga na co dzień. Kto w rodzinie może to czytać, ustalasz w „Role i uprawnienia”.
+Es gibt noch keine Fotos oder Aufnahmen zum Sichern.	Nie ma jeszcze zdjęć ani nagrań do zapisania.

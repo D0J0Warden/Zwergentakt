@@ -4848,7 +4848,7 @@ Einkaufslisten, Essensplan, To-do-Liste, Budget, Vorrat und Packlisten	Listes de
 Entfernt es im Team und sagt sofort eurem Träger Bescheid. Eine Meldung an die Datenschutzaufsicht kann innerhalb von 72 Stunden nötig sein. Das verlorene Gerät behält den bisherigen Schlüssel eurer Organisation. Nehmt danach einen neuen, die App fragt beim Entfernen. Dann scannen die Familien euren Verbindungscode einmal neu.	Retirez-le de l’équipe et prévenez tout de suite votre organisme responsable. Une déclaration à l’autorité de protection des données peut être nécessaire sous 72 heures. L’appareil perdu garde la clé actuelle de votre organisation. Prenez-en ensuite une nouvelle, l’appli le propose lors du retrait. Les familles scannent alors une nouvelle fois votre code de liaison.
 Essen eintragen: {0}	Noter un repas : {0}
 Essensplan	Menu de la maison
-Essensplan für zu Hause (Beta)	Menu de la maison (bêta)
+Essensplan für zu Hause	Menu de la maison
 Freiwillig. Deine Sicherungen öffnet nur dein Wiederherstellungscode.	Facultatif. Seul ton code de récupération ouvre tes sauvegardes.
 Frühere Gerichte	Plats précédents
 Für andere Kalender (.ics)	Pour d’autres calendriers (.ics)
@@ -4921,7 +4921,6 @@ Auch als Rezept speichern	Enregistrer aussi comme recette
 Aus Rezepten und früheren Gerichten wählen	Choisir parmi les recettes et les plats précédents
 Eine Person mehr	Une personne de plus
 Eine Person weniger	Une personne de moins
-Essensplan (Beta)	Menu de la maison (bêta)
 Für wie viele Personen? (optional)	Pour combien de personnes ? (facultatif)
 Für {0} Personen	Pour {0} personnes
 In den Essensplan	Ajouter au menu
@@ -4934,7 +4933,6 @@ Rezept ansehen	Voir la recette
 Rezept hinzufügen	Ajouter une recette
 Rezept: {0}	Recette : {0}
 Rezepte	Recettes
-Rezepte (Beta)	Recettes (bêta)
 Speichere eure Rezepte im Essensplan, rechne sie auf mehr Personen um und setze die Zutaten auf die Einkaufsliste. Rezepte und die ganze Woche lassen sich als Bild versenden.	Enregistrez vos recettes dans le menu, adaptez-les à plus de personnes et mettez les ingrédients sur la liste de courses. Les recettes et la semaine entière peuvent être envoyées en image.
 Steht im Essensplan	Ajouté au menu
 Steht schon alles auf der Einkaufsliste	Tout est déjà sur la liste de courses
@@ -4947,7 +4945,7 @@ Zubereitung	Préparation
 Zubereitung (optional)	Préparation (facultatif)
 Zutaten	Ingrédients
 Zutaten, je Zeile eine, zum Beispiel 200 g Nudeln	Ingrédients, un par ligne, par exemple 200 g de pâtes
-Aus dem Internet übernehmen (Beta)	Reprendre depuis Internet (bêta)
+Aus dem Internet übernehmen	Reprendre depuis Internet
 Darin stehen keine Zutaten, die die App erkennt. Kopiere am besten nur die Zutaten.	L’appli n’y reconnaît aucun ingrédient. Le mieux est de copier seulement les ingrédients.
 Das ist kein Link zu einer öffentlichen Seite.	Ce n’est pas un lien vers une page publique.
 Die Seite ließ sich nicht laden. Kopiere dort die Zutaten und füge sie hier ein.	La page n’a pas pu être chargée. Copie les ingrédients là-bas et colle-les ici.
@@ -4960,8 +4958,8 @@ Link zum Rezept (optional)	Lien vers la recette (facultatif)
 Mit dem Link lädt die App einmal diese Seite. Deren Betreiber sieht dabei die IP-Adresse, eure Einträge nicht.	Avec le lien, l’appli charge cette page une seule fois. Son exploitant voit l’adresse IP, mais pas vos données.
 Oder kopierter Text mit den Zutaten	Ou texte copié avec les ingrédients
 Prüfe die Zutaten bitte, bevor du speicherst.	Vérifie les ingrédients avant d’enregistrer.
-Rezept (Beta)	Recette (bêta)
-Rezepte aus dem Internet (Beta)	Recettes d’Internet (bêta)
+Rezept	Recette
+Rezepte aus dem Internet	Recettes d’Internet
 Seite mit dem Rezept öffnen	Ouvrir la page de la recette
 Unter „Essensplan“, „Rezepte“ übernimmst du Zutaten aus einem Link oder aus kopiertem Text. Die Anleitung bleibt auf der Seite, der Link steht im Rezept.	Sous « Menu de la maison », « Recettes », tu reprends les ingrédients depuis un lien ou un texte copié. Les instructions restent sur la page, le lien figure dans la recette.
 Übernommen werden Name, Personen und Zutaten. Die Anleitung bleibt auf der Seite, der Link dorthin steht im Rezept.	Le nom, le nombre de personnes et les ingrédients sont repris. Les instructions restent sur la page, le lien figure dans la recette.
@@ -4990,7 +4988,6 @@ Morgen wird abgeholt: {0}	Collecte demain : {0}
 Müll rausstellen	Sortir les poubelles
 Müllabfuhr	Collecte des déchets
 Müllkalender	Calendrier des poubelles
-Müllkalender (Beta)	Calendrier des poubelles (bêta)
 Noch keine Tonne eingetragen. Viele Städte und Entsorger bieten ihren Abfallkalender als Datei mit der Endung .ics an.	Aucune poubelle saisie pour l’instant. Beaucoup de villes et de services de collecte proposent leur calendrier sous forme de fichier .ics.
 Noch rausstellen	Encore à sortir
 Nur einzelne Tage	Seulement des jours isolés
@@ -5150,7 +5147,6 @@ Buß- und Bettag	Jour de pénitence et de prière
 75. Jahrestag des Volksaufstands	75e anniversaire du soulèvement de 1953
 Nur aufnehmen, ohne Text	Enregistrer seulement, sans texte
 Allergien und Medikamente gehören auf die Notfallkarte.	Les allergies et les médicaments ont leur place sur la fiche d’urgence.
-Bei einer Übergabe sieht die Betreuung diese Notizen, wenn du „Schlaf, Essen und Tagebuch“ freigibst.	Lors d’une garde, la personne qui garde voit ces notes si tu partages « Sommeil, repas et journal ».
 Beste Freunde	Meilleurs amis
 Bitte fülle alles aus.	Merci de tout remplir.
 Das sehen alle in dieser Familie, deren Rolle es erlaubt, auch {0}.	Tous les membres de cette famille dont le rôle le permet le voient, y compris {0}.
@@ -5182,3 +5178,12 @@ Vorlieben und Notizen	Préférences et notes
 Was {0} mag, braucht oder gar nicht leiden kann. So wissen es alle in der Familie.	Ce que {0} aime, ce qu’il lui faut ou ce qui lui déplaît. Ainsi, toute la famille le sait.
 Wo notiere ich Lieblingsessen oder was tröstet?	Où noter le plat préféré ou ce qui console ?
 Worum geht es?	De quoi s’agit-il ?
+Auch Betreuung	Garde aussi
+Auch für Babysitter und Betreuung	Aussi pour les baby-sitters et la garde
+Babysitter und Betreuung sehen nur Notizen, die du einzeln dafür freigibst.	Les baby-sitters et la garde ne voient que les notes que tu autorises une par une.
+Die Kalenderdatei wird nur auf diesem Gerät gelesen. Die App lädt dafür nichts herunter.	Le fichier de calendrier est lu uniquement sur cet appareil. L’app ne télécharge rien pour cela.
+Feiertage berechnet nach den Gesetzen der Länder, Stand Januar 2027, ohne Gewähr.	Jours fériés calculés d’après les lois des Länder, état janvier 2027, sans garantie.
+Nur Familie	Famille seulement
+Rezepte gehören ihren Autorinnen und Autoren. Nutze nur Seiten, deren Bedingungen das erlauben, und gib die Rezepte nur in deiner Familie weiter.	Les recettes appartiennent à leurs auteurs. N’utilise que des pages dont les conditions le permettent et ne partage les recettes qu’au sein de ta famille.
+Schreib nur auf, was im Alltag hilft. Wer es in der Familie liest, legst du unter „Rollen und Berechtigungen“ fest.	N’écris que ce qui aide au quotidien. Tu définis qui peut le lire dans la famille sous « Rôles et autorisations ».
+Es gibt noch keine Fotos oder Aufnahmen zum Sichern.	Il n’y a pas encore de photos ni d’enregistrements à sauvegarder.

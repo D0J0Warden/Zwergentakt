@@ -171,32 +171,40 @@ final class Media {
 
     // ---------------------------------------------------------------- Sicherung als ZIP
 
-    static int export(Context c, OutputStream target) throws IOException {
-        int n = 0;
-        try (ZipOutputStream out = new ZipOutputStream(target)) {
-            List<Integer> folders = new ArrayList<>();
-            for (int id : Children.ids(c)) folders.add(id);
-            for (int id : Homes.ids(c)) folders.add(id);
-            for (int id : folders) {
-                // Wer hier nicht zu den Eltern gehört, sichert nur, was zu eigenen Einträgen gehört.
-                java.util.Set<String> mine = Asks.free(c, id) ? null : new java.util.HashSet<>();
-                if (mine != null) for (String x : Own.mine(new Store(c, id))) mine.add(clean(x));
-                for (int k = 0; k < 2; k++) {
-                    File[] all = folder(c, id, k == 1).listFiles();
-                    if (all == null) continue;
-                    for (File f : all) {
-                        if (mine != null && !mine.contains(f.getName().replaceFirst("\\.[^.]*$", ""))) continue;
-                        out.putNextEntry(new ZipEntry(KIND[k] + "/" + id + "/" + f.getName()));
-                        try (InputStream in = new FileInputStream(f)) {
-                            pipe(in, out);
-                        }
-                        out.closeEntry();
-                        n++;
-                    }
-                }
+    /** Was „Speichern“ im Album mitnimmt, mit dem Namen in der ZIP-Datei. */
+    private static java.util.Map<String, File> files(Context c) {
+        java.util.Map<String, File> l = new java.util.LinkedHashMap<>();
+        List<Integer> folders = new ArrayList<>();
+        for (int id : Children.ids(c)) folders.add(id);
+        for (int id : Homes.ids(c)) folders.add(id);
+        for (int id : folders) {
+            // Wer hier nicht zu den Eltern gehört, sichert nur, was zu eigenen Einträgen gehört.
+            java.util.Set<String> mine = Asks.free(c, id) ? null : new java.util.HashSet<>();
+            if (mine != null) for (String x : Own.mine(new Store(c, id))) mine.add(clean(x));
+            for (int k = 0; k < 2; k++) {
+                File[] all = folder(c, id, k == 1).listFiles();
+                if (all != null) for (File f : all) if (mine == null || mine.contains(f.getName().replaceFirst("\\.[^.]*$", ""))) l.put(KIND[k] + "/" + id + "/" + f.getName(), f);
             }
         }
-        return n;
+        return l;
+    }
+
+    static boolean any(Context c) {
+        return !files(c).isEmpty();
+    }
+
+    static int export(Context c, OutputStream target) throws IOException {
+        java.util.Map<String, File> all = files(c);
+        try (ZipOutputStream out = new ZipOutputStream(target)) {
+            for (java.util.Map.Entry<String, File> e : all.entrySet()) {
+                out.putNextEntry(new ZipEntry(e.getKey()));
+                try (InputStream in = new FileInputStream(e.getValue())) {
+                    pipe(in, out);
+                }
+                out.closeEntry();
+            }
+        }
+        return all.size();
     }
 
     static int restore(Context c, InputStream source) throws IOException {
